@@ -43,8 +43,8 @@ Looked: from the arrival and the second walk's west end (two rows of one ground)
 - Re-walked on a2e420200cfd (film pg-rewalk-a2e4, stills 3262-3609): pg08 pg13 pg15 pg16 pg20 pg35 pg36 proven
   (118). F010-F013 seen cured; F014 not a fault (the walker's D key after the lock closed). Recorder cures: done read
   by the game's GetStageDone (pg13 90, pg15 20, pg33 20, pg34 20 read not done before), play clock still under menus.
-- F015 not a fault (ruling S: the proving ground's looks are not fixed; its prompts worked). F016 cured in the builder:
-  a new person writes its template's factions less any foreign crime faction (Neetrenaza's CrimeFactionEastmarch) and
-  keeps the place's crime_faction or none; questcheck law check. Green plugin 3d4e0aae0a27: every station's records
-  changed, so all 118 proofs are to re-walk; next slot MN02 (pg01 03 05 11 13), MN03 (pg15), MN04 (pg06 20 36),
-  MN05 (pg04 35), MN01 (pg02 08 18); F016 re-walk rides pg13 (kill the keeper, no bounty).
+- F015 not a fault (ruling S). F016 cured in the builder (a new person: template factions less any foreign crime
+  faction, the place's crime_faction or none; questcheck law check) and shown on 3d4e0aae0a27 (still 3774: crime gold
+  0, no Eastmarch murder); seen waits for a still on the current places build. pg01 02 08 13 hand-walked on
+  3d4e0aae0a27 (--fields NPC_.SNAM, NPC_.ACBS.template); `proven --rekey-by-diff` carried 11 stations (lead's
+  decision 2026-12-06). Next: walk pg03 (its keeper stands 1 unit higher: ACHR.DATA), the last of MN02, MN03, MN05.

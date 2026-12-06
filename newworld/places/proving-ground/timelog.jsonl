@@ -605,3 +605,9 @@
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796524974.92, "end": 1796524976.19, "secs": 1.3, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796523796", "args": "check proving-ground --no-build", "counts": {}}
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796525131.28, "end": 1796525150.27, "secs": 19.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796523796", "args": "check proving-ground --no-build", "counts": {}}
 {"t": "pass", "at": 1796525176.53, "edge": "end", "what": "F016 crime faction cure, F015 plants at post 38, MN01-MN05 proof table and next slot", "pass": "p1796523796"}
+{"t": "pass", "at": 1796525226.27, "edge": "start", "what": "rekey-by-diff tool; walk pg13 pg01 pg08 pg02 on 3d4e0aae0a27; rekey the rest", "id": "p1796525226", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796525226.43, "name": "tool fix: proven rekey-by-diff", "note": "", "pass": "p1796525226"}
+{"t": "phase", "at": 1796525348.83, "name": "walk: new game on 3d4e0aae0a27", "note": "", "pass": "p1796525226"}
+{"t": "phase", "at": 1796525669.22, "name": "walk: pg02 pg01 pg08 pg13 on 3d4e0aae0a27", "note": "", "pass": "p1796525226"}
+{"t": "phase", "at": 1796526704.63, "name": "rekey by diff", "note": "", "pass": "p1796525226"}
+{"t": "phase", "at": 1796526760.6, "name": "land", "note": "", "pass": "p1796525226"}

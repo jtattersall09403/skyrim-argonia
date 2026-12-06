@@ -135,6 +135,16 @@ game's state is written beside the still and burnt into a caption strip under it
   open a menu or the animation panel below instead of being typed. Before sending a line that matters, take one
   still with `-KeepConsole` and check that the console's lines are on it: when a menu or a panel has taken the keys,
   the still shows that menu, and the line has to be sent again once it is closed.
+- **Closing what is open**: no console command closes a menu or clears the screen (`clr` is not one). Read the
+  still's `.json` (`state.console`, `state.menu`) and press the key for what is open: the console, the tilde key; a
+  message box (PASS, FAIL, a quest's message), Enter, and only once the console is closed (while it is open it takes
+  the keys); a container, the inventory or the magic list, Tab; the tween menu (Skills, Magic, Items, Map), Escape.
+  Tab with nothing open opens the tween menu, which happens when a conversation or a container has already closed
+  itself (Take All, R, closes the container). A conversation does not show in `state.menu`; Tab ends it.
+- **Talking without aiming**: `-Console '<person ref>.activate player'` opens the conversation with that person
+  wherever the camera points.
+- **Locked doors and chests**: E on a locked door opens the lockpicking screen and can take the HUD and activation away
+  for the rest of the session. Unlock it by console first (`<door ref>.unlock`), then press E.
 - **The animation panel**: Open Animation Replacer's window (a dark list of "Replacer Mods" on the left) takes every
   key while it is open, and only its X closes it: `-Mouse 'pick,857,29'` on a 1920-wide screen (the still is scaled
   to 1280 wide, so multiply a still's pixel by 1.5).
