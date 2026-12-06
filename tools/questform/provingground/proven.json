@@ -83,16 +83,11 @@
    "rekeyed_fields": []
   },
   "line.chain": {
-   "hash": "e9e369cf0521705b",
+   "hash": "a86fa36c0b9835bb",
    "station": "pg42",
-   "log": "hand: 7146c1cecb23, stills 6781-6836, real play: Keeper 45 offered only Begin at stage 0; begun (10). Without the jar: only I have come to report. offered; said: Then report. Station 45: the report.; then the two choices only (Keep it lit., Let it go.); walked away mid-chain (Tab), stage 10. Took the Torchbug in a Jar (count 1); back to him: only the report offered again; said: then Here is the jar. first, with Keep it lit. and Let it go. beside it (the report's own link to the choices shows them too); said the jar line: A torchbug, still lit. Station 45: the hand-in.; then the two choices; Keep it lit.: So it stays. Station 45: the first choice.; stage 20, completed. 20 was set only by a choice.",
-   "esp": "ArgoniaProvingGround-05e1d2588e04.esp",
-   "esp_sha": "6fcb6c07aec658e4",
-   "rekeyed_from": "ArgoniaProvingGround-e92118b54121.esp",
-   "rekeyed_fields": [],
-   "rekeyed_alike": [
-    "INFO.VMAD: only empty array properties differ (the game leaves them None)"
-   ]
+   "log": "hand: walked on 1e3a188dd7c2 on a new game: with the jar, the report alone (7821), then only Here is the jar. (7823), then the two choices (7837); walked away mid-chain and back: the report alone (7833), then the jar line again (7835); without the jar (dropped by console): the report, then the two choices (7845, 7847); Keep it lit set stage 20. Talks opened by a console moveto at times",
+   "esp": "ArgoniaProvingGround-1e3a188dd7c2.esp",
+   "esp_sha": "c1b80793b7db088e"
   },
   "line.leads:existing": {
    "hash": "c72d68782b73767c",
