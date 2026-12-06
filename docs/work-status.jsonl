@@ -72,3 +72,5 @@
 {"item": "ask:setting-fast-travel:landed", "state": "done", "evidence": "cde65469d", "at": "2026-12-06T12:57:22Z"}
 {"item": "ask:setting-cities-on-map:landed", "state": "done", "evidence": "cde65469d", "at": "2026-12-06T12:57:22Z"}
 {"item": "ask:compass-off-minimal-heading:landed", "state": "done", "evidence": "7b66b1450", "at": "2026-12-06T13:56:38Z"}
+{"item": "ask:directions-in-quests:landed", "state": "done", "evidence": "c8b86a1d6, a2e1e320d", "at": "2026-12-06T13:58:19Z"}
+{"item": "ask:ask-around-for-places:landed", "state": "done", "evidence": "e74d0c3d8", "at": "2026-12-06T13:58:19Z"}
