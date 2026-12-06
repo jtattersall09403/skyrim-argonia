@@ -789,3 +789,7 @@
 {"t": "phase", "at": 1796509258.47, "name": "land", "note": "", "pass": "p1796507401"}
 {"t": "cmd", "place": "outpost-m13-m65", "verb": "draft", "sub": "", "kind": "editing", "start": 1796509263.52, "end": 1796509265.58, "secs": 2.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796507401", "args": "check outpost-m13-m65 --no-build", "counts": {}}
 {"t": "pass", "at": 1796509291.88, "edge": "end", "what": "MN01 walk faults: barge to landing gangway; the bunk mat's facing", "pass": "p1796507401"}
+{"t": "pass", "at": 1796518131.98, "edge": "start", "what": "wild mudcrab 1D800003 at Dralin's landing spot: find its spawner, cure generally with a check", "id": "p1796518131", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
+{"t": "phase", "at": 1796518132.04, "name": "diagnose: wild spawner", "note": "", "pass": "p1796518131"}
+{"t": "phase", "at": 1796518313.94, "name": "waiting on lead", "note": "", "pass": "p1796518131"}
+{"t": "pass", "at": 1796518314.03, "edge": "end", "what": "wild mudcrab 1D800003 at Dralin's landing spot: find its spawner, cure generally with a check", "pass": "p1796518131"}
