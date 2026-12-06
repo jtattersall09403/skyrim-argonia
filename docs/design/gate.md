@@ -62,8 +62,9 @@ The lane's own agent lands it, in seconds. There is no queue and no runner.
    branch, and starts the main check if none runs.
 
 Nothing of the lane's `out/` is copied into the main tree's. Main's built outputs are made where they are needed: by
-the deploy's preflight, which builds only stale places and seals the green build for the lay to ship unchanged
-(`infra/gpu-box/places_deploy.sh`), and by the studio.
+the deploy's build check, which builds only stale places and keeps the green build as the checked build that the
+update of the play machine copies over unchanged (`infra/gpu-box/places_deploy.sh`), and by the studio. The one
+command that puts work on the play machine is `tooling/update_play_machine.sh`.
 
 ## The main check: `tooling/main_check.sh`
 

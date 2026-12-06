@@ -6,7 +6,7 @@
 #   key_mark <name> <key>   records that it did (called only after the step's own check passed)
 #   tree_manifest <dir> [subdir...]  "sha256  ./rel" per file, sorted: what a folder holds
 #   sync_plan <old manifest> <new manifest>  pure: "put <rel>" for each file new or changed, "del <rel>" for each gone
-#   sync_dir <local dir> <machine dir> <name> [subdir...]  lays (only the named subdirs, when given) the folder on the machine sending only what changed since the last
+#   sync_dir <local dir> <machine dir> <name> [subdir...]  copies (only the named subdirs, when given) the folder on the machine sending only what changed since the last
 #                       send, read against the key the folder holds (<machine dir>\.sent, so a folder another tool
 #                       rewrote or removed has none); when it is not the last one sent the folder is sent whole
 KEY_DIR="${ARGONIA_STATE:-$HOME/.argonia/state}/deploy-keys"
@@ -101,7 +101,7 @@ sync_dir() {
   puts=$(grep '^put ' <<<"$plan" | cut -c5- || true); dels=$(grep '^del ' <<<"$plan" | cut -c5- || true)
   local ps_cmd="New-Item -ItemType Directory -Force '$win', C:\\argonia\\state\\sent | Out-Null; Remove-Item '$win\\.stamp' -Force -EA SilentlyContinue"
   [ -n "$whole" ] && ps_cmd="Remove-Item '$win' -Recurse -Force -EA SilentlyContinue; $ps_cmd"
-  # a lay that would delete more than SYNC_MAX_DEL_SHARE percent of a folder the machine holds stops and says so
+  # an update that would delete more than SYNC_MAX_DEL_SHARE percent of a folder the machine holds stops and says so
   local nold ndel; nold=$(grep -c . "$tmp/old" || true); ndel=$(grep -c . <<<"$dels" || true)
   if [ -z "$whole" ] && [ "$nold" -gt 0 ] && [ $(( ndel * 100 )) -gt $(( nold * ${SYNC_MAX_DEL_SHARE:-25} )) ]; then
     echo "sync $name refused: it would delete $ndel of the $nold files the machine holds (over ${SYNC_MAX_DEL_SHARE:-25}%)" >&2
@@ -128,21 +128,21 @@ sync_dir() {
   echo "sync $name: $(grep -c . <<<"$puts") sent, $(grep -c . <<<"$dels") removed${whole:+ (whole)}"
 }
 
-# A sealed build: what a green preflight leaves for a lay, copied where no later build writes, with each file's hash
+# A checked build: what a green build check leaves for an update, copied where no later build writes, with each file's hash
 #   seal_make <key> <commit> <checks file> <name>=<path>... [<name>@<path>...]  copies each <path> (file or folder) to
 #                       $SEAL_DIR/<key>/<name>; a <name>@<path> is hashed in place, not copied (the world file, which lod.sh
-#                       lays); writes manifest.json (key, commit, at, each file's sha256, the checks' lines) last, so a
-#                       seal without a manifest is never shipped; keeps the newest SEAL_KEEP seals and deletes the rest
-#   seal_pick [<key>]   prints the named seal's folder, or the newest whole one's; fails when there is none
+#                       copies); writes manifest.json (key, commit, at, each file's sha256, the checks' lines) last, so a
+#                       checked build without a manifest is never shipped; keeps the newest SEAL_KEEP checked builds and deletes the rest
+#   seal_pick [<key>]   prints the named checked build's folder, or the newest whole one's; fails when there is none
 #   seal_verify <seal folder>  0 when every file the manifest names still has its hash (and nothing is missing);
-#                       SEAL_SKIP=<prefix> leaves out the files a machine step of this lay remade (the bake's faces)
+#                       SEAL_SKIP=<prefix> leaves out the files a machine step of this update remade (the bake's faces)
 SEAL_DIR="${ARGONIA_STATE:-$HOME/.argonia/state}/seals"
-# one seal measured 2026-12-06 at about 400 MB (faces 157, signs 109, banners 97, hist 27 MB, the plugins 25 MB); two
+# one checked build, measured 2026-12-06 at about 400 MB (faces 157, signs 109, banners 97, hist 27 MB, the plugins 25 MB); two
 # keep the one on the machine and the one about to replace it (0.8 GB of the 82 GB free); older ones are deleted
 SEAL_KEEP=${SEAL_KEEP:-2}
 
-# A seal is of a commit: the paths the preflight's keys read (SEAL_TREE) must be as committed, except the files the
-# preflight itself writes (SEAL_GENERATED, committed by it at its green end). tree_foreign prints each other modified
+# A checked build is of a commit: the paths the build check's keys read (SEAL_TREE) must be as committed, except the files the
+# build check itself writes (SEAL_GENERATED, committed by it at its green end). tree_foreign prints each other modified
 # or untracked file under them, one a line; nothing printed: the tree is the commit.
 SEAL_TREE=(newworld story tools plugin papyrus infra mods)
 SEAL_GENERATED='^(newworld/places/[^/]+/formids[^/]*\.json|newworld/story/(quests|scenes)/formids\.json)$'
@@ -180,8 +180,8 @@ seal_pick() {
   local d
   if [ -n "${1:-}" ]; then d="$SEAL_DIR/$1"; else d=$(ls -1dt "$SEAL_DIR"/*/ 2>/dev/null | grep -v '\.part/$' | head -1); d=${d%/}; fi
   [ -n "$d" ] && [ -f "$d/manifest.json" ] || return 1
-  # a seal found untruthful is kept, marked bad with its reason, and never laid
-  if [ -f "$d/bad" ]; then echo "seal $(basename "$d") is marked bad: $(cat "$d/bad")" >&2; return 1; fi
+  # a checked build found wrong is kept, marked bad with its reason, and never copied
+  if [ -f "$d/bad" ]; then echo "checked build $(basename "$d") is marked bad: $(cat "$d/bad")" >&2; return 1; fi
   echo "$d"
 }
 
@@ -195,7 +195,7 @@ skip = os.environ.get("SEAL_SKIP") or "\0"   # files a machine step of this lay 
 bad = [r for r, s in m["files"].items() if not r.startswith(skip) and h(d / r) != s]
 bad += [f"{n} ({o['path']})" for n, o in m.get("outside", {}).items() if h(Path(o["path"])) != o["sha256"]]
 for b in bad:
-    print(f"seal {m['key']}: {b} is not the file sealed", file=sys.stderr)
+    print(f"checked build {m['key']}: {b} is not the file checked", file=sys.stderr)
 sys.exit(1 if bad else 0)
 PY
 }

@@ -1,35 +1,36 @@
 #!/usr/bin/env bash
+# To put work on the play machine, run tooling/update_play_machine.sh, which calls this script.
 # The place layer onto the game machine's NewWorld profile (docs/design/place-studio.md, Build): the plugin
-# out/places/plugin/ArgoniaNWPlaces.esp (over ArgoniaNewWorld.esm, which lod.sh send lays), its SEQ file (the boatman's
+# out/places/plugin/ArgoniaNWPlaces.esp (over ArgoniaNewWorld.esm, which lod.sh send copies), its SEQ file (the boatman's
 # dialogue quest is Start Game Enabled: the engine starts the quests a SEQ lists before a new game's first frame, as
 # Argonia.seq does for Argonia.esp) and the compiled scripts it names (TIF_ARG_BoatTravel.pex, TIF_ARG_NoSurrender.pex, compiled with the rest
 # of papyrus/ by records_jobs.sh papyrus into out/gpu/papyrus), then stack.ps1 -World NewWorld on.
 #   places_deploy.sh --preflight [--dry-run]   every build-VM step (stale places, plugins, scenes, quests, made files,
-#                                  checks); green, it SEALS the build: every file the lay sends copied to
+#                                  checks); green, it saves the checked build: every file the update sends copied to
 #                                  ~/.argonia/state/seals/<build key>/ with manifest.json (each file's sha256, the main
 #                                  commit it was built from, the checks' lines); the machine untouched
-#   places_deploy.sh [--seal=<key>]   the lay: ships the newest seal (or the named one) as it is, whatever main has done
-#                                  since; it builds nothing and only checks that every sealed file still has its hash
-#                                  (seconds); no seal, or a changed file, refuses. Each machine step is stamped with the
-#                                  build it laid (deploy_keys.sh lay_step): a rerun after a failure starts at that step
-#   places_deploy.sh --seal=<key> --dry-run   what the lay would do: each machine step run or skipped, each folder's
+#   places_deploy.sh [--seal=<key>]   the update: ships the newest checked build (or the named one) as it is, whatever main has done
+#                                  since; it builds nothing and only checks that every checked file still has its hash
+#                                  (seconds); no checked build, or a changed file, refuses. Each machine step is stamped with the
+#                                  build it copied (deploy_keys.sh lay_step): a rerun after a failure starts at that step
+#   places_deploy.sh --seal=<key> --dry-run   what the update would do: each machine step run or skipped, each folder's
 #                                  files to send and delete (read against this machine's last send; nothing sent)
-#   A quest-only change is a preflight (its keys rerun only the stale stages: quests, and scenes when their inputs
-#   moved; each stale stage names the inputs that moved) and a lay of its seal (only changed files and steps).
+#   A quest-only change is a build check (its keys rerun only the stale stages: quests, and scenes when their inputs
+#   moved; each stale stage names the inputs that moved) and an update of its checked build (only changed files and steps).
 # Refuses a place whose world records (those it stands on: tools/places/worldparts.py) are no longer
 # out/newworld/plugin's world file's, or a place whose check read another
 # build (PLACES_FORCE=1 overrides). Rerunnable: every file is replaced, nothing else is touched.
 #   C:\argonia\ours\newworld\ArgoniaNWPlaces.esp   stack.ps1's NewWorld ours plugins (after ArgoniaNewWorld.esm)
 #   C:\argonia\ours\newworld\ArgoniaScenes.esp     after the places plugin: their town and arrival scenes (plugin.sh scenes)
-#   C:\argonia\ours\newworld\SEQ\ArgoniaNWPlaces.seq  laid into Data\SEQ in the NewWorld profile only
-#   C:\argonia\ours\scripts\TIF_ARG_*.pex  laid into Data\Scripts (deploy.sh sends all of out/gpu/papyrus too)
+#   C:\argonia\ours\newworld\SEQ\ArgoniaNWPlaces.seq  copied into Data\SEQ in the NewWorld profile only
+#   C:\argonia\ours\scripts\TIF_ARG_*.pex  copied into Data\Scripts (deploy.sh sends all of out/gpu/papyrus too)
 set -euo pipefail
 export ARGONIA_HEAVY_PRIORITY=1   # the play machine waits on this deploy: its heavy steps go first (tools/places/heavy_lock.py)
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo"
 dry=0
 preflight=0
 seal_key=""
-for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --quests-only) echo "places deploy: --quests-only is retired (it laid a build no seal held): run --preflight, then lay its seal" >&2; exit 2 ;; --preflight) preflight=1 ;; --seal=*) seal_key=${a#--seal=} ;; *) sed -n '2,16p' "$0"; exit 2 ;; esac; done
+for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --quests-only) echo "places deploy: --quests-only is retired (it copied a build no checked build held): run --preflight, then update the play machine with its checked build" >&2; exit 2 ;; --preflight) preflight=1 ;; --seal=*) seal_key=${a#--seal=} ;; *) sed -n '2,17p' "$0"; exit 2 ;; esac; done
 # each step's time, as deploy.sh prints its "== N s" lines
 mark_t=$SECONDS; mark() { echo "== $1: $(( SECONDS - mark_t )) s"; mark_t=$SECONDS; }
 step_t=$SECONDS; step() { echo "-- $1: $(( SECONDS - step_t )) s, at $(date +%T)"; step_t=$SECONDS; }   # each part of a mark, timed
@@ -43,27 +44,27 @@ plugdir=out/places/plugin
 from_seal=0
 fc_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-faces"
 if [ $preflight = 0 ]; then
-  # the lay: the sealed build, shipped as the preflight that made it left it
-  seal=$(seal_pick "$seal_key") || { echo "places deploy refused: no sealed build${seal_key:+ $seal_key}: run places_deploy.sh --preflight" >&2; exit 1; }
+  # the update: the checked build, shipped as the build check that made it left it
+  seal=$(seal_pick "$seal_key") || { echo "places deploy refused: no checked build${seal_key:+ $seal_key}: run places_deploy.sh --preflight" >&2; exit 1; }
   lay_key=$(basename "$seal")
   t=$SECONDS
   if key_fresh lay-bake "$lay_key"; then SEAL_SKIP=derived/argonia-faces/ seal_verify "$seal"; else seal_verify "$seal"; fi \
-    || { echo "places deploy refused: the seal $lay_key no longer holds the files it sealed: run places_deploy.sh --preflight" >&2; exit 1; }
-  # a seal whose faces fall short of its people is refused before the machine is touched
-  python3 - "$seal" <<'PY' || { echo "places deploy refused: the seal $lay_key's faces fall short of its people (above)" >&2; exit 1; }
+    || { echo "places deploy refused: the checked build $lay_key no longer holds the files it checked: run places_deploy.sh --preflight" >&2; exit 1; }
+  # a checked build whose faces fall short of its people is refused before the machine is touched
+  python3 - "$seal" <<'PY' || { echo "places deploy refused: the checked build $lay_key's faces fall short of its people (above)" >&2; exit 1; }
 import json, sys
 from pathlib import Path
 s = Path(sys.argv[1])
 f = json.loads((s / "faces.json").read_text()) if (s / "faces.json").exists() else None
 nifs = sum(1 for p in (s / "derived/argonia-faces").rglob("*.nif")) if (s / "derived/argonia-faces").is_dir() else 0
 if f is None:
-    sys.exit(print("the seal records no faces count (sealed before faces.json): preflight again") or 1)
+    sys.exit(print("the checked build records no faces count (made before faces.json): build check again") or 1)
 need = f["people"] - f["to_bake"]
-print(f"seal faces: {nifs} heads for {f['people']} people ({f['to_bake']} to bake after the lay)")
+print(f"checked build faces: {nifs} heads for {f['people']} people ({f['to_bake']} to bake after the update)")
 sys.exit(1 if nifs < need else 0)
 PY
   seal_commit=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$seal/manifest.json")
-  echo "places deploy: shipping the sealed build $lay_key (main ${seal_commit:0:9}), its files checked in $(( SECONDS - t )) s"
+  echo "places deploy: shipping the checked build $lay_key (main ${seal_commit:0:9}), its files checked in $(( SECONDS - t )) s"
   from_seal=1; stg=$seal
   esp=$seal/places/plugin/ArgoniaNWPlaces.esp; seq=$seal/places/plugin/SEQ/ArgoniaNWPlaces.seq
   argonia=$seal/Argonia.esp; scenes=$seal/ArgoniaScenes.esp; scenes_seq=$seal/SEQ/ArgoniaScenes.seq
@@ -73,16 +74,16 @@ PY
   fc_dir=$ARGONIA_DERIVED/argonia-faces
 fi
 if [ $preflight = 1 ]; then
-  # a seal is of a commit: refused while the tree holds edits not committed (the preflight's own files excepted)
+  # a checked build is of a commit: refused while the tree holds edits not committed (the build check's own files excepted)
   foreign=$(tree_foreign)
-  [ -z "$foreign" ] || { echo "places preflight refused: the tree is not its commit; commit or clear these first:" >&2; echo "$foreign" >&2; exit 1; }
+  [ -z "$foreign" ] || { echo "places build check refused: the tree is not its commit; commit or clear these first:" >&2; echo "$foreign" >&2; exit 1; }
   built_from=$(git rev-parse HEAD)   # the commit the build reads; the seal names it, whatever lands meanwhile
 fi
 if [ $from_seal = 0 ]; then
 stale=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}')
 if [ -n "$stale" ] || [ ! -f "$esp" ]; then
   echo "places deploy: refreshing first: ${stale:-the plugin is missing}"
-  # a changed place whose plan fails is this build's failure: never the previous plugin sealed under a commit whose
+  # a changed place whose plan fails is this build's failure: never the previous plugin checked under a commit whose
   # rows it does not hold. A failed plan is remembered by its inputs and reported red again, unplanned, until they move
   # shellcheck disable=SC2086
   fail_key=$(input_key -- $(for p in $stale; do echo "newworld/places/$p"; done) tools/places "${KEY_NOISE[@]}" "${KEY_BUILD_NOISE[@]}")
@@ -95,7 +96,7 @@ if [ -n "$stale" ] || [ ! -f "$esp" ]; then
   if [ "$rrc" != 0 ]; then
     grep -E "problem|: |failed" "$rout" | grep -vE "^heavy:|^\{" | tail -20 > "$KEY_DIR/refresh-failed.txt" || true
     echo "$fail_key" > "$KEY_DIR/refresh-failed.key"
-    echo "places deploy refused: ${stale}: its plan failed (rows above); nothing sealed or laid" >&2; rm -f "$rout"; exit 1
+    echo "places deploy refused: ${stale}: its plan failed (rows above); nothing checked or copied" >&2; rm -f "$rout"; exit 1
   fi
   rm -f "$rout" "$KEY_DIR/refresh-failed.key" "$KEY_DIR/refresh-failed.txt"
   left=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}' | tr '\n' ' ')
@@ -103,7 +104,7 @@ if [ -n "$stale" ] || [ ! -f "$esp" ]; then
 fi
 step "refresh (plan, write, dump, checks of the places that changed)"
 # our own SKSE pack (argonia-skse: door and sign names, the dodge buffer) staged here at its recorded sha256, pushed
-# below before the stack is laid, so a deploy of the places carries the pack main records
+# below before the stack is copied, so a deploy of the places carries the pack main records
 python3 "$(dirname "$0")/stack.py" fetch --only argonia-skse >/dev/null || { echo "places deploy refused: stack.py fetch argonia-skse" >&2; exit 1; }
 # staged again only when the pack or its row changed (the push below sends that row alone)
 stage_key=$(cat mods/dependencies.json "$HOME/.argonia/mods/built-argonia-skse.tar" "$(dirname "$0")/stack.py" | sha256sum | cut -c1-16)
@@ -119,8 +120,8 @@ for s in papyrus/*.psc; do   # the quests plugin names the generic quest scripts
 done
 for f in out/gpu/papyrus/*.pex; do [ -f "papyrus/$(basename "$f" .pex).psc" ] && pex+=("$f"); done
 [ -f "$esp" ] || { echo "no $esp: run python -m tools.places build" >&2; exit 1; }
-# the deploy lays a copy taken now, with its build.json: a landing that rebuilds out/places meanwhile changes neither
-# what is laid nor what the record names (the record is this copy, whose readback must match)
+# the update copies a copy taken now, with its build.json: a landing that rebuilds out/places meanwhile changes neither
+# what is copied nor what the record names (the record is this copy, whose readback must match)
 stg=$(mktemp -d); trap 'rm -rf "$stg"' EXIT; checks=$stg/checks.txt
 mkdir -p "$stg/places/plugin"; cp "$plugdir/ArgoniaNWPlaces.esp" "$plugdir/build.json" "$stg/places/plugin/"
 ln -s "$(pwd)/out/places/shards" "$stg/places/shards"
@@ -133,7 +134,7 @@ for p in "${pex[@]}"; do [ -f "$p" ] || { echo "no $p: run infra/gpu-box/records
 # sources, and the builder's own code (deploy_keys.sh); the same inputs build the same plugin, already checked
 . "$(dirname "$0")/deploy_keys.sh"
 # Argonia.esp (spells, books, the generic quests' records the scenes and quests plugins name) built from its YAML
-# whenever its source or builder moved, so the scenes and quests below are built over it and the seal carries it
+# whenever its source or builder moved, so the scenes and quests below are built over it and the checked build carries it
 argonia=out/Argonia.esp
 argonia_key=$(input_key -- plugin/Argonia tools/ArgoniaPlugin "${KEY_BUILD_NOISE[@]}")
 if [ -f "$argonia" ] && key_fresh argonia "$argonia_key"; then echo "argonia: sources unchanged, $argonia kept"; else
@@ -218,7 +219,7 @@ hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
 # unchanged source face made here, and the made files checked before anything is sent; the people's own findings (no
 # face, one face, look or set of clothes for two, a look the race does not allow, a record not its people row) are each
 # place's check `faces`, judged at its landing and read above; the people whose own look needs a bake are baked after
-# the lay below
+# the update below
 # a folder with no baked face stamped (lost or new) is first restored from the newest bake kept in the bucket: each
 # face stands by its own signature, so only the people whose face inputs changed are baked again
 if ! grep -q '"bake:' "$fc_dir/stamps.json" 2>/dev/null; then
@@ -230,8 +231,8 @@ step "seq, faces restore"
 mark "preflight (refresh, scripts, SKSE stage, scenes, checks, borders)"
 "$hs_py" -m tools.places.faces build
 "$hs_py" -m tools.places.faces check --before-bake | tail -40 || { echo "places deploy refused: the faces findings above" >&2; exit 1; }
-# the seal is whole or not made: every person of every place the plugin holds has a face (a few new ones baked after
-# the lay); a build that saw no people, or lost a folder, stops here (2026-12-06: a seal of 0 faces for 132 people)
+# the checked build is whole or not made: every person of every place the plugin holds has a face (a few new ones baked after
+# the update); a build that saw no people, or lost a folder, stops here (2026-12-06: a checked build of 0 faces for 132 people)
 "$hs_py" -m tools.places.faces whole > "$stg/faces.json" || { cat "$stg/faces.json"; echo "places deploy refused: the faces are not whole (above)" >&2; exit 1; }
 cat "$stg/faces.json"
 echo "stage: $esp ($(stat -c %s "$esp") bytes), ${seq} ($( [ -f "$seq" ] && stat -c %s "$seq" || echo none)), ${pex[*]}"
@@ -239,7 +240,7 @@ echo "stage: $esp ($(stat -c %s "$esp") bytes), ${seq} ($( [ -f "$seq" ] && stat
 # the made files, built and checked here before anything reaches the machine: the Hist's sick and dead textures
 # (tools/places/hist_states.py), the factions' banners (tools/newart/banners.py), the trade signs (tools/newart/signs.py)
 # and the still and swaying copies (tools/newart/still.py), each painted or copied from the player's own files
-# (decision 0014) and laid by stack.ps1 over every mod from ours\derived-NewWorld\<name>
+# (decision 0014) and copied by stack.ps1 over every mod from ours\derived-NewWorld\<name>
 hs_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-hist-states"
 bn_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-banners"
 sg_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-signs"
@@ -254,31 +255,31 @@ mc_dir="$repo/mcm"   # the player's settings page (MCM Helper's MCM/Config/Argon
 "$hs_py" -m tools.newart.still build >/dev/null || { echo "places deploy refused: tools.newart.still build" >&2; exit 1; }
 "$hs_py" -m tools.newart.still check >/dev/null || { echo "places deploy refused: tools.newart.still check" >&2; exit 1; }
 mark "faces, banners, signs, still copies (build VM)"
-# the build this lay carries: every machine step below is stamped with it, so a rerun of the same build starts at the
-# first step not done, and any change of what is laid lays it all again
+# the build this update carries: every machine step below is stamped with it, so a rerun of the same build starts at the
+# first step not done, and any change of what is copied copies it all again
 lay_key=$(input_key "$esm" "$esp" "$argonia" "$scenes" "$scenes_seq" "$seq" "$quests" "$quests_seq" "${pex[@]}" "$fc_dir/bake.json" "$fc_dir/stamps.json" \
   -- infra/gpu-box tools/places/hist_states.py tools/newart mcm)
 if [ $preflight = 1 ]; then
-  # the seal: only a green preflight writes one, of exactly the files it built and checked
+  # the checked build: only a green build check writes one, of exactly the files it built and checked
   ds=(); for d in "$fc_dir" "$hs_dir" "$bn_dir" "$sg_dir" "$st_dir" "$sw_dir"; do ds+=("derived/$(basename "$d")=$d"); done
   ds+=("derived/argonia-mcm=$mc_dir")
   ps=(); for p in "${pex[@]}"; do ps+=("scripts/$(basename "$p")=$p"); done
-  # the files the preflight wrote (form ids) committed by path, so the seal's commit is exactly what was built
+  # the files the build check wrote (form ids) committed by path, so the checked build's commit is exactly what was built
   gen=$(tree_generated)
   if [ -n "$gen" ]; then
     foreign=$(tree_foreign)
-    [ -z "$foreign" ] || { echo "places preflight refused: the tree changed under the build:" >&2; echo "$foreign" >&2; exit 1; }
+    [ -z "$foreign" ] || { echo "places build check refused: the tree changed under the build:" >&2; echo "$foreign" >&2; exit 1; }
     # shellcheck disable=SC2086
     tooling/lane_commit.sh -m "places preflight: the form ids its build gave" -- $gen \
-      || { echo "places preflight: its form ids could not be committed" >&2; exit 1; }
+      || { echo "places build check: its form ids could not be committed" >&2; exit 1; }
   fi
   [ "$(git rev-parse HEAD)" = "$built_from" ] || [ -n "$gen" ] \
-    || { echo "places preflight refused: the tree moved under the build ($built_from to $(git rev-parse --short HEAD)): run again" >&2; exit 1; }
+    || { echo "places build check refused: the tree moved under the build ($built_from to $(git rev-parse --short HEAD)): run again" >&2; exit 1; }
   seal_make "$lay_key" "$built_from" "$checks" places/plugin/ArgoniaNWPlaces.esp="$esp" \
     places/plugin/build.json="$(dirname "$esp")/build.json" places/plugin/SEQ/ArgoniaNWPlaces.seq="$seq" \
     Argonia.esp="$argonia" faces.json="$stg/faces.json" ArgoniaScenes.esp="$scenes" SEQ/ArgoniaScenes.seq="$scenes_seq" ArgoniaQuests.esp="$quests" SEQ/ArgoniaQuests.seq="$quests_seq" \
-    "${ps[@]}" "${ds[@]}" "world@$esm" || { echo "places preflight: the seal could not be written" >&2; exit 1; }
-  echo "PLACES PREFLIGHT OK: build $lay_key sealed at $SEAL_DIR/$lay_key (built from main ${built_from:0:9}${gen:+; its form ids committed after}); nothing sent"; exit 0
+    "${ps[@]}" "${ds[@]}" "world@$esm" || { echo "places build check: the checked build could not be written" >&2; exit 1; }
+  echo "PLACES BUILD CHECK OK: build $lay_key checked at $SEAL_DIR/$lay_key (built from main ${built_from:0:9}${gen:+; its form ids committed after}); nothing sent"; exit 0
 fi
 fi   # the build-VM part: a lay ships a seal and builds nothing
 hs_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-hist-states"
@@ -287,9 +288,9 @@ sg_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-signs"
 st_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-still"
 sw_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-sway"
 mc_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-mcm"; [ -d "$mc_dir" ] || mc_dir="$repo/mcm"
-# the dry run of a lay: what it would do, read against what this machine last sent (no call to the play machine):
+# the dry run of an update: what it would do, read against what this machine last sent (no call to the play machine):
 # each machine step run or skipped for this build, and each folder's files to send and to delete, with the delete
-# share a real lay refuses
+# share a real update refuses
 lay_plan() {
   local n plan nold ndel
   for n in plugins hist-states banners signs still sway mcm faces stack bake start-proof record; do
@@ -305,8 +306,8 @@ lay_plan() {
     rm -f "$tmp"
   done
 }
-if [ $dry = 1 ]; then echo "dry run of the lay of build $lay_key: nothing sent"; lay_plan; exit 0; fi
-# never under the owner's stream: the lay restarts the stack. It waits for the stream to end (up to 4 hours),
+if [ $dry = 1 ]; then echo "dry run of the update of build $lay_key: nothing sent"; lay_plan; exit 0; fi
+# never under the owner's stream: the update restarts the stack. It waits for the stream to end (up to 4 hours),
 # re-reading every 5 minutes, unless DEPLOY_STREAM_WAITED=1 says the caller already waited.
 if [ $dry = 0 ] && [ $preflight = 0 ] && [ -z "${DEPLOY_STREAM_WAITED:-}" ]; then
   . "$here/stream_guard.sh"
@@ -337,7 +338,7 @@ put_plugins() {
 }
 lay_step plugins "$lay_key" put_plugins
 # each made folder is sent by what changed since its last send (deploy_keys.sh sync_dir): an unchanged file keeps its
-# time on the machine, so stack.ps1 lays only the files that changed
+# time on the machine, so stack.ps1 copies only the files that changed
 lay_step hist-states "$lay_key" sync_dir "$hs_dir" C:/argonia/ours/derived-NewWorld/argonia-hist-states argonia-hist-states textures
 lay_step banners "$lay_key" sync_dir "$bn_dir" C:/argonia/ours/derived-NewWorld/argonia-banners argonia-banners textures
 lay_step signs "$lay_key" sync_dir "$sg_dir" C:/argonia/ours/derived-NewWorld/argonia-signs argonia-signs textures
@@ -346,7 +347,7 @@ lay_step sway "$lay_key" sync_dir "$sw_dir" C:/argonia/ours/derived-NewWorld/arg
 lay_step mcm "$lay_key" sync_dir "$mc_dir" C:/argonia/ours/derived-NewWorld/argonia-mcm argonia-mcm MCM
 send_faces() { sync_dir "$fc_dir" C:/argonia/ours/derived-NewWorld/argonia-faces argonia-faces meshes textures; }
 lay_step faces "$lay_key" send_faces
-# the one lay and read-back (readback.sh): the Data copy of each plugin must equal the build's
+# the one update and read-back (readback.sh): the Data copy of each plugin must equal the build's
 . "$here/readback.sh"
 lay_stack() {
   "$run" put "$here/stack.ps1" C:/argonia/infra/ &&
@@ -358,8 +359,8 @@ lay_stack() {
 mark "lay the plugins, scripts and made files"
 lay_step stack "$lay_key" lay_stack
 mark "SKSE pack and the stack laid, read back"
-# the bake: the Creation Kit exports the faces of everyone still listed from the plugin just laid (records_jobs.sh
-# facegen: keyed per person, so a rerun bakes only the rest), then the faces are laid again and checked in full
+# the bake: the Creation Kit exports the faces of everyone still listed from the plugin just copied (records_jobs.sh
+# facegen: keyed per person, so a rerun bakes only the rest), then the faces are copied again and checked in full
 bake() {
   local todo; todo=$("$hs_py" -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$fc_dir/bake.json")
   [ "$todo" != 0 ] || return 0   # with nothing to bake, the check before the bake above is the one check

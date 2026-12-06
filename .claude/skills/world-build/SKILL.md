@@ -355,8 +355,8 @@ stale beyond this build. The order keeps every long job on a world file that can
    world file (of a built place's files, a change to the fields the world reads: [changes.md](changes.md)).
    Otherwise it names what is owed: land or wait for that lane, bring the tree level, rebuild.
    Nothing below starts on a world file that is not settled.
-4. **The play machine's copy.** `infra/gpu-box/run.sh up`, then `infra/gpu-box/lod.sh map`, then
-   `infra/gpu-box/lod.sh deploy`: it sends the world file with its map data and LOD plan, lays the NewWorld profile
+4. **The play machine's copy.** `tooling/update_play_machine.sh` is the one command that puts work on the play machine; for the world file alone: `infra/gpu-box/run.sh up`, then `infra/gpu-box/lod.sh map`, then
+   `infra/gpu-box/lod.sh deploy`: it sends the world file with its map data and LOD plan, sets up the NewWorld profile
    (`stack.ps1 -World NewWorld on`, which copies the world file into the game's Data folder) and reads back the
    SHA-256 of the world file in that Data folder, failing unless it equals the build's. A send alone leaves the
    game's copy as it was, so `lod.sh deploy` is the whole deploy of a world-file-only change and its last line,

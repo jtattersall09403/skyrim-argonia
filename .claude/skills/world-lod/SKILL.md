@@ -214,12 +214,12 @@ long step starts on a red preflight.
   alone with `infra/gpu-box/run.sh streaming` (`streaming`, `idle` or `stopped`).
 - A world-file-only change is deployed by `lod.sh deploy`: `lod.sh send` (the world file to
   `C:\argonia\ours\newworld\`, the `.lod`, the plan files and the LOD models to `C:\argonia\lod\`, each when
-  changed), then the NewWorld profile laid (`stack.ps1 -World NewWorld on`), then the SHA-256 of the world file in the
+  changed), then the NewWorld profile set up (`stack.ps1 -World NewWorld on`), then the SHA-256 of the world file in the
   game's Data folder read back and compared with the build's (`infra/gpu-box/readback.sh`; exit 1 when it differs).
-  The game loads the Data copy, which changes only when the profile is laid, so that hash is the proof of a deploy;
-  `send` alone proves nothing about it. `collect` lays the profile again with the LOD folder.
+  The game loads the Data copy, which changes only when the profile is set up, so that hash is the proof of a deploy;
+  `send` alone proves nothing about it. `collect` sets up the profile again with the LOD folder.
 - The place layer follows with `infra/gpu-box/places_deploy.sh`, and the whole stack with `infra/gpu-box/deploy.sh`;
-  each reads back the Data copy of the plugins it lays by the same function and fails when one differs. A changed
+  each reads back the Data copy of the plugins it copies by the same function and fails when one differs. A changed
   mod stack goes with `python3 infra/gpu-box/stack.py stage` and its push.
 - Then the whole read-back on the build VM: `python3 -m tools.newworld.verify` (the `lod` and `deploy` rows read
   this stage's files and the machine's copy of the world file). It passes in full before the owner is asked to walk.

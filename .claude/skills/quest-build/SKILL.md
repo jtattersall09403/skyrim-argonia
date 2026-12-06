@@ -156,8 +156,9 @@ The rest rests on the read-back, the comparison and the paper runs.
 ini, its SEQ file (the start-game quests, which a new game starts only when a SEQ names them) and the compiled scripts to the play machine, and refuses while a stream is live: wait for
 the stream to end and deploy then. Stop the machines when done (`tooling/agent_stop.sh`).
 
-The new world's scenes and quests go with the places layer in two runs. `infra/gpu-box/places_deploy.sh --preflight`
-builds and checks everything on the build VM and seals the green build (its files copied with their hashes, the main
-commit and the checks' results, under `~/.argonia/state/seals/<key>/`). `infra/gpu-box/places_deploy.sh` then ships
-the newest seal as it is (`--seal=<key>` names another), whatever main has done since, checking only the hashes. To
-lay newer work, run a new preflight first.
+The new world's scenes and quests go with the places layer in two runs. The one command that puts work on the play machine is `tooling/update_play_machine.sh`. Its first run,
+`infra/gpu-box/places_deploy.sh --preflight`, is the build check: it builds and checks everything on the build VM and
+keeps the green build as the checked build (its files copied with their hashes, the main commit and the checks'
+results, under `~/.argonia/state/seals/<key>/`). `infra/gpu-box/places_deploy.sh` then copies the newest checked build
+onto the play machine as it is (`--seal=<key>` names another), whatever main has done since, checking only the hashes.
+To update the play machine with newer work, run a new build check first.

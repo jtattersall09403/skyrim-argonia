@@ -2,7 +2,7 @@
 # The play machine from stopped (or idle) to a loaded game ready for an agent's walk by hand (docs/design/agent-walks.md).
 #   walk_ready.sh [--coc ANWHelstrom]     into the world by the console from the main menu, as the deploy's start proof
 #   walk_ready.sh --new-game [--name Walker]   a real new game instead: New, yes, the race menu (Argonian), a name
-#   walk_ready.sh --new-game --proof      the proving ground's block proof: the stations plugin and the recorder laid
+#   walk_ready.sh --new-game --proof      the proving ground's block proof: the stations plugin and the recorder copied
 #                                         too (proof_plugin.sh; the recorder records only on a new game), then the
 #                                         new game taken to the proving ground (coc anwprovingground)
 #   walk_ready.sh --keep ...              opt in: when the game is already running on the very build this tree asks for
@@ -12,7 +12,7 @@
 #                                         starts as usual and says why. A kept game has been loaded: never use it for a walk
 #                                         that needs an engine save (ArgoniaCore blocks saves after a load).
 # Refuses unless `run.sh streaming` says idle or stopped. It chains existing hand actions only: start the machine, stage
-# the hand plugin (hand_plugin.sh), start the New World card with the hand plugin laid (stack.py menu --hand, the game
+# the hand plugin (hand_plugin.sh), start the New World card with the hand plugin copied (stack.py menu --hand, the game
 # kept running), into the world, then one still whose caption (tools/ingame/state.py) is printed. It drives no route
 # and judges nothing. The machine stops itself when idle; stop it yourself when the walk is done (run.sh stop).
 set -euo pipefail
@@ -37,7 +37,7 @@ if [ $keep = 1 ]; then
 fi
 case "$s" in idle|stopped) ;; *) echo "walk_ready: the play machine is $s: refused (only idle or stopped)" >&2; exit 3 ;; esac
 "$run" up >/dev/null
-# a running game holds the staged plugin (laid by hard link): it is closed first; the start below restarts it anyway
+# a running game holds the staged plugin (copied by hard link): it is closed first; the start below restarts it anyway
 "$run" ps 'Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | Stop-Process -Force; Start-Sleep 3' >/dev/null
 "$gpu/hand_plugin.sh"
 [ -z "$proof" ] || "$gpu/proof_plugin.sh"

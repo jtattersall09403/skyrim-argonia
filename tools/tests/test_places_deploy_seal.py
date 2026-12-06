@@ -53,7 +53,7 @@ def test_preflight_seals_and_the_lay_ships_it_after_main_moved_without_rebuildin
     # the lay (dry): no build tool exists in this repo, so anything it rebuilt would fail
     r = sh(repo, "bash infra/gpu-box/places_deploy.sh --dry-run", state, check=False)
     assert r.returncode == 0, r.stderr
-    assert f"shipping the sealed build k1 (main {sha[:9]})" in r.stdout and "nothing sent" in r.stdout
+    assert f"shipping the checked build k1 (main {sha[:9]})" in r.stdout and "nothing sent" in r.stdout
     # the dry run says what the lay would do: every step runs (nothing laid yet), the faces folder's one file is sent
     assert "step stack: runs" in r.stdout and "folder argonia-faces: 1 to send, 0 to delete" in r.stdout
 
@@ -63,7 +63,7 @@ def test_a_tampered_seal_or_a_changed_world_file_refuses(tmp_path):
     seal(repo, state, tmp_path, "k1")
     (state / "seals/k1/ArgoniaScenes.esp").write_bytes(b"tampered")
     r = sh(repo, "bash infra/gpu-box/places_deploy.sh --dry-run", state, check=False)
-    assert r.returncode == 1 and "no longer holds the files it sealed" in r.stderr
+    assert r.returncode == 1 and "no longer holds the files it checked" in r.stderr
     seal(repo, state, tmp_path, "k2")
     (repo / "out/world.esm").write_bytes(b"other world")
     r = sh(repo, "bash infra/gpu-box/places_deploy.sh --dry-run --seal=k2", state, check=False)
@@ -73,7 +73,7 @@ def test_a_tampered_seal_or_a_changed_world_file_refuses(tmp_path):
 def test_no_seal_refuses_and_only_the_newest_two_are_kept(tmp_path):
     repo, state = repo_with_build(tmp_path)
     r = sh(repo, "bash infra/gpu-box/places_deploy.sh --dry-run", state, check=False)
-    assert r.returncode == 1 and "no sealed build" in r.stderr
+    assert r.returncode == 1 and "no checked build" in r.stderr
     for k in ("k1", "k2", "k3"):
         seal(repo, state, tmp_path, k)
     assert sorted(p.name for p in (state / "seals").iterdir()) == ["k2", "k3"]
@@ -244,7 +244,7 @@ def test_a_failed_plan_is_the_preflights_failure_and_is_remembered_until_its_inp
     (repo / ".gitignore").write_text("refresh-ran\n__pycache__/\n")
     sh(repo, "git add -A && git -c user.email=a@b -c user.name=a commit -qm p", state)
     r = sh(repo, "bash infra/gpu-box/places_deploy.sh --preflight", state, check=False)
-    assert r.returncode == 1 and "PREFLIGHT OK" not in r.stdout
+    assert r.returncode == 1 and "BUILD CHECK OK" not in r.stdout
     assert "helstrom: its plan failed" in r.stderr and "trainer skill None" in r.stdout
     # again, nothing moved: red from the remembered result, not planned again
     r = sh(repo, "bash infra/gpu-box/places_deploy.sh --preflight", state, check=False)

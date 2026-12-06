@@ -4,9 +4,9 @@
 # and the recorder (skse/ArgoniaRecorder, built for Windows by skse_build.sh, its own target alone) with the station
 # files (tools/questform/provingground/expect/*.txt) and the plugin's SEQ file (its start-game stations, whose
 # dialogue a new game offers only when a SEQ names them: Seq.cs) and the tree's generic scripts (papyrus/ARG_*.psc,
-# compiled by records_jobs.sh papyrus, laid over the deployed ones) staged as C:\argonia\ours\derived-proof\argonia-proof\. Only
-# `stack.ps1 on -Hand -Proof` lays them (walk_ready.sh --proof); without -Proof (the owner's cards) `on` takes them
-# off again, so his game never holds them. The machine must be up and no game running (the lay is by hard link).
+# compiled by records_jobs.sh papyrus, copied over the deployed ones) staged as C:\argonia\ours\derived-proof\argonia-proof\. Only
+# `stack.ps1 on -Hand -Proof` copies them (walk_ready.sh --proof); without -Proof (the owner's cards) `on` takes them
+# off again, so his game never holds them. The machine must be up and no game running (the update is by hard link).
 #   proof_plugin.sh     prints "proof plugin: staged (<stamp>)" or "proof plugin: current (<stamp>)"; exit 1 on a fault
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd)
@@ -46,7 +46,7 @@ seqf=$(mktemp -d)/ArgoniaProvingGround.seq
 "$run" ps "Remove-Item -Recurse -Force $to\\argonia-proof\\Scripts -EA SilentlyContinue; New-Item -ItemType Directory -Force -Path $to\\argonia-proof\\Scripts | Out-Null" >/dev/null
 "$run" put "${gen[@]}" "C:/argonia/ours/derived-proof/argonia-proof/Scripts/" >/dev/null \
   || { echo "proof plugin: the generic scripts not sent" >&2; exit 1; }
-# the lay that takes them is this tree's stack.ps1 (as bench_deploy.sh sends it): the machine's may predate the proof's
+# the update that takes them is this tree's stack.ps1 (as bench_deploy.sh sends it): the machine's may predate the proof's
 python3 "$here/stack.py" pscheck stack.ps1 >/dev/null || { echo "proof plugin: stack.ps1 does not parse" >&2; exit 1; }
 "$run" put "$here/stack.ps1" C:/argonia/infra/ >/dev/null || { echo "proof plugin: stack.ps1 not sent" >&2; exit 1; }
 "$run" put "$esp" C:/argonia/ours/proof/ArgoniaProvingGround.esp >/dev/null \

@@ -43,13 +43,13 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
    owed, not failed; `refresh` clears it before a deploy. For one place:
    `python3 -m tools.places build <place_id> --plan` (lists every problem), then the build: the place layer plugin
    and its navmesh, the source's own mesh carried where `wholesale.navmesh` is `"source"`. It stamps the world records
-   it stands on; a stale place is refused by the deploy's preflight (`infra/gpu-box/places_deploy.sh --preflight`), which seals only a green build for the lay to ship. A `plugin` failure naming records of
+   it stands on; a stale place is refused by the deploy's build check (`infra/gpu-box/places_deploy.sh --preflight`), which keeps only a green build as the checked build to copy onto the play machine with `tooling/update_play_machine.sh`. A `plugin` failure naming records of
    our own plugin means it was written by an older build: build again with this tree's tool. Then
    `python3 -m tools.places.faces plan <place_id>` lists every person's face (their own look, baked; a copy of an
    unchanged source face; or a template's). The place's check `faces` (step 5, and the draft check's build phase)
    holds them: no finding (`same_look`, `outside_race`, `twin`, `near_face`, `same_dress`, `hidden_face`,
    `row_mismatch`, `no_face`, `levelled`, `not_built`); the places deploy reads that result, refuses a place whose
-   `faces` is red, and bakes and lays the faces itself (`docs/design/appearances.md` section 5). A `row_mismatch` is fixed in the place's people row or its `base_from`.
+   `faces` is red, and bakes the faces and copies them onto the play machine itself (`docs/design/appearances.md` section 5). A `row_mismatch` is fixed in the place's people row or its `base_from`.
    While curing one class of fault by hand, check it alone: `python3 -m tools.places check <place_id> --only streets[,doors...]`
    (`--list` prints the names) runs just those checks on the place's current build and prints the rows a full check prints;
    it stamps nothing, so the full check below is still the one that counts. A stale build is said so and built for that
@@ -57,7 +57,7 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
 5. `python3 -m tools.places check <place_id> [<place_id> ...] [--keep-going]` (several places share one read of the plugin; exit 1 if any fails): the eighteen checks green (`plugin`, `seat`, `overlap`, `doors`,
    `people`, `navmesh`, `streets`, `land`, `clear`, `services`, `nordic`, `rooms`, `levelled`, `jail`, `primitives`,
    `stock`, `promises`, `parity`). `parity` holds the game to the studio: every row the studio shows at the start
-   is built and shown at the game's start, its model and every texture the model names are laid in the NewWorld
+   is built and shown at the game's start, its model and every texture the model names are copied into the NewWorld
    profile, a load door has its teleport, a scale suits its kind (a door, seat or chest 0.75 to 1.35), a `free` row's
    mesh reaches the ground by its lowest feet or touches another piece, and an added door stands at a building. The
    other way round: every reference built in the place's cells and rooms is a row the studio draws, at the studio's
