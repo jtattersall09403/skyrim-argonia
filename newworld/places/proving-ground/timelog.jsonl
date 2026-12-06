@@ -670,3 +670,5 @@
 {"t": "pass", "at": 1796553785.53, "edge": "start", "what": "stations on b2c1f32d6027: pg02 pg08 pg36 pg09 pg28", "id": "p1796553785", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof2", "branch": "pg-proof2"}
 {"t": "phase", "at": 1796553808.18, "name": "walk: new game on b2c1f32d6027", "note": "", "pass": "p1796553785"}
 {"t": "phase", "at": 1796555974.58, "name": "pg37 pg38 stations, proof plugin rebuild", "note": "", "pass": "p1796553785"}
+{"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796556446.09, "end": 1796556457.03, "secs": 10.9, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796553785", "args": "check proving-ground --no-build", "counts": {}}
+{"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796556506.22, "end": 1796556507.41, "secs": 1.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796553785", "args": "check proving-ground --no-build", "counts": {}}
