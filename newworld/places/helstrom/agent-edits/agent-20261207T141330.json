@@ -1,0 +1,85 @@
+{
+ "save_id": "agent-20261207T141330",
+ "place_id": "helstrom",
+ "name": "Helstrom: the rootworm's arrival marker under the city tree, by Cheeval-Xu, facing the Hist Square",
+ "at": "2026-12-07T14:13:30Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.ARRIVALROOTWORM",
+    "base": "Skyrim.esm:000034",
+    "kind": "marker",
+    "pos": [
+     -68901.0,
+     52787.0,
+     155.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.02989
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "where the rootworm from Jal-Veesa comes up: the root landing under the city tree, a few steps from Cheeval-Xu, facing the Hist Square",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T14:13:30Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.ARRIVALROOTWORM",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68901.0,
+     52787.0,
+     155.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.02989
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68901.0,
+     52787.0,
+     176.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.02989
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-07T14:13:30Z"
+  }
+ ]
+}
