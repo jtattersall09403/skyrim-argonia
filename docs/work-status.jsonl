@@ -166,3 +166,4 @@
 {"item": "fault:tribal-camp-m2-m68:F020", "state": "start", "by": "quest walk cures agent", "evidence": "quest walk cures agent", "at": "2026-12-07T21:52:38Z"}
 {"item": "fault:tribal-camp-m2-m68:F021", "state": "start", "by": "quest walk cures agent", "evidence": "quest walk cures agent", "at": "2026-12-07T21:52:49Z"}
 {"item": "fault:helstrom:F062", "state": "start", "by": "Helstrom signs and doors helper", "evidence": "Helstrom signs and doors helper", "at": "2026-12-07T21:52:59Z"}
+{"item": "fault:jal-veesa:F038", "state": "start", "by": "dialogue agent", "evidence": "dialogue agent", "at": "2026-12-07T21:53:10Z"}
