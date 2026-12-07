@@ -48,7 +48,12 @@ walk looks at each:
 - light: the cell's template, sun and leaf shadows, a glow with no fixture, a dark room, and windows: each room's
   windows against the building's outside, wall by wall, and daylight with no window to cause it;
 - the music that plays and whether it changes at a threshold;
-- the text a door, a sign or a person shows under the crosshair, and a door's lock and owner.
+- the text a door, a sign or a person shows under the crosshair, and a door's lock and owner;
+- night critters (torchbugs and moths at a Hist or a sap pool): they come only from about 20 to 4 h in clear weather,
+  are small, fly round and blink on and off. The walker sets 21:30 and clear weather by console, waits a game hour
+  beside the pool, then takes stills facing each of the four ways and up into the Hist, three rounds some seconds
+  apart, and reads each enlarged. A row is a fault only after that; still none, the walker films a slow full turn of
+  about a minute there under the walk's film name, so the owner can look himself, and says so in the row.
 
 ## Filming a walk
 
