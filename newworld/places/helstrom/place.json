@@ -2638,14 +2638,6 @@
     "why": "a red lamp hung in the crown of a great tree, as the source hangs it: its fixture sits among the branches"
    },
    {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SOUTHGATEPALISADEW2",
-     "helstrom.N77C8SW1KCZADZEZ7N673NHY1G"
-    ],
-    "why": "the South Gate's west palisade runs into the great rock beside the road and ends in it, so the wall meets the rock with no gap to slip through (seen in the South Gate strip at 20 m out)"
-   },
-   {
     "check": "doors",
     "ids": [
      "helstrom.PQWZQVN6QW2ZV1GSDP19XSGMEE",
