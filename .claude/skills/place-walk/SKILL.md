@@ -117,12 +117,14 @@ in open air on walked ground: a still that shows the backs of a door or of wall 
 nothing round them, was taken from inside a wall; the stand is moved (`look <place> stand --for <thing>`, then
 `faults more`) and the thing judged again from there.
 
+A walk records against the owed items first: each owed row is seen from its stands and closed or reopened. A new row is added only for what stops a player going on or is plainly visually broken: a door not attached to its building, a thing sunk in the ground or hovering, people clipping through each other or walking through walls, an obvious artefact such as grey planes blocking the screen. Anything else the walker sees is left unrecorded.
+
 A fault is a row of the place's ledger (`python3 -m tools.ingame.faults`): the still and tile, every other still of
 the thing from its other stands (`--also`, repeated), the thing, where it stands, the spot and heading it was seen from (read from the still), and its origin. The origin is found before the
 row is added, by `faults propose` on the evidence it prints: `regression` (a change since the place's previous walk
 made it: the commit, and the row that commit cured), `missed` (there at the previous walk too), or `new-scope` (an
 owner ruling since); the row is added with `--origin` and `--origin-evidence`, and a person overrules it with `faults
-origin`. A cure that did not hold is not a new row: it is the old row reopened. Before a walk, its record holds the
+origin`. A cure that did not hold is not a new row: it is the old row reopened. A cure is judged by the original row's intent: a fix delivered but not meeting that intent (a door added but badly seated, for a row about getting in) reopens the row too. Before a walk, its record holds the
 build it sees (`faults walk <day>-<place>-<label> --stills A-B`: one record a walk, its id unique and changed only
 with `--amend`; the plugin and world hashes come from the stills' sidecars, where `hand.sh` wrote the hashes of the
 files the running game holds at capture, and the commit the bench built it from, which the bench keeps by the

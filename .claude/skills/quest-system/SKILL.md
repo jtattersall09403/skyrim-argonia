@@ -167,6 +167,8 @@ dialogue-write for a wording fault, place-story for a spot, quest-build for a bu
 it belongs in, so each rule is stated once, in the skill that owns the step, as plain recipe. A walk's fault closes
 as quest-build "The agent's walk" says.
 
+Each walk's lessons go the same way, into the skill that owns the step. When a skill has grown past one job, it is split into sub-skills this map routes to, and the lesson goes into the sub-skill that owns the step; a skill is never lengthened by appending.
+
 ## Working as lanes
 
 - One lane per quest, line or tool change, in its own worktree, landed by the lead.

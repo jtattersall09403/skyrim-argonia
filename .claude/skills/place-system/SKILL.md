@@ -219,6 +219,8 @@ with builds and checks run beside his editing:
 
 The owner's finalised edits run `place-lessons`, which rewrites the sub-skill that owns each fault class.
 
+Each walk's lessons go the same way, into the sub-skill that owns the step (place-walk for what a walk records and how it judges). When a skill has grown past one job, it is split into sub-skills this map routes to, never lengthened by appending.
+
 ## Tested on
 
 Every place change faces the tests in docs/design/what-your-change-is-tested-on.md. Read the section for the change before starting it, and run its command before the change joins main.

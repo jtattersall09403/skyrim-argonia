@@ -149,6 +149,8 @@ Atlas page of the place the quest starts in as the walk ends. The walk also take
 (each place's `STATE.md` in-game list and open fault rows), recorded against those places' rows, and its queue entry
 lists those places (`walk_queue.py add ... --places`), as agent-walks "A quest's walk" sets out.
 
+The walker proves the owed items first. It adds a new row only for what stops a player going on or is plainly visually broken (a door off its doorway, a thing sunk or hovering, people clipping through each other or walls, an obvious artefact such as grey planes on screen). A cure that fails in the game, or was delivered but leaves the item's intent unmet, reopens its own row and is never a new one.
+
 A fault the walk finds is a row of the in-game faults ledger, `python3 -m tools.ingame.faults add <place> ... --quest
 <code>`. It is closed only when both are true:
 
