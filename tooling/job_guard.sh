@@ -61,10 +61,11 @@ foreign_slot() { # lock lane
 # systemd it is a transient unit (its own cgroup, outside the caller's session scope), because setsid nohup jobs were
 # all killed when the harness session died (2026-11-02, three 20-minute builds). Without one: setsid nohup.
 # Every job but the shared test and the update of the play machine (JOB_FIRST=1: what the play machine waits on) runs
-# at low CPU and disk priority, so a lane's checks never slow what the play machine waits for.
+# at low CPU and disk priority and first in line for the kernel's out-of-memory killer (OOMScoreAdjust 500), so a
+# lane's checks never slow, or outlive, what the play machine waits for.
 launch() {
   local script=$1; shift
-  local low=(--property=Nice=10 --property=CPUWeight=20 --property=IOSchedulingClass=best-effort --property=IOSchedulingPriority=7)
+  local low=(--property=OOMScoreAdjust=500 --property=Nice=10 --property=CPUWeight=20 --property=IOSchedulingClass=best-effort --property=IOSchedulingPriority=7)
   local lowc=(nice -n 10 ionice -c2 -n7)
   case "$name" in ready-build|update-play*|upm*) JOB_FIRST=1 ;; esac
   if [ -n "${JOB_FIRST:-}" ]; then low=(); lowc=(); fi

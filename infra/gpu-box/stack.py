@@ -905,13 +905,26 @@ def behind_main(repo=REPO):
     return sorted({x for x in out.stdout.split() if x}) if out.returncode == 0 else []
 
 
+def ready_tree(a):
+    """--ready: this tree stands at the commit the shared test made ready (state/ready.json), the update's own truth,
+    so its manifest is laid even when main has moved on since."""
+    if not getattr(a, "ready", False):
+        return False
+    import json as _j
+    want = _j.load(open(pathlib.Path(os.environ.get("ARGONIA_STATE", pathlib.Path.home() / ".argonia/state")) / "ready.json"))["commit"]
+    head = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    if head != want:
+        raise SystemExit(f"stage --ready: this tree is at {head[:9]}, not the ready commit {want[:9]}")
+    return True
+
+
 def cmd_stage(a):
     global RESERVE
     if getattr(a, "reserve_gb", None) is not None:
         RESERVE = max(int(a.reserve_gb) << 30, FLOOR)
     rows = chosen(manifest(), a.dev)
     STACK, MO2 = stack_dirs(a)  # noqa: N806 (a scratch stage for a dry run, else the build VM's stack)
-    if not getattr(a, "into", None):
+    if not getattr(a, "into", None) and not ready_tree(a):
         stale = behind_main()
         if stale:
             raise SystemExit(f"stage: this tree is behind origin/main on {', '.join(stale)}; merge main first (the "
@@ -1669,6 +1682,7 @@ def main():
     for name in ("stage", "install", "plan"):
         s = sub.add_parser(name)
         s.add_argument("--dev", action="store_true", help="lay the dev rows too (houseCARL)")
+        s.add_argument("--ready", action="store_true", help="this tree is the ready commit (the update's own tree)")
         s.set_defaults(into=None, group=None)
         if name == "install":
             s.add_argument("--skip-fetch", action="store_true")

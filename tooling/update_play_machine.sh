@@ -31,7 +31,7 @@ say() { summary+=("$1"); }
 finish() { echo; echo "Summary:"; for s in "${summary[@]}"; do echo "  - $s"; done; rm -f "$log"
   if [ $dry = 0 ]; then rm -f "$state/play-machine-updating"; python3 "$repo/tooling/board_refresh.py" poke "update ended" || true; fi
   exit "$1"; }
-mods_key() { sha256sum mods/dependencies.json | cut -c1-16; }
+mods_key() { git show "${ready:-HEAD}:mods/dependencies.json" | sha256sum | cut -c1-16; }   # the ready commit's list
 world_key() { [ -f out/newworld/plugin/ArgoniaNewWorld.esm ] && sha256sum < out/newworld/plugin/ArgoniaNewWorld.esm | cut -c1-16; }
 mods_moved() { [ "$(cat "$state/play-machine-mods.key" 2>/dev/null)" != "$(mods_key)" ]; }   # no record yet: sent once
 map_moved() { [ "$(cat "$state/play-machine-map.key" 2>/dev/null)" != "$(world_key)" ]; }
@@ -85,10 +85,15 @@ if mods_moved; then
   if [ $dry = 1 ]; then say "Mods: the mod list changed since the play machine's last update; the changed mods and the game profile would be copied."
   else
     echo "== Mods and the game profile"
-    "$gpu/run.sh" up >/dev/null && python3 "$gpu/stack.py" fetch \
-      && { git diff --quiet -- mods/dependencies.json || tooling/lane_commit.sh -m "mod fetch: the hashes its fetch gave" -- mods/dependencies.json; } \
-      && python3 "$gpu/stack.py" stage && python3 "$gpu/stack.py" push \
-      || { say "The mods could not be copied (above); nothing else was copied, so the machine is as it was."; finish 1; }
+    # the mods as the ready commit has them, from a tree of its own at that commit: never the main working tree,
+    # which may stand behind or ahead of what the shared test made ready
+    rt=$(mktemp -d "$HOME/.argonia/wt/upd-mods.XXXXXX"); rmdir "$rt"
+    git worktree add -q --detach "$rt" "$ready" \
+      && "$gpu/run.sh" up >/dev/null && (cd "$rt" && python3 infra/gpu-box/stack.py fetch \
+        && git diff --quiet -- mods/dependencies.json \
+        && python3 infra/gpu-box/stack.py stage --ready && python3 infra/gpu-box/stack.py push) \
+      || { git worktree remove --force "$rt" 2>/dev/null; say "The mods could not be copied (above); nothing else was copied, so the machine is as it was."; finish 1; }
+    git worktree remove --force "$rt" 2>/dev/null
     mods_key > "$state/play-machine-mods.key"; say "Mods: the changed mods and the game profile were copied."
   fi
 else say "Mods: unchanged since the play machine's last update."; fi
