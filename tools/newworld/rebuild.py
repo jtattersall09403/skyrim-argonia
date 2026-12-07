@@ -1167,16 +1167,23 @@ def mem_available_gb() -> float:
     return 0.0
 
 
+WORLD_HELD = [False]     # this run holds the world lock alone (held_world)
+PLACE_JOB = re.compile(r"tools[./]places")
+
+
 def others_running() -> list[str]:
     """Other writers of out/: a place build, a studio finalise, a stage tool or another rebuild, outside this
-    process's own group."""
+    process's own group. While this run holds the world lock alone, a place job is none of them: every place build,
+    check and finalise reads the world under that lock (tools/places/heavy_lock.py), so one still running is waiting
+    on the lock, not reading the world, and waiting for it would wait for ever."""
     mine, hits = os.getpgid(0), []
     for d in Path("/proc").iterdir():
         if not d.name.isdigit():
             continue
         try:
             cmd = (d / "cmdline").read_bytes().replace(b"\0", b" ").decode(errors="replace").strip()
-            if cmd and BUSY.search(cmd) and os.getpgid(int(d.name)) != mine and "job_guard.sh" not in cmd:
+            if cmd and BUSY.search(cmd) and os.getpgid(int(d.name)) != mine and "job_guard.sh" not in cmd \
+                    and not (WORLD_HELD[0] and PLACE_JOB.search(cmd)):
                 hits.append(f"pid {d.name}: {cmd[:110]}")
         except (OSError, ValueError):
             continue
@@ -1780,7 +1787,16 @@ def held_world(tree: Tree):
     if tree.stages is not STAGES or os.environ.get("ARGONIA_REBUILD_NO_LOCK") == "1":
         return contextlib.nullcontext()
     from tools.newworld import worldlock
-    return worldlock.write()
+
+    @contextlib.contextmanager
+    def held():
+        with worldlock.write():
+            WORLD_HELD[0] = True
+            try:
+                yield
+            finally:
+                WORLD_HELD[0] = False
+    return held()
 
 
 @contextlib.contextmanager
