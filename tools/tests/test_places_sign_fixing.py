@@ -1,0 +1,130 @@
+"""signhang.sign_faults: every sign set meets a wall, post or the ground by its real triangles; its pieces meet one
+another; a blade sign clears a walker's head; a banner's cloth through its sway (read from its animation) clears the
+ground and every solid it does not hang by. And the rod of a flat hanging fitted to its cloth's width."""
+import math
+import struct
+
+import numpy as np
+import pytest
+
+from tools.places import signhang as sh
+
+
+def box(x0, x1, y0, y1, z0, z1) -> np.ndarray:
+    c = np.array([[x, y, z] for z in (z0, z1) for y in (y0, y1) for x in (x0, x1)], float)
+    f = [(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1), (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4),
+         (1, 5, 7), (1, 7, 3)]
+    return c[np.array(f)]
+
+
+def sheet(w=90.0, h=186.0) -> np.ndarray:
+    """A plumb cloth in the model's YZ plane, its top edge at z 0."""
+    a, b, c, d = [0, -w / 2, 0], [0, w / 2, 0], [0, w / 2, -h], [0, -w / 2, -h]
+    return np.array([[a, b, c], [a, c, d]], float)
+
+
+MODELS = {"wall.nif": box(-50, 0, -200, 200, 0, 400),           # a wall, its face at x 0 facing +x
+          "beam.nif": box(0, 60, -5, 5, -5, 5),                   # a beam 60 long out along +x from its origin
+          "disc.nif": box(-2, 2, -15, 15, -30, 0),                # a disc hanging under its origin
+          "banner.nif": sheet(),
+          "stall.nif": box(-40, 40, -40, 40, 0, 250)}
+BASES = {"wall": {"edid": "MudWall", "model": "wall.nif"}, "beam": {"edid": "CypressStockadeWoodbeam04", "model": "beam.nif"},
+         "disc": {"edid": "ArgoniaSignDiscSmith", "model": "disc.nif"},
+         "ban": {"edid": "ArgoniaTradeBannerReedMatLodge", "model": "banner.nif", "type": "STAT"},
+         "stall": {"edid": "Stall", "model": "stall.nif"}}
+
+
+class Flat:
+    def __init__(self, z=0.0):
+        self.z = z
+
+    def height(self, x, y):
+        return self.z
+
+
+@pytest.fixture(autouse=True)
+def models(monkeypatch):
+    monkeypatch.setattr("tools.places.look.outline.model_tris", lambda m, wood=False: MODELS.get(str(m)))
+    monkeypatch.setattr(sh, "_nif_bytes", lambda m: b"")
+    monkeypatch.setattr(sh, "_SKINNED", {})
+    monkeypatch.setattr(sh, "_SWING", {"banner.nif": 0.0})
+
+
+def row(rid, base, pos, kind="static"):
+    return {"id": rid, "base": base, "kind": kind, "pos": list(map(float, pos)), "rot": [0, 0, 0], "scale": 1.0}
+
+
+def disc_set(dx=0.0, dz=0.0):
+    return [row("p.SIGNSMITHBEAM", "beam", [-1 + dx, 0, 300 + dz]),
+            row("p.SIGNSMITHDISCA", "disc", [50 + dx, 0, 295 + dz], "clutter")]
+
+
+def test_a_beam_let_into_the_wall_holds_its_sign():
+    refs = [row("p.WALL", "wall", [0, 0, 0], "building")] + disc_set()
+    assert sh.sign_faults(refs, BASES, Flat()) == []
+
+
+def test_a_beam_short_of_the_wall_is_not_fixed_and_far_off_hangs_in_the_air():
+    got = sh.sign_faults([row("p.WALL", "wall", [0, 0, 0], "building")] + disc_set(dx=12), BASES, Flat())
+    assert len(got) == 1 and "not fixed, its nearest surface 11 off (p.WALL)" in got[0]
+    got = sh.sign_faults([row("p.WALL", "wall", [0, 0, 0], "building")] + disc_set(dx=80), BASES, Flat())
+    assert len(got) == 1 and "hangs in the air" in got[0]
+
+
+def test_a_disc_off_its_beam_hangs_apart_from_its_set():
+    refs = [row("p.WALL", "wall", [0, 0, 0], "building")] + disc_set()
+    refs[-1]["pos"][2] -= 20
+    got = sh.sign_faults(refs, BASES, Flat())
+    assert any("p.SIGNSMITH: pieces apart" in f for f in got)
+    assert any("SIGNSMITHDISCA: hangs in the air" in f for f in got)
+
+
+def test_a_blade_sign_under_a_walkers_head_fails():
+    got = sh.sign_faults([row("p.WALL", "wall", [0, 0, 0], "building")] + disc_set(dz=-170), BASES, Flat())
+    assert len(got) == 1 and "under a walker's head" in got[0]
+
+
+def test_a_banner_into_the_ground_or_through_a_stall_fails_and_one_clear_passes():
+    wall = row("p.WALL", "wall", [0, 0, 0], "building")
+    ok = row("p.FLAGBANNER", "ban", [1, 0, 300], "clutter")
+    assert sh.sign_faults([wall, ok], BASES, Flat()) == []
+    low = row("p.FLAGBANNER", "ban", [1, 0, 150], "clutter")
+    got = sh.sign_faults([wall, low], BASES, Flat())
+    assert len(got) == 1 and "at rest (it does not sway), reaches -36 over the ground" in got[0]
+    stall = row("p.STALL", "stall", [1, 60, 0], "building")
+    got = sh.sign_faults([wall, ok, stall], BASES, Flat())
+    assert len(got) == 1 and "crosses p.STALL" in got[0]
+
+
+def test_a_banner_whose_animation_cannot_be_read_is_taken_to_swing_its_length_any_way(monkeypatch):
+    monkeypatch.setattr(sh, "_SWING", {"banner.nif": None})
+    wall = row("p.WALL", "wall", [0, 0, 0], "building")
+    got = sh.sign_faults([wall, row("p.FLAGBANNER", "ban", [1, 0, 200], "clutter")], BASES, Flat(40.0))
+    assert any("swung its full length any way" in f for f in got)
+
+
+def _xyz_block(values_per_axis):
+    out = struct.pack("<II", 1, 4)
+    for vals in values_per_axis:
+        out += struct.pack("<II", len(vals), 1) + b"".join(struct.pack("<ff", t, v) for t, v in enumerate(vals))
+    return out
+
+
+def test_the_sway_is_the_widest_span_of_any_keyed_rotation():
+    assert sh._key_span(_xyz_block([[0, 0], [0, 0], [-3.124, -3.124]]), 0) == 0.0       # GenericBannerRed01: one pose
+    assert math.isclose(sh._key_span(_xyz_block([[0, math.radians(20)], [0, 0], [0, 0]]), 0), 20.0, abs_tol=1e-3)
+
+
+def test_findings_owed_by_the_place_are_left_and_new_ones_fail(tmp_path):
+    f = "sign p.SIGNSMITHBEAM, p.SIGNSMITHDISCA: not fixed, its nearest surface 11 off (p.WALL): set its beam"
+    (tmp_path / sh.OWED).write_text('{"key": "%s", "why": "w"}\n' % sh.key_of(f.replace("11", "14")))
+    assert sh.ratchet([f], tmp_path) == []
+    assert sh.ratchet([f.replace("not fixed", "hangs in the air")], tmp_path)
+
+
+def test_a_flat_hanging_s_rod_is_a_hand_longer_than_its_cloth_is_wide():
+    bounds = {sh.BEAM: [[-11, -71, -9], [11, 71, 9]], sh.ROPE: [[-2, -6, -62], [1, 2, 0]]}
+    face = box(-20, 10, -15, 15, -500, 500)
+    rows = {r["id"][len("p.SIGNT"):]: r for r in sh.flat_on_rod("p", "T", "b", sheet(), 0, [10, 0, 300], 90, face,
+                                                                bounds, "w", 1.2)}
+    assert rows["ROD"]["scale"] * 142 >= 90 * 1.2 + 2 * sh.ROD_MARGIN - 0.5

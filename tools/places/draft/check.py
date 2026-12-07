@@ -443,6 +443,9 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     bad += fires.faults(refs, bases, G)
     from tools.places import signhang
     bad += signhang.faults(refs, bases)
+    # 15a. every sign and banner fixed to a wall, post or the ground by its real triangles, a blade sign clear of a
+    # walker's head, a banner's cloth through its sway clear of the ground and of what it does not hang by
+    bad += signhang.ratchet(signhang.sign_faults(refs, bases, G), pdir)
 
     # what the people rows read of the place: its beds, its venues' room, its rooms' source names
     beds_total = 0

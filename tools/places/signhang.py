@@ -25,6 +25,8 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
+import struct
 import sys
 from pathlib import Path
 
@@ -307,13 +309,17 @@ def cloth_poses(row: dict, base: dict, T: np.ndarray, R: np.ndarray | None = Non
 
 def _cloud(W: np.ndarray, step: float = 3.0) -> np.ndarray:
     """Points over the triangles' faces about `step` apart (their corners, edges and insides)."""
+    W = np.asarray(W, float).reshape(-1, 3, 3)
     pts = [W.reshape(-1, 3)]
-    for t in W:
-        n = int(min(120, max(1, max(np.linalg.norm(t[1] - t[0]), np.linalg.norm(t[2] - t[0])) // step)))
-        if n > 1:
-            u, v = np.meshgrid(np.linspace(0, 1, n + 1), np.linspace(0, 1, n + 1))
-            k = (u + v) <= 1
-            pts.append(t[0] + np.outer(u[k], t[1] - t[0]) + np.outer(v[k], t[2] - t[0]))
+    e1, e2 = W[:, 1] - W[:, 0], W[:, 2] - W[:, 0]
+    ns = np.minimum(120, np.maximum(1, np.maximum(np.linalg.norm(e1, axis=1), np.linalg.norm(e2, axis=1)) // step))
+    for n in np.unique(ns[ns > 1]).astype(int):
+        u, v = np.meshgrid(np.linspace(0, 1, n + 1), np.linspace(0, 1, n + 1))
+        k = (u + v) <= 1
+        u, v = u[k], v[k]
+        sel = ns == n
+        P = W[sel, 0][:, None, :] + u[None, :, None] * e1[sel][:, None, :] + v[None, :, None] * e2[sel][:, None, :]
+        pts.append(P.reshape(-1, 3))
     return np.concatenate(pts)
 
 
@@ -391,6 +397,381 @@ def faults(refs: list[dict], bases: dict) -> list[str]:
     return out
 
 
+TOUCH = 3.0          # two meshes meet when their surfaces (sampled 2 apart) come this near: a fixing let into a post
+FLOAT = 30.0         # a sign farther than this from every surface hangs in the air
+HEAD = 135.0         # a blade sign's lowest edge over the ground under it: a walker (128 tall) and a hand
+GROUND_CLEAR = 4.0   # a banner's sweep kept this far over the ground
+SIGN_PIECE = ("sign", "banner", "wallhanging")    # what says something: a sign, a banner, a woven disc
+SIGN_PART = ("rope", "chime")                      # what a sign hangs by or carries: its ties, its chime
+OWED = "signs_owed.jsonl"
+
+
+def _text(base: dict) -> str:
+    return f"{base.get('edid') or ''} {base.get('model') or ''}".lower()
+
+
+def _is_sign(r: dict, base: dict) -> bool:
+    return ".SIGN" in r["id"] or any(w in _text(base) for w in SIGN_PIECE)
+
+
+def _is_part(r: dict, base: dict) -> bool:
+    return _is_sign(r, base) or any(w in _text(base) for w in SIGN_PART)
+
+
+def _gap(A: np.ndarray, B: np.ndarray, step: float = 2.0) -> float:
+    """The least distance between two meshes' surfaces (world triangles), each sampled `step` apart, only where their
+    reaches overlap (TOUCH + FLOAT): inf when they are farther apart than that."""
+    from scipy.spatial import cKDTree
+    (amin, amax), (bmin, bmax) = _tri_box(A), _tri_box(B)
+    lo = np.maximum(amin.min(0), bmin.min(0)) - FLOAT
+    hi = np.minimum(amax.max(0), bmax.max(0)) + FLOAT
+    if (lo > hi).any():
+        return math.inf
+    ka = ((amax >= lo) & (amin <= hi)).all(axis=1)
+    kb = ((bmax >= lo) & (bmin <= hi)).all(axis=1)
+    if not ka.any() or not kb.any():
+        return math.inf
+    pa, pb = _cloud(A[ka], step), _cloud(B[kb], step)
+    pa = pa[((pa >= lo) & (pa <= hi)).all(axis=1)]
+    if not len(pa):
+        return math.inf
+    return float(cKDTree(pb).query(pa)[0].min())
+
+
+_BOX: dict[int, tuple] = {}
+
+
+def _tri_box(T: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Each triangle's least and greatest corner, kept for the mesh array while it lives."""
+    k = id(T)
+    got = _BOX.get(k)
+    if got is None or got[0] is not T:
+        got = _BOX[k] = (T, T.min(axis=1), T.max(axis=1))
+    return got[1], got[2]
+
+
+def _mesh(r: dict, bases: dict) -> np.ndarray | None:
+    from tools.places.look.outline import model_tris
+    b = bases.get(r.get("base")) or {}
+    T = cloth_tris(b) if is_banner(b) else model_tris(b.get("model"), wood=r.get("kind") == "tree")
+    return None if T is None or not len(T) else _world(r, T).reshape(-1, 3, 3)
+
+
+def sign_faults(refs: list[dict], bases: dict, ground) -> list[str]:
+    """Every sign and banner fixed to something, read from the real triangles (never a box):
+    - each sign set (the sign or banner and the beam, rod, post, ties and chime that carry it, joined where their meshes
+      meet) touches a solid that is not itself a hanging: a wall, post, beam, roof, or for a post or a board sign's own
+      upright the ground; one that touches nothing is "not fixed" (within FLOAT of a surface) or "in the air";
+    - a piece of a set that meets none of the rest of its set hangs apart from it;
+    - a blade sign (one carried by a beam out over the street) has its lowest edge HEAD over the ground under it;
+    - a banner's cloth, swung to its full length in any direction from its top, stays GROUND_CLEAR over the ground, and
+      swung SWING_DEG either way about its top edge and across it, meets no wall, roof or other solid but the one it
+      hangs by (which `faults` reads at rest and at its sway)."""
+    live = [r for r in refs if not r.get("removed") and r.get("pos")]
+    part = [r for r in live if _is_part(r, bases.get(r.get("base")) or {})]
+    W = {r["id"]: w for r in part if (w := _mesh(r, bases)) is not None}
+    part = [r for r in part if r["id"] in W]
+    if not part:
+        return []
+    ids = {r["id"] for r in part}
+    lo_all = np.min([W[r["id"]].reshape(-1, 3).min(0) for r in part], axis=0) - 400
+    hi_all = np.max([W[r["id"]].reshape(-1, 3).max(0) for r in part], axis=0) + 400
+    solids = []
+    for r in live:
+        if r["id"] in ids or r.get("kind") not in WALL_KINDS:
+            continue
+        if not ((lo_all[:2] <= r["pos"][:2]) & (r["pos"][:2] <= hi_all[:2])).all():
+            continue
+        if (w := _mesh(r, bases)) is not None:
+            solids.append((r, w, w.reshape(-1, 3).min(0), w.reshape(-1, 3).max(0)))
+
+    def near_solids(w: np.ndarray, reach: float):
+        a, b = w.reshape(-1, 3).min(0) - reach, w.reshape(-1, 3).max(0) + reach
+        return [s for s in solids if (s[2] <= b).all() and (s[3] >= a).all()]
+
+    def ground_low(w: np.ndarray) -> float:
+        P = w.reshape(-1, 3)
+        k = np.argsort(P[:, 2])[:64]
+        return min(float(p[2] - ground.height(p[0], p[1])) for p in P[k])
+
+    # the sets: parts joined where their meshes meet
+    par = {r["id"]: r["id"] for r in part}
+
+    def root(i):
+        while par[i] != i:
+            par[i] = par[par[i]]
+            i = par[i]
+        return i
+    for k, a in enumerate(part):
+        for b in part[k + 1:]:
+            if math.dist(a["pos"], b["pos"]) < 800 and _gap(W[a["id"]], W[b["id"]]) <= TOUCH:
+                par[root(a["id"])] = root(b["id"])
+    sets: dict[str, list[dict]] = {}
+    for r in part:
+        sets.setdefault(root(r["id"]), []).append(r)
+    tags = {}
+    for r in part:
+        if ".SIGN" in r["id"]:
+            tags.setdefault(re.sub(r"(BEAM|ROD|POLE|BANNER|DISC[AB]?|TIE[AB]|CHIME|ARM|BOARD)$", "", r["id"]), set()).add(
+                root(r["id"]))
+    out = []
+    for members in sets.values():
+        if not any(_is_sign(r, bases.get(r.get("base")) or {}) for r in members):
+            continue                                   # a rope or chime of a lantern or a household's: not ours here
+        names = ", ".join(sorted(r["id"] for r in members)[:4]) + (" ..." if len(members) > 4 else "")
+        best, by = math.inf, None
+        for r in members:
+            b = bases.get(r.get("base")) or {}
+            w = W[r["id"]]
+            stands = not (is_banner(b) or any(x in _text(b) for x in ("wallhanging", "rope", "chime")))
+            if stands and (g := ground_low(w)) < best:
+                best, by = max(g, 0.0), "the ground"
+            for s, sw, _, _ in near_solids(w, FLOAT):
+                if (d := _gap(w, sw)) < best:
+                    best, by = d, s["id"]
+            if best <= TOUCH:
+                break
+        if best > FLOAT:
+            out.append(f"sign {names}: hangs in the air, touching nothing (the nearest surface "
+                       f"{'over ' + str(round(FLOAT)) if by is None else str(round(best)) + ' off, ' + by})")
+        elif best > TOUCH:
+            out.append(f"sign {names}: not fixed, its nearest surface {best:.0f} off ({by}): set its beam, rod or "
+                       f"post into that surface")
+        if any(r["id"].endswith("BEAM") for r in members):
+            hung = [r for r in members if not r["id"].endswith("BEAM")]
+            low = min((ground_low(W[r["id"]]) for r in hung), default=math.inf)
+            if low < HEAD:
+                out.append(f"sign {names}: its lowest edge is {low:.0f} over the ground, under a walker's head "
+                           f"({HEAD:.0f}): raise its beam")
+    for tag, roots in tags.items():
+        if len(roots) > 1:
+            groups = sorted("+".join(sorted(r["id"][len(tag):] or r["id"] for r in sets[k])) for k in roots)
+            out.append(f"sign {tag}: pieces apart, its set in {len(roots)} groups that do not meet "
+                       f"({'; '.join(groups)}): a piece hangs apart from the rest of its set")
+    for r in part:
+        b = bases.get(r.get("base")) or {}
+        if not is_banner(b):
+            continue
+        w = W[r["id"]]
+        deg = swing_of(b)
+        L = float(np.ptp(w.reshape(-1, 3)[:, 2]))
+        if deg is None:                       # the animation not read: the cloth may swing its length any way
+            swept, deg = _sweep_points(w), SWING_DEG
+            how = "swung its full length any way from its top (its animation not read)"
+        else:
+            swept = np.concatenate(_swings(w, deg))
+            how = f"through its sway ({deg:.0f} degrees, read from its animation)" if deg else "at rest (it does not sway)"
+        probe = np.concatenate([swept[np.argsort(swept[:, 2])[:200]], swept[::7]])   # its lowest points, and the rest
+        under = min(float(p[2] - ground.height(p[0], p[1])) for p in probe)
+        if under < GROUND_CLEAR:
+            out.append(f"banner {r['id']}: its cloth, {L:.0f} long, {how}, reaches {under:.0f} over the ground "
+                       f"(it needs {GROUND_CLEAR:.0f}): hang it higher or take a shorter cloth")
+        got = post_of(r, refs, bases, cloth_tris(b))
+        own = r["id"][:-len("BANNER")] if r["id"].endswith("BANNER") else r["id"]
+        lines = _cloth_lines(w, deg)
+        for s, sw, _, _ in near_solids(w, L * math.sin(math.radians(deg)) + TOUCH):
+            if (got and s["id"] == got[0]["id"]) or s["id"].startswith(own):
+                continue
+            if any(_seg_hits(a, b, sw) for a, b in lines):
+                out.append(f"banner {r['id']}: its cloth {how} crosses {s['id']}, a wall, roof or solid it does not "
+                           f"hang by")
+                break
+    _BOX.clear()
+    return out
+
+
+def _cloth_lines(W: np.ndarray, deg: float) -> list[tuple[np.ndarray, np.ndarray]]:
+    """The cloth as a net of lines over its sheet (seven down its length, seven across it), at rest and, when it sways,
+    swung `deg` either way about its top edge and across it: a line that passes through a solid's triangles is the
+    cloth through it, where a cloth laid flat a hair off a wall crosses nothing."""
+    P = W.reshape(-1, 3)
+    c = P.mean(axis=0)
+    _, _, vt = np.linalg.svd(P - c)
+    a, b = vt[0], vt[1]
+    pa, pb = (P - c) @ a, (P - c) @ b
+    segs = []
+    for f in np.linspace(0.02, 0.98, 7):
+        x = pa.min() + f * np.ptp(pa)
+        segs.append((c + a * x + b * pb.min(), c + a * x + b * pb.max()))
+        y = pb.min() + f * np.ptp(pb)
+        segs.append((c + b * y + a * pa.min(), c + b * y + a * pa.max()))
+    if deg < 0.5:
+        return segs
+    top = P[P[:, 2] >= P[:, 2].max() - 1.0]
+    tc = top.mean(axis=0)
+    wv = top[np.argmax(np.linalg.norm(top - tc, axis=1))] - tc
+    wv[2] = 0.0
+    wv = wv / max(np.linalg.norm(wv), 1e-9)
+    out = list(segs)
+    for axis in (wv, np.cross([0.0, 0.0, 1.0], wv)):
+        K = np.array([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]], [-axis[1], axis[0], 0]])
+        for sgn in (1, -1):
+            t = math.radians(deg) * sgn
+            Rs = np.eye(3) + math.sin(t) * K + (1 - math.cos(t)) * K @ K
+            out += [((p - tc) @ Rs.T + tc, (q - tc) @ Rs.T + tc) for p, q in segs]
+    return out
+
+
+def _seg_hits(p: np.ndarray, q: np.ndarray, T: np.ndarray) -> bool:
+    """Whether the segment p-q passes through any of the triangles T."""
+    d = q - p
+    n = float(np.linalg.norm(d))
+    if n < 1e-6:
+        return False
+    lo, hi = np.minimum(p, q) - 1.0, np.maximum(p, q) + 1.0
+    near = T[((T.max(axis=1) >= lo) & (T.min(axis=1) <= hi)).all(axis=1)]
+    if not len(near):
+        return False
+    t = _ray_mesh(p, d / n, near)
+    return t is not None and t < n
+
+
+def _swings(W: np.ndarray, deg: float) -> list[np.ndarray]:
+    """The cloth's points at rest and, when it sways, swung `deg` either way about its top edge and across it."""
+    P = _cloud(W, SAMPLE)
+    out = [P]
+    if deg < 0.5:
+        return out
+    top = P[P[:, 2] >= P[:, 2].max() - 1.0]
+    c = top.mean(axis=0)
+    w = top[np.argmax(np.linalg.norm(top - c, axis=1))] - c
+    w[2] = 0.0
+    w = w / max(np.linalg.norm(w), 1e-9)
+    n = np.cross([0.0, 0.0, 1.0], w)
+    for axis in (w, n):
+        K = np.array([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]], [-axis[1], axis[0], 0]])
+        for sgn in (1, -1):
+            a = math.radians(deg) * sgn
+            Rs = np.eye(3) + math.sin(a) * K + (1 - math.cos(a)) * K @ K
+            out.append((P - c) @ Rs.T + c)
+    return out
+
+
+_SWING: dict[str, float | None] = {}
+
+
+def swing_of(base: dict) -> float | None:
+    """How far the banner's cloth swings in the game, in degrees, read from its model's own animation: the widest
+    span of any bone's keyed rotation (NiTransformData, quaternion or XYZ keys) through its cycle; an unskinned
+    swaying cloth (an MSTT, `sways`) SWING_DEG; 0 for a model with no animation; None when the model or its keys
+    cannot be read. Skyrim's GenericBannerRed01 and the banners copied from it key every bone to one pose: they hang
+    still."""
+    if sways(base):
+        return SWING_DEG
+    m = str(base.get("model") or "").lower()
+    if m not in _SWING:
+        raw = _nif_bytes(m)
+        try:
+            _SWING[m] = None if raw is None else nif_swing(raw)
+        except (struct.error, ValueError, IndexError, UnicodeDecodeError):
+            _SWING[m] = None
+    return _SWING[m]
+
+
+def nif_swing(raw: bytes) -> float:
+    """The widest span, in degrees, of any keyed rotation in a NIF's NiTransformData blocks (20.2.0.7: blocks found by
+    the header's sizes)."""
+    i = raw.index(b"\n") + 1
+    i += 5
+    _, nblocks, _ = struct.unpack_from("<III", raw, i)
+    i += 12
+    for _ in range(3):
+        i += 1 + raw[i]
+    ntypes, = struct.unpack_from("<H", raw, i)
+    i += 2
+    types = []
+    for _ in range(ntypes):
+        n, = struct.unpack_from("<I", raw, i)
+        types.append(raw[i + 4:i + 4 + n].decode())
+        i += 4 + n
+    bt = struct.unpack_from(f"<{nblocks}H", raw, i)
+    i += 2 * nblocks
+    sizes = struct.unpack_from(f"<{nblocks}I", raw, i)
+    i += 4 * nblocks
+    nstr, _ = struct.unpack_from("<II", raw, i)
+    i += 8
+    for _ in range(nstr):
+        n, = struct.unpack_from("<I", raw, i)
+        i += 4 + n
+    ngroups, = struct.unpack_from("<I", raw, i)
+    i += 4 + 4 * ngroups
+    span = 0.0
+    for k in range(nblocks):
+        if types[bt[k] & 0x7FFF] in ("NiTransformData", "NiKeyframeData"):
+            span = max(span, _key_span(raw, i))
+        i += sizes[k]
+    return round(span, 1)
+
+
+def _key_span(raw: bytes, i: int) -> float:
+    n, = struct.unpack_from("<I", raw, i)
+    i += 4
+    if not n:
+        return 0.0
+    kind, = struct.unpack_from("<I", raw, i)
+    i += 4
+    if kind == 4:                                            # XYZ: three float key groups, one per axis
+        span = 0.0
+        for _ in range(3):
+            m, = struct.unpack_from("<I", raw, i)
+            i += 4
+            if not m:
+                continue
+            it, = struct.unpack_from("<I", raw, i)
+            i += 4
+            vals = []
+            for _ in range(m):
+                vals.append(struct.unpack_from("<f", raw, i + 4)[0])
+                i += 8 + (8 if it == 2 else 12 if it == 3 else 0)
+            span = max(span, math.degrees(max(vals) - min(vals)))
+        return span
+    q = []
+    for _ in range(n):
+        q.append(np.array(struct.unpack_from("<4f", raw, i + 4)))
+        i += 20 + (12 if kind == 3 else 0)
+    return max(2 * math.degrees(math.acos(min(1.0, abs(float(np.dot(a, b)))))) for a in q for b in q)
+
+
+def _sweep_points(W: np.ndarray) -> np.ndarray:
+    """Points along every line of the cloth's length from its top edge in any direction at or below level (16 headings,
+    plumb up to level in 15 degree steps): a cloth whose animation is not read, taken to swing its full length any way."""
+    P = W.reshape(-1, 3)
+    ztop = P[:, 2].max()
+    L = float(ztop - P[:, 2].min())
+    tops = P[P[:, 2] >= ztop - 1.0]
+    tops = tops[np.argsort(tops @ np.array([1.0, 0.37, 0.0]))][[0, len(tops) // 2, -1]]
+    dirs = [np.array([0.0, 0.0, -1.0])]
+    for el in range(-75, 1, 15):
+        e = math.radians(el)
+        dirs += [np.array([math.cos(e) * math.cos(h), math.cos(e) * math.sin(h), math.sin(e)])
+                 for h in np.linspace(0, 2 * math.pi, 16, endpoint=False)]
+    ts = np.linspace(0.0, L, max(2, int(L // 6) + 1))
+    return np.concatenate([t0 + np.outer(ts, d) for t0 in tops for d in dirs])
+
+
+def owed(pdir: Path) -> dict[str, dict]:
+    f = Path(pdir) / OWED
+    if not f.exists():
+        return {}
+    return {(r := json.loads(line))["key"]: r for line in f.read_text().splitlines() if line.strip()}
+
+
+def key_of(fault: str) -> str:
+    """A finding's key: its pieces and the first words of what is wrong, without the measured numbers (they move as a
+    sign is mended)."""
+    head, _, rest = fault.partition(": ")
+    words = re.sub(r"[-\d.,]+", " ", rest).split()[:3]
+    return f"{head}: {' '.join(words)}"
+
+
+def ratchet(found: list[str], pdir: Path) -> list[str]:
+    """The findings not owed in the place's signs_owed.jsonl (each row a finding's key and why it waits)."""
+    o = owed(pdir)
+    if o:
+        print(f"  signs (15): {sum(key_of(f) in o for f in found)} owed finding(s) left in {OWED}")
+    return [f for f in found if key_of(f) not in o]
+
+
 def plumb(row: dict, base: dict, T: np.ndarray) -> np.ndarray:
     """The banner's turn hung plumb: its present heading (the way its face looks) kept, its model's lean taken out."""
     R = np.asarray(xform.rotation(row.get("rot") or [0, 0, 0]), float)
@@ -440,7 +821,8 @@ def rehang(row: dict, base: dict, T: np.ndarray, refs: list[dict], bases: dict) 
 
 def rehang_place(place: str, only: set[str] | None = None, places=None, bundles=None, dry: bool = False,
                  log=print) -> dict:
-    """`signhang rehang <place> [--only <id>,...] [--dry]`: each banner of the place (or those named) hung plumb (its
+    """`signhang rehang <place> [--only <id>,...] [--dry]`: each banner of the place (or those named) that hangs by a
+    wall or post of its own (never one carried by its set's rod or beam, which is hung again whole) hung plumb (its
     model's own lean taken out, measured: lean_of) from the same top point and clear of its post through its whole swing (rehang),
     written as one agent draft-edit save of ref.move strokes (look/verbs.py write_agent_save, the path `look commit`
     takes), so the new hang is the hand's and no stage moves it back; a banner the owner's saves touched is left out
@@ -454,6 +836,11 @@ def rehang_place(place: str, only: set[str] | None = None, places=None, bundles=
         if r.get("removed") or not r.get("pos") or not is_banner(b):
             continue
         if only and not any(r["id"] == o or r["id"].endswith(o) for o in only):
+            continue
+        own = r["id"][:-len("BANNER")] if r["id"].endswith("BANNER") else None
+        if own and any(q["id"] in (own + "ROD", own + "BEAM") and not q.get("removed") for q in st.ext):
+            log(f"signhang rehang {place}: {r['id']}: hung by its own rod or beam, left on it (hang the set again "
+                f"with `signhang --kind flat --rod` or `--kind banner`)")
             continue
         T = cloth_tris(b)
         if T is None or not len(T):
@@ -514,27 +901,29 @@ def wall_disc(place: str, tag: str, sign: str, at, facing: float, wall_tris: np.
 
 def flat_on_rod(place: str, tag: str, banner: str, tris: np.ndarray, lean: float, at, facing: float,
                 wall_tris: np.ndarray, bounds: dict, why: str, scale: float = 1.0) -> list[dict]:
-    """A hanging laid on a wall or a post's front on a rod: the rod (the beam's log at ROD_SCALE, along the wall, a
-    hand longer than the cloth is wide unless the beam is longer) let SET_IN into the wall's outermost point along its
+    """A hanging laid on a wall or a post's front on a rod: the rod (the beam's log, along the wall, at ROD_SCALE or
+    scaled up to a hand longer than the cloth is wide, ROD_MARGIN past each edge) let SET_IN into the wall's outermost point along its
     length, its middle at at.z; the cloth turned upright as `flat`, its top on the rod's middle and its back GAP off
     the rod's front (and off the wall below it); two ties over the rod at the cloth's top corners."""
     out, side, up = frame(facing)
     at = np.asarray(at, float)
     blo, bhi = (np.asarray(v, float) for v in bounds[BEAM])
-    rod_half_out = (bhi[0] - blo[0]) * ROD_SCALE / 2
-    rod_d = (bhi[2] - blo[2]) * ROD_SCALE
-    rod_len = (bhi[1] - blo[1]) * ROD_SCALE
+    P = tris.reshape(-1, 3) @ _upright(tris, lean).T * scale
+    width = np.ptp(P[:, 1])
+    rod_scale = max(ROD_SCALE, (width + 2 * ROD_MARGIN) / (bhi[1] - blo[1]))   # a hand longer than the cloth is wide
+    rod_half_out = (bhi[0] - blo[0]) * rod_scale / 2
+    rod_d = (bhi[2] - blo[2]) * rod_scale
+    rod_len = (bhi[1] - blo[1]) * rod_scale
     deps = _wall_depth(wall_tris, at, out, [side * s + up * u for s in np.linspace(-rod_len / 2, rod_len / 2, 9)
                                             for u in (-rod_d / 2, 0.0, rod_d / 2)])
-    if len(deps) < 9:
+    if len(deps) < 3:                                        # a post narrower than the rod: its middle meets it
         raise ValueError(f"only {len(deps)} of 27 points along the rod meet the wall or post: move --at")
     rod_c = at + out * (max(deps) - SET_IN + rod_half_out)
     Rr = np.column_stack([-out, side, up])                   # model X -> -out, Y (its length) -> side, Z -> up
-    rod = _row(f"{place}.SIGN{tag}ROD", BEAM, "static", rod_c - ROD_SCALE * Rr @ ((blo + bhi) / 2), Rr, ROD_SCALE, why)
+    rod = _row(f"{place}.SIGN{tag}ROD", BEAM, "static", rod_c - rod_scale * Rr @ ((blo + bhi) / 2), Rr,
+               round(rod_scale, 3), why)
     front = max(deps) - SET_IN + 2 * rod_half_out
     got = flat(place, tag, banner, tris, lean, at, facing, wall_tris, why, scale, clear=front + GAP, need=0.0)
-    P = tris.reshape(-1, 3) @ _upright(tris, lean).T * scale
-    width = np.ptp(P[:, 1])
     rlo, rhi = (np.asarray(v, float) for v in bounds[ROPE])
     tie_scale = round((rod_d + 6.0) / (rhi[2] - rlo[2]), 3)  # over the rod's top and down past its underside
     head = P[P[:, 2] > P[:, 2].max() - 0.1 * np.ptp(P[:, 2])]     # the cloth's top band, where the ties go over it
