@@ -1,0 +1,208 @@
+{
+ "save_id": "agent-20261207T221024",
+ "place_id": "outpost-m13-m65",
+ "name": "the general trader's disc hanging at the jetty's land end taken down: no door or stall of a trade within 10 m (Okeeh sells aboard the barge, whose door carries LOOK004FLUSH); banners and signs only for what they were made for (owner, chat 2026-12-07)",
+ "at": "2026-12-07T22:10:24Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.SIGNTRADERBEAM",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.SIGNTRADERBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -134140.0,
+     152361.27,
+     334.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Okeeh the cook sells dried fish and lamp oil aboard the barge, at the hold's mess table: the general trader's mark on the woven disc, on a piling at the jetty's land end where the lane from the camp and the road meet the landing, its faces looking along the lane so a walker coming down to the landing sees it head on",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T22:10:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.SIGNTRADERCHIME",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.SIGNTRADERCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -134139.17,
+     152333.72,
+     317.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Okeeh the cook sells dried fish and lamp oil aboard the barge, at the hold's mess table: the general trader's mark on the woven disc, on a piling at the jetty's land end where the lane from the camp and the road meet the landing, its faces looking along the lane so a walker coming down to the landing sees it head on",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-07T22:10:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.SIGNTRADERDISCA",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.SIGNTRADERDISCA",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "clutter",
+    "pos": [
+     -134185.97,
+     152374.42,
+     292.75
+    ],
+    "rot": [
+     4.71239,
+     4.71239,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Okeeh the cook sells dried fish and lamp oil aboard the barge, at the hold's mess table: the general trader's mark on the woven disc, on a piling at the jetty's land end where the lane from the camp and the road meet the landing, its faces looking along the lane so a walker coming down to the landing sees it head on",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-07T22:10:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.SIGNTRADERDISCB",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.SIGNTRADERDISCB",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "clutter",
+    "pos": [
+     -134094.03,
+     152374.42,
+     292.75
+    ],
+    "rot": [
+     4.71239,
+     1.5708,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Okeeh the cook sells dried fish and lamp oil aboard the barge, at the hold's mess table: the general trader's mark on the woven disc, on a piling at the jetty's land end where the lane from the camp and the road meet the landing, its faces looking along the lane so a walker coming down to the landing sees it head on",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-07T22:10:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.SIGNTRADERTIEA",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.SIGNTRADERTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -134140.0,
+     152359.02,
+     330.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Okeeh the cook sells dried fish and lamp oil aboard the barge, at the hold's mess table: the general trader's mark on the woven disc, on a piling at the jetty's land end where the lane from the camp and the road meet the landing, its faces looking along the lane so a walker coming down to the landing sees it head on",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-07T22:10:24Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "outpost-m13-m65.SIGNTRADERTIEB",
+   "call": "fault",
+   "before": {
+    "id": "outpost-m13-m65.SIGNTRADERTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -134140.0,
+     152389.82,
+     330.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Okeeh the cook sells dried fish and lamp oil aboard the barge, at the hold's mess table: the general trader's mark on the woven disc, on a piling at the jetty's land end where the lane from the camp and the road meet the landing, its faces looking along the lane so a walker coming down to the landing sees it head on",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-07T22:10:24Z"
+  }
+ ]
+}
