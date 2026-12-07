@@ -271,8 +271,8 @@ def line(r: dict) -> str:
 
 # ---- the place's owed list ----
 OWED = "footing_owed.jsonl"   # beside the place's other owed lists: {id, fault, by, why}, one row a finding
-WORSE = 8.0                   # units a listed finding may read more than its row before it is worse: one step of the
-#                               game's land heights (the studio's and the game's land differ by up to that)
+WORSE = 16.0                  # units a listed finding may read more than its row before it is worse: two steps of the
+#                               game's land heights (a door's measure differed by 9 between the studio and the game files)
 
 
 def owed_rows(place_dir: Path) -> list[dict]:
@@ -280,12 +280,13 @@ def owed_rows(place_dir: Path) -> list[dict]:
     return [json.loads(x) for x in p.read_text().splitlines() if x.strip()] if p.is_file() else []
 
 
-def apply_owed(found: list[dict], rows: list[dict]) -> tuple[list[str], list[str]]:
-    """(failures, owed): a finding listed in the place's owed list by its ref and fault, and no worse than the row's
-    measure, is owed (reported, counted, not failing); any other finding fails; a listed finding that got worse fails;
-    a row no finding matches any more is stale and fails (the cure is done: delete the row), so the list only shrinks.
-    Every row names one ref: no pattern, no blanket allowance."""
-    fails, owed = [], []
+def apply_owed(found: list[dict], rows: list[dict]) -> tuple[list[str], list[str], list[str]]:
+    """(failures, owed, notes): a finding is owed when the place's owed list has a row for its piece and fault and it
+    reads no more than WORSE over that row (it may have moved or shrunk: a land stroke or a door cut beside it); any
+    other finding fails, a listed one grown worse fails, and a row with its ref, fault or measure missing fails. A row
+    no finding matches any more is cured: a note says to delete it, never a failure (the game's land and the studio's
+    may put a finding at the tolerance either side). Every row names one piece: no pattern, no blanket allowance."""
+    fails, owed, notes = [], [], []
     by = {(r.get("id"), r.get("fault")): r for r in rows}
     seen = set()
     for f in found:
@@ -303,8 +304,8 @@ def apply_owed(found: list[dict], rows: list[dict]) -> tuple[list[str], list[str
         if not k[0] or not k[1] or r.get("by") is None:
             fails.append(f"{OWED}: a row without its ref, fault and measure is not an owed finding: {json.dumps(r)}")
         elif k not in seen:
-            fails.append(f"stale owed footing row {k[0]} ({k[1]}): no finding now; delete it from {OWED}")
-    return fails, owed
+            notes.append(f"footing: owed row {k[0]} ({k[1]}) is cured: delete it from {OWED}")
+    return fails, owed, notes
 
 
 # ---- the place files' scene, and the game's pose and ground over it ----

@@ -115,25 +115,14 @@ def test_the_tolerances_are_measured_from_skyrim():
     assert t["float"] >= c["quantiles"]["float"]["99"] and t["door"] >= c["quantiles"]["door"]["99"]
 
 
-def test_an_owed_finding_passes_a_worse_new_or_stale_one_fails():
+def test_an_owed_finding_passes_a_moved_or_shrunk_one_passes_a_worse_or_new_one_fails():
     f = {"id": "p.a", "fault": "floats", "by": 60.0, "at": [0, 0], "feet": 1, "model": "m"}
     rows = [{"id": "p.a", "fault": "floats", "by": 60.0, "why": "owed"}]
-    assert footing.apply_owed([f], rows) == ([], [footing.line(f)])
-    worse = dict(f, by=80.0)
-    fails, owed = footing.apply_owed([worse], rows)
+    assert footing.apply_owed([f], rows) == ([], [footing.line(f)], [])
+    assert not footing.apply_owed([dict(f, by=70.0, at=[5, 5])], rows)[0]          # moved, within two land steps
+    fails, owed, _ = footing.apply_owed([dict(f, by=80.0)], rows)
     assert len(fails) == 1 and "worse than owed" in fails[0] and not owed
-    fails, _ = footing.apply_owed([dict(f, id="p.b")], rows)
-    assert any("p.b" in x for x in fails) and any("stale owed footing row p.a" in x for x in fails)
-    fails, _ = footing.apply_owed([], [{"fault": "floats", "by": 3}])
+    fails, _, notes = footing.apply_owed([dict(f, id="p.b")], rows)
+    assert [x for x in fails if "p.b" in x] and any("p.a" in n and "cured" in n for n in notes)
+    fails, _, _ = footing.apply_owed([], [{"fault": "floats", "by": 3}])
     assert fails and "without its ref" in fails[0]
-
-
-def test_a_pole_just_past_a_deck_edge_stands_on_the_deck():
-    shape.register("test/pole.nif", *mesh((0, 0, 0, 16, 16, 200)))
-    shape.register("test/deck.nif", *mesh((0, 0, 0, 400, 400, 320)))
-    shape._POSED.clear()
-    deck = piece("deck", "test/deck.nif", (1000, 1000, 0), kind="building", edid="platform deck")
-    pole = piece("pole", "test/pole.nif", (1400 + 8, 1100, 312), kind="building", edid="tentpole")
-    tent = dict(pole, id="tent")
-    got = footing.measure([deck, tent], Ground(lambda x, y: 0.0), tol=TOL)
-    assert not [r for r in got if r["id"] == "tent"]

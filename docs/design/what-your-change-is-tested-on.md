@@ -82,10 +82,11 @@ starts, core holds, speaks first, hostiles at switch-on, reach), the same rows a
 ## A change to the tools that make places
 
 - A new or tightened place check lands with its owed list for the drafted places, never red on them: one row a
-  finding it makes in each drafted place that day, by ref and measure, in `<place>/<check>_owed.jsonl` (an empty file
-  where it finds nothing; `OWED_LISTS` in tools/places/check.py), each reported and counted but not failing; a
-  finding not listed, a listed one grown worse, and a row whose fault is cured (delete it) fail, so the list only
-  shrinks. `make land` holds a new check without its lists back (tools/tests/test_places_check.py).
+  finding it makes in each drafted place that day, by piece and measure, in `<place>/<check>_owed.jsonl` (an empty
+  file where it finds nothing; `OWED_LISTS` in tools/places/check.py), measured on the game files as the shared test
+  measures them as well as on the place files, each reported and counted but not failing, also when a land stroke or
+  a door cut beside it moves or shrinks it; a finding on a piece not listed fails, and so does a listed one grown
+  worse by more than two land steps; a cured row is reported for deletion. `make land` holds a new check without its lists back (tools/tests/test_places_check.py).
 
 - A change to tools/places can change every place. Run `python -m tools.places refresh` (it makes and checks every
   place whose files it touches) before the change joins main.

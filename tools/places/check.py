@@ -2418,7 +2418,21 @@ class _BuiltLand:
 def check_footing(ctx) -> list[str]:
     """Every exterior structure, carried or ours, alone or in a unit, foot by foot from its mesh's real lowest
     triangles against the game's land under each foot, and every outside door's sill against the ground touching it:
-    floating, sunk or a door in the ground beyond Skyrim's own tolerances (tools/places/footing.py)."""
+    floating, sunk or a door in the ground beyond Skyrim's own tolerances (tools/places/footing.py), less the place's
+    owed list."""
+    from tools.places import footing
+    found = footing_found(ctx)
+    pdir = Path(ctx.get("place_dir") or B.PLACES / ctx["place_id"])
+    fails, owed, notes = footing.apply_owed(found, footing.owed_rows(pdir))
+    NOTES.extend(f"footing owed ({footing.OWED}): {o}" for o in owed)
+    NOTES.extend(notes)
+    if owed:
+        NOTES.append(f"footing: {len(owed)} owed in {pdir.name}/{footing.OWED}, each to be cured and its row deleted")
+    return fails
+
+
+def footing_found(ctx) -> list[dict]:
+    """The footing measure's findings for the place on the game's own land and the built poses."""
     from tools.places import footing
     if ctx.get("footing_scene") is not None:          # a test's pieces and world, as the scene would give them
         pieces, world = ctx["footing_scene"]
@@ -2435,13 +2449,7 @@ def check_footing(ctx) -> list[str]:
         pieces, world, _studio = footing.scene_pieces(ctx["place_id"], built)
         pieces = [p for p in pieces if p["id"] in built]          # what the game holds
     land = ctx.get("ground_fn") or ground(ctx)[0]
-    found = footing.measure(pieces, _BuiltLand(land), world)
-    pdir = Path(ctx.get("place_dir") or B.PLACES / ctx["place_id"])
-    fails, owed = footing.apply_owed(found, footing.owed_rows(pdir))
-    NOTES.extend(f"footing owed ({footing.OWED}): {o}" for o in owed)
-    if owed:
-        NOTES.append(f"footing: {len(owed)} owed in {pdir.name}/{footing.OWED}, each to be cured and its row deleted")
-    return fails
+    return footing.measure(pieces, _BuiltLand(land), world)
 
 
 def check_faces(ctx) -> list[str]:
