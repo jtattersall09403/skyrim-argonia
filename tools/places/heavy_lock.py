@@ -162,6 +162,8 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
     if q[0][0] == ticket:
         return True
     hp, ht = q[0][0].name.split("-")[:2]
+    if _fits(d, q[0][1]["kind"])[0]:
+        return False   # the head fits: it goes first
     if now - int(ht) / 1e9 > PASS_HEAD_S.get(hp, 600.0):
         return False   # the head has been passed long enough: memory freed now waits for it
     mine = _need(d, kind)
