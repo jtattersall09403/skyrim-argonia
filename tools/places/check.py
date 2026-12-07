@@ -1864,9 +1864,10 @@ def rain_faults(ctx) -> list[str]:
         if (r.get("space") or "exterior") != "exterior":
             continue
         b = str(r.get("base") or "")
-        if draft_bundle.CRITTER_SPAWN.match(str((rows.get(b) or {}).get("edid") or "")) and not b.startswith(draft_bundle.WORLD + ":"):
-            out.append(f"{r.get('id')}: a critter spawner on {b}, not the world's copy that spawns in rain (rebuild the place "
-                       f"after the world file holds the copy)")
+        # judged once the world file holds a copy of that spawner (never red ahead of the world stage that makes it)
+        if draft_bundle.CRITTER_SPAWN.match(str((rows.get(b) or {}).get("edid") or "")) and not b.startswith(draft_bundle.WORLD + ":") \
+                and draft_bundle.rain_copy(b, rows, ctx.get("registry") or draft_bundle.WORLD_FORMIDS) != b:
+            out.append(f"{r.get('id')}: a critter spawner on {b}, not the world's copy that spawns in rain (rebuild the place)")
     return out
 
 
