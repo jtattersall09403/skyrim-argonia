@@ -28,8 +28,8 @@ scenes 0 never; people, services, jail (lock list, arrest talk), stock, doors, r
   No row change since the pass at 7676 (spawners and their landing markers as built 12-06). CritterSpawn (vanilla
   source): on OnLoad it loops every 2 s until the player is within 4000, the hour is 20-23 and the weather is not
   rain/snow, then spawns its batch once (3 less iCurrentCritterCount) and stops until it unloads. Next turn: arrive
-  by 19:30 clear, stay, at 21:00 prid 1C0304CD, sv (iCurrentCritterCount, bLooping); Morthal's vanilla spawner the
-  control, same arrival
+  by 19:30 clear, stay. Done 12-07: count 0 and looping at 08:29 in storm; arrived 19:30 clear, waited two hours:
+  count 3, loop done at 21:43, a torchbug glowing on the trunk and a moth (still 9786): torchbugs PASS
 - Arrival from the Ushaan road: the Hist, the sap disc on its pole, the wardens' banner west on the platform.
 - 10-13 at the young Hist: the arrival scene (Paa-shei brings Heem-Jasa fish; the sealed scar).
 - Walk-up and E: Heem-Jasa trades (fungus, remedies) at the kneel by day; Hulzeeth on the creek path; Paa-shei;
