@@ -44,3 +44,4 @@
 {"slug": "new-game-face-then-name", "title": "A new game opens on the race, face and body screen without asking a name; the name is asked only when you speak to Okeeh", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat 2026-12-07", "at": "2026-12-07T13:46:52Z"}
 {"slug": "topics-make-sense-in-context", "title": "A topic's wording makes sense said to that person at that moment (Sesk's 'Who is in the cage?')", "steps": ["landed"], "evidence": "owner, chat 2026-12-07", "at": "2026-12-07T13:58:25Z"}
 {"slug": "travel-routes-two-way", "title": "Every travel route goes both ways for the same fare", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat 2026-12-07", "at": "2026-12-07T13:47:51Z"}
+{"slug": "place-prose-to-writing-rules", "title": "Every place record's prose reviewed against the writing rules and the failing sections rewritten whole", "steps": ["landed"], "evidence": "owner, chat 2026-12-07", "at": "2026-12-07T18:23:16Z"}
