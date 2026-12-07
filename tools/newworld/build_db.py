@@ -424,22 +424,22 @@ def place_influences(pid: str, r: dict) -> list[dict]:
     role, plain words, the spaces it runs (a hall, a quarter), its tier and its source. 'none' is a body only as the
     one who governs (nobody runs the place)."""
     rows = []
-    for i, f in enumerate(r.get("influences") or []):
-        faction, role = (f.get("faction") or "").strip(), f.get("role")
+    for i, inf in enumerate(r.get("influences") or []):
+        faction, role = (inf.get("faction") or "").strip(), inf.get("role")
         if not faction:
             raise ValueError(f"{pid}: influence {i}: no faction")
         if role not in INFLUENCE_ROLES:
             raise ValueError(f"{pid}: influence {i}: role {role!r} is not one of {INFLUENCE_ROLES}")
         if faction == "none" and role != "governs":
             raise ValueError(f"{pid}: influence {i}: 'none' only governs (nobody runs the place)")
-        if not (f.get("what") or "").strip() or not (f.get("source") or "").strip():
+        if not (inf.get("what") or "").strip() or not (inf.get("source") or "").strip():
             raise ValueError(f"{pid}: influence {i} ({faction}): plain words (what) and a source are required")
-        spaces = f.get("spaces") or []
+        spaces = inf.get("spaces") or []
         if role == "hall" and not spaces:
             raise ValueError(f"{pid}: influence {i} ({faction}): a hall names its spaces")
-        rows.append({"place_id": pid, "ord": i, "faction": faction, "role": role, "what": f["what"].strip(),
-                     "spaces": " ".join(spaces) or None, "statement_tier_id": f.get("tier", "EXTRAPOLATED"),
-                     "source": f["source"].strip()})
+        rows.append({"place_id": pid, "ord": i, "faction": faction, "role": role, "what": inf["what"].strip(),
+                     "spaces": " ".join(spaces) or None, "statement_tier_id": inf.get("tier", "EXTRAPOLATED"),
+                     "source": inf["source"].strip()})
     return rows
 
 

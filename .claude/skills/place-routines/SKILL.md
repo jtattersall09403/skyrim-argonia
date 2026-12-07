@@ -188,8 +188,9 @@ section sets where they work and sleep.
 - **Officers at their hall.** A body's members (place-people, Members of who runs it) work by day in the hall the
   design gives it, as a jarl's court sits in the longhouse, and sleep in its quarters where the hall has beds,
   else at home; its head is in the hall through its open hours.
-- **Guards are whose the record says.** The place's guards are the `guards` body's people (`guard_body` in the
-  people source); they share the one guard faction and the place's crime faction (The law, below), wear its issue
+- **Guards are the ruler's.** The place's guards belong to whoever rules it, by the design's call: the governing
+  body's people, or the `guards` body where the records give a reason the watch is someone else's (hired guards
+  at a camp) (`guard_body` in the people source); they share the one guard faction and the place's crime faction (The law, below), wear its issue
   (`place-stock`, the guards' issue) and say whom they answer to in the `_guard` pool (talk-write, rule 10). Where a
   hall has its own wardens (a council's house by night), they are of the place's guard faction and stand at the
   hall.
