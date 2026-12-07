@@ -165,3 +165,4 @@
 {"item": "fault:outpost-m13-m65:F018", "state": "start", "by": "quest walk cures agent", "evidence": "quest walk cures agent", "at": "2026-12-07T21:52:27Z"}
 {"item": "fault:tribal-camp-m2-m68:F020", "state": "start", "by": "quest walk cures agent", "evidence": "quest walk cures agent", "at": "2026-12-07T21:52:38Z"}
 {"item": "fault:tribal-camp-m2-m68:F021", "state": "start", "by": "quest walk cures agent", "evidence": "quest walk cures agent", "at": "2026-12-07T21:52:49Z"}
+{"item": "fault:helstrom:F062", "state": "start", "by": "Helstrom signs and doors helper", "evidence": "Helstrom signs and doors helper", "at": "2026-12-07T21:52:59Z"}
