@@ -5,5 +5,7 @@
  "door_from": "helstrom.RPOUTSTEWPOT",
  "parent": "exterior",
  "room": null,
- "added": true
+ "added": true,
+ "music": "tavern",
+ "music_why": "the Stew Pot, the city's eating house, open to midnight (design row 18): it plays Helstrom's tavern music (ANW_MUSTavern_helstrom), as Skyrim's inns play their tavern type while their city's houses play the town's (docs/research/skyrim/hall-music.md)"
 }

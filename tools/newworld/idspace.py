@@ -37,7 +37,7 @@ RANGES = (
     ("base", 0x020000, 0x07FFFF, "registry block: placed bases and what they link to, and the travel menu's records, registered since", 0),
     ("atmosphere", 0x080000, 0x080FFF, "by formula from the spec (atmosphere.py REGION_BASE: look A, a set per region slot; LOOK_BASE: looks B and C; CLMT 0x80600; LIGHT_IDS: the Argonia Light power)", 817),
     ("travel-give", 0x090000, 0x09000F, "the travel power's give quest, by formula: 0x090000 (NewWorldTravel.cs GiveId; ARG_QF_MQ101.psc NWGiveId)", 1),
-    ("music", 0x090100, 0x0901FF, "music records by formula: track slot i 0x090100 + i, its night copy 0x090140 + i, explore type of class j 0x090180 + j then each city or town track's type, a city or town's region 0x0901C0 + k, the dungeon type 0x0901E0, the start type 0x0901E1, a place's hall type 0x0901E2 + h (NewWorldMusic.cs)", 55),
+    ("music", 0x090100, 0x0901FF, "music records by formula: track slot i 0x090100 + i, its night copy 0x090140 + i, explore type of class j 0x090180 + j then each city or town track's type, a city or town's region 0x0901C0 + k, the dungeon type 0x0901E0, the start type 0x0901E1, a place's hall type 0x0901E2 + h (to 0x0901F0), its tavern type 0x0901F1 + t (NewWorldMusic.cs)", 55),
     ("soundscape", 0x090200, 0x0903FF, "our soundscape descriptors by span 0x090200.. (soundscape.py PIECE_BASE, ids kept in sound_beds.json), the alarm calls' records 0x090380 + i (NewWorldAlarm.cs)", 40),
     ("place-locations", 0x091000, 0x091FFF, "a built place's location (LCTN): a slot by its place id's digest (mapdata.py loc_fid; NewWorldMap.cs PlaceLocations)", 7),
     ("dressing", 0x0A0000, 0x0FFFFF, "a small signature thing: a slot by its identity's digest (dressing/place.py fid_of)", 0),

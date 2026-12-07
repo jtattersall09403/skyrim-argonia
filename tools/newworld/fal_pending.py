@@ -45,6 +45,15 @@ def load():
     return json.loads((MUSIC / "pieces.json").read_text()), json.loads((SOUND / "pieces.json").read_text()), json.loads(MANIFEST.read_text())
 
 
+def style(mp, p):
+    """The shared style, its production sentence replaced by the piece's own `production` where it has one (a band in a
+    small room is close and dry, not the score's spacious reverb)."""
+    s = mp["style"]
+    if p.get("production"):
+        s = s[:s.index("Production:")] + p["production"]
+    return s
+
+
 def owed():
     """(piece, take, endpoint, input) still to request: pending pieces whose takes are not all in the manifest."""
     mp, sp, man = load()
@@ -53,7 +62,7 @@ def owed():
         if p.get("pending"):
             for t in range(1, TAKES[p["role"]] + 1):
                 if f"t{t}" not in man["takes"].get(p["id"], {}):
-                    out.append((p["id"], f"t{t}", "google/lyria-3.5", {"prompt": p["axes"] + " " + mp["style"]}))
+                    out.append((p["id"], f"t{t}", "google/lyria-3.5", {"prompt": p["axes"] + " " + style(mp, p)}))
     for p in sp["pieces"]:
         if p.get("pending") and "t1" not in man["takes"].get(p["id"], {}):
             out.append((p["id"], "t1", sp["endpoint"], {"text": p["prompt"], "duration_seconds": p["seconds"], "loop": p["loop"],

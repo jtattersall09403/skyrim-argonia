@@ -24,8 +24,13 @@ static class NewWorldMusic
 {
     public const uint IdTrack = 0x090100, IdNight = 0x090140, IdType = 0x090180, IdEnd = 0x0901FF;
     static readonly FormKey Spacer = FormKey.Factory("0C7027:Skyrim.esm");        // _MUSExploreSILENT30TypeSpacer
-    public const uint IdDungeon = 0x0901E0, IdStart = 0x0901E1, IdHall = 0x0901E2;
-    static readonly FormKey HallTemplate = FormKey.Factory("06D542:Skyrim.esm");    // MUSCastle
+    public const uint IdDungeon = 0x0901E0, IdStart = 0x0901E1;
+    // a room kind's type per place: (role in pieces.json, editor id prefix, Skyrim's type as the template, first id, last id)
+    static readonly (string role, string prefix, FormKey template, uint first, uint last)[] RoomKinds =
+    [
+        ("hall music", "ANW_MUSHall_", FormKey.Factory("06D542:Skyrim.esm"), 0x0901E2, 0x0901F0),     // MUSCastle
+        ("tavern music", "ANW_MUSTavern_", FormKey.Factory("017035:Skyrim.esm"), 0x0901F1, 0x0901FF), // MUSTavernB
+    ];
     static readonly FormKey IntroTemplate = FormKey.Factory("08DC7C:Skyrim.esm");   // MUSSpecialIntro
     static readonly FormKey DungeonTemplate = FormKey.Factory("02D4C2:Skyrim.esm"); // MUSDungeon
     static readonly FormKey ExploreTemplate = FormKey.Factory("0C76D3:Skyrim.esm"); // MUSExploreMarsh
@@ -102,7 +107,7 @@ static class NewWorldMusic
         }
         ws.Music.SetTo(typeOf[rec.GetProperty("world").GetString()!]);
         var places = PlaceMusic(mod, ws, sourcesDir, rec, template, j, Track);
-        var halls = HallMusic(mod, sky, musicDir, Track);
+        var halls = RoomKinds.Sum(k => RoomMusic(mod, sky, musicDir, Track, k));
         // the dungeon type: a ruin's or cave's room plays it (the place build sets it on a room copied from a dungeon), as
         // Skyrim.esm's MUSDungeon (02D4C2: priority 50, no cycling, fade 4 s), with the dark pieces of our own score
         if (rec.TryGetProperty("dungeon", out var dun))
@@ -150,31 +155,34 @@ static class NewWorldMusic
             d.SoundFiles.Add(new Mutagen.Bethesda.Plugins.Assets.AssetLink<Mutagen.Bethesda.Skyrim.Assets.SkyrimSoundAssetType>(rec.GetProperty("levelup_sound_file").GetString()!.Replace("{slot}", lus.GetString()!)));
             mod.SoundDescriptors.Add(d);
         }
-        Console.WriteLine($"  music: {mod.MusicTracks.Count(t => t.FormKey.ModKey == mod.ModKey)} tracks, {typeOf.Count} explore types, {regions} regions, {places} city and town footprints, {halls} hall types, {Defaults.Length} of Skyrim's types joined ({joined} tracks), {guarded.Count} of Skyrim's tracks kept out of the world");
+        Console.WriteLine($"  music: {mod.MusicTracks.Count(t => t.FormKey.ModKey == mod.ModKey)} tracks, {typeOf.Count} explore types, {regions} regions, {places} city and town footprints, {halls} hall and tavern types, {Defaults.Length} of Skyrim's types joined ({joined} tracks), {guarded.Count} of Skyrim's tracks kept out of the world");
     }
 
-    // Hall music, Bethesda's way (docs/research/skyrim/hall-music.md): a jarl's hall sets its own type on its interior
-    // cell, MUSCastle (06D542: priority 47, one under the town's 48, cycling, no fade, no spacer, no hour conditions),
-    // while the city's other rooms play the town's type. Ours: one type per place with made hall pieces (pieces.json role
-    // `hall music`, `place`), Skyrim's MUSCastle as the template, holding that place's hall pieces; the place build sets
-    // it on each room whose space says `"music": "hall"` (ArgoniaPlaces Write.RoomMusic). Id 0x0901E2 + h, h the place's
-    // order among the places with hall pieces in pieces.json (pieces are only ever appended, so a place keeps its id).
-    static int HallMusic(SkyrimMod mod, ISkyrimModGetter sky, string musicDir, Func<string, bool?, FormKey> track)
+    // Hall and tavern music, Bethesda's way (docs/research/skyrim/hall-music.md): a jarl's hall sets its own type on its
+    // interior cell, MUSCastle (06D542: priority 47, one under the town's 48, cycling, no fade, no spacer, no hour
+    // conditions), and an inn its tavern type, MUSTavernB in a walled city (017035: priority 55, cycling, no fade), while
+    // the city's other rooms play the town's type. Ours: one type per place and kind with made pieces (pieces.json role
+    // `hall music` or `tavern music`, `place`), Skyrim's type as the template, holding that place's pieces of the kind;
+    // the place build sets it on each room whose space says `"music": "hall"` or `"tavern"` (ArgoniaPlaces
+    // Write.RoomMusic). Id first + h, h the place's order among the places with pieces of the kind in pieces.json
+    // (pieces are only ever appended, so a place keeps its id).
+    static int RoomMusic(SkyrimMod mod, ISkyrimModGetter sky, string musicDir, Func<string, bool?, FormKey> track,
+                         (string role, string prefix, FormKey template, uint first, uint last) kind)
     {
         var pieces = JsonDocument.Parse(File.ReadAllText(Path.Combine(musicDir, "pieces.json"))).RootElement.GetProperty("pieces")
-            .EnumerateArray().Where(p => p.GetProperty("role").GetString() == "hall music").ToList();
+            .EnumerateArray().Where(p => p.GetProperty("role").GetString() == kind.role).ToList();
         var order = pieces.Select(p => p.GetProperty("place").GetString()!).Distinct().ToList();
-        var template = sky.MusicTypes.First(m => m.FormKey == HallTemplate);
+        var template = sky.MusicTypes.First(m => m.FormKey == kind.template);
         int n = 0;
         foreach (var place in order)
         {
             var made = pieces.Where(p => p.GetProperty("place").GetString() == place && !(p.TryGetProperty("pending", out var pe) && pe.GetBoolean()))
                 .Select(p => p.GetProperty("id").GetString()!).ToList();
-            if (made.Count == 0) continue;   // still to be made: the hall's rooms keep the place's own type
-            var id = IdHall + (uint)order.IndexOf(place);
-            if (id > IdEnd) throw new InvalidDataException("music: hall types run out of their range");
+            if (made.Count == 0) continue;   // still to be made: the rooms keep the place's own type
+            var id = kind.first + (uint)order.IndexOf(place);
+            if (id > kind.last) throw new InvalidDataException($"music: {kind.role} types run out of their range");
             var mt = (MusicType)template.Duplicate(new FormKey(mod.ModKey, id));
-            mt.EditorID = HallType(place);
+            mt.EditorID = kind.prefix + place.Replace("-", "_");
             mt.Tracks = new();
             foreach (var slot in made) mt.Tracks.Add(track(slot, null));
             mod.MusicTypes.Add(mt);
@@ -182,8 +190,6 @@ static class NewWorldMusic
         }
         return n;
     }
-
-    public static string HallType(string place) => "ANW_MUSHall_" + place.Replace("-", "_");
 
     // City and town music, Bethesda's way for a place inside a world (Skyrim.esm: WeatherFalkreath, AudioExtTundraCity,
     // AudioExtForestPineTownRegion are regions laid over the cells of a town, each with its own sound data): one region

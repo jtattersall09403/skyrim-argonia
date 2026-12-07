@@ -3,5 +3,7 @@
  "copy_of": "bmv.helstrom/01Ship",
  "name": "The Boatmen's Lodge",
  "door_from": "helstrom.PQWZQVN6QW2ZV1GSDP19XSGMEE",
- "parent": "exterior"
+ "parent": "exterior",
+ "music": "tavern",
+ "music_why": "the Boatmen's Lodge, the city's inn (design row 31): it plays Helstrom's tavern music (ANW_MUSTavern_helstrom), as Skyrim's inns play their tavern type while their city's houses play the town's (docs/research/skyrim/hall-music.md)"
 }

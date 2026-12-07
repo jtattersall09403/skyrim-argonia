@@ -29,6 +29,13 @@
    "promise": "Hall music to be made by the hall-music exercise for the seat where the place is ruled.",
    "sweep": "newworld/sources/music/hall_sweep.tsv",
    "owner_check": false,
+   "ruling": null, "made": null, "made_at": ["helstrom"]},
+  {"id": "tavern-music", "action": "music", "skill": "hall-music",
+   "match": {"place_id": ["archon", "blackrose", "chasepoint", "gideon", "gul-tej", "helstrom", "hixinoag", "inoja", "korydon", "lilmoth", "mir-xal", "oju", "outpost-2-m68", "renhu", "seafalls", "slough-point", "soulrest", "stormhold", "tenmal", "thorn", "toklea", "truowa", "tsonac", "uluo", "xi-inou", "yulca"]},
+   "what": "Tavern music for the place's lodges, inns and eating houses: pieces made by Skyrim's measured tavern-to-town relationship, played by a few Argonian musicians in the room (a city's from its own piece, a town's or village's from its region's town piece, shared by the region's lodges), and the lodges' rooms set to play them (docs/design/music.md, Tavern music).",
+   "promise": "Tavern music to be made by the hall-music exercise for the lodges where travellers eat and sleep.",
+   "sweep": "newworld/sources/music/tavern_sweep.tsv",
+   "owner_check": false,
    "ruling": null, "made": null, "made_at": ["helstrom"]}
  ]
 }

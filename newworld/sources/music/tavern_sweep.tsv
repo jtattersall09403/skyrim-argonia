@@ -1,0 +1,51 @@
+place_id	kind	tavern	evidence (place_give inn-room, or trader-innkeeper in a city or town)
+acra-tiin	village	no	trader-innkeeper: fish-and-salt seller at the landing (food sold at a door or stall; no room let for the night)
+amalaja	village	no	trader-innkeeper: fish-and-rice seller on the dune (food sold at a door or stall; no room let for the night)
+archon	city	yes	trader-innkeeper: The balcony tavern over the bay: fish stew, rice, ale and Dunmer greef; buys food; inn-room: Rooms above the balcony tavern, 10 gold a day
+bell-station	station	no	trader-innkeeper: crew mess: fish, rice, grog (food sold at a door or stall; no room let for the night)
+blackrose	city	yes	trader-innkeeper: boardwalk tavern with rooms; inn-room: room at the boardwalk tavern
+chasepoint	village	yes	trader-innkeeper: road inn with rooms; inn-room: room at the road inn
+estate-15-m110	estate	no	trader-innkeeper: steward sells cooked rice, rice-wine and roast fowl from the veranda (food sold at a door or stall; no room let for the night)
+estate-23-m106	estate	no	trader-innkeeper: steward sells cooked rice and palm wine at the landing (food sold at a door or stall; no room let for the night)
+farm-14-m112	farm	no	trader-innkeeper: roots, gourds and eggs sold from the garden (food sold at a door or stall; no room let for the night)
+farm-18-m110	farm	no	trader-innkeeper: fruit, honey and smoked fish sold at the door (food sold at a door or stall; no room let for the night)
+farm-22-m104	farm	no	trader-innkeeper: rice and eggs sold from the door (food sold at a door or stall; no room let for the night)
+farm-6-m97	farm	no	trader-innkeeper: the farm family sells rice and fish to passers (food sold at a door or stall; no room let for the night)
+farm-m6-m64	farm	no	trader-innkeeper: the Urvyns sell eels and saltrice to passers (food sold at a door or stall; no room let for the night)
+gaweja	village	no	trader-innkeeper: eel-paste, rice and dried fish (food sold at a door or stall; no room let for the night)
+gideon	city	yes	trader-innkeeper: the bathhouse inn on Blackwood Way; inn-room: a room at the bathhouse inn
+gul-tej	town	yes	trader-innkeeper: the caravan yard's cook-house; inn-room: a loft room above the cook-house
+helstrom	city	yes	trader-innkeeper: the boatmen's lodge; inn-room: the boatmen's lodge
+hixinoag	village	yes	trader-innkeeper: the rest-house keeper: smoked eel, root beer and bread; inn-room: the dry sleeping platform in the rest-house
+inoio	hamlet	no	trader-innkeeper: Smoked fish and rice sold to travellers waiting for the ferry (food sold at a door or stall; no room let for the night)
+inoja	town	yes	trader-innkeeper: stilted inn: food and drink; inn-room: a room at the stilted inn
+jal-veesa	town	no	drafted: its innkeeper Mizeera sells at her fish-smoker's stall by the racks; no lodge room is built, and the guest mat is in the elders' hut, a home
+korydon	town	yes	trader-innkeeper: the elders' guest-house; inn-room: the elders' guest-house
+lilmoth	city	yes	trader-innkeeper: Stilt-hall tavern: fish, rice, ale and swamp spirits; buys food; inn-room: Rooms in the stilt-hall tavern, 10 gold a day
+lujei	village	no	trader-innkeeper: ferry families' cookhouse selling fish and eel (food sold at a door or stall; no room let for the night)
+mir-xal	town	yes	trader-innkeeper: stage inn with rooms; inn-room: room at the stage inn
+oju	village	yes	trader-innkeeper: hostel kitchen: fish, rice, ale; inn-room: a hostel bed on the long deck
+olvani	village	no	trader-innkeeper: a fish-seller selling salt-fish, dried eel and ale (food sold at a door or stall; no room let for the night)
+outpost-2-m68	outpost	yes	trader-innkeeper: the roadhouse: smoked meat and saltrice; inn-room: a room in the roadhouse
+outpost-23-m64	outpost	no	trader-innkeeper: the guards sell water, dried fish and bread (food sold at a door or stall; no room let for the night)
+outpost-9-m85	outpost	no	trader-innkeeper: the keepers sell smoked eel (food sold at a door or stall; no room let for the night)
+outpost-m14-m89	outpost	no	trader-innkeeper: a Naka-Desh fisher selling smoked gar and buying food (food sold at a door or stall; no room let for the night)
+outpost-m17-m97	outpost	no	trader-innkeeper: a Root-Folk hunter selling dried fish (food sold at a door or stall; no room let for the night)
+renhu	village	yes	trader-innkeeper: grilled fish, eel and rice at the guesthouse; inn-room: a room in the guesthouse
+sal-axan	village	no	trader-innkeeper: a village table with fish stew and ale (food sold at a door or stall; no room let for the night)
+seafalls	village	yes	trader-innkeeper: grilled fish and shellfish at the falls; inn-room: a room on the cliff platforms
+slough-point	village	yes	trader-innkeeper: the ferry tavern; inn-room: a room in the ferry tavern
+soulrest	city	yes	trader-innkeeper: harbour inn with rooms; inn-room: room at the harbour inn
+stormhold	city	yes	trader-innkeeper: a tavern on the bridge mounds; inn-room: a room above the bridge tavern
+surkina	village	no	trader-innkeeper: a farm wife selling saltrice cakes and smoked eel (food sold at a door or stall; no room let for the night)
+tapauo	hamlet	no	trader-innkeeper: Rice, fish and shellfish cooked for visitors; buys food (food sold at a door or stall; no room let for the night)
+tei-kur	village	no	trader-innkeeper: rice-and-fish seller at the granary (food sold at a door or stall; no room let for the night)
+tenmal	village	yes	trader-innkeeper: the long wayhouse; inn-room: a room in the wayhouse
+thorn	city	yes	trader-innkeeper: the dockside tavern, food and drink; inn-room: a rented room at the dockside tavern
+toklea	town	yes	trader-innkeeper: river-fork inn with rooms; inn-room: room at the river-fork inn
+truowa	city	yes	trader-innkeeper: the quay tavern; inn-room: the quay tavern
+tsonac	city	yes	trader-innkeeper: the quay lodging house; inn-room: a room at the quay lodging house
+uluo	town	yes	trader-innkeeper: Communal cook-house: fish, rice, shellfish; buys food; inn-room: A raft-house for travellers, 10 gold a day
+xi-inou	hamlet	yes	trader-innkeeper: the pilot's widow's lantern house: food, drink and a bed rented by the night; inn-room: a bunk above the lantern house
+yalugo	hamlet	no	trader-innkeeper: farm family selling grain and smoked fish (food sold at a door or stall; no room let for the night)
+yulca	town	yes	trader-innkeeper: the beached ship's tavern; inn-room: a berth in the beached ship

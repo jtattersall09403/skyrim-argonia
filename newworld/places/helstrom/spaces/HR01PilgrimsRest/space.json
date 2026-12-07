@@ -5,5 +5,7 @@
  "door_from": "helstrom.CXXX1XT5NDP6E76T932ZDN93N1",
  "parent": "exterior",
  "room": null,
- "added": true
+ "added": true,
+ "music": "tavern",
+ "music_why": "the Pilgrims' Rest, the lodging hall that lets mats and sells soup (design row 1): it plays Helstrom's tavern music (ANW_MUSTavern_helstrom), as Skyrim's inns play their tavern type while their city's houses play the town's (docs/research/skyrim/hall-music.md)"
 }

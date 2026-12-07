@@ -122,3 +122,92 @@ flute, no bright plucked tones; massed low log drums and bone clackers in a stea
 choir carrying the call slowly, a deep conch answering; low bowed strings and the drone beneath; a level that only
 grows a little; the rainforest kept only in a soft seed rattle; about 1 min 40 s, ending on the call's last note over
 the drone.
+
+**Made.** Six takes (Lyria 3.5, $0.60): four of the choir-led brief and two of a second brief led by the conch and
+bowed strings, which came out brighter and failed six and seven of the measures, so both tracks use the choir-led
+brief. Kept by `hall.py fit` against Helstrom's piece (factor off target, 1 on it):
+
+| Piece | Take | Length | Loudness range | Brightness | Onsets | Percussive | High register | Bass share | Mode | Tonal distance | Fails |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| hall-helstrom-1 | t1 | 1.09 | 1.67 | 1.16 | 0.88 | 0.99 | 0.95 | 0.66 | minor | 0.485 | loudness range, tonal distance |
+| hall-helstrom-2 | t1 | 1.01 | 1.29 | 1.19 | 0.96 | 0.83 | 1.27 | 0.68 | minor | 0.563 | tonal distance |
+
+Both sit on the hall relationship in length, register, density, drums and mode. Neither is as close to Helstrom's
+piece in key as Skyrim's halls are to their town's minor tracks (0.29 to 0.34): they are further off it (0.49, 0.56),
+which a fresh round could chase; the first also swings a little more than the target (6.5 LU against 3.9). The two
+lie 0.14 apart, against 0.26 between Skyrim's two hall tracks.
+
+## 4. Tavern music
+
+The owner, chat, 2026-12-07: "Sounds like we should have tavern music too! Analyse skyrim's (the actual file) and
+design our own equivalent. Think about what an Argonian culture would have for it's tavern-equivalent music."
+
+**As recorded.** An inn sets a tavern type on its interior cell, as a hall sets the hall type. There are two:
+
+- `MUSTavern` (0622AB: priority 55, cycling, no fade), tracks MUS_Tavern_01 and 02, in the inns of the towns and
+  villages with no music of their own: the Sleeping Giant (Riverwood), Dead Man's Drink (Falkreath), the Windpeak
+  (Dawnstar), Moorside (Morthal), the Frozen Hearth (Winterhold), the Frostfruit (Rorikstead), Vilemyr (Ivarstead),
+  Four Shields (Dragon Bridge), Old Hroldan, Nightgate and the Lost Man's Reprieve;
+- `MUSTavernB` (017035: the same settings), tracks MUS_Tavern_03, 04 and 05, in the walled cities' inns (the Bannered
+  Mare and the Drunken Huntsman, the Winking Skeever, Candlehearth Hall, the New Gnisis Cornerclub, the Bee and Barb,
+  the Silver-Blood Inn) and the Retching Netch on Solstheim.
+
+Priority 55 is the weakest of the room types (the hall's is 47, the town's 48): a tavern's music gives way to any
+other type asked for at once. A third type, `MUSTavernSILENCE` (10486D, priority 54, ducking the playing track by
+60 dB, three 30 s silences), is named by no cell or location; what adds it was not traced.
+
+**Measured** (`python3 -m tools.newworld.music.hall relation --kind tavern`; numbers in
+`newworld/sources/music/tavern_relation.json`):
+
+| Track | Length (s) | LUFS | Loudness range (LU) | Key found | Brightness (Hz) | Onsets a second | Percussive share | Power under 150 Hz | Width (side/mid) |
+|---|---|---|---|---|---|---|---|---|---|
+| MUS_Tavern_01 (village inns) | 181.1 | -30.0 | 3.0 | B flat major | 369 | 1.77 | 0.092 | 0.105 | 0.175 |
+| MUS_Tavern_02 (village inns) | 148.1 | -29.6 | 4.7 | C major | 556 | 2.28 | 0.098 | 0.16 | 0.284 |
+| MUS_Tavern_03 (city inns) | 201.3 | -27.2 | 5.7 | A minor | 242 | 1.61 | 0.276 | 0.34 | 0.162 |
+| MUS_Tavern_04 (city inns) | 192.9 | -25.6 | 6.8 | G minor | 288 | 0.96 | 0.085 | 0.623 | 0.171 |
+| MUS_Tavern_05 (city inns) | 190.3 | -25.4 | 3.6 | A minor | 299 | 1.73 | 0.196 | 0.422 | 0.197 |
+| town day tracks, mean | 264.0 | -25.0 | 13.4 | half major, half minor | 512 | 1.61 | 0.088 | 0.115 | 0.635 |
+
+Every tavern track opens on about two seconds of silence and then starts at once, and ends 31 to 52 dB under its
+middle, where the town tracks fade in from near silence and fade out to 49 to 80 dB under. The onset pulse the tool
+finds is weak in the village pair (0.31 and 0.35 against the towns' 0.79 to 0.94), so a tempo is not stated. Tonal
+distance from the town tracks: 0.27 to 0.56 to the nearest, unrelated (0.68 to 0.76) to the furthest.
+
+**In plain words.** Against the town's music, a tavern's is about two thirds as long, steady (a third of the loudness
+range: it neither swells nor drops), two thirds as bright, as busy in notes, about 1.7 times as percussive, and 2.6 LU
+quieter. Above all it is narrow: a third of the town's stereo width, close to mono, the sound of a few players in one
+corner of the room rather than an orchestra around the listener, and it starts and stops like a tune played, not a
+score faded in. The village inns' pair is in major keys and lighter; the city inns' three are minor, darker and
+heavier in the bass. No one listened to the tracks for this: that the tavern tracks sound like a small band in the
+room is read from their width, their steadiness and their clean starts and ends, not heard.
+
+**Ours.** The records give no house band, bard or lodge song (searched: the lore, the world database, every place's
+design and people), so the band is built from what the lore gives Argonians and Black Marsh:
+
+- the sinew bow-harp, the hollow-log drum and chimes of the Kothringi, whose music was "central" and played at feasts
+  for Argonians (story/lore/topics/lost-peoples.md:21-30); chimes of bone, stone and metal on the eaves and on
+  Bright-Throat headgear (material-culture.md:234; loading-facts.md:421);
+- the vossa-satl, frog pipes: a valved wooden clam-shell from jaw-harp to pipe-organ size, a luxury of the well-off
+  (material-culture.md:176-182; loading-facts.md:864);
+- songs: the grave-singer's final song, the egg-tender's lullaby, the elders who carry the tribes' songs
+  (material-culture.md:232; loading-facts.md:146, 645);
+- the thumb piano, rattles and humming voices of our own score's palette; no flute (the owner, above).
+
+Helstrom's three lodges (the Boatmen's Lodge, `01Ship`; the Stew Pot, `StewPot`; the Pilgrims' Rest,
+`HR01PilgrimsRest`) play three pieces, as Skyrim's city inns play three: one led by the bow-harp (a 6/8 dance), one by
+the frog pipes (a slow, humorous sway over a thumb-piano figure), one by low humming voices in call and answer (a
+late-night song); each close and dry, near mono, steady, about 2 min 5 s, built at -24.3 LUFS (Helstrom's level less
+the gap). A city's lodges take pieces made from the city's piece; a town's or village's lodges share their region's
+pieces made from the region's town piece, as the town pieces are shared.
+
+**Made.** Six takes (Lyria 3.5, $0.60), two a piece, kept by `hall.py fit --kind tavern` against Helstrom's piece (factor off target, 1 on it):
+
+| Piece | Lead | Take | Length | Loudness range | Brightness | Onsets | Percussive | Width | Tonal distance | Fails |
+|---|---|---|---|---|---|---|---|---|---|---|
+| tavern-helstrom-1 | bow-harp | t2 | 0.99 | 0.93 | 1.10 | 1.20 | 0.71 | 0.71 | 0.389 | none |
+| tavern-helstrom-2 | frog pipes | t2 | 1.03 | 0.97 | 1.40 | 1.30 | 0.24 | 1.84 | 0.302 | percussive, width |
+| tavern-helstrom-3 | voices | t1 | 1.00 | 2.44 | 0.61 | 1.09 | 0.79 | 0.91 | 0.403 | loudness range, brightness |
+
+The bow-harp dance passes every measure. The frog-pipe piece has a quarter of the target's percussion and nearly
+twice its width (its other take failed three measures); the late-night song swings more than the target and is
+darker. Each is the nearer of its two takes.

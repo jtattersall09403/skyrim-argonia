@@ -16,7 +16,8 @@ are only the shared palette plus each piece's own brief (`style` + `axes`), and 
 
 ## The shared palette (in every prompt, word for word)
 
-- **Instruments:** breathy cane reed flutes, plucked wooden tongue drum and thumb piano, hollow log drums, bone and
+- **Instruments:** low breathy reed pipes (never a high, floaty flute; the pieces made before 2026-12-07 were made
+  with breathy cane reed flutes), plucked wooden tongue drum and thumb piano, hollow log drums, bone and
   wooden clackers, conch-shell horns, low bowed strings over a deep held drone, and a low wordless choir that hums
   and throat-sings. No words, no synths, no electric guitar, no drum kit.
 - **Production:** warm, spacious, a humid reverb like a canopy at night, organic, cinematic.
@@ -167,6 +168,25 @@ its promise list). Worked, Helstrom: its piece measures B flat major, 437 Hz, 1.
 two pieces are briefed in G minor at 64 BPM, nearly all below middle C, massed low log drums and bone clackers with
 the low choir carrying the call and a deep conch answering, steady, about 1 min 40 s, built at -19.3 LUFS.
 
+## Tavern music
+
+Skyrim's inns set a tavern type on their rooms (MUSTavern in the villages' inns, MUSTavernB in the walled cities':
+priority 55, no fade; measured: [tavern music](../research/skyrim/hall-music.md#4-tavern-music)). Against the
+town's tracks a tavern's are two thirds as long, steady (a third of the loudness range), two thirds as bright, as
+busy, 1.7 times as percussive, 2.6 LU quieter, and nearly mono: a few players in the corner of the room, starting
+and stopping like a tune played. The numbers are in `newworld/sources/music/tavern_relation.json`.
+
+Ours: a place's lodges, inns and eating houses (`"music": "tavern"` in their `space.json`) play its tavern pieces
+(`tavern-<place>-1..3`, role `tavern music`), made by the same exercise as hall music (`hall.py target --kind
+tavern`, `fit --kind tavern`), each with a `production` that replaces the score's spacious reverb with a close, dry
+small room (`fal_pending.py style`). The band is built from what the lore gives Argonians: the Kothringi sinew
+bow-harp, log drums and chimes, the vossa-satl (frog pipes), songs carried by voices, the thumb piano and rattles; no
+flute. Each piece names a different lead. A city's lodges have pieces of their own; a town's or village's share their
+region's. Worked, Helstrom (the Boatmen's Lodge, the Stew Pot, the Pilgrims' Rest): a bow-harp dance in 6/8, a
+frog-pipe sway over a thumb-piano figure, and a late-night song of humming voices, about 2 min 5 s each, at -24.3 LUFS.
+A place owes it from its draft by the at-draft row `tavern-music` (newworld/sources/music/tavern_sweep.tsv: every
+place whose record lets a room for the night, or sells food and drink in a city or town).
+
 ## The slots, and how the owner swaps in his own file
 
 Every role is a **slot**: one fixed file, `music/argonia/<slot>.wav`. The game's music records point at slots, never
@@ -228,14 +248,16 @@ Ours (`tools/ArgoniaPlugin/NewWorldMusic.cs`, data `newworld/sources/music/recor
   types (49), as Skyrim's MUSTownTest: a lower number wins, so the place's piece takes over as the player walks in
   instead of waiting out the land's track and its spacer. The read-back's `music` rows check that every cell of every city and town sets its type, and
   that priority;
-- each place with made hall pieces has a hall type `ANW_MUSHall_<place>` (0x0901E2 + h, h the place's order among
-  the places with hall pieces in pieces.json), a copy of Skyrim's MUSCastle (priority 47, cycling, no fade, no spacer)
-  holding its hall pieces, which play at every hour;
+- each place with made hall pieces has a hall type `ANW_MUSHall_<place>` (0x0901E2 + h, to 0x0901F0, h the place's
+  order among the places with hall pieces in pieces.json), a copy of Skyrim's MUSCastle (priority 47, cycling, no
+  fade, no spacer) holding its hall pieces, which play at every hour; and each with made tavern pieces a tavern type
+  `ANW_MUSTavern_<place>` (0x0901F1 + t, to 0x0901FF), a copy of Skyrim's MUSTavernB (priority 55, cycling, no fade);
 - every room of a place (the place build, `Write.RoomMusic`) plays the place's own type (its music region's, else the
   land's), never its source cell's type: those carry Skyrim's tracks or King of the Murkmire's copy of them. A room
   copied from a dungeon cell (Skyrim's MUSDungeon, MUSDungeonCave, MUSDungeonFort, MUSDungeonIce or MUSDread) plays
   `ANW_MUSDungeon` (records.json `dungeon`: explore-night and explore-hist, Skyrim's MUSDungeon as the template). A
-  room whose use differs from its source cell's says it in its `space.json` (`"music": "hall"` for a seat of rule,
+  room whose use differs from its source cell's says it in its `space.json` (`"music": "tavern"` for a lodge, inn or eating house,
+  which plays the place's tavern type once its tavern pieces are made; `"music": "hall"` for a seat of rule,
   as Helstrom's Xanmeer, which plays the place's hall type once its hall pieces are made and the place's own type
   until then; `"music": "place"` for a temple copied from a dungeon; `"music": "dungeon"` for a dark room copied from
   a house). A traders' holding cell has none, as Skyrim's. `python3 -m tools.places.room_music` and the place check

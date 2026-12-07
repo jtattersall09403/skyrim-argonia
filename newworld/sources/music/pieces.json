@@ -1,6 +1,6 @@
 {
   "about": "The Black Marsh soundtrack: one original piece per role of a classic open-world RPG score (theme, 8 exploration, 7 battle, 3 stings). docs/design/music.md. Each prompt = the shared style + the piece's axes. Audio is generated, never committed; each piece names one reference track (reference) and the feel it is written to (feel); prompts carry only `style` + `axes`, never a reference; the manifest keeps every take.",
-  "style": "Original instrumental game soundtrack for a tropical swamp jungle province of reptilian people. Shared palette: breathy cane reed flutes, plucked wooden tongue-drum and thumb-piano tones, hollow log drums, bone and wooden clackers, conch shell horns, low bowed strings and a deep sustained drone, wordless low throat-singing and humming choir (no words, no lyrics). Recurring signature motif: a four-note call that rises a perfect fourth, then falls a half step and a whole step and holds. Production: warm, spacious, humid reverb like a canopy at night, analog warmth, no modern synths, no electric guitar, no drum kit, no lyrics, cinematic and organic.",
+  "style": "Original instrumental game soundtrack for a tropical swamp jungle province of reptilian people. Shared palette: low breathy reed pipes (never a high, floaty flute), plucked wooden tongue-drum and thumb-piano tones, hollow log drums, bone and wooden clackers, conch shell horns, low bowed strings and a deep sustained drone, wordless low throat-singing and humming choir (no words, no lyrics). Recurring signature motif: a four-note call that rises a perfect fourth, then falls a half step and a whole step and holds. Production: warm, spacious, humid reverb like a canopy at night, analog warmth, no modern synths, no electric guitar, no drum kit, no lyrics, cinematic and organic.",
   "pieces": [
     {
       "id": "theme",
@@ -1466,6 +1466,177 @@
           "score": 0.905,
           "fails": [
             "tonal_distance"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tavern-helstrom-1",
+      "role": "tavern music",
+      "region": "murkwood",
+      "place": "helstrom",
+      "town_piece": "city-helstrom",
+      "minutes": 2.08,
+      "axes": "Lodge music for the eating house and lodgings of a great ancient capital in a sacred tree forest, played by a few musicians in the room for people eating stew and drinking in the evening, about 2 minutes 5 seconds; one steady level throughout, no swells, no quiet passage; no flute of any kind. D minor, 104 BPM, a lilting dance in 6/8. Lead: a plucked sinew bow-harp with a low, woody tone plays the four-note call as a dance tune and varies it; a hand-beaten hollow log drum and dry bone clackers keep the dance; strings of bone, stone and metal chimes shiver on the off-beats. Mood: warm, sociable, a little rowdy.",
+      "production": "Production: close and dry, three or four players in the corner of a small timber room, nearly mono, little reverb; the tune starts straight in and ends on its last chord.",
+      "brief": "The lodges of Helstrom (the Boatmen's Lodge, the Stew Pot, the Pilgrims' Rest): what a few Argonian musicians play in the room, led by bow-harp, as Skyrim's tavern tracks stand to their town's (newworld/sources/music/tavern_relation.json): two thirds of the length, a third of the loudness range, two thirds the brightness, as many notes, 1.7 times as percussive, nearly mono, 2.6 LU quieter. Grounded in Kothringi music: sinew bow-harps, hollow log drums and chimes, played at feasts for Argonians (story/lore/topics/lost-peoples.md:21-30).",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the rainforest kept only in the dorian-tinged minor",
+        "own": "Helstrom's lodges, led by bow-harp"
+      },
+      "target_lufs": -24.3,
+      "kept": "t2",
+      "measured": {
+        "seconds": 124.2,
+        "lufs": -12.2,
+        "true_peak": 0.5,
+        "pulse_bpm": 52,
+        "key": "D minor",
+        "key_fit": 0.83,
+        "centroid_hz": 330,
+        "onsets_per_s": 2.29,
+        "loudness_by_tenth_db": [
+          -14.0,
+          -12.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -12.0,
+          -12.0,
+          -11.0,
+          -11.0,
+          -12.0
+        ],
+        "hall_fit": {
+          "off": {
+            "seconds": 0.99,
+            "lra_lu": 0.93,
+            "centroid_hz": 1.1,
+            "onsets_per_s": 1.2,
+            "percussive": 0.71,
+            "side_mid": 0.71
+          },
+          "bass_share": 0.393,
+          "mode": "minor",
+          "tonal_distance": 0.389,
+          "score": 1.045,
+          "fails": []
+        }
+      }
+    },
+    {
+      "id": "tavern-helstrom-2",
+      "role": "tavern music",
+      "region": "murkwood",
+      "place": "helstrom",
+      "town_piece": "city-helstrom",
+      "minutes": 2.08,
+      "axes": "Lodge music for the eating house and lodgings of a great ancient capital in a sacred tree forest, played by a few musicians in the room for people eating stew and drinking in the evening, about 2 minutes 5 seconds; one steady level throughout, no swells, no quiet passage; no flute of any kind. A minor, 84 BPM, a slow sway in 4. Lead: frog pipes, a polished wooden shell organ whose valved chambers give a buzzing, croaking, reedy chord like a small pipe organ, holding a low drone and sounding the four-note call; a thumb piano plays a quick figure over it; soft gourd rattles and a muffled log drum. Mood: easy, humorous, unhurried.",
+      "production": "Production: close and dry, three or four players in the corner of a small timber room, nearly mono, little reverb; the tune starts straight in and ends on its last chord.",
+      "brief": "The lodges of Helstrom (the Boatmen's Lodge, the Stew Pot, the Pilgrims' Rest): what a few Argonian musicians play in the room, led by frog pipes, as Skyrim's tavern tracks stand to their town's (newworld/sources/music/tavern_relation.json): two thirds of the length, a third of the loudness range, two thirds the brightness, as many notes, 1.7 times as percussive, nearly mono, 2.6 LU quieter. Grounded in the vossa-satl, frog pipes, a valved wooden clam-shell from jaw-harp to pipe-organ size, a luxury of the well-off (story/lore/topics/material-culture.md:176-182).",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the rainforest kept only in the dorian-tinged minor",
+        "own": "Helstrom's lodges, led by frog pipes"
+      },
+      "target_lufs": -24.3,
+      "kept": "t2",
+      "measured": {
+        "seconds": 128.4,
+        "lufs": -11.7,
+        "true_peak": -0.1,
+        "pulse_bpm": 86,
+        "key": "D minor",
+        "key_fit": 0.9,
+        "centroid_hz": 421,
+        "onsets_per_s": 2.48,
+        "loudness_by_tenth_db": [
+          -12.0,
+          -11.0,
+          -12.0,
+          -12.0,
+          -11.0,
+          -12.0,
+          -12.0,
+          -11.0,
+          -11.0,
+          -14.0
+        ],
+        "hall_fit": {
+          "off": {
+            "seconds": 1.03,
+            "lra_lu": 0.97,
+            "centroid_hz": 1.4,
+            "onsets_per_s": 1.3,
+            "percussive": 0.24,
+            "side_mid": 1.84
+          },
+          "bass_share": 0.032,
+          "mode": "minor",
+          "tonal_distance": 0.302,
+          "score": 2.696,
+          "fails": [
+            "percussive",
+            "side_mid"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tavern-helstrom-3",
+      "role": "tavern music",
+      "region": "murkwood",
+      "place": "helstrom",
+      "town_piece": "city-helstrom",
+      "minutes": 2.08,
+      "axes": "Lodge music for the eating house and lodgings of a great ancient capital in a sacred tree forest, played by a few musicians in the room for people eating stew and drinking in the evening, about 2 minutes 5 seconds; one steady level throughout, no swells, no quiet passage; no flute of any kind. E minor, 72 BPM, a late-night song in 4. Lead: two or three low wordless voices humming in call and answer, one voice sings the four-note call and the others answer it; a soft log drum, a plucked bow-harp under them, a few chimes. Mood: tired, close, companionable, near midnight.",
+      "production": "Production: close and dry, three or four players in the corner of a small timber room, nearly mono, little reverb; the tune starts straight in and ends on its last chord.",
+      "brief": "The lodges of Helstrom (the Boatmen's Lodge, the Stew Pot, the Pilgrims' Rest): what a few Argonian musicians play in the room, led by voices, as Skyrim's tavern tracks stand to their town's (newworld/sources/music/tavern_relation.json): two thirds of the length, a third of the loudness range, two thirds the brightness, as many notes, 1.7 times as percussive, nearly mono, 2.6 LU quieter. Grounded in songs carried by elders, the grave-singer's final song and the egg-tender's lullaby (story/lore/topics/material-culture.md:232; story/lore/topics/loading-facts.md:146, 645).",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the rainforest kept only in the dorian-tinged minor",
+        "own": "Helstrom's lodges, led by voices"
+      },
+      "target_lufs": -24.3,
+      "kept": "t1",
+      "measured": {
+        "seconds": 125.4,
+        "lufs": -13.2,
+        "true_peak": -0.0,
+        "pulse_bpm": 74,
+        "key": "D minor",
+        "key_fit": 0.96,
+        "centroid_hz": 183,
+        "onsets_per_s": 2.07,
+        "loudness_by_tenth_db": [
+          -16.0,
+          -12.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -10.0,
+          -10.0,
+          -17.0
+        ],
+        "hall_fit": {
+          "off": {
+            "seconds": 1.0,
+            "lra_lu": 2.44,
+            "centroid_hz": 0.61,
+            "onsets_per_s": 1.09,
+            "percussive": 0.79,
+            "side_mid": 0.91
+          },
+          "bass_share": 0.654,
+          "mode": "minor",
+          "tonal_distance": 0.403,
+          "score": 1.803,
+          "fails": [
+            "lra_lu",
+            "centroid_hz"
           ]
         }
       }

@@ -593,9 +593,10 @@ def check_plugin(ctx) -> list[str]:
         from tools.places import room_music
         mine_rooms = {i.get("edid") for i in ctx["plan"].get("interiors") or []}
         bad += [f for f in room_music.faults(Path(ctx["esp"]).read_bytes()) if f.split(":", 1)[0] in mine_rooms]
-        halls = {i.get("edid"): ctx["plan"].get("place_id") for i in ctx["plan"].get("interiors") or [] if i.get("music") == "hall"}
-        if halls:
-            bad += room_music.hall_faults(Path(ctx["esp"]).read_bytes(), halls)
+        kinds = {i.get("edid"): (i["music"], ctx["plan"].get("place_id")) for i in ctx["plan"].get("interiors") or []
+                 if i.get("music") in room_music.KIND_IDS}
+        if kinds:
+            bad += room_music.kind_faults(Path(ctx["esp"]).read_bytes(), kinds)
         from tools.places import portals
         bad += [f for f in portals.faults(Path(ctx["esp"]).read_bytes()) if f.split(":", 1)[0] in mine_rooms]
     return bad
