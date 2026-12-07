@@ -311,6 +311,8 @@ def test_commit_writes_strokes_as_agent_edits_and_spares_the_owners_rows(tmp_pat
                                         "before": b}], [mv(c, -5)]], "snapshots": {"x": []}, "n": 0}
     with pytest.raises(ValueError):
         verbs.commit("jal-veesa", dict(sess), [], places=places)
+    with pytest.raises(ValueError):                          # a stray flag is no reason
+        verbs.commit("jal-veesa", dict(sess), ["--help"], places=places)
     res = verbs.commit("jal-veesa", sess, ["-m", "seat a"], places=places)
     assert res["left_for_owner"] == [{"stroke": 3, "owner_rows": [c["id"]], "why": "refused: it carries no note it answers"}]
     assert "REFUSED" in res["warning"]

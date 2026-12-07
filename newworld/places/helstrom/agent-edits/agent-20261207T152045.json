@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261207T152045",
+ "place_id": "helstrom",
+ "name": "F020: the South Gate's great rock moved 2.3 m west so the palisade ends against its foot, not under its overhang",
+ "at": "2026-12-07T15:20:45Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.N77C8SW1KCZADZEZ7N673NHY1G",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77396.63,
+     54837.6,
+     49.17
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 8,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77624.23,
+     54871.2,
+     49.17
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 8,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T15:20:45Z"
+  }
+ ]
+}

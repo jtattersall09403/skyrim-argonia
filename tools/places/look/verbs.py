@@ -1416,7 +1416,7 @@ def commit(place: str, sess: dict, args: list[str], places=None, bundles=None) -
             del args[i:i + 2]
             answers, lead = (val, lead) if flag == "--answers" else (answers, val)
     why = " ".join(a for a in args if a not in ("-m", "--m")).strip()
-    if not why:
+    if not why or why.startswith("-"):     # a stray flag (--help) is no reason: refused, never saved as the why
         raise ValueError('commit needs -m "<why>"')
     if not sess["strokes"]:
         return {"committed": 0, "why": "the session has no strokes"}
