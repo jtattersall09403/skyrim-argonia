@@ -69,6 +69,7 @@ The operation numbers are QuestForm.cs's (tools/ArgoniaPlugin); a number not lis
 ;                               and then one such is taken (the first the inventory lists); a bought potion is never taken
 ; 65 PlayScene                  What: the scene; started (it waits for its actors if they are in another scene)
 ; 66 IfAlive                    What: the person; Num: 1 alive, 0 dead; guards the next row: it runs only if that holds
+; 67 EvaluatePackage            What: the person; chooses her package again now (a stage that frees or posts her)
 ;                       (Fade and ShowChoice wait for the screen or the player: the only rows that do)
 
 Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, ObjectReference speaker = None) Global
@@ -277,6 +278,8 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 			If (w as Actor).IsDead() == (n == 1)
 				i += 1
 			EndIf
+		ElseIf o == 67
+			(w as Actor).EvaluatePackage()
 		ElseIf o == 34
 			a = speaker as Actor
 			If a && !a.IsDead()

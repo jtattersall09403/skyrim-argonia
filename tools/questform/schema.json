@@ -204,6 +204,12 @@
             "required": ["stage", "to"],
             "properties": {"stage": {"$ref": "#/$defs/stage"}, "to": {"$ref": "#/$defs/id"}}
           },
+          "waits": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "at"],
+            "properties": {"from": {"$ref": "#/$defs/stage"}, "to": {"$ref": "#/$defs/stage"}, "at": {"type": "string"}}
+          },
           "name": {"$ref": "#/$defs/text"},
           "destination": {"$ref": "#/$defs/text"},
           "text": {"$ref": "#/$defs/text"},

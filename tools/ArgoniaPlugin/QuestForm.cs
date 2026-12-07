@@ -46,7 +46,7 @@ static class QuestForm
             LeaveFaction = 41, AddPerk = 42, RemovePerk = 43, MarkOnMap = 44, SetBounty = 45, OwnRoom = 46, RaiseSkill = 47, OpenRecipe = 48,
             LearnIngredient = 49, Kill = 50, Fade = 51, CharacterMenu = 52, ShowChoice = 53, IfChoice = 54,
             StartFight = 55, EndFight = 56, PlayShader = 57, PlaySound = 58, StopOther = 59,
-            BringToPlayer = 60, SendHome = 61, StartOther = 62, StartTimer = 63, IfMadePotion = 64, PlayScene = 65, IfAlive = 66;
+            BringToPlayer = 60, SendHome = 61, StartOther = 62, StartTimer = 63, IfMadePotion = 64, PlayScene = 65, IfAlive = 66, EvaluatePackage = 67;
         public static readonly Dictionary<string, int> OfResult = new()
         {
             ["set_stage"] = SetStage, ["give_item"] = GiveItem, ["take_item"] = TakeItem, ["give_gold"] = GiveGold, ["take_gold"] = TakeGold,
@@ -77,6 +77,9 @@ static class QuestForm
     public const string HeldPackage = "DefaultStayAtEditorLocation", HeldStayId = "ARG_HeldStayAtEditorLocation";
     // a held person freed walks out and away on a copy of Bethesda's freed captives' travel package
     public static readonly FormKey FreedCopy = FormKey.Factory("0CA34D:Skyrim.esm");   // dunFellglow_PrisonersFlee
+    // a person waiting at her post on a stage window: a copy of Bethesda's quest-giver's stage-gated sandbox
+    public static readonly FormKey WaitsCopy = FormKey.Factory("04B2C5:Skyrim.esm");   // MG02TolfdirSandboxSaarthal
+    public const uint WaitsRing = 128;   // she keeps within this ring of her post (MG02's 512 is a ruin's hall; a table's room is small)
     // Bethesda's caged prisoner's stand (dunFellglow_CagedPrisonerStandStill): its interrupts are the held stay's, so no
     // fight nearby, hello or corpse takes a held person off her stay to watch it
     public static readonly FormKey CagedStand = FormKey.Factory("09362C:Skyrim.esm");
@@ -193,7 +196,7 @@ static class QuestForm
         }
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Quest(c, b); Survey.Lap("build: quest " + b.Qid); }
         Survey.Lap("build: quests");
-        foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Lines(c, b); }
+        foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Lines(c, b); Waits(c, b); }
         Survey.Lap("build: lines");
         foreach (var b in c.Quests.Values) { c.Q = b.Qid; c.Cur = b; Triggers(c, b); }
         Survey.Lap("build: triggers");
@@ -1459,13 +1462,30 @@ static class QuestForm
     }
     /// Whether a walk over the winning navmeshes joins two spots: from the triangle nearest one to the triangle nearest the
     /// other, across the triangles' shared edges and the edge links between navmeshes.
-    static bool Walk(Ctx c, (FormKey world, FormKey cell, bool interior) space, P3Float a, P3Float b)
+    // a person's width: a walk through a gap narrower than this is no walk for a person (place-streets: a gap between two
+    // pieces narrower than a person, about 60 units, is a trap); Skyrim's pathing takes no edge narrower than its actor
+    public const float PersonWidth = 60;
+    static readonly Dictionary<FormKey, HashSet<int>> rims = [];
+    /// The vertices on a navmesh's open rim: the ends of its edges with no triangle and no link beyond.
+    static HashSet<int> Rim(FormKey k, NavLite d)
+    {
+        if (rims.TryGetValue(k, out var r)) return r;
+        r = [];
+        foreach (var t in d.T)
+        {
+            var e = new[] { (int)t.e0, (int)t.e1, (int)t.e2 }; var vs = new[] { t.a, t.b, t.c };
+            for (var k2 = 0; k2 < 3; k2++) if (e[k2] < 0) { r.Add(vs[k2]); r.Add(vs[(k2 + 1) % 3]); }
+        }
+        return rims[k] = r;
+    }
+    /// A walk over navmesh from a to b; with `width`, only across edges at least that wide (a person's way, not a mouse's).
+    static bool Walk(Ctx c, (FormKey world, FormKey cell, bool interior) space, P3Float a, P3Float b, float width = 0)
     {
         var t0 = System.Diagnostics.Stopwatch.GetTimestamp();
-        try { return WalkImpl(c, space, a, b); }
+        try { return WalkImpl(c, space, a, b, width); }
         finally { Survey.Spend("walk", t0); }
     }
-    static bool WalkImpl(Ctx c, (FormKey world, FormKey cell, bool interior) space, P3Float a, P3Float b)
+    static bool WalkImpl(Ctx c, (FormKey world, FormKey cell, bool interior) space, P3Float a, P3Float b, float width)
     {
         (FormKey, int)? Near(P3Float p) =>
             NearestMesh(c.Mods, Neighbours(c.Grid, space.cell, space.world, space.interior, p), p) is { } m ? (m, NearestTriangle(c, m, p).tri) : null;
@@ -1479,9 +1499,17 @@ static class QuestForm
             if (!navs.TryGetValue(m, out var nv) || Lite(m, nv) is not { } d || i < 0 || i >= d.T.Length) continue;
             var t = d.T[i];
             var e = new[] { (int)t.e0, (int)t.e1, (int)t.e2 };   // flag bits 0-2: that edge is a link to another navmesh
+            var vs = new[] { t.a, t.b, t.c };
             for (var k = 0; k < 3; k++)
             {
                 if (e[k] < 0) continue;
+                // a pinch: an edge shorter than the width whose both ends lie on the mesh's open rim (a doorway, a gap
+                // between two cut-outs), where a short edge inside open ground has room round it
+                if (width > 0 && Rim(m, d) is { } rim && rim.Contains(vs[k]) && rim.Contains(vs[(k + 1) % 3]))
+                {
+                    P3Float p = d.V[vs[k]], q = d.V[vs[(k + 1) % 3]];
+                    if (MathF.Sqrt((p.X - q.X) * (p.X - q.X) + (p.Y - q.Y) * (p.Y - q.Y)) < width) continue;
+                }
                 (FormKey, int) n = (t.flags & (1 << k)) != 0
                     ? (e[k] < d.L.Length ? d.L[e[k]] : default)
                     : (m, e[k]);
@@ -1499,7 +1527,8 @@ static class QuestForm
     // to Very Aggressive inside its ring; brave at least, so it fights on.
     // A held person freed: from her stage on she walks out of her cage and away to a ref of the form, as Bethesda's freed
     // captives do (dunFellglow_PrisonersFlee 0CA34D: a travel package to a marker, on GetStage at least the release's;
-    // captivestudy freed). It stands first among her base's packages, so it wins over her stay from that stage on.
+    // captivestudy freed). It stands first among her base's packages, so it wins over her stay from that stage on, and
+    // the freeing stage re-evaluates her package (Fellglow's release fragment calls EvaluatePackage on each prisoner).
     static void Freed(Ctx c, Built b)
     {
         foreach (var r in b.Refs.Values)
@@ -1508,6 +1537,17 @@ static class QuestForm
             var held = r.Json.TryGetProperty("held", out var hj) && hj.ValueKind == JsonValueKind.True;
             if (!held) throw c.No("freed", $"{r.Id}: freed is the second half of a held person, and {r.Id} is not held");
             var to = PlacedRef(c, b, S(fr, "to"), $"{r.Id}'s freed");
+            // her walk out: from her spot to the marker over the walking mesh, or the travel package finds no way and
+            // she stands in her open cage
+            if (c.Wheres.TryGetValue(r.Placed, out var from) && c.Wheres.TryGetValue(to, out var end))
+            {
+                if (!Walk(c, (from.World, from.Cell, from.Interior), from.Pos, end.Pos))
+                    throw c.No("freed", $"{r.Id}: no walk over navmesh from her spot ({from.Pos.X:F0},{from.Pos.Y:F0},{from.Pos.Z:F0}) to {S(fr, "to")} ({end.Pos.X:F0},{end.Pos.Y:F0},{end.Pos.Z:F0})");
+                // a cage's doorway in the walking mesh narrower than a person holds her in as its bars do
+                if (!Walk(c, (from.World, from.Cell, from.Interior), from.Pos, end.Pos, PersonWidth))
+                    throw c.No("freed", $"{r.Id}: the walk from her spot to {S(fr, "to")} passes a gap in the walking mesh narrower than a person ({PersonWidth:F0}): widen the cage's doorway in the place's walking mesh (a walk zone through it, place-streets)");
+                Console.WriteLine($"questform {c.Q}: {r.Id} walks when freed from {from.Pos.X:F0},{from.Pos.Y:F0} to {S(fr, "to")} at {end.Pos.X:F0},{end.Pos.Y:F0}, a walk over navmesh joins them");
+            }
             var src = c.Mods[0].Packages.FirstOrDefault(p => p.FormKey == FreedCopy) ?? throw c.No("freed", "vanilla dunFellglow_PrisonersFlee is not in the load order");
             var p = src.Duplicate(c.Key($"pack:{b.Qid}:freed:{r.Id}"));
             p.EditorID = $"{b.Edid}_Freed_{Slug(r.Id)}";
@@ -1519,6 +1559,41 @@ static class QuestForm
             c.Mod.Packages.Add(p);
             var n = c.Mod.Npcs.FirstOrDefault(x => x.FormKey == c.Key($"npc:{r.Id}")) ?? throw c.No("freed", $"{r.Id}: freed is for a new person of ours");
             n.Packages.Insert(0, p.ToLink());
+            // the stage that frees her makes her choose her package again at once, as Fellglow's release stage does for
+            // each prisoner (QF_dunFellglowKeepQST Fragment_12): left to the engine's own next look she stands on
+            Add(b.Own, I(fr, "stage"), new Row(Op.EvaluatePackage, r.Placed, 0));
+        }
+    }
+
+    // A person the player comes back to waits at her post while the quest's stages from..to are open, whatever her
+    // routine says, as Skyrim's quest-givers do: an alias package on the quest's stage window, a sandbox within a small
+    // ring of a ref (MG02TolfdirSandboxSaarthal 04B2C5, TG01BrynjolfRemainsAtFlagon 0A2797), after the alias's force-greet
+    // so a greeting still walks her up; the window's first stage, and the stage after it, make her choose again at once
+    // (MG02's and TG01's stage fragments call EvaluatePackage). Her routine is her base's own and comes back after.
+    static void Waits(Ctx c, Built b)
+    {
+        foreach (var r in b.Refs.Values)
+        {
+            if (!r.Json.TryGetProperty("waits", out var w)) continue;
+            if (!r.Npc) throw c.No("waits", $"{r.Id}: waits is for a person");
+            var atId = S(w, "at");
+            var at = atId.Contains(':') ? FormKey.Factory(atId) : PlacedRef(c, b, atId, $"{r.Id}'s post");
+            int from = I(w, "from"), to = I(w, "to");
+            var src = c.Mods[0].Packages.FirstOrDefault(x => x.FormKey == WaitsCopy) ?? throw c.No("waits", "vanilla MG02TolfdirSandboxSaarthal is not in the load order");
+            var p = src.Duplicate(c.Key($"pack:{b.Qid}:waits:{r.Id}"));
+            p.EditorID = $"{b.Edid}_Waits_{Slug(r.Id)}";
+            p.OwnerQuest.SetTo(b.Q.FormKey);
+            p.Conditions.Clear();
+            p.Conditions.Add(Cond(StageData(b.Q.FormKey), CompareOperator.GreaterThanOrEqualTo, from));
+            p.Conditions.Add(Cond(StageData(b.Q.FormKey), CompareOperator.LessThanOrEqualTo, to));
+            var target = new LocationTarget(); target.Link.SetTo(at);
+            p.Data.Values.OfType<PackageDataLocation>().First().Location = new LocationTargetRadius { Target = target, Radius = WaitsRing };
+            c.Mod.Packages.Add(p);
+            r.A.PackageData.Add(p.ToLink());
+            Add(b.Own, from, new Row(Op.EvaluatePackage, r.Placed, 0));
+            var after = A(b.F, "stages").Select(st => I(st, "number")).Where(n => n > to).DefaultIfEmpty(-1).Min();
+            if (after >= 0) Add(b.Own, after, new Row(Op.EvaluatePackage, r.Placed, 0));
+            Console.WriteLine($"questform {c.Q}: {r.Id} waits at {atId} within {WaitsRing} from stage {from} to {to}");
         }
     }
 

@@ -211,7 +211,13 @@ general.md's table of dramatic jobs, not scripted.
     - **A captive** is `held: true` in a cage or bonds: she stays on her spot through any fight. Her cage is Skyrim's
       named cage door with the cage's own frame (so the Open prompt shows), set on the ground with its door in its own
       doorway at the cage's origin and turn, and its lock always has a key, which the record names and places on the person who carries it (with no key she opens it herself; the builder refuses a keyless cage lock). A captive the player frees carries `freed: {stage, to}`: from that stage she walks out by the cage door
-      to `to`, a marker past the place's edge, and the ending switches her off.
+      to `to`, a marker past the place's edge, and the ending switches her off. The walk must be a person's: the
+      walking mesh through the cage's doorway as wide as the gap between its bars (a walk zone through the doorway,
+      place-streets), never a thin bridge; the builder refuses a freed walk through a gap narrower than a person.
+    - **A person the player comes back to** (a quest-giver waiting for a hand-in) carries `waits: {from, to, at}`:
+      from stage `from` to stage `to` she keeps within a few steps of `at` (her work spot, `<place>:ref:<id>`, or a
+      ref of the record) at any hour, whatever her routine says; her routine is her place's and comes back after.
+      Her routine still says the same in the place's people source: the wait holds her only while the quest needs her.
 12. **True of the built world.** Every place, person and thing the record or a line mentions is a placement or stands
     there in the census; a place is called what its building reads as; a person's work is work they are seen doing.
     A cut or a move is a search (§7 step 4).

@@ -233,6 +233,8 @@ def form_shapes(form: dict) -> set[str]:
             out.add("ref.held")
         if r.get("freed"):
             out.add("ref.held.freed")
+        if r.get("waits"):
+            out.add("ref.waits")
         if r.get("picked"):
             out.add("ref.thing.picked")
     for ln in form.get("lines") or []:

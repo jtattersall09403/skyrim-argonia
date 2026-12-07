@@ -158,6 +158,11 @@ Every quest is one form built by one generic builder into the same shape of reco
   quest and placement checks and the proven set. Its form ids stay in `newworld/story/quests/formids.json`; the places
   deploy builds and lays it after `ArgoniaScenes.esp`. A quest's person or thing that is a place's own (a cast person,
   a door, a key) is named `<place>:<its formids key>` and built as that existing ref.
+- **A quest's person keeps her place's routine, and the quest holds her only while it needs her:** a person the
+  player comes back to waits at her post on the quest's stage window (`waits`, an alias package that outranks her
+  routine, blocks.md); a freed captive walks out at a person's width over the walking mesh the place meshed through
+  her cage's doorway (`freed`, refused by the builder otherwise). Her routine in the place's people source says the
+  same as the record about where she works and when, and its walk from home to work fits in the hours before work.
 
 A step needing anything outside the form is rewritten. The gate (`make check`) compiles and checks every quest
 record that fits the form, holds the ones that do not on a list that only shrinks, walks every compiled quest to a

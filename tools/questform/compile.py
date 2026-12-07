@@ -1058,6 +1058,18 @@ class Compiler:
                     # cage with no package at all (Bethesda's freed captives walk to an enabled marker, 0CA34B)
                     self.refuse("placement", where, f"{r['freed_to']}: where {ref} walks when freed must be enabled")
                 o["freed"] = {"stage": r["freed_stage"], "to": r["freed_to"]}
+            if r.get("waits_from") is not None:
+                # a person the player comes back to waits at her post while those stages are open, as Skyrim's quest-givers
+                # do (an alias sandbox at a ref on the quest's stage: MG02 Tolfdir, TG01 Brynjolf), whatever her routine
+                if r["kind"] != "person" or r.get("held") or r["hostile"]:
+                    self.refuse("placement", where, f"{ref}: waits is for a person who talks with the player (not held, not hostile)")
+                if r["waits_from"] > r["waits_to"]:
+                    self.refuse("placement", where, f"{ref}: waits from stage {r['waits_from']} past stage {r['waits_to']}")
+                at = place_key(r["waits_at"]) or (r["waits_at"] if r["waits_at"] in self.rows else None)
+                if at is None:
+                    self.refuse("placement", where, f"{r['waits_at']}: where {ref} waits is neither a place's own ref "
+                                f"(<place>:ref:<id>) nor a placements row")
+                o["waits"] = {"from": r["waits_from"], "to": r["waits_to"], "at": at or r["waits_at"]}
             at = self._at(r)
             if at:
                 o["at"] = at

@@ -1620,6 +1620,27 @@
       ]
      ],
      [
+      "waits_from",
+      [
+       "waits",
+       "from"
+      ]
+     ],
+     [
+      "waits_to",
+      [
+       "waits",
+       "to"
+      ]
+     ],
+     [
+      "waits_at",
+      [
+       "waits",
+       "at"
+      ]
+     ],
+     [
       "picked",
       [
        "picked"
@@ -1677,6 +1698,7 @@
      "weapons",
      "held",
      "freed",
+     "waits",
      "count",
      "anchor",
      "container",

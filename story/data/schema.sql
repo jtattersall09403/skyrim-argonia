@@ -1679,6 +1679,9 @@ CREATE TABLE "quest_placement" (
   "held" BOOLEAN CHECK ("held" IN (0, 1)),
   "freed_stage" INTEGER,                 -- a held person walks out of her cage and away from this stage on
   "freed_to" TEXT,                       -- ... to this ref of the record (a marker past the place's edge)
+  "waits_from" INTEGER,                  -- a person waits at her post from this stage (a quest-giver the player comes back to) ...
+  "waits_to" INTEGER,                    -- ... to this stage, whatever her routine says
+  "waits_at" TEXT,                       -- ... at this ref (a place's own, `<place>:ref:<id>`, or a ref of the record)
   "picked" TEXT,                         -- a thing picked by E from a plant: the plant (a TREE or FLOR form key) copied in its stead
   "count" INTEGER CHECK ("count" >= 1),
   "lock_level" TEXT CHECK ("lock_level" IN ('novice', 'apprentice', 'adept', 'expert', 'master', 'key')),
@@ -1691,6 +1694,7 @@ CREATE TABLE "quest_placement" (
   CHECK (("lock_key" IS NULL) OR ("lock_level" IS NOT NULL)),
   CHECK (("container" IS NULL) OR ("carried_by" IS NULL)),
   CHECK (("freed_stage" IS NULL) = ("freed_to" IS NULL)),
+  CHECK (("waits_from" IS NULL) = ("waits_to" IS NULL) AND ("waits_from" IS NULL) = ("waits_at" IS NULL)),
   CHECK (("form_key" IS NULL) <> ("base" IS NULL)),
   CHECK (("base" IS NULL) = ("base_kind" IS NULL)),
   FOREIGN KEY ("quest_id") REFERENCES "quest" ("id") ON DELETE CASCADE

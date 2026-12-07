@@ -161,6 +161,7 @@ static class QuestFormRead
         var aliases = q.Aliases.OrderBy(a => a.ID).ToList();
         var refOf = new Dictionary<FormKey, string>();
         var freedOf = new Dictionary<JsonObject, (int stage, FormKey to)>();
+        var waitsOf = new Dictionary<JsonObject, (int from, int to, FormKey at)>();
         var picked = new HashSet<string>();   // refs picked from a plant: their take is the plant's activation (QuestForm.Triggers)
         var refs = new JsonArray();
         var aliasName = aliases.ToDictionary(a => a.ID, a => a.Name ?? throw No($"alias {a.ID} has no name"));
@@ -350,17 +351,32 @@ static class QuestFormRead
             var pos = rec switch { IPlacedNpcGetter n => n.Placement!.Position, IPlacedObjectGetter o => o.Placement!.Position, _ => default };
             var cell = CellOf(c, k, rec);
             j["at"] = new JsonObject { ["cell"] = cell.ToString(), ["interior"] = c.Where[k].interior, ["x"] = pos.X, ["y"] = pos.Y, ["z"] = pos.Z };
-            // a reference's packages: only the speaks-first force-greet (read with the lines)
-            foreach (var p in a.PackageData)
+            // a reference's packages: the speaks-first force-greet (read with the lines), then a wait at her post on a
+            // window of this quest's stages (QuestForm.Waits)
+            var greets = a.PackageData.Count;
+            if (greets > 0 && c.Mod.Packages.FirstOrDefault(x => x.FormKey == a.PackageData[^1].FormKey) is { } wp && wp.EditorID?.Contains("_Waits_") == true)
+            {
+                if (wp.OwnerQuest.FormKey != q.FormKey || wp.Conditions.Count != 2
+                    || wp.Conditions.Any(x => x.Data is not IGetStageConditionDataGetter g || g.Quest.Link.FormKey != q.FormKey)
+                    || wp.Conditions[0].CompareOperator != CompareOperator.GreaterThanOrEqualTo || wp.Conditions[1].CompareOperator != CompareOperator.LessThanOrEqualTo
+                    || wp.Data.Values.OfType<IPackageDataLocationGetter>().FirstOrDefault()?.Location.Target is not ILocationTargetGetter wt)
+                    throw No($"alias {a.Name}'s package {wp.EditorID} is not a wait at a post on a window of this quest's stages");
+                waitsOf[j] = ((int)((IConditionFloatGetter)wp.Conditions[0]).ComparisonValue, (int)((IConditionFloatGetter)wp.Conditions[1]).ComparisonValue, wt.Link.FormKey);
+                greets--;
+            }
+            foreach (var p in a.PackageData.Take(greets))
             {
                 var pk = c.Mod.Packages.FirstOrDefault(x => x.FormKey == p.FormKey) ?? throw No($"alias {a.Name}'s package {p.FormKey} is not ours");
-                if (pk.PackageTemplate.FormKey != QuestForm.ForceGreetTemplate || a.PackageData.Count > 1) throw No($"alias {a.Name}'s package {pk.EditorID} is not the one force-greet");
+                if (pk.PackageTemplate.FormKey != QuestForm.ForceGreetTemplate || greets > 1) throw No($"alias {a.Name}'s package {pk.EditorID} is not the one force-greet");
                 if (pk.Conditions.Any(x => x.Data is IGetDetectedConditionDataGetter or IGetLineOfSightConditionDataGetter))
                     throw No($"alias {a.Name}'s package {pk.EditorID} waits on sight, which a cage's bars block: a speaks-first opening opens on nearness alone");
             }
             refs.Add(j);
         }
         string RefName(FormKey k, string what) => refOf.TryGetValue(k, out var n) ? n : throw No($"{what} names {k}, which no alias holds");
+        // where a waiting person waits: a ref of the form by its id, else a place's own ref by its form key
+        foreach (var (wj, (wf, wt2, wa)) in waitsOf)
+            wj["waits"] = new JsonObject { ["from"] = wf, ["to"] = wt2, ["at"] = refOf.TryGetValue(wa, out var wn) ? wn : wa.ToString() };
         foreach (var (fj, (fs, ft)) in freedOf)
         {
             var to = RefName(ft, $"{fj["id"]}'s freed walk");
@@ -422,6 +438,7 @@ static class QuestFormRead
                     case QuestForm.Op.ShowObjective: Obj(shownAt, (int)r.Num, n); break;
                     case QuestForm.Op.CompleteObjective: Obj(doneAt, (int)r.Num, n); break;
                     case QuestForm.Op.SetActive: break;
+                    case QuestForm.Op.EvaluatePackage: break;                               // a freed or waiting person's: read with that placement
                     case QuestForm.Op.StartOnStage: break;                                  // another quest's start: read there
                     case QuestForm.Op.IfStageDone: i++; break;                              // another quest's trigger: read there
                     case QuestForm.Op.IfHolds:                                              // set_stage if_held
@@ -813,14 +830,15 @@ static class QuestFormRead
                 foreach (var ai in Ordered(at.Responses, No)) ((JsonArray)j["answers"]!).Add(lineOfInfo.TryGetValue(ai.FormKey, out var aid) ? aid : throw No($"line {j["id"]}'s answer {ai.FormKey} is no line"));
             }
         // the force-greet: its topic is the speaks-first line's
-        foreach (var a in aliases.Where(a => a.PackageData.Count > 0))
+        bool Greets(IQuestAliasGetter a) => a.PackageData.Any(p => c.Mod.Packages.FirstOrDefault(x => x.FormKey == p.FormKey)?.PackageTemplate.FormKey == QuestForm.ForceGreetTemplate);
+        foreach (var a in aliases.Where(Greets))
         {
             var pk = c.Mod.Packages.First(x => x.FormKey == a.PackageData[0].FormKey);
             var topic = pk.Data.Values.OfType<IPackageDataTopicGetter>().SelectMany(t => t.Topics).OfType<ITopicReferenceGetter>().Select(t => t.Reference.FormKey).FirstOrDefault();
             var sfTopic = c.Mod.DialogTopics.FirstOrDefault(t => t.FormKey == topic);
             if (sfTopic == null || !sfTopic.Responses.Any(r => lineOfInfo.TryGetValue(r.FormKey, out var lid) && speaksFirst.ContainsKey(lid))) throw No($"{a.Name}'s force-greet opens no speaks-first line");
         }
-        if (speaksFirst.Count != aliases.Count(a => a.PackageData.Count > 0)) throw No("a speaks-first line without its force-greet");
+        if (speaksFirst.Count != aliases.Count(Greets)) throw No("a speaks-first line without its force-greet");
 
         // the names of the items the form names that are not its refs (a result's, a condition's, a stock thing's base, a
         // lock's key), as the player sees them: each word's record by its label (this quest's, else the quest that built it)
