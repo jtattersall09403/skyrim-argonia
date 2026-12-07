@@ -26,7 +26,8 @@ unit (g16).
   frame kept (doorfit "frame proud 131" a tool mismeasure).
 ## Audit 2026-12-06
 scenes 0 never; people, services, jail (lock list, arrest talk), stock, doors, rooms, population green; everyone has talk; traders' lists built.
-## In-game list (next lay)
+## In-game list (next lay): 12-07 on 0354a4cf0, film outpost-m13-m65-3: talk PASS (Okeeh 9075, Dralin 9113, Hara-Jeel 9142,
+  Naa-wulm shown Reed-Cutter 9148); settings page PASS (9043-9047, cities 9099, markers 9111; fast travel effect unseen)
 - New game wakes in the hold facing 345, out of the bunk (F014); Okeeh at her pot and table 8-20 (trade: dried
   fish, lamp oil); the reed mat banner on the bulkhead whole.
 - Up the forecastle stair, over the owner's plank and LOOK071 to the jetty (F013): no rail in the way.

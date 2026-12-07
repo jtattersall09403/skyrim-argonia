@@ -23,7 +23,8 @@ bedroll in the north tent; a lone source flight deleted; arrival on the road fro
 sap disc. Heem-Jasa works 8-20 at the kneel LOOK022; Paa-shei brings her food 12-13; the family fire TF26.
 ## Audit 2026-12-06
 scenes 0 never; people, services, jail (lock list, arrest talk), stock, doors, rooms, population green; everyone has talk; traders' lists built.
-## In-game list (next lay)
+## In-game list (next lay): 12-07 on 0354a4cf0: torchbugs FAIL (none at 22:53, clear, 9192); arrest FAIL: with a 40
+  bounty Hulzeeth woke "Need something?" (9223) and gave no stop, awake at 23 walked off
 - Arrival from the Ushaan road: the Hist, the sap disc on its pole, the wardens' banner west on the platform.
 - 10-13 at the young Hist: the arrival scene (Paa-shei brings Heem-Jasa fish; the sealed scar).
 - Walk-up and E: Heem-Jasa trades (fungus, remedies) at the kneel by day; Hulzeeth on the creek path; Paa-shei;

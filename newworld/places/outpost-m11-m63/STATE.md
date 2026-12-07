@@ -20,7 +20,8 @@ line and its lanterns, the landing, the banner); the trap line, drying rack and 
 cook fire set on its burner; the Owing's mat on the dry bank by the fire. Banners are skinned and hang plumb in game.
 ## Audit 2026-12-06
 scenes 0 never; people, services, jail (lock list, arrest talk), stock, doors, rooms, population green; everyone has talk; traders' lists built.
-## In-game list (next lay)
+## In-game list (next lay): 12-07 on 0354a4cf0: beard picked by E PASS (9155); arrest of the Owing PASS (9162-9169);
+  torchbugs FAIL: none at 22:41, spawner 1C0201D2 enabled, clear weather forced, cell reloaded (9191)
 - Night, 20-23 h, at the Hist-shoot post: its torchbugs fly on the bank east of the pole (two spawners, added 2026-12-06; none by day).
 - Arrival from the north road: the trap line's two lanterns lit, the landing deck, the clawed hide banner.
 - 7-18 at the landing: the arrival scene (Nur-daro's nine traps, the cut rope; Dee-kai and the bucket).
