@@ -83,6 +83,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 ## Playing
 
 - The owner plays entirely in third person (2026-10-29).
+- **The game starts in third person** (owner, chat, 2026-12-07): "we want the game to start in third person and mostly be played in third person, so you need to have picked your race immediately." A new game opens the race, face and body screen at once and leaves it in third person (ANW_TravelGive).
 - Controls: keyboard and mouse on the Mac; on the phone the GameSir X2s or on-screen touch; the whole game must
   be playable by touch (2026-10-28). Moonlight's Android app is an option.
 - The gamepad follows DS1 Remastered on Switch by button position: roll on the right button, R1/R2 light and

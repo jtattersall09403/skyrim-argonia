@@ -20,7 +20,7 @@ Bool showMenu = True
 Quest openingQuest
 
 ; The race, face and body screen opens once the cell around the marker is loaded. With the opening (akOpening) it asks
-; no name: Done closes it (ArgoniaNaming.Shape), the player wakes in the hold in first person, and the opening's first
+; no name: Done closes it (ArgoniaNaming.Shape), the player wakes in the hold in third person, and the opening's first
 ; speaker asks the name with the name entry alone. showsMenu False skips the screen. The opening is started here once
 ; the player is dressed, so what its first stage gives is kept
 Function BeginNewGame(Bool showsMenu = True, Quest akOpening = None)
@@ -44,9 +44,7 @@ Event OnUpdate()
 		EndIf
 		Game.ShowRaceMenu()
 		Utility.Wait(0.1) ; game time only: returns after the race menu closes
-		If openingQuest
-			Game.ForceFirstPerson()
-		EndIf
+		Game.ForceThirdPerson() ; the game starts, and is mostly played, in third person (owner, 2026-12-07)
 	Else
 		Game.ForceFirstPerson()
 		Game.PrecacheCharGen()
@@ -65,7 +63,7 @@ Event OnUpdate()
 		player.AddSpell(Unlock, False)
 	EndIf
 	player.EquipSpell(Power, 2) ; slot 2 is the voice slot: the shout button casts the power
-	If showMenu && !openingQuest
+	If showMenu
 		Game.ForceThirdPerson()
 	EndIf
 	If openingQuest
