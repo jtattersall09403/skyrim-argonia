@@ -1026,6 +1026,11 @@ def critter_rows(rep: Report, eco: Path, crit: dict) -> None:
     out = [k for k in crit if not 0xF00000 <= int(k, 16) <= 0xFDFFFF]
     rep.row("ecology", "no ecology critter REFR outside 0xF00000..0xFDFFFF or that no shard names", len(out) + len(set(crit) - seen),
             not out and not set(crit) - seen, ", ".join(sorted(set(crit) - seen)[:4]))
+    # every script property binds in the game: the newer layout, its form in the plugin or a master, of the right type
+    from tools.newworld.world import vmad
+    n_props, bad = vmad.faults(plugin / ESM)
+    rep.row("ecology", "every script property of the world file binds: the newer layout, its form held, of the type it takes "
+            "(tools/newworld/world/vmad.py)", f"{n_props - len(bad)}/{n_props}", not bad, "; ".join(bad[:3]))
 
 
 def edit_rows(rep: Report, natural: list[dict], rows: list[dict]) -> list[dict]:

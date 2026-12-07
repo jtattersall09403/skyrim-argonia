@@ -475,6 +475,7 @@ static class NewWorld
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outPath))!);
         var tmpDir = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(outPath))!, ".writing"); Directory.CreateDirectory(tmpDir);
         var tmp = Path.Combine(tmpDir, Path.GetFileName(outPath));  // same file name: Mutagen matches it to the mod key
+        NewScriptLayout(mod);
         mod.BeginWrite.ToPath(tmp).WithLoadOrder(lo).WithDataFolder(data)
             .WithExtraIncludedMasters(ModKey.FromFileName("Skyrim.esm"), upd)
             .SingleThread().Write();
@@ -694,6 +695,20 @@ static class NewWorld
                                 if (actis.TryGetValue(it.FormKey, out var c) && c.VirtualMachineAdapter?.Scripts.FirstOrDefault() is { } cs)
                                     critterScripts.Add(cs.Name);
         return critterScripts;
+    }
+
+    // Every record's scripts in the newer layout (VMAD version 5, object format 2), whose form ids the game finds through
+    // the plugin's own master list. A record duplicated from Skyrim.esm keeps Skyrim's old layout (version 4, object
+    // format 1), whose form ids the game reads by load order: a property naming a form of ours or of a later master then
+    // names another plugin's form (tools/newworld/world/vmad.py reads every property back from the written file).
+    static void NewScriptLayout(SkyrimMod mod)
+    {
+        foreach (var r in mod.EnumerateMajorRecords())
+            if (r is IHaveVirtualMachineAdapter h && h.VirtualMachineAdapter is { } v)
+            {
+                v.Version = 5;
+                v.ObjectFormat = 2;
+            }
     }
 
     static FormKey SpawnerOf(FormKey critter, string edid, ForeignCopy fc, FormIds ids, SkyrimMod mod)
