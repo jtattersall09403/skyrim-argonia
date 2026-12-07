@@ -1,0 +1,85 @@
+{
+ "save_id": "agent-20261207T125511",
+ "place_id": "helstrom",
+ "name": "MN05: a long crate behind Keel-Raa and his blades in the lodge's entry room, for his pack",
+ "at": "2026-12-07T12:55:11Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "01Ship",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK110PLACE",
+    "base": "Skyrim.esm:0C2C17",
+    "kind": "clutter",
+    "pos": [
+     6000.0,
+     5450.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "Keel-Raa's crates at the far end of the lodge's entry room, behind him and his two blades: his pack rests on it (MN05)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T12:55:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01Ship",
+   "id": "helstrom.LOOK110PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6000.0,
+     5450.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6000.0,
+     5450.0,
+     8091.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 8091.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-07T12:55:11Z"
+  }
+ ]
+}
