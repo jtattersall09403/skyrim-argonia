@@ -50,7 +50,7 @@ lead's report says what both found.
 (`owner_inbox.py --items N`); it returns the text for him and the issue it belongs on, and never posts. When the lane
 lands, the lead confirms each of its items on that issue the same hour (`--confirm`).
 
-**A quest walk runs to its end.** The lead briefs a quest walker to go through the whole quest: list each fault and
+**A quest walk runs to its end.** Only owed quests are walked: owed quests that follow one another may go back to back in one game; an earlier quest is never walked to reach a later one (the console sets its start state, `tools.questform.startstate`). The lead briefs a quest walker to go through the whole quest: list each fault and
 go on, force past a block by console with the forcing written down (quest-build, "The agent's walk"), and hand back
 `walkfilm result`: all faults and all forcings. The lane fixes them together and the quest is walked again, until a
 walk ends with nothing forced.

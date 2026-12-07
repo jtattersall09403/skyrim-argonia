@@ -153,10 +153,11 @@ Atlas page of the place the quest starts in as the walk ends. The walk also take
 (each place's `STATE.md` in-game list and open fault rows), recorded against those places' rows, and its queue entry
 lists those places (`walk_queue.py add ... --places`), as agent-walks "A quest's walk" sets out.
 
-A quest is walked alone, never in one walk with others: a new game, then the console lines of `python3 -m
+Only owed quests are walked. A quest is walked from its own start: a new game, then the console lines of `python3 -m
 tools.questform.startstate <quest>` (the earlier quests brought to the stage that starts it, the things it expects the
 player to hold), and the walk runs from its first stage to its end and stops once the next quest is seen started (the
-seam). A walk again after a cure goes by console straight to the cured stage.
+seam). Owed quests that follow one another may be walked back to back by one walker in one game; an earlier quest
+is never walked to reach a later one. A walk again after a cure goes by console straight to the cured stage.
 
 The walk goes through the whole quest, start to end:
 
