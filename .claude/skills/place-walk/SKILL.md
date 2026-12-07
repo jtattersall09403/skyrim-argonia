@@ -60,12 +60,16 @@ walk looks at each:
   windows against the building's outside, wall by wall, and daylight with no window to cause it;
 - the music that plays and whether it changes at a threshold;
 - the text a door, a sign or a person shows under the crosshair, and a door's lock and owner;
-- night critters (torchbugs and moths at a Hist or a sap pool): they come only from about 20 to 4 h in clear weather,
-  are small, fly round and blink on and off. The walker sets 21:30 and clear weather by console, waits a game hour
-  beside the pool, then stands off the Hist on each of its four sides in turn, the camera on the tree and its pool,
-  and takes three stills some seconds apart from each side, each read enlarged. A row is a fault only after that;
-  still none, the walker films a slow full orbit of about a minute round the tree, the camera on it, under the walk's
-  film name, so the owner can look himself, and says so in the row.
+- night critters (torchbugs and moths at a Hist or a sap pool): each spawner makes its three insects once per load,
+  only while the player is within 4,000 units, between 20:00 and 23:00, with no rain or snow; arriving later by
+  console, or changing the hour or the weather after arrival, can find none. So the walker arrives beside the Hist
+  before 19:30 in clear weather (setting both by console on arrival, never after) and stays, letting the hours pass
+  by waiting. They are small, fly round and blink, so the walker then stands off the Hist on each of its four sides
+  in turn, the camera on the tree and its pool, and takes three stills some seconds apart from each side, each read
+  enlarged. Where none is seen, the walker selects the spawner in the console and reads its script variables
+  (`sv`): `iCurrentCritterCount` 3 with `bLooping` false means they were made; 0 with the loop still running means
+  a condition is unmet. Still none with them made, the walker films a slow full orbit of about a minute round the
+  tree, the camera on it, under the walk's film name, so the owner can look himself, and says so in the row.
 
 ## The camera
 
