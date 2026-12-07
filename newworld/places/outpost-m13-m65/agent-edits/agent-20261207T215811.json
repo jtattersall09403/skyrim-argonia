@@ -1,0 +1,49 @@
+{
+ "save_id": "agent-20261207T215811",
+ "place_id": "outpost-m13-m65",
+ "name": "Ashgate: the bank in front of the hut door cut back below its sill (footing check)",
+ "at": "2026-12-07T21:58:11Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -33,
+    36
+   ],
+   "verts": [
+    [
+     24,
+     24,
+     0.0,
+     -6.1
+    ],
+    [
+     24,
+     25,
+     0.0,
+     -0.1
+    ],
+    [
+     25,
+     24,
+     0.0,
+     -16.5
+    ],
+    [
+     25,
+     25,
+     0.0,
+     -2.7
+    ]
+   ],
+   "call": "fault",
+   "note": "the bank cut back in front of the stone hut door: the ground stood 13 units over its sill (footing)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T21:58:11Z"
+  }
+ ]
+}
