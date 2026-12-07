@@ -133,7 +133,9 @@ its torchbugs are the place's own. `draft check` fails every Hist or pool with n
 stand with a reason (`{"finding": ..., "why": ...}`, for a Hist whose ring holds no free spot); a place that adds
 them runs `owe` to drop the cured row. The places' writer rings each insect spawner with four of Skyrim's critter
 landing markers (torchbugs fly only to a listed plant or a marker within 14 m, and Skyrim's list holds none of our
-plants), so a spawner row needs nothing more. Each Hist and pool given torchbugs goes on the place's `STATE.md`
+plants), and builds every critter spawner as the world file's copy of it that spawns in rain too (Skyrim's own starts
+nothing in rain or snow, and Black Marsh rains a third of the time); the row names Skyrim's spawner, the writer does the
+rest, and the place's `wildlife` check fails a spawner left on Skyrim's. So a spawner row needs nothing more. Each Hist and pool given torchbugs goes on the place's `STATE.md`
 in-game list, seen at night as `place-walk` says for night critters.
 
 A pool the record's look promises that is not a Hist's (black mud, a still pond) is the same puddle outline with the

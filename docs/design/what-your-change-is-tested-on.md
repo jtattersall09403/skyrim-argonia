@@ -56,7 +56,8 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
 - Every way in (the arrival and each threshold of approaches.json) has a calm animal within Skyrim's 78 m
   (**wildlife**), laid by the world's ecology patch from the place's arrival, ways, walks and what it built: a new or
   moved way in, or a new place, is red here until `tools/newworld/rebuild.sh run --patch ecology-patch` has run in the
-  main tree after it lands (the lead's, under the job guard).
+  main tree after it lands (the lead's, under the job guard). Every critter spawner the place set stands as the
+  world's copy that spawns in rain (the place's build takes it by itself once the world file holds it).
 
 ## A quest, a quest form, a line, a proving-ground station or the quest builder
 

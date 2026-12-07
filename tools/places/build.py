@@ -39,6 +39,7 @@ from pathlib import Path
 import numpy as np
 
 from tools.places import lanes
+from tools.places.draft_bundle import rain_copy
 from tools.places.heavy_lock import heavy_lock
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -1253,6 +1254,7 @@ def plan_spaces(P: dict, ids: Ids, tmp: Path, named: set | None = None, start: d
                 refs.append(row)
                 by_our[r["id"]] = row
                 refs += landing_markers(row, ids)
+                row["base"] = rain_copy(row.get("base"))   # a critter spawner: the world's copy that spawns in rain
             continue
         sp = S["space"]
         plugin, cell_edid = resolve_copy(sp["copy_of"]) if sp.get("copy_of") else (None, None)

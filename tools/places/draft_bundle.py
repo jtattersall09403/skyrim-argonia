@@ -13,6 +13,7 @@ import argparse
 import hashlib
 import io
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -86,15 +87,39 @@ def world_copies(rows: dict, registry: Path = WORLD_FORMIDS) -> dict:
     except (OSError, ValueError, KeyError):
         return {}
     out = {}
+    by_edid = {(r.get("plugin"), r.get("edid")): k for k, r in rows.items() if r.get("edid")}
     for block in ("base", "ground"):
         for name, fid in ids.get(block, {}).items():
             parts = name.split(":")
+            if parts[0] == "critter-rain" and len(parts) == 3:   # a critter spawner that spawns in rain too (NewWorld.cs)
+                src, ours = by_edid.get((parts[1], parts[2])), f"{WORLD}:{int(fid, 16):06X}"
+                if src and ours not in rows:
+                    out[ours] = {**rows[src], "key": ours, "copy_of": src, "edid": f"ANW_CritterRain_{parts[2]}"}
+                continue
             if parts[0] != "copy" or len(parts) != 3:
                 continue
             src, ours = f"{parts[2]}:{parts[1]}", f"{WORLD}:{int(fid, 16):06X}"
             if src in rows and ours not in rows:
                 out[ours] = {**rows[src], "key": ours, "copy_of": src}
     return out
+
+
+CRITTER_SPAWN = re.compile(r"^critterSpawn", re.I)
+
+
+def rain_copy(base: str, rows: dict | None = None, registry: Path = WORLD_FORMIDS) -> str:
+    """The world's copy of a master's critter spawner that spawns in rain too (NewWorld.cs RainSpawner, registered as
+    `critter-rain:<plugin>:<editor id>`), for a base that is one; else the base itself. Skyrim's critterspawn starts
+    nothing in rain or snow without the copy's bSpawnInPrecipitation, and Black Marsh rains a third of the time."""
+    rows = rows if rows is not None else catalogue()
+    r = rows.get(base) or {}
+    if not CRITTER_SPAWN.match(str(r.get("edid") or "")) or str(base).startswith(WORLD + ":"):
+        return base
+    try:
+        fid = json.loads(registry.read_text(encoding="utf-8"))["ids"]["base"].get(f"critter-rain:{r.get('plugin')}:{r['edid']}")
+    except (OSError, ValueError, KeyError):
+        return base
+    return f"{WORLD}:{int(fid, 16):06X}" if fid else base
 
 
 def jsonl(p: Path) -> list[dict]:

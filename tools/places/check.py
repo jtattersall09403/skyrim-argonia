@@ -1846,11 +1846,28 @@ def check_wildlife(ctx) -> list[str]:
     from tools.newworld.ecology import approach
     pdir = Path(ctx.get("place_dir") or B.PLACES / ctx.get("place_id", ""))
     eco = ctx.get("eco_plugin")
+    out = rain_faults(ctx)
     if not approach.laid(pdir.name, Path(eco) / "ecology" if eco else None):
         NOTES.append(f"wildlife: waiting for the ecology-patch stage to lay {pdir.name}'s ways in "
                      f"(tools/newworld/rebuild.sh run --patch ecology-patch); not judged on an older world file")
-        return []
-    return approach.way_faults(pdir.name, pdir.parent, eco)
+        return out
+    return out + approach.way_faults(pdir.name, pdir.parent, eco)
+
+
+def rain_faults(ctx) -> list[str]:
+    """Every critter spawner the place built stands as the world's copy that spawns in rain (draft_bundle.rain_copy):
+    Skyrim's own starts nothing in rain or snow, and a Hist's torchbugs or the life at an arrival would not show."""
+    from tools.places import draft_bundle
+    rows = ctx.get("catalogue") if ctx.get("catalogue") is not None else draft_bundle.catalogue()
+    out = []
+    for r in (ctx.get("plan") or {}).get("refs", []):
+        if (r.get("space") or "exterior") != "exterior":
+            continue
+        b = str(r.get("base") or "")
+        if draft_bundle.CRITTER_SPAWN.match(str((rows.get(b) or {}).get("edid") or "")) and not b.startswith(draft_bundle.WORLD + ":"):
+            out.append(f"{r.get('id')}: a critter spawner on {b}, not the world's copy that spawns in rain (rebuild the place "
+                       f"after the world file holds the copy)")
+    return out
 
 
 def check_levelled(ctx) -> list[str]:

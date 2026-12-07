@@ -1035,3 +1035,13 @@ def test_every_new_place_check_declares_its_owed_list():
 def test_every_drafted_place_carries_each_owed_list():
     missing = [f"{p}/{f}" for p in drafted() for f in C.OWED_LISTS.values() if not (C.B.PLACES / p / f).is_file()]
     assert drafted() and not missing, f"owed lists missing: {missing}"
+
+
+def test_a_critter_spawner_not_on_the_rain_copy_fails():
+    c = copy.deepcopy(ctx())
+    c["catalogue"] = {"Skyrim.esm:0A914E": {"edid": "critterSpawnInsects_Bees", "plugin": "Skyrim.esm"},
+                      "ArgoniaNewWorld.esm:021D00": {"edid": "ANW_CritterRain_critterSpawnInsects_Bees", "plugin": "Skyrim.esm"}}
+    c["plan"]["refs"].append({"id": "t.bees", "base": "Skyrim.esm:0A914E", "space": "exterior", "pos": [0.0, 0.0, 0.0]})
+    assert any("t.bees" in f for f in C.check_wildlife(c))
+    c["plan"]["refs"][-1]["base"] = "ArgoniaNewWorld.esm:021D00"
+    assert not any("t.bees" in f for f in C.check_wildlife(c))
