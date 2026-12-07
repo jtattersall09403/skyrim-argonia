@@ -41,3 +41,4 @@
 {"slug": "helstrom-local-map", "title": "Helstrom local map door names checked", "steps": ["landed", "deployed", "seen"], "evidence": "owner chat 2026-12-06; docs/owner-rulings.md", "at": "2026-12-06T18:34:50Z"}
 {"slug": "walk-lessons-into-quest-skills", "title": "Walk lessons go into the quest skills, so the next quests are right first time", "steps": ["landed"], "evidence": "owner, chat 2026-12-06", "at": "2026-12-06T21:17:46Z"}
 {"slug": "demographics-by-place", "title": "Each place's people are cast to a race mix worked out from the lore", "steps": ["landed"], "evidence": "owner, chat 2026-12-07", "at": "2026-12-07T13:30:42Z"}
+{"slug": "new-game-face-then-name", "title": "A new game opens on the race, face and body screen without asking a name; the name is asked only when you speak to Okeeh", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat 2026-12-07", "at": "2026-12-07T13:46:52Z"}
