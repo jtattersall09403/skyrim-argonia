@@ -82,7 +82,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
 
 ## The loop
 
-1. **Talkers.** `python3 -m tools.argonia_world.talk_place talkers --place P`: every person with the facts they tell, and the quest people placed there.
+1. **Talkers.** `python3 -m tools.argonia_world.talk_place talkers --place P`: every person with the facts they tell, and the quest people placed there. A place whose people the records make always hostile (its `place_danger` disposition is `hostile`) has no talkers and no talk: the tool says so, and `talk_check` fails any lines written there. People hostile by default but friendly once the player joins a faction keep their talk, written for the friendly state.
 2. **Names.** `python3 -m tools.argonia_world.talk_check --place P`: 0 problems; a name fault goes back to
    place-people.
 3. **Briefs.** `python3 -m tools.argonia_world.personality check --place P` reads 0 faults first: every person

@@ -15,3 +15,7 @@
 {"item": "station:pg27", "why": "owner, chat 2026-12-07: quest walk is the proof", "at": "2026-12-07T09:27:54Z"}
 {"item": "station:pg29", "why": "owner, chat 2026-12-07: quest walk is the proof", "at": "2026-12-07T09:27:54Z"}
 {"item": "station:pg30", "why": "owner, chat 2026-12-07: quest walk is the proof", "at": "2026-12-07T09:27:55Z"}
+{"item": "talk:tribal-camp-m2-m68:sheets", "why": "owner, chat, 2026-12-07: always-hostile people need no dialogue; Karsh-Naal's disposition is hostile (place_danger.jsonl)", "at": "2026-12-07T23:02:32Z"}
+{"item": "talk:tribal-camp-m2-m68:rewrite", "why": "owner, chat, 2026-12-07: always-hostile people need no dialogue; Karsh-Naal's disposition is hostile (place_danger.jsonl)", "at": "2026-12-07T23:02:32Z"}
+{"item": "talk:tribal-camp-m2-m68:built", "why": "owner, chat, 2026-12-07: always-hostile people need no dialogue; Karsh-Naal's disposition is hostile (place_danger.jsonl)", "at": "2026-12-07T23:02:34Z"}
+{"item": "talk:tribal-camp-m2-m68:seen", "why": "owner, chat, 2026-12-07: always-hostile people need no dialogue; Karsh-Naal's disposition is hostile (place_danger.jsonl)", "at": "2026-12-07T23:02:36Z"}

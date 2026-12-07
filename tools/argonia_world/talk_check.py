@@ -247,6 +247,21 @@ def check_place_names(place_id: str) -> int:
 KIN_TIES = {"parent-of", "partner-of", "sibling-of", "kin-of"}
 
 
+def always_hostile(place_id: str, root: Path | None = None) -> bool:
+    """Whether the records make a place's people always hostile: its danger row's disposition is `hostile`
+    (newworld/story/data/db/place_danger.jsonl). They get no dialogue and nothing checks it; a people that turns friendly
+    when the player joins a faction is not `hostile` there and keeps its talk for the friendly state."""
+    import json as _json
+    root = root or Path(__file__).resolve().parents[2]
+    f = root / "newworld/story/data/db/place_danger.jsonl"
+    for line in (f.read_text().splitlines() if f.exists() else []):
+        if line.strip():
+            r = _json.loads(line)
+            if r.get("place_id") == place_id:
+                return r.get("disposition_id") == "hostile"
+    return False
+
+
 def check_place_store(place_id: str, root: Path | None = None) -> int:
     """The place's talk store (talk-write loop step 7) against its people: each file is a person of the people source
     with a placed ref (`actor:<id>` in formids.json), each topic is in topics.json, a person who holds news tells it
@@ -255,6 +270,12 @@ def check_place_store(place_id: str, root: Path | None = None) -> int:
     import json as _json
     root = root or Path(__file__).resolve().parents[2]
     store = root / "newworld/story/talk" / place_id
+    if always_hostile(place_id, root):
+        lines = sorted(f.name for f in store.glob("*.tsv")) if store.is_dir() else []
+        for name in lines:
+            print(f"STORE {place_id} {name}: talk for people the records make always hostile (give them none)")
+        print(f"talk_check store {place_id}: its people are always hostile: no talk, {len(lines)} problems")
+        return len(lines)
     if not store.is_dir():
         print(f"talk_check store {place_id}: no talk yet")
         return 0

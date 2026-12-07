@@ -37,3 +37,17 @@ def test_a_shared_answer_never_names_one_who_says_it(tmp_path):
     (tmp_path / "p.weeltul.tsv").write_text("talk.directions\tYou will find me at the shrine by the Hist.\n")
     assert says_self(tmp_path, people) == []
     assert dealt(tmp_path, people)["p.guard"]["talk.directions"][0][0] == "_place"
+
+
+def test_an_always_hostile_place_has_no_talk(tmp_path):
+    import json
+    from tools.argonia_world.talk_check import always_hostile, check_place_store
+    db = tmp_path / "newworld/story/data/db"
+    db.mkdir(parents=True)
+    (db / "place_danger.jsonl").write_text(json.dumps({"place_id": "camp", "disposition_id": "hostile"}) + "\n"
+                                          + json.dumps({"place_id": "town", "disposition_id": "friendly"}) + "\n")
+    assert always_hostile("camp", tmp_path) and not always_hostile("town", tmp_path)
+    store = tmp_path / "newworld/story/talk/camp"
+    store.mkdir(parents=True)
+    (store / "camp.p1.tsv").write_text("talk.self\tI am a raider.\n")
+    assert check_place_store("camp", tmp_path) == 1

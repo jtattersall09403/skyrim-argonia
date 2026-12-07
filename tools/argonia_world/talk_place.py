@@ -537,6 +537,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--person")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
+    from tools.argonia_world.talk_check import always_hostile
+    if always_hostile(a.place):
+        print(f"{a.place}: its people are always hostile by the records (place_danger disposition hostile): no talkers, no briefs")
+        return 0
     pl = Place(a.place)
     if a.cmd == "talkers":
         hold = pl.holders()
