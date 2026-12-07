@@ -11,8 +11,15 @@ enum class Mode { off, shape, name };
 // close_after: the game's callback runs (the name is set), then the menu closes; reshow: the name entry opens again
 enum class Act { pass, close, close_after, reshow };
 
-// Done pressed (the menu's ConfirmDone): in shape mode the menu closes at once
+// Done clicked (the menu's ConfirmDone, the Done button's click in the movie): in shape mode the menu closes at once
 constexpr Act on_confirm_done(Mode m) { return m == Mode::shape ? Act::close : Act::pass; }
+
+// Done by its key (R, or the pad's button) is the game's own input handler, not the movie, and goes straight to the
+// "Finish and name your character?" box: in shape mode a message box opening over the race menu is that box, and it
+// and the menu close at once
+constexpr Act on_message_box(Mode m, bool race_menu_open) {
+  return m == Mode::shape && race_menu_open ? Act::close : Act::pass;
+}
 
 // the name entry left (the menu's ChangeName): with a name, it is set and the menu closes; cancelled (Tab), the entry
 // opens again, as the player has yet to give a name

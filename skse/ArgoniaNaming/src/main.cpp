@@ -3,12 +3,15 @@
 //                            prompt and no name entry
 //   ArgoniaNaming.NameOnly() Okeeh's question: the menu opens on its name entry alone (the race, face and body panels
 //                            and the bottom bar hidden), and a name given sets it and closes the menu
-// The menu's own Scaleform (racesex_menu.swf, RaceSexPanels) calls the game through its GameDelegate: Done calls
-// "ConfirmDone" (the game then asks to finish and opens the name entry), and the name entry calls "ChangeName" (with
-// the name, or with nothing when Tab cancels it). Each mode wraps those two callbacks in the menu's FxDelegate when the
-// menu opens (core/naming.h decides), and the name entry is opened by the panels' own ShowTextEntry and
-// ShowTextEntryField, as the game opens it. A closing act ends the mode, so any later race menu is Skyrim's own.
-// No address, hook or offset: the menu's callback table and its movie only.
+// The menu's own Scaleform (racesex_menu.swf, RaceSexPanels) calls the game through its GameDelegate: the Done
+// button's click calls "ConfirmDone" (the game then asks to finish and opens the name entry), and the name entry calls
+// "ChangeName" (with the name, or with nothing when Tab cancels it). Done by its key (R) never passes through the
+// movie: the menu's own input handler (RaceSexMenu is a MenuEventHandler) opens the "Finish and name your character?"
+// message box itself. So each mode wraps the two callbacks in the menu's FxDelegate when the menu opens, and in shape
+// mode a message box that opens over the race menu is closed with the menu (core/naming.h decides). The name entry is
+// opened by the panels' own ShowTextEntry and ShowTextEntryField, as the game opens it, with everything else of the
+// menu hidden. A closing act ends the mode, so any later race menu is Skyrim's own.
+// No address, hook or offset: the menus' callback tables, their movies and the menu open event only.
 #include "pch.h"
 
 #include "naming.h"
@@ -28,6 +31,15 @@ void Close() {
     q->AddMessage(RE::RaceSexMenu::MENU_NAME, RE::UI_MESSAGE_TYPE::kHide, nullptr);
 }
 
+// the game's "Finish and name your character?" box: never drawn, closed unanswered, and the race menu with it
+void CloseMessageBox() {
+  auto box = RE::UI::GetSingleton()->GetMenu(RE::MessageBoxMenu::MENU_NAME);
+  if (box && box->uiMovie) box->uiMovie->SetVisible(false);
+  if (auto* q = RE::UIMessageQueue::GetSingleton())
+    q->AddMessage(RE::MessageBoxMenu::MENU_NAME, RE::UI_MESSAGE_TYPE::kHide, nullptr);
+  Close();
+}
+
 // the name entry opened alone: the panels told to show it (as the game does after Done), everything else hidden
 void OpenNameEntry(RE::GFxMovieView* movie) {
   if (!movie) return;
@@ -36,7 +48,8 @@ void OpenNameEntry(RE::GFxMovieView* movie) {
   for (auto part : { "_root.RaceSexMenuBaseInstance.CagetoryLockBaseInstance._visible",
                      "_root.RaceSexMenuBaseInstance.BottomBarInstance._visible",
                      "_root.RaceSexMenuBaseInstance.RaceSexPanelsInstance.PanelTwoNarrowInstance._visible",
-                     "_root.RaceSexMenuBaseInstance.RaceSexPanelsInstance.PanelTwoWideInstance._visible" })
+                     "_root.RaceSexMenuBaseInstance.RaceSexPanelsInstance.PanelTwoWideInstance._visible",
+                     "_root.RaceSexMenuBaseInstance.RaceSexPanelsInstance.RaceDescriptionInstance._visible" })
     movie->SetVariable(part, RE::GFxValue(false));
   movie->Invoke((std::string(kPanels) + ".ShowTextEntryField").c_str(), nullptr, nullptr, 0);
 }
@@ -73,7 +86,16 @@ void Wrap(RE::IMenu* menu) {
 
 struct MenuSink : RE::BSTEventSink<RE::MenuOpenCloseEvent> {
   RE::BSEventNotifyControl ProcessEvent(const RE::MenuOpenCloseEvent* e, RE::BSTEventSource<RE::MenuOpenCloseEvent>*) override {
-    if (!e || !e->opening || e->menuName != RE::RaceSexMenu::MENU_NAME || g_mode.load() == Mode::off)
+    if (!e || !e->opening || g_mode.load() == Mode::off)
+      return RE::BSEventNotifyControl::kContinue;
+    if (e->menuName == RE::MessageBoxMenu::MENU_NAME) {
+      const Mode m = g_mode.load();
+      const Act act = on_message_box(m, RE::UI::GetSingleton()->IsMenuOpen(RE::RaceSexMenu::MENU_NAME));
+      g_mode = after(m, act);
+      if (act == Act::close) CloseMessageBox();
+      return RE::BSEventNotifyControl::kContinue;
+    }
+    if (e->menuName != RE::RaceSexMenu::MENU_NAME)
       return RE::BSEventNotifyControl::kContinue;
     auto menu = RE::UI::GetSingleton()->GetMenu(RE::RaceSexMenu::MENU_NAME);
     Wrap(menu.get());

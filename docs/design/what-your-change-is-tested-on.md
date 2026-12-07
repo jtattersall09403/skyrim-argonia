@@ -93,7 +93,10 @@ A change to any of these is finished only when you have made the quest files in 
 checks on them: `tooling/check_my_quests.sh` (under tooling/job_guard.sh). A shape no station has walked never fails
 them: the quest walk in the game is the proof (`python3 -m tools.questform proven` reports such shapes). It prints one row a quest (read back from
 the built files, matching its design) and one for the whole set (seed, talk, quest records, placements, every quest
-starts, core holds, speaks first, hostiles at switch-on, reach), the same rows as the table the game files are judged on. Every row must read ok.
+starts, core holds, speaks first, hostiles at switch-on, reach, start states), the same rows as the table the game files are judged on. Every row must read ok.
+- Every price a quest asks (a line that needs the player to hold some gold) is within the gold the quests before it
+  and its own earlier stages give, which is also what its walk's start state hands the player (**start states**):
+  `python3 -m tools.questform.startstate --check`.
 - A change that adds a quest's topic, line, branch, package or ref needs new form ids. `check_my_quests.sh` gives them
   in your tree's newworld/story/quests/formids.json and ends red until that file is committed with your change. The shared test never gives
   ids; a missing one is a red "form ids" row that says which change owes it.

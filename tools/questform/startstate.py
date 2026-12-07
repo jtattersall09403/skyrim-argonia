@@ -2,11 +2,13 @@
 stage that starts it and give the player what it expects him to hold.
 
     python3 -m tools.questform.startstate <quest id or code> [--forms DIR]    (default out/questform-nw)
+    python3 -m tools.questform.startstate --check     every price a quest asks against the gold the quests give
 
 The quests it waits on are walked back from its start (`quest_stage`) or its first triggers on another quest's stage,
 each brought to that stage in order with `setstage`, which also runs that stage's own results (the next quest
-started, as in play). Each thing a line or stage of the quest asks the player to hold that an earlier quest gives is
-added with `player.additem`. The walk runs from the quest's first stage to its end and stops once the next quest is
+started, as in play). What the stages passed on the way give, which setstage does not run, is given by console: the
+gold in one sum, the items, spells, powers, ranks and skills (gains only, and of a choice the first way). Each thing
+a line or stage of the quest asks the player to hold that an earlier quest gives is added with `player.additem`. The walk runs from the quest's first stage to its end and stops once the next quest is
 seen started; the quests started by it are printed last.
 """
 from __future__ import annotations
@@ -52,15 +54,98 @@ def expected_items(f: dict, earlier: list[dict]) -> list[str]:
     return [i for i in dict.fromkeys(asked) if i in given]
 
 
+STOCK = {"item.gold": "f", "item.lockpick": "a"}   # Skyrim's Gold001 and Lockpick, as the console takes them
+
+
+def choice_rest(f: dict) -> set[int]:
+    """The stages a player passes only by one choice among several: lines said at the same stage by the same speaker
+    (or answers of the same line) that set different stages are one choice, and every stage of it but the lowest is
+    left out of what a start state carries (the first trade, the first kit, as one player would have)."""
+    parent = {a: ln["id"] for ln in f["lines"] for a in ln["answers"]}
+    groups: dict[tuple, set[int]] = {}
+    for ln in f["lines"]:
+        sets = {r["stage"] for r in ln["results"] if r.get("do") == "set_stage"}
+        if sets:
+            groups.setdefault((ln["speaker"], parent.get(ln["id"]), ln["first_stage"]), set()).update(sets)
+    return {s for g in groups.values() if len(g) > 1 for s in sorted(g)[1:]}
+
+
+def carried(f: dict, stage: int) -> tuple[int, dict[str, int], list[str]]:
+    """What a player holds from quest form `f` brought to `stage` by setstage, which runs that stage's results only:
+    the gold and the console lines of everything the stages passed before it give (items, spells, powers, ranks,
+    skills), the items net of what those stages take back. Gold only gained: a price paid belongs to one way through,
+    and a start state stands for a player who kept what he was given."""
+    skip = choice_rest(f)
+    gold, items, out = 0, {}, []
+    for s in sorted(f["stages"], key=lambda s: s["number"]):
+        if s["number"] >= stage or s["number"] in skip or s.get("ending", "none") != "none":
+            continue
+        for r in s["results"]:
+            do = r.get("do")
+            if do == "give_gold":
+                gold += int(r["amount"])
+            elif do == "give_item" and r["item"] == "item.gold":
+                gold += int(r.get("count", 1))
+            elif do in ("give_item", "take_item"):
+                n = int(r.get("count", 1))
+                items[r["item"]] = items.get(r["item"], 0) + (n if do == "give_item" else -n)
+            elif do in ("teach_spell", "learn_power"):
+                out.append(f"player.addspell {r['spell']}")
+            elif do == "set_rank":
+                out.append(f"player.addtofaction {r['faction']} {r['rank']}")
+            elif do == "raise_skill":
+                out.append(f"player.modav {r['skill']} {r['by']}")
+    return gold, items, out
+
+
+def given_gold(f: dict, stage: int) -> int:
+    """The gold the stage itself gives when setstage runs it."""
+    st = next((s for s in f["stages"] if s["number"] == stage), {"results": []})
+    return sum(int(r["amount"]) for r in st["results"] if r.get("do") == "give_gold")
+
+
 def lines(qid: str, by: dict[str, dict]) -> list[str]:
     if qid not in by:
         raise SystemExit(f"startstate: no form of {qid}")
     ch = chain(qid, by)
     out = [f"setstage {by[q]['quest']['editor_id']} {s}" for q, s in ch]
+    gold, items = 0, {}
+    for q, s in ch:
+        g, its, more = carried(by[q], s)
+        gold += g
+        out += more
+        for i, n in its.items():
+            items[i] = items.get(i, 0) + n
+    out += [f"player.additem {STOCK.get(i, i)} {n}" for i, n in items.items() if n > 0]
+    if gold:
+        out.append(f"player.additem f {gold}")
     for i in expected_items(by[qid], [by[q] for q, _ in ch]):
-        out.append(f"player.additem {i} 1")
+        if items.get(i, 0) <= 0:
+            out.append(f"player.additem {i} 1")
     if not ch and by[qid]["quest"]["start"]["by"] == "start_quest":
         out.append(f"startquest {by[qid]['quest']['editor_id']}")
+    return out
+
+
+def held_gold(qid: str, by: dict[str, dict]) -> int:
+    """The gold a quest's start state leaves the player with: what the earlier quests gave on the way to its start."""
+    return sum(carried(by[q], s)[0] + given_gold(by[q], s) for q, s in chain(qid, by))
+
+
+def check(by: dict[str, dict]) -> list[str]:
+    """Every price a quest asks (a line that needs the player to hold some gold) that a player with only what the
+    earlier quests and this one's own stages gave cannot meet: the walk from its start state could not take that way,
+    and neither could a player who spent nothing."""
+    out = []
+    for qid, f in by.items():
+        start = held_gold(qid, by)
+        for ln in f["lines"]:
+            for c in ln["conditions"]:
+                if c.get("is") != "gold_at_least" or c.get("not"):
+                    continue
+                have = start + carried(f, ln["first_stage"] + 1)[0]
+                if have < int(c["gold"]):
+                    out.append(f"{qid}: {ln['id']} asks {c['gold']} gold; the quests up to it give {have}")
     return out
 
 
@@ -79,10 +164,19 @@ def resolve(name: str, by: dict) -> str:
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m tools.questform.startstate", description=__doc__.split("\n\n")[0])
-    ap.add_argument("quest")
+    ap.add_argument("quest", nargs="?")
     ap.add_argument("--forms", default="out/questform-nw")
+    ap.add_argument("--check", action="store_true", help="every quest's prices against the gold the quests give")
     o = ap.parse_args(argv)
     by = load(Path(o.forms))
+    if o.check:
+        faults = check(by)
+        for x in faults:
+            print("  NO  start state: " + x)
+        print(f"start states: {len(by)} quests, {len(faults)} prices out of reach")
+        return 1 if faults else 0
+    if not o.quest:
+        ap.error("a quest, or --check")
     q = resolve(o.quest, by)
     print(f"# {q}: a new game, then")
     for ln in lines(q, by):

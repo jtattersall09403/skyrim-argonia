@@ -11,6 +11,10 @@ int main() {
   CHECK(on_confirm_done(Mode::off) == Act::pass);
   CHECK(on_confirm_done(Mode::shape) == Act::close);
   CHECK(on_confirm_done(Mode::name) == Act::pass);
+  CHECK(on_message_box(Mode::shape, true) == Act::close);
+  CHECK(on_message_box(Mode::shape, false) == Act::pass);
+  CHECK(on_message_box(Mode::name, true) == Act::pass);
+  CHECK(on_message_box(Mode::off, true) == Act::pass);
   CHECK(on_change_name(Mode::off, true) == Act::pass);
   CHECK(on_change_name(Mode::shape, true) == Act::pass);
   CHECK(on_change_name(Mode::name, true) == Act::close_after);

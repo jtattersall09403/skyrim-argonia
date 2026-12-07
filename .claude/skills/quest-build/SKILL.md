@@ -154,8 +154,8 @@ walks" group and the Atlas page of the place the quest starts in when the sessio
 places on its route are on the same list and are judged as the walker passes them.
 
 Only owed quests are walked. A quest is walked from its own start: a new game, then the console lines of `python3 -m
-tools.questform.startstate <quest>` (the earlier quests brought to the stage that starts it, the things it expects the
-player to hold), and the walk runs from its first stage to its end and stops once the next quest is seen started (the
+tools.questform.startstate <quest>` (the earlier quests brought to the stage that starts it, and what the stages they
+passed gave: the gold, items, spells, ranks and skills a player who took the first way of each choice holds), and the walk runs from its first stage to its end and stops once the next quest is seen started (the
 seam). Owed quests that follow one another may be walked back to back by one walker in one game; an earlier quest
 is never walked to reach a later one. A walk again after a cure goes by console straight to the cured stage.
 

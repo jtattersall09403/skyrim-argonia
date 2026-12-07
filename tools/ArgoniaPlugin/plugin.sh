@@ -225,7 +225,10 @@ case "${1:-}" in
     # every quest thing and person reached on foot from the place's way in, a thing taken and seen from a standing point
     "$py" -m tools.questform.worldcheck --only reach ${ARGONIA_PLACES_DIR:+--out "$(dirname "$ARGONIA_PLACES_DIR")"} | grep -E "^(FAIL|reach)"
     [ "${PIPESTATUS[0]}" = 0 ] && mark "" "reach" true || { mark "" "reach" false; ok=1; }
-    [ "$ok" = 0 ] || { echo "quests: questcheck, placecheck, core holds, speaks-first, hostiles at switch-on or reach failed (above)" >&2; exit 1; }
+    # every price a quest asks is within the gold the quests before it and its own stages give (tools/questform/startstate.py)
+    "$py" -m tools.questform.startstate --check --forms out/questform-nw | grep -E "^ *(NO|start states)"
+    [ "${PIPESTATUS[0]}" = 0 ] && mark "" "start states" true || { mark "" "start states" false; ok=1; }
+    [ "$ok" = 0 ] || { echo "quests: questcheck, placecheck, core holds, speaks-first, hostiles at switch-on, reach or start states failed (above)" >&2; exit 1; }
     # a clean seed and read-back: each quest built marks its step on the work dashboard
     "$py" tooling/work_status.py quests built $(basename -s .json -a out/questform-nw/*.json) \
       --evidence "plugin.sh quests: seeded, read back to zero, checked" || true ;;
