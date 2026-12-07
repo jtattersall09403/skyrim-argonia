@@ -228,3 +228,15 @@ def test_a_daemon_waiting_its_turn_for_memory_is_waited_for(tmp_path, monkeypatc
     monkeypatch.setattr(L.subprocess, "Popen", lambda *a, **k: Proc(dies_at=3))
     with pytest.raises(SystemExit):
         L.ensure()
+
+
+def test_an_idle_daemon_gives_its_memory_back_when_a_first_class_job_asks(tmp_path, monkeypatch):
+    """2026-12-07: the update's path waited 20 minutes for 4.7 GB a lane's idle look daemon held between looks."""
+    from tools.places import heavy_lock
+    monkeypatch.setattr(heavy_lock, "lock_dir", lambda: tmp_path)
+    now = time.time()
+    assert daemon.why_leave(D(), now - 120, now, ROOT) is None           # nothing asked
+    heavy_lock.ask_release("places levelling")
+    assert "memory asked for by places levelling" in daemon.why_leave(D(), now - 120, now, ROOT)
+    assert daemon.why_leave(D(), now - 5, now, ROOT) is None             # between two quick looks: kept
+    assert daemon.why_leave(D(), time.time() + 1, time.time() + 70, ROOT) is None   # a call after the ask: kept

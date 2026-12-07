@@ -151,6 +151,30 @@ def _fits(d: Path, kind: str) -> tuple[bool, str]:
                          f"owed to running jobs {owed / GB:.1f}, reserve {RESERVE / GB:.1f}); running: {names}")
 
 
+
+RELEASE = "release-idle-daemons"   # in the lock folder: a first-class job short of memory asks idle look daemons to quit
+
+
+def ask_release(kind: str) -> None:
+    f = lock_dir() / RELEASE
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(kind + "\n")
+
+
+def release_asked() -> float:
+    """When a first-class job last asked idle look daemons for their memory (seconds since the epoch), or 0."""
+    try:
+        return (lock_dir() / RELEASE).stat().st_mtime
+    except OSError:
+        return 0.0
+
+
+def release_by() -> str:
+    try:
+        return (lock_dir() / RELEASE).read_text().strip()
+    except OSError:
+        return "?"
+
 def acquire(kind: str) -> Path:
     """Wait to be admitted; return the running entry (the job counts as running while it exists)."""
     global WAITED
@@ -184,6 +208,8 @@ def acquire(kind: str) -> Path:
                     WAITED += time.time() - t0
                     print(f"heavy: admitted {kind} at {time.strftime('%H:%M:%S')} after {time.time() - t0:.0f} s waiting (admission {VERSION}, expects {(est or 0) / GB:.1f} GB)", file=sys.stderr, flush=True)
                     return run
+            if prio == "0" and first and time.time() - release_asked() > 60:
+                ask_release(kind)   # what the play machine waits on: idle look daemons give their memory back now
             line = why if first else f"waiting in turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}; {why}"
             head = line.split(": running:")[-1] if "running:" in line else line   # said again only when the jobs change
             if head != said:

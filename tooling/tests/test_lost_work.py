@@ -51,10 +51,12 @@ def test_shared_test_reds_from_outside_their_commit_are_counted(tmp_path, monkey
     runs = tmp_path / "runs"; runs.mkdir()
     (runs / "ready-build-4c3434bcd.log").write_text("  NO  jal-veesa  21 checks  checked against other game files (32)\n")
     (runs / "ready-build-906cbe207.log").write_text("1 failed: argonia-skse\nplaces deploy refused: stack.py fetch argonia-skse\n")
+    (runs / "ready-build-6efd392cc.log").write_text("jal-veesa: under its build the world changed: 73 cells\n")
     (runs / "ready-build-aaaaaaaaa.log").write_text("  NO  helstrom  21 checks  streets red 5\n")
     monkeypatch.setattr(L, "JOBS", tmp_path); monkeypatch.setattr(L, "STATE", tmp_path)
     monkeypatch.setenv("READY_RUNS", str(runs))
     got = {c: [n for n, _ in v] for c, v in L.lost(time.time() - 3600).items()}
     assert got["shared test red for a cause outside its commit: rows checked against other game files"] == ["4c3434bcd"]
     assert got["shared test red for a cause outside its commit: a mod pack it fetches"] == ["906cbe207"]
+    assert got["shared test red for a cause outside its commit: the world file changed under it"] == ["6efd392cc"]
     assert not any("aaaaaaaaa" in v for v in got.values())

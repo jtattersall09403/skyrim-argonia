@@ -148,3 +148,18 @@ def test_a_caller_that_knows_its_runs_peak_is_admitted_for_the_larger(tmp_path, 
     assert abs(HL.estimate(tmp_path, "world rebuild") / HL.GB - 6.5) < 0.01
     HL.EXPECT["world rebuild"] = 0.5
     assert abs(HL.estimate(tmp_path, "world rebuild") / HL.GB - 1.0) < 0.01
+
+
+def test_a_first_class_job_short_of_memory_asks_idle_look_daemons_to_quit(tmp_path):
+    lock = tmp_path / "lock"
+    from tools.places import heavy_lock as HL
+    holder = subprocess.Popen([sys.executable, "-c", "from tools.places.heavy_lock import heavy_lock\nimport time\n"
+                               "with heavy_lock('big'):\n    time.sleep(8)"], cwd=ROOT, env={**_env(lock, 6), "ARGONIA_HEAVY_OWN": "1"})
+    time.sleep(2)
+    first = subprocess.Popen([sys.executable, "-c", "from tools.places.heavy_lock import heavy_lock\n"
+                              "with heavy_lock('big'):\n    pass"], cwd=ROOT,
+                             env={**_env(lock, 6, prio=True), "ARGONIA_HEAVY_OWN": "1"})
+    time.sleep(3)
+    d = Path(str(lock)).parent / (Path(str(lock)).stem + ".pool")
+    assert (d / HL.RELEASE).exists()
+    holder.wait(30); first.wait(30)

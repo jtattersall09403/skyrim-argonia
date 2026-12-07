@@ -69,7 +69,8 @@ def cause(j: dict) -> str | None:
 OUTSIDE = (("rows checked against other game files", r"checked against other game files"),
            ("an earlier run's remembered failure", r"stopped on the same faults as last time"),
            ("a mod pack it fetches", r"refused: stack\.py fetch"),
-           ("the tree moved under it", r"moved under the (run|game files)"))
+           ("the tree moved under it", r"moved under the (run|game files)"),
+           ("the world file changed under it", r"under its (build|ground bundle) the world changed"))
 
 
 def outside(log: str) -> str:
