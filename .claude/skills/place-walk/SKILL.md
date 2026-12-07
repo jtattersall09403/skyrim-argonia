@@ -51,9 +51,10 @@ walk looks at each:
 - the text a door, a sign or a person shows under the crosshair, and a door's lock and owner;
 - night critters (torchbugs and moths at a Hist or a sap pool): they come only from about 20 to 4 h in clear weather,
   are small, fly round and blink on and off. The walker sets 21:30 and clear weather by console, waits a game hour
-  beside the pool, then takes stills facing each of the four ways and up into the Hist, three rounds some seconds
-  apart, and reads each enlarged. A row is a fault only after that; still none, the walker films a slow full turn of
-  about a minute there under the walk's film name, so the owner can look himself, and says so in the row.
+  beside the pool, then stands off the Hist on each of its four sides in turn, the camera on the tree and its pool,
+  and takes three stills some seconds apart from each side, each read enlarged. A row is a fault only after that;
+  still none, the walker films a slow full orbit of about a minute round the tree, the camera on it, under the walk's
+  film name, so the owner can look himself, and says so in the row.
 
 ## Filming a walk
 
