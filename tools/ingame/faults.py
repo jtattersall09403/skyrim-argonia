@@ -5,6 +5,7 @@
     python3 -m tools.ingame.faults list <place> [--state open|cured|seen|reopened|not-a-fault]
     python3 -m tools.ingame.faults state <place> <id> cured --note "..."         (the place agent, after its change)
     python3 -m tools.ingame.faults state <place> <id> seen --still N            (the walk agent, from the spot again)
+    (add, state cured/reopen take --forced "<console command>" for a block passed by console; a forced look is never seen)
     python3 -m tools.ingame.faults state <place> <id> reopen --still N --what "..."
 python3 -m tools.ingame.faults reopen <place> <id> --ruling "<the owner's or the lead's words>"   (no still)
     python3 -m tools.ingame.faults state <place> <id> not-a-fault --why "..."
@@ -496,7 +497,10 @@ def reach_evidence_needed(what: str, check: str | None, evidence_file: str | Non
 
 def add(place: str, n: int, what: str, tile: str | None = None, item: str | None = None, check: str | None = None,
         places: Path = PLACES, stills: Path = STILLS, origin: str | None = None, evidence: str | None = None,
-        out: Path | None = None, also: list | None = None, route_evidence: str | None = None) -> dict:
+        out: Path | None = None, also: list | None = None, route_evidence: str | None = None,
+        forced: str | None = None) -> dict:
+    """forced: a block the walk passed by console (the command), so the walk went on behind it (place-walk, "A block
+    on the way"); the row records it."""
     reach_evidence_needed(what, check, route_evidence)
     if origin not in ORIGINS or not evidence:
         raise SystemExit(f"faults: add needs --origin ({'|'.join(ORIGINS)}) and --origin-evidence")
@@ -505,7 +509,8 @@ def add(place: str, n: int, what: str, tile: str | None = None, item: str | None
     same = next((r for r in rows if refind(r, what, item, check, tile)), None)
     if same is not None:
         if same["state"] != "open":
-            same["log"].append({"at": today(), "state": "reopened", "still": n, "evidence": evidence})
+            same["log"].append({"at": today(), "state": "reopened", "still": n, "evidence": evidence,
+                                **({"forced": forced} if forced else {})})
             same["state"] = "open"
             write(place, rows, places)
         same["refound"] = True
@@ -517,6 +522,8 @@ def add(place: str, n: int, what: str, tile: str | None = None, item: str | None
                "spot": None, "also": [], "unseen": True, "owner_item": item, "check": check,
                "origin": {"kind": origin, "evidence": evidence, "by": "add", "at": today()},
                "log": [{"at": today(), "state": "open", "unseen": True}]}
+        if forced:
+            row["forced"] = forced
         write(place, rows + [row], places)
         return row
     name, spot = still(n, stills)
@@ -526,13 +533,18 @@ def add(place: str, n: int, what: str, tile: str | None = None, item: str | None
            "origin": {"kind": origin, "evidence": evidence, "by": "add", "at": today()}, "log": [{"at": today(), "state": "open", "still": int(name.split("-")[0])}]}
     if st.get("walked_on"):   # seen on an earlier build of the place: the re-check is a still of a later one
         row["walked_on"] = {"commit": st["walked_on"], "plugin": (st.get("plugin") or "").lower()}
+    if forced:
+        row["forced"] = forced
     write(place, rows + [row], places)
     return row
 
 
 def move(place: str, fid: str, to: str, note: str | None = None, n: int | None = None, what: str | None = None,
          places: Path = PLACES, stills: Path = STILLS, out: Path | None = None, also: list | None = None,
-         cure: str | None = None) -> dict:
+         cure: str | None = None, forced: str | None = None) -> dict:
+    if forced and to == "seen":
+        raise SystemExit(f"faults: {fid} is not seen through a forcing ({forced}): a row is seen only on a look reached "
+                         "with nothing forced past a block")
     rows = read(place, places)
     row = next((r for r in rows if r["id"] == fid), None)
     if row is None:
@@ -552,6 +564,8 @@ def move(place: str, fid: str, to: str, note: str | None = None, n: int | None =
             ev["built_from"] = st["built_from"]
         if also:
             ev["also"] = extra_stills(place, also, stills, out)
+    if forced:
+        ev["forced"] = forced
     if to == "reopen":
         if not what:
             raise SystemExit("faults: reopen needs --what (what the new still shows)")
@@ -923,6 +937,7 @@ def main(argv: list[str]) -> int:
     a.add_argument("--unseen", action="store_true", help="a fault found in the records with no still yet (its evidence says where)"); a.add_argument("--tile")
     a.add_argument("--also", action="append", help="another still of the same thing from another stand (repeat for each)")
     a.add_argument("--what", required=True); a.add_argument("--owner-item"); a.add_argument("--check")
+    a.add_argument("--forced", help="a block: the console command the walk passed it with, going on behind it")
     a.add_argument("--quest", help="the quest or proving-ground station whose walk found it (a quest fault)")
     a.add_argument("--origin", required=True, choices=ORIGINS)
     a.add_argument("--route-evidence", help="a file holding the route measurement (tools.places reach, probe --mesh) a fault of the "
@@ -938,6 +953,7 @@ def main(argv: list[str]) -> int:
     s = sub.add_parser("state")
     s.add_argument("place"); s.add_argument("id"); s.add_argument("to", choices=("cured", "seen", "reopen", "not-a-fault"))
     s.add_argument("--note"); s.add_argument("--why"); s.add_argument("--still"); s.add_argument("--what")
+    s.add_argument("--forced", help="the console command this look needed past a block (a forced look is never seen)")
     s.add_argument("--cure", help="cured: the commit the cure landed in (default: this tree's HEAD)")
     s.add_argument("--also", action="append", help="another still from another stand (repeat for each)")
     ro = sub.add_parser("reopen", help="open a row again on a ruling, with no still")
@@ -974,7 +990,7 @@ def main(argv: list[str]) -> int:
     if o.verb == "add":
         if (o.still is None) != o.unseen:
             raise SystemExit("faults add: give --still, or --unseen for a fault no still shows yet")
-        row = add(o.place, None if o.unseen else o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also, route_evidence=o.route_evidence)
+        row = add(o.place, None if o.unseen else o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also, route_evidence=o.route_evidence, forced=o.forced)
         if o.quest:
             rows = read(o.place)
             next(r for r in rows if r["id"] == row["id"])["quest"] = o.quest
@@ -989,7 +1005,7 @@ def main(argv: list[str]) -> int:
     elif o.verb == "list":
         print(table([x for x in read(o.place) if not o.state or x["state"] == o.state]))
     elif o.verb == "state":
-        row = move(o.place, o.id, o.to, o.note or o.why, o.still, o.what, also=o.also, cure=o.cure)
+        row = move(o.place, o.id, o.to, o.note or o.why, o.still, o.what, also=o.also, cure=o.cure, forced=o.forced)
         print(f"{row['id']} {row['state']}")
     elif o.verb == "reopen":
         row = reopen_by_ruling(o.place, o.id, o.ruling)

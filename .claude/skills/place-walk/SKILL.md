@@ -37,6 +37,17 @@ mesh and the collision floor under it:
   exists is left as it stands, and the walker is shown it.
 - `hand.sh --help` prints the rule.
 
+## A block on the way
+
+A walk does as much of what is owed as it can in one turn. Whatever stops it reaching the next owed item in the game (a
+door that will not open, a stair that will not take the player, a person who will not let him by, any blocker of an
+area, a building, a room or a person of the place) is a fault row (`faults add ... --forced "<console command>"`); the
+walker passes it by console (`unlock`, `player.setpos`, `coc`, `moveto`), the command written on the row, and checks
+everything owed behind it in the same turn. A look reached through a forcing records what it shows and is never a
+row's `seen` (`faults state ... seen` refuses `--forced`): a cure is seen only on a look reached with nothing forced.
+The rows found go back as one list and are cured as a batch. A block is a fault of the game's play, never a finding
+that no way exists: that needs `reach` (above).
+
 ## What only the game shows
 
 The studio is the place to build and to judge shape. The game adds what a studio still cannot stand in for, and a
@@ -80,7 +91,7 @@ stations), the design's table of buildings (`place-design`), the rooms and their
 walk sheet. One loaded game serves the whole route; set the hour by console where an item is about the day. Move by
 console to beside each thing an item is about, then take the last few steps, the look and the act by play. Whether a
 way exists (a walk, a door's path, a gap between pieces) is settled in the studio with its route and collision tools,
-never by walking it in the game. Where a place walk meets a quest's block, it lists it and forces past it as quest-build "The agent's walk" says. A quest walk that passes through the place takes
+never by walking it in the game. A block on the route is forced past as "A block on the way" says. A quest walk that passes through the place takes
 the same owed stills on its way (its queue entry lists the place) and records them against the place's rows, so a
 place's open items are kept current in `STATE.md` and the fault rows for any walker to pick up.
 

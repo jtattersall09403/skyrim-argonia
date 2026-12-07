@@ -573,3 +573,13 @@ def test_unreachable_fault_needs_route_evidence(env, tmp_path):
     r = F.add("town", 1, "the hold's door is unreachable on foot", places=places, stills=stills, route_evidence=str(ev), **O)
     assert r["id"] == "F001"
     assert F.add("town", 3, "a disc on its rim", places=places, stills=stills, **O)["id"] == "F002"
+
+
+def test_a_block_forced_past_is_recorded_and_never_seen_through_a_forcing(env):
+    places, stills = env
+    r = F.add("town", 1, "the hall door will not open", places=places, stills=stills, forced="unlock", **O)
+    assert r["forced"] == "unlock"
+    F.move("town", "F001", "cured", "the door's lock fixed", places=places, stills=stills)
+    with pytest.raises(SystemExit):
+        F.move("town", "F001", "seen", n=5, places=places, stills=stills, forced="unlock")
+    assert F.move("town", "F001", "seen", n=5, places=places, stills=stills)["state"] == "seen"
