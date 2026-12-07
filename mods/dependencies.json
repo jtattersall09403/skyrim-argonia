@@ -1606,7 +1606,7 @@
    "why": "our own SKSE plugin: an attack pressed during a TK Dodge RE dodge plays as the dodge ends (owner ruling #51); a light attack from behind a hostile casts Rim Parry's backstab and execution (owner walk 3)",
    "required": true,
    "profile": "play",
-   "sha256": "3a6ae6c9f87a71f55b9fb30e152e0c71631ef94b1f06520e54ad07a92e78fee4",
+   "sha256": "3710ccb2dda952363ad091df1a7acf9a7115c8575b6bb8f885c87ee432fcea51",
    "licence": "GPL-3.0-or-later (our own code, skse/ArgoniaDodgeBuffer/; links CommonLibSSE-NG, GPL-3.0-or-later)",
    "permission_summary": "Our own build from source in this repo; nothing of anyone else's is in it. Built on the game machine by infra/gpu-box/skse_build.sh and never committed (decision 0003).",
    "ai_clause": "none: our own code",
