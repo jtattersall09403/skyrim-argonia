@@ -224,15 +224,20 @@ hung or handed out. Junction signposts on the world's roads stand whatever the p
 hanging", "faction banner"), and `--kind sign` keeps a query to signs and banners. The palette's records are
 `newworld/sources/art/sign-palette.json` and `faction-banners.json`.
 
-**What the crosshair shows.** Every sign and banner of ours names what it stands for when the player looks at it, as
-a road sign's board names its town: a banner "Banner of <its faction>", a trade sign its trade ("Sap seller and
-alchemist"). The build writes each as a named activator with no script (`own_bases.py` `shown_name`, the writer's
-`modelactivator`), the same model and collision as the static it was, and the walking mesh treats it as that static. The crosshair
-shows the name alone, with no key and no verb, since activating a sign does nothing: our SKSE plugin
-`ArgoniaSignNames` sends the engine's text-only crosshair line for any activator of the places plugin whose model
-sits in a sign or banner folder (`skse/ArgoniaSignNames/core/signnames.h`). A new sign or banner model goes in one
-of those folders, or its folder is added there; `tools/tests/test_sign_names.py` fails until it is.
-Place the palette's piece; the name comes with it.
+**What the crosshair shows.** Every banner and sign hung in a place names what it stands for when the player looks
+at it, with no "Activate", as a road sign's board names its town: a faction's banner "Banner of <the faction>"
+("Banner of the Xeech-Leel"), a trade's banner or sign its trade ("General trader", "Sap seller and alchemist"), any
+other palette piece its row's `shown_name` ("Elders' house", "Xanmeer banner", "Saxhleel tapestry"). A household's
+hanging that is no sign (a chime, a totem, bunting, a feathered basket) is marked `dressing` and shows nothing. The
+build writes each banner and sign as a named activator with no script (`own_bases.py` `shown_name`; a held piece over
+its own model and painted cloth, `NAMED`; the writer's `modelactivator`), the same model and collision as the static
+it was, and the walking mesh treats it as that static. The crosshair shows the name alone, with no key and no verb,
+since activating a sign does nothing: our SKSE plugin `ArgoniaSignNames` sends the engine's text-only crosshair line
+for any activator of the places plugin whose model is in its list (`skse/ArgoniaSignNames/core/signnames.h`: our sign
+and banner folders, then each held piece's model). A palette row added without its `shown_name` or `dressing`, or a
+model missing from that list, fails `tools/tests/test_sign_names.py`, and a hung one fails the draft check
+(`python -m tools.places owners <place>`). A change to the list is built into the plugin at the next play-machine
+update (`infra/gpu-box/skse_build.sh`). Place the palette's piece; the name comes with it.
 
 **The kinds, what each is, and what it tends to say to a player.**
 

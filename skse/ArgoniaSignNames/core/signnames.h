@@ -12,10 +12,41 @@ namespace argonia::signnames {
 
 inline constexpr std::string_view kPlacesPlugin = "ArgoniaNWPlaces.esp";
 
-// the folders of every sign and banner mesh we build (tools/places/own_bases.py SIGNS and BANNERS)
-inline constexpr std::array<std::string_view, 4> kSignFolders{
-    "incaendo/banners/", "argonia/sway/gv_meshes/argoniannest/", "argonia/still/gv_meshes/argoniannest/",
-    "jokerinesresources/blankinnsign/"};
+// the folders of every sign and banner mesh we build (tools/places/own_bases.py SIGNS and BANNERS), then the model of
+// every other banner and sign of the palette placed as a named activator (own_bases NAMED; sign-palette.json `shown_name`)
+inline constexpr std::array<std::string_view, 32> kSignFolders{
+    "incaendo/banners/",
+    "argonia/sway/gv_meshes/argoniannest/",
+    "argonia/still/gv_meshes/argoniannest/",
+    "jokerinesresources/blankinnsign/",
+    "architecture/whiterun/wrclutter/citybannerwhiterun01inside.nif",
+    "argonia/clutter/saxhleeltapestry01.nif",
+    "argonia/clutter/saxhleeltapestry02.nif",
+    "argonia/xanmeer/detail/xanmeerbanner01.nif",
+    "clutter/banners/genericbannerred01.nif",
+    "clutter/civilwar/civilwarbannerimp01.nif",
+    "clutter/civilwar/civilwarbannerstorm01.nif",
+    "clutter/mtcmeshes/signage/signbookstore.nif",
+    "clutter/signage/generic/signalchemyshop01.nif",
+    "clutter/signage/generic/signgeneralgoods01.nif",
+    "clutter/signage/riften/signrtalchemyshop01.nif",
+    "clutter/signage/riften/signrtblacksmith01.nif",
+    "clutter/signage/riften/signrtpawnshop.nif",
+    "clutter/signage/solitude/signsbitsandpieces.nif",
+    "clutter/signage/solitude/signsfletcher.nif",
+    "clutter/signage/solitude/signsradiantraiments.nif",
+    "clutter/signage/whiterun/signwralchemyshop01.nif",
+    "clutter/signage/whiterun/signwrblacksmith01.nif",
+    "clutter/signage/whiterun/signwrgeneralgoods.nif",
+    "clutter/signage/windhelm/signwhgeneralgoods.nif",
+    "dwarfsphere/channels/clutter/dwaspchcluttersign02.nif",
+    "dwarfsphere/channels/clutter/dwaspchcluttersign03.nif",
+    "dwarfsphere/channels/clutter/dwaspchcluttersign04.nif",
+    "dwarfsphere/channels/clutter/dwaspchcluttersign05.nif",
+    "gv_meshes/argoniannest/banner01.nif",
+    "here there be monsters - curse of cipactli/clutter/xanlongbanner01.nif",
+    "here there be monsters - curse of cipactli/clutter/xanmeerbanner01.nif",
+    "jokerinesresources/signinn/signinn.nif"};
 
 inline std::string lower_slashed(std::string_view s) {
   std::string out(s);

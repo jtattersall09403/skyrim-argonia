@@ -120,3 +120,9 @@ def test_state_and_hall_influences(tmp_path):
         json.dumps({"place_id": "town", "faction": "The Order", "role": "state"}) + "\n"
         + json.dumps({"place_id": "town", "faction": "The Order", "role": "hall", "spaces": "Post Hut"}) + "\n")
     assert owners.faults("town", pdir.parent, db=db, art=art, docs=tmp_path / "nodocs") == []
+
+
+def test_every_hung_palette_sign_is_named_on_main():
+    """The crosshair names every banner and sign hung in a drafted place today."""
+    bad = [b for p in owners.drafted() for b in owners.unnamed(p)]
+    assert not bad, bad[:3]

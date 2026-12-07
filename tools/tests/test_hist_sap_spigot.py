@@ -36,7 +36,7 @@ def test_every_sign_and_banner_of_ours_names_what_it_stands_for():
     rows = [r for r in ob.plan_own(refs, lambda n: "P:" + n, "helstrom") if r["kind"] not in ("txst",)]
     assert len(rows) == len(keys) and all(r["kind"] == "modelactivator" and r["name"] for r in rows)
     names = {r["name"] for r in rows}
-    assert "Banner of The Archwardens" in names and "Sap seller and alchemist" in names
+    assert "Banner of the Archwardens" in names and "Sap seller and alchemist" in names
     assert not any(":" in n or "faction banner" in n for n in names)
 
 

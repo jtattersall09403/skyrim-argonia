@@ -440,6 +440,7 @@ if BANNER_FILE.exists():
         BANNERS[_p["key"]] = {"edid": _p["edid"], "name": _p["name"], "model": _bpack[_model]["model"],
                               "bounds": _bpack[_model]["bounds"], "swaps": [[*_bspec["shape"], _p["txst"]]],
                               "faction": _p["faction"], "shown": _p["shown"], "where": _p["where"],
+                              "shown_name": _p.get("shown_name") or _p["faction"],
                               "replaces": _p["replaces"], "look": _p["look"], "line": _p["line"]}
 
 
@@ -474,6 +475,7 @@ if SIGN_FILE.exists():
         _bd = _sb["board"]
         TEXTURE_SETS[_bd["txst"]] = {"edid": _bd["edid"] + "Face", "diffuse": f"textures/argonia/signs/{_bd['id']}.dds", "normal": _bd["normal"]}
         SIGNS[_bd["key"]] = {"edid": _bd["edid"], "name": _bd["name"], "model": _bd["model"], "bounds": _bd["bounds"], "swaps": [[*_bd["shape"], _bd["txst"]]],
+                             "shown_name": _bd.get("shown_name"),
                              "about": f"Company sign, the Topal Bay Company factor's shop sign: the Company's ship on a hanging timber board (Imperial and Nordic timber style); hangs at {_bd['where']}, with its own post and beam"}
 
 def _swap_rows(st: dict) -> list[dict]:
@@ -540,13 +542,44 @@ def own_rows() -> list[dict]:
          "name": POTIONS[h["potion"]]["name"], "plugin": PLUGIN, "keywords": []} for k, h in HARVESTS.items()]
 
 
+# Every other banner and sign of the palette (newworld/sources/art/sign-palette.json, a row with `shown_name`): a held
+# piece or a pack static of ours, placed as a named activator over its own model so the crosshair shows its name alone
+PALETTE_FILE = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "art" / "sign-palette.json"
+NAMED: dict[str, str] = {}
+if PALETTE_FILE.exists():
+    for _p in json.loads(PALETTE_FILE.read_text()).get("pieces", []):
+        if _p.get("shown_name") and _p["key"] not in SIGNS and _p["key"] not in BANNERS:
+            NAMED[_p["key"]] = _p["shown_name"]
+_SHOWN = {}
+if PALETTE_FILE.exists():
+    _SHOWN = {p["key"]: p["shown_name"] for p in json.loads(PALETTE_FILE.read_text()).get("pieces", []) if p.get("shown_name")}
+
+
 def shown_name(key: str) -> str:
-    """What the crosshair shows on a sign or banner of ours, as it shows a named thing: what it stands for. A banner
-    is "Banner of <its faction>", a trade sign the trade it offers ("Sap seller and alchemist")."""
+    """What the crosshair shows on a sign or banner, as it shows a named thing: what it stands for, the name alone. A
+    faction banner is "Banner of <its faction>" ("Banner of the Xeech-Leel"), a trade sign the trade it offers
+    ("General trader"), another palette piece its row's `shown_name` ("Elders' house")."""
     if key in BANNERS:
-        return f"Banner of {BANNERS[key]['faction']}"
+        return BANNERS[key]["shown_name"]
+    if key in SIGNS:
+        if SIGNS[key].get("shown_name"):
+            return SIGNS[key]["shown_name"]
+    elif key in _SHOWN:
+        return _SHOWN[key]
     n = SIGNS[key]["name"].split(": ", 1)[-1]
     return n[:1].upper() + n[1:]
+
+
+def named_model(key: str) -> tuple[str, list, list] | None:
+    """The model (its still or swaying copy where it has one), bounds and alternate textures (the catalogue's alt_tex
+    rows: a held banner's painted cloth) a named palette piece is placed with."""
+    if key in PACK_STATICS:
+        return PACK_STATICS[key]["model"], PACK_STATICS[key]["bounds"], []
+    from tools.places.draft import io
+    row = io.catalogue_bases({key}).get(key)
+    if not row or not row.get("model"):
+        return None
+    return still_model(row["model"], key), row.get("bounds"), row.get("alt_tex") or []
 
 
 def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
@@ -560,8 +593,25 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
             r["base"] = HARVEST_REPLACES[r["base"]]
         elif r.get("base") in STILL_REPLACES:
             r["base"] = STILL_REPLACES[r["base"]]
-    used = sorted({r["base"] for r in refs if is_own(r.get("base", ""))})
+    used = sorted({r["base"] for r in refs if is_own(r.get("base", "")) and r.get("base") not in NAMED})
     out, fk = [], {}
+    # a palette banner or sign that is not one of ours made: a named activator over its own model, no script
+    for k in sorted({r["base"] for r in refs if r.get("base") in NAMED}):
+        got = named_model(k)
+        if not got:
+            continue
+        swaps = []
+        for at in got[2]:   # the held piece's own painted cloth or board, as a texture set of ours
+            tk = f"txst:sign:{at['txst']}"
+            if tk not in fk:
+                fk[tk] = ids(tk)
+                tx = at.get("textures") or {}
+                out.append({"kind": "txst", "fk": fk[tk], "edid": f"ArgoniaSign{at.get('edid') or ''}_{tag}",
+                            "diffuse": tx.get("diffuse")} | ({"normal": tx["normal"]} if tx.get("normal") else {}))
+            swaps.append([at["shape"], at["index"], fk[tk]])
+        fk[k] = ids(f"acti:sign:{k}")
+        out.append({"kind": "modelactivator", "fk": fk[k], "edid": f"ArgoniaSign{''.join(c for c in NAMED[k].title() if c.isalnum())}_{tag}",
+                    "model": got[0], "bounds": got[1], "name": NAMED[k]} | ({"swaps": swaps} if swaps else {}))
     for k in [u for u in used if u in STATICS]:
         s = STATICS[k]
         for tk in ([s["clear"]] if s.get("clear") else []) + [t for _, _, t in s.get("swaps") or []]:

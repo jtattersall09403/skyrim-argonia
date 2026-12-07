@@ -1,6 +1,6 @@
 {
  "id": "sign-palette",
- "about": "Every sign and banner a place drafter may hang to say whose a place, a locale or a thing is, or what is plied there: the held pieces by key, and the kinds that are made (their rows are added here by the lane that makes them). Read by the piece index (tools/places/search/signs.py): each piece's `shows` and `says` join its descriptor and `words` its search words, so plain words find it; `python -m tools.places search palette` lists the whole palette by kind. The faction banners are listed from newworld/sources/art/faction-banners.json and need no row here. Each piece says what it was made for (`made_for`, shown in the piece index); one made for one owner or one trade carries `owner`, and hangs only on what that owner runs: the draft check fails it elsewhere (tools/places/owners.py). Within that, where, when, how many and which is the drafter's judgement (place-dressing, Banners and signs).",
+ "about": "Every sign and banner a place drafter may hang to say whose a place, a locale or a thing is, or what is plied there: the held pieces by key, and the kinds that are made (their rows are added here by the lane that makes them). Read by the piece index (tools/places/search/signs.py): each piece's `shows` and `says` join its descriptor and `words` its search words, so plain words find it; `python -m tools.places search palette` lists the whole palette by kind. The faction banners are listed from newworld/sources/art/faction-banners.json and need no row here. Each piece says what the crosshair shows on it (`shown_name`, its name alone, never 'Activate'; `dressing`: a household's hanging that is not a sign and shows nothing) and what it was made for (`made_for`, shown in the piece index); one made for one owner or one trade carries `owner`, and hangs only on what that owner runs: the draft check fails it elsewhere (tools/places/owners.py). Within that, where, when, how many and which is the drafter's judgement (place-dressing, Banners and signs).",
  "kinds": {
   "faction-banner": "a faction's own banner: cloth dyed with its emblem, saying this ground, hall, ship or camp is the faction's",
   "argonian-disc": "an Argonian woven disc on a stick frame, painted: a native mark at a door, a stall or a threshold",
@@ -22,7 +22,8 @@
    "made_for": "a smith's forge or shop",
    "owner": {
     "trade": "smith"
-   }
+   },
+   "shown_name": "Smith"
   },
   {
    "key": "Journey to Baan Malur.esp:226D3C",
@@ -33,7 +34,8 @@
    "made_for": "an inn or lodge: a building or stall that lets beds or mats",
    "owner": {
     "trade": "inn"
-   }
+   },
+   "shown_name": "Inn"
   },
   {
    "key": "Journey to Baan Malur.esp:0529BD",
@@ -44,7 +46,8 @@
    "made_for": "a clothier's or weaver's shop",
    "owner": {
     "trade": "clothier"
-   }
+   },
+   "shown_name": "Clothier"
   },
   {
    "key": "Journey to Baan Malur.esp:014EDC",
@@ -55,7 +58,8 @@
    "made_for": "a bookseller's shop",
    "owner": {
     "trade": "bookseller"
-   }
+   },
+   "shown_name": "Bookseller"
   },
   {
    "key": "Journey to Baan Malur.esp:0529C8",
@@ -66,7 +70,8 @@
    "made_for": "an alchemist's or sap seller's shop or stall",
    "owner": {
     "trade": "alchemist"
-   }
+   },
+   "shown_name": "Alchemist"
   },
   {
    "key": "Journey to Baan Malur.esp:00AC74",
@@ -77,7 +82,8 @@
    "made_for": "a shop: a general trader, or a trade with no mark of its own",
    "owner": {
     "trade": "general"
-   }
+   },
+   "shown_name": "General trader"
   },
   {
    "key": "Journey to Baan Malur.esp:00AC7A",
@@ -88,7 +94,8 @@
    "made_for": "a pawnbroker's shop",
    "owner": {
     "trade": "pawnbroker"
-   }
+   },
+   "shown_name": "Pawnbroker"
   },
   {
    "key": "Journey to Baan Malur.esp:01A043",
@@ -96,7 +103,8 @@
    "trade": "welcome",
    "shows": "a welcome to travellers on Dunmer cloth",
    "words": "welcome town entrance",
-   "made_for": "any way in that welcomes travellers: no one owner"
+   "made_for": "any way in that welcomes travellers: no one owner",
+   "shown_name": "Welcome"
   },
   {
    "key": "Journey to Baan Malur.esp:04D623",
@@ -104,7 +112,8 @@
    "trade": "danger",
    "shows": "a warning of danger on Dunmer cloth",
    "words": "danger warning",
-   "made_for": "the way to any danger: no one owner"
+   "made_for": "the way to any danger: no one owner",
+   "shown_name": "Danger"
   },
   {
    "key": "Journey to Baan Malur.esp:10C88C",
@@ -115,7 +124,8 @@
    "made_for": "a spell seller's hall or stall",
    "owner": {
     "trade": "spells"
-   }
+   },
+   "shown_name": "Spell seller"
   },
   {
    "key": "Dragonborn.esm:038456",
@@ -126,7 +136,8 @@
    "made_for": "an alchemist's or sap seller's shop or stall",
    "owner": {
     "trade": "alchemist"
-   }
+   },
+   "shown_name": "Alchemist"
   },
   {
    "key": "Dragonborn.esm:038455",
@@ -137,7 +148,8 @@
    "made_for": "a shop: a general trader, or a trade with no mark of its own",
    "owner": {
     "trade": "general"
-   }
+   },
+   "shown_name": "General trader"
   },
   {
    "key": "Skyrim.esm:09624C",
@@ -148,7 +160,8 @@
    "made_for": "a smith's forge or shop",
    "owner": {
     "trade": "smith"
-   }
+   },
+   "shown_name": "Smith"
   },
   {
    "key": "Skyrim.esm:0EA623",
@@ -159,7 +172,8 @@
    "made_for": "a smith's forge or shop",
    "owner": {
     "trade": "smith"
-   }
+   },
+   "shown_name": "Smith"
   },
   {
    "key": "Skyrim.esm:09625B",
@@ -170,7 +184,8 @@
    "made_for": "an alchemist's or sap seller's shop or stall",
    "owner": {
     "trade": "alchemist"
-   }
+   },
+   "shown_name": "Alchemist"
   },
   {
    "key": "Skyrim.esm:0EA620",
@@ -181,7 +196,8 @@
    "made_for": "an alchemist's or sap seller's shop or stall",
    "owner": {
     "trade": "alchemist"
-   }
+   },
+   "shown_name": "Alchemist"
   },
   {
    "key": "Skyrim.esm:107050",
@@ -192,7 +208,8 @@
    "made_for": "an alchemist's or sap seller's shop or stall",
    "owner": {
     "trade": "alchemist"
-   }
+   },
+   "shown_name": "Alchemist"
   },
   {
    "key": "Skyrim.esm:09624D",
@@ -203,7 +220,8 @@
    "made_for": "a shop: a general trader, or a trade with no mark of its own",
    "owner": {
     "trade": "general"
-   }
+   },
+   "shown_name": "General trader"
   },
   {
    "key": "Skyrim.esm:0EA695",
@@ -214,7 +232,8 @@
    "made_for": "a shop: a general trader, or a trade with no mark of its own",
    "owner": {
     "trade": "general"
-   }
+   },
+   "shown_name": "General trader"
   },
   {
    "key": "Skyrim.esm:10704F",
@@ -225,7 +244,8 @@
    "made_for": "a shop: a general trader, or a trade with no mark of its own",
    "owner": {
     "trade": "general"
-   }
+   },
+   "shown_name": "General trader"
   },
   {
    "key": "Skyrim.esm:0F0A1C",
@@ -236,7 +256,8 @@
    "made_for": "a shop: a general trader, or a trade with no mark of its own",
    "owner": {
     "trade": "general"
-   }
+   },
+   "shown_name": "General trader"
   },
   {
    "key": "Skyrim.esm:0F0A1A",
@@ -247,7 +268,8 @@
    "made_for": "a clothier's or weaver's shop",
    "owner": {
     "trade": "clothier"
-   }
+   },
+   "shown_name": "Clothier"
   },
   {
    "key": "Skyrim.esm:0F0A22",
@@ -258,7 +280,8 @@
    "made_for": "a fletcher's or hunter's shop",
    "owner": {
     "trade": "fletcher"
-   }
+   },
+   "shown_name": "Fletcher"
   },
   {
    "key": "Skyrim.esm:0EA629",
@@ -269,7 +292,8 @@
    "made_for": "a pawnbroker's shop",
    "owner": {
     "trade": "pawnbroker"
-   }
+   },
+   "shown_name": "Pawnbroker"
   },
   {
    "key": "Valenwood.esp:0B60D8",
@@ -280,7 +304,8 @@
    "made_for": "a spell seller's hall or stall",
    "owner": {
     "trade": "spells"
-   }
+   },
+   "shown_name": "Spell seller"
   },
   {
    "key": "Dawn of Skyrim.esp:0F222E",
@@ -291,7 +316,8 @@
    "made_for": "a bookseller's shop",
    "owner": {
     "trade": "bookseller"
-   }
+   },
+   "shown_name": "Bookseller"
   },
   {
    "key": "Dwarfsphere.esp:52F57B",
@@ -302,7 +328,8 @@
    "made_for": "an alchemist's or sap seller's shop or stall",
    "owner": {
     "trade": "alchemist"
-   }
+   },
+   "shown_name": "Alchemist"
   },
   {
    "key": "Dwarfsphere.esp:52F57C",
@@ -313,7 +340,8 @@
    "made_for": "a smith's forge or shop",
    "owner": {
     "trade": "smith"
-   }
+   },
+   "shown_name": "Smith"
   },
   {
    "key": "Dwarfsphere.esp:52F57D",
@@ -324,7 +352,8 @@
    "made_for": "a fletcher's or hunter's shop",
    "owner": {
     "trade": "fletcher"
-   }
+   },
+   "shown_name": "Fletcher"
   },
   {
    "key": "Dwarfsphere.esp:52F57E",
@@ -335,7 +364,8 @@
    "made_for": "a bookseller's shop",
    "owner": {
     "trade": "bookseller"
-   }
+   },
+   "shown_name": "Bookseller"
   },
   {
    "key": "Dawn of Skyrim.esp:03E2F6",
@@ -346,7 +376,8 @@
    "made_for": "a mages' hall or spell seller",
    "owner": {
     "trade": "spells"
-   }
+   },
+   "shown_name": "Mages"
   },
   {
    "key": "Dawn of Skyrim.esp:03E2F9",
@@ -357,7 +388,8 @@
    "made_for": "a mages' hall or spell seller",
    "owner": {
     "trade": "spells"
-   }
+   },
+   "shown_name": "Mages"
   },
   {
    "key": "Dawn of Skyrim.esp:03E2FD",
@@ -368,7 +400,8 @@
    "made_for": "an alchemist's shop",
    "owner": {
     "trade": "alchemist"
-   }
+   },
+   "shown_name": "Alchemist"
   },
   {
    "key": "Dawn of Skyrim.esp:049E71",
@@ -387,7 +420,8 @@
      "watch",
      "garrison"
     ]
-   }
+   },
+   "shown_name": "Warriors"
   },
   {
    "key": "Dawn of Skyrim.esp:0588AA",
@@ -405,7 +439,8 @@
      "ritual",
      "priest"
     ]
-   }
+   },
+   "shown_name": "Mystic"
   },
   {
    "key": "ArgonianLakeHouse.esl:000010",
@@ -413,7 +448,8 @@
    "trade": "",
    "shows": "a round woven disc on a stick frame, a spiral and a red mark painted on the weave (Mud Mother Grove)",
    "words": "argonian woven disc wall hanging sign marker door",
-   "made_for": "any Argonian door or stall, a native mark with no trade"
+   "made_for": "any Argonian door or stall, a native mark with no trade",
+   "dressing": true
   },
   {
    "key": "ArgonianLakeHouse.esl:000011",
@@ -421,7 +457,8 @@
    "trade": "",
    "shows": "a round woven disc on a stick frame, painted (Mud Mother Grove)",
    "words": "argonian woven disc wall hanging sign marker door",
-   "made_for": "any Argonian door or stall, a native mark with no trade"
+   "made_for": "any Argonian door or stall, a native mark with no trade",
+   "dressing": true
   },
   {
    "key": "ArgonianLakeHouse.esl:000019",
@@ -429,7 +466,8 @@
    "trade": "",
    "shows": "a round woven disc on a stick frame, painted (Mud Mother Grove)",
    "words": "argonian woven disc wall hanging sign marker door",
-   "made_for": "any Argonian door or stall, a native mark with no trade"
+   "made_for": "any Argonian door or stall, a native mark with no trade",
+   "dressing": true
   },
   {
    "key": "ArgonianLakeHouse.esl:00003F",
@@ -442,7 +480,8 @@
     "words": [
      "elders"
     ]
-   }
+   },
+   "shown_name": "Elders' house"
   },
   {
    "key": "ArgonianLakeHouse.esl:000013",
@@ -450,7 +489,8 @@
    "trade": "",
    "shows": "a carved Argonian totem (Mud Mother Grove)",
    "words": "argonian totem tribal marker",
-   "made_for": "any Argonian household or place: no one owner"
+   "made_for": "any Argonian household or place: no one owner",
+   "dressing": true
   },
   {
    "key": "ArgonianLakeHouse.esl:00002D",
@@ -458,7 +498,8 @@
    "trade": "",
    "shows": "a bone chime hung at a threshold (Mud Mother Grove)",
    "words": "argonian bone chime threshold door",
-   "made_for": "any Argonian household or place: no one owner"
+   "made_for": "any Argonian household or place: no one owner",
+   "dressing": true
   },
   {
    "key": "King of the Murkmire.esp:01ACD5",
@@ -466,7 +507,8 @@
    "trade": "",
    "shows": "a hide drum",
    "words": "argonian drum hide tribal",
-   "made_for": "any Argonian household or place: no one owner"
+   "made_for": "any Argonian household or place: no one owner",
+   "dressing": true
   },
   {
    "key": "King of the Murkmire.esp:0157EC",
@@ -474,7 +516,8 @@
    "trade": "",
    "shows": "a Saxhleel tapestry (King of the Murkmire)",
    "words": "argonian saxhleel tapestry wall hanging",
-   "made_for": "any Argonian household or place: no one owner"
+   "made_for": "any Argonian household or place: no one owner",
+   "shown_name": "Saxhleel tapestry"
   },
   {
    "key": "King of the Murkmire.esp:0157ED",
@@ -482,7 +525,8 @@
    "trade": "",
    "shows": "a Saxhleel tapestry (King of the Murkmire)",
    "words": "argonian saxhleel tapestry wall hanging",
-   "made_for": "any Argonian household or place: no one owner"
+   "made_for": "any Argonian household or place: no one owner",
+   "shown_name": "Saxhleel tapestry"
   },
   {
    "key": "King of the Murkmire.esp:01FC6B",
@@ -490,7 +534,8 @@
    "trade": "",
    "shows": "a line of bunting strung between posts (King of the Murkmire)",
    "words": "argonian bunting flags festival market",
-   "made_for": "any Argonian household or place: no one owner"
+   "made_for": "any Argonian household or place: no one owner",
+   "dressing": true
   },
   {
    "key": "King of the Murkmire.esp:0C1E5C",
@@ -498,7 +543,8 @@
    "trade": "",
    "shows": "a wall basket hung with feathers (King of the Murkmire)",
    "words": "argonian feathers wall hanging",
-   "made_for": "any Argonian household or place: no one owner"
+   "made_for": "any Argonian household or place: no one owner",
+   "dressing": true
   },
   {
    "key": "King of the Murkmire.esp:4B5B24",
@@ -511,7 +557,8 @@
     "words": [
      "xanmeer"
     ]
-   }
+   },
+   "shown_name": "Xanmeer banner"
   },
   {
    "key": "Here There Be Monsters - Curse of Cipactli.esp:4B57DE",
@@ -524,7 +571,8 @@
     "words": [
      "xanmeer"
     ]
-   }
+   },
+   "shown_name": "Xanmeer banner"
   },
   {
    "key": "Here There Be Monsters - Curse of Cipactli.esp:4B57E7",
@@ -537,7 +585,8 @@
     "words": [
      "xanmeer"
     ]
-   }
+   },
+   "shown_name": "Xanmeer banner"
   },
   {
    "key": "ArgoniaOwn.esp:00C057",
@@ -545,7 +594,8 @@
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 32)",
    "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
-   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs",
+   "shown_name": "Banner"
   },
   {
    "key": "ArgoniaOwn.esp:00C058",
@@ -553,7 +603,8 @@
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 33)",
    "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
-   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs",
+   "shown_name": "Banner"
   },
   {
    "key": "ArgoniaOwn.esp:00C059",
@@ -561,7 +612,8 @@
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 34)",
    "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
-   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs",
+   "shown_name": "Banner"
   },
   {
    "key": "ArgoniaOwn.esp:00C05A",
@@ -569,7 +621,8 @@
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 35)",
    "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
-   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs",
+   "shown_name": "Banner"
   },
   {
    "key": "ArgoniaOwn.esp:00C05B",
@@ -577,7 +630,8 @@
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 36)",
    "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
-   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs",
+   "shown_name": "Banner"
   },
   {
    "key": "ArgoniaOwn.esp:00C05C",
@@ -585,7 +639,8 @@
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 37)",
    "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
-   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs",
+   "shown_name": "Banner"
   },
   {
    "key": "ArgoniaOwn.esp:00C05D",
@@ -593,7 +648,8 @@
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 38)",
    "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
-   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs",
+   "shown_name": "Banner"
   },
   {
    "key": "ArgoniaOwn.esp:00C05E",
@@ -601,7 +657,8 @@
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 39)",
    "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
-   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs",
+   "shown_name": "Banner"
   },
   {
    "key": "ArgoniaOwn.esp:00C05F",
@@ -609,7 +666,8 @@
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 40)",
    "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
-   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs",
+   "shown_name": "Banner"
   },
   {
    "key": "ArgoniaOwn.esp:00C060",
@@ -617,7 +675,8 @@
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 41)",
    "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
-   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs",
+   "shown_name": "Banner"
   },
   {
    "key": "ArgoniaOwn.esp:00C061",
@@ -625,7 +684,8 @@
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 42)",
    "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
-   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs",
+   "shown_name": "Banner"
   },
   {
    "key": "ArgoniaOwn.esp:00C062",
@@ -633,7 +693,8 @@
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 43)",
    "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
-   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs",
+   "shown_name": "Banner"
   },
   {
    "key": "ArgoniaOwn.esp:00D210",
@@ -644,7 +705,8 @@
    "made_for": "an alchemist's or sap seller's shop or stall",
    "owner": {
     "trade": "alchemist"
-   }
+   },
+   "shown_name": "Sap seller and alchemist"
   },
   {
    "key": "ArgoniaOwn.esp:00D211",
@@ -655,7 +717,8 @@
    "made_for": "a smith's forge or shop",
    "owner": {
     "trade": "smith"
-   }
+   },
+   "shown_name": "Smith (stone-smith)"
   },
   {
    "key": "ArgoniaOwn.esp:00D212",
@@ -666,7 +729,8 @@
    "made_for": "an inn or lodge: a building or stall that lets beds or mats",
    "owner": {
     "trade": "inn"
-   }
+   },
+   "shown_name": "Lodge (inn)"
   },
   {
    "key": "ArgoniaOwn.esp:00D213",
@@ -677,7 +741,8 @@
    "made_for": "a shop: a general trader, or a trade with no mark of its own",
    "owner": {
     "trade": "general"
-   }
+   },
+   "shown_name": "General trader"
   },
   {
    "key": "ArgoniaOwn.esp:00D214",
@@ -688,7 +753,8 @@
    "made_for": "a spell seller's hall or stall",
    "owner": {
     "trade": "spells"
-   }
+   },
+   "shown_name": "Spell seller"
   },
   {
    "key": "ArgoniaOwn.esp:00D215",
@@ -699,7 +765,8 @@
    "made_for": "a clothier's or weaver's shop",
    "owner": {
     "trade": "clothier"
-   }
+   },
+   "shown_name": "Clothier"
   },
   {
    "key": "ArgoniaOwn.esp:00D240",
@@ -710,7 +777,8 @@
    "made_for": "an alchemist's or sap seller's shop or stall",
    "owner": {
     "trade": "alchemist"
-   }
+   },
+   "shown_name": "Sap seller and alchemist"
   },
   {
    "key": "ArgoniaOwn.esp:00D241",
@@ -721,7 +789,8 @@
    "made_for": "a smith's forge or shop",
    "owner": {
     "trade": "smith"
-   }
+   },
+   "shown_name": "Smith (stone-smith)"
   },
   {
    "key": "ArgoniaOwn.esp:00D242",
@@ -732,7 +801,8 @@
    "made_for": "an inn or lodge: a building or stall that lets beds or mats",
    "owner": {
     "trade": "inn"
-   }
+   },
+   "shown_name": "Lodge (inn)"
   },
   {
    "key": "ArgoniaOwn.esp:00D243",
@@ -743,7 +813,8 @@
    "made_for": "a shop: a general trader, or a trade with no mark of its own",
    "owner": {
     "trade": "general"
-   }
+   },
+   "shown_name": "General trader"
   },
   {
    "key": "ArgoniaOwn.esp:00D244",
@@ -754,7 +825,8 @@
    "made_for": "a spell seller's hall or stall",
    "owner": {
     "trade": "spells"
-   }
+   },
+   "shown_name": "Spell seller"
   },
   {
    "key": "ArgoniaOwn.esp:00D245",
@@ -765,7 +837,8 @@
    "made_for": "a clothier's or weaver's shop",
    "owner": {
     "trade": "clothier"
-   }
+   },
+   "shown_name": "Clothier"
   },
   {
    "key": "ArgoniaOwn.esp:00D248",
@@ -776,7 +849,8 @@
    "made_for": "an alchemist's or sap seller's shop or stall",
    "owner": {
     "trade": "alchemist"
-   }
+   },
+   "shown_name": "Sap seller and alchemist"
   },
   {
    "key": "ArgoniaOwn.esp:00D249",
@@ -787,7 +861,8 @@
    "made_for": "a smith's forge or shop",
    "owner": {
     "trade": "smith"
-   }
+   },
+   "shown_name": "Smith (stone-smith)"
   },
   {
    "key": "ArgoniaOwn.esp:00D24A",
@@ -798,7 +873,8 @@
    "made_for": "an inn or lodge: a building or stall that lets beds or mats",
    "owner": {
     "trade": "inn"
-   }
+   },
+   "shown_name": "Lodge (inn)"
   },
   {
    "key": "ArgoniaOwn.esp:00D24B",
@@ -809,7 +885,8 @@
    "made_for": "a shop: a general trader, or a trade with no mark of its own",
    "owner": {
     "trade": "general"
-   }
+   },
+   "shown_name": "General trader"
   },
   {
    "key": "ArgoniaOwn.esp:00D24C",
@@ -820,7 +897,8 @@
    "made_for": "a spell seller's hall or stall",
    "owner": {
     "trade": "spells"
-   }
+   },
+   "shown_name": "Spell seller"
   },
   {
    "key": "ArgoniaOwn.esp:00D24D",
@@ -831,7 +909,8 @@
    "made_for": "a clothier's or weaver's shop",
    "owner": {
     "trade": "clothier"
-   }
+   },
+   "shown_name": "Clothier"
   },
   {
    "key": "ArgoniaOwn.esp:00D250",
@@ -842,7 +921,8 @@
    "made_for": "an alchemist's or sap seller's shop or stall",
    "owner": {
     "trade": "alchemist"
-   }
+   },
+   "shown_name": "Sap seller and alchemist"
   },
   {
    "key": "ArgoniaOwn.esp:00D251",
@@ -853,7 +933,8 @@
    "made_for": "a smith's forge or shop",
    "owner": {
     "trade": "smith"
-   }
+   },
+   "shown_name": "Smith (stone-smith)"
   },
   {
    "key": "ArgoniaOwn.esp:00D252",
@@ -864,7 +945,8 @@
    "made_for": "an inn or lodge: a building or stall that lets beds or mats",
    "owner": {
     "trade": "inn"
-   }
+   },
+   "shown_name": "Lodge (inn)"
   },
   {
    "key": "ArgoniaOwn.esp:00D253",
@@ -875,7 +957,8 @@
    "made_for": "a shop: a general trader, or a trade with no mark of its own",
    "owner": {
     "trade": "general"
-   }
+   },
+   "shown_name": "General trader"
   },
   {
    "key": "ArgoniaOwn.esp:00D254",
@@ -886,7 +969,8 @@
    "made_for": "a spell seller's hall or stall",
    "owner": {
     "trade": "spells"
-   }
+   },
+   "shown_name": "Spell seller"
   },
   {
    "key": "ArgoniaOwn.esp:00D255",
@@ -897,7 +981,8 @@
    "made_for": "a clothier's or weaver's shop",
    "owner": {
     "trade": "clothier"
-   }
+   },
+   "shown_name": "Clothier"
   },
   {
    "key": "ArgoniaOwn.esp:00D258",
@@ -908,7 +993,8 @@
    "made_for": "an alchemist's or sap seller's shop or stall",
    "owner": {
     "trade": "alchemist"
-   }
+   },
+   "shown_name": "Sap seller and alchemist"
   },
   {
    "key": "ArgoniaOwn.esp:00D259",
@@ -919,7 +1005,8 @@
    "made_for": "a smith's forge or shop",
    "owner": {
     "trade": "smith"
-   }
+   },
+   "shown_name": "Smith (stone-smith)"
   },
   {
    "key": "ArgoniaOwn.esp:00D25A",
@@ -930,7 +1017,8 @@
    "made_for": "an inn or lodge: a building or stall that lets beds or mats",
    "owner": {
     "trade": "inn"
-   }
+   },
+   "shown_name": "Lodge (inn)"
   },
   {
    "key": "ArgoniaOwn.esp:00D25B",
@@ -941,7 +1029,8 @@
    "made_for": "a shop: a general trader, or a trade with no mark of its own",
    "owner": {
     "trade": "general"
-   }
+   },
+   "shown_name": "General trader"
   },
   {
    "key": "ArgoniaOwn.esp:00D25C",
@@ -952,7 +1041,8 @@
    "made_for": "a spell seller's hall or stall",
    "owner": {
     "trade": "spells"
-   }
+   },
+   "shown_name": "Spell seller"
   },
   {
    "key": "ArgoniaOwn.esp:00D25D",
@@ -963,7 +1053,8 @@
    "made_for": "a clothier's or weaver's shop",
    "owner": {
     "trade": "clothier"
-   }
+   },
+   "shown_name": "Clothier"
   },
   {
    "key": "ArgoniaOwn.esp:00D261",
@@ -978,7 +1069,8 @@
      "topal bay company",
      "factor"
     ]
-   }
+   },
+   "shown_name": "The Topal Bay Company"
   },
   {
    "key": "ArgoniaOwn.esp:00C3DD",
@@ -989,7 +1081,8 @@
    "made_for": "an inn or lodge: a building or stall that lets beds or mats",
    "owner": {
     "trade": "inn"
-   }
+   },
+   "shown_name": "Inn"
   }
  ]
 }

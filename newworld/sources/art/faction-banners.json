@@ -43,7 +43,8 @@
     "words": [
      "archwarden"
     ]
-   }
+   },
+   "shown_name": "Banner of the Archwardens"
   },
   {
    "id": "topal-bay-company",
@@ -81,7 +82,8 @@
     "words": [
      "topal bay company"
     ]
-   }
+   },
+   "shown_name": "Banner of the Topal Bay Company"
   },
   {
    "id": "lampbearers",
@@ -139,7 +141,8 @@
      "lampbearer",
      "lamp-hall"
     ]
-   }
+   },
+   "shown_name": "Banner of the Lampbearers"
   },
   {
    "id": "brammans-brethren",
@@ -179,7 +182,8 @@
      "bramman's brethren",
      "brethren"
     ]
-   }
+   },
+   "shown_name": "Banner of Bramman's Brethren"
   },
   {
    "id": "blackguards-heirs",
@@ -217,7 +221,8 @@
     "words": [
      "blackguard"
     ]
-   }
+   },
+   "shown_name": "Banner of the Blackguards' heirs"
   },
   {
    "id": "sisei-xul",
@@ -255,7 +260,8 @@
     "words": [
      "sisei-xul"
     ]
-   }
+   },
+   "shown_name": "Banner of the Sisei-Xul"
   },
   {
    "id": "house-cardruhn",
@@ -293,7 +299,8 @@
     "words": [
      "cardruhn"
     ]
-   }
+   },
+   "shown_name": "Banner of House Cardruhn"
   },
   {
    "id": "eelskins",
@@ -332,7 +339,8 @@
     "words": [
      "eelskin"
     ]
-   }
+   },
+   "shown_name": "Banner of the Eelskins"
   },
   {
    "id": "chainbreakers",
@@ -371,7 +379,8 @@
     "words": [
      "chainbreaker"
     ]
-   }
+   },
+   "shown_name": "Banner of the Chainbreakers"
   }
  ]
 }

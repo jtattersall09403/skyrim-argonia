@@ -261,13 +261,57 @@ def faults(place: str, places: Path = PLACES, **kw) -> list[str]:
     pdir = places / place
     if not (pdir / "spaces").exists():
         return []
-    bad = []
+    bad = unnamed(place, places) if not kw else []
     for t in ties(place, pdir, **kw):
         if not t["tied"]:
             near = ", ".join(t["near"]) or "no door within 10 m"
             bad.append(f"owners: {t['id']} ({t['key']}, made for {t['made_for']}) hangs where no record names its "
                        f"owner (near: {near}); hang it on what its owner runs, or take it down "
                        f"(place-dressing, Banners and signs)")
+    return bad
+
+
+HEADER = ROOT / "skse" / "ArgoniaSignNames" / "core" / "signnames.h"
+
+
+@lru_cache(maxsize=1)
+def quieted_prefixes() -> tuple[str, ...]:
+    """The models ArgoniaSignNames shows by name alone (no 'Activate'): its folder and model list."""
+    if not HEADER.exists():
+        return ()
+    body = HEADER.read_text().split("kSignFolders{", 1)[1].split("}", 1)[0]
+    return tuple(re.findall(r'"([^"]+)"', body))
+
+
+def unnamed(place: str, places: Path = PLACES) -> list[str]:
+    """Every hung banner or sign of the palette the crosshair would not name: no `shown_name`, or a model the naming
+    plugin does not quiet (so the game would add 'Activate')."""
+    from tools.places import own_bases as ob
+    from tools.places.search.signs import palette
+    pal, bad, seen = palette(), [], {}
+    for space, rs in _refs(places / place).items():
+        for r in rs:
+            k = r.get("base")
+            p = pal.get(k)
+            if not p or p.get("dressing"):
+                continue
+            if k not in seen:
+                why = None
+                try:
+                    name = ob.shown_name(k)
+                except KeyError:
+                    name = None
+                if not name:
+                    why = "has no shown name in its palette row"
+                elif k in ob.NAMED:
+                    got = ob.named_model(k)
+                    m = (got[0] if got else "").replace("\\", "/").lower().removeprefix("meshes/")
+                    if not got or not any(m.startswith(q) for q in quieted_prefixes()):
+                        why = f"model {m or '?'} is not in ArgoniaSignNames' list, so the game adds 'Activate'"
+                seen[k] = why
+            if seen[k]:
+                bad.append(f"owners: {r['id']} ({k}) {seen[k]}: the crosshair must show its name alone "
+                           f"(place-dressing, What the crosshair shows)")
     return bad
 
 

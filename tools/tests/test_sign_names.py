@@ -29,3 +29,22 @@ def test_every_sign_and_banner_model_is_quieted():
 
 def test_the_harvest_activators_are_left_alone():
     assert not [h for h in own_bases.HARVESTS.values() if _quieted(h["model"])]
+
+
+def test_every_palette_banner_and_sign_shows_its_name():
+    """Each banner and sign of the palette has a name for the crosshair, and its placed model is quieted (no
+    'Activate'); a household's hanging that is no sign is marked `dressing`."""
+    import json
+    pal = json.loads((ROOT / "newworld/sources/art/sign-palette.json").read_text())["pieces"]
+    assert not [p["key"] for p in pal if not p.get("shown_name") and not p.get("dressing")]
+    assert all(own_bases.shown_name(k) for k in own_bases.BANNERS)
+    from tools.places.draft import io
+    if not io.CATALOGUE.exists():
+        return
+    loose = [k for k in own_bases.NAMED if (m := own_bases.named_model(k)) and not _quieted(m[0])]
+    assert not loose, f"palette signs whose model ArgoniaSignNames does not quiet: {loose[:5]}"
+
+
+def test_a_faction_banner_shows_the_faction():
+    assert own_bases.shown_name("ArgoniaOwn.esp:00D015") == "Banner of the Sisei-Xul"
+    assert own_bases.shown_name("ArgoniaOwn.esp:00D243") == "General trader"
