@@ -1,0 +1,411 @@
+{
+ "save_id": "agent-20261207T194130",
+ "place_id": "helstrom",
+ "name": "the clawed hide banner, now the hunters' and trappers' trade banner, down from the Xanmeer's door and hung at the Hide House's door for its clothier's disc; the Stew Pot's disc the general trader's, as it lets no beds (owner 2026-12-07)",
+ "at": "2026-12-07T19:41:30Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNHIDEDISC",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNHIDEDISC",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "clutter",
+    "pos": [
+     -83920.52,
+     58658.81,
+     314.2
+    ],
+    "rot": [
+     1.5708,
+     4.81711,
+     3.14159
+    ],
+    "scale": 1.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sign of the Hide House, tannery and leather shop: the trade's mark painted on the woven disc, laid on the door's frame beside the door under the low eave, facing the way in (the general trader's disc: the Hide House sells hides and leather, a hunter-trader's goods, not clothes)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "ArgoniaOwn.esp:00D215"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T19:41:30Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.XANSIGNELDERSBANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANSIGNELDERSBANNER",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "clutter",
+    "pos": [
+     -87825.5,
+     89493.5,
+     720.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' sign (the clawed hide banner, used for an elders' house alone) over the Xanmeer's stone door: the seat of the city's assembly of elders, hung where a walker meets it first",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-07T19:41:30Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.XANSIGNELDERSROD",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANSIGNELDERSROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -87828.24,
+     89496.24,
+     723.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' sign (the clawed hide banner, used for an elders' house alone) over the Xanmeer's stone door: the seat of the city's assembly of elders, hung where a walker meets it first",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-07T19:41:30Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.XANSIGNELDERSTIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANSIGNELDERSTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -87861.533,
+     89475.573,
+     730.141
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.27,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' sign (the clawed hide banner, used for an elders' house alone) over the Xanmeer's stone door: the seat of the city's assembly of elders, hung where a walker meets it first",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-07T19:41:30Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.XANSIGNELDERSTIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANSIGNELDERSTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -87807.573,
+     89529.533,
+     730.141
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.27,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' sign (the clawed hide banner, used for an elders' house alone) over the Xanmeer's stone door: the seat of the city's assembly of elders, hung where a walker meets it first",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-07T19:41:30Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHIDEHOUSEPOLE",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83877.5813271888,
+     58661.856816916006,
+     344.39
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Hide House's sign: the hunters' and trappers' clawed hide banner on a cypress pole by its door (leather and hides, its seller a hunter-trader), in place of a clothier's disc (owner 2026-12-07)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-07T19:41:30Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHIDEHOUSEROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83862.98,
+     58686.7,
+     434.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.10201
+    ],
+    "scale": 0.726,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.SIGNHIDEHOUSEPOLE"
+    },
+    "why": "the Hide House's sign: the hunters' and trappers' clawed hide banner on a cypress pole by its door (leather and hides, its seller a hunter-trader), in place of a clothier's disc (owner 2026-12-07)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-07T19:41:30Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHIDEHOUSEBANNER",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "clutter",
+    "pos": [
+     -83860.78,
+     58690.46,
+     433.45
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.10201
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Hide House's sign: the hunters' and trappers' clawed hide banner on a cypress pole by its door (leather and hides, its seller a hunter-trader), in place of a clothier's disc (owner 2026-12-07)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-07T19:41:30Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHIDEHOUSETIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83889.28,
+     58714.65,
+     442.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.10201
+    ],
+    "scale": 0.307,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Hide House's sign: the hunters' and trappers' clawed hide banner on a cypress pole by its door (leather and hides, its seller a hunter-trader), in place of a clothier's disc (owner 2026-12-07)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-07T19:41:30Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHIDEHOUSETIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83825.77,
+     58677.34,
+     442.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.10201
+    ],
+    "scale": 0.307,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Hide House's sign: the hunters' and trappers' clawed hide banner on a cypress pole by its door (leather and hides, its seller a hunter-trader), in place of a clothier's disc (owner 2026-12-07)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-07T19:41:30Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNSTEWPOTDISCA",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D212",
+    "pos": [
+     -82249.01,
+     67904.97,
+     642.75
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's mark, the city's second hearth: the lodge's woven disc on a beam from its own post by the street, as at the Boatmen's Lodge's door, read by a stranger at 20 m (F055, owner 2026-12-07)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D213",
+    "pos": [
+     -82249.01,
+     67904.97,
+     642.75
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's mark: the general trader's disc, for the food it sells; it lets no beds, so no lodging disc (Leeshaa keeps it as a trader-innkeeper with no inn-room; owner 2026-12-07)",
+    "swapped_from": "ArgoniaOwn.esp:00D212"
+   },
+   "n": 11,
+   "stroke": 2,
+   "at": "2026-12-07T19:41:30Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNSTEWPOTDISCB",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D212",
+    "pos": [
+     -82249.01,
+     67813.03,
+     642.75
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's mark, the city's second hearth: the lodge's woven disc on a beam from its own post by the street, as at the Boatmen's Lodge's door, read by a stranger at 20 m (F055, owner 2026-12-07)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D213",
+    "pos": [
+     -82249.01,
+     67813.03,
+     642.75
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's mark: the general trader's disc, for the food it sells; it lets no beds, so no lodging disc (Leeshaa keeps it as a trader-innkeeper with no inn-room; owner 2026-12-07)",
+    "swapped_from": "ArgoniaOwn.esp:00D212"
+   },
+   "n": 12,
+   "stroke": 2,
+   "at": "2026-12-07T19:41:30Z"
+  }
+ ]
+}

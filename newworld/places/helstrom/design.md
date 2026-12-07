@@ -71,7 +71,7 @@ The elders sit in it twice a day, and the city brings its quarrels to them at tw
 | The Runners' Room, through the east door behind the throne | where the city's runners collect their loads and their pay, and where the main quest's handler works | a table with two seats, shelves of parcels and wrapped loads, reed bundles, one lamp and three chests of loads. The door has an Adept lock. One chest is Nesh-Deeka's, which becomes the player's at main quest 5; the other two are the city's |
 | The stone door in the west wall | shut | the old halls behind it are dark and locked, and nothing is planned behind them |
 
-Outside the Xanmeer's door hang the clawed hide banner, the sign of a house where a tribe's elders gather, and the Xeech-Leel's two banners, one on each side of the stone door.
+Outside the Xanmeer's door hang the Xeech-Leel's two banners, one on each side of the stone door.
 
 ### Who is there
 
@@ -162,10 +162,10 @@ A home's door behaves as a door in Skyrim does. It is open while a member of the
 
 Discs mark trades and banners mark factions, and Helstrom has no town mark of its own. Every sign stands a few steps from the door that it names.
 
-- **Trade discs.** A woven disc with the trade's mark painted on it hangs on the door frame beside each shop's door: the Pilgrims' Rest, the Offering House, the Hide House, the Feather Exchange, the Smokehouse, the Carvers' Hall, the Balm House, the Weavers' Hall and the Trappers' Hut. The general trader's disc hangs at the Market Cave's mouth. The smith's disc stands by the Market Smithy's door and the sap seller's at Wujeel's stall. The lodging disc marks the pier head, the Boatmen's Lodge's door on the dock and the mat-keepers' stall inside the South Gate.
-- **The Stew Pot** has the lodge's woven disc, hung from a beam on its own post by the street.
+- **Trade discs.** A woven disc with the trade's mark painted on it hangs on the door frame beside each shop's door: the Pilgrims' Rest, the Offering House, the Feather Exchange, the Smokehouse, the Carvers' Hall, the Balm House, the Weavers' Hall and the Trappers' Hut. The general trader's disc hangs at the Market Cave's mouth. The smith's disc stands by the Market Smithy's door and the sap seller's at Wujeel's stall. The lodging disc marks the pier head, the Boatmen's Lodge's door on the dock and the mat-keepers' stall inside the South Gate.
+- **The Stew Pot** has the general trader's woven disc for the food it sells, hung from a beam on its own post by the street; it lets no beds.
 - **The Xeech-Leel's banner,** the state's, flanks the South Gate, the East Causeway's head and the Xanmeer Way, stands on the South Gate road 138 m out, either side of the Xanmeer's door and of both doors of the Council House, and at the Levy's Post and the Council Wardens' Quarters. **The Sisei-Xul's leaf and urn** hangs either side of the Tree-Minders' Hall's mouth, the order's mother hall, and nowhere else.
-- **The clawed hide banner** hangs over the Xanmeer's door, the sign of a house where a tribe's elders gather. It is used nowhere else.
+- **The hunters' clawed hide banner** hangs beside the Hide House's door.
 - **Lodging marks** hang only at a door where someone lets a bed or a mat: the lodge's woven disc at the Boatmen's Lodge's door on the dock and at the Pilgrims' Rest's door.
 - **The spell seller's banner** stands beside the mouth of the Tree-Minders' Hall.
 - **Inside,** the Weavers' Hall hangs a clothier's reed-mat banner on its far wall and the Trappers' Hut a bundle of feathers behind its table. The Chainbreakers' scratched mark hangs inside their safe house, Ruusa-Wan's House behind the Market Cave, and never in the open.

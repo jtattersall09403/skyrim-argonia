@@ -52,22 +52,18 @@
 - Local map: open it in Helstrom; every trader's door and every hall the quests send the player to shows its name
   on its door marker, as in Whiterun. No street name signs in Helstrom and no written guide to the city.
 
-## Signs and door names, read from the built game files (2026-12-07, out/places/plugin of main 8cee17af9)
-- Street name signs: none stand in Helstrom, inside or out, and none is owed. No sign, signpost or board in the
-  place names a street; the source's one Whiterun shop board is not built. Every sign below is a trade's or a
-  faction's and stays.
-- Signs outside, and what each shows when looked at: 21 banners of the Sisei-Xul (gates, the Xanmeer Way, the Hist
-  Square, the Tree-Minders' Hall, the Council House, the Wardens' Quarters, the Levy's Post); "Smith (stone-smith)"
-  twice at the Market Smithy; "Sap seller and alchemist" at the Balm House, the Scale-Groomer's Hut and twice at
-  Wujeel's House; "Lodge (inn)" at the Pilgrims' Rest, the mat-keepers' stall, the pier head and the Boatmen's
-  Lodge; "Spell seller" by the Tree-Minders' Hall; "Clothier" at the Weavers' Hall; "General trader" twice at the
-  Market Cave.
-- Owed, signs that show the wrong trade: "General trader" hangs at the Offering House (baskets and offerings), the
-  Carvers' Hall (jeweller), the Smokehouse (smoked fish), the Feather Exchange (fletcher) and the Trappers' Hut
-  (snares and game); "Clothier" hangs at the Hide House (leather and hides). Each wants the disc of its own trade.
-- Owed, signs that show nothing: the Stew Pot's board (ArgoniaPackSigninn_Helstrom, a plain static), the elders'
-  hide banner over the Xanmeer's door (ANW_ALH_00GV_Banner01) and the Xanmeer's banner at the West Road
-  (ANW_KotM_XanmeerBanner01) are statics with no name, so looking at them shows nothing.
+## Signs and banners (2026-12-07, lane helstrom-signs; verdicts ~/.argonia/state/banners-owner/helstrom-verdicts.md)
+- No street name signs. The draft check reads every sign's fixing, headroom and cloth sweep from the meshes: 0 open.
+- Banners: 15 of the state's (now Sisei-Xul cloth, base swap to the Xeech-Leel's 00D019 owed when it lands, rows
+  kept): the three ways in, the waymark, the Xanmeer's door, the Council House's two doors, the Levy's Post, the
+  Wardens' Quarters; 2 Sisei-Xul at the Tree-Minders' Hall; each on a rod fitted to its cloth. Down: Hist Square,
+  Causeway Watch, the bend stall, the Xanmeer banner at the West Road fork, lodging marks away from a lodge's door.
+- Trade signs: the Stew Pot's general trader's disc on its own post (it lets no beds; the Skyrim board gone); the
+  clawed hide banner, now the hunters' and trappers', on a pole at the Hide House's door (down from the Xanmeer,
+  the Hide House's disc gone); the sap seller's beam let into its porch; the smith's disc on its porch wall; the
+  spell seller's banner on its rod. Owed: the four Xanmeer banners on the Xanmeer to 00D01A with the pole banners.
+- Owed, discs of the wrong trade: "General trader" at the Offering House, Carvers' Hall, Smokehouse, Feather
+  Exchange and Trappers' Hut; each wants the disc of its own trade (the Trappers' Hut may take the hide banner).
 - Door names on the local map: every one of the 52 rooms with a way in from outside has one load door, none hidden
   from the map, and each shows its room's name. The two rooms reached from inside (Council Strongroom, Ruusa-Wan's
   House behind the Market Cave) show theirs on the inner door.
