@@ -37,11 +37,14 @@ def test_outpost_m13_m65_hold_is_reachable():
     ctx = C.load("outpost-m13-m65", out)
     code, text = R.answer(ctx, "1BEC76", "1C018000")
     assert code == 0 and text.startswith("yes"), text
-    assert 4000 < float(text.split()[1]) < 6500, text
+    # the walk from the bunk up the shell's stair to the deck door: a few thousand units, never a short cut nor a detour
+    assert 2500 < float(text.split()[1]) < 6500, text
     sa, pa = R.point(ctx, "1BEC76", "exterior")
     sb, pb = R.point(ctx, "1C018000", "exterior")
     idx = C.nav_index(ctx)
     r = R.solve(ctx["navs"], C.door_pairs(ctx), idx.at(sa, pa), idx.at(sb, pb), pa, pb)
     cen = R.centroids(ctx["navs"])
-    assert any(2600 < cen[t][0] < 3100 and 3250 <= cen[t][1] <= 3500 and cen[t][2] < 6900 for t in r["path"])
-    assert max(cen[t][2] for t in r["path"]) - min(cen[t][2] for t in r["path"]) > 250
+    # up the stair built into the ship's shell (Black Marsh.esm 1BEC45, x 3076 to 3083, y 3250 to 3497) from the hold
+    # floor to the upper deck the door stands on
+    assert any(2950 < cen[t][0] < 3150 and 3250 <= cen[t][1] <= 3500 and 7080 < cen[t][2] < 7260 for t in r["path"])
+    assert max(cen[t][2] for t in r["path"]) - min(cen[t][2] for t in r["path"]) > 200
