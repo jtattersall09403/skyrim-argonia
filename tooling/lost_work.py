@@ -83,6 +83,11 @@ def outside(log: str) -> str:
     return ""
 
 def judged(j: dict) -> str:
+    """What a run judged: its inputs' key where the command prints one (tooling/same_inputs.sh: the commit and every
+    change not committed), else the commit it names."""
+    k = re.findall(r"^inputs ([0-9a-f]{16})$", j["log"], re.M)
+    if k:
+        return k[-1]
     m = re.findall(r"judged main at ([0-9a-f]{7,})|making main at ([0-9a-f]{7,})", j["log"])
     return "".join(m[-1]) if m else ""
 

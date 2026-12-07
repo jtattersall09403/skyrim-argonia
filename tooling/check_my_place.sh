@@ -9,6 +9,8 @@
 # Prints one row a place: ok, or the red checks. Exit 0 only when every row is green.
 set -uo pipefail
 [ $# -ge 1 ] || { sed -n 2,9p "$0"; exit 2; }
+# a run on inputs already judged gives that result again (tooling/same_inputs.sh)
+source "$(dirname "$0")/same_inputs.sh" "$0" "$@"
 py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
 # the same refresh the shared test runs for this change (only what the change made stale is made and checked again),
 # so the two can never disagree

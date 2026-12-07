@@ -172,3 +172,21 @@ def test_a_quest_change_touching_one_place_builds_over_every_place(tmp_path):
                    "echo b >> newworld/places/p1/people.jsonl")
     r = subprocess.run(["bash", str(SH.parent / "check_my_quests.sh")], cwd=repo, env=env, capture_output=True, text=True)
     assert "SHARDS ['helstrom'] False" in r.stdout, r.stdout + r.stderr
+
+
+def test_an_agent_check_on_inputs_already_judged_gives_that_result_again(tmp_path):
+    """2026-12-07: seven agent checks ran again on unchanged inputs (4,019 s); a change in the tree runs anew."""
+    repo = tmp_path / "t"; repo.mkdir()
+    (repo / "tooling").mkdir()
+    (repo / "tooling/same_inputs.sh").write_text((SH.parent / "same_inputs.sh").read_text())
+    (repo / "tooling/chk.sh").write_text('set -uo pipefail\nsource "$(dirname "$0")/same_inputs.sh" "$0" "$@"\n'
+                                         'echo ran >> "$HOME/count"; echo "  NO  x red"; exit 1\n')
+    env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "ARGONIA_STATE": str(tmp_path / "state")}
+    git(repo, env, "git init -q && echo a > f && git add -A && git -c user.email=a@b -c user.name=a commit -qm one")
+    go = lambda *a: subprocess.run(["bash", "tooling/chk.sh", *a], cwd=repo, env=env, capture_output=True, text=True)
+    r1, r2 = go("p"), go("p")
+    assert r1.returncode == r2.returncode == 1 and "checked already" in r2.stdout and "NO  x red" in r2.stdout
+    assert (tmp_path / "count").read_text().count("ran") == 1
+    (repo / "f").write_text("b\n")             # a change not committed is a new input
+    assert "checked already" not in go("p").stdout and (tmp_path / "count").read_text().count("ran") == 2
+    assert "checked already" not in go("p", "--again").stdout

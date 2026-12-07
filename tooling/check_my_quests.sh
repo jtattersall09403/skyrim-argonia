@@ -12,6 +12,8 @@
 # the quests never read a places or scenes file of other files than yours.
 set -uo pipefail
 case "${1:-}" in -h|--help) sed -n 2,10p "$0"; exit 0 ;; esac
+# a run on inputs already judged gives that result again (tooling/same_inputs.sh)
+source "$(dirname "$0")/same_inputs.sh" "$0" "$@"
 main=${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}
 # at its first second, never after minutes of work: what it reads must be its own tree's
 [ "$(git rev-parse --show-toplevel)" != "$(cd "$main" && pwd -P)" ] \
