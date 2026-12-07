@@ -84,10 +84,12 @@ LOGS = ("edits", "timelog.jsonl")
 
 
 def places_of(paths: list[str]) -> list[str]:
+    from tools.places.check import OWED_LISTS   # a built check's owed list: that check reads it, no draft check does
+    skip = set(LOGS) | set(OWED_LISTS.values())
     out = set()
     for p in paths:
         parts = p.split("/")
-        if p.startswith("newworld/places/") and len(parts) > 3 and "@" not in parts[2] and parts[3] not in LOGS \
+        if p.startswith("newworld/places/") and len(parts) > 3 and "@" not in parts[2] and parts[3] not in skip \
                 and (REPO / "newworld/places" / parts[2] / "place.json").exists():
             out.add(parts[2])
     return sorted(out)
