@@ -163,3 +163,40 @@ def test_a_first_class_job_short_of_memory_asks_idle_look_daemons_to_quit(tmp_pa
     d = Path(str(lock)).parent / (Path(str(lock)).stem + ".pool")
     assert (d / HL.RELEASE).exists()
     holder.wait(30); first.wait(30)
+
+
+def _q(d, prio, age_s, kind, pid):
+    import time as _t
+    f = d / "queue" / f"{prio}-{int((_t.time() - age_s) * 1e9):020d}-{pid}"
+    f.write_text(json.dumps({"kind": kind, "pid": pid, "cwd": "/x"}))
+    return f
+
+
+def test_a_settled_daemon_is_charged_what_it_holds_and_small_jobs_pass_a_head_that_cannot_fit(tmp_path, monkeypatch):
+    """2026-12-07 18:48: one look daemon holding 1.0 GB was charged its 4.9 GB peak; twelve jobs waited behind a head
+    that could not fit, two 1 GB build_db among them."""
+    from tools.places import heavy_lock as HL
+    d = tmp_path
+    for s in ("queue", "running"):
+        (d / s).mkdir()
+    (d / "estimates.json").write_text(json.dumps({"look daemon": [4.9], "seed-forms ArgoniaQuests": [4.6],
+                                                  "build_db": [1.0]}))
+    me = os.getpid()
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 1.0 * HL.GB)
+    monkeypatch.setattr(HL, "mem_available", lambda: 5.6 * HL.GB)
+    monkeypatch.setattr(HL, "RESERVE", 1.0 * HL.GB)
+    run = d / "running" / "1-0-1"
+    run.write_text(json.dumps({"kind": "look daemon", "pid": 1, "cwd": "/x", "est": 4.9 * HL.GB,
+                               "t0": time.time() - 1800, "recent": 1.0 * HL.GB}))
+    assert abs(HL.charge(json.loads(run.read_text())) / HL.GB - 1.15) < 0.01
+    head = _q(d, "0", 30, "seed-forms ArgoniaQuests", me + 1)
+    small = _q(d, "1", 20, "build_db", me + 2)
+    q = HL._entries(d, "queue")
+    # free 5.6 - 0.15 - 1.0 = 4.45: the 4.6 GB head cannot fit; the 1 GB build_db behind it runs
+    assert not HL._fits(d, "seed-forms ArgoniaQuests")[0]
+    assert HL.may_run(d, small, "build_db", q, HL._fits(d, "build_db")[0], time.time())
+    # a first-class head passed for longer than its bound keeps the memory freed for itself
+    head.unlink(); head = _q(d, "0", 200, "seed-forms ArgoniaQuests", me + 1)
+    q = HL._entries(d, "queue")
+    assert not HL.may_run(d, small, "build_db", q, True, time.time())

@@ -19,7 +19,7 @@ from tools.places.look.scene import LOOK_OUT, LOOK_PORT, ROOT, Scene, data_out, 
 
 PORT = int(os.environ.get("LOOK_PORT", LOOK_PORT))
 IDLE = float(os.environ.get("LOOK_IDLE", "1200"))   # seconds with no request: the daemon leaves
-RELEASE_IDLE = float(os.environ.get("LOOK_RELEASE_IDLE", "60"))   # idle this long, it leaves when memory is asked for
+RELEASE_WINDOW_S = 300.0   # an ask for memory older than this is spent
 SOCK = LOOK_OUT / "daemon.sock"
 PIDF = LOOK_OUT / "daemon.pid"
 LOG = LOOK_OUT / "session.log"
@@ -329,11 +329,12 @@ def why_leave(d, last: float, now: float, root: Path = ROOT) -> str | None:
     studio server dead."""
     if now - last >= IDLE:
         return f"idle {now - last:.0f} s"
-    # a job the play machine waits on is short of memory (tools/places/heavy_lock.py): an idle daemon gives its memory
-    # back at once (its session is on disk; the next call reopens it in about 35 s); one in a call finishes it first
+    # a job the play machine waits on is short of memory (tools/places/heavy_lock.py): the daemon finishes the call in
+    # hand and gives its memory back (its session is on disk; the next call reopens it in about 35 s); a daemon
+    # started after the ask is left alone
     from tools.places import heavy_lock
     asked = heavy_lock.release_asked()
-    if asked and asked > last and now - last >= RELEASE_IDLE:
+    if asked and asked > getattr(d, "t_start", 0.0) and now - asked < RELEASE_WINDOW_S:
         return f"memory asked for by {heavy_lock.release_by()}"
     if not (root / "tools" / "places").is_dir():
         return f"its checkout {root} is gone"
@@ -470,6 +471,7 @@ def serve() -> int:
             s.listen(16)   # callers wait their turn behind a long call
             s.settimeout(30)   # a blocking wait for a request, waking every 30 s to ask whether to leave: never a busy loop
             last = time.time()
+            d.t_start = last
             while True:
                 why = why_leave(d, last, time.time())
                 if why:

@@ -1,19 +1,17 @@
 """Admission of heavy jobs by measured memory, machine-wide across every worktree.
 
-A heavy job of a kind starts when the kind's expected peak fits in the memory available now: MemAvailable, less the
-growth still owed by the heavy jobs already running (each one's expected peak less what its process tree holds now),
-less RESERVE. Otherwise it waits, in arrival order, a job the play machine or the landing queue waits on first
-(ARGONIA_HEAVY_PRIORITY=1), printing what it waits for. Each run's peak resident memory (its whole process tree,
-sampled every two seconds) is written to the kind's record when it ends, and the kind's expected peak is always
-measured: the median of its last three peaks and a 15 % margin, never above the largest of its last five. A kind with
-no run yet expects the largest peak measured in its family (the kind's first word: questcheck, seed-forms, ...), else
-the largest of any kind; never a figure written by hand. A new builder keeps its kind's peaks: a build's memory
-moves with what it builds, not with each change to its code (2026-12-07: keying peaks to the builder's hash sent half
-of all admissions, 173 of 336 in a day, in at a guessed 5.5 GB, with 9,150 s of waiting, for steps that peak at 2.2).
+A heavy job of a kind starts when the kind's expected peak fits in the memory free now: MemAvailable, less what the
+running heavy jobs are still owed (each one's charge less what its process tree holds now), less RESERVE. A running
+job is charged its expected peak; a settled long-lived one (a look daemon, its scene loaded) its largest resident size
+of the last ten minutes and the margin. Waiters go by class (what the play machine waits on first), then arrival;
+when the head cannot fit, a job behind it that fits runs, the smallest first, until the head has been passed
+PASS_HEAD_S (two minutes for what the play machine waits on), after which freed memory is kept for it. A first-class
+job that waits asks every look daemon to finish its call and quit (tools/places/look/daemon.py). Each run's peak
+resident memory (its whole process tree, sampled every two seconds) is written to the kind's record when it ends.
 
-RESERVE (2.0 GB, measured 2026-12-05): the studio server 0.83 GB, the look daemon 0.65 GB and every Claude session
-0.92 GB hold 2.4 GB that MemAvailable already leaves out; the reserve is their growth (a studio scene load doubles
-the server) and the page cache the builds read through. Seed estimates are today's measured peaks.
+RESERVE (1.0 GB) is the growth of what runs outside the lock: a studio scene load doubles its server (0.8 GB,
+measured 2026-12-05); MemAvailable already leaves out what every process holds now, so the reserve is that growth
+alone, not the 2.4 GB those processes hold.
 
     with heavy_lock("place build"):            # in Python; re-entrant within one process
     python3 -m tools.places.heavy_lock run --kind seed-forms -- <command...>    # from a script (plugin.sh)
@@ -34,7 +32,14 @@ from contextlib import contextmanager
 from pathlib import Path
 
 GB = 2**30
-RESERVE = float(os.environ.get("ARGONIA_HEAVY_RESERVE_GB", "2.0")) * GB
+RESERVE = float(os.environ.get("ARGONIA_HEAVY_RESERVE_GB", "1.0")) * GB
+# a job that lives on after its work is loaded (a look daemon holds its scene between looks) is charged, once settled,
+# what it measurably holds (its largest resident size of the last ten minutes and the margin), never its lifetime peak
+LONG_LIVED = ("look daemon",)
+SETTLE_S = 300.0
+# when the head of the queue cannot fit, a job behind it that fits now runs, the smallest first; the head is passed
+# only this long (a first-class head: what the play machine waits on) before memory freed is kept for it alone
+PASS_HEAD_S = {"0": 120.0, "1": 600.0, "2": 600.0}
 UNMEASURED_GB = 5.5   # only when nothing at all has been measured on this machine yet
 MARGIN = 1.15         # over the median of a kind's last three measured peaks
 HEAP_HEADROOM = 1.25   # a seed's GC heap bound is its kind's measured peak and a quarter (plugin.sh), never a round number
@@ -136,6 +141,37 @@ def _entries(d: Path, sub: str) -> list[tuple[Path, dict]]:
     return out
 
 
+
+def charge(e: dict) -> float:
+    """What a running job is charged: its expected peak; a settled long-lived job, its recent resident size and the
+    margin (heavy_lock's sampler writes "recent", the largest resident size of the last ten minutes)."""
+    if e.get("kind") in LONG_LIVED and e.get("recent") and time.time() - e.get("t0", time.time()) >= SETTLE_S:
+        return min(e["est"], e["recent"] * MARGIN)
+    return e["est"]
+
+
+def _need(d: Path, kind: str) -> float:
+    return estimate(d, kind) or UNMEASURED_GB * GB
+
+
+def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -> bool:
+    """Whether this waiter runs now: the head of the queue when it fits; one behind it when it fits and the head may
+    still be passed, and no smaller waiter ahead of it fits too."""
+    if not fits or not q:
+        return False
+    if q[0][0] == ticket:
+        return True
+    hp, ht = q[0][0].name.split("-")[:2]
+    if now - int(ht) / 1e9 > PASS_HEAD_S.get(hp, 600.0):
+        return False   # the head has been passed long enough: memory freed now waits for it
+    mine = _need(d, kind)
+    for f, e in q[1:]:
+        if f == ticket:
+            return True
+        if _need(d, e["kind"]) <= mine and _fits(d, e["kind"])[0]:
+            return False   # a smaller (or as small) waiter ahead runs first
+    return True
+
 def _fits(d: Path, kind: str) -> tuple[bool, str]:
     running = _entries(d, "running")
     names = "; ".join(f"{e['kind']} pid {e['pid']} in {e['cwd']}" for _, e in running) or "none"
@@ -144,7 +180,7 @@ def _fits(d: Path, kind: str) -> tuple[bool, str]:
         est = UNMEASURED_GB * GB   # no measured run yet: admitted as the largest kind measured, never alone
     if not running:   # alone on the machine it runs, whatever its estimate: waiting could never make more room
         return True, f"{kind} runs alone"
-    owed = sum(max(0.0, e["est"] - tree_rss(e["pid"])) for _, e in running)
+    owed = sum(max(0.0, charge(e) - tree_rss(e["pid"])) for _, e in running)
     avail = mem_available()
     free = avail - owed - RESERVE
     return est <= free, (f"{kind} needs {est / GB:.1f} GB, free {free / GB:.1f} GB (available {avail / GB:.1f}, still "
@@ -200,16 +236,16 @@ def acquire(kind: str) -> Path:
                 q = [(f, e) for f, e in _entries(d, "queue") if f == ticket or now - f.stat().st_mtime < STUCK_S]
                 first = bool(q) and q[0][0] == ticket
                 ok, why = _fits(d, kind)
-                if first and ok:
+                if may_run(d, ticket, kind, q, ok, now):
                     est = estimate(d, kind) or UNMEASURED_GB * GB
                     run = d / "running" / name
-                    run.write_text(json.dumps({**me, "est": est,
+                    run.write_text(json.dumps({**me, "est": est, "t0": time.time(),
                                                "since": time.strftime("%H:%M:%S")}))
                     WAITED += time.time() - t0
                     print(f"heavy: admitted {kind} at {time.strftime('%H:%M:%S')} after {time.time() - t0:.0f} s waiting (admission {VERSION}, expects {(est or 0) / GB:.1f} GB)", file=sys.stderr, flush=True)
                     return run
             if prio == "0" and first and time.time() - release_asked() > 60:
-                ask_release(kind)   # what the play machine waits on: idle look daemons give their memory back now
+                ask_release(kind)   # what the play machine waits on: every look daemon finishes its call and quits
             line = why if first else f"waiting in turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}; {why}"
             head = line.split(": running:")[-1] if "running:" in line else line   # said again only when the jobs change
             if head != said:
@@ -256,8 +292,20 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None):
             t_run = time.time()
 
             def sample():
+                window, last_w = [], 0.0
                 while not stop.wait(2.0):
-                    peak[0] = max(peak[0], tree_rss(os.getpid()))
+                    now_rss = tree_rss(os.getpid())
+                    peak[0] = max(peak[0], now_rss)
+                    window = [(t, r) for t, r in window if time.time() - t < 600] + [(time.time(), now_rss)]
+                    if kind in LONG_LIVED and time.time() - last_w >= 30 and _held is not None:
+                        last_w = time.time()
+                        try:   # what it holds lately: the lock charges a settled long-lived job this
+                            e = json.loads(_held.read_text())
+                            e["recent"] = max(r for _, r in window)
+                            tmp = _held.parent.parent / f"tmp-{_held.name}"
+                            tmp.write_text(json.dumps(e)); tmp.replace(_held)
+                        except (OSError, ValueError):
+                            pass
             threading.Thread(target=sample, daemon=True).start()
         _depth += 1
         try:
