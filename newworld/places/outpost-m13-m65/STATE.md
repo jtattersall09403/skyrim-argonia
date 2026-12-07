@@ -41,3 +41,5 @@ scenes 0 never; people, services, jail (lock list, arrest talk), stock, doors, r
 - F014 wake: the game faces the player at the bunk mat's turn plus 180 (mat 270 woke at 90); mat now 165, 20 north,
   waking facing 345 out of the bunk into the hold. Okeeh's pot is behind the bunk's east partition and the door is up
   on the deck: neither is in the very first sight from this mat. Cured.
+- 12-07: the hold's way out is the source's upper-deck door 1BECCD (2925,3852,7256), reached from the bunk by the stair
+  built into the shell (1BEC45). bdb4b0e3d moved it to 1C9449 (the Murkwood entrance) on a false 'no stair'; undone.
