@@ -237,6 +237,16 @@ if ! key_fresh borders "$border_key"; then
   key_mark borders "$border_key"
 fi
 step "borders"
+# every script property of the world file, the place layer and our plugin binds in the game: the newer script layout,
+# its form held, of the type it takes (tools/newworld/world/vmad.py); read here, never first at the start proof
+vm_files=("${borders[@]}"); [ -f out/Argonia.esp ] && vm_files+=(out/Argonia.esp)
+vmad_key=$(input_key "${vm_files[@]}" -- tools/newworld/world/vmad.py)
+if ! key_fresh vmad "$vmad_key"; then
+  "$HOME/.argonia/venv/bin/python" -m tools.newworld.world.vmad "${vm_files[@]}" \
+    || [ -n "${PLACES_FORCE:-}" ] || { echo "places deploy: a script property binds to no form of its kind (above)" >&2; exit 1; }
+  key_mark vmad "$vmad_key"
+fi
+step "script properties"
 export DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 bin=out/tools/ArgoniaPlugin
 mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o "$bin" tools/ArgoniaPlugin >/dev/null

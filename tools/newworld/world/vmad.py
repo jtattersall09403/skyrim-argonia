@@ -8,7 +8,7 @@ that is the same thing; in our plugin a form of ours or of a later master is the
 that load index (a critter spawner of ours, 2026-12-07: "Property CritterTypes on script critterspawn ... cannot be
 bound because 03021C9A is not the right type").
 
-    python3 -m tools.newworld.world.vmad <plugin.esp|esm>     every property's fault, and the count read
+    python3 -m tools.newworld.world.vmad <plugin.esp|esm>...  every property's fault, and the count read; exit 1 on a fault
 
 A fault: an object property in the old layout naming a form outside Skyrim.esm; a form whose file index is past the
 plugin's masters; a form of the plugin's own that the plugin does not hold; a property whose expected record type
@@ -154,12 +154,14 @@ def faults(path: Path) -> tuple[int, list[str]]:
 
 
 def main(argv: list[str]) -> int:
+    bad = 0
     for p in argv:
         n, f = faults(Path(p))
         print(f"{p}: {n} object properties read, {len(f)} faults")
         for x in f[:20]:
             print("  " + x)
-    return 0
+        bad += len(f)
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":
