@@ -101,12 +101,29 @@ def test_a_stuck_job_ahead_never_holds_up_the_machine(tmp_path):
     assert p.communicate(timeout=120)[0].startswith("got small")
 
 
-def test_an_estimate_follows_a_cure_within_three_runs(tmp_path):
+def test_a_charge_is_the_largest_peak_ever_seen_for_the_kind(tmp_path):
+    """2026-12-07 23:12: Helstrom's draft was charged 0.8 GB (a median over camps' runs) while it held 2.5 GB."""
     from tools.places import heavy_lock as HL
-    d = tmp_path
-    (d / "estimates.json").write_text(json.dumps({"seed": [7.7, 4.7, 4.9, 4.6]}))
-    assert abs(HL.estimate(d, "seed") / HL.GB - 4.7 * 1.15) < 0.01
+    for gb in (3.7, 0.8, 0.9, 0.8, 0.8, 0.9):
+        HL.record(tmp_path, "places draft check helstrom", gb * HL.GB)
+    assert abs(HL.estimate(tmp_path, "places draft check helstrom") / HL.GB - 3.7) < 0.01   # never lowered
+    assert abs(HL.estimate(tmp_path, "places draft check jal-veesa") / HL.GB - 3.7) < 0.01  # a new place: its verb's largest
 
+
+def test_every_heavy_entry_point_takes_the_lock():
+    """A verb of tools.places that runs our dotnet tools or opens a scene goes through the admission, whoever calls
+    it (23:12: the shared test's bundle extract, 5.1 GB, and a footing check ran outside it)."""
+    import re
+    root = ROOT / "tools/places"
+    from tools.places import __main__ as M
+    missing = []
+    for f in sorted(root.glob("*.py")):
+        src = f.read_text()
+        if "\ndef main(" not in src or not re.search(r"ArgoniaPlaces|Scene\(|dotnet", src):
+            continue
+        if "heavy_lock" not in src and f.stem not in M.HEAVY_VERBS:
+            missing.append(f.stem)
+    assert not missing, missing
 
 def test_an_estimate_is_always_measured_never_a_hand_figure(tmp_path):
     """2026-12-07: peaks keyed to the builder's hash sent 173 of 336 admissions in at a guessed 5.5 GB (9,150 s of

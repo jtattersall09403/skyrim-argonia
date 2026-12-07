@@ -94,6 +94,7 @@ def mine_group(name: str, dirs: list[str], force: bool) -> dict:
             "masters_missing": miss, "fresh": True}
 
 
+@__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("sources-mine")
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places sources-mine")
     ap.add_argument("--only", nargs="*")

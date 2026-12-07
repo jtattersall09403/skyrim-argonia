@@ -142,14 +142,18 @@ def estimate(d: Path, kind: str) -> float | None:
 
 
 def _estimate(d: Path, kind: str) -> float | None:
-    e = {k: v for k, v in estimates(d).items() if not k.startswith("_") and v}
+    raw = estimates(d)
+    e = {k: v for k, v in raw.items() if not k.startswith("_") and v}
     runs = e.get(kind)
     if runs:
-        last = sorted(runs[-3:])
-        return min(max(runs[-5:]), last[len(last) // 2] * MARGIN) * GB   # a cure counts at once
-    family = [max(v[-5:]) for k, v in e.items() if k.split()[0] == kind.split()[0]]
-    if family or e:
-        return max(family or [max(v[-5:]) for v in e.values()]) * GB
+        # the largest peak ever measured for the kind (its process tree, children included): a charge below what the
+        # kind has held lets the machine into swap (2026-12-07 23:12: Helstrom's draft charged 0.8 GB, holding 2.5)
+        return max(max(runs), (raw.get("_max") or {}).get(kind, 0.0)) * GB
+    top = {k: max(max(v), (raw.get("_max") or {}).get(k, 0.0)) for k, v in e.items()}
+    family = [m for k, m in top.items() if k.split()[:2] == kind.split()[:2]] or \
+        [m for k, m in top.items() if k.split()[0] == kind.split()[0]]
+    if family or top:
+        return max(family or top.values()) * GB
     return None
 
 
@@ -316,6 +320,8 @@ def record(d: Path, kind: str, peak: float) -> None:
         e = estimates(d)
         e.pop("_code", None)
         e[kind] = (e.get(kind) or [])[-4:] + [round(peak / GB, 2)]
+        mx = e.setdefault("_max", {})
+        mx[kind] = max(mx.get(kind, 0.0), round(peak / GB, 2))   # never lowered: the largest seen for the kind
         tmp = d / "estimates.json.tmp"
         tmp.write_text(json.dumps(e, indent=1, sort_keys=True) + "\n")
         tmp.replace(d / "estimates.json")
@@ -376,6 +382,21 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None):
                 if peak[0] > 0.2 * GB:      # a run that stopped at once measures nothing
                     record(lock_dir(), kind, peak[0])
 
+
+
+def heavy_main(verb: str):
+    """A heavy `python -m tools.places <verb>` entry point runs inside the admission whoever calls it (its command line,
+    or another tool calling its main in process): its kind is the verb and the places it names, so each place keeps
+    its own measured peak (Helstrom's draft is not a camp's)."""
+    def deco(f):
+        def main(argv=None, *a, **k):
+            args = [x for x in (sys.argv[1:] if argv is None else argv) if not str(x).startswith("-")]
+            with heavy_lock(" ".join(["places", verb, *map(str, args[:2])])):
+                return f(argv, *a, **k)
+        main.__wrapped__ = f
+        main.__doc__ = f.__doc__
+        return main
+    return deco
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m tools.places.heavy_lock")

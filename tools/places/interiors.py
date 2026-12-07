@@ -749,6 +749,7 @@ FAULTS = ("floaters", "bleeders", "lone", "rows", "scaled", "thrown", "straddles
           "outside")
 
 
+@__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("interiors")
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places interiors")
     ap.add_argument("place")

@@ -1481,6 +1481,7 @@ def _s(v) -> str:
 
 
 # ---------- CLI ----------
+@__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("units")
 def main(argv: list[str]) -> int:
     args = [a for a in argv if not a.startswith("--")]
     opts = {a.split("=")[0]: (a.split("=", 1)[1] if "=" in a else True) for a in argv if a.startswith("--")}

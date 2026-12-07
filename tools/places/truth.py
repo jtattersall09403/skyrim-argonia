@@ -327,6 +327,7 @@ def run(pid: str, tiers=tuple(TIERS), sample: int | None = None, places: Path | 
     return out
 
 
+@__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("truth")
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places truth")
     ap.add_argument("places", nargs="+")

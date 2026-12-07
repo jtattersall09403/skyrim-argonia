@@ -383,6 +383,7 @@ def sample(pid: str) -> dict:
     return out
 
 
+@__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("footing")
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--calibrate"]:
         c = calibrate()

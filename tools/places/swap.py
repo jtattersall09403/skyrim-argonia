@@ -241,6 +241,7 @@ def resolve_orig(name: str, pieces: list[dict], bases: dict) -> dict:
     raise SystemExit(f"{name!r} is no piece of the space, base key or editor id")
 
 
+@__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("swap")
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places swap")
     ap.add_argument("place")

@@ -177,6 +177,7 @@ def light_row(fix: dict, light_id: str, exterior: bool = True) -> dict | None:
     return row
 
 
+@__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("light-pairs")
 def main(argv: list[str]) -> int:
     ev = json.loads(Path(argv[0]).read_text())
     memo: dict = {}

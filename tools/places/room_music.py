@@ -68,6 +68,7 @@ def faults(data: bytes) -> list[str]:
     return bad
 
 
+@__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("room-music")
 def main(argv: list[str]) -> int:
     esp = Path(argv[0]) if argv else ESP
     bad = faults(esp.read_bytes())

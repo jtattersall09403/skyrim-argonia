@@ -483,6 +483,7 @@ def stale_accepts(acc: set, found: list[dict]) -> list[dict]:
     return out
 
 
+@__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("spacing")
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="spacing")
     ap.add_argument("places", nargs="+")

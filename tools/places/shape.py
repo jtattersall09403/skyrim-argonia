@@ -1097,6 +1097,7 @@ def warm(models, workers: int = 0) -> dict:
     return got
 
 
+@__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("shape")
 def main(argv: list[str]) -> int:
     """python -m tools.places.shape <place>... : build the shape cache for every model the places draw."""
     import json

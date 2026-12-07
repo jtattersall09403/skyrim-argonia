@@ -230,6 +230,7 @@ def run(job: dict, force: bool = False) -> Path:
     return final
 
 
+@__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("extract")
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places extract")
     ap.add_argument("source_id", nargs="?")
