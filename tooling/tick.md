@@ -58,6 +58,17 @@ tick by cause (`python3 tooling/tick_jobs.py`). Finished work waiting more than 
 twice for any reason that is not a fault in the work, is a process fault: remove its cause at the root in that
 tick (delete the check, make the tool cure it, change the order), never retry and wait.
 
+Lost work, at every tick, by count: `python3 tooling/tick_jobs.py --lost` lists, since the last tick and over the
+last 24 hours, every run whose result was not used: thrown away, voided, refused before it judged anything, failed
+for a cause outside the change it was testing, or run again on the same inputs; and every piece of work undone or
+done twice (a cure reverted, a walk repeated on unchanged game files, an update of the play machine that carried
+nothing a walk needed). Read the list by cause. The same cause twice in 24 hours is a design fault in the process,
+whatever each instance's own explanation: ask why that kind of loss is possible at all, and replace the part that
+makes it possible (give the step its own copy, remove the shared thing, delete the step, change who owns it) in
+that tick. A second patch to the same mechanism is the sign that the first was the wrong fix: stop patching and
+redesign. Say in the tick's reply the count of lost runs and what was replaced; a tick that finds a repeated
+loss and changes nothing has failed.
+
 Every 30 minutes, for any write and review loop: is its blocking count shrinking round over round; if not, change
 the loop's pattern by replacement, never by adding process. Land finished lanes after a critical read of what
 they made; send shortfalls straight back to their agent; leave nothing "written up as a next step" that the
