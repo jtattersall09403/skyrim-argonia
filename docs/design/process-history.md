@@ -18,13 +18,15 @@ change, so we never go back to something already found slow.
    commit, the failing rows and the log, and the last ready version stays. Changes arriving while it runs are
    covered by its next run, so it keeps up: on 2026-12-06 there were 56 changes to game files in a day, at most 13
    in an hour, and a run takes 3 to 15 minutes.
-3. **A walker's turn.** The walk queue (`tooling/walk_queue.py`) says who walks next and which change each walk must
-   see. The walker runs one command, `tooling/update_play_machine.sh`: it copies the newest ready version onto the
-   play machine (only the files that differ; the mods first when the mod list changed), starts the game, and says in
-   plain words what went on and which changes are not in it yet. If the walk needs a change that is not ready, it
-   copies nothing and the next walker whose change is ready goes first.
-4. **The walk.** The walker plays the game by hand and judges what it sees. When it finishes it marks the walk done,
-   and the queue wakes the next walker directly.
+3. **A full update, once everything is fixed.** When nothing is being fixed and main is ready, the lead is woken
+   once ("a full update is ready: N cards", `tools/ingame/walklist.py`). Only then is the play machine started and
+   updated, by one command, `tooling/update_play_machine.sh`: it copies the newest ready version onto it (only the
+   files that differ; the mods first when the mod list changed), starts the game, and says in plain words what went
+   on and which changes are not in it yet.
+4. **One session.** One walker checks every card whose fix is on the play machine, from one list
+   (`python3 -m tools.ingame.walklist`): the new-game cards first, then place by place, then each quest whole, in an
+   order it may change as it goes. Each card is marked seen or reopened as it is judged. The session is filmed whole
+   and cut by place and quest afterwards. The machine is stopped; the reopened cards are fixed; the loop goes round.
 5. **The far landscape** (the distant view) is made once at the very end, never on the way.
 
 The owner, 2026-12-06: "I don't care how you do it, what I care is that you deliver work and get it walked by
@@ -193,12 +195,15 @@ whatever is necessary, including overturning earlier rules."
 | 2026-12-03 to 12-04 | One whole walk of everything at the end. | Walk 3 judged an old plugin. Owner: "unacceptable waste". | a walk loop per place |
 | 2026-11-21 to 11-22 | A whole place re-walked after each fix. | 40 minutes a time on Helstrom. | re-look only at what a fix could reach |
 | 2026-12-03, stands (5f9e6059f) | **Hand-driven agent walks** (walk_ready.sh gets the game to a start point). | | |
-| 2026-12-06, stands (a6ff4e782) | **The walk queue** (`tooling/walk_queue.py`): who walks next, what, which game files, about how long (measured from the places' time logs). A walker finishing runs `done`, which names who is next. | Walks queued behind updates of the play machine and behind each other with nobody saying who was next. | |
+| 2026-12-06 to 12-07 (a6ff4e782) | **The walk queue** (`tooling/walk_queue.py`): who walks next, what, which game files, about how long (measured from the places' time logs). A walker finishing runs `done`, which names who is next. | Each walk its own start, game and film, a walker woken per walk. Owner, chat 2026-12-07: "can't a single walk generally check pretty much everything on the 'waiting to be checked' list all in one walk? ... rather than having to keep starting new sessions/walks?" | one session, one list |
 | 2026-12-06, stands (e80ea633d) | **A quest walk's fault is closed only when its cure is seen in the game and its class is taught**: a line in the quest skill that owns the step, and a check or a proven block (`faults teach`; `faults untaught` and churn list the rest). | Owner: the walks of MN01 to MN05 went round fault, fix, try again; "for future quests I want us to be able to get it all right first time". | |
 | 2026-12-07, stands (1bffef2cd) | **A quest walk goes through the whole quest**: faults listed, blocks forced past by console and written down (`walkfilm forced`), one list handed back, walked again until it ends with nothing forced (`walkfilm result`). | Owner: "go through the whole thing or as much of it as possible and write down all the faults, blocking and non-blocking". | |
 | 2026-12-07, stands | **A place walk forces past its blocks**: a blocker is a fault row passed by console (`faults add --forced`), everything owed behind it checked the same turn, a forced look never `seen`, one batch of cures. | Owner: "doing as much of what is owed as is possible, using the console to overcome blockers". | |
 | 2026-12-07, stands | **Each quest walked alone from a console-set start state** (`tools.questform.startstate`), to the seam where the next quest starts; never one walk through several quests. | Owner: "testing each quest one at a time, including that there's seams between them". | |
 | 2026-12-07, stands | **True first person, read from the camera**: `hand.sh first` sends view=first until the still's camera reads true first person; a walk's still with the head in view, or in third person not asked for, is refused, and the fault ledger takes no refused still. | After a new game the view was set before the name box closed: the game said first person while the camera sat inside the player's head, which filled a third of the view (stills 10744, 10769, 10772: camera to head 1.6 to 3.8, true first person 4.8), and the still's label said "first person". | |
+| 2026-12-07, stands | **One session checks everything**: one list (`tools/ingame/walklist.py`) of every card whose fix is on the play machine, new-game cards first, then place by place, then each quest whole; marked seen or reopened card by card; the board's "being checked" column reads the same list. | | |
+| 2026-12-07, stands | **One film a session, cut by place and quest** (`walkfilm start --session`; a chapter at each `walklist begin` or `walkfilm mark`), each place's and quest's film made from its chapters. | Owner, chat 2026-12-07: "Film the whole thing and cut it by place for the purposes of the video files on the artifact." | |
+| 2026-12-07, stands | **The machine on only for a full update and its session**: the lead is woken once, when nothing is being fixed and main is ready; no tool starts the machine for part of a batch. | Owner, chat 2026-12-07: "shut down the play machine until a full update is ready for it ... This saves me money on play machine uptime." | |
 
 ### Checking a quest's directions
 
@@ -268,7 +273,7 @@ of them) show it in use for all but 186 of those minutes: nine gaps of more than
 copy or a proving-ground build was running, so the machine waited on a build being sent; only one gap, 25 minutes
 (03:11 to 03:36), had nothing running. The longest: 44 minutes (23:27 to 00:11) while the quests were copied onto the play machine again
 (mn01-qo), 24 minutes (08:58 to 09:22) during an update of the play machine (mn01-lay2), 23 minutes (21:48 to 22:11) during two copy tries.
-From now each walk's start and end is logged by the walk queue (walk-queue-log.jsonl).
+From 2026-12-06 to 12-07 each walk's start and end was logged by the walk queue (walk-queue-log.jsonl).
 
 Why the game failed to start, 7 times (63 minutes): four (on 12-04) were judged "the wrong world" because the check
 read the save's place name, which in Helstrom is the region's; the game was in fact in Helstrom. The check was fixed

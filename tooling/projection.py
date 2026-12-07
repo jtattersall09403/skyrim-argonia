@@ -859,55 +859,69 @@ def taken(keys: set[str], marks: list[dict], since: float) -> dict | None:
 
 
 BOARD = ("not started", "doing", "queued", "checking", "done")
-WALK_QUEUE = Path(os.environ.get("WALK_QUEUE", Path.home() / ".argonia" / "state" / "walk-queue.json"))
-
-
-def _turn_cards(place, quest) -> list[str]:
-    sys.path.insert(0, str(ROOT))
-    from tools.ingame.walkfilm import turn_cards
-    return turn_cards(place, quest)
-
-
-def next_cards(w: dict) -> list[str]:
-    """The cards the walk at the head of the queue will check: its quests' (MN05 in its words) and its places'."""
-    quests = re.findall(r"\b(MN\d\d|pg\d\d)\b", f"{w.get('walk', '')} {w.get('who', '')}", re.I)
-    out: list[str] = []
-    for q in dict.fromkeys(x.upper() for x in quests):
-        out += [c for c in _turn_cards(None, q) if c not in out]
-    known = {d.name for d in (ROOT / "newworld" / "places").iterdir() if d.is_dir()} if (ROOT / "newworld" / "places").is_dir() else set()
-    named = [x for x in re.findall(r"[a-z0-9-]+", f"{w.get('who', '')} {w.get('walk', '')}".lower()) if x in known]
-    for p in dict.fromkeys([*(w.get("places") or []), *([] if quests else named)]):
-        out += [c for c in _turn_cards(p, None) if c not in out]
-    return out
-
-
 PLAY_UPDATING = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state")) / "play-machine-updating"
+DEPLOYS = Path(os.environ.get("ARGONIA_PLACES_DEPLOYS", Path.home() / ".argonia" / "state" / "places-deploys.jsonl"))
 
 
-def checking_now(stills: Path = STILLS, queue: Path | None = None, updating: Path | None = None) -> dict:
-    """The play machine's present turn: the walk recording now (tools/ingame/walkfilm.py start writes its id to
-    walkfilm/current and its cards into the walk's log: `--cards`, or by itself the quest's card and its cured fault
-    rows, or the place's cured rows and dialogue; `walkfilm checking <card ...>` adds more), while the walk queue holds
-    a walk walking. Ends at `walkfilm stop` or `walk_queue.py done`. With nobody walking: whether the play machine is
-    being updated (tooling/update_play_machine.sh), and the walk next in the queue with the cards it will check."""
-    queue = queue or WALK_QUEUE
+def play_machine(deploys: Path | None = None) -> dict | None:
+    """What the play machine holds: the last update's record ({commit, at}), written by the copy itself
+    (places_deploy.sh runs `faults deployed`); None before any."""
+    f = deploys or DEPLOYS
+    rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
+    last = next((r for r in reversed(rows) if r.get("commit")), None)
+    return {"commit": last["commit"], "at": ts(last["at"])} if last else None
+
+
+def machine_holds(machine: dict | None, repo: Path = ROOT):
+    """A test of one waiting card against the play machine's game files: True when its fix is in them. A fault row by
+    its cure's commit (as landed), an owner item by its fix's commit, a pile card by its `deployed` step (marked by the
+    update itself); a fix with no commit by its time, made before the update."""
+    if not machine:
+        return lambda kind, x, t=None: False
+    seen: dict[str, bool] = {}
+
+    def has(commit: str | None) -> bool | None:
+        if not commit:
+            return None
+        if commit not in seen:
+            sys.path.insert(0, str(repo))
+            from tools.ingame import faults as F
+            seen[commit] = F.holds(machine["commit"], F.landed(commit, repo), repo)
+        return seen[commit]
+
+    def test(kind: str, x, t: float | None = None) -> bool:
+        if kind == "fault":
+            sys.path.insert(0, str(repo))
+            from tools.ingame import faults as F
+            got = has(F.cure_of(x, repo))
+        elif kind == "item":
+            got = has(x.get("commit"))
+        else:   # a pile card's steps
+            dep = [i for i in x if i["id"].endswith(":deployed")]
+            if dep:
+                return all(i["done"] and i["done"] <= machine["at"] for i in dep)
+            got = None
+        return got if got is not None else bool(t and t <= machine["at"])
+    return test
+
+
+def checking_now(stills: Path = STILLS, waiting: list[str] | None = None, updating: Path | None = None) -> dict:
+    """The play machine's present turn. One session checks every card whose fix is on the play machine
+    (tools/ingame/walklist.py): while its film records (tools/ingame/walkfilm.py writes the session's id to
+    walkfilm/current) those cards are being checked now, and the subject is the place or quest of its latest chapter;
+    with nothing recording, they are the cards about to be checked, and whether the machine is being updated
+    (tooling/update_play_machine.sh)."""
+    waiting = list(waiting or [])
     updating = updating or PLAY_UPDATING
-    try:
-        q = json.loads(queue.read_text()) if queue.exists() and queue.read_text().strip() else {"walks": []}
-    except ValueError:
-        q = {"walks": []}
-    walking = [w for w in q.get("walks", []) if w.get("state") == "walking"]
-    queued = [w for w in q.get("walks", []) if w.get("state") == "queued"]
-    nxt = f"{queued[0].get('walk')} ({queued[0].get('who')})" if queued else None
     upd = updating.stat().st_mtime if updating.exists() else None
     cur = stills / "walkfilm" / "current"
     walk = cur.read_text().strip() if cur.exists() else ""
-    base = {"next": nxt, "next_cards": next_cards(queued[0]) if queued else [],
+    nxt = f"{len(waiting)} card{'s' if len(waiting) != 1 else ''} on the play machine wait for their check" if waiting else None
+    base = {"next": None if walk else nxt, "next_cards": [] if walk else waiting,
             "updating_since": iso(upd) if upd else None}
-    if not walk or (queue.exists() and not walking):
+    if not walk:
         return {"walk": None, "cards": [], **base}
-    cards: list[str] = []
-    since, subject = None, walk
+    since, subject = None, place_label(walk)
     log = stills / "walkfilm" / walk / "log.jsonl"
     for ln in (log.read_text().splitlines() if log.exists() else []):
         try:
@@ -916,13 +930,9 @@ def checking_now(stills: Path = STILLS, queue: Path | None = None, updating: Pat
             continue
         if e.get("kind") == "start" and since is None:
             since = e.get("t")
-            subject = (e.get("quest") or "").upper() or place_label(e.get("place") or walk)
-        if e.get("kind") == "start" and "cards" not in e and (e.get("place") or e.get("quest")):
-            e["cards"] = _turn_cards(e.get("place"), e.get("quest"))   # a walk started before turns named cards
-        if e.get("kind") in ("start", "checking"):
-            cards += [c for c in e.get("cards", []) if c not in cards]
-    who = walking[0].get("who") if walking else None
-    return {"walk": walk, "subject": subject, "since": iso(since) if since else None, "who": who, "cards": cards,
+        if e.get("kind") in ("start", "mark") and (e.get("quest") or e.get("place")):
+            subject = (e.get("quest") or "").upper() or place_label(e["place"])
+    return {"walk": walk, "subject": subject, "since": iso(since) if since else None, "who": None, "cards": waiting,
             **base}
 
 
@@ -935,9 +945,11 @@ def board_data(now: float, repo: Path = ROOT, stills_dir: Path = STILLS) -> dict
     broken = set(pile.get("owner_items", {}).get("broken_down", {}))
     items = [{**i, "category": item_category(pile, i["k"])} for i in load_items(repo) if str(i["k"]) not in broken]
     pits = pile_items(repo, pile, now)
-    chk = checking_now(stills_dir)
-    cards = board(now, faults + closed_rows(repo), items, pits, load_marks(repo), set(chk["cards"]),
-                  set(chk.get("next_cards") or []))
+    cur = stills_dir / "walkfilm" / "current"
+    recording = cur.exists() and bool(cur.read_text().strip())
+    cards = board(now, faults + closed_rows(repo), items, pits, load_marks(repo),
+                  machine=machine_holds(play_machine(), repo), recording=recording)
+    chk = checking_now(stills_dir, [c["id"] for c in cards if c["state"] == "checking"])
     made = subprocess.run(["git", "-C", str(repo), "rev-parse", "--short", "HEAD"], capture_output=True,
                           text=True).stdout.strip()
     return {"as_of": iso(now), "made_from": made, "checking": chk, "board": cards, "headline": headline(cards)}
@@ -960,10 +972,15 @@ def seen_line(evidence: str) -> str:
     return f"seen right in the game, film {film.group(1)}" if film else "done"
 
 
-def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcoming=()) -> list[dict]:
-    """Every piece of work as one card on the board, in one of four columns: done (seen right in the game, or done
-    where there is nothing to see), queued (fix made and in the shared copy, waiting for its check in the game), doing
-    (an agent has it now, by its start mark) and not started. Counted as the chart counts them."""
+def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcoming=(), machine=None,
+          recording: bool = False) -> list[dict]:
+    """Every piece of work as one card on the board, in one of five columns: done (seen right in the game, or done
+    where there is nothing to see), checking (its fix is in the game files the play machine holds: being looked at in
+    the game now while the session's film records, else about to be checked), queued (fix made, waiting for the play
+    machine's next update), doing (an agent has it now, by its start mark) and not started. `machine(kind, x, t)`
+    says whether a fix is on the play machine (machine_holds); `checking` and `upcoming` name cards outright. Counted
+    as the chart counts them."""
+    machine = machine or (lambda kind, x, t=None: False)
     done_at = {i["id"]: i["done"] for i in pits if "id" in i}
     rows = owner_rows(faults)
     last = {}
@@ -971,13 +988,13 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
         last.setdefault(r.get("item"), []).append(r)
     out = []
 
-    def card(cid, title, where, cat, state, line, at=None, reopened=False, who=None, keys=()):
+    def card(cid, title, where, cat, state, line, at=None, reopened=False, who=None, keys=(), on=False):
         if state == "not started" and who:
             state, line = "doing", f"with {who}"
-        if state == "queued" and cid in checking:
+        if state == "queued" and (cid in checking or (on and recording)):
             state, line = "checking", "being looked at in the game now"
-        elif state == "queued" and cid in upcoming:
-            state, line = "checking", "about to be checked: in the next walk on the play machine"
+        elif state == "queued" and (cid in upcoming or on):
+            state, line = "checking", "about to be checked: on the play machine, in the next session"
         out.append({"id": cid, "title": short(title), "full": title, "where": where, "category": cat, "state": state, "line": line,
                     "at": iso(at) if at else None, "reopened": reopened})
 
@@ -998,9 +1015,9 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
             card(cid, title, where, s0["category"], "done", seen_line(ev),
                  max((i["done"] for i in steps if i["done"]), default=None))
         elif ready:
-            dep = any(i["id"].endswith(":deployed") and i["done"] and i["done"] <= t for i in steps)
-            waits = "on the play machine; " if dep else ""
-            card(cid, title, where, s0["category"], "queued", f"fix made; {waits}waits for its check in the game")
+            fixed = max((i["done"] for i in steps if i["done"] and not i.get("check")), default=None)
+            card(cid, title, where, s0["category"], "queued", "fix made; waits for the play machine's next update",
+                 on=machine("pile", steps, fixed))
         else:
             who = taken(ids, mine, max(changes, default=0.0))
             why = next((r["evidence"] for r in reversed(mine) if r.get("state") == "open"), "") if reopened else ""
@@ -1016,8 +1033,10 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
         if i["done"] and i["done"] <= t:
             card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "done", "done", i["done"])
         elif item_fixed(i, t, rows):
+            linked_on = [machine("fault", r) for r in linked if state_at(r["events"], t) == "cured"]
             card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "queued",
-                 "fix made; waits for its check in the game")
+                 "fix made; waits for the play machine's next update",
+                 on=all(linked_on) if linked_on else machine("item", i))
         else:
             since = max((e[0] for r in linked for e in r["events"] if e[0] <= t), default=0.0)
             who = taken({cid}, [r for r in marks if ts(r["at"]) <= t], since)
@@ -1038,7 +1057,8 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
                     "not-a-fault": "ruled not a fault", "void": "set aside: its walk saw old game files"}[st]
             card(cid, title, where, "place", "done", line, when)
         elif st == "cured":
-            card(cid, title, where, "place", "queued", "fix made; waits for its check in the game")
+            card(cid, title, where, "place", "queued", "fix made; waits for the play machine's next update",
+                 on=machine("fault", r, when))
         else:
             who = taken({cid}, [m for m in marks if ts(m["at"]) <= t], when)
             card(cid, title, where, "place", "not started",
@@ -1054,11 +1074,11 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
 
 
 def headline(cards: list[dict]) -> str:
-    soon = sum(c["state"] == "checking" and c["line"].startswith("about") for c in cards)   # still waiting
+    soon = sum(c["state"] == "checking" and c["line"].startswith("about") for c in cards)   # on the machine, not yet
     n = {k: sum(c["state"] == k for c in cards) for k in BOARD}
-    n["queued"], n["checking"] = n["queued"] + soon, n["checking"] - soon
-    return (f"{n['not started']} not started, {n['doing']} being worked on, {n['queued']} waiting for their check in "
-            f"the game, {n['checking']} being checked in the game now")
+    return (f"{n['not started']} not started, {n['doing']} being worked on, {n['queued']} fixed and waiting for the "
+            f"play machine's next update, {soon} on the play machine waiting for their check, "
+            f"{n['checking'] - soon} being checked in the game now")
 
 
 def gap(t: float, faults, items, pits, marks=()) -> list[dict]:

@@ -1,6 +1,10 @@
 """A film of an agent's walk: the game's screen recorded on the play machine, cut to the action, captioned in plain
 English from the walker's own notes.
 
+    python3 -m tools.ingame.walkfilm start --session                one film for a whole session on the play machine
+                                                         (tools/ingame/walklist.py), cut afterwards by place and quest
+    python3 -m tools.ingame.walkfilm mark <place> | --quest <code>   a chapter: the walker enters a place or begins a
+                                                         quest (walklist begin marks it by itself from the card)
     python3 -m tools.ingame.walkfilm start <walk-id> [--cards <card> ...]
                                                          start recording the game's screen (720p, 15 fps); the cards
                                                          the turn checks show as "being checked in the game now" on
@@ -23,6 +27,11 @@ is started with `start <walk id> --quest <quest code>` (mn01; `--place` says whe
 settlement). Each cut replaces its subject's entry in the index (walkfilm/index.json; a subject is a place, or
 quest-<code>) and deletes that subject's older film, so the dashboard (tooling/projection.py) and the Atlas
 (tools/newworld/map_page.py) show the latest film of each place and each quest.
+
+A session (`start --session`) is recorded whole and cut afterwards into one film per place and per quest: a chapter
+starts at each `mark` (the walker entering a place or beginning a quest; `walklist begin` marks the card's place or
+quest by itself), and each place's or quest's chapters are cut together into its film and filed under it in the index,
+with a chapter of the film for each card begun in it (film.json `chapters`).
 
 A walk paused and resumed is one film: start the resumed part with `--continue`, or give it the first part's id and a
 letter (helstrom-3, then helstrom-3b). Each part is cut as it ends and the parts are joined in order into one film.
@@ -134,6 +143,12 @@ def board_poke(why: str) -> None:
         board_refresh.poke_quietly(why)
     except ImportError:
         pass
+
+
+def is_session(walk: str) -> bool:
+    """Whether a walk's film is a whole session's, cut by its chapters."""
+    p = log_path(walk)
+    return p.exists() and any(json.loads(x).get("session") for x in p.read_text().splitlines()[:3] if x.strip())
 
 
 def running() -> str | None:
@@ -484,6 +499,90 @@ def cut(walk: str, target_mib: float = TARGET_MIB) -> Path:
     return out
 
 
+def chapters(events: list[dict]) -> list[dict]:
+    """The session's chapters in order: each `mark` (or a start naming a place or quest) opens one, filed under its
+    subject (a place, or quest-<code>), running to the next mark or the recording's end. Consecutive marks of one
+    subject are one chapter."""
+    out: list[dict] = []
+    for e in sorted((e for e in events if "t" in e), key=lambda e: e["t"]):
+        if e.get("kind") not in ("mark", "start") or not (e.get("place") or e.get("quest")):
+            continue
+        key = f"quest-{e['quest']}" if e.get("quest") else e["place"]
+        if out and out[-1]["subject"] == key:
+            continue
+        if out:
+            out[-1]["b"] = e["t"]
+        out.append({"subject": key, "a": e["t"], "b": float("inf"),
+                    **({"quest": e["quest"]} if e.get("quest") else {}),
+                    **({"place": e["place"]} if e.get("place") else {})})
+    return out
+
+
+def subject_events(events: list[dict], chs: list[dict], subject: str) -> list[dict]:
+    """The events inside a subject's chapters (its notes, moves and cards), each chapter's mark among them."""
+    spans = [(c["a"], c["b"]) for c in chs if c["subject"] == subject]
+    return [e for e in events if "t" in e and any(a <= e["t"] < b for a, b in spans)]
+
+
+def cut_time(sh: list[dict], x: float) -> float | None:
+    """Where the recording's second x falls in the cut film: the seconds of the shots before it, and into its shot;
+    a moment between shots falls at the next shot's start; None after the last."""
+    t = 0.0
+    for s in sh:
+        if x < s["b"]:
+            return round(t + max(0.0, x - s["a"]), 2)
+        t += s["b"] - s["a"]
+    return None
+
+
+def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None) -> list[Path]:
+    """A session's recording cut by its chapters: one film per place and per quest, each filed under its subject, with
+    a chapter per card begun in it."""
+    d = FILMS / walk
+    events = [json.loads(x) for x in log_path(walk).read_text().splitlines() if x.strip()]
+    t0 = next(e["t_video"] for e in reversed(events) if e.get("kind") == "start" and "t_video" in e)
+    raw = d / "raw.mkv"
+    secs = probe_secs(raw)
+    still = freezes(raw)
+    sound = has_audio(raw)
+    chs = chapters(events)
+    if not chs:
+        raise SystemExit(f"walkfilm: {walk} has no chapter (no place entered, no quest begun): mark one with "
+                         f"`walkfilm mark <place>` and cut again")
+    (d / "chapters.json").write_text(json.dumps(chs, indent=1, default=str))
+    outs = []
+    for key in dict.fromkeys(c["subject"] for c in chs):
+        evs = subject_events(events, chs, key)
+        sh = drop_still(shots(evs, t0, secs), still)
+        sh, kbps = fit(sh, target_mib, AUDIO_KBPS if sound else 0)
+        if not sh:
+            continue
+        sub = FILMS / f"{walk}--{key}"
+        sub.mkdir(parents=True, exist_ok=True)
+        out, part = sub / "film.mp4", sub / "film.part.mp4"
+        for _ in range(3):
+            (render_fn or render)(raw, sh, kbps, part)
+            mib = part.stat().st_size / 2 ** 20
+            if mib <= target_mib:
+                break
+            kbps = int(kbps * target_mib / mib * 0.9)
+        part.replace(out)
+        made = time.strftime("%Y-%m-%d %H:%M", time.gmtime(log_path(walk).stat().st_mtime))
+        length = round(sum(s["b"] - s["a"] for s in sh), 1)
+        cards = [{"card": e["card"], "title": e.get("title") or e["card"], "at": cut_time(sh, e["t"] - t0)}
+                 for e in evs if e.get("kind") == "card"]
+        (sub / "film.json").write_text(json.dumps({"walk": walk, "subject": key, "made": made, "kbps": kbps,
+                                                   "secs": length, "sound": sound, "shots": sh, "chapters": cards},
+                                                  indent=1))
+        ch = next(c for c in chs if c["subject"] == key)
+        extra = {"quest": key[6:], **({"place": ch["place"]} if ch.get("place") else {})} if key.startswith("quest-") else {}
+        record(key, f"{walk}--{key}", {"made": made, "secs": length, "shots": len(sh),
+                                       "mib": round(out.stat().st_size / 2 ** 20, 2), "sound": sound}, FILMS, **extra)
+        print(f"{out} {length} s, {len(sh)} shots, {len(cards)} cards; now the latest film of {key}")
+        outs.append(out)
+    return outs
+
+
 def record_mib(films: Path, key: str, mib: float) -> None:
     idx = load_index(films / "index.json")
     idx[key]["mib"] = mib
@@ -601,7 +700,10 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     st = sub.add_parser("start")
-    st.add_argument("walk")
+    st.add_argument("walk", nargs="?", help="the walk's id; a session's is made from the time when left out")
+    st.add_argument("--session", action="store_true", help="one film for the whole session, cut by its chapters")
+    mk = sub.add_parser("mark")
+    mk.add_argument("place", nargs="?"); mk.add_argument("--quest")
     st.add_argument("--place", help="the place filmed, when the walk id is not <place>-<n>; for a quest, where it starts")
     st.add_argument("--quest", help="the quest walked (its code, as mn01): the film is filed as the quest's walk")
     st.add_argument("--continue", dest="resume", action="store_true",
@@ -628,8 +730,17 @@ def main(argv=None) -> int:
     if a.cmd == "start":
         if running():
             raise SystemExit(f"walkfilm: {running()} is still recording; stop it first")
-        if not all(ch.isalnum() or ch in "-_" for ch in a.walk):
-            raise SystemExit("walkfilm: a walk id is letters, digits, - and _")
+        if a.session and not a.walk:
+            a.walk = time.strftime("session-%Y%m%d-%H%M", time.gmtime())
+        if not a.walk or not all(ch.isalnum() or ch in "-_" for ch in a.walk):
+            raise SystemExit("walkfilm: a walk id is letters, digits, - and _ (or start --session)")
+        if a.session:
+            append(a.walk, {"kind": "start", "session": True, "cards": a.cards or []})
+            remote_start(a.walk)
+            CURRENT.write_text(a.walk)
+            board_poke(f"session {a.walk} started")
+            print(f"walkfilm: recording the session {a.walk}; begin each card with tools/ingame/walklist.py begin")
+            return 0
         if a.quest:
             quest = quest_for_start(a.quest)
             place = place_for_start(a.walk, a.place) if a.place else quest_place(quest)
@@ -642,6 +753,16 @@ def main(argv=None) -> int:
         CURRENT.write_text(a.walk)
         board_poke(f"walk {a.walk} started")
         print(f"walkfilm: recording {a.walk}; checking now: {', '.join(cards) or 'no card'}")
+    elif a.cmd == "mark":
+        w = running()
+        if not w:
+            raise SystemExit("walkfilm: no walk is recording")
+        if bool(a.place) == bool(a.quest):
+            raise SystemExit("walkfilm: mark <place> or mark --quest <code>")
+        if a.place and a.place not in known_places():
+            raise SystemExit(f"walkfilm: {a.place} is no drafted place (give its id, as jal-veesa)")
+        append(w, {"kind": "mark", **({"place": a.place} if a.place else {"quest": quest_for_start(a.quest)})})
+        board_poke(f"walk {w} mark")
     elif a.cmd == "checking":
         w = running()
         if not w:
@@ -680,7 +801,7 @@ def main(argv=None) -> int:
         append(w, {"kind": "start", "t_video": t_video})
         quit_game()   # the walk's game is closed with its film: a deploy after it finds Data free
         try:
-            cut(w)
+            cut_session(w) if is_session(w) else cut(w)
         except subprocess.CalledProcessError as e:
             raise SystemExit(f"walkfilm: the recording of {w} was fetched but could not be cut ({e.cmd[0]} failed); "
                              f"run `walkfilm cut {w}` to try again")
@@ -694,7 +815,7 @@ def main(argv=None) -> int:
             raise SystemExit("walkfilm: no walk is recording")
         print(remote_status(w))
     else:
-        cut(a.walk, a.target_mib)
+        cut_session(a.walk, a.target_mib) if is_session(a.walk) else cut(a.walk, a.target_mib)
     return 0
 
 

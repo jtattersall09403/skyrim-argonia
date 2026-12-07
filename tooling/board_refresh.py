@@ -10,7 +10,7 @@ whether the main tree holds marks not yet on origin.
     python3 tooling/board_refresh.py run          the runner: makes the board until nothing new has come in
     python3 tooling/board_refresh.py status       the folder, the last wake and whether the board is newer
 
-Callers: walkfilm start, checking and stop; walk_queue next and done; faults (every ledger write); work_status
+Callers: walkfilm start, mark and stop; faults (every ledger write); work_status
 (every mark); update_play_machine.sh at its start and end (~/.argonia/state/play-machine-updating while it runs).
 
 The page reads board.json beside it (and again every minute while open), so the lead publishes only that file:

@@ -17,10 +17,31 @@ down what it found. This page is the recipe. The owner's ruling behind it is in
 - The play machine is used only when the owner is not streaming on it.
 - Build-time checks of the records are a gate on the build. They are never evidence that something was delivered
   in the game.
-- A place's whole walk is filmed (its first walk, and the whole walk after a deploy) by
-  `tools/ingame/walkfilm.py`, with the walker's notes as captions and the game's sound when the play machine can
-  capture it. The film replaces the place's last one; the progress dashboard and the Atlas's place details show each
-  place's latest film with a download link. How to film is in the `place-walk` skill.
+- A session is filmed whole (`tools/ingame/walkfilm.py start --session`), with the walker's notes as captions and
+  the game's sound when the play machine can capture it, and cut afterwards by place and by quest: each place's or
+  quest's film replaces its last one; the progress dashboard and the Atlas's place details show each place's latest
+  film with a download link. How to film is in the `place-walk` skill.
+
+## One session checks everything
+
+The play machine is started for a full update and one session, and stopped between (the owner, chat 2026-12-07).
+The loop: every card is fixed; when nothing is being fixed and main is ready, the lead is woken once ("a full update
+is ready: N cards"), starts the play machine and updates it (`tooling/update_play_machine.sh`); one agent walks every
+card whose fix is on it, in one session; each card is marked seen or reopened as judged; the machine is stopped; the
+reopened cards are fixed, and the loop goes round again. When every card is confirmed done, the closing steps follow
+(the far landscape last). Nothing starts the machine for part of a batch.
+
+`python3 -m tools.ingame.walklist` prints the list: per card where to stand and what to look for, and how many cards
+wait for the next update and how many are still being fixed. Its order is a suggestion the walker changes as it goes:
+first every card that needs a fresh new game, together, in one new game; then place by place; then each quest whole,
+start to end, from its own console start state (`tools.questform.startstate`), never walked to reach another. The
+walker begins each card with `walklist begin <card>` (a chapter of the film, and a mark of the card's place or quest)
+and judges it with `walklist seen <card> --still N` or `walklist reopen <card> --still N --what "..."`: a fault row
+in its place's ledger, a pile card at its check step, an owner item recorded for the lead to confirm on its issue. A
+card it cannot judge in that session stays on the list for the next. The film runs from `walkfilm start --session`
+to `walkfilm stop`; a place entered with no card begun is marked with `walkfilm mark <place>`. The talk cards leave
+out every person who is always hostile; one hostile by default who turns friendly on joining a faction is talked to
+in the friendly state only.
 
 ## The proving ground's walk
 
@@ -68,17 +89,13 @@ The stand-ins, from nearest to the real action to furthest:
 Each row is judged by eye from the still first, then the state is read. A row passes only when both agree with the
 plan. A miss is a fault for the quest's lane, with the still, the stage and what was seen.
 
-A quest's walk is filmed like a place's, with `python3 -m tools.ingame.walkfilm start <walk id> --quest <quest code>`
-(as `--quest mn01`; `--place <place id>` names where it starts, else the quest's own settlement), notes by
-`walkfilm note` at each stage, and `walkfilm stop` at the end. A walk paused and resumed is started again with
-`--continue` (or the first part's id and a letter: `mn01-1`, `mn01-1b`); its parts are joined in order into one film.
-The film is kept as quest-<code>, and as the walk ends it reaches the progress dashboard's "Quest walks" group, with
-the quest's name as its title, and the Atlas page of the place the quest starts in. The film is silent when the play
-machine hears no sound.
+A quest's walk is a part of the session's film: `walklist begin quest:<CODE>` marks its chapter, notes by
+`walkfilm note` at each stage. When the session's film is cut, the quest's chapters become its film, kept as
+quest-<code>; it reaches the progress dashboard's "Quest walks" group, with the quest's name as its title, and the
+Atlas page of the place the quest starts in. The film is silent when the play machine hears no sound.
 
-Place checks ride along. Before the walk, for each place on the quest's route, read the place's `STATE.md` in-game
-list and its open fault rows (`python3 -m tools.ingame.faults list <place> --state open`); the walk's queue entry
-lists those places (`walk_queue.py add ... --places <place> ...`). On the way through each place, take those stills
+Place checks ride along. The cards of every place on the quest's route are on the same list; read too the place's
+`STATE.md` in-game list. On the way through each place, take those stills
 from their spots and hours as well, and record each against the place's row: `faults state <place> <id> seen
 --still N` when it is cured, `reopen --still N --what "..."` when it is not, each still read with the version of the
 game files it was taken on. An in-game list item with no fault row is ticked in the place's `STATE.md` with the still

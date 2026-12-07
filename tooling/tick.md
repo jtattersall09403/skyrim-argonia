@@ -26,8 +26,15 @@ lane's work.
 Working by hand and by eye, iteratively, is often exactly right, place building and town planning above all:
 never treat hand work as waste in itself, and never steer a place lane towards placing or routing by script; look
 for the slow way of doing the right thing, and for tools that serve the hand (measuring, checking, showing).
-`python3 tooling/walk_queue.py list` is the play machine's queue: if a walk is owed and nobody is walking, the
-walker at its head is told to start. Before changing a process, read docs/design/process-history.md.
+The play machine runs one loop, and is off whenever it is not needed: everything fixed; then all of it put on the
+play machine correctly (`tooling/update_play_machine.sh`; any test or tool fault slowing or stopping that step is
+found at its root and cured that tick); then all of it walked in one session and each card kept open or marked done;
+then again. `python3 -m tools.ingame.walklist` says how many cards wait on the machine, how many wait for the next
+update and how many are still being fixed; the lead is woken once, "a full update is ready: N cards", when nothing is
+being fixed and main is ready, and only then starts the machine, updates it and sends one walker through the whole
+list. Nothing starts the machine for part of a batch; the machine is stopped when the session ends. When every card
+is confirmed done, the closing steps follow (the far landscape last). Before changing a process, read
+docs/design/process-history.md.
 `python3 tooling/tick_jobs.py` gives the machine's side (results, run times, waits, kernel memory kills): read it
 as a list of symptoms to ask the lanes about, never as the check. Do not put the same questions to a lane again
 within the hour unless something changed: follow up on what you advised and whether it helped. Where a lane is
@@ -46,7 +53,7 @@ cures make its faults, or that opens as many rows as it closes, is not progressi
 well today: break the pattern at once, by replacement: the cure seen in the game before its row closes, the fault's
 class turned into a check that runs before the game, a smaller batch, a different agent or method for the row that
 came back twice. Say in the tick's reply which place was churning and what was changed.
-Only owed quests are walked: owed quests that follow one another back to back in one game, an earlier quest never walked to reach a later one (`tools.questform.startstate` sets the start). A quest walk goes start to end, listing every fault and forcing past blocks by console with each forcing written
+Only owed quests are walked, each a start-to-end part of the session: owed quests that follow one another back to back in one game, an earlier quest never walked to reach a later one (`tools.questform.startstate` sets the start). A quest walk goes start to end, listing every fault and forcing past blocks by console with each forcing written
 down; ask each walker for its `walkfilm result`, and treat a walk that stopped at a block as a fault of the walk.
 A quest fault is closed only when its cure is seen in the game and its class is taught: a line in the skill that
 owns the step where it could first have been prevented, and a check or a proven block where one can exist. Read

@@ -82,25 +82,34 @@ first` and take it again. The walker switches to third person (`hand.sh ... -Cmd
 something that needs it (the player's body or gear, the view through a door or in a tight room), and back with
 `hand.sh first` at once.
 
-## Filming a walk
+## One session, one list, one film
 
-A place's whole walk is filmed: its first walk, and the whole walk after a deploy (a re-check of a few faults is
-not). The walker runs `python3 -m tools.ingame.walkfilm start <place-id>-<n>` (a resumed walk with `--continue`; its parts are joined into one film) once the game is loaded, before the
-first move (`--place <place-id>` when the walk id is not of that form); it records the game's screen at 720p, with its
-sound when the play machine has a capture device that hears the game. The start names the cards the turn checks,
-which the dashboard shows as being checked in the game until the film stops: by itself the place's cured fault rows
-and its dialogue; `--cards <card> ...` names others (an ask, an owner item), and `walkfilm checking <card> ...` adds
-one mid-walk. Every `hand.sh` move is logged by itself. At
-each stand and each verdict the walker runs `python3 -m tools.ingame.walkfilm note "<text>"`: one or two plain
-sentences for a viewer who knows nothing of the project, saying what is being checked, what is seen and what is
-concluded (no ids, file names or tool names). A note is written after its stills are read cold and says only what
-those frames show: the cure that was meant, a record or a check's pass is never a caption, and a frame that shows
-a fault has the fault said, whatever the walk set out to confirm. `walkfilm status` reads the recording's size and length on the play
-machine while it runs, and says whether sound is being captured. `python3 -m tools.ingame.walkfilm stop` ends it,
-fetches the recording and cuts the film: a few seconds of each move with its still stretches dropped, each note held
-long enough to read, everything between them dropped, captions at the bottom, about 8 MiB. The film replaces the
-place's last one (`walkfilm index` lists each place's latest); the progress dashboard and the Atlas's place details
-show it, with a download link, when they are next built.
+The play machine is started for a full update and then one session that checks every card on it; it is off between.
+`python3 -m tools.ingame.walklist` prints the session's list: every card whose fix is in the game files the machine
+holds (cured fault rows, owner items, asks, a place's talk, quests), each with where to stand and what to look for.
+Its order is a suggestion: every card that needs a fresh new game first, together, in one new game; then place by
+place; then each quest whole, start to end, from its own console start state. The walker changes the order as it
+goes wherever another order saves a new game or a journey, and judges each card as it goes: `walklist begin <card>`,
+the look, then `walklist seen <card> --still N` (with `--also M` for its other angles) or `walklist reopen <card>
+--still N --what "..."`. A card that cannot be judged this session stays on the list.
+
+The session is filmed whole: `python3 -m tools.ingame.walkfilm start --session` once the game is loaded, before the
+first move, and `walkfilm stop` at the end. Every `hand.sh` move is logged by itself, and each `walklist begin`
+marks the card's place or quest as a chapter; a place entered with no card begun is marked with `walkfilm mark
+<place>` (a quest with `--quest <code>`). At each stand and each verdict the walker runs `python3 -m
+tools.ingame.walkfilm note "<text>"`: one or two plain sentences for a viewer who knows nothing of the project,
+saying what is being checked, what is seen and what is concluded (no ids, file names or tool names). A note is
+written after its stills are read cold and says only what those frames show: the cure that was meant, a record or a
+check's pass is never a caption, and a frame that shows a fault has the fault said, whatever the walk set out to
+confirm. `walkfilm status` reads the recording's size and length on the play machine while it runs, and says whether
+sound is being captured. `walkfilm stop` ends it, fetches the recording and cuts it by its chapters into one film per
+place and per quest (a few seconds of each move with its still stretches dropped, each note held long enough to read,
+everything between them dropped, captions at the bottom, about 8 MiB each), with a chapter for each card begun in
+it. Each film replaces that place's or quest's last one (`walkfilm index` lists each one's latest); the progress
+dashboard and the Atlas's place details show it, with a download link, when they are next built.
+
+The talk cards leave out every person who is always hostile: they need no dialogue and no check. One hostile by
+default who turns friendly on joining a faction is talked to in the friendly state only, joined first.
 
 ## Plan the route
 
@@ -110,8 +119,8 @@ walk sheet. One loaded game serves the whole route; set the hour by console wher
 console to beside each thing an item is about, then take the last few steps, the look and the act by play. Whether a
 way exists (a walk, a door's path, a gap between pieces) is settled in the studio with its route and collision tools,
 never by walking it in the game. A block on the route is forced past as "A block on the way" says. A quest walk that passes through the place takes
-the same owed stills on its way (its queue entry lists the place) and records them against the place's rows, so a
-place's open items are kept current in `STATE.md` and the fault rows for any walker to pick up.
+the same owed stills on its way (the place's cards are on the same list) and records them against the place's rows,
+so a place's open items are kept current in `STATE.md` and the fault rows for any walker to pick up.
 
 ## The stills
 

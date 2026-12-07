@@ -349,6 +349,7 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   bottom-up approach right so that we get the diversity in naturally, then the tally is just a count afterwards for
   reporting" (OR 2026-12-07). A person of another people in a place has the place's reason to live there, in their
   backstory and their talk; no race is put into a place to fill a count (story/design/world/92-demographics.md).
+- People built to be hostile always need no dialogue: "people designed to always be hostile … don't need dialogue and don't need it checked." (owner, chat, 2026-12-07). One hostile by default who turns friendly on joining a faction has dialogue for the friendly state, and is checked in it only.
 - Guards are not named: "It's actually surprisingly confusing having them have names rather than being called
   just 'guard'" (#118, 2026-12-02). A guard is "Guard"; who else is left unnamed follows Skyrim's own practice,
   measured.

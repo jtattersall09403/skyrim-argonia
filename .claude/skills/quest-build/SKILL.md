@@ -146,13 +146,12 @@ setstage" and gives the trigger it skips. The walker moves by console to beside 
 few steps and the act itself by play: walking up, the prompt, the line, the take, the theft, the cage door, the
 exchange in its order. Whether a way to it exists is settled in the studio with its route and collision tools before
 the walk, and the directions a giver tells were checked on paper against the world's data (quest-write §4 step 8,
-quest-review): the walk plan has no row that walks a way. The plan also lists the shapes no walk has proven yet (`python3 -m tools.questform proven`): this walk proves them. The lead orders the deploy and the walk; the lane never walks. The walker films
-the walk with `python3 -m tools.ingame.walkfilm start <walk id> --quest <quest code>` (a resumed walk with
-`--continue`, its parts joined into one film; the quest's card and the cured faults of its walks show as being
-checked in the game until the film stops, `--cards` or `walkfilm checking` naming any other); the film reaches the progress dashboard's "Quest walks" group and the
-Atlas page of the place the quest starts in as the walk ends. The walk also takes the owed in-game checks of every place on its route
-(each place's `STATE.md` in-game list and open fault rows), recorded against those places' rows, and its queue entry
-lists those places (`walk_queue.py add ... --places`), as agent-walks "A quest's walk" sets out.
+quest-review): the walk plan has no row that walks a way. The plan also lists the shapes no walk has proven yet (`python3 -m tools.questform proven`): this walk proves them. The lead orders the deploy and the walk; the lane never walks. A quest
+waiting for its walk is a card of the session's one list (`python3 -m tools.ingame.walklist`, agent-walks "One
+session checks everything"): the walker begins it with `walklist begin quest:<CODE>`, which marks the session's film,
+so the quest's part is cut as its own film, filed as quest-<code>; the film reaches the progress dashboard's "Quest
+walks" group and the Atlas page of the place the quest starts in when the session's film is cut. The cards of the
+places on its route are on the same list and are judged as the walker passes them.
 
 Only owed quests are walked. A quest is walked from its own start: a new game, then the console lines of `python3 -m
 tools.questform.startstate <quest>` (the earlier quests brought to the stage that starts it, the things it expects the

@@ -4,12 +4,12 @@
 #   tooling/update_play_machine.sh            update the play machine now
 #   tooling/update_play_machine.sh --dry-run  say what an update would do now; copy nothing, start nothing
 #
-# A walker runs it at the start of its turn (tooling/walk_queue.py next says so). Main is kept ready by a background
+# The lead runs it once per turn of the loop, when nothing is being fixed and main is ready (tools/ingame/walklist.py
+# wakes it: "a full update is ready"), then one session walks every card on it. Main is kept ready by a background
 # job started whenever a change reaches main (tooling/ready_build.sh): it makes the game files for what changed and
 # checks them; this command builds nothing unless no version has ever been ready. In order:
 #   1. It refuses while the owner is watching the play machine (a connected Moonlight or DCV viewer).
-#   2. It takes the newest ready version, and says which changes on main are not in it yet. If the walk at the head
-#      of the walk queue needs a change that is not in it, it says so and copies nothing.
+#   2. It takes the newest ready version, and says which changes on main are not in it yet.
 #   3. The mods and the game profile, when mods/dependencies.json changed since the play machine's last update.
 #   4. The world file and its map, when the world file changed since the map was last made: the map made again on it (the
 #      map alone, never the far landscape), then the world file sent (lod.sh send: each file only when the machine's
@@ -72,12 +72,6 @@ if [ -n "$ready" ]; then
     say "Changes on main not in it yet ($(grep -c . <<<"$missing"); the background check is making them ready or found faults in them):"
     while IFS= read -r l; do say "    $l"; done < <(head -5 <<<"$missing")
   else say "Every change on main is in it."; fi
-  # the walk at the head of the queue: a commit it needs must be in the ready version
-  need=$(python3 tooling/walk_queue.py need 2>/dev/null || true)
-  if [[ "$need" =~ ^[0-9a-f]{7,40}$ ]] && ! git merge-base --is-ancestor "$need" "$ready" 2>/dev/null; then
-    say "The walk now due needs main at ${need:0:9}, which is not ready yet: nothing copied. The walk queue's next walker whose change is ready can go first."
-    finish 3
-  fi
 fi
 
 # 3. mods and profile

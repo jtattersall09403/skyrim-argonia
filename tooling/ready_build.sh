@@ -12,7 +12,8 @@
 # the heavy caches linked to the main tree's, tools/places/outlink.py). It makes the game files for what changed and
 # runs the full place and quest checks (infra/gpu-box/places_deploy.sh --preflight).
 # Passed: state/ready.json names the commit now ready to copy onto the play machine (tooling/update_play_machine.sh
-# copies the checked game files it names); it wakes no one: whoever waits blocks on `job_guard.sh wait ready-build`.
+# copies the checked game files it names); whoever waits blocks on `job_guard.sh wait ready-build`. It wakes the lead
+# only for the loop's full update: once, when nothing is being fixed and cards wait (tools/ingame/walklist.py).
 # Failed: one notice, and one wake line (the commit, the red rows, the log), once per new cause, as the job
 # `ready-build-red`, which nobody waits on, so a walker waiting on the run never takes the lead's wake; the last
 # ready version stands.
@@ -101,6 +102,8 @@ json.dump({"commit": sys.argv[2], "build": sys.argv[3], "seconds": int(sys.argv[
 PY
       rm -f "$state/ready-build.cause"
       echo "ready-build: main at ${head:0:9} is ready to copy onto the play machine ($(( SECONDS - t0 )) s)"
+      # the loop's one wake: when nothing is being fixed and cards wait for an update, "a full update is ready"
+      (cd "$tree" && "${HOME}/.argonia/venv/bin/python" -m tools.ingame.walklist wake-check 2>&1 | tail -1) || true
       fi
     else
       faults=$(grep -E "^\s*FAIL|refused|problem|^\s{3,}\S" "$log" | grep -vE "^heavy|accepted:" | cut -c1-200 | head -12)

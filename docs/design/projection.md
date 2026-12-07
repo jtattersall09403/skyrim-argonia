@@ -32,16 +32,17 @@ walk) are its progress. The board under the chart puts every card in one column,
 - Doing: an agent has it now: a `start` mark (`python3 tooling/work_status.py start <card> --by "<who>"`, for an ask,
   quest, owner item `item:118.31`, fault row `fault:<place>:<Fid>` or step) newer than the card's last change. A fix
   recorded or a reopening after the mark spends it.
-- Being checked in the game now: a queued card the walk on the play machine is looking at in its turn: the cards its
-  `walkfilm start` named (`--cards`, or by itself the quest's card and its cured fault rows, or the place's cured
-  rows and dialogue) and any `walkfilm checking <card>` added, while the film records and the walk queue holds a walk
-  walking; it leaves when marked seen or reopened, or when the film stops. With nobody on the machine the column says
-  what is next in the queue.
+- Being checked in the game: a queued card whose fix is in the game files the play machine holds (a fault row by its
+  cure's commit, an owner item by its fix's commit, a pile card by its `deployed` step; the machine's commit is the
+  last update's record, ~/.argonia/state/places-deploys.jsonl). These are the session's one list
+  (`python3 -m tools.ingame.walklist`): "being looked at in the game now" while the session's film records, else
+  "about to be checked". A card leaves when marked seen or reopened. A queued card whose fix is not on the machine
+  waits for the next full update.
 - Not started: everything else. A card whose fix did not hold carries a "reopened" mark and sits here until an agent
   takes it again.
 
 The board keeps itself current between projections. Every event that moves a card or the play machine (walkfilm
-start, checking and stop; walk_queue add, next, done and drop; every fault ledger write; every work-status mark; the
+start, mark and stop; every fault ledger write; every work-status mark; the
 play machine's update starting and ending) calls `tooling/board_refresh.py poke`, which returns at once; one detached
 runner, once the marks have stopped for ten seconds, makes the board's data again by origin/main's own code from
 origin/main's ledgers (`projection.py --board-only`: board.json and its one-file publish list pp-board.json, no

@@ -377,58 +377,54 @@ def test_a_done_card_says_where_it_was_seen():
     assert P.seen_line("plugin.sh rc 0") == "done"
 
 
-def test_cards_being_checked_now_come_from_the_walk_on_the_machine(tmp_path):
-    """The walk recording now, while the queue holds a walk walking, moves its queued cards to being checked; with
-    nobody on the machine the column is empty and says what is next."""
-    films = tmp_path / "walkfilm"
-    (films / "helstrom-9").mkdir(parents=True)
-    (films / "helstrom-9" / "log.jsonl").write_text(
-        json.dumps({"kind": "start", "place": "helstrom", "cards": ["fault:pl:F001"]}) + "\n"
-        + json.dumps({"kind": "checking", "cards": ["fault:pl:F002"]}) + "\n")
-    q = tmp_path / "walk-queue.json"
-    q.write_text(json.dumps({"walks": [{"id": 1, "who": "helstrom walker", "walk": "Helstrom", "state": "walking"},
-                                       {"id": 2, "who": "jal walker", "walk": "Jal-Veesa", "state": "queued"}]}))
-    assert P.checking_now(tmp_path, q)["walk"] is None                # nothing recording
-    (films / "current").write_text("helstrom-9")
-    ck = P.checking_now(tmp_path, q)
-    assert ck["walk"] == "helstrom-9" and ck["cards"] == ["fault:pl:F001", "fault:pl:F002"]
+def test_cards_whose_fix_is_on_the_play_machine_are_about_to_be_checked_and_checked_while_the_session_records():
+    """A cured row whose cure is in the play machine's game files is on the one list: about to be checked, then being
+    checked while the session's film records; a cure not on the machine waits for the next full update."""
     rows = [{"place": "pl", "id": f, "what": "w", "log": [], "events": [(NOW - 50, s)]}
             for f, s in (("F001", "cured"), ("F002", "seen"), ("F003", "cured"))]
-    cards = {c["id"]: c["state"] for c in P.board(NOW, rows, [], [], [], set(ck["cards"]))}
-    assert cards["fault:pl:F001"] == "checking" and cards["fault:pl:F002"] == "done"
-    assert cards["fault:pl:F003"] == "queued"
-    assert "1 being checked in the game now" in P.headline(P.board(NOW, rows, [], [], [], set(ck["cards"])))
-    q.write_text(json.dumps({"walks": [{"id": 2, "who": "jal walker", "walk": "Jal-Veesa", "state": "queued"}]}))
-    ck = P.checking_now(tmp_path, q)                                  # the turn ended (walk_queue done)
-    assert ck["walk"] is None and ck["next"] == "Jal-Veesa (jal walker)"
+    on = lambda kind, x, t=None: kind == "fault" and x["id"] == "F001"   # noqa: E731
+    cards = {c["id"]: c for c in P.board(NOW, rows, [], [], [], machine=on)}
+    assert cards["fault:pl:F001"]["state"] == "checking" and cards["fault:pl:F001"]["line"].startswith("about to be checked")
+    assert cards["fault:pl:F002"]["state"] == "done" and cards["fault:pl:F003"]["state"] == "queued"
+    assert "1 fixed and waiting for the play machine's next update, 1 on the play machine waiting for their check, 0 " \
+        "being checked" in P.headline(list(cards.values()))
+    cards = {c["id"]: c for c in P.board(NOW, rows, [], [], [], machine=on, recording=True)}
+    assert cards["fault:pl:F001"]["line"] == "being looked at in the game now"
+    assert "1 being checked in the game now" in P.headline(list(cards.values()))
 
 
-def test_the_board_says_what_the_machine_is_doing_and_what_comes_next(tmp_path, monkeypatch):
-    """A walk shows its subject and since when; an update of the play machine shows while it runs; between walks the
-    next walk's cards show as about to be checked, counted still as waiting."""
+def test_the_play_machine_holds_a_fix_by_its_commit_or_its_deployed_step(tmp_path):
+    deploys = tmp_path / "deploys.jsonl"
+    assert P.play_machine(deploys) is None
+    deploys.write_text(json.dumps({"at": P.iso(NOW - 100), "commit": "abc"}) + "\n")
+    m = P.play_machine(deploys)
+    assert m == {"commit": "abc", "at": NOW - 100}
+    test = P.machine_holds(m)
+    steps = [{"id": "ask:x:landed", "done": NOW - 500}, {"id": "ask:x:deployed", "done": NOW - 150}]
+    assert test("pile", steps) and not test("pile", [{**steps[0]}, {"id": "ask:x:deployed", "done": None}])
+    assert test("pile", [{"id": "talk:p:built", "done": NOW - 500}], NOW - 500)   # no deployed step: by its time
+    assert not test("pile", [{"id": "talk:p:built", "done": NOW}], NOW)
+    assert not P.machine_holds(None)("fault", {})
+
+
+def test_the_board_says_what_the_session_is_on_and_how_many_cards_wait(tmp_path):
+    """While the session's film records, its subject is the place or quest of its latest chapter; between sessions
+    the cards on the machine show as about to be checked, and an update of the play machine shows while it runs."""
     films = tmp_path / "walkfilm"
-    (films / "mn05-1").mkdir(parents=True)
-    (films / "mn05-1" / "log.jsonl").write_text(json.dumps({"t": NOW - 600, "kind": "start", "quest": "mn05",
-                                                            "cards": ["quest:MN05"]}) + "\n")
-    q = tmp_path / "walk-queue.json"
-    q.write_text(json.dumps({"walks": [{"id": 1, "who": "mn05", "walk": "MN05 quest walk", "state": "walking"},
-                                       {"id": 2, "who": "helstrom", "walk": "Helstrom's list", "state": "queued"}]}))
-    (films / "current").write_text("mn05-1")
-    monkeypatch.setattr(P, "_turn_cards", lambda place, quest: [f"fault:{place}:F001"] if place else [])
-    ck = P.checking_now(tmp_path, q, tmp_path / "updating")
-    assert ck["subject"] == "MN05" and ck["since"] == P.iso(NOW - 600) and ck["updating_since"] is None
+    (films / "session-1").mkdir(parents=True)
+    (films / "session-1" / "log.jsonl").write_text(
+        json.dumps({"t": NOW - 600, "kind": "start", "session": True}) + "\n"
+        + json.dumps({"t": NOW - 500, "kind": "mark", "place": "jal-veesa"}) + "\n"
+        + json.dumps({"t": NOW - 100, "kind": "mark", "quest": "mn05"}) + "\n")
+    (films / "current").write_text("session-1")
+    ck = P.checking_now(tmp_path, ["fault:helstrom:F001"], tmp_path / "updating")
+    assert ck["walk"] == "session-1" and ck["subject"] == "MN05" and ck["since"] == P.iso(NOW - 600)
+    assert ck["cards"] == ["fault:helstrom:F001"] and ck["next"] is None
     (films / "current").unlink()
     (tmp_path / "updating").write_text("")
-    q.write_text(json.dumps({"walks": [{"id": 2, "who": "helstrom", "walk": "Helstrom's list", "state": "queued"}]}))
-    monkeypatch.setattr(P, "ROOT", tmp_path)
-    (tmp_path / "newworld" / "places" / "helstrom").mkdir(parents=True)
-    ck = P.checking_now(tmp_path, q, tmp_path / "updating")
-    assert ck["walk"] is None and ck["updating_since"] and ck["next_cards"] == ["fault:helstrom:F001"]
-    rows = [{"place": "helstrom", "id": "F001", "what": "w", "log": [], "events": [(NOW - 50, "cured")]}]
-    cards = P.board(NOW, rows, [], [], [], set(), set(ck["next_cards"]))
-    c = next(x for x in cards if x["id"] == "fault:helstrom:F001")
-    assert c["state"] == "checking" and c["line"].startswith("about to be checked")
-    assert "1 waiting for their check in the game, 0 being checked" in P.headline(cards)
+    ck = P.checking_now(tmp_path, ["fault:helstrom:F001", "ask:x"], tmp_path / "updating")
+    assert ck["walk"] is None and ck["updating_since"] and ck["next_cards"] == ["fault:helstrom:F001", "ask:x"]
+    assert ck["next"] == "2 cards on the play machine wait for their check"
 
 
 def test_a_board_refresh_writes_the_board_alone_and_no_history_row(tmp_path, monkeypatch):
