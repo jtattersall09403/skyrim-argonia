@@ -23,7 +23,7 @@ The Xeech-Leel, the Toh-Reel-Ka, the Unbound and the Root of Accord are project-
 ## 45b. Argonian register — and the layered model it sits in
 
 **This section binds Argonian speakers only.** Argonia holds all ten Tamrielic
-races in the proportions in [world/92 §82](../world/92-demographics.md), and a
+races in the proportions each place is given by [world/92 §82–83](../world/92-demographics.md), and a
 Khajiit, a Dunmer or a Nord living in the marsh does **not** speak like a
 Saxhleel. Every speaker's voice is composed from four layers — race +
 upbringing + region + faction — per

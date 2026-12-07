@@ -2,8 +2,8 @@
 # Speech registers — the layered model
 
 > **A speaker's voice is composed, not looked up.** There is no "the register
-> of region X". Argonia holds all ten Tamrielic races in the proportions given
-> by [world/92 §82](../world/92-demographics.md), and they do not all talk like
+> of region X". Argonia holds all ten Tamrielic races in the proportions each region
+> and place is given by [world/92 §82–83](../world/92-demographics.md), and they do not all talk like
 > Argonians. Read §0 (composition rule) plus **your speaker's four rows**:
 > one race row, one upbringing row, one region row, one faction row.
 > Universal rules are in [style-guide.md](style-guide.md); the individual is

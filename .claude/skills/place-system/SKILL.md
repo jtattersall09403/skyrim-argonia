@@ -51,7 +51,7 @@ once, never handed back. The draft check and the build's `rulings` check fail on
 
 | Step | What | Skill |
 |---|---|---|
-| 1 | The place's record: what it is, what it promises, its danger | `place-research` |
+| 1 | The place's record: what it is, what it promises, its danger, who lives there by race (its demographics, from its region's) | `place-research` |
 | 2 | Read the record as the brief; write the place's character into its record (`idea`, `conflict`, `arrival`; `docs/design/town-character.md`); make the promise list (record, people, quests, each quest state); choose the source against it and grade it (good, fair, poor), sizing the adaptation to the grade; pin it; write `draft.plan` | `place-plan` |
 | 3 | How much of the source's ground to bring; the baseline laid at one transform; the source's rooms, walks and mesh carried; the place fitted to our ground (mounds, sinks, banks) | `place-site` |
 | 3a | The settlement's design, sized to its kind and the source's grade: quarters, a building for every trade, a room behind every door, functions where a walker needs them, the first view inside each way in, signs and locks, the table of every building | `place-design` |
@@ -65,7 +65,7 @@ once, never handed back. The draft check and the build's `rulings` check fail on
 | 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
 | 11 | Verify once at the end: draft check, seat, build with the carried mesh, the eighteen checks, the promises check green | `place-check` |
 | 11a | Walked in the game by an agent, the place's tree laid by the bench (no deploy in the loop): each way in, each front, each door and room, stills read by an inspector; each fault a row with the spot it was seen from, back to the drafter, re-checked by one still there; each fault class given an earlier check; the deploy last, then one whole walk of every place; only what an agent cannot judge goes to the owner | `place-walk` |
-| 12 | Who each person is (names, households), after the people are placed at step 7 | `place-people` |
+| 12 | Who each person is: race and sex cast to the place's demographics, each built on a source actor of that race and sex, names, households; after the people are placed at step 7 | `place-people` |
 | 13 | What the place holds, every promise delivered | `place-stock` |
 | 13a | General dialogue for everyone of the place (not a quest's lines): talkers, speaker briefs, lines; written as soon as the place's people and their spots are committed (a place is never silent while it waits on a finalise), and by the finalise chain's `talk` step for anyone still without lines | `talk-write` |
 | 14 | Any change to a drafted place; the owner's notes and variants | `place-change` |

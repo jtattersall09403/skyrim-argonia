@@ -18,8 +18,10 @@ place is in the skill `place-system`.
 - The drafted people, `newworld/places/<place_id>/people.jsonl`: each person's `id`, `role`, `shift` (guards),
   `home`, `household` (`{id, relation}`, where the drafter made one), `services` (the promises they deliver) and
   `base_from`.
+- The place's demographics: `python -m tools.places demographics <place_id>`, the record's `demographics`: how many
+  of its people are of each race and why each outsider people lives there (written by `place-research`).
 - The actor each person is built on: the row of `base_from` in the source bundle's `npcs.jsonl`
-  (`out/places/bundles/src.<source_id>/`). It fixes the person's `sex` and `race`.
+  (`out/places/bundles/src.<source_id>/`). It gives body, kit and behaviour; its race and sex follow the cast below.
 - The place record's `idea`, `conflict` and `arrival` notes (`place-plan`). A person is made to fit them, and the
   conflict and arrival are rewritten to name the people once they exist.
 - The place record: `db.open("newworld")`, tables `place` (kind, culture, population, held by), `place_note` (read
@@ -75,6 +77,30 @@ gang-master, the tree-minder) and where its `need` stands them. That person's ro
 
 A person the record places here whom the drafted people lack (a prisoner in a hold, a visitor) is the quest's to
 place, and gets no row here. Every other person is invented below.
+
+## Cast the people to the place's demographics
+
+The place's `demographics` decide how many of its people are of each race; its households and its reasons decide who
+they are. A place whose record has none goes back to `place-research` first (the draft check fails until it has one).
+
+1. Give each person a race and a sex as the households are laid out (section 1): the counts say how many of each race,
+   the `why` says who they are. A Dunmer trading house is one household of Dunmer, not three lone Dunmer; a quartermaster
+   lives where the fort's people do; a sailor who came on a bay-boat and stayed lives in the Argonian household he
+   married into, and a mixed household reads as one family. A person a quest record places here keeps the race and sex
+   the record gives. Sexes run about even across the place, as Skyrim's places do, with each household's ties agreeing.
+2. Write `race` and `sex` on each row, then run `draft people <place_id>` again: each person whose base is not of the
+   race and sex cast is built again on a usable actor of that race and sex from the place's pool, the least used first.
+   The pool is the source's own actors, or the actors of the sources `draft.people_from` names (list the place's own
+   source first there to keep its people). Where the pool has no actor of a race and sex, the draft refuses with the
+   command that finds one: `python -m tools.places demographics actors <race> <sex>` lists the usable actors of every
+   source bundle, the least used across our places first; add its source to `draft.people_from` and run again. A Nord
+   actor serves only a person cast as a Nord.
+3. Each person who is not Argonian has a backstory (section 5) that says why they live here, drawn from the place's
+   reasoning and their household (the trading house's founding, the licence that admits them, the voyage they left),
+   citing `place_note:<place_id>/people` and the record.
+4. `python -m tools.places demographics <place_id>` shows the plan against the people as cast. The draft check fails a
+   race cast more than a whole person off its count scaled to the people cast, unless the record's
+   `demographics.strays` says why for that race (a quest's sailor, a house shut this year).
 
 ## 1. Lay out the households
 
@@ -204,7 +230,7 @@ speech or pet subjects. `python3 -m tools.argonia_world.personality check --plac
 The source holds `{place_id, about, guard_body, households, people}`; each person's row is
 `{id, name, sex, race, culture_id, household: {id, role}, role, trade, wealth, level: null, status: "alive",
 tier: "AGENT_INVENTED", notes: [...], relations: [...], personality: {...}}`, and `cast` on the row of a person a quest record places
-here. `sex` and `race` are the built-on actor's. `culture_id` is
+here. `sex` and `race` are the cast's (above), and the built-on actor follows them. `culture_id` is
 the place's culture unless the backstory makes the person an outsider. `level` stays null.
 
 A name, note or reason at the tier `OWNER_STATED` is the owner's own words, written in the studio. Never change or

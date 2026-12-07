@@ -2,7 +2,7 @@
   "about": "The priors a region's and a place's demographics start from (story/design/world/92-demographics.md). `zones`: community estimates of each race's share in seven zones of Black Marsh, at the scale of the zone's main city; each region of the new world gives its zone in newworld/sources/demographics/regions.json, and its own shares, reasoned from the lore and its places, are the plan. `kinds`: how much of its region's outsider share a place of each kind has, measured from Skyrim where Skyrim has the kind. Location-specific history always outranks a prior.",
   "zones_source": {
     "confidence": "COMMUNITY_CONSENSUS",
-    "what": "r/ElderScrolls demographic charts of Black Marsh, one per race for eight races (image hashes in 92-demographics.md section 2); the zones are named by their anchor cities. Rounded by race, so a row does not sum to 100.",
+    "what": "r/ElderScrolls demographic charts of Black Marsh, one per race for eight races (image hashes in 92-demographics.md §82); the zones are named by their anchor cities. Rounded by race, so a row does not sum to 100.",
     "derived": "Breton and Orc are absent from the charts: every zone carries a derived 0.5 for each (DERIVED, not community data). Bretons: Hereguard Plantation near Lilmoth is one of the few Breton settlements in Argonia (story/lore/lilmoth.md). Orcs: no Black Marsh home in the lore; an Orc smith worked in Lilmoth (story/lore/topics/loading-facts.md, fact.slug-shaping), so the weight is a trace of smiths and sellswords."
   },
   "province_headline": {"ArgonianRace": 72, "DarkElfRace": 10, "ImperialRace": 8, "KhajiitRace": 5, "NordRace": 2, "WoodElfRace": 2, "HighElfRace": 1, "RedguardRace": 1},

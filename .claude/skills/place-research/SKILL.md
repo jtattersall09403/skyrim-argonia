@@ -1,6 +1,6 @@
 ---
 name: place-research
-description: Research places and regions of the new world (Project Tamriel's Black Marsh, newworld/) as they stand in 4E 201 and write their records for the database. Use for a batch of places or regions, whenever a place is added or its research redone.
+description: Research places and regions of the new world (Project Tamriel's Black Marsh, newworld/) as they stand in 4E 201 and write their records for the database, each with who lives there by race. Use for a batch of places or regions, whenever a place is added or its research redone.
 ---
 
 # Research places and regions of the new world
@@ -60,18 +60,29 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    place alone, drawn from what is particular to it; no sentence is shared with another place, with only the
    names changed. The overview adds what the summary does not. An unnamed place gets a name in its culture's
    style, unique in the province. Importance: 5 shapes the province, 4 major, 3 regional, 2 local, 1 local colour.
-6. Carry Argonian life in what Black Marsh's own lore uses: the Hist, eggs, trade by water, raiding, ruins,
+6. Design who lives there, by race: the record's `demographics` (FORMAT.md, Demographics; the method is
+   `story/design/world/92-demographics.md`). Start from `python -m tools.places demographics suggest <place>`: its
+   region's shares of the ten races (`newworld/sources/demographics/regions.json`, each share with why and the lore
+   it rests on) scaled by the place's kind. Then reason from the place's own facts, as its region's reasoning does:
+   who rules it and whom they admit, its trade, its port, road or border, its history (a Dunmer house, a prison's
+   heirs, a fort's quartermaster, a tribe's closed camp), and set the counts, summing to the population. Write the
+   `reasoning` (how its people differ from its region's, and why) and, for every race but the Argonians, `why`: who
+   they are and why they live here, in words the place's `people` note agrees with. A race appears wherever the
+   place gives it a reason and nowhere for a count; a small place of the region's own people is wholly Argonian. A
+   region whose people the research changes has its row in `regions.json` changed by the same reasoning, every share
+   with why and cites, the ten summing to one.
+7. Carry Argonian life in what Black Marsh's own lore uses: the Hist, eggs, trade by water, raiding, ruins,
    beasts, kin, memory kept in speech and carving. Black Marsh is not a place of ledgers, rolls, registers,
    tallies and counts, and no place's life or play turns on them; a document appears only where it is natural (an
    outsider's papers).
-7. List what the place gives the player as `gives` (FORMAT.md, Gives): hard gameplay, never local colour, from
+8. List what the place gives the player as `gives` (FORMAT.md, Gives): hard gameplay, never local colour, from
    the whole range Skyrim's places give, several kinds and several of a kind where the place has them. A fight
    always names its reward. A note or a give promises only what Skyrim's own systems deliver (FORMAT.md,
    Deliverable in Skyrim). The gives fit the place: a hostile or abandoned place offers no service (no trader,
    bed, trainer, blessing or fence); a place holds one loot store, and a further store only as the reward of its
    own fight; a trade or an inn needs people to run it; an ore vein needs a mine, quarry, pit or seam the record
    names.
-8. Give a settlement no hostile occupants and no other place (a village, a camp, a ruin) folded inside it: its
+9. Give a settlement no hostile occupants and no other place (a village, a camp, a ruin) folded inside it: its
    extent contains only its own people and buildings. A friendly settlement gives no fight against people, inside
    or near it: the raiders at its landing, the robbers on its road and the haunted cellar under it are named in
    its `dangers` note, and a quest that needs the fight brings it. A wary settlement's fight inside lives in a
@@ -84,7 +95,7 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    `interior`, or `provoked` for its own people who fight only when provoked); wildlife in its waters is a
    creature fight and needs none. An outpost or camp
    whose people attack on sight is a hostile place, not a settlement with foes.
-9. Set the danger as fixed geography (`docs/design/danger.md`). A place has four danger facts: its ground, its
+10. Set the danger as fixed geography (`docs/design/danger.md`). A place has four danger facts: its ground, its
    disposition, the strength inside and its reward band. You write one field, `danger_band_id`, the strength of
    what lives inside: for a lived place, the band of the country round it (people of lethal land are formidable),
    never calmer because the place is settled; for a ruin, camp or lair, at least that band and one worse for a
@@ -93,17 +104,17 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    for a boss) from the record and the ground, each with its reason
    (`python3 -m tools.newworld.place_danger show <place>`). A loot give's detail says where and what kind of store
    it is, never its tier: the tier is the reward band's.
-10. Travel is the network's (`docs/design/travel-network.md`, which holds how a network is authored). A place
+11. Travel is the network's (`docs/design/travel-network.md`, which holds how a network is authored). A place
    promises travel only as a stop of it: a `boat-stop`, `coach-stop` or `rootworm-stop` give whose detail says who
    serves it and where (raft-masters at the city landing), with the stop and its routes in
    `newworld/sources/travel/network.json`; a stop only where the ground carries the mode (navigable water, a major
    road, a Hist) and the place's trade or lore runs it. No place promises map fast travel. A place that is no stop
    promises no travel; the network says how one reaches it, or why it is remote.
-11. Magic is given as the province's magic table says (`newworld/sources/magic/magic.json`): a `trader-spells` or
+12. Magic is given as the province's magic table says (`newworld/sources/magic/magic.json`): a `trader-spells` or
    `trainer` give for each seller and trainer its `sellers` and `trainers` rows name for the place, whose detail
    names the schools and the highest tier; a `communion` give at a tree its `communion` rows name; nothing of magic
    the table does not hold. A new seller or tree is a row of that table first.
-12. Tier and source every note honestly: canon only where a source states it.
+13. Tier and source every note honestly: canon only where a source states it.
 
 ## Finish
 
@@ -114,7 +125,9 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    `python3 -m tools.newworld.record_check` (the consistency checker's place rules: population against its tier and, for villages and up, its peers, water words and siting against the
    ground, Hist pools as sap, and the gives against the disposition: no fight against people at a friendly lived
    place, no service at a hostile or abandoned one, a second loot store only as a fight's reward, a trade only
-   with people, an ore vein only with a mine) show 0 problems. A water fault is fixed in the record's words, never by moving the place.
+   with people, an ore vein only with a mine) show 0 problems. `python3 -m pytest -q tools/tests/test_places_demographics.py` passes: every region's
+   ten shares sum to one with their reasons, and every place's `demographics` sums to its population with a reason for
+   each race but the Argonians. A water fault is fixed in the record's words, never by moving the place.
 3. Text review (the `text-review` skill) by someone other than the writer: reader passes over the exported prose,
    the rewrites applied, then the linter at 0 hard hits.
 4. Whenever the places or the travel network changed, the landing records the Atlas as owed and the lead

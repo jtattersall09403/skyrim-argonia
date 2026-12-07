@@ -46,6 +46,9 @@ names. Rebuild after writing: `/home/ubuntu/.argonia/venv/bin/python -m tools.ne
             "sources": [{"kind": "uesp", "title": "Lore:Helstrom", "locator": "Lore:Helstrom",
                          "url": "https://en.uesp.net/wiki/Lore:Helstrom", "section": "History"}]}],
  "terrain_needs": [{"id": "flat-pad", "radius_m": 200, "why": "the city's built area"}],
+ "demographics": {"basis": "planned", "reasoning": "<how its people differ from its region's, and why>",
+                  "counts": {"ArgonianRace": 26, "DarkElfRace": 3, "KhajiitRace": 2},
+                  "why": {"DarkElfRace": "<who they are and why they live here>", "KhajiitRace": "<...>"}},
  "gives": [{"kind": "trainer", "detail": "Expert Alteration trainer", "count": 1},
            {"kind": "combat-boss", "detail": "the smugglers' captain", "count": 1, "reward": "boss-chest"},
            {"kind": "boss-chest", "detail": "the captain's chest in the stern cabin", "count": 1}]}
@@ -69,6 +72,13 @@ researched estimate, inside the tier's range in `settlement_tier` (a seat up to 
 its peers among the true settlements: metropolises above large cities above small cities above towns above
 villages (an outpost, a camp or a minor place is held only to its own tier's range); 0 for a ruin or wild place. It is never a source's people count: a draft fills its people to the
 record, and a small source is topped up.
+
+Demographics (who the population are, by the ten playable races: `ArgonianRace`, `DarkElfRace`, `ImperialRace`,
+`KhajiitRace`, `WoodElfRace`, `HighElfRace`, `BretonRace`, `RedguardRace`, `NordRace`, `OrcRace`): counts that sum to the
+population, started from `python -m tools.places demographics suggest <place>` (the region's shares in
+`newworld/sources/demographics/regions.json`, scaled by the place's kind) and set by the place's own facts; a
+`reasoning` and a `why` for every race but the Argonians; `strays` (race: reason) only where the people as cast later
+differ. A place with no people gives none. The method: `story/design/world/92-demographics.md`.
 
 `symbol_id` (optional): the Atlas symbol, only where lore or the story sets a tier or kind other than the map
 glyph's, with the reason in the overview's sources (Helstrom, the capital, is a metropolis; Ashgate Landing, a work

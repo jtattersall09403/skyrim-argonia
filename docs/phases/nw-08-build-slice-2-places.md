@@ -14,6 +14,16 @@ Do not rebuild LOD at this point.
 
 - The faction openings hang their factions' emblems (A6) and the traders their signs (A7); the tribes' made weapons, or their stand-ins, in the kits (A12); a first Xanmeer place drafted here stops at `place-plan` step 3 for the overgrown pieces' trial and the owner's check (A13); the room kit in every home (A15). The rows are in [nw-art](nw-art.md).
 
+## Who lives in each place (owner, chat, 2026-12-07)
+
+"I want this to be intentionally designed and delivered place by place when we get to each of them. Current places are fine so far. Across our province in total we should have all 10 races represented, in sensible proportions for each region and each place."
+
+Each place of the slice has its record's `demographics` written by `place-research` before it is drafted (run
+`python -m tools.places demographics suggest <place>`, then reason from the place's own facts), and its people are
+cast to it by `place-people`, each on a source actor of the race and sex cast. Gideon, Archon, Thorn, Blackrose and
+Blackrose Prison are where most of the province's outsiders live; the slice's interior places are mostly wholly
+Argonian. `python -m tools.places demographics` reports the plan against the people cast.
+
 ## Order of the places (owner, chat, 2026-12-06)
 
 "For the next slice of places, record in the plan that we want them to be done in the order you would get to them through the main quest following the directions (walking or fast travel or a combination), including if you were just passing through."

@@ -337,6 +337,12 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - The opening offers one topic at a time: "Okeeh initial new game topics first needs to just be the one about your name, then your trade, then unlock the others" (owner, session, 2026-12-05). At a new game
   Okeeh offers the name topic alone, then the trade topic alone, and her other topics only once the trade is picked.
   The lead's reading, labelled as his: a first conversation that sets the character up offers one topic at a time.
+- Who lives in a place, by race, is worked out from the lore, place by place: "I want this to be intentionally
+  designed and delivered place by place when we get to each of them ... Across our province in total we should have
+  all 10 races represented, in sensible proportions for each region and each place"; "focus more on getting the
+  bottom-up approach right so that we get the diversity in naturally, then the tally is just a count afterwards for
+  reporting" (OR 2026-12-07). A person of another people in a place has the place's reason to live there, in their
+  backstory and their talk; no race is put into a place to fill a count (story/design/world/92-demographics.md).
 - Guards are not named: "It's actually surprisingly confusing having them have names rather than being called
   just 'guard'" (#118, 2026-12-02). A guard is "Guard"; who else is left unnamed follows Skyrim's own practice,
   measured.

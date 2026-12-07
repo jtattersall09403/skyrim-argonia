@@ -25,6 +25,9 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
 - The number of people (**population**) stays within the place's kind, at most four to a room.
 - Every person has a face and clothes the player's files hold, and no two people of a place share one (**faces**).
 - A trader, smith or innkeeper has their service, stock and hours (**services**, **stock**).
+- A place's people are cast by race to its record's `demographics`: a place whose people are cast has the entry in its
+  record, and each race is cast within a whole person of its count, or the entry says why not (`strays`). The place's
+  draft check, in `make land`, runs it; `python -m tools.places demographics <place>` shows it.
 
 ## A walk, a street, an outdoor piece or the ground
 

@@ -28,8 +28,8 @@ faction's banner, a trade's mark or banner, a household's hanging), or goes wher
 (`search palette`; `place-dressing`, Banners and signs). It is judgement, done looking, never a table or a script
 run over the place.
 
-1. Know the place: its record (`place_card`), its region and culture (`place` and `region_people`), its people and
-   their wealth (`place-people`). A Naga camp, a forest-green market town and an Imperial levy post want different
+1. Know the place: its record (`place_card`), its region and culture (`place` and `region_people`), who lives there
+   by race (`python -m tools.places demographics <place_id>`), its people and their wealth (`place-people`). A Naga camp, a forest-green market town and an Imperial levy post want different
    pieces.
 2. Survey: `python -m tools.places swap <place> survey [--space <room>] [--sheet]` lists every base with its count,
    kind, size and the culture it reads as, foreign ones first, and draws them on one contact sheet. Look at the

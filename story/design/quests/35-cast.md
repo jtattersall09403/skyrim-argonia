@@ -266,12 +266,12 @@ topics/material-culture.md), and no more:
 - a month — twelve canon months each with a social character, so *when* the
   player meets them changes what they are doing;
 - one race marker per [text/culture-registers.md](../text/culture-registers.md)
-  §1 — for the ~72% who are Argonian that is the **Jel register** habit
+  §1 — for the Argonians, about nine in ten of the province's people, that is the **Jel register** habit
   ([60-writing-and-lore.md](60-writing-and-lore.md) §45b): the emotional qualifier ("I erect the spine of…"), "Stay moist.",
   "Hist piss!", "Host of Stormhold."
   A C4 of another race takes their own row instead — the non-Argonian share of
-  a settlement's texture tier should match its demographic mix
-  ([world/92 §82](../world/92-demographics.md)), which is how a Gideon crowd
+  a settlement's texture tier should match the place's demographics
+  ([world/92 §83](../world/92-demographics.md)), which is how a Gideon crowd
   and a Helstrom crowd sound different before anyone says anything;
 
 **Forbidden in C4**: opinions about the main quest, exposition about the Hist or

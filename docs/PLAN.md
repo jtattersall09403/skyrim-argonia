@@ -95,6 +95,12 @@ Each phase is one file in [phases/](phases/README.md) and ends when the owner sa
 The next slice of places is drafted in the order the main quest reaches them (owner, chat, 2026-12-06): "For the next slice of places, record in the plan that we want them to be done in the order you would get to them through the main quest following the directions (walking or fast travel or a combination), including if you were just passing through." The
 list is in [nw-08](phases/nw-08-build-slice-2-places.md), "Order of the places"
 
+Who lives in each place, by race, is designed when the place is researched and delivered when it is drafted (owner,
+chat, 2026-12-07): its record's `demographics`, reasoned from its region's shares and its own facts, and its people
+cast to them, each built on a source actor of the race and sex cast
+([92-demographics](../story/design/world/92-demographics.md)). The province's mix is the sum of the places', a count
+for reporting.
+
 The world's LOD (far terrain, trees, objects and the map) is not part of any phase's close. It is built once, at
 the very end, when the walks are done and place changes have stopped, by the skill `world-lod`.
 

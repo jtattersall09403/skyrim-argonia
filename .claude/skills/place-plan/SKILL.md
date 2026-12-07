@@ -79,7 +79,12 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
    adaptation it implies go in the plan's `source` line, so the size of the work is known before it starts.
 3. Test each against the promise list: **within the footprint, over half of the source's pieces would be kept as
    built** against the record's look and the list's rows, its quest states shown cheaply, and **the quests' rooms are present or come cheaply from one other
-   source**. Between two that pass, the better grade wins over the closer look. A place the main quest uses gets its closest match.
+   source**. Between two that pass, the better grade wins over the closer look. A place the main quest uses gets its closest match. Weigh, too, whether its people
+   can serve the place's demographics (`python -m tools.places demographics <place_id>`): its actors give the races
+   and sexes the record plans, or a source that holds them is named in `draft.people_from` beside it
+   (`demographics actors <race> <sex>` lists them across the source bundles, the least used first). A source's people
+   never decide who lives in our place: a source with the right buildings and no actor of a planned race keeps its
+   grade, and the plan's `source` line names where those people come from.
 4. A source another place already uses is allowed and never counted against a candidate. The place laid later
    (by `place.json` `wholesale.laid`, which `draft wholesale` stamps; a baseline with no stamp counts as earliest)
    writes, first, a `differs` entry in `draft.plan` for each earlier place: `{place, takes, turn_and_approach,

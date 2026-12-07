@@ -8,6 +8,8 @@ Sources (all committed, the single truth for these world facts):
 - `newworld/sources/stock/items.json`: the item catalogue (generated: `items`), `power.json` (generated: `power`),
   `goods.json`, `unique.json`;
 - `newworld/sources/people/lookups.json` and `people/<place_id>.json`: households, people, their notes and ties;
+- `newworld/sources/demographics/regions.json` and each research record's `demographics`: who lives in each region
+  and place, by race (tools/places/demographics.py);
 - `newworld/sources/stock/places/<place_id>.json`: a place's goods, containers, loose things, possessions, traders
   and the deliveries stocking owns.
 Placement stays in the place files (`newworld/places/<place_id>/`): people.jsonl's beds, routines and services and
