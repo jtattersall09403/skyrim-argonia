@@ -1101,6 +1101,7 @@ topics:
 - id: topic.mn04-vosh-report-2
   label: What is the rootworm?
   person: npc.mn.vosh-leera
+  core: true
   stages: [40]
   essential: false
   intent: 'Vosh-Leera, asked about the rootworm she has just mentioned. Tells: the rootworm is a worm about eight feet long, with clear flesh, racing through the tunnels of the
@@ -1111,6 +1112,7 @@ topics:
 - id: topic.mn04-vosh-report-3
   label: How do I get on a rootworm?
   person: npc.mn.vosh-leera
+  core: true
   stages: [40]
   essential: false
   intent: 'Vosh-Leera (the report''s third part). Tells: where its tunnels pass under a tree''s roots there is such a
@@ -1121,6 +1123,7 @@ topics:
 - id: topic.mn04-vosh-handler
   label: Who is Nesh-Deeka?
   person: npc.mn.vosh-leera
+  core: true
   stages: [40]
   essential: false
   intent: 'Vosh-Leera. Tells: a handler is the one who takes the order''s reports in a city and gives its work. Nesh-Deeka

@@ -262,7 +262,8 @@ def code_key() -> str:
 def _make_code_key() -> str:
     h = hashlib.sha256()
     world = ROOT / "tools" / "newworld" / "world"  # the road rule and the ground's road sets the paths are painted by
-    for p in sorted([Path(__file__), Path(__file__).with_name("people.py"), Path(__file__).with_name("carrynav.py"),
+    for p in sorted([Path(__file__), Path(__file__).with_name("people.py"), Path(__file__).with_name("voices.py"),
+                     Path(__file__).with_name("carrynav.py"),
                      Path(__file__).with_name("arrest_talk.json"), Path(__file__).parent / "draft" / "srcnav.py", world / "roadpaint.py", world / "texture.py",
                      world / "groundtex.py", ROOT / "newworld" / "sources" / "ground_textures.json",
                      ROOT / "newworld" / "sources" / "travel" / "fare_short.json",
