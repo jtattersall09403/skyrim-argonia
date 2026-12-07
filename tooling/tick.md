@@ -46,6 +46,8 @@ cures make its faults, or that opens as many rows as it closes, is not progressi
 well today: break the pattern at once, by replacement: the cure seen in the game before its row closes, the fault's
 class turned into a check that runs before the game, a smaller batch, a different agent or method for the row that
 came back twice. Say in the tick's reply which place was churning and what was changed.
+A quest walk goes start to end, listing every fault and forcing past blocks by console with each forcing written
+down; ask each walker for its `walkfilm result`, and treat a walk that stopped at a block as a fault of the walk.
 A quest fault is closed only when its cure is seen in the game and its class is taught: a line in the skill that
 owns the step where it could first have been prevented, and a check or a proven block where one can exist. Read
 `python3 -m tools.ingame.faults untaught`; send each row it lists to the lane that cured it, to teach it, that tick.

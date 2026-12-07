@@ -204,3 +204,16 @@ def test_a_walk_with_no_caption_gets_no_subtitles_filter():
     shots = [{"a": 1.0, "b": 2.0, "caption": ""}]
     assert "subtitles" not in wf.graph(shots, False)
     assert "subtitles" in wf.graph([{"a": 1.0, "b": 2.0, "caption": "pg08"}], False)
+
+
+def test_a_walk_passes_only_at_its_end_with_nothing_forced():
+    from tools.ingame import walkfilm as W
+    fault = {"kind": "fault", "text": "a sign floats", "blocking": False}
+    block = {"kind": "fault", "text": "Sesk never speaks", "blocking": True}
+    forced = {"kind": "forced", "line": "setstage ARG_MN04 20", "why": "Sesk never speaks", "state": "stage 20"}
+    end = {"kind": "end"}
+    ok, text = W.result([fault, block, forced, end])
+    assert not ok and "1 forced" in text and "BLOCK  Sesk never speaks" in text
+    assert not W.result([fault])[0]                       # the last stage not reached
+    ok, text = W.result([fault, end])
+    assert ok and text.endswith("stands") and "faults 1 (0 blocking)" in text

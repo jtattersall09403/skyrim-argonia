@@ -6,6 +6,12 @@ English from the walker's own notes.
     python3 -m tools.ingame.walkfilm stop                stop, fetch the recording and cut the film
     python3 -m tools.ingame.walkfilm cut <walk-id>       cut (again) from a fetched recording
     python3 -m tools.ingame.walkfilm index               each place's and quest's latest film
+    python3 -m tools.ingame.walkfilm fault "<what>" [--blocking]   a fault met on the walk (the walk goes on)
+    python3 -m tools.ingame.walkfilm forced "<console line>" --why "<the block>" --state "<the state it set>"
+                                                         a block passed by console, so the walk goes on from that state
+    python3 -m tools.ingame.walkfilm end                 the quest's last stage reached
+    python3 -m tools.ingame.walkfilm result <walk-id>    every fault, blocking or not, and every forcing; exit 0
+                                                         only when the walk reached its end with nothing forced
 
 A walk id is the place id and a number (jal-veesa-2); `start --place` names the place when it is not. A quest's walk
 is started with `start <walk id> --quest <quest code>` (mn01; `--place` says where it starts, else the quest's own
@@ -65,6 +71,33 @@ def append(walk: str, ev: dict) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("a") as f:
         f.write(json.dumps({"t": round(time.time(), 3), **ev}) + "\n")
+
+
+def walk_logs(walk: str) -> list[dict]:
+    """The events of a walk and of its resumed parts (<walk>b, <walk>c ...), in order."""
+    evs = []
+    for d in [FILMS / walk] + sorted(FILMS.glob(f"{walk}[b-z]")):
+        p = d / "log.jsonl"
+        if p.exists():
+            evs += [json.loads(x) for x in p.read_text().splitlines() if x.strip()]
+    return evs
+
+
+def result(events: list[dict]) -> tuple[bool, str]:
+    """A walk runs start to end: a fault is listed and the walk goes on; a block is listed and passed by console, the
+    forcing written down. The verdict is the walker's, by eye; this only refuses it while the walk did not reach its
+    end or forced anything (a forced walk proves nothing it forced past)."""
+    faults = [e for e in events if e.get("kind") == "fault"]
+    forced = [e for e in events if e.get("kind") == "forced"]
+    ended = any(e.get("kind") == "end" for e in events)
+    lines = [f"faults {len(faults)} ({sum(1 for f in faults if f.get('blocking'))} blocking):"]
+    lines += [f"  {'BLOCK' if f.get('blocking') else 'fault'}  {f['text']}" for f in faults]
+    lines += [f"forced {len(forced)}:"] + [f"  {f['line']}  (block: {f['why']}; set: {f['state']})" for f in forced]
+    ok = ended and not forced
+    why = [] if ended else ["the last stage was not reached"]
+    why += [f"{len(forced)} forced"] if forced else []
+    lines.append("ENDED, NOTHING FORCED: the walker's verdict by eye stands" if ok else "NOT PASSED: " + "; ".join(why))
+    return ok, "\n".join(lines)
 
 
 def quit_game() -> None:
@@ -548,6 +581,13 @@ def main(argv=None) -> int:
     sub.add_parser("move").add_argument("label")       # hand.sh's own log line
     sub.add_parser("stop")
     sub.add_parser("status")
+    fa = sub.add_parser("fault")
+    fa.add_argument("text"); fa.add_argument("--blocking", action="store_true")
+    fo = sub.add_parser("forced")
+    fo.add_argument("line"); fo.add_argument("--why", required=True); fo.add_argument("--state", required=True)
+    sub.add_parser("end")
+    rs = sub.add_parser("result")
+    rs.add_argument("walk")
     c = sub.add_parser("cut")
     c.add_argument("walk")
     c.add_argument("--target-mib", type=float, default=TARGET_MIB)
@@ -574,6 +614,21 @@ def main(argv=None) -> int:
                 return 0
             raise SystemExit("walkfilm: no walk is recording")
         append(w, {"kind": "note", "text": a.text.strip()} if a.cmd == "note" else {"kind": "move", "label": a.label})
+    elif a.cmd in ("fault", "forced", "end"):
+        w = running()
+        if not w:
+            raise SystemExit("walkfilm: no walk is recording")
+        ev = ({"kind": "fault", "text": a.text.strip(), "blocking": a.blocking} if a.cmd == "fault" else
+              {"kind": "forced", "line": a.line.strip(), "why": a.why.strip(), "state": a.state.strip()}
+              if a.cmd == "forced" else {"kind": "end"})
+        append(w, ev)
+        if a.cmd != "end":
+            append(w, {"kind": "note", "text": (("Blocking fault: " if a.blocking else "Fault: ") + a.text.strip())
+                       if a.cmd == "fault" else f"Forced past a block ({a.why.strip()}): {a.state.strip()}"})
+    elif a.cmd == "result":
+        ok, text = result(walk_logs(a.walk))
+        print(text)
+        return 0 if ok else 1
     elif a.cmd == "stop":
         w = running()
         if not w:

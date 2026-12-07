@@ -153,6 +153,17 @@ Atlas page of the place the quest starts in as the walk ends. The walk also take
 (each place's `STATE.md` in-game list and open fault rows), recorded against those places' rows, and its queue entry
 lists those places (`walk_queue.py add ... --places`), as agent-walks "A quest's walk" sets out.
 
+The walk goes through the whole quest, start to end:
+
+1. A fault that does not block is listed (`python3 -m tools.ingame.walkfilm fault "<what>"`) and the walk goes on.
+2. A fault that blocks is listed (`fault "<what>" --blocking`), then passed by console (`setstage`, `startquest`,
+   `additem`, `moveto`), each forcing written down with the state it set (`walkfilm forced "<line>" --why "<the
+   block>" --state "<the state>"`), and the walk goes on from that state.
+3. At the quest's last stage the walker records `walkfilm end`.
+4. The hand-back is `walkfilm result <walk id>`: every fault, blocking or not, and every forcing. The faults are
+   fixed and the quest walked again, until a walk reaches its end with nothing forced; `result` refuses any other
+   walk, and a forced walk proves nothing it forced past. The verdict on what was seen is the walker's, by eye.
+
 The walker proves the owed items first. It adds a new row only for what stops a player going on or is plainly visually broken (a door off its doorway, a thing sunk or hovering, people clipping through each other or walls, an obvious artefact such as grey planes on screen). A cure that fails in the game, or was delivered but leaves the item's intent unmet, reopens its own row and is never a new one.
 
 A fault the walk finds is a row of the in-game faults ledger, `python3 -m tools.ingame.faults add <place> ... --quest

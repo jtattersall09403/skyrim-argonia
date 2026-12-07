@@ -74,7 +74,7 @@ stations), the design's table of buildings (`place-design`), the rooms and their
 walk sheet. One loaded game serves the whole route; set the hour by console where an item is about the day. Move by
 console to beside each thing an item is about, then take the last few steps, the look and the act by play. Whether a
 way exists (a walk, a door's path, a gap between pieces) is settled in the studio with its route and collision tools,
-never by walking it in the game. A quest walk that passes through the place takes
+never by walking it in the game. Where a place walk meets a quest's block, it lists it and forces past it as quest-build "The agent's walk" says. A quest walk that passes through the place takes
 the same owed stills on its way (its queue entry lists the place) and records them against the place's rows, so a
 place's open items are kept current in `STATE.md` and the fault rows for any walker to pick up.
 
