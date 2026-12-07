@@ -197,3 +197,46 @@ def test_a_kept_check_does_not_make_a_place_current_when_its_plan_on_disk_is_of_
     assert refresh.current(tmp_path, out, "p", "sha")[0] is False
     (out / "shards/p/key.txt").write_text("PLAN-OF-THESE-FILES\n")
     assert refresh.current(tmp_path, out, "p", "sha")[0] is True
+
+
+def test_a_lane_refresh_with_no_names_makes_only_the_places_its_change_touches(tmp_path, monkeypatch):
+    """2026-12-07: lanes ran a bare `tools.places refresh` (every place) for a change to one place or none."""
+    import subprocess
+    from tools.places import refresh
+    main, lane = tmp_path / "main", tmp_path / "lane"
+    g = lambda cwd, c: subprocess.run(c, shell=True, cwd=cwd, check=True, capture_output=True)
+    main.mkdir()
+    g(main, "git init -q -b main && mkdir -p newworld/places/a newworld/places/b && echo 1 > newworld/places/a/people.jsonl"
+            " && echo 1 > newworld/places/b/people.jsonl && git add -A && git -c user.email=a@b -c user.name=a commit -qm one"
+            " && git remote add origin . && git fetch -q origin main:refs/remotes/origin/main")
+    g(main, f"git worktree add -q --detach {lane}")
+    g(lane, "echo 2 >> newworld/places/b/people.jsonl")
+    monkeypatch.delenv("READY_IN_TREE", raising=False)
+    monkeypatch.chdir(lane)
+    assert refresh.lane_places(["a", "b"]) == ["b"]
+    monkeypatch.chdir(main)
+    assert refresh.lane_places(["a", "b"]) == ["a", "b"]
+
+
+def test_a_landing_tried_again_on_unchanged_places_reuses_the_draft_check(tmp_path, monkeypatch):
+    import importlib.util
+    import subprocess
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("land_gate", Path(__file__).resolve().parents[2] / "tooling/land_gate.py")
+    lg = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(lg)
+    monkeypatch.setenv("ARGONIA_STATE", str(tmp_path / "state"))
+    t = tmp_path / "t"
+    (t / "newworld/places/p").mkdir(parents=True)
+    (t / "tools").mkdir()
+    (t / "newworld/places/p/people.jsonl").write_text("1\n")
+    (t / "tools/x.py").write_text("")
+    subprocess.run("git init -q && git add -A && git -c user.email=a@b -c user.name=a commit -qm one", shell=True,
+                   cwd=t, check=True)
+    runs = []
+    monkeypatch.setattr(lg, "_draft_run", lambda pid, cwd: runs.append(pid) or
+                        subprocess.CompletedProcess([], 1, "FAIL p: a fault (0123456789)\n", ""))
+    assert lg._faults("p", t)[1] == {"FAIL p: a fault"} and lg._faults("p", t)[0] == 1 and runs == ["p"]
+    (t / "newworld/places/p/people.jsonl").write_text("2\n")
+    lg._faults("p", t)
+    assert runs == ["p", "p"]

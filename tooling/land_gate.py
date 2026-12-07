@@ -208,11 +208,39 @@ def tables_sources_changed(paths: list[str]) -> bool:
     return any(fnmatch.fnmatch(p, pat.replace("**/", "*")) or fnmatch.fnmatch(p, pat) for p in paths for pat in pats)
 
 
+def _draft_key(pid: str, cwd: Path) -> str:
+    """What a place's draft check reads, by content: the place's files and the code (tools/), committed and not."""
+    import hashlib
+    g = lambda *a: subprocess.run(["git", "-C", str(cwd), *a], capture_output=True, text=True).stdout
+    h = hashlib.sha256()
+    for part in (g("rev-parse", f"HEAD:newworld/places/{pid}"), g("rev-parse", "HEAD:tools"),
+                 g("rev-parse", "HEAD:newworld/places/rulings.jsonl"),
+                 g("diff", "HEAD", "--", f"newworld/places/{pid}", "tools", "newworld/places/rulings.jsonl"),
+                 g("ls-files", "--others", "--exclude-standard", "--", f"newworld/places/{pid}", "tools")):
+        h.update(part.encode())
+    return f"{pid}-{h.hexdigest()[:16]}"
+
+
 def _faults(pid: str, cwd: Path) -> tuple[int, set[str], str]:
-    r = subprocess.run([_py(), "-m", "tools.places", "draft", "check", pid, "--no-build"], cwd=cwd, capture_output=True, text=True)
+    """The draft check's result on these inputs: kept by what it reads, so a landing tried again on unchanged places,
+    or main's result asked again, never loads the place a second time (a draft check of Helstrom holds 4 GB)."""
+    keep = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia/state")) / "draft-results"
+    f = keep / (_draft_key(pid, cwd) + ".json")
+    if f.exists():
+        d = json.loads(f.read_text())
+        return d["rc"], set(d["faults"]), d["out"]
+    r = _draft_run(pid, cwd)
     # a fault is compared by its words: a promise key (a hash of where the words are said) is no part of the fault
-    return r.returncode, {re.sub(r" \([0-9a-f]{10}\)", "", ln) for ln in r.stdout.splitlines() if ln.startswith("FAIL ")}, \
-        r.stdout + r.stderr
+    faults = {re.sub(r" \([0-9a-f]{10}\)", "", ln) for ln in r.stdout.splitlines() if ln.startswith("FAIL ")}
+    if r.returncode < 128:   # a check stopped by a signal judged nothing
+        keep.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps({"rc": r.returncode, "faults": sorted(faults), "out": (r.stdout + r.stderr)[-6000:]}))
+    return r.returncode, faults, r.stdout + r.stderr
+
+
+def _draft_run(pid: str, cwd: Path):
+    return subprocess.run([_py(), "-m", "tools.places", "draft", "check", pid, "--no-build"], cwd=cwd,
+                          capture_output=True, text=True)
 
 
 def draft_check(pid: str, base: str | None) -> bool:

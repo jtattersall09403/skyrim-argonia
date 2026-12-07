@@ -21,6 +21,7 @@ they are checked (`python -m tools.places refresh` with no names leaves none).
 from __future__ import annotations
 
 import argparse
+import os
 import hashlib
 from tools.places import plugin_places as PP
 import json
@@ -141,6 +142,23 @@ def what(pdir: Path, out: Path, pid: str, sha: str | None, why: str) -> str:
     return "no build; its checks again on the plugin"
 
 
+
+def lane_places(every: list[str]) -> list[str]:
+    """The places a refresh with no names makes: in a lane's own worktree only the places its change touches (every
+    other place is the shared test's, made in its own tree); in the main tree and the shared test's tree, every place.
+    2026-12-07: lanes refreshing every place for a change to one place or to none held the memory the play machine
+    waited on."""
+    import subprocess
+    g = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True).stdout.strip()
+    if os.environ.get("READY_IN_TREE") or g("rev-parse", "--git-dir") == g("rev-parse", "--git-common-dir"):
+        return every
+    changed = set(g("diff", "--name-only", "origin/main...HEAD").splitlines()) | \
+        {ln[3:] for ln in subprocess.run(["git", "status", "--porcelain"], capture_output=True, text=True).stdout.splitlines()}
+    mine = sorted({p.split("/")[2] for p in changed if p.startswith("newworld/places/") and p.count("/") >= 3} & set(every))
+    print(f"refresh: this lane's change touches {', '.join(mine) or 'no place'}; every other place is the shared "
+          "test's (name places to refresh them here)", flush=True)
+    return mine
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places refresh")
     ap.add_argument("places", nargs="*", metavar="place_id")
@@ -152,7 +170,7 @@ def main(argv: list[str]) -> int:
     pdir, out = Path(a.places_dir), Path(a.out)
     root = pdir.parent.parent
     every = variant.game_places(pdir)
-    ids = a.places or every
+    ids = a.places or (lane_places(every) if Path(a.places_dir) == Path(B.PLACES) else every)
     if a.dry_run:
         sha = esp_sha(out)
         for pid in ids:
