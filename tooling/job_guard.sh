@@ -60,12 +60,18 @@ foreign_slot() { # lock lane
 # launch <script> <args...>: runs `bash -c script _ args` detached, output to the job's log; sets jpid. Under a user
 # systemd it is a transient unit (its own cgroup, outside the caller's session scope), because setsid nohup jobs were
 # all killed when the harness session died (2026-11-02, three 20-minute builds). Without one: setsid nohup.
+# Every job but the shared test and the update of the play machine (JOB_FIRST=1: what the play machine waits on) runs
+# at low CPU and disk priority, so a lane's checks never slow what the play machine waits for.
 launch() {
   local script=$1; shift
+  local low=(--property=Nice=10 --property=CPUWeight=20 --property=IOSchedulingClass=best-effort --property=IOSchedulingPriority=7)
+  local lowc=(nice -n 10 ionice -c2 -n7)
+  case "$name" in ready-build|update-play*|upm*) JOB_FIRST=1 ;; esac
+  if [ -n "${JOB_FIRST:-}" ]; then low=(); lowc=(); fi
   if [ -z "${JOB_GUARD_NO_SYSTEMD:-}" ] && command -v systemd-run >/dev/null && case $(systemctl --user is-system-running 2>/dev/null) in running|degraded|starting|initializing) true ;; *) false ;; esac; then
     local unit="jg-$name-$(date +%s)" env=() v
     for v in $(compgen -e); do [[ $v =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] && env+=(--setenv="$v"); done
-    if systemd-run --user --quiet --collect --unit="$unit" --working-directory="$PWD" "${env[@]}" \
+    if systemd-run --user --quiet --collect --unit="$unit" --working-directory="$PWD" "${env[@]}" "${low[@]}" \
         --property=StandardOutput="$logmode:$JOBS/$name.log" --property=StandardError=inherit \
         bash -c "$script" _ "$@"; then
       echo "$unit" > "$JOBS/$name.unit"
@@ -75,8 +81,8 @@ launch() {
       jpid=${jpid:-0}; return 0
     fi
   fi
-  if [ "$logmode" = append ]; then setsid nohup bash -c "$script" _ "$@" >> "$JOBS/$name.log" 2>&1 &
-  else setsid nohup bash -c "$script" _ "$@" > "$JOBS/$name.log" 2>&1 & fi
+  if [ "$logmode" = append ]; then setsid nohup "${lowc[@]}" bash -c "$script" _ "$@" >> "$JOBS/$name.log" 2>&1 &
+  else setsid nohup "${lowc[@]}" bash -c "$script" _ "$@" > "$JOBS/$name.log" 2>&1 & fi
   jpid=$!
 }
 case "$cmd" in

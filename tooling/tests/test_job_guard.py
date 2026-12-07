@@ -220,3 +220,13 @@ def test_no_pool_pick(tmp_path):
     r = guard(tmp_path, "run", "--gpu=pick", "nopick", "--", "true")
     assert r.returncode == 2 and "no such game machine: pick" in r.stderr
     assert "pool.py" not in GUARD.read_text()
+
+
+def test_lane_jobs_run_at_low_priority_and_what_the_play_machine_waits_on_does_not(tmp_path):
+    """2026-12-07: the shared test before an update ran 41 minutes beside five lane checks (it took 404 s alone)."""
+    for name, want in (("cmq-naming", "10"), ("ready-build", "0"), ("upm3", "0")):
+        r = guard(tmp_path, "run", name, "--", "bash", "-c", "ps -o ni= -p $$ | tr -d ' '",
+                  env={"JOB_GUARD_NO_SYSTEMD": "1"})
+        assert r.returncode == 0, r.stderr
+        assert guard(tmp_path, "wait", name, env={"JOB_GUARD_NO_SYSTEMD": "1"}).returncode == 0
+        assert (tmp_path / ".argonia/jobs" / f"{name}.log").read_text().strip().splitlines()[-1] == want, name

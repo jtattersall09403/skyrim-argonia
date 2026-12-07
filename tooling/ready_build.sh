@@ -25,7 +25,7 @@ if [ "${1:-}" = --start ]; then
   if [ -f "$HOME/.argonia/jobs/ready-build.pid" ] && kill -0 "$(cat "$HOME/.argonia/jobs/ready-build.pid")" 2>/dev/null; then
     mkdir -p "$state"; touch "$again"; exit 0
   fi
-  exec "$repo/tooling/job_guard.sh" run ready-build -- "$repo/tooling/ready_build.sh"
+  exec env JOB_FIRST=1 "$repo/tooling/job_guard.sh" run ready-build -- "$repo/tooling/ready_build.sh"
 fi
 
 note() {   # $1 the cause (the fault lines), $2 the whole message (the notice), $3 the one wake line. One notice and one wake per new cause: the same
@@ -69,6 +69,8 @@ if [ -z "${READY_IN_TREE:-}" ]; then
   exec env READY_IN_TREE=1 bash "$tree/tooling/ready_build.sh"
 fi
 cd "$tree" || exit 1
+# the play machine waits on this run: its heavy steps go ahead of every waiting lane step (tools/places/heavy_lock.py)
+export ARGONIA_HEAVY_PRIORITY=1
 export DEPLOY_KEY_DIR=$tree/out/deploy-keys
 while :; do
   rm -f "$again"

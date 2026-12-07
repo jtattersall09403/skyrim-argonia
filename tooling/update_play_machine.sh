@@ -19,6 +19,8 @@
 #   6. The far landscape (LOD) is never built or copied here: it is made once at the very end.
 # It ends with one summary: what went on, what was skipped and why, what failed.
 set -uo pipefail
+# the play machine waits on this: its heavy steps go ahead of every waiting lane step (tools/places/heavy_lock.py)
+export ARGONIA_HEAVY_PRIORITY=1
 repo=${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}; cd "$repo" || exit 1
 gpu=$repo/infra/gpu-box
 state=${ARGONIA_STATE:-$HOME/.argonia/state}
