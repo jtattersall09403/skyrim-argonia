@@ -2,7 +2,9 @@
 
 Reads newworld/sources/art/at-draft.json and the place's record in the world database
 (newworld/story/data/db/place.jsonl and place_note.jsonl). A row is owed at a place when it matches the record (its
-id, its kind, or a word in its notes) and is still open (no `ruling`, no `made`). Prints each owed row with what to
+id, its kind, or a word in its notes) and is still open (no `ruling`, no `made`, and the place not in its `made_at`, the
+places a row made place by place is done at). A row with `skill` is made by that skill, not by an nw-art action; its
+`promise` is the line the place's promise list shows while it is owed (tools/places/promises.py). Prints each owed row with what to
 make and, where the owner judges it, the question to post; prints nothing owed otherwise. place-plan runs it at step 3."""
 import json
 import sys
@@ -13,11 +15,11 @@ ROWS = ROOT / "newworld/sources/art/at-draft.json"
 DB = ROOT / "newworld/story/data/db"
 
 
-def _record(place_id: str) -> tuple[dict, str]:
-    place = next((json.loads(l) for l in (DB / "place.jsonl").open() if json.loads(l)["id"] == place_id), None)
+def _record(place_id: str, db: Path = DB) -> tuple[dict, str]:
+    place = next((json.loads(l) for l in (db / "place.jsonl").open() if json.loads(l)["id"] == place_id), None)
     if place is None:
-        raise SystemExit(f"no place {place_id} in {DB / 'place.jsonl'}")
-    notes = " ".join(json.loads(l)["text"] for l in (DB / "place_note.jsonl").open() if json.loads(l)["place_id"] == place_id)
+        raise SystemExit(f"no place {place_id} in {db / 'place.jsonl'}")
+    notes = " ".join(json.loads(l)["text"] for l in (db / "place_note.jsonl").open() if json.loads(l)["place_id"] == place_id)
     return place, (place.get("summary", "") + " " + notes).lower()
 
 
@@ -27,9 +29,10 @@ def matches(row: dict, place: dict, text: str) -> bool:
             or any(w in text for w in m.get("note_words", [])))
 
 
-def owed(place_id: str) -> list[dict]:
-    place, text = _record(place_id)
-    return [r for r in json.loads(ROWS.read_text())["rows"] if r["ruling"] is None and r["made"] is None and matches(r, place, text)]
+def owed(place_id: str, db: Path = DB) -> list[dict]:
+    place, text = _record(place_id, db)
+    return [r for r in json.loads(ROWS.read_text())["rows"] if r["ruling"] is None and r["made"] is None
+            and place_id not in r.get("made_at", []) and matches(r, place, text)]
 
 
 if __name__ == "__main__":
@@ -42,6 +45,7 @@ if __name__ == "__main__":
     elif not rows:
         print(f"{a[0]}: no new art owed")
     for r in rows if "--json" not in sys.argv else []:
-        print(f"{a[0]}: owes {r['id']} ({r['action']} of docs/phases/nw-art.md): {r['what']}")
+        by = f"by the skill {r['skill']}" if r.get("skill") else f"{r['action']} of docs/phases/nw-art.md"
+        print(f"{a[0]}: owes {r['id']} ({by}): {r['what']}")
         if r["owner_check"]:
             print("  owner check, posted by owner_inbox --post when the trial is captured: " + r["owner_question"].replace("<place>", a[0]))

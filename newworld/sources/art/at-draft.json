@@ -1,5 +1,5 @@
 {
- "about": "New art that is made when a place that needs it is drafted, not before (the owner, #94, 2026-11-30: 'do them at the point we actually need them ... make it so I don't have to remember'). Each row names the places it is owed at by their record (an id, a kind, or a word in the record's notes), the step of place-plan where the drafter stops, what is made and whether the owner judges it then. `python3 -m tools.newart.at_draft <place_id>` lists what a place owes; place-plan runs it at step 3. A row is closed by `ruling` (the owner's answer, with its date and issue) or by `made` (the art's asset id); from then on the drafter uses the made pieces, or, if the owner said no, the held ones, and the row is no longer owed anywhere. The rows are A11, A13, A14 and A9 of docs/phases/nw-art.md.",
+ "about": "New art that is made when a place that needs it is drafted, not before (the owner, #94, 2026-11-30: 'do them at the point we actually need them ... make it so I don't have to remember'). Each row names the places it is owed at by their record (an id, a kind, or a word in the record's notes), the step of place-plan where the drafter stops, what is made and whether the owner judges it then. `python3 -m tools.newart.at_draft <place_id>` lists what a place owes; place-plan runs it at step 3. A row is closed by `ruling` (the owner's answer, with its date and issue) or by `made` (the art's asset id); from then on the drafter uses the made pieces, or, if the owner said no, the held ones, and the row is no longer owed anywhere. The rows are A11, A13, A14 and A9 of docs/phases/nw-art.md. A row made place by place (music) names the skill that makes it in `skill`, the places it is done at in `made_at`, and the line the place's promise list shows while it is owed in `promise`.",
  "rows": [
   {"id": "tailfall-carvings", "action": "A11",
    "match": {"place_id": ["lilmothiit-ruin-23-m103"]},
@@ -22,6 +22,13 @@
    "what": "The Eye of Argonia, its setting, its root plinth (made with the Root's chamber) and the glass copy sold in Gideon (the proposal, section 7). About $3; the owner looks at the reference picture, the model, and the chamber with the Eye in place.",
    "owner_check": true,
    "owner_question": "The Eye of Argonia: the reference picture and the model, beside the garnet it replaces. Reply 'Eye as made', or say what to change.",
-   "ruling": null, "made": null}
+   "ruling": null, "made": null},
+  {"id": "hall-music", "action": "music", "skill": "hall-music",
+   "match": {"place_id": ["aphon-belvedere", "archon", "aroxhu", "badal", "blackrose", "blackrose-prison", "gideon", "gul-tej", "helstrom", "inoja", "jarecai", "kharaxos", "korydon", "lilmoth", "mir-xal", "rainbreaker-keep", "soulrest", "southwatch-keep", "stormhold", "thorn", "toklea", "truowa", "tsonac", "uluo", "yulca"]},
+   "what": "Hall music for the place's hall-class building, its seat of rule: two pieces made from the place's own piece by Skyrim's measured hall-to-town relationship, and the hall's rooms set to play them (docs/design/music.md, Hall music).",
+   "promise": "Hall music to be made by the hall-music exercise for the seat where the place is ruled.",
+   "sweep": "newworld/sources/music/hall_sweep.tsv",
+   "owner_check": false,
+   "ruling": null, "made": null, "made_at": ["helstrom"]}
  ]
 }

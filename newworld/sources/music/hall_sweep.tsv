@@ -1,0 +1,260 @@
+place_id	kind	hall_class	seat	evidence
+abandoned-village-2-m104	abandoned-village	no	-	rule 1
+abandoned-village-9-m97	abandoned-village	no	-	rule 1
+abandoned-village-m10-m100	abandoned-village	no	-	rule 1
+abandoned-village-m11-m107	abandoned-village	no	-	rule 1
+abandoned-village-m4-m109	abandoned-village	no	-	rule 1
+acra-tiin	village	no	-	rule 3
+agia-nero	imperial-ruin	no	-	rule 1
+amalaja	village	no	-	rule 3
+aphon-belvedere	belvedere	yes	Bramman's Watch (view-house and tower)	place_note overview: "now the seat of the pirates of Topal Bay"
+archon	city	yes	old Company buildings (harbour authority and merchant council)	place.jsonl held_by: "harbour authority and merchant council in the East Empire Company's old buildings"
+armanias	village	no	-	rule 3
+arorha	village	no	-	rule 3
+aroxhu	city	yes	elders' council hall	place_note: "The houses, the elders' council hall and the potters' market hall"
+ayiin	hamlet	no	-	rule 3
+ayleid-ruin-m15-m69	ayleid-ruin	no	-	rule 1
+ayleid-ruin-m18-m71	ayleid-ruin	no	-	rule 1
+ayleid-ruin-m8-m65	ayleid-ruin	no	-	rule 1
+badal	village	yes	elders' hall (Xanmeer hall Vakka-Bok)	place_note: "Vakka-Bok, serves as the elders' hall"
+bala-karag	velothi-ruin	no	-	rule 1
+balormaak	velothi-ruin	no	-	rule 1
+bell-station	station	no	-	rule 3
+blackrose	city	yes	-	place.jsonl held_by: "The island core" (seat not named)
+blackrose-prison	prison	yes	raj-kaal's hall (keep)	place_note source: "One keep serves as the raj-kaal's hall"
+bucalos	abandoned-village	no	-	rule 1
+cave-11-m71	cave	no	-	rule 1
+cave-m32-m92	cave	no	-	rule 1
+chasepoint	village	no	-	rule 3
+delta-ferry	ferry	no	-	rule 3
+echo-deep	landmark	no	-	rule 1
+estate-15-m110	estate	no	-	rule 3
+estate-16-m108	estate	no	-	rule 3
+estate-23-m106	estate	no	-	rule 3
+farm-14-m112	farm	no	-	rule 3
+farm-15-m111	farm	no	-	rule 3
+farm-18-m110	farm	no	-	rule 3
+farm-22-m104	farm	no	-	rule 3
+farm-28-m87	farm	no	-	rule 3
+farm-28-m89	farm	no	-	rule 3
+farm-6-m97	farm	no	-	rule 3
+farm-m1-m64	farm	no	-	rule 3
+farm-m6-m64	farm	no	-	rule 3
+fort-chalkmoth	fort	no	-	rule 3
+fort-gysilla	fort	no	-	rule 3
+fort-reedmoth	fort	no	-	rule 3
+fort-rustmoth	keep	no	-	rule 3
+fort-shellmoth	fort	no	-	rule 3
+fort-silvermoth	fort	no	-	rule 3
+fort-swiftmoth	keep	no	-	rule 1
+fort-thornmoth	fort	no	-	rule 3
+fort-willowmoth	fort	no	-	rule 3
+gandranen	ayleid-ruin	no	-	rule 1
+gaweja	village	no	-	rule 3
+gemin	ayleid-ruin	no	-	rule 1
+gideon	city	yes	Governor's Mansion	place_note present: "the council still sits in the Governor's Mansion"
+giovesse	hamlet	no	-	rule 3
+gul-tej	town	yes	-	place.jsonl held_by: "A council of Lukiul and Naka-Desh trader families" (seat not named)
+guxal	hamlet	no	-	rule 3
+helstrom	city	yes	Xanmeer	helstrom design.md: "the Xanmeer, the city's seat"
+hirecan	hamlet	no	-	rule 3
+hixinoag	village	no	-	rule 3
+homestead-29-m88	homestead	no	-	rule 3
+icalca	hamlet	no	-	rule 3
+imperial-ruin-14-m109	imperial-ruin	no	-	rule 1
+imperial-ruin-18-m112	imperial-ruin	no	-	rule 1
+imperial-ruin-2-m109	imperial-ruin	no	-	rule 1
+imperial-ruin-22-m105	imperial-ruin	no	-	rule 1
+imperial-ruin-m17-m113	imperial-ruin	no	-	rule 1
+imperial-ruin-m19-m74	imperial-ruin	no	-	rule 1
+imperial-ruin-m19-m82	imperial-ruin	no	-	rule 1
+imperial-ruin-m23-m103	imperial-ruin	no	-	rule 1
+imperial-ruin-m25-m85	imperial-ruin	no	-	rule 1
+imperial-ruin-m34-m96	imperial-ruin	no	-	rule 1
+imperial-ruin-m7-m61	imperial-ruin	no	-	rule 1
+inoio	hamlet	no	-	rule 3
+inoja	town	yes	-	place.jsonl held_by: "Inoja elders, under the Aroxhu council" (seat not named)
+jal-veesa	town	no	-	drafted: its design gives the elders' hut as Vosh-Leera's House, a household's home (promises p06), not a seat hall; as Skyrim's small towns' halls, it plays the place's music
+jarecai	town	yes	tiered timber halls on stilts	place_note overview: "the seat of the basin tribes"
+joxhi	village	no	-	rule 3
+julo	hamlet	no	-	rule 3
+ka-asei	village	no	-	rule 3
+kaochalit	velothi-ruin	no	-	rule 1
+karketa	village	no	-	rule 3
+kharaxos	town	yes	-	place.jsonl held_by: "Mine-Burner elders, under Jarecai" (seat not named)
+khariton	abandoned-village	no	-	rule 1
+kharraluhl	velothi-ruin	no	-	rule 1
+khiar	village	no	-	rule 3
+kornakim	velothi-ruin	no	-	rule 1
+korydon	town	yes	the great house, the elders' hall	dump/place_note present: "The great house serves as the elders' hall."
+kothringi-ruin-m12-m93	kothringi-ruin	no	-	rule 1
+kothringi-ruin-m14-m71	kothringi-ruin	no	-	rule 1
+kothringi-ruin-m17-m86	kothringi-ruin	no	-	rule 1
+kothringi-ruin-m19-m79	kothringi-ruin	no	-	rule 1
+kothringi-ruin-m21-m84	kothringi-ruin	no	-	rule 1
+kothringi-ruin-m23-m76	kothringi-ruin	no	-	rule 1
+kothringi-ruin-m24-m89	kothringi-ruin	no	-	rule 1
+kothringi-ruin-m25-m80	kothringi-ruin	no	-	rule 1
+lighthouse-9-m114	lighthouse	no	-	rule 1
+lilmoth	city	yes	-	place_note present: "The merchant council sets the dock tolls and pays the guards." (seat not named)
+lilmothiit-ruin-1-m107	lilmothiit-ruin	no	-	rule 1
+lilmothiit-ruin-10-m103	lilmothiit-ruin	no	-	rule 1
+lilmothiit-ruin-12-m110	lilmothiit-ruin	no	-	rule 1
+lilmothiit-ruin-14-m113	lilmothiit-ruin	no	-	rule 1
+lilmothiit-ruin-19-m110	lilmothiit-ruin	no	-	rule 1
+lilmothiit-ruin-20-m105	lilmothiit-ruin	no	-	rule 1
+lilmothiit-ruin-23-m103	lilmothiit-ruin	no	-	rule 1
+lilmothiit-ruin-m6-m104	lilmothiit-ruin	no	-	rule 1
+lilmothiit-ruin-m6-m97	lilmothiit-ruin	no	-	rule 1
+logging-camp-25-m63	logging-camp	no	-	rule 3: no ruler seat building in record
+logging-camp-m19-m101	logging-camp	no	-	rule 3: no ruler seat building in record
+logging-camp-m20-m107	logging-camp	no	-	rule 3: no ruler seat building in record
+loriasel	ayleid-ruin	no	-	rule 1
+lujei	village	no	-	rule 3: village elders, no seat building named
+lujei-ferry	ferry	no	-	rule 3: no ruler seat building in record
+luntoc	hamlet	no	-	rule 3: no ruler seat building in record
+marzai	village	no	-	rule 3: village elders, no seat building named
+mine-16-m69	mine	no	-	rule 1
+mine-20-m70	mine	no	-	rule 1
+mine-25-m68	mine	no	-	rule 1
+mine-28-m65	mine	no	-	rule 1
+mine-5-m64	mine	no	-	rule 1
+mine-m12-m107	mine	no	-	rule 1
+mine-m17-m106	mine	no	-	rule 1
+mine-m17-m112	mine	no	-	rule 1
+mine-m22-m103	mine	no	-	rule 1
+mir-xal	town	yes	-	place held_by: "A reeve of the Soulrest merchant council" (seat not named; toll house)
+myroleon	hamlet	no	-	rule 3: no ruler seat building in record
+nacydes	hamlet	no	-	rule 3: no ruler seat building in record
+natai	village	no	-	rule 3: village elders, no seat building named
+naxan	village	no	-	rule 3: reeve governs, no seat building named
+nemeon	hamlet	no	-	rule 3: no ruler seat building in record
+nenria	ayleid-ruin	no	-	rule 1
+noota-nara	village	no	-	rule 3: elders' hut serves as elders' hall, a village elders' hut is not enough
+nundi	village	no	-	rule 3: village moot, only a "Hist-root hall" from source, no seat stated
+oeneas	hamlet	no	-	rule 3: no ruler seat building in record
+oju	village	no	-	rule 3: no ruler seat building in record
+olvani	village	no	-	rule 3: no ruler seat building in record
+outlaw-camp-36-m80	outlaw-camp	no	-	rule 3: no ruler seat building in record
+outlaw-camp-38-m77	outlaw-camp	no	-	rule 3: no ruler seat building in record
+outpost-1-m67	outpost	no	-	rule 3: no ruler seat building in record
+outpost-1-m75	outpost	no	-	rule 3: no ruler seat building in record
+outpost-1-m81	outpost	no	-	rule 3: no ruler seat building in record
+outpost-12-m63	outpost	no	-	rule 3: no ruler seat building in record
+outpost-14-m85	outpost	no	-	rule 3: no ruler seat building in record
+outpost-2-m68	outpost	no	-	rule 3: no ruler seat building in record
+outpost-2-m96	outpost	no	-	rule 3: no ruler seat building in record
+outpost-22-m77	outpost	no	-	rule 3: no ruler seat building in record
+outpost-23-m64	outpost	no	-	rule 3: no ruler seat building in record
+outpost-25-m71	outpost	no	-	rule 3: no ruler seat building in record
+outpost-28-m86	outpost	no	-	rule 3: no ruler seat building in record
+outpost-29-m66	outpost	no	-	rule 3: no ruler seat building in record
+outpost-6-m65	outpost	no	-	rule 3: no ruler seat building in record
+outpost-6-m77	outpost	no	-	rule 3: no ruler seat building in record
+outpost-7-m69	outpost	no	-	rule 3: no ruler seat building in record
+outpost-9-m85	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m1-m61	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m11-m102	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m11-m63	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m13-m65	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m13-m79	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m13-m96	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m14-m89	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m15-m112	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m15-m73	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m16-m68	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m16-m87	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m17-m97	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m18-m84	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m19-m103	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m2-m79	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m20-m77	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m21-m74	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m22-m98	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m23-m80	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m25-m90	outpost	no	-	rule 3: no ruler seat building in record
+outpost-m3-m60	outpost	no	-	rule 3
+outpost-m3-m83	outpost	no	-	rule 3
+outpost-m6-m66	outpost	no	-	rule 3
+outpost-m7-m77	outpost	no	-	rule 3
+outpost-m9-m99	outpost	no	-	rule 3
+ovezza	velothi-ruin	no	-	rule 1
+oxayo	hamlet	no	-	rule 3
+peak-39-m79	peak	no	-	rule 1
+peak-m11-m84	peak	no	-	rule 1
+peak-m4-m90	peak	no	-	rule 1
+percar-scar	landmark	no	-	rule 1
+proving-ground	landmark	no	-	rule 1
+quarry-m14-m107	quarry	no	-	rule 1
+quarry-m18-m109	quarry	no	-	rule 1
+rainbreaker-keep	keep	yes	upper hall (moot-room)	place_note present: "upper hall as their moot-room"
+renhu	village	no	-	rule 3
+sal-axan	village	no	-	rule 3
+salaxul	village	no	-	rule 3
+seafalls	village	no	-	rule 3
+seafalls-lighthouse	lighthouse	no	-	rule 3
+shalaia	hamlet	no	-	rule 3
+shipwreck-0-m111	shipwreck	no	-	rule 1
+shipwreck-25-m111	shipwreck	no	-	rule 1
+shipwreck-25-m95	shipwreck	no	-	rule 1
+shipwreck-32-m62	shipwreck	no	-	rule 1
+shipwreck-33-m67	shipwreck	no	-	rule 1
+shipwreck-35-m71	shipwreck	no	-	rule 1
+shipwreck-36-m82	shipwreck	no	-	rule 1
+shipwreck-42-m78	shipwreck	no	-	rule 1
+shipwreck-m25-m113	shipwreck	no	-	rule 1
+shipwreck-m30-m91	shipwreck	no	-	rule 1
+shipwreck-m36-m95	shipwreck	no	-	rule 1
+siluo	hamlet	no	-	rule 3
+slough-point	village	no	-	rule 3
+soulrest	city	yes	palace	place_note source: Solitude "a palace"; "government quarter in the palace halls"
+southwatch-keep	fort	yes	keep hall	place_note source: "the keep hall and the garrison's barracks"
+stormhold	city	yes	Vicecanons' hall	place_note source: "serve as the Vicecanons' hall"
+sunken-ruin-23-m112	sunken-ruin	no	-	rule 1
+sunken-ruin-24-m109	sunken-ruin	no	-	rule 1
+sunken-ruin-27-m111	sunken-ruin	no	-	rule 1
+sunken-ruin-28-m103	sunken-ruin	no	-	rule 1
+sunken-ruin-30-m101	sunken-ruin	no	-	rule 1
+sunken-ruin-30-m108	sunken-ruin	no	-	rule 1
+sunken-ruin-31-m110	sunken-ruin	no	-	rule 1
+surkina	village	no	-	rule 3
+tapauo	hamlet	no	-	rule 3
+tarak-shan	abandoned-village	no	-	rule 1
+tei-kur	village	no	-	rule 3
+tenmal	village	no	-	rule 3
+thorn	city	yes	Vicecanons' hall	place_note source: "the Vicecanons' hall as interiors"
+toklea	town	yes	council hall	place_note source: "a merchant manor as the council hall"
+tribal-camp-12-m71	tribal-camp	no	-	rule 3
+tribal-camp-19-m79	tribal-camp	no	-	rule 3
+tribal-camp-28-m76	tribal-camp	no	-	rule 3
+tribal-camp-4-m91	tribal-camp	no	-	rule 3
+tribal-camp-9-m83	tribal-camp	no	-	rule 3
+tribal-camp-m12-m74	tribal-camp	no	-	rule 3
+tribal-camp-m13-m77	tribal-camp	no	-	rule 3
+tribal-camp-m16-m82	tribal-camp	no	-	rule 3
+tribal-camp-m18-m91	tribal-camp	no	-	rule 3
+tribal-camp-m2-m68	tribal-camp	no	-	rule 3
+tribal-camp-m2-m71	tribal-camp	no	-	rule 3
+tribal-camp-m22-m83	tribal-camp	no	-	rule 3
+tribal-camp-m7-m80	tribal-camp	no	-	rule 3
+tribal-camp-m9-m70	tribal-camp	no	-	rule 3
+truowa	city	yes	seat not named	place_note present: "a merchant council... runs the city"
+tselan	hamlet	no	-	rule 3
+tsonac	city	yes	seat not named	place.held_by: "ruled by a council of elders and a tree-minder"
+tydeos	hamlet	no	-	rule 3
+uluo	town	yes	elder's long hall and its moot	place_note source: "the elder's long hall and its moot"
+umpholo	village	no	-	rule 3
+velothi-ruin-23-m73	velothi-ruin	no	-	rule 1
+velothi-ruin-23-m97	velothi-ruin	no	-	rule 1
+velothi-ruin-24-m84	velothi-ruin	no	-	rule 1
+velothi-ruin-28-m82	velothi-ruin	no	-	rule 1
+velothi-ruin-28-m92	velothi-ruin	no	-	rule 1
+vicrium	mine	no	-	rule 1
+virtluush	velothi-ruin	no	-	rule 1
+xi-inou	hamlet	no	-	rule 3
+xibcan	hamlet	no	-	rule 3
+yalugo	hamlet	no	-	rule 3
+yina	hamlet	no	-	rule 3
+ysan	hamlet	no	-	rule 3
+yulca	town	yes	beached ship hall	place_note source: "the ship serving as the beached hall"; captain of the port
+yuva-goli	hamlet	no	-	rule 3

@@ -22,6 +22,9 @@ are only the shared palette plus each piece's own brief (`style` + `axes`), and 
 - **Production:** warm, spacious, a humid reverb like a canopy at night, organic, cinematic.
 - **The call (our motif):** four notes. Up a perfect fourth, down a half step, down a whole step, then hold. Every
   piece states it at least once, on its own lead instrument.
+- **The lead (every piece made from 2026-12-07 on):** the high, floaty reed flute leads too many of our pieces; a new
+  piece avoids it and names a different lead from the pieces round it (low reeds, the choir, conch, drums, bowed
+  strings, thumb piano), in its own brief (owner, chat, 2026-12-07).
 - **The anchor:** the owner's *Black Marsh Overture* (main-theme slot): 2 min 22 s; starts quiet and dark, builds
   over the first 40 s to full and bright, stays full to about 2 min 5 s, then eases off. The other pieces sit with it.
 
@@ -146,6 +149,24 @@ keeps a take over the floor first, then the one whose pulse is nearest the brief
 furthest; a piece with no take over the floor is briefed again to push its own lead, pulse or mode and made again. Each kept take's measures and its distance to the nearest
 exploring piece are in pieces.json `measured`. Takes: s3 nw/music/round6/; kept: ours/<slot>.mp3.
 
+## Hall music
+
+Skyrim gives a jarl's hall music of its own (measured: [hall music](../research/skyrim/hall-music.md)). Its walled
+cities play the town type (MUSTownTest) outdoors and in every house and shop, and the hall type (MUSCastle, priority
+47, two tracks, no day or night) on the hall's own interior cells. Against the town's tracks the hall's are half as long,
+an octave darker (more than half their power under 150 Hz), busier and twice as percussive, steadier (half the
+loudness range), always minor, tonally kin, and 2.5 LU louder. Those numbers are kept in
+`newworld/sources/music/hall_relation.json`.
+
+Ours does the same from each place's own piece: a seat of rule in a place with its own music (a city, a town) gets
+two hall pieces (`hall-<place>-1`, `-2`, role `hall music`, `town_piece` its place's piece, `target_lufs` that piece's
+level plus the gap), briefed from `python3 -m tools.newworld.music.hall target <town piece>` and picked by
+`hall.py fit` (`fal_pending.py pick`: the take with fewest failing traits, then the nearest). The recipe is the skill
+`hall-music`; a place owes it from its draft (newworld/sources/art/at-draft.json, row `hall-music`, carried into
+its promise list). Worked, Helstrom: its piece measures B flat major, 437 Hz, 1.84 onsets a second; the Xanmeer's
+two pieces are briefed in G minor at 64 BPM, nearly all below middle C, massed low log drums and bone clackers with
+the low choir carrying the call and a deep conch answering, steady, about 1 min 40 s, built at -19.3 LUFS.
+
 ## The slots, and how the owner swaps in his own file
 
 Every role is a **slot**: one fixed file, `music/argonia/<slot>.wav`. The game's music records point at slots, never
@@ -207,14 +228,19 @@ Ours (`tools/ArgoniaPlugin/NewWorldMusic.cs`, data `newworld/sources/music/recor
   types (49), as Skyrim's MUSTownTest: a lower number wins, so the place's piece takes over as the player walks in
   instead of waiting out the land's track and its spacer. The read-back's `music` rows check that every cell of every city and town sets its type, and
   that priority;
+- each place with made hall pieces has a hall type `ANW_MUSHall_<place>` (0x0901E2 + h, h the place's order among
+  the places with hall pieces in pieces.json), a copy of Skyrim's MUSCastle (priority 47, cycling, no fade, no spacer)
+  holding its hall pieces, which play at every hour;
 - every room of a place (the place build, `Write.RoomMusic`) plays the place's own type (its music region's, else the
   land's), never its source cell's type: those carry Skyrim's tracks or King of the Murkmire's copy of them. A room
   copied from a dungeon cell (Skyrim's MUSDungeon, MUSDungeonCave, MUSDungeonFort, MUSDungeonIce or MUSDread) plays
   `ANW_MUSDungeon` (records.json `dungeon`: explore-night and explore-hist, Skyrim's MUSDungeon as the template). A
-  room whose use differs from its source cell's says it in its `space.json` (`"music": "place"` for a hall or temple
-  copied from a dungeon, as Helstrom's Xanmeer; `"music": "dungeon"` for a dark room copied from a house). A
-  traders' holding cell has none, as Skyrim's. `python3 -m tools.places.room_music` and the place check fail on any
-  room of ours on another type or none;
+  room whose use differs from its source cell's says it in its `space.json` (`"music": "hall"` for a seat of rule,
+  as Helstrom's Xanmeer, which plays the place's hall type once its hall pieces are made and the place's own type
+  until then; `"music": "place"` for a temple copied from a dungeon; `"music": "dungeon"` for a dark room copied from
+  a house). A traders' holding cell has none, as Skyrim's. `python3 -m tools.places.room_music` and the place check
+  fail on any room of ours on another type or none, and the place check on a hall whose hall pieces are made but
+  which does not play its hall type;
 - a new game opens on the theme: `ANW_MUSStart` (records.json `start`, Skyrim's MUSSpecialIntro as the template:
   priority 1, plays one selection) is added by `ANW_TravelGive` when character creation closes and taken off after the
   piece, as MQ101's first stage adds MUSSpecialIntro; the same step makes a pleasant weather of the player's region

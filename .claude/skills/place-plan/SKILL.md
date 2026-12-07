@@ -121,7 +121,9 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
    Each seeded swap is looked at in place by the swap pass (`place-adapt`) and kept or reverted.
 8. **New art owed here.** Once the source is pinned, run `python3 -m tools.newart.at_draft <place_id>`. It lists the
    new art this place is the moment for (`newworld/sources/art/at-draft.json`, keyed on the record: a Xanmeer's
-   overgrown ruin pieces, a chamber or a carving the record names). For each row it lists, stop here: make the pieces
+   overgrown ruin pieces, a chamber or a carving the record names, and music: a row naming a `skill`, such as
+   `hall-music` for a place's seat of rule, is made by that skill once the room it plays in is known, and the
+   promise list carries it until then). For each art row it lists, stop here: make the pieces
    by the new-art recipe (`docs/research/new-art/PROPOSAL.md`, sections 9 and 10, inside the budget of
    `docs/phases/nw-art.md`), lay them in this place's draft beside the held pieces they would replace, capture them at
    2, 8 and 30 m, and where the row has an `owner_check` return its question with the captures to the lead, naming the owner's issue it belongs on

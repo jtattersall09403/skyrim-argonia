@@ -195,8 +195,11 @@ A room is a cell, and its cell carries settings the player feels at once:
   inn, a guard room or a temple is public: set by the build from who lives there (A room inside another, a back door, above), a
   space's own `public` standing over it.
 - **Music.** A room plays its place's own piece, and a room copied from a dungeon cell plays the world's dungeon
-  type. A room whose use differs from its source cell's (a council hall or a temple made from a dungeon, a dark cellar
-  made from a house) says its use in `space.json`: `"music": "place"` or `"music": "dungeon"`.
+  type. A hall-class room (the seat where the place's rulers or elders sit, as Skyrim gives its jarls' halls their own
+  music) plays the place's hall music: its `space.json` says `"music": "hall"`, and the music itself is made at the
+  draft by the skill `hall-music` (the promise list carries it while it is owed). A room whose use differs from its
+  source cell's otherwise (a temple made from a dungeon, a dark cellar made from a house) says it the same way:
+  `"music": "place"` or `"music": "dungeon"`.
 - **Water.** A flooded room or a grotto has the cell's water at the height of the water outside against its door;
   a room with no water has none.
 - **How much.** A room holds what it needs and no more: nine in ten of Skyrim's interiors hold under about 1,000

@@ -461,8 +461,10 @@ static class Write
     /// place stands in, as the world's cells list it: the place's own music region (a city or town piece, the region of
     /// highest sound priority) for a home, shop, hall or any room, the world's dungeon type ANW_MUSDungeon (our own dark
     /// pieces) for a room copied from a dungeon. A room whose space names its use (`music`: "place" for a hall, temple or
-    /// home made from a dungeon cell, "dungeon" for a dark room made from a house) takes that one instead. A place no
-    /// music region covers leaves its rooms on the land's type.
+    /// home made from a dungeon cell, "dungeon" for a dark room made from a house, "hall" for a seat of rule) takes that
+    /// one instead. A hall plays its place's hall type (ANW_MUSHall_<place>, NewWorldMusic.HallMusic), as Skyrim's jarls'
+    /// halls play MUSCastle while their city's houses play the town's type; while the hall's pieces are still to be made
+    /// it plays the place's own. A place no music region covers leaves its rooms on the land's type.
     public static void RoomMusic(JsonElement plan, Dictionary<string, Cell> interiors, Dictionary<(int, int), ICellGetter> worldCells,
         ISkyrimModGetter world, Dictionary<string, FormKey> srcMusic)
     {
@@ -483,12 +485,15 @@ static class Write
         if (found.Count == 0) return;
         var place = found.MaxBy(f => f.pri).music;
         var land = world.MusicTypes.FirstOrDefault(m => m.EditorID == "ANW_MUSDungeon")?.FormKey ?? found.MinBy(f => f.pri).music;
+        var hallName = "ANW_MUSHall_" + plan.GetProperty("place_id").GetString()!.Replace("-", "_");
+        var hall = world.MusicTypes.FirstOrDefault(m => m.EditorID == hallName)?.FormKey ?? place;
         foreach (var space in spaces)
         {
             if (!interiors.TryGetValue(space, out var cell)) continue;
             var dungeon = use.TryGetValue(space, out var u) ? u == "dungeon"
                 : srcMusic.TryGetValue(space, out var sm) && sm.ModKey.FileName == "Skyrim.esm" && DungeonMusic.Contains(sm.ID);
-            cell.Music.SetTo(dungeon ? land : place);
+            var isHall = use.TryGetValue(space, out var hu) && hu == "hall";
+            cell.Music.SetTo(dungeon ? land : isHall ? hall : place);
         }
     }
 

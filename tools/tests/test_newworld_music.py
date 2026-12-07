@@ -16,7 +16,7 @@ SLOTS = [p["id"] for p in PIECES["pieces"]]
 
 def test_every_piece_names_its_reference_and_feel():
     for p in PIECES["pieces"]:
-        if p["role"] in ("city music", "town music"):   # written from the place's record: its brief and its three layers
+        if p["role"] in ("city music", "town music", "hall music"):   # written from the place's record: its brief and its three layers
             assert len(p["brief"]) > 60 and set(p["hierarchy"]) == {"game", "region", "own"}, p["id"]
             continue
         if "excerpt" in p:   # cut from another slot's file: that slot carries the reference

@@ -13,6 +13,7 @@ def test_the_owed_art_follows_the_record():
     assert ids("sunken-ruin-23-m112") == ["eye-of-argonia", "overgrown-xanmeer", "root-chamber"]
     assert "overgrown-xanmeer" in ids("soulrest")
     assert ids("abandoned-village-2-m104") == []
+    assert "hall-music" in ids("stormhold") and "hall-music" not in ids("helstrom")   # made at helstrom
 
 
 def test_every_row_has_its_phase_action_and_an_owner_question_where_judged():
@@ -20,5 +21,8 @@ def test_every_row_has_its_phase_action_and_an_owner_question_where_judged():
     rows = json.loads(at_draft.ROWS.read_text())["rows"]
     text = (at_draft.ROOT / "docs/phases/nw-art.md").read_text()
     for r in rows:
+        if r.get("skill"):   # made place by place by a skill of its own (hall music), not an action of nw-art.md
+            assert (at_draft.ROOT / ".claude/skills" / r["skill"] / "SKILL.md").exists() and r.get("promise"), r["id"]
+            continue
         assert f"| {r['action']} |" in text, f"{r['id']}: its action {r['action']} is not a row of nw-art.md"
         assert not r["owner_check"] or "<place>" in r.get("owner_question", "") or r.get("owner_question")

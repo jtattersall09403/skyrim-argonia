@@ -172,9 +172,18 @@ def gather(place_id: str, db: Path = DB, quests: Path = QUESTS) -> list[dict]:
         far = next((r["name"] for r in jsonl(db / "place.jsonl") if r.get("id") == far), far)
         _cand(out, seen, f"tie {t.get('id')}", f"Owed across places with {far} (a planning note): {t.get('who')}: {t.get('tie')} "
               f"Owed here: {t.get(here + '_owed')}", always=True, by_ref=True)
+    from tools.newart import at_draft
+    for r in at_draft.owed(rec, db) if _in_db(rec, db) else []:   # owed at the draft: music made when the place is drafted
+        if r.get("promise"):
+            _cand(out, seen, f"at-draft {r['id']}", r["promise"], always=True, by_ref=True)
     for c in out:
         c.pop("words_", None)
     return out
+
+
+def _in_db(place_id: str, db: Path) -> bool:
+    """Whether the world database holds the place (a test's own small database may not)."""
+    return any(r.get("id") == place_id for r in jsonl(db / "place.jsonl"))
 
 
 def _records(quests: Path) -> list[dict]:

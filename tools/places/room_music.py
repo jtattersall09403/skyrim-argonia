@@ -3,6 +3,10 @@
 all of which hold Skyrim's tracks) and never none (the room then plays whatever the engine falls back to). Decision 0012
 keeps vanilla music out of the new world; the place build sets each room's type (ArgoniaPlaces Write.RoomMusic).
 
+A room whose space says `"music": "hall"` (a seat of rule) plays its place's hall type, a type of the world file in the
+hall range (NewWorldMusic.HallMusic), once the place's hall pieces are made (newworld/sources/music/pieces.json, role
+`hall music`); until then it plays the place's own (docs/design/music.md "Hall music").
+
     python3 -m tools.places.room_music [ArgoniaNWPlaces.esp]    # one line per faulty room; exit 1 when any
 """
 from __future__ import annotations
@@ -13,6 +17,8 @@ import zlib
 from pathlib import Path
 
 WORLD = "ArgoniaNewWorld.esm"
+HALL_IDS = (0x0901E2, 0x0901FF)   # a place's hall type (idspace row `music`)
+PIECES = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "music" / "pieces.json"
 ESP = Path(__file__).resolve().parents[2] / "out" / "places" / "plugin" / "ArgoniaNWPlaces.esp"
 
 
@@ -65,6 +71,30 @@ def faults(data: bytes) -> list[str]:
         owner = masters[idx] if idx < len(masters) else "this plugin"
         if owner != WORLD:
             bad.append(f"{edid}: music type {fid & 0xFFFFFF:06X} of {owner}, not one of {WORLD}'s")
+    return bad
+
+
+def made_halls(pieces: Path = PIECES) -> set[str]:
+    """The places whose hall pieces are made (one is enough for their hall type to exist)."""
+    import json
+    return {p["place"] for p in json.loads(pieces.read_text())["pieces"]
+            if p.get("role") == "hall music" and not p.get("pending")}
+
+
+def hall_faults(data: bytes, halls: dict[str, str], made: set[str] | None = None) -> list[str]:
+    """halls: a hall room's editor id -> its place. Each room of a place whose hall pieces are made must play a hall
+    type of the world file."""
+    made = made_halls() if made is None else made
+    masters, found = rooms(data)
+    bad = []
+    for edid, fid in found:
+        if edid not in halls or halls[edid] not in made:
+            continue
+        idx = None if fid is None else fid >> 24
+        owner = masters[idx] if idx is not None and idx < len(masters) else None
+        if owner != WORLD or not HALL_IDS[0] <= fid & 0xFFFFFF <= HALL_IDS[1]:
+            got = "none" if fid is None else f"{fid & 0xFFFFFF:06X} of {owner or 'this plugin'}"
+            bad.append(f"{edid}: a hall of {halls[edid]} plays {got}, not its hall type (ANW_MUSHall_{halls[edid].replace('-', '_')})")
     return bad
 
 

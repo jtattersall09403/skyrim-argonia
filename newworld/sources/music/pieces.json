@@ -1356,6 +1356,119 @@
         ],
         "nearest_region_piece": 0.631
       }
+    },
+    {
+      "id": "hall-helstrom-1",
+      "role": "hall music",
+      "region": "murkwood",
+      "place": "helstrom",
+      "town_piece": "city-helstrom",
+      "minutes": 1.67,
+      "axes": "Hall music for the old stone hall at the head of a great ancient capital in a sacred tree forest, where the assembly of elders sits below an empty stone throne among braziers and carved posts, about 1 minute 40 seconds, 64 BPM, G minor, a slow, heavy processional pulse with busy low drumming inside it. Dark and low throughout: nearly everything sits below middle C, no high flute, no bright plucked tones, no airy choir. [0:00-0:12] Deep drone and low bowed strings, a muffled log drum enters. [0:12-1:28] Massed low hollow log drums and dry bone clackers in a steady, dense processional pattern; the low throat-singing choir carries the four-note call slowly and gravely, a deep conch horn answers it; low bowed strings hold beneath; the level stays steady and only grows a little, with no quiet passage. [1:28-1:40] The drums thin, the choir holds the call's last note over the drone and fades out. Mood: ancient, weighty, ceremonial, watchful; stone and firelight. Regional colour of the rainforest kept only in a soft seed rattle under the drums.",
+      "brief": "The Xanmeer, Helstrom's seat: the old stone hall of the priest-kings where the elders sit below the empty throne. Helstrom's own piece as Skyrim's halls stand to their towns' (newworld/sources/music/hall_relation.json): half the length, half the loudness range, about an octave darker, two fifths more note onsets, nearly twice the percussive share, a quarter of the high register, in the relative minor, 2.5 LU louder.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the rainforest kept only in a soft seed rattle",
+        "own": "Helstrom's piece moved to its hall by Skyrim's measured hall-to-town relationship"
+      },
+      "target_lufs": -19.3,
+      "kept": "t1",
+      "measured": {
+        "seconds": 103.8,
+        "lufs": -12.9,
+        "true_peak": 0.1,
+        "pulse_bpm": 86,
+        "key": "D minor",
+        "key_fit": 0.8,
+        "centroid_hz": 198,
+        "onsets_per_s": 2.28,
+        "loudness_by_tenth_db": [
+          -17.0,
+          -12.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -10.0,
+          -12.0,
+          -21.0
+        ],
+        "hall_fit": {
+          "off": {
+            "seconds": 1.09,
+            "lra_lu": 1.67,
+            "centroid_hz": 1.16,
+            "onsets_per_s": 0.88,
+            "percussive": 0.99,
+            "high_share": 0.95
+          },
+          "bass_share": 0.664,
+          "mode": "minor",
+          "tonal_distance": 0.485,
+          "score": 0.937,
+          "fails": [
+            "lra_lu",
+            "tonal_distance"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hall-helstrom-2",
+      "role": "hall music",
+      "region": "murkwood",
+      "place": "helstrom",
+      "town_piece": "city-helstrom",
+      "minutes": 1.67,
+      "axes": "Hall music for the old stone hall at the head of a great ancient capital in a sacred tree forest, where the assembly of elders sits below an empty stone throne among braziers and carved posts, about 1 minute 40 seconds, 64 BPM, G minor, a slow, heavy processional pulse with busy low drumming inside it. Dark and low throughout: nearly everything sits below middle C, no high flute, no bright plucked tones, no airy choir. [0:00-0:12] Deep drone and low bowed strings, a muffled log drum enters. [0:12-1:28] Massed low hollow log drums and dry bone clackers in a steady, dense processional pattern; the low throat-singing choir carries the four-note call slowly and gravely, a deep conch horn answers it; low bowed strings hold beneath; the level stays steady and only grows a little, with no quiet passage. [1:28-1:40] The drums thin, the choir holds the call's last note over the drone and fades out. Mood: ancient, weighty, ceremonial, watchful; stone and firelight. Regional colour of the rainforest kept only in a soft seed rattle under the drums.",
+      "brief": "The Xanmeer, Helstrom's seat: the old stone hall of the priest-kings where the elders sit below the empty throne. Helstrom's own piece as Skyrim's halls stand to their towns' (newworld/sources/music/hall_relation.json): half the length, half the loudness range, about an octave darker, two fifths more note onsets, nearly twice the percussive share, a quarter of the high register, in the relative minor, 2.5 LU louder.",
+      "hierarchy": {
+        "game": "the shared palette and the four-note call (style)",
+        "region": "Regional colour of the rainforest kept only in a soft seed rattle",
+        "own": "Helstrom's piece moved to its hall by Skyrim's measured hall-to-town relationship"
+      },
+      "target_lufs": -19.3,
+      "kept": "t1",
+      "measured": {
+        "seconds": 96.7,
+        "lufs": -13.2,
+        "true_peak": 0.1,
+        "pulse_bpm": 65,
+        "key": "A minor",
+        "key_fit": 0.81,
+        "centroid_hz": 204,
+        "onsets_per_s": 2.5,
+        "loudness_by_tenth_db": [
+          -17.0,
+          -13.0,
+          -11.0,
+          -11.0,
+          -12.0,
+          -11.0,
+          -11.0,
+          -11.0,
+          -10.0,
+          -17.0
+        ],
+        "hall_fit": {
+          "off": {
+            "seconds": 1.01,
+            "lra_lu": 1.29,
+            "centroid_hz": 1.19,
+            "onsets_per_s": 0.96,
+            "percussive": 0.83,
+            "high_share": 1.27
+          },
+          "bass_share": 0.677,
+          "mode": "minor",
+          "tonal_distance": 0.563,
+          "score": 0.905,
+          "fails": [
+            "tonal_distance"
+          ]
+        }
+      }
     }
   ]
 }

@@ -14,6 +14,6 @@
    6700
   ]
  },
- "music": "place",
- "music_why": "the city's seat and council hall (design row 45), not a dungeon: it plays Helstrom's own piece, as a jarl's hall plays its city's, though its source cell (Teeth of Sithis) is a dungeon"
+ "music": "hall",
+ "music_why": "the city's seat, where the assembly of elders sits (design row 45): it plays Helstrom's hall music (ANW_MUSHall_helstrom), as Skyrim's jarls' halls play their own hall type (MUSCastle) while their city's houses play the town's (docs/research/skyrim/hall-music.md), though its source cell (Teeth of Sithis) is a dungeon"
 }
