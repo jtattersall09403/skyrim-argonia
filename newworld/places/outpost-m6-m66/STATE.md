@@ -23,10 +23,8 @@ bedroll in the north tent; a lone source flight deleted; arrival on the road fro
 sap disc. Heem-Jasa works 8-20 at the kneel LOOK022; Paa-shei brings her food 12-13; the family fire TF26.
 ## Audit 2026-12-06
 scenes 0 never; people, services, jail (lock list, arrest talk), stock, doors, rooms, population green; everyone has talk; traders' lists built.
-## In-game list (next lay): 12-07 on 0354a4cf0: torchbugs FAIL (none at 22:53, clear, 9192); arrest unseen: E woke her
-  in bed (night shift; a woken greeting, 9223); records match Reed-Sill (crime faction, CRVA, class aside); retake awake 20-8.
-  Torchbugs: spawners are vanilla 0D96C3 unchanged (USSEP critterspawn, 20-23 h, temporary refs, enabled), as Reed-Sill;
-  none seen at Morthal either (mn01-1 7693): no record cause; needs an in-game count near the spawner
+## In-game list (next lay): 12-07 retake on 0354a4cf0: arrest PASS (Hulzeeth awake, 9599, "the elders want", no Jarl);
+  torchbugs none in 12 stills from four sides at 21:47-22:17 clear (9514-9528); orbit filmed (outpost-m6-m66-2) for the owner
 - Arrival from the Ushaan road: the Hist, the sap disc on its pole, the wardens' banner west on the platform.
 - 10-13 at the young Hist: the arrival scene (Paa-shei brings Heem-Jasa fish; the sealed scar).
 - Walk-up and E: Heem-Jasa trades (fungus, remedies) at the kneel by day; Hulzeeth on the creek path; Paa-shei;

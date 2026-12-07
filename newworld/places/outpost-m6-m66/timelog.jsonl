@@ -511,3 +511,5 @@
 {"t": "pass", "at": 1796648032.25, "edge": "end", "what": "audit: scenes, people and talk, lock and arrest talk checks, in-game list", "pass": "p1796565722"}
 {"t": "pass", "at": 1796648032.25, "edge": "start", "what": "machine turn: Teel-Fen's owed list items", "id": "p1796648032", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof3", "branch": "lane/pg-proof3"}
 {"t": "pass", "at": 1796648627.2, "edge": "end", "what": "machine turn: Teel-Fen's owed list items", "pass": "p1796648032"}
+{"t": "pass", "at": 1796652471.44, "edge": "start", "what": "machine retakes: torchbugs, Hulzeeth awake, fast travel off; Ashgate F015 F016", "id": "p1796652471", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof3", "branch": "lane/pg-proof3"}
+{"t": "pass", "at": 1796656711.37, "edge": "end", "what": "machine retakes: torchbugs, Hulzeeth awake, fast travel off; Ashgate F015 F016", "pass": "p1796652471"}
