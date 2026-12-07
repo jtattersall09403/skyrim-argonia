@@ -109,3 +109,9 @@ def test_a_road_way_in_is_painted_in_the_roads_own_texture_from_its_threshold_to
     first = json.dumps(st.files["paint"], sort_keys=True)
     bare.apply(st, log=lambda *_: None)
     assert json.dumps(st.files["paint"], sort_keys=True) == first
+
+
+def test_a_brazier_is_a_fire_set_bared_under():
+    # a low stone brazier stood in reeds reads as a pale lump on the reed tops: its ground is bared like a fire's
+    assert bare.what({"kind": "static", "base": "b"}, {"edid": "XanmeerBrazier",
+                                                       "model": "architecture/xanmeer/furniture/xanmeer_murkmire_brazier.nif"}) == "fire"

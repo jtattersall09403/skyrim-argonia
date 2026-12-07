@@ -2,7 +2,7 @@
 
 The game grows grass (GRAS) from the land texture: a quadrant's base texture grows its grass over the whole quadrant
 and an alpha layer grows its own where it leads at a vertex. Clearing world plants (`clear.jsonl`) never touches it.
-So under every deck, platform, floor, stair or step run, fire set, hearth, bedroll and sap pool the stage paints the
+So under every deck, platform, floor, stair or step run, fire set, brazier, hearth, bedroll and sap pool the stage paints the
 grassless texture the place's streets use (`paint.jsonl`), as the streets keep their own ground bare: the place build
 lays the painted weight over the world's and stands every quadrant the paint reaches on a grassless base
 (build.plan_paths, groundtex.choose_base), and the studio grows no grass where grassless paint leads
@@ -40,7 +40,7 @@ TALL_FALLBACK = 190.0  # the tallest land grass measured on our ground (FrozenMa
 FLAT = 0.7             # a face this near level (|normal z|) is a deck's floor or underside
 DECK = re.compile(r"platform|scaffold|floor|plank|deck|dock|pier|jetty|walkway|boardwalk|bridge|stair|steps?\d|steps?\b"
                   r"|ramp|landing", re.I)
-FIRE = re.compile(r"^fxfire|campfire|firepit|fire ?pit|burner|hearth|cookingstand|cookingspit|ashscatter|ashpile", re.I)
+FIRE = re.compile(r"^fxfire|campfire|firepit|fire ?pit|burner|brazier|hearth|cookingstand|cookingspit|ashscatter|ashpile", re.I)
 BED = re.compile(r"bedroll|sleepingmat", re.I)
 NOT_DECK = re.compile(r"rope|pole|post|beam|rail|support|pillar|column|lantern|banner|sign", re.I)   # what stands on or
 # hangs from a deck, never one
