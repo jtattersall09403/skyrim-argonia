@@ -548,7 +548,7 @@ def faults(out: Path, places: Path = PLACES, villages: Path | None = None) -> li
         if not (g["cx0"] <= cx < g["cx0"] + g["cells_x"] and g["cy_bottom"] <= cy <= g["cy_top"]):
             continue
         near = min((math.hypot(x - p, y - q) for p, q in calm), default=1e12) / U
-        if near > m["nearest_calm_m"]:
+        if near > m["nearest_calm_m"] + P.CLEAR_SLACK_M:
             res.append(f"{name}: the nearest calm animal {near:.0f} m from its arrival, beyond Skyrim's median "
                        f"{m['nearest_calm_m']:g} m round its villages")
         foe = min((math.hypot(x - p, y - q) for p, q in foes), default=1e12) / U
@@ -575,7 +575,8 @@ def way_faults(name: str, places: Path = PLACES, plugin: Path | None = None, vil
     m = measures(villages)
     acts = {a["name"]: a for a in json.loads((d / "actors.json").read_text())["actors"]}
     pts, _ = ways(name, places)
-    reach = m["nearest_calm_m"] * U
+    # a thing lies anywhere in the 1.8 m sample the rule chose, so the check allows the ecology check's slack
+    reach = (m["nearest_calm_m"] + P.CLEAR_SLACK_M) * U
     if not laid(name, d):
         return []
     calm = []
@@ -583,7 +584,7 @@ def way_faults(name: str, places: Path = PLACES, plugin: Path | None = None, vil
         for ln in f.read_text().splitlines():
             if ln and '"hostile": false' in ln:
                 o = json.loads(ln)
-                if not acts.get(o["actor"], {}).get("hostile", True) and near_ways(pts, o["x"], o["y"], m["nearest_calm_m"] + 1):
+                if not acts.get(o["actor"], {}).get("hostile", True) and near_ways(pts, o["x"], o["y"], m["nearest_calm_m"] + P.CLEAR_SLACK_M):
                     calm.append((o["x"], o["y"]))
     out = []
     for i, (x, y) in enumerate(pts):

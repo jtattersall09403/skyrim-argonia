@@ -146,3 +146,13 @@ def test_a_world_file_before_the_rule_is_not_judged(tmp_path, monkeypatch):
     (pl / "ecology/cy+000.jsonl").write_text(json.dumps({"actor": "calm", "x": 9e6, "y": 0, "id": "0,0/x/0"}) + "\n")
     assert not A.laid("camp", pl / "ecology")
     assert A.way_faults("camp", places, pl, _villages(tmp_path)) == []
+
+
+def test_a_calm_animal_just_past_the_distance_in_its_sample_counts(tmp_path, monkeypatch):
+    """The rule picks a 1.8 m sample within 78 m; the animal stands anywhere in it (Jal-Veesa's east way: 78.2 m)."""
+    places, shards = _place(tmp_path)
+    monkeypatch.setattr(P, "SHARDS", shards)
+    v = _villages(tmp_path)
+    pl = _plugin(tmp_path, [{"actor": "calm", "x": 1000 - 78.2 * 70, "y": 1000, "hostile": False},
+                            {"actor": "calm", "x": 1500 + 78.2 * 70, "y": 1000, "hostile": False}])
+    assert A.way_faults("camp", places, pl, v) == []
