@@ -30,7 +30,7 @@
    },
    "HelstromXanmeer": {
     "name": "The Xanmeer",
-    "why": "the place record names it the old Xanmeer on the city's north-western edge; the room is its hall, where the council of the Xeech-Leel holds its open sittings and the Root Talk meets (AGENT_INVENTED)"
+    "why": "named as design.md names it on the door, with its article like every other hall and trade of the city (owner's local-map item, 2026-12-07)"
    },
    "01ArgonianHouseinside.8": {
     "name": "Nesh-Deeka's House",
@@ -143,6 +143,14 @@
    "StewPot": {
     "name": "The Stew Pot",
     "why": "the name the design gives the building (newworld/places/helstrom/design.md), what it is to a player; the source's own name is another town's"
+   },
+   "01BlackRoseJail": {
+    "name": "The Tree-Minders' Hall",
+    "why": "named as design.md names it on the door, with its article like every other hall and trade of the city (owner's local-map item, 2026-12-07)"
+   },
+   "01Ship": {
+    "name": "The Boatmen's Lodge",
+    "why": "named as design.md names it on the door, with its article like every other hall and trade of the city (owner's local-map item, 2026-12-07)"
    }
   },
   "add": [
