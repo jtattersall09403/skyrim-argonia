@@ -13,6 +13,18 @@ using Mutagen.Bethesda.Skyrim;
 public static class CoreHolds
 {
     const string GreetTag = "#greetings";   // a window that holds greetings (Hello) only
+    const string AliasTag = "|alias:";      // a window whose person the quest places: resolved by its alias
+    /// The window's quest editor id, whether it holds greetings only, and its person (an alias's forced reference for
+    /// one the quest places; FormKey.Null when the quest is not built).
+    static (string edid, bool greet, FormKey who) Resolve(FormKey who, string tagged, Func<string, IQuestGetter?> quest)
+    {
+        var greet = tagged.EndsWith(GreetTag); var t = greet ? tagged[..^GreetTag.Length] : tagged;
+        var i = t.IndexOf(AliasTag, StringComparison.Ordinal);
+        if (i < 0) return (t, greet, who);
+        var edid = t[..i]; var sp = t[(i + AliasTag.Length)..];
+        var a = quest(edid)?.Aliases.FirstOrDefault(x => x.Name == sp);
+        return (edid, greet, a?.ForcedReference.FormKey ?? FormKey.Null);
+    }
     static bool Hello(IDialogTopicGetter t) => t.Subtype == DialogTopic.SubtypeEnum.Hello;
     /// Each form's core windows: (the person's placed actor, the quest's editor id, the core stages: those of the
     /// person's core lines, less any stage a line skips by its own GetStage != n).
@@ -41,8 +53,9 @@ public static class CoreHolds
             }
             foreach (var (sp, set) in by.OrderBy(x => x.Key, StringComparer.Ordinal))
             {
-                if (!refs.TryGetValue(sp, out var r) || !r.GetProperty("placement").TryGetProperty("existing", out var ex))
-                { Console.WriteLine($"core holds: {edid} {sp} is placed by the quest itself, so no other talk of theirs is held"); continue; }
+                if (!refs.TryGetValue(sp, out var r)) continue;
+                // one the quest places is found by the quest alias named for them (its forced reference), once built
+                if (!r.GetProperty("placement").TryGetProperty("existing", out var ex)) { o.Add((FormKey.Null, edid + AliasTag + sp, set)); continue; }
                 o.Add((FormKey.Factory(ex.GetString()!), edid, set));
             }
             // greetings: every person of the place the quest casts says no place greeting while any of its core
@@ -145,11 +158,14 @@ public static class CoreHolds
         var foreignHello = winT.Values.Where(Hello).ToList();
         var held = 0;
         var hellos = mods.Append(mod).SelectMany(m => m.DialogTopics).Where(Hello).Select(t => t.FormKey).ToHashSet();
-        foreach (var (who, tagged, stages) in w)
+        foreach (var (who0, tagged, stages) in w)
         {
-            var greet = tagged.EndsWith(GreetTag); var edid = greet ? tagged[..^GreetTag.Length] : tagged;
+            var who = who0;
+            var (edid, greet, who2) = Resolve(who, tagged, e => mod.Quests.FirstOrDefault(q => q.EditorID == e));
+            if (who2.IsNull) { Console.WriteLine($"core holds: {tagged}: no placed person built, so nothing held"); continue; }
+            who = who2;
             if (QuestKey(edid) is not { } qk) { Console.WriteLine($"core holds: {edid} is not built, so it holds nothing"); continue; }
-            var factions = FactionsOf(who, mods);
+            var factions = FactionsOf(who, mods.Append(mod));
             if (Environment.GetEnvironmentVariable("CORE_TRACE") == "1") Console.WriteLine($"core holds: {tagged} {who} factions {string.Join(" ", factions)}");
             void Each(DialogTopic t)
             {
@@ -201,9 +217,10 @@ public static class CoreHolds
             foreach (var t in m.DialogTopics.Where(t => top.Contains(t.Branch.FormKey) || Hello(t) && m.ModKey.FileName.String.StartsWith("Argonia")))
                 foreach (var i in t.Responses) win[i.FormKey] = (t, i, Path.GetFileName(m.ModKey.FileName));
         var misses = 0;
-        foreach (var (who, tagged, stages) in Windows(forms))
+        foreach (var (who0, tagged, stages) in Windows(forms))
         {
-            var greet = tagged.EndsWith(GreetTag); var edid = greet ? tagged[..^GreetTag.Length] : tagged;
+            var (edid, greet, who) = Resolve(who0, tagged, e => quests.Quests.FirstOrDefault(q => q.EditorID == e));
+            if (who.IsNull) { Console.WriteLine($"core holds check: FAIL {tagged}: the person the quest places is not built"); misses++; continue; }
             var q = quests.Quests.FirstOrDefault(x => x.EditorID == edid);
             if (q == null) { Console.WriteLine($"core holds check: {edid} is not in {questsEsp}"); misses++; continue; }
             var factions = FactionsOf(who, all);
