@@ -32,63 +32,81 @@ def centroids(navs: dict) -> dict:
 
 
 def neighbours(navs: dict, pairs: dict) -> dict:
-    """{triangle: [triangle]}: shared edges, edge links, and the triangles of paired doors."""
+    """{triangle: {triangle: where they meet}}: shared edges (the edge's middle), edge links and the triangles of paired
+    doors (the middle between their centres)."""
     adj: dict = {}
     door_tris: dict = {}
+    cen = centroids(navs)
+
+    def join(p, q, at):
+        adj.setdefault(p, {})[q] = at
+        adj.setdefault(q, {})[p] = at
     for n in navs.values():
+        v = np.asarray(n.verts, float).reshape(-1, 3)
         for i in range(len(n.tri)):
-            adj.setdefault((n.fk, i), set())
+            adj.setdefault((n.fk, i), {})
             for k in range(3):
                 e = int(n.edge[i][k])
                 if n.flags[i] & (1 << k):
                     if 0 <= e < len(n.links):
                         _, tgt, tt = n.links[e]
                         if tgt in navs:
-                            adj[(n.fk, i)].add((tgt, tt))
-                            adj.setdefault((tgt, tt), set()).add((n.fk, i))
+                            join((n.fk, i), (tgt, tt), (cen[(n.fk, i)] + cen[(tgt, tt)]) / 2)
                 elif e >= 0:
-                    adj[(n.fk, i)].add((n.fk, e))
-                    adj.setdefault((n.fk, e), set()).add((n.fk, i))
+                    join((n.fk, i), (n.fk, e), (v[n.tri[i][k]] + v[n.tri[i][(k + 1) % 3]]) / 2)
         for ti, d in n.doors:
             door_tris.setdefault(d, []).append((n.fk, ti))
     for d, p in pairs.items():
         for a in door_tris.get(d, []):
             for b in door_tris.get(p, []):
-                adj.setdefault(a, set()).add(b)
-                adj.setdefault(b, set()).add(a)
+                join(a, b, (cen[a] + cen[b]) / 2)
     return adj
 
 
-def solve(navs: dict, pairs: dict, a: tuple, b: tuple) -> dict:
-    """The shortest walk over triangle centres from triangle a to triangle b (keys (mesh, index)):
-    {"yes": True, "length", "tris", "path", "steep": (rise, run)} or {"yes": False, "island": [triangles]}."""
+def solve(navs: dict, pairs: dict, a: tuple, b: tuple, pa=None, pb=None) -> dict:
+    """The shortest walk from triangle a (at point pa) to triangle b (at pb), straight across each triangle between the
+    middles of the edges it crosses. {"yes": True, "length", "tris", "path", "steep": (rise, run)} or
+    {"yes": False, "island": [triangles], "centres"}."""
     adj, cen = neighbours(navs, pairs), centroids(navs)
-    dist, prev, heap, seen = {a: 0.0}, {}, [(0.0, 0, a)], {a}
-    n = 0
+    pa = cen[a] if pa is None else np.asarray(pa, float)
+    pb = cen[b] if pb is None else np.asarray(pb, float)
+    # a state is (triangle entered, the edge crossed to enter it); the start stands at pa
+    start = (a, None)
+    at = lambda s: pa if s[1] is None else adj[s[0]][s[1]]
+    dist, prev, heap, n = {start: 0.0}, {}, [(0.0, 0, start)], 0
+    best = None
     while heap:
-        d, _, t = heapq.heappop(heap)
-        if t == b:
-            path = [t]
-            while path[-1] in prev:
-                path.append(prev[path[-1]])
-            path.reverse()
-            steep = (0.0, 1.0)
-            for p, q in zip(path, path[1:]):
-                run = max(float(np.hypot(*(cen[q] - cen[p])[:2])), 1e-6)
-                rise = float(cen[q][2] - cen[p][2])
-                if run >= 1 and rise / run > steep[0] / steep[1]:
-                    steep = (rise, run)
-            return {"yes": True, "length": d, "tris": len(path), "path": path, "steep": steep}
-        if d > dist.get(t, math.inf):
+        d, _, s = heapq.heappop(heap)
+        if d > dist.get(s, math.inf):
             continue
-        for u in adj.get(t, ()):
-            nd = d + float(np.linalg.norm(cen[u] - cen[t]))
-            if nd < dist.get(u, math.inf):
-                dist[u], prev[u] = nd, t
+        if s[0] == b:
+            tot = d + float(np.linalg.norm(pb - at(s)))
+            if best is None or tot < best[0]:
+                best = (tot, s)
+            if best[0] <= d:
+                break
+        for u, m in adj.get(s[0], {}).items():
+            ns = (u, s[0])
+            nd = d + float(np.linalg.norm(m - at(s)))
+            if nd < dist.get(ns, math.inf):
+                dist[ns], prev[ns] = nd, s
                 n += 1
-                heapq.heappush(heap, (nd, n, u))
-            seen.add(u)
-    return {"yes": False, "island": sorted(dist), "centres": cen}
+                heapq.heappush(heap, (nd, n, ns))
+    if best is None:
+        return {"yes": False, "island": sorted({s[0] for s in dist}), "centres": cen}
+    s, pts, path = best[1], [pb], []
+    while True:
+        pts.append(at(s)); path.append(s[0])
+        if s not in prev:
+            break
+        s = prev[s]
+    pts.reverse(); path.reverse()
+    steep = (0.0, 1.0)
+    for p, q in zip(pts, pts[1:]):
+        run = float(np.hypot(*(q - p)[:2]))
+        if run >= 1 and (q[2] - p[2]) / run > steep[0] / steep[1]:
+            steep = (float(q[2] - p[2]), run)
+    return {"yes": True, "length": best[0], "tris": len(path), "path": path, "steep": steep}
 
 
 def point(ctx: dict, text: str, space: str) -> tuple[str, list[float]]:
@@ -99,9 +117,18 @@ def point(ctx: dict, text: str, space: str) -> tuple[str, list[float]]:
             return space, v
     except ValueError:
         pass
-    for r in ctx["plan"]["refs"]:
-        if text in (r.get("id"), r.get("fk")) and r.get("pos"):
-            return r["space"], list(r["pos"][:3])
+    t = text.strip().lower()
+    tail = t.rsplit(":", 1)[-1].lstrip("0") or "0"
+    for r in ctx["plan"]["refs"]:   # an id or key whole, a source ref (`1BEC76`), or our form id (`018000`, `1C018000`)
+        if not r.get("pos"):
+            continue
+        whole = (str(r.get("id")).lower(), str(r.get("fk")).lower(), str(r.get("src")).lower())
+        if t in whole or any(w.rsplit(":", 1)[-1].lstrip("0") == tail for w in whole[1:] if ":" in w) \
+                or (len(tail) >= 7 and str(r.get("fk")).lower().rsplit(":", 1)[-1].lstrip("0") == tail[-6:].lstrip("0")):
+            spaces = {n.space for n in ctx["navs"].values()}
+            sp = r["space"]   # a room's plan name lacks the cell prefix its mesh carries (01dock3to4, ANP_01dock3to4)
+            sp = sp if sp in spaces else next((x for x in sorted(spaces) if x.endswith(sp)), sp)
+            return sp, list(r["pos"][:3])
     raise SystemExit(f"reach: {text!r} is neither a ref of the place nor x,y,z")
 
 
@@ -114,7 +141,7 @@ def answer(ctx: dict, frm: str, to: str, space: str = "exterior") -> tuple[int, 
     for what, t, p in (("from", ta, pa), ("to", tb, pb)):
         if t is None:
             return 2, f"off the mesh: the {what} point {[round(x) for x in p]} stands on no walking mesh"
-    r = solve(ctx["navs"], C.door_pairs(ctx), ta, tb)
+    r = solve(ctx["navs"], C.door_pairs(ctx), ta, tb, pa, pb)
     if r["yes"]:
         rise, run = r["steep"]
         return 0, f"yes {r['length']:.0f} units over {r['tris']} triangles, steepest step {rise:.0f} up in {run:.0f} units"
