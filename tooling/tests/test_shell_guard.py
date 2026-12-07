@@ -9,8 +9,9 @@ GUARD = str(Path(__file__).resolve().parents[1] / "shell_guard.py")
 
 
 def run(cmd):
+    import os
     p = subprocess.run([sys.executable, GUARD], input=json.dumps({"tool_input": {"command": cmd}}),
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, env={**os.environ, "ARGONIA_STATE": "/nonexistent"})
     return p.returncode, p.stderr
 
 
@@ -55,3 +56,24 @@ def test_the_reset_refusal_names_why_and_the_safe_form():
     "LANE_ALLOW_REVERT=1 git reset --hard HEAD", "git clean -n"])
 def test_worktree_or_override_allowed(cmd):
     assert run(cmd)[0] == 0
+
+
+def test_a_raw_pull_of_the_held_main_tree_is_refused(tmp_path):
+    """2026-12-07: a walker's `git pull -q --ff-only` in the main tree voided a run holding it."""
+    import os
+    (tmp_path / "ready-build.hold").write_text(f"{os.getpid()} 6ad103d4b0000")
+    env = {**os.environ, "ARGONIA_STATE": str(tmp_path), "ARGONIA_MAIN": "/home/ubuntu/skyrim-argonia"}
+
+    def go(cmd, cwd):
+        p = subprocess.run([sys.executable, GUARD], input=json.dumps({"tool_input": {"command": cmd}, "cwd": cwd}),
+                           capture_output=True, text=True, env=env)
+        return p.returncode
+    main = "/home/ubuntu/skyrim-argonia"
+    assert go("git pull -q --ff-only 2>/dev/null; ls", main) == 2
+    assert go("cd /home/ubuntu/skyrim-argonia && git merge origin/main", "/tmp") == 2
+    assert go("git -C /home/ubuntu/skyrim-argonia pull", "/tmp") == 2
+    assert go("git merge-base --is-ancestor a b", main) == 0
+    assert go("cd ~/.argonia/wt/lane && git pull -q", main) == 0
+    assert go("git pull -q", "/home/ubuntu/.argonia/wt/lane") == 0
+    (tmp_path / "ready-build.hold").write_text("999999999 6ad103d4b0000")
+    assert go("git pull -q --ff-only", main) == 0

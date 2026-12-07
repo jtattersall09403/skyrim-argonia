@@ -4,7 +4,9 @@
 Reads the tool-call JSON on stdin; exit 2 with a one-line reason refuses, exit 0 allows.
 """
 import json
+import os
 import re
+from pathlib import Path
 import sys
 
 START = r"(?:^|[;&|(]\s*|\bdo\s+|\bthen\s+)(?:rtk\s+)?"
@@ -61,12 +63,51 @@ def reason(cmd):
     return ""
 
 
+MAIN = os.environ.get("ARGONIA_MAIN", "/home/ubuntu/skyrim-argonia")
+MOVE = START + r"git\s+(?:-C\s+(\S+)\s+)?(pull|merge(?!-)|rebase|switch|checkout\s+(?:-q\s+)?(?:main|origin/main)\b)"
+
+
+def held() -> str:
+    """The background run's hold on the main tree (tooling/ready_build.sh), while its process lives, or ''."""
+    f = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia/state")) / "ready-build.hold"
+    try:
+        pid, head = f.read_text().split()[:2]
+        os.kill(int(pid), 0)
+        return head[:9]
+    except (OSError, ValueError):
+        return ""
+
+
+def moves_held_main(cmd: str, cwd: str) -> str:
+    """A raw pull, merge, rebase or switch of the main tree while a run holds it: the run judges one commit and a
+    move voids it (2026-12-07: a walker's `git pull -q --ff-only` in the main tree voided a run). Only
+    tooling/level_main.sh moves the main tree; it waits for the run."""
+    head = held()
+    if not head:
+        return ""
+    for m in re.finditer(MOVE, cmd, re.M):
+        target = m.group(1)
+        if target:
+            if os.path.realpath(os.path.expanduser(target)) != os.path.realpath(MAIN):
+                continue
+        else:
+            at = m.start() + cmd[m.start():].index("git")
+            cds = re.findall(r"cd\s+[\"']?([^\s;&|\"']+)", re.split(r";|\|\||\||\n", cmd[:at])[-1])
+            where = os.path.expanduser(cds[-1]) if cds else (cwd or MAIN)
+            if in_worktree(cmd, at) or os.path.realpath(where) != os.path.realpath(MAIN):
+                continue
+        return (f"the background run holds the main tree at {head} (tooling/ready_build.sh): it is not moved by hand; "
+                "it is levelled by tooling/level_main.sh when the run ends. Work in a worktree (tooling/worktree.sh)")
+    return ""
+
+
 def main():
     try:
-        cmd = (json.load(sys.stdin).get("tool_input") or {}).get("command") or ""
+        data = json.load(sys.stdin)
+        cmd = (data.get("tool_input") or {}).get("command") or ""
     except ValueError:
         return 0
-    why = reason(cmd)
+    why = reason(cmd) or moves_held_main(cmd, data.get("cwd") or "")
     if why:
         print("shell_guard: " + why, file=sys.stderr)
         return 2
