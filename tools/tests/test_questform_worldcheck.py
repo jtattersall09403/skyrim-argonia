@@ -30,3 +30,15 @@ def test_a_staged_hostile_near_people_fails(tmp_path, monkeypatch):
                          {"check": "hostile", "id": "other", "say": "not ours"}]}
     assert W.findings(p, check=lambda *a, **k: near) == ["FAIL camp: the crab stands 10 m from a bed when its stage switches it on"]
     assert W.findings(p, check=lambda *a, **k: {"findings": []}) == []
+
+
+def test_reach_judges_mesh_route_and_sight():
+    rows = [{"id": "q/jar", "kind": "thing", "space": "exterior", "pos": [0, 0, 0]},
+            {"id": "q/far", "kind": "thing", "space": "exterior", "pos": [900, 0, 0]},
+            {"id": "q/island", "kind": "person", "space": "exterior", "pos": [50, 0, 0]},
+            {"id": "q/walled", "kind": "thing", "space": "exterior", "pos": [-50, 0, 0]}]
+    near = {"q/jar": ("t1", [10, 0, 0]), "q/island": ("t9", [50, 0, 0]), "q/walled": ("t2", [-60, 0, 0])}
+    by_pos = {tuple(r["pos"]): near.get(r["id"]) for r in rows}
+    out = W.judge(rows, "t0", lambda sp, pos, r: by_pos[tuple(pos)], lambda a, b: b != "t9",
+                  lambda sp, eye, tgt: "a wall" if tgt[0] < 0 else None)
+    assert [o.split(":")[0] for o in out] == ["FAIL q/far", "FAIL q/island", "FAIL q/walled"]
