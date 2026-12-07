@@ -170,10 +170,12 @@ def rain_faults(path: Path) -> tuple[int, list[str]]:
             properties(v, bools)
         except (ValueError, struct.error):
             continue
-        if not any(k[0] == "critterspawn" for k in bools) and b"critterspawn" not in v.lower():
+        scripts = {k[0] for k in bools} | {sc for sc, _, _, _ in properties(v)}
+        spawn = sorted(sc for sc in scripts if sc.lower().startswith("critterspawn"))
+        if not spawn:
             continue
         n += 1
-        if not bools.get(("critterspawn", "bSpawnInPrecipitation")):
+        if not all(bools.get((sc.lower(), "bSpawnInPrecipitation")) for sc in spawn):
             out.append(f"{edid or hex(fid)}: a critter spawner of ours that starts nothing in rain (bSpawnInPrecipitation unset)")
     return n, out
 

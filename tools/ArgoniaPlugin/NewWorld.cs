@@ -312,6 +312,7 @@ static class NewWorld
         var refsByCell = Refs(plugDir, fc, ids, mod);
         var actorsByCell = Ecology(plugDir, fc, ids, mod);
         var crittersByCell = Critters(plugDir, fc, ids, mod);
+        RainSpawners(fc, ids, mod);
         var harvestByCell = Harvest(plugDir, fc, ids, mod);
         var dressingByCell = Dressing(plugDir, fc);
         Smithing(plugDir, fc, ids, mod);
@@ -668,7 +669,7 @@ static class NewWorld
                     var sc = acti?.VirtualMachineAdapter?.Scripts.FirstOrDefault()?.Name ?? "";
                     if (acti != null && CritterScripts(fc).Contains(sc))
                         bases[src] = bk = SpawnerOf(bk, sp[1], fc, ids, mod);
-                    else if (acti != null && sc.Equals("critterspawn", StringComparison.OrdinalIgnoreCase))
+                    else if (acti != null && IsCritterSpawn(acti))
                         bases[src] = bk = RainSpawner(acti, src, ids, mod);
                 }
                 var pos = new P3Float(G("x"), G("y"), G("z"));
@@ -739,20 +740,41 @@ static class NewWorld
     // 10%), and its insects, fish and birds live in that rain: every critter spawner the world places is a copy of its
     // master's, the same in all but that property set (`critter-rain:<plugin>:<editor id>`), never the master's record,
     // so Skyrim's own spawners keep their weather.
+    // Every critterspawn activator of Skyrim.esm has its copy in the world file, placed by the world or not: the places'
+    // own spawners (a Hist's torchbugs, the life at an arrival) take the world's copy by its registry name
+    // (tools/places/draft_bundle.py rain_copy).
+    static void RainSpawners(ForeignCopy fc, FormIds ids, SkyrimMod mod)
+    {
+        foreach (var a in fc.Plugin("Skyrim.esm").Activators)
+            if (a.EditorID is { } e && IsCritterSpawn(a))
+                RainSpawner(a, "Skyrim.esm:" + e, ids, mod);
+    }
+
+    static readonly Dictionary<string, FormKey> rainCopies = new();
+
     static FormKey RainSpawner(IActivatorGetter acti, string src, FormIds ids, SkyrimMod mod)
     {
+        if (rainCopies.TryGetValue(src, out var done)) return done;
         var sp = (Mutagen.Bethesda.Skyrim.Activator)acti.Duplicate(new FormKey(mod.ModKey, ids.Take("base", "critter-rain:" + src)));
         sp.EditorID = $"ANW_CritterRain_{acti.EditorID}";
         InRain(sp);
         mod.Activators.Add(sp);
+        rainCopies[src] = sp.FormKey;
         return sp.FormKey;
     }
 
+    // a spawner's scripts are critterspawn or a script extending it (critterspawn01: Skyrim's fireflies beside its
+    // dragonflies); each holds its own copy of the property
+    static bool IsCritterSpawn(IActivatorGetter a) =>
+        a.VirtualMachineAdapter?.Scripts.Any(sc => sc.Name.StartsWith("critterspawn", StringComparison.OrdinalIgnoreCase)) == true;
+
     static void InRain(Mutagen.Bethesda.Skyrim.Activator sp)
     {
-        var props = sp.VirtualMachineAdapter!.Scripts[0].Properties;
-        props.RemoveAll(p => p.Name == "bSpawnInPrecipitation");
-        props.Add(new ScriptBoolProperty { Name = "bSpawnInPrecipitation", Flags = ScriptProperty.Flag.Edited, Data = true });
+        foreach (var sc in sp.VirtualMachineAdapter!.Scripts.Where(sc => sc.Name.StartsWith("critterspawn", StringComparison.OrdinalIgnoreCase)))
+        {
+            sc.Properties.RemoveAll(p => p.Name == "bSpawnInPrecipitation");
+            sc.Properties.Add(new ScriptBoolProperty { Name = "bSpawnInPrecipitation", Flags = ScriptProperty.Flag.Edited, Data = true });
+        }
     }
 
     // The ecology stage's harvestables (tools/newworld/ecology/harvest.py): <plugin dir>/ecology/harvest/records.json names
