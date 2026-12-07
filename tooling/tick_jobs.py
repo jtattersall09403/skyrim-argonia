@@ -3,6 +3,7 @@
 slot, and what the kernel killed. A lane that committed lately may still be losing most of its time here.
 
     python3 tooling/tick_jobs.py [hours]      (default 3)
+    python3 tooling/tick_jobs.py --lost       work whose result was not used, by cause (tooling/lost_work.py)
 
 Read it for: the same step failing again and again (a family with several non-zero results); a job with no result
 that is not alive (killed: see the kernel lines); long waits against short runs (the queue is too tight) or kills
@@ -17,6 +18,11 @@ import sys
 import time
 
 JOBS = os.path.expanduser("~/.argonia/jobs")
+if sys.argv[1:2] == ["--lost"]:   # the tick's "Lost work": runs and updates whose result was not used, by cause
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import lost_work
+    print(lost_work.report())
+    sys.exit(0)
 hours = float(sys.argv[1]) if len(sys.argv) > 1 else 3.0
 now = time.time()
 rows = {}

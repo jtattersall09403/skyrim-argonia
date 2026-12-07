@@ -31,7 +31,7 @@ def table(out: Path, commit: str = "", only: list[str] | None = None, quests: bo
 def lines(t: dict, real: str | None = None) -> tuple[bool, list[str]]:
     """(every row green against these game files, one line a row)."""
     real = t.get("game_files") if real is None else real
-    ok, out = bool(t.get("places")), []
+    ok, out = bool(t.get("places") or t.get("quests")), []
     if t.get("commit"):
         out.append(f"  judged main at {t['commit'][:9]}, game files {real}")
     for r in t.get("places", []):

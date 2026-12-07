@@ -7,17 +7,32 @@
 #   tooling/job_guard.sh run <name> -- tooling/check_my_quests.sh
 #
 # Run it in your own worktree after any change to a quest, a quest form, a line, a proving-ground station or the
-# quest builder. The quests are built over main's places and scenes files where your tree has not made its own.
+# quest builder. The quests are built over the checked game files of main's newest ready version (state/ready.json);
+# where your change touches a place or a scene, over that place and those scenes made here from your files first, so
+# the quests never read a places or scenes file of other files than yours.
 set -uo pipefail
 case "${1:-}" in -h|--help) sed -n 2,10p "$0"; exit 0 ;; esac
 main=${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}
-places=out/places/plugin; [ -f "$places/ArgoniaNWPlaces.esp" ] || places=$main/out/places/plugin
-scenes=out/ArgoniaScenes.esp; [ -f "$scenes" ] || scenes=$main/out/ArgoniaScenes.esp
+state=${ARGONIA_STATE:-$HOME/.argonia/state}
+py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
+ready=$state/seals/$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["build"])' "$state/ready.json" 2>/dev/null)
+git fetch -q origin 2>/dev/null || true
+mine=$( { git diff --name-only origin/main...HEAD; git status --porcelain | cut -c4-; } 2>/dev/null | sort -u)
+changed=$(grep -oE '^newworld/places/[^/]+/' <<<"$mine" | cut -d/ -f3 | sort -u | tr '\n' ' ')
+if [ -n "${changed// }" ]; then
+  "$py" -m tools.places refresh $changed || { echo "check_my_quests: the places your change touches could not be made (above)"; exit 1; }
+  places=out/places/plugin
+elif [ -f "$ready/places/plugin/ArgoniaNWPlaces.esp" ]; then places=$ready/places/plugin
+else places=$main/out/places/plugin; fi
+if grep -qE '^newworld/story/(scenes|talk)/' <<<"$mine"; then
+  ARGONIA_PLACES_DIR="$places" bash tools/ArgoniaPlugin/plugin.sh scenes || exit 1
+  scenes=out/ArgoniaScenes.esp
+elif [ -f "$ready/ArgoniaScenes.esp" ]; then scenes=$ready/ArgoniaScenes.esp
+else scenes=$main/out/ArgoniaScenes.esp; fi
 # the builder this tree builds, in a folder of its own: out/tools is shared by every worktree, and another lane's
 # build there between this build and its run would check this change with that lane's builder
 export ARGONIA_PLUGIN_BIN="${ARGONIA_PLUGIN_BIN:-$HOME/.argonia/plugin-bin/$(basename "$(git rev-parse --show-toplevel)")}"
 ARGONIA_PLACES_DIR="$places" ARGONIA_SCENES="$scenes" bash tools/ArgoniaPlugin/plugin.sh quests "$@"
-py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
 echo "What your change was checked on:"
 "$py" -m tools.places.verdicts --out "$places/.." --commit "$(git rev-parse HEAD)" --quests-only; rc=$?
 # ids this build gave that the tree has not committed: the shared test never gives them, so they go with the change
