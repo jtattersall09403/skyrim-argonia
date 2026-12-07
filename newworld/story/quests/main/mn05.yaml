@@ -849,7 +849,7 @@ placements:
   anchor:
     place: helstrom
     rule: navmesh
-    need: in the Runners' Room of the Xanmeer (HelstromXanmeer), standing at its table, 9 to 11 and 13 to 18 by her place routine, at her house (01ArgonianHouseinside.8) at night; the marker is on her, so the quest does not rest on the hours
+    need: in the Runners' Room of the Xanmeer (HelstromXanmeer), standing at its table, 8 to 19 by her place routine, at her house (01ArgonianHouseinside.8) at night; the marker is on her, so the quest does not rest on the hours
     room: Runners' Room
   enabled: true
 - ref: door.mn.tally-room
