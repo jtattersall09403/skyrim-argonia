@@ -416,7 +416,7 @@ def proof_of(plugin: str, kept: Path | None = None) -> dict | None:
 
 
 def prove_build(place: str, name: str, worldspace: str = "", stills: Path = STILLS, out: Path | None = None,
-                spot: dict | None = None, seen_on: bool = False, cure: str | None = None) -> dict:
+                spot: dict | None = None, seen_on: bool = False, cure: str | None = None, reopen: bool = False) -> dict:
     """Refuse a still that does not show this tree's own build of the place: its stamped plugin hash must be one of
     tree_plugins(place), or (`cure`, a `seen` still) the build it was taken on holds the cure's commit: the places
     build's commit, or the kept proof plugin's (a still stamps the stations' plugin the game holds), whatever else of
@@ -443,6 +443,8 @@ def prove_build(place: str, name: str, worldspace: str = "", stills: Path = STIL
         if worldspace:
             w = sha256(out / "newworld" / "plugin" / "ArgoniaNewWorld.esm")
             if not w or (st.get("world") or "").lower() != w:
+                if reopen:   # a failed cure seen on the build that was walked: the fault stands on it, kept on its row
+                    return {**st, "world_differs": True}
                 raise SystemExit(f"faults: still {name} was taken on world file {(st.get('world') or 'none')[:12]}, not this "
                                  f"tree's ({(w or 'not built')[:12]}): take it again on the current build")
         return st
@@ -566,7 +568,7 @@ def move(place: str, fid: str, to: str, note: str | None = None, n: int | None =
             raise SystemExit(f"faults: {to} needs --still")
         name, spot = still(n, stills)
         st = prove_build(place, name, spot["worldspace"], stills, out, spot,
-                         cure=cure_of(row) if to == "seen" else None)
+                         cure=cure_of(row) if to == "seen" else None, reopen=to == "reopen")
         if row.get("walked_on") and (st.get("plugin") or "").lower() == row["walked_on"]["plugin"]:
             raise SystemExit(f"faults: {fid} was seen on the build of {row['walked_on']['commit'][:12]}; still {name} is "
                              f"of that same build: its re-check is a still of a later build")
@@ -951,6 +953,9 @@ def main(argv: list[str]) -> int:
     a.add_argument("--forced", help="a block: the console command the walk passed it with, going on behind it")
     a.add_argument("--quest", help="the quest or proving-ground station whose walk found it (a quest fault)")
     a.add_argument("--origin", required=True, choices=ORIGINS)
+    a.add_argument("--earlier", required=True, help="the row or work-pile item (ask:<slug>, quest:<code>) this is a failed cure "
+                   "of, found first in the place's rows and the pile, or 'none' where nothing earlier exists: an earlier row is "
+                   "reopened with this still instead of a new row, an earlier item is named on the new row")
     a.add_argument("--route-evidence", help="a file holding the route measurement (tools.places reach, probe --mesh) a fault of the "
                    "kind unreachable / blocked / no way to must carry; never judged by a walk in the game")
     a.add_argument("--origin-evidence", required=True, help="what shows it: the commit and the row it cured, or the earlier still")
@@ -1001,7 +1006,17 @@ def main(argv: list[str]) -> int:
     if o.verb == "add":
         if (o.still is None) != o.unseen:
             raise SystemExit("faults add: give --still, or --unseen for a fault no still shows yet")
+        if o.earlier and o.earlier != "none" and re.fullmatch(r"F\d+", o.earlier):
+            if o.still is None:
+                raise SystemExit(f"faults add: {o.earlier} is reopened with the still that shows the fault: give --still")
+            move(o.place, o.earlier, "reopen", None, o.still, o.what, also=o.also, forced=o.forced)
+            print(f"{o.earlier} reopened (a failed cure of an earlier row, not a new one)")
+            return
         row = add(o.place, None if o.unseen else o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also, route_evidence=o.route_evidence, forced=o.forced)
+        if o.earlier and o.earlier != "none":
+            rows = read(o.place)
+            next(r for r in rows if r["id"] == row["id"])["earlier"] = o.earlier
+            write(o.place, rows)
         if o.quest:
             rows = read(o.place)
             next(r for r in rows if r["id"] == row["id"])["quest"] = o.quest

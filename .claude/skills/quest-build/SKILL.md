@@ -176,6 +176,8 @@ The walker proves the owed items first. It adds a new row only for what stops a 
 A fault the walk finds is a row of the in-game faults ledger, `python3 -m tools.ingame.faults add <place> ... --quest
 <code>`. It is closed only when both are true:
 
+Before a row is added, the earlier row or pile item it is a failed cure of is looked for first (the place's rows, `work_status.py list`): `faults add --earlier F0NN` reopens that row with the new still, `--earlier ask:<slug>` names the item on the new row (and the item is reopened with `work_status.py reopen`), `--earlier none` only where nothing earlier exists. A reopened row takes a still of the build that was walked, even from an older world file.
+
 1. its cure is seen in the game, from a still of a build that contains the cure (`faults state ... seen`);
 2. its class can no longer reach the next quest: the skill that owns the step where it could first have been
    prevented states the right way, and a check catches it before the game (a `check_my_quests.sh` row, a form rule)

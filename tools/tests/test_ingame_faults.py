@@ -249,9 +249,14 @@ def test_a_still_with_a_wrong_or_missing_stamp_is_refused(env):
     F.move("town", "F001", "cured", "moved", places=places, stills=stills)
     for n in (6, 7, 8):
         for to in ("seen", "reopen"):
+            if (n, to) == (8, "reopen"):
+                continue
             with pytest.raises(SystemExit):
                 F.move("town", "F001", to, n=n, what="w", places=places, stills=stills)
     assert F.read("town", places)[0]["state"] == "cured"
+    # a failed cure seen on an older world file reopens its own row (no duplicate row for the same fault)
+    assert F.move("town", "F001", "reopen", n=8, what="w", places=places, stills=stills)["state"] == "reopened"
+    F.move("town", "F001", "cured", "again", places=places, stills=stills)
     assert F.move("town", "F001", "seen", n=9, places=places, stills=stills)["state"] == "seen"   # a room needs no world hash
 
 
