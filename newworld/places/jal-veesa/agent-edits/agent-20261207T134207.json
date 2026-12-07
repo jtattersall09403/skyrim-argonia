@@ -1,0 +1,181 @@
+{
+ "save_id": "agent-20261207T134207",
+ "place_id": "jal-veesa",
+ "name": "F029 (owner #118 item 8): life round the arrival: dragonflies and torchbugs over the lupins west of the road, bees over the lupin patch north-east, a hawk circling over the meadow north (Skyrim's critter spawners and flying bird, the ecology's marsh kinds)",
+ "at": "2026-12-07T13:42:07Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK170PLACE",
+    "base": "Skyrim.esm:0C9AF7",
+    "kind": "activator",
+    "pos": [
+     -85860.0,
+     175820.0,
+     587.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "F029 (owner #118 item 8: no animals near the arrival): dragonflies by day and torchbugs at night over the lupins and reeds west of the arrival, as the ecology gives every marsh (reed-borer); off the road",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T13:42:07Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK170PLACEL",
+    "base": "King of the Murkmire.esp:1F4F1B",
+    "kind": "light",
+    "pos": [
+     -85861.6,
+     175821.2,
+     629.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.LOOK170PLACE",
+     "dz": 41.4
+    },
+    "why": "the light Skyrim.esm:0C9AF7 carries where the game places it"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-07T13:42:07Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK171PLACE",
+    "base": "Skyrim.esm:0A914E",
+    "kind": "activator",
+    "pos": [
+     -85260.0,
+     176120.0,
+     571.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "F029 (owner #118 item 8): bees over the lupin patch north-east of the arrival by day (the ecology's cicada-chorus kind); off the road",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-07T13:42:07Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK172PLACE",
+    "base": "Skyrim.esm:105824",
+    "kind": "activator",
+    "pos": [
+     -85600.0,
+     176250.0,
+     1423.62
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 900.0
+    },
+    "why": "F029 (owner #118 item 8): a hawk circling over the meadow north of the arrival, Skyrim's own flying bird (the ecology's kingfisher kind), seen from the arrival looking either way",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-12-07T13:42:07Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK170PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85860.0,
+     175820.0,
+     587.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86100.0,
+     175800.0,
+     587.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    }
+   },
+   "n": 5,
+   "stroke": 4,
+   "at": "2026-12-07T13:42:07Z"
+  }
+ ]
+}

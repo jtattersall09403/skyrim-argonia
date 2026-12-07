@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261207T134326",
+ "place_id": "jal-veesa",
+ "name": "F029: the dragonfly spawner's light taken off: Skyrim never places one with it (its fireflies glow by themselves); light_pairs no longer pairs critters with a light",
+ "at": "2026-12-07T13:43:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK170PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK170PLACEL",
+    "base": "King of the Murkmire.esp:1F4F1B",
+    "kind": "light",
+    "pos": [
+     -85861.6,
+     175821.2,
+     629.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.LOOK170PLACE",
+     "dz": 41.4
+    },
+    "why": "the light Skyrim.esm:0C9AF7 carries where the game places it"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T13:43:26Z"
+  }
+ ]
+}

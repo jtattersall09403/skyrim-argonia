@@ -86,3 +86,18 @@ def test_a_lamp_set_copied_with_its_free_light_is_lit_and_a_bare_fire_is_not():
     far = dict(flame, id="p.G", pos=[1000.0, 0.0, 0.0])
     got = lights.station_lights("p", [lamp, flame, light, far], {})
     assert [r["seat"]["on"] for r in got] == ["p.G"]
+
+
+def test_a_critter_spawner_or_a_firefly_is_no_light_source():
+    """Fireflies glow by their own effect, never by a placed light: Skyrim places critterSpawnDragonfliesFireflies24x7
+    74 times and never with a light."""
+    ev = {"plugins": [], "lights": 9, "bound": 8, "bases": [
+        {"base": "S:1", "edid": "Campfire01", "model": "fire.nif", "type": "STAT", "placed": 10,
+         "lights": [["L:1", 0, 0, 10], ["L:1", 0, 0, 12], ["L:1", 2, 0, 11]]},
+        {"base": "S:2", "edid": "critterSpawnDragonfliesFireflies24x7", "model": "m.nif", "type": "ACTI", "placed": 74,
+         "lights": []},
+        {"base": "S:3", "edid": "critterSpawnFirefly24x7", "model": "m.nif", "type": "ACTI", "placed": 106,
+         "lights": [["L:1", 0, 0, 10], ["L:1", 0, 0, 10], ["L:1", 0, 0, 10]]}]}
+    t, _ = lp.table(ev, lambda m: ([0, 0, 0], 40.0))
+    assert "S:2" not in t and "S:3" not in t
+    assert all(lp.kind_of(v["edid"], "") != "not a source" or v["how"] == "measured" for v in lp.pairs().values())

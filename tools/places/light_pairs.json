@@ -161,20 +161,6 @@
 "class": "fungus",
 "like": "Skyrim.esm:07EE00"
 },
-"Black Marsh North.esp:040C09": {
-"light": "Dragonborn.esm:02BCA4",
-"offset": [
--23.6,
-35.2,
-130.8
-],
-"how": "by class",
-"lit": 0,
-"placed": 1078,
-"edid": "01fireflower",
-"class": "flame",
-"like": "Dragonborn.esm:02AAB8"
-},
 "Black Marsh North.esp:0787CF": {
 "light": "Skyrim.esm:088238",
 "offset": [
@@ -4929,19 +4915,6 @@
 "edid": "NorCatHallSm2way01",
 "class": null
 },
-"Skyrim.esm:0185B6": {
-"light": "Dragonborn.esm:0336E8",
-"offset": [
-137.2,
-119.6,
-37.9
-],
-"how": "measured, rarely",
-"lit": 1,
-"placed": 528,
-"edid": "FirewoodPileSmall01",
-"class": "not a source"
-},
 "Skyrim.esm:01895F": {
 "light": "Skyrim.esm:03F29D",
 "offset": [
@@ -6081,20 +6054,6 @@
 "edid": "EnchSteelMaceFire1",
 "class": "flame"
 },
-"Skyrim.esm:04BCFB": {
-"light": "Skyrim.esm:0897B4",
-"offset": [
-0.0,
--1.1,
-8.0
-],
-"how": "by class",
-"lit": 0,
-"placed": 17,
-"edid": "FireflySpawner",
-"class": "flame",
-"like": "Dawnguard.esm:01433E"
-},
 "Skyrim.esm:04C55F": {
 "light": "Skyrim.esm:0879AC",
 "offset": [
@@ -6378,19 +6337,6 @@
 "edid": "Mushroom06",
 "class": "fungus",
 "like": "Skyrim.esm:04DA00"
-},
-"Skyrim.esm:04DA73": {
-"light": "Skyrim.esm:01950B",
-"offset": [
-8.6,
--69.7,
-20.4
-],
-"how": "measured, rarely",
-"lit": 2,
-"placed": 62,
-"edid": "FireflyThorax",
-"class": "flame"
 },
 "Skyrim.esm:051577": {
 "light": "Skyrim.esm:077761",
@@ -8418,19 +8364,6 @@
 "class": "flame",
 "like": "Skyrim.esm:035F49"
 },
-"Skyrim.esm:096598": {
-"light": "Skyrim.esm:088238",
-"offset": [
-4.5,
--0.3,
-81.6
-],
-"how": "measured, rarely",
-"lit": 1,
-"placed": 18,
-"edid": "FireboltScroll",
-"class": "not a source"
-},
 "Skyrim.esm:09748B": {
 "light": "Skyrim.esm:0B9E2A",
 "offset": [
@@ -8622,19 +8555,6 @@
 "class": "flame",
 "like": "Dawnguard.esm:014E97"
 },
-"Skyrim.esm:0A26FD": {
-"light": "Dragonborn.esm:0336E8",
-"offset": [
--3.9,
--17.6,
-25.5
-],
-"how": "measured, rarely",
-"lit": 1,
-"placed": 3,
-"edid": "SpellTomeFirebolt",
-"class": "not a source"
-},
 "Skyrim.esm:0A2989": {
 "light": "Skyrim.esm:03611F",
 "offset": [
@@ -8675,19 +8595,6 @@
 "edid": "MerchantWindhelmCandlehearthHallChest",
 "class": "flame",
 "like": "Skyrim.esm:086017"
-},
-"Skyrim.esm:0A44B1": {
-"light": "Skyrim.esm:106910",
-"offset": [
-30.6,
--65,
-50.1
-],
-"how": "measured, rarely",
-"lit": 1,
-"placed": 4,
-"edid": "FireStormScroll",
-"class": "not a source"
 },
 "Skyrim.esm:0A5606": {
 "light": "Skyrim.esm:088238",
@@ -9174,20 +9081,6 @@
 "edid": "Campfire01LandBurningCoastalBeach01",
 "class": "flame"
 },
-"Skyrim.esm:0C2D3F": {
-"light": "Skyrim.esm:088243",
-"offset": [
-0.6,
--1.4,
-5.1
-],
-"how": "by class",
-"lit": 0,
-"placed": 5,
-"edid": "CritterFirefly",
-"class": "flame",
-"like": "Skyrim.esm:05F227"
-},
 "Skyrim.esm:0C3D36": {
 "light": "Skyrim.esm:059B71",
 "offset": [
@@ -9347,20 +9240,6 @@
 "placed": 503,
 "edid": "GlazedCandlesStatic02",
 "class": "flame"
-},
-"Skyrim.esm:0C9AF7": {
-"light": "King of the Murkmire.esp:1F4F1B",
-"offset": [
--1.6,
-1.2,
-41.4
-],
-"how": "by class",
-"lit": 0,
-"placed": 74,
-"edid": "critterSpawnDragonfliesFireflies24x7",
-"class": "flame",
-"like": "Skyrim.esm:0DDF4C"
 },
 "Skyrim.esm:0CA349": {
 "light": "Skyrim.esm:0BCC9D",
@@ -10231,19 +10110,6 @@
 "class": "fungus",
 "like": "Skyrim.esm:04DA07"
 },
-"Skyrim.esm:0DDF4C": {
-"light": "King of the Murkmire.esp:1F4F1B",
-"offset": [
-20.8,
--19.9,
-2.2
-],
-"how": "measured, rarely",
-"lit": 3,
-"placed": 106,
-"edid": "critterSpawnFirefly24x7",
-"class": "flame"
-},
 "Skyrim.esm:0DFB41": {
 "light": "Skyrim.esm:039E0E",
 "offset": [
@@ -10920,20 +10786,6 @@
 "edid": "Campfire01LandBurningFieldGrass01",
 "class": "flame",
 "like": "Skyrim.esm:035F49"
-},
-"Skyrim.esm:0FBC3A": {
-"light": "Skyrim.esm:088238",
-"offset": [
-0.5,
--0.2,
-15.5
-],
-"how": "by class",
-"lit": 0,
-"placed": 2,
-"edid": "dunUniqueFireflyInJar",
-"class": "flame",
-"like": "Skyrim.esm:0368C2"
 },
 "Skyrim.esm:0FBFF0": {
 "light": "Skyrim.esm:02EE05",

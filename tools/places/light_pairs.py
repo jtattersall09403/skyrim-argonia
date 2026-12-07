@@ -29,7 +29,8 @@ LOOKS_LIT = re.compile(r"candle|lantern|lamp|torch|sconce|brazier|fire|hearth|fo
 CLASSES = (
     ("unlit", re.compile(r"(?<![a-z])off(?![a-z])|off\d|unlit|dead|extinguish|burnt ?out|nolight|nofire|cold(?![a-z])|_off|empty", re.I)),
     ("not a source", re.compile(r"firewood|woodpile|log(pile|s)?\d|poker|tongs|firesalt|fireproof|lighthouse|light ?armou?r|flamboyant|fireball|"
-                                r"spell|scroll|book|potion|ingredient|recipe|ward|lightning|daylight|skylight|lightbeam|lightray|godray", re.I)),
+                                r"spell|scroll|book|potion|ingredient|recipe|ward|lightning|daylight|skylight|lightbeam|lightray|godray|"
+                                r"critter|firefl", re.I)),
     ("ember", re.compile(r"ember|coals?(?![a-z])|ashpile|smoulder", re.I)),
     ("flame", re.compile(r"candle|torch|brazier|campfire|firepit|fire ?pit|bonfire|hearth|forge|cookfire|fire(?![a-z]*wood)|flame|sconce", re.I)),
     ("lamp", re.compile(r"lamp|lantern|chandel", re.I)),
@@ -61,10 +62,11 @@ def table(ev: dict, shapes=None) -> tuple[dict, list[dict]]:
         lights, placed = b["lights"], max(1, int(b["placed"]))
         name = f"{b.get('edid') or ''} {b.get('model') or ''}"
         looks = bool(LOOKS_LIT.search(name))
+        source = kind_of(b.get("edid"), b.get("model")) != "not a source"
         share = len(lights) / placed
         if b.get("type") == "LIGH":
             continue
-        if lights and (len(lights) >= MIN_LIT and share >= MIN_SHARE or looks):
+        if lights and (len(lights) >= MIN_LIT and share >= MIN_SHARE or looks and source):
             light, _ = Counter(x[0] for x in lights).most_common(1)[0]
             mine = [x for x in lights if x[0] == light]
             off = [round(statistics.median(x[k] for x in mine), 1) for k in (1, 2, 3)]
