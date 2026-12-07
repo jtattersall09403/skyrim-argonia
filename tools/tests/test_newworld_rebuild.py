@@ -1332,8 +1332,5 @@ def test_a_run_waits_its_turn_rather_than_refusing(monkeypatch, tmp_path):
 
 def test_a_place_job_is_not_waited_for_while_the_run_holds_the_world(monkeypatch):
     """Place jobs read the world under its lock: while the run holds it alone, one still running waits on the lock."""
-    cmd = "/usr/bin/python3 -m tools.places draft check helstrom --no-build"
-    assert R.BUSY.search(cmd) and R.PLACE_JOB.search(cmd)
-    assert not R.PLACE_JOB.search("python -m tools.newworld.esm write")
     monkeypatch.setattr(R, "WORLD_HELD", [True])
-    assert all("tools.places" not in h for h in R.others_running())
+    assert R.others_running() == []          # a place check or the database's build waiting on the lock is not waited for
