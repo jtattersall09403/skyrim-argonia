@@ -36,7 +36,14 @@
    "line": "story/design/quests/lines/main-plot.md; owing-house.md",
    "where": "the forts, keeps, watches and toll gates the Archwardens garrison for the ruling Xeech-Leel: fort-silvermoth (on its tower, the place record's own banner), fort-thornmoth, fort-rustmoth, fort-chalkmoth, fort-gysilla, fort-reedmoth, fort-shellmoth, fort-willowmoth, southwatch-keep, outpost-23-m64, outpost-29-m66, lighthouse-9-m114",
    "look": "a green arch with a toll chain and a marsh leaf, bone-white on green",
-   "replaces": "a held banner of another power hung where this faction now holds the ground: an Imperial, Legion, Stormcloak, Thalmor or hold banner (Skyrim's clutter/banners and solitude/whiterun banners, Dawnguard's, the Legion's command-tent banners), or an unmarked Incaendo banner of the source standing for a house"
+   "replaces": "a held banner of another power hung where this faction now holds the ground: an Imperial, Legion, Stormcloak, Thalmor or hold banner (Skyrim's clutter/banners and solitude/whiterun banners, Dawnguard's, the Legion's command-tent banners), or an unmarked Incaendo banner of the source standing for a house",
+   "made_for": "The Archwardens",
+   "owner": {
+    "faction": "Archwardens",
+    "words": [
+     "archwarden"
+    ]
+   }
   },
   {
    "id": "topal-bay-company",
@@ -67,7 +74,14 @@
    "line": "story/design/quests/lines/merchants.md",
    "where": "the Company house in Gideon (gideon) and the Company's own ships and warehouses; never a town it does not own",
    "look": "a cog on three waves in a ring, pale on blue-grey",
-   "replaces": "a held banner of another power hung where this faction now holds the ground: an Imperial, Legion, Stormcloak, Thalmor or hold banner (Skyrim's clutter/banners and solitude/whiterun banners, Dawnguard's, the Legion's command-tent banners), or an unmarked Incaendo banner of the source standing for a house"
+   "replaces": "a held banner of another power hung where this faction now holds the ground: an Imperial, Legion, Stormcloak, Thalmor or hold banner (Skyrim's clutter/banners and solitude/whiterun banners, Dawnguard's, the Legion's command-tent banners), or an unmarked Incaendo banner of the source standing for a house",
+   "made_for": "The Topal Bay Company",
+   "owner": {
+    "faction": "Topal Bay Company",
+    "words": [
+     "topal bay company"
+    ]
+   }
   },
   {
    "id": "lampbearers",
@@ -117,6 +131,14 @@
     "lost": 0.04,
     "breaks": 0.5,
     "bleed": 0.25
+   },
+   "made_for": "The Lampbearers",
+   "owner": {
+    "faction": "Lampbearers",
+    "words": [
+     "lampbearer",
+     "lamp-hall"
+    ]
    }
   },
   {
@@ -149,7 +171,15 @@
    "line": "story/design/quests/lines/pirates.md",
    "where": "the pirates' seat at Bramman's Watch (aphon-belvedere), rainbreaker-keep, Marque Landing (outlaw-camp-38-m77), Kelp-Mouth Cave (cave-m32-m92), the Aphon signal tower (imperial-ruin-m34-m96) and their ships",
    "look": "a long-snouted skull over a crossed boathook and cutlass, bone-white on dark brown",
-   "replaces": "a held banner of another power hung where this faction now holds the ground: an Imperial, Legion, Stormcloak, Thalmor or hold banner (Skyrim's clutter/banners and solitude/whiterun banners, Dawnguard's, the Legion's command-tent banners), or an unmarked Incaendo banner of the source standing for a house"
+   "replaces": "a held banner of another power hung where this faction now holds the ground: an Imperial, Legion, Stormcloak, Thalmor or hold banner (Skyrim's clutter/banners and solitude/whiterun banners, Dawnguard's, the Legion's command-tent banners), or an unmarked Incaendo banner of the source standing for a house",
+   "made_for": "Bramman's Brethren",
+   "owner": {
+    "faction": "Bramman's Brethren",
+    "words": [
+     "bramman's brethren",
+     "brethren"
+    ]
+   }
   },
   {
    "id": "blackguards-heirs",
@@ -180,7 +210,14 @@
    "line": "story/design/quests/lines/thieves.md (Blackrose)",
    "where": "Blackrose Prison's upper wall (blackrose-prison: the place record's 'Blackguard banners') and their watch post at Khariton (khariton)",
    "look": "a black rose whose stem is a chain ending in a broken shackle",
-   "replaces": "a held banner of another power hung where this faction now holds the ground: an Imperial, Legion, Stormcloak, Thalmor or hold banner (Skyrim's clutter/banners and solitude/whiterun banners, Dawnguard's, the Legion's command-tent banners), or an unmarked Incaendo banner of the source standing for a house"
+   "replaces": "a held banner of another power hung where this faction now holds the ground: an Imperial, Legion, Stormcloak, Thalmor or hold banner (Skyrim's clutter/banners and solitude/whiterun banners, Dawnguard's, the Legion's command-tent banners), or an unmarked Incaendo banner of the source standing for a house",
+   "made_for": "The Blackguards' heirs",
+   "owner": {
+    "faction": "Blackguards' heirs",
+    "words": [
+     "blackguard"
+    ]
+   }
   },
   {
    "id": "sisei-xul",
@@ -209,9 +246,16 @@
    "faction": "The Sisei-Xul",
    "shown": "open",
    "line": "story/design/quests/lines/sisei-xul.md",
-   "where": "the order's house in Aroxhu (aroxhu) and, in Helstrom (helstrom), where the tree-minders sit in the city's assembly: its three ways in, the Hist Square, the council house, the Xanmeer's door, the levy's post and the wardens' quarters",
+   "where": "the order's house in Aroxhu (aroxhu) and its mother hall, the Tree-Minders' Hall in Helstrom (helstrom), either side of its mouth: never Helstrom's gates, ways in, square or other doors, which are the assembly's",
    "look": "a leaf cupping a drop over a burial urn, cream on teal",
-   "replaces": "a held banner of another power hung where this faction now holds the ground: an Imperial, Legion, Stormcloak, Thalmor or hold banner (Skyrim's clutter/banners and solitude/whiterun banners, Dawnguard's, the Legion's command-tent banners), or an unmarked Incaendo banner of the source standing for a house"
+   "replaces": "a held banner of another power hung where this faction now holds the ground: an Imperial, Legion, Stormcloak, Thalmor or hold banner (Skyrim's clutter/banners and solitude/whiterun banners, Dawnguard's, the Legion's command-tent banners), or an unmarked Incaendo banner of the source standing for a house",
+   "made_for": "The Sisei-Xul",
+   "owner": {
+    "faction": "Sisei-Xul",
+    "words": [
+     "sisei-xul"
+    ]
+   }
   },
   {
    "id": "house-cardruhn",
@@ -242,7 +286,14 @@
    "line": "story/design/quests/lines/house-cardruhn.md",
    "where": "the House's front stall in Thorn's market (thorn), its hall under Ovezza (ovezza) and Morvayn's hall at Kaochalit (kaochalit)",
    "look": "an open hand holding a ring inside a spiked Dunmer shield, ash-white on purple",
-   "replaces": "a held banner of another power hung where this faction now holds the ground: an Imperial, Legion, Stormcloak, Thalmor or hold banner (Skyrim's clutter/banners and solitude/whiterun banners, Dawnguard's, the Legion's command-tent banners), or an unmarked Incaendo banner of the source standing for a house"
+   "replaces": "a held banner of another power hung where this faction now holds the ground: an Imperial, Legion, Stormcloak, Thalmor or hold banner (Skyrim's clutter/banners and solitude/whiterun banners, Dawnguard's, the Legion's command-tent banners), or an unmarked Incaendo banner of the source standing for a house",
+   "made_for": "House Cardruhn",
+   "owner": {
+    "faction": "House Cardruhn",
+    "words": [
+     "cardruhn"
+    ]
+   }
   },
   {
    "id": "eelskins",
@@ -274,7 +325,14 @@
    "line": "story/design/quests/lines/thieves.md",
    "where": "only inside their hidden hall under Pusbottom in Lilmoth (lilmoth) and their caches: never on a street, a door or a public room",
    "look": "an eel biting its tail, scraped pale into dark blue cloth",
-   "replaces": "nothing in the open; in their hidden room it may take the place of any plain cloth hanging"
+   "replaces": "nothing in the open; in their hidden room it may take the place of any plain cloth hanging",
+   "made_for": "The Eelskins",
+   "owner": {
+    "faction": "Eelskins",
+    "words": [
+     "eelskin"
+    ]
+   }
   },
   {
    "id": "chainbreakers",
@@ -306,7 +364,14 @@
    "where": "only inside their hidden rooms: the Well-Room at Silyanorn under Ovezza (ovezza) and the safe house in Helstrom (helstrom, ChainbreakersSafeHouse): never in the open",
    "look": "three chain links, the middle one broken, scraped pale into ochre cloth, hanging down the banner",
    "replaces": "nothing in the open; in their hidden room it may take the place of any plain cloth hanging",
-   "fit": "cloth"
+   "fit": "cloth",
+   "made_for": "The Chainbreakers",
+   "owner": {
+    "faction": "Chainbreakers",
+    "words": [
+     "chainbreaker"
+    ]
+   }
   }
  ]
 }

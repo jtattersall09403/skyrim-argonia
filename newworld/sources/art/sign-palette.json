@@ -1,6 +1,6 @@
 {
  "id": "sign-palette",
- "about": "Every sign and banner a place drafter may hang to say whose a place, a locale or a thing is, or what is plied there: the held pieces by key, and the kinds that are made (their rows are added here by the lane that makes them). Read by the piece index (tools/places/search/signs.py): each piece's `shows` and `says` join its descriptor and `words` its search words, so plain words find it; `python -m tools.places search palette` lists the whole palette by kind. The faction banners are listed from newworld/sources/art/faction-banners.json and need no row here. Where, when, how many and which is the drafter's judgement (place-dressing, Banners and signs).",
+ "about": "Every sign and banner a place drafter may hang to say whose a place, a locale or a thing is, or what is plied there: the held pieces by key, and the kinds that are made (their rows are added here by the lane that makes them). Read by the piece index (tools/places/search/signs.py): each piece's `shows` and `says` join its descriptor and `words` its search words, so plain words find it; `python -m tools.places search palette` lists the whole palette by kind. The faction banners are listed from newworld/sources/art/faction-banners.json and need no row here. Each piece says what it was made for (`made_for`, shown in the piece index); one made for one owner or one trade carries `owner`, and hangs only on what that owner runs: the draft check fails it elsewhere (tools/places/owners.py). Within that, where, when, how many and which is the drafter's judgement (place-dressing, Banners and signs).",
  "kinds": {
   "faction-banner": "a faction's own banner: cloth dyed with its emblem, saying this ground, hall, ship or camp is the faction's",
   "argonian-disc": "an Argonian woven disc on a stick frame, painted: a native mark at a door, a stall or a threshold",
@@ -18,651 +18,978 @@
    "kind": "dunmer-shop-banner",
    "trade": "smith",
    "shows": "a smith's hammer and anvil on Dunmer cloth",
-   "words": "smith blacksmith forge shop sign"
+   "words": "smith blacksmith forge shop sign",
+   "made_for": "a smith's forge or shop",
+   "owner": {
+    "trade": "smith"
+   }
   },
   {
    "key": "Journey to Baan Malur.esp:226D3C",
    "kind": "dunmer-shop-banner",
    "trade": "inn",
    "shows": "a cornerclub's (a Dunmer inn's) mark on Dunmer cloth",
-   "words": "inn tavern cornerclub shop sign"
+   "words": "inn tavern cornerclub shop sign",
+   "made_for": "an inn or lodge: a building or stall that lets beds or mats",
+   "owner": {
+    "trade": "inn"
+   }
   },
   {
    "key": "Journey to Baan Malur.esp:0529BD",
    "kind": "dunmer-shop-banner",
    "trade": "clothier",
    "shows": "a clothier's mark on Dunmer cloth",
-   "words": "clothier tailor clothes shop sign"
+   "words": "clothier tailor clothes shop sign",
+   "made_for": "a clothier's or weaver's shop",
+   "owner": {
+    "trade": "clothier"
+   }
   },
   {
    "key": "Journey to Baan Malur.esp:014EDC",
    "kind": "dunmer-shop-banner",
    "trade": "bookseller",
    "shows": "a bookseller's mark on Dunmer cloth",
-   "words": "bookseller books shop sign"
+   "words": "bookseller books shop sign",
+   "made_for": "a bookseller's shop",
+   "owner": {
+    "trade": "bookseller"
+   }
   },
   {
    "key": "Journey to Baan Malur.esp:0529C8",
    "kind": "dunmer-shop-banner",
    "trade": "alchemist",
    "shows": "an alchemist's mark on Dunmer cloth",
-   "words": "alchemist apothecary potions shop sign"
+   "words": "alchemist apothecary potions shop sign",
+   "made_for": "an alchemist's or sap seller's shop or stall",
+   "owner": {
+    "trade": "alchemist"
+   }
   },
   {
    "key": "Journey to Baan Malur.esp:00AC74",
    "kind": "dunmer-shop-banner",
    "trade": "general trader",
    "shows": "a general trader's mark on Dunmer cloth",
-   "words": "general goods trader market shop sign"
+   "words": "general goods trader market shop sign",
+   "made_for": "a shop: a general trader, or a trade with no mark of its own",
+   "owner": {
+    "trade": "general"
+   }
   },
   {
    "key": "Journey to Baan Malur.esp:00AC7A",
    "kind": "dunmer-shop-banner",
    "trade": "pawnbroker",
    "shows": "a pawnbroker's mark on Dunmer cloth",
-   "words": "pawn pawnbroker shop sign"
+   "words": "pawn pawnbroker shop sign",
+   "made_for": "a pawnbroker's shop",
+   "owner": {
+    "trade": "pawnbroker"
+   }
   },
   {
    "key": "Journey to Baan Malur.esp:01A043",
    "kind": "dunmer-shop-banner",
    "trade": "welcome",
    "shows": "a welcome to travellers on Dunmer cloth",
-   "words": "welcome town entrance"
+   "words": "welcome town entrance",
+   "made_for": "any way in that welcomes travellers: no one owner"
   },
   {
    "key": "Journey to Baan Malur.esp:04D623",
    "kind": "dunmer-shop-banner",
    "trade": "danger",
    "shows": "a warning of danger on Dunmer cloth",
-   "words": "danger warning"
+   "words": "danger warning",
+   "made_for": "the way to any danger: no one owner"
   },
   {
    "key": "Journey to Baan Malur.esp:10C88C",
    "kind": "dunmer-shop-banner",
    "trade": "spell seller",
    "shows": "House Telvanni's mark on Dunmer cloth: a wizards' house, the owner's ruling for a spell seller (#94, 2026-12-01)",
-   "words": "telvanni house magic spell seller mage"
+   "words": "telvanni house magic spell seller mage",
+   "made_for": "a spell seller's hall or stall",
+   "owner": {
+    "trade": "spells"
+   }
   },
   {
    "key": "Dragonborn.esm:038456",
    "kind": "dunmer-cloth-banner",
    "trade": "alchemist",
    "shows": "Raven Rock's alchemist banner",
-   "words": "alchemist apothecary potions shop sign raven rock"
+   "words": "alchemist apothecary potions shop sign raven rock",
+   "made_for": "an alchemist's or sap seller's shop or stall",
+   "owner": {
+    "trade": "alchemist"
+   }
   },
   {
    "key": "Dragonborn.esm:038455",
    "kind": "dunmer-cloth-banner",
    "trade": "general trader",
    "shows": "Raven Rock's general goods banner",
-   "words": "general goods trader market shop sign raven rock"
+   "words": "general goods trader market shop sign raven rock",
+   "made_for": "a shop: a general trader, or a trade with no mark of its own",
+   "owner": {
+    "trade": "general"
+   }
   },
   {
    "key": "Skyrim.esm:09624C",
    "kind": "board-sign",
    "trade": "smith",
    "shows": "an iron horseshoe on a board (Whiterun's blacksmith)",
-   "words": "smith blacksmith forge shop sign"
+   "words": "smith blacksmith forge shop sign",
+   "made_for": "a smith's forge or shop",
+   "owner": {
+    "trade": "smith"
+   }
   },
   {
    "key": "Skyrim.esm:0EA623",
    "kind": "board-sign",
    "trade": "smith",
    "shows": "a blacksmith's board (Riften's)",
-   "words": "smith blacksmith forge shop sign"
+   "words": "smith blacksmith forge shop sign",
+   "made_for": "a smith's forge or shop",
+   "owner": {
+    "trade": "smith"
+   }
   },
   {
    "key": "Skyrim.esm:09625B",
    "kind": "board-sign",
    "trade": "alchemist",
    "shows": "a mortar with fumes on a board (Whiterun's alchemist)",
-   "words": "alchemist apothecary potions shop sign"
+   "words": "alchemist apothecary potions shop sign",
+   "made_for": "an alchemist's or sap seller's shop or stall",
+   "owner": {
+    "trade": "alchemist"
+   }
   },
   {
    "key": "Skyrim.esm:0EA620",
    "kind": "board-sign",
    "trade": "alchemist",
    "shows": "an alchemist's board (Riften's)",
-   "words": "alchemist apothecary potions shop sign"
+   "words": "alchemist apothecary potions shop sign",
+   "made_for": "an alchemist's or sap seller's shop or stall",
+   "owner": {
+    "trade": "alchemist"
+   }
   },
   {
    "key": "Skyrim.esm:107050",
    "kind": "board-sign",
    "trade": "alchemist",
    "shows": "the game's plain alchemist board",
-   "words": "alchemist apothecary potions shop sign"
+   "words": "alchemist apothecary potions shop sign",
+   "made_for": "an alchemist's or sap seller's shop or stall",
+   "owner": {
+    "trade": "alchemist"
+   }
   },
   {
    "key": "Skyrim.esm:09624D",
    "kind": "board-sign",
    "trade": "general trader",
    "shows": "scales on a board (Whiterun's general goods)",
-   "words": "general goods trader market shop sign"
+   "words": "general goods trader market shop sign",
+   "made_for": "a shop: a general trader, or a trade with no mark of its own",
+   "owner": {
+    "trade": "general"
+   }
   },
   {
    "key": "Skyrim.esm:0EA695",
    "kind": "board-sign",
    "trade": "general trader",
    "shows": "a general goods board (Windhelm's)",
-   "words": "general goods trader market shop sign"
+   "words": "general goods trader market shop sign",
+   "made_for": "a shop: a general trader, or a trade with no mark of its own",
+   "owner": {
+    "trade": "general"
+   }
   },
   {
    "key": "Skyrim.esm:10704F",
    "kind": "board-sign",
    "trade": "general trader",
    "shows": "the game's plain general goods board",
-   "words": "general goods trader market shop sign"
+   "words": "general goods trader market shop sign",
+   "made_for": "a shop: a general trader, or a trade with no mark of its own",
+   "owner": {
+    "trade": "general"
+   }
   },
   {
    "key": "Skyrim.esm:0F0A1C",
    "kind": "board-sign",
    "trade": "general trader",
    "shows": "Solitude's general goods board on an iron bracket",
-   "words": "general goods trader market shop sign imperial"
+   "words": "general goods trader market shop sign imperial",
+   "made_for": "a shop: a general trader, or a trade with no mark of its own",
+   "owner": {
+    "trade": "general"
+   }
   },
   {
    "key": "Skyrim.esm:0F0A1A",
    "kind": "board-sign",
    "trade": "clothier",
    "shows": "thread and needle on a board (Solitude's clothier)",
-   "words": "clothier tailor clothes shop sign imperial"
+   "words": "clothier tailor clothes shop sign imperial",
+   "made_for": "a clothier's or weaver's shop",
+   "owner": {
+    "trade": "clothier"
+   }
   },
   {
    "key": "Skyrim.esm:0F0A22",
    "kind": "board-sign",
    "trade": "fletcher",
    "shows": "a fletcher's board (Solitude's)",
-   "words": "fletcher bows arrows shop sign imperial"
+   "words": "fletcher bows arrows shop sign imperial",
+   "made_for": "a fletcher's or hunter's shop",
+   "owner": {
+    "trade": "fletcher"
+   }
   },
   {
    "key": "Skyrim.esm:0EA629",
    "kind": "board-sign",
    "trade": "pawnbroker",
    "shows": "a pawnbroker's board (Riften's)",
-   "words": "pawn pawnbroker shop sign"
+   "words": "pawn pawnbroker shop sign",
+   "made_for": "a pawnbroker's shop",
+   "owner": {
+    "trade": "pawnbroker"
+   }
   },
   {
    "key": "Valenwood.esp:0B60D8",
    "kind": "board-sign",
    "trade": "spell seller",
    "shows": "a magic mark on Jokerine's blank board",
-   "words": "magic spell seller mage shop sign"
+   "words": "magic spell seller mage shop sign",
+   "made_for": "a spell seller's hall or stall",
+   "owner": {
+    "trade": "spells"
+   }
   },
   {
    "key": "Dawn of Skyrim.esp:0F222E",
    "kind": "board-sign",
    "trade": "bookseller",
    "shows": "an open book on a board, Dawn of Skyrim's bookshop sign",
-   "words": "bookseller books bookshop shop sign"
+   "words": "bookseller books bookshop shop sign",
+   "made_for": "a bookseller's shop",
+   "owner": {
+    "trade": "bookseller"
+   }
   },
   {
    "key": "Dwarfsphere.esp:52F57B",
    "kind": "board-sign",
    "trade": "alchemist",
    "shows": "a black stencilled cauldron on grey plank, unlettered (Project AHO)",
-   "words": "alchemist apothecary potions cauldron shop sign"
+   "words": "alchemist apothecary potions cauldron shop sign",
+   "made_for": "an alchemist's or sap seller's shop or stall",
+   "owner": {
+    "trade": "alchemist"
+   }
   },
   {
    "key": "Dwarfsphere.esp:52F57C",
    "kind": "board-sign",
    "trade": "smith",
    "shows": "a black stencilled anvil with hammer and tongs on grey plank, unlettered (Project AHO)",
-   "words": "smith blacksmith forge anvil shop sign"
+   "words": "smith blacksmith forge anvil shop sign",
+   "made_for": "a smith's forge or shop",
+   "owner": {
+    "trade": "smith"
+   }
   },
   {
    "key": "Dwarfsphere.esp:52F57D",
    "kind": "board-sign",
    "trade": "fletcher or hunter",
    "shows": "a black stencilled stag over crossed arrows on grey plank, unlettered (Project AHO)",
-   "words": "fletcher hunter bows arrows shop sign"
+   "words": "fletcher hunter bows arrows shop sign",
+   "made_for": "a fletcher's or hunter's shop",
+   "owner": {
+    "trade": "fletcher"
+   }
   },
   {
    "key": "Dwarfsphere.esp:52F57E",
    "kind": "board-sign",
    "trade": "bookseller or scribe",
    "shows": "a black stencilled quill and ink on grey plank, unlettered (Project AHO)",
-   "words": "bookseller scribe books quill shop sign"
+   "words": "bookseller scribe books quill shop sign",
+   "made_for": "a bookseller's shop",
+   "owner": {
+    "trade": "bookseller"
+   }
   },
   {
    "key": "Dawn of Skyrim.esp:03E2F6",
    "kind": "picture-banner",
    "trade": "",
    "shows": "a hooded apprentice with a staff, in pale line on a blue-grey field",
-   "words": "picture cloth banner hall apprentice mage student guild hooded figure staff"
+   "words": "picture cloth banner hall apprentice mage student guild hooded figure staff",
+   "made_for": "a mages' hall or spell seller",
+   "owner": {
+    "trade": "spells"
+   }
   },
   {
    "key": "Dawn of Skyrim.esp:03E2F9",
    "kind": "picture-banner",
    "trade": "",
    "shows": "a robed mage with a staff, in pale line on a blue-grey field",
-   "words": "picture cloth banner hall mage wizard robed figure staff college guild"
+   "words": "picture cloth banner hall mage wizard robed figure staff college guild",
+   "made_for": "a mages' hall or spell seller",
+   "owner": {
+    "trade": "spells"
+   }
   },
   {
    "key": "Dawn of Skyrim.esp:03E2FD",
    "kind": "picture-banner",
    "trade": "",
    "shows": "an alchemist's flask, in pale line on a green field",
-   "words": "picture cloth banner hall alchemist alchemy flask potion shop"
+   "words": "picture cloth banner hall alchemist alchemy flask potion shop",
+   "made_for": "an alchemist's shop",
+   "owner": {
+    "trade": "alchemist"
+   }
   },
   {
    "key": "Dawn of Skyrim.esp:049E71",
    "kind": "picture-banner",
    "trade": "",
    "shows": "a horned-helm warrior with a spear and shield, in pale line on a red field",
-   "words": "picture cloth banner hall warrior fighter horned helm spear shield guild"
+   "words": "picture cloth banner hall warrior fighter horned helm spear shield guild",
+   "made_for": "a warriors' hall, barracks or guard post",
+   "owner": {
+    "words": [
+     "warrior",
+     "fighter",
+     "barracks",
+     "guard",
+     "levy",
+     "watch",
+     "garrison"
+    ]
+   }
   },
   {
    "key": "Dawn of Skyrim.esp:0588AA",
    "kind": "picture-banner",
    "trade": "",
    "shows": "a staring eye, a ritual or mystic mark, in pale line on a blue-grey field",
-   "words": "picture cloth banner hall ritual eye mystic mark cult"
+   "words": "picture cloth banner hall ritual eye mystic mark cult",
+   "made_for": "a shrine, temple or seer's house",
+   "owner": {
+    "words": [
+     "shrine",
+     "temple",
+     "seer",
+     "mystic",
+     "ritual",
+     "priest"
+    ]
+   }
   },
   {
    "key": "ArgonianLakeHouse.esl:000010",
    "kind": "argonian-disc",
    "trade": "",
    "shows": "a round woven disc on a stick frame, a spiral and a red mark painted on the weave (Mud Mother Grove)",
-   "words": "argonian woven disc wall hanging sign marker door"
+   "words": "argonian woven disc wall hanging sign marker door",
+   "made_for": "any Argonian door or stall, a native mark with no trade"
   },
   {
    "key": "ArgonianLakeHouse.esl:000011",
    "kind": "argonian-disc",
    "trade": "",
    "shows": "a round woven disc on a stick frame, painted (Mud Mother Grove)",
-   "words": "argonian woven disc wall hanging sign marker door"
+   "words": "argonian woven disc wall hanging sign marker door",
+   "made_for": "any Argonian door or stall, a native mark with no trade"
   },
   {
    "key": "ArgonianLakeHouse.esl:000019",
    "kind": "argonian-disc",
    "trade": "",
    "shows": "a round woven disc on a stick frame, painted (Mud Mother Grove)",
-   "words": "argonian woven disc wall hanging sign marker door"
+   "words": "argonian woven disc wall hanging sign marker door",
+   "made_for": "any Argonian door or stall, a native mark with no trade"
   },
   {
    "key": "ArgonianLakeHouse.esl:00003F",
    "kind": "argonian-hanging",
    "trade": "",
    "shows": "an Argonian hide banner with a claw (Mud Mother Grove): the sign of a tribe's elders' house, used for that alone",
-   "words": "argonian claw banner hide tribal"
+   "words": "argonian claw banner hide tribal",
+   "made_for": "a tribe's elders' house, over its door, and nowhere else",
+   "owner": {
+    "words": [
+     "elders"
+    ]
+   }
   },
   {
    "key": "ArgonianLakeHouse.esl:000013",
    "kind": "argonian-hanging",
    "trade": "",
    "shows": "a carved Argonian totem (Mud Mother Grove)",
-   "words": "argonian totem tribal marker"
+   "words": "argonian totem tribal marker",
+   "made_for": "any Argonian household or place: no one owner"
   },
   {
    "key": "ArgonianLakeHouse.esl:00002D",
    "kind": "argonian-hanging",
    "trade": "",
    "shows": "a bone chime hung at a threshold (Mud Mother Grove)",
-   "words": "argonian bone chime threshold door"
+   "words": "argonian bone chime threshold door",
+   "made_for": "any Argonian household or place: no one owner"
   },
   {
    "key": "King of the Murkmire.esp:01ACD5",
    "kind": "argonian-hanging",
    "trade": "",
    "shows": "a hide drum",
-   "words": "argonian drum hide tribal"
+   "words": "argonian drum hide tribal",
+   "made_for": "any Argonian household or place: no one owner"
   },
   {
    "key": "King of the Murkmire.esp:0157EC",
    "kind": "argonian-hanging",
    "trade": "",
    "shows": "a Saxhleel tapestry (King of the Murkmire)",
-   "words": "argonian saxhleel tapestry wall hanging"
+   "words": "argonian saxhleel tapestry wall hanging",
+   "made_for": "any Argonian household or place: no one owner"
   },
   {
    "key": "King of the Murkmire.esp:0157ED",
    "kind": "argonian-hanging",
    "trade": "",
    "shows": "a Saxhleel tapestry (King of the Murkmire)",
-   "words": "argonian saxhleel tapestry wall hanging"
+   "words": "argonian saxhleel tapestry wall hanging",
+   "made_for": "any Argonian household or place: no one owner"
   },
   {
    "key": "King of the Murkmire.esp:01FC6B",
    "kind": "argonian-hanging",
    "trade": "",
    "shows": "a line of bunting strung between posts (King of the Murkmire)",
-   "words": "argonian bunting flags festival market"
+   "words": "argonian bunting flags festival market",
+   "made_for": "any Argonian household or place: no one owner"
   },
   {
    "key": "King of the Murkmire.esp:0C1E5C",
    "kind": "argonian-hanging",
    "trade": "",
    "shows": "a wall basket hung with feathers (King of the Murkmire)",
-   "words": "argonian feathers wall hanging"
+   "words": "argonian feathers wall hanging",
+   "made_for": "any Argonian household or place: no one owner"
   },
   {
    "key": "King of the Murkmire.esp:4B5B24",
    "kind": "argonian-hanging",
    "trade": "",
    "shows": "a Xanmeer banner of the old Argonian ruins",
-   "words": "argonian xanmeer banner ruin ancient"
+   "words": "argonian xanmeer banner ruin ancient",
+   "made_for": "a xanmeer: its walls and door",
+   "owner": {
+    "words": [
+     "xanmeer"
+    ]
+   }
   },
   {
    "key": "Here There Be Monsters - Curse of Cipactli.esp:4B57DE",
    "kind": "argonian-hanging",
    "trade": "",
    "shows": "a Xanmeer banner (Curse of Cipactli)",
-   "words": "argonian xanmeer banner ruin ancient"
+   "words": "argonian xanmeer banner ruin ancient",
+   "made_for": "a xanmeer: its walls and door",
+   "owner": {
+    "words": [
+     "xanmeer"
+    ]
+   }
   },
   {
    "key": "Here There Be Monsters - Curse of Cipactli.esp:4B57E7",
    "kind": "argonian-hanging",
    "trade": "",
    "shows": "a long Xanmeer banner (Curse of Cipactli)",
-   "words": "argonian xanmeer long banner ruin ancient"
+   "words": "argonian xanmeer long banner ruin ancient",
+   "made_for": "a xanmeer: its walls and door",
+   "owner": {
+    "words": [
+     "xanmeer"
+    ]
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00C057",
    "kind": "embroidered-banner",
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 32)",
-   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
   },
   {
    "key": "ArgoniaOwn.esp:00C058",
    "kind": "embroidered-banner",
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 33)",
-   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
   },
   {
    "key": "ArgoniaOwn.esp:00C059",
    "kind": "embroidered-banner",
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 34)",
-   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
   },
   {
    "key": "ArgoniaOwn.esp:00C05A",
    "kind": "embroidered-banner",
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 35)",
-   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
   },
   {
    "key": "ArgoniaOwn.esp:00C05B",
    "kind": "embroidered-banner",
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 36)",
-   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
   },
   {
    "key": "ArgoniaOwn.esp:00C05C",
    "kind": "embroidered-banner",
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 37)",
-   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
   },
   {
    "key": "ArgoniaOwn.esp:00C05D",
    "kind": "embroidered-banner",
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 38)",
-   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
   },
   {
    "key": "ArgoniaOwn.esp:00C05E",
    "kind": "embroidered-banner",
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 39)",
-   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
   },
   {
    "key": "ArgoniaOwn.esp:00C05F",
    "kind": "embroidered-banner",
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 40)",
-   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
   },
   {
    "key": "ArgoniaOwn.esp:00C060",
    "kind": "embroidered-banner",
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 41)",
-   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
   },
   {
    "key": "ArgoniaOwn.esp:00C061",
    "kind": "embroidered-banner",
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 42)",
-   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
   },
   {
    "key": "ArgoniaOwn.esp:00C062",
    "kind": "embroidered-banner",
    "trade": "",
    "shows": "a cross-stitch embroidered cloth banner of a Nordic or Imperial hall (Incaendo 43)",
-   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall"
+   "words": "cross-stitch embroidered cloth banner nordic imperial foreign hall",
+   "made_for": "a Nordic or Imperial hall's colours: only a hall a foreign household runs"
   },
   {
    "key": "ArgoniaOwn.esp:00D210",
    "kind": "argonian-disc",
    "trade": "alchemist",
    "shows": "the sap seller's and alchemist's mark painted on the woven disc, hung from a beam let into a post",
-   "words": "argonian woven disc alchemist apothecary sap potions shop sign marker door"
+   "words": "argonian woven disc alchemist apothecary sap potions shop sign marker door",
+   "made_for": "an alchemist's or sap seller's shop or stall",
+   "owner": {
+    "trade": "alchemist"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D211",
    "kind": "argonian-disc",
    "trade": "smith",
    "shows": "the smith's mark painted on the woven disc, hung from a beam let into a post",
-   "words": "argonian woven disc smith blacksmith forge knapped blade shop sign marker door"
+   "words": "argonian woven disc smith blacksmith forge knapped blade shop sign marker door",
+   "made_for": "a smith's forge or shop",
+   "owner": {
+    "trade": "smith"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D212",
    "kind": "argonian-disc",
    "trade": "inn",
    "shows": "the lodge's mark painted on the woven disc, hung from a beam let into a post",
-   "words": "argonian woven disc inn tavern lodge shop sign marker door"
+   "words": "argonian woven disc inn tavern lodge shop sign marker door",
+   "made_for": "an inn or lodge: a building or stall that lets beds or mats",
+   "owner": {
+    "trade": "inn"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D213",
    "kind": "argonian-disc",
    "trade": "general",
    "shows": "the general trader's mark painted on the woven disc, hung from a beam let into a post",
-   "words": "argonian woven disc general goods trader market shop sign marker door"
+   "words": "argonian woven disc general goods trader market shop sign marker door",
+   "made_for": "a shop: a general trader, or a trade with no mark of its own",
+   "owner": {
+    "trade": "general"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D214",
    "kind": "argonian-disc",
    "trade": "spells",
    "shows": "the spell seller's mark painted on the woven disc, hung from a beam let into a post",
-   "words": "argonian woven disc spell seller magic shop sign marker door"
+   "words": "argonian woven disc spell seller magic shop sign marker door",
+   "made_for": "a spell seller's hall or stall",
+   "owner": {
+    "trade": "spells"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D215",
    "kind": "argonian-disc",
    "trade": "clothier",
    "shows": "the clothier's mark painted on the woven disc, hung from a beam let into a post",
-   "words": "argonian woven disc clothier tailor clothes shop sign marker door"
+   "words": "argonian woven disc clothier tailor clothes shop sign marker door",
+   "made_for": "a clothier's or weaver's shop",
+   "owner": {
+    "trade": "clothier"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D240",
    "kind": "trade-banner",
    "trade": "alchemist",
    "shows": "a leather trade banner carrying the sap seller's and alchemist's emblem",
-   "words": "argonian leather trade banner alchemist apothecary sap potions shop sign"
+   "words": "argonian leather trade banner alchemist apothecary sap potions shop sign",
+   "made_for": "an alchemist's or sap seller's shop or stall",
+   "owner": {
+    "trade": "alchemist"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D241",
    "kind": "trade-banner",
    "trade": "smith",
    "shows": "a leather trade banner carrying the smith's emblem",
-   "words": "argonian leather trade banner smith blacksmith forge knapped blade shop sign"
+   "words": "argonian leather trade banner smith blacksmith forge knapped blade shop sign",
+   "made_for": "a smith's forge or shop",
+   "owner": {
+    "trade": "smith"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D242",
    "kind": "trade-banner",
    "trade": "inn",
    "shows": "a leather trade banner carrying the lodge's emblem",
-   "words": "argonian leather trade banner inn tavern lodge shop sign"
+   "words": "argonian leather trade banner inn tavern lodge shop sign",
+   "made_for": "an inn or lodge: a building or stall that lets beds or mats",
+   "owner": {
+    "trade": "inn"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D243",
    "kind": "trade-banner",
    "trade": "general",
    "shows": "a leather trade banner carrying the general trader's emblem",
-   "words": "argonian leather trade banner general goods trader market shop sign"
+   "words": "argonian leather trade banner general goods trader market shop sign",
+   "made_for": "a shop: a general trader, or a trade with no mark of its own",
+   "owner": {
+    "trade": "general"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D244",
    "kind": "trade-banner",
    "trade": "spells",
    "shows": "a leather trade banner carrying the spell seller's emblem",
-   "words": "argonian leather trade banner spell seller magic shop sign"
+   "words": "argonian leather trade banner spell seller magic shop sign",
+   "made_for": "a spell seller's hall or stall",
+   "owner": {
+    "trade": "spells"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D245",
    "kind": "trade-banner",
    "trade": "clothier",
    "shows": "a leather trade banner carrying the clothier's emblem",
-   "words": "argonian leather trade banner clothier tailor clothes shop sign"
+   "words": "argonian leather trade banner clothier tailor clothes shop sign",
+   "made_for": "a clothier's or weaver's shop",
+   "owner": {
+    "trade": "clothier"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D248",
    "kind": "trade-banner",
    "trade": "alchemist",
    "shows": "a woven reed mat trade banner carrying the sap seller's and alchemist's emblem",
-   "words": "argonian woven reed mat trade banner alchemist apothecary sap potions shop sign"
+   "words": "argonian woven reed mat trade banner alchemist apothecary sap potions shop sign",
+   "made_for": "an alchemist's or sap seller's shop or stall",
+   "owner": {
+    "trade": "alchemist"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D249",
    "kind": "trade-banner",
    "trade": "smith",
    "shows": "a woven reed mat trade banner carrying the smith's emblem",
-   "words": "argonian woven reed mat trade banner smith blacksmith forge knapped blade shop sign"
+   "words": "argonian woven reed mat trade banner smith blacksmith forge knapped blade shop sign",
+   "made_for": "a smith's forge or shop",
+   "owner": {
+    "trade": "smith"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D24A",
    "kind": "trade-banner",
    "trade": "inn",
    "shows": "a woven reed mat trade banner carrying the lodge's emblem",
-   "words": "argonian woven reed mat trade banner inn tavern lodge shop sign"
+   "words": "argonian woven reed mat trade banner inn tavern lodge shop sign",
+   "made_for": "an inn or lodge: a building or stall that lets beds or mats",
+   "owner": {
+    "trade": "inn"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D24B",
    "kind": "trade-banner",
    "trade": "general",
    "shows": "a woven reed mat trade banner carrying the general trader's emblem",
-   "words": "argonian woven reed mat trade banner general goods trader market shop sign"
+   "words": "argonian woven reed mat trade banner general goods trader market shop sign",
+   "made_for": "a shop: a general trader, or a trade with no mark of its own",
+   "owner": {
+    "trade": "general"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D24C",
    "kind": "trade-banner",
    "trade": "spells",
    "shows": "a woven reed mat trade banner carrying the spell seller's emblem",
-   "words": "argonian woven reed mat trade banner spell seller magic shop sign"
+   "words": "argonian woven reed mat trade banner spell seller magic shop sign",
+   "made_for": "a spell seller's hall or stall",
+   "owner": {
+    "trade": "spells"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D24D",
    "kind": "trade-banner",
    "trade": "clothier",
    "shows": "a woven reed mat trade banner carrying the clothier's emblem",
-   "words": "argonian woven reed mat trade banner clothier tailor clothes shop sign"
+   "words": "argonian woven reed mat trade banner clothier tailor clothes shop sign",
+   "made_for": "a clothier's or weaver's shop",
+   "owner": {
+    "trade": "clothier"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D250",
    "kind": "trade-banner",
    "trade": "alchemist",
    "shows": "a crocodile hide trade banner carrying the sap seller's and alchemist's emblem",
-   "words": "argonian crocodile hide trade banner alchemist apothecary sap potions shop sign"
+   "words": "argonian crocodile hide trade banner alchemist apothecary sap potions shop sign",
+   "made_for": "an alchemist's or sap seller's shop or stall",
+   "owner": {
+    "trade": "alchemist"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D251",
    "kind": "trade-banner",
    "trade": "smith",
    "shows": "a crocodile hide trade banner carrying the smith's emblem",
-   "words": "argonian crocodile hide trade banner smith blacksmith forge knapped blade shop sign"
+   "words": "argonian crocodile hide trade banner smith blacksmith forge knapped blade shop sign",
+   "made_for": "a smith's forge or shop",
+   "owner": {
+    "trade": "smith"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D252",
    "kind": "trade-banner",
    "trade": "inn",
    "shows": "a crocodile hide trade banner carrying the lodge's emblem",
-   "words": "argonian crocodile hide trade banner inn tavern lodge shop sign"
+   "words": "argonian crocodile hide trade banner inn tavern lodge shop sign",
+   "made_for": "an inn or lodge: a building or stall that lets beds or mats",
+   "owner": {
+    "trade": "inn"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D253",
    "kind": "trade-banner",
    "trade": "general",
    "shows": "a crocodile hide trade banner carrying the general trader's emblem",
-   "words": "argonian crocodile hide trade banner general goods trader market shop sign"
+   "words": "argonian crocodile hide trade banner general goods trader market shop sign",
+   "made_for": "a shop: a general trader, or a trade with no mark of its own",
+   "owner": {
+    "trade": "general"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D254",
    "kind": "trade-banner",
    "trade": "spells",
    "shows": "a crocodile hide trade banner carrying the spell seller's emblem",
-   "words": "argonian crocodile hide trade banner spell seller magic shop sign"
+   "words": "argonian crocodile hide trade banner spell seller magic shop sign",
+   "made_for": "a spell seller's hall or stall",
+   "owner": {
+    "trade": "spells"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D255",
    "kind": "trade-banner",
    "trade": "clothier",
    "shows": "a crocodile hide trade banner carrying the clothier's emblem",
-   "words": "argonian crocodile hide trade banner clothier tailor clothes shop sign"
+   "words": "argonian crocodile hide trade banner clothier tailor clothes shop sign",
+   "made_for": "a clothier's or weaver's shop",
+   "owner": {
+    "trade": "clothier"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D258",
    "kind": "trade-banner",
    "trade": "alchemist",
    "shows": "a snakeskin trade banner carrying the sap seller's and alchemist's emblem",
-   "words": "argonian snakeskin trade banner alchemist apothecary sap potions shop sign"
+   "words": "argonian snakeskin trade banner alchemist apothecary sap potions shop sign",
+   "made_for": "an alchemist's or sap seller's shop or stall",
+   "owner": {
+    "trade": "alchemist"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D259",
    "kind": "trade-banner",
    "trade": "smith",
    "shows": "a snakeskin trade banner carrying the smith's emblem",
-   "words": "argonian snakeskin trade banner smith blacksmith forge knapped blade shop sign"
+   "words": "argonian snakeskin trade banner smith blacksmith forge knapped blade shop sign",
+   "made_for": "a smith's forge or shop",
+   "owner": {
+    "trade": "smith"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D25A",
    "kind": "trade-banner",
    "trade": "inn",
    "shows": "a snakeskin trade banner carrying the lodge's emblem",
-   "words": "argonian snakeskin trade banner inn tavern lodge shop sign"
+   "words": "argonian snakeskin trade banner inn tavern lodge shop sign",
+   "made_for": "an inn or lodge: a building or stall that lets beds or mats",
+   "owner": {
+    "trade": "inn"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D25B",
    "kind": "trade-banner",
    "trade": "general",
    "shows": "a snakeskin trade banner carrying the general trader's emblem",
-   "words": "argonian snakeskin trade banner general goods trader market shop sign"
+   "words": "argonian snakeskin trade banner general goods trader market shop sign",
+   "made_for": "a shop: a general trader, or a trade with no mark of its own",
+   "owner": {
+    "trade": "general"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D25C",
    "kind": "trade-banner",
    "trade": "spells",
    "shows": "a snakeskin trade banner carrying the spell seller's emblem",
-   "words": "argonian snakeskin trade banner spell seller magic shop sign"
+   "words": "argonian snakeskin trade banner spell seller magic shop sign",
+   "made_for": "a spell seller's hall or stall",
+   "owner": {
+    "trade": "spells"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D25D",
    "kind": "trade-banner",
    "trade": "clothier",
    "shows": "a snakeskin trade banner carrying the clothier's emblem",
-   "words": "argonian snakeskin trade banner clothier tailor clothes shop sign"
+   "words": "argonian snakeskin trade banner clothier tailor clothes shop sign",
+   "made_for": "a clothier's or weaver's shop",
+   "owner": {
+    "trade": "clothier"
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00D261",
    "kind": "board-sign",
    "trade": "factor",
    "shows": "the Topal Bay Company's dark ship on a blank board",
-   "words": "topal bay company ship factor board sign"
+   "words": "topal bay company ship factor board sign",
+   "made_for": "the Topal Bay Company's factor's house",
+   "owner": {
+    "faction": "Topal Bay Company",
+    "words": [
+     "topal bay company",
+     "factor"
+    ]
+   }
   },
   {
    "key": "ArgoniaOwn.esp:00C3DD",
    "kind": "board-sign",
    "trade": "inn",
    "shows": "a tankard, a loaf and wheat painted on a hanging board",
-   "words": "inn tavern sign board imperial nordic timber"
+   "words": "inn tavern sign board imperial nordic timber",
+   "made_for": "an inn or lodge: a building or stall that lets beds or mats",
+   "owner": {
+    "trade": "inn"
+   }
   }
  ]
 }

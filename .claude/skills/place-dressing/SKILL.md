@@ -184,13 +184,35 @@ of a village's or camp's outdoors.
 Whose a place, a hall or a quarter is, and whether it shows at all, is the design's call (`place-design`, Who
 runs it); this section hangs what the call gives.
 
-Signs and banners say who holds a ground and what a door offers. A faction's banner says whose ground, hall, camp or
-ship this is; a trade's sign (a woven disc, a trade banner or a board) says what a door offers. A town, fort, camp or
-ship has no mark of its own: no disc and no banner is ever hung as "the town's" or "the place's" mark. A way in's
-threshold carries the banner of the faction whose place it is, where one holds it, and none where none does; each
-trader, smith, inn and healer by a way's street has its trade's sign within 10 m of its door, facing the street
-(town-approaches.md; the approach check's A6). Decide where, which and how many case by case, from the record, its
-people and its stories.
+Signs and banners say who runs a ground and what a door offers. Every piece is hung only for what it was made for:
+its palette row's `made_for`, shown in the piece index, says whose it is (one faction, one trade, one kind of house,
+or any household). A faction's banner is never a place's general dressing, and a trade's sign never marks another
+trade.
+
+- **The faction that runs the place** (the place record's holder, or its `state` influence: the Xeech-Leel at
+  Helstrom, the Archwardens at a fort they garrison) flies its banner on the ways in, flanking each gate and on the
+  road out, at its seat of power and at the place's civic buildings (a council house, a levy's or guard's post, a
+  jail, a keep).
+- **Another faction** hangs its banner on its own hall, post, ship, camp or stall: a room the place's influences give
+  it (`hall`), or one whose design row names it as theirs. Where several factions share a place, each area flies
+  whoever runs it.
+- **A trade's sign** (a woven disc, a trade banner, a board) hangs within 10 m of the door or stall of that trade,
+  facing the street: a lodge's mark where someone lets a bed or a mat, an inn board on an inn. Each trader, smith, inn
+  and healer by a way's street has one (town-approaches.md; the approach check's A6).
+- **No town has a mark of its own**: no disc or banner is hung as "the town's" or "the place's". A state's banner is a
+  faction's banner.
+
+Within that, where, which and how many is decided case by case from the record, its people and its stories. Skyrim's
+measure is a guide, never a quota (Skyrim.esm, a hold's banner): on the road out 0 to 6 (Whiterun 6, Riften 4);
+outside the ruler's hall 0 to 6 a door, 2 at most halls; inside it 2 (Morthal, Dawnstar) to about 55 (Dragonsreach);
+a barracks, jail or guard post 1 to 5; the street 0 to 12 (Solitude), none at Windhelm and Markarth; shops, homes and
+inns none. A fort flies 0 to 2 at its gate or keep door, 1 to 4 high on its walls and towers, most inside its keep,
+none in its yard; a war camp 3 at its tents. A guild or temple flies its own banner on its own hall only (Jorrvaskr,
+the Temple of Mara, the Thieves Guild's cistern).
+
+`python -m tools.places owners <place>` prints every hung piece not tied to its owner, and `--list` what each one is
+tied to; the draft check fails an untied one. A new owner the records need a banner for (a state, an order, a
+company) gets one made by the skill `banner-make`; a piece is never taken over for another owner.
 
 Street name signs are a choice the design makes from what the place should feel like: an ordered city (Gideon,
 Archon) may name its streets on posts; an organic, mysterious one (Helstrom) has none, and a walker finds his way by
@@ -215,7 +237,8 @@ Place the palette's piece; the name comes with it.
 **The kinds, what each is, and what it tends to say to a player.**
 
 - *Faction banner* (`ArgoniaBanner<Faction>`, ours): a faction's emblem dyed into cloth. Says this ground, hall, camp
-  or ship is the faction's. Its index row gives whose it is and where the faction's story puts it. A faction's
+  or ship is the faction's. Its index row gives whose it is (`made_for`) and where the faction's story puts it; the
+  Xeech-Leel's is the state's. A faction's
   nature is in its story line: the Eelskins and the Chainbreakers are secret and their banner is a scratched mark
   that is found close to; a banner in the open tells the player what the story may want kept hidden. The
   Toh-Reel-Ka and the Shadowscales have no banner.

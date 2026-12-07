@@ -154,7 +154,11 @@
     "key": "ArgoniaOwn.esp:00D210",
     "txst": "ArgoniaOwn.esp:00D200",
     "candidate": "sap.v1.png",
-    "finish": {}
+    "finish": {},
+    "made_for": "an alchemist's or sap seller's shop or stall",
+    "owner": {
+     "trade": "alchemist"
+    }
    },
    {
     "id": "disc-smith",
@@ -167,6 +171,10 @@
     "finish": {
      "accent_hue": "cool",
      "accent": 0.7
+    },
+    "made_for": "a smith's forge or shop",
+    "owner": {
+     "trade": "smith"
     }
    },
    {
@@ -177,7 +185,11 @@
     "key": "ArgoniaOwn.esp:00D212",
     "txst": "ArgoniaOwn.esp:00D202",
     "candidate": "lodge.v1.png",
-    "finish": {}
+    "finish": {},
+    "made_for": "an inn or lodge: a building or stall that lets beds or mats",
+    "owner": {
+     "trade": "inn"
+    }
    },
    {
     "id": "disc-trader",
@@ -187,7 +199,11 @@
     "key": "ArgoniaOwn.esp:00D213",
     "txst": "ArgoniaOwn.esp:00D203",
     "candidate": "trader.v1.png",
-    "finish": {}
+    "finish": {},
+    "made_for": "a shop: a general trader, or a trade with no mark of its own",
+    "owner": {
+     "trade": "general"
+    }
    },
    {
     "id": "disc-spells",
@@ -199,6 +215,10 @@
     "candidate": "spells.v1.png",
     "finish": {
      "accent": 0.9
+    },
+    "made_for": "a spell seller's hall or stall",
+    "owner": {
+     "trade": "spells"
     }
    },
    {
@@ -211,6 +231,10 @@
     "candidate": "clothier.v1.png",
     "finish": {
      "thicken": 3.0
+    },
+    "made_for": "a clothier's or weaver's shop",
+    "owner": {
+     "trade": "clothier"
     }
    }
   ],
@@ -232,42 +256,66 @@
      "edid": "ArgoniaTradeBanner{Material}Sap",
      "name": "Trade banner, {material}: sap seller and alchemist",
      "stencil": "stencil-sap.v1.png",
-     "fill": true
+     "fill": true,
+     "made_for": "an alchemist's or sap seller's shop or stall",
+     "owner": {
+      "trade": "alchemist"
+     }
     },
     {
      "trade": "smith",
      "n": 1,
      "edid": "ArgoniaTradeBanner{Material}Smith",
      "name": "Trade banner, {material}: smith (stone-smith)",
-     "stencil": "stencil-smith.v1.png"
+     "stencil": "stencil-smith.v1.png",
+     "made_for": "a smith's forge or shop",
+     "owner": {
+      "trade": "smith"
+     }
     },
     {
      "trade": "lodge",
      "n": 2,
      "edid": "ArgoniaTradeBanner{Material}Lodge",
      "name": "Trade banner, {material}: lodge (inn)",
-     "stencil": "stencil-lodge.v1.png"
+     "stencil": "stencil-lodge.v1.png",
+     "made_for": "an inn or lodge: a building or stall that lets beds or mats",
+     "owner": {
+      "trade": "inn"
+     }
     },
     {
      "trade": "trader",
      "n": 3,
      "edid": "ArgoniaTradeBanner{Material}Trader",
      "name": "Trade banner, {material}: general trader",
-     "stencil": "stencil-trader.v1.png"
+     "stencil": "stencil-trader.v1.png",
+     "made_for": "a shop: a general trader, or a trade with no mark of its own",
+     "owner": {
+      "trade": "general"
+     }
     },
     {
      "trade": "spells",
      "n": 4,
      "edid": "ArgoniaTradeBanner{Material}Spells",
      "name": "Trade banner, {material}: spell seller",
-     "stencil": "stencil-spells.v1.png"
+     "stencil": "stencil-spells.v1.png",
+     "made_for": "a spell seller's hall or stall",
+     "owner": {
+      "trade": "spells"
+     }
     },
     {
      "trade": "clothier",
      "n": 5,
      "edid": "ArgoniaTradeBanner{Material}Clothier",
      "name": "Trade banner, {material}: clothier",
-     "stencil": "stencil-clothier.v1.png"
+     "stencil": "stencil-clothier.v1.png",
+     "made_for": "a clothier's or weaver's shop",
+     "owner": {
+      "trade": "clothier"
+     }
     }
    ],
    "materials": {
@@ -526,7 +574,15 @@
      0.0,
      8.4
     ]
-   ]
+   ],
+   "made_for": "the Topal Bay Company's factor's house",
+   "owner": {
+    "faction": "Topal Bay Company",
+    "words": [
+     "topal bay company",
+     "factor"
+    ]
+   }
   }
  }
 }

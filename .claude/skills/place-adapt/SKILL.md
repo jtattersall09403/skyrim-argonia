@@ -23,9 +23,10 @@ The first thing done to a carried source, outside and in every room, before any 
 belong to another culture than this place's (Nordic, Imperial, Orcish, Dwemer: fur beds and fur-covered bedrolls,
 Nordic furniture, banners, some torches, lanterns and lamp posts) are swapped by hand for pieces we already hold
 that fit who lives here. A source's banner or sign that says the wrong thing for our place (another power's banner,
-a Nordic shop board) is swapped for the piece of the sign palette that says the right thing at its scale (a
-faction's banner, a trade's mark or banner, a household's hanging), or goes where nothing belongs there
-(`search palette`; `place-dressing`, Banners and signs). It is judgement, done looking, never a table or a script
+a Nordic shop board) is swapped for the piece of the sign palette that says the right thing at its scale (the
+banner of the faction that runs that spot, a trade's mark or banner where that trade is plied, a household's
+hanging), or goes where nothing belongs there; a piece is swapped in only for what it was made for, its `made_for`
+in the piece index, never as dressing (`search palette`; `place-dressing`, Banners and signs). It is judgement, done looking, never a table or a script
 run over the place.
 
 1. Know the place: its record (`place_card`), its region and culture (`place` and `region_people`), who lives there

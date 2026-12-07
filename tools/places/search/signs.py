@@ -3,7 +3,8 @@ count of a source place's signs and banners by kind as a comparator.
 
 A base is a sign when its own words name one (sign, banner, tapestry, bunting, flag, pennant, wall hanging) or when it
 is in the palette (newworld/sources/art/sign-palette.json, and the factions' banners of faction-banners.json). Its
-descriptor gains a plain phrase: a road sign is a way marker; a shop sign names its trade from the words of its editor
+descriptor gains a plain phrase, with what the piece was made for (its row's `made_for`; tools/places/owners.py checks a
+hung one against it): a road sign is a way marker; a shop sign names its trade from the words of its editor
 id and model (smith, alchemist, inn, general trader, ...); a palette piece adds what it shows and its kind. The same
 words join the row's lexical words (`tags`), so "smith sign" finds a blacksmith's board before a road sign.
 
@@ -56,6 +57,7 @@ def palette() -> dict[str, dict]:
     if FACTION.exists():
         for p in json.loads(FACTION.read_text()).get("pieces", []):
             out.setdefault(p["key"], {"kind": "faction-banner", "trade": "", "shows": f"{p['faction']}: {p['look']}",
+                                      "made_for": p.get("made_for", ""),
                                       "words": "faction banner emblem argonian",
                                       "says": f"{p['faction']}'s banner, {'hung openly' if p['shown'] == 'open' else 'a secret faction: its mark is hidden'}"})
     return out
@@ -93,6 +95,8 @@ def sign_words(b: dict) -> tuple[bool, str, list[str]]:
     parts = ["a sign or banner, a marker of whose a place is or what is plied there"]
     if pal:
         parts += [pal.get("says", ""), "it shows " + pal.get("shows", "")]
+        if pal.get("made_for"):
+            parts.append("made for " + pal["made_for"])
     if trade:
         parts.append(f"shop sign of the {trade} trade")
     if culture:
@@ -127,7 +131,8 @@ def list_palette(kind: str | None = None) -> list[str]:
         for k, p in sorted(by[kd], key=lambda x: (x[1].get("trade") or "", x[0])):
             r = rows.get(k)
             lines.append(f"  {k}  {r.get('edid') if r else '(not in the index)'}  "
-                         f"{('[' + p['trade'] + '] ') if p.get('trade') else ''}{p.get('shows', '')}")
+                         f"{('[' + p['trade'] + '] ') if p.get('trade') else ''}{p.get('shows', '')}"
+                         f"{('  -- made for ' + p['made_for']) if p.get('made_for') else ''}")
     return lines
 
 

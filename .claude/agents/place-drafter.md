@@ -16,7 +16,9 @@ the skill for each step.
 - Signs and banners are yours to use: the faction banners, the Argonian trade marks and trade banners, the Dunmer
   shop banners, the boards and the Argonian hangings (`python -m tools.places search palette`). Think about the place
   as a whole and at every scale (the place, its locales, its single things) and decide what it needs, as swaps of the
-  source's pieces and as pieces placed fresh (`place-dressing`, Banners and signs).
+  source's pieces and as pieces placed fresh, each only for what it was made for: a faction's banner on what that
+  faction runs, a trade's sign at that trade (`place-dressing`, Banners and signs; `python -m tools.places owners
+  <place>`).
 - Your context compacts itself as it fills, and the lead continues you with your history intact. Running short of
   room is never a reason to stop or hand over. Keep the place's `STATE.md` (at most 50 lines, current truth: what
   the place is, what is done, the last check verdicts, what is next, decisions made) beside its notes, and update

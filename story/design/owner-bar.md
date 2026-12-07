@@ -121,6 +121,9 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   glossed (OR 2026-11-16).
 - Each line has about as many quests as a guild of Morrowind's or Skyrim's. Between them the factions have a seat
   or a branch in every major city (OR 2026-11-16).
+- A faction's banner hangs only on what the records give that faction (its hall, post, ship, camp or stall), never
+  as a town's dressing or at a town it does not rule; a faction or ruler the records need a banner for gets one made
+  (OR 2026-12-07).
 - In the three-way rivalry the player is shut out of the other two at some point, and late in the line chooses
   which rival to side with against the third. The Lampbearers' last case has a very hard Speech check that avoids the
   choice (OR 2026-11-16).

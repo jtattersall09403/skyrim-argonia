@@ -670,7 +670,16 @@
      "ArgonianRace": 13
     },
     "why": {}
-   }
+   },
+   "influences": [
+    {
+     "faction": "The Veesa-Teeleel elders",
+     "role": "governs",
+     "what": "the town's own elders, not the Vicecanons",
+     "tier": "EXTRAPOLATED",
+     "source": "the place record's held_by (newworld/sources/research/places/northwest.json, jal-veesa)"
+    }
+   ]
   },
   {
    "id": "fort-willowmoth",

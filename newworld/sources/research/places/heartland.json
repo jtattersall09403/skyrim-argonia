@@ -461,7 +461,62 @@
      "ArgonianRace": 105
     },
     "why": {}
-   }
+   },
+   "influences": [
+    {
+     "faction": "The Xeech-Leel",
+     "role": "state",
+     "what": "the party that rules Black Marsh has its seat and council here, in the Council House; the city carries its banner at its ways in, its seats of power and its civic buildings",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §1 'Where its seat is' (binding: the seat is Helstrom) and 'The state' (Root Talk at Helstrom the founding promise); the banner's spots: owner, chat, 2026-12-07"
+    },
+    {
+     "faction": "The Helstrom assembly",
+     "role": "governs",
+     "what": "the standing assembly of interior naheesh and tree-minders decides the city's business by consensus; the party's seat is lodged in the city and tolerated by it",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §4 'Helstrom — the interior capital' (Who runs it)"
+    },
+    {
+     "faction": "The Helstrom assembly",
+     "role": "guards",
+     "what": "a tribal levy answerable to the assembly mans the city's watch",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §4 'Helstrom — the interior capital' (the dangerous city guard)"
+    },
+    {
+     "faction": "The Xeech-Leel",
+     "role": "hall",
+     "what": "the Council House of the Xeech-Leel, its Wardens' Quarters and its strongroom",
+     "spaces": [
+      "XeechLeelCouncilHouse",
+      "XeechLeelWardensQuarters",
+      "XeechLeelStrongroom"
+     ],
+     "tier": "EXTRAPOLATED",
+     "source": "newworld/places/helstrom/design.md 'Who runs what'"
+    },
+    {
+     "faction": "The Sisei-Xul",
+     "role": "hall",
+     "what": "the Tree-Minders' Hall, the order's mother hall",
+     "spaces": [
+      "01BlackRoseJail"
+     ],
+     "tier": "EXTRAPOLATED",
+     "source": "story/design/quests/lines/sisei-xul.md:34"
+    },
+    {
+     "faction": "The Chainbreakers",
+     "role": "hall",
+     "what": "the safe house in Ruusa-Wan's House, a hidden room",
+     "spaces": [
+      "ChainbreakersSafeHouse"
+     ],
+     "tier": "EXTRAPOLATED",
+     "source": "story/design/quests/lines/chainbreakers-newworld.md:215"
+    }
+   ]
   },
   {
    "id": "korydon",
