@@ -208,7 +208,7 @@ general.md's table of dramatic jobs, not scripted.
       turns on the player by his own line (`speaker_hostile`).
     - **A captive** is `held: true` in a cage or bonds: she stays on her spot through any fight. Her cage is Skyrim's
       named cage door with the cage's own frame (so the Open prompt shows), set on the ground with its door in its own
-      doorway at the cage's origin and turn, and its lock has a key that no one carries, or she opens it herself. A captive the player frees carries `freed: {stage, to}`: from that stage she walks out by the cage door
+      doorway at the cage's origin and turn, and its lock always has a key, which the record names and places on the person who carries it (with no key she opens it herself; the builder refuses a keyless cage lock). A captive the player frees carries `freed: {stage, to}`: from that stage she walks out by the cage door
       to `to`, a marker past the place's edge, and the ending switches her off.
 12. **True of the built world.** Every place, person and thing the record or a line mentions is a placement or stands
     there in the census; a place is called what its building reads as; a person's work is work they are seen doing.

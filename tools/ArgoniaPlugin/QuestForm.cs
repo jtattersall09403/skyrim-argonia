@@ -80,6 +80,7 @@ static class QuestForm
     // Bethesda's caged prisoner's stand (dunFellglow_CagedPrisonerStandStill): its interrupts are the held stay's, so no
     // fight nearby, hello or corpse takes a held person off her stay to watch it
     public static readonly FormKey CagedStand = FormKey.Factory("09362C:Skyrim.esm");
+    public static readonly FormKey CageDoor = FormKey.Factory("0AA043:Skyrim.esm");   // MetalCageDoor01
     public const string StagesScript = "ARG_QuestStages", LineScript = "ARG_LineEffects", AliasScript = "ARG_AliasEffects";
     public static readonly string FormIdsPath = Environment.GetEnvironmentVariable("QUESTFORM_IDS") ?? "plugin/questform-formids.json";
     public const string Kind = "questform";
@@ -1101,6 +1102,10 @@ static class QuestForm
                 if (!c.Mods.Append(c.Mod).Any(m => m.Keys.Any(x => x.FormKey == kk))) throw c.No("lock", $"{r.Id}: its key {kid} is no key item");
                 key = kk;
             }
+            // a cage's lock always has a key, and the record says who carries it: with none, an actor may unlock it, so a
+            // captive whom a fight reaches opens her own cage (Bethesda's locked cages are all keyed)
+            if (key == null && r.Kind == "door" && (o.Base.FormKey == CageDoor || before?.Base.FormKey == CageDoor))
+                throw c.No("lock", $"{r.Id}: a cage's lock has no key; state its key and who carries it");
             if (before?.Lock is { } was && ((int)was.Level & 0xFF) == ((int)level & 0xFF) && (was.Key.IsNull ? null : (FormKey?)was.Key.FormKey) == key) throw c.No("lock", $"{r.Id}: the lock states what the reference already has");
             var ld = new LockData { Level = level };
             if (key is { } kv) ld.Key.SetTo(kv);
