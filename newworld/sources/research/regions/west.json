@@ -43,7 +43,7 @@
     },
     {
      "aspect": "history",
-     "text": "Barsaebic Ayleids, Kothringi and Imperial settlers each built here. The Kothringi died in the Knahaten Flu, and the Imperial garrisons left at the secession; Gideon alone kept the Imperial courthouse.",
+     "text": "Barsaebic Ayleids, Kothringi and Imperial settlers each built here. The Kothringi died in the Knahaten Flu; the Imperial garrisons left at the secession. Only Gideon's people went on using their Imperial courthouse.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -67,7 +67,7 @@
     },
     {
      "aspect": "present",
-     "text": "Gideon's council holds the dry land and the Archwardens hold Fort Silvermoth on the south road. The rest is mangrove, and it is crossed only by the Blackwood Way and the delta channels.",
+     "text": "Gideon's council governs the dry land and an Archwarden garrison mans Fort Silvermoth on the south road. The rest is mangrove; only the Blackwood Way and the delta channels cross it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -265,7 +265,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A region of river forks and low banks between Gideon and the interior, held by Naka-Desh river-folk and a handful of traders.",
+     "text": "A region of river forks and low banks between Gideon and the interior, where Naka-Desh river-folk and a handful of traders live.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -309,7 +309,7 @@
     },
     {
      "aspect": "present",
-     "text": "Gul-Tej holds the road; the Naka-Desh keep their stations; Paatru camps hunt the west edge.",
+     "text": "The trader families of Gul-Tej control the road; the Naka-Desh man their stations; Paatru hunters from the camps range along the west edge.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -679,7 +679,7 @@
     },
     {
      "aspect": "look",
-     "text": "The bay shows grey-green water, a mangrove coast and sandbars along its shores.",
+     "text": "The bay's water is grey-green. A mangrove coast and sandbars line its shores.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -796,7 +796,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "An island west of Gideon holding the Archwardens' lookout and a smugglers' cache.",
+     "text": "Aphon Isle lies west of Gideon. The Archwardens have a lookout on it; smugglers have a cache there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -838,7 +838,7 @@
     },
     {
      "aspect": "present",
-     "text": "The Archwardens' customs watch holds the belvedere and the smugglers hold the cave.",
+     "text": "The Archwardens' customs watch mans the belvedere. The smugglers use the cave as their base.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1029,7 +1029,7 @@
   },
   {
    "id": "banujha-basin",
-   "summary": "The Banujha Basin is the wet interior behind Soulrest, held by the Mine-Burner tribes who burned the Imperial mines in 3E 427.",
+   "summary": "The Banujha Basin is the wet interior behind Soulrest. It is the country of the Mine-Burner tribes, who burned the Imperial mines in 3E 427.",
    "landform": "flooded basin and river maze",
    "elevation_floor_m": 5.0,
    "elevation_summit_m": 22.0,
@@ -1071,7 +1071,7 @@
     },
     {
      "aspect": "history",
-     "text": "Imperial mines and timber concessions here were destroyed by the tribes in 3E 427; the Mine-Burners have held it since.",
+     "text": "In 3E 427 the tribes destroyed the Imperial mines and timber concessions here; the Mine-Burners have controlled the basin ever since.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -1098,7 +1098,7 @@
     },
     {
      "aspect": "present",
-     "text": "Jarecai's council rules; Soulrest depends on the basin's Hist for hatching and burial; the Chime-Keepers hold Oeneas.",
+     "text": "Jarecai's council rules. The people of Soulrest depend on the basin's Hist for hatching and burial. Oeneas is a Chime-Keeper hamlet.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

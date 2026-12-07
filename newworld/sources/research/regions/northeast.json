@@ -72,7 +72,7 @@
     },
     {
      "aspect": "present",
-     "text": "In 4E 201 the jungle is the Stone-Sleepers' home country, with Tsonac as capital and the Warden forts, camps and posts stand round Thorn at its coastal edge.",
+     "text": "In 4E 201 the jungle is the home country of the Stone-Sleepers, whose capital is Tsonac. At its coastal edge the Warden forts, camps and posts stand round Thorn.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -150,7 +150,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The sky-blue people hold their city's Hist to be asleep; hamlets keep cairns for it, while the Root-Folk keep their own trees.",
+     "text": "The sky-blue people believe that their city's Hist is asleep. In the hamlets they look after cairns for it, while the Root-Folk tend their own trees.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -308,7 +308,7 @@
   },
   {
    "id": "chixathe-mesa",
-   "summary": "Chixathe Mesa is a high, dry, flat-topped upland south of the Arnesian Jungle, with cliff edges, quarries and chalk pits, Velothi ruins and a Sarpa-held western edge. It is the quarry country of the Stone-Sleepers and the Wardens.",
+   "summary": "Chixathe Mesa is a high, dry, flat-topped upland south of the Arnesian Jungle. It has cliff edges, quarries and chalk pits, Velothi ruins and Sarpa country along its western side. It is the quarry country of the Stone-Sleepers and the Wardens.",
    "landform": "Flat-topped mesas with cliff sides, cut by rivers, with quarries and chalk faces",
    "elevation_floor_m": 10.0,
    "elevation_summit_m": 110.0,
@@ -429,7 +429,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Chixathe Mesa yields quarried stone, chalk and lime, hides and books, sent off the mesa to Thorn and the river towns.",
+     "text": "Quarried stone, chalk and lime, hides and books come from Chixathe Mesa. They go down off the mesa to Thorn and the river towns.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -455,7 +455,7 @@
     },
     {
      "aspect": "faith",
-     "text": "A mix of Hist customs. The Sarpa keep their own tree beyond the edge, the Stone-Sleepers raise cairns for Tsonac's sleeping Hist and the Agaceph read their mission books at hatchings.",
+     "text": "A mix of Hist customs. The Sarpa tend their own tree beyond the edge. The Stone-Sleepers raise cairns for Tsonac's sleeping Hist; the Agaceph read their mission books at hatchings.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

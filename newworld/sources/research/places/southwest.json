@@ -4,13 +4,13 @@
    "id": "soulrest",
    "name": "Soulrest",
    "status": "inhabited",
-   "held_by": "A merchant council, the ex-Imperial civil office and river interests, in an unresolved contest; the Banujha tribes hold the hatching grounds",
+   "held_by": "A merchant council, the ex-Imperial civil officials and the river traders, still contesting the city; the Banujha tribes control the hatching grounds",
    "population": 90,
    "footprint_radius_m": 300,
    "siting": "coast",
    "danger_band_id": "D0",
    "importance": 5,
-   "summary": "Soulrest is Black Marsh's Third Era capital and its only city on the Topal Bay and Southern Sea corner, a port with no empire left to serve. Its government quarter is half unused, the mixed population lives off sea trade, salvage and the hidden channel of Red Bramman and three groups contest who rules.",
+   "summary": "Soulrest is Black Marsh's Third Era capital and its only city on the Topal Bay and Southern Sea corner. It was a port of the Empire, but the Empire is gone. Half of its government quarter is unused. Its mixed population lives off sea trade, salvage and the hidden channel of Red Bramman. Three groups contest who rules the city.",
    "lore_page": "Lore:Soulrest",
    "statement_tier_id": "CANON_DERIVED",
    "aliases": [],
@@ -57,7 +57,7 @@
     },
     {
      "aspect": "present",
-     "text": "A merchant council, the ex-Imperial civil apparatus with no sovereign and the mangrove-river interests contest the city, in the unexplained 'struggle for regional hegemony', while the interior mine-burning tribes hold the hatching grounds. The government quarter is half empty and repurposed. The city has no Hist, so its Argonians hatch, name and bury inland in Banujha country.",
+     "text": "A merchant council, the officials of the former Imperial civil service, who serve no sovereign, and the traders of the mangrove rivers all contest the city. Their contest is the 'struggle for regional hegemony', whose cause has not been explained. Meanwhile the mine-burning tribes of the interior control the hatching grounds. The government quarter is half empty, with some of its buildings put to other uses. The city has no Hist, so its Argonians hatch, name and bury inland in Banujha country.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -121,7 +121,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Sithis and the Hist through the interior tribes' trees; Imperial-descended families keep the Nine in small shrines; Khajiit sailors keep the moons. A Brotherhood of Seth presence is known and stays hidden.",
+     "text": "The city's Argonians worship Sithis and the Hist through the interior tribes' trees. Families of Imperial descent honour the Nine in small shrines. Khajiit sailors worship the moons. The townsfolk know that the Brotherhood of Seth is present, but its members stay hidden.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -165,7 +165,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Inside the gates guards keep order; threats are theft, smugglers' feuds and a visitor carrying the wrong cargo. The landward burn-scar is gas and dead timber; the inland tribes are hostile to coast officials.",
+     "text": "Guards police the streets inside the gates. The threats there are theft, smugglers' feuds and carrying the wrong cargo. On the landward side lies a burn-scar of gas and dead timber. The inland tribes are hostile to officials from the coast.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -187,7 +187,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A faction contest for the council, a hidden mangrove landing to find, derelict Imperial mines to enter, the hatching-ground leverage that the Banujha tribes hold over the city and control of smuggling through Red Bramman's channel.",
+     "text": "A faction contest for the council, a hidden mangrove landing to find, derelict Imperial mines to enter, the Banujha tribes' power over the city through the hatching grounds and control of smuggling through Red Bramman's channel.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -358,7 +358,7 @@
    "siting": "island",
    "danger_band_id": "D0",
    "importance": 5,
-   "summary": "Blackrose is a lake-island city where three rivers meet, ringed by stilt districts and boardwalks over the water. It is the hinge of the south, tolling everything that moves between Murkwood, Oliis Bay, eastern Blackwood and Bramman's river. Its people are the oddest mix in the province and trust no institution.",
+   "summary": "Blackrose is a lake-island city where three rivers meet, ringed by stilt districts and boardwalks over the water. The rulers of the island core collect a toll on everything that moves between Murkwood, Oliis Bay, eastern Blackwood and Bramman's river, which makes the city the hinge of the south. Its people are the oddest mix in the province and trust no institution.",
    "lore_page": "Lore:Blackrose",
    "statement_tier_id": "CANON_DERIVED",
    "aliases": [],
@@ -387,7 +387,7 @@
     },
     {
      "aspect": "history",
-     "text": "Built by the Lilmothiit; Kothringi and Yespest lived nearby. Red Bramman's bandit kingdom stood here around 1E 1033. The Imperial rebuild followed 1E 2837; the 2E rumoured it ruined; the city raised an army against the Third Empire and was broken by the battlemage Welloc's vampiric cloud.",
+     "text": "The Lilmothiit built it; the Kothringi and Yespest lived nearby. Red Bramman's bandit kingdom stood here around 1E 1033. The Imperials rebuilt it after 1E 2837. In the Second Era it was rumoured to be in ruins. Its people later raised an army against the Third Empire, which the battlemage Welloc broke with his vampiric cloud.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -409,7 +409,7 @@
     },
     {
      "aspect": "present",
-     "text": "Functioning but diminished, with ruined and rebuilt quarters of several ages and old siege earthworks in the marsh from Welloc's campaign. The island core holds the toll and the hatching. Its Hist lies drowned in the lake, reached only by boat and dive.",
+     "text": "The city still works, but it is diminished. Its quarters come from several ages, some ruined and some rebuilt. Old siege earthworks from Welloc's campaign lie in the marsh. The toll and the hatching are run from the island core. Its Hist lies drowned in the lake, and boats and divers are the only way to reach it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -472,7 +472,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Hist drowned in the lake, with the island core controlling hatching and naming; Sithis shrines on the boardwalks; a Lilmothiit-era sense of the ground as owned by the dead.",
+     "text": "The Hist lies drowned in the lake. The island core's government decides hatching and naming. There are shrines to Sithis on the boardwalks. The townsfolk still share a feeling from the Lilmothiit era that the dead own the ground.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -515,7 +515,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Inside, guarded and watchful; the lake margins hold gar and crocodilians; the boardwalks' feuds are real. The marsh around has rebel earthworks, Lilmothiit dens and Rose-bred outlaws on the roads.",
+     "text": "The city is guarded and watchful inside. Gar and crocodilians live along the lake margins. The feuds on the boardwalks are real. In the marsh around the city lie rebel earthworks and Lilmothiit dens. Outlaws bred at the Rose are on the roads.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -663,7 +663,7 @@
     },
     {
      "kind": "shrine-blessing",
-     "detail": "the drowned Blackrose Hist, reached by diving: a blessing of the Hist (Waterbreathing for eight hours)",
+     "detail": "Waterbreathing for eight hours, a blessing given by the drowned Blackrose Hist to those who dive down to it",
      "count": 1
     },
     {
@@ -693,7 +693,7 @@
    "siting": "inland",
    "danger_band_id": "D4",
    "importance": 4,
-   "summary": "The Rose is the Second Empire's fortress prison, built in a day from the ruins of Lilmothiit Blackrose. In 4E 201 it is held by the prison-born Blackguards' heirs under a Naga raj-kaal, and its drowned lower levels hold the risen dead of its old inmates.",
+   "summary": "The Rose is the Second Empire's fortress prison, built in a day from the ruins of Lilmothiit Blackrose. In 4E 201 the prison-born heirs of the Blackguards live in it under a Naga raj-kaal. The risen dead of its old inmates haunt its drowned lower levels.",
    "lore_page": "Lore:Blackrose Prison",
    "statement_tier_id": "CANON_DERIVED",
    "aliases": [
@@ -739,7 +739,7 @@
     },
     {
      "aspect": "history",
-     "text": "Raised by Pelladil Direnni with stone atronachs for Potentate Versidue-Shaie, abandoned in the Second Empire's fall, held by the inmates' descendants, reclaimed by the Third Empire and broken again late in the Third Era. When the Empire left at the secession, the inmates' heirs took it a third time.",
+     "text": "Pelladil Direnni raised it with stone atronachs for Potentate Versidue-Shaie. After the Second Empire fell it was abandoned, and the inmates' descendants lived on in it. The Third Empire took it back, but it was broken again late in the Third Era. When the Empire left at the secession, the inmates' heirs took it a third time.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -763,7 +763,7 @@
     },
     {
      "aspect": "present",
-     "text": "Held by Blackguard families many generations deep and a Naga raj-kaal who resent the word prison. The upper walls are their stronghold. The lower levels are held by the undead.",
+     "text": "Blackguard families many generations deep and a Naga raj-kaal control it; all of them resent the word prison. They have made the upper walls their stronghold. The undead haunt the lower levels.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -988,7 +988,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A market town named by the Kothringi, kept by Argonians who settled the empty Kothringi towns after the Knahaten Flu.",
+     "text": "A market town that the Kothringi named, run by Argonians who settled the empty Kothringi towns after the Knahaten Flu.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1015,7 +1015,7 @@
     },
     {
      "aspect": "history",
-     "text": "A Kothringi town before 2E 560; resettled by flu-immune Argonians, who kept the name; nativists in the generations since called its people half-foreign.",
+     "text": "A Kothringi town before 2E 560. Argonians immune to the flu resettled it and went on using its name; in the generations since, nativists have called its people half-foreign.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1122,7 +1122,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Safe inside; the surrounding washes hold large predators, and the roads east are watched by outlaws from the Rose.",
+     "text": "Safe inside. Large predators roam the surrounding washes. Outlaws from the Rose watch the roads east.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1235,7 +1235,7 @@
    "siting": "inland",
    "danger_band_id": "D1",
    "importance": 3,
-   "summary": "Mir-Xal is the interior stage on the Soulrest-Blackrose road, a market town on a ridge of dry ground in the washes. It collects toll for Soulrest and ships timber and stone to the coast.",
+   "summary": "Mir-Xal is the interior stage on the Soulrest-Blackrose road, a market town on a ridge of dry ground in the washes. The families at its toll house collect toll for Soulrest. Its carters ship timber and stone to the coast.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1269,7 +1269,7 @@
     },
     {
      "aspect": "history",
-     "text": "A waystation of the Third Era timber trade; it kept its trade when the mines burned in 3E 427 and grew as a toll town.",
+     "text": "A waystation of the Third Era timber trade. Its traders went on trading when the mines burned in 3E 427. It grew as a toll town.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1306,7 +1306,7 @@
     },
     {
      "aspect": "people",
-     "text": "Argonians, a few Khajiit teamsters and two Imperial-descended families who keep the toll house for Soulrest.",
+     "text": "Argonians, a few Khajiit teamsters and two families of Imperial descent who run the toll house for Soulrest.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1495,7 +1495,7 @@
    "siting": "lakeshore",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Lujei is a shore village on the west side of the Blackrose lake channels, where the road from the Soulrest side meets the ferry. It tolls the crossing for the island core.",
+   "summary": "Lujei is a shore village on the west side of the Blackrose lake channels, where the road from the Soulrest side meets the ferry. Its people collect a toll on the crossing for the island core.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1529,7 +1529,7 @@
     },
     {
      "aspect": "history",
-     "text": "A fishing village that grew into the island's west landing after the late-3E rebellion, when the city could no longer keep a bridge there.",
+     "text": "A fishing village that grew into the island's west landing after the late-3E rebellion, when a bridge there could no longer be maintained.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1545,7 +1545,7 @@
     },
     {
      "aspect": "present",
-     "text": "Its elders pay the island core for protection and keep the ferry crew, who report to them.",
+     "text": "Its elders pay the island core for protection. They employ the ferry crew, who report to them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1582,7 +1582,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Lujei lives on fish, eels and cut reeds from the channel shallows and on the ferry fare and the hire of its pole-boats.",
+     "text": "The people of Lujei live on fish, eels and reeds cut from the channel shallows, and on the ferry fare and the hire of their pole-boats.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1680,7 +1680,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Keeba Hollow (King of the Murkmire), is an Argonian stilt village with nine hut interiors, among them a fisher's hut that serves as the ferry families' cookhouse; a few of its huts on stilts are set on the muddy lakeshore and the rest are dropped. Arorha also uses Keeba Hollow, built up on red clay mounds; Lujei keeps the stilts low over mud and adds no mounds or kilns, and it is a third the size. Its Nordic pieces are replaced with King of the Murkmire's reed and plank. Still to add: the fish-drying rack frame, the lantern post at the landing and the tarred pole-boat yard. The Proving Ground also uses Keeba Hollow, but takes only Teiba's Hut, set alone in a clearing of its own with no village round it.",
+     "text": "Its main source, Keeba Hollow (King of the Murkmire), is an Argonian stilt village with nine hut interiors. Among them is a fisher's hut, which becomes the ferry families' cookhouse. A few of its huts on stilts are set on the muddy lakeshore and the rest are dropped. Keeba Hollow is also the source for Arorha, where it is built up on red clay mounds. At Lujei the stilts stand low over mud with no mounds or kilns added, and the village is a third the size. Its Nordic pieces are replaced with King of the Murkmire's reed and plank. Keeba Hollow is a source for the Proving Ground too, but only Teiba's Hut comes from it there, set alone in a clearing of its own with no village round it. Still to add: the fish-drying rack frame, the lantern post at the landing and the tarred pole-boat yard.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1747,7 +1747,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A ferry landing on the channel: a moored raft, a landing hut and a waiting shelter.",
+     "text": "A ferry landing on the channel, with a moored raft, a landing hut and a waiting shelter.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1785,7 +1785,7 @@
     },
     {
      "aspect": "present",
-     "text": "A crew of two families keep the raft for Lujei's elders and the island core.",
+     "text": "A crew from two families runs the raft for Lujei's elders and the island core.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1801,7 +1801,7 @@
     },
     {
      "aspect": "people",
-     "text": "The landing is kept by Argonian ferry families who live beside the raft, in huts on the Lujei shore of the channel.",
+     "text": "Argonian ferry families work the landing. They live beside the raft, in huts on the Lujei shore of the channel.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1901,7 +1901,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Northshore Landing (Dragonborn), is a dock of 24 buildings with no interior, which suits a ferry landing, since the record needs no room there. Its Nordic pieces are replaced with Argonian stilt and dock pieces from Alten Meerhleel (King of the Murkmire), a four-building Argonian dock. Still to add: the plank landing, the landing hut and thatched shelter on stilts, a raft moored at the post, the lantern pole and the eel-skin knot on the landing post.",
+     "text": "Its main source, Northshore Landing (Dragonborn), is a dock of 24 buildings with no interior. A ferry landing has no room inside, so the dock is used as it stands. Its Nordic pieces are replaced with Argonian stilt and dock pieces from Alten Meerhleel (King of the Murkmire), a four-building Argonian dock. Still to add: the plank landing, the landing hut and thatched shelter on stilts, a raft moored at the post, the lantern pole and the eel-skin knot on the landing post.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1986,7 +1986,7 @@
     },
     {
      "aspect": "history",
-     "text": "Settled by Blackrose fisherfolk who followed the southern channels to the coast; it has salvaged the wreck to its east for a generation.",
+     "text": "Blackrose fisherfolk settled it after following the southern channels to the coast. For a generation its people have salvaged the wreck to the east.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2039,7 +2039,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Natai lives on shellfish, sea fish, salt from its pans and cargo salvaged from the wreck beyond its shore.",
+     "text": "The villagers live on shellfish, sea fish, salt from their pans and cargo salvaged from the wreck beyond the shore.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2061,7 +2061,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Natai tree-minder keeps a driftwood shrine of Sithis on the beach above the salt pans; the dead are carried to the Blackrose Hist by boat once a year.",
+     "text": "Natai's tree-minder tends a driftwood shrine of Sithis on the beach above the salt pans. Once a year the villagers carry their dead by boat to the Blackrose Hist.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2099,7 +2099,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Sea-drakes and surf off the shore; the wreck's cargo draws scavengers.",
+     "text": "Off the shore there are sea-drakes and surf. Scavengers come for the wreck's cargo.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2137,7 +2137,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Seekhat Yol (King of the Murkmire), is an Argonian village with seven hut interiors; here only a handful of its low stilt huts are strung in one line along the beach on its dock pieces, and its accommodation hut serves as the salvagers' longhouse. Seafalls keeps Seekhat Yol's cliff-and-shoal village and Jal-Veesa its ring of houses round an inland Hist, whereas Natai is the flat, salt-white beach version: no platforms climbing, weathered salvage timber patched into every wall. Its Nordic pieces are replaced. Still to add: the wreck offshore from Skyrim's sunken ship pieces, the salt pans, the drying racks, the driftwood shrine above the beach and the salvage store.",
+     "text": "Its main source, Seekhat Yol (King of the Murkmire), is an Argonian village with seven hut interiors. Here a handful of its low stilt huts are strung in one line along the beach on its dock pieces; its accommodation hut becomes the salvagers' longhouse. Seafalls has Seekhat Yol's cliff-and-shoal village, and Jal-Veesa has its ring of houses round an inland Hist. Natai is the flat, salt-white beach version, with no platforms climbing the slope and weathered salvage timber patched into every wall. Its Nordic pieces are replaced. Still to add: the wreck offshore from Skyrim's sunken ship pieces, the salt pans, the drying racks, the driftwood shrine above the beach and the salvage store.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2252,7 +2252,7 @@
     },
     {
      "aspect": "present",
-     "text": "It pays the island core a channel toll and takes its patrol boat's visits.",
+     "text": "Its elders pay a channel toll to the rulers of the island core, whose men call at the village in a patrol boat.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2289,7 +2289,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Ka-Asei sets fish traps in the channel, builds boat hulls for the lake and delta and pays and collects a toll on passing boats.",
+     "text": "Its fishers set fish traps in the channel and build boat hulls for the lake and delta. The elders pay a toll to the island core and collect one from passing boats.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2437,7 +2437,7 @@
    "siting": "coast",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Amalaja is a seaward village at the east end of the washes, close to the delta, where Blackrose's channels meet the Lilmoth coast. It trades fish for the delta's rice.",
+   "summary": "Amalaja is a seaward village at the east end of the washes, close to the delta, where Blackrose's channels meet the Lilmoth coast. Its fishers trade fish for the delta's rice.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2471,7 +2471,7 @@
     },
     {
      "aspect": "history",
-     "text": "Settled from Blackrose in the generations after 4E 48, when the delta villages were cleared again and has leaned toward Lilmoth in trade since.",
+     "text": "Families from Blackrose settled it in the generations after 4E 48, when the delta villages were cleared again. Since then its people have done more of their trade with Lilmoth.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2524,7 +2524,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Amalaja sells fish and swaps it for the delta's rice. It keeps small boats for the short runs to Lilmoth's coast.",
+     "text": "Its fishers sell fish and swap some of it for the delta's rice. They own small boats for the short runs to Lilmoth's coast.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2546,7 +2546,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Amalaja's minder looks east, and eggs go with the salt-and-rice boats toward the delta trees, and drowned fishermen are given back to the sea at the point. The Hist is honoured in a small rice-straw shrine on the dune above the boats.",
+     "text": "Amalaja's minder looks east. The villagers send eggs with the salt-and-rice boats to the delta trees. At the point, they give drowned fishermen back to the sea. They honour the Hist in a small rice-straw shrine on the dune above the boats.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2677,7 +2677,7 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Tei-Kur is a delta village north-east of Blackrose in the farm country between the lake and the Lilmoth coast. It feeds the cities with its rice and sends its own to Delta Ferry.",
+   "summary": "Tei-Kur is a delta village north-east of Blackrose in the farm country between the lake and the Lilmoth coast. Its farmers grow rice for the cities and send their own on to Delta Ferry.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2764,7 +2764,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Tei-Kur grows rice and cuts reed, sets fish traps in the channels and sends its rice on to Delta Ferry by the ferry connection.",
+     "text": "The villagers grow rice, cut reed and set fish traps in the channels. They send the rice on to Delta Ferry by the ferry connection.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2786,7 +2786,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Hist at Lilmoth, regrown since the city was rebuilt, serves them; they carry their dead to its tender.",
+     "text": "Their Hist is the one at Lilmoth, regrown since the city was rebuilt. They carry their dead to its tender.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2907,7 +2907,7 @@
    "id": "delta-ferry",
    "name": "Delta Ferry",
    "status": "inhabited",
-   "held_by": "Delta ferry-folk, kin to the Lilmoth boatmen, who keep the crossing with the merchant council's goodwill",
+   "held_by": "Delta ferry-folk, kin to the Lilmoth boatmen, who run the crossing with the merchant council's goodwill",
    "population": 4,
    "footprint_radius_m": 25,
    "siting": "riverbank",
@@ -2963,7 +2963,7 @@
     },
     {
      "aspect": "present",
-     "text": "The ferry-folk are kin to Lilmoth's boatmen and keep the crossing with the merchant council's goodwill. The council's barges are let past free, and in return its water-guards keep the landing at either bank.",
+     "text": "The ferry-folk are kin to Lilmoth's boatmen and run the crossing with the merchant council's goodwill. They let the council's barges cross free. In return the council's water-guards man the landing on either bank.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2995,7 +2995,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The raft earns fares from travellers on the Lilmoth road and carries rice in freight across the delta channel.",
+     "text": "The ferry crew earn fares from travellers on the Lilmoth road and carry rice as freight across the delta channel on the raft.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3029,7 +3029,7 @@
     },
     {
      "aspect": "look",
-     "text": "A plank landing runs out to a moored raft, and a lamp post at the end guides the crossing after dark.",
+     "text": "A plank landing runs out to a moored raft. A lamp burns on a post at the end so that the crossing can be found after dark.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3079,7 +3079,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Alten Meerhleel (King of the Murkmire), is a small Argonian dock of four buildings with a moored ship, The Lady Padomay, whose hold is an interior. That hold serves as the ferry house. Its dock and Argonian hut pieces make the landing and the ferrymen's huts. Unlike Bell Station, which builds the same islet out into a bunkhouse and store for eight, Delta Ferry keeps only the landing and the moored hold. Still to add: a raft moored at the landing post, the lamp post at the end, the carved gar-tooth on the post and the rice sacks.",
+     "text": "Its main source, Alten Meerhleel (King of the Murkmire), is a small Argonian dock of four buildings with a moored ship, The Lady Padomay, whose hold is an interior. That hold becomes the ferry house. Its dock and Argonian hut pieces are used for the landing and the ferrymen's huts. At Bell Station the same islet is built out into a bunkhouse and store for eight, but at Delta Ferry only the landing and the moored hold are carried. Still to add: a raft moored at the landing post, the lamp post at the end, the carved gar-tooth on the post and the rice sacks.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3205,7 +3205,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The farm grows rice in its paddies, cuts reeds along the channel bank and takes fish for its own table and the market.",
+     "text": "The family grow rice in the paddies, cut reeds along the channel bank and take fish for their own table and the market.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3254,7 +3254,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Marsh predators come up the channel bank to the paddies and the boat landing, so the family keeps watch at night.",
+     "text": "Marsh predators come up the channel bank to the paddies and the boat landing, so the family stand watch at night.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3367,7 +3367,7 @@
     },
     {
      "aspect": "history",
-     "text": "Salaxul began as a Third Era timber landing and kept its trade as a coastal boat stop after the mines burned.",
+     "text": "Salaxul began as a Third Era timber landing. After the mines burned, its people carried on trading as a coastal boat stop.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3426,7 +3426,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Salaxul earns landing fees from the boats that put in, and sells salt, shellfish and coastal freight.",
+     "text": "The villagers take landing fees from the boats that put in and sell salt, shellfish and coastal freight.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3476,7 +3476,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Sea-drakes patrol the shallows, pirates work the Sea of Mists offshore and the deep creeks behind the village hold slaughterfish.",
+     "text": "Sea-drakes patrol the shallows and pirates work the Sea of Mists offshore. Slaughterfish live in the deep creeks behind the village.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3515,7 +3515,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Alten Merihall (Black Marsh & Valenwood), is a hamlet of 38 buildings with dock and ship pieces and no interior, which suits a landing with no room called for by the record. Its Nordic pieces are replaced with Argonian thatched huts on raised plank platforms from Seekhat Yol (King of the Murkmire). Still to add: the salt pan behind the houses, the drying racks above the beach, the shrine of piled conch shells and the wooden jetty from the dock pieces.",
+     "text": "Its main source, Alten Merihall (Black Marsh & Valenwood), is a hamlet of 38 buildings with dock and ship pieces and no interior. Salaxul is a landing without rooms, so no interior has to be added. Its Nordic pieces are replaced with Argonian thatched huts on raised plank platforms from Seekhat Yol (King of the Murkmire). Still to add: the salt pan behind the houses, the drying racks above the beach, the shrine of piled conch shells and the wooden jetty from the dock pieces.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3575,7 +3575,7 @@
    "id": "khariton",
    "name": "Khariton",
    "status": "abandoned",
-   "held_by": "Nobody; scavengers and wildlife, and a Blackguard watch post",
+   "held_by": "Abandoned; scavengers and wildlife, and a Blackguard watch post",
    "population": 0,
    "footprint_radius_m": 60,
    "siting": "swamp",
@@ -3676,7 +3676,7 @@
     },
     {
      "aspect": "economy",
-     "text": "What it was: a chime-maker's town on the Ka-Asei channel. Now its stone footings and metal draw scavengers.",
+     "text": "It was a chime-maker's town on the Ka-Asei channel. Now scavengers come for its stone footings and metal.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3817,7 +3817,7 @@
    "id": "bucalos",
    "name": "Bucalos",
    "status": "abandoned",
-   "held_by": "Nobody; scavengers and wildlife",
+   "held_by": "Deserted; scavengers and wildlife",
    "population": 0,
    "footprint_radius_m": 60,
    "siting": "swamp",
@@ -3901,7 +3901,7 @@
     },
     {
      "aspect": "people",
-     "text": "Bucalos holds no residents, only Toklea fishermen who tie up at its landing in bad weather and a family of eel-trappers who camp on the southern platforms when the water drops.",
+     "text": "Bucalos has no residents. Toklea fishermen tie up at its landing in bad weather. When the water drops, a family of eel-trappers camp on the southern platforms.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4040,7 +4040,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "treasure: a Kothringi cache of chimes and silver among the footings",
+     "detail": "a Kothringi cache of chimes and silver among the footings",
      "count": 1
     },
     {
@@ -4054,7 +4054,7 @@
    "id": "tarak-shan",
    "name": "Tarak Shan",
    "status": "abandoned",
-   "held_by": "Nobody; scavengers and wildlife",
+   "held_by": "Empty; scavengers and wildlife",
    "population": 0,
    "footprint_radius_m": 60,
    "siting": "swamp",
@@ -4078,7 +4078,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Tarak Shan is a ring of broken tiered halls on the water, covered in lichen, with a flooded stockade and a sunken landing. A feather-serpent legend clings to it.",
+     "text": "Tarak Shan is a ring of broken tiered halls on the water, covered in lichen, with a flooded stockade and a sunken landing. People in the washes tell a legend of a feather-serpent there.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -4199,7 +4199,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Nothing is worshipped at Tarak Shan now. Amalaja's minder leaves a reed offering at the old gate for the defenders whom the Third Legion killed. People in the washes hold that the water here is a grave.",
+     "text": "Nothing is worshipped at Tarak Shan now. Amalaja's minder leaves a reed offering at the old gate for the defenders whom the Third Legion killed. People in the washes believe that the water here is a grave.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4265,7 +4265,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Grondal Passage (Nyhus), gives its spot and the hamlet's one cave interior; its Dwemer, Nordic and Imperial pieces are replaced. The ring of tiered halls is built from the pool. Teeth of Sithis (King of the Murkmire), an Argonian ruin with tiered halls, three interiors and a large footprint, lends its halls, and its halls interior serves as the serpent's den in the great hall. Still to add: the stockade and landing set under water by a water plane, the lichen, the Legion banner and the pile of rusted arms.",
+     "text": "Its spot and the hamlet's one cave interior come from its main source, Grondal Passage (Nyhus); the source's Dwemer, Nordic and Imperial pieces are replaced. The ring of tiered halls is built from the pool, with halls from Teeth of Sithis (King of the Murkmire), an Argonian ruin with tiered halls, three interiors and a large footprint. Its halls interior becomes the serpent's den in the great hall. Still to add: the stockade and landing set under water by a water plane, the lichen, the Legion banner and the pile of rusted arms.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4328,7 +4328,7 @@
    "id": "abandoned-village-2-m104",
    "name": "Sheh-Ara",
    "status": "abandoned",
-   "held_by": "Nobody; scavengers and wildlife",
+   "held_by": "Unclaimed; scavengers and wildlife",
    "population": 0,
    "footprint_radius_m": 60,
    "siting": "swamp",
@@ -4373,7 +4373,7 @@
     },
     {
      "aspect": "history",
-     "text": "Sheh-Ara fished the channel between Lujei and Blackrose. The Blackguards' heirs at the Rose raided it for boats and food until its families gave up and moved to Lujei, which pays the island core for shelter. The posts have since settled into the soft lake bed.",
+     "text": "The families of Sheh-Ara fished the channel between Lujei and Blackrose. The Blackguards' heirs at the Rose raided them for boats and food until the families gave up and moved to Lujei, whose elders pay the island core for shelter. The village's posts have since settled into the soft lake bed.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4574,7 +4574,7 @@
    "id": "abandoned-village-9-m97",
    "name": "Oru-Neel",
    "status": "abandoned",
-   "held_by": "Nobody; scavengers and wildlife",
+   "held_by": "Left empty; scavengers and wildlife",
    "population": 0,
    "footprint_radius_m": 60,
    "siting": "swamp",
@@ -4625,7 +4625,7 @@
     },
     {
      "aspect": "history",
-     "text": "Oru-Neel grew rice for Lilmoth on the road between Tei-Kur and Reedfall. Its dyke failed over the years, salt water came into the paddies and its families moved to Tei-Kur.",
+     "text": "At Oru-Neel, families grew rice for Lilmoth beside the road between Tei-Kur and Reedfall. Over the years its dyke failed and salt water came into the paddies. The families moved to Tei-Kur.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4832,7 +4832,7 @@
    "id": "abandoned-village-m4-m109",
    "name": "Zul-Etha",
    "status": "abandoned",
-   "held_by": "Nobody; scavengers and wildlife",
+   "held_by": "Abandoned to scavengers and wildlife",
    "population": 0,
    "footprint_radius_m": 60,
    "siting": "swamp",
@@ -4877,7 +4877,7 @@
     },
     {
      "aspect": "history",
-     "text": "Zul-Etha carted ore and timber from the concession road to the south coast. When the tribes burned the mines in 3E 427 the carts stopped, its families moved to Mir-Xal and the washes covered the street.",
+     "text": "Carters from Zul-Etha hauled ore and timber from the concession road to the south coast. When the tribes burned the mines in 3E 427, the carts stopped. Its families moved to Mir-Xal. The street now lies under the washes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4981,7 +4981,7 @@
     },
     {
      "aspect": "look",
-     "text": "Three roof peaks stand out of green water, with a leaning platform and a line of stumps showing the lost lanes. The drowned posts stand in a straight line along the old street.",
+     "text": "Three roof peaks stand out of green water beside a leaning platform. Where the lanes were, a line of stumps runs through the water. The drowned posts of the old street stand in a straight line.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5078,20 +5078,20 @@
    "id": "imperial-ruin-2-m109",
    "name": "Mudmoth",
    "status": "ruined",
-   "held_by": "Nobody; a few outlaws shelter in its cellars",
+   "held_by": "Without lord or garrison; a few outlaws shelter in its cellars",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Mudmoth is a ruined Imperial road station in the southern washes, left at the secession. Mir-Xal took over the road's toll, so the Archwardens never re-held it.",
+   "summary": "Mudmoth is a ruined Imperial road station in the southern washes, abandoned at the secession. The families who run the toll house at Mir-Xal took over the road's toll, so the Archwardens never manned the station again.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A tumbled Imperial waystation on the Soulrest-Blackrose road, named in the Legion's '-moth' fashion like the Archwardens' forts elsewhere.",
+     "text": "A tumbled Imperial waystation on the Soulrest-Blackrose road. The Legion gave it a name ending in '-moth', as it did the Archwardens' forts elsewhere.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5332,7 +5332,7 @@
    "id": "lilmothiit-ruin-1-m107",
    "name": "Kit Mounds",
    "status": "ruined",
-   "held_by": "Nobody; wildlife and the occasional scholar",
+   "held_by": "Ruined and empty; wildlife and the occasional scholar",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "swamp",
@@ -5424,7 +5424,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The den housed about a family and the small trades it kept: dye roots, fox-fur work and bead-dyeing. It now draws antiquaries and burrow-robbers from Natai.",
+     "text": "About one family lived in the den and made a living from dye roots, fox-fur work and bead-dyeing. Antiquaries and burrow-robbers from Natai now come to it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5516,7 +5516,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Xocei-Tluthek (King of the Murkmire), gives the Argonian ruin's spot in the swamp and its ruin pieces, of which only a few are kept, since three low domes need far less; its Dwemer and Nordic pieces are replaced. The domes are built from the pool. Huluxinoag (King of the Murkmire), a small Argonian ruin with cave pieces, lends its cave pieces for the domes and its one root interior as the third dome with its grave goods. Still to add: the three low turf domes, the sedge, the flooded burrows and the fox-kite poles.",
+     "text": "Its main source, Xocei-Tluthek (King of the Murkmire), has the Argonian ruin's spot in the swamp and its ruin pieces. Only a few of those pieces are used, since three low domes take far fewer; its Dwemer and Nordic pieces are replaced. The domes are built from the pool. Huluxinoag (King of the Murkmire), a small Argonian ruin, has the cave pieces for the domes; its one root interior becomes the third dome with its grave goods. Still to add: the three low turf domes, the sedge, the flooded burrows and the fox-kite poles.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5569,7 +5569,7 @@
    "id": "lilmothiit-ruin-10-m103",
    "name": "Brushmound",
    "status": "ruined",
-   "held_by": "Nobody; wildlife and the occasional scholar",
+   "held_by": "Uninhabited; wildlife and the occasional scholar",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "swamp",
@@ -5582,7 +5582,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A Lilmothiit ruin: a bramble-covered den north-east of Ka-Asei.",
+     "text": "A bramble-covered Lilmothiit den north-east of Ka-Asei, now in ruins.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5661,7 +5661,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The den kept bramble-fruit presses and fox-pelt work, and it now draws delta antiquaries and fruit-pickers from Delta Ferry.",
+     "text": "Its people once pressed bramble-fruit and worked fox pelts in the den. Delta antiquaries and fruit-pickers from Delta Ferry now come to it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5693,7 +5693,7 @@
     },
     {
      "aspect": "look",
-     "text": "A thorn-wrapped mound of turf with three burrow mouths and a bramble canopy so thick that the roofs look like a single hill. A ferry track skirts it on the east.",
+     "text": "A thorn-wrapped mound of turf with three burrow mouths and a bramble canopy so thick that the roofs look like a single hill. A ferry track runs past it on the east.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5806,7 +5806,7 @@
    "id": "lilmothiit-ruin-m6-m104",
    "name": "Tailhollow",
    "status": "ruined",
-   "held_by": "Nobody; wildlife and the occasional scholar",
+   "held_by": "Uninhabited; wildlife and the occasional scholar",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "swamp",
@@ -5882,7 +5882,7 @@
     },
     {
      "aspect": "people",
-     "text": "Tailhollow has no residents. Mir-Xal reed-cutters work the edges and an old Mir-Xal hunter keeps a blind in the hollow.",
+     "text": "Tailhollow has no residents. Mir-Xal reed-cutters work the edges. An old Mir-Xal hunter has a blind in the hollow.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5898,7 +5898,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The den kept a small reed-dye trade and a few hides. It now draws reed-cutters from Mir-Xal and treasure-hunters after fox-kite relics.",
+     "text": "The den's families once had a small trade in reed-dye and a few hides. Today reed-cutters come from Mir-Xal to work there. Treasure-hunters come too, after fox-kite relics.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5969,7 +5969,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A Mir-Xal reed-cutter has found a sealed clay jar in the hollow that he will not open, and the Mir-Xal hunter asks that his blind be left alone.",
+     "text": "A Mir-Xal reed-cutter has found a sealed clay jar in the hollow but will not open it. The Mir-Xal hunter does not want his blind disturbed.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6043,7 +6043,7 @@
    "id": "shipwreck-0-m111",
    "name": "Wreck of the Salt Heron",
    "status": "sunken",
-   "held_by": "Nobody; Natai salvagers work the wreck",
+   "held_by": "Empty; Natai salvagers work the wreck",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "seabed",
@@ -6089,7 +6089,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Salt Heron was running to Soulrest when she struck the shoals off Natai in a night fog and broke up where she struck. Her crew were Khajiit, as most Southern Sea crews are and two came ashore alive.",
+     "text": "The Salt Heron was running to Soulrest on a night of fog when she struck the shoals off Natai. She broke up where she struck. Her crew were Khajiit, as most Southern Sea crews are. Two of them came ashore alive.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6380,7 +6380,7 @@
     },
     {
      "aspect": "present",
-     "text": "Chasepoint answers to Soulrest's merchant council, which takes a toll on the carts and goods that pass the village.",
+     "text": "The people of Chasepoint answer to Soulrest's merchant council, which takes a toll on the carts and goods that pass the village.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6417,7 +6417,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Chasepoint lives by carting on the Percar road, salvage from wrecks, inns for travellers and the tolls that it collects.",
+     "text": "Chasepoint's families earn their living by carting on the Percar road, salvaging wrecks, running inns for travellers and collecting tolls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6439,7 +6439,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Chasepoint's Sithis shrine is a plain stone slab beside the carters' yard where drivers pour a drop of oil before a night run. Its hatchlings go inland by cart once a year to the Banujha tree, and the shrine keeper remembers every egg that went.",
+     "text": "Chasepoint's Sithis shrine is a plain stone slab beside the carters' yard, where drivers pour a drop of oil before a night run. Once a year the village's hatchlings go inland by cart to the Banujha tree, under which the cape's eggs are hatched. The shrine's attendant remembers every egg that has gone.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6585,7 +6585,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Acra-Tiin is a fishing village on the south shore of the cape, across the water from Soulrest's southern islands. It sends fish and salt to the port.",
+   "summary": "Acra-Tiin is a fishing village on the south shore of the cape, across the water from Soulrest's southern islands. Its fishers send fish and salt to the port.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6619,7 +6619,7 @@
     },
     {
      "aspect": "history",
-     "text": "Acra-Tiin was settled as a shore landing for the Soulrest port across the water, and has kept that role since.",
+     "text": "Acra-Tiin was settled as a shore landing for the Soulrest port across the water. It has served as one ever since.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6672,7 +6672,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Acra-Tiin sends fish and salt in small boats across the water to the Soulrest port.",
+     "text": "Acra-Tiin's fishers and salters carry fish and salt in small boats across the water to the Soulrest port.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6694,7 +6694,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Acra-Tiin's Sithis shrine is a salt-white stone at the head of the landing, and the fishermen throw a fin or tail into the sea for it before a long set. The village sends its eggs the long way round the cape by boat to the Banujha tree, and presses a shell into the shrine's clay for each clutch that goes.",
+     "text": "Acra-Tiin's Sithis shrine is a salt-white stone at the head of the landing. Before a long set, the fishermen throw a fin or tail into the sea for it. The villagers send their eggs by boat the long way round the cape to the Banujha tree, under which the cape's eggs are hatched. For each clutch that goes, they press a shell into the shrine's clay.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6912,7 +6912,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Naxan lives on fish, on hauling timber from the forest to the log landing and on coastal boats along the bay.",
+     "text": "Naxan's families live on fish, on hauling timber from the forest to the log landing and on coastal boats along the bay.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7064,7 +7064,7 @@
    "id": "mine-m12-m107",
    "name": "Old Goldseam",
    "status": "abandoned",
-   "held_by": "Nobody; scavengers",
+   "held_by": "Abandoned; scavengers",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "inland",
@@ -7297,7 +7297,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "treasure: a buried Imperial payroll in a gallery",
+     "detail": "a buried Imperial payroll in a gallery, the mine's treasure",
      "count": 1
     },
     {
@@ -7311,7 +7311,7 @@
    "id": "mine-m17-m106",
    "name": "Blackdrift",
    "status": "abandoned",
-   "held_by": "Nobody; scavengers",
+   "held_by": "Empty but for scavengers",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "inland",
@@ -7324,7 +7324,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Blackdrift is a mine of black-scorched timbers and a collapsed portal, with a scavenger camp at the portal. It cut timber and gold-bearing ore together.",
+     "text": "Blackdrift is a mine of black-scorched timbers and a collapsed portal, with a scavenger camp at the portal. Its miners cut timber and gold-bearing ore together.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7395,7 +7395,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It once cut timber and gold-bearing ore together for the Imperial concession. Now Chasepoint salvagers haul its iron and charred beams away.",
+     "text": "Under the Imperial concession its miners cut timber and gold-bearing ore together. Salvagers from Chasepoint now haul away its iron and charred beams.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7542,7 +7542,7 @@
    "id": "mine-m17-m112",
    "name": "Ninth Shaft",
    "status": "ruined",
-   "held_by": "Nobody; scavengers",
+   "held_by": "No residents; scavengers",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "inland",
@@ -7626,7 +7626,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It was the ninth numbered shaft of the Imperial concession on the south of the cape; now it draws salvagers for iron ties and rail, and Xal-Tarek's garrison discourages the bolder ones.",
+     "text": "It was the ninth numbered shaft of the Imperial concession on the south of the cape. Salvagers now come to it for iron ties and rail, but Xal-Tarek's garrison discourages the bolder ones.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7648,7 +7648,7 @@
     },
     {
      "aspect": "faith",
-     "text": "A cracked Imperial votive niche is cut into the shaft head and holds a single drowned lamp. Miners say that the ninth shaft took a toll of lives, and Xal-Tarek's men avoid the name.",
+     "text": "A cracked Imperial votive niche is cut into the shaft head, with a single drowned lamp in it. Miners say that many lives were lost in the ninth shaft. Xal-Tarek's men avoid saying its name.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7682,7 +7682,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The flooded galleries drown the unwary. The smugglers who store goods in the mine are not friendly to strangers.",
+     "text": "The unwary drown in the flooded galleries. The smugglers who store goods in the mine are not friendly to strangers.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7768,7 +7768,7 @@
    "id": "mine-m22-m103",
    "name": "Ashfall Cut",
    "status": "abandoned",
-   "held_by": "Nobody; scavengers",
+   "held_by": "Deserted; scavengers",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "inland",
@@ -7852,7 +7852,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It was an open cut worked for ore by the Imperial concession and burned in the uprisings of 3E 427; it now draws scavengers who dig the slag for scrap and Naxan boys who find glass in the ash.",
+     "text": "The Imperial concession worked it as an open cut for ore. The cut burned in the uprisings of 3E 427. Scavengers now come to dig the slag for scrap; Naxan boys come to find glass in the ash.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8033,7 +8033,7 @@
     },
     {
      "aspect": "history",
-     "text": "Stonecut Quarry was opened in the Third Era to supply stone for the buildings of Soulrest, and has worked on since.",
+     "text": "Stonecut Quarry was opened in the Third Era to supply stone for the buildings of Soulrest. Its crews have worked it ever since.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8083,7 +8083,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It sells cut stone to Soulrest's builders and road-menders and gives the merchant council a share of its blocks for its protection on the road. Carts take the stone to Chasepoint and the port.",
+     "text": "Its crew sells cut stone to Soulrest's builders and road-menders. In return for the merchant council's protection on the road, the crew gives the council a share of the blocks. Carters take the stone to Chasepoint and the port.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8105,7 +8105,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The crew keeps a small Sithis niche in the cutting shed and leaves a rock chip on its ledge for each month without a death.",
+     "text": "The crew has a small Sithis niche in the cutting shed. For each month without a death, they leave a rock chip on its ledge.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8312,7 +8312,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It sends red facing stone by barge to Soulrest's coast wall and its warehouses, and a share of the blocks goes to the merchant council for its protection of the shore track. Redbank blocks are prized for their colour.",
+     "text": "The crew sends red facing stone by barge to Soulrest, for the coast wall and the warehouses. The merchant council protects the shore track. In return the crew gives the council a share of the blocks. Builders prize Redbank blocks for their colour.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8334,7 +8334,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The crew keeps a Sithis shrine in a niche cut into the face itself, and the foreman marks the first block from each new bench with red for it.",
+     "text": "The crew has cut a niche for a Sithis shrine into the face itself. For each new bench, the foreman marks its first block with red for the shrine.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8406,7 +8406,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Ironrock Mine (ExploreSkyrim-ES), gives only its spot on the hillside, since its enclosed mine is not an open cut and its interior is not used. The quarry is built from the pool. Frostmoon Crag (Dragonborn), an open area with no building or interior, lends its mine and camp pieces for the cut and the crew's shed. Still to add: the red-stained cut, the sled track to the shore, the crew's shed and the niche cut into the face.",
+     "text": "Its main source is Ironrock Mine (ExploreSkyrim-ES). That mine is enclosed, not an open cut. Its interior is not used, so the quarry stands only on its spot on the hillside. The quarry is built from the pool. Frostmoon Crag (Dragonborn), an open area with no building or interior, has the mine and camp pieces that make the cut and the crew's shed. Still to add: the red-stained cut, the sled track to the shore, the crew's shed and the niche cut into the face.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8458,7 +8458,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Redgum Camp is a timber camp in the Percar hills west of Chasepoint. It cuts the red gum and sends logs to Soulrest.",
+   "summary": "Redgum Camp is a timber camp in the Percar hills west of Chasepoint. Its crew cut the red gum and send the logs to Soulrest.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -8492,7 +8492,7 @@
     },
     {
      "aspect": "history",
-     "text": "Redgum Camp carries on the timber trade of the Third Era concession, cutting the same red gum stands.",
+     "text": "Redgum Camp's loggers carry on the timber trade of the Third Era concession, cutting the same red gum stands.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8508,7 +8508,7 @@
     },
     {
      "aspect": "present",
-     "text": "The camp cuts for Soulrest, whose merchant council takes the logs and in return feeds and guards the crew.",
+     "text": "The crew cut for Soulrest's merchant council, which takes the logs and in return feeds and guards them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8540,7 +8540,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Redgum Camp fells red gum and hauls the logs along the track to Soulrest, which buys all it cuts.",
+     "text": "The loggers fell red gum and haul it along the track to Soulrest, whose people buy all that the loggers cut.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8573,7 +8573,7 @@
     },
     {
      "aspect": "look",
-     "text": "A clearing in the forest holds a bunk house, a log yard stacked with red gum and the start of a haul track.",
+     "text": "A clearing in the forest has a bunk house, a log yard stacked with red gum and the start of a haul track.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8623,7 +8623,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, The Lady Padomay (King of the Murkmire), gives only its spot and its Argonian pieces, since it is a moored ship and the camp is a forest clearing. The camp is built from the pool. Chillwater Mill (Wyrmstooth) lends its lumber pieces and its one interior as the bunk house, with its Nordic farm pieces replaced. Still to add: the log yard of red gum, the felling-post with its gar jaw, the haul track and the tanning rack.",
+     "text": "Its main source is The Lady Padomay (King of the Murkmire), a moored ship. The camp is a forest clearing, so only the ship's spot and its Argonian pieces are used. The camp is built from the pool. Chillwater Mill (Wyrmstooth) has the lumber pieces. Its one interior becomes the bunk house, with its Nordic farm pieces replaced. Still to add: the log yard of red gum, the felling-post with its gar jaw, the haul track and the tanning rack.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8679,7 +8679,7 @@
    "id": "imperial-ruin-m17-m113",
    "name": "Mistwatch",
    "status": "abandoned",
-   "held_by": "Nobody; scavengers",
+   "held_by": "Deserted but for scavengers",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "inland",
@@ -8692,7 +8692,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Mistwatch is a broken stone tower on a rise, with a chipped Divines' niche at its base. It signalled ships bound for Soulrest when Soulrest was the Imperial capital of the province; smugglers use it now.",
+     "text": "Mistwatch is a broken stone tower on a rise, with a chipped Divines' niche at its base. Its watchmen signalled ships bound for Soulrest when Soulrest was the Imperial capital of the province. Smugglers use it now.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8790,7 +8790,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It was a south-shore watch post and signal tower for the Imperial coast, left at the secession; it now draws scavengers after worked stone and brass, and the odd smuggler.",
+     "text": "It was a south-shore watch post and signal tower for the Imperial coast, abandoned at the secession. Scavengers now come to it after worked stone and brass, with the odd smuggler.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8812,7 +8812,7 @@
     },
     {
      "aspect": "faith",
-     "text": "A chipped Imperial Divines' niche in the tower base holds a rain-filled bowl. The smugglers' signal-keeper comes of an Imperial-descended family and still fills it for Kynareth before each run, and Xal-Tarek's men do not touch it.",
+     "text": "A rain-filled bowl sits in a chipped Imperial Divines' niche in the tower base. The smugglers' signaller, who comes of an Imperial-descended family, still fills it for Kynareth before each run. Xal-Tarek's men do not touch it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8863,7 +8863,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A smugglers' signal lamp shows from the tower at night. The old watch's brass signal mirror is still bolted to the top, and Mistfall Light's keepers want it.",
+     "text": "At night the smugglers light a signal lamp in the tower. The lamp-tenders of Mistfall Light want the old watch's brass signal mirror, which is still bolted to the top.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8884,7 +8884,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Highpoint Tower (Dragonborn), is an Imperial fort tower of 537 buildings with one interior, which serves as the tower base with its niche and chest. Its Nordic pieces are replaced. Still to add: the broken top open to the weather, the Divines' niche with its bowl, the brass signal mirror bolted to the top and the signal lamp.",
+     "text": "Its main source is Highpoint Tower (Dragonborn), an Imperial fort tower of 537 buildings with one interior; that interior becomes the tower base with its niche and chest. Its Nordic pieces are replaced. Still to add: the broken top open to the weather, the Divines' niche with its bowl, the brass signal mirror bolted to the top and the signal lamp.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8932,20 +8932,20 @@
    "id": "imperial-ruin-m23-m103",
    "name": "Wrackmoth",
    "status": "abandoned",
-   "held_by": "Nobody; scavengers",
+   "held_by": "Abandoned; scavengers",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Wrackmoth is a ruined Imperial fort on the cape's north coast, left at the secession and never re-held.",
+   "summary": "Wrackmoth is a ruined Imperial fort on the cape's north coast. It was abandoned at the secession and never garrisoned again.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Wrackmoth is a flooded fort of stone walls grown over with creepers. It guarded the Topal Bay road for the Legion; the Archwardens keep their watch on Aphon instead and left it empty.",
+     "text": "Wrackmoth is a flooded fort of stone walls grown over with creepers. From it the Legion guarded the Topal Bay road. The Archwardens watch from Aphon and have left the fort empty.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8977,7 +8977,7 @@
     },
     {
      "aspect": "history",
-     "text": "Wrackmoth is a Legion '-moth' fort on the north coast, left when the Legion marched out at the secession and never re-held.",
+     "text": "Wrackmoth is a Legion '-moth' fort on the north coast. It has stood empty since the Legion marched out at the secession. No garrison has manned it since.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9043,7 +9043,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It was a fort on the north coast of the cape, guarding the Topal Bay road; its stone and timber now draw Naxan builders and scavengers after Legion iron.",
+     "text": "It was a fort on the north coast of the cape, guarding the Topal Bay road. Naxan builders now come for its stone and timber; scavengers come after Legion iron.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9137,7 +9137,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Morvunskar (Skyrim), is an Imperial fort with two interiors, which serve as the gatehouse and the iron-doored strongroom; its yard and gate are set in standing water. Its Nordic pieces (banners, hide awnings, carved posts) are replaced with weathered Imperial stone and Legion fittings from the pool. Still to add: the creepers on the walls, the weathered standard-shrine, the Legion forge and the outlaws' stash.",
+     "text": "Its main source is Morvunskar (Skyrim), an Imperial fort with two interiors. These become the gatehouse and the iron-doored strongroom. The yard and gate are set in standing water. Its Nordic pieces (banners, hide awnings, carved posts) are replaced with weathered Imperial stone and Legion fittings from the pool. Still to add: the creepers on the walls, the weathered standard-shrine, the Legion forge and the outlaws' stash.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9200,7 +9200,7 @@
    "id": "abandoned-village-m11-m107",
    "name": "Zeh-Orun",
    "status": "abandoned",
-   "held_by": "Nobody; scavengers",
+   "held_by": "Deserted; scavengers",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "inland",
@@ -9213,7 +9213,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Zeh-Orun is a ring of rotted halls in the trees above Old Goldseam. It housed the mine's Argonian crews and their families until the tribes burned the concession in 3E 427.",
+     "text": "Zeh-Orun is a ring of rotted halls in the trees above Old Goldseam. The mine's Argonian crews and their families lived there until the tribes burned the concession in 3E 427.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9240,7 +9240,7 @@
     },
     {
      "aspect": "history",
-     "text": "Zeh-Orun was emptied after the 3E 427 uprisings, when the mine it served was burned and its families left.",
+     "text": "Zeh-Orun was emptied after the 3E 427 uprisings. The village had served the mine. When the mine was burned, the families left.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9290,7 +9290,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The village once housed the Old Goldseam crews and their families, and it fell with the mine after the uprisings; salvagers from Salaxul now pull timber from the empty halls.",
+     "text": "The Old Goldseam crews and their families once lived in the village. When the mine was lost after the uprisings, the families left the village too. Salvagers from Salaxul now pull timber from the empty halls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9384,7 +9384,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Irkngthand (Skyrim), gives only its spot among the trees, since it is a Dwemer ruin; its Dwemer and Falmer pieces are replaced. The ring of rotted halls is built from the pool. Keeba Hollow (King of the Murkmire) lends Argonian mud huts with reed roofs and raised plank walkways, whose interiors serve as the dry halls where scavengers sleep, and Left Hand Mine (Skyrim) lends the mine crews' barracks. Still to add: the creepers on the old walls, the hollow stump shrine with its bird bones and the buried gold chest under a hall floor.",
+     "text": "Its main source is Irkngthand (Skyrim), a Dwemer ruin, so only its spot among the trees is used; its Dwemer and Falmer pieces are replaced. The ring of rotted halls is built from the pool. Keeba Hollow (King of the Murkmire) has Argonian mud huts with reed roofs and raised plank walkways, whose interiors become the dry halls where scavengers sleep. The mine crews' barracks come from Left Hand Mine (Skyrim). Still to add: the creepers on the old walls, the hollow stump shrine with its bird bones and the buried gold chest under a hall floor.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9471,7 +9471,7 @@
     },
     {
      "aspect": "history",
-     "text": "The tribes placed the Xal-Tarek watch post after the 3E 427 uprising to keep an eye on Soulrest's approaches.",
+     "text": "The tribes set up the Xal-Tarek watch post after the 3E 427 uprising to watch Soulrest's approaches.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9520,7 +9520,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The watchers spend their days watching the approaches to Soulrest and fishing from the platform and the boat.",
+     "text": "The watchers spend their days on lookout over the approaches to Soulrest and fish from the platform and the boat.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9537,7 +9537,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The watchers keep a Banujha tree-token shrine on the platform. A token hangs at the lookout.",
+     "text": "The watchers have a Banujha tree-token shrine on the platform. A token hangs at the lookout.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9586,7 +9586,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A message must be carried to the council. One of the watchers has been wounded and needs help.",
+     "text": "The watchers have a message that must go to the council. One of them has been wounded and needs help.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9602,7 +9602,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, near Shrineof Boethiah (Skyrim), gives only its spot, since it is a dry camp; its Imperial and Nordic pieces are replaced. The stilt platform is built from the pool. Ree-An-Wo (King of the Murkmire), an Argonian camp on the water of cypress walkways and platforms on posts, hide tents and hide fences, gives the platform and the watchers' tents, with no interior. Still to add: the tall lookout platform, the boat tied below, the Banujha tree-token shrine and the watch leader's chest.",
+     "text": "Its main source, near Shrineof Boethiah (Skyrim), is a dry camp, so only its spot is used; its Imperial and Nordic pieces are replaced. The stilt platform is built from the pool. The platform and the watchers' tents, with no interior, come from Ree-An-Wo (King of the Murkmire), an Argonian camp on the water with cypress walkways, platforms on posts, hide tents and hide fences. Still to add: the tall lookout platform, the boat tied below, the Banujha tree-token shrine and the watch leader's chest.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9662,7 +9662,7 @@
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Reek-Anu is a Naka-Desh river station at the northwest edge of the cape, a small riverbank hut group keeping fish gars and watching the water.",
+   "summary": "Reek-Anu is a Naka-Desh river station at the northwest edge of the cape. It is a small group of huts on the riverbank, whose people tend fish gars and watch the water.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -9691,7 +9691,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Naka-Desh have kept the station since they spread south, and it has passed down through their river families.",
+     "text": "Since they spread south, the Naka-Desh have manned the station. Their river families have handed it down from one generation to the next.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9740,7 +9740,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The station lives by fishing the osheeja gar from the weir and the river.",
+     "text": "The station's people live by fishing the osheeja gar from the weir and the river.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9756,7 +9756,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Naka-Desh hold to the roots of their own Hist and tell riddles as part of their worship.",
+     "text": "The Naka-Desh are faithful to the roots of their own Hist and tell riddles as part of their worship.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9805,7 +9805,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A good riddle gains passage past the station. A message for Gideon needs carrying on.",
+     "text": "The Naka-Desh let a traveller pass the station for a good riddle. They want a message carried on to Gideon.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9821,7 +9821,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, The Reaver's Respite (Journey to Baan Malur), gives the river station's spot and layout with its ship pieces for the landing, and one of its two interiors, a room of crates, shelves and fish barrels, serves as the riddle trading room; its Nordic pieces are replaced. The tents are built from the pool. Ree-An-Wo (King of the Murkmire) supplies cypress platforms on posts, hide tents and hide fences. Still to add: the fishing weir from dock pieces and the elder's chest.",
+     "text": "Its main source is The Reaver's Respite (Journey to Baan Malur). The river station stands on its spot and follows its layout. Its ship pieces make the landing. One of its two interiors, a room of crates, shelves and fish barrels, becomes the riddle trading room. Its Nordic pieces are replaced. The tents are built from the pool, with the cypress platforms on posts, hide tents and hide fences of Ree-An-Wo (King of the Murkmire). Still to add: the fishing weir from dock pieces and the elder's chest.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9885,20 +9885,20 @@
    "id": "percar-scar",
    "name": "Percar Scar",
    "status": "ruined",
-   "held_by": "Nobody",
+   "held_by": "Uninhabited",
    "population": 0,
    "footprint_radius_m": 150,
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Percar Scar is a long strip of dead, fire-glassed ground on the Percar hills, left by the Great Burn. Gas vents and black snags mark it.",
+   "summary": "Percar Scar is a long strip of dead, fire-glassed ground on the Percar hills, left by the Great Burn. Gas vents open across it and black snags stand on it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A named landmark. It is the scar where the Great Burn's underground network reached the cape.",
+     "text": "Percar Scar is a landmark of the cape. The Great Burn's underground network reached the cape here.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10059,7 +10059,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, DLC01FalmerValley 3,0 (Dawnguard), gives the landmark of cave and mine pieces over a dead valley floor, with its Falmer pieces replaced by plain rock. It has no interior, so the vent shaft and the deepest vent are an added cave interior built from the pool. It uses mine and cave pieces from Gloombound Mine (Skyrim). Still to add: the glassy black ground, the white ash, the dead snags, the gas and fire vents and the fire salts.",
+     "text": "Its main source is DLC01FalmerValley 3,0 (Dawnguard), a landmark of cave and mine pieces over a dead valley floor. Its Falmer pieces are replaced by plain rock. It has no interior, so the vent shaft and the deepest vent are an added cave interior built from the pool, with mine and cave pieces from Gloombound Mine (Skyrim). Still to add: the glassy black ground, the white ash, the dead snags, the gas and fire vents and the fire salts.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10111,13 +10111,13 @@
    "id": "lighthouse-9-m114",
    "name": "Mistfall Light",
    "status": "garrisoned",
-   "held_by": "An Archwarden light-keeper family",
+   "held_by": "An Archwarden family who tend the light",
    "population": 4,
    "footprint_radius_m": 25,
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Mistfall Light is a lighthouse on the south coast of the Sea of Mists, kept by the Archwardens to warn ships off the shoals.",
+   "summary": "Mistfall Light is a lighthouse on the south coast of the Sea of Mists. The Archwardens man it to warn ships off the shoals.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -10162,7 +10162,7 @@
     },
     {
      "aspect": "present",
-     "text": "A keeper family lives in the mud house at the base and tends the lamp each night.",
+     "text": "A family lives in the mud house at the base and tends the lamp each night.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10178,7 +10178,7 @@
     },
     {
      "aspect": "people",
-     "text": "A keeper's family of four lives at the light, parents and two children who help with the lamp.",
+     "text": "A family of four lives at the light. The parents have two children, who help with the lamp.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10194,7 +10194,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The keepers rely on oil and fish that passing boats leave at the rock.",
+     "text": "The family rely on the oil and fish that crews of passing boats leave at the rock.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10210,7 +10210,7 @@
     },
     {
      "aspect": "faith",
-     "text": "A Sithis token of knotted net hangs on the tower stair, and the keepers touch it on their way up to the lamp.",
+     "text": "A Sithis token of knotted net hangs on the tower stair. The family touch it on their way up to the lamp.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10227,7 +10227,7 @@
     },
     {
      "aspect": "look",
-     "text": "A stone tower on a rock with a reed-roofed mud keeper's house, rimed with sea salt.",
+     "text": "A stone tower on a rock, with the lamp-tenders' reed-roofed mud house beside it, all rimed with sea salt.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10261,7 +10261,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "Wreckers show a false light on the shore with a brass lamp stolen from the tower's store, and a keeper who went to find it has not come back.",
+     "text": "Wreckers show a false light on the shore with a brass lamp stolen from the tower's store. One of the lamp-tenders went to find it but has not come back.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10277,7 +10277,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Abandoned Lighthouse (Wyrmstooth), is a lighthouse of 44 buildings with one interior, which serves as the tower stair and lamp room. Its Nordic pieces are replaced with stone, and the keeper's house is a reed-roofed mud hut from Keeba Hollow (King of the Murkmire) with one of its hut interiors. Still to add: the net-knot token on the stair, the rock under the tower and the shore rocks for the wreckers' takings.",
+     "text": "Its main source is Abandoned Lighthouse (Wyrmstooth), a lighthouse of 44 buildings with one interior, which becomes the tower stair and lamp room. Its Nordic pieces are replaced with stone. The family's house is a reed-roofed mud hut from Keeba Hollow (King of the Murkmire), with one of its hut interiors. Still to add: the net-knot token on the stair, the rock under the tower and the shore rocks for the wreckers' takings.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10302,7 +10302,7 @@
    "gives": [
     {
      "kind": "free-bed",
-     "detail": "a keeper's spare bunk",
+     "detail": "a spare bunk in the lamp-tenders' house",
      "count": 1
     },
     {
@@ -10332,7 +10332,7 @@
    "id": "shipwreck-m25-m113",
    "name": "Wreck of the Brine Gull",
    "status": "sunken",
-   "held_by": "Nobody; Soulrest salvagers work the wreck",
+   "held_by": "Empty; salvagers from Soulrest work the wreck",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "seabed",
@@ -10478,7 +10478,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Acra-Tiin's fishermen will not set nets over the Brine Gull; they say the Bosmer dead keep to their own rites and resent Argonian hands.",
+     "text": "Acra-Tiin's fishermen will not set nets over the Brine Gull. They say that the Bosmer dead follow their own rites and resent Argonian hands.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10562,7 +10562,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Wreck of the Serpent's Wake (Northwatch Coast), gives the hull from its ship pieces on the sea floor, with no interior and no hold. The hold is built from the pool. Icerunner (Skyrim), a wreck whose one interior is a hold of crates, barrels, hay and benches, serves as the hold, and its Nordic hull pieces are replaced with a Bosmer coaster's. Still to add: the stern cabin, a small interior built from Skyrim's ship pieces behind its own door on the stern deck, the dark hull on the sea floor, the trailing weed, the captain's chest and the oilcloth bundles of silk and bows.",
+     "text": "Its main source is Wreck of the Serpent's Wake (Northwatch Coast). Its ship pieces on the sea floor make the hull, but it has no interior and no cargo hold. The cargo hold is built from the pool. Icerunner (Skyrim) is a wreck whose one interior is a cargo hold of crates, barrels, hay and benches; that interior becomes the Brine Gull's cargo hold. Icerunner's Nordic hull pieces are replaced with a Bosmer coaster's. Still to add: the stern cabin (a small interior built from Skyrim's ship pieces, behind its own door on the stern deck), the dark hull on the sea floor, the trailing weed, the captain's chest and the oilcloth bundles of silk and bows.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

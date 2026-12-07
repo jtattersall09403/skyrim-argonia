@@ -4,20 +4,20 @@
    "id": "archon",
    "name": "Archon",
    "status": "inhabited",
-   "held_by": "A harbour authority and merchant council in the East Empire Company's old buildings, with the Xeech-Leel's customs officers alongside",
+   "held_by": "A harbour authority and a merchant council in the East Empire Company's old buildings, with the Xeech-Leel's customs officers alongside them",
    "population": 100,
    "footprint_radius_m": 300,
    "siting": "coast",
    "danger_band_id": "D0",
    "importance": 5,
-   "summary": "Archon is the province's best working harbour and its principal legal port, on the Padomaic coast where an estuary meets the sea. Amphibious civic life is ordinary here. Argonian residents swim the harbour, which serves as a public road, and cargo is carried along the quays. A sealed Shadowscale school stands closed in the town.",
+   "summary": "Archon is the province's best working harbour and its principal legal port, on the Padomaic coast where an estuary meets the sea. Its people go about their daily business in the water as much as on land. Argonian residents swim the harbour and use it as a public road, while cargo travels along the quays. In the town stands a sealed school of the Shadowscales, the Argonian assassins.",
    "lore_page": "Lore:Archon",
    "statement_tier_id": "CANON_DERIVED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A major port city on the eastern coast, marsh to the north and beaches to the south, beside an estuary that leads inland. It is the province's principal legal port and the south-east end of the Archon, Lilmoth, Soulrest and Tear trade line. Anyone arriving by sea or by the bayou channels passes through its harbour.",
+     "text": "Archon is a major port city on the eastern coast, with marsh to the north and beaches to the south, beside an estuary that leads inland. It is the province's principal legal port and the south-east end of the Archon, Lilmoth, Soulrest and Tear trade line. Travellers arriving by sea or by the bayou channels pass through its harbour.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -46,7 +46,7 @@
     },
     {
      "aspect": "history",
-     "text": "Founded as an Ayleid town by the Barsaebic exiles, on ground held earlier by the Lilmothiit and the Cantemiric Velothi. Its coast was full of pirates in the late First Era until General Lucinia Falco chartered them with letters of marque. The East Empire Company ran its wharves until the secession, and the Shadowscales kept a school here that closed in 4E 187. Umbriel in 4E 48 never reached it.",
+     "text": "The Barsaebic exiles founded Archon as an Ayleid town, on ground where the Lilmothiit and the Cantemiric Velothi had lived before them. Pirates swarmed along its coast in the late First Era, until General Lucinia Falco chartered them with letters of marque. The East Empire Company ran its wharves until the secession. The Shadowscales had a school here, which closed in 4E 187. Umbriel, the flying city that came to Black Marsh in 4E 48, never reached Archon.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -80,7 +80,7 @@
     },
     {
      "aspect": "present",
-     "text": "The harbour authority works from the old Company wharves, bonded sheds and warehouses, which still stand and which nobody owns by right. The Archwardens' customs officers keep a post on the quay beside it.",
+     "text": "The harbour authority works from the old Company wharves, bonded sheds and warehouses. These still stand, but they have no rightful owner. The Archwardens' customs officers man a post on the quay beside them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -114,7 +114,7 @@
     },
     {
      "aspect": "people",
-     "text": "About four in five are Argonians, with a sizeable Dunmer minority from Tear a short sail away, a few Imperials and Khajiit and a floating population of sailors. Pilots, wharfingers, ferrymen and the merchant council hold the real authority.",
+     "text": "About four in five are Argonians. There is a sizeable Dunmer minority from Tear, a short sail away, besides a few Imperials and Khajiit and a floating population of sailors. Pilots, wharfingers, ferrymen and the merchant council have the real authority.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -148,7 +148,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The legal trade of the south-east: cargo handling, pilotage, bonded storage, ship chandlery, customs and the chartered privateers who stand in for a navy. Rice and fish arrive from the bayou by lighter; clay and dye come down from Aroxhu.",
+     "text": "The legal trade of the south-east runs through Archon. Its people work at cargo handling, pilotage, bonded storage, ship chandlery and customs. Chartered privateers do the work of a navy. Lighters bring rice and fish from the bayou. Clay and dye come down from Aroxhu.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -182,7 +182,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Sithis and the Hist as everywhere, but the nearest Hist is a small landward tree that harbour families tend; Imperial-descended residents keep a little of the Nine. Sailors leave offerings at the water stairs for those lost at sea.",
+     "text": "As everywhere, the people worship Sithis and the Hist, but the nearest Hist is a small landward tree that harbour families tend. Imperial-descended residents still honour the Nine a little. Sailors leave offerings at the water stairs for those lost at sea.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -216,7 +216,7 @@
     },
     {
      "aspect": "look",
-     "text": "A low harbour town of stone wharves and timber warehouses with Company brick at the waterfront, wooden stilt houses behind and taverns whose balconies overlook the bay. Boats and swimmers fill the water; the sea smells of tar, salt and rotting weed.",
+     "text": "Archon is a low harbour town of stone wharves and timber warehouses, with Company brick at the waterfront and wooden stilt houses behind. Its taverns have balconies above the bay. Boats and swimmers fill the water. The sea smells of tar, salt and rotting weed.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -250,7 +250,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Safe inside the walls; the harbour is policed and the water is a public road. Pickpockets, drunk sailors and smugglers working the lower wharves are the usual trouble. Outside, the beaches are mostly safe.",
+     "text": "The town is safe inside the walls. The harbour authority polices the harbour, which residents use as a public road. Pickpockets, drunk sailors and smugglers working the lower wharves are the usual trouble. Outside the walls, the beaches are mostly safe.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -284,7 +284,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The sealed Shadowscale school, which the Dark Brotherhood wants reopened and the townspeople watch, with a very old ku-vastei living near it. A privateer crew whose prize the customs officers refuse to call lawful. A wharf runner's wager that a visitor cannot swim to the far quay and back.",
+     "text": "The Shadowscale school is sealed. The Dark Brotherhood wants it reopened and the townspeople watch it. A very old ku-vastei lives near it. A privateer crew has taken a prize, but the customs officers refuse to call it lawful. A wharf runner bets that a visitor cannot swim to the far quay and back.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -318,7 +318,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Baan Malur (Journey to Baan Malur), is a Dunmer and Imperial waterside city of 162 interiors, far larger than this harbour, so it lends only its dockhouses, taverna, smithy, alchemist, general store, bakery and embassy-style halls for the Company buildings, the tavern and the shops. Lilmoth (King of the Murkmire) fits the stilt houses and the Argonian dock pieces, and its apothecary, ironworks and shipwright serve the apothecary, the smith's yard and the wharf sheds. Baan Malur's Nordic pieces are replaced. Still to add: the Company brick wharves, the customs post on the quay, the sealed school's locked door, the landward Hist tree and the stilt house for sale.",
+     "text": "Its main source is Baan Malur (Journey to Baan Malur), a Dunmer and Imperial waterside city of 162 interiors, far larger than this harbour. Only its dockhouses, taverna, smithy, alchemist, general store, bakery and embassy-style halls come into Archon, as the Company buildings, the tavern and the shops. Lilmoth (King of the Murkmire) has the stilt houses and the Argonian dock pieces. Its apothecary, ironworks and shipwright become the apothecary, the smith's yard and the wharf sheds. None of Baan Malur's Nordic pieces stay; other pieces stand in their spots. Still to add: the Company brick wharves, the customs post on the quay, the sealed school's locked door, the landward Hist tree and the stilt house for sale.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -348,7 +348,7 @@
     },
     {
      "kind": "trader-general",
-     "detail": "Ship chandler: rope, lamp oil, sacks, fishing gear and mixed goods; 750 gold, restocked every 48 hours",
+     "detail": "Ship chandler selling rope, lamp oil, sacks, fishing gear and mixed goods, with 750 gold and new stock every 48 hours",
      "count": 1
     },
     {
@@ -443,12 +443,12 @@
     },
     {
      "kind": "trainer",
-     "detail": "Expert Speech trainer: a merchant-council factor",
+     "detail": "Expert Speech training from a merchant-council factor",
      "count": 1
     },
     {
      "kind": "trainer",
-     "detail": "Journeyman Sneak trainer: a lower-wharf runner",
+     "detail": "Journeyman Sneak training from a lower-wharf runner",
      "count": 1
     },
     {
@@ -458,7 +458,7 @@
     },
     {
      "kind": "shrine-blessing",
-     "detail": "The harbour families' landward Hist tree: the Hist's blessing: cures disease and gives waterbreathing for 8 hours",
+     "detail": "The Hist's blessing at the harbour families' landward Hist tree. It cures disease and gives waterbreathing for 8 hours",
      "count": 1
     },
     {
@@ -473,7 +473,7 @@
     },
     {
      "kind": "communion",
-     "detail": "the Hist's communion: Swift Swimmer (swim twice as fast and breathe water for 2 minutes), given once by the harbour Hist's minder for a deed: the harbour families' votive basket went down with a lighter in the harbour mouth among slaughterfish; dive and bring it up",
+     "detail": "the Hist's communion, Swift Swimmer (swim twice as fast and breathe water for 2 minutes), which the harbour Hist's minder gives once for a deed. The harbour families' votive basket went down with a lighter among the slaughterfish in the harbour mouth. The player dives and brings it up",
      "count": 1
     }
    ]
@@ -482,20 +482,20 @@
    "id": "lilmoth",
    "name": "Lilmoth",
    "status": "inhabited",
-   "held_by": "A reconstituted merchant council; no ruler",
+   "held_by": "A reconstituted merchant council, as Lilmoth has no ruler",
    "population": 70,
    "footprint_radius_m": 220,
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 5,
-   "summary": "Lilmoth is the Festering Jewel of Black Marsh, destroyed in 4E 48 and rebuilt smaller as a wholly Argonian stilt town over a mass grave. Its Old Imperial quarter lies drowned and unrepaired. A young Hist grows in the lower town. It is feared and tended by two tree-minders.",
+   "summary": "Lilmoth is the Festering Jewel of Black Marsh. The Slaughter at Lilmoth destroyed the city in 4E 48. Argonians later rebuilt it smaller, as a wholly Argonian stilt town over a mass grave. Its Old Imperial quarter lies drowned and unrepaired. A young Hist grows in the lower town. Two tree-minders, the Argonians who look after it, tend it and fear it.",
    "lore_page": "Lore:Lilmoth",
    "statement_tier_id": "CANON_EXPLICIT",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A merchant port on the southern point of the Althii islands, built over shallow water, with large ships moored out in the bay and lighters tied at the quays. It is the biggest town on the south coast and the market for the delta villages and estates of the Althii islands.",
+     "text": "Lilmoth is a merchant port on the southern point of the Althii islands, built over shallow water. Large ships moor out in the bay. Lighters tie up at the quays. It is the biggest town on the south coast. The people of the delta villages and estates of the Althii islands trade at its market.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -524,7 +524,7 @@
     },
     {
      "aspect": "history",
-     "text": "Founded by the Lilmothiit, ruled by Priest-Kings and taken by the Empire; its Imperial Quarter was looted when the An-Xileel drove the Empire out at the secession. Its second Hist grew mad and summoned Umbriel in 4E 48, and the Slaughter at Lilmoth destroyed the city. The site was resettled in the generations after, because the harbour has no rival nearby.",
+     "text": "The Lilmothiit founded the city. Priest-Kings ruled it until the Empire took it. When the An-Xileel drove the Empire out at the secession, its Imperial Quarter was looted. Its second Hist went mad and summoned Umbriel in 4E 48. The Slaughter at Lilmoth then destroyed the city. Argonians resettled the site in the generations after, because the harbour has no rival nearby.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -558,7 +558,7 @@
     },
     {
      "aspect": "present",
-     "text": "Rebuilt but not restored: smaller, lower and wholly Argonian in its fabric. The merchant council sets the dock tolls and pays the guards. Its people keep the Xeech-Leel at arm's length; the An-Xileel who killed the old town are gone. The dock officials still enforce the old law against unlicensed foreigners in some quarters and let it lapse in others.",
+     "text": "Lilmoth has been rebuilt but not restored. It is smaller and lower than before and wholly Argonian in its fabric. The merchant council sets the dock tolls and pays the guards. Its people stay at arm's length from the Xeech-Leel. The An-Xileel who ruined the old town are gone. The dock officials still enforce the old law against unlicensed foreigners in some quarters, but they let it lapse in others.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -592,7 +592,7 @@
     },
     {
      "aspect": "people",
-     "text": "About four in five are Argonians, with a working foreign dock population of Bretons, Khajiit and Imperial-descended traders. Elders, including retired Shadowscales, settle disputes. Tree-minders rotate through the Hist's post so that no one holds it alone.",
+     "text": "About four in five are Argonians. Bretons, Khajiit and Imperial-descended traders make up a working foreign population on the docks. Elders, among them retired Shadowscales, settle disputes. The tree-minders take turns at the Hist's post, so that a single minder never has charge of it alone.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -626,7 +626,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Lighterage, bay trade, salvage from the drowned quarter and saltrice from the beds of the delta villages. Pusbottom, repopulated as a slum, supplies the criminal trade of the coast.",
+     "text": "The town's trade is lighterage, bay trade, salvage from the drowned quarter and saltrice from the beds of the delta villages. The criminal trade of the coast gets its supplies from Pusbottom, a quarter that people moved back into as a slum.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -660,7 +660,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The third Hist is walled but open, tended by two minders at once and no faction may hold exclusive access. A sunken shrine to Xhon-Mehl the Fisher, the Ancestral Organ Lord of Lilmoth, is known to divers.",
+     "text": "A wall surrounds the third Hist, but the tree is open. Two minders tend it at once. No faction may claim sole access to it. Divers know of a sunken shrine to Xhon-Mehl the Fisher, the Ancestral Organ Lord of Lilmoth.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -689,7 +689,7 @@
     },
     {
      "aspect": "look",
-     "text": "Ninety percent of the fabric is Argonian stilts and platforms that climb into the air, wired together by walkways, over a drowned layer of Imperial villas. Old Imperial walls survive in places; mould, vines, big bamboo, sleeping palms and harmless drifting shines mark the drowned quarter.",
+     "text": "Ninety percent of the town is Argonian stilts and platforms, which rise high above the water, linked by walkways over a drowned layer of Imperial villas. Old Imperial walls survive in places. In the drowned quarter there are mould, vines, big bamboo, sleeping palms and harmless drifting shines.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -718,7 +718,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The streets and walkways are safe, guarded by the council's men, though slaughterfish swim the canals. Smugglers hold the drowned Imperial cellars under Pusbottom. The drowned Imperial quarter and the Hist's roots are dangerous, with sea-drakes in the deep water beyond.",
+     "text": "The council's men guard the streets and walkways, which are safe, though slaughterfish swim the canals. Smugglers occupy the drowned Imperial cellars under Pusbottom. The drowned Imperial quarter and the Hist's roots are dangerous. Beyond them, sea-drakes swim in the deep water.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -752,7 +752,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The drowned quarter, whose name locals will not say to strangers, and the villas that salvagers dive to reach. The young Hist with its two minders, and its people's story of the mad tree before it. Pusbottom's thieves, and the docks-only law that some officials still enforce. The sunken shrine of Xhon-Mehl, which a diver reaches only as far as breath allows.",
+     "text": "Salvagers dive to reach the villas of the drowned quarter. Locals do not say the quarter's name to strangers. The young Hist has two minders. Its people tell the story of the mad tree that grew before it. Pusbottom has its thieves. Some officials still enforce the docks-only law. Divers reach the sunken shrine of Xhon-Mehl only as far as their breath lasts.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -786,7 +786,7 @@
     },
     {
      "aspect": "source",
-     "text": "Built from Lilmoth (King of the Murkmire), an Argonian and Imperial stilt port of 46 interiors that includes a taverna, apothecary, ironworks, shipwright, lumberworks, bunkhouses, a sinking manor and sewers with a hideout room. The taverna serves as the stilt-hall tavern, the apothecary as the herb-wife's hall, the ironworks as the smith's yard and the sewer hideout as the smugglers' cellars under Pusbottom, with a hatch door from the walkways. Still to add: the young Hist and its two minders' hut, the drowned Imperial villas as submerged ruin pieces, the sunken shrine of Xhon-Mehl and the salvage chests.",
+     "text": "Lilmoth is made from Lilmoth (King of the Murkmire), an Argonian and Imperial stilt port of 46 interiors. Among them are a taverna, apothecary, ironworks, shipwright, lumberworks, bunkhouses, a sinking manor and sewers with a hideout room. The taverna becomes the stilt-hall tavern, the apothecary the herb-wife's hall and the ironworks the smith's yard. The sewer hideout becomes the smugglers' cellars under Pusbottom, reached by a hatch door from the walkways. Still to add: the young Hist and its two minders' hut, the drowned Imperial villas as submerged ruin pieces, the sunken shrine of Xhon-Mehl and the salvage chests.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -881,12 +881,12 @@
     },
     {
      "kind": "trainer",
-     "detail": "Expert Sneak trainer: a retired Shadowscale",
+     "detail": "Expert Sneak training from a retired Shadowscale",
      "count": 1
     },
     {
      "kind": "trainer",
-     "detail": "Expert Alchemy trainer: a swamp herb-master",
+     "detail": "Expert Alchemy training from a swamp herb-master",
      "count": 1
     },
     {
@@ -896,12 +896,12 @@
     },
     {
      "kind": "shrine-blessing",
-     "detail": "The young third Hist's sap, given by its two tree-minders: cures disease and gives waterbreathing for 8 hours",
+     "detail": "Sap of the young third Hist, which its two tree-minders give. It cures disease and gives waterbreathing for 8 hours",
      "count": 1
     },
     {
      "kind": "harvest-rare",
-     "detail": "Luminous drifting shines of the drowned quarter: an alchemy ingredient",
+     "detail": "Luminous drifting shines of the drowned quarter, an alchemy ingredient",
      "count": 2
     },
     {
@@ -927,7 +927,7 @@
     },
     {
      "kind": "communion",
-     "detail": "the Hist's communion: Bind the Dying (for 30 seconds a foe up to level 40 dealt a killing blow turns and fights for you, then falls), given once by the two minders for a deed: heal the hurt minder before the other by a spell; then dive past the sea-drakes to Xhon-Mehl the Fisher's sunken shrine for its offering bowl",
+     "detail": "the Hist's communion, Bind the Dying (for 30 seconds a foe up to level 40 that takes a killing blow turns and fights for the player, then falls), which the two minders give once for a deed. The player heals the hurt minder with a spell before the other, then dives past the sea-drakes to Xhon-Mehl the Fisher's sunken shrine for its offering bowl",
      "count": 1
     }
    ]
@@ -936,20 +936,20 @@
    "id": "uluo",
    "name": "Uluo",
    "status": "inhabited",
-   "held_by": "The elder of the Three Waters Tribe and the tribe's council of raft-masters",
+   "held_by": "The elder of the Three Waters Tribe and the tribe's council of raft-masters, who know the channel routes",
    "population": 13,
    "footprint_radius_m": 110,
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 4,
-   "summary": "Uluo is the one town of the Three Waters Tribe, on the north shore of the Althii islands facing the Nushara Bayou. It is the seat of the tribe's elder and the market where the bayou hamlets sell rice, shellfish and reed. The tribe deals with Archon as an equal and with Lilmoth by the back-water routes.",
+   "summary": "Uluo is the town of the Three Waters Tribe, which has no other, on the north shore of the Althii islands facing the Nushara Bayou. It is the seat of the tribe's elder. People from the bayou hamlets sell rice, shellfish and reed at its market. The elder and the raft-masters deal with Archon's merchants as equals and with Lilmoth's traders by the back-water routes.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "The one town of the Three Waters Tribe, and the place the bayou hamlets send their catch, rice and reed. It matters as the tribe's seat and as a crossing point between Archon, Lilmoth and the Nushara waters.",
+     "text": "Uluo is the town of the Three Waters Tribe. The families of the bayou hamlets send their catch, rice and reed to it. It is the tribe's seat and a crossing point between Archon, Lilmoth and the Nushara waters.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -983,7 +983,7 @@
     },
     {
      "aspect": "history",
-     "text": "The tribe's Elder Nuetepa is remembered in Archon from long ago. Each family tells the tribe's first settlement on the islands differently; the town grew where the bayou channels meet the open strait, and the Flu that emptied the coast of other peoples left the Argonians alive.",
+     "text": "People in Archon still remember the tribe's Elder Nuetepa from long ago. Each family tells the story of the tribe's first settlement on the islands in its own way. The town grew where the bayou channels meet the open strait. The Flu emptied the coast of other peoples, but the Argonians survived it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1018,7 +1018,7 @@
     },
     {
      "aspect": "present",
-     "text": "A market town of raft-houses and stilt halls, never taken by any power and untouched by Umbriel. The tribe is wary of the Xeech-Leel and sends its own to sit with Archon's merchants, so it is both neutral ground and a smuggler's door.",
+     "text": "Uluo is a market town of raft-houses and stilt halls. No power has ever taken it. It came through the time of Umbriel untouched. The tribe is wary of the Xeech-Leel and sends its own people to sit with Archon's merchants. For that reason the town is neutral ground. Smugglers pass through it as well.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1053,7 +1053,7 @@
     },
     {
      "aspect": "people",
-     "text": "Three Waters Argonians: the elder, a council of raft-masters who know the channel routes, a handful of Archon and Lilmoth traders and traders from Aroxhu.",
+     "text": "Its people are Three Waters Argonians, among them the elder and a council of raft-masters who know the channel routes. A handful of traders from Archon and Lilmoth are there too, with traders from Aroxhu.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1123,7 +1123,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Argonian Sithis and Hist devotion; a small pool of Hist sap lies in the town, tended by a tree-minder and hatching families come in from the hamlets. The raft-masters speak a word to the pool before a journey.",
+     "text": "The townsfolk follow the Argonian devotion to Sithis and the Hist. A small pool of Hist sap lies in the town. A tree-minder tends it. Families come in from the hamlets for their hatchings. Before a journey, the raft-masters speak a word to the pool.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1158,7 +1158,7 @@
     },
     {
      "aspect": "look",
-     "text": "A pentagon of raft-mounted halls and reed houses around a landing, with a long communal hall for the elder's moot, drying frames of fish and rafts lashed in rings beside the landing.",
+     "text": "Uluo is a pentagon of raft-mounted halls and reed houses around a landing. It has a long communal hall for the elder's moot, drying frames of fish and rafts lashed in rings beside the landing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1193,7 +1193,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Safe in the town. Slaughterfish swim the channels round it. Smugglers who have not paid the elder's share also work the outer channels.",
+     "text": "The town itself is safe. Slaughterfish swim the channels round it. Smugglers who have not paid the elder's share also work the outer channels.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1228,7 +1228,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The elder wants a cargo of saltrice carried to Archon past the customs post. A raft-master offers a back channel the customs officers do not use, for a favour. Two families dispute who tends the pool of Hist sap.",
+     "text": "The elder wants a traveller to carry a cargo of saltrice to Archon past the customs post. For a favour, a raft-master offers to show a back channel that the customs officers do not use. Two families argue over which of them tends the pool of Hist sap.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1263,7 +1263,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Pryai village (Nyhus), gives the layout of a village with an inn, a farm and a prison among its interiors, and its Nordic pieces are replaced by Argonian raft and reed pieces from the pool. Alten Meerhleel (King of the Murkmire) lends a dockmaster's house, a general store and a bunkhouse, which serve as the cook-house, the landing market and the travellers' raft-house. Still to add: the pentagon of raft halls, the elder's long hall and its moot, the drying frames, the pool of Hist sap and the smugglers' stash in the reed edge.",
+     "text": "Uluo's layout comes from its main source, Pryai village (Nyhus), a village with an inn, a farm and a prison among its interiors. Argonian raft and reed pieces from the pool stand where its Nordic pieces were. Alten Meerhleel (King of the Murkmire) has a dockmaster's house, a general store and a bunkhouse, which become the cook-house, the landing market and the travellers' raft-house. Still to add: the pentagon of raft halls, the elder's long hall and its moot, the drying frames, the pool of Hist sap and the smugglers' stash in the reed edge.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1318,7 +1318,7 @@
     },
     {
      "kind": "fence",
-     "detail": "The smugglers' door: a back-water factor who buys stolen goods",
+     "detail": "The smugglers' door, a back-water factor who buys stolen goods",
      "count": 1
     },
     {
@@ -1328,12 +1328,12 @@
     },
     {
      "kind": "trainer",
-     "detail": "Journeyman Archery trainer: a bayou fisher-hunter",
+     "detail": "Journeyman Archery training from a bayou fisher-hunter",
      "count": 1
     },
     {
      "kind": "shrine-blessing",
-     "detail": "The town's pool of Hist sap: the Hist's blessing: cures disease and regenerates stamina for 8 hours",
+     "detail": "The Hist's blessing from the town's pool of Hist sap. It cures disease and regenerates stamina for 8 hours",
      "count": 1
     },
     {
@@ -1369,7 +1369,7 @@
     },
     {
      "kind": "communion",
-     "detail": "the Hist's communion: Walk the Water (walk on water and move a third faster for 2 minutes), given once by the tree-minder for a deed: taking an old raft-master's speaking-cord from a drifting raft starts it; his smugglers' cove lies upstream; bring the cord, and what became of him, to the pool",
+     "detail": "the Hist's communion, Walk the Water (walk on water and move a third faster for 2 minutes), which the tree-minder gives once for a deed. It starts when the player takes an old raft-master's speaking-cord from a drifting raft. His smugglers' cove lies upstream. The player brings the cord to the pool, with word of what became of him",
      "count": 1
     }
    ]
@@ -1384,14 +1384,14 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Inoio is a Three Waters hamlet where the east road meets a bayou channel and the raft families ferry travellers across. It is the only crossing for days and tolls nothing, because the elder wants the traffic to talk.",
+   "summary": "Inoio is a Three Waters hamlet where the east road meets a bayou channel. The raft families there ferry travellers across. There is no other crossing for days. The ferry families charge no toll, because the elder wants travellers to come through and talk.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A hamlet at the point where the road from Archon toward the north crosses a wide channel. The raft ferry here is the reason it exists.",
+     "text": "Inoio is a hamlet at the point where the road from Archon toward the north crosses a wide channel. The hamlet stands here because of its raft ferry.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1425,7 +1425,7 @@
     },
     {
      "aspect": "history",
-     "text": "The hamlet grew around a raft crossing used by Cyrodiilic and Company traders; the Company's road is gone since the secession but the crossing is older than it. The ferry families keep the crossing in their songs.",
+     "text": "The hamlet grew around a raft crossing that Cyrodiilic and Company traders used. The Company's road has been gone since the secession, but the crossing is older than the road. The ferry families sing of the crossing in their songs.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1459,7 +1459,7 @@
     },
     {
      "aspect": "present",
-     "text": "Eight or so raft-families run the ferry in turns, tell travellers which bank the slaughterfish keep to and keep a lamp lit for night crossings.",
+     "text": "Eight or so raft-families take turns to run the ferry. They tell travellers along which bank the slaughterfish swim and leave a lamp lit for night crossings.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1561,7 +1561,7 @@
     },
     {
      "aspect": "faith",
-     "text": "They tie a feather to the ferry rope at each crossing to ask the water for passage; hatching families walk to Uluo.",
+     "text": "At each crossing they tie a feather to the ferry rope to ask the water for passage. Families walk to Uluo for their hatchings.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1595,7 +1595,7 @@
     },
     {
      "aspect": "look",
-     "text": "Six raft-houses, hide tents on cypress platforms raised on posts, either side of the channel, a long guide-rope between two stump posts, lanterns on poles and boats pulled onto mud.",
+     "text": "Six raft-houses, which are hide tents on cypress platforms raised on posts, stand either side of the channel. A long guide-rope runs between two stump posts. There are lanterns on poles and boats pulled up onto the mud.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1629,7 +1629,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Safe by day. Slaughterfish and mud-crabs fill the channel, so swimming it instead of paying the ferry is the risk.",
+     "text": "The hamlet is safe by day. Slaughterfish and mud-crabs fill the channel, so a traveller who swims it to save the ferry fee takes a real risk.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1663,7 +1663,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "Travellers who cannot pay want an escort across the slaughterfish water. The ferryman knows who crossed unseen last night. A raft-master bets that nobody can swim the channel.",
+     "text": "Travellers who cannot pay want an escort across the channel, where the slaughterfish swim. The ferryman knows who crossed unseen last night. A raft-master bets that a swimmer cannot cross the channel.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1697,7 +1697,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Black Rose (Black Marsh), gives only its spot, being a few ruin pieces with no interior, so Inoio is built from the pool. Ree-An-Wo (King of the Murkmire) supplies the Argonian camp pieces, cypress walkways and platforms on posts, hide tents and hide fences, which serve as the six raft-houses; no interior is needed. Still to add: the guide-rope between two stump posts, the lantern poles, the moored boats on the mud and the drowned traveller's satchel.",
+     "text": "Its main source is Black Rose (Black Marsh), a few ruin pieces with no interior. Inoio stands on its spot and has nothing else of it; the hamlet is made of pieces from the pool. Ree-An-Wo (King of the Murkmire) has the Argonian camp pieces, cypress walkways and platforms on posts, hide tents and hide fences that make the six raft-houses. The hamlet has no interior. Still to add: the guide-rope between two stump posts, the lantern poles, the moored boats on the mud and the drowned traveller's satchel.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1716,7 +1716,7 @@
     {
      "id": "shore-access",
      "radius_m": 40,
-     "why": "the hamlet moors on the water"
+     "why": "the hamlet's raft-houses are moored on the water"
     }
    ],
    "gives": [
@@ -1743,7 +1743,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "A drowned traveller's satchel on the mud banks: a few coins and iron goods",
+     "detail": "A drowned traveller's satchel on the mud banks, with a few coins and iron goods in it",
      "count": 1
     }
    ]
@@ -1758,7 +1758,7 @@
    "siting": "swamp",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Siluo is a reed-gatherers' hamlet on a hummock in the bayou west of the road. It supplies thatch and mat-reed to Uluo and keeps a trap-line of eels and crabs.",
+   "summary": "Siluo is a reed-gatherers' hamlet on a hummock in the bayou west of the road. Its people supply thatch and mat-reed to Uluo and set a trap-line for eels and crabs.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1799,7 +1799,7 @@
     },
     {
      "aspect": "history",
-     "text": "Settled by Three Waters reed-cutters who followed the best beds; the houses stand on the one firm hummock nearest them.",
+     "text": "Three Waters reed-cutters settled here to be near the best reed beds. They built their houses on the nearest firm hummock.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1833,7 +1833,7 @@
     },
     {
      "aspect": "present",
-     "text": "Six households cut, dry and bundle reed and pot eels and crabs. The hamlet is quiet and few outsiders come.",
+     "text": "Six households cut, dry and bundle reed and catch eels and crabs in pots. Life in the hamlet is quiet. Few outsiders come.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1867,7 +1867,7 @@
     },
     {
      "aspect": "people",
-     "text": "Three Waters Argonians; a reed-master leads and answers to Uluo's elder.",
+     "text": "The people of Siluo are Three Waters Argonians. A reed-master leads them and answers to the elder at Uluo.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1901,7 +1901,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Thatch, mat-reed and eel traps sold at Uluo; they buy salt, iron hooks and cloth.",
+     "text": "The cutters sell thatch, mat-reed and eel traps at Uluo and buy salt, iron hooks and cloth there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1935,7 +1935,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Reed-cutters leave the first bundle of each cutting on a stump for the Hist; otherwise they go to Uluo for hatching and burial.",
+     "text": "Reed-cutters leave the first bundle of each cutting on a stump for the Hist. For other rites they go to Uluo, taking their eggs there to hatch and their dead to be buried.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1969,7 +1969,7 @@
     },
     {
      "aspect": "look",
-     "text": "Low reed-thatch houses, hide tents on cypress platforms raised on posts above hummocks, tall drying racks of pale reed and eel pots hung like baskets over the water.",
+     "text": "There are low houses thatched with reed and hide tents on cypress platforms, raised on posts above the hummocks. Pale reed dries on tall racks. Basket-shaped eel pots hang over the water.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2003,7 +2003,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Slaughterfish and crocodiles in the reeds; no bandits.",
+     "text": "Slaughterfish and crocodiles live in the reeds. There are no bandits.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2037,7 +2037,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A cutter who found something metal in the mud of the bed; a trapper's request to clear a nest of slaughterfish.",
+     "text": "A cutter has found something metal in the mud of the reed bed. A trapper wants a nest of slaughterfish cleared.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2071,7 +2071,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, DLC2SolstheimWorld -1,-5 (Journey to Baan Malur), gives only its spot and a few Dunmer-style pieces with mine and ship pieces, and no interior, so Siluo is built from the pool. Ree-An-Wo (King of the Murkmire) supplies the Argonian cypress walkways and platforms on posts, hide tents and hide fences, which serve as the six houses; Siluo needs no interior. Still to add: the pole walkway, the tall reed racks, the hanging eel traps and the corroded strongbox in the mud.",
+     "text": "Its main source, DLC2SolstheimWorld -1,-5 (Journey to Baan Malur), has a few Dunmer-style pieces among mine and ship pieces and no interior. Only its spot is used, so Siluo is built from the pool. Ree-An-Wo (King of the Murkmire) has the Argonian cypress walkways and platforms on posts, hide tents and hide fences. They become the six houses. No interior is planned for Siluo. Still to add: the pole walkway, the tall reed racks, the hanging eel traps and the corroded strongbox in the mud.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2117,7 +2117,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "Something metal in the mud of the bed: a corroded strongbox",
+     "detail": "a corroded metal strongbox in the mud of the reed bed",
      "count": 1
     }
    ]
@@ -2132,14 +2132,14 @@
    "siting": "coast",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Shalaia is a shellfish hamlet on the western edge of the bayou, in sight of Truowa's waters and Fort Gysilla's smoke. The Three Waters people here fish, and mostly keep away from the fort.",
+   "summary": "Shalaia is a shellfish hamlet on the western edge of the bayou. Truowa's waters are in sight of it and so is the smoke over Fort Gysilla. The Three Waters people here fish and mostly stay away from the fort.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A coastal hamlet at the far west of the Nushara waters, nearest to Truowa and the fort that watches the water-road.",
+     "text": "A coastal hamlet at the far west of the Nushara waters. Of all the hamlets it lies nearest to Truowa and to Fort Gysilla, whose garrison watches the water-road.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2173,7 +2173,7 @@
     },
     {
      "aspect": "history",
-     "text": "Founded by Three Waters families seeking clams and cockles on the western mudflats, then drawn into Truowa's trade when the city grew.",
+     "text": "Three Waters families founded it, looking for clams and cockles on the western mudflats. As Truowa grew into a city, the families began selling their catch to its people and came to depend on its trade.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2207,7 +2207,7 @@
     },
     {
      "aspect": "present",
-     "text": "Eight raft-families net, gather shellfish and sell to Truowa's lighters; they pay the garrison at Fort Gysilla the toll and nothing more.",
+     "text": "Eight raft-families net fish, gather shellfish and sell to Truowa's lighters. To the garrison at Fort Gysilla they pay only the toll.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2309,7 +2309,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Sithis and the Hist as the tribe holds them; the sea-edge families say a prayer to the sea at each net-laying.",
+     "text": "They worship Sithis and the Hist in the way the tribe does. The families at the sea's edge say a prayer to the sea each time they lay their nets.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2377,7 +2377,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Mud-crabs and slaughterfish off the flats, deep water past the shell banks where breath runs out and a patrol from the fort; risky ground.",
+     "text": "Mud-crabs and slaughterfish live off the flats. Past the shell banks lies deep water, where a swimmer's breath runs out. A patrol from the fort also passes. The ground is risky.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2411,7 +2411,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A trader needing safe passage between the fort and Truowa; a shell midden older than the hamlet with Cantemiric Velothi beads in it, from before the Flu.",
+     "text": "A trader needs safe passage between the fort and Truowa. Cantemiric Velothi beads from before the Flu lie in a shell midden that is older than the hamlet.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2445,7 +2445,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Hunter's Shack (Wyrmstooth), gives only its spot, being a single camp of mine, farm and camp pieces, so Shalaia is built from the pool. Ree-An-Wo (King of the Murkmire) supplies the Argonian cypress walkways and platforms on posts and hide tents, which serve as the houses over the flats; Shalaia needs no interior. Still to add: the shell middens as low white mounds, the net frames, the salt pans, the shellfish raft at the flats, the shell banks and the beads in the old midden.",
+     "text": "Its main source, Hunter's Shack (Wyrmstooth), is a single camp of mine, farm and camp pieces. Only its spot is used and Shalaia is built from the pool. Ree-An-Wo (King of the Murkmire) has the Argonian cypress walkways and platforms on posts and hide tents. These serve as the houses over the flats. The plan has no interior for Shalaia. Still to add: the shell middens as low white mounds, the net frames, the salt pans, the shellfish raft at the flats, the shell banks and the beads in the old midden.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2557,7 +2557,7 @@
     },
     {
      "aspect": "history",
-     "text": "The tribe's rice grounds are older than the town; Tapauo's founders moved up the channel to find fresh silt.",
+     "text": "The tribe's rice grounds are older than the town. Tapauo's founders moved up the channel to find fresh silt.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2625,7 +2625,7 @@
     },
     {
      "aspect": "people",
-     "text": "Three Waters Argonians; a rice-warden decides when to plant and how much saltrice the elder is owed.",
+     "text": "The people are Three Waters Argonians. A rice-warden, who oversees the rice beds, decides when to plant and how much saltrice the people of Tapauo owe the elder.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2693,7 +2693,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Planting and harvest are marked by chanting to the Hist; the first sheaf is set on the water.",
+     "text": "At planting and at harvest the people chant to the Hist. They set the first sheaf on the water.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2727,7 +2727,7 @@
     },
     {
      "aspect": "look",
-     "text": "Rafts of rice-bed in neat rows beside hide-tent storehouses on cypress platforms raised on posts, with drying racks, sacks and a long landing of poles.",
+     "text": "Rice beds on rafts lie in neat rows. Beside them stand storehouses made of hide tents on cypress platforms raised on posts. There are drying racks, sacks and a long landing of poles.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2761,7 +2761,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Slaughterfish and mud-crabs in the channels between the beds; risky outside the hamlet.",
+     "text": "Slaughterfish and mud-crabs live in the channels between the beds. Outside the hamlet the ground is risky.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2795,7 +2795,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The rice-warden distrusts seed bought from an outsider and wants the seller found. Two families wager over who may plant the last bed.",
+     "text": "The rice-warden distrusts seed bought from an outsider and wants to find the seller. Two families have a wager over which of them may plant the last bed.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2829,7 +2829,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Skjaldur (Northwatch Coast), gives the layout of a farm hamlet with no interior; its Nordic pieces are replaced, so Tapauo is built from the pool. Ree-An-Wo (King of the Murkmire) supplies the Argonian cypress walkways and platforms on posts and hide tents, which serve as the storehouses and the landing. Still to add: the rice beds as rows of placed rafts with saltrice plants, the drying racks, an open thatched cook-stall for the visitors' meals and the hidden grain-raft cache.",
+     "text": "Its main source, Skjaldur (Northwatch Coast), is a farm hamlet with no interior. Its layout is used and its Nordic pieces are replaced, so Tapauo is built from the pool. The Argonian cypress walkways and platforms on posts and hide tents come from Ree-An-Wo (King of the Murkmire), and they serve as the storehouses and the landing. Still to add: the rice beds as rows of placed rafts with saltrice plants, the drying racks, an open thatched cook-stall for the visitors' meals and the hidden grain-raft cache.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2895,7 +2895,7 @@
    "siting": "riverbank",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Xi-Inou is a Three Waters hamlet on the west bank of Archon's estuary, where bayou raftsmen and harbour boatmen trade at the landing. It is the bayou's nearest door to the sea.",
+   "summary": "Xi-Inou is a Three Waters hamlet on the west bank of Archon's estuary. Bayou raftsmen and harbour boatmen trade at its landing. Of the bayou's settlements, it is the closest to the sea.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2972,7 +2972,7 @@
     },
     {
      "aspect": "present",
-     "text": "Seven people hold the landing under the raft-master's family, sell to passing Archon boatmen and hear all that moves in the estuary.",
+     "text": "Seven people work the landing under the raft-master's family. They sell to Archon boatmen as they pass and hear all the news of the estuary.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3007,7 +3007,7 @@
     },
     {
      "aspect": "people",
-     "text": "Three Waters Argonians, with Archon pilots as regular visitors; one old pilot's widow keeps a lantern house.",
+     "text": "The people are Three Waters Argonians. Archon pilots visit regularly. The widow of an old pilot runs a lantern house.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3112,7 +3112,7 @@
     },
     {
      "aspect": "look",
-     "text": "Stilt houses on the bank, a long plank landing, lanterns and boats; the hamlet's lights show from the harbour.",
+     "text": "Stilt houses stand on the bank beside a long plank landing, with lanterns and boats. The hamlet's lights can be seen from the harbour.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3236,7 +3236,7 @@
     {
      "id": "shore-access",
      "radius_m": 40,
-     "why": "the hamlet moors on the water"
+     "why": "the hamlet is moored on the water"
     }
    ],
    "gives": [
@@ -3266,7 +3266,7 @@
    "id": "oju",
    "name": "Oju",
    "status": "inhabited",
-   "held_by": "A village moot of Lilmoth-coast Argonian families, who answer to no one but pay Lilmoth's council a landing toll",
+   "held_by": "A village moot of Lilmoth-coast Argonian families, who answer to no outside ruler but pay Lilmoth's council a landing toll",
    "population": 8,
    "footprint_radius_m": 60,
    "siting": "coast",
@@ -3339,7 +3339,7 @@
     },
     {
      "aspect": "present",
-     "text": "Ten or so households keep the landing, a lantern and a hostel; most of the custom comes from Lilmoth, so its boat-owners pay Lilmoth's council a toll to land there.",
+     "text": "About ten households look after the landing and a lantern and run a hostel. Most of the custom comes from Lilmoth, so the village's boat-owners pay Lilmoth's council a toll to land there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3623,7 +3623,7 @@
     },
     {
      "aspect": "history",
-     "text": "Settled by mound-builders from the confederacy of Aroxhu, who found the clay banks of the inlet; the village's mounds lift it out of the wet ground.",
+     "text": "Mound-builders from the confederacy of Aroxhu found the clay banks of the inlet and settled there. The village is built on mounds, above the wet ground.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3905,7 +3905,7 @@
    "name": "Fort Swiftmoth",
    "place_kind_id": "keep",
    "status": "abandoned",
-   "held_by": "No one holds it; Aroxhu families shelter in its upper floor and smugglers cache goods in its lower hall",
+   "held_by": "Unclaimed, though Aroxhu families shelter in its upper floor and smugglers cache goods in its lower hall",
    "population": 0,
    "footprint_radius_m": 60,
    "siting": "inland",
@@ -3949,7 +3949,7 @@
     },
     {
      "aspect": "history",
-     "text": "Built by the Legion as a road fort in the '-moth' manner. The Legion left at the secession, 4E 5-10 and no one has held the keep since.",
+     "text": "The Legion built it as a road fort in the '-moth' manner. The Legion left at the secession, in 4E 5-10. Since then the keep has had no garrison or master.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3976,7 +3976,7 @@
     },
     {
      "aspect": "present",
-     "text": "The fort is unheld. Part of the roof is gone, and the upper floor is dry enough to sleep on. Fort Reedmoth keeps a garrison; this keep has none.",
+     "text": "The fort stands unclaimed. Part of the roof is gone, but the upper floor is dry enough to sleep on. Fort Reedmoth has a garrison. This keep has none.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3998,7 +3998,7 @@
     },
     {
      "aspect": "people",
-     "text": "No garrison. Aroxhu families rest in the upper floor on their road, smugglers use the lower hall as a cache, and nobody lives here.",
+     "text": "There is no garrison. Aroxhu families on the road rest in the upper floor. Smugglers use the lower hall as a cache. The fort has no residents.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4020,7 +4020,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It makes nothing. The stores of the dead garrison, a few rusted Imperial arms and a smugglers' cache are what draw people.",
+     "text": "Nothing is made here. People come for the stores of the dead garrison, a few rusted Imperial arms and a smugglers' cache.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4091,7 +4091,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "A smugglers' watch holds the lower hall, mud-crocodiles lie in the ditch round the rise and the stair-tower is broken above the first landing.",
+     "text": "A smugglers' watch guards the lower hall. Mud-crocodiles lie in the ditch round the rise. The stair-tower is broken above the first landing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4205,7 +4205,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "A stepped-dome shrine of the Cantemiric Velothi, Dunmer settlers killed by the Knahaten Flu by 2E 603, on dry ground near Archon. It is a ruin with undead and old grave-goods that the Aroxhu and most of Archon avoid.",
+   "summary": "A stepped-dome shrine of the Cantemiric Velothi, Dunmer settlers killed by the Knahaten Flu by 2E 603, on dry ground near Archon. It is a ruin with undead and old grave-goods. The Aroxhu avoid it, as do most of the people of Archon.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4304,7 +4304,7 @@
     },
     {
      "aspect": "people",
-     "text": "No one lives there, though a few of Archon's Dunmer families carry offerings to the east niche. The people of Archon say the Velothi dead walk its lower rooms.",
+     "text": "The shrine has no inhabitants, though a few of Archon's Dunmer families carry offerings to the east niche. According to the people of Archon, the Velothi dead walk its lower rooms.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4499,7 +4499,7 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the shrine-keeper's ghost in the inner dome",
+     "detail": "the ghost of the shrine's custodian in the inner dome",
      "count": 1,
      "reward": "boss-chest"
     },
@@ -4519,13 +4519,13 @@
    "id": "shipwreck-25-m95",
    "name": "Wreck of the Tidewarden",
    "status": "ruined",
-   "held_by": "No one; gulls, crabs and beachcombers",
+   "held_by": "Unclaimed, the haunt of gulls, crabs and beachcombers",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "The Tidewarden is a Khajiit-crewed merchant cog that ran aground on the shore north of Archon in the years Leyawiin was held and the Blackwood Road shut, and was never refloated. It is a beachcombers' site with a few valuables left and a ghost story.",
+   "summary": "The Tidewarden is a Khajiit-crewed merchant cog. It ran aground on the shore north of Archon in the years when Leyawiin was occupied and the Blackwood Road was shut, and was never refloated. It is a beachcombers' site with a few valuables left and a ghost story.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4554,7 +4554,7 @@
     },
     {
      "aspect": "history",
-     "text": "In the years Naarifin's army held Leyawiin and the Blackwood Road was shut, so Cyrodiil's and Elsweyr's goods came by sea to Archon. The Tidewarden, out of Senchal, missed the channel and went onto the bar; the crew lived.",
+     "text": "In the years when Naarifin's army occupied Leyawiin and the Blackwood Road was shut, goods from Cyrodiil and Elsweyr came to Archon by sea. The Tidewarden, out of Senchal, missed the channel and went onto the bar. The crew lived.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4598,7 +4598,7 @@
     },
     {
      "aspect": "people",
-     "text": "No one lives there. Beachcombers from Archon come to the hull and a hermit crab-catcher camps near.",
+     "text": "The wreck has no inhabitants. Beachcombers from Archon come to the hull. A hermit crab-catcher camps nearby.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4708,7 +4708,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A sealed strongbox in the hold; the Khajiit captain's logbook, which names the Archon pilot who ran her onto the bar.",
+     "text": "A sealed strongbox lies in the hold. In the Khajiit captain's logbook is written the name of the Archon pilot who ran her onto the bar.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4730,7 +4730,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, The Lair of the Curruid (Here There Be Monsters), gives its spot and two ship pieces, so the wreck is built from the pool. Pilgrims Trench (Skyrim) lends its ship pieces for the hull, with no interior and no people. The sources hold no ship's hold, so the strongbox lies on the broken lower deck inside the hull, open to the air. Still to add: the hull on its side in white sand, the fallen masts, the holes in the rotten deck as placed gaps, the stern post with its cords, the captain's logbook and the mudcrabs.",
+     "text": "Its main source, The Lair of the Curruid (Here There Be Monsters), has two ship pieces besides the wreck's spot, so the wreck is built from the pool. The hull is made from the ship pieces of Pilgrims Trench (Skyrim), with no interior and no people. None of the sources has a ship's hold, so the strongbox lies on the broken lower deck inside the hull, open to the air. Still to add: the hull on its side in white sand, the fallen masts, the holes in the rotten deck as placed gaps, the stern post with its cords, the captain's logbook and the mudcrabs.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4776,14 +4776,14 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Karketa is a fishing and ferry village on the western coast of the southern Althii island, a few hours' walk from Lilmoth. It supplies the town with fish and salt and watches the sea road to Southwatch Keep.",
+   "summary": "Karketa is a fishing and ferry village on the western coast of the southern Althii island, a few hours' walk from Lilmoth. Its people supply the town with fish and salt and watch the sea road to Southwatch Keep.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A coastal village on the road between Lilmoth and Southwatch Keep, in the Lilmoth coast's orbit.",
+     "text": "A coastal village on the road between Lilmoth and Southwatch Keep, within the reach of Lilmoth's influence on the coast.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4837,7 +4837,7 @@
     },
     {
      "aspect": "present",
-     "text": "A few households net, salt fish and keep boats and sell their catch to Lilmoth's council market.",
+     "text": "A few households net and salt fish, look after their boats and sell their catch to Lilmoth's council market.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4864,7 +4864,7 @@
     },
     {
      "aspect": "people",
-     "text": "Argonians of the Lilmoth coast; the headwoman's family has kept the boats for generations.",
+     "text": "The people are Argonians of the Lilmoth coast. The headwoman's family has owned the boats for generations.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4918,7 +4918,7 @@
     },
     {
      "aspect": "faith",
-     "text": "They take their hatchlings to Lilmoth's third Hist and keep a prayer-post carved for the drowned.",
+     "text": "They take their hatchlings to Lilmoth's third Hist. They tend a prayer-post carved for the drowned.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5092,7 +5092,7 @@
    "siting": "coast",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Nundi is a rice and fish village on the south coast of the northern Althii island, on the road between Uluo and the east. It is where the Lilmoth delta's farms meet the Three Waters tribe's trade.",
+   "summary": "Nundi is a rice and fish village on the south coast of the northern Althii island, on the road between Uluo and the east. Farmers of the Lilmoth delta and traders of the Three Waters tribe meet here.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5126,7 +5126,7 @@
     },
     {
      "aspect": "history",
-     "text": "Founded by Lilmoth-coast families who drained rice ground; its boundary with Three Waters land is fixed by custom and kin ties.",
+     "text": "Lilmoth-coast families founded it and drained ground for rice. The families on both sides fix its boundary with Three Waters land by custom and ties of kinship.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5288,7 +5288,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Slaughterfish and mudcrabs lurk in the paddies around the village, and the paddy banks hold a few crocodiles.",
+     "text": "Slaughterfish and mudcrabs lurk in the paddies around the village. A few crocodiles live on the paddy banks.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5402,13 +5402,13 @@
    "id": "sal-axan",
    "name": "Sal-Axan",
    "status": "inhabited",
-   "held_by": "A village moot of Lilmoth-coast families, in the fort's shadow",
+   "held_by": "A village moot of Lilmoth-coast families, beside the fort and under its garrison's sway",
    "population": 8,
    "footprint_radius_m": 60,
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Sal-Axan is a village on the north coast of the northern Althii island, a short walk from Fort Reedmoth. It sells fish, rice and shell to the fort and houses its toll-keepers.",
+   "summary": "Sal-Axan is a village on the north coast of the northern Althii island, a short walk from Fort Reedmoth. The villagers sell fish, rice and shell to the garrison. The fort's toll-collectors lodge in the village.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5442,7 +5442,7 @@
     },
     {
      "aspect": "history",
-     "text": "Grew beside the Imperial fort; the villagers kept their houses after the secession, when the Legion left and the Archwardens' families took the fort in their name.",
+     "text": "It grew up beside the Imperial fort. After the secession, when the Legion left and the Archwardens' families took the fort in the Archwardens' name, the villagers stayed in their houses.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5550,7 +5550,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Hatching families go to Lilmoth's tree; the fort families keep a few Imperial habits but go to Lilmoth's tree to hatch their young.",
+     "text": "Families take their eggs to Lilmoth's tree to hatch. The fort families follow a few Imperial customs as well, but their young hatch at the same tree.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5709,14 +5709,14 @@
    "siting": "coast",
    "danger_band_id": "D2",
    "importance": 3,
-   "summary": "Fort Reedmoth is a stone fort at the east end of the northern Althii island, held by a small Archwarden garrison as a toll station on the island road and at the chain across the channel facing Archon's coast.",
+   "summary": "Fort Reedmoth is a stone fort at the east end of the northern Althii island. A small Archwarden garrison mans it as a toll station on the island road and at the chain across the channel facing Archon's coast.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A stone fort held as a toll station and watch on the east end of the northern island, facing Archon's coast across the strait.",
+     "text": "A stone fort on the east end of the northern island, facing Archon's coast across the strait. Its garrison uses it as a toll station and a watch post.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5747,7 +5747,7 @@
     },
     {
      "aspect": "history",
-     "text": "Built by the Legion with a '-moth' name. The Legion left at the secession, 4E 5-10 and the Archwardens have kept the fort since.",
+     "text": "The Legion built it and gave it a '-moth' name. The Legion left at the secession, in 4E 5-10. The Archwardens have garrisoned the fort ever since.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5778,7 +5778,7 @@
     },
     {
      "aspect": "present",
-     "text": "Ten men of Archein descent keep the gate, take tolls on the road and at the chain and check cargo for the Warden customs. They hold the keys in the Archwardens' name.",
+     "text": "Ten men of Archein descent guard the gate, take tolls on the road and at the chain and check cargo for the Warden customs. They have charge of the keys on behalf of the Archwardens.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5938,7 +5938,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The garrison turns on anyone who runs the chain, smugglers land at night on the east shingle and mud-crocodiles lie in the marsh round the island road.",
+     "text": "The garrison turns on any boatman who runs the chain. Smugglers land at night on the east shingle. Mud-crocodiles lie in the marsh round the island road.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6106,7 +6106,7 @@
     },
     {
      "aspect": "history",
-     "text": "An Imperial coast fort. The Legion left at the secession, 4E 5-10 and the Archwardens took the keep over soon after.",
+     "text": "An Imperial coast fort. The Legion left at the secession, in 4E 5-10. Soon after, the Archwardens took over the keep.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6137,7 +6137,7 @@
     },
     {
      "aspect": "present",
-     "text": "Eight garrison men keep the beacon lit, watch the sea road from the tower and pay little attention to Lilmoth's politics.",
+     "text": "Eight garrison men tend the beacon fire and watch the sea road from the tower. They pay little attention to Lilmoth's politics.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6199,7 +6199,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The keep takes a toll from boatmen who put in at the landing below it and buys its provisions from the fishermen of Karketa. Spare fish is sold at the gate.",
+     "text": "The garrison takes a toll from boatmen who put in at the landing below the keep and buys its provisions from the fishermen of Karketa. The men sell any spare fish at the gate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6359,7 +6359,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Ashguard (SolstheimExpand), is a Dunmer fort of three interiors, a tower, a main hall and a barracks, which serve as the beacon tower, the keep hall and the garrison's barracks, but its outside holds only a few roots and ash, so it gives no keep walls. The sources hold no cave, so the wreckers' sea-cave is added as a small cave interior from Skyrim's cave pieces behind a door on the shore. Ashguard's Nordic pieces are replaced with Dunmer pieces from Raven Rock (Dragonborn) inside and Imperial walls outside. Still to add: the keep's stone outer walls, gate and the beacon tower's outside, built from Imperial fort wall and tower pieces as at Cracked Tusk Keep (Skyrim), the beacon lamp, the landing below the keep, the gate stores, the boss chest in the cave and the salvage.",
+     "text": "Its main source, Ashguard (SolstheimExpand), is a Dunmer fort of three interiors, a tower, a main hall and a barracks, which serve as the beacon tower, the keep hall and the garrison's barracks. Outside it has only a few roots and ash and no keep walls. There is no cave in any of the sources, so the wreckers' sea-cave is added as a small cave interior, made from Skyrim's cave pieces, behind a door on the shore. Ashguard's Nordic pieces are replaced with Dunmer pieces from Raven Rock (Dragonborn) inside and Imperial walls outside. Still to add: the keep's stone outer walls, gate and the beacon tower's outside, built from Imperial fort wall and tower pieces as at Cracked Tusk Keep (Skyrim), the beacon lamp, the landing below the keep, the gate stores, the boss chest in the cave and the salvage.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6440,7 +6440,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A rice estate north-west of Lilmoth, built in an old planter's house and held by one Argonian family and their tenants.",
+     "text": "A rice estate north-west of Lilmoth, built in an old planter's house, where one Argonian family lives with their tenants.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6685,7 +6685,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Slaughterfish and young crocodilians live in the dykes, and thieves use the road that crosses the estate to Lilmoth. The family's hunters and dogs keep the house itself safe.",
+     "text": "Slaughterfish and young crocodilians live in the dykes. Thieves use the road that crosses the estate to Lilmoth. The family's hunters and dogs guard the house itself.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6824,7 +6824,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A rice and reed estate on the road north of Lilmoth, in an Archein planter's house that an Argonian family now holds.",
+     "text": "A rice and reed estate on the road north of Lilmoth, in an Archein planter's house that is now an Argonian family's home.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7228,7 +7228,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Archein planters left the house derelict in the Third Era, and Fort Reedmoth beside it passed from the Legion at the secession to ex-Archein families who keep it in the Archwardens' name. In the generations after 4E 48 a family from the Lilmoth coast moved into the house and replanted the paddies.",
+     "text": "The Archein planters left the house derelict in the Third Era. At the secession, Fort Reedmoth beside it passed from the Legion to ex-Archein families, who man it in the Archwardens' name. In the generations after 4E 48, a family from the Lilmoth coast moved into the house and replanted the paddies.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7333,7 +7333,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The rice goes by lighter to Archon and Lilmoth. The estate hires out its oarsmen to Fort Reedmoth's keepers.",
+     "text": "The rice goes by lighter to Archon and Lilmoth. The steward hires out the estate's oarsmen to the garrison of Fort Reedmoth.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7473,7 +7473,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The steward hides a kinsman who ran from Fort Reedmoth's keepers and wants him gone before they ask. A lighter of rice has not reached Archon, and its crew say nothing.",
+     "text": "The steward is hiding a kinsman who ran from the garrison of Fort Reedmoth and wants the kinsman gone before its men ask after him. A lighter carrying rice has not reached Archon. Its crew say nothing about it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7554,20 +7554,20 @@
    "name": "Ixa-Ruu Farm",
    "place_kind_id": "farm",
    "status": "inhabited",
-   "held_by": "A single farm family in the Lilmoth coast's orbit",
+   "held_by": "A single farm family who look to the Lilmoth coast",
    "population": 3,
    "footprint_radius_m": 25,
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "A small coastal farm at the south end of the southern island, near Southwatch Keep, growing roots and keeping fowl.",
+   "summary": "A small coastal farm at the south end of the southern island, near Southwatch Keep, where a family grows roots and raises fowl.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A family of three keeps Ixa-Ruu, a thatched stilt house with a gourd garden on a rise and chicken coops. Patrols from Southwatch Keep are welcomed at the door.",
+     "text": "A family of three lives at Ixa-Ruu, a thatched stilt house with a gourd garden on a rise and chicken coops. The family welcome patrols from Southwatch Keep at the door.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7598,7 +7598,7 @@
     },
     {
      "aspect": "history",
-     "text": "Ixa-Ruu was cleared in the generations after 4E 48, when families spread back to the southern tip of the island. Southwatch Keep stands close by and its keepers have watched the shore since before the farm.",
+     "text": "Ixa-Ruu was cleared in the generations after 4E 48, when families spread back to the southern tip of the island. Southwatch Keep stands close by. Its garrison has watched the shore since before the farm existed.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7660,7 +7660,7 @@
     },
     {
      "aspect": "people",
-     "text": "A family of three keeps Ixa-Ruu, which stands alone at the island's southern tip.",
+     "text": "Ixa-Ruu is home to a family of three. The farm stands alone at the island's southern tip.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7691,7 +7691,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The family grows roots and gourds and keeps fowl, and sends the roots and eggs to Karketa.",
+     "text": "The family grows roots and gourds and raises fowl. They send the roots and eggs to Karketa.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7722,7 +7722,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The family carries its eggs and its dead to Lilmoth's tree, a long boat journey north and sees the Hist rarely. By the door a post hung with shells stands for sailors drowned on the southern shoals.",
+     "text": "The family carries its eggs and its dead to Lilmoth's tree, a long boat journey north. They see the Hist rarely. By the door, shells hang on a post in memory of sailors drowned on the southern shoals.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7892,20 +7892,20 @@
    "name": "Seeku Farm",
    "place_kind_id": "farm",
    "status": "inhabited",
-   "held_by": "A single farm family in the Lilmoth coast's orbit",
+   "held_by": "A single farm family of the Lilmoth coast, under Lilmoth's influence",
    "population": 4,
    "footprint_radius_m": 25,
    "siting": "inland",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "A farm west of Lilmoth on firm ground, growing reed-roots and keeping marsh-guar.",
+   "summary": "A farm west of Lilmoth on firm ground. Its family grows reed-roots and herds marsh-guar.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A family of four keeps Seeku: a low house, a stockaded guar paddock and a vegetable plot, a short walk from Lilmoth's tree.",
+     "text": "A family of four farms Seeku, which has a low house, a stockaded guar paddock and a vegetable plot. It lies a short walk from Lilmoth's tree.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7967,7 +7967,7 @@
     },
     {
      "aspect": "present",
-     "text": "The family keeps the guar paddock stockade in repair and drives animals to Lilmoth's market. They know their neighbours on the road and keep watch for anyone who loiters near the pens.",
+     "text": "The family repair the stockade round the guar paddock as it needs and drive animals to Lilmoth's market. They know their neighbours on the road and watch for loiterers near the pens.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7998,7 +7998,7 @@
     },
     {
      "aspect": "people",
-     "text": "A family of four keeps Seeku, tending the guar and a vegetable plot.",
+     "text": "Seeku is the home of a family of four, who tend the guar and a vegetable plot.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8230,7 +8230,7 @@
    "name": "Wattle-Pool Farm",
    "place_kind_id": "farm",
    "status": "inhabited",
-   "held_by": "A single farm family in the Lilmoth coast's orbit",
+   "held_by": "A single farm family within Lilmoth's sphere on the coast",
    "population": 3,
    "footprint_radius_m": 25,
    "siting": "inland",
@@ -8243,7 +8243,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A couple and a child keep Wattle-Pool, a small farmhouse among fruit trees beside a pond ringed with wattle. They sell honey and fruit at the nearest village.",
+     "text": "A couple and a child live at Wattle-Pool, a small farmhouse among fruit trees beside a pond ringed with wattle. They sell honey and fruit at the nearest village.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8274,7 +8274,7 @@
     },
     {
      "aspect": "history",
-     "text": "Wattle-Pool was cleared in the generations after 4E 48, on the island's firm centre where a spring-fed pool made fishing and fruit possible. The wattle ring round the pool is the work of the first couple, who kept slaughterfish out of the shallows.",
+     "text": "Wattle-Pool was cleared in the generations after 4E 48, on the island's firm centre, where the settlers could fish in a spring-fed pool and grow fruit. The first couple built the wattle ring round the pool to stop slaughterfish entering the shallows.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8305,7 +8305,7 @@
     },
     {
      "aspect": "present",
-     "text": "The couple tend the fruit trees and hives and net the pool in turn. They sell honey and fruit at the nearest village, and a stranger who sleeps in their shed is sent off by morning.",
+     "text": "The couple tend the fruit trees and hives and take turns to net the pool. They sell honey and fruit at the nearest village. When a stranger sleeps in their shed, they send the stranger off by morning.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8336,7 +8336,7 @@
     },
     {
      "aspect": "people",
-     "text": "A couple and their child keep Wattle-Pool, a small family on the isle's firm centre.",
+     "text": "Wattle-Pool is home to a couple and their child, a small family on the isle's firm centre.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8573,20 +8573,20 @@
    "name": "Tal-Neesh Farm",
    "place_kind_id": "farm",
    "status": "inhabited",
-   "held_by": "A single farm family in the Lilmoth coast's orbit",
+   "held_by": "A single farm family who fall under Lilmoth's sway on the coast",
    "population": 3,
    "footprint_radius_m": 25,
    "siting": "inland",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "A farm between Sal-Axan and Fort Reedmoth on the island road, growing rice for the fort's keepers.",
+   "summary": "A farm between Sal-Axan and Fort Reedmoth on the island road, growing rice for the fort's garrison.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A family of three keeps Tal-Neesh, a low plain house with a rice-paddy and a woodpile. It sells rice and eggs to the keepers of Fort Reedmoth.",
+     "text": "A family of three farms Tal-Neesh, a low plain house with a rice-paddy and a woodpile. They sell rice and eggs to the garrison of Fort Reedmoth.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8617,7 +8617,7 @@
     },
     {
      "aspect": "history",
-     "text": "Tal-Neesh was cleared in the generations after 4E 48, on the island road between Sal-Axan and Fort Reedmoth. It grew by supplying the fort's cook-house, and the family has outlasted three keepers.",
+     "text": "Tal-Neesh was cleared in the generations after 4E 48, on the island road between Sal-Axan and Fort Reedmoth. The farm grew as the family supplied the fort's cook-house. The family has outlasted three commanders of the fort.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8679,7 +8679,7 @@
     },
     {
      "aspect": "people",
-     "text": "A family of three keeps Tal-Neesh and sells its crops to the keepers of Fort Reedmoth.",
+     "text": "Three people of one family farm Tal-Neesh and sell its crops to the garrison of Fort Reedmoth.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8924,7 +8924,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Fort Sallowmoth is a low square fort of stone and brick, its wall broken at one corner and green with vines. Squatters hold the roofless yard.",
+     "text": "Fort Sallowmoth is a low square fort of stone and brick. Its wall is broken at one corner and green with vines. Squatters camp in the roofless yard.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8954,7 +8954,7 @@
     },
     {
      "aspect": "history",
-     "text": "Built by the Legion as a road post. The Legion left at the secession, 4E 5-10 and the Archwardens did not re-garrison it.",
+     "text": "The Legion built it as a road post and left it at the secession, 4E 5-10. The Archwardens did not re-garrison it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8984,7 +8984,7 @@
     },
     {
      "aspect": "present",
-     "text": "Roofless; the walls stand, the cellar holds standing water and squatters use the yard.",
+     "text": "Roofless. The walls are still upright, the cellar is flooded with standing water and squatters use the yard.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9014,7 +9014,7 @@
     },
     {
      "aspect": "people",
-     "text": "Fort Sallowmoth has no residents, but squatters keep a watch from the roofless yard and smugglers pass through. Karketa's villagers know the faces and say little to strangers.",
+     "text": "Fort Sallowmoth has no residents, but squatters stand watch in the roofless yard and smugglers pass through. Karketa's villagers know their faces but say little to strangers.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9074,7 +9074,7 @@
     },
     {
      "aspect": "faith",
-     "text": "No Hist grows here, and the chapel niche in the east wall is empty of its icon of the Nine, though candle stubs show a squatter still lights it. The squatters call the yard unlucky and do not sleep inside.",
+     "text": "No Hist grows here. The chapel niche in the east wall has lost its icon of the Nine, but a squatter still lights candles there, and their stubs lie in the niche. The squatters think the yard is unlucky, so they do not sleep inside.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9169,7 +9169,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A locked cage in the armoury still holds an Imperial officer's sword. A squatter wants a lost kinsman found, last seen heading for the fort.",
+     "text": "An Imperial officer's sword still lies in a locked cage in the armoury. A squatter wants help to find a lost kinsman, who was last seen heading for the fort.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9199,7 +9199,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Tamriel 18,35 (Depths of Skyrim), is a sunken Imperial fort of ten ruin pieces by the water with no interior, which gives the broken wall and the Legion's abandoned yard. The barracks and its locked cage and the cellar with its shallow water plane are interiors added from one other source's Imperial hall; no Nordic pieces are used. Still to add: the vines and broken corner on the wall, the roofless yard, the empty chapel niche with candle stubs, the north wall lookout and the squatters' camp. Unlike Agia Nero and Mudmoth on the same fort, it keeps the whole broken wall round a roofless yard on the road, with a barracks and a chapel niche.",
+     "text": "Its main source is Tamriel 18,35 (Depths of Skyrim), a sunken Imperial fort of ten ruin pieces by the water with no interior; its pieces become the broken wall and the Legion's abandoned yard. The barracks with its locked cage and the cellar with its shallow water plane are interiors added from one other source's Imperial hall. No Nordic pieces are used. Agia Nero and Mudmoth are made from the same fort, but Fort Sallowmoth alone has the whole broken wall round a roofless yard on the road, with a barracks and a chapel niche. Still to add: the vines and broken corner on the wall, the roofless yard, the empty chapel niche with candle stubs, the north wall lookout and the squatters' camp.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9301,7 +9301,7 @@
     },
     {
      "aspect": "history",
-     "text": "Built by the Company to collect duty on coasting vessels. The Company left with the Legion at the secession, 4E 5-10 and the Archwardens kept their customs at the ports instead.",
+     "text": "The Company built it to collect duty on coasting vessels. The Company's men left with the Legion at the secession, 4E 5-10. After that the Archwardens collected their customs at the ports.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9361,7 +9361,7 @@
     },
     {
      "aspect": "people",
-     "text": "Brackwater Waystation has no residents, but smugglers use the sea-cave and fishers from Nundi stop in the shed during squalls. Both groups know the sea-cave and do not discuss it.",
+     "text": "Brackwater Waystation has no residents, but smugglers use the sea-cave and fishers from Nundi shelter in the shed during squalls. Both groups know about the sea-cave but do not talk about it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9391,7 +9391,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The Company kept a shed for bonded goods and a lamp to signal Lilmoth. Scavengers now carry off the lamp brackets and brick, and smugglers keep their cache below.",
+     "text": "The Company had a shed here for bonded goods and a lamp to signal Lilmoth. Scavengers now carry off the lamp brackets and the brick. Smugglers hide their cache in the cave below.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9486,7 +9486,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The sea-cave has a deep pool where breath runs out for the unwary, and snakes nest in the tower rubble. Smugglers who guard the cache attack strangers without warning.",
+     "text": "The sea-cave has a deep pool in which a careless swimmer can run out of breath. Snakes nest in the tower rubble. The smugglers who guard the cache attack strangers without warning.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9546,7 +9546,7 @@
     },
     {
      "aspect": "source",
-     "text": "Built from Old Laboratory (King of the Murkmire), a small Imperial ruin of one interior with Argonian and dock pieces, whose interior serves as the sea-cave beneath the shed, entered by a hatch in the shed floor, and whose Nordic pieces are replaced. Unlike Gideon South Watch, which keeps the ruin's one room as a smugglers' inner room on the water, Brackwater sets that room under a new brick shed as a sea-cave and drops the dock for a toppled tower. Still to add: the low brick shed, the toppled signal tower with its rubble, the rusted iron ring in the wall, the deep pool in the cave, the bonded strongbox bolted to the floor and the clam beds on the shore.",
+     "text": "It is built from Old Laboratory (King of the Murkmire), a small Imperial ruin of one interior with Argonian and dock pieces. Its interior becomes the sea-cave beneath the shed, entered by a hatch in the shed floor, and its Nordic pieces are replaced. Gideon South Watch uses the ruin's one room as a smugglers' inner room on the water. At Brackwater the same room lies under a new brick shed as a sea-cave, and a toppled tower stands in place of the dock. Still to add: the low brick shed, the toppled signal tower with its rubble, the rusted iron ring in the wall, the deep pool in the cave, the bonded strongbox bolted to the floor and the clam beds on the shore.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9611,14 +9611,14 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A burnt Imperial fort on the island road near Fort Reedmoth, left as a ruin because Reedmoth's garrison is too small to hold both.",
+   "summary": "A burnt Imperial fort on the island road near Fort Reedmoth. It lies in ruins because Reedmoth's garrison is too small to man both forts.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Fort Lowmoth is a burnt shell of charred timbers and stone footings, built as an outlier of Fort Reedmoth. Road bandits hold it.",
+     "text": "Fort Lowmoth is a burnt shell of charred timbers and stone footings, built as an outlier of Fort Reedmoth. Road bandits have made it their lair.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9648,7 +9648,7 @@
     },
     {
      "aspect": "history",
-     "text": "Built as Reedmoth's outlier and burnt out when the Legion was driven from the island at the secession, 4E 5-10. The Archwardens kept Reedmoth and left this fort empty.",
+     "text": "It was built as Reedmoth's outlier and burnt out when the Legion was driven from the island at the secession, 4E 5-10. The Archwardens garrisoned Reedmoth but left this fort empty.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9708,7 +9708,7 @@
     },
     {
      "aspect": "people",
-     "text": "Fort Lowmoth has no residents, but the bandits who use it as a lair post watchers on the island road. Villagers from Sal-Axan and the Tal-Neesh farm pay them in rice and do not argue.",
+     "text": "Fort Lowmoth has no residents, but the bandits who use it as a lair post watchers on the island road. Villagers from Sal-Axan and the farmers of Tal-Neesh pay them in rice without argument.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9738,7 +9738,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It once held a small customs post and a stock of signal fuel for Reedmoth. Now the bandits sell salvage dug from the char to dealers on the island road.",
+     "text": "There was once a small customs post here, with a stock of signal fuel for Reedmoth. Now the bandits dig salvage out of the char and sell it to dealers on the island road.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9768,7 +9768,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The burnt shrine of the Nine is only blackened stone on a plinth, and the bandits spit on it for luck. Reedmoth's garrison calls the ruin cursed and will not patrol its walls.",
+     "text": "The burnt shrine of the Nine is now only blackened stone on a plinth. The bandits spit on it for luck. Reedmoth's garrison believe the ruin is cursed, so they will not patrol its walls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9833,7 +9833,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Bandits with a leader and a lookout hold the shell. The garrison's patrols avoid the ruin, so the approach along the island road is unwatched.",
+     "text": "A band of bandits with a leader and a lookout lives in the shell. The garrison's patrols avoid the ruin, so the approach along the island road is unwatched.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9949,7 +9949,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Ashiit Den is a cluster of low turf-and-leaf domes, cracked and weed-grown, above a midden of shells. Vine covers it and Argonians keep away.",
+     "text": "Ashiit Den is a cluster of low turf-and-leaf domes, cracked and weed-grown, above a midden of shells. Vines cover the domes. Argonians stay away from it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10048,7 +10048,7 @@
     },
     {
      "aspect": "people",
-     "text": "Ashiit has no inhabitants, though fishermen swear they hear kits' voices on still nights. Beachcombers and a few treasure-hunters visit and do not stay.",
+     "text": "Ashiit has no inhabitants, though fishermen swear that they hear the voices of kits there on still nights. Beachcombers and a few treasure-hunters visit but do not stay.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10114,7 +10114,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The den's graves are lined with shell and bone, which suggests care for ancestors by the shore. The Lilmothiit's own beliefs are not remembered, so the rest is guesswork.",
+     "text": "The Lilmothiit lined the den's graves with shell and bone, probably out of care for the ancestors buried by the shore. Their own beliefs are forgotten, so the rest is guesswork.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10180,7 +10180,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Mudcrabs and hackwings hold the beach below. Restless dead lie in the midden, a wraith keeps the child's tomb and old traps guard the grave-passages.",
+     "text": "Mudcrabs and hackwings live on the beach below. Restless dead lie in the midden. A wraith haunts the child's tomb. Old traps are set in the grave-passages.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10384,7 +10384,7 @@
     },
     {
      "aspect": "present",
-     "text": "Kitsa Burrow lies at the southern tip of the island, its domes half buried in dune sand and its tunnels half full of it. Passing Argonians keep to the water side of the dunes.",
+     "text": "Kitsa Burrow lies at the southern tip of the island. Dune sand half buries its domes and half fills its tunnels. Argonians who pass by walk on the water side of the dunes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10417,7 +10417,7 @@
     },
     {
      "aspect": "people",
-     "text": "Kitsa Burrow is uninhabited. Smugglers have cut a door into the tunnel, and they alone use it; the crews are mostly Khajiit off the Southern Sea sloops.",
+     "text": "Kitsa Burrow is uninhabited. Smugglers have cut a door into the tunnel for their own use; most of their crews are Khajiit off the Southern Sea sloops.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10483,7 +10483,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Tiny shell charms hang in the tunnel niches, and the walls show kit-stories scratched in ash. Their meaning is lost, though they read as a hearth-faith of ancestors and small guardian beasts.",
+     "text": "Tiny shell charms hang in the tunnel niches. Kit-stories are scratched in ash on the walls. Their full meaning is lost, but as far as can be told the Lilmothiit made them for a hearth-faith of ancestors and small guardian beasts.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10615,7 +10615,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Haj-Uxith (King of the Murkmire), is an Argonian ruin of mud-hut domes with one burrow interior; its domes are half buried in dune sand and its interior serves as the inner burrow, joined to tunnels of Xanmeer hallway pieces from the pool, with a door cut into it for the smugglers. Haxtil-Meht Spire keeps Haj-Uxith whole under the sea; Kitsa Burrow is its dry, sand-choked ruin. Its Nordic pieces are replaced. Still to add: the dune drifts, the shell charms in the niches, the ash scratchings, the moon-sugar crates and the captain's strongbox. Unlike Ra'tal Den, which uses the interior for the passages of a grassed dome, it is a burrow joined to smugglers' tunnels under the dunes.",
+     "text": "Its main source is Haj-Uxith (King of the Murkmire), an Argonian ruin of mud-hut domes with one burrow interior. Here dune sand half buries its domes. Its interior becomes the inner burrow, joined to tunnels of Xanmeer hallway pieces from the pool, with a door cut into it for the smugglers. Haxtil-Meht Spire has the whole of Haj-Uxith under the sea; Kitsa Burrow is a dry, sand-choked ruin made from it. Its Nordic pieces are replaced. Ra'tal Den uses the same interior for the passages of a grassed dome, but at Kitsa Burrow it is a burrow joined to smugglers' tunnels under the dunes. Still to add: the dune drifts, the shell charms in the niches, the ash scratchings, the moon-sugar crates and the captain's strongbox.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10846,7 +10846,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The ring of posts and the central mound suggest a gathering-place for the dead, with a chieftain's burial under the crown. How the fox-folk honoured it is not remembered.",
+     "text": "The ring of posts and the central mound were probably a gathering-place for the dead, with a chieftain's burial under the crown. How the fox-folk honoured the place is not remembered.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10912,7 +10912,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The crown is hollow and the island farmers say the undead guard the chieftain's tomb. Giant snakes and skeevers nest in the lower galleries.",
+     "text": "The crown is hollow. According to the island farmers, undead guard the chieftain's tomb. Giant snakes and skeevers nest in the lower galleries.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10945,7 +10945,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A chieftain's burial hoard lies under the mound, with a fox-bone talisman beside it. The farmers would pay to see the lights end.",
+     "text": "A chieftain's burial hoard lies under the mound, with a fox-bone talisman beside it. The farmers would pay to be rid of the lights.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11050,7 +11050,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Rushiit Den is a set of turf-and-leaf mounds whose entrance predators have gnawed wide. Crocodiles and skeevers hold the tunnels.",
+     "text": "Rushiit Den is a set of turf-and-leaf mounds; predators have gnawed its entrance wide. Crocodiles and skeevers make their lairs in the tunnels.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11116,7 +11116,7 @@
     },
     {
      "aspect": "present",
-     "text": "Rushiit Den lies in the heart of the northern island, its mounds gnawed open and now a lair for marsh predators. Argonians in the area say the place is wrong and keep their children from it.",
+     "text": "Rushiit Den lies in the heart of the northern island. Its mounds are gnawed open and are now a lair for marsh predators. The Argonians of the area say that something is wrong with the place, and they do not let their children go near it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11182,7 +11182,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Rushiit was a den of foragers living on the northern island's wetland game and reed. Treasure-hunters come now, but crocodilians turn most of them back at the door.",
+     "text": "Rushiit was a den of foragers who lived on the northern island's wetland game and reed. Treasure-hunters come now, but crocodilians drive most of them back at the door.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11215,7 +11215,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Lilmothiit's beliefs are not remembered, though the surviving charms show care for the dead and for fox-spirits. The tunnels are too fouled by predators to show more.",
+     "text": "The Lilmothiit's beliefs are not remembered. From the charms that survive, they seem to have cared for their dead and for fox-spirits. Predators have fouled the tunnels too badly for more to be learnt.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11281,7 +11281,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Crocodiles and skeevers hold the tunnels, and Argonians nearby say the dead stir beyond them. Old pit-traps lie in the mound passages.",
+     "text": "Crocodiles and skeevers nest in the tunnels. Argonians nearby say that the dead stir beyond them. Old pit-traps lie in the mound passages.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11347,7 +11347,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, near Bonestrewn Grove (King of the Murkmire), gives the gnawed mounds and a handful of Argonian pieces; it has no interior, so the tunnels are built from the pool. Huluxinoag (King of the Murkmire) lends its one interior with cave pieces, which serves as the tunnels and the nest chamber. Still to add: the turf-and-leaf mounds with their gnawed entrance, the pit-traps, the lost party's packs and the bull crocodile's golden ring.",
+     "text": "Its main source, near Bonestrewn Grove (King of the Murkmire), has the gnawed mounds and a handful of Argonian pieces. It has no interior, so the tunnels are built from the pool. Huluxinoag (King of the Murkmire) has one interior with cave pieces, which becomes the tunnels and the nest chamber. Still to add: the turf-and-leaf mounds with their gnawed entrance, the pit-traps, the lost party's packs and the bull crocodile's golden ring.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11485,7 +11485,7 @@
     },
     {
      "aspect": "present",
-     "text": "Tailfall Mound looks out over the north-eastern shore of the northern island, close to Fort Reedmoth, an old Imperial '-moth' fort now held by the Archwardens. Argonians who pass avoid its domes, and the garrison does not patrol it.",
+     "text": "Tailfall Mound stands above the north-eastern shore of the northern island, close to Fort Reedmoth, an old Imperial '-moth' fort where the Archwardens now have a garrison. Argonians who pass by avoid its domes. The garrison does not patrol it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11551,7 +11551,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Tailfall's fishers are remembered in the tales told along this shore. Smugglers and treasure-hunters use the den now, and story-singers come to see the carvings.",
+     "text": "Along this shore, people still tell tales of the fishers of Tailfall. Smugglers and treasure-hunters use the den now. Story-singers come to see the carvings.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11584,7 +11584,7 @@
     },
     {
      "aspect": "faith",
-     "text": "A ring of tails carved into the doorposts shows an ancestor cult built around the fox-tail, and a kit-fable on a lintel tells a founding story. The dead are laid facing the shore.",
+     "text": "A ring of tails is carved into the doorposts, the mark of an ancestor cult built around the fox-tail. A kit-fable carved on a lintel is a founding story. The dead lie facing the shore.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11716,7 +11716,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Huluxinoag (King of the Murkmire), is an Argonian ruin of one interior with cave pieces, which serves as the smugglers' lower hall. Unlike Teel-Fen Weir, which keeps Huluxinoag's Hist and its platforms above the water, Tailfall Mound uses only its interior. Wajeem-Krona (King of the Murkmire) adds a second cave interior of eighty-nine cave pieces, which serves as the tomb-rooms. Still to add: the domes over the shore with their cracks, the ring of tails carved in the doorposts, the kit-fable on the lintel, the headman's strongbox and the smuggled cargo.",
+     "text": "Its main source is Huluxinoag (King of the Murkmire), an Argonian ruin of one interior with cave pieces; the interior becomes the smugglers' lower hall. Teel-Fen Weir has Huluxinoag's Hist and its platforms above the water, but Tailfall Mound uses only the interior. A second cave interior of eighty-nine cave pieces comes from Wajeem-Krona (King of the Murkmire) and becomes the tomb-rooms. Still to add: the domes over the shore with their cracks, the ring of tails carved in the doorposts, the kit-fable on the lintel, the headman's strongbox and the smuggled cargo.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11774,20 +11774,20 @@
    "id": "bell-station",
    "name": "Bell Station",
    "status": "garrisoned",
-   "held_by": "A salvage-and-watch crew sent out by Lilmoth's merchant council to dive the drowned spires, who owe it a share of each haul in kind",
+   "held_by": "A salvage-and-watch crew whom Lilmoth's merchant council sent out to dive the drowned spires; they pay the council a share of each haul in kind",
    "population": 4,
    "footprint_radius_m": 40,
    "siting": "island",
    "danger_band_id": "D2",
    "importance": 3,
-   "summary": "Bell Station is a salvage station of timber huts on a rock islet above the drowned spires of Benthic Yobesh. A small crew of Lilmoth's delta families dive the spires from its landing, watch the deep for the merchant council and pay it a share of the bronze and vakka stones they raise.",
+   "summary": "Bell Station is a salvage station of timber huts on a rock islet above the drowned spires of Benthic Yobesh. A small crew from Lilmoth's delta families dive the spires from its landing and stand watch over the deep sea for the merchant council. They pay the council a share of the bronze and vakka stones they raise.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A working station on a bare islet at sea, east of Lilmoth, named for the diving bell an Imperial salvage company worked here before the Knahaten Flu, long since sold for scrap; a lantern on the landing mast now calls the divers in. Its divers swim down to the drowned spires. No other settlement stands in Benthic Yobesh.",
+     "text": "A working station on a bare islet at sea, east of Lilmoth. No other settlement stands in Benthic Yobesh. The station is named for the diving bell that an Imperial salvage company worked here before the Knahaten Flu; the company sold the bell for scrap long ago. From the landing the divers swim down to the drowned spires, and they come back in when they see the lantern lit on the landing mast.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11820,7 +11820,7 @@
     },
     {
      "aspect": "history",
-     "text": "Built in the generations after 4E 48, when divers working Lilmoth's ruined waterfront found the spires of the land that sank in the Dawn Era; Lilmoth's merchant council sent a crew of delta kin to the islet to bring the salvage up for it.",
+     "text": "Built in the generations after 4E 48, when divers working Lilmoth's ruined waterfront found the spires of the land that sank in the Dawn Era. Lilmoth's merchant council then sent a crew of the delta families to the islet to bring the salvage up for the council.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11904,7 +11904,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Salvage from the spires: bronze, vakka stones, jewellery and brass; Lilmoth merchants buy the finds, and the steward sets aside the council's share of each haul in kind before the crew sells the rest.",
+     "text": "The divers bring up bronze, vakka stones, jewellery and brass from the spires. The steward sets aside the council's share of each haul in kind. The crew then sell the rest to Lilmoth merchants, who pay them for it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11932,7 +11932,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Divers pray to the Hist and the drowned before descent; none carry Hist amulets, for the tree cannot hear them here.",
+     "text": "Divers pray to the Hist and to the drowned before they go down. None of them carry Hist amulets, since out here the Hist cannot hear them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11960,7 +11960,7 @@
     },
     {
      "aspect": "look",
-     "text": "Timber huts and a lantern mast on a bare rock islet, a plank landing with boats drawn up, diving gear drying on racks and the lantern mast at the landing.",
+     "text": "Timber huts on a bare rock islet, a plank landing with boats drawn up, diving gear drying on racks and the lantern mast at the landing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11988,7 +11988,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The platform is safe; below it the spires hold dreugh, and a diver's breath runs out in the deep.",
+     "text": "There is no danger on the platform. Below it, dreugh live among the spires. A diver can also run out of breath in the deep.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12016,7 +12016,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A diver who failed to come up; a diver who wants a find kept off the steward's scale; a salvage crate brought up with something clinging to it.",
+     "text": "A diver who failed to come up; a diver who wants to hide a find from the steward so that it is not weighed; a salvage crate brought up with something clinging to it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12044,7 +12044,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Alten Meerhleel (King of the Murkmire), is the small Argonian dock below the town: four painted plank houses on platforms with walkways, boats and a moored ship, the size of an eight-crew station. It is set on the islet's shore as the landing; its Bunkhouse interior of bunks, tables and bar stools serves as the crew hut and its General Store interior with a bar counter as the steward's counter, where the main quest's steward stands. Delta Ferry uses the same dock as a ferry landing; Bell Station sets it on a bare islet with the diving gear and the lantern mast. Still to add: the islet's bare rock, the diving racks with the gear drying on them, and the lantern mast at the landing.",
+     "text": "Its main source, Alten Meerhleel (King of the Murkmire), is the small Argonian dock below the town, with four painted plank houses on platforms with walkways, boats and a moored ship; it is the right size for a station of eight crew. It is set on the islet's shore as the landing. Its Bunkhouse interior of bunks, tables and bar stools becomes the crew hut. Its General Store interior with a bar counter becomes the steward's counter, where the steward of the main quest stands. The same dock is the ferry landing at Delta Ferry; at Bell Station it sits on a bare islet with the diving gear and the lantern mast. Still to add: the islet's bare rock, the diving racks with the gear drying on them, and the lantern mast at the landing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12074,7 +12074,7 @@
     },
     {
      "kind": "trader-jeweller",
-     "detail": "the steward buys and sells salvaged jewellery, brass and vakka stones, and sells potions of waterbreathing",
+     "detail": "the steward trades salvaged jewellery, brass and vakka stones for gold and sells potions of waterbreathing",
      "count": 1
     },
     {
@@ -12126,14 +12126,14 @@
    "siting": "seabed",
    "danger_band_id": "D4",
    "importance": 3,
-   "summary": "Echo Deep is a trench in the sea floor east of Lilmoth where sounds return from the dark. Divers who go down to it report voices in the water. Dreugh hunt along its edge.",
+   "summary": "Echo Deep is a trench in the sea floor east of Lilmoth, where sounds echo back out of the dark. Divers who go down to it report voices in the water. Dreugh hunt along its edge.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A deep trench in the sea floor in the middle of Benthic Yobesh; its name is the Bell Station divers'.",
+     "text": "A deep trench in the sea floor in the middle of Benthic Yobesh. The divers of Bell Station gave it its name.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12231,7 +12231,7 @@
     },
     {
      "aspect": "present",
-     "text": "Divers avoid it; the station-keepers at Bell Station will not send divers past the rim.",
+     "text": "Divers avoid it. The people in charge at Bell Station will not send divers past the rim.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12329,7 +12329,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It has no trade; it is the edge of the depth salvage divers can reach and the reason the nearby spires are not yet stripped.",
+     "text": "It has no trade. Salvage divers can go no deeper than its edge, and that is why the nearby spires have not been stripped yet.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12378,7 +12378,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Argonians hold the trench to be a place where the drowned dwell, and the old Hist sings them down.",
+     "text": "Argonians believe that the drowned dwell in the trench and that the old Hist sings them down.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12427,7 +12427,7 @@
     },
     {
      "aspect": "look",
-     "text": "A trench in the sea floor, black and dark, with sound returning from below.",
+     "text": "A black trench in the sea floor, with sound echoing up from below.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12476,7 +12476,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Dreugh, drowning where a diver's breath runs out, and echoes that return a diver's own voice from below.",
+     "text": "Dreugh, drowning when a diver's breath runs out, and the echo of a diver's own voice coming back up from below.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12525,7 +12525,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A diver followed the echo down and came up silent. The echoes rise from the sealed gate under Teku-Sul Spire nearby, and a dreugh lair lies on the rim.",
+     "text": "A diver followed the echo down and came up silent. The echoes rise from the sealed gate under Teku-Sul Spire nearby. A dreugh lair lies on the rim.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12574,7 +12574,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Hajsetha-Tzel (King of the Murkmire), is an Argonian grove ruin on a rise with one cave-like interior; set on the trench's rim, under water, that interior serves as the dreugh lair and its grove ruin pieces as the broken stones round the lair's mouth. The trench itself is the sea-floor relief of our own ground, not source pieces. Its Dunmer pieces are replaced with Xanmeer stone from the pool. Still to add: the dark water, the echo sounds, the drowned hoard on the lip, the glowing kelp and the lair chest.",
+     "text": "Its main source, Hajsetha-Tzel (King of the Murkmire), is an Argonian grove ruin on a rise with one cave-like interior. Set under water on the trench's rim, that interior becomes the dreugh lair. The grove ruin pieces become the broken stones round the lair's mouth. The trench itself is the sea-floor relief of our own ground; no source pieces are used for it. Its Dunmer pieces are replaced with Xanmeer stone from the pool. Still to add: the dark water, the echo sounds, the drowned hoard on the lip, the glowing kelp and the lair chest.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12677,7 +12677,7 @@
     },
     {
      "aspect": "history",
-     "text": "The East Empire Company sent it out to strip the drowned xanmeer spires of bronze in the years before the secession. It foundered at anchor, and the Company's crew left when the Company did.",
+     "text": "The East Empire Company sent it out to strip the drowned xanmeer spires of bronze in the years before the secession. It foundered at anchor. Its Company crew left when the Company did.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12702,7 +12702,7 @@
     },
     {
      "aspect": "present",
-     "text": "It lies on its side half buried in silt, its hold broken open and its stern lantern hanging in the kelp. Bell Station's divers know it as a landmark and a salvage prize they have not yet cleared.",
+     "text": "It lies on its side, half buried in silt, with its cargo deck broken open and its stern lantern hanging in the kelp. To Bell Station's divers it is a landmark and a salvage prize that they have not yet cleared.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12727,7 +12727,7 @@
     },
     {
      "aspect": "people",
-     "text": "The wreck holds no living crew.",
+     "text": "There is no living crew aboard the wreck.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12777,7 +12777,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Argonian divers tap its stern lantern three times for luck as they pass, the way they touch the landing mast at Bell Station.",
+     "text": "As they pass, Argonian divers tap its stern lantern three times for luck, just as they touch the landing mast at Bell Station for luck.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12877,7 +12877,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Winter War (Skyrim), is a wreck of eleven ship pieces with no interior, which gives the hull, laid on its side on the silt as the broad barge, and its broken mast. The hold and the stern cabin are built from the pool, and they are two small interiors from Skyrim's ship pieces, the hold given a water plane and the cabin behind its own door on the stern deck. Its Imperial pieces stay as the barge's timbers. Still to add: the snapped mast, the brass stern lantern, the kelp over the hull, the silt bank, the pearl clams, the anchor chain across the sand and the locked chest in the cabin.",
+     "text": "Its main source, Winter War (Skyrim), is a wreck of eleven ship pieces with no interior. It has the hull, laid on its side on the silt as the broad barge, and the broken mast. The hold and the stern cabin are built from the pool as two small interiors of Skyrim's ship pieces; a water plane is added to the hold, and the cabin lies behind its own door on the stern deck. Its Imperial pieces stay as the barge's timbers. Still to add: the snapped mast, the brass stern lantern, the kelp over the hull, the silt bank, the pearl clams, the anchor chain across the sand and the locked chest in the cabin.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -12962,7 +12962,7 @@
     },
     {
      "aspect": "history",
-     "text": "Argonians raised it in the Stone-Nest age, before the land sank. Legend says the Southern Sea swallowed Murkmire and the Padomaic took most of the Hist's first domain. When the last of the old kings fell, his priests shut its lowest halls behind a great gate.",
+     "text": "Argonians raised it in the Stone-Nest age, before the land sank. According to legend, Murkmire went down beneath the Southern Sea and the Padomaic took most of the Hist's first domain. When the last of the old kings fell, his priests shut the tower's lowest halls behind a great gate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13004,7 +13004,7 @@
     },
     {
      "aspect": "present",
-     "text": "Silted and furred with kelp and coral, it stands close enough for a day's dive from Lilmoth. Bell Station's divers have stripped its upper floors bare. Air still stands in its east halls, where the drowned priests' attendants walk.",
+     "text": "It is silted and overgrown with kelp and coral. It lies close enough to Lilmoth for a day's dive. Bell Station's divers have stripped its upper floors bare. There is still air in its east halls, where the attendants of the drowned priests walk.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13035,7 +13035,7 @@
     },
     {
      "aspect": "people",
-     "text": "The drowned priests' attendants hold the east halls, and a giant mudcrab has taken one gallery. Divers say a priest's ghost stands before the great gate and never speaks to them.",
+     "text": "The drowned priests' attendants guard the east halls. A giant mudcrab has taken one gallery. Divers say that a priest's ghost stands before the great gate but never speaks to them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13066,7 +13066,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The upper floors gave bronze, vakka stones and bone to Bell Station, which sells them on to Lilmoth's merchants. The bronze, vakka stones and bone still left lie in the mudcrab's gallery and beyond the great gate.",
+     "text": "Bell Station's divers raised bronze, vakka stones and bone from the upper floors. The crew sell finds like these on to Lilmoth's merchants. What is left of them lies in the mudcrab's gallery and beyond the great gate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13103,7 +13103,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Divers say it belonged to Sithis and the water-spirits, and they pray before going in. The great gate is cut with the old kings' marks round three empty sockets.",
+     "text": "Divers say that it belonged to Sithis and the water-spirits, so they pray before going in. The great gate bears the old kings' marks, carved round three empty sockets.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13134,7 +13134,7 @@
     },
     {
      "aspect": "look",
-     "text": "A broken spire furred with weed, round windows and a stair spiralling down to halls where the air still holds, ending at a great carved gate.",
+     "text": "A broken spire overgrown with weed, round windows and a stair spiralling down to halls that still have air in them, ending at a great carved gate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13165,7 +13165,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "A diver can drown on the long spiral stair when the breath gives out. The attendants strike at anyone in the east halls, the giant mudcrab guards its gallery and reef slaughterfish dart out of the lower windows.",
+     "text": "A diver can drown on the long spiral stair when his breath gives out. The attendants attack every intruder in the east halls, the giant mudcrab guards its gallery and reef slaughterfish dart out of the lower windows.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13227,7 +13227,7 @@
     },
     {
      "aspect": "source",
-     "text": "Built from Teeth of Sithis (King of the Murkmire), whose three interiors serve as the dry east halls where the attendants walk (the East Xanmeer), the mudcrab's gallery with the spiral stair and the great gate (the Halls), and the guardian's hall and the Root's chamber beyond the gate (the West Xanmeer), with its Xanmeer pieces for the broken spire. Still to add: the spiral of the stair, set from Xanmeer stair pieces round a column, the weed and coral, the great gate with its three empty sockets and the old kings' marks, the half-opened salvage chest, the priest's ghost before the gate and the pearl clams on the reef. Unlike Kyrenos, which takes only a ring of columns above ground, it keeps all three of the source's halls, drowned on the sea floor.",
+     "text": "It is built from Teeth of Sithis (King of the Murkmire), whose Xanmeer pieces make the broken spire. The source's three interiors become the dry east halls where the attendants walk (the East Xanmeer), the mudcrab's gallery with the spiral stair and the great gate (the Halls), and the guardian's hall and the Root's chamber beyond the gate (the West Xanmeer). Kyrenos has only a ring of the source's columns above ground, but this spire has all three of its halls, drowned on the sea floor. Still to add: the spiral of the stair, set from Xanmeer stair pieces round a column, the weed and coral, the great gate with its three empty sockets and the old kings' marks, the half-opened salvage chest, the priest's ghost before the gate and the pearl clams on the reef.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13329,7 +13329,7 @@
     },
     {
      "aspect": "history",
-     "text": "It was a temple-tower of the Nisswo priest-kings' age, and its stone arms were carved to hold offerings to the deep. It sank with the land around it, and its tribe is long gone.",
+     "text": "It was a temple-tower of the age of the Nisswo priest-kings. Its stone arms were carved as rests for offerings to the deep. It sank with the land around it. Its tribe is long gone.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13371,7 +13371,7 @@
     },
     {
      "aspect": "present",
-     "text": "Weed furs the spire and Bell Station's divers have cleared half of it. They work the rest in short dives, because slaughterfish school in the flooded hall.",
+     "text": "Weed covers the spire. Bell Station's divers have cleared half of it and work the rest in short dives, because slaughterfish school in the flooded hall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13402,7 +13402,7 @@
     },
     {
      "aspect": "people",
-     "text": "The spire is uninhabited. A slaughterfish school holds the hall, and divers tell of a diver still caught in one gallery.",
+     "text": "The spire is uninhabited. A school of slaughterfish fills the hall. Salvagers tell of a drowned diver still caught in one gallery.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13470,7 +13470,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Divers say the tower belonged to Sithis and the water-spirits and pray before entering. They read the curling stone arms as an offering held out to the deep.",
+     "text": "Divers say that the tower belonged to Sithis and the water-spirits, so they pray before entering. To them, the curling stone arms are an offering reaching out to the deep.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13532,7 +13532,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Slaughterfish fill the flooded hall and one old fish is far larger than the rest. A salvager who lost his breath in a dead-end gallery has no way out but up.",
+     "text": "Slaughterfish fill the flooded hall. One old fish is far larger than the rest. A salvager who runs out of breath in a dead-end gallery can only escape by swimming back up.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13563,7 +13563,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A drowned diver in a gallery still wears the key to a locked grate; behind the grate stands the salvage chest that no diver has reached.",
+     "text": "A drowned diver in a gallery still wears the key to a locked grate. Behind the grate stands a salvage chest that the divers of Bell Station have never reached.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13594,7 +13594,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Haj-Uxith (King of the Murkmire), gives a woven-wall mud-hut home with one interior of shelves and a few Argonian ruin pieces, but no tower, so the spire is built from the pool. Teeth of Sithis (King of the Murkmire) lends its East Xanmeer interior as the tower's flooded hall, given a water plane, and its Xanmeer wall pieces make the curling stone arms outside. Haj-Uxith's Nordic pieces are replaced with Teeth of Sithis's Xanmeer stone. Unlike Kitsa Burrow, which keeps Haj-Uxith's mud domes and burrow on dry sand, Haxtil-Meht takes only its ruin pieces, as rubble at the foot of a drowned spire. Still to add: the curling stone arms, shaped from Xanmeer wall pieces, the weed, the half-cleared rooms, the dead-end gallery with the drowned diver, the locked grate and the salvage chest.",
+     "text": "Its main source, Haj-Uxith (King of the Murkmire), has a woven-wall mud-hut home with one interior of shelves and a few Argonian ruin pieces. It has no tower, so the spire is built from the pool. The East Xanmeer interior of Teeth of Sithis (King of the Murkmire) becomes the tower's flooded hall, with a water plane added. Xanmeer wall pieces from Teeth of Sithis make the curling stone arms outside, and more of its Xanmeer stone replaces Haj-Uxith's Nordic pieces. Kitsa Burrow uses Haj-Uxith's mud domes and burrow on dry sand, but Haxtil-Meht uses only its ruin pieces, as rubble at the foot of a drowned spire. Still to add: the curling stone arms, shaped from Xanmeer wall pieces, the weed, the half-cleared rooms, the dead-end gallery with the drowned diver, the locked grate and the salvage chest.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13647,7 +13647,7 @@
    "siting": "seabed",
    "danger_band_id": "D4",
    "importance": 3,
-   "summary": "Zeshul-Tha Spire is a drowned xanmeer tower on the sea floor of Benthic Yobesh. It stands near Echo Deep and holds a dreugh's nest and hoard.",
+   "summary": "Zeshul-Tha Spire is a drowned xanmeer tower on the sea floor of Benthic Yobesh, near Echo Deep. A dreugh has its nest and hoard inside.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -13685,7 +13685,7 @@
     },
     {
      "aspect": "history",
-     "text": "Argonians raised it as a temple-tower in the Stone-Nest age, and no tribe has held it since the sea came. Its leaning shows how deep the old land fell.",
+     "text": "Argonians raised it as a temple-tower in the Stone-Nest age. No tribe has lived in it since the sea came. It leans because the old land under it fell so deep.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13727,7 +13727,7 @@
     },
     {
      "aspect": "present",
-     "text": "Dark with weed, it carries a dreugh's nests in its upper galleries. Bell Station's divers enter rarely and never alone.",
+     "text": "It is dark with weed. A dreugh has its nests in the upper galleries. Bell Station's divers rarely go inside, and never alone.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13826,7 +13826,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Argonian divers say it belonged to Sithis and the water-spirits and pray before going in. Many read the dreugh as the water-spirits' answer to those who come to strip it.",
+     "text": "Argonian divers say that it belonged to Sithis and the water-spirits, so they pray before going in. Many of them believe that the water-spirits sent the dreugh as their answer to the salvagers who come to strip the spire.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13888,7 +13888,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The dreugh attacks at once on sight, and a diver deep in the galleries has only the breath in his lungs. Young dreugh swim in its upper rooms.",
+     "text": "The dreugh attacks at once on sight. A diver deep in the galleries has no air but the breath in his lungs. Young dreugh swim in its upper rooms.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -13950,7 +13950,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, near Alten Meerhleel (King of the Murkmire), is twenty-eight Argonian ruin pieces of the salt-marsh graveyard with no interior, which serve as the broken stones at the spire's foot. The leaning spire and its upper galleries are built from the pool: Xanmeer tower pieces outside, and inside a short gallery of Xanmeer interior pieces with a water plane, laid out unlike the Teku-Sul and Thul-Kesh spires so the four spires do not repeat. Still to add: the lean of the tower, the weed, the nests, the dreugh hoard and the dead diver's kit with its carved diver's token at the foot of the stair.",
+     "text": "Its main source, near Alten Meerhleel (King of the Murkmire), has twenty-eight Argonian ruin pieces of the salt-marsh graveyard and no interior; these pieces become the broken stones at the spire's foot. The leaning spire and its upper galleries are built from the pool, with Xanmeer tower pieces outside and, inside, a short gallery of Xanmeer interior pieces with a water plane. The gallery is laid out differently from those of the Teku-Sul and Thul-Kesh spires, so that the four spires do not repeat. Still to add: the lean of the tower, the weed, the nests, the dreugh hoard and the dead diver's kit with its carved diver's token at the foot of the stair.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14003,7 +14003,7 @@
    "siting": "seabed",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "Naxiil-Ru Spire is a drowned xanmeer tower on the sea floor of Benthic Yobesh. It stands north of Bell Station and dreugh scouts hold it.",
+   "summary": "Naxiil-Ru Spire is a drowned xanmeer tower on the sea floor of Benthic Yobesh, north of Bell Station. Dreugh scouts have made it their post.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -14041,7 +14041,7 @@
     },
     {
      "aspect": "history",
-     "text": "It was a temple-tower of the Stone-Nest age, taken long after the sea came by the dreugh who now watch the water from it.",
+     "text": "It was a temple-tower of the Stone-Nest age. Long after the sea came, dreugh took it over. Their scouts now watch the water from it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14083,7 +14083,7 @@
     },
     {
      "aspect": "present",
-     "text": "Capped with coral and half buried in silt, it is held by dreugh scouts. Bell Station's divers give it a wide berth.",
+     "text": "Coral caps it, silt half buries it and dreugh scouts guard it. Bell Station's divers give it a wide berth.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14145,7 +14145,7 @@
     },
     {
      "aspect": "economy",
-     "text": "A salvage ground of bronze, vakka stones and bone, fought over with the dreugh. Bell Station sends divers only in numbers, and few come back with a full haul.",
+     "text": "It is a salvage ground of bronze, vakka stones and bone. Divers who go there have to fight the dreugh for what they raise. The station's steward sends divers out only in numbers, but few of them come back with a full haul.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14182,7 +14182,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Argonian divers say it belonged to Sithis and the water-spirits and pray before going down. The dreugh's coral wrap marks it as theirs now.",
+     "text": "Argonian divers pray before going down, since they say it belonged to Sithis and the water-spirits. Now the dreugh have wrapped it in coral to mark it as theirs.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14244,7 +14244,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Dreugh scouts strike from the dark. A carved prize in a dreugh's grip is bait.",
+     "text": "Dreugh scouts strike from the dark. One dreugh grips a carved prize to lure divers in.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14275,7 +14275,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A dreugh keeps a carved prize in the spire's crown; a cut anchor chain hangs beside it, and the salvage boat sunk below still holds the remains of its crew that the scouts left.",
+     "text": "A dreugh guards a carved prize in the spire's crown, with a cut anchor chain hanging beside it. Below lies the sunken salvage boat, with the remains of the crew that the scouts left still aboard.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14306,7 +14306,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, near Bonestrewn Grove (King of the Murkmire), gives the Argonian, ruin and Imperial pieces of the silt-buried base; it has no interior, so the spire is built from the pool. Teeth of Sithis (King of the Murkmire) lends its Halls interior as the dreugh-held rooms and the crown, given a water plane, and its Xanmeer pieces make the spire. The base's Nordic pieces are replaced with more of Teeth of Sithis's Xanmeer stone. Still to add: the silt around the base, the coral on the crown, the carved prize, the cut anchor chain and the sunken salvage boat with its crew's remains.",
+     "text": "Its main source, near Bonestrewn Grove (King of the Murkmire), has the Argonian, ruin and Imperial pieces of the silt-buried base. It has no interior, so the spire is built from the pool. The Halls interior of Teeth of Sithis (King of the Murkmire) becomes the crown and the rooms where the dreugh live, with a water plane added; Xanmeer pieces from the same source make the spire. The base's Nordic pieces are replaced with more Xanmeer stone from Teeth of Sithis. Still to add: the silt around the base, the coral on the crown, the carved prize, the cut anchor chain and the sunken salvage boat with its crew's remains.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14338,7 +14338,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "Bronze and bone in the dreugh-held rooms",
+     "detail": "Bronze and bone in the rooms where the dreugh live",
      "count": 3
     },
     {
@@ -14397,7 +14397,7 @@
     },
     {
      "aspect": "history",
-     "text": "Argonians raised it as a temple-tower in the Stone-Nest age, and its summit shrine is older than the sea over it. Divers have kept the shrine untouched since they first came here.",
+     "text": "Argonians raised it as a temple-tower in the Stone-Nest age. The shrine on its summit was built before the sea rose over the tower. Since they first came here, divers have left the shrine untouched.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14501,7 +14501,7 @@
     },
     {
      "aspect": "economy",
-     "text": "A salvage ground of bone and bronze on the sand plain, though the summit shrine is left alone by custom. Few boats make the sail for its bone and bronze.",
+     "text": "Salvagers work the sand plain around it for bone and bronze, but by custom they do not strip the summit shrine. Few boats make the sail out to it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14538,7 +14538,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The shrine on the summit holds a basin of Hist-sap that Bell Station's divers refill from the tree at Uluo, and they pray there before going in. The old faith is practised at this spire.",
+     "text": "On the summit stands a shrine with a basin of Hist-sap. Bell Station's divers refill the basin from the tree at Uluo and pray at the shrine before they go in, in the way of the old faith.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14631,7 +14631,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The dead salvager's lamp marks his grave on the sand, and his crew's kin pay for it to be re-lit; a diver who leaves a worthy offering and touches the sap at the summit shrine receives its blessing.",
+     "text": "The dead salvager lies buried on the sand under a lamp. His crew's kin pay to have the lamp lit again. The Hist gives its blessing to a diver who leaves a worthy offering at the summit shrine and touches the sap there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14662,7 +14662,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, a ruin near Keel-Sakka Bridge (King of the Murkmire), is sixteen Argonian and ruin pieces with no interior and a single shrine piece, which fits a lone spire on a plain with a summit shrine and needs no interior. Teeth of Sithis (King of the Murkmire) supplies the Xanmeer pieces for the tower. Still to add: the sand plain, the basin of Hist-sap on the summit, the salvager's lamp and grave at the foot and the salvager's cache.",
+     "text": "Its main source, a ruin near Keel-Sakka Bridge (King of the Murkmire), has sixteen Argonian and ruin pieces and one shrine piece but no interior. The lone spire on its plain, with the shrine on its summit, is made from these pieces and has no interior. The Xanmeer pieces for the tower come from Teeth of Sithis (King of the Murkmire). Still to add: the sand plain, the basin of Hist-sap on the summit, the salvager's lamp and grave at the foot and the salvager's cache.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14747,7 +14747,7 @@
     },
     {
      "aspect": "history",
-     "text": "Argonians raised it in the Stone-Nest age, and the station was built over it for that reason. The station's first diving platform stood at its foot.",
+     "text": "Because Argonians raised it in the Stone-Nest age, the station's founders built over it. Their first diving platform stood at its foot.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14789,7 +14789,7 @@
     },
     {
      "aspect": "present",
-     "text": "A platform of old salvage is built around its foot, in the shadow of the station's anchor chains. Little of value remains above the grave.",
+     "text": "Around its foot stands a platform made of old salvage, in the shadow of the station's anchor chains. Bell Station's divers have taken most of what was valuable above the grave.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14820,7 +14820,7 @@
     },
     {
      "aspect": "people",
-     "text": "Nothing lives in it but fish, and a failed salvage crew lies in the lower gallery. Their names are carved on a grave-stake on the station and the crews do not speak them.",
+     "text": "Only fish live in it. A failed salvage crew lies in the lower gallery. Their names are carved on a grave-stake at the station, but the station's crews never say them aloud.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14851,7 +14851,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Bell Station has worked it since its founding and takes the bronze and vakka stones the upper floors still give. The crew's cache below stays shut out of respect.",
+     "text": "Divers from Bell Station have worked it since the station was founded. They take the bronze and the vakka stones that the upper floors still yield. Out of respect, they leave the crew's cache below shut.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14888,7 +14888,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Divers touch the old platform's mooring post before going down and pray to Sithis and the water-spirits. The crew's grave is left unstripped by the station's custom.",
+     "text": "Before going down, divers touch the mooring post of the old platform and pray to Sithis and the water-spirits. The station's custom forbids its divers to strip the crew's grave.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -14950,7 +14950,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Divers drown in the lower gallery where the crew died, and slaughterfish shelter in the grave-rooms. The cache's lock is trapped and holds a poison needle.",
+     "text": "Divers drown in the lower gallery where the crew died. Slaughterfish shelter in the grave-rooms. The lock on the cache is trapped with a poison needle.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -15012,7 +15012,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, ArgoniaWorld -10,-56 (King of the Murkmire), is eight pieces of ship planks, an Imperial wreck and shore waves with no interior, which serve as the wrecked planking of the old salvage platform at the spire's foot; the shore waves are dropped. The spire and its lower gallery of grave-rooms where the crew lies are built from the pool, from Xanmeer tower pieces and Xanmeer interior pieces with a water plane. Still to add: the anchor chains run from Bell Station, the mooring post on the platform and the trapped lock on the crew's cache.",
+     "text": "Its main source, ArgoniaWorld -10,-56 (King of the Murkmire), is made of eight pieces of ship planks, an Imperial wreck and shore waves, with no interior. The planks and the wreck become the wrecked planking of the old salvage platform at the spire's foot. The shore waves are dropped. The spire and its lower gallery of grave-rooms, where the crew lies, are built from the pool out of Xanmeer tower pieces and Xanmeer interior pieces with a water plane. Still to add: the anchor chains between the spire and Bell Station, the mooring post on the platform and the trapped lock on the crew's cache.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -15097,7 +15097,7 @@
     },
     {
      "aspect": "history",
-     "text": "It was a temple-tower of the Stone-Nest age, drowned when the sea came. The ghost is taken for its last priest.",
+     "text": "It was a temple-tower of the Stone-Nest age, drowned when the sea came. Divers believe the ghost to be its last priest.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -15170,7 +15170,7 @@
     },
     {
      "aspect": "people",
-     "text": "A drowned sea-priest's ghost keeps the inner gallery, with the priests' drowned attendants in the outer ones. Divers who have seen the ghost describe a figure bright in the water.",
+     "text": "The ghost of a drowned sea-priest haunts the inner gallery. The priests' drowned attendants are in the outer galleries. Divers who have seen the ghost describe a figure bright in the water.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -15201,7 +15201,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Its bronze is known but untouched, kept by the ghost. Divers have not stripped it, and the temple hoard in the inner gallery draws only the bold.",
+     "text": "Divers know of its bronze but have not stripped it, because the ghost guards it. Only bold divers go after the temple hoard in the inner gallery.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -15300,7 +15300,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The ghost strikes at anyone who enters the inner gallery, and the depth leaves a diver little breath for a fight.",
+     "text": "The ghost strikes at every diver who enters the inner gallery. At that depth a diver has little breath left for a fight.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

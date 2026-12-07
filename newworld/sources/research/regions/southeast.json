@@ -2,8 +2,8 @@
  "records": [
   {
    "id": "nushara-bayou",
-   "summary": "The Nushara Bayou is the wet country of channels, reed beds and low hummocks behind the south-east coast between Archon and the Althii islands. The Three Waters Tribe lives on its rafts and stilts, and its back-water routes carry trade past the customs men.",
-   "landform": "A bayou of braided channels, reed flats and low hummocks, open at its south edge to the strait",
+   "summary": "The Nushara Bayou is the wet country of channels, reed beds and low hummocks behind the south-east coast, between Archon and the Althii islands. The Three Waters Tribe lives there on rafts and stilts. Goods travel past the customs men along its back-water routes.",
+   "landform": "Braided channels, reed flats and low hummocks make up the bayou, which lies open to the strait at its south edge.",
    "elevation_floor_m": 4.0,
    "elevation_summit_m": 12.0,
    "roughness_m": 0.8,
@@ -77,7 +77,7 @@
     },
     {
      "aspect": "present",
-     "text": "The Three Waters Tribe holds the channels and its hamlets, Archon and Lilmoth trade through it and Fort Swiftmoth beside the road has stood empty since the secession.",
+     "text": "The channels and the bayou's hamlets belong to the Three Waters Tribe. Merchants of Archon and Lilmoth trade through the bayou. Fort Swiftmoth, beside the road, has stood empty since the secession.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -143,7 +143,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Sithis and the Hist, with the town of Uluo keeping the nearest tree for hatching.",
+     "text": "Sithis and the Hist; the people of Uluo tend the nearest tree for hatching.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -278,7 +278,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A group of islands that holds Lilmoth, the estates of the rebuilt coast and an Imperial road gone to ruin.",
+     "text": "The archipelago is a group of islands. Lilmoth, the estates of the rebuilt coast and an Imperial road that has gone to ruin lie on them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -338,7 +338,7 @@
     },
     {
      "aspect": "present",
-     "text": "Lilmoth leads the islands; Archwarden forts hold the east and the south-west, some of them against Lilmoth's wishes; Uluo's Three Waters people hold the north.",
+     "text": "Lilmoth's merchant council leads the islands. Archwarden garrisons man forts in the east and the south-west, some of them against the council's wishes. Uluo's Three Waters people live in the north.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -404,7 +404,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Lilmoth's second Hist, grown in 4E 8 and cut off from the others, is the islands' feared tree; the Three Waters keep their own pool.",
+     "text": "Lilmoth's second Hist, grown in 4E 8 and cut off from the others, is the tree that the islanders fear. The Three Waters people tend their own pool.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -565,7 +565,7 @@
     },
     {
      "aspect": "history",
-     "text": "Myth says the Southern Sea swallowed Murkmire in the Dawn Era, when the Hist's land sank but for one corner; the spires are the part said to remain.",
+     "text": "According to myth, Murkmire sank beneath the Southern Sea in the Dawn Era, when all of the Hist's land went under except for one corner. In that myth, the spires are the part that remained.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -658,7 +658,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Argonians hold the deep as the abode of the drowned and pray before diving.",
+     "text": "Argonians believe the deep is the abode of the drowned. They pray before diving.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -715,7 +715,7 @@
     },
     {
      "aspect": "landscape",
-     "text": "A shelf of silt about forty metres down, spires to eight metres below the surface and a trench.",
+     "text": "A shelf of silt lies about 40 m down. Spires rise to within 8 m of the surface, and beyond them is a trench.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

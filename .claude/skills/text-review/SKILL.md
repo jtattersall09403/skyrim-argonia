@@ -54,7 +54,11 @@ Who does what:
    writer with the rules file. The writer rewrites each flagged section whole to every rule, varying the fix from
    one section to the next, and changes no fact; a sentence that cannot be put right without deciding a fact is
    listed for the lead. Records are written back through their source (`newworld/sources/research/`, then
-   `python3 -m tools.newworld.build_db`), never in a generated table.
+   `~/.argonia/venv/bin/python -m tools.newworld.refresh`), never in a generated table. Some values are read from a
+   record's words (a place's disposition from "wary of strangers" or "turns them away", its law from "ex-Imperial" or
+   "Archwarden" in who has it, its wealth from trade words such as "merchant" or "toll"), so after the refresh compare
+   `place_danger`, `place_law` and `place_wealth` with main: a value that moved is a fact that moved, and the wording is
+   put back until it reads the same.
 6. **The linter, last.** Dialogue: `python3 .claude/skills/dialogue-write/lint.py LINES.txt --race <race>`. Records:
    `python3 -m tools.newworld.prose_lint --base origin/main` (the lane check runs it on every changed record field).
    Fix every hard hit; do not re-run the readers after it. Text the owner reads (plans, reports, issue text) is

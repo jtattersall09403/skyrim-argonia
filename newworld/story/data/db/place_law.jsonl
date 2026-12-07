@@ -7,7 +7,7 @@
 {"place_id":"agia-nero","law_id":"none","why":"no one keeps law: hostile, ruined"}
 {"place_id":"amalaja","law_id":"native","why":"Argonian law, no cell: The village elders, paying the island core little for protection"}
 {"place_id":"aphon-belvedere","law_id":"none","why":"no one keeps law: hostile, occupied"}
-{"place_id":"archon","law_id":"foreign","jail_place_id":"archon","why":"kept by an office inherited from the Empire ('East Empire Company'): A harbour authority and merchant council in the East Empire Company's old buildings, with the Xeech-Leel's customs officers alongside; its own cell (city)"}
+{"place_id":"archon","law_id":"foreign","jail_place_id":"archon","why":"kept by an office inherited from the Empire ('East Empire Company'): A harbour authority and a merchant council in the East Empire Company's old buildings, with the Xeech-Leel's customs officers alongside them; its own cell (city)"}
 {"place_id":"armanias","law_id":"native","why":"Argonian law, no cell: A Lukiul village of potters and rice-growers under Gideon's council"}
 {"place_id":"arorha","law_id":"native","why":"Argonian law, no cell: Arorha village elders, answering to the Aroxhu council"}
 {"place_id":"aroxhu","law_id":"native","why":"Argonian law, no cell: The council of village elders of the Oxhu-Teeleel, meeting under the Aroxhu Hist"}
@@ -18,22 +18,22 @@
 {"place_id":"badal","law_id":"native","why":"Argonian law, no cell: A council of village elders answering to the mound confederacy of Aroxhu"}
 {"place_id":"bala-karag","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"balormaak","law_id":"none","why":"no one keeps law: abandoned, ruined"}
-{"place_id":"bell-station","law_id":"native","why":"Argonian law, no cell: A salvage-and-watch crew sent out by Lilmoth's merchant council to dive the drowned spires, who owe it a share of each haul in kind"}
+{"place_id":"bell-station","law_id":"native","why":"Argonian law, no cell: A salvage-and-watch crew whom Lilmoth's merchant council sent out to dive the drowned spires; they pay the council a share of each haul in kind"}
 {"place_id":"blackrose","law_id":"native","why":"Argonian law, no cell: The island core: a narrow, defensive, self-perpetuating government whose legitimacy is possession"}
 {"place_id":"blackrose-prison","law_id":"none","why":"no one keeps law: hostile, occupied"}
 {"place_id":"bucalos","law_id":"none","why":"no one keeps law: hostile, abandoned"}
 {"place_id":"cave-11-m71","law_id":"none","why":"no one keeps law: hostile, occupied"}
 {"place_id":"cave-m32-m92","law_id":"none","why":"no one keeps law: hostile, occupied"}
 {"place_id":"chasepoint","law_id":"native","why":"Argonian law, no cell: Soulrest merchant council through a village reeve"}
-{"place_id":"delta-ferry","law_id":"native","why":"Argonian law, no cell: Delta ferry-folk, kin to the Lilmoth boatmen, who keep the crossing with the merchant council's goodwill"}
+{"place_id":"delta-ferry","law_id":"native","why":"Argonian law, no cell: Delta ferry-folk, kin to the Lilmoth boatmen, who run the crossing with the merchant council's goodwill"}
 {"place_id":"echo-deep","law_id":"none","why":"no one keeps law: abandoned, sunken"}
 {"place_id":"estate-15-m110","law_id":"native","why":"Argonian law, no cell: A Lilmoth family that took over the empty planter house, worked by tenant kin"}
 {"place_id":"estate-16-m108","law_id":"native","why":"Argonian law, no cell: An Argonian family of Lilmoth that settled the empty planter house, worked by tenant kin"}
 {"place_id":"estate-23-m106","law_id":"native","why":"Argonian law, no cell: An Argonian family that settled the empty planter house, with tenant kin"}
-{"place_id":"farm-14-m112","law_id":"native","why":"Argonian law, no cell: A single farm family in the Lilmoth coast's orbit"}
-{"place_id":"farm-15-m111","law_id":"native","why":"Argonian law, no cell: A single farm family in the Lilmoth coast's orbit"}
-{"place_id":"farm-18-m110","law_id":"native","why":"Argonian law, no cell: A single farm family in the Lilmoth coast's orbit"}
-{"place_id":"farm-22-m104","law_id":"native","why":"Argonian law, no cell: A single farm family in the Lilmoth coast's orbit"}
+{"place_id":"farm-14-m112","law_id":"native","why":"Argonian law, no cell: A single farm family who look to the Lilmoth coast"}
+{"place_id":"farm-15-m111","law_id":"native","why":"Argonian law, no cell: A single farm family of the Lilmoth coast, under Lilmoth's influence"}
+{"place_id":"farm-18-m110","law_id":"native","why":"Argonian law, no cell: A single farm family within Lilmoth's sphere on the coast"}
+{"place_id":"farm-22-m104","law_id":"native","why":"Argonian law, no cell: A single farm family who fall under Lilmoth's sway on the coast"}
 {"place_id":"farm-28-m87","law_id":"native","why":"Argonian law, no cell: A Seafalls family"}
 {"place_id":"farm-28-m89","law_id":"native","why":"Argonian law, no cell: A Seafalls family"}
 {"place_id":"farm-6-m97","law_id":"native","why":"Argonian law, no cell: A rice-farming family"}
@@ -42,12 +42,12 @@
 {"place_id":"fort-chalkmoth","law_id":"foreign","jail_place_id":"fort-chalkmoth","why":"kept by an office inherited from the Empire ('Archwarden'): The Archwardens' garrison, ex-Archein families; its own cell (fort)"}
 {"place_id":"fort-gysilla","law_id":"foreign","jail_place_id":"fort-gysilla","why":"kept by an office inherited from the Empire ('Archwarden'): An Archwardens garrison of old Archein families; its own cell (fort)"}
 {"place_id":"fort-reedmoth","law_id":"foreign","jail_place_id":"fort-reedmoth","why":"kept by an office inherited from the Empire ('Archwarden'): A small garrison of the Archwardens, the Xeech-Leel's wardens, drawn from old Archein families; its own cell (fort)"}
-{"place_id":"fort-rustmoth","law_id":"foreign","jail_place_id":"fort-rustmoth","why":"kept by an office inherited from the Empire ('Archwarden'): An Archwarden customs garrison keeping the old Imperial fort; its own cell (keep)"}
+{"place_id":"fort-rustmoth","law_id":"foreign","jail_place_id":"fort-rustmoth","why":"kept by an office inherited from the Empire ('Archwarden'): An Archwarden customs garrison in the old Imperial fort; its own cell (keep)"}
 {"place_id":"fort-shellmoth","law_id":"foreign","jail_place_id":"fort-shellmoth","why":"kept by an office inherited from the Empire ('Archwarden'): A small garrison of the Archwardens, Archein-descended; its own cell (fort)"}
 {"place_id":"fort-silvermoth","law_id":"foreign","jail_place_id":"fort-silvermoth","why":"kept by an office inherited from the Empire ('Archwarden'): An Archwarden toll garrison drawn from old Archein families; its own cell (fort)"}
 {"place_id":"fort-swiftmoth","law_id":"none","why":"no one keeps law: hostile, abandoned"}
-{"place_id":"fort-thornmoth","law_id":"foreign","jail_place_id":"fort-thornmoth","why":"kept by an office inherited from the Empire ('Archwarden'): The Archwardens' garrison, staffed by ex-Archein families; its own cell (fort)"}
-{"place_id":"fort-willowmoth","law_id":"foreign","jail_place_id":"fort-willowmoth","why":"kept by an office inherited from the Empire ('Archwarden'): The Archwardens' frontier screen (an Argonian garrison keeping the old Imperial fort); its own cell (fort)"}
+{"place_id":"fort-thornmoth","law_id":"foreign","jail_place_id":"fort-thornmoth","why":"kept by an office inherited from the Empire ('Archwarden'): The Archwardens' garrison of ex-Archein families; its own cell (fort)"}
+{"place_id":"fort-willowmoth","law_id":"foreign","jail_place_id":"fort-willowmoth","why":"kept by an office inherited from the Empire ('Archwarden'): The Archwardens' frontier screen (an Argonian garrison in the old Imperial fort); its own cell (fort)"}
 {"place_id":"gandranen","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"gaweja","law_id":"native","why":"Argonian law, no cell: Gaweja elders, under the Aroxhu council"}
 {"place_id":"gemin","law_id":"none","why":"no one keeps law: abandoned, ruined"}
@@ -94,8 +94,8 @@
 {"place_id":"kothringi-ruin-m23-m76","law_id":"none","why":"no one keeps law: hostile, ruined"}
 {"place_id":"kothringi-ruin-m24-m89","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"kothringi-ruin-m25-m80","law_id":"none","why":"no one keeps law: abandoned, ruined"}
-{"place_id":"lighthouse-9-m114","law_id":"foreign","jail_place_id":"southwatch-keep","why":"kept by an office inherited from the Empire ('Archwarden'): An Archwarden light-keeper family; the cell at Southwatch Keep, the same keeper's nearest fort"}
-{"place_id":"lilmoth","law_id":"native","why":"Argonian law, no cell: A reconstituted merchant council; no ruler"}
+{"place_id":"lighthouse-9-m114","law_id":"foreign","jail_place_id":"southwatch-keep","why":"kept by an office inherited from the Empire ('Archwarden'): An Archwarden family who tend the light; the cell at Southwatch Keep, the same keeper's nearest fort"}
+{"place_id":"lilmoth","law_id":"native","why":"Argonian law, no cell: A reconstituted merchant council, as Lilmoth has no ruler"}
 {"place_id":"lilmothiit-ruin-1-m107","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"lilmothiit-ruin-10-m103","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"lilmothiit-ruin-12-m110","law_id":"none","why":"no one keeps law: abandoned, ruined"}
@@ -114,7 +114,7 @@
 {"place_id":"luntoc","law_id":"native","why":"Argonian law, no cell: A fishing family and its kin"}
 {"place_id":"marzai","law_id":"native","why":"Argonian law, no cell: The elders of the Clay-Mound People"}
 {"place_id":"mine-16-m69","law_id":"native","why":"Argonian law, no cell: The Stone-Sleepers of Oxayo"}
-{"place_id":"mine-20-m70","law_id":"native","why":"Argonian law, no cell: The families of Noota Nara, under Fort Chalkmoth's toll"}
+{"place_id":"mine-20-m70","law_id":"native","why":"Argonian law, no cell: The families of Noota Nara, who pay Fort Chalkmoth's toll"}
 {"place_id":"mine-25-m68","law_id":"native","why":"Argonian law, no cell: The Stone-Sleepers of Ayiin"}
 {"place_id":"mine-28-m65","law_id":"native","why":"Argonian law, no cell: Thorn's field-owners, with a toll to Fort Thornmoth"}
 {"place_id":"mine-5-m64","law_id":"native","why":"Argonian law, no cell: A pit-boss and a handful of delvers, by the Vicecanons' leave"}
@@ -132,7 +132,7 @@
 {"place_id":"noota-nara","law_id":"native","why":"Argonian law, no cell: A council of village elders; the Clay-Mound families"}
 {"place_id":"nundi","law_id":"native","why":"Argonian law, no cell: A village moot of Lilmoth-coast families"}
 {"place_id":"oeneas","law_id":"native","why":"Argonian law, no cell: Chime-Keepers, Argonian resettlers of the Kothringi towns"}
-{"place_id":"oju","law_id":"native","why":"Argonian law, no cell: A village moot of Lilmoth-coast Argonian families, who answer to no one but pay Lilmoth's council a landing toll"}
+{"place_id":"oju","law_id":"native","why":"Argonian law, no cell: A village moot of Lilmoth-coast Argonian families, who answer to no outside ruler but pay Lilmoth's council a landing toll"}
 {"place_id":"olvani","law_id":"native","why":"Argonian law, no cell: A fishing community of Lukiul families, answering to Gideon's harbour officer"}
 {"place_id":"outlaw-camp-36-m80","law_id":"none","why":"no one keeps law: hostile, inhabited"}
 {"place_id":"outlaw-camp-38-m77","law_id":"none","why":"no one keeps law: hostile, inhabited"}
@@ -141,10 +141,10 @@
 {"place_id":"outpost-1-m81","law_id":"native","why":"Argonian law, no cell: Root-Folk tree-minder of the nearest village tree"}
 {"place_id":"outpost-12-m63","law_id":"native","why":"Argonian law, no cell: The Root-Folk of Helstrom, a hunting clan"}
 {"place_id":"outpost-14-m85","law_id":"native","why":"Argonian law, no cell: Root-Folk tree-minder of the nearest village tree"}
-{"place_id":"outpost-2-m68","law_id":"native","why":"Argonian law, no cell: A ferry-keeper's family by the Vicecanons' leave"}
+{"place_id":"outpost-2-m68","law_id":"native","why":"Argonian law, no cell: A ferryman's family who run it by the Vicecanons' leave"}
 {"place_id":"outpost-2-m96","law_id":"native","why":"Argonian law, no cell: Root-Folk tree-minder of the nearest village tree"}
 {"place_id":"outpost-22-m77","law_id":"native","why":"Argonian law, no cell: Root-Folk of Helstrom, an egg-tending station"}
-{"place_id":"outpost-23-m64","law_id":"foreign","jail_place_id":"fort-thornmoth","why":"kept by an office inherited from the Empire ('Archwarden'): The Archwardens' garrison, from Fort Thornmoth; the cell at Fort Thornmoth, the same keeper's nearest fort"}
+{"place_id":"outpost-23-m64","law_id":"foreign","jail_place_id":"fort-thornmoth","why":"kept by an office inherited from the Empire ('Archwarden'): The Archwardens' garrison at Fort Thornmoth; the cell at Fort Thornmoth, the same keeper's nearest fort"}
 {"place_id":"outpost-25-m71","law_id":"native","why":"Argonian law, no cell: The Root-Folk of Helstrom"}
 {"place_id":"outpost-28-m86","law_id":"native","why":"Argonian law, no cell: Aroxhu confederacy spear-watch"}
 {"place_id":"outpost-29-m66","law_id":"foreign","jail_place_id":"fort-thornmoth","why":"kept by an office inherited from the Empire ('Archwarden'): Archwardens, detachment from Fort Thornmoth; the cell at Fort Thornmoth, the same keeper's nearest fort"}
@@ -188,10 +188,10 @@
 {"place_id":"quarry-m18-m109","law_id":"native","why":"Argonian law, no cell: A quarry crew of Soulrest-quarter kin"}
 {"place_id":"rainbreaker-keep","law_id":"none","why":"no one keeps law: hostile, occupied"}
 {"place_id":"renhu","law_id":"native","why":"Argonian law, no cell: Renhu elders, under the Aroxhu council"}
-{"place_id":"sal-axan","law_id":"native","why":"Argonian law, no cell: A village moot of Lilmoth-coast families, in the fort's shadow"}
+{"place_id":"sal-axan","law_id":"native","why":"Argonian law, no cell: A village moot of Lilmoth-coast families, beside the fort and under its garrison's sway"}
 {"place_id":"salaxul","law_id":"native","why":"Argonian law, no cell: Soulrest merchant council reeve"}
-{"place_id":"seafalls","law_id":"native","why":"Argonian law, no cell: The Spray-Folk of Seafalls, under their pilot-elder"}
-{"place_id":"seafalls-lighthouse","law_id":"native","why":"Argonian law, no cell: The Spray-Folk of Seafalls, a keeper family"}
+{"place_id":"seafalls","law_id":"native","why":"Argonian law, no cell: The Spray-Folk of Seafalls and their pilot-elder"}
+{"place_id":"seafalls-lighthouse","law_id":"native","why":"Argonian law, no cell: The Spray-Folk of Seafalls, the lamp-tender's family"}
 {"place_id":"shalaia","law_id":"native","why":"Argonian law, no cell: A Three Waters raft-master family under the elder of Uluo"}
 {"place_id":"shipwreck-0-m111","law_id":"none","why":"no one keeps law: abandoned, sunken"}
 {"place_id":"shipwreck-25-m111","law_id":"none","why":"no one keeps law: abandoned, sunken"}
@@ -205,8 +205,8 @@
 {"place_id":"shipwreck-m30-m91","law_id":"none","why":"no one keeps law: abandoned, sunken"}
 {"place_id":"shipwreck-m36-m95","law_id":"none","why":"no one keeps law: abandoned, sunken"}
 {"place_id":"siluo","law_id":"native","why":"Argonian law, no cell: A Three Waters raft-master family under the elder of Uluo"}
-{"place_id":"slough-point","law_id":"native","why":"Argonian law, no cell: A council of Lukiul and Nibenese-descended families; Fort Rustmoth's garrison keeps the toll"}
-{"place_id":"soulrest","law_id":"foreign","jail_place_id":"soulrest","why":"kept by an office inherited from the Empire ('ex-Imperial'): A merchant council, the ex-Imperial civil office and river interests, in an unresolved contest; the Banujha tribes hold the hatching grounds; its own cell (city)"}
+{"place_id":"slough-point","law_id":"native","why":"Argonian law, no cell: A council of Lukiul and Nibenese-descended families; Fort Rustmoth's garrison collects the toll"}
+{"place_id":"soulrest","law_id":"foreign","jail_place_id":"soulrest","why":"kept by an office inherited from the Empire ('ex-Imperial'): A merchant council, the ex-Imperial civil officials and the river traders, still contesting the city; the Banujha tribes control the hatching grounds; its own cell (city)"}
 {"place_id":"southwatch-keep","law_id":"foreign","jail_place_id":"southwatch-keep","why":"kept by an office inherited from the Empire ('Archwarden'): A small garrison of the Archwardens, the Xeech-Leel's wardens, drawn from old Archein families; its own cell (fort)"}
 {"place_id":"stormhold","law_id":"native","why":"Argonian law, no cell: The Vicecanons of Stormhold (an office invented by the city); the Hist tree in the town square"}
 {"place_id":"sunken-ruin-23-m112","law_id":"none","why":"no one keeps law: abandoned, sunken"}
@@ -239,10 +239,10 @@
 {"place_id":"tribal-camp-m9-m70","law_id":"none","why":"no one keeps law: hostile, inhabited"}
 {"place_id":"truowa","law_id":"native","why":"Argonian law, no cell: A merchant council allied to Lilmoth's"}
 {"place_id":"tselan","law_id":"native","why":"Argonian law, no cell: The Stone-Sleepers of Tsonac"}
-{"place_id":"tsonac","law_id":"native","why":"Argonian law, no cell: The Stone-Sleepers of Tsonac, ruled by a council of elders and a tree-minder"}
+{"place_id":"tsonac","law_id":"native","why":"Argonian law, no cell: The Stone-Sleepers of Tsonac, whose council of elders and tree-minder rule the city"}
 {"place_id":"tydeos","law_id":"native","why":"Argonian law, no cell: A family of Chime-Keepers"}
-{"place_id":"uluo","law_id":"native","why":"Argonian law, no cell: The elder of the Three Waters Tribe and the tribe's council of raft-masters"}
-{"place_id":"umpholo","law_id":"native","why":"Argonian law, no cell: A small river village of Lukiul and Naka-Desh families; nobody rules it"}
+{"place_id":"uluo","law_id":"native","why":"Argonian law, no cell: The elder of the Three Waters Tribe and the tribe's council of raft-masters, who know the channel routes"}
+{"place_id":"umpholo","law_id":"native","why":"Argonian law, no cell: A small river village of Lukiul and Naka-Desh families, with no ruler"}
 {"place_id":"velothi-ruin-23-m73","law_id":"none","why":"no one keeps law: hostile, ruined"}
 {"place_id":"velothi-ruin-23-m97","law_id":"none","why":"no one keeps law: abandoned, ruined"}
 {"place_id":"velothi-ruin-24-m84","law_id":"none","why":"no one keeps law: abandoned, ruined"}
@@ -254,6 +254,6 @@
 {"place_id":"xibcan","law_id":"native","why":"Argonian law, no cell: The Agaceph of Xibcan"}
 {"place_id":"yalugo","law_id":"native","why":"Argonian law, no cell: Two farm families of the Stormhold manner"}
 {"place_id":"yina","law_id":"native","why":"Argonian law, no cell: The Agaceph of Yina"}
-{"place_id":"ysan","law_id":"native","why":"Argonian law, no cell: Stone-Sleepers of Tsonac, a landing held for Tsonac"}
+{"place_id":"ysan","law_id":"native","why":"Argonian law, no cell: Stone-Sleepers of Tsonac; the landing belongs to Tsonac"}
 {"place_id":"yulca","law_id":"native","why":"Argonian law, no cell: The captain of the port, chosen by the ship-masters who winter there"}
 {"place_id":"yuva-goli","law_id":"native","why":"Argonian law, no cell: Root-Folk of Helstrom, tide-station"}

@@ -24,11 +24,11 @@ The places here belong to no named culture; 2 places carry no culture in the dat
 
 In the Dawn Era the Ehlnofey war sank most of the Hist's domain into the Padomaic, 'leaving only a small corner left standing', later Black Marsh. Topal the Pilot charted it first. Uriel Septim V's fleet sailed across it against Akavir in 3E 288. <!-- region_note:padomaic-ocean/history -->
 
-The Spray-Folk hold that memories the Hist let fall are kept in the sea; sailors leave knotted cords and painted shells on shore for the lost. <!-- region_note:padomaic-ocean/faith -->
+The Spray-Folk believe that the memories which the Hist let fall come to rest in the sea. Sailors leave knotted cords and painted shells on the shore for the lost. <!-- region_note:padomaic-ocean/faith -->
 
 Fishing, piloting, salvage, piracy and smuggling; the north-east link between Thorn, Seafalls and Archon is run by sea as well as by road. <!-- region_note:padomaic-ocean/economy -->
 
-Argonia has no navy. Chartered pirates do that work. Boats from Archon, Seafalls and Thorn work the shelf; the Archwardens' writ ends at the quay. The wrecks of a Dunmer slaver, a smuggler's sloop, an Imperial man-of-war and a freighter lie here. <!-- region_note:padomaic-ocean/present -->
+Argonia has no navy; chartered pirates do that work. Crews from Archon, Seafalls and Thorn work the shelf in their boats. Beyond the quay the Archwardens have no authority. The wrecks of a Dunmer slaver, a smuggler's sloop, an Imperial man-of-war and a freighter lie here. <!-- region_note:padomaic-ocean/present -->
 
 Law here, place by place: 2 under no law. <!-- place_law:region=padomaic-ocean -->
 
@@ -38,17 +38,17 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Wreck of the Resolute Crest
 
-A shipwreck, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by no one; the drowned marines; nobody lives there. It is not built yet. <!-- place:shipwreck-42-m78 -->
+A shipwreck, about 120 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Abandoned; the drowned marines; nobody lives there. It is not built yet. <!-- place:shipwreck-42-m78 -->
 
 The Resolute Crest sailed in Uriel Septim V's fleet against Akavir in 3E 288 and went down off the east coast. She rests upright on the deep shelf east of Skeith Isle. <!-- place_note:shipwreck-42-m78/overview --> The great hull rests on the deep shelf east of Skeith Isle, upright, weedgrown, the quarterdeck still above the silt. <!-- place_note:shipwreck-42-m78/present --> The wreck has no living residents. The marines went down with the ship, and their drowned dead still stand on the quarterdeck. <!-- place_note:shipwreck-42-m78/people --> One of the Septim ships that crossed the Padomaic Ocean with Uriel V in 3E 288. She was lost off Black Marsh in the years of that campaign, long before the secession. <!-- place_note:shipwreck-42-m78/history -->
 
-A tall black-oaked hull ringed with weed, a bronze figurehead of a crest worn smooth, a sunken deck, shoals of fish. <!-- place_note:shipwreck-42-m78/look --> Nothing is made here. A chest of Akaviri tribute and the ship's brass would fetch a great price from a collector at Archon, and the long swim is what has kept it down. <!-- place_note:shipwreck-42-m78/economy --> Skeith's crews tie a knotted cord at their camp for the Navy dead. The coast Argonians call the wreck a drowned Imperial's grave and do not touch the figurehead. <!-- place_note:shipwreck-42-m78/faith -->
+A tall black-oaked hull ringed with weed, a bronze figurehead of a crest worn smooth, a sunken deck, shoals of fish. <!-- place_note:shipwreck-42-m78/look --> Nothing is made here. A chest of Akaviri tribute and the ship's brass would fetch a great price from a collector at Archon. They are still down there because the swim to them is so long. <!-- place_note:shipwreck-42-m78/economy --> Skeith's crews tie a knotted cord at their camp for the Navy dead. The coast Argonians call the wreck a drowned Imperial's grave and do not touch the figurehead. <!-- place_note:shipwreck-42-m78/faith -->
 
 Built from: None of its ranked sources fits. Stone Wind (Dragonborn) is a Nordic and Dwemer temple site whose interiors are temple halls. The rest are small shipwrecks with no interior. The best hull is Pilgrims Trench (Skyrim), a ship of 48 pieces, scaled up and set upright on the deep shelf. Its decks, quarterdeck and lower hold are an interior added from Skyrim's ship pieces behind a hull door. Stone Wind's Nordic and Dwemer temple pieces are replaced with the Pilgrims Trench hull. Still to add: the weed and silt, the drowned marines, the Akaviri chest and the dark water over the lower hold. <!-- place_note:shipwreck-42-m78/source -->
 
 It promises the player: Hostile occupants: drowned Septim marines on the decks (x6); Dangerous wildlife: slaughterfish in the lower hold (x3); Boss fight: the drowned marine captain on the quarterdeck; Boss chest: Akaviri tribute chest. <!-- place_give:shipwreck-42-m78/0; place_give:shipwreck-42-m78/1; place_give:shipwreck-42-m78/2; place_give:shipwreck-42-m78/3 -->
 
-Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. A long swim down to a deep hull, drowned Imperial marines on the decks and slaughterfish in the dark below the quarterdeck. A diver swims a long way down through dark water. <!-- place_note:shipwreck-42-m78/dangers --> <!-- place_law:shipwreck-42-m78; place_danger:shipwreck-42-m78 -->
+Law: no law. It meets a visitor as abandoned (the place is uninhabited. Whatever has moved in (beasts, the dead) attacks, or it lies empty). What lives inside is deadly (band 4 of 5, foes about level 35); the calmest way in crosses dangerous ground; its loot is of the deadly band. A long swim down through dark water to a deep hull, drowned Imperial marines on the decks and slaughterfish in the dark below the quarterdeck. <!-- place_note:shipwreck-42-m78/dangers --> <!-- place_law:shipwreck-42-m78; place_danger:shipwreck-42-m78 -->
 
 The nearest stop is the boat stop at Hollow Tide Camp, 780 m away by diving. It is remote on purpose: The Resolute Crest lies in deep water off Skeith Isle's east shore, beyond any boat route. On the isle, it is a long swim and a dive from Rainbreaker Keep's jetty. <!-- travel_approach:shipwreck-42-m78 -->
 
@@ -56,7 +56,7 @@ It is to be built from Stone Wind in Dragonborn.esm (a shipwreck: 1750 buildings
 
 ### Wreck of the Silt Bride
 
-A shipwreck, about 90 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by no one; the drowned dead of the hold; nobody lives there. It is not built yet. <!-- place:shipwreck-32-m62 -->
+A shipwreck, about 90 m across, sited on seabed, whose culture the data does not say. In 4E 201 it is sunken, held by Empty of the living; the drowned dead of the hold; nobody lives there. It is not built yet. <!-- place:shipwreck-32-m62 -->
 
 The Silt Bride lies on her side on the shelf off Thorn, a short swim from shore. She was a Dres-chartered slaver of the Arnesian trade. <!-- place_note:shipwreck-32-m62/overview --> The brig lies on her side on the shelf, hull split amidships, the stern cabin whole. Fish have taken the cabin windows. <!-- place_note:shipwreck-32-m62/present --> The wreck has no living residents. The slaver crew drowned in the hold with their captives, and the shackled dead still move in the cabin and along the lower deck. <!-- place_note:shipwreck-32-m62/people --> A brig of the kind that carried Argonian captives out of Thorn for House Dres, and ran Arnesia's coast after the Arnesian War. She went down with captives chained in the hold in the late Third Era, before the Red Year ended the Dunmer slavers' trade here. <!-- place_note:shipwreck-32-m62/history -->
 
@@ -90,12 +90,13 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 - Sea people: pilots and fishers of Seafalls and Archon, chartered pirate crews from Marque Landing, smuggler boats from Hollow Tide Camp, Dunmer traders from Tear. <!-- region_note:padomaic-ocean/people -->
 - Uriel Septim V's fleet sailed across it against Akavir in 3E 288. <!-- region_note:padomaic-ocean/history -->
 - Fishing, piloting, salvage, piracy and smuggling; the north-east link between Thorn, Seafalls and Archon is run by sea as well as by road. <!-- region_note:padomaic-ocean/economy -->
-- The Spray-Folk hold that memories the Hist let fall are kept in the sea; sailors leave knotted cords and painted shells on shore for the lost. <!-- region_note:padomaic-ocean/faith -->
+- Sailors leave knotted cords and painted shells on the shore for the lost. <!-- region_note:padomaic-ocean/faith -->
 
 **Wreck of the Resolute Crest.**
 
-- Two Skeith divers have not come back from it, and Marque Landing pays for anyone who returns with the chest. <!-- place_note:shipwreck-42-m78/hooks -->
-- A Seafalls diver at Rainbreaker Keep sells the way in by the stern ports. <!-- place_note:shipwreck-42-m78/hooks -->
+- Two Skeith divers have gone down to it and have not come back. <!-- place_note:shipwreck-42-m78/hooks -->
+- The pirates of Marque Landing will pay the diver who returns with the chest. <!-- place_note:shipwreck-42-m78/hooks -->
+- A Seafalls diver at Rainbreaker Keep will tell a buyer the way in by the stern ports, for coin. <!-- place_note:shipwreck-42-m78/hooks -->
 - The Resolute Crest sailed in Uriel Septim V's fleet against Akavir in 3E 288 and went down off the east coast. <!-- place_note:shipwreck-42-m78/overview -->
 - The marines went down with the ship, and their drowned dead still stand on the quarterdeck. <!-- place_note:shipwreck-42-m78/people -->
 - She was lost off Black Marsh in the years of that campaign, long before the secession. <!-- place_note:shipwreck-42-m78/history -->
@@ -103,8 +104,8 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Wreck of the Silt Bride.**
 
-- The captain's log, still in the stern cabin, names the Dunmer families who bought captives from Thorn; some of them still trade there. <!-- place_note:shipwreck-32-m62/hooks -->
-- The Thorn Vicecanon wants it, and so do the families named in it. <!-- place_note:shipwreck-32-m62/hooks -->
+- The captain's log, still in the stern cabin, lists the Dunmer families who bought captives from Thorn; some of them still trade there. <!-- place_note:shipwreck-32-m62/hooks -->
+- The Thorn Vicecanon wants the log, and so do the families on its pages. <!-- place_note:shipwreck-32-m62/hooks -->
 - She was a Dres-chartered slaver of the Arnesian trade. <!-- place_note:shipwreck-32-m62/overview -->
 - The slaver crew drowned in the hold with their captives, and the shackled dead still move in the cabin and along the lower deck. <!-- place_note:shipwreck-32-m62/people -->
 - She went down with captives chained in the hold in the late Third Era, before the Red Year ended the Dunmer slavers' trade here. <!-- place_note:shipwreck-32-m62/history -->

@@ -151,7 +151,7 @@
   "trader_each": 2,
   "trader_cap": 10,
   "economy_plus": ["\\btrade", "\\bmarket", "\\bport\\b", "merchant", "\\brich", "wealth", "prosper", "thriv", "\\btribute", "\\btoll", "\\btax", "\\bexport", "\\bimport", "\\bsilver", "\\bgold\\b", "\\bgems?\\b", "ebony", "pearl", "spice", "luxur", "\\bbank", "shipyard", "caravan"],
-  "economy_minus": ["does not trade", "no trade", "little trade", "subsistence", "\\bpoor", "meag(re|er)", "barely", "famine", "starv", "nothing to (sell|trade)", "self-sufficient", "scrap", "hand to mouth", "declin", "dwindl"],
+  "economy_minus": ["do(es)? not trade", "no trade", "little trade", "subsistence", "\\bpoor", "meag(re|er)", "barely", "famine", "starv", "nothing to (sell|trade)", "self-sufficient", "scrap", "hand to mouth", "declin", "dwindl"],
   "economy_plus_each": 3,
   "economy_minus_each": 4,
   "economy_cap": 12,

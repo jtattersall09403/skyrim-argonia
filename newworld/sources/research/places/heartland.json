@@ -581,14 +581,14 @@
    "siting": "island",
    "danger_band_id": "D0",
    "importance": 3,
-   "summary": "Korydon is the principal Chime-Keeper town of the interior, on a ring of dry ground encircled by water between Helstrom and the southern lakes. Argonians resettled it after the Kothringi died out and kept its name. It is orderly, prosperous for the marsh and known for tin-and-copper chimes, metal-woven rope and shallow-draft boats.",
+   "summary": "Korydon is the principal Chime-Keeper town of the interior. It lies on a ring of dry ground encircled by water between Helstrom and the southern lakes. Argonians resettled it after the Kothringi died out and left the name unchanged. It is orderly, prosperous for the marsh and known for tin-and-copper chimes, metal-woven rope and shallow-draft boats.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Korydon is a market town of about a dozen residents on a ring of dry ground surrounded by water, the chief of the Kothringi-named towns of the Ultherus country. The name is a Kothringi one, kept by the Argonians who moved in; no source describes the place itself.",
+     "text": "Korydon is a market town of about a dozen residents, the chief of the Kothringi-named towns of the Ultherus country. It stands on a ring of dry ground surrounded by water. The name is a Kothringi one, which the Argonians who moved in did not change. No source describes the place itself.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -612,7 +612,7 @@
     },
     {
      "aspect": "history",
-     "text": "A Kothringi town until the Knahaten Flu (2E 560–603) emptied it. Argonians, immune to the flu, moved into the empty houses and kept the old name because it belonged to the place. Over the centuries they took up Kothringi habits that the Hist did not forbid. Nativists elsewhere in Black Marsh called them half-foreign.",
+     "text": "A Kothringi town until the Knahaten Flu (2E 560 to 603) emptied it. Argonians, who were immune to the flu, moved into the empty houses. They went on using the old name because it belonged to the place. Over the centuries they took up the Kothringi habits that the Hist did not forbid. Nativists elsewhere in Black Marsh called them half-foreign.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -631,7 +631,7 @@
     },
     {
      "aspect": "present",
-     "text": "In 4E 201 Korydon is the most orderly town in the interior, run by a council of guild elders, cold toward the Archwardens and warm toward Gideon. Its chimes ring from every eave and the elders strike the great chime at dawn and dusk.",
+     "text": "In 4E 201 Korydon is the most orderly town in the interior. A council of guild elders runs it, and the council is cold toward the Archwardens and warm toward Gideon. Chimes ring from every eave. The elders strike the great chime at dawn and dusk.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -649,7 +649,7 @@
     },
     {
      "aspect": "people",
-     "text": "About 13 residents, nearly all Argonian with a few mixed families: chime-smiths, rope-weavers, boat-wrights, a tin trader and the elders. A few families keep a stone cairn for the old Kothringi dead whose houses they took.",
+     "text": "About 13 residents, nearly all Argonian with a few mixed families: chime-smiths, rope-weavers, boat-wrights, a tin trader and the elders. A few families tend a stone cairn for the old Kothringi dead whose houses they took.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -691,7 +691,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Sithis and the Hist. The chime-smiths also keep a small chime-hung shrine to Z'en, the god of toil that the Kothringi worshipped, as a habit they took over with the houses. The town's tree-minder tends a village tree where eggs are laid.",
+     "text": "Sithis and the Hist. The chime-smiths also look after a small chime-hung shrine to Z'en, the god of toil whom the Kothringi worshipped; they took up the habit along with the houses. The town's tree-minder tends a village tree where eggs are laid.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -729,7 +729,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The town itself is safe. Its elders keep a watch and predators seldom cross its ring of water. Beyond the channel lie Ultherus swamp with its dragon's-tongue, Tumnatu hunters and deep-water predators.",
+     "text": "The town itself is safe. Its elders post a watch. Predators seldom cross the ring of water round the town. Beyond the channel lie Ultherus swamp with its dragon's-tongue, Tumnatu hunters and deep-water predators.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -770,7 +770,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Shedet (Here There Be Monsters - Curse of Cipactli), is an Argonian and Ayleid town on water with 18 interiors: sixteen huts, a great house and a swampy grotto. The huts serve as the chime-smiths' forge, the guest-house and the herb-seller's house. The great house serves as the elders' hall. Shedet holds about 100 people and 36 hostile figures against Korydon's 22 residents, so most of them are removed and its few Nordic pieces are replaced. Still to add: the ring of stone footings, the tin and copper chimes on every eave and the Kothringi cairn.",
+     "text": "Its main source, Shedet (Here There Be Monsters - Curse of Cipactli), is an Argonian and Ayleid town on water with 18 interiors: sixteen huts, a great house and a swampy grotto. Its huts become the chime-smiths' forge, the guest-house and the herb-seller's house. The great house becomes the elders' hall. Shedet has about 100 people and 36 hostile figures against Korydon's 22 residents, so most of them are removed. Its few Nordic pieces are replaced. Still to add: the ring of stone footings, the tin and copper chimes on every eave and the Kothringi cairn.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -870,7 +870,7 @@
     },
     {
      "kind": "shrine-blessing",
-     "detail": "the village tree beside the chime-hung shrine: a blessing of the Hist (Resist Disease for eight hours)",
+     "detail": "a blessing of the Hist (Resist Disease for eight hours), given at the village tree beside the chime-hung shrine",
      "count": 1
     },
     {
@@ -885,7 +885,7 @@
     },
     {
      "kind": "communion",
-     "detail": "the Hist's communion: Still the Beasts (for 60 seconds beasts within 30 feet will not attack you), given once by the Hist-shrine's keeper for a deed: taking the cracked Kothringi chime from the bead cairn wakes the Kothringi dead; put them down, then hang the chime at the Hist-shrine",
+     "detail": "the Hist's communion, Still the Beasts (beasts within 30 feet will not attack for 60 seconds), given once by the tender of the Hist-shrine for a deed. Taking the cracked Kothringi chime from the bead cairn wakes the Kothringi dead; the deed is to put them down, then hang the chime at the Hist-shrine",
      "count": 1
     }
    ]
@@ -931,7 +931,7 @@
     },
     {
      "aspect": "history",
-     "text": "No song names Truowa before its rise. It grew from a lake landing where interior goods met coast-bound boats; in the generations after Umbriel destroyed Lilmoth, traders who would not live under the Xeech-Leel came here.",
+     "text": "Truowa does not appear in any song before its rise. It grew from a lake landing where interior goods were loaded onto coast-bound boats. In the generations after Umbriel destroyed Lilmoth, traders who would not live under the Xeech-Leel came here.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -949,7 +949,7 @@
     },
     {
      "aspect": "present",
-     "text": "In 4E 201 a merchant council, copying Lilmoth's, runs the city, takes a toll on lake boats and keeps a harbour watch. It trades openly with the delta and the Lilmoth coast and is cool toward the Warden fort at Gysilla.",
+     "text": "In 4E 201 a merchant council, copying Lilmoth's, runs the city, takes a toll on lake boats and posts a harbour watch. Its merchants trade openly with the delta and the Lilmoth coast and are cool toward the Wardens at Fort Gysilla.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -967,7 +967,7 @@
     },
     {
      "aspect": "people",
-     "text": "About 31 residents, mostly Argonian, with a few Imperial, Khajiit and Bosmer traders on the quay, come up the river from Lilmoth's coast. Council merchants, harbour watchmen, ferrymen, rice buyers and a tree-minder everyone knows.",
+     "text": "About 31 residents, mostly Argonian, with a few Imperial, Khajiit and Bosmer traders on the quay who have come up the river from Lilmoth's coast. Among them are council merchants, harbour watchmen, ferrymen, rice buyers and a tree-minder known to everyone.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -990,7 +990,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Rice, fish, sap, feathers and clay come down the lake; cloth, tin, tools and salt go back up. The harbour master charges a mooring toll and the council holds the deep-water quay on the lake.",
+     "text": "Rice, fish, sap, feathers and clay come down the lake; cloth, tin, tools and salt go back up. The harbour master charges a mooring toll. The council controls the deep-water quay on the lake.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1009,7 +1009,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Hist grows in a small city tree. Sithis is kept privately. The foreign factors keep a shrine to Zenithar.",
+     "text": "The Hist grows in a small city tree. The people worship Sithis in private. The foreign factors tend a shrine to Zenithar.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1086,7 +1086,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Dwemer Lift (Wyrmstooth), gives the spot of a large city beside water and nothing else usable; its Dwemer and Falmer ruin pieces and foes are replaced, so the harbour is built from the pool. Lilmoth (King of the Murkmire) supplies the Argonian and Imperial interiors: its tavern as the quay tavern, ironworks as the harbour smithy, apothecary as the sap and herb seller's house, imports shop as the cloth trader's shop, guardhouse as the harbour watch post and a merchant manor as the council hall. Still to add: reed-pile quays and warehouses at the lake edge, the city tree and the Zenithar shrine.",
+     "text": "Its main source, Dwemer Lift (Wyrmstooth), has the spot for a large city beside water, but nothing else in it is usable. Its Dwemer and Falmer ruin pieces and foes are replaced, so the harbour is built from the pool. Lilmoth (King of the Murkmire) has the Argonian and Imperial interiors. Its tavern becomes the quay tavern, its ironworks the harbour smithy and its apothecary the sap and herb seller's house. The imports shop becomes the cloth trader's shop, the guardhouse becomes the harbour watch post and a merchant manor becomes the council hall. Still to add: reed-pile quays and warehouses at the lake edge, the city tree and the Zenithar shrine.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1196,12 +1196,12 @@
     },
     {
      "kind": "shrine-blessing",
-     "detail": "the tree-minder's Hist: a blessing of the Hist (Fortify Health for eight hours)",
+     "detail": "a blessing of the Hist (Fortify Health for eight hours), given at the tree-minder's Hist",
      "count": 1
     },
     {
      "kind": "communion",
-     "detail": "the Hist's communion: Healing Sap (health returns 10 a second for 30 seconds), given once by the tree-minder for a deed: Fort Gysilla's garrison holds the boat carrying Truowa's eggs; talk the commander round, steal the boat-shed key, or fight",
+     "detail": "the Hist's communion, Healing Sap (health returns 10 a second for 30 seconds), given once by the tree-minder for a deed. The garrison of Fort Gysilla has the boat carrying Truowa's eggs; the deed is to talk the commander round, steal the boat-shed key or fight",
      "count": 1
     }
    ]
@@ -1247,7 +1247,7 @@
     },
     {
      "aspect": "history",
-     "text": "No stake tells of its founding. The mound-building habit and the Tumnatu camp to the west imply a village set up as a lake landing for Aroxhu's pottery trade in the generations after 4E 48.",
+     "text": "Marzai has no founding stake. The villagers build mounds, and there is a Tumnatu camp to the west, so the village was most likely set up as a lake landing for Aroxhu's pottery trade in the generations after 4E 48.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1265,7 +1265,7 @@
     },
     {
      "aspect": "present",
-     "text": "It sends two elders to the Aroxhu council and keeps cool peace with its Tumnatu neighbours across the water, trading eggs and smoked fish for clay-fired pots.",
+     "text": "Its people send two elders to the Aroxhu council and live in cool peace with their Tumnatu neighbours across the water, trading eggs and smoked fish for clay-fired pots.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1324,7 +1324,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Hist and Sithis; the mound's small tree is tended by a tree-minder who also keeps the eggs of the three neighbouring camps.",
+     "text": "Hist and Sithis; a tree-minder tends the small tree on the mound and also looks after the eggs of the three neighbouring camps.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1457,7 +1457,7 @@
     },
     {
      "kind": "communion",
-     "detail": "the Hist's communion: Blinding Light (foes within 30 feet are blinded for 10 seconds), given once by the mound's minder for a deed: a lantern where no boat should be is a wisp drawing egg-carriers into deep water; killing it starts and ends the deed",
+     "detail": "the Hist's communion, Blinding Light (foes within 30 feet are blinded for 10 seconds), given once by the mound's minder for a deed. A lantern where no boat should be is a wisp drawing egg-carriers into deep water; killing it starts and ends the deed",
      "count": 1
     }
    ]
@@ -1503,7 +1503,7 @@
     },
     {
      "aspect": "history",
-     "text": "No stake tells of its founding. A farm in the Stormhold manner this far inland is read as one set up by families who left the northern river in the generations after 4E 48 and brought stone footings with them.",
+     "text": "Its founding is not recorded on any stake. The farm is built in the Stormhold manner, though it lies far inland. Families who left the northern river in the generations after 4E 48 probably set it up and brought stone footings with them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1521,7 +1521,7 @@
     },
     {
      "aspect": "present",
-     "text": "In 4E 201 Aldyne Ulvarys, the house's matriarch, keeps her hall here, and the great roll of the house's bought Owings lies in the cellar under it. People whose Owings the house holds work the saltrice paddies, and the house's fighters keep the farmhouses and the ferry. The estate still sends a gift of rice to Helstrom at each Root Talk.",
+     "text": "In 4E 201 Aldyne Ulvarys, the house's matriarch, has her hall here. The great roll of the Owings that Aldyne Ulvarys and her family have bought lies in the cellar under it. The people whose Owings they own work the saltrice paddies. The house's fighters guard the farmhouses and the ferry. At each Root Talk the house still sends a gift of rice to Helstrom.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1539,7 +1539,7 @@
     },
     {
      "aspect": "people",
-     "text": "About six residents: Aldyne Ulvarys and her household of Dunmer in the hall, and the house's fighters. About twelve held workers, Argonians bound by Owings, sleep in the huts by the paddies.",
+     "text": "About six residents: Aldyne Ulvarys and her household of Dunmer in the hall, and the house's fighters. About twelve bound workers, Argonians who owe the house their Owings, sleep in the huts by the paddies.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1580,7 +1580,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Hist and Sithis at a little roadside tree; Aldyne Ulvarys keeps a household Ancestor shrine in the hall.",
+     "text": "Hist and Sithis at a little roadside tree; Aldyne Ulvarys has a household Ancestor shrine in the hall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1743,7 +1743,7 @@
     },
     {
      "aspect": "history",
-     "text": "No stake tells of its founding. The island's stone footings are read as the work of incomers in the generations after 4E 48; before them the island was a bare reed bank.",
+     "text": "No stake marks the founding of Luntoc. Incomers probably laid the island's stone footings in the generations after 4E 48. Before they came, the island was a bare reed bank.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1761,7 +1761,7 @@
     },
     {
      "aspect": "present",
-     "text": "Five people keep eel pots, a lantern for night boats and a causeway of stones across a shoal under knee-deep water.",
+     "text": "Five people live here. They set eel pots, tend a lantern for night boats and look after a causeway of stones across a shoal under knee-deep water.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1874,7 +1874,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A lantern on the island has been answered from open water; the old pilot knows a hidden passage across the lake; the eel pots keep coming up crushed by something large in the reeds.",
+     "text": "The lantern on the island has been answered by a light from open water; the old pilot knows a hidden passage across the lake; again and again the eel pots come up crushed by something large in the reeds.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1990,7 +1990,7 @@
     },
     {
      "aspect": "history",
-     "text": "No stake tells of its founding. It is read as a farm set up in the generations after 4E 48 to feed the traders and the Warden garrison on the lake's south side.",
+     "text": "There is no founding stake for Yalugo. It was probably set up as a farm in the generations after 4E 48 to feed the traders and the Warden garrison on the lake's south side.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2008,7 +2008,7 @@
     },
     {
      "aspect": "present",
-     "text": "Two farm families sell grain and smoked fish to Fort Gysilla and wayfarers, and keep a spare boat for anyone crossing to Luntoc or south toward Korydon.",
+     "text": "Two farm families sell grain and smoked fish to the garrison of Fort Gysilla and to wayfarers. They have a spare boat for travellers crossing to Luntoc or south toward Korydon.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2067,7 +2067,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Sithis and a small village tree, with an Archein household still keeping a Divines-style roadside shrine.",
+     "text": "Sithis and a small village tree, with an Archein household that still tends a Divines-style roadside shrine.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2144,7 +2144,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Hunter's Shack (Wyrmstooth), is a lone group of plank shacks on timber scaffold platforms with rope scaffolds and a farm table, with no interior and no people. None of the four listed sources holds an interior, so the farmhouse and the old cook's house are added as interiors built from Black Marsh & Valenwood's reed-hut pieces. Ree-An-Wo (King of the Murkmire), an Argonian hamlet with cypress walkways and platforms on posts, hide fences and hide tents, supplies the quay and the fences. Still to add: stone footings under the farms, saltrice paddies, a spare boat at the shore and the smugglers' landing on the south bank.",
+     "text": "Its main source, Hunter's Shack (Wyrmstooth), is a lone group of plank shacks on timber scaffold platforms with rope scaffolds and a farm table, with no interior and no people. None of the four listed sources has an interior, so the farmhouse and the old cook's house are added as interiors built from Black Marsh & Valenwood's reed-hut pieces. Ree-An-Wo (King of the Murkmire) is an Argonian hamlet with cypress walkways, platforms on posts, hide fences and hide tents. Its pieces make the quay and the fences. Still to add: stone footings under the farms, saltrice paddies, a spare boat at the shore and the smugglers' landing on the south bank.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2230,7 +2230,7 @@
     },
     {
      "aspect": "history",
-     "text": "Built by the Empire as a lake post on the interior boat road. The Legion left at the secession (4E 5–10). Archein families took the keys and kept the toll in the Archwardens' name, as at the other forts.",
+     "text": "The Empire built it as a lake post on the interior boat road. The Legion left at the secession (4E 5 to 10). Archein families took the keys and went on collecting the toll in the Archwardens' name, as at the other forts.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2248,7 +2248,7 @@
     },
     {
      "aspect": "present",
-     "text": "A garrison of about ten keeps the toll and watch for the Archwardens, who barely supervise it. It is cool with Truowa's council and in a standing quarrel with Yalugo over the price of grain.",
+     "text": "A garrison of about ten collects the toll and stands watch for the Archwardens, who barely supervise it. The garrison is on cool terms with Truowa's council and in a standing quarrel with the farm families of Yalugo over the price of grain.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2266,7 +2266,7 @@
     },
     {
      "aspect": "people",
-     "text": "About ten: Archein families who still keep Imperial-style ranks and drill, and a few grandchildren of freed labourers who keep the toll boats.",
+     "text": "About ten: Archein families who still drill and use Imperial-style ranks, and a few grandchildren of freed labourers who crew the toll boats.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2307,7 +2307,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The fort has no Hist, so the garrison goes home to a village tree to hatch and bury; a small stone chapel of the Nine, empty but swept, is kept out of habit.",
+     "text": "The fort has no Hist, so the garrison goes home to a village tree to hatch and bury. Out of habit the garrison still looks after a small stone chapel of the Nine; it is empty but swept.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2465,7 +2465,7 @@
    "siting": "swamp",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Myroleon is a hamlet at the southern edge of the Ultherus swamp, where the land breaks into channels toward Blackrose. A few families harvest herbs and keep a chime-post that they sound to guide boats through the maze of water.",
+   "summary": "Myroleon is a hamlet at the southern edge of the Ultherus swamp, where the land breaks into channels toward Blackrose. A few families harvest herbs and tend a chime-post. They sound it to guide boats through the maze of water.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2526,7 +2526,7 @@
     },
     {
      "aspect": "present",
-     "text": "In 4E 201 it keeps the chime-post for boats, gathers dragon's-tongue and sells it up to Korydon.",
+     "text": "In 4E 201 the families of the hamlet tend the chime-post for boats, gather dragon's-tongue and carry it up to Korydon to sell.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2603,7 +2603,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Sithis and a small chime kept for travellers; the hamlet's eggs are laid at Korydon.",
+     "text": "Sithis, and a small chime hung for travellers; the hamlet's eggs are laid at Korydon.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2651,7 +2651,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "A spriggan guards the dragon's-tongue patches; channels hide predators; Tumnatu parties pass by.",
+     "text": "A spriggan guards the dragon's-tongue patches; predators lurk in the channels; Tumnatu parties pass by.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2765,7 +2765,7 @@
    "siting": "swamp",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Nemeon is a hamlet on a small waterway between the lake and Korydon, a staging stop for boats and herb-gatherers. It is quiet and poor. It keeps an old Kothringi name.",
+   "summary": "Nemeon is a hamlet on a small waterway between the lake and Korydon, a staging stop for boats and herb-gatherers. It is quiet and poor. Its name is an old Kothringi one.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2796,7 +2796,7 @@
     },
     {
      "aspect": "history",
-     "text": "No stake tells of its founding. The place is read as a Kothringi site resettled by Argonians, and it has stayed small.",
+     "text": "Nemeon's founding is on no stake. The likeliest account is that Argonians resettled a Kothringi site here. The hamlet has stayed small.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2814,7 +2814,7 @@
     },
     {
      "aspect": "present",
-     "text": "It stages boats going between the lake and Korydon and keeps a waystation bench and a lantern.",
+     "text": "Its people stage boats going between the lake and Korydon and look after a waystation bench and a lantern.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2950,7 +2950,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Headwaters Of Harstrad (Dragonborn), is a three-person hamlet of snowy trees and rock with one interior that is an ice cave, so it holds no house. Ree-An-Wo (King of the Murkmire) fits the waterway better: an Argonian hamlet by water with cypress walkways and platforms on posts, hide tents and hide fences and no interior, whose pieces serve the waterside dwellings. The source's snowy trees and Nordic rock are replaced with Ree-An-Wo's pieces and marsh cypress. Still to add: the boat-wife's house, an interior built from Black Marsh & Valenwood's reed-hut pieces, the waystation bench and lantern, the wreck in the reeds and the Kothringi cairn behind the houses.",
+     "text": "Its main source, Headwaters Of Harstrad (Dragonborn), is a three-person hamlet of snowy trees and rock. Its one interior is an ice cave, so the source has no house. Ree-An-Wo (King of the Murkmire) is a better fit for the waterway. It is an Argonian hamlet by water with cypress walkways, platforms on posts, hide tents and hide fences and no interior. Its pieces become the waterside dwellings. The source's snowy trees and Nordic rock are replaced with Ree-An-Wo's pieces and marsh cypress. Still to add: the boat-wife's house, an interior built from Black Marsh & Valenwood's reed-hut pieces, the waystation bench and lantern, the wreck in the reeds and the Kothringi cairn behind the houses.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3000,7 +3000,7 @@
    "siting": "inland",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Nacydes is a hamlet on high ground on the west side of the Aunike Ridge country, the last Chime-Keeper settlement before Paatru and Naga territory. The families keep penned marsh-lizards and trade metal chimes for hides.",
+   "summary": "Nacydes is a hamlet on high ground on the west side of the Aunike Ridge country. It is the last Chime-Keeper settlement before Paatru and Naga territory. The families have marsh-lizards in pens and trade metal chimes for hides.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3031,7 +3031,7 @@
     },
     {
      "aspect": "history",
-     "text": "A Kothringi-named place resettled by Argonians after the Knahaten Flu (2E 560–603); the ridge made it a lookout.",
+     "text": "A Kothringi-named place resettled by Argonians after the Knahaten Flu (2E 560 to 603). Because it stands on the ridge, it became a lookout.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3049,7 +3049,7 @@
     },
     {
      "aspect": "present",
-     "text": "Five people hold the hamlet, keep lizard-steeds and trade chimes for hides. They post a watch on the nearest peak.",
+     "text": "Five people live in the hamlet. They tend lizard-steeds, trade chimes for hides and post a watch on the nearest peak.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3108,7 +3108,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The families here honour Sithis and the Hist, and keep a small cairn on the ridge shoulder for the old dead of the Kothringi place.",
+     "text": "The families here honour Sithis and the Hist. On the ridge shoulder they look after a small cairn for the old dead of the Kothringi place.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3235,14 +3235,14 @@
    "siting": "inland",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Tydeos is a hamlet on firm ground at the foot of the Aunike Ridge's southern peak. The families keep chimes, lizard-pens and a path across the ridge to the western waters.",
+   "summary": "Tydeos is a hamlet on firm ground at the foot of the Aunike Ridge's southern peak. The families have chimes and lizard-pens and look after a path across the ridge to the western waters.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Tydeos is a hamlet of about six at the foot of the ridge's southern peak, a Kothringi-named place kept by Argonians.",
+     "text": "Tydeos is a hamlet of about six at the foot of the ridge's southern peak. Argonians live there now, but the name is Kothringi.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3397,7 +3397,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The watchfire went dark one night and a stranger was found beside it; a giant spider nest guards a Kothringi cache along the ridge path.",
+     "text": "One night the watchfire went dark and a stranger was found beside it. Giant spiders from a nest guard a Kothringi cache along the ridge path.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3492,14 +3492,14 @@
    "siting": "riverbank",
    "danger_band_id": "D5",
    "importance": 1,
-   "summary": "Tseli-Oon is a small outpost on a bank of the river arm that runs north-east out of Helstrom, kept for sap-gathering. Boatmen going up the arm toward the forest tie up here for a night. Few outsiders do.",
+   "summary": "Tseli-Oon is a small outpost on a bank of the river arm that runs north-east out of Helstrom. Its people gather sap there. Boatmen going up the arm toward the forest tie up here for a night, but few outsiders do.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Five Saxhleel of the Root-Folk of Helstrom keep it, tapping sap from the trees along the bank and answering to a tree-minder in Helstrom.",
+     "text": "Five Saxhleel of the Root-Folk of Helstrom live and work here, tapping sap from the trees along the bank. They answer to a tree-minder in Helstrom.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3528,7 +3528,7 @@
     },
     {
      "aspect": "history",
-     "text": "A hunters' camp for Helstrom's market that grew into a station kept all year. The interior tribes never left in 4E 48, and the Root-Folk have used this bank for as long as their songs go back.",
+     "text": "It began as a hunters' camp for Helstrom's market and grew into a station manned all year. The interior tribes never left in 4E 48. The Root-Folk have used this bank for as long as their songs go back.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3546,7 +3546,7 @@
     },
     {
      "aspect": "present",
-     "text": "Five Saxhleel keep the station all year, tapping sap from the trees along the bank. They take the news to a tree-minder in Helstrom by boat and carry it in speech.",
+     "text": "Five Saxhleel live at the station all year and tap sap from the trees along the bank. They take the news to a tree-minder in Helstrom by boat and carry it in speech.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3605,7 +3605,7 @@
     },
     {
      "aspect": "faith",
-     "text": "There is no Hist at the station; the keepers carry hatchlings and the dead to the nearest village tree. A small totem-post at the landing, carved with a sap-drop, is touched on leaving.",
+     "text": "There is no Hist at the station; the sap-tappers carry hatchlings and the dead to the nearest village tree. They touch a small totem-post at the landing, carved with a sap-drop, when they leave.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3641,7 +3641,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The Naga camp to the north hunts here; predators come to the sap-skins and the station keeps spears at each door.",
+     "text": "Naga from the camp to the north hunt here. Predators come to the sap-skins. A spear stands ready at each door.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3682,7 +3682,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Riften Military Camp (Skyrim), is a camp of 16 buildings with no interior, built in camp, Imperial and Nordic pieces. It lends its tents, chairs, tables and campfires and its Nordic pieces are replaced. Ree-An-Wo (King of the Murkmire), an Argonian camp by water of cypress walkways and platforms on posts, six hide tents and hide fences, is the closer kind and serves as the keeper's huts. Near Loreisian (King of the Murkmire), an Argonian camp of doomstone circles, cypress knees and bog beacons with no tents, serves as the totem. Still to add: the drying frame, the eel-trap line, the sap-skins on the bank trees, the station fire and spears at each door.",
+     "text": "Its main source, Riften Military Camp (Skyrim), is a camp of 16 buildings with no interior, built in camp, Imperial and Nordic pieces. Its tents, chairs, tables and campfires come here; its Nordic pieces are replaced. Ree-An-Wo (King of the Murkmire), an Argonian camp by water of cypress walkways, platforms on posts, six hide tents and hide fences, is the closer kind. Its pieces become the huts of the station's sap-tappers. Near Loreisian (King of the Murkmire), an Argonian camp of doomstone circles, cypress knees and bog beacons with no tents, is where the totem comes from. Still to add: the drying frame, the eel-trap line, the sap-skins on the bank trees, the station fire and spears at each door.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3749,14 +3749,14 @@
    "siting": "riverbank",
    "danger_band_id": "D5",
    "importance": 1,
-   "summary": "Gaxu-Reet is a small outpost where the river arms south-east of Helstrom join and spread into the lake delta, kept for egg-tending and river watch. Boats from Helstrom to the lake's south shore put in at its landing, and few outsiders see more than the totem-post.",
+   "summary": "Gaxu-Reet is a small outpost where the river arms south-east of Helstrom join and spread into the lake delta. Its people tend eggs and watch the river. Boats from Helstrom to the lake's south shore put in at its landing, but few outsiders see more than the totem-post.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Five Saxhleel of the Root-Folk of Helstrom hold its platforms on posts over the junction and tend eggs in clay nest-pits.",
+     "text": "Five Saxhleel of the Root-Folk of Helstrom live on its platforms, which stand on posts over the junction, and tend eggs in clay nest-pits.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3785,7 +3785,7 @@
     },
     {
      "aspect": "history",
-     "text": "The junction's old nest-pits are read as sites that the Root-Folk kept from before the Empire; the station is their watch on them.",
+     "text": "The Root-Folk have most likely tended the old nest-pits at the junction since before the Empire. They built the station to watch over them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3803,7 +3803,7 @@
     },
     {
      "aspect": "present",
-     "text": "Five Saxhleel hold the station where the river arms spread into the delta. They tend eggs, watch the water for strangers and send word to Helstrom's tree-minders at each new moon.",
+     "text": "Five Saxhleel man the station where the river arms spread into the delta. They tend eggs, watch the water for strangers and send word to Helstrom's tree-minders at each new moon.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4015,14 +4015,14 @@
    "siting": "swamp",
    "danger_band_id": "D5",
    "importance": 1,
-   "summary": "Hokal-Ush is a small outpost on a hummock beside a river bend east of Helstrom, kept for hunting and fellrunner-feather trading. It trades feathers to the river-boats that come east from Helstrom and has little other dealing with outsiders.",
+   "summary": "Hokal-Ush is a small outpost on a hummock beside a river bend east of Helstrom. The people there hunt and trade fellrunner feathers. They sell feathers to the crews of the river-boats that come east from Helstrom and have little other dealing with outsiders.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Four Saxhleel of the Root-Folk of Helstrom keep three hide tents on platforms raised on posts on a hummock hung with drying skins and feather bundles.",
+     "text": "Four Saxhleel of the Root-Folk of Helstrom live in three hide tents on platforms raised on posts. Drying skins and feather bundles hang all over the hummock.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4051,7 +4051,7 @@
     },
     {
      "aspect": "history",
-     "text": "A hunters' stand that uses Murkwood's fellrunner trade, settled once the hunters kept their feathers here between runs.",
+     "text": "A hunters' stand for Murkwood's fellrunner trade. It became a settlement once the hunters began to store their feathers here between runs.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4069,7 +4069,7 @@
     },
     {
      "aspect": "present",
-     "text": "Four Saxhleel keep the hummock, hunting along the bend and trading fellrunner feathers to passing boats. They answer to a tree-minder in Helstrom and send a share of every sale.",
+     "text": "Four Saxhleel live on the hummock, hunting along the bend and trading fellrunner feathers to the crews of passing boats. They answer to a tree-minder in Helstrom and send that tree-minder a share of every sale.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4128,7 +4128,7 @@
     },
     {
      "aspect": "faith",
-     "text": "No Hist grows here; the keepers go to a village tree for hatching and burial. A feather-hung totem-post stands at the bend, and the first feather of each hunt is given to it.",
+     "text": "No Hist grows here; the four hunters go to a village tree for hatching and burial. A feather-hung totem-post stands at the bend. The hunters offer it the first feather of each hunt.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4164,7 +4164,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Murkwood's medusas lie to the west. The keepers never go beyond the third bend after dusk. Fellrunners also bite.",
+     "text": "Murkwood's medusas lie to the west. The hunters never go beyond the third bend after dusk. Fellrunners also bite.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4272,14 +4272,14 @@
    "siting": "swamp",
    "danger_band_id": "D5",
    "importance": 1,
-   "summary": "Ixu-Maan is a small outpost on a small rise south of Helstrom, between the river arms, kept for egg-tending and a night watch. The lamp on its rise is the last light on the city's south approach. Travellers take it as a sign to slow.",
+   "summary": "Ixu-Maan is a small outpost on a small rise south of Helstrom, between the river arms. Its people tend eggs and stand a night watch. The lamp on its rise is the last light on the city's south approach. Travellers slow down when they see it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Five Saxhleel of the Root-Folk of Helstrom keep stilt huts round a clay nest-pit, with a signal pole on the crest.",
+     "text": "Five Saxhleel of the Root-Folk of Helstrom live in stilt huts round a clay nest-pit, with a signal pole on the crest.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4308,7 +4308,7 @@
     },
     {
      "aspect": "history",
-     "text": "A watch has been kept here since the Third Era settlements on Helstrom's approaches. It is now a Root-Folk station.",
+     "text": "There has been a watch here since the Third Era settlements on Helstrom's approaches. It is now a Root-Folk station.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4326,7 +4326,7 @@
     },
     {
      "aspect": "present",
-     "text": "Five Saxhleel keep a night watch on the rise and tend a clutch of eggs. They light a lamp for travellers on the south road and report each dawn to a tree-minder in Helstrom.",
+     "text": "Five Saxhleel stand a night watch on the rise and tend a clutch of eggs. They light a lamp for travellers on the south road and report each dawn to a tree-minder in Helstrom.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4385,7 +4385,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The rise has no Hist; hatchlings are carried the short way to Helstrom's own tree. A small totem-post with a lamp-niche stands on the crest, and the keepers speak to it at dusk.",
+     "text": "The rise has no Hist; the watchers carry hatchlings the short way to Helstrom's own tree. A small totem-post with a lamp-niche stands on the crest. The watchers speak to it at dusk.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4421,7 +4421,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Naga raiders from the south-west camp and swamp predators; the watch is the city's first warning of anyone coming up from the south.",
+     "text": "Naga raiders from the south-west camp and swamp predators. The watch gives the city its first warning of any party coming up from the south.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4533,14 +4533,14 @@
    "siting": "swamp",
    "danger_band_id": "D5",
    "importance": 1,
-   "summary": "Vesh-Aneel is a small outpost on an isolated hummock in the marsh south-west of Helstrom, kept for a hunters' camp and a waypoint on the long route to Nacydes. Hunters crossing to Nacydes rest here. It is the only dry ground for miles around.",
+   "summary": "Vesh-Aneel is a small outpost on an isolated hummock in the marsh south-west of Helstrom, used as a hunters' camp and a waypoint on the long route to Nacydes. Hunters crossing to Nacydes rest here. It is the only dry ground for miles around.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Four Saxhleel of the Root-Folk of Helstrom hold two huts, a firepit and a signal post, with open reed on every side.",
+     "text": "Four Saxhleel of the Root-Folk of Helstrom live on the hummock. It has two huts, a firepit and a signal post. Open reed lies on every side.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4587,7 +4587,7 @@
     },
     {
      "aspect": "present",
-     "text": "Four Saxhleel hold the hummock, hunting in the marsh and feeding the hunters who pass to Nacydes. Any hunter going on to Helstrom carries their news.",
+     "text": "Four Saxhleel live on the hummock. They hunt in the marsh and feed the hunters who pass on their way to Nacydes. Any hunter going on to Helstrom carries their news.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4646,7 +4646,7 @@
     },
     {
      "aspect": "faith",
-     "text": "There is no Hist on the hummock; the keepers walk the long route to the nearest village tree for hatching and burial. A totem-post at the path-head is hung with hunters' bone-charms.",
+     "text": "There is no Hist on the hummock. For hatching and burial, the four who live there walk the long route to the nearest village tree. A totem-post at the path-head is hung with hunters' bone-charms.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4700,7 +4700,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A guide lost a party at the last crossing; the post's fire was lit three nights running without a keeper.",
+     "text": "A guide lost a party at the last crossing. Afterwards the post's fire was lit three nights running, with none of the post's hunters there to tend it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4790,7 +4790,7 @@
    "siting": "island",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Uzu-Tegh is a small outpost on a low islet in the lake's northern shallows, kept for eel-trapping and a lake watch. Its eel-traps are known to every lake boatman, though few ever land on the islet.",
+   "summary": "Uzu-Tegh is a small outpost on a low islet in the lake's northern shallows, set up for eel-trapping and to watch the lake. Every boatman on the lake knows its eel-traps, but few ever land on the islet.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4826,7 +4826,7 @@
     },
     {
      "aspect": "history",
-     "text": "A lake station of the Root-Folk, founded to keep the lake's northern fishing open to the Helstrom country.",
+     "text": "A lake station of the Root-Folk, founded so that the Helstrom country could go on fishing the lake's northern waters.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4862,7 +4862,7 @@
     },
     {
      "aspect": "people",
-     "text": "About four Saxhleel live on the islet in the lake's northern shallows: eel-trappers, and one who keeps watch over the water.",
+     "text": "About four Saxhleel live on the islet in the lake's northern shallows. They are eel-trappers, apart from one who watches over the water.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4903,7 +4903,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The islet has no Hist, so the keepers row to a village tree on the shore for hatching and burial. A totem-post carved with an eel stands at the landing, and the first eel from each new trap is given to it.",
+     "text": "The islet has no Hist, so its people row to a village tree on the shore for hatching and burial. A totem-post carved with an eel stands at the landing. The first eel from each new trap is given to it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4980,7 +4980,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Wulfmere's Watch (Wyrmstooth), is a Nordic tower ruin of sacks, barrels, crates and stockade planks with no interior, which serves as the islet's landing and stores. Its Nordic pieces are replaced with the hide tents and fences of Ree-An-Wo (King of the Murkmire). Still to add: the two reed huts, built from Black Marsh & Valenwood's reed-hut pieces, the eel traps round the islet, the keepers' lantern, smoked-eel racks and the canoe off the islet.",
+     "text": "Its main source, Wulfmere's Watch (Wyrmstooth), is a Nordic tower ruin made of sacks, barrels, crates and stockade planks, with no interior; these pieces become the islet's landing and stores. The hide tents and fences of Ree-An-Wo (King of the Murkmire) replace its Nordic pieces. Still to add: the two reed huts, built from Black Marsh & Valenwood's reed-hut pieces, the eel traps round the islet, the watcher's lantern, smoked-eel racks and the canoe off the islet.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5010,7 +5010,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "detail": "the keepers sell smoked eel",
+     "detail": "the islet's eel-trappers sell smoked eel",
      "count": 1
     },
     {
@@ -5047,14 +5047,14 @@
    "siting": "island",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Neexa-Lul is a small outpost on an islet in the lake's eastern reaches, between Marzai and Truowa, kept for a lake watch and egg-tending. Boats crossing between Marzai and Truowa often use its landing to tie up.",
+   "summary": "Neexa-Lul is a small outpost on an islet in the lake's eastern reaches, between Marzai and Truowa, where the Root-Folk watch the lake and tend eggs. Boats crossing between Marzai and Truowa often tie up at its landing.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Four Saxhleel of the Root-Folk of Helstrom hold a cypress platform on posts with a lamp tower and racks of dried fish.",
+     "text": "Four Saxhleel of the Root-Folk of Helstrom live there on a cypress platform raised on posts, with a lamp tower and racks of dried fish.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5083,7 +5083,7 @@
     },
     {
      "aspect": "history",
-     "text": "A lake station kept by the Root-Folk to guard their share of the lake's eastern trade.",
+     "text": "The Root-Folk man this lake station to guard their share of the lake's eastern trade.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5101,7 +5101,7 @@
     },
     {
      "aspect": "present",
-     "text": "Four Saxhleel hold the islet, watching the water between Marzai and Truowa and tending eggs. They pass news of the eastern shore to a tree-minder when a boat comes by.",
+     "text": "The four Saxhleel on the islet watch the water between Marzai and Truowa and tend eggs. They pass news of the eastern shore to a tree-minder when a boat comes by.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5160,7 +5160,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The islet has no Hist; hatchlings are rowed to the nearest village tree. A totem-post at the landing is hung with Marzai shells, and the keepers touch it before a crossing.",
+     "text": "Because the islet has no Hist, its people row their hatchlings to the nearest village tree. A totem-post at the landing is hung with Marzai shells. The four Saxhleel touch it before a crossing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5196,7 +5196,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Slaughterfish in the open water; smugglers use the islet at night and the keepers pretend not to see them.",
+     "text": "Slaughterfish swim in the open water. Smugglers use the islet at night, and the four who live there pretend not to see them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5214,7 +5214,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A cask left on the platform is marked with Truowa's quay-mark and nobody has come for it; the egg-tender has found new eggs in a nest abandoned for years.",
+     "text": "A cask marked with Truowa's quay-mark was left on the platform and is still uncollected. The egg-tender has found new eggs in a nest abandoned for years.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5325,7 +5325,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Five Saxhleel of the Root-Folk of Helstrom keep huts and hide tents on platforms raised on posts round a boat-yard, with a wind chime at the landing.",
+     "text": "Five Saxhleel of the Root-Folk of Helstrom live in huts and hide tents on platforms raised on posts round a boat-yard. A wind chime hangs at the landing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5354,7 +5354,7 @@
     },
     {
      "aspect": "history",
-     "text": "A waystation of the Root-Folk in forest country south of Korydon. The Helstrom assembly hears of the Blackrose waters from its keepers.",
+     "text": "A waystation of the Root-Folk in forest country south of Korydon. The Helstrom assembly hears of the Blackrose waters from the five Saxhleel who man it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5372,7 +5372,7 @@
     },
     {
      "aspect": "present",
-     "text": "Five Saxhleel keep the waystation, feeding boat crews bound south and watching the great water. They report to the tree-minder of Korydon at each full moon.",
+     "text": "Five Saxhleel run the waystation. They feed boat crews bound south, watch the great water and report to the tree-minder of Korydon at each full moon.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5431,7 +5431,7 @@
     },
     {
      "aspect": "faith",
-     "text": "There is no Hist at the station; the keepers go to Korydon's tree for hatching and burial. A totem-post at the jetty is carved with a boat-prow, and the crews touch it for fair passage.",
+     "text": "There is no Hist at the station; its five Saxhleel go to Korydon's tree for hatching and burial. A totem-post at the jetty is carved with a boat-prow. The crews touch it for fair passage.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5584,14 +5584,14 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Tzel-Haar is a small outpost on the Panther River's west bank, north-west of Helstrom, kept for a river watch and trade. It is a stopping point on the water routes through the Panther River country, known to few outsiders.",
+   "summary": "Tzel-Haar is a small outpost on the Panther River's west bank, north-west of Helstrom, where its people watch the river and trade. It is a stopping point on the water routes through the Panther River country, but few outsiders know it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Six Hutan-Tzel keep a fenced bank with a reed palisade, rune-carved totems and a ferry.",
+     "text": "Six Hutan-Tzel live on a fenced bank behind a reed palisade, with rune-carved totems and a ferry.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5620,7 +5620,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Hutan-Tzel keep fortified outposts along the Panther River, as the tribe is known to do.",
+     "text": "The Hutan-Tzel man fortified outposts along the Panther River, as the tribe is known to do.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -5638,7 +5638,7 @@
     },
     {
      "aspect": "present",
-     "text": "Six Hutan-Tzel keep the bank, watching the river and taking a small toll from boats. They answer to the naheesh at their own tree and not to Helstrom. They send a share of every toll to that naheesh.",
+     "text": "Six Hutan-Tzel guard the bank. They watch the river and take a small toll from boats. They answer to the naheesh at their own tree and send that naheesh a share of every toll. The assembly at Helstrom has no say over them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5656,7 +5656,7 @@
     },
     {
      "aspect": "people",
-     "text": "About six Hutan-Tzel hold the fenced bank on the Panther River: watchers for the ferry and tolls, and a rune-carver who tends the totems.",
+     "text": "About six Hutan-Tzel live on the fenced bank on the Panther River. Most watch for the ferry and collect the tolls; a rune-carver among them tends the totems.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5697,7 +5697,7 @@
     },
     {
      "aspect": "faith",
-     "text": "A rune-carved totem marks the ground by the landing. The Hutan-Tzel say that meddling with one draws dangerous beasts, and the keepers wipe it clean and speak to it at dawn.",
+     "text": "A rune-carved totem stands on the ground by the landing. The Hutan-Tzel say that meddling with one draws dangerous beasts. The watchers at the post wipe it clean and speak to it at dawn.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5826,14 +5826,14 @@
    "siting": "riverbank",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Hutan-Ketu is a small outpost on the river west of Helstrom, at the Murkwood edge, kept for a go-between post between Helstrom and the west. It is a stopping point on the water routes through the Panther River country, known to few outsiders.",
+   "summary": "Hutan-Ketu is a small outpost on the river west of Helstrom, at the Murkwood edge, set up as a go-between post between Helstrom and the west. Boats on the water routes through the Panther River country stop there. Few outsiders know of it.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Six Hutan-Tzel keep a reed palisade on the bank, totem posts and a long canoe shed.",
+     "text": "Six Hutan-Tzel live behind a reed palisade on the bank, among totem posts and beside a long canoe shed.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5880,7 +5880,7 @@
     },
     {
      "aspect": "present",
-     "text": "Six Hutan-Tzel keep the post on the Murkwood edge and carry word by mouth between Helstrom and the west. They house the go-betweens overnight and answer to their own naheesh.",
+     "text": "Six Hutan-Tzel man the post on the Murkwood edge and carry word by mouth between Helstrom and the west. They house the go-betweens overnight. Their own naheesh is the one they answer to.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5898,7 +5898,7 @@
     },
     {
      "aspect": "people",
-     "text": "About six Hutan-Tzel hold the post at the Murkwood edge, with a messenger who carries their naheesh's words to Helstrom.",
+     "text": "About six Hutan-Tzel live at the post at the Murkwood edge. Among them is a messenger who carries their naheesh's words to Helstrom.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5939,7 +5939,7 @@
     },
     {
      "aspect": "faith",
-     "text": "A rune-carved totem stands at the Murkwood edge of the post, and the keepers leave a bowl of river water at its foot. They say it keeps the wood's beasts from the landing.",
+     "text": "A rune-carved totem stands at the Murkwood edge of the post. The six Hutan-Tzel leave a bowl of river water at its foot. According to them, the totem turns the wood's beasts away from the landing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5993,7 +5993,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A go-between's canoe lies at the landing with his carved message-stick in it and no one aboard; the naheesh wants a bargain struck with the Root-Folk over the river toll.",
+     "text": "A go-between's canoe lies empty at the landing with his carved message-stick in it. The naheesh wants a bargain with the Root-Folk over the river toll.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6168,7 +6168,7 @@
     },
     {
      "aspect": "present",
-     "text": "About nine Naga hold it in 4E 201, beyond the reach of Helstrom's assembly and prey on the north river arm.",
+     "text": "About nine Naga camp there in 4E 201. They live beyond the reach of Helstrom's assembly and prey on the north river arm.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6347,7 +6347,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A Root-Folk sap-gatherer is held here for ransom; the camp hides the sap-skins stolen from Tseli-Oon; the old leader will bargain for a boat.",
+     "text": "The Naga of the camp have taken a Root-Folk sap-gatherer and want a ransom for the captive; they have hidden the sap-skins stolen from Tseli-Oon in the camp; their old leader will bargain for a boat.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6509,7 +6509,7 @@
     },
     {
      "aspect": "present",
-     "text": "Eight Naga hold a bend of the western river and raid the Hutan-Tzel's boats.",
+     "text": "Eight Naga camp at a bend of the western river and raid the Hutan-Tzel's boats.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6572,7 +6572,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The band lives by raids on the Hutan-Tzel's boats, by hunting and by extorting payment from the ferry at Tzel-Haar.",
+     "text": "The band lives by raids on the Hutan-Tzel's boats, by hunting and by forcing the Hutan-Tzel who run the ferry at Tzel-Haar to pay them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6601,7 +6601,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Sithis, above all. This band keeps no village tree; it buries its dead at the water's edge on the western bank, each marked with a snake's fang pushed into the mud.",
+     "text": "Sithis, above all. This band has no village tree. Its members bury their dead at the water's edge on the western bank and mark each grave with a snake's fang pushed into the mud.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7024,7 +7024,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A feather armband lies in the leader's tent; Nacydes would pay to see the band gone; the one-eyed leader seeks a boat.",
+     "text": "A feather armband lies in the leader's tent. The people of Nacydes would pay to see the band gone. The one-eyed leader is looking for a boat.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7156,7 +7156,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Paatru keep to the interior; this camp is one of their lasting grounds, used since before the Empire came.",
+     "text": "The Paatru stay in the interior; this camp is one of their lasting grounds, used since before the Empire came.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -7184,7 +7184,7 @@
     },
     {
      "aspect": "present",
-     "text": "About twelve Paatru hold it and kill outsiders on the spot, as the Paatru are known to do; they bargain only with Nacydes' chime-makers.",
+     "text": "About twelve Paatru live in the camp and kill outsiders on the spot, as the Paatru are known to do. They bargain only with the chime-makers of Nacydes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7390,7 +7390,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Largashbur (Skyrim), is an Orc and Nordic camp of 65 buildings with two interiors and twelve people, more than the seven Paatru it holds. Its interiors serve as the elder's den and a storehouse. Its Nordic pieces are replaced with the mud huts of Keeba Hollow and the cypress knees and bog beacons of near Loreisian (both King of the Murkmire). Still to add: the strings of knuckle-bones, the mere with the caravan's goods in the mud and the mudpot herbs round it.",
+     "text": "Its main source, Largashbur (Skyrim), is an Orc and Nordic camp of 65 buildings with two interiors and twelve people, more people than the seven Paatru who live here. Its two interiors serve as the elder's den and a storehouse. Its Nordic pieces are swapped for the mud huts of Keeba Hollow and the cypress knees and bog beacons of near Loreisian (both King of the Murkmire). Still to add: the strings of knuckle-bones, the mere with the caravan's goods in the mud and the mudpot herbs round it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7477,7 +7477,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Tumnatu are a lake tribe and this is their fishing ground on the lake's north shore, older than Marzai. Their own songs say little more to outsiders.",
+     "text": "The Tumnatu are a lake tribe. This is their fishing ground on the lake's north shore, older than Marzai. Beyond that, the Tumnatu sing little of it to outsiders.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7494,7 +7494,7 @@
     },
     {
      "aspect": "present",
-     "text": "Eight Tumnatu hold the camp and keep a cool peace with Marzai, trading eggs for pots.",
+     "text": "Eight Tumnatu live in the camp. They are at a cool peace with the people of Marzai and trade eggs with them for pots.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7601,7 +7601,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A net-line has been cut, and the camp blames Marzai; the headwoman wants a go-between who speaks for neither side; a clay pot of Imperial coin came up in a fish-trap.",
+     "text": "A net-line has been cut. The Tumnatu of the camp blame the people of Marzai. The headwoman wants a go-between who speaks for neither side. A clay pot of Imperial coin came up in a fish-trap.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7838,7 +7838,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The herb-wife needs help to harvest dragon's-tongue; Korydon's elders accuse the camp of stealing a chime.",
+     "text": "The herb-wife needs help to harvest dragon's-tongue. Korydon's elders accuse the people of the camp of stealing a chime.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7923,7 +7923,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Aunike Crown is a peak above Tydeos on the Aunike Ridge. Tydeos' watchfire-keeper climbs its bare rock summit each dusk to tend a fire-basket.",
+     "text": "Aunike Crown is a peak above Tydeos on the Aunike Ridge. Tydeos' watchfire-tender climbs to its bare rock summit each dusk to see to a fire-basket.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7968,7 +7968,7 @@
     },
     {
      "aspect": "present",
-     "text": "Tydeos' watchfire-keeper climbs it each dusk and comes down at dawn; otherwise it is empty.",
+     "text": "The watchfire-tender from Tydeos climbs it each dusk and comes down at dawn. At other times it is empty.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8019,7 +8019,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The fire-basket on Aunike Crown is kept burning as a small offering to the Hist, tended by the keeper from Tydeos.",
+     "text": "The fire-basket on Aunike Crown burns as a small offering to the Hist; the fire-tender from Tydeos looks after it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8140,7 +8140,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Nacydes Watch is a peak on the west of the Aunike Ridge, above Nacydes. A hut and a small chime stand on its rocky summit, where one sentry from Nacydes keeps watch.",
+     "text": "Nacydes Watch is a peak on the west of the Aunike Ridge, above Nacydes. A hut and a small chime stand on its rocky summit, where one sentry from Nacydes watches the land.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8168,7 +8168,7 @@
     },
     {
      "aspect": "history",
-     "text": "A lookout kept by the people of Nacydes, who keep one sentry on it at all times.",
+     "text": "A lookout of the people of Nacydes, who have one sentry on it at all times.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8185,7 +8185,7 @@
     },
     {
      "aspect": "present",
-     "text": "Nacydes keeps one sentry in the summit hut, who rings the chime when Paatru or Naga come near the ridge.",
+     "text": "The people of Nacydes post one sentry in the summit hut. The sentry rings the chime when Paatru or Naga come near the ridge.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8219,7 +8219,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Nothing is made on Nacydes Watch; it is a lookout post kept by the hamlet below, with no trade of its own.",
+     "text": "Nothing is made on Nacydes Watch. It is a lookout post for the hamlet below and has no trade of its own.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8236,7 +8236,7 @@
     },
     {
      "aspect": "faith",
-     "text": "A small chime hangs at the top of Nacydes Watch the same kind the hamlet below hangs from its huts.",
+     "text": "A small chime hangs at the top of Nacydes Watch. It is the same kind of chime that the people of the hamlet below hang from their huts.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

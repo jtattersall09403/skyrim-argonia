@@ -17,7 +17,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "The valley of storms holds Stormhold, the northern gate, with its customs, its forts and its farms.",
+     "text": "Stormhold, the northern gate, stands in the valley of storms among its customs posts, its forts and its farms.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -225,7 +225,7 @@
     },
     {
      "aspect": "climate",
-     "text": "Humid and warm, with heavy rain and thunder in the region's weather; the lower causeway stretches lie under shallow water that carts wade.",
+     "text": "Humid and warm, with heavy rain and thunder. Carts wade through the shallow water that covers the lower stretches of the causeway.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -264,7 +264,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Barsaebica is named for the Barsaebic Ayleids and holds Loriasel, Gandranen, Gemin and the western road to Slough Point.",
+     "text": "Barsaebica is named for the Barsaebic Ayleids. Loriasel, Gandranen, Gemin and the western road to Slough Point lie within it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -363,7 +363,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The region lives on reed, fish, tolls and scavenging in the Ayleid ruins.",
+     "text": "The people of the region make their living from reed, fish, tolls and scavenging in the Ayleid ruins.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -608,7 +608,7 @@
     },
     {
      "aspect": "present",
-     "text": "Dead towns, a few river villages and Hutan-Tzel outposts; Sul-Xan raiders are feared.",
+     "text": "Dead towns, a few river villages and Hutan-Tzel outposts. The villagers and the Hutan-Tzel fear the Sul-Xan raiders.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -752,7 +752,7 @@
     },
     {
      "aspect": "ecology",
-     "text": "Giant spiders, hackwings, hackwings and crocodiles live in the hills and bogs.",
+     "text": "Giant spiders, hackwings and crocodiles live in the hills and bogs.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

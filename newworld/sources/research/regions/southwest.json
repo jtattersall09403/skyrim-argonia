@@ -17,7 +17,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "The cape is the peninsula behind Soulrest. It holds the old Imperial mines and timber concessions, a few villages and a burn scar.",
+     "text": "The cape is the peninsula behind Soulrest. On it are the old Imperial mines and timber concessions, a few villages and a burn scar.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -61,7 +61,7 @@
     },
     {
      "aspect": "present",
-     "text": "Villages and licensed camps work timber and stone under Soulrest's council; the mines stand derelict; Banujha mine-burners keep watch posts at its edges.",
+     "text": "Villagers and the crews of licensed camps work timber and stone under Soulrest's council. The mines stand derelict. Banujha mine-burners man watch posts at the cape's edges.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -236,7 +236,7 @@
   },
   {
    "id": "tulmek-washes",
-   "summary": "The Tulmek Washes are the drowned lowland between Soulrest's cape and the Lilmoth delta, centred on Blackrose's lake and its three rivers. A mosaic of channels, islands and ruins, it is the hinge of the south.",
+   "summary": "The Tulmek Washes are the drowned lowland between Soulrest's cape and the Lilmoth delta, centred on Blackrose's lake and its three rivers. Channels, islands and ruins lie scattered across it. The routes of the south all meet here.",
    "landform": "Flat flooded lowland of river channels, lakes, mud islands and small dry rises, with the Blackrose lake at its heart.",
    "elevation_floor_m": 4.0,
    "elevation_summit_m": 14.0,
@@ -294,7 +294,7 @@
     },
     {
      "aspect": "present",
-     "text": "Blackrose city holds the lake; the Rose is held by the Blackguards' heirs; oxblood towns, rose delta villages and umber road towns sit around them.",
+     "text": "Blackrose's rulers control the lake. The Blackguards' heirs live in the Rose, the old Imperial fortress prison. Around the lake and the prison sit oxblood towns, which are old Kothringi towns that Argonians resettled; rose villages of the delta, whose people share Lilmoth's ways; and umber road towns, whose people share Soulrest's.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -315,7 +315,7 @@
     },
     {
      "aspect": "people",
-     "text": "Olive lake-folk, oxblood Chime-Keepers, rose delta farmers, umber carters, the Blackguards' heirs and Naga.",
+     "text": "Olive lake-folk (the people of Blackrose and its lake villages), oxblood Chime-Keepers (Argonians of the resettled Kothringi towns), rose delta farmers (Argonians of Lilmoth's delta villages), umber carters (the mixed people of the Soulrest country), the Blackguards' heirs and Naga.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -468,7 +468,7 @@
   },
   {
    "id": "sea-of-mists",
-   "summary": "The Sea of Mists is the Southern Sea off Black Marsh's south coast, between Cape Percar and the Lilmoth coast, held under a low mist most mornings. Wrecks, small islands and a lighthouse mark it.",
+   "summary": "The Sea of Mists is the Southern Sea off Black Marsh's south coast, between Cape Percar and the Lilmoth coast. A low mist lies over it most mornings. Wrecks, small islands and a lighthouse lie along it.",
    "landform": "Shallow shelf sea with sandbars and low islets off a drowned coast.",
    "elevation_floor_m": -35.0,
    "elevation_summit_m": 6.0,
@@ -506,7 +506,7 @@
     },
     {
      "aspect": "history",
-     "text": "Pirates of the Southern Sea avoid attention. Many of its seafarers are Khajiit. Legend says Murkmire once extended further south and was swallowed by the sea.",
+     "text": "Pirates of the Southern Sea avoid attention. Many of its seafarers are Khajiit. In legend, Murkmire once reached further south before it sank beneath the sea.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -572,7 +572,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The sea's coast lives on fishing, wreck salvage, coastal freight and smuggling in small boats.",
+     "text": "Fishing, wreck salvage, coastal freight and smuggling in small boats are the trades of the people on the sea's coast.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -588,7 +588,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Sailors hold rites for the drowned, and Argonian boats carry a Sithis token on the stem.",
+     "text": "Sailors perform rites for the drowned. Argonian boats carry a Sithis token on the stem.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

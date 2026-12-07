@@ -10,7 +10,7 @@
    "siting": "coast",
    "danger_band_id": "D0",
    "importance": 5,
-   "summary": "Gideon is the western frontier city of Black Marsh, built on the dry road through a flooded hillscape and on the Ayleid ruins of Twyllbek. In 4E 201 it keeps a courthouse and a civic council in the old Governor's Mansion, and it openly denies the Archwardens' claim to rule it.",
+   "summary": "Gideon is the western frontier city of Black Marsh, built on the dry road through a flooded hillscape and on the Ayleid ruins of Twyllbek. In 4E 201 a courthouse and a civic council sit in the old Governor's Mansion. The council openly denies the Archwardens' claim to rule the city.",
    "lore_page": "Lore:Gideon",
    "statement_tier_id": "CANON_DERIVED",
    "aliases": [
@@ -46,7 +46,7 @@
     },
     {
      "aspect": "history",
-     "text": "Barsaebic Ayleids founded it as Twyllbek; the Kothringi left a Dibella devotion in the soil; Imperial settlers built the mansion, the temple and Castle Giovesse beside it. The An-Xileel's weapon killed Gideon's Lukiul in 4E 48 and the undead host of Umbriel overran the town, yet Gideon's destruction was light and it stayed an active settlement.",
+     "text": "Barsaebic Ayleids founded it as Twyllbek. The Kothringi left behind a devotion to Dibella that lasts in the town today. Imperial settlers built the mansion, the temple and Castle Giovesse beside it. In 4E 48 the An-Xileel's weapon killed Gideon's Lukiul and the undead host of Umbriel overran the town. Yet the damage to Gideon was light and its people stayed.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -64,7 +64,7 @@
     },
     {
      "aspect": "present",
-     "text": "In 4E 201 the council still sits in the Governor's Mansion and the courthouse still hears cases and keeps its records, an Imperial habit the town never dropped. Gideon denies the Xeech-Leel's claim and deals with the Archwardens only at Fort Silvermoth's toll gate. Carts on the Blackwood Road to Leyawiin leave from the east gate.",
+     "text": "In 4E 201 the council still sits in the Governor's Mansion. Judges still hear cases at the courthouse. Its clerks still store their records there; the townsfolk never gave up this Imperial habit. The council denies the Xeech-Leel's claim and deals with the Archwardens only at the toll gate of Fort Silvermoth. Carts on the Blackwood Road to Leyawiin leave from the east gate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -101,7 +101,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Hunting produce, herbs, red-clay pottery from the Onkobra delta and the Leyawiin trade keep the market busy. The cooks serve outsiders swamp food they can stomach. River boats bring Middle Argonian goods down to the quay, and salt and iron go out to the Naka-Desh river stations.",
+     "text": "The market is busy with hunting produce, herbs, red-clay pottery from the Onkobra delta and goods of the Leyawiin trade. The cooks serve outsiders a swamp food that a foreign stomach can manage. River boats bring Middle Argonian goods down to the quay; salt and iron go out to the Naka-Desh river stations.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -119,7 +119,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Dibella is worshipped openly in the old Dorcia Martius manor, a devotion inherited from the Kothringi substrate; Sithis is honoured in private by the Argonians. The Hist garden holds a planted cutting whose ownership is disputed.",
+     "text": "The townsfolk worship Dibella openly in the old Dorcia Martius manor, a devotion inherited from the Kothringi substrate. The Argonians honour Sithis in private. A Hist cutting grows in the Hist garden; who owns it is disputed.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -154,7 +154,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The town is guarded and safe by day. The closed Ayleid sections, the Ruction Ring's cut-throats and the swamp at the gates (hackwings and crocodiles) are where visitors get hurt.",
+     "text": "Guards patrol the town, which is safe by day. Visitors get hurt in the closed Ayleid sections, at the hands of the Ruction Ring's cut-throats and in the swamp at the gates, among hackwings and crocodiles.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -172,7 +172,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A Hist cutting in the Ayleid gardens that two families both claim, a cellar door in the closed Ayleid quarter that has been forced, a Kothringi silver mask sold twice in one week and the old quarrel with Soulrest over who ships the bay's trade.",
+     "text": "Two families both claim a Hist cutting in the Ayleid gardens. A cellar door in the closed Ayleid quarter has been forced. In one week a Kothringi silver mask was sold twice, to two different buyers. Gideon's merchants have an old quarrel with Soulrest's merchant council over which of them ships the bay's trade.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -190,7 +190,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Riften (Skyrim), is a city of thirty-four interiors (a smithy, two inns, an alchemist, a Temple of Mara, a jail, many houses); its Nordic pieces are replaced with Imperial brick and timber. Lilmoth (King of the Murkmire) adds an apothecary and sewer interiors that serve as the forced cellar of the closed Ayleid quarter. Baan Malur (Journey to Baan Malur) lends a bathhouse interior for the inn. Still to add: the courthouse, the arena, the Ruction Ring's fighting pit set in one of Riften's Ratway halls, the Topal Bay Company's house from one of Riften's larger houses with a locked strong room added inside, the Ayleid white-stone stumps, the Hist garden and the east gate.",
+     "text": "Its main source is Riften (Skyrim), a city of thirty-four interiors (a smithy, two inns, an alchemist, a Temple of Mara, a jail and many houses); its Nordic pieces are replaced with Imperial brick and timber. Lilmoth (King of the Murkmire) has an apothecary and sewer interiors, which become the forced cellar of the closed Ayleid quarter. The inn's bathhouse is an interior from Baan Malur (Journey to Baan Malur). Still to add: the courthouse, the arena, the Ruction Ring's fighting pit set in one of Riften's Ratway halls, the Topal Bay Company's house from one of Riften's larger houses with a locked strong room added inside, the Ayleid white-stone stumps, the Hist garden and the east gate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -320,7 +320,7 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 2,
-   "summary": "Giovesse is a hamlet of squatters' huts at the foot of haunted Castle Giovesse, within arm's reach of Gideon's north gate. People live here for the cheap ground and the chance of finding the stone, iron and urns the Empire left.",
+   "summary": "Giovesse is a hamlet of squatters' huts at the foot of haunted Castle Giovesse, within arm's reach of Gideon's north gate. Its people live here because the ground is cheap and because they may find stone, iron and urns left behind by the Empire.",
    "lore_page": null,
    "statement_tier_id": "CANON_DERIVED",
    "aliases": [
@@ -354,7 +354,7 @@
     },
     {
      "aspect": "history",
-     "text": "Calvus Vanin was the first lord; Empress Tavia was held here from 1E 2899. The castle fell to ruin. By the modern era it is described as haunted. The name now belongs to the hamlet.",
+     "text": "Calvus Vanin was the first lord. From 1E 2899 Empress Tavia was imprisoned here. The castle fell to ruin. By the modern era, writers describe it as haunted. The hamlet now bears the name.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -372,7 +372,7 @@
     },
     {
      "aspect": "present",
-     "text": "About seven people live in lean-to hide tents on raised cypress platforms below the castle. They sell guided walks to the ruin, tend small yam beds and pay Gideon a gate-toll for the right to shelter under its guard.",
+     "text": "About seven people live in lean-to hide tents on raised cypress platforms below the castle. They sell guided walks to the ruin and tend small yam beds. At Gideon's gate they pay a toll for the right to shelter under the protection of Gideon's guards.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -411,7 +411,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Guiding, scavenged stone and iron from the castle walls, eels and herbs sold at Gideon's gate. The ruin once housed a lord and a prison. Little of value is left in it beyond urns and a rotted strongbox.",
+     "text": "The squatters earn their living as guides. They also scavenge stone and iron from the castle walls and sell eels and herbs at Gideon's gate. A lord once lived in the castle. It also served as a prison. Little of value is left in it beyond urns and a rotted strongbox.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -432,7 +432,7 @@
     },
     {
      "aspect": "faith",
-     "text": "They leave Dibella offerings at a roadside shrine for the dead of the castle, and keep Sithis's name for the nights when something moves on the rise.",
+     "text": "The squatters leave offerings to Dibella at a roadside shrine for the dead of the castle. They call on Sithis only on nights when there is movement on the rise.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -474,7 +474,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Ghosts and restless dead haunt the ruin itself; the huts are safe enough, but the track north to the castle is not walked after dark.",
+     "text": "Ghosts and restless dead haunt the ruin itself. The huts are safe enough, but the squatters do not walk the track north to the castle after dark.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -513,7 +513,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, BlackMarsh 22,-4 (Black Marsh & Valenwood), is a hamlet of thirteen people on a rise with no interior; its Nordic pieces are replaced with the hide tents and cypress platforms on posts of Ree-An-Wo (King of the Murkmire), a camp of sixteen people with cypress walkways, hide tents and hide fences that fits as the alternate. One plank hut interior of a bed, a table and a hearth, for the bedroll, comes from Root Whisper Village (King of the Murkmire). No source holds the castle. Its halls and cell block are added as one ruin interior from the keep pieces of Cracked Tusk (Skyrim). Still to add: the root-split castle walls on the mound, the plank causeway, the roadside shrine and the yam beds.",
+     "text": "Its main source is BlackMarsh 22,-4 (Black Marsh & Valenwood), a hamlet of thirteen people on a rise with no interior. Its Nordic pieces are replaced with the hide tents and cypress platforms on posts of Ree-An-Wo (King of the Murkmire), a camp of sixteen people with cypress walkways, hide tents and hide fences, which fits as the alternate. One plank hut interior of a bed, a table and a hearth, for the bedroll, comes from Root Whisper Village (King of the Murkmire). None of the sources has the castle. Its halls and cell block are added as one ruin interior made from the castle pieces of Cracked Tusk (Skyrim). Still to add: the root-split castle walls on the mound, the plank causeway, the roadside shrine and the yam beds.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -589,7 +589,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Argonian Account names Hixinoag on the northern road in the Imperial era. The village outlasted the Empire, and when Gideon's Lukiul quarters burned under Umbriel in 4E 48 it took in families from the plantation country south of it.",
+     "text": "Hixinoag appears in the Argonian Account as a village on the northern road in the Imperial era. The village was still standing after the Empire left. When Gideon's Lukiul quarters burned under Umbriel in 4E 48, its people took in families from the plantation country south of it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -613,7 +613,7 @@
     },
     {
      "aspect": "present",
-     "text": "About eight people keep a ferry and a rest-house for caravans. They bargain with the Archein landholders for reed rights and with Gideon for salt, and send the Archwardens nothing, since no toll gate stands on their channels.",
+     "text": "About eight people run a ferry and a rest-house for caravans. They bargain with the Archein landholders for reed rights and with Gideon's merchants for salt. They send the Archwardens nothing, since no toll gate stands on their channels.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -715,7 +715,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Hackwings hunt in the reeds on both sides of the causeway. A crocodile lies under the ferry stage. Strangers are watched, though not harmed.",
+     "text": "Hackwings hunt in the reeds on both sides of the causeway. A crocodile lies under the ferry stage. The villagers watch strangers closely but do not harm them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -727,7 +727,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A house-raft found cut from its stake with a passenger still aboard and its rope slashed, a caravan driver who will not let anyone near one crate or a feud between two clans over the same channel.",
+     "text": "A house-raft adrift from its stake with its rope slashed and a passenger still aboard, a caravan driver who guards one of his crates and will not let the villagers or other travellers near it or a feud between two clans over the same channel.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -739,7 +739,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Dragon Bridge (Skyrim), gives the bridge-town layout and its interiors, and its Nordic pieces are replaced, so Hixinoag is built from the pool. Seekhat Yol (King of the Murkmire) supplies the Argonian thatched huts on plank platforms raised on posts and joined by plank walkways, and its hut interiors. The accommodation hut of beds, tables and partition walls serves as the rest-house and the fisher's hut as the keeper's house. Still to add: the house-rafts roped end to end, the causeway of laid planks, the ferry stage, the raft shrine to Sithis and the sleeping platform.",
+     "text": "Its main source is Dragon Bridge (Skyrim), with its bridge-town layout and its interiors. Its Nordic pieces are replaced, so Hixinoag is built from the pool. Seekhat Yol (King of the Murkmire) has Argonian thatched huts on plank platforms, raised on posts and joined by plank walkways, and the interiors of those huts; both are used here. The accommodation hut of beds, tables and partition walls becomes the rest-house. The fisher's hut becomes the house of the rest-house host. Still to add: the house-rafts roped end to end, the causeway of laid planks, the ferry stage, the raft shrine to Sithis and the sleeping platform.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -764,7 +764,7 @@
    "gives": [
     {
      "kind": "trader-innkeeper",
-     "detail": "the rest-house keeper: smoked eel, root beer and bread",
+     "detail": "the rest-house host: smoked eel, root beer and bread",
      "count": 1
     },
     {
@@ -810,7 +810,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 2,
-   "summary": "Olvani is a coastal fishing village on the estuary west of Gideon, with a ferry landing for the sea road to Aphon Isle. It lives off eels, mullet and fares from the ferry to Aphon Isle.",
+   "summary": "Olvani is a coastal fishing village on the estuary west of Gideon, with a ferry landing for the sea road to Aphon Isle. Its people live off eels, mullet and the fares from the ferry to Aphon Isle.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -838,7 +838,7 @@
     },
     {
      "aspect": "history",
-     "text": "Olvani grew up at the estuary landing where Gideon's Imperial-era trade met Topal Bay's boats. When the Imperial ships left at the secession the landing's trade ended. The families who stayed lived by fishing and by the ferry to Aphon Isle.",
+     "text": "Olvani grew up at the estuary landing where Gideon's traders of the Imperial era met the boats that came in from Topal Bay. When the Imperial ships left at the secession, trade at the landing ended. The families who stayed lived by fishing and by the ferry to Aphon Isle.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -861,7 +861,7 @@
     },
     {
      "aspect": "present",
-     "text": "About eight people haul nets on the mudflats and ferry travellers to Aphon Isle. They report smugglers to Gideon when there is a reward and say nothing when there is not.",
+     "text": "About eight people haul nets on the mudflats and ferry travellers to Aphon Isle. They report smugglers to the guards in Gideon when there is a reward, but they say nothing when there is not.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -966,7 +966,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Bay pirates come ashore at night when no fighters are home, and slaughterfish crowd the deep channel off the end of the jetty. Anyone who swims out after a lost net is bitten.",
+     "text": "Bay pirates come ashore at night when no fighters are home. Slaughterfish crowd the deep channel off the end of the jetty and bite the villagers who swim out after lost nets.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -983,7 +983,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A ferry that never came back from Aphon, a crate of moon sugar left under the jetty for a buyer who did not come or a quarrel over a net that ends at Gideon's courthouse.",
+     "text": "A ferry that never returned from Aphon, a crate of moon sugar left under the jetty for a buyer who did not come or a quarrel over a net that two fishers take to Gideon's courthouse.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1000,7 +1000,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Morthal (Skyrim), gives the marsh-town layout and its interiors, and the inn serves as the fish-seller's alehouse; its Nordic and farm pieces are replaced by Argonian ones from the pool. Seekhat Yol (King of the Murkmire) lends Argonian huts on dock pieces for the landing. Still to add: the mudflat of stilt houses, the drying racks, the upturned punts, the jetty and the shrine to the drowned.",
+     "text": "Its main source is Morthal (Skyrim), whose marsh-town layout and interiors are used; its inn becomes the fish-seller's alehouse. Argonian pieces from the pool replace its Nordic and farm pieces. The Argonian huts on dock pieces for the landing come from Seekhat Yol (King of the Murkmire). Still to add: the mudflat of stilt houses, the drying racks, the upturned punts, the jetty and the shrine to the drowned.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1045,7 +1045,7 @@
     },
     {
      "kind": "shrine-blessing",
-     "detail": "the shrine of Dibella that Olvani's Nibenese-descended families keep at the boat-blessing post",
+     "detail": "the shrine of Dibella that Olvani's Nibenese-descended families tend at the boat-blessing post",
      "count": 1
     }
    ]
@@ -1060,7 +1060,7 @@
    "siting": "inland",
    "danger_band_id": "D1",
    "importance": 3,
-   "summary": "Fort Silvermoth is an Imperial-built stone fort on the coast road between Gideon and Soulrest, now held by the Archwardens as a toll station. Its garrison keeps Imperial manners and Argonian oaths.",
+   "summary": "Fort Silvermoth is an Imperial-built stone fort on the coast road between Gideon and Soulrest. The Archwardens now run it as a toll station. Its garrison follows Imperial manners and swears Argonian oaths.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1093,7 +1093,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Legion built it as a road fort. The Imperial garrison left at the secession, and the Archein families who had served in it stayed and held the gate in the Archwardens' name, so the same toll is taken at the same bar under a new banner.",
+     "text": "The Legion built it as a road fort. The Imperial garrison left at the secession, but the Archein families who had served in it stayed and manned the gate in the Archwardens' name. They take the same toll at the same bar under a new banner.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1172,7 +1172,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Sithis in private, the Nine in old habit; there is a small Imperial shrine to Zenithar the quartermaster still kept.",
+     "text": "Sithis in private, the Nine in old habit; the garrison still tends a small Imperial shrine to Zenithar the quartermaster.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1250,7 +1250,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A trader who swears he paid the toll last time, a smuggler held in the stockade whom Gideon wants handed over and a captain whose family once owned the land under Gideon's south gardens.",
+     "text": "A trader who swears he paid the toll last time, a smuggler locked in the stockade whom Gideon's council wants handed over and a captain whose family once owned the land under Gideon's south gardens.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1267,7 +1267,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Cracked Tusk (Skyrim), is an Imperial fort of 254 pieces with two keep interiors, which serve as the barracks hall and the quartermaster's store with the forge. Its Nordic and Orc pieces, the hide tents and longhouse fittings, are replaced with Imperial wall pieces and with reed-cord awnings from Ree-An-Wo (King of the Murkmire). Unlike Blackrose Prison, which uses the same fort as a hostile chief's hall with a vault, Silvermoth is a working toll station. Its gate opens on the road, its keep holds a quartermaster and a forge, and the yard is cut down to one stockade. Still to add: the toll chain across the road, the saltrice paddy, the stockade for the held smuggler, the shrine to Zenithar, moss on the parapet and the flag of the Xeech-Leel.",
+     "text": "Its main source, Cracked Tusk (Skyrim), is an Imperial fort of 254 pieces with two keep interiors; these become the barracks hall and the quartermaster's store with the forge. Imperial wall pieces and reed-cord awnings from Ree-An-Wo (King of the Murkmire) replace its Nordic and Orc pieces, the hide tents and longhouse fittings. Blackrose Prison is also made from this fort, as a hostile chief's hall with a vault, but Silvermoth is a working toll station. Its gate opens on the road. Inside its keep are a quartermaster and a forge. The yard is cut down to one stockade. Still to add: the toll chain across the road, the saltrice paddy, the stockade for the smuggler in custody, the shrine to Zenithar, moss on the parapet and the flag of the Xeech-Leel.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1328,7 +1328,7 @@
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Armanias is a village on the coast road south of Gideon, known for red-clay pottery fired in kilns on the dry ground. It sells to Gideon and to Soulrest-bound caravans.",
+   "summary": "Armanias is a village on the coast road south of Gideon, known for red-clay pottery fired in kilns on the dry ground. Its potters sell their wares in Gideon and to caravans bound for Soulrest.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1356,7 +1356,7 @@
     },
     {
      "aspect": "history",
-     "text": "Armanias is one of the clay villages Gideon has always drawn on, and it digs the Onkobra delta's red clay that Gideon's pottery is known for. It lay south of the town, off Umbriel's path in 4E 48 and has kept its kilns lit since the Imperial years.",
+     "text": "Armanias is one of the clay villages that Gideon's potters have always relied on. Its people dig the red clay of the Onkobra delta, for which Gideon's pottery is known. It lay south of the town, off Umbriel's path in 4E 48. Its kilns have burned since the Imperial years without going out.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1385,7 +1385,7 @@
     },
     {
      "aspect": "present",
-     "text": "About eight people live in clay-walled thatched huts, some raised on platforms,, fire their pots in the kilns by the road and send the best to Gideon's market.",
+     "text": "About eight people live in clay-walled thatched huts, some raised on platforms. They fire their pots in the kilns by the road and send the best to Gideon's market.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1398,7 +1398,7 @@
     },
     {
      "aspect": "people",
-     "text": "Lukiul potters and rice-growers, with an Argonian elder who keeps the kiln-fires.",
+     "text": "Lukiul potters and rice-growers, with an Argonian elder who tends the kiln-fires.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1440,7 +1440,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Dibella charms are pressed into the pots; Sithis is thanked at the kiln-opening.",
+     "text": "The potters press Dibella charms into the pots; the villagers thank Sithis at the kiln-opening.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1524,7 +1524,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Ancient Gold Mine (Here There Be Monsters - Curse of Cipactli), gives only its spot and a mine entrance with one interior, so Armanias is built from the pool. Seekhat Yol (King of the Murkmire) supplies the Argonian hut interiors (a smithy, a carpenter's, a fisher's, a treeminder's hung with pottery and an accommodation hut of beds and tables) that serve as the potter's house and the caravan rest-house, with thatched huts on raised plank platforms and walkways. The mine's Nordic timber props and sheds are replaced with Seekhat Yol's reed thatch and plank walkways, so only the mine mouth of the source is seen. Still to add: the round clay kilns along the road, the drying racks, the rice paddies and the red-clay pits.",
+     "text": "Its main source, Ancient Gold Mine (Here There Be Monsters - Curse of Cipactli), has only its spot and a mine entrance with one interior, so Armanias is built from the pool. Seekhat Yol (King of the Murkmire) has thatched huts on raised plank platforms and walkways, and Argonian hut interiors (a smithy, a carpenter's, a fisher's, a treeminder's hung with pottery and an accommodation hut of beds and tables); these interiors become the potter's house and the caravan rest-house. Seekhat Yol's reed thatch and plank walkways replace the mine's Nordic timber props and sheds, so the mine mouth is all that is seen of the source. Still to add: the round clay kilns along the road, the drying racks, the rice paddies and the red-clay pits.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1579,7 +1579,7 @@
    "siting": "riverbank",
    "danger_band_id": "D1",
    "importance": 3,
-   "summary": "Gul-Tej is a market town on the eastern road out of Gideon, where Naka-Desh river stations, Archein landholders and caravan drivers trade. It stands on a river fork and sits at the edge of the interior.",
+   "summary": "Gul-Tej is a market town on the eastern road out of Gideon, where people from the Naka-Desh river stations, Archein landholders and caravan drivers trade. It stands on a river fork at the edge of the interior.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1607,7 +1607,7 @@
     },
     {
      "aspect": "history",
-     "text": "Gul-Tej grew where the river east of Gideon forks, as the market where the Naka-Desh brought fish and clay from the interior and took away Gideon's salt and iron. The fork made it a meeting place long before the Empire came.",
+     "text": "Gul-Tej grew where the river east of Gideon forks. It was the market where the Naka-Desh brought fish and clay from the interior and took away Gideon's salt and iron. Traders met at the fork long before the Empire came.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1762,7 +1762,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Ivarstead (Skyrim), is a river town of twenty people (ours holds thirteen) and three interiors (an inn, a farm, a house); its Nordic and farm pieces are replaced with plank and reed stalls, and the inn serves as the cook-house with its loft. Alten Meerhleel (King of the Murkmire) fits the style better: an Argonian dock town with three interiors and dock pieces for the market landing. Still to add: the plank market, the caravan yard, the tanning rack and the Dibella wayside shrine.",
+     "text": "Its main source, Ivarstead (Skyrim), is a river town of twenty people and three interiors (an inn, a farm, a house); thirteen people live in ours. Plank and reed stalls replace its Nordic and farm pieces. The inn becomes the cook-house with its loft. Alten Meerhleel (King of the Murkmire) fits the style better. It is an Argonian dock town with three interiors and with dock pieces for the market landing. Still to add: the plank market, the caravan yard, the tanning rack and the Dibella wayside shrine.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1841,13 +1841,13 @@
    "id": "kothringi-ruin-m24-m89",
    "name": "Calyphe",
    "status": "ruined",
-   "held_by": "No one: the dead, diggers and Naka-Desh chime-hangers",
+   "held_by": "Unclaimed: the dead, diggers and Naka-Desh chime-hangers",
    "population": 0,
    "footprint_radius_m": 50,
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Calyphe is a Kothringi ruin in the Kotherra Mangroves. It is a Dibella shrine of leaf-carved stone half sunk in mangrove roots. It is unheld; Gideon's diggers prise out its stone and Naka-Desh hang chimes over the altar.",
+   "summary": "Calyphe is a Kothringi ruin in the Kotherra Mangroves. It is a Dibella shrine of leaf-carved stone, half sunk in mangrove roots. It is unclaimed; Gideon's diggers prise out its stone and Naka-Desh hang chimes over the altar.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1876,7 +1876,7 @@
     },
     {
      "aspect": "history",
-     "text": "Calyphe was a Dibella shrine of the Kothringi at the western end of the mangrove country, a few miles from the Gideon road. When the Knahaten Flu emptied the Blackwood in 2E 560 its keepers died untended, and the mangroves have grown through the floor since.",
+     "text": "Calyphe was a Dibella shrine of the Kothringi at the western end of the mangrove country, a few miles from the Gideon road. When the Knahaten Flu emptied the Blackwood in 2E 560, its caretakers died untended. The mangroves have grown through the floor since.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1899,7 +1899,7 @@
     },
     {
      "aspect": "present",
-     "text": "The shrine is unheld. Diggers from Gideon reach it by flat-bottomed boat through the mangrove channels, and Naka-Desh boatmen tie a chime to the roots at the landing on their way past.",
+     "text": "The shrine is unclaimed. Diggers from Gideon reach it by flat-bottomed boat through the mangrove channels. Naka-Desh boatmen tie a chime to the roots at the landing on their way past.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1922,7 +1922,7 @@
     },
     {
      "aspect": "people",
-     "text": "The shrine is uninhabited. A Nibenese shrine-seeker from Gideon may leave an offering at the altar slab. The diggers keep a camp on the dry hummock beside it.",
+     "text": "The shrine is uninhabited. A Nibenese shrine-seeker from Gideon may leave an offering at the altar slab. The diggers camp on the dry hummock beside it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1945,7 +1945,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It was a place of offerings, not of trade. Now the leaf-carved stone is prised out and carried to Gideon, and small gold and silver votives still turn up in the root-mud round the altar.",
+     "text": "It was a place of offerings and saw no trade. Now diggers prise out the leaf-carved stone and carry it to Gideon. Small gold and silver votives still turn up in the root-mud round the altar.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2015,7 +2015,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A buried offering chest, a chime-keeper who guards the roots or a Gideon digger hunting a Dibella relic.",
+     "text": "A buried offering chest, a chime-tender who guards the roots or a digger from Gideon hunting a Dibella relic.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2065,7 +2065,7 @@
     },
     {
      "kind": "combat-boss",
-     "detail": "the last shrine-keeper's ghost at the altar",
+     "detail": "the ghost of the shrine's last caretaker, at the altar",
      "count": 1,
      "reward": "boss-chest"
     },
@@ -2091,7 +2091,7 @@
    "id": "kothringi-ruin-m25-m80",
    "name": "Eurydike",
    "status": "ruined",
-   "held_by": "No one: the dead, diggers and Naka-Desh chime-hangers",
+   "held_by": "Abandoned to the dead; diggers and Naka-Desh chime-hangers come and go",
    "population": 0,
    "footprint_radius_m": 50,
    "siting": "swamp",
@@ -2152,7 +2152,7 @@
     },
     {
      "aspect": "present",
-     "text": "Nothing holds it. It lies within a day's walk of Gideon, so Gideon's watch and the diggers both know it and carts on the Gideon road steer by its broken gable.",
+     "text": "It stands empty. It lies within a day's walk of Gideon, so Gideon's watch and the diggers both know it. Carters on the Gideon road steer by its broken gable.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2187,7 +2187,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The knights' hall was kept by the garrison's pay and the grain the farms around Gideon sent it. Today it yields dressed stone for Gideon's builders and the odd corroded blade or buckle.",
+     "text": "The knights' hall was maintained with the garrison's pay and with grain sent from the farms around Gideon. Today Gideon's builders take dressed stone from it. The odd corroded blade or buckle turns up there too.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2205,7 +2205,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The knights took Kynareth and Mara as their patrons, as many Kothringi did and the hall's end wall carries a worn wave-and-wind carving. A Gideon soldier will leave a coin on it for luck.",
+     "text": "The knights took Kynareth and Mara as their patrons, as many Kothringi did. A worn wave-and-wind carving is cut into the hall's end wall. A soldier from Gideon will leave a coin on it for luck.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2292,7 +2292,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Driftshade Sanctuary (Skyrim), is an Imperial ruin of 960 Imperial pieces with two interiors: the one of rubble, shelves, tables and benches serves as the rooms of the barracks wing and the one of barrels and ruin halls as the knight-captain's tomb behind the sealed stone door. Driftshade's Nordic banners and wooden scaffolds are replaced with grey-white Imperial ruin stone. Still to add: the roofless hall of grey-white stone, the row of broken columns, the gable that carts steer by, the shield-hook and the socket for the keystone.",
+     "text": "Its main source, Driftshade Sanctuary (Skyrim), is an Imperial ruin of 960 Imperial pieces with two interiors. The interior of rubble, shelves, tables and benches becomes the rooms of the barracks wing. The interior of barrels and ruin halls becomes the knight-captain's tomb behind the sealed stone door. Grey-white Imperial ruin stone replaces Driftshade's Nordic banners and wooden scaffolds. Still to add: the roofless hall of grey-white stone, the row of broken columns, the gable that carters steer by, the shield-hook and the socket for the keystone.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2345,7 +2345,7 @@
    "id": "kothringi-ruin-m21-m84",
    "name": "Mnemosa",
    "status": "ruined",
-   "held_by": "No one: the dead, diggers and Naka-Desh chime-hangers",
+   "held_by": "Ownerless: the dead, diggers and Naka-Desh chime-hangers",
    "population": 0,
    "footprint_radius_m": 50,
    "siting": "inland",
@@ -2403,7 +2403,7 @@
     },
     {
      "aspect": "present",
-     "text": "It is unheld. The Naka-Desh treat it as a place to be visited, not lived in and paddle up from the channels to renew their chimes. Diggers who rob the terraces are driven off if the river-folk catch them.",
+     "text": "It has no owner. The Naka-Desh visit it without settling there, paddling up from the channels to renew their chimes. When the river-folk catch diggers robbing the terraces, they drive them off.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2449,7 +2449,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The terrace was the Kothringi's burial ground, so it never traded. Now it draws grave-robbers after the burial goods. The Naka-Desh keep it as a place of memory.",
+     "text": "The terrace was the Kothringi's burial ground, so no trade was ever done there. Now grave-robbers come for the burial goods. The Naka-Desh tend it as a place of memory.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2472,7 +2472,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Each grave is marked with a stone and a chime-post, and the Kothringi hung tin and copper chimes there to speak to the dead. The Naka-Desh, friends of the Kothringi in life, keep the ring of posts in repair.",
+     "text": "A stone and a chime-post mark each grave. The Kothringi hung tin and copper chimes there to speak to the dead. The Naka-Desh, friends of the Kothringi in life, mend the ring of posts.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2616,13 +2616,13 @@
    "id": "kothringi-ruin-m17-m86",
    "name": "Pelaxis",
    "status": "ruined",
-   "held_by": "No one: the dead, diggers and Naka-Desh chime-hangers",
+   "held_by": "Left to the dead, with diggers and Naka-Desh chime-hangers visiting",
    "population": 0,
    "footprint_radius_m": 50,
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "Pelaxis is a Kothringi ruin in the Nha Enasa. It is a river quay and a boat-house for shallow-draft Kothringi sail-and-paddle boats. Its rotten quay draws timber-scavengers, and its drowned boatwrights keep the boat-house.",
+   "summary": "Pelaxis is a Kothringi ruin in the Nha Enasa. It is a river quay and a boat-house for shallow-draft Kothringi sail-and-paddle boats. Timber-scavengers come for the wood of its rotten quay. Its drowned boatwrights still walk the boat-house.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2674,7 +2674,7 @@
     },
     {
      "aspect": "present",
-     "text": "The quay is unheld. A few Naka-Desh river-folk beach their boats against the old mooring stones, and diggers from Gideon come to see the abandoned slip.",
+     "text": "The quay has no owner. A few Naka-Desh river-folk beach their boats against the old mooring stones. Diggers from Gideon come to see the abandoned slip.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2743,7 +2743,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Kothringi hung a Kynareth wind-chime from the quay's end to ask for fair wind, and the Naka-Desh still cut a small notch on the mooring stone for a safe journey. Nothing grander is kept.",
+     "text": "The Kothringi hung a Kynareth wind-chime from the quay's end to ask for fair wind. The Naka-Desh still cut a small notch on the mooring stone for a safe journey. There is no grander shrine or rite.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2877,7 +2877,7 @@
    "id": "kothringi-ruin-m19-m79",
    "name": "Dorianth",
    "status": "ruined",
-   "held_by": "No one: the dead, diggers and Naka-Desh chime-hangers",
+   "held_by": "Unclaimed: the dead, with diggers and Naka-Desh chime-hangers passing through",
    "population": 0,
    "footprint_radius_m": 50,
    "siting": "inland",
@@ -2935,7 +2935,7 @@
     },
     {
      "aspect": "present",
-     "text": "It is unheld. Visitors come to see its carved lintel. Paatru and Naka-Desh both know the hall and sleep in it when the rain is heavy.",
+     "text": "It is unclaimed. Visitors come to see its carved lintel. Paatru and Naka-Desh both know the hall and sleep in it when the rain is heavy.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2970,7 +2970,7 @@
     },
     {
      "aspect": "economy",
-     "text": "It was a merchant family's hall, once rich in goods carried up from the coast. Today it holds scavenged stone and an iron door that no digger has yet forced; the Paatru say the back room behind it is the family's strongroom.",
+     "text": "It was a merchant family's hall, once rich in goods carried up from the coast. Today there is scavenged stone inside, with an iron door that none of the diggers has yet forced. The Paatru say the back room behind it is the family's strongroom.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3052,7 +3052,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Provision Cellar (Nyhus), gives a small ruin of mine and Imperial pieces and two interiors: a provision cellar of barrels, cupboards and food serves as the back room with the snake nest, and a hideout of coffins, a metal cage and a table as the strongroom behind the iron door. Its Nordic pieces are replaced by Imperial ruin pieces from the pool. Still to add: the long pale-stone hall above ground from Imperial ruin pieces, the leviathan horn on the lintel, the hearth, the fallen roof-beam and the spiked grate.",
+     "text": "Its main source, Provision Cellar (Nyhus), is a small ruin of mine and Imperial pieces with two interiors. Its provision cellar of barrels, cupboards and food becomes the back room with the snake nest. Its hideout of coffins, a metal cage and a table becomes the strongroom behind the iron door. Imperial ruin pieces from the pool replace its Nordic pieces. Still to add: the long pale-stone hall above ground from Imperial ruin pieces, the leviathan horn on the lintel, the hearth, the fallen roof-beam and the spiked grate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3099,7 +3099,7 @@
    "id": "kothringi-ruin-m12-m93",
    "name": "Kyrenos",
    "status": "ruined",
-   "held_by": "No one: the dead, diggers and Naka-Desh chime-hangers",
+   "held_by": "Empty but for the dead; diggers and Naka-Desh chime-hangers visit",
    "population": 0,
    "footprint_radius_m": 50,
    "siting": "inland",
@@ -3157,7 +3157,7 @@
     },
     {
      "aspect": "present",
-     "text": "The hall is unheld. It stands on dry ground on the north edge of the Banujha Basin, and Mine-Burner watchers from the nearby posts know it as a place where the wind still sounds the chimes.",
+     "text": "The hall has no owner. It stands on dry ground on the north edge of the Banujha Basin. Mine-Burner watchers from the nearby posts know it as a place where the wind still sounds the chimes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3272,7 +3272,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Mine-Burner watchers say the dead play the hall at night, and two of the tall columns lean over the floor with their footings cracked. Mine-Burner watchers shoot at anyone carrying off chimes.",
+     "text": "Mine-Burner watchers say the dead play the hall at night. Two of the tall columns lean over the floor with their footings cracked. The watchers shoot at thieves who try to carry off chimes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3284,7 +3284,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A tuned set of chimes that still hangs on the north columns, a Mine-Burner who guards the hall or a Chime-Keeper claim to the stones.",
+     "text": "A tuned set of chimes still hanging on the north columns, a Mine-Burner who guards the hall or the Chime-Keepers' claim to the stones.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3307,7 +3307,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Teeth of Sithis (King of the Murkmire), is a long hall of columns in old stone, which gives the music-hall its ring of tall columns under open sky. The crypt below the stage is the single interior of Nightcaller Temple (Skyrim), a hall of rubble, jail walls, shelves and barrels in Imperial pieces. Its Nordic and Orc pieces are replaced with the ring of columns. Still to add: the iron arms and chimes on the columns, the drifted leaves and the chime-master's chest. Unlike Teku-Sul Spire, which keeps the source's three halls below the sea, it takes only the ring of columns above ground, with the crypt from another source.",
+     "text": "Its main source, Teeth of Sithis (King of the Murkmire), is a long hall of columns in old stone; the music-hall's ring of tall columns under open sky comes from it. The crypt below the stage is the single interior of Nightcaller Temple (Skyrim), a hall of rubble, jail walls, shelves and barrels in Imperial pieces. The ring of columns replaces the Nordic and Orc pieces of Teeth of Sithis. Teku-Sul Spire is also made from Teeth of Sithis and uses its three halls below the sea, but this hall uses only the ring of columns above ground, with the crypt from another source. Still to add: the iron arms and chimes on the columns, the drifted leaves and the chime-master's chest.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3354,7 +3354,7 @@
    "id": "imperial-ruin-m19-m82",
    "name": "Nine Reeds Waystation",
    "status": "ruined",
-   "held_by": "No one: bandits and smugglers shelter in it",
+   "held_by": "Unclaimed; bandits and smugglers shelter in it",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "inland",
@@ -3367,7 +3367,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A ruined Imperial waystation in the Nha Enasa, on the road north of Gideon: a stone tower with a granary and a signal fire.",
+     "text": "A ruined Imperial waystation in the Nha Enasa, on the road north of Gideon. It is a stone tower with a granary and a signal fire.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -3388,7 +3388,7 @@
     },
     {
      "aspect": "history",
-     "text": "Nine Reeds Waystation was built in Imperial times on the road north of Gideon, a stone tower with a granary and a signal-fire platform for travellers and couriers. Its Imperial keepers left at the secession and the tower has had no keepers since.",
+     "text": "Nine Reeds Waystation was built in Imperial times on the road north of Gideon. It was a stone tower with a granary and a signal-fire platform for travellers and couriers. Its Imperial wardens left at the secession, when Black Marsh broke from the Empire. The tower has had no wardens since.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3428,7 +3428,7 @@
     },
     {
      "aspect": "people",
-     "text": "The tower is uninhabited. A band of road-bandits holds it by turns with a gang of smugglers. Gideon's guard looks in only when a caravan goes missing.",
+     "text": "The tower is uninhabited. A band of road-bandits and a gang of smugglers use it by turns. Gideon's guard looks in only when a caravan goes missing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3472,7 +3472,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The waystation kept a small shrine to the Nine in the tower's lowest room, and a statue of Zenithar stood by the granary. Both are broken, though a Gideon traveller sometimes leaves a coin.",
+     "text": "When the waystation was in use, a small shrine to the Nine stood in the tower's lowest room, with a statue of Zenithar by the granary. Both are broken, though now and then a traveller from Gideon leaves a coin.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3516,7 +3516,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Bandits hold it, with archers on the tower top who watch the road. The granary floor is rotten and the cellar hides traps set by smugglers.",
+     "text": "Bandits camp in it and post archers on the tower top to watch the road. The granary floor is rotten. Smugglers have set traps in the cellar.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3538,7 +3538,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A Legion pay-chest bricked into the granary floor, as the carters swear, a carter held for ransom in the tower or the bandit leader who holds the tower top.",
+     "text": "A Legion pay-chest bricked into the granary floor, according to the carters, a carter in the tower awaiting ransom or the bandit leader, whose post is the tower top.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3597,7 +3597,7 @@
    "id": "imperial-ruin-m25-m85",
    "name": "Gideon South Watch",
    "status": "ruined",
-   "held_by": "No one: bandits and smugglers shelter in it",
+   "held_by": "Abandoned; bandits and smugglers shelter in it",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "inland",
@@ -3649,7 +3649,7 @@
     },
     {
      "aspect": "present",
-     "text": "The tower is unheld and half sunk in mud. Smugglers who bring goods up through the delta channels moor beneath it, and a few bandits use its top room to watch for guard patrols.",
+     "text": "The tower has no master and is half sunk in mud. Smugglers who bring goods up through the delta channels moor beneath it. A few bandits use its top room to watch for guard patrols.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3705,7 +3705,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The watch kept a small Akatosh candle-niche in the tower stair for the soldiers on night watch. The niche is cold now. The garrison's Imperial altar is long gone.",
+     "text": "The soldiers of the watch tended a small Akatosh candle-niche in the tower stair for those on night watch. No candle is lit in it now. The garrison's Imperial altar is long gone.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3778,7 +3778,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Old Laboratory (King of the Murkmire), is a small Imperial ruin on the water with Argonian pieces, a dock and one interior. The interior serves as the tower's inner room where the smugglers keep their locked chest, and its door opens off the pier as the main quest's anchor needs; the dock pieces become the rotted pier into the channel. Its Nordic pieces are replaced with Imperial ruin stone. Brackwater Waystation also uses Old Laboratory, as a shed over a sea-cave; here it is a leaning watch-tower on a pier. Still to add: a leaning round tower of Imperial ruin pieces built over the interior's door, the broken lantern room on top, the mud bank it leans on and the green weed round its base. Unlike Aldanus Watchtower, which keeps a dry tower stump on the western hills, it stands on the water with its pier and inner room.",
+     "text": "Its main source, Old Laboratory (King of the Murkmire), is a small Imperial ruin on the water with Argonian pieces, a dock and one interior. The interior becomes the tower's inner room, where the smugglers keep their locked chest. Its door opens off the pier, at the spot the main quest uses. The dock pieces become the rotted pier into the channel. Imperial ruin stone replaces its Nordic pieces. Brackwater Waystation also uses Old Laboratory, as a shed over a sea-cave; here it becomes a leaning watch-tower on a pier. Aldanus Watchtower, on the western hills, is a dry tower stump, but this tower stands on the water with its pier and inner room. Still to add: a leaning round tower of Imperial ruin pieces built over the interior's door, the broken lantern room on top, the mud bank it leans on and the green weed round its base.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3870,7 +3870,7 @@
     },
     {
      "aspect": "history",
-     "text": "Aphon Signal Tower stands on the high ground of Aphon Isle, paired with the view-house so that a fire on one could be seen from the other across the bay. It was built under the Empire. Its lamp has not been kept since the secession, and the Brethren took it with the Watch in 4E 196.",
+     "text": "Aphon Signal Tower stands on the high ground of Aphon Isle, paired with the view-house so that a fire on one could be seen from the other across the bay. It was built under the Empire. Its lamp has gone untended since the secession. In 4E 196 the Brethren took it with the Watch.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3937,7 +3937,7 @@
     },
     {
      "aspect": "economy",
-     "text": "A signal post for the bay's shipping, once kept by Imperial dues. Today the Brethren use it to sight the Company's ships.",
+     "text": "A signal post for the bay's shipping, once paid for out of Imperial dues. Today the Brethren use it to sight the Company's ships.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3998,7 +3998,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The climb is steep and open to the wind. The lookouts shoot strangers on the stair, and mudcrabs crowd the rocks around its base. A member of Bramman's Brethren is let in, and the crews are at peace with the player once they join.",
+     "text": "The climb is steep and open to the wind. The lookouts shoot strangers on the stair. Mudcrabs crowd the rocks around its base. The lookouts let members of Bramman's Brethren through. Once a newcomer joins the Brethren, the crews are at peace with them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4047,7 +4047,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Ash Crypt (SolsthDungeonPack), gives a crypt interior, which serves as the dug-out base of the tower, and its Dunmer and cave pieces are replaced by Imperial ones; it holds no tower, so the tower is built from the pool. Old Laboratory (King of the Murkmire) lends Imperial ruin pieces for the tower walls. Still to add: the tall tower on the rock crest, the outside stair, the blackened lamp-room, the open dig and the lookouts' bedrolls.",
+     "text": "Its main source, Ash Crypt (SolsthDungeonPack), has a crypt interior, which becomes the dug-out base of the tower; Imperial pieces replace its Dunmer and cave pieces. Ash Crypt has no tower, so the tower is built from the pool. The Imperial ruin pieces for the tower walls come from Old Laboratory (King of the Murkmire). Still to add: the tall tower on the rock crest, the outside stair, the blackened lamp-room, the open dig and the lookouts' bedrolls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4134,7 +4134,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Paatru hunt the forest edge west of the Hist country, and this bank is one of their old hunting grounds, left to them because the Naka-Desh fish the channels below and never wanted the dry reeds above. The interior tribes were untouched by Umbriel, so the camp has stood on the same bank for as long as the hunters remember.",
+     "text": "The Paatru hunt the forest edge west of the Hist country. This bank is one of their old hunting grounds. The Naka-Desh fish the channels below and never wanted the dry reeds above, so they left the bank to the Paatru. Umbriel, the floating city whose undead overran the south in 4E 48, never reached the interior tribes, so the camp has stood on the same bank for as long as the hunters remember.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4157,7 +4157,7 @@
     },
     {
      "aspect": "present",
-     "text": "A handful of Paatru hunters and an egg-tender keep the bank. The lean-tos stand all year, and there is always a hide on the rack.",
+     "text": "A handful of Paatru hunters and an egg-tender live on the bank. The lean-tos stand all year. There is always a hide on the rack.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4196,7 +4196,7 @@
     },
     {
      "aspect": "economy",
-     "text": "They hunt along the reeds and cure the hides on the rack for sale at Gul-Tej. The riverbank gives them fish and reed-grubs between the hunts.",
+     "text": "They hunt along the reeds and cure the hides on the rack for sale at Gul-Tej. Between the hunts they take fish and reed-grubs from the riverbank.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4386,7 +4386,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Paatru and the Mine-Burners have shared the basin's north edge since before the mines burned in 3E 427. The hunters take game on the dry ground and leave meat at a boundary stone, and the Mine-Burners leave them alone.",
+     "text": "The Paatru and the Mine-Burners have shared the basin's north edge since before the mines burned in 3E 427. The hunters take game on the dry ground and leave meat at a boundary stone. The Mine-Burners do not trouble them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4409,7 +4409,7 @@
     },
     {
      "aspect": "present",
-     "text": "A party of Paatru hunters keeps the dry ground at the basin's north edge and stays clear of the Mine-Burner watch posts.",
+     "text": "A party of Paatru hunters camps on the dry ground at the basin's north edge and stays clear of the Mine-Burner watch posts.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4475,7 +4475,7 @@
     },
     {
      "aspect": "faith",
-     "text": "They keep the Paatru faith in Sithis and the Hist of Low-Crown, and bury their dead at the camp's edge under a mound of reeds. They do not speak of the Hist at Jarecai.",
+     "text": "They follow the Paatru faith in Sithis and the Hist of Low-Crown. Their dead lie under a mound of reeds at the camp's edge. They do not speak of the Hist at Jarecai.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4643,7 +4643,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Paatru roofed the standing walls of a Kothringi ruin with hide and reed long ago, when the ruin had been empty since the Knahaten Flu. The hunters keep away from its inner rooms, where the Kothringi dead still walk.",
+     "text": "Long ago the Paatru roofed the standing walls of a Kothringi ruin with hide and reed; the ruin had been empty since the Knahaten Flu. The hunters stay out of its inner rooms, where the Kothringi dead still walk.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4693,7 +4693,7 @@
     },
     {
      "aspect": "people",
-     "text": "Six Paatru, who tell newcomers the ruin is haunted and say they keep to the camp for that reason. One of them speaks a little Cyrodilic from trading with Gideon's boats.",
+     "text": "Six Paatru live here. They tell newcomers that the ruin is haunted and that this is why they stay in the camp. One of them speaks a little Cyrodilic, learnt from trading with the boatmen from Gideon.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4732,7 +4732,7 @@
     },
     {
      "aspect": "faith",
-     "text": "They honour Sithis and the Hist of Low-Crown. They make a point of leaving a bowl of salt at the ruin's door since, the Paatru say, the Kothringi dead want it.",
+     "text": "They honour Sithis and the Hist of Low-Crown. The Paatru say the Kothringi dead want salt, so they always leave a bowl of it at the ruin's door.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4883,7 +4883,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Ukeel Station is a reed-thatched plank platform raised on posts above the Banujha with a fish-rack, a net-drying frame and a boat landing. Five Naka-Desh keep it.",
+     "text": "Ukeel Station is a reed-thatched plank platform raised on posts above the Banujha, with a fish-rack, a net-drying frame and a boat landing. Five Naka-Desh run it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4910,7 +4910,7 @@
     },
     {
      "aspect": "history",
-     "text": "Ukeel Station is a net-mending landing on the Banujha where the Naka-Desh river-folk meet the basin's Mine-Burners. The same few families have held it for generations and rebuild its stilts when they rot.",
+     "text": "Ukeel Station is a net-mending landing on the Banujha, where the Naka-Desh river-folk meet the Mine-Burners of the basin. The same few families have lived there for generations and rebuild its stilts when they rot.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4932,7 +4932,7 @@
     },
     {
      "aspect": "present",
-     "text": "The station is held through the year by a handful of Naka-Desh fishers, who net osheeja gar from the Banujha and trade the catch at the water's edge. They watch strangers from the platform and ask for riddles.",
+     "text": "A handful of Naka-Desh fishers live at the station through the year. They net osheeja gar from the Banujha and trade the catch at the water's edge. From the platform they watch strangers and ask for riddles.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5001,7 +5001,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The river-folk keep a chime-post at the landing for the Kothringi and the dead of the river. The river-folk go to their tree for hatching and burial, a boat-journey of several days.",
+     "text": "At the landing the river-folk tend a chime-post for the Kothringi and the dead of the river. For hatching and burial they go to their Hist tree, a boat-journey of several days.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5087,7 +5087,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Military Camp Haafingar Sons (Skyrim), is a camp of thirteen people with 27 camp pieces and no interior, so it lends tents and racks with its Nordic pieces replaced. Black Rose (Black Marsh & Valenwood) is a hamlet of three people with ruin pieces and is too bare. Ree-An-Wo (King of the Murkmire) supplies the platform: an Argonian camp of sixteen people with cypress platforms on posts, ramps and hide tents. Still to add: the reed thatch over the raised platform, the fish-rack, the net-drying frame, the landing and the chime-post.",
+     "text": "Its main source, Military Camp Haafingar Sons (Skyrim), is a camp of thirteen people with 27 camp pieces and no interior. Its tents and racks are used, with its Nordic pieces replaced. Black Rose (Black Marsh & Valenwood) is a hamlet of three people with ruin pieces and is too bare. The platform comes from Ree-An-Wo (King of the Murkmire), an Argonian camp of sixteen people with cypress platforms on posts, ramps and hide tents. Still to add: the reed thatch over the raised platform, the fish-rack, the net-drying frame, the landing and the chime-post.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5150,7 +5150,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Sakeepa Station is a reed-thatched plank platform raised on posts at a bend of the Nha Enasa channel, with a long boat-landing and poled barges moored beneath. Five Naka-Desh keep it.",
+     "text": "Sakeepa Station is a reed-thatched plank platform raised on posts at a bend of the Nha Enasa channel, with a long boat-landing and poled barges moored beneath. Five Naka-Desh live there and run it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5177,7 +5177,7 @@
     },
     {
      "aspect": "history",
-     "text": "Sakeepa Station stands at a bend of the channel east of Gideon, where the river-folk meet the boats from Gul-Tej. It is older than the Archwardens, and the same few families have rebuilt it many times.",
+     "text": "Sakeepa Station stands at a bend of the channel east of Gideon, where the river-folk meet the boats from Gul-Tej. It is older than the Archwardens, the Xeech-Leel's wardens who man the old Imperial forts as toll stations. The same few families have rebuilt it many times.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5194,7 +5194,7 @@
     },
     {
      "aspect": "present",
-     "text": "A few Naka-Desh keep the station through the year and trade goods with Gul-Tej's boats. They exchange news with every boat and know who has gone up and down the channel.",
+     "text": "A few Naka-Desh live at the station through the year and trade goods with the boatmen from Gul-Tej. They exchange news with every passing crew and know who has gone up and down the channel.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5234,7 +5234,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The five Naka-Desh fish for gar and keep the landing for Gul-Tej's boats.",
+     "text": "The five Naka-Desh fish for gar and look after the landing for the boats from Gul-Tej.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5303,7 +5303,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Crocodiles and snakes lurk under the landing. Unfamiliar boats are watched, and a hostile one is turned away by arrow.",
+     "text": "Crocodiles and snakes lurk under the landing. The river-folk watch unfamiliar boats and turn them away with arrows when they come in anger.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5349,7 +5349,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Military Camp Winterhold Imperial (Skyrim), is a camp of eleven people with 29 camp pieces and no interior; it lends tents and bedrolls. Ree-An-Wo (King of the Murkmire) supplies the platform: an Argonian camp of sixteen people with cypress platforms on posts, ramps and hide tents. No room inside is needed. Still to add: the reed thatch over the raised platform, the long landing, the fish-rack, the chime-post with its signal lamp and the moored barges.",
+     "text": "Its main source, Military Camp Winterhold Imperial (Skyrim), is a camp of eleven people with 29 camp pieces and no interior; its tents and bedrolls are used. Ree-An-Wo (King of the Murkmire) has the platform. It is an Argonian camp of sixteen people with cypress platforms on posts, ramps and hide tents. The station needs no room inside. Still to add: the reed thatch over the raised platform, the long landing, the fish-rack, the chime-post with its signal lamp and the moored barges.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5407,7 +5407,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Nahk-Zeel Station is a reed-covered plank platform raised on posts with a lamp-post, a fish-rack and a boat landing. Five Naka-Desh keep a lamp lit there for boats.",
+     "text": "Nahk-Zeel Station is a reed-covered plank platform raised on posts with a lamp-post, a fish-rack and a boat landing. Five Naka-Desh live there and tend a lamp for passing boats.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5434,7 +5434,7 @@
     },
     {
      "aspect": "history",
-     "text": "Nahk-Zeel Station stands at the northern edge of the Nha Enasa, where the channels thin out toward Gul-Tej. The Naka-Desh keep it as the place where Paatru hunters bring hides down to the river trade.",
+     "text": "Nahk-Zeel Station stands at the northern edge of the Nha Enasa, where the channels thin out toward Gul-Tej. The Naka-Desh run it as the meeting point where Paatru hunters bring hides down to the river trade.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5456,7 +5456,7 @@
     },
     {
      "aspect": "present",
-     "text": "A few Naka-Desh river-folk hold it and trade with the Paatru camps nearby, giving salt and iron for hides. They keep a lamp lit at night so boats can find the landing.",
+     "text": "A few Naka-Desh river-folk live there. They trade with the Paatru camps nearby, giving salt and iron for hides. At night they light a lamp so that boats can find the landing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5479,7 +5479,7 @@
     },
     {
      "aspect": "people",
-     "text": "Four Naka-Desh: a salt-trader, a fisher, a lamp-keeper and a girl who runs messages to the Paatru camps. They are friendly to hunters and wary of anyone who comes with a blade drawn.",
+     "text": "Four Naka-Desh: a salt-trader, a fisher, a lamp-tender and a girl who runs messages to the Paatru camps. They are friendly to hunters but wary of travellers who come with a blade drawn.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5680,7 +5680,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Teth-Kasa Station is a platform on stilts among mangrove roots, with a rope-walk and a hidden landing. Five Naka-Desh keep it out of sight of the sea.",
+     "text": "Teth-Kasa Station is a platform on stilts among mangrove roots, with a rope-walk and a hidden landing. Five Naka-Desh live there and make sure it cannot be seen from the sea.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5730,7 +5730,7 @@
     },
     {
      "aspect": "present",
-     "text": "A few Naka-Desh hold it and sell fish and reed rope to Gideon's boats. The mangroves hide it from the sea, and only people who know the channels find it.",
+     "text": "A few Naka-Desh live at the station and sell fish and reed rope to the crews of Gideon's boats. The thick mangroves stand between the station and the sea, so only people who know the channels find it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5799,7 +5799,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The river-folk set a chime-post at the landing for the Kothringi dead who lie in the mangroves nearby. The river-folk make the long trip to their tree for hatching and burial.",
+     "text": "The river-folk set a chime-post at the landing for the Kothringi dead who lie in the mangroves nearby. For hatching and burial they make the long trip to their own Hist tree.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5948,7 +5948,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Sarth-Hul Station is a plank platform raised on posts in the reed-beds with an egg-hut and a young Hist sapling ringed with stones. Four Saxhleel hold it.",
+     "text": "Sarth-Hul Station is a plank platform raised on posts in the reed-beds, with an egg-hut and a young Hist sapling ringed with stones. Four Saxhleel live there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5997,7 +5997,7 @@
     },
     {
      "aspect": "present",
-     "text": "Four Saxhleel hold the post. They hunt and tend the sapling, and tree-minders come from Helstrom to fetch sap and bring news.",
+     "text": "Four Saxhleel man the post. They hunt and tend the sapling. Tree-minders come from Helstrom to fetch sap and bring news.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6020,7 +6020,7 @@
     },
     {
      "aspect": "people",
-     "text": "Four Root-Folk: a sapling-tender, two hunters and an egg-sitter. They speak the root-talk of the great trees, and hold that visitors who lie to them are seen by the Hist.",
+     "text": "Four Root-Folk: a sapling-tender, two hunters and an egg-sitter. They speak the root-talk of the great trees and believe that the Hist sees every visitor who lies to them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6064,7 +6064,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Hist sapling at the post's heart is sacred, and its whispers guide the keepers' choices. They hatch eggs under it and bury their dead in the reed-beds beside it.",
+     "text": "The Hist sapling at the centre of the post is sacred. The four who live there say they hear it whisper and let what they hear guide their choices. They hatch eggs under it and bury their dead in the reed-beds beside it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6108,7 +6108,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The reeds hide crocodiles and snakes, and the keepers shoot at anyone who touches the sapling. Few outsiders can find the post.",
+     "text": "Crocodiles and snakes lie hidden in the reeds. The four who live at the post challenge strangers and shoot at any who touch the sapling. Few outsiders can find the post.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6152,7 +6152,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, CWAttacker Camp Whiterun (Skyrim), gives its spot and a small camp layout with no interior; its Nordic pieces are replaced, so the station is built from the pool. Ree-An-Wo (King of the Murkmire) supplies the cypress platforms on posts, ramps and hide tents, and the egg-hut's room is added as the Egg Tender's Quarters interior from Seekhat Yol (King of the Murkmire). Still to add: the drying rack and the young Hist sapling ringed with stones.",
+     "text": "Its main source is CWAttacker Camp Whiterun (Skyrim), which has its spot and a small camp layout with no interior. Its Nordic pieces are replaced, so the station is built from the pool. Ree-An-Wo (King of the Murkmire) has the cypress platforms on posts, ramps and hide tents that the station uses, and the egg-hut's room is added as the Egg Tender's Quarters interior from Seekhat Yol (King of the Murkmire). Still to add: the drying rack and the young Hist sapling ringed with stones.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6198,7 +6198,7 @@
     },
     {
      "kind": "communion",
-     "detail": "the Hist's communion: Hide in the Reeds (unseen and silent for 30 seconds, broken by any act), given once by the station's keeper for a deed: a hunter is lost in the reeds, hurt, among crocodiles and snakes; find him, heal him or give him a potion, and he walks home",
+     "detail": "the Hist's communion Hide in the Reeds (unseen and silent for 30 seconds, broken by any act), given once by the Saxhleel who runs the station for a deed. A hunter is lost in the reeds, hurt, among crocodiles and snakes. The player finds him and heals him or gives him a potion, and then he walks home.",
      "count": 1
     }
    ]
@@ -6220,7 +6220,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Olaxa Station is a plank platform raised on posts with a long drying rack, a thatched egg-hut and a landing hidden in the grass. Four Saxhleel hold it.",
+     "text": "Olaxa Station is a plank platform raised on posts, with a long drying rack, a thatched egg-hut and a landing hidden in the grass. Four Saxhleel live and work there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6246,7 +6246,7 @@
     },
     {
      "aspect": "history",
-     "text": "Olaxa Station is a Root-Folk stilt post in the northern reeds of the Banujha Basin, near the Mine-Burners' land. The interior tribes never left these reeds, and the Root-Folk have kept a post here as long as they have traded fish for the Mine-Burners' metal.",
+     "text": "Olaxa Station is a Root-Folk stilt post in the northern reeds of the Banujha Basin, near the Mine-Burners' land. The interior tribes never left these reeds. The Root-Folk have had a post here for as long as they have traded fish for the Mine-Burners' metal.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6275,7 +6275,7 @@
     },
     {
      "aspect": "present",
-     "text": "Four Saxhleel keep the post and trade quietly with the basin tribes. They tend a clutch of eggs in the egg-hut and say little to anyone.",
+     "text": "Four Saxhleel run the post and trade quietly with the basin tribes. They tend a clutch of eggs in the egg-hut. They say little to visitors.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6297,7 +6297,7 @@
     },
     {
      "aspect": "people",
-     "text": "Four Root-Folk: an egg-tender, two hunters and a rack-keeper. They are watchful of the Mine-Burner tribes, who think of the basin as theirs.",
+     "text": "Four Root-Folk: an egg-tender, two hunters and a Saxhleel who tends the drying rack. They are watchful of the Mine-Burner tribes, who think of the basin as theirs.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6341,7 +6341,7 @@
     },
     {
      "aspect": "faith",
-     "text": "They keep a clutch hearth in the egg-hut and carry hatchlings to a Hist when the eggs come. Their dead go back by boat to their home tree.",
+     "text": "In the egg-hut there is a clutch hearth. When the eggs come, the Root-Folk carry the hatchlings to a Hist. Their dead go back by boat to their home tree.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6429,7 +6429,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Saerings Watch (Dragonborn), gives only its spot, being a Nordic tower whose Nordic pieces are replaced, so Olaxa Station is built from the pool. Ree-An-Wo (King of the Murkmire) supplies the cypress platforms on posts, and the egg-hut's room is added as the Egg Tender's Quarters interior from Seekhat Yol (King of the Murkmire). Still to add: the thatch roof of the egg-hut from Seekhat Yol's thatch house piece, the long drying rack and the hidden landing.",
+     "text": "Its main source, Saerings Watch (Dragonborn), is a Nordic tower; only its spot is used, because its Nordic pieces are replaced and Olaxa Station is built from the pool. The cypress platforms on posts come from Ree-An-Wo (King of the Murkmire), and the egg-hut's room is added as the Egg Tender's Quarters interior from Seekhat Yol (King of the Murkmire). Still to add: the thatch roof of the egg-hut from Seekhat Yol's thatch house piece, the long drying rack and the hidden landing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6492,7 +6492,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Zul-Meeka Station is a plank platform raised on posts at the swamp's edge with an egg-hut and a lookout post. Four Saxhleel hold it.",
+     "text": "Zul-Meeka Station is a plank platform raised on posts at the swamp's edge, with an egg-hut and a lookout post. Four Saxhleel are stationed there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6518,7 +6518,7 @@
     },
     {
      "aspect": "history",
-     "text": "Zul-Meeka Station stands on the south-east edge of the Banujha Basin, near an empty Lilmothiit den and the abandoned village of Meris-Keth. The Root-Folk keep it so the Mine-Burners' sap-gatherers have somewhere to rest near the dead village's sick Hist.",
+     "text": "Zul-Meeka Station stands on the south-east edge of the Banujha Basin, near an empty Lilmothiit den and the abandoned village of Meris-Keth. The Root-Folk run it so that the Mine-Burners' sap-gatherers have somewhere to rest near the sick Hist of the dead village.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6547,7 +6547,7 @@
     },
     {
      "aspect": "present",
-     "text": "Four Saxhleel hold the post and keep watch on the empty den and the abandoned village. They warn anyone heading for Meris-Keth about the smugglers who use it.",
+     "text": "Four Saxhleel live at the post and watch the empty den and the abandoned village. They warn travellers heading for Meris-Keth about the smugglers who use it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6616,7 +6616,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The post has a clutch hearth but no Hist of its own; its keepers carry hatchlings to a village tree. They leave a share of the first catch at the village's old shrine.",
+     "text": "The post has a clutch hearth but no Hist of its own, so the Root-Folk who live there carry their hatchlings to a village tree. They leave a share of the first catch at the village's old shrine.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6660,7 +6660,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Giant snakes hunt round the post, and the smugglers at Meris-Keth shoot at anyone who comes too near.",
+     "text": "Giant snakes hunt round the post. The smugglers at Meris-Keth challenge strangers and shoot at those who come too near.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6705,7 +6705,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Meekos Shack (Skyrim), gives only its spot and a tiny homestead hut, with no interior, so the station is built from the pool. Ree-An-Wo (King of the Murkmire) supplies the Argonian cypress platforms on posts, and the egg-hut's room is added as the Egg Tender's Quarters interior from Seekhat Yol (King of the Murkmire). Still to add: the egg-hut, the lookout post and the landing.",
+     "text": "Its main source is Meekos Shack (Skyrim). Only its spot and a tiny homestead hut with no interior come from it, so the station is built from the pool. Ree-An-Wo (King of the Murkmire) has the Argonian cypress platforms on posts, and the egg-hut's room is added as the Egg Tender's Quarters interior from Seekhat Yol (King of the Murkmire). Still to add: the egg-hut, the lookout post and the landing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6761,7 +6761,7 @@
    "siting": "riverbank",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Banu-Veeth Post is a small watch post in the Banujha Basin. It stands on the water at the south of the basin, covering the channel toward Soulrest.",
+   "summary": "Banu-Veeth Post is a small watch post in the Banujha Basin. It stands on the water at the south of the basin, and its watchers guard the channel toward Soulrest.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6794,7 +6794,7 @@
     },
     {
      "aspect": "history",
-     "text": "Banu-Veeth Post is a Mine-Burner watch post at the south of the Banujha Basin, covering the water toward Soulrest. The tribes who burned the Imperial mines in 3E 427 set the first watch here against Soulrest's diggers.",
+     "text": "Banu-Veeth Post is a Mine-Burner watch post at the south of the Banujha Basin, and from it the watchers can see across the water toward Soulrest. The tribes who burned the Imperial mines in 3E 427 set the first watch here against Soulrest's diggers.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6812,7 +6812,7 @@
     },
     {
      "aspect": "present",
-     "text": "A few Mine-Burner tribesmen hold the post year-round, watching for boats from Soulrest and the coast. They stop every boat and take a toll of salt or iron.",
+     "text": "A few Mine-Burner tribesmen live at the post all year, watching for boats from Soulrest and the coast. They stop every boat and take a toll of salt or iron.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6834,7 +6834,7 @@
     },
     {
      "aspect": "people",
-     "text": "Six Mine-Burner Argonians: three watchers, a ferryman, a cook and a boy who runs messages to the basin. They are hostile to anyone from the coast.",
+     "text": "Six Mine-Burner Argonians: three watchers, a ferryman, a cook and a boy who runs messages to the basin. They are hostile to those who come from the coast.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6962,7 +6962,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Military Camp Pale Sons (Skyrim), gives its spot and a small camp layout with no interior; its Nordic pieces are replaced, so the post is built from the pool. Ree-An-Wo (King of the Murkmire) supplies cypress platforms on posts, and plank walkways and platform bridges come from Seekhat Yol (King of the Murkmire); the post needs no room inside. Still to add: the lookout platform, the long landing, the toll chain, the lean-to of salt sacks and the fang charm.",
+     "text": "Its main source, Military Camp Pale Sons (Skyrim), has the spot and a small camp layout with no interior. Its Nordic pieces are replaced, so the post is built from the pool. The cypress platforms on posts are from Ree-An-Wo (King of the Murkmire), and the plank walkways and platform bridges come from Seekhat Yol (King of the Murkmire). The post needs no room inside. Still to add: the lookout platform, the long landing, the toll chain, the lean-to of salt sacks and the fang charm.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7020,7 +7020,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Jal-Resh Post is a plank post raised on posts at a channel bend with a lookout tower, a signal horn and two war-canoes drawn up at the landing. Six Mine-Burners keep the watch here.",
+     "text": "Jal-Resh Post is a plank post raised on posts at a channel bend, with a lookout tower, a signal horn and two war-canoes drawn up at the landing. Six Mine-Burners stand watch here.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7046,7 +7046,7 @@
     },
     {
      "aspect": "history",
-     "text": "Jal-Resh Post is a Mine-Burner watch post on the water between Jarecai and Kharaxos. The tribes built it to keep diggers off the burned mine ground between the two towns.",
+     "text": "Jal-Resh Post is a Mine-Burner watch post on the water between Jarecai and Kharaxos. The tribes built it to stop diggers from reaching the burned mine ground between the two towns.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7064,7 +7064,7 @@
     },
     {
      "aspect": "present",
-     "text": "A few Mine-Burner tribesmen hold the post and watch the channel for diggers heading for the ruins. They turn back anyone who cannot give a reason.",
+     "text": "A few Mine-Burner tribesmen man the post and watch the channel for diggers heading for the ruins. They turn back every traveller who cannot give a reason.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7174,7 +7174,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Bow-watchers cover the channel, and a signal horn hangs at the lookout tower. Ruin-diggers who ignore the warning are shot.",
+     "text": "Watchers with bows stand over the channel, and a signal horn hangs at the lookout tower. The watchers shoot ruin-diggers who ignore the warning.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7196,7 +7196,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A watch-leader who needs a message carried to Jarecai by word of mouth, a wrecked boat in the channel or a stranger held for digging.",
+     "text": "A watch-leader who needs a message carried to Jarecai by word of mouth, a wrecked boat in the channel or a stranger whom the watchers have caught digging and will not let go.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7214,7 +7214,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Military Camp Hjaalmarch Sons (Skyrim), gives its spot and a small camp layout with no interior; its Nordic pieces are replaced, so the post is built from the pool. Ree-An-Wo (King of the Murkmire) supplies the Argonian cypress platforms on posts at the channel bend; no room inside is needed. Still to add: the lookout tower with its signal horn, the landing and the two war-canoes.",
+     "text": "Its main source is Military Camp Hjaalmarch Sons (Skyrim), with its spot and a small camp layout but no interior. Because its Nordic pieces are replaced, the post is built from the pool. The Argonian cypress platforms on posts at the channel bend come from Ree-An-Wo (King of the Murkmire), and the post needs no room inside. Still to add: the lookout tower with its signal horn, the landing and the two war-canoes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7298,7 +7298,7 @@
     },
     {
      "aspect": "history",
-     "text": "Xul-Banu Post is a Mine-Burner watch post on the basin's north-west edge, where the basin's water meets the Naka-Desh channels. It has grown with the river trade from Gul-Tej, whose boats pay it a toll.",
+     "text": "Xul-Banu Post is a Mine-Burner watch post on the basin's north-west edge, where the basin's water meets the Naka-Desh channels. The post has grown with the river trade from Gul-Tej, and the crews of the boats from Gul-Tej pay its watchers a toll.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7326,7 +7326,7 @@
     },
     {
      "aspect": "present",
-     "text": "A few Mine-Burner tribesmen hold the post and watch the border with Nha Enasa. They trade with the Naka-Desh across the water but admit travellers to the basin only with leave.",
+     "text": "A few Mine-Burner tribesmen live at the post and watch the border with Nha Enasa. They trade with the Naka-Desh across the water, but they let travellers into the basin only with leave.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7370,7 +7370,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The watchers keep the Nha Enasa border and take a small toll on caravans.",
+     "text": "The watchers guard the Nha Enasa border and take a small toll on caravans.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7392,7 +7392,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The watchers were hatched under Jarecai's Hist and go back to it to lay and to bury, a two-day paddle across the Banujha. Burn-marks on the gate honour the burned mine-mouths.",
+     "text": "The watchers were hatched under Jarecai's Hist and go back to it to lay and to bury, a two-day paddle across the Banujha. They burned marks into the gate in honour of the burned mine-mouths.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7476,7 +7476,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Military Camp Reach Imperial (Skyrim), is a small Imperial camp with sixteen people, camp pieces and a fort piece, and no interior; it lends the gate-tower ground. No room inside is needed. Ree-An-Wo (King of the Murkmire) is the alternate that supplies the cypress platforms on posts. Still to add: the gate-tower, the trading float, the burn-marks on the gate and the cache under the platform.",
+     "text": "Its main source, Military Camp Reach Imperial (Skyrim), is a small Imperial camp with sixteen people, camp pieces and a fort piece, and no interior. The gate-tower ground comes from it. No room inside is needed. Ree-An-Wo (King of the Murkmire) is the alternate, with the cypress platforms on posts. Still to add: the gate-tower, the trading float, the burn-marks on the gate and the cache under the platform.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7527,7 +7527,7 @@
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Deshaa Post is a small watch post in the Banujha Basin. It stands at the south-west basin edge, covering the road toward Soulrest and Chasepoint.",
+   "summary": "Deshaa Post is a small watch post in the Banujha Basin. It stands at the south-west edge of the basin, and its watchers guard the road toward Soulrest and Chasepoint.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -7560,7 +7560,7 @@
     },
     {
      "aspect": "history",
-     "text": "Deshaa Post is a Mine-Burner watch post at the basin's south-west edge, covering the road toward Soulrest and Chasepoint. The tribes set it there to decide who uses the road out of their basin.",
+     "text": "Deshaa Post is a Mine-Burner watch post at the basin's south-west edge, beside the road toward Soulrest and Chasepoint. The tribes set it there to decide who uses the road out of their basin.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7578,7 +7578,7 @@
     },
     {
      "aspect": "present",
-     "text": "A few Mine-Burner tribesmen hold the post, watching the road and taking toll from carts. They are known on the road for fair, hard bargaining.",
+     "text": "A few Mine-Burner tribesmen man the post. They watch the road and take toll from carts. Carters on the road know them for fair, hard bargaining.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7600,7 +7600,7 @@
     },
     {
      "aspect": "people",
-     "text": "Six Mine-Burner Argonians: a toll-keeper, three watchers, a smith who mends axles and a boy with a horn. They know the carters of the road by name.",
+     "text": "Six Mine-Burner Argonians: one who takes the toll, three watchers, a smith who mends axles and a boy with a horn. They know the carters of the road by name.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7644,7 +7644,7 @@
     },
     {
      "aspect": "faith",
-     "text": "These watchers belong to Jarecai's Hist; a death at the post means a long carry inland for the body. A fang-charm is nailed over the toll gate.",
+     "text": "These watchers belong to Jarecai's Hist, so when one of them dies at the post, the others must carry the body a long way inland. A fang-charm is nailed over the toll gate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7732,7 +7732,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Military Camp Rift Imperial (Skyrim), is a camp of thirteen people with mine and camp pieces and no interior; its Nordic pieces are replaced. Ree-An-Wo (King of the Murkmire) fits as the alternate for the Argonian cypress platforms on posts. No room inside is needed. Still to add: the toll gate, the lookout, the wagon yard, the raised causeway and the fang-charm over the gate.",
+     "text": "Its main source is Military Camp Rift Imperial (Skyrim), a camp of thirteen people with mine and camp pieces and no interior. Although the camp is Imperial, its pieces are of Skyrim's Nordic make, and they are replaced. Ree-An-Wo (King of the Murkmire) fits as the alternate for the Argonian cypress platforms on posts. No room inside is needed. Still to add: the toll gate, the lookout, the wagon yard, the raised causeway and the fang-charm over the gate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7794,7 +7794,7 @@
    "siting": "riverbank",
    "danger_band_id": "D1",
    "importance": 4,
-   "summary": "Jarecai is the seat of the Mine-Burner tribes of the Banujha Basin, a fortified stilt town on the water behind Soulrest. It is the hold over Soulrest's hatching grounds and the heart of the tribes that burned the Imperial mines.",
+   "summary": "Jarecai is the seat of the Mine-Burner tribes of the Banujha Basin, a fortified stilt town on the water behind Soulrest. The tribes who rule from Jarecai have charge of Soulrest's hatching grounds. The town is the home of the tribes that burned the Imperial mines.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -7852,7 +7852,7 @@
     },
     {
      "aspect": "present",
-     "text": "About 13 people live in tiered halls behind a palisade of stakes. The elders judge disputes, take a toll from Soulrest Argonians who come inland to the hatching grounds and use the grounds as a lever on the port.",
+     "text": "About 13 people live in tiered halls behind a palisade of stakes. The elders judge disputes and take a toll from the Soulrest Argonians who come inland to the hatching grounds. Because the people of the port need those grounds, the elders can press Soulrest to do as they wish.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7915,7 +7915,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Sithis and the nearest Hist to Soulrest, which the townsfolk guard; burning is a rite, and the burned mine-mouths are shrines.",
+     "text": "The townsfolk worship Sithis and guard the Hist that stands nearest to Soulrest. Burning is one of their rites. The mine-mouths that the tribes burned are now shrines.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7969,7 +7969,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Safe for the tribes' friends; strangers from the coast are questioned and sometimes held. Outlying posts are hostile.",
+     "text": "The town is safe for the tribes' friends. The townsfolk challenge strangers from the coast, question them and sometimes lock them up. The watchers at the outlying posts are hostile.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8020,7 +8020,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Nyhus (Nyhus), is a walled town of 340 buildings whose ten interiors hold a fort, a smithy, an inn and houses, so it lends the fortified ground, the council hall (the fort) and the smith's yard. Its Imperial and Nordic pieces are replaced with Argonian stilt halls from King of the Murkmire, and Murkwood (Black Marsh & Valenwood) is the alternate for the landings. Still to add: the tiered stilt halls, the stake palisade, the scorched mine timbers and the Hist.",
+     "text": "Its main source is Nyhus (Nyhus), a walled town of 340 buildings with ten interiors, among them a fort, a smithy, an inn and houses. From Nyhus come the fortified ground, the council hall (the fort) and the smith's yard. Its Imperial and Nordic pieces are replaced with Argonian stilt halls from King of the Murkmire, and Murkwood (Black Marsh & Valenwood) is the alternate for the landings. Still to add: the tiered stilt halls, the stake palisade, the scorched mine timbers and the Hist.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8080,7 +8080,7 @@
     },
     {
      "kind": "shrine-blessing",
-     "detail": "the Hist at Jarecai: drinking its sap cures disease and gives Waterbreathing for eight hours",
+     "detail": "the Hist at Jarecai, whose sap cures disease when drunk and gives Waterbreathing for eight hours",
      "count": 1
     },
     {
@@ -8090,17 +8090,17 @@
     },
     {
      "kind": "trader-spells",
-     "detail": "the fire-keeper: Fire Rune, Firebolt, Fireball",
+     "detail": "the tender of the sacred fire: Fire Rune, Firebolt, Fireball",
      "count": 1
     },
     {
      "kind": "trainer",
-     "detail": "Destruction, Journeyman trainer, the fire-keeper",
+     "detail": "Destruction, Journeyman trainer, the tender of the sacred fire",
      "count": 1
     },
     {
      "kind": "communion",
-     "detail": "the Hist's communion: Ring of Fire (a ring of flame round you for 30 seconds burns whoever crosses it), given once by the elders for a deed: take a young warrior's trial at the burned mine; fight its champion until he yields",
+     "detail": "the Hist's communion Ring of Fire (for 30 seconds a ring of flame burns round the player and sets alight whoever crosses it), given once by the elders for a deed. The player takes a young warrior's trial at the burned mine and fights its champion until he yields.",
      "count": 1
     }
    ]
@@ -8115,14 +8115,14 @@
    "siting": "riverbank",
    "danger_band_id": "D1",
    "importance": 3,
-   "summary": "Kharaxos is a Mine-Burner town on the east of the Banujha Basin, its name a leftover from the Kothringi who held the shore, which the tribes never changed. It trades with Kothringi-named towns of the interior.",
+   "summary": "Kharaxos is a Mine-Burner town on the east of the Banujha Basin. Its name is a leftover from the Kothringi who once lived along the shore, and the tribes never changed it. Its people trade with the interior towns that still bear Kothringi names.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A fortified town of stilt halls on the basin's eastern shore, the tribes' gateway to the Chime-Keepers' towns toward Blackrose.",
+     "text": "A fortified town of stilt halls on the basin's eastern shore. From here the tribes travel on to the towns of the Chime-Keepers toward Blackrose.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8149,7 +8149,7 @@
     },
     {
      "aspect": "history",
-     "text": "Kharaxos bears a name older than the Mine-Burners, from the Kothringi who held the basin's east shore before the Knahaten Flu. The tribes who settled there after the Flu kept the name, as Argonian resettlers did across the old Kothringi country.",
+     "text": "Kharaxos bears a name older than the Mine-Burners, from the Kothringi who lived on the basin's east shore before the Knahaten Flu. The tribes who settled there after the Flu left the name as it was, as Argonian resettlers did across the old Kothringi country.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8227,7 +8227,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Kharaxos trades salvaged mine metal and fish in a river market on the basin's eastern shore.",
+     "text": "The townsfolk of Kharaxos trade salvaged mine metal and fish in a river market on the basin's eastern shore.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8362,7 +8362,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Murkwood (Black Marsh & Valenwood), is a town of thirty people with 116 dock pieces and one ship interior, a ship's hold of crates and barrels that serves as the metal-trader's store. Alten Meerhleel (King of the Murkmire) is the alternate, with painted plank houses raised over the water that serve as the stilt halls and three interiors (a dockmaster's house, a general store and a bunkhouse). Murkwood's Nordic houses are replaced with Alten Meerhleel's painted plank stilt houses, and its Orc pieces with the cypress palisade of Root Whisper Village (King of the Murkmire), scorched. Still to add: the stilt halls, the scorched palisade, the tin chimes on the market posts, the spoil heaps and the smelter.",
+     "text": "Its main source, Murkwood (Black Marsh & Valenwood), is a town of thirty people with 116 dock pieces. It has one ship interior, a ship's hold of crates and barrels, which serves as the metal-trader's store. Alten Meerhleel (King of the Murkmire) is the alternate. It has painted plank houses raised over the water, which serve as the stilt halls, and three interiors (a dockmaster's house, a general store and a bunkhouse). Murkwood's Nordic houses are replaced with Alten Meerhleel's painted plank stilt houses. Its Orc pieces are replaced with the cypress palisade of Root Whisper Village (King of the Murkmire), scorched. Still to add: the stilt halls, the scorched palisade, the tin chimes on the market posts, the spoil heaps and the smelter.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8439,7 +8439,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A hamlet of stilt houses with stone footings, kept by Argonians who resettled Kothringi-named places after 2E 560.",
+     "text": "A hamlet of stilt houses with stone footings, home to Argonians who resettled Kothringi-named places after 2E 560.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8465,7 +8465,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Kothringi named the place, and the Argonians who resettled it after the Knahaten Flu kept the name, as they did across the old Kothringi towns.",
+     "text": "The Kothringi named the place. The Argonians who resettled it after the Knahaten Flu did not change the name, as was their way across the old Kothringi towns.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8671,7 +8671,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Brodir Grove (Dragonborn), gives its spot and a few mine pieces and one person, with no interior; its Nordic pieces are replaced, so Oeneas is built from the pool. Ree-An-Wo (King of the Murkmire) supplies the Argonian hamlet pieces, and the chime-smith's hut interior is added from Root Whisper Village (King of the Murkmire). Still to add: the stilt houses, from the painted plank houses of Alten Meerhleel (King of the Murkmire), set on stone footings, the long landing, the forge and the chimes on every eave.",
+     "text": "Its main source, Brodir Grove (Dragonborn), has its spot, a few mine pieces and one person, and no interior. Its Nordic pieces are replaced, so Oeneas is built from the pool. The Argonian hamlet pieces are from Ree-An-Wo (King of the Murkmire), and the chime-smith's hut interior is added from Root Whisper Village (King of the Murkmire). Still to add: the stilt houses, from the painted plank houses of Alten Meerhleel (King of the Murkmire), set on stone footings, the long landing, the forge and the chimes on every eave.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8726,14 +8726,14 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Redtimber Camp is a small timber camp at the basin's south edge, worked for Soulrest's merchant council. It cuts red mangrove and stacks the logs at a landing on the channel.",
+   "summary": "Redtimber Camp is a small timber camp at the basin's south edge, worked for Soulrest's merchant council. Its loggers cut red mangrove and stack the logs at a landing on the channel.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "A logging camp of a few huts and a log-landing, cutting for Soulrest's merchant council.",
+     "text": "A logging camp of a few huts and a log-landing. The loggers cut timber for Soulrest's merchant council.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8751,7 +8751,7 @@
     },
     {
      "aspect": "history",
-     "text": "The tribes burned Soulrest's timber concessions in 3E 427. This camp is a small one the Mine-Burners allow, because it cuts only the red mangrove at the basin's edge and pays them for it.",
+     "text": "The tribes burned Soulrest's timber concessions in 3E 427. The Mine-Burners allow this one small camp, because its loggers cut only the red mangrove at the basin's edge and pay the tribes for it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8937,7 +8937,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Solitude Sawmill (Skyrim), is a Nordic sawmill with one interior and five people; its Nordic pieces are replaced and it lends the lumber mill and water-wheel pieces, and its one interior of sawmill wall and column pieces and crates serves as the foreman's hut. The Lady Padomay (King of the Murkmire) fits the style better: a plank travel ship with cabin interiors of crates, barrels and a table, and dock and platform pieces, though it is no mill. Still to add: the log huts, the skid-road, the piled red logs and the chest in the foreman's hut.",
+     "text": "Its main source is Solitude Sawmill (Skyrim), a Nordic sawmill with one interior and five people. Its Nordic pieces are replaced, but its lumber mill and water-wheel pieces are used, and its one interior, of sawmill wall and column pieces and crates, serves as the foreman's hut. The Lady Padomay (King of the Murkmire) fits the style better, though it is no mill. It is a plank travel ship with cabin interiors of crates, barrels and a table, and it has dock and platform pieces. Still to add: the log huts, the skid-road, the piled red logs and the chest in the foreman's hut.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8993,7 +8993,7 @@
    "id": "abandoned-village-m10-m100",
    "name": "Meris-Keth",
    "status": "abandoned",
-   "held_by": "No one",
+   "held_by": "No tribe; abandoned",
    "population": 0,
    "footprint_radius_m": 60,
    "siting": "swamp",
@@ -9006,7 +9006,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A Mine-Burner village of tiered timber halls on stilts around a dying Hist. Its people left, Khajiit smugglers moved in and the dead its people never staked walk the walkways.",
+     "text": "A Mine-Burner village of tiered timber halls on stilts around a dying Hist. Its people left and Khajiit smugglers moved in. The villagers never staked their dead, and those dead now walk the walkways.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9064,7 +9064,7 @@
     },
     {
      "aspect": "present",
-     "text": "No tribe holds it. A crew of Khajiit smugglers who bring moon sugar up from the coast store it in the dry halls, and the Mine-Burners stay away from the sick tree.",
+     "text": "No tribe lives here now. A crew of Khajiit smugglers who bring moon sugar up from the coast store it in the dry halls. The Mine-Burners stay away from the sick tree.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9093,7 +9093,7 @@
     },
     {
      "aspect": "people",
-     "text": "The village is uninhabited. Six or seven Khajiit smugglers stay in the two soundest halls, and the rest of the village belongs to the dead.",
+     "text": "The village is uninhabited. Six or seven Khajiit smugglers stay in the two soundest halls, and only the dead walk the rest of the village.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9215,7 +9215,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The smugglers fight anyone who comes near their stores, and the unstaked dead rise from the water under the walkways at night. Slaughterfish feed in the deep water under the walkways.",
+     "text": "The smugglers fight intruders who come near their stores. At night the unstaked dead rise from the water under the walkways, and slaughterfish feed in the deep water there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9273,7 +9273,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Root Whisper Village (King of the Murkmire), is an Argonian village of eight hut interiors on tiers joined by walkways; here it stands empty and rotting with its huts unroofed. Its treeminder's hut serves as the headman's hall. Unlike Noota Nara, which keeps Root Whisper lived in behind rebuilt walls, Meris-Keth drops the palisade and the people and keeps only the tiers of halls round a dead Hist. Still to add: the leafless Hist in a root-hut, the smugglers' sacks of moon sugar and the clan carvings.",
+     "text": "Its main source, Root Whisper Village (King of the Murkmire), is an Argonian village of eight hut interiors on tiers joined by walkways. Here the village stands empty and rotting, with its huts unroofed. Its treeminder's hut serves as the headman's hall. Noota Nara also comes from Root Whisper, lived in behind rebuilt walls. Meris-Keth has no palisade and no people, only the tiers of halls round a dead Hist. Still to add: the leafless Hist in a root-hut, the smugglers' sacks of moon sugar and the clan carvings.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9330,13 +9330,13 @@
    "id": "lilmothiit-ruin-m6-m97",
    "name": "Ra'tal Den",
    "status": "ruined",
-   "held_by": "No one",
+   "held_by": "Uninhabited",
    "population": 0,
    "footprint_radius_m": 40,
    "siting": "inland",
    "danger_band_id": "D5",
    "importance": 2,
-   "summary": "Ra'tal Den is a ruined turf-and-leaf dome of the Lilmothiit, the fox-folk who held the southern coast.",
+   "summary": "Ra'tal Den is a ruined turf-and-leaf dome of the Lilmothiit, the fox-folk who once lived along the southern coast.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -9366,7 +9366,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Lilmothiit once held the southern coast and founded Lilmoth and Blackrose. Over generations they withdrew inland toward Blackrose, and the Knahaten Flu finished those who were left; this den was abandoned in that long withdrawal.",
+     "text": "The Lilmothiit once lived along the southern coast and founded Lilmoth and Blackrose. Over generations they withdrew inland toward Blackrose, and the Knahaten Flu killed those who were left. They abandoned this den during that long withdrawal.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -9436,7 +9436,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Once a camp of the fox-folk, it now offers scraps of fox-kite fabric and bone-charms to those who dig.",
+     "text": "The den was once a camp of the fox-folk. Diggers now find scraps of fox-kite fabric and bone-charms there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9557,7 +9557,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, AHO (Dwarfsphere), gives only its spot, being a Dwemer sphere-ruin whose Dwemer and Nordic pieces are all replaced, so the den is built from the pool. Haj-Uxith (King of the Murkmire) lends its Argonian ruin pieces and its one interior, which serves as the dome's passages and hearth chamber. Still to add: the grass-covered dome above it from Argonian camp pieces, the hearth ring, the orange paper charms and the pools. Unlike Kitsa Burrow, which is buried in dune sand with smugglers' tunnels, and Haxtil-Meht Spire, which is drowned, it is a grassed dome on open ground with its hearth chamber and pools.",
+     "text": "Its main source, AHO (Dwarfsphere), is a Dwemer sphere-ruin. Only its spot is used, because its Dwemer and Nordic pieces are all replaced and the den is built from the pool. The Argonian ruin pieces come from Haj-Uxith (King of the Murkmire), and its one interior serves as the dome's passages and hearth chamber. Still to add: the grass-covered dome above it from Argonian camp pieces, the hearth ring, the orange paper charms and the pools. Kitsa Burrow is buried in dune sand with smugglers' tunnels, and Haxtil-Meht Spire is drowned, but this den is a grassed dome on open ground with its hearth chamber and pools.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9750,7 +9750,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Prize cargoes taken from the Topal Bay Company's ships, stored in Kelp-Mouth Cave and sold up Bramman's river at Alten Corimont.",
+     "text": "The pirates take prize cargoes from the Topal Bay Company's ships, store them in Kelp-Mouth Cave and sell them up Bramman's river at Alten Corimont.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9767,7 +9767,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The crews swear by a figurehead set at the head of the stair. The small Nine shrine of the old retreat still stands, and nobody tends it.",
+     "text": "The crews swear by a figurehead set at the head of the stair. The small Nine shrine of the old retreat still stands, untended.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9829,7 +9829,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The crews attack strangers who land without the Brethren's word. A member of Bramman's Brethren is let in, and the crews are at peace with the player once they join.",
+     "text": "The crews attack strangers who land without the Brethren's word. They let members of Bramman's Brethren come ashore. When the player joins the Brethren, the crews make peace with the player.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9882,7 +9882,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Waylayer's Watch (Wyrmstooth), is a small Imperial tower on the water with camp pieces, fifteen people and no interior, which suits the pirates' tower and their camp on the island's rise. Stendarrs Beacon (Skyrim) is a bare Imperial tower with shrine pieces and serves for the old Nine shrine. The view-house, the captain's house, needs one room, added as a hut interior from Seekhat Yol (King of the Murkmire). Waylayer's Watch's Nordic timber and camp pieces are replaced with the Imperial wall and tower pieces of Cracked Tusk (Skyrim) for the tower, and with Seekhat Yol's plank platforms for the pirates' camp. Still to add: the view-house with its verandah, the stair of rough stone, the figurehead at its head and the landing for the Brethren's boat.",
+     "text": "Its main source, Waylayer's Watch (Wyrmstooth), is a small Imperial tower on the water with camp pieces, fifteen people and no interior. It suits the pirates' tower and their camp on the island's rise. Stendarrs Beacon (Skyrim) is a bare Imperial tower with shrine pieces and serves for the old Nine shrine. The view-house, the captain's house, needs one room, added as a hut interior from Seekhat Yol (King of the Murkmire). The Nordic timber and camp pieces of Waylayer's Watch are replaced: for the tower with the Imperial wall and tower pieces of Cracked Tusk (Skyrim), and for the pirates' camp with Seekhat Yol's plank platforms. Still to add: the view-house with its verandah, the stair of rough stone, the figurehead at its head and the landing for the Brethren's boat.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9949,7 +9949,7 @@
    "id": "cave-m32-m92",
    "name": "Kelp-Mouth Cave",
    "status": "occupied",
-   "held_by": "Bramman's Brethren: the crew of their prize store",
+   "held_by": "Bramman's Brethren, whose crew guard their prize store",
    "population": 6,
    "footprint_radius_m": 30,
    "siting": "coast",
@@ -10207,7 +10207,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The store crew fight anyone who comes in without the Brethren's word, and the flooded inner chamber is a long swim with slaughterfish in it. A member of Bramman's Brethren is let in, and the crews are at peace with the player once they join.",
+     "text": "The crew who guard the store fight intruders who come in without the Brethren's word. The flooded inner chamber is a long swim, with slaughterfish in the water. The crew let members of Bramman's Brethren in. After the player joins the Brethren, the crews are at peace with the player.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10338,7 +10338,7 @@
    "id": "shipwreck-m30-m91",
    "name": "The Grey Heron",
    "status": "sunken",
-   "held_by": "No one: salvagers visit it",
+   "held_by": "Unclaimed; salvagers visit it",
    "population": 0,
    "footprint_radius_m": 30,
    "siting": "seabed",
@@ -10491,7 +10491,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Its hold still holds Cyrodiilic wine casks and iron bars, and the divers have brought up a few.",
+     "text": "Cyrodiilic wine casks and iron bars still lie in the ship's hold, and the divers have brought up a few.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10666,7 +10666,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Wreck of the Winter Sparrow (Wyrmstooth), is a bare wreck of nineteen ship pieces with no interior and lends the broken hull and ribs. Icerunner (Skyrim) is a larger wreck of 214 ship pieces with a ship's hold interior, which serves as the hold and the stern cabin; its Nordic ship pieces are replaced. Still to add: the weed on the ribs, the stern post with the Dibella charm, the casks, the iron bars and the captain's chest.",
+     "text": "Its main source, Wreck of the Winter Sparrow (Wyrmstooth), is a bare wreck of nineteen ship pieces with no interior, and its broken hull and ribs are used. Icerunner (Skyrim) is a larger wreck of 214 ship pieces with a ship's hold interior, which serves as the hold and the stern cabin; its Nordic ship pieces are replaced. Still to add: the weed on the ribs, the stern post with the Dibella charm, the casks, the iron bars and the captain's chest.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10717,7 +10717,7 @@
    "id": "shipwreck-m36-m95",
    "name": "The Sallow Anne",
    "status": "sunken",
-   "held_by": "No one: salvagers visit it",
+   "held_by": "Unclaimed; salvagers visit it",
    "population": 0,
    "footprint_radius_m": 30,
    "siting": "seabed",
@@ -10776,7 +10776,7 @@
     },
     {
      "aspect": "present",
-     "text": "Divers from Aphon and Soulrest have searched the wreck, and the Kelp-Mouth crew still look for the captain's strongbox, that has never been found.",
+     "text": "Divers from Aphon and Soulrest have searched the wreck. The Kelp-Mouth crew are still looking for the captain's strongbox, which has never been found.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10897,7 +10897,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Slaughterfish rest in the shade of the cleft, and the way into the hold is long enough to drown in.",
+     "text": "Slaughterfish rest in the shade of the cleft. The way into the hold is long enough for a diver to drown.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10943,7 +10943,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Icerunner (Skyrim), is a wrecked ship whose one interior of ship beams and walls, crates, sacks and hay serves as the sloop's hold; its Nordic ship pieces are replaced. Wreck of the Winter Sparrow (Wyrmstooth) is a bare nineteen-piece hull and fits the smaller sloop outside. Unlike the Wreck of the Stormwidow, which keeps Icerunner whole with its sand-filled hold and stern cabin, the Sallow Anne takes only the hold, under a smaller sloop's hull wedged in a rock cleft. Still to add: the rock cleft from rock pieces, the snapped mast, the kelp on the deck, the tin cup of coins and the strongbox in the cleft.",
+     "text": "Its main source, Icerunner (Skyrim), is a wrecked ship whose one interior of ship beams and walls, crates, sacks and hay serves as the sloop's hold; its Nordic ship pieces are replaced. Wreck of the Winter Sparrow (Wyrmstooth) is a bare nineteen-piece hull and fits the smaller sloop outside. The Wreck of the Stormwidow uses the whole of Icerunner, with its sand-filled hold and stern cabin. The Sallow Anne uses only the hold, under a smaller sloop's hull wedged in a rock cleft. Still to add: the rock cleft from rock pieces, the snapped mast, the kelp on the deck, the tin cup of coins and the strongbox in the cleft.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -10984,7 +10984,7 @@
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 3,
-   "summary": "Fort Shellmoth is an Imperial-built coastal fort near Soulrest, held by the Archwardens as a harbour watch and customs station.",
+   "summary": "Fort Shellmoth is an Imperial-built coastal fort near Soulrest. The Archwardens man it as a harbour watch and customs station.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -11017,7 +11017,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Legion built it to guard the harbour approach to Soulrest. Its Imperial garrison left at the secession, and Archein families have held it in the Archwardens' name since.",
+     "text": "The Legion built it to guard the harbour approach to Soulrest. Its Imperial garrison left at the secession, and since then Archein families have garrisoned it in the Archwardens' name.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11081,7 +11081,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The garrison collects tolls and keeps a ferry for its own needs.",
+     "text": "The garrison collects tolls and runs a ferry for its own needs.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11107,7 +11107,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The soldiers honour Sithis and keep a small shrine to the Nine.",
+     "text": "The soldiers honour Sithis and tend a small shrine to the Nine.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -11197,7 +11197,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Whiterun Watchtower (Skyrim), is a small fort with twenty people and no interior; its Nordic pieces are replaced and it lends the walls and the tower. The barracks, the quartermaster's store and the forge room come from the two keep interiors of Cracked Tusk (Skyrim), a fort of Imperial pieces. Forth Isle (Journey to Baan Malur) adds dock pieces for the landing. Still to add: the signal tower, the sea-gate and the shrine to the Nine.",
+     "text": "Its main source, Whiterun Watchtower (Skyrim), is a small fort with twenty people and no interior. Its Nordic pieces are replaced, but its walls and tower are used. The barracks, the quartermaster's store and the forge room come from the two keep interiors of Cracked Tusk (Skyrim), a fort of Imperial pieces. The dock pieces for the landing are from Forth Isle (Journey to Baan Malur). Still to add: the signal tower, the sea-gate and the shrine to the Nine.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

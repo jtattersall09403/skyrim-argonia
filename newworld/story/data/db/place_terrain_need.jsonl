@@ -101,7 +101,7 @@
 {"place_id":"imperial-ruin-m34-m96","terrain_need_id":"entrance-in-slope","radius_m":40.0,"facing_deg":90.0,"why":"the tower entrance is cut into the mound"}
 {"place_id":"imperial-ruin-m7-m61","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the ruin's yard and wall"}
 {"place_id":"inoio","terrain_need_id":"flat-pad","radius_m":40.0,"why":"a few stilt houses and rafts"}
-{"place_id":"inoio","terrain_need_id":"shore-access","radius_m":40.0,"why":"the hamlet moors on the water"}
+{"place_id":"inoio","terrain_need_id":"shore-access","radius_m":40.0,"why":"the hamlet's raft-houses are moored on the water"}
 {"place_id":"inoja","terrain_need_id":"flat-pad","radius_m":110.0,"why":"the town"}
 {"place_id":"inoja","terrain_need_id":"shore-access","radius_m":60.0,"why":"ferry landing"}
 {"place_id":"jal-veesa","terrain_need_id":"flat-pad","radius_m":110.0,"why":"the town's built area on a ring of mud banks"}
@@ -353,7 +353,7 @@
 {"place_id":"virtluush","terrain_need_id":"entrance-in-slope","radius_m":60.0,"facing_deg":200.0,"why":"hall entrance cut into the bank"}
 {"place_id":"virtluush","terrain_need_id":"rise","radius_m":90.0,"why":"the ruin stands on the river bend's bank"}
 {"place_id":"xi-inou","terrain_need_id":"flat-pad","radius_m":40.0,"why":"a few stilt houses and rafts"}
-{"place_id":"xi-inou","terrain_need_id":"shore-access","radius_m":40.0,"why":"the hamlet moors on the water"}
+{"place_id":"xi-inou","terrain_need_id":"shore-access","radius_m":40.0,"why":"the hamlet is moored on the water"}
 {"place_id":"xibcan","terrain_need_id":"flat-pad","radius_m":30.0,"why":"stilt houses"}
 {"place_id":"xibcan","terrain_need_id":"shore-access","radius_m":40.0,"why":"raft landings"}
 {"place_id":"yalugo","terrain_need_id":"flat-pad","radius_m":40.0,"why":"the farmsteads on raised footings"}

@@ -1,6 +1,6 @@
 # Aunike Ridge
 
-**Aunike Ridge** lies in the middle of the province: a long low ridge of firm ground, rock outcrops and two summits, among reed marsh. Aunike Ridge is the long rise of drier ground west and south-west of Helstrom, with two peaks and a few Chime-Keeper hamlets. It is the interior's rare high ground and the line between the Hist forest and the Paatru country. It borders Banujha Basin to the south-west, Murkwood to the north-east, Ultherus Swamp to the south-east, Tulmek Washes to the south-east and Nha Enasa to the west. It holds 4 places; the region's row gives it to The Chime-Keepers (Kothringi-named towns). <!-- region:aunike-ridge; cell:region=aunike-ridge -->
+**Aunike Ridge** lies in the middle of the province: a long low ridge of firm ground, rock outcrops and two summits, among reed marsh. Aunike Ridge is the long rise of drier ground west and south-west of Helstrom. It has two peaks and a few hamlets of Chime-Keepers, the Argonians who resettled the old Kothringi towns. It is the interior's rare high ground and the boundary between the Hist forest and the Paatru country. It borders Banujha Basin to the south-west, Murkwood to the north-east, Ultherus Swamp to the south-east, Tulmek Washes to the south-east and Nha Enasa to the west. It holds 4 places; the region's row gives it to The Chime-Keepers (Kothringi-named towns). <!-- region:aunike-ridge; cell:region=aunike-ridge -->
 
 ## Its nature
 
@@ -18,19 +18,19 @@ What grows commonest, by share of its plants: boulder (21%), dry tree (18%), und
 
 ## Its peoples
 
-Chime-Keepers at Nacydes and Tydeos; Paatru and Naga hold the camps at its margin. <!-- region_note:aunike-ridge/people -->
+Chime-Keepers live at Nacydes and Tydeos; Paatru and Naga camp at its margin. <!-- region_note:aunike-ridge/people -->
 
 The places here belong to The Chime-Keepers (Kothringi-named towns) (2 places, about 11 people); 2 places carry no culture in the data. <!-- place:region=aunike-ridge -->
 
 ## Its history, faith, trade and the present
 
-No stake tells of the ridge's past. The Kothringi-named hamlets on it, Nacydes and Tydeos, are read as Kothringi places resettled by Argonians after 2E 560 because the ridge is dry. <!-- region_note:aunike-ridge/history -->
+The ridge's past is recorded on no stake. Its hamlets, Nacydes and Tydeos, bear Kothringi names. They are probably Kothringi places that Argonians resettled after 2E 560 because the ridge is dry. <!-- region_note:aunike-ridge/history -->
 
 Sithis and the Hist among the Chime-Keepers; watchfires on the peaks are a small offering to the Hist. <!-- region_note:aunike-ridge/faith -->
 
 Penned marsh-lizards, hides, hunting and tin chimes traded with the Paatru and with Korydon and taken to Helstrom at the Root Talk. <!-- region_note:aunike-ridge/economy -->
 
-In 4E 201 its hamlets keep watch from the peaks and trade chimes for hides with the Paatru camp to the west; Naga bands of Salt-Tooth Camp range across it. <!-- region_note:aunike-ridge/present -->
+In 4E 201 the people of its hamlets watch from the peaks. They trade chimes for hides with the Paatru of the camp to the west. Naga bands from Salt-Tooth Camp range across the ridge. <!-- region_note:aunike-ridge/present -->
 
 Law here, place by place: 3 under native law and 1 under no law. <!-- place_law:region=aunike-ridge -->
 
@@ -42,7 +42,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 A hamlet, about 80 m across, sited on inland, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by a family of Chime-Keepers; 6 people live there. It is not built yet. <!-- place:tydeos -->
 
-Tydeos is a hamlet of about six at the foot of the ridge's southern peak, a Kothringi-named place kept by Argonians. <!-- place_note:tydeos/overview --> Six people tend the peak's watchfire, keep goods for passing parties and trade with Korydon. <!-- place_note:tydeos/present --> About six Argonians: chime-menders, a watchfire-keeper and young hunters. <!-- place_note:tydeos/people --> A Kothringi settlement before 2E 560; Argonian chime-keepers moved in, and its watchfire on the peak has burned ever since. <!-- place_note:tydeos/history -->
+Tydeos is a hamlet of about six at the foot of the ridge's southern peak. Argonians live there now, but the name is Kothringi. <!-- place_note:tydeos/overview --> Six people tend the peak's watchfire, keep goods for passing parties and trade with Korydon. <!-- place_note:tydeos/present --> About six Argonians: chime-menders, a watchfire-keeper and young hunters. <!-- place_note:tydeos/people --> A Kothringi settlement before 2E 560; Argonian chime-keepers moved in, and its watchfire on the peak has burned ever since. <!-- place_note:tydeos/history -->
 
 Hide tents on cypress platforms and stone footings against a rock rise, a signal fire basket on the peak, chimes in the wind. <!-- place_note:tydeos/look --> Hunting, herb-gathering, lizard-hides and chime-mending for Korydon. <!-- place_note:tydeos/economy --> The families honour Sithis; the watchfire on the peak above the hamlet doubles as a small offering to the Hist. <!-- place_note:tydeos/faith -->
 
@@ -60,9 +60,9 @@ It is to be built from near Honrich Lake Cave in UWRL_UnderWaterSkyrimRiversAndL
 
 A hamlet, about 80 m across, sited on inland, of The Chime-Keepers (Kothringi-named towns). In 4E 201 it is inhabited, held by a family of Chime-Keepers; 5 people live there. It is not built yet. <!-- place:nacydes -->
 
-Nacydes is a hamlet of about five on a ridge shoulder at the west of the Aunike country, among the few Chime-Keeper places that sit on drier ground. <!-- place_note:nacydes/overview --> Five people hold the hamlet, keep lizard-steeds and trade chimes for hides. They post a watch on the nearest peak. <!-- place_note:nacydes/present --> About five Argonians, lizard-keepers and a chime-maker; they deal with the Paatru across the ridge only through hard bargaining. <!-- place_note:nacydes/people --> A Kothringi-named place resettled by Argonians after the Knahaten Flu (2E 560–603); the ridge made it a lookout. <!-- place_note:nacydes/history -->
+Nacydes is a hamlet of about five on a ridge shoulder at the west of the Aunike country, among the few Chime-Keeper places that sit on drier ground. <!-- place_note:nacydes/overview --> Five people live in the hamlet. They tend lizard-steeds, trade chimes for hides and post a watch on the nearest peak. <!-- place_note:nacydes/present --> About five Argonians, lizard-keepers and a chime-maker; they deal with the Paatru across the ridge only through hard bargaining. <!-- place_note:nacydes/people --> A Kothringi-named place resettled by Argonians after the Knahaten Flu (2E 560 to 603). Because it stands on the ridge, it became a lookout. <!-- place_note:nacydes/history -->
 
-Low stone-footed huts on a ridge shoulder, lizard pens, windchimes everywhere, wide views over the marsh. <!-- place_note:nacydes/look --> Penned marsh-lizards, hides and tin chimes traded with the Paatru and taken as gifts to Helstrom at the Root Talk. <!-- place_note:nacydes/economy --> The families here honour Sithis and the Hist, and keep a small cairn on the ridge shoulder for the old dead of the Kothringi place. <!-- place_note:nacydes/faith -->
+Low stone-footed huts on a ridge shoulder, lizard pens, windchimes everywhere, wide views over the marsh. <!-- place_note:nacydes/look --> Penned marsh-lizards, hides and tin chimes traded with the Paatru and taken as gifts to Helstrom at the Root Talk. <!-- place_note:nacydes/economy --> The families here honour Sithis and the Hist. On the ridge shoulder they look after a small cairn for the old dead of the Kothringi place. <!-- place_note:nacydes/faith -->
 
 Built from: Its main source, BlackMarsh 5,-1 in Black Marsh & Valenwood (Black Marsh.esm), is a hamlet on dry ground of a few Nordic farmhouses and a longhouse roof, with one cabin interior of plank walls and a shelf that serves as the chime-maker's house. Its Nordic pieces are replaced with the cypress platforms, hide fences and Xanmeer stone walls of Ree-An-Wo (King of the Murkmire). Still to add: the stone footings and low walls of the huts, the lizard pens, the hide racks, the chime-maker's forge and the watch post on the nearest peak. <!-- place_note:nacydes/source -->
 
@@ -78,9 +78,9 @@ It is to be built from BlackMarsh 5,-1 in Black Marsh.esm (a hamlet: 109 buildin
 
 A peak, about 60 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is garrisoned, held by Chime-Keeper lookout parties; 1 person lives there. It is not built yet. <!-- place:peak-m11-m84 -->
 
-Nacydes Watch is a peak on the west of the Aunike Ridge, above Nacydes. A hut and a small chime stand on its rocky summit, where one sentry from Nacydes keeps watch. <!-- place_note:peak-m11-m84/overview --> Nacydes keeps one sentry in the summit hut, who rings the chime when Paatru or Naga come near the ridge. <!-- place_note:peak-m11-m84/present --> The peak has no residents; a sentry from Nacydes sits in the hut at all times. <!-- place_note:peak-m11-m84/people --> A lookout kept by the people of Nacydes, who keep one sentry on it at all times. <!-- place_note:peak-m11-m84/history -->
+Nacydes Watch is a peak on the west of the Aunike Ridge, above Nacydes. A hut and a small chime stand on its rocky summit, where one sentry from Nacydes watches the land. <!-- place_note:peak-m11-m84/overview --> The people of Nacydes post one sentry in the summit hut. The sentry rings the chime when Paatru or Naga come near the ridge. <!-- place_note:peak-m11-m84/present --> The peak has no residents; a sentry from Nacydes sits in the hut at all times. <!-- place_note:peak-m11-m84/people --> A lookout of the people of Nacydes, who have one sentry on it at all times. <!-- place_note:peak-m11-m84/history -->
 
-A rocky summit with a hut and a chime, with wide views over reed and mere. <!-- place_note:peak-m11-m84/look --> Nothing is made on Nacydes Watch; it is a lookout post kept by the hamlet below, with no trade of its own. <!-- place_note:peak-m11-m84/economy --> A small chime hangs at the top of Nacydes Watch the same kind the hamlet below hangs from its huts. <!-- place_note:peak-m11-m84/faith -->
+A rocky summit with a hut and a chime, with wide views over reed and mere. <!-- place_note:peak-m11-m84/look --> Nothing is made on Nacydes Watch. It is a lookout post for the hamlet below and has no trade of its own. <!-- place_note:peak-m11-m84/economy --> A small chime hangs at the top of Nacydes Watch. It is the same kind of chime that the people of the hamlet below hang from their huts. <!-- place_note:peak-m11-m84/faith -->
 
 Built from: Its main source, Velothi Mountain Pass (Nyhus), is a peak of cliffs, a dirt road with signposts, two banners and two bulwark pieces round a doorway, with three people and no interior. Its cliffs and road serve as the summit. Still to add: the sentry's hut, a one-room interior built from Black Marsh & Valenwood's reed-hut pieces, the chime post, the crevice den and the lost scout's pack. <!-- place_note:peak-m11-m84/source -->
 
@@ -96,9 +96,9 @@ It is to be built from Velothi Mountain Pass in Nyhus.esp (a peak: 4 buildings, 
 
 A peak, about 60 m across, sited on hilltop, whose culture the data does not say. In 4E 201 it is abandoned, held by Chime-Keeper lookout parties; nobody lives there. It is not built yet. <!-- place:peak-m4-m90 -->
 
-Aunike Crown is a peak above Tydeos on the Aunike Ridge. Tydeos' watchfire-keeper climbs its bare rock summit each dusk to tend a fire-basket. <!-- place_note:peak-m4-m90/overview --> Tydeos' watchfire-keeper climbs it each dusk and comes down at dawn; otherwise it is empty. <!-- place_note:peak-m4-m90/present --> The summit of Aunike Crown has no residents. Passing hunters cross it, on the path from Tydeos. <!-- place_note:peak-m4-m90/people --> A lookout for the Chime-Keepers of Tydeos, whose watchfire burns on its top. <!-- place_note:peak-m4-m90/history -->
+Aunike Crown is a peak above Tydeos on the Aunike Ridge. Tydeos' watchfire-tender climbs to its bare rock summit each dusk to see to a fire-basket. <!-- place_note:peak-m4-m90/overview --> The watchfire-tender from Tydeos climbs it each dusk and comes down at dawn. At other times it is empty. <!-- place_note:peak-m4-m90/present --> The summit of Aunike Crown has no residents. Passing hunters cross it, on the path from Tydeos. <!-- place_note:peak-m4-m90/people --> A lookout for the Chime-Keepers of Tydeos, whose watchfire burns on its top. <!-- place_note:peak-m4-m90/history -->
 
-A bare rock summit above the marsh with a fire-basket, a few stunted trees and a view of lakes. <!-- place_note:peak-m4-m90/look --> Nothing is made here; the watchfire basket is the only work. <!-- place_note:peak-m4-m90/economy --> The fire-basket on Aunike Crown is kept burning as a small offering to the Hist, tended by the keeper from Tydeos. <!-- place_note:peak-m4-m90/faith -->
+A bare rock summit above the marsh with a fire-basket, a few stunted trees and a view of lakes. <!-- place_note:peak-m4-m90/look --> Nothing is made here; the watchfire basket is the only work. <!-- place_note:peak-m4-m90/economy --> The fire-basket on Aunike Crown burns as a small offering to the Hist; the fire-tender from Tydeos looks after it. <!-- place_note:peak-m4-m90/faith -->
 
 Built from: Its main source, Doomstone Apprentice (Skyrim), is a landmark of six shrine pieces with no building, on dry ground. They are Nordic standing-stone work and are replaced, so only the bare rise is used. Velothi Mountain Pass (Nyhus), a peak of cliffs, a dirt road and signposts, is an alternate. Still to add: the bare rock summit, a fire-basket, the Kothringi bead-cairn and the den below the summit. <!-- place_note:peak-m4-m90/source -->
 
@@ -124,7 +124,8 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **Tydeos.**
 
-- The watchfire went dark one night and a stranger was found beside it; a giant spider nest guards a Kothringi cache along the ridge path. <!-- place_note:tydeos/hooks -->
+- One night the watchfire went dark and a stranger was found beside it. <!-- place_note:tydeos/hooks -->
+- Giant spiders from a nest guard a Kothringi cache along the ridge path. <!-- place_note:tydeos/hooks -->
 - A Kothringi settlement before 2E 560; Argonian chime-keepers moved in, and its watchfire on the peak has burned ever since. <!-- place_note:tydeos/history -->
 
 **Nacydes.**

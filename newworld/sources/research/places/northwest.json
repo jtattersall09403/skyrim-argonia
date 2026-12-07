@@ -10,7 +10,7 @@
    "siting": "riverbank",
    "danger_band_id": "D0",
    "importance": 5,
-   "summary": "The province's northern gate and one of its eight great cities. It is a stone-and-mud city on mounds and ravines beside the river that marks the Morrowind border, built over the Ayleid ruin of Silyanorn around a waterfall. In 4E 201 it is run by Vicecanons and holds the state's customs, its frontier offices and the province's largest and oldest Dunmer minority.",
+   "summary": "Stormhold is the province's northern gate and one of its eight great cities. It is a stone-and-mud city on mounds and ravines beside the river that forms the Morrowind border, built over the Ayleid ruin of Silyanorn around a waterfall. In 4E 201 Vicecanons run it. The state's customs and its frontier offices are in the city, which is also home to the province's largest and oldest Dunmer minority.",
    "lore_page": "Lore:Stormhold",
    "statement_tier_id": "CANON_EXPLICIT",
    "aliases": [
@@ -46,7 +46,7 @@
     },
     {
      "aspect": "history",
-     "text": "Barsaebic Ayleids founded Silyanorn here after 1E 198; the Hist later conquered them, by legend. The Dunmer used the site as the foothold of their slave trade, adding stone roads, light posts and bridges and the city invented the Vicecanon office to try slavers. It was the Pact's capital of Black Marsh in 2E, held a prison under Warden Quintus Varus in the late 3E and was overrun but lightly damaged by Umbriel's undead in 4E 48.",
+     "text": "Barsaebic Ayleids founded Silyanorn here after 1E 198; according to legend, the Hist later conquered them. The Dunmer used the site as the foothold of their slave trade and added stone roads, light posts and bridges. Stormhold's people created the office of Vicecanon to try slavers. It was the Pact's capital of Black Marsh in 2E. In the late 3E it had a prison under Warden Quintus Varus. In 4E 48 Umbriel's undead overran it but did little damage.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -70,7 +70,7 @@
     },
     {
      "aspect": "present",
-     "text": "The waterfall, the ravine-severed mounds, the Hist in its sap pool and the Silyanorn substructure all survived 4E 48. The rest has been rebuilt in the 153 years since. Only the population has not recovered. The Vicecanons keep the river customs and the frontier screen's offices here.",
+     "text": "The waterfall, the mounds cut apart by ravines, the Hist in its sap pool and the Silyanorn substructure all survived 4E 48. The rest has been rebuilt in the 153 years since. The population, though, has not recovered. The Vicecanons run the river customs and the frontier screen's offices from here.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -132,7 +132,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Hist tree stands in the town square in the middle of a pool of its sap, ringed by ancient pillars and a low stone wall, public and defended. Dunmer households keep their ancestors and a quiet Tribunal-shaped habit; the grave-stake tradition of the Argonians and the Ayleid-compound mortuary sit side by side.",
+     "text": "The Hist tree stands in the town square in the middle of a pool of its sap, ringed by ancient pillars and a low stone wall. It is open to the public and guarded. Dunmer households honour their ancestors and follow a discreet habit of worship shaped by the Tribunal. The Argonian custom of grave-stakes and the Ayleid-compound mortuary are found side by side.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -170,7 +170,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Safe inside the walls, where guards keep order. Outside the gate are crocodile-infested ravines and sunken marsh; below the city the Silyanorn tunnels and a sunken Ayleid ruin are an outlaws' refuge.",
+     "text": "Inside the walls it is safe; guards see to order there. Outside the gate lie crocodile-infested ravines and sunken marsh. Below the city, outlaws use the Silyanorn tunnels and a sunken Ayleid ruin as a refuge.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -194,7 +194,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "Below the city, the Silyanorn tunnels hold crystal galleries and an Ayleid well-room that outlaws use as a hideout. The old quarrel between the Argonian west quarter and the Dunmer families flares over a stolen clutch of eggs from the Hist's sap pool in the square, and the Vicecanons want the thief found before the quarters settle it themselves.",
+     "text": "Crystal galleries lie in the Silyanorn tunnels below the city, with an Ayleid well-room that outlaws use as a hideout. A thief has stolen a clutch of eggs from the Hist's sap pool in the square. Over it, the Argonians of the west quarter and the Dunmer families have taken up their old quarrel again. The Vicecanons want the thief found before the two sides settle it themselves.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -331,12 +331,12 @@
     },
     {
      "kind": "shrine-blessing",
-     "detail": "the Hist in the square's sap pool: a blessing of resist poison, given by its tree-minder",
+     "detail": "a blessing of resist poison, given by the tree-minder of the Hist in the square's sap pool",
      "count": 1
     },
     {
      "kind": "communion",
-     "detail": "the Hist's communion: Storm Skin (for 60 seconds lightning strikes whoever is near you for 10 a second), given once by the sap pool's tree-minder for a deed: a clutch was taken from the sap pool; follow the signs to the outlaws' hideout in the Silyanorn tunnels, bring the eggs back, hand the Dunmer boy who sold them to the Vicecanons or let him go",
+     "detail": "the Hist's communion of Storm Skin (for 60 seconds lightning strikes whoever is near the bearer for 10 a second), given once by the sap pool's tree-minder for a deed. A thief took a clutch from the sap pool. The deed is to follow the signs to the outlaws' hideout in the Silyanorn tunnels and bring the eggs back. Then the Dunmer boy who sold the eggs to the outlaws is handed to the Vicecanons or let go",
      "count": 1
     }
    ]
@@ -708,20 +708,20 @@
    "name": "Fort Willowmoth",
    "culture_id": "crimson-red",
    "status": "garrisoned",
-   "held_by": "The Archwardens' frontier screen (an Argonian garrison keeping the old Imperial fort)",
+   "held_by": "The Archwardens' frontier screen (an Argonian garrison in the old Imperial fort)",
    "population": 10,
    "footprint_radius_m": 60,
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "A stone Imperial fort a short walk east of Stormhold, held by an Archwarden garrison as a toll station and river watch on the Morrowind border road. The eagle still hangs over the gate.",
+   "summary": "A stone Imperial fort a short walk east of Stormhold. An Archwarden garrison mans it as a toll station and river watch on the Morrowind border road. The eagle still hangs over the gate.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Fort Willowmoth is one of the Legion's '-moth' forts, named in the same style as Swampmoth, Moonmoth and Frostmoth. It stands a short walk east of Stormhold.",
+     "text": "Fort Willowmoth is one of the Legion's '-moth' forts. Its name follows the same pattern as Swampmoth, Moonmoth and Frostmoth. It stands a short walk east of Stormhold.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -742,7 +742,7 @@
     },
     {
      "aspect": "history",
-     "text": "Built by the Third Empire as a border fort beside Stormhold. The Legion marched out at the secession (4E 5-10), and an ex-Archein family took the keys and has held the fort in the Archwardens' name since.",
+     "text": "The Third Empire built it as a border fort beside Stormhold. The Legion marched out at the secession (4E 5-10). An ex-Archein family took the keys then and has commanded the fort in the Archwardens' name ever since.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -760,7 +760,7 @@
     },
     {
      "aspect": "present",
-     "text": "A garrison of a few Archwarden soldiers takes the road and river tolls and watches the crossing to Morrowind. The ranks and drill are half Cyrodiilic, kept by the old Archein family that holds the keys.",
+     "text": "A garrison of a few Archwarden soldiers takes the road and river tolls and watches the crossing to Morrowind. The ranks and drill are half Cyrodiilic; the old Archein family that has the keys brought them in and carries them on.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -781,7 +781,7 @@
     },
     {
      "aspect": "people",
-     "text": "Argonian soldiers under a captain of an ex-Archein family; the captain answers to the Archwardens for the tolls and the screen, and keeps on terms with Stormhold's Vicecanons.",
+     "text": "Argonian soldiers under a captain of an ex-Archein family. The captain answers to the Archwardens for the tolls and the screen, and stays on good terms with Stormhold's Vicecanons.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -835,7 +835,7 @@
     },
     {
      "aspect": "look",
-     "text": "A squat grey Imperial stone fort with a gate, a yard and a watch-tower; moss climbs the walls and the old Imperial relief is still over the gate. A wooden jetty and toll-bar sit on the road outside.",
+     "text": "A squat grey Imperial stone fort with a gate, a yard and a watch-tower. Moss grows on the walls. The old Imperial relief is still over the gate. A wooden jetty and toll-bar stand on the road outside.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -856,7 +856,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The post is guarded; outside the gate there is road-side wildlife and the odd thief.",
+     "text": "The garrison guards the post. Outside the gate there are wild animals by the road and the odd thief.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -877,7 +877,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A Dunmer trader's raft held at the gate for a cargo of slaves' shackles nobody will explain; a tower watchman who sees fires in the Morrowind hills and is not believed.",
+     "text": "The garrison has stopped a Dunmer trader's raft at the gate. It carries a cargo of slaves' shackles, which the trader will not explain. A tower watchman sees fires in the Morrowind hills, but the garrison does not believe him.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -991,7 +991,7 @@
     },
     {
      "aspect": "history",
-     "text": "The causeway farmsteads grew up under the Dunmer colonial period, when Stormhold needed food from raised ground and kept their stone footings through the generations since.",
+     "text": "The causeway farmsteads grew up in the Dunmer colonial period, when Stormhold's people needed food from raised ground. Generations later, the farmsteads still stand on the same stone footings.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1173,7 +1173,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A family on the far mound whose causeway stones were pulled out by someone in the night, so their saltrice cannot reach market; a feud between the Argonian and Dunmer farm-holders over a water-right.",
+     "text": "On the far mound, a family's causeway stones were pulled out in the night, so they cannot take their saltrice to market. Argonian and Dunmer farm-holders are feuding over a water-right.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1282,7 +1282,7 @@
     },
     {
      "aspect": "history",
-     "text": "The name echoes Ten-Maur-Wolk, a Boethiah-worshipping Dunmer settlement after 1E 700 turned slave camp; the villagers do not speak of it.",
+     "text": "The name Tenmal is close to Ten-Maur-Wolk, a Boethiah-worshipping Dunmer settlement after 1E 700 that became a slave camp. The villagers do not speak of it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1827,14 +1827,14 @@
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "A weir-wardens' camp on the river south-east of Stormhold, keeping fish traps and sedge beds that feed the city.",
+   "summary": "A weir-wardens' camp on the river south-east of Stormhold. Its wardens tend the fish traps and sedge beds that feed the city.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Sedgeweir is one of the Veesa-Teeleel fish-weirs that feed Stormhold. The reed-wardens of Jal-Veesa keep the creeks round the city, and the creek south-east of the city is where they set one of their weirs. The name is the wardens' plain word for it.",
+     "text": "Sedgeweir is one of the Veesa-Teeleel fish-weirs that feed Stormhold. The reed-wardens of Jal-Veesa look after the creeks round the city and have set one of their weirs on the creek south-east of it. The name is simply the wardens' plain word for the place.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1855,7 +1855,7 @@
     },
     {
      "aspect": "history",
-     "text": "The weirs are older than Stormhold's modern city-state and have been kept by the Sedge-Wardens since before the Dunmer came.",
+     "text": "The weirs are older than Stormhold's modern city-state. The Sedge-Wardens have tended them since before the Dunmer came.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2009,7 +2009,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "Someone is pulling up the weir stakes at night and leaving the crocodiles a way in; a boat of Dunmer traders asks to cross without paying.",
+     "text": "At night the weir stakes are being pulled up, which leaves the crocodiles a way in. Dunmer traders on a boat ask to cross without paying.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2031,7 +2031,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Imperial Camp (Wyrmstooth), gives a small military camp layout of tents and a fire on the mud bank, with no interior, which is all the record holds. Its Imperial pieces are replaced, and the weir-wardens' homes are built from the pool. Ree-An-Wo (King of the Murkmire) supplies cypress walkways and platforms on posts, hide tents and hide fences, the same pieces its camp by water is made of. Still to add: the woven weir of stakes across the creek, the boat landing, the drying racks, the small Hist-shoot shrine and the drowned strongbox below the weir.",
+     "text": "Its main source, Imperial Camp (Wyrmstooth), has a small military camp layout of tents and a fire on the mud bank, with no interior. The record contains no more than that. Its Imperial pieces are replaced, and the weir-wardens' homes are built from the pool. Ree-An-Wo (King of the Murkmire) has cypress walkways and platforms on posts, hide tents and hide fences, the same pieces from which its own camp by water is made. Still to add: the woven weir of stakes across the creek, the boat landing, the drying racks, the small Hist-shoot shrine and the drowned strongbox below the weir.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2081,7 +2081,7 @@
    "id": "outpost-2-m68",
    "name": "Ranvos Landing",
    "status": "inhabited",
-   "held_by": "A ferry-keeper's family by the Vicecanons' leave",
+   "held_by": "A ferryman's family who run it by the Vicecanons' leave",
    "population": 3,
    "footprint_radius_m": 25,
    "siting": "riverbank",
@@ -2094,7 +2094,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Ranvos Landing is the ferry where the road from Stormhold toward Helstrom meets the river's eastern branch, kept by a Dunmer-descended family of the Stormhold country. The Dunmeri house name follows the city's old minority.",
+     "text": "Ranvos Landing is the ferry where the road from Stormhold toward Helstrom meets the river's eastern branch. A Dunmer-descended family of the Stormhold country runs it. Their Dunmeri house name comes down from the city's old minority.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2115,7 +2115,7 @@
     },
     {
      "aspect": "history",
-     "text": "A ferry point where the road toward Helstrom crosses the eastern branch of the river, kept since the colonial period.",
+     "text": "A ferry point where the road toward Helstrom crosses the eastern branch of the river. Ferrymen have worked the crossing since the colonial period.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2142,7 +2142,7 @@
     },
     {
      "aspect": "present",
-     "text": "One family keeps a moored flat barge and a roadhouse and sells directions south.",
+     "text": "One family has a flat barge moored at the bank and runs a roadhouse. They also sell directions south.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2169,7 +2169,7 @@
     },
     {
      "aspect": "people",
-     "text": "A Dunmer-descended ferryman and his Argonian crew, the one family that keeps the landing with the Vicecanons' leave.",
+     "text": "A Dunmer-descended ferryman and his Argonian crew. Theirs is the one family at the landing, which they run with the Vicecanons' leave.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2223,7 +2223,7 @@
     },
     {
      "aspect": "faith",
-     "text": "There is no formal worship; the family keeps a row of grave-stakes for its dead on a rise behind the house.",
+     "text": "There is no formal worship. On a rise behind the house the family has set a row of grave-stakes for its dead.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2378,7 +2378,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Causeway-Head Post stands where the northern road leaves Stormhold's mounds, north-west of Fort Willowmoth. Stormhold's toll-keepers take tolls on its causeways and river, and keep a bar at the head of the busiest one; it is named for where it stands.",
+     "text": "Causeway-Head Post stands where the northern road leaves Stormhold's mounds, north-west of Fort Willowmoth. Stormhold's toll collectors take tolls on its causeways and river, and they have set a bar across the head of the busiest causeway. The post takes its name from where it stands.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2553,7 +2553,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A cart with a nailed-shut crate that the reeve has been paid to wave through; a night guard who has seen lights on the northern road.",
+     "text": "A cart with a nailed-shut crate, which the reeve has taken money to wave through. A night guard has seen lights on the northern road.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2618,7 +2618,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Sedge-Kal Camp is where Veesa-Teeleel crews cut the northern plain's reed for Stormhold's mat-makers. Jal-Veesa lives on reed mats sold to the city, and the reed beds beyond it on the northern road are the nearest wide stand; the name is in the wardens' tongue.",
+     "text": "Sedge-Kal Camp is where Veesa-Teeleel crews cut the northern plain's reed for Stormhold's mat-makers. The people of Jal-Veesa earn their living from reed mats sold to the city. Beyond the town on the northern road lie the reed beds of this camp, the nearest wide stand. The camp's name is in the wardens' tongue.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2857,7 +2857,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Tenmal Pits is a crystal pit above Tenmal village. Canon puts the Stormhold Crystals in the tunnels under the city, dug in the late 3E; a seam running into the hills east of it would be worked by the nearest village once the prison diggings stopped.",
+     "text": "Tenmal Pits is a crystal pit above Tenmal village. According to the lore, the Stormhold Crystals lie in the tunnels under the city, which were dug in the late 3E. Once the prison diggings stopped, the people of the nearest village would work a seam running into the hills east of the city.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3045,7 +3045,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A vein that hums; a pit-boss who wants someone to go through the old delvers' wall across a gallery.",
+     "text": "A vein that hums. The pit-boss wants a volunteer to go through the old delvers' wall across a gallery.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3089,7 +3089,7 @@
    "gives": [
     {
      "kind": "ore-vein",
-     "detail": "geode veins (amethyst and garnet: the Stormhold Crystal)",
+     "detail": "geode veins of amethyst and garnet, the Stormhold Crystal",
      "count": 4
     },
     {
@@ -3131,7 +3131,7 @@
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A small Barsaebic ayleid ruin on a mound in the marsh south of Jal-Veesa, with broken arches and a flooded undercroft.",
+   "summary": "A small Barsaebic Ayleid ruin on a mound in the marsh south of Jal-Veesa, with broken arches and a flooded undercroft.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3179,7 +3179,7 @@
     },
     {
      "aspect": "present",
-     "text": "Half-flooded and avoided. The Veesa-Teeleel call it sick ground and keep their own away.",
+     "text": "Half-flooded and avoided. The Veesa-Teeleel call it sick ground and do not let their own people go near it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3484,7 +3484,7 @@
     },
     {
      "aspect": "faith",
-     "text": "No shrine survives, since Imperial shrines had no Hist, and the waystation kept only a plinth with a worn eagle.",
+     "text": "No shrine survives, since Imperial shrines had no Hist. All the waystation ever had was a plinth with a worn eagle.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3552,7 +3552,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Ruins (Black Marsh North), is a tiny Imperial ruin of an arch, a plinth and a shrine piece, and fits a roofless waystation. Nightcaller Temple (Skyrim) and Old Laboratory (King of the Murkmire) both hold large interiors that this open ruin does not need. Still to add: the low stone wall, the worn eagle on the plinth with a chest set in its hollow and the sleeping corners for the scavengers.",
+     "text": "Its main source, Ruins (Black Marsh North), is a tiny Imperial ruin of an arch, a plinth and a shrine piece, a good fit for a roofless waystation. Nightcaller Temple (Skyrim) and Old Laboratory (King of the Murkmire) both have large interiors, but this open ruin needs neither of them. Still to add: the low stone wall, the worn eagle on the plinth with a chest set in its hollow and the sleeping corners for the scavengers.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3667,7 +3667,7 @@
     },
     {
      "aspect": "present",
-     "text": "A few Naga guards keep the camp, standing at the fire by the longhouse. A cage stands at the camp's edge for anyone who tries to leave the Unbound's work.",
+     "text": "A few Naga guards man the camp, standing at the fire by the longhouse. A cage stands at the camp's edge for those who try to leave the Unbound's work.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3782,7 +3782,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The guards attack strangers on sight, but they are few and keep to the fire, away from the cage at the edge.",
+     "text": "The guards attack strangers on sight, but they are few and stay by the fire, away from the cage at the edge.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3828,7 +3828,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian camp of hide tents and hide fences on cypress platforms and walkways by water, with no interior; its dark hide tents, bedrolls, campfire and cook spot make up the Naga camp. Its cypress platforms are the watch towers, a Xanmeer ruin stands in the middle of the camp, and the Naga loot chest stands by the cook fire. The longhouse and its cellar come from Dushnikh Yal (Skyrim). It is the Naga longhouse, where the pay and the stolen goods lie, on a knoll at the camp's east edge, reached by old Xanmeer steps. Reed-Sill Weir keeps only Ree-An-Wo's low cypress decks by its weir, and Ayiin is rebuilt in squared stone; Karsh-Naal uses the whole camp with its watch towers, with bone totems and trophies added. Added to the source: a fire pit before the longhouse, the stacked jars of sap by the longhouse wall, a pole of trophies, Skyrim's long metal cage at the camp's west edge and a covered boat on the creek bank. Still to add: nothing the record promises.",
+     "text": "Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian camp of hide tents and hide fences on cypress platforms and walkways by water, with no interior. Its dark hide tents, bedrolls, campfire and cook spot make up the Naga camp. Its cypress platforms are the watch towers. A Xanmeer ruin stands in the middle of the camp and the Naga loot chest stands by the cook fire. The longhouse and its cellar come from Dushnikh Yal (Skyrim). This is the Naga longhouse, where the pay and the stolen goods lie, on a knoll at the camp's east edge; old Xanmeer steps lead up to it. Only Ree-An-Wo's low cypress decks are used at Reed-Sill Weir, set beside its weir. Ayiin is rebuilt in squared stone. Karsh-Naal is made from the whole camp with its watch towers, with bone totems and trophies added. Added to the source are a fire pit before the longhouse, the stacked jars of sap by the longhouse wall, a pole of trophies, Skyrim's long metal cage at the camp's west edge and a covered boat on the creek bank. Still to add: nothing the record promises.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3851,7 +3851,7 @@
     },
     {
      "aspect": "conflict",
-     "text": "Vuxalt keeps the bone shrine and holds that the Naga should guard for Sithis and not for coin. Hesseth counts the Unbound's jars and tells him to keep quiet about it.",
+     "text": "Vuxalt tends the bone shrine and believes that the Naga should guard for Sithis and not for coin. Hesseth counts the Unbound's jars and tells him to stay quiet about it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3896,7 +3896,7 @@
    ],
    "demographics": {
     "basis": "as-built",
-    "reasoning": "Karsh-Naal Camp is a tribe's own camp, and its four people are Argonian. The owner ruled the places drafted before this plan fine as they stand.",
+    "reasoning": "Karsh-Naal Camp is a tribe's own camp. All four of its people are Argonian. The owner ruled that the places drafted before this plan are fine as they are.",
     "counts": {
      "ArgonianRace": 4
     },
@@ -3908,13 +3908,13 @@
    "name": "Slough Point",
    "culture_id": "pale-green",
    "status": "inhabited",
-   "held_by": "A council of Lukiul and Nibenese-descended families; Fort Rustmoth's garrison keeps the toll",
+   "held_by": "A council of Lukiul and Nibenese-descended families; Fort Rustmoth's garrison collects the toll",
    "population": 8,
    "footprint_radius_m": 70,
    "siting": "riverbank",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "A frontier village at the old border crossing, built round the Imperial census-and-excise post beside a black river whose white bridge has lost its middle span. It lives on the Blackwood Road trade and the toll fort beside it.",
+   "summary": "A frontier village at the old border crossing, built round the Imperial census-and-excise post beside a black river. The river's white bridge has lost its middle span. The villagers make their living from the Blackwood Road trade and from the toll fort beside the village.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -3962,7 +3962,7 @@
     },
     {
      "aspect": "present",
-     "text": "A village around the old customs house and the bridge. The bridge's low middle span lies under the black water, and a rope ferry stage with a moored boat stands where the road meets the water. The toll is kept by the garrison of Fort Rustmoth next door.",
+     "text": "A village around the old customs house and the bridge. The bridge's low middle span lies under the black water. A rope ferry stage with a moored boat stands where the road meets the water. The garrison of Fort Rustmoth next door collects the toll.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4154,7 +4154,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A smuggler who wants the ferry rope cut on the night he crosses; a Gideon trader who will not pay a toll to the Xeech-Leel and is held at the fort.",
+     "text": "A smuggler wants the ferry rope cut on the night he crosses. A Gideon trader who refuses to pay a toll to the Xeech-Leel is locked up at the fort.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4186,7 +4186,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Cyrodiil Morrowind Border (Nyhus), is an Imperial border village of eleven people with one interior, a guard house, which serves as the old customs house. Its Nordic pieces are replaced with Cyrodiilic gables. Root Whisper Village (King of the Murkmire) lends mud huts and Seekhat Yol (King of the Murkmire) thatched huts on raised plank platforms, and Seekhat Yol's accommodation hut of beds, tables and benches serves as the ferry tavern with its room. Still to add: the black river, the weathered Imperial eagles on the customs house, the white bridge missing its middle span, the Dibella shrine and the rope ferry stage with its moored boat.",
+     "text": "Its main source, Cyrodiil Morrowind Border (Nyhus), is an Imperial border village of eleven people with one interior, a guard house, which becomes the old customs house. Cyrodiilic gables replace its Nordic pieces. The mud huts come from Root Whisper Village (King of the Murkmire). The thatched huts on raised plank platforms come from Seekhat Yol (King of the Murkmire), and Seekhat Yol's accommodation hut of beds, tables and benches becomes the ferry tavern with its room. Still to add: the black river, the weathered Imperial eagles on the customs house, the white bridge missing its middle span, the Dibella shrine and the rope ferry stage with its moored boat.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4251,13 +4251,13 @@
    "name": "Fort Rustmoth",
    "culture_id": "crimson-red",
    "status": "garrisoned",
-   "held_by": "An Archwarden customs garrison keeping the old Imperial fort",
+   "held_by": "An Archwarden customs garrison in the old Imperial fort",
    "population": 12,
    "footprint_radius_m": 70,
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 3,
-   "summary": "A stone Imperial keep beside Slough Point, held as the western customs fort on the Blackwood Road. The Imperial eagle still hangs over the gate. It has not been chiselled off.",
+   "summary": "A stone Imperial keep beside Slough Point, where a garrison runs the western customs fort on the Blackwood Road. The Imperial eagle still hangs over the gate, unchiselled.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4303,7 +4303,7 @@
     },
     {
      "aspect": "present",
-     "text": "Held, but not by the Empire. An Archwarden garrison charges the road toll and the customs on goods bound for Gideon and Leyawiin, with the old Imperial drill.",
+     "text": "A garrison mans the fort, but it is not the Empire's. An Archwarden garrison charges the road toll and the customs on goods bound for Gideon and Leyawiin, with the old Imperial drill.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4496,7 +4496,7 @@
    "id": "gemin",
    "name": "Gemin",
    "status": "ruined",
-   "held_by": "Wild; haunted; no one holds it",
+   "held_by": "Wild; haunted; unclaimed",
    "population": 0,
    "footprint_radius_m": 90,
    "siting": "swamp",
@@ -4550,7 +4550,7 @@
     },
     {
      "aspect": "present",
-     "text": "A sunk, half-flooded ruin; the Conclave of Baal is long gone from Stormhold, and nobody can locate Murkwood without the tablet.",
+     "text": "A sunk, half-flooded ruin. The Conclave of Baal is long gone from Stormhold. Without the tablet, Murkwood cannot be found.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4682,7 +4682,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A seal-stone of the old kings in the drowned lowest hall, with a tablet cut beside it; the Murkwood tablet itself; a Stormhold scholar who needs someone to swim the drowned lowest hall.",
+     "text": "A seal-stone of the old kings in the drowned lowest hall, with a tablet cut beside it; the Murkwood tablet itself; a Stormhold scholar who needs a swimmer for the drowned lowest hall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4795,7 +4795,7 @@
     },
     {
      "aspect": "history",
-     "text": "Built after 1E 198 over subjugated Argonians. The Liege Lord bound his knights; the Enchanter turned the binding on him and had the knights kill him. In 2E 582 Dominion soldiers, lamia and ancient Ayleid warriors held it.",
+     "text": "Built after 1E 198 over subjugated Argonians. The Liege Lord bound his knights; the Enchanter turned the binding on him and had the knights kill him. In 2E 582 Dominion soldiers, lamia and ancient Ayleid warriors occupied it.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -4929,7 +4929,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Lamias, undead knights and wards fed by the keystones guard the citadel and the caverns beneath it, making the hill deadly to anyone who enters.",
+     "text": "Lamias, undead knights and wards fed by the keystones guard the citadel and the caverns beneath it. The hill is deadly to all who enter.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4952,7 +4952,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A keystone that still holds a soul; the Hist-shoot outside and its keeper; a looter band that went into the caverns and has not come out.",
+     "text": "A keystone with a soul still bound in it; the Hist-shoot outside and its tender; a looter band that went into the caverns and has not come out.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4975,7 +4975,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, BlackMarsh 5,0 (Black Marsh), is a small Ayleid ruin with one interior of narrow stone passages lined with urns, so it gives the tomb wings and their grave goods and little above ground; its Nordic pieces are replaced. The rest is built from the pool: the hilltop amphitheatre, its ring of seats and the inner bailey from white Ayleid ruin pieces, and the keystone hall and the lamia caverns from Ayleid hall and cave interior pieces joined below. Still to add: the ring of ruined seats, the inner bailey, the dead trees, the Enchanter's workbench and the Hist-shoot outside the walls.",
+     "text": "Its main source, BlackMarsh 5,0 (Black Marsh), is a small Ayleid ruin with little above ground. Its one interior of narrow stone passages lined with urns becomes the tomb wings and their grave goods. Its Nordic pieces are replaced. The rest comes from the pool. White Ayleid ruin pieces make the hilltop amphitheatre, its ring of seats and the inner bailey. Ayleid hall and cave interior pieces, joined below, make the keystone hall and the lamia caverns. Still to add: the ring of ruined seats, the inner bailey, the dead trees, the Enchanter's workbench and the Hist-shoot outside the walls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5044,14 +5044,14 @@
    "siting": "swamp",
    "danger_band_id": "D4",
    "importance": 4,
-   "summary": "A Barsaebic Ayleid ruin in the fetid mires, with a magical library of shelved books, built by a sorceress of Hermaeus Mora and the tomb of a Fenlord.",
+   "summary": "A Barsaebic Ayleid ruin in the fetid mires, with the tomb of a Fenlord and a magical library of shelved books, which a sorceress of Hermaeus Mora built.",
    "lore_page": "Lore:Gandranen Ruins",
    "statement_tier_id": "CANON_EXPLICIT",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Gandranen is a Barsaebic Ayleid ruin in Shadowfen: a library of magical halls that holds books from any age, and a Fenlord's tomb crawling with undead slave-guardians.",
+     "text": "Gandranen is a Barsaebic Ayleid ruin in Shadowfen. Its magical halls form a library with books from any age. In a Fenlord's tomb within it crawl undead slave-guardians.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -5064,7 +5064,7 @@
     },
     {
      "aspect": "history",
-     "text": "Built by a sorceress of Hermaeus Mora to attract books; the halls drew in The Lusty Argonian Maid and Ruminations on the Elder Scrolls. Zahra entered about 2E 582 to find the Crown of Ascension.",
+     "text": "A sorceress of Hermaeus Mora built it to attract books. Among the books that her magic brought into the halls are The Lusty Argonian Maid and Ruminations on the Elder Scrolls. Zahra went in about 2E 582 to find the Crown of Ascension.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -5101,7 +5101,7 @@
     },
     {
      "aspect": "people",
-     "text": "The ruin has no residents. An occasional scholar comes to the library, while the Fenlord's undead keep the tomb.",
+     "text": "The ruin has no residents. A scholar comes to the library now and then, while the Fenlord's undead guard the tomb.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5303,7 +5303,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Agia Nero is a Third Empire road post on the high ground west of Loriasel, on the Gideon-Stormhold way. The Empire held that road with posts and forts until the secession; this one was never re-held, as the Archwardens keep only the forts on the trunk routes.",
+     "text": "Agia Nero is a Third Empire road post on the high ground west of Loriasel, on the Gideon-Stormhold way. The Empire garrisoned that road with posts and forts until the secession. This post was never manned again, because the Archwardens station men only in the forts on the trunk routes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5462,7 +5462,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Tamriel 18,35 (Depths of Skyrim), is a small sunken Imperial fort of ten ruin pieces standing in the water, with no interior, and fits a broken road post whose yard has gone under. The smugglers' cache under the tower is a cellar added from one other source's Imperial interior, and Nordic pieces are replaced with plain Imperial rubble. Still to add: the tower stump, the half-buried arch, the worn plinth and the scavenger corner in the yard. Unlike Fort Sallowmoth and Mudmoth on the same fort, it stands on high ground with its yard sunk. It keeps only the tower stump and one arch.",
+     "text": "Its main source, Tamriel 18,35 (Depths of Skyrim), is a small sunken Imperial fort of ten ruin pieces standing in the water, with no interior, a good fit for a broken road post whose yard has gone under. The smugglers' cache under the tower is a cellar added from one other source's Imperial interior. Plain Imperial rubble replaces the Nordic pieces. Fort Sallowmoth and Mudmoth come from the same fort, but Agia Nero stands on high ground with its yard sunk. Of the fort's pieces, only the tower stump and one arch are used here. Still to add: the tower stump, the half-buried arch, the worn plinth and the scavenger corner in the yard.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5503,13 +5503,13 @@
    "id": "ayleid-ruin-m8-m65",
    "name": "Mirasel",
    "status": "ruined",
-   "held_by": "Wild; the Veesa-Teeleel keep watch from afar",
+   "held_by": "Wild; the Veesa-Teeleel watch it from afar",
    "population": 0,
    "footprint_radius_m": 60,
    "siting": "swamp",
    "danger_band_id": "D3",
    "importance": 2,
-   "summary": "A small Barsaebic ayleid ruin on a sedge island east of Loriasel, with white arches in the reeds and a flooded undercroft.",
+   "summary": "A small Barsaebic Ayleid ruin on a sedge island east of Loriasel, with white arches in the reeds and a flooded undercroft.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -5764,7 +5764,7 @@
    "id": "ayleid-ruin-m15-m69",
    "name": "Orimel",
    "status": "ruined",
-   "held_by": "Wild; the Veesa-Teeleel keep watch from afar",
+   "held_by": "Wild; Veesa-Teeleel watchers look on from a distance",
    "population": 0,
    "footprint_radius_m": 60,
    "siting": "swamp",
@@ -5777,7 +5777,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Orimel is a small Barsaebic Ayleid hall on high ground north-west of Slough Point. Canon has the Barsaebics holding parts of Blackwood, so their halls reach this far west; the name is in the Ayleid manner.",
+     "text": "Orimel is a small Barsaebic Ayleid hall on high ground north-west of Slough Point. In the lore the Barsaebics ruled parts of Blackwood, so their halls stand as far west as this. The name is in the Ayleid manner.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5801,7 +5801,7 @@
     },
     {
      "aspect": "history",
-     "text": "Orimel is a small Barsaebic Ayleid hall on high ground north-west of Slough Point, one of the settlements left by the Ayleids after 1E 198. Nobody living can say who built it or how it fell.",
+     "text": "Orimel is a small Barsaebic Ayleid hall on high ground north-west of Slough Point, one of the settlements that the Ayleids left behind after 1E 198. The people of the marsh today cannot say who built it or how it fell.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5950,7 +5950,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A Vel-Sapha hunter has a carved stone from the shrine he wants rid of, and a Fort Rustmoth sergeant wants to know who keeps re-setting the mound's ward-stakes.",
+     "text": "A Vel-Sapha hunter has a carved stone from the shrine and wants to be rid of it. A Fort Rustmoth sergeant wants to know who has been re-setting the mound's ward-stakes again and again.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6026,7 +6026,7 @@
    "siting": "riverbank",
    "danger_band_id": "D1",
    "importance": 1,
-   "summary": "A weir-wardens' camp on the creek north-east of Gandranen, keeping the traps for Jal-Veesa.",
+   "summary": "A weir-wardens' camp on the creek north-east of Gandranen, where the wardens tend the traps for Jal-Veesa.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6042,7 +6042,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Reed-Sill Weir is a Veesa-Teeleel weir on the creek north-east of Gandranen. The Sedge-Wardens hold the creeks of Barsaebica and sell their catch at Jal-Veesa; an outpost on a creek in their country is one of their weirs.",
+     "text": "Reed-Sill Weir is a Veesa-Teeleel weir on the creek north-east of Gandranen. The Sedge-Wardens work the creeks of Barsaebica and sell their catch at Jal-Veesa. An outpost on a creek in their country is therefore one of their weirs.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6063,7 +6063,7 @@
     },
     {
      "aspect": "history",
-     "text": "The weirs date back to before the Dunmer and are kept by the Veesa-Teeleel wardens of Jal-Veesa.",
+     "text": "The weirs date back to before the Dunmer. The Veesa-Teeleel wardens of Jal-Veesa tend them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6231,7 +6231,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian camp of hide tents and hide fences on cypress platforms and walkways round a pool, with no rooms to enter. Reed-Sill Weir is built from Ree-An-Wo's low cypress decks on the shore of the pool and the landing among them, set on the creek's mud bank. Ree-An-Wo's own tents stand on its watch towers, which Reed-Sill does not take. The pale hide tents on Reed-Sill's decks are Black Marsh's own, and Ree-An-Wo's fire and cooking pot are laid beside the landing. None of these pieces is Nordic, and the rest of Ree-An-Wo is left out. Karsh-Naal Camp takes the whole camp with its watch towers, its Xanmeer ruin and its dark tents, and dresses it with bone totems, and Ayiin is rebuilt there in squared stone. Reed-Sill keeps only a few low decks beside its weir on the creek. Still to add: the woven weir across the creek with a log walk along its top, the long grey moss draped on the weir's fences over the water, the Hist-shoot post at the landing and the hidden sack in the reeds.",
+     "text": "Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian camp of hide tents and hide fences on cypress platforms and walkways round a pool, with no rooms to enter. Reed-Sill Weir is built from Ree-An-Wo's low cypress decks on the shore of the pool and the landing among them, set on the creek's mud bank. Ree-An-Wo's own tents stand on its watch towers, and those towers are not used at Reed-Sill. The pale hide tents on Reed-Sill's decks are Black Marsh's own. Ree-An-Wo's fire and cooking pot are laid beside the landing. None of these pieces is Nordic. The rest of Ree-An-Wo is left out. Karsh-Naal Camp is made from the whole camp, with its watch towers, its Xanmeer ruin and its dark tents, dressed with bone totems. Ayiin is rebuilt there in squared stone. Reed-Sill has only a few low decks beside its weir on the creek. Still to add: the woven weir across the creek with a log walk along its top, the long grey moss draped on the weir's fences over the water, the Hist-shoot post at the landing and the hidden sack in the reeds.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6242,7 +6242,7 @@
     },
     {
      "aspect": "idea",
-     "text": "Three wardens keep a woven weir on their family's turn, their traps are being robbed at night, and young crocodiles wait under the log walk for the offal.",
+     "text": "Three wardens tend a woven weir in their family's turn. Their traps are being robbed at night. Young crocodiles wait under the log walk for the offal.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6254,7 +6254,7 @@
     },
     {
      "aspect": "conflict",
-     "text": "Someone is robbing the traps. Nur-daro counts them on the landing at dusk, and Dee-kai, who guts the catch, says the thief is a stranger from downstream. Since the robbing began each of them has said that the other one miscounts.",
+     "text": "A thief is robbing the traps. Nur-daro counts them on the landing at dusk, and Dee-kai, who guts the catch, says the thief is a stranger from downstream. Since the robbing began each of them has said that the other one miscounts.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6347,7 +6347,7 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "A reed-cutters' camp of the Owing on the river west of Loriasel, where the old road post's stone hut still stands and a work barge lies moored at the landing.",
+   "summary": "A camp on the river west of Loriasel where reed-cutters serve the Owing, a debt counted in days of work. The old road post's stone hut still stands there. A work barge lies moored at the landing.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -6363,7 +6363,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Ashgate Landing is a camp of Owing reed-cutters on the river west of Loriasel. The gangs serve their days of the Owing cutting reed for Stormhold's mat-makers, and the barge that brings each gang lies moored at the landing. It keeps the name of the road post whose stone hut still stands there.",
+     "text": "Ashgate Landing is a camp of Owing reed-cutters on the river west of Loriasel. The gangs serve their days of the Owing cutting reed for Stormhold's mat-makers. The barge that brings each gang lies moored at the landing. The camp still bears the name of the road post whose stone hut stands there.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6384,7 +6384,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Vicecanons kept a road post here on the Slough Point road. When the toll moved to Slough Point the post was given over to the reed gangs, whose barges can reach it up the river from the sea.",
+     "text": "The Vicecanons, Stormhold's civil magistrates, ran a road post here on the Slough Point road. When the toll moved to Slough Point, they gave the post over to the reed gangs. The gangs' barges can reach it up the river from the sea.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6476,7 +6476,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The camp is safe, and so is its landing: the river's mudcrabs and crocodiles keep to the wild banks well away from both.",
+     "text": "The camp and its landing are safe. The river's mudcrabs and crocodiles stay on the wild banks, well away from both.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6498,7 +6498,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source is Military Camp Hjaalmarch Imperial (Skyrim), which supplies the whole camp: six Imperial hide tents round a cook's fire and spit, pitched on a level floor cut into the bank. The Legion's war table, smithy and field hospital are left out. The stone hut and its one room come from Baan Malur (Journey to Baan Malur), a house of dark stone under reed thatch. The barge is Black Marsh & Valenwood's Imperial ship (Black Marsh.esm, hull 0ShipImperial, 29.3 m long and 10.1 m in the beam by its bounds). Its furnished hold, the interior cell 01dock3to4, lies behind a door in its waist. It lies moored along the pool's east bank at its own waterline with its keel in the river mud, and a Raven Rock jetty laid level with its rail joins it to the bank. Within 200 m of the hut the river is 29 to 41 m wide, and the pool west-north-west of the hut is 81 m across and about 3.8 m deep. Still to add: nothing; the camp, the barge and its hold, the hut and its room, the reed and the strongbox are built.",
+     "text": "Its main source is Military Camp Hjaalmarch Imperial (Skyrim). The whole camp comes from it: six Imperial hide tents round a cook's fire and spit, pitched on a level floor cut into the bank. The Legion's war table, smithy and field hospital are left out. The stone hut and its one room come from Baan Malur (Journey to Baan Malur), a house of dark stone under reed thatch. The barge is Black Marsh & Valenwood's Imperial ship (Black Marsh.esm, hull 0ShipImperial, 29.3 m long and 10.1 m in the beam by its bounds). Its furnished hold, the interior cell 01dock3to4, lies behind a door in its waist. The ship lies moored along the pool's east bank at its own waterline with its keel in the river mud. A Raven Rock jetty, laid level with its rail, joins it to the bank. For 200 m around the hut, the river is 29 to 41 m wide, and the pool west-north-west of the hut is 81 m across and about 3.8 m deep. Still to add: nothing; the camp, the barge and its hold, the hut and its room, the reed and the strongbox are built.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6513,7 +6513,7 @@
     },
     {
      "aspect": "idea",
-     "text": "Ashgate Landing is a camp of Argonians serving out their Owing, cutting reed for a Dunmer who cuts none, and the barge that brought them lies moored at the landing where they can see it every day.",
+     "text": "Ashgate Landing is a camp of Argonians serving out their Owing. The barge that brought them lies moored at the landing, where they can see it every day. They cut reed for a Dunmer who cuts none himself.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6525,7 +6525,7 @@
     },
     {
      "aspect": "conflict",
-     "text": "The cutters count the days they still owe, and Dralin Uveran counts the bundles. Nobody at the camp says so to his face.",
+     "text": "Dralin Uveran counts the bundles. The cutters count the days they still owe, but they never say so to his face.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6537,7 +6537,7 @@
     },
     {
      "aspect": "arrival",
-     "text": "The game begins here: the player wakes in the barge's hold, meets Okeeh at her spit pot, and is freed on the landing by Dralin Uveran. A player who comes later by the road sees the cutters wading the reed beds and Dralin Uveran watching them from the door of the stone hut.",
+     "text": "At the start of the game the player wakes in the barge's hold, meets Okeeh at her spit pot and is then freed by Dralin Uveran on the landing. A player who comes later by the road sees the cutters wading the reed beds and Dralin Uveran watching them from the door of the stone hut.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6710,7 +6710,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The stand lives on tapped sap and tended eggs, the Root-Folk's work on the edge of Barsaebica.",
+     "text": "The Root-Folk at the stand live by tapping sap and tending eggs on the edge of Barsaebica.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6819,7 +6819,7 @@
    "gives": [
     {
      "kind": "shrine-blessing",
-     "detail": "the young Hist: a blessing of resist poison from its tenders",
+     "detail": "the young Hist's blessing of resist poison, given by its tenders",
      "count": 1
     },
     {
@@ -6844,7 +6844,7 @@
     },
     {
      "kind": "communion",
-     "detail": "the Hist's communion: Call Vipers (two tree vipers fight for you for 60 seconds), given once by the stand's tenders for a deed: a giant snake in the reeds west of the stand takes the egg-tenders' catch; track and kill it",
+     "detail": "the Hist's communion, Call Vipers (two tree vipers fight for the player for 60 seconds), given once by the stand's tenders for a deed. A giant snake in the reeds west of the stand takes the egg-tenders' catch, and the deed is to track it and kill it.",
      "count": 1
     }
    ]
@@ -6897,7 +6897,7 @@
     },
     {
      "aspect": "history",
-     "text": "The weirs here belong to the Sedge-Wardens, the Veesa-Teeleel who keep the traps for Jal-Veesa.",
+     "text": "The weirs here belong to the Sedge-Wardens, the Veesa-Teeleel who work the traps for Jal-Veesa.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7004,7 +7004,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The young Hist is sick, and its scar has closed over a grey paste and its sap no longer runs. A reed hide beside a lone dead tree west of the weir, where strangers keep jars of sap.",
+     "text": "The young Hist is sick. Its scar has closed over a grey paste. Its sap no longer runs. Beside a lone dead tree west of the weir stands a reed hide, where strangers store jars of sap.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7015,7 +7015,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Huluxinoag (King of the Murkmire), is an Argonian village round a Hist on platforms and mud-hut walkways by water, with docks and boats. Its great Hist is swapped for King of the Murkmire's young Hist and the young tree's dead twin, switched by the village's own living and dead state, which serves the endings. Its platforms, walkways, landing and boats are the weir camp; its thatch houses and ruins are dropped for tents. Ree-An-Wo (King of the Murkmire) lends the scale-hide tents, the fire and cooking set and a tanning rack. Added: the Hist's sap pool, the woven weir across the creek with its log boom, a drying rack, and the reed hide by a lone dead tree on the west bank, screened with woven reeds. Unlike Tailfall Mound, which uses only Huluxinoag's interior, Teel-Fen keeps its platforms. Still to add: nothing the record names.",
+     "text": "Its main source, Huluxinoag (King of the Murkmire), is an Argonian village round a Hist on platforms and mud-hut walkways by water, with docks and boats. Its great Hist is swapped for King of the Murkmire's young Hist and the young tree's dead twin. Which of the two stands follows the village's own living and dead state, and the endings use that state. Its platforms, walkways, landing and boats are the weir camp. Tents stand in place of its thatch houses and ruins. The scale-hide tents, the fire and cooking set and a tanning rack come from Ree-An-Wo (King of the Murkmire). Added are the Hist's sap pool, the woven weir across the creek with its log boom, a drying rack and the reed hide by a lone dead tree on the west bank, screened with woven reeds. Only Huluxinoag's interior is used at Tailfall Mound, but Teel-Fen has the platforms as well. Still to add: nothing that the record lists.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7112,7 +7112,7 @@
     },
     {
      "kind": "communion",
-     "detail": "the Hist's communion: Wall of Trees (trees rise where you point and block the way for 30 seconds), given once by the young tree when the player tells Heem-Jasa the truth about her tree or a comfort (main quest 3)",
+     "detail": "the Hist's communion, Wall of Trees (trees rise where the player points and block the way for 30 seconds), given once by the young tree when the player tells Heem-Jasa the truth about her tree or a comfort (main quest 3)",
      "count": 1
     }
    ],
@@ -7157,7 +7157,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Urvyn Farm is a Dunmer-descended family's smallholding west of Jal-Veesa, the furthest of the Stormhold causeway farms; it stands where the northern road lifts out of the reed beds. The family has a Dunmeri name, from the city's old minority.",
+     "text": "Urvyn Farm is a Dunmer-descended family's smallholding west of Jal-Veesa, the furthest of the Stormhold causeway farms. It stands at the point where the reed beds end and the northern road runs on raised ground. The family has a Dunmeri name, which comes from the city's old minority.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7222,7 +7222,7 @@
     },
     {
      "aspect": "people",
-     "text": "A Dunmer-descended farmer and his Argonian wife of the Urvyn family keep the farm.",
+     "text": "A Dunmer-descended farmer and his Argonian wife, of the Urvyn family, work the farm.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7244,7 +7244,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The farm sends saltrice and eels to Stormhold along the northern road.",
+     "text": "The Urvyns send saltrice and eels to Stormhold along the northern road.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7406,7 +7406,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Ushaan Camp is a second Naga band's camp, in the marsh south of Gandranen on the road toward Slough Point. Naga rob road traffic, and the Blackwood Road trade passes close by.",
+     "text": "Ushaan Camp is a second Naga band's camp, in the marsh south of Gandranen on the road toward Slough Point. The Naga rob road traffic. Traders on the Blackwood Road pass close by the camp.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7474,7 +7474,7 @@
     },
     {
      "aspect": "people",
-     "text": "Tribeless Naga, a band of brigands who belong to no clan, hold the camp.",
+     "text": "Tribeless Naga, a band of brigands who belong to no clan, live in the camp.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7566,7 +7566,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Naga warbands hold the camp and strike travellers on the road. The marsh around it is dangerous ground.",
+     "text": "Naga warbands camp here and strike travellers on the road. The marsh around the camp is dangerous.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7589,7 +7589,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The band holds a Khajiit trader for ransom; one of the Naga wants out of the camp and will open the stockade at night for a price.",
+     "text": "The band has taken a Khajiit trader captive and wants a ransom for the trader. One of the Naga wants to leave the camp and will open the stockade at night for a price.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7612,7 +7612,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Narzulbur (Skyrim), is an orc camp with a longhouse and a basement, and its longhouse interior serves as the leader's hut with its chest. Its orc pieces are replaced with hide tents hung with bones from Ree-An-Wo and, for the bone shrine, the ring of standing stones and scattered bones of the Argonian camp near Loreisian (both King of the Murkmire). Still to add: the fire pit, the pole of trophies, the palisade of stakes round the camp and the stockade door that one Naga can open.",
+     "text": "Its main source, Narzulbur (Skyrim), is an orc camp with a longhouse and a basement. The longhouse interior becomes the leader's hut, with its chest. Hide tents hung with bones from Ree-An-Wo take the place of its orc pieces. The bone shrine is made from the ring of standing stones and scattered bones of the Argonian camp near Loreisian (both King of the Murkmire). Still to add: the fire pit, the pole of trophies, the palisade of stakes round the camp and the stockade door that one Naga can open.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7654,20 +7654,20 @@
    "name": "Umpholo",
    "culture_id": "pale-green",
    "status": "inhabited",
-   "held_by": "A small river village of Lukiul and Naka-Desh families; nobody rules it",
+   "held_by": "A small river village of Lukiul and Naka-Desh families, with no ruler",
    "population": 8,
    "footprint_radius_m": 60,
    "siting": "riverbank",
    "danger_band_id": "D2",
    "importance": 3,
-   "summary": "A river village at the disused stone chapel of the Maran mission, in the far west. Its people live around a church that the swamp overgrew two centuries ago.",
+   "summary": "A river village at the disused stone chapel of the Maran mission, in the far west. Its people live around a church that swamp plants overgrew two centuries ago.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
    "notes": [
     {
      "aspect": "overview",
-     "text": "Umpholo is the site of a Temple of Mara built about 3E 378. The missionaries died of swamp rot within a month and the library was picked clean by about 3E 399. The story is told in The Argonian Account, Book 4. The site lies in the far west.",
+     "text": "Umpholo is the site of a Temple of Mara built about 3E 378. The missionaries died of swamp rot within a month. By about 3E 399 the library had been picked clean. The story appears in The Argonian Account, Book 4. The site lies in the far west.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -7708,7 +7708,7 @@
     },
     {
      "aspect": "present",
-     "text": "A hamlet of river Argonians living in and around the stripped stone chapel, which the swamp has been overgrowing for two centuries. A fish-and-reed trade with Slough Point.",
+     "text": "A hamlet of river Argonians living in and around the stripped stone chapel, which swamp growth has been covering for two centuries. The villagers trade fish and reed with Slough Point.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7774,7 +7774,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The chapel to Mara is empty; the river folk have a Hist-shoot shrine beside it and say Dibella's name in the Gideon way.",
+     "text": "The chapel to Mara is empty. Beside it the river folk have a Hist-shoot shrine. They say Dibella's name as the people of Gideon say it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7796,7 +7796,7 @@
     },
     {
      "aspect": "look",
-     "text": "A stone chapel with a fallen roof, vine-covered and stilt houses along the bank.",
+     "text": "A vine-covered stone chapel with a fallen roof. Stilt houses stand along the bank.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7818,7 +7818,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Umpholo stands in wild country at the far west. Its people fear Sul-Xan raiders from the Blackwood frontier.",
+     "text": "Umpholo stands in wild country at the far west. Its people fear raiders of the Sul-Xan tribe from the Blackwood frontier.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7840,7 +7840,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The villagers found a silver Mara amulet under the chapel floor; a visiting Agaceph who wants it; a Sul-Xan scout in the reeds.",
+     "text": "The villagers found a silver Mara amulet under the chapel floor. A visiting Agaceph wants it. A Sul-Xan scout lies hidden in the reeds.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7862,7 +7862,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Dres village (Black Marsh North), gives the riverside line of Dunmer stone houses along the bank, and it has no interior. The stripped chapel is built from the pool. Root Whisper Village (King of the Murkmire) lends Argonian stilt houses and shrine pieces, and its hall interior serves as the chapel inside. Still to add: the fallen chapel roof with vines over the stone, the silver amulet under the floor, the Hist-shoot shrine beside it and the potter's stall.",
+     "text": "Its main source, Dres village (Black Marsh North), has the riverside line of Dunmer stone houses along the bank, but no interior. The stripped chapel is made from pieces in the pool. Argonian stilt houses and shrine pieces come from Root Whisper Village (King of the Murkmire), whose hall interior becomes the inside of the chapel. Still to add: the fallen chapel roof with vines over the stone, the silver amulet under the floor, the Hist-shoot shrine beside it and the potter's stall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7897,7 +7897,7 @@
     },
     {
      "kind": "shrine-blessing",
-     "detail": "the river folk's Hist-shoot shrine beside the chapel: a blessing of waterbreathing, given by the river folk",
+     "detail": "a blessing of waterbreathing from the river folk, at their Hist-shoot shrine beside the chapel",
      "count": 1
     },
     {
@@ -7925,7 +7925,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Hutan-Aru is a Hutan-Tzel palisade on a river branch in the far west. The spine sets the Hutan-Tzel as river-folk of Blackwood who hold the crossings, and this palisade on the branch is one of their posts; the name is in their style.",
+     "text": "Hutan-Aru is a Hutan-Tzel palisade on a river branch in the far west. The story outline makes the Hutan-Tzel river-folk of Blackwood who guard the crossings. This palisade on the branch is one of their posts, and its name is in their style.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7946,7 +7946,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Hutan-Tzel hold a chain of river outposts in the far west and have held them for generations; Hutan-Aru is one link.",
+     "text": "The Hutan-Tzel man a chain of river outposts in the far west and have done so for generations. Hutan-Aru is one link in the chain.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7967,7 +7967,7 @@
     },
     {
      "aspect": "present",
-     "text": "A palisade of dark posts surrounds a few hide tents, with a totem carved in runes standing inside.",
+     "text": "A few hide tents stand inside a palisade of dark posts, with a totem carved in runes among them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8009,7 +8009,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Hutan-Aru's people hunt and guide travellers across the river branch, and sell hides and smoked fish to Umpholo and the Naka-Desh who come to Meliton. They bargain hard over the tolls at the landing.",
+     "text": "Hutan-Aru's people hunt and guide travellers across the river branch. They sell hides and smoked fish to the villagers of Umpholo and to the Naka-Desh who come to Meliton. At the landing they bargain hard over the tolls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8051,7 +8051,7 @@
     },
     {
      "aspect": "look",
-     "text": "A palisade of dark posts encloses a rune-carved totem and a few hide tents, with a landing on the river branch.",
+     "text": "A rune-carved totem and a few hide tents inside a palisade of dark posts, with a landing on the river branch.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8072,7 +8072,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The Hutan-Tzel tell strangers that beasts come for anyone who touches a totem, so travellers keep their hands off the carvings.",
+     "text": "The Hutan-Tzel tell strangers that beasts come for whoever touches a totem, so travellers do not touch the carvings.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8093,7 +8093,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A traveller can bargain here for passage. One of the totems has been defaced.",
+     "text": "Travellers bargain here for passage. One of the totems has been defaced.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8114,7 +8114,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Military Camp Falkreath Imperial (Skyrim), is an Imperial camp of twelve people with no interior, and its Imperial pieces are replaced with dark palisade posts. Ree-An-Wo and the camp near Loreisian (King of the Murkmire) lend the hide tents that serve as the huts and the carved Argonian busts and standing stones that become the totem. Still to add: the palisade, the landing on the river branch, the runes cut into the totem, the tanning rack and the cooking pot by the totem.",
+     "text": "Its main source, Military Camp Falkreath Imperial (Skyrim), is an Imperial camp of twelve people with no interior. Dark palisade posts take the place of its Imperial pieces. The hide tents that serve as the huts come from Ree-An-Wo and the camp near Loreisian (King of the Murkmire). The carved Argonian busts and standing stones that become the totem come from the same two camps. Still to add: the palisade, the landing on the river branch, the runes cut into the totem, the tanning rack and the cooking pot by the totem.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8172,7 +8172,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Hutan-Veel is the Hutan-Tzel post closest to the Cyrodiil border, where the tribe deals with Cyrodiilic traders at its gate rather than let them into the marsh.",
+     "text": "Hutan-Veel is the Hutan-Tzel post closest to the Cyrodiil border. The tribe deals with Cyrodiilic traders at its gate and does not let them into the marsh.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8210,7 +8210,7 @@
     },
     {
      "aspect": "present",
-     "text": "A palisade of dark posts holds a rune-carved totem on the Cyrodiil border.",
+     "text": "A rune-carved totem stands inside a palisade of dark posts on the Cyrodiil border.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8244,7 +8244,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Its people earn their living on the far-west border road: guiding, selling meat to Nahk-Zeel Station and bargaining at the palisade gate with Cyrodiilic traders. The outpost lives on a toll paid in salt.",
+     "text": "Its people earn their living on the far-west border road. They guide travellers, sell meat to the people of Nahk-Zeel Station and bargain with Cyrodiilic traders at the palisade gate. The outpost's people also live on a toll that they take in salt.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8261,7 +8261,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The guards carve their totems with runes that outsiders cannot read.",
+     "text": "The guards carve runes on their totems. Outsiders cannot read them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8278,7 +8278,7 @@
     },
     {
      "aspect": "look",
-     "text": "A dark palisade stands above a landing at the far-west edge of the marsh.",
+     "text": "At the far-west edge of the marsh, a dark palisade stands above a landing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8295,7 +8295,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The guards tell strangers that beasts follow anyone who disturbs a totem, so travellers do not meddle with the runes.",
+     "text": "The guards warn strangers that beasts will follow a traveller who disturbs a totem. For that reason, travellers do not meddle with the runes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8312,7 +8312,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A traveller disappeared from the far side of the camp. He has not been found.",
+     "text": "A traveller disappeared from the far side of the camp. He is still missing.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8329,7 +8329,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Apocrypa Miraaks Tower (Dragonborn), gives only its spot at the marsh edge, since its book stacks and tentacles are Daedric and are not used. The border post is built from the pool, with no interior. Ree-An-Wo (King of the Murkmire) lends its hide tents, and the camp near Loreisian lends its carved Argonian busts and standing stones. Still to add: the dark palisade, the totem made from a carved bust, the landing and the cooking pot inside.",
+     "text": "Its main source is Apocrypa Miraaks Tower (Dragonborn). Its book stacks and tentacles are Daedric, so the border post stands on its spot at the marsh edge and has none of its pieces. The post is made of pieces from the pool and has no interior. Ree-An-Wo (King of the Murkmire) has the hide tents for it. The camp near Loreisian has the carved Argonian busts and standing stones. Still to add: the dark palisade, the totem made from a carved bust, the landing and the cooking pot inside.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8349,7 +8349,7 @@
    "gives": [
     {
      "kind": "trader-hunter",
-     "detail": "the gate-keeper, buying hides and meat",
+     "detail": "the guard at the gate, who buys hides and meat",
      "count": 1
     },
     {
@@ -8381,7 +8381,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Aldanus Watchtower is a Third Empire watchtower on the border hills above the Blackwood Road. The Empire watched the road to Leyawiin until the secession, and no one re-held a tower so far from the trunk routes.",
+     "text": "Aldanus Watchtower is a Third Empire watchtower on the border hills above the Blackwood Road. The Empire watched the road to Leyawiin until the secession, but no garrison has manned the tower since, as it lies so far from the trunk routes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8404,7 +8404,7 @@
     },
     {
      "aspect": "history",
-     "text": "Built by the Third Empire to watch the border hills in the far west, and left to fall when the Legion marched out at the secession.",
+     "text": "The Third Empire built the tower to watch the border hills in the far west. When the Legion marched out at the secession, it left the tower to fall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8421,7 +8421,7 @@
     },
     {
      "aspect": "present",
-     "text": "A stump of a tower and a length of wall stand in a thicket on the border hills.",
+     "text": "On the border hills, the stump of a tower and a length of wall stand in a thicket.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8455,7 +8455,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Once a border watch of the Empire, the tower is now stripped of anything useful.",
+     "text": "The tower was once a border watch of the Empire. Nothing useful is left in it now.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8472,7 +8472,7 @@
     },
     {
      "aspect": "faith",
-     "text": "A small shrine niche of the Divines is cut into the tower base, empty now. The Hutan-Tzel do not touch it.",
+     "text": "In the tower base there is a small shrine niche of the Divines, empty now. The Hutan-Tzel do not touch it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8506,7 +8506,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Wildlife is the main danger in the thicket around the ruined tower.",
+     "text": "The animals of the thicket around the ruined tower are the main danger.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8540,7 +8540,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Bloodlet Throne (Skyrim), gives the place its spot on the far-west hills and a ruined fort's broken walls and towers, from which the single tower stump and one length of wall are kept; its Nordic and Dwemer pieces are replaced with Imperial ruin stone and rubble. Its cave interior is not used. The rest is built from the pool. The exterior of Old Laboratory (King of the Murkmire) lends a ruined Imperial tower, broken ruin walls and rubble on cypress ground. Still to add: the thicket, the shrine niche in the tower base, the rubble and the courier's strongbox. Unlike Brackwater Waystation and Gideon South Watch, which use the Old Laboratory's dock and interior on the water, it takes only the tower and walls, dry on the far-west hills.",
+     "text": "Its main source is Bloodlet Throne (Skyrim). The place stands on its spot on the far-west hills. The source has a ruined fort's broken walls and towers. Of these, only the single tower stump and one length of wall stay, while Imperial ruin stone and rubble stand where its Nordic and Dwemer pieces were. Its cave interior has no part in the place. The rest comes from the pool. The exterior of Old Laboratory (King of the Murkmire) has a ruined Imperial tower, broken ruin walls and rubble on cypress ground. Brackwater Waystation and Gideon South Watch use the Old Laboratory's dock and interior on the water, but at Aldanus Watchtower only its tower and walls appear, dry on the far-west hills. Still to add: the thicket, the shrine niche in the tower base, the rubble and the courier's strongbox.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8581,7 +8581,7 @@
    "id": "kothringi-ruin-m14-m71",
    "name": "Meliton",
    "status": "ruined",
-   "held_by": "Wild; the Naka-Desh visit to hang chimes",
+   "held_by": "Wild ground, which the Naka-Desh visit to hang chimes",
    "population": 0,
    "footprint_radius_m": 70,
    "siting": "inland",
@@ -8594,7 +8594,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Meliton is a Kothringi town in the western hills, named like Korydon and Toklea. Canon makes this Blackwood country the Kothringi homeland, which the Knahaten Flu emptied by 2E 603; the ruin above Hutan-Aru is one of those towns.",
+     "text": "Meliton is a Kothringi town in the western hills. Its name has the same form as Korydon and Toklea. In the lore, this Blackwood country was the Kothringi homeland until the Knahaten Flu emptied it, by 2E 603. The ruin above Hutan-Aru is one of its towns.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8623,7 +8623,7 @@
     },
     {
      "aspect": "history",
-     "text": "Meliton was a Kothringi town in the western hills that the Knahaten Flu of 2E 560 left empty, part of a homeland that once held many such towns. The dead were laid in the cairns outside it.",
+     "text": "Meliton was a Kothringi town in the western hills, one of many such towns in the Kothringi homeland. The Knahaten Flu of 2E 560 left it empty. Its people laid their dead in the cairns outside it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8669,7 +8669,7 @@
     },
     {
      "aspect": "people",
-     "text": "The ruin has no residents. The Naka-Desh come on foot from the west, and Hutan-Aru hunters leave them alone.",
+     "text": "The ruin has no residents. The Naka-Desh come on foot from the west. Hutan-Aru hunters do not trouble them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8692,7 +8692,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Once a craft town of glass beads and moonstone. Treasure-diggers now work it, as do the Sul-Xan raiders who come for the cairns.",
+     "text": "Meliton was once a craft town of glass beads and moonstone. Treasure-diggers now work the ruin. So do the Sul-Xan raiders who come for the cairns.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8715,7 +8715,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Kothringi honoured Z'en, Dibella, Mara and Kynareth and their cairns still hold bead strings. Naka-Desh chimes hang in a single thorn tree beside the largest cairn.",
+     "text": "The Kothringi honoured Z'en, Dibella, Mara and Kynareth. Bead strings still lie on their cairns. Naka-Desh chimes hang in a lone thorn tree beside the largest cairn.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8738,7 +8738,7 @@
     },
     {
      "aspect": "look",
-     "text": "Rings of stone footings on a hill, cairns heaped with glass beads and a chime-hung thorn tree at the centre. Hutan-Aru's smoke shows to the north.",
+     "text": "Rings of stone footings stand on a hill, with cairns heaped with glass beads around a thorn tree hung with chimes at the centre. To the north rises the smoke of Hutan-Aru's fires.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8784,7 +8784,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A cairn with a humming doll the Naka-Desh will not discuss, and a Hutan-Aru elder who wants a Sul-Xan trench filled.",
+     "text": "In one cairn lies a humming doll, which the Naka-Desh will not discuss. A Hutan-Aru elder wants a Sul-Xan trench filled.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8807,7 +8807,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, JaphetsFollyWorld -1,-1 (Skyrim), gives the ruined hamlet's ring of broken walls as the layout of the stone footings on the hill; its two interiors are not used, as this open town has no rooms. Its Imperial and Nordic pieces are replaced with Argonian ruin pieces from the pool: Root Whisper Village (King of the Murkmire), whose shrine pieces also make the cairns and the centre. Still to add: the stone footings, the cairns heaped with beads, the thorn tree hung with chimes and the diggers' trench. Unlike Meris-Keth, Aithros and Noota Nara, which also draw on Root Whisper Village, it keeps the hamlet's ring of walls as its layout on the hill, with a thorn tree in the middle.",
+     "text": "Its main source is JaphetsFollyWorld -1,-1 (Skyrim). The ruined hamlet there has a ring of broken walls. The stone footings on the hill follow that ring. Its two interiors are not used, as this open town has no rooms. Argonian ruin pieces from the pool stand where its Imperial and Nordic pieces were. They come from Root Whisper Village (King of the Murkmire), whose shrine pieces also make the cairns and the centre. Pieces from Root Whisper Village also stand at Meris-Keth, Aithros and Noota Nara, but unlike those places, Meliton's layout on the hill is the hamlet's ring of walls, with a thorn tree in the middle. Still to add: the stone footings, the cairns heaped with beads, the thorn tree hung with chimes and the diggers' trench.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8872,7 +8872,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Aithros is a Kothringi town near the Cyrodiil border, one of the homeland's towns, which the Flu left empty. Its four cairns for Z'en, Dibella, Mara and Kynareth follow the Kothringi faith canon gives.",
+     "text": "Aithros is a Kothringi town near the Cyrodiil border and one of the homeland's towns. The Flu left it empty. Its four cairns are for Z'en, Dibella, Mara and Kynareth, after the Kothringi faith in the lore.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8901,7 +8901,7 @@
     },
     {
      "aspect": "history",
-     "text": "Aithros was a Kothringi town in the far western hills, emptied by the Knahaten Flu of 2E 560 and never resettled. It lies a day south-west of Hutan-Veel, close to the Cyrodiil border.",
+     "text": "Aithros was a Kothringi town in the far western hills. The Knahaten Flu of 2E 560 emptied it. It has stood empty ever since. The ruin is a day's walk south-west of Hutan-Veel, close to the Cyrodiil border.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -8947,7 +8947,7 @@
     },
     {
      "aspect": "people",
-     "text": "The ruin has no residents. Naka-Desh come in small parties and Hixinoag villagers cut wood on the slope below without crossing it.",
+     "text": "The ruin has no residents. Naka-Desh come in small parties. The villagers of Hixinoag cut wood on the slope below, but they do not cross the ruin.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9062,7 +9062,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A pottery heap with unbroken Kothringi bowls that a Nahk-Zeel buyer pays well for, and a raider who left his tools in the trench.",
+     "text": "A pottery heap has unbroken Kothringi bowls in it, for which a buyer in Nahk-Zeel pays well. A raider left his tools in the trench.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9085,7 +9085,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Molten Depths (CavesofMorrowind), gives little beyond its spot, since it is a large mine-and-cave interior and this dead town is open ground; its Dunmer and Dwemer pieces are not used. The place is built from the pool. Root Whisper Village (King of the Murkmire) lends its shrine pieces and Argonian ruin walls for the loose ring of footings and the cairns, and no interior is needed. Still to add: the footings in a loose ring, the four cairns with coloured glass, the tin chime-frame, the pottery heap and the raiders' trench. Unlike Meris-Keth, Meliton and Noota Nara, which also draw on Root Whisper Village, it is a loose ring of footings above a stream, with four glass-hung cairns.",
+     "text": "Its main source is Molten Depths (CavesofMorrowind), a large mine-and-cave interior. This dead town is open ground, so little of the source is used beyond its spot. Its Dunmer and Dwemer pieces stay out. The place is made of pieces from the pool. Root Whisper Village (King of the Murkmire) has the shrine pieces and Argonian ruin walls for the loose ring of footings and the cairns. There is no interior. Meris-Keth, Meliton and Noota Nara also use pieces from Root Whisper Village, but Aithros is a loose ring of footings above a stream, with four cairns hung with glass. Still to add: the footings in a loose ring, the four cairns with coloured glass, the tin chime-frame, the pottery heap and the raiders' trench.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9155,7 +9155,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Anutasil is a Barsaebic Ayleid hall in the western marsh, the furthest west of their halls in the province. Canon has the Barsaebics holding parts of Blackwood after 1E 198; the name is of Ayleid form.",
+     "text": "Anutasil is a Barsaebic Ayleid hall in the western marsh, the furthest west of their halls in the province. According to the lore, the Barsaebics ruled parts of Blackwood after 1E 198. The name is of Ayleid form.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9191,7 +9191,7 @@
     },
     {
      "aspect": "present",
-     "text": "The ruin in the western marsh is half-flooded and avoided by everyone nearby.",
+     "text": "The ruin in the western marsh is half-flooded. The people who live nearby avoid it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9208,7 +9208,7 @@
     },
     {
      "aspect": "people",
-     "text": "Anutasil has no residents. Umpholo reed-cutters see its arches from their flats and keep clear, and the odd Meliton-bound traveller sleeps in its dry corner.",
+     "text": "Anutasil has no residents. Umpholo reed-cutters see its arches from their flats and stay away from it. Now and then a traveller bound for Meliton sleeps in its dry corner.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9225,7 +9225,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Once an Ayleid hall, it now stands unused and half-flooded in the reeds.",
+     "text": "The old Ayleid hall now stands unused in the reeds, half under water.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9276,7 +9276,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Undead guardians and giant snakes make the flooded ruin dangerous.",
+     "text": "In the flooded ruin there are undead guardians and giant snakes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -9310,7 +9310,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, BlackMarshNorth -16,16 (Black Marsh North), is a bandit shack camp with a few broken ruin columns, one mossy arch and bone piles, and no interior. The white arches come from the exterior of Loreisian (King of the Murkmire), its arch columns and ring arches. The drowned hall is the interior of Loreisian (King of the Murkmire), given a water level and entered by a stair. The camp's Nordic shacks and bone piles are replaced with Loreisian's arch columns, so nothing of the bandits' camp is left. Still to add: the white arches in the reeds, the vines, the shrine fragments and the Welkynd stone on the stair.",
+     "text": "Its main source, BlackMarshNorth -16,16 (Black Marsh North), is a bandit shack camp with a few broken ruin columns, one mossy arch and bone piles. It has no interior. The white arches are the arch columns and ring arches of the exterior of Loreisian (King of the Murkmire). The drowned hall is the interior of Loreisian, with a water level set in it and a stair as its way in. Loreisian's arch columns stand where the camp's Nordic shacks and bone piles were, so nothing of the bandits' camp is left. Still to add: the white arches in the reeds, the vines, the shrine fragments and the Welkynd stone on the stair.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

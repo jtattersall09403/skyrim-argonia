@@ -10,7 +10,7 @@
    "siting": "coast",
    "danger_band_id": "D0",
    "importance": 5,
-   "summary": "Thorn is the north-east's one large city, a grassland border town on the Padomaic coast beside the road to Tear in Morrowind. It lives on saltrice, tolls and smuggling and is run by Vicecanons and the families who hold the old saltrice fields. Its guards are paid to look the other way.",
+   "summary": "Thorn is the north-east's one large city, a grassland border town on the Padomaic coast beside the road to Tear in Morrowind. Its people live on saltrice, tolls and smuggling. Vicecanons run the city with the families who own the old saltrice fields. Its guards take money to look the other way.",
    "lore_page": "Lore:Thorn",
    "statement_tier_id": "CANON_EXPLICIT",
    "aliases": [
@@ -39,7 +39,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Thorn is one of the eight major cities of Black Marsh, in the grassland of Thornmarsh in the north-east, with Morrowind and the road to Tear to its north. Its epithet is the Jewel of the East. It is as deadly as it is beautiful, a city where vagabonds eye purses and the guards turn a blind eye.",
+     "text": "Thorn is one of the eight major cities of Black Marsh, in the grassland of Thornmarsh in the north-east, with Morrowind and the road to Tear to its north. It is a beautiful city but a deadly one, where vagabonds eye purses and the guards turn a blind eye. Its epithet is the Jewel of the East.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -73,7 +73,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Barsaebic Ayleids founded it. House Dres raided it in the mid-First Era and rose to a Great House on the slaves taken; Dres ruled it in the Second Era until Heita-Meen, once a slave in its saltrice fields, killed Councilor Glathis Dres in 2E 572. In the Third Era it was a city-state under King Tibus and rival to Archon, and the Arnesian War of 3E 396 was fought on its border.",
+     "text": "The Barsaebic Ayleids founded it. House Dres raided it in the mid-First Era and rose to a Great House on the slaves taken; Dres ruled it in the Second Era until Heita-Meen, once a slave in its saltrice fields, killed Councilor Glathis Dres in 2E 572. In the Third Era it was a city-state under King Tibus and a rival to Archon. The armies of the Arnesian War of 3E 396 fought on its border.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -107,7 +107,7 @@
     },
     {
      "aspect": "present",
-     "text": "In 4E 201 Thorn is intact and the most prosperous place in the north-east. With Dres gone the saltrice fields passed to whoever stood in them: freed labourers' descendants and the ex-Archein families who managed them. Who holds title to which field is the city's standing quarrel, settled by Vicecanons.",
+     "text": "In 4E 201 Thorn is intact and the most prosperous place in the north-east. With Dres gone, the saltrice fields passed to the people who stood in them: freed labourers' descendants and the ex-Archein families who had managed them. Who has title to which field is the city's long-running quarrel. The Vicecanons settle these disputes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -133,7 +133,7 @@
     },
     {
      "aspect": "people",
-     "text": "About three in four are Argonian, with a large Dunmer minority of mixed families whose ancestors stood on both sides of the coffles and a few Imperial-descended traders. The people who matter are the Vicecanons (one to three, chosen locally), the field-holding families, the saltrice gangs and the smugglers who work the quays.",
+     "text": "About three in four are Argonian, with a large Dunmer minority of mixed families whose ancestors stood on both sides of the coffles and a few Imperial-descended traders. The people who matter are the Vicecanons (one to three, chosen locally), the families who own fields, the saltrice gangs and the smugglers who work the quays.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -159,7 +159,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Saltrice, the crop the East Empire Company once exported, is the city's wealth, with the Tear road, border tolls and smuggling beside it. Timber and stone come in from the Arnesian jungle to the west; Tsonac sells to Thorn and buys its rice.",
+     "text": "Thorn's wealth is saltrice, which the East Empire Company once exported; the Tear road, border tolls and smuggling add to it. Timber and stone come in from the Arnesian jungle to the west. The people of Tsonac sell goods to Thorn's people and buy their rice.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -193,7 +193,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Argonians worship at a Hist tree on the field edge outside the walls; the Dunmer minority keeps the old Temple saints, among them Roris, the trader whose death began the Arnesian War. The Nine have a few shrines in the old Imperial quarter.",
+     "text": "The Argonians worship at a Hist tree on the field edge outside the walls. The Dunmer minority still honours the old Temple saints, among them Roris, the trader whose death began the Arnesian War. The Nine have a few shrines in the old Imperial quarter.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -271,7 +271,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "Two field-holding families who each say their grandmothers stood in the same saltrice field when Dres fell, a smuggling ring that moves moon sugar through Fort Thornmoth's gate, a Dunmer family hunting a runaway slave's grandchildren and the Velothi pieces scavengers sell in the market from Kharraluhl and Ovezza.",
+     "text": "Two families who own fields, each saying that their grandmothers stood in the same saltrice field when Dres fell; a smuggling ring that moves moon sugar through Fort Thornmoth's gate; a Dunmer family hunting a runaway slave's grandchildren; the Velothi pieces from Kharraluhl and Ovezza that scavengers sell in the market.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -297,7 +297,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Thorn (Black Marsh North), is a city of 629 buildings in Dunmer and Imperial style with farm and ship pieces and 25 people, which fits the walled city on flat grassland. It has one interior, a ship, so the tavern, the apothecary's shop and the smithy borrow interiors from Lilmoth (King of the Murkmire), which holds a tavern, an apothecary and an ironworks. Thorn's Nordic timber houses and fences are replaced with Dunmer and Imperial pieces from Baan Malur (Journey to Baan Malur). Still to add: the Conclave of the One, the Temple shrine of Saint Roris and the Vicecanons' hall as interiors built from Imperial and Dunmer pieces, the saltrice paddies round the walls and the Hist tree outside the gate.",
+     "text": "Its main source, Thorn (Black Marsh North), is a city of 629 buildings in Dunmer and Imperial style with farm and ship pieces and 25 people, which fits the walled city on flat grassland. It has one interior, a ship. The interiors for the tavern, the apothecary's shop and the smithy come from Lilmoth (King of the Murkmire), which has a tavern, an apothecary and an ironworks. Dunmer and Imperial pieces from Baan Malur (Journey to Baan Malur) take the place of Thorn's Nordic timber houses and fences. Still to add: the Conclave of the One, the Temple shrine of Saint Roris and the Vicecanons' hall as interiors built from Imperial and Dunmer pieces, the saltrice paddies round the walls and the Hist tree outside the gate.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -405,7 +405,7 @@
     },
     {
      "kind": "shrine-blessing",
-     "detail": "the Temple shrine of Saint Roris kept by the Dunmer families; activating it cures disease and gives Resist Disease for eight hours",
+     "detail": "the Temple shrine of Saint Roris, which the Dunmer families look after; activating it cures disease and gives Resist Disease for eight hours",
      "count": 1
     },
     {
@@ -419,13 +419,13 @@
    "id": "fort-thornmoth",
    "name": "Fort Thornmoth",
    "status": "garrisoned",
-   "held_by": "The Archwardens' garrison, staffed by ex-Archein families",
+   "held_by": "The Archwardens' garrison of ex-Archein families",
    "population": 10,
    "footprint_radius_m": 60,
    "siting": "coast",
    "danger_band_id": "D1",
    "importance": 3,
-   "summary": "Fort Thornmoth is a stone fort a short way west of Thorn, built by the Empire and held in 4E 201 by a small garrison of the Archwardens. It is the toll gate on the road into Thorn and a watch over the bay.",
+   "summary": "Fort Thornmoth is a stone fort a short way west of Thorn. The Empire built it; in 4E 201 a small garrison of the Archwardens mans it. It is the toll gate on the road into Thorn and a watch over the bay.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -444,7 +444,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "A fort beside Thorn on the western approach, named in the Legion's '-moth' style. In 4E 201 it is a toll station, river watch and the south end of the frontier screen facing Morrowind. It stands a short way west of the town.",
+     "text": "A fort beside Thorn on the western approach. Its name ends in '-moth', in the Legion's style. In 4E 201 it is a toll station, a river watch and the south end of the frontier screen facing Morrowind. It stands a short way west of the town.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -470,7 +470,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Empire built it to protect Thorn and its saltrice trade, and it kept an Imperial garrison until the Legion left at the secession (4E 5-10). An ex-Archein family took the keys then and has held it in the Archwardens' name since.",
+     "text": "The Empire built it to protect Thorn and its saltrice trade. An Imperial garrison manned it until the Legion left at the secession (4E 5-10). An ex-Archein family took the keys then and has run it in the Archwardens' name ever since.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -496,7 +496,7 @@
     },
     {
      "aspect": "present",
-     "text": "A dozen at most man it: a watch captain, gate guards who take the toll and a few who keep the store room and the watch boat. The captain still drills them in the Legion's way. The garrison kept the habit from Imperial days.",
+     "text": "A dozen at most man it. Among them are a watch captain, gate guards who take the toll and a few who look after the store room and the watch boat. The captain still drills them in the Legion's way. The garrison has trained like this since Imperial days.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -522,7 +522,7 @@
     },
     {
      "aspect": "people",
-     "text": "Argonian garrison families of old Archein lines, led by a captain who answers to the Archwardens and dines with Thorn's Vicecanons. A Dunmer quartermaster keeps the store, and Dunmer drivers wait at the gate with their carts.",
+     "text": "Argonian garrison families of old Archein lines, led by a captain who answers to the Archwardens and dines with Thorn's Vicecanons. A Dunmer quartermaster runs the store. Dunmer drivers wait at the gate with their carts.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -574,7 +574,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The fort has no Hist, so its people go home to the village tree to hatch and bury; a small Imperial shrine in the yard is kept up out of habit.",
+     "text": "The fort has no Hist, so its people go home to the village tree to hatch and bury. Out of habit, the garrison looks after a small Imperial shrine in the yard.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -626,7 +626,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The garrison keeps the road. Bribery and smuggled goods make the gate a place to be careful with money more than with a blade.",
+     "text": "The garrison guards the road. At the gate, bribes change hands and smuggled goods pass through. Travellers there have more reason to guard their money than to draw a blade.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -771,7 +771,7 @@
     },
     {
      "aspect": "history",
-     "text": "It grew out of the Archein concession timber camps that fed Thorn's building; the field-owners kept it when the Archeins fell.",
+     "text": "It grew out of the Archein concession timber camps that supplied wood for Thorn's building. The field-owners still had it after the Archeins fell.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -813,7 +813,7 @@
     },
     {
      "aspect": "people",
-     "text": "Four: a gang boss hired by a field-holding family, a cook and sawyers from Thorn's riverside villages, Argonian and Dunmer, who go home to their own villages between fellings.",
+     "text": "Four people work the camp. A family who own fields hired its gang boss. A cook and sawyers, Argonian and Dunmer, come from Thorn's riverside villages; they go home to their own villages between fellings.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -897,7 +897,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The camp is close to Thorn's patrols. Slaughterfish swarm the water below the landing, where offcuts and scraps are thrown in and take anyone who swims there.",
+     "text": "The camp is close to Thorn's patrols. The loggers throw offcuts and scraps into the water below the landing. Slaughterfish swarm there and take swimmers.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -987,13 +987,13 @@
    "id": "outpost-23-m64",
    "name": "Thornway Watch",
    "status": "garrisoned",
-   "held_by": "The Archwardens' garrison, from Fort Thornmoth",
+   "held_by": "The Archwardens' garrison at Fort Thornmoth",
    "population": 4,
    "footprint_radius_m": 25,
    "siting": "inland",
    "danger_band_id": "D3",
    "importance": 1,
-   "summary": "Thornway Watch is a small toll post on the track from Tsonac to Thorn, a day's walk from Fort Thornmoth. A few of the fort's garrison keep it and take a toll from the stone and timber carts.",
+   "summary": "Thornway Watch is a small toll post on the track from Tsonac to Thorn, a day's walk from Fort Thornmoth. A few of the fort's garrison are posted there and take a toll from the stone and timber carts.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -1028,7 +1028,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Legion kept a chain of waystations on the track to guard Thorn's western road; at the secession the Archwardens' garrison at Fort Thornmoth kept this one as a toll post and let the rest fall in.",
+     "text": "The Legion manned a chain of waystations on the track to guard Thorn's western road. At the secession the Archwardens' garrison at Fort Thornmoth went on using this one as a toll post and let the rest fall in.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1154,7 +1154,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The road past the post is watched, and travellers are stopped at the chain. Giant snakes lair at the jungle edge beside the well.",
+     "text": "Guards from the garrison watch the road past the post and stop travellers at the chain. Giant snakes lair at the jungle edge beside the well.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1196,7 +1196,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Captain Guomundr's Village (Here There Be Monsters), gives only the spot of a track junction; its Nordic wreck pieces and hostile figures are removed, so the watch is built from the pool. Ree-An-Wo (King of the Murkmire) supplies cypress platforms and walkways on posts, hide tents and hide fences for the raised watch platform. No source holds a watch house, so the guards' bench stands on the platform in the open and they sleep in the tent. The village's Nordic huts and wreck timbers are replaced with Ree-An-Wo's platform and tent. Still to add: the lantern pole, the stone-lined well and the chain between two posts.",
+     "text": "Its main source, Captain Guomundr's Village (Here There Be Monsters), has only the spot of a track junction to offer; its Nordic wreck pieces and hostile figures are removed, so the watch is built from the pool. The raised watch platform is made of the cypress platforms and walkways on posts, hide tents and hide fences of Ree-An-Wo (King of the Murkmire). No source has a watch house, so the guards' bench stands on the platform in the open and they sleep in the tent. Ree-An-Wo's platform and tent take the place of the village's Nordic huts and wreck timbers. Still to add: the lantern pole, the stone-lined well and the chain between two posts.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1225,7 +1225,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the abandoned carver's cart up the track: a locked chest and carved stone pieces",
+     "detail": "the abandoned carver's cart up the track, with a locked chest and carved stone pieces in it",
      "count": 1
     }
    ]
@@ -1286,7 +1286,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Root-Folk have kept stations at the edge of the jungle since before the Empire. Archein families once took a share of its sap for the right to tap near their fields; since the secession the Archein families no longer ask for it.",
+     "text": "The Root-Folk have had stations at the edge of the jungle since before the Empire. Archein families once took a share of the village's sap for the right to tap near their fields; since the secession they no longer ask for it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1340,7 +1340,7 @@
     },
     {
      "aspect": "people",
-     "text": "Saxhleel Argonians, a headwoman and her kin; they have no quarrel with the sky-blue Stone-Sleepers and a mutual dislike of Thorn's field-owners.",
+     "text": "Saxhleel Argonians, a headwoman and her kin. They have no quarrel with the sky-blue Stone-Sleepers, but they and Thorn's field-owners dislike each other.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1394,7 +1394,7 @@
     },
     {
      "aspect": "faith",
-     "text": "They keep the Hist's word by custom, and eggs are laid in a root hollow near the village and the dead returned to the roots.",
+     "text": "By custom they obey the Hist's word. Eggs are laid in a root hollow near the village. The dead are returned to the roots.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1448,7 +1448,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The village is peaceful but the wilderness behind it is full of predators.",
+     "text": "The village is peaceful, but the wilderness behind it is full of predators.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1631,7 +1631,7 @@
     },
     {
      "aspect": "present",
-     "text": "Roofless, overgrown and picked over by Thorn's scavengers; the lower halls are cut into the slope and still hold the cut stone and old Velothi goods the scavengers have not reached.",
+     "text": "Roofless, overgrown and picked over by Thorn's scavengers. The lower halls are cut into the slope. Cut stone and old Velothi goods still lie in them, where the scavengers have not yet got to them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1697,7 +1697,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Cantemiric Velothi followed Mephala, according to the Chimeri story; some shrine marks may remain. The Hist hold the ground to be sick.",
+     "text": "According to the Chimeri story, the Cantemiric Velothi followed Mephala; some shrine marks may remain. The Hist believe the ground is sick.",
      "tier": "CANON_DERIVED",
      "sources": [
       {
@@ -1936,7 +1936,7 @@
     },
     {
      "aspect": "people",
-     "text": "The ruin has no living inhabitants. Guxal's hunters and Thorn's fishers pass by day and keep their boats off the quay.",
+     "text": "The ruin has no living inhabitants. Guxal's hunters and Thorn's fishers pass by day and steer their boats clear of the quay.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -1958,7 +1958,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Once a river quay and market; now it holds old Velothi goods and boat fittings for the taking.",
+     "text": "Once a river quay and market; now old Velothi goods and boat fittings lie there for the taking.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2071,7 +2071,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Frossel (Dragonborn), is a ruined Dunmer town on the water with one interior, which gives the Velothi town emptied by the Flu its streets and its quay footprint. Raven Rock's Ulen Ancestral Tomb (Dragonborn) is the barred cellar behind the market. It is a small Dunmer tomb of Redoran hall pieces with ash pits, burial urns, barrels, benches and bones. Its Nordic pieces are replaced with Dunmer stone. Still to add: the Dunmer houses and towers, the stone quay set low in the water, the boats lying on the bottom, the tree through the market square and the spider carved on the cellar door. Unlike Kornakim, which takes only Frossel's ruin pieces for one watch-hold, it keeps the streets and the quay as a whole town. Jungle has grown over it.",
+     "text": "Its main source, Frossel (Dragonborn), is a ruined Dunmer town on the water with one interior. Its streets and quay footprint become those of the Velothi town emptied by the Flu. Raven Rock's Ulen Ancestral Tomb (Dragonborn) is the barred cellar behind the market. It is a small Dunmer tomb of Redoran hall pieces with ash pits, burial urns, barrels, benches and bones. Its Nordic pieces are replaced with Dunmer stone. Still to add: the Dunmer houses and towers, the stone quay set low in the water, the boats lying on the bottom, the tree through the market square and the spider carved on the cellar door. Kornakim uses only Frossel's ruin pieces, for a single watch-hold; this place has Frossel's streets and quay whole, as a town. Jungle has grown over it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2107,7 +2107,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the ferryman's father's sunken boat, reached by swimming: the old harpoon and a purse",
+     "detail": "the ferryman's father's sunken boat, reached by swimming, with the old harpoon and a purse in it",
      "count": 1
     }
    ]
@@ -2222,7 +2222,7 @@
     },
     {
      "aspect": "people",
-     "text": "Stone-Sleeper families: a quarry gang of four and an elder who learned the Hist's dreams from Tsonac's tree-minder in her youth and still walks there to hear them.",
+     "text": "Stone-Sleeper families. Among them are a quarry gang of four and an elder who learned the Hist's dreams from Tsonac's tree-minder in her youth; she still walks there to hear them.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2249,7 +2249,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Quarried stone, fish, jungle fruit; it buys cloth and tools from Tsonac.",
+     "text": "Quarried stone, fish, jungle fruit; its people buy cloth and tools from Tsonac.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2330,7 +2330,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Tselan sits in settled country and its people keep the paths clear. Giant snakes still hunt the jungle edge round the quarry.",
+     "text": "Tselan sits in settled country. Its people see that the paths stay clear. Giant snakes still hunt the jungle edge round the quarry.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2357,7 +2357,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The quarry gang has broken into a sealed Velothi chamber under the hamlet's oldest foundation, and the elder wants Tsonac's tree-minder to come before anyone goes in. One of the gang went in anyway.",
+     "text": "The quarry gang has broken into a sealed Velothi chamber under the hamlet's oldest foundation. The elder wants Tsonac's tree-minder to come before the gang or the hamlet's people go in. One of the gang went in anyway.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2432,13 +2432,13 @@
    "id": "tsonac",
    "name": "Tsonac",
    "status": "inhabited",
-   "held_by": "The Stone-Sleepers of Tsonac, ruled by a council of elders and a tree-minder",
+   "held_by": "The Stone-Sleepers of Tsonac, whose council of elders and tree-minder rule the city",
    "population": 31,
    "footprint_radius_m": 160,
    "siting": "riverbank",
    "danger_band_id": "D0",
    "importance": 4,
-   "summary": "Tsonac is a terraced city of stone and timber at the head of the bay's inlet. According to its people, the Hist around which the city is built is asleep. It is the capital of the Arnesian jungle, sells stone and timber to Thorn and owes the Archwardens nothing but courtesy.",
+   "summary": "Tsonac is a terraced city of stone and timber at the head of the bay's inlet. According to its people, the Hist around which the city is built is asleep. It is the capital of the Arnesian jungle. Its people sell stone and timber to Thorn and owe the Archwardens courtesy alone.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -2462,7 +2462,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "The one city of the Stone-Sleepers (Tsona-Kaleel), who, unusually among Argonians, build in stone. Like the Xit-Xaht of Shadowfen they kept the old craft; unlike them they never raided for labour, and their Hist sleeps rather than raves.",
+     "text": "Tsonac is the one city of the Stone-Sleepers (Tsona-Kaleel), who, unusually among Argonians, build in stone. Like the Xit-Xaht of Shadowfen, they never lost the old craft. Unlike the Xit-Xaht, they never raided for labour. Their Hist sleeps; the Xit-Xaht's tree raved.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2488,7 +2488,7 @@
     },
     {
      "aspect": "history",
-     "text": "Barsaebic Ayleids and Cantemiric Velothi once held this country; the Argonians built over their foundations after the Flu emptied it. The name echoes Tsono-Xuhil, the mad Hist of the Xit-Xaht that its neighbours put to sleep and the grave-singers say Tsonac's tree is a sapling of that line, asleep since it was planted.",
+     "text": "Barsaebic Ayleids and Cantemiric Velothi once lived in this country. After the Flu emptied it, the Argonians built over their foundations. The name Tsonac sounds like Tsono-Xuhil, the mad Hist of the Xit-Xaht, which the Xit-Xaht's neighbours put to sleep. The grave-singers say that Tsonac's tree is a sapling of that line and has been asleep since it was planted.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2514,7 +2514,7 @@
     },
     {
      "aspect": "present",
-     "text": "Tsonac is peaceful, dry and proud and run by elders and a tree-minder. It is the Stone-Sleepers' one city and watches the road to Thorn.",
+     "text": "Tsonac is peaceful, dry and proud. Its elders and a tree-minder run it. It is the Stone-Sleepers' one city, and its people watch the road to Thorn.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2566,7 +2566,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Quarried stone, hardwood, hides and carved goods sold to Thorn; it buys saltrice, cloth and iron.",
+     "text": "Tsonac's people sell quarried stone, hardwood, hides and carved goods to Thorn. They buy saltrice, cloth and iron.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2592,7 +2592,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Hist at the city's centre is held to be asleep. The tree-minder hears its dreams in the sap and in the dreams of the town's hatchlings, and the town treats the tree as a living elder that must never be woken.",
+     "text": "The people of Tsonac believe that the Hist at the city's centre is asleep. The tree-minder hears its dreams in the sap and in the dreams of the town's hatchlings. The townsfolk treat the tree as a living elder and take care never to wake it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2644,7 +2644,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The elders keep order inside Tsonac's terraces. The jungle around the city is dangerous.",
+     "text": "The elders enforce order inside Tsonac's terraces. The jungle around the city is dangerous.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -2794,7 +2794,7 @@
     },
     {
      "kind": "communion",
-     "detail": "the Hist's communion: Stone Skin (Ebonyflesh's armour for 60 seconds), given once by Akeeta-Sul for a deed: a mason cut too deep under the mound; go down, put down what woke in the old foundations, set back the cut stone",
+     "detail": "the Hist's communion of Stone Skin (Ebonyflesh's armour for 60 seconds), given once by Akeeta-Sul for a deed. A mason cut too deep under the mound; the deed is to go down, put down what woke in the old foundations and set back the cut stone",
      "count": 1
     }
    ]
@@ -2991,7 +2991,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A trapper who saw torches moving at night among the Kaochalit ruin, which has no living inhabitants and an old giant snake as thick as a man that has taken three of the camp's snares and a hunter's arm.",
+     "text": "A trapper saw torches moving at night among the Kaochalit ruin, which has no living inhabitants. An old giant snake as thick as a man lives in the ruin; it has taken three of the camp's snares and a hunter's arm.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3052,7 +3052,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the snake's den: a dead hunter's bow",
+     "detail": "a dead hunter's bow in the snake's den",
      "count": 1
     }
    ]
@@ -3533,7 +3533,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "An Ayiin child dropped her egg-charm, a carved shell on a cord, into a cellar while hiding from her brothers and a chest of old Velothi bronze fittings, hinges and lamp-chains lies in the fallen tower; a Thorn smith will pay well for the metal.",
+     "text": "An Ayiin child dropped her egg-charm, a carved shell on a cord, into a cellar while she was hiding from her brothers. In the fallen tower lies a chest of old Velothi bronze fittings, hinges and lamp-chains; a Thorn smith will pay well for the metal.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3555,7 +3555,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, near Cormaris (Journey to Baan Malur), is a ruined Dunmer and Imperial settlement of 28 buildings with 8 hostiles and no interior, which fits the town above ground. It holds no cellars, so the cellars and the tower crypt are added as interiors built from Redeyn Ancestral Tomb's Dunmer pieces (Journey to Baan Malur), the silted ones with placed water to the knee. Its three Nordic pieces are replaced with Dunmer stone. Still to add: the standing tower stump, the bronze-fittings chest in the fallen tower, the vine cover and the gate where shells are left.",
+     "text": "Its main source, near Cormaris (Journey to Baan Malur), is a ruined Dunmer and Imperial settlement of 28 buildings with 8 hostiles and no interior, which fits the town above ground. It has no cellars, so the cellars and the tower crypt are added as interiors built from Redeyn Ancestral Tomb's Dunmer pieces (Journey to Baan Malur), the silted ones with placed water to the knee. Its three Nordic pieces are replaced with Dunmer stone. Still to add: the standing tower stump, the bronze-fittings chest in the fallen tower, the vine cover and the gate where shells are left.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3621,7 +3621,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Vorannuhl is the deepest Cantemiric Velothi ruin of the east, half sunk into the mesa's south slope. The name is the one Noota Nara's hunters give it, in the Velothi style of the other ruins.",
+     "text": "Vorannuhl is the deepest Cantemiric Velothi ruin of the east, half sunk into the mesa's south slope. The hunters of Noota Nara call it by this name, which follows the Velothi style of the other ruins.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3734,7 +3734,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Velothi followed Mephala; the Hist-guarded land beyond is held to be worse than the ruin itself.",
+     "text": "The Velothi followed Mephala. The hunters of Noota Nara believe that the Hist-guarded land beyond is worse than the ruin itself.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3778,7 +3778,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The flu-dead of the old Velothi household are unquiet in the deep, dark halls. Sarpa hunters roost nearby and shoot at anyone whom they take for a robber.",
+     "text": "The flu-dead of the old Velothi household are unquiet in the deep, dark halls. Sarpa hunters roost nearby and shoot at travellers whom they take for robbers.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -3822,7 +3822,7 @@
     },
     {
      "aspect": "source",
-     "text": "Vorannuhl is built from the pool. Its main source, near Northen Cage (DepthsOfSkyrim), is a heap of wreck and mine pieces with no interior, so it gives only its spot and is dropped. The deep halls half sunk into the mesa are the Desecrated Ancestral Tomb (Caves of Morrowind), a large Dunmer tomb of Redoran hall pieces opening into rough cave passages, with ash pits, sarcophagi and burial urns; a lock only the bronze key opens is added to one of its doors, the household's vault. Still to add: the fallen towers, the high tower with its armoury of racked arrows, the outer yard where the map marker stands and the fungus over the halls.",
+     "text": "Vorannuhl is built from the pool. Its main source, near Northen Cage (DepthsOfSkyrim), is a heap of wreck and mine pieces with no interior, so only its spot is used and its pieces are dropped. The deep halls half sunk into the mesa are the Desecrated Ancestral Tomb (Caves of Morrowind), a large Dunmer tomb of Redoran hall pieces opening into rough cave passages, with ash pits, sarcophagi and burial urns. One of its doors, into the household's vault, is given a new lock, which opens to the bronze key alone. Still to add: the fallen towers, the high tower with its armoury of racked arrows, the outer yard where the map marker stands and the fungus over the halls.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4001,7 +4001,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Quarried stone and fish, sold to Thorn's builders; Ayiin buys grain and metal tools.",
+     "text": "Ayiin's people sell quarried stone and fish to Thorn's builders and buy grain and metal tools.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4131,7 +4131,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian hamlet of 31 buildings and 16 people, twice Ayiin's 7, on the water with no interior. It holds no house to enter, so the elder's house is an interior from Seekhat Yol's elder's hut (King of the Murkmire). Unlike Karsh-Naal Camp, which keeps Ree-An-Wo's hide tents as a Naga camp dressed with bone totems, and Reed-Sill Weir, which keeps only Ree-An-Wo's low cypress decks by its weir, Ayiin replaces the tents with stone houses at a ford. Still to add: the squared stone walls under reed roofs, the stone jetty, the cairn, the cart in the ford with its locked chest and the crocodile's path along the bank.",
+     "text": "Its main source, Ree-An-Wo (King of the Murkmire), is an Argonian hamlet of 31 buildings and 16 people, twice Ayiin's 7, on the water with no interior. It has no house to enter, so the elder's house is an interior from Seekhat Yol's elder's hut (King of the Murkmire). Karsh-Naal Camp uses Ree-An-Wo's hide tents as a Naga camp dressed with bone totems. Reed-Sill Weir uses only Ree-An-Wo's low cypress decks by its weir. At Ayiin the tents are replaced with stone houses at a ford. Still to add: the squared stone walls under reed roofs, the stone jetty, the cairn, the cart in the ford with its locked chest and the crocodile's path along the bank.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4144,7 +4144,7 @@
    "gives": [
     {
      "kind": "trader-general",
-     "detail": "the elder's house sells food and quarry tools",
+     "detail": "the elder sells food and quarry tools at the elder's house",
      "count": 1
     },
     {
@@ -4195,7 +4195,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Sahlpesh Cave is a wide cave in the mesa's western wall beside the Sarpa camp, the warband's larder and nest. Sahlpesh is what the Stone-Sleepers of Oxayo call it.",
+     "text": "Sahlpesh Cave is a wide cave in the mesa's western wall beside the Sarpa camp, the warband's larder and nest. The Stone-Sleepers of Oxayo call it Sahlpesh.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4247,7 +4247,7 @@
     },
     {
      "aspect": "present",
-     "text": "Used by the Sarpa warband from the nearby camp as a cold store and a roost; it holds their kills and their eggs.",
+     "text": "The Sarpa warband from the nearby camp uses it as a cold store and a roost. Their kills and their eggs lie inside.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4325,7 +4325,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Sarpa keep to the Hist of High-Flower, their own tree; eggs are carried there for the hatching.",
+     "text": "The Sarpa are faithful to the Hist of High-Flower, their own tree. They carry their eggs there for the hatching.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4377,7 +4377,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Sarpa archers shoot from the ledges inside the mouth, and spearmen hold the narrow passage behind. A rockfall trap guards the nest gallery.",
+     "text": "Sarpa archers shoot from the ledges inside the mouth. Behind them, spearmen guard the narrow passage. A rockfall trap lies across the way into the nest gallery.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4561,7 +4561,7 @@
     },
     {
      "aspect": "people",
-     "text": "A dozen Sarpa live on the shelf: a warband of hunters and a few elders.",
+     "text": "A dozen Sarpa live on the shelf, among them a warband of hunters and a few elders.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4613,7 +4613,7 @@
     },
     {
      "aspect": "faith",
-     "text": "They keep the Hist of High-Flower, the Sarpa tree and mark their ground with feathers.",
+     "text": "They mark their ground with feathers and tend the Hist of High-Flower, which is the Sarpa tree.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4767,7 +4767,7 @@
    "siting": "hilltop",
    "danger_band_id": "D4",
    "importance": 3,
-   "summary": "Fort Chalkmoth is a stone fort on the mesa top above Noota Nara, held by a small garrison of the Archwardens. It guards the chalk pit and the road across the mesa.",
+   "summary": "Fort Chalkmoth is a stone fort on the mesa top above Noota Nara. A small garrison of the Archwardens mans it and guards the chalk pit and the road across the mesa.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -4786,7 +4786,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "An Imperial fort named in the Legion's '-moth' style, in 4E 201 a toll and watch post across the mesa.",
+     "text": "Fort Chalkmoth is an Imperial fort whose name follows the Legion's '-moth' style. In 4E 201 it serves as a toll and watch post across the mesa.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4812,7 +4812,7 @@
     },
     {
      "aspect": "history",
-     "text": "The Empire built it to guard the chalk and limestone working beside it. The Legion left at the secession (4E 5-10), and an ex-Archein family has kept the keys in the Archwardens' name since.",
+     "text": "The Empire built it to guard the chalk and limestone working beside it. The Legion left at the secession (4E 5-10). Since then an ex-Archein family has had charge of the keys in the Archwardens' name.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4838,7 +4838,7 @@
     },
     {
      "aspect": "present",
-     "text": "A dozen at most man it; they take a toll on the chalk carts that leave the mesa and keep watch on the Sarpa to the west.",
+     "text": "A dozen at most man it. They take a toll on the chalk carts that leave the mesa and watch the Sarpa to the west.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4968,7 +4968,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "The garrison holds the walls and the road, and Sarpa raids come to its western approach. The gaoler turns away anyone who goes down the prison stair.",
+     "text": "The garrison guards the walls and the road. Sarpa raids come to its western approach. The gaoler turns away all who try to go down the prison stair.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -4994,7 +4994,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A garrison captain whose chalk cart and its driver vanished on the western road. The old Legion prison below the keep is kept locked, with a gaoler of the Toh-Reel-Ka, not of the garrison, at its door, and the carters say they hear moaning from it at night. A trapdoor in the yard behind the barracks, out of the walls' sight, opens on the prison's old passage, whose ladder comes up into the guardroom at the foot of the prison stair.",
+     "text": "A garrison captain whose chalk cart and its driver vanished on the western road. The old Legion prison below the keep stays locked. A gaoler of the Toh-Reel-Ka, not of the garrison, stands at its door. The carters say they hear moaning from it at night. A trapdoor in the yard behind the barracks, hidden from the walls, opens on the prison's old passage. The passage's ladder comes up into the guardroom at the foot of the prison stair.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5116,7 +5116,7 @@
     },
     {
      "aspect": "history",
-     "text": "Long ago, in the legend the villagers tell, a dragon burned the village's walls to the ground. The villagers heated their spear-tips in the dragonfire, took the enchantment and pierced it; In the telling, Dreekius carried the head to Stros M'Kai, to hang in the Draggin Tail Inn in Port Hunding.",
+     "text": "Long ago, according to the villagers' legend, a dragon burned the village's walls to the ground. The villagers heated their spear-tips in the dragonfire, took the enchantment and pierced the dragon. In the telling, Dreekius carried the head to Stros M'Kai, to hang in the Draggin Tail Inn in Port Hunding.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -5218,7 +5218,7 @@
     },
     {
      "aspect": "look",
-     "text": "A walled village of mounds and reed roofs, with a single burned-black post kept where the old gate stood.",
+     "text": "A walled village of mounds and reed roofs, with a single burned-black post left standing where the old gate stood.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5260,7 +5260,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A spear-smith's apprentice says she can make the dragonfire spear-tips again if someone brings her fire salts, and the elders speak of the dragon's head, lost across the sea and wish it home.",
+     "text": "A spear-smith's apprentice says she can make the dragonfire spear-tips again if she gets fire salts. The elders speak of the dragon's head, which was lost across the sea. They wish it home.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5299,7 +5299,7 @@
     },
     {
      "kind": "trader-blacksmith",
-     "detail": "the spear-smiths: they sell fire-hardened iron and steel weapons and arrows",
+     "detail": "the spear-smiths, who sell fire-hardened iron and steel weapons and arrows",
      "count": 1
     },
     {
@@ -5344,7 +5344,7 @@
     },
     {
      "kind": "communion",
-     "detail": "the Hist's communion: Burning Strikes (for 60 seconds your weapon burns for 15 more fire damage), given once by the spear-smith for a deed: take fire salts from the Sarpa roost on the mesa edge, then forge the first dragonfire spear-tip at the village forge",
+     "detail": "the Hist's communion of Burning Strikes (for 60 seconds a weapon burns for 15 more fire damage), given once by the spear-smith for a deed. The deed is to take fire salts from the Sarpa roost on the mesa edge, then forge the first dragonfire spear-tip at the village forge",
      "count": 1
     }
    ]
@@ -5508,7 +5508,7 @@
     },
     {
      "aspect": "faith",
-     "text": "They follow the Hist like other Argonians, but they also keep their forebears' books, taken from the dead Maran mission at Umpholo and read them aloud at hatchings.",
+     "text": "They follow the Hist like other Argonians, but they also still have their forebears' books, which came from the dead Maran mission at Umpholo. They read the books aloud at hatchings.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5586,7 +5586,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "An Agaceph reader wants her forebear's bronze mission lamp from the water beside a chapel downriver, where it lies on the bottom and is reached only by swimming and a traveller stands frozen by a spell in a doorway, held there since he tried to steal a raft.",
+     "text": "An Agaceph reader wants her forebear's bronze mission lamp. It lies on the bottom of the water beside a chapel downriver, where a swimmer alone can reach it. In a doorway, a traveller stands frozen by a spell. He has stood there since he tried to steal a raft.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5635,7 +5635,7 @@
     },
     {
      "kind": "trader-bookseller",
-     "detail": "the keeper of the mission books, who also sells spell tomes",
+     "detail": "the person in charge of the mission books, who also sells spell tomes",
      "count": 1
     },
     {
@@ -5679,7 +5679,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "The Stone-Sleepers' hamlet nearest the Sarpa, on the river at the mesa's north-west. Its quarrymen work the Xanuc Diggings, and its horn warns the hamlets east of it when the Sarpa come.",
+     "text": "Oxayo is the Stone-Sleepers' hamlet nearest the Sarpa, on the river at the mesa's north-west. Its quarrymen work the Xanuc Diggings. When the Sarpa come, the watch-elder blows a horn to warn the hamlets east of Oxayo.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5757,7 +5757,7 @@
     },
     {
      "aspect": "people",
-     "text": "Stone-Sleeper families, quarry hands and a watch-elder who keeps the signal horn and has lost an eye to a Sarpa arrow.",
+     "text": "Stone-Sleeper families, quarry hands and a watch-elder who is in charge of the signal horn and has lost an eye to a Sarpa arrow.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5783,7 +5783,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Oxayo lives on stone cut at the Xanuc Diggings, river fish and the mending of tools for the quarry hands.",
+     "text": "The people of Oxayo live on the stone that they cut at the Xanuc Diggings, on river fish and on mending tools for the quarry hands.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5861,7 +5861,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Sarpa raiders from the south-west are the risk at Oxayo. The watch-elder's horn gives warning of them.",
+     "text": "Sarpa raiders from the south-west are the risk at Oxayo. When they come, the watch-elder sounds the alarm on the horn.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -5997,7 +5997,7 @@
     },
     {
      "aspect": "history",
-     "text": "Xanuc Diggings has cut building stone from the mesa wall since Imperial times, when the Legion's masons took stone for Fort Chalkmoth; the Stone-Sleepers of Oxayo took it over when the Legion left at the secession.",
+     "text": "Building stone has been cut from the mesa wall at Xanuc Diggings since Imperial times. In those days the Legion's masons took stone for Fort Chalkmoth. When the Legion left at the secession, the Stone-Sleepers of Oxayo took the diggings over.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6205,7 +6205,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Darkstone Mine (Nyhus), is a mine of 111 cave pieces and 27 mine pieces with one interior, which serves as the timbered gallery with the rough older tunnel and the end chamber. Its Imperial and Nordic pieces are replaced and its 17 hostiles are removed. Gloombound Mine (Skyrim) is the alternate: a plain mine interior with no cave pieces. Still to add: the timbered entrance, the rockfall traps in the gallery, the webs in the older tunnel, the raw cut in the mesa wall, the spoil heaps, the cairn of chips and the ox-cart track.",
+     "text": "Its main source, Darkstone Mine (Nyhus), is a mine of 111 cave pieces and 27 mine pieces with one interior, which serves as the timbered gallery with the rough older tunnel and the end chamber. Its Imperial and Nordic pieces are replaced and its 17 hostiles are removed. Gloombound Mine (Skyrim) is the alternate, a plain mine interior with no cave pieces. Still to add: the timbered entrance, the rockfall traps in the gallery, the webs in the older tunnel, the raw cut in the mesa wall, the spoil heaps, the cairn of chips and the ox-cart track.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6254,7 +6254,7 @@
    "id": "mine-20-m70",
    "name": "Chalkmoth Pit",
    "status": "inhabited",
-   "held_by": "The families of Noota Nara, under Fort Chalkmoth's toll",
+   "held_by": "The families of Noota Nara, who pay Fort Chalkmoth's toll",
    "population": 4,
    "footprint_radius_m": 35,
    "siting": "hilltop",
@@ -6327,7 +6327,7 @@
     },
     {
      "aspect": "present",
-     "text": "A crew works one chalk face and a burning kiln, and the white dust shows from the fort's wall.",
+     "text": "A crew works one chalk face and a burning kiln. The white dust can be seen from the fort's wall.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6405,7 +6405,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Lime-white handprints mark the pit's inner wall, one for each worker burned at the kilns. The crew ask Noota Nara's Hist to keep the rain off the kiln.",
+     "text": "Lime-white handprints cover the pit's inner wall, one for each worker burned at the kilns. The crew ask Noota Nara's Hist to spare the kiln from rain.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6457,7 +6457,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "A rockfall trap inside; mostly safe outside because the road is watched.",
+     "text": "There is a rockfall trap inside. Outside it is mostly safe, because the garrison of Fort Chalkmoth watches the road.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6533,7 +6533,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the Imperial storeroom: an old strongbox and steel tools",
+     "detail": "an old strongbox and steel tools in the Imperial storeroom",
      "count": 1
     }
    ]
@@ -6693,7 +6693,7 @@
     },
     {
      "aspect": "faith",
-     "text": "A cairn at the gallery mouth is kept by the Ayiin crew, who ask Tsonac's sleeping Hist to keep the flank sound. The Thorn masons step round it without a word.",
+     "text": "The Ayiin crew tend a cairn at the gallery mouth. There they ask Tsonac's sleeping Hist that the flank stay sound. The Thorn masons step round the cairn without a word.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6745,7 +6745,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "A rockfall trap inside and a long drop at the cutting edge. The outside is mostly safe because the Ayiin road is watched.",
+     "text": "There is a rockfall trap inside and a long drop at the cutting edge. The outside is mostly safe, since the people of Ayiin watch their road.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -6847,7 +6847,7 @@
    "siting": "inland",
    "danger_band_id": "D2",
    "importance": 1,
-   "summary": "Yuvexa is a Root-Folk hunters' post on the south lip of the mesa, looking over the Balormaak and Vorannuhl ruins. Its families hunt, and guide the few who want to go to the ruins.",
+   "summary": "Yuvexa is a Root-Folk hunters' post on the south lip of the mesa. From it the hunters look out over the Balormaak and Vorannuhl ruins. Its families hunt and guide the few who want to go to the ruins.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -7236,7 +7236,7 @@
     },
     {
      "aspect": "people",
-     "text": "Two Root-Folk families, an elder who names the post's hatchlings and a few youths from Helstrom who came for the hunting.",
+     "text": "Two Root-Folk families, an elder who gives the post's hatchlings their names and a few youths from Helstrom who came for the hunting.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7288,7 +7288,7 @@
     },
     {
      "aspect": "faith",
-     "text": "A small shrine to the Hist at the post's edge; eggs are carried north to the Helstrom tree, and the elder holds the naming.",
+     "text": "A small shrine to the Hist stands at the post's edge. The families carry eggs north to the Helstrom tree. The naming is the elder's task.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7366,7 +7366,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "A pair of giant snakes has denned in the gully below the post and killed a youth on his first hunt, and the pit crews at Tenmal owe Nuxhal a debt of iron for last year's hides and keep putting it off.",
+     "text": "A pair of giant snakes has denned in the gully below the post and killed a youth on his first hunt. The pit crews at Tenmal owe Nuxhal a debt of iron for last year's hides, and they go on putting off the payment.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7421,7 +7421,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the den: the dead youth's bow",
+     "detail": "the dead youth's bow in the den",
      "count": 1
     }
    ]
@@ -7436,7 +7436,7 @@
    "siting": "inland",
    "danger_band_id": "D4",
    "importance": 1,
-   "summary": "Reeka-Veesa is a Sedge-Warden post on the mesa's far west, on the road from Tenmal to Ranvos Landing. A few families cut reed, take feathers and keep their children away from Sahlpesh Cave.",
+   "summary": "Reeka-Veesa is a Sedge-Warden post on the mesa's far west, on the road from Tenmal to Ranvos Landing. A few families cut reed and take feathers. They do not let their children go near Sahlpesh Cave.",
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
@@ -7554,7 +7554,7 @@
     },
     {
      "aspect": "economy",
-     "text": "Reed, feathers and hides go to Ranvos Landing and Tenmal Pits and the post gets lamp oil and salt back.",
+     "text": "Reed, feathers and hides go to Ranvos Landing and Tenmal Pits. In return the post's families get lamp oil and salt.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7684,7 +7684,7 @@
     },
     {
      "aspect": "source",
-     "text": "Its main source, Military Camp Falkreath Sons (Skyrim), gives only its spot and the idea of a small camp; its Nordic and Imperial tents, people and hostile figures are replaced, so the camp is built from the pool. Ree-An-Wo (King of the Murkmire) supplies cypress walkways and platforms on posts, hide tents and hide fences, which carry the families. Near Loreisian (King of the Murkmire) lends a shrine piece. Still to add: the drying racks of reed and feather, the shrine at the post's edge, the lookout in a trunk facing the cave and the web on the cave path.",
+     "text": "Its main source, Military Camp Falkreath Sons (Skyrim), is used only for its spot and the idea of a small camp. Its Nordic and Imperial tents, people and hostile figures are replaced, so the camp is built from the pool. Ree-An-Wo (King of the Murkmire) has cypress walkways and platforms on posts, hide tents and hide fences; these become the families' homes. The shrine piece comes from Near Loreisian (King of the Murkmire). Still to add: the drying racks of reed and feather, the shrine at the post's edge, the lookout in a trunk facing the cave and the web on the cave path.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -7718,7 +7718,7 @@
     },
     {
      "kind": "treasure",
-     "detail": "the spider's web: a cocooned Sarpa scout's quiver",
+     "detail": "a cocooned Sarpa scout's quiver in the spider's web",
      "count": 1
     }
    ]

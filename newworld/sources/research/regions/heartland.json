@@ -36,7 +36,7 @@
     },
     {
      "aspect": "history",
-     "text": "In the Imperial Simulacrum of 3E 399 Jagar Tharn hid a piece of the Staff of Chaos in Murkwood, and the Eternal Champion fetched it. The forest has moved many times since; Helstrom and the Root-Folk have stood beside it through all of them.",
+     "text": "In the Imperial Simulacrum of 3E 399 Jagar Tharn hid a piece of the Staff of Chaos in Murkwood. The Eternal Champion fetched it. The forest has moved many times since, but through every move Helstrom has stood beside it and the Root-Folk have lived there.",
      "tier": "CANON_EXPLICIT",
      "sources": [
       {
@@ -54,7 +54,7 @@
     },
     {
      "aspect": "present",
-     "text": "In 4E 201 the forest crowds the river arms around Helstrom, held by the Root-Folk, the Hutan-Tzel at its west edge and several camps of Naga and Paatru. Few outsiders come.",
+     "text": "In 4E 201 the trees of the forest grow close around the river arms near Helstrom. The Root-Folk live there and the Hutan-Tzel at its west edge; several camps of Naga and Paatru stand in it as well. Few outsiders come.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -72,7 +72,7 @@
     },
     {
      "aspect": "people",
-     "text": "The Root-Folk of Helstrom (Saxhleel) hold the heart; the Hutan-Tzel hold the west; tribeless Naga and the toad-like Paatru hold the camps at the margin.",
+     "text": "The Root-Folk of Helstrom (Saxhleel) live at the heart of the forest and the Hutan-Tzel in the west. Tribeless Naga and the toad-like Paatru camp at its margin.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -254,7 +254,7 @@
     },
     {
      "aspect": "history",
-     "text": "No song or stake tells of the lake before the Empire. The interior rivers pool here, which made it a meeting place for trade long before the Empire built a post at Gysilla.",
+     "text": "No song or stake about the lake survives from before the Empire. The interior rivers pool here, so traders met on its shores long before the Empire built a post at Gysilla.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -277,7 +277,7 @@
     },
     {
      "aspect": "present",
-     "text": "In 4E 201 the lake carries the boat traffic between Helstrom, Aroxhu, Truowa and the waters toward Korydon and Blackrose. Archein families toll it from Fort Gysilla in the Archwardens' name; Truowa's merchants and the Aroxhu mound people compete for its trade.",
+     "text": "In 4E 201 boats cross the lake between Helstrom, Aroxhu and Truowa and head on toward the waters of Korydon and Blackrose. From Fort Gysilla, Archein families collect tolls on the lake in the Archwardens' name. Truowa's merchants and the mound people of Aroxhu compete for its trade.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -346,7 +346,7 @@
     },
     {
      "aspect": "faith",
-     "text": "The Hist at each village tree; Sithis privately; shrines of the Nine kept by foreign factors at Truowa and a few Archein households.",
+     "text": "The Hist at each village tree; Sithis in private. Foreign factors at Truowa and a few Archein households tend shrines of the Nine.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -486,7 +486,7 @@
   },
   {
    "id": "aunike-ridge",
-   "summary": "Aunike Ridge is the long rise of drier ground west and south-west of Helstrom, with two peaks and a few Chime-Keeper hamlets. It is the interior's rare high ground and the line between the Hist forest and the Paatru country.",
+   "summary": "Aunike Ridge is the long rise of drier ground west and south-west of Helstrom. It has two peaks and a few hamlets of Chime-Keepers, the Argonians who resettled the old Kothringi towns. It is the interior's rare high ground and the boundary between the Hist forest and the Paatru country.",
    "landform": "A long low ridge of firm ground, rock outcrops and two summits, among reed marsh.",
    "elevation_floor_m": 8.0,
    "elevation_summit_m": 70.0,
@@ -519,7 +519,7 @@
     },
     {
      "aspect": "history",
-     "text": "No stake tells of the ridge's past. The Kothringi-named hamlets on it, Nacydes and Tydeos, are read as Kothringi places resettled by Argonians after 2E 560 because the ridge is dry.",
+     "text": "The ridge's past is recorded on no stake. Its hamlets, Nacydes and Tydeos, bear Kothringi names. They are probably Kothringi places that Argonians resettled after 2E 560 because the ridge is dry.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -537,7 +537,7 @@
     },
     {
      "aspect": "present",
-     "text": "In 4E 201 its hamlets keep watch from the peaks and trade chimes for hides with the Paatru camp to the west; Naga bands of Salt-Tooth Camp range across it.",
+     "text": "In 4E 201 the people of its hamlets watch from the peaks. They trade chimes for hides with the Paatru of the camp to the west. Naga bands from Salt-Tooth Camp range across the ridge.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -555,7 +555,7 @@
     },
     {
      "aspect": "people",
-     "text": "Chime-Keepers at Nacydes and Tydeos; Paatru and Naga hold the camps at its margin.",
+     "text": "Chime-Keepers live at Nacydes and Tydeos; Paatru and Naga camp at its margin.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -729,7 +729,7 @@
     },
     {
      "aspect": "history",
-     "text": "No song survives of this swamp's past. Its Kothringi-named towns, Korydon, Myroleon and Nemeon, are read as old Kothringi places that Argonians resettled after the Knahaten Flu (2E 560–603).",
+     "text": "No song of this swamp's past survives. Its towns of Korydon, Myroleon and Nemeon have Kothringi names. The likeliest reading is that they were old Kothringi places and that Argonians resettled them after the Knahaten Flu (2E 560 to 603).",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -753,7 +753,7 @@
     },
     {
      "aspect": "present",
-     "text": "In 4E 201 the swamp is crossed by boat; Korydon's Chime-Keepers harvest the dragon's-tongue, Tumnatu hunters keep to the reeds and a Root-Folk waystation sits at its south.",
+     "text": "In 4E 201 people cross the swamp by boat. Korydon's Chime-Keepers harvest the dragon's-tongue; Tumnatu hunters stay among the reeds; a Root-Folk waystation stands at the south end.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -825,7 +825,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Sithis and the Hist; Korydon adds Z'en, kept at a chime-hung shrine.",
+     "text": "Sithis and the Hist. At Korydon the people also worship Z'en, at a shrine hung with chimes.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
