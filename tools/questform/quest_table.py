@@ -8,7 +8,8 @@ import json
 from pathlib import Path
 
 PER_QUEST = ("read back", "matches its design")
-SET = ("form ids", "seed", "talk", "quest records", "placements", "every quest starts", "core holds", "speaks first")
+SET = ("form ids", "seed", "talk", "quest records", "placements", "every quest starts", "core holds", "speaks first",
+       "hostiles at switch-on")
 
 
 def rows(root: Path = Path(".")) -> list[dict]:

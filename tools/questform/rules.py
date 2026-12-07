@@ -37,7 +37,7 @@ RULES = ("schema", "vocabulary", "unique-ids", "stages-exist", "refs-exist", "pl
          "item-id", "journal-text", "text-ascii",
          "way-out", "reachable", "objective-target-on", "asked-is-target", "completes-on-target", "hand-in", "held-take",
          "line-window", "switch-cause", "away", "must-live-fails", "must-live-window", "main-message", "death-hostile",
-         "result-limits", "speaks-first-leads", "leads", "arrival", "stage-order", "trigger", "speaks-first", "answer", "prompt",
+         "result-limits", "speaks-first-leads", "leads", "arrival", "same-thing", "stage-order", "trigger", "speaks-first", "answer", "prompt",
          "speaker", "hostile", "created", "line-said", "regard-range", "objective-left", "late-trigger", "check-label",
          "spell", "enemy", "perk", "map-marker", "bounty", "room", "recipe", "actor-dialogue")
 
@@ -1241,6 +1241,37 @@ def check_set(forms: list[dict]) -> list[tuple[str, str]]:
     for target, got in sorted(starters.items()):
         for frm, where, n, _ in got:
             named(frm, where, target, n)
+    out += same_thing(forms)
+    return out
+
+
+def same_thing(forms: list[dict]) -> list[tuple[str, str]]:
+    """`same-thing`: a spell or item a step asks for (a cast trigger's effect, an item count condition) is the very
+    form the player is given in the set (a teach, a learnt power, a give), never another form of the same name: the
+    player holds the copy he was given, and a step asking for the other never passes."""
+    given: dict[str, set[str]] = defaultdict(set)     # a name -> the ids given under it
+    named_as: dict[str, str] = {}
+
+    def name(f, i):
+        return (f.get("names") or {}).get(i) or next((r.get("name") for r in f["refs"] if r["id"] == i), None)
+    for f in forms:
+        rows = [r for s in f["stages"] for r in s["results"]] + [r for ln in f["lines"] for r in ln["results"]]
+        for r in rows:
+            i = r.get("spell") if r.get("do") in ("teach_spell", "learn_power") else r.get("item") if r.get("do") == "give_item" else None
+            if i and (n := name(f, i)):
+                given[n.lower()].add(i)
+                named_as[i] = n
+    out = []
+    for f in forms:
+        q = f["quest"]["id"]
+        asked = [(f"trigger {t['id']}", t.get("effect")) for t in f["triggers"] if t.get("kind") == "cast"]
+        asked += [(f"line {ln['id']}", c["item"]) for ln in f["lines"] for c in ln["conditions"]
+                  if c.get("is") == "item_count_at_least"]
+        for where, i in asked:
+            n = i and name(f, i)
+            if n and given.get(n.lower()) and i not in given[n.lower()]:
+                out.append(("same-thing", f"{q}: {where} asks for {i} ({n}), but the player is given "
+                            f"{', '.join(sorted(given[n.lower()]))} of that name: ask for the one given"))
     return out
 
 

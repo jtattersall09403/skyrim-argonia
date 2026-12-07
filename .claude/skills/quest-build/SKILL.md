@@ -169,13 +169,14 @@ A fault the walk finds is a row of the in-game faults ledger, `python3 -m tools.
 
 What no check can see yet, the walker looks at by hand at each step that has it:
 
-- how far a quest enemy stands from friendly people's reach;
-- that a cage's door hangs in its own doorway;
 - that a thing is seen at eye height, with its prompt, from the way the player comes;
-- that the act of each step is done by play, after the console move;
-- that the theft trigger fires;
-- that a giver's home is open while he is there;
-- that the spell or item a step asks for is the copy the player was given.
+- that a cage's door hangs in its own doorway;
+- that a giver's or core speaker's home is open to the player while he is there, with no trespass;
+- that the act of each step is done by play, after the console move.
+
+The rest is checked before the game: a hostile a stage switches on stands out of friendly reach (`hostiles at
+switch-on`), the theft trigger's script and rows are read back (`matches its design`), and a step asks for the very
+spell or item the player was given (`same-thing`, the form check of the set).
 
 ## 8. The owner's walk check
 

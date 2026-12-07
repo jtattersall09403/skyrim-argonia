@@ -61,8 +61,10 @@ tests sight for what must be unseen alone and prints, for each thing, which rule
 - The rule applies to everything at the place, whoever placed it: a hostile or hidden thing the owner's own hand put
   inside the distance is moved to meet it, the least distance that does, and the hand-over says what moved.
 - A thing the story needs unfound stands on ground the player can walk to and recognise, and never under it.
-- What a quest stage brings to the place (an attack, a hostile switched on by the stage, a thing found inside the place) is off until that stage (quest-write rule 11: `enabled: false`, switched on by the stage's result). Only such a
-  placement may stand among the place's people; everything there from the start obeys the rule.
+- What a quest stage brings to the place (an attack, a hostile switched on by the stage, a thing found inside the place) is off until that stage (quest-write rule 11: `enabled: false`, switched on by the stage's result). A thing such a
+  stage brings may stand among the place's people; a hostile it switches on stands at that distance all the same, since it
+  fights whoever is near when it comes (`python3 -m tools.questform.worldcheck`); everything there from the start obeys
+  the rule.
 - A hostile place (its record's disposition is `hostile`: a bandit camp, a hired guards' camp, a place whose
   own people attack) has its quest hostiles and what they guard among its people, as Skyrim's bandit camps do;
   `spacing` reads the disposition and judges there only its hidden things and the world's beasts. Its `hostiles`

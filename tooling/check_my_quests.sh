@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Make the quest files for your change in your own tree and run the checks the game files are judged on: each quest
 # read back from the built plugin and compared with its design, then the checks of the whole set (seed, talk, quest
-# records, placements, every quest starts, core holds, speaks first). Prints one row a quest and one for the set, the
+# records, placements, every quest starts, core holds, speaks first, hostiles at switch-on). Prints one row a quest and one for the set, the
 # same rows as the table of the game files.
 #
 #   tooling/job_guard.sh run <name> -- tooling/check_my_quests.sh

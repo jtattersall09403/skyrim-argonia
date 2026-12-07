@@ -251,7 +251,7 @@ def hostile_findings(things: list[dict], st: list[dict], kind: str, sight: Sight
             out.append({"check": "hostile", "id": t["id"], "what": t["what"],
                         "say": f"{t['name']} ({t['what']}) stands {d:.0f} m from {lab(s)}; the rule is "
                                f"{lim:.0f} m for {art(kind)}: {lim - d:.0f} m short", "near": s, "m": round(d, 1)})
-        if sight is None or not unseen:
+        if sight is None or not unseen or t.get("staged"):
             continue
         tz = t["pos"][2] + (EYE if t.get("person") else THING_H)
         for d2, s2 in near:
@@ -368,7 +368,8 @@ def ecology_near(centre, reach: float, out_dir: Path | None = None) -> list[dict
     return got
 
 
-def check_place(place_id: str, sight: bool = True, places: Path = PLACES, ecology: bool = True) -> dict:
+def check_place(place_id: str, sight: bool = True, places: Path = PLACES, ecology: bool = True, staged: bool = False) -> dict:
+    """staged: also judge, by distance alone, a hostile a quest stage switches on (it fights whoever is near when it comes)."""
     from tools.places import quest_spots
     from tools.places.look import geom
     from tools.places.look.scene import Scene
@@ -389,11 +390,11 @@ def check_place(place_id: str, sight: bool = True, places: Path = PLACES, ecolog
         pos = [float(v) for v in q["pos"][:3]]
         items.append({"id": q["id"], "name": name, "pos": pos, "check_high": p.get("kind") in ("thing", "container"),
                       "chest": False})
-        if p.get("enabled") is False:
+        if p.get("enabled") is False and not (staged and p.get("hostile")):
             continue                                        # a stage brings it: it may stand among the people
         if p.get("hostile"):
             things.append({"id": q["id"], "name": name, "what": "hostile", "pos": pos, "person": p.get("kind") == "person",
-                           "creature": creature(p)})
+                           "creature": creature(p), "staged": p.get("enabled") is False})
         elif q.get("hidden"):
             things.append({"id": q["id"], "name": name, "what": "hidden", "pos": pos})
         elif p.get("kind") == "person":

@@ -597,3 +597,14 @@ def test_the_players_arrival_may_switch_an_enemy_on():
     assert "switch-cause" not in failed_rules(f)
     f["triggers"][-1]["kind"] = "death"
     assert "switch-cause" in failed_rules(f)
+
+
+def test_a_step_asking_for_another_copy_of_a_given_spell_fails():
+    f = example()
+    f.setdefault("names", {}).update({"000001:Skyrim.esm": "Flames", "800001:Argonia.esp": "Flames"})
+    stage(f, 20)["results"].append({"do": "teach_spell", "spell": "800001:Argonia.esp"})
+    f["triggers"].append({"id": "cast.x", "kind": "cast", "ref": "npc.example.contact", "school": "Destruction",
+                          "effect": "000001:Skyrim.esm", "prerequisite": 20, "sets": 30})
+    assert any(r == "same-thing" for r, _ in rules.check_set([f]))
+    f["triggers"][-1]["effect"] = "800001:Argonia.esp"
+    assert not any(r == "same-thing" for r, _ in rules.check_set([f]))

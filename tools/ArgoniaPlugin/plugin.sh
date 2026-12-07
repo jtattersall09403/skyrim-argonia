@@ -219,7 +219,10 @@ case "${1:-}" in
     [ "${PIPESTATUS[0]}" = 0 ] && mark "" "core holds" true || { mark "" "core holds" false; ok=1; }
     tool speaksfirst out/ArgoniaQuests.esp | grep -E "^(FAIL|speaks-first)"
     [ "${PIPESTATUS[0]}" = 0 ] && mark "" "speaks first" true || { mark "" "speaks first" false; ok=1; }
-    [ "$ok" = 0 ] || { echo "quests: questcheck, placecheck, core holds or speaks-first failed (above)" >&2; exit 1; }
+    # a hostile a stage switches on stands out of reach of the place's friendly people (tools/questform/worldcheck.py)
+    "$py" -m tools.questform.worldcheck | grep -E "^(FAIL|hostiles)"
+    [ "${PIPESTATUS[0]}" = 0 ] && mark "" "hostiles at switch-on" true || { mark "" "hostiles at switch-on" false; ok=1; }
+    [ "$ok" = 0 ] || { echo "quests: questcheck, placecheck, core holds, speaks-first or hostiles at switch-on failed (above)" >&2; exit 1; }
     # a clean seed and read-back: each quest built marks its step on the work dashboard
     "$py" tooling/work_status.py quests built $(basename -s .json -a out/questform-nw/*.json) \
       --evidence "plugin.sh quests: seeded, read back to zero, checked" || true ;;
