@@ -421,6 +421,8 @@ def clearance(st: Standing, log=print) -> None:
         log(f"draft clearance {st.place_id}: no world land is built here: the world's things are cleared by their roots alone")
     else:
         rows += clearmod.across(world, {r.get("ref") for r in rows}, paths, doors, solid)
+    from tools.places.draft import doorplants
+    rows += doorplants.clear_rows(st.ext, world, {r.get("ref") for r in rows}, st.bases)
     # a plant already cleared keeps its row as it stands (the reason first given); the stage owns which plants go.
     # A row is that plant's only while the world still has it there: a re-scattered world reuses its refs' ids
     was = {r.get("ref"): r for r in st.files["clear"] if r.get("by") == "draft"}

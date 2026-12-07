@@ -429,6 +429,10 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     # 14d. each outside load door fits its building and a person, read from the meshes (tools/places/draft/doorfit.py)
     from tools.places.draft import doorfit
     bad += doorfit.ratchet(doorfit.faults(refs, bases, G), pdir)   # the ground as built: land.jsonl applied
+    # 14f. no plant, the place's or the world's, with its leaves in a doorway or its approach, read from its whole drawn
+    # mesh (tools/places/draft/doorplants.py)
+    from tools.places.draft import doorplants
+    bad += doorplants.ratchet(doorplants.faults(doorplants.found(refs, world, cleared, bases)), pdir)
     # 14e. every piece at its source's scale; a building added by hand at the sources' (tools/places/draft/scales.py)
     from tools.places.draft import scales
     bad += scales.ratchet(scales.place_faults(place_id, places, bundles), pdir)

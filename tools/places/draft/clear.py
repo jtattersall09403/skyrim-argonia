@@ -107,7 +107,7 @@ def stray(world: list[dict], cleared: set, placed: list[dict], bases: dict, path
 # the reasons `apply`, `along` and `across` give: the clearance stage's own rows. A draft row with any other reason (a
 # plant cleared off the world's road by the ways check) is another step's and the stage keeps it
 STAGE_WHYS = ("inside a placed footprint", "doorway", "street", "square", "building", "its body lies across a street",
-              "its body stands in a doorway")
+              "its body stands in a doorway", "its leaves hang in a doorway")
 
 
 def apply(world: list[dict], clearance: dict, buildings: list[dict], bases: dict, paths: list[dict],

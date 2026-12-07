@@ -1,0 +1,272 @@
+{
+ "save_id": "agent-20261207T145250",
+ "place_id": "helstrom",
+ "name": "--help",
+ "at": "2026-12-07T14:52:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.CN3TXEJ9GSFPT74EK5H5KNVQE4",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.CN3TXEJ9GSFPT74EK5H5KNVQE4",
+    "base": "Black Marsh.esm:17BD20",
+    "kind": "plant",
+    "pos": [
+     -83349.74,
+     70712.4,
+     186.14
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D3DF4",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T14:52:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.4CJ8KK2P156V0AFGZNPKEATBZQ",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.4CJ8KK2P156V0AFGZNPKEATBZQ",
+    "base": "Black Marsh.esm:1B32DC",
+    "kind": "tree",
+    "pos": [
+     -65371.14,
+     55427.71,
+     -621.45
+    ],
+    "rot": [
+     0,
+     0,
+     8.71918
+    ],
+    "scale": 2,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2016A3",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s161"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-07T14:52:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.YC3K40C20JBCVNHFYHY6QJC5M2",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.YC3K40C20JBCVNHFYHY6QJC5M2",
+    "base": "Black Marsh.esm:17BD1B",
+    "kind": "plant",
+    "pos": [
+     -71275.92,
+     53306.19,
+     66.46
+    ],
+    "rot": [
+     0,
+     0,
+     5.63599
+    ],
+    "scale": 5,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D3D70",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-07T14:52:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.X9RZNW0A9YZ081G5R11W2D7HVF",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.X9RZNW0A9YZ081G5R11W2D7HVF",
+    "base": "Black Marsh.esm:17BD1B",
+    "kind": "plant",
+    "pos": [
+     -70671.04,
+     53987.51,
+     83.47
+    ],
+    "rot": [
+     0,
+     0,
+     5.63599
+    ],
+    "scale": 5,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D3D73",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s59"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-07T14:52:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.QTMPP5HAM3K2A34BWB1NQG0H0Y",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.QTMPP5HAM3K2A34BWB1NQG0H0Y",
+    "base": "Black Marsh.esm:1B8893",
+    "kind": "plant",
+    "pos": [
+     -86968.05,
+     78004.8,
+     -71.84
+    ],
+    "rot": [
+     0,
+     0,
+     6.23599
+    ],
+    "scale": 4.4,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1CE976",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b24"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-07T14:52:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.AYG9J9GPM8CQ71EQPH9YY5R58G",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.AYG9J9GPM8CQ71EQPH9YY5R58G",
+    "base": "Black Marsh.esm:17BD20",
+    "kind": "plant",
+    "pos": [
+     -83161.44,
+     63695.54,
+     82.22
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D3DE0",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b07"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-07T14:52:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.FBEMA9BYPYGGZ6KTSWW8HH18H6",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FBEMA9BYPYGGZ6KTSWW8HH18H6",
+    "base": "Black Marsh.esm:17BD20",
+    "kind": "plant",
+    "pos": [
+     -84599.66,
+     64672.09,
+     456.02
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D3DD1",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-07T14:52:50Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.WD5P52M15JMTXZMNVP70AD2SGE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.WD5P52M15JMTXZMNVP70AD2SGE",
+    "base": "Black Marsh.esm:196181",
+    "kind": "plant",
+    "pos": [
+     -86783.23,
+     73941.16,
+     94.63
+    ],
+    "rot": [
+     0,
+     0,
+     11.21917
+    ],
+    "scale": 5,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEA3E",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b20"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-07T14:52:50Z"
+  }
+ ]
+}

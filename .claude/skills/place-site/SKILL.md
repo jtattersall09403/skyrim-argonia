@@ -150,7 +150,12 @@ rows made by hand at the old site: make again those still needed. Then `draft ch
 
 `python3 -m tools.places draft clearance <place_id>` clears a world plant rooted inside a placed thing, closer to a
 building or door than the source's own plants came, or lying across a walk (`clear.jsonl`; the build's `clear`
-check). Run it again after buildings or doors move, then look. Grass is no plant to clear: it grows from the ground's
+check). A plant is also judged by its whole drawn mesh against each door: leaves, fronds or stems hanging in a door's
+way in (its width and a shoulder either side, from its plane to two metres out, from just above the sill to over its
+head) clear a world plant wherever it is rooted, and the draft check fails a place's own plant found so
+(`tools/places/draft/doorplants.py`; `python3 -m tools.places.draft.doorplants <place_id>` lists them): prune it or
+move it off by hand, then look at the door from where a player steps up to it. Run it again after buildings or doors
+move, then look. Grass is no plant to clear: it grows from the ground's
 texture at full density wherever a grass-bearing texture weighs anything above 0, so a walk's or a yard's grass is
 cured by its paint, every grass-bearing texture exactly 0 on the triangles it touches (`place-streets`, the zero
 set), and the build check names any walk or trodden area whose triangles still grow it.
