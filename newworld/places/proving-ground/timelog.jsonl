@@ -739,3 +739,4 @@
 {"t": "pass", "at": 1796632841.71, "edge": "start", "what": "four failed cures from the ab8a1785e walk: beard, cage collision, Sesk's package, away marker", "id": "p1796632841", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof3", "branch": "lane/pg-proof3"}
 {"t": "phase", "at": 1796632841.78, "name": "measure: the four causes", "note": "", "pass": "p1796632841"}
 {"t": "phase", "at": 1796633866.97, "name": "cure: held stay takes the caged prisoner's interrupts; quest checks", "note": "", "pass": "p1796632841"}
+{"t": "phase", "at": 1796634450.49, "name": "design: a quest plant picked by E (flora block)", "note": "", "pass": "p1796632841"}

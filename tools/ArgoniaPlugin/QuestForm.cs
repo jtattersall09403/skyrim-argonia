@@ -985,7 +985,10 @@ static class QuestForm
             // (named in any plugin that holds it: a localized master's name reads only as present, its text never read)
             if (r.Kind == "door" && c.Mods.SelectMany(m => m.Doors).Where(d => d.FormKey == r.Base).ToList() is { Count: > 0 } dns && dns.All(d => d.Name == null))
                 throw c.No("placement", $"{r.Id}: door base {bid} ({dns[0].EditorID}) has no name, so the game shows no prompt on it");
-            if (S(anchor, "rule") == "surface") at = Seat(c, b, r, cell, world, interior, at, r.Base);
+            // a thing picked from a plant stands as our copy of the plant, exactly at its spot (a plant is placed by hand,
+            // hanging or lying, and never moves)
+            if (So(j0, "picked") is { } plant) r.Base = Picked(c, r, plant, r.Base);
+            else if (S(anchor, "rule") == "surface") at = Seat(c, b, r, cell, world, interior, at, r.Base);
             // a loose thing stays exactly where it is seated, as Bethesda's placed quest pieces do (DA01's broken Azura's
             // Star, C01's blade piece: the ref flag Don't Havok Settle); a thing meant to fall says `falls`
             if (r.Kind == "thing" && IsLoose(c, r.Base) && !B(j0, "falls")) flags |= DontHavokSettle;
@@ -997,6 +1000,39 @@ static class QuestForm
         if (interior) Overrides.Interior(c.Mod, c.Mods, cell).Persistent.Add(placed);
         else Overrides.World(c.Mod, c.Mods, world).TopCell!.Persistent.Add(placed);
         c.Wheres[key] = new Where(cell, world, interior, at);
+    }
+
+    // A thing picked by E from a plant, as Bethesda stands a quest plant (A Return to Your Roots' Crimson Nirnroot, a
+    // flora): our copy of the plant (a tree such as the hanging moss, or a flora), named for the thing, its harvest
+    // giving the thing; a plant is static, so it stays on its spot whatever comes by, and shows itself picked.
+    static bool Plant(Ref r) => r.Json.TryGetProperty("picked", out var p) && p.ValueKind == JsonValueKind.String;
+    static FormKey Picked(Ctx c, Ref r, string plant, FormKey item)
+    {
+        if (r.Kind != "thing") throw c.No("picked", $"{r.Id}: picked is for a thing");
+        FormKey pk;
+        try { pk = FormKey.Factory(plant); } catch (Exception) { throw c.No("picked", $"{r.Id}: picked {plant} is no form key"); }
+        var k = c.Key($"plant:{r.Id}");
+        var name = So(r.Json, "name") ?? throw c.No("picked", $"{r.Id}: a picked thing needs its name");
+        var full = new Mutagen.Bethesda.Strings.TranslatedString(Mutagen.Bethesda.Strings.Language.English, name);
+        var edid = $"ARG_P_{Slug(r.Id)}";
+        if (!c.Mod.Trees.ContainsKey(k) && !c.Mod.Florae.ContainsKey(k))
+        {
+            if (Enumerable.Reverse(c.Mods).SelectMany(m => m.Trees).FirstOrDefault(x => x.FormKey == pk) is { } tree)
+            {
+                var t = (Tree)tree.Duplicate(k);
+                t.EditorID = edid; t.Name = full; t.Ingredient = new FormLinkNullable<IHarvestTargetGetter>(item); t.VirtualMachineAdapter = null;
+                c.Mod.Trees.Add(t);
+            }
+            else if (Enumerable.Reverse(c.Mods).SelectMany(m => m.Florae).FirstOrDefault(x => x.FormKey == pk) is { } flora)
+            {
+                var f = (Flora)flora.Duplicate(k);
+                f.EditorID = edid; f.Name = full; f.Ingredient = new FormLinkNullable<IHarvestTargetGetter>(item); f.VirtualMachineAdapter = null;
+                c.Mod.Florae.Add(f);
+            }
+            else throw c.No("picked", $"{r.Id}: picked {plant} is neither a tree nor a flora of the load order");
+            Label(c, $"name=picked|{k}|{plant}");
+        }
+        return k;
     }
 
     // A new container's contents: our own copy of the form's container base with exactly those items and no respawn.
@@ -2283,7 +2319,7 @@ static class QuestForm
                 var on = kind switch
                 {
                     "death" => r.Npc ? 0 : throw c.No("trigger", $"{id}: only a person dies"),
-                    "take" => r.Kind == "thing" ? AliasOnTake : throw c.No("trigger", $"{id}: only a thing is taken"),
+                    "take" => r.Kind == "thing" ? (Plant(r) ? AliasOnActivate : AliasOnTake) : throw c.No("trigger", $"{id}: only a thing is taken"),
                     "use" => r.Created ? throw c.No("trigger", $"{id}: a thing made in a container is taken, not used")
                         : c.Mods.Any(m => m.Books.Any(x => x.FormKey == r.Base)) ? AliasOnRead : AliasOnActivate,
                     _ => throw c.No("vocabulary", $"no trigger kind {kind}"),
@@ -2297,8 +2333,10 @@ static class QuestForm
             }
             ScriptEntry s = kind switch
             {
-                "take" => r.Kind == "thing" ? QuestKit.Script(TakeScript, QuestKit.Obj("myQST", b.Q.FormKey), QuestKit.Int("preReqStage", pre), QuestKit.Int("StageToSet", sets))
-                    : throw c.No("trigger", $"{id}: only a thing is taken"),
+                // a thing picked from a plant is taken when the player harvests the plant: its activation
+                "take" => r.Kind != "thing" ? throw c.No("trigger", $"{id}: only a thing is taken")
+                    : Plant(r) ? QuestKit.Script(UseScript, QuestKit.Int("stage", sets), QuestKit.Int("prereqStageOPT", pre), QuestKit.Int("TriggerType", 0))
+                    : QuestKit.Script(TakeScript, QuestKit.Obj("myQST", b.Q.FormKey), QuestKit.Int("preReqStage", pre), QuestKit.Int("StageToSet", sets)),
                 "use" => r.Created ? throw c.No("trigger", $"{id}: a thing made in a container is taken, not used")
                     : c.Mods.Any(m => m.Books.Any(x => x.FormKey == r.Base)) ? QuestKit.Script(ReadScript, QuestKit.Int("preReqStage", pre), QuestKit.Int("StageToSet", sets))
                     : QuestKit.Script(UseScript, QuestKit.Int("stage", sets), QuestKit.Int("prereqStageOPT", pre), QuestKit.Int("TriggerType", 0)),

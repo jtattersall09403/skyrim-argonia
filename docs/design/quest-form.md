@@ -207,6 +207,10 @@ persistent placed reference (flagged disabled when it starts off) at the spot it
   Havok Settle, as Bethesda's placed quest pieces do (DA01's broken Azura's Star, C01's blade piece); a thing meant to
   fall or roll says `falls: true` and is left to the game's physics. It still lies across what holds it (two logs, a
   board), never along one round crest;
+- a thing `picked` from a plant (a TREE or FLOR form key) is our copy of that plant, named for the thing, its harvest
+  giving the thing, at the form's exact spot (never seated, never settled: a plant is static); a `take` trigger on it
+  fires on the plant's activation (vanilla's set-stage-on-activate, or `ARG_AliasEffects` On activate with an
+  `until`), as Bethesda's quest plants are picked (A Return to Your Roots' Crimson Nirnroot);
 - by a load door, the navmesh must lie within 150 units (`DoorStand`) of that spot at the player's height; where none
   does, the person stands on the surface there (a deck, a floor), a step from the player, and will not walk (the build
   log says so); no surface at that height is refused;

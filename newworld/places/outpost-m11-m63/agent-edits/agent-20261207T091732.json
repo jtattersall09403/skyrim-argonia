@@ -1,0 +1,52 @@
+{
+ "save_id": "agent-20261207T091732",
+ "place_id": "outpost-m11-m63",
+ "name": "MN02's Sithis' beard hung from the log walk's edge as a hanging moss picked by E (as a loose item on the logs it was gone on a new game, found 816 units downstream)",
+ "at": "2026-12-07T09:17:32Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "quest.edit",
+   "space": "exterior",
+   "call": "fault",
+   "quest": {
+    "id": "quest.main.mn02/thing.mn02.sithis-beard",
+    "quest": "quest.main.mn02",
+    "ref": "thing.mn02.sithis-beard",
+    "space": "exterior",
+    "pos": [
+     -107190.3,
+     165574.9,
+     -32.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.0297
+    ],
+    "why": "a hank of grey moss (our copy of Skyrim's small hanging moss, picked by E) hung from the log walk's downstream edge 40 units out from its middle toward the bank end, its thin side across the walk, its top at the walk's crests as the weir's own hanging moss hangs (LOOK023): it is a plant, so nothing carries it off (as a loose item on the logs it was gone on a new game, found 816 units downstream on the bed)"
+   },
+   "before": {
+    "id": "quest.main.mn02/thing.mn02.sithis-beard",
+    "quest": "quest.main.mn02",
+    "ref": "thing.mn02.sithis-beard",
+    "space": "exterior",
+    "pos": [
+     -107267.4,
+     165528.6,
+     21.5
+    ],
+    "rot": [
+     0,
+     0,
+     2.6013
+    ],
+    "why": "lying across the log walk's logs a log or two out from the north bank end of the woven weir, its two ends on two logs so it cannot roll (turned square to the logs: laid along one log's crest it rolled off into the bank's reeds on a new game), clear of the bank's grass, under the moss draped from the walk; reached on foot from the north bank along the walk"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T09:17:32Z"
+  }
+ ]
+}

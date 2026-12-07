@@ -1,0 +1,52 @@
+{
+ "save_id": "agent-20261207T092436",
+ "place_id": "outpost-m11-m63",
+ "name": "MN02's Sithis' beard halfway out along the log walk, where the creek bed is deep enough for the hanging moss",
+ "at": "2026-12-07T09:24:36Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "quest.edit",
+   "space": "exterior",
+   "call": "fault",
+   "quest": {
+    "id": "quest.main.mn02/thing.mn02.sithis-beard",
+    "quest": "quest.main.mn02",
+    "ref": "thing.mn02.sithis-beard",
+    "space": "exterior",
+    "pos": [
+     -107067.0,
+     165369.0,
+     -32.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.0297
+    ],
+    "why": "a hank of grey moss (our copy of Skyrim's small hanging moss, picked by E) hung from the log walk's downstream edge halfway out, beside the weir's own long grey moss (LOOK053, LOOK023), its thin side across the walk, its top at the walk's crests and its foot just in the creek bed (-80 there; nearer the bank the bed is too shallow for it); a plant, so nothing carries it off (as a loose item on the logs it was gone on a new game, found 816 units downstream on the bed)"
+   },
+   "before": {
+    "id": "quest.main.mn02/thing.mn02.sithis-beard",
+    "quest": "quest.main.mn02",
+    "ref": "thing.mn02.sithis-beard",
+    "space": "exterior",
+    "pos": [
+     -107190.3,
+     165574.9,
+     -32.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.0297
+    ],
+    "why": "a hank of grey moss (our copy of Skyrim's small hanging moss, picked by E) hung from the log walk's downstream edge 40 units out from its middle toward the bank end, its thin side across the walk, its top at the walk's crests as the weir's own hanging moss hangs (LOOK023): it is a plant, so nothing carries it off (as a loose item on the logs it was gone on a new game, found 816 units downstream on the bed)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T09:24:36Z"
+  }
+ ]
+}

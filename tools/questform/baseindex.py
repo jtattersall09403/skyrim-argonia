@@ -91,6 +91,8 @@ def form_faults(form: dict, idx: dict[str, dict]) -> list[str]:
             out.append(f"{what}: {key} ({row['edid']}) is a {row['sig']}, not one of {sorted(sigs)}")
     for r in form.get("refs") or []:
         b = (r.get("placement") or {}).get("base") or {}
+        if r.get("picked"):
+            need(r["picked"], {"TREE", "FLOR"}, f"ref {r['id']}: picked")
         if b:
             need(b.get("id"), KIND_SIGS.get(b.get("kind"), set()), f"ref {r['id']}")
             row = idx.get(b.get("id") or "")

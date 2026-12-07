@@ -1044,6 +1044,10 @@ class Compiler:
                 if r["kind"] != "thing" or r["form_key"] or r["container"] or r["carried_by"]:
                     self.refuse("placement", where, f"{ref}: falls is for a loose thing the quest places in the world")
                 o["falls"] = True
+            if r.get("picked"):
+                if r["kind"] != "thing" or r["base_kind"] != "template_item" or r["container"] or r["carried_by"] or not r.get("place"):
+                    self.refuse("placement", where, f"{ref}: picked is for a new item thing of ours placed at a place, picked from a plant")
+                o["picked"] = r["picked"]
             if r.get("freed_stage") is not None:
                 if not r.get("held"):
                     self.refuse("placement", where, f"{ref}: freed is the second half of a held person; add held")

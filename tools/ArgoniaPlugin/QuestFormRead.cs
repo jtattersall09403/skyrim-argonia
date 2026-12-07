@@ -150,6 +150,7 @@ static class QuestFormRead
         var aliases = q.Aliases.OrderBy(a => a.ID).ToList();
         var refOf = new Dictionary<FormKey, string>();
         var freedOf = new Dictionary<JsonObject, (int stage, FormKey to)>();
+        var picked = new HashSet<string>();   // refs picked from a plant: their take is the plant's activation (QuestForm.Triggers)
         var refs = new JsonArray();
         var aliasName = aliases.ToDictionary(a => a.ID, a => a.Name ?? throw No($"alias {a.ID} has no name"));
         var persons = aliases.Where(x => !x.ForcedReference.IsNull && Placed(c, x.ForcedReference.FormKey) is IPlacedNpcGetter).ToList();
@@ -261,6 +262,15 @@ static class QuestFormRead
                         if (al.Count > 0 && !labels.Contains($"allies={a.Name}|{string.Join(",", allyWords)}")) throw No($"{a.Name}: factions of its own that are no group it stands with");
                         if (al.Count > 0) j["allies"] = new JsonArray([.. allyWords.Select(f => (JsonNode)f)]);
                     }
+                }
+                else if ((names.TryGetValue(("picked", baseKey.ToString()), out var plant) || shared.TryGetValue(("picked", baseKey.ToString()), out plant))
+                         && c.Recs.GetValueOrDefault(baseKey) is { } pr)
+                {
+                    // a thing picked from a plant: our copy of the plant, its harvest the thing (QuestForm.Picked)
+                    var gives = pr switch { ITreeGetter t => t.Ingredient.FormKey, IFloraGetter f => f.Ingredient.FormKey, _ => FormKey.Null };
+                    if (gives.IsNull) throw No($"{a.Name}: its plant {baseKey} gives no thing");
+                    bas = ItemBase(gives);
+                    j["picked"] = plant; picked.Add(a.Name);
                 }
                 else
                 {
@@ -488,7 +498,7 @@ static class QuestFormRead
                 switch (s.Name)
                 {
                     case QuestForm.TakeScript: Only("myQST", "preReqStage", "StageToSet"); Mine("myQST"); (kindT, pre, sets) = ("take", ints["preReqStage"], ints["StageToSet"]); break;
-                    case QuestForm.UseScript: Only("stage", "prereqStageOPT", "TriggerType"); if (ints["TriggerType"] != 0) throw No($"{an}: TriggerType {ints["TriggerType"]}"); (kindT, pre, sets) = ("use", ints["prereqStageOPT"], ints["stage"]); break;
+                    case QuestForm.UseScript: Only("stage", "prereqStageOPT", "TriggerType"); if (ints["TriggerType"] != 0) throw No($"{an}: TriggerType {ints["TriggerType"]}"); (kindT, pre, sets) = (picked.Contains(an) ? "take" : "use", ints["prereqStageOPT"], ints["stage"]); break;
                     case QuestForm.ReadScript: Only("preReqStage", "StageToSet"); (kindT, pre, sets) = ("use", ints["preReqStage"], ints["StageToSet"]); break;
                     case QuestForm.DeathScript:
                         Only("myQST", "preReqStage", "StageToSet"); Mine("myQST");
@@ -541,7 +551,7 @@ static class QuestFormRead
                             triggers.Add(ot);
                             continue;
                         }
-                        var uk = on switch { 0 => "death", QuestForm.AliasOnTake => "take", QuestForm.AliasOnActivate or QuestForm.AliasOnRead => "use", _ => throw No($"{QuestForm.AliasScript} on {an}: On {on}") };
+                        var uk = on switch { 0 => "death", QuestForm.AliasOnTake => "take", QuestForm.AliasOnActivate when picked.Contains(an) => "take", QuestForm.AliasOnActivate or QuestForm.AliasOnRead => "use", _ => throw No($"{QuestForm.AliasScript} on {an}: On {on}") };
                         var dr = Death(Arrays(s.Properties, e), q.FormKey) ?? throw No($"{QuestForm.AliasScript} on {an} is no who-must-live death nor a trigger's rows");
                         // a trigger with an `until` (QuestForm.Triggers): its label names it
                         if (dr.from is { } uf && dr.to is { } ut2 && trigLabels.FirstOrDefault(p => p[1] == uk && p[2] == an && p.Length > 6 && p[3] == $"until={ut2 + 1}"

@@ -233,6 +233,8 @@ def form_shapes(form: dict) -> set[str]:
             out.add("ref.held")
         if r.get("freed"):
             out.add("ref.held.freed")
+        if r.get("picked"):
+            out.add("ref.thing.picked")
     for ln in form.get("lines") or []:
         for r in ln["results"]:
             if r.get("do") in ("take_made_potion", "play_scene", "bring_to_player"):

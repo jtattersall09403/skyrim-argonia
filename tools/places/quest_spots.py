@@ -195,6 +195,12 @@ def _catalogue_rows(path: Path | None) -> dict:
         return {}
 
 
+def _catalogue_key(key: str | None) -> str | None:
+    """A record's form key (`0BB951:Skyrim.esm`) as the catalogue keys it (`Skyrim.esm:0BB951`)."""
+    m = re.fullmatch(r"([0-9A-Fa-f]{6}):(.+)", key or "")
+    return f"{m.group(2)}:{m.group(1).upper()}" if m else key
+
+
 MARKER_BASE = "Skyrim.esm:000034"   # XMarkerHeading: what a marker with no base of its own is drawn as
 
 
@@ -263,7 +269,8 @@ def payload(place_id: str, places: Path = PLACES, quests: Path = QUESTS, sources
                 "name": name, "role": role, "stages": stages,
                 "about": about(name, r, q, a, role, stages),
                 "base": (r.get("base") or {}).get("id") if isinstance(r.get("base"), dict) else r.get("base"),
-                "model": model_of(r.get("base") or ref_base.get(r["ref"]), rows, r.get("kind")) if r.get("kind") in ("thing", "container", "door", "marker") else None,
+                # a thing picked from a plant stands as the plant (the quest builder's copy of it)
+                "model": model_of(_catalogue_key(r.get("picked")) or r.get("base") or ref_base.get(r["ref"]), rows, r.get("kind")) if r.get("kind") in ("thing", "container", "door", "marker") else None,
                 "need": _one(a.get("need")), "room": room, "space": rooms.get(str(room).lower(), "exterior") if room else "exterior",
                 "rule": a.get("rule"), "hostile": bool(r.get("hostile")), "enabled": bool(r.get("enabled", True)),
                 "lock": r.get("lock"),

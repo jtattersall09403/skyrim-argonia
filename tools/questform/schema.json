@@ -197,6 +197,7 @@
           "weapons": {"type": "array", "items": {"$ref": "#/$defs/id"}},
           "held": {"type": "boolean"},
           "falls": {"type": "boolean"},
+          "picked": {"type": "string"},
           "freed": {
             "type": "object",
             "additionalProperties": false,

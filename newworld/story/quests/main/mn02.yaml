@@ -234,10 +234,10 @@ things:
 - id: thing.mn02.sithis-beard
   kind: item
   name: Sithis' Beard
-  source: 'new: an ingredient of ours on Here There Be Monsters'' hanging moss (main-plot §9), placed as a hank on the log walk
-    under the moss hanging on the weir'
+  source: 'new: an ingredient of ours on Here There Be Monsters'' hanging moss (main-plot §9), picked from a hank of hanging
+    moss (Skyrim''s hanging moss plant, our copy) hung from the log walk''s edge beside the moss on the weir'
   states:
-    before-20: on the weir's log walk
+    before-20: hanging from the weir's log walk
     after-20: carried
     after-30: with Weeltul
   where: Reed-Sill Weir, on the weir
@@ -259,11 +259,13 @@ placements:
     id: '020399:ArgoniaNewWorld.esm'
     about: Here There Be Monsters' grey hanging moss ingredient, its copy in the new world
   name: Grey Sithis' Beard
+  picked: '0BB951:Skyrim.esm'
   anchor:
     place: outpost-m11-m63
     rule: surface
-    need: a hank of grey moss lying on the log walk at the bank end of the woven weir, under the long grey moss draped on
-      the weir's fences, above the shallows where the crocodiles lie; reachable on foot from the bank
+    need: a hank of grey moss hanging from the log walk's edge halfway out along the woven weir, beside the long grey
+      moss draped on the weir's fences, above the shallows where the crocodiles lie; picked by E from the log walk, reached
+      on foot from the bank
   enabled: true
 - ref: npc.mn02.crocodile-1
   kind: person
@@ -440,7 +442,7 @@ shapeData:
     to kill them
   twist: none; they are young crocodiles fed fat on the offal
   clueChoices: the rumour and the journal say they lie below the weir and that the bank side is out of their reach
-  nonCombat: pick the moss from the bank end of the log walk while they face the offal stones
+  nonCombat: walk out along the log walk and pick the moss while they face the offal stones
   weakSample: none; two young crocodiles of level 3 and two mudcrabs, beatable by a new character
 stages:
 - id: 10

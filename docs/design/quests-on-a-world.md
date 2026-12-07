@@ -100,6 +100,11 @@ as any change to the method; the quest skills carry it step by step, and their m
 - **A loose thing** stays where it is seated (Don't Havok Settle on its reference, as Bethesda's placed quest pieces);
   a thing meant to fall says `falls: true`. It lies across what holds it (two logs, a board), never along one round
   crest, and clear of grass that would hide it.
+- **A thing picked from a plant** (`picked: <a TREE or FLOR form key>` on a new item thing): where a loose item would
+  not stay (over moving water, on round logs whose collision lies under their look), the thing stands as our copy of
+  that plant, named for it and giving it when harvested by E, exactly at its spot, as Bethesda stands a quest plant;
+  its take is the plant's activation. Its spot is set by hand where the whole plant fits: a hanging moss's foot no
+  deeper in the bed than a seat's sink, clear of every activator's box.
 - **Traders:** a trader whose stock does not fit gets a vendor faction and chest of their own with a fixed stock.
 - **Moving a quest spot** within its place is a studio edit of its spot (below), not a redesign.
 - **Where a quest's thing stands:** a placement anchored at a place of the new world (`anchor: {place, rule, need,
