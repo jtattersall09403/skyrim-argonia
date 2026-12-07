@@ -29,3 +29,5 @@ scenes 0 never; people, services, jail (lock list, arrest talk), stock, doors, r
 ## Benches (2026-12-04)
 - bench1 (plugin f8fe3867, tree fd96f4fc3): F001-F004 seen, F005 (cook rack crossbar) and F006 (the Owing bed) not-a-fault; country wildlife 6/8; no doors.
 - MN02 moss (2026-12-05): Sithis' beard raised 14.6 to 21.5 on the bank-end logs of the weir's log walk (its mesh's underside on the crests, 14.4), out of the stockade bridge (placecheck inside). Crocodiles and mudcrabs stand on open ground, nothing over them.
+- 12-07: MN02's Sithis' beard is a picked hanging moss (copy of 0BB951) on the log walk's upstream edge halfway out,
+  -107221,165277,-32 (the loose item drifted 816 downstream); 5a56bd661. Walk owed: MN02 by play.

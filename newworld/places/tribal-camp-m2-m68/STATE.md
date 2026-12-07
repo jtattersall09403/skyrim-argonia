@@ -22,7 +22,6 @@ Orc-built house that holds the pay. Not hung, and why: the band is tribeless (no
 banner is the Veesa-Teeleel's); the Unbound are secret and have no banner (Sesk names them only once freed); nothing
 is sold to strangers (hostile camp), so no trade mark; bunting, tapestries and feathered baskets belong to a
 settled tribe or a festival. Bone already marks the camp at every scale (trophy pole, totem, shrine).
-
 **Walks 1-3 (2026-12-04), done.** Every ledger row seen or not-a-fault (walk-faults.jsonl, walks.jsonl). Mossy rock
 caps read as moss, not water, in bench 5 stills 1187-1195. Bench limit: no navmesh, so the day patrol is not shown.
 **Pass 2026-12-04 evening (#118 items 28, 29; lead's adds).**
@@ -31,7 +30,8 @@ caps read as moss, not water, in bench 5 stills 1187-1195. Bench limit: no navme
   check 0 faults); Mazh-Teel patrols 20-8, overlapping Jeeta-Sakka 20-21. Outdoors by day 2.9 (hostile camp, 3).
 - Cage (28): MetalCage01 (LOOK017PLACE) at z 236, every corner leg in the ground; its door is the place's own,
   MetalCageDoor01 (LOOK036PLACE) hung in the doorway at the cage's origin and turn (lead's ruling); MN04's
-  thing.mn04.cage row names that ref, the quest only locks and opens it. Sesk's row lowered 6 with the cage. MN04 arrival box (zone.mn04, 1200 sq) centred on the cage at (-45500,127600): west edge = creek-bank top, east edge towards the fire.
+  thing.mn04.cage row names that ref, the quest only locks and opens it; its collision closes all sides (test, 12-07:
+  the walk's 'through the bars' was the camera). Sesk's away marker -44520,125920 open mud (8c29ff2d8). Sesk's row lowered 6 with the cage. MN04 arrival box (zone.mn04, 1200 sq) centred on the cage at (-45500,127600): west edge = creek-bank top, east edge towards the fire.
 - Rocks (29): north rock and four bank rocks sunk; eight closed mossy boulders set into the creek bank, top at the
   lip (LOOK028-035). South edge: 8Y6MJ sunk 146, 7AGZ3G 78, YRTHYX 21, east cliff 1RP975 115. Every north, bank
   and south rock's lowest rim under ground or water all round (measured by triangles); overlaps accepted.

@@ -19,7 +19,6 @@ Posts (posts.json holds every post as the quest form's `at`, for the stations):
 - hall posts 15 to 17 (keeper + beside, ~155 apart, on the ground floor's mesh): 15 (7800,-3860)+(7680,-3760),
   16 (7620,-4380)+(7560,-4240), 17 (7320,-4400)+(7480,-4380).
 Hist: young HistTree04 + dead twin on LOOK013 by post 9; states hist-living / hist-dead.
-
 Checks (after the second row): draft check PASS; check 17/17; promises PASS; probe --mesh: rows on the main mesh.
 ## Block proof (2026-12-05)
 - Walk by hand on a new game (walk_ready --new-game --proof, film per sitting); `proven --hand <st> [--shapes a,b] "..."`.
@@ -46,5 +45,6 @@ Checks (after the second row): draft check PASS; check 17/17; promises PASS; pro
   unlocks her own cage in the crab fight (with her off the door stays locked; Expert no help); cured by a key nobody
   holds (044E78, blocks.md). pg24b: the deer wandered ~9,000 off; now switched on at arrival (zone.pg24b.post). Both
   cures in plugin dfcf6b793bcf (a074d1770): walk on the next update. Still tool: 0-byte stills were an unknown key
-  name (hand.ps1 checks keys first; hand.sh fails with the log; 81c05a2c1). Next: pg37 + pg24b walks, outposts'
-  lists, arrest, beard by play, settings page (HAND_PUT=1 on the first move).
+  name (hand.ps1 checks keys first; hand.sh fails with the log; 81c05a2c1). 12-07: held stay takes the caged
+  prisoner's interrupts (8c29ff2d8); picked block, no station (owner: quest walk proves; 5a56bd661). pg37, pg24b
+  proven on MN04's walk. Next on the machine: outposts' lists, arrest, settings page (HAND_PUT=1 first move).
