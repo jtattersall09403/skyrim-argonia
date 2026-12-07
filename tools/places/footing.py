@@ -119,7 +119,7 @@ def _below(x: float, y: float, z: float, posed: list) -> tuple[float | None, str
     return best, by
 
 
-HOLDS_NOTHING = {"plant", "effect", "marker", "light", "hanging fixture"}   # a fern or a lantern holds no leg up
+HOLDS_NOTHING = {"plant", "effect", "marker", "light", "hanging fixture", "boat", "clutter"}   # a fern, a lantern, a boat or a pot holds no leg up
 
 
 def _held(x: float, y: float, z: float, posed: list) -> str | None:
