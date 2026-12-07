@@ -97,6 +97,7 @@ whatever is necessary, including overturning earlier rules."
 | 2026-11-19 to 11-29 (e14849832) | One machine-wide lock for heavy place builds. | Heavy jobs side by side ran the machine out of memory. | counted slots |
 | 2026-11-29 to 12-05 (9f0b8375c) | A queue with a fixed number of slots for heavy jobs. | Fixed slots either wasted memory or ran out of it. | admission by measured memory |
 | 2026-12-05 to 12-07 | The world rebuild's preflight refused when memory was short of its largest stale stage's peak plus 2 GB. | A fixed limit that refuses instead of waiting: the run never got its turn while place agents' look daemons held memory. | the rebuild admitted by the heavy lock |
+| 2026-12-05 to 12-07 | Tests that run a place check took the machine's heavy lock like a real build. | They waited minutes behind place builds and the shared test, on tmp data that needs no admission (the lane check's 120 s budget cut them off). | tests never take the machine's heavy lock (conftest); the lock's own tests use a lock of their own |
 | 2026-12-05, stands (3f8e83fce) | **A heavy job starts when its measured memory need fits** (heavy_lock); since 2026-12-07 the world rebuild too ("world rebuild", its largest stale stage's peak), waiting in turn, never refused. | | |
 | 2026-11-11, stands (307d94974) | **The world rebuild runs only the stages a change made stale**; the ground is never regenerated. | | |
 | until 2026-12-05 | The far view (LOD) rebuilt with changes. | Owner: "super slow ... keep redoing it". | LOD built once, at the very end |

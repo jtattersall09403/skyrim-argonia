@@ -5,6 +5,9 @@ tools the dotnet tests run) stays."""
 import os
 
 os.environ.setdefault("ARGONIA_HEAVY_OWN", "1")   # tests judge this tree's admission code, not the machine's
+# a test works on tmp data and never queues in the machine's heavy lock behind real builds (it waited there for
+# minutes behind place builds and the shared test); the heavy lock's own tests point it at a lock of their own
+os.environ.setdefault("ARGONIA_PLACES_NO_LOCK", "1")
 
 import sys
 from pathlib import Path
