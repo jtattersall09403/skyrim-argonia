@@ -293,6 +293,12 @@ Then the full run:
   and the memory, and that every stale stage's tool starts; `run` runs it first and starts nothing if it is red.
 - Before a run that reaches a long stage (`navmesh`, `esm`), clear what can be cleared first: `make check`, and
   the navmesh's fast test for a change to the placement or the navmesh ([checks.md](checks.md)).
+- The run waits its turn and never refuses for it: while a place build, finalise or check runs it waits for it to
+  end, a main tree behind `origin/main` is levelled by `tooling/level_main.sh`, and the heavy lock admits it when its
+  largest stale stage's measured peak fits. It then holds the world lock (`tools/newworld/worldlock.py`) from before
+  its first stage to its end: the shared test's pass and every place build or check read the world under that lock
+  shared, so the world's outputs change only between their runs and switch in together. The places stood on the old
+  world are then brought level (section 7, step 5) before anything else reads them.
 - The run starts each stale stage as soon as the stages it reads from are done, side by side where the machine's
   memory allows. Every cheap check (the needs, the relief rows, the teleports' landings, the placement check, the
   edits' check, the patches' check) is green before the navmesh starts, and the read-back of the written file is

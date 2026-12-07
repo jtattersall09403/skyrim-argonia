@@ -1777,17 +1777,22 @@ def admitted(tree: Tree, need_gb: float):
     if tree.stages is not STAGES or os.environ.get("ARGONIA_REBUILD_NO_LOCK") == "1":
         yield
         return
+    from tools.newworld import worldlock
     from tools.places.heavy_lock import heavy_lock
-    with heavy_lock("world rebuild", expect_gb=need_gb):
-        old = os.environ.get("ARGONIA_HEAVY_HELD")
+    # the world's outputs switch in together, never under a reader (the shared test, a place build or check): the run
+    # holds the world lock from before its first stage to its end (tools/newworld/worldlock.py)
+    with worldlock.write(), heavy_lock("world rebuild", expect_gb=need_gb):
+        old = {k: os.environ.get(k) for k in ("ARGONIA_HEAVY_HELD", worldlock.MARK)}
         os.environ["ARGONIA_HEAVY_HELD"] = "1"
+        os.environ[worldlock.MARK] = "1"     # the run's own stages read what it writes
         try:
             yield
         finally:
-            if old is None:
-                os.environ.pop("ARGONIA_HEAVY_HELD", None)
-            else:
-                os.environ["ARGONIA_HEAVY_HELD"] = old
+            for k, v in old.items():
+                if v is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = v
 
 
 def refusal(what: str) -> str:

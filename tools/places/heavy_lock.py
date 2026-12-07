@@ -205,6 +205,16 @@ def record(d: Path, kind: str, peak: float) -> None:
         tmp.replace(d / "estimates.json")
 
 
+def _world(kind: str):
+    """A heavy job other than the world rebuild reads the world: it holds the world lock shared, so no world stage
+    changes the world under it (tools/newworld/worldlock.py)."""
+    if kind == "world rebuild" or _depth:
+        from contextlib import nullcontext
+        return nullcontext()
+    from tools.newworld import worldlock
+    return worldlock.read(kind)
+
+
 @contextmanager
 def heavy_lock(kind: str = "place build", expect_gb: float | None = None):
     global _depth, _held
@@ -213,7 +223,7 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None):
     if os.environ.get("ARGONIA_PLACES_NO_LOCK") == "1" or os.environ.get("ARGONIA_HEAVY_HELD") == "1":
         yield      # a job started inside an admitted job is that job: it never queues behind its own parent
         return
-    with _mutex:
+    with _mutex, _world(kind):
         peak, stop = [0.0], threading.Event()
         if _depth == 0:
             _held = acquire(kind)
