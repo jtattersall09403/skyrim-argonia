@@ -194,7 +194,9 @@ general.md's table of dramatic jobs, not scripted.
     person the quest places hostile and the player kills; a dead stranger the story needs is told, and what the
     player examines is a thing at the spot (a satchel, a cut net, a note) to take or read. A new thing is a
     `template_item` on an item whose model reads as what it is called (a lidded jar, a bucket, a
-    necklace; no Nordic-specific model: `inspect items:<regex>` finds one). A container carries its lock level,
+    necklace; no Nordic-specific model: `inspect items:<regex>` finds one). A thing the player gathers from a growing
+    plant (a hank of moss, a root, a flower) is `picked: <the plant's TREE or FLOR key>`: the build places that plant,
+    named for the thing, and the player picks it by E, as Skyrim's quest plants are picked. A container carries its lock level,
     key and owner where the play needs them; a person carries a thing to be pickpocketed (`carriedBy`). Where an owner
     means to give a container's contents, the giving line's stage carries `giveOwnership` of it; without it, taking
     from an owned container is a theft the game punishes. A thing made inside a container or on a person belongs to
@@ -206,7 +208,7 @@ general.md's table of dramatic jobs, not scripted.
       turns on the player by his own line (`speaker_hostile`).
     - **A captive** is `held: true` in a cage or bonds: she stays on her spot through any fight. Her cage is Skyrim's
       named cage door with the cage's own frame (so the Open prompt shows), set on the ground with its door in its own
-      doorway at the cage's origin and turn. A captive the player frees carries `freed: {stage, to}`: from that stage she walks out by the cage door
+      doorway at the cage's origin and turn, and its lock has a key that no one carries, or she opens it herself. A captive the player frees carries `freed: {stage, to}`: from that stage she walks out by the cage door
       to `to`, a marker past the place's edge, and the ending switches her off.
 12. **True of the built world.** Every place, person and thing the record or a line mentions is a placement or stands
     there in the census; a place is called what its building reads as; a person's work is work they are seen doing.

@@ -140,9 +140,11 @@ Before the owner sees a quest, an agent walks it in the deployed game by hand, a
 read-back form, one row per stage: the stage with its journal entry and objective text, the player's action, the
 stand-in command that makes the game see that action (then the action itself done by hand), what must be seen on
 screen, and what is read from the state. `setstage` is used only where no stand-in exists; that row says "untested:
-setstage" and gives the trigger it skips. Where the step is itself the test (a person speaking first, a door or
-cage's prompt, a theft, finding a thing by looking, an exchange's order), the walker does it as a player would, by
-hand, with no console line; the row says so. The directions a giver tells are not walked in the game: they were checked on paper against the world's data (quest-write §4 step 8, quest-review), and the walk plan has no row that follows them. The plan also lists the shapes no walk has proven yet (`python3 -m tools.questform proven`): this walk proves them. The lead orders the deploy and the walk; the lane never walks. The walker films
+setstage" and gives the trigger it skips. The walker moves by console to beside the thing a step needs, then does the last
+few steps and the act itself by play: walking up, the prompt, the line, the take, the theft, the cage door, the
+exchange in its order. Whether a way to it exists is settled in the studio with its route and collision tools before
+the walk, and the directions a giver tells were checked on paper against the world's data (quest-write §4 step 8,
+quest-review): the walk plan has no row that walks a way. The plan also lists the shapes no walk has proven yet (`python3 -m tools.questform proven`): this walk proves them. The lead orders the deploy and the walk; the lane never walks. The walker films
 the walk with `python3 -m tools.ingame.walkfilm start <walk id> --quest <quest code>` (a resumed walk with
 `--continue`, its parts joined into one film); the film reaches the progress dashboard's "Quest walks" group and the
 Atlas page of the place the quest starts in as the walk ends. The walk also takes the owed in-game checks of every place on its route
@@ -168,7 +170,7 @@ What no check can see yet, the walker looks at by hand at each step that has it:
 - how far a quest enemy stands from friendly people's reach;
 - that a cage's door hangs in its own doorway;
 - that a thing is seen at eye height, with its prompt, from the way the player comes;
-- that a step is won by play and not by a console line;
+- that the act of each step is done by play, after the console move;
 - that the theft trigger fires;
 - that a giver's home is open while he is there;
 - that the spell or item a step asks for is the copy the player was given.
