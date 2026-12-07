@@ -12,6 +12,7 @@ static class Boat
 {
     static TranslatedString T(string s) => new(Language.English, s);
     static string Str(JsonElement e, string k) => e.GetProperty(k).GetString()!;
+    static P3Float V3(JsonElement e) => new((float)e[0].GetDouble(), (float)e[1].GetDouble(), (float)e[2].GetDouble());
 
     static ConditionFloat Cond(ConditionData d, CompareOperator op, float v) => new() { CompareOperator = op, ComparisonValue = v, Data = d };
 
@@ -72,6 +73,14 @@ static class Boat
                 Topic(hub, Str(hub, "prompt"), hubInfo, 50);
                 foreach (var d in m.GetProperty("dests").EnumerateArray())
                 {
+                    if (d.TryGetProperty("arrival", out var at) && at.ValueKind == JsonValueKind.Object)
+                    {   // where the ride comes up, beside the destination's stop: a persistent heading marker, as vanilla's
+                        // WhiterunCarriageMarker beside the stables
+                        var o = new PlacedObject(C.Fk(Str(at, "fk")), C.Rel) { MajorRecordFlagsRaw = 0x400 };
+                        o.Base.SetTo(ctx.Link(Str(at, "base")));
+                        o.Placement = new Placement { Position = V3(at.GetProperty("pos")), Rotation = V3(at.GetProperty("rot")) };
+                        C.World(mod.Worldspaces, People.WorldEdid, mod.ModKey.FileName).TopCell!.Persistent.Add(o);
+                    }
                     var info = Info(ctx, Str(d, "info"), Str(d, "prompt"), Str(d, "reply"), faction, d.GetProperty("fare").GetInt32());
                     var props = JsonSerializer.SerializeToElement(new[] { new Dictionary<string, object> { ["name"] = script, ["props"] = new object[]
                     {

@@ -1562,7 +1562,8 @@ def travel_problems(ctx: dict, m: dict, facts: dict, npcs: list[dict], mode: str
     """What a place's stop of one mode lacks to take the player on each of its routes (empty: nothing). A placed person
     of ours in that mode's travel faction of ours; for every route of the stop (travel_route) whose destination has an
     arrival point (its map marker in the world ESM), an INFO on that faction (subject in it, the player holding the
-    fare in gold) running TIF_ARG_BoatTravel with Destination that marker, Fare the route's fare, Gold001 set and the
+    fare in gold) running TIF_ARG_BoatTravel with Destination the arrival (a persistent heading marker of ours where the
+    destination's arrival ref stands, build.stop_arrival, else that map marker), Fare the route's fare, Gold001 set and the
     fragment Fragment_0. A route whose destination has no arrival point yet is not offered: it waits on that place."""
     from tools.places.people import TRAVEL_TAG
     dump = ctx["dump"]
@@ -1589,9 +1590,28 @@ def travel_problems(ctx: dict, m: dict, facts: dict, npcs: list[dict], mode: str
             mine_ = [i for i in infos if any(c.get("fn") == "GetInFaction" and c.get("faction") in fs and c.get("run_on") == "Subject"
                                              and c.get("op") == "EqualTo" and c.get("value") == 1 for c in i.get("conditions") or [])
                      and any(sc["name"] == BOAT_SCRIPT for sc in i.get("scripts") or [])]
-            hit = [i for i in mine_ if next((p["value"] for sc in i["scripts"] for p in sc["props"] if p["name"] == "Destination"), None) == by_edid[want]]
+            back = (ctx["returns"].get((mode, dest), False) if "returns" in ctx
+                    else B.return_operator(dest, mode, ctx.get("place_id", "")))
+            if not back:   # every route is a pair: no ride where nobody sends the player back
+                if any(r_["name"] == "Destination" and dest in (i.get("prompt") or "").lower().replace(" ", "-")
+                       for i in mine_ for sc in i["scripts"] for r_ in sc["props"]):
+                    bad.append(f"{dest}: a one-way ride: nobody at {dest} sends the player back by {mode}")
+                else:
+                    WARNINGS.append(f"travel: {mode} to {dest} waits on that place (nobody there sends the player back yet)")
+                continue
+            end = ctx["arrivals"].get((mode, dest)) if "arrivals" in ctx else B.stop_arrival(dest, mode)
+
+            def lands(i: dict, end=end, want=want) -> bool:
+                to = next((p["value"] for sc in i["scripts"] for p in sc["props"] if p["name"] == "Destination"), None)
+                if end is None:
+                    return to == by_edid[want]
+                x = next((x for x in dump.get("refs") or [] if x["fk"] == to), None)   # this place's heading marker there
+                return bool(x and x.get("base") == B.XMARKER_HEADING and x.get("persistent")
+                            and math.dist(x["pos"][:3], end["pos"]) < 2)
+            hit = [i for i in mine_ if lands(i)]
             if not hit:
-                bad.append(f"{dest}: no INFO of this operator running {BOAT_SCRIPT} to {want}"
+                where = want if end is None else f"a persistent heading marker at {B.arrival_id(dest, mode)}"
+                bad.append(f"{dest}: no INFO of this operator running {BOAT_SCRIPT} to {where}"
                            + ("" if mine_ else f" (no {BOAT_SCRIPT} line at all)"))
                 continue
             i = hit[0]

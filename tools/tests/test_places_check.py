@@ -4,6 +4,7 @@ The fixture is made here (no game data): one exterior cell with flat ground at z
 interior door, one person with an owned bed and two stops, one navmesh per space, a cleared plant, a path."""
 import base64
 import copy
+import json
 from types import SimpleNamespace
 import sys
 from pathlib import Path
@@ -577,6 +578,7 @@ def boat_ctx(what=None):
             "scripts": [{"name": "TIF_ARG_BoatTravel", "props": props}], "fragment": {"file": "TIF_ARG_BoatTravel", "on_end": "Fragment_0"}}
     d["topics"] = [{"fk": k(0x71), "edid": "ANP_t_Boat_Truowa", "name": info["prompt"], "quest": k(0x73), "branch": k(0x74), "infos": [info]}]
     c["routes"] = {"boat": [{"to_place_id": "truowa", "fare": 20}]}
+    c["returns"] = {("boat", "truowa"): True, ("boat", "julo"): True, ("boat", "nowhere"): True}
     c["gives"].append({"give_kind_id": "boat-stop", "detail": "raft-masters at the landing"})
     if what == "no_destination":
         c["routes"]["boat"].append({"to_place_id": "julo", "fare": 25})
@@ -601,7 +603,57 @@ def boat_ctx(what=None):
         del d["world_markers"][k(0x69, W)]
     elif what == "waiting":   # a route to a place the world gives no arrival point yet: not offered, not a failure
         c["routes"]["boat"].append({"to_place_id": "nowhere", "fare": 30})
+    elif what == "one_way":   # a line to Truowa, where nobody sends the player back
+        c["returns"][("boat", "truowa")] = False
+    elif what == "no_return_waits":   # a route to Julo, where nobody sends the player back yet, and no line to it
+        c["routes"]["boat"].append({"to_place_id": "julo", "fare": 25})
+        c["returns"][("boat", "julo")] = False
+    elif what in ("at_stop", "map_marker_past_stop", "stop_marker_moved"):   # Truowa's drafter set its landing's arrival ref
+        c["arrivals"] = {("boat", "truowa"): {"pos": [100.0, 200.0, 50.0], "rot": [0.0, 0.0, 1.0]}}
+        here = k(0x75)
+        d["refs"].append({"fk": here, "base": "Skyrim.esm:000034", "persistent": True, "space": "exterior",
+                          "pos": [100.0, 200.0 if what != "stop_marker_moved" else 900.0, 50.0], "rot": [0, 0, 1.0]})
+        if what != "map_marker_past_stop":
+            props[0]["value"] = here
     return c
+
+
+def test_every_ride_is_a_pair():
+    """As Morrowind's silt striders: a ride is offered only where someone sends the player back."""
+    got = C.run(boat_ctx("one_way"))["services"]
+    assert any("one-way ride" in x for x in got), got
+    C.WARNINGS.clear()
+    assert not C.run(boat_ctx("no_return_waits"))["services"]
+    assert any("julo waits on that place (nobody there sends the player back" in x for x in C.WARNINGS)
+
+
+def test_return_operator_reads_the_far_ends_people(tmp_path):
+    from tools.places import build as Bd
+    (tmp_path / "helstrom").mkdir()
+    (tmp_path / "helstrom" / "people.jsonl").write_text(json.dumps({"id": "h.1", "services": [
+        {"seq": 0, "kind": "rootworm-stop", "destinations": ["jal-veesa", "gideon"]}]}) + "\n")
+    assert Bd.return_operator("helstrom", "rootworm", "jal-veesa", tmp_path)
+    assert not Bd.return_operator("helstrom", "rootworm", "aroxhu", tmp_path)
+    assert not Bd.return_operator("helstrom", "boat", "jal-veesa", tmp_path)
+    assert not Bd.return_operator("julo", "boat", "helstrom", tmp_path)
+
+
+def test_a_ride_lands_at_the_destinations_stop_when_it_has_an_arrival_ref():
+    """As Bethesda's carriages land on a heading marker beside the stables, not on the town's map marker."""
+    assert not C.run(boat_ctx("at_stop"))["services"]
+    for what in ("map_marker_past_stop", "stop_marker_moved"):
+        got = C.run(boat_ctx(what))["services"]
+        assert any("heading marker at truowa.ARRIVALBOAT" in x for x in got), (what, got)
+
+
+def test_stop_arrival_reads_the_destinations_arrival_ref(tmp_path):
+    from tools.places import build as Bd
+    ext = tmp_path / "helstrom" / "spaces" / "exterior"
+    ext.mkdir(parents=True)
+    (ext / "refs.jsonl").write_text(json.dumps({"id": "helstrom.ARRIVALROOTWORM", "base": "Skyrim.esm:000034",
+                                                "pos": [1, 2, 3], "rot": [0, 0, 1.5]}) + "\n")
+    assert Bd.stop_arrival("helstrom", "rootworm", tmp_path) == {"pos": [1.0, 2.0, 3.0], "rot": [0.0, 0.0, 1.5]}
+    assert Bd.stop_arrival("helstrom", "boat", tmp_path) is None
 
 
 def test_a_boat_stop_with_a_line_per_route_passes_services():

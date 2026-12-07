@@ -61,11 +61,21 @@ common thing does, the longest voyage what a sound one does.
 
 ## The service
 
+Every route goes both ways for the same fare, with an operator at each end who sends the player back, as
+Morrowind's silt striders do (owner, 2026-12-07). The network is authored as pairs and `travel.py` fails a route with
+no return; the place build fails a stop with nobody serving it.
+
 For each stop, `build.py plan_travel` writes one line per route for the stop's operator (the person whose
 `people.jsonl` service is the stop's give). The line carries the route's fare and lands the traveller at the
-destination's arrival point, its map marker in the world ESM. A destination with no arrival point yet is not
-offered: the build lists it as waiting, and the place record still carries the promise. `check.py` tests that each
-route is offered at its fare and lands at its arrival point (docs/design/place-studio.md, Build: travel).
+destination's stop, as Bethesda's carriages land on a heading marker beside each stables (WhiterunCarriageMarker):
+the destination's drafter places an XMarkerHeading in its exterior with the id `<place>.ARRIVAL<MODE>`
+(`helstrom.ARRIVALROOTWORM`) on the walking mesh a few steps from the operator, facing the way a rider walks on, and
+each line to it gets a persistent heading marker of its own there (`build.stop_arrival`). Until a place has its
+arrival ref, rides to it land on its map marker in the world ESM. A destination with neither, or with nobody yet
+who sends the player back (its operator's `people.jsonl` service of the mode naming this place, `build.return_operator`),
+is not offered: the build lists it as waiting, and the place record still carries the promise; `check.py` fails a
+one-way line. `check.py` tests that each route is
+offered at its fare and lands at its arrival point (docs/design/place-studio.md, Build: travel).
 
 ## Signposts on the roads
 

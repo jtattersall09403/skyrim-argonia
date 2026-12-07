@@ -327,8 +327,7 @@ def place_key(pdir: Path, world_key: str, legacy: bool = False, code: str | None
     own files (`*_owed.json[l]`) left the build's files were keyed, so such a plan of the same files still stands."""
     from tools.places.stock import plan as stockplan
     h = hashlib.sha256((world_key + (code or code_key()) + stockplan.key(pdir.name)).encode())
-    h.update(json.dumps([[s for s in jsonl(DB / "travel_stop.jsonl") if s["place_id"] == pdir.name],
-                         travel_routes(pdir.name)], sort_keys=True).encode())  # the network's part in the place
+    h.update(travel_part(pdir.name).encode())  # the network's part in the place
     if once is not None:   # the files the build no longer reads, as the plan read them (its files.json)
         files = dict(sorted({**built_files(pdir), **once}.items()))
     else:
@@ -341,8 +340,7 @@ def place_key(pdir: Path, world_key: str, legacy: bool = False, code: str | None
 def key_parts(pdir: Path, world_key: str) -> dict:
     """The parts of a plan's key, each by its own hash, so a stale plan says which moved (plan_why)."""
     from tools.places.stock import plan as stockplan
-    travel = json.dumps([[s for s in jsonl(DB / "travel_stop.jsonl") if s["place_id"] == pdir.name],
-                         travel_routes(pdir.name)], sort_keys=True)
+    travel = travel_part(pdir.name)
     return {"world": world_key, "code": code_key(), "stock": stockplan.key(pdir.name),
             "travel": hashlib.sha256(travel.encode()).hexdigest()[:16]}
 
@@ -2671,6 +2669,49 @@ def arrival(dest: str, markers: dict) -> str | None:
     return markers.get("ANW_MapMarker_" + dest.replace("-", "_"))
 
 
+XMARKER_HEADING = "Skyrim.esm:000034"
+
+
+def arrival_id(dest: str, mode: str) -> str:
+    """The id of the ref a ride of `mode` comes up at in `dest`: helstrom.ARRIVALROOTWORM."""
+    return f"{dest}.ARRIVAL{mode.upper()}"
+
+
+def stop_arrival(dest: str, mode: str, places: Path = PLACES) -> dict | None:
+    """Where a ride of `mode` comes up in `dest`, as Bethesda's carriages land on a heading marker beside each stop
+    (WhiterunCarriageMarker, an XMarkerHeading by the stables): the destination's own exterior ref of that id, placed by
+    its drafter at the stop beside the operator, facing the way a rider walks on. {pos, rot}, or None while the place
+    has none (the ride then lands on the place's map marker)."""
+    f = places / dest / "spaces" / "exterior" / "refs.jsonl"
+    want = arrival_id(dest, mode)
+    for r in (jsonl(f) if f.exists() else []):
+        if r.get("id") == want and not r.get("removed"):
+            return {"pos": [float(v) for v in r["pos"][:3]], "rot": [float(v) for v in (r.get("rot") or [0, 0, 0])[:3]]}
+    return None
+
+
+def return_operator(dest: str, mode: str, back_to: str, places: Path = PLACES) -> bool:
+    """Whether someone at `dest` sends the player back to `back_to` by `mode`: a person of the destination's people
+    with the mode's stop as a service whose destinations name `back_to` (or name none). Every route is a pair, as
+    Morrowind's silt striders: a ride is offered only where the ride back is."""
+    f = places / dest / "people.jsonl"
+    for n in (jsonl(f) if f.exists() else []):
+        for s in n.get("services") or []:
+            if s.get("kind") == f"{mode}-stop" and (not s.get("destinations") or back_to in s["destinations"]):
+                return True
+    return False
+
+
+def travel_part(pid: str) -> str:
+    """The travel network's part in a place's plan: its stops, its routes, where each route comes up and whether
+    someone there sends the player back."""
+    routes = travel_routes(pid)
+    ends = {f"{m}:{r['to_place_id']}": [stop_arrival(r["to_place_id"], m), return_operator(r["to_place_id"], m, pid)]
+            for m, rs in routes.items() for r in rs}
+    return json.dumps([[s for s in jsonl(DB / "travel_stop.jsonl") if s["place_id"] == pid], routes, ends],
+                      sort_keys=True)
+
+
 def travel_routes(pid: str) -> dict[str, list[dict]]:
     """The place's routes by mode, from the network (travel_route), nearest first."""
     out: dict[str, list[dict]] = {}
@@ -2684,9 +2725,12 @@ def plan_travel(P: dict, people: dict, ids: Ids, facts: dict) -> tuple[list[dict
     """The place's travel service, as vanilla's carriages do it: per place a quest of ours (start-game-enabled); per
     operator of a stop (the person whose people.jsonl service is the stop's give) a top-level topic, whose line links
     one topic per route of the stop's mode; each destination's INFO needs the operator's travel faction and the
-    route's fare in gold, and runs TIF_ARG_BoatTravel with the destination's arrival point and the fare. A route whose
-    destination has no arrival point yet is not offered: it is returned as waiting on that place (the record keeps
-    the promise). A stop with nobody serving it is a problem."""
+    route's fare in gold, and runs TIF_ARG_BoatTravel with the destination's arrival point and the fare. The arrival
+    point is a heading marker of this place's own (persistent, in the world's persistent cell) standing where the
+    destination's drafter set its stop's arrival ref (stop_arrival), else the destination's map marker. A route whose
+    destination has neither, or nobody there yet to send the player back (return_operator: every route is a pair), is
+    not offered: it is returned as waiting on that place (the record keeps the promise). A stop with nobody serving it
+    is a problem."""
     pid = P["place"]["place_id"]
     routes = travel_routes(pid)
     stops = [s for s in jsonl(DB / "travel_stop.jsonl") if s["place_id"] == pid]
@@ -2720,11 +2764,21 @@ def plan_travel(P: dict, people: dict, ids: Ids, facts: dict) -> tuple[list[dict
                 if mk is None:
                     waiting.append(f"{mode} to {names[did]} ({did}): waits on that place (no arrival point in {WORLD})")
                     continue
-                dests.append({"place": did, "name": names[did], "marker": mk, "fare": r["fare"],
+                if not return_operator(did, mode, pid):
+                    waiting.append(f"{mode} to {names[did]} ({did}): waits on that place (nobody there sends the player "
+                                   f"back by {mode} yet)")
+                    continue
+                end = stop_arrival(did, mode)
+                if end is not None:   # the destination's heading marker at its stop: this line's own copy lands there
+                    end = {"fk": ids(f"marker:arrival:{mode}:{did}"), "base": XMARKER_HEADING, **end}
+                    mk = end["fk"]
+                dests.append({"place": did, "name": names[did], "marker": mk, "arrival": end, "fare": r["fare"],
                               "topic": ids(f"dial:boat:{key}:{did}"), "info": ids(f"info:boat:{key}:{did}"),
                               "edid": f"ANP_{pid}_{mode.title()}_{e}_{ppl._edid(did)}",
                               "prompt": words["prompt"].format(name=names[did], fare=r["fare"]),
                               "reply": words["reply"].format(name=names[did])})
+            if not dests:   # every ride of this stop waits on its far end: no line until one is offered
+                continue
             out["boatmen"].append({"who": who, "mode": mode, "npc": n["fk"], "faction": n["travel"][mode],
                                    "branch": ids(f"brnc:boat:{key}"), "branch_edid": f"ANP_{pid}_{mode.title()}_{e}_Branch",
                                    "hub": hub, "dests": dests})

@@ -164,12 +164,18 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
 
 ## Services and travel stops
 
-- A promise a townsman keeps beside his own life (a rootworm stop's handler, a follower) makes no person: it goes to
+- A promise a townsman serves beside his own life (a rootworm stop's handler, a follower) makes no person: it goes to
   a resident (`place-people` chooses; until then the first resident with no service).
-- A `boat-stop`, `coach-stop` or `rootworm-stop` is kept by its operator, working at the landing: a boat's at the
+- A `boat-stop`, `coach-stop` or `rootworm-stop` is served by its operator, working at the landing: a boat's at the
   water's edge or on a deck over it, a coach's at the gate on the major road, a rootworm's where the story places
   its stop. The thing the handler works at carries `stop` (the give kind); the `people` stage sets the work and
-  hours there. Destinations and fares are the travel network's (`docs/design/travel-network.md`).
+  hours there. Destinations and fares are the travel network's (`docs/design/travel-network.md`): every route is a
+  pair, so the operator here sends the player back for the same fare by which the player came, and a ride is offered
+  only once its far end's operator is drafted (until then the build lists it as waiting).
+- A stop has its arrival ref, where a ride from elsewhere comes up: an XMarkerHeading (`Skyrim.esm:000034`) in the
+  exterior with the id `<place>.ARRIVAL<MODE>` (`helstrom.ARRIVALROOTWORM`), on the walking mesh a few steps from
+  the operator's work spot, facing the way a rider walks on into the place. Every line to the place lands there, as
+  Skyrim's carriages land beside the stables.
 - Traders work where the source's own trader of that trade worked. A spell seller works indoors in a hall open to
   the public (a healer's hall, a mage's room), as Skyrim's court wizards do; a trainer of a school teaches where they
   work.

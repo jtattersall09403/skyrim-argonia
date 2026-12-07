@@ -313,7 +313,7 @@ The sections are those of [quest-record.md](quest-record.md) §2.
    journey first: `python3 -m tools.questform.directions facts FROM TO` gives the usual way and the way with most
    walking, each leg with what a walker meets in order; open the studio's look view where a leg needs seeing. The check of a way is this paper walk and the fresh reviewer's, never a walk of the directions in the game. A road
    or way out the way relies on that has no sign at its spot is a signpost owed (a world patch, listed for the
-   world-build lane). A send by paid travel gives the fare as a result of the line. Choose the way a sensible
+   world-build lane). A send by paid travel gives the fare as a result of the line; the ride comes up at the destination's stop, beside its operator, who sends the player back for the same fare, so the lines may say where the player comes up and that the way back is the same. Choose the way a sensible
    traveller would take, write it into `sends.routes` as your notes, and write the journal entry and the giver's
    intent from it; a travel way alone carries `why`. Where a minor place is sent to a major one, the major place's
    people get the ask-around topic (blocks.md "Ask around": tellers by `python3 -m tools.questform.askaround pick`);
