@@ -170,7 +170,8 @@ nothing round them, was taken from inside a wall; the stand is moved (`look <pla
 
 A walk records against the owed items first: each owed row is seen from its stands and closed or reopened. A new row is added only for what stops a player going on or is plainly visually broken: a door not attached to its building, a thing sunk in the ground or hovering, people clipping through each other or walking through walls, an obvious artefact such as grey planes blocking the screen. Anything else the walker sees is left unrecorded.
 
-A fault is a row of the place's ledger (`python3 -m tools.ingame.faults`): the still and tile, every other still of
+A fault is a row of the place's ledger (`python3 -m tools.ingame.faults`); its log holds only events, each with a time
+and a state, and anything else said of a row goes in its note (`faults note <place> <id> --text "..."`). A row holds the still and tile, every other still of
 the thing from its other stands (`--also`, repeated), the thing, where it stands, the spot and heading it was seen from (read from the still), and its origin. The origin is found before the
 row is added, by `faults propose` on the evidence it prints: `regression` (a change since the place's previous walk
 made it: the commit, and the row that commit cured), `missed` (there at the previous walk too), or `new-scope` (an

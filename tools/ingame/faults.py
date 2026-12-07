@@ -7,7 +7,8 @@
     python3 -m tools.ingame.faults state <place> <id> seen --still N            (the walk agent, from the spot again)
     (add, state cured/reopen take --forced "<console command>" for a block passed by console; a forced look is never seen)
     python3 -m tools.ingame.faults state <place> <id> reopen --still N --what "..."
-python3 -m tools.ingame.faults reopen <place> <id> --ruling "<the owner's or the lead's words>"   (no still)
+    python3 -m tools.ingame.faults reopen <place> <id> --ruling "<the owner's or the lead's words>"   (no still)
+    python3 -m tools.ingame.faults note <place> <id> --text "..."              (a free note, kept in the row's note)
     python3 -m tools.ingame.faults state <place> <id> not-a-fault --why "..."
     python3 -m tools.ingame.faults more <place> <id> --at x,y[,z]@heading[,pitch][,hour] --at ... [--cell C]
                                      (further planned stands for a row: depth wants two directions; z given in a room)
@@ -29,7 +30,8 @@ python3 -m tools.ingame.faults reopen <place> <id> --ruling "<the owner's or the
     python3 -m tools.ingame.faults untaught [<place>]                          (closed quest faults not yet taught; exit 1)
 
 The ledger is `newworld/places/<place>/walk-faults.jsonl`, committed with the place; no build or map reads it. A row
-keeps every event (`log`); its state is the last event's. The spot (position, heading, pitch, cell, hour) is read from
+keeps every event (`log`), each with its time and state; its state is the last event's. A free note is no event: it
+goes in the row's `note` (`note`), and the writer refuses a log entry with no time or state. The spot (position, heading, pitch, cell, hour) is read from
 the still's json beside it in ~/.argonia/state/ingame-check/ (tools/ingame/hand.sh writes it), never typed. A walk
 session is the day the still was taken. A still shows the current build only by its sidecar's `stamp`, the sha256 of
 the places plugin (and the world file) in the running game's Data, written at capture by hand.sh; a row is added,
@@ -85,10 +87,30 @@ def read(place: str, places: Path = PLACES) -> list[dict]:
     return [json.loads(ln) for ln in p.read_text().splitlines() if ln.strip()] if p.exists() else []
 
 
+LOGGED = ("open", "cured", "seen", "reopened", "not-a-fault")   # the states a log event may carry
+
+
+def bad_events(rows: list[dict]) -> list[str]:
+    """Every log event that is not an event: each has a time (`at`) and a state of LOGGED. A free note is no event:
+    it goes in the row's `note` (`faults note`), never in the log, where the board reads every event as a change."""
+    out = []
+    for r in rows:
+        for n, ev in enumerate(r.get("log") or []):
+            if not isinstance(ev, dict) or not ev.get("at") or ev.get("state") not in LOGGED:
+                out.append(f"{r.get('id')} log entry {n + 1} {json.dumps(ev)[:80]}")
+    return out
+
+
 def write(place: str, rows: list[dict], places: Path = PLACES) -> None:
     p = ledger(place, places)
     if not p.parent.is_dir():
         raise SystemExit(f"faults: no place {place!r} under {places}")
+    bad = bad_events(rows)
+    if bad:
+        raise SystemExit(f"faults: {place}: nothing written: a row's log holds only events, each with a time and a state "
+                         f"({', '.join(LOGGED)}); a free note goes in the row's note "
+                         f"(`python3 -m tools.ingame.faults note {place} <id> --text \"...\"`). Not events: "
+                         + "; ".join(bad))
     p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
     board_poke(f"faults {place}")
 
@@ -598,6 +620,21 @@ def move(place: str, fid: str, to: str, note: str | None = None, n: int | None =
     return row
 
 
+def note(place: str, fid: str, text: str, places: Path = PLACES) -> dict:
+    """A free note on a row (why a merge was refused, what a walker saw beside it): kept in the row's `note`, dated,
+    added after any earlier note; it changes no state and is no event of the log."""
+    if not text.strip():
+        raise SystemExit("faults: note needs --text")
+    rows = read(place, places)
+    row = next((r for r in rows if r["id"] == fid), None)
+    if row is None:
+        raise SystemExit(f"faults: no row {fid} in {place}")
+    line = f"{today()[:10]}: {text.strip()}"
+    row["note"] = f"{row['note']}\n{line}" if row.get("note") else line
+    write(place, rows, places)
+    return row
+
+
 def reopen_by_ruling(place: str, fid: str, ruling: str, places: Path = PLACES) -> dict:
     """Open a row again on a ruling (the owner's or the lead's words), with no still: its origin is kept; a later
     `seen` still needs a build-stamped still as ever."""
@@ -972,6 +1009,8 @@ def main(argv: list[str]) -> int:
     s.add_argument("--forced", help="the console command this look needed past a block (a forced look is never seen)")
     s.add_argument("--cure", help="cured: the commit the cure landed in (default: this tree's HEAD)")
     s.add_argument("--also", action="append", help="another still from another stand (repeat for each)")
+    nt = sub.add_parser("note", help="a free note on a row, kept in its note (never in its log)")
+    nt.add_argument("place"); nt.add_argument("id"); nt.add_argument("--text", required=True)
     ro = sub.add_parser("reopen", help="open a row again on a ruling, with no still")
     ro.add_argument("place"); ro.add_argument("id"); ro.add_argument("--ruling", required=True)
     mo = sub.add_parser("more", help="further planned stands for a row already in the ledger")
@@ -1033,6 +1072,9 @@ def main(argv: list[str]) -> int:
     elif o.verb == "state":
         row = move(o.place, o.id, o.to, o.note or o.why, o.still, o.what, also=o.also, cure=o.cure, forced=o.forced)
         print(f"{row['id']} {row['state']}")
+    elif o.verb == "note":
+        row = note(o.place, o.id, o.text)
+        print(f"{row['id']} noted")
     elif o.verb == "reopen":
         row = reopen_by_ruling(o.place, o.id, o.ruling)
         print(f"{row['id']} {row['state']}")

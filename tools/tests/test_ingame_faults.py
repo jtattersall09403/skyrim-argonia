@@ -588,3 +588,20 @@ def test_a_block_forced_past_is_recorded_and_never_seen_through_a_forcing(env):
     with pytest.raises(SystemExit):
         F.move("town", "F001", "seen", n=5, places=places, stills=stills, forced="unlock")
     assert F.move("town", "F001", "seen", n=5, places=places, stills=stills)["state"] == "seen"
+
+
+def test_a_log_entry_with_no_state_is_refused_and_a_note_goes_in_the_row(env):
+    places, stills = env
+    F.add("town", 1, "a disc on its rim", places=places, stills=stills, **O)
+    rows = F.read("town", places)
+    rows[0]["log"].append({"at": "2026-12-07T10:00:00Z", "note": "merge refused"})   # two of these stopped the board
+    with pytest.raises(SystemExit, match="faults note town"):
+        F.write("town", rows, places)
+    assert len(F.read("town", places)[0]["log"]) == 1                                   # nothing was written
+    rows[0]["log"][-1] = {"state": "cured", "note": "no time"}
+    with pytest.raises(SystemExit, match="not events|Not events"):
+        F.write("town", rows, places)
+    r = F.note("town", "F001", "merge into the earlier row refused", places=places)
+    r = F.note("town", "F001", "kept here", places=places)
+    assert r["note"].splitlines()[0].endswith("merge into the earlier row refused") and r["note"].endswith("kept here")
+    assert [e["state"] for e in F.read("town", places)[0]["log"]] == ["open"] and r["state"] == "open"
