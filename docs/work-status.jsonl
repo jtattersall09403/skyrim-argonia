@@ -116,3 +116,4 @@
 {"item": "ask:setting-quest-markers:seen", "state": "done", "evidence": "settings page Argonia by hand on main 0354a4cf0, stills 9043, 9044-9047, 9099, 9111 (film outpost-m13-m65-3)", "at": "2026-12-07T12:40:52Z"}
 {"item": "ask:setting-cities-on-map:seen", "state": "done", "evidence": "settings page Argonia by hand on main 0354a4cf0, stills 9043, 9044-9047, 9099, 9111 (film outpost-m13-m65-3)", "at": "2026-12-07T12:41:12Z"}
 {"item": "ask:compass-off-minimal-heading:seen", "state": "done", "evidence": "settings page Argonia by hand on main 0354a4cf0, stills 9043, 9044-9047, 9099, 9111 (film outpost-m13-m65-3)", "at": "2026-12-07T12:41:20Z"}
+{"item": "talk:outpost-m13-m65:seen", "state": "done", "evidence": "Okeeh 9075, Dralin 9113, Hara-Jeel 9142, Naa-wulm (Reed-Cutter) 9148 on main 0354a4cf0, film outpost-m13-m65-3", "at": "2026-12-07T12:44:11Z"}
