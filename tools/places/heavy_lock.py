@@ -64,6 +64,59 @@ def mem_available() -> float:
     return 0.0
 
 
+
+def tree_swap(pid: int) -> float:
+    """Swapped-out bytes of a process and all its descendants: pages it will fault back into memory."""
+    kids: dict[int, list[int]] = {}
+    sw: dict[int, int] = {}
+    for d in Path("/proc").iterdir():
+        if not d.name.isdigit():
+            continue
+        try:
+            ppid = int((d / "stat").read_text().rsplit(")", 1)[1].split()[1])
+            line = next((ln for ln in (d / "status").read_text().splitlines() if ln.startswith("VmSwap:")), "")
+            sw[int(d.name)] = int(line.split()[1]) * 1024 if line else 0
+        except (OSError, ValueError, IndexError, StopIteration):
+            continue
+        kids.setdefault(ppid, []).append(int(d.name))
+    total, todo = 0, [pid]
+    while todo:
+        p = todo.pop()
+        total += sw.get(p, 0)
+        todo += kids.get(p, [])
+    return float(total)
+
+
+SWAPIN_MAX = float(os.environ.get("ARGONIA_HEAVY_SWAPIN_MAX", "200"))   # pages a second: a healthy machine shows ~0
+
+
+def swap_in_rate() -> float:
+    """Pages swapped in a second (/proc/vmstat pswpin), over the time since the last sample any waiter took (kept in
+    the lock folder), so the admission never sleeps to measure."""
+    if os.environ.get("ARGONIA_HEAVY_SWAPIN"):                       # tests
+        return float(os.environ["ARGONIA_HEAVY_SWAPIN"])
+    if os.environ.get("ARGONIA_HEAVY_MEM_GB"):                       # tests of the memory rule alone
+        return 0.0
+    def read():
+        for ln in open("/proc/vmstat"):
+            if ln.startswith("pswpin "):
+                return int(ln.split()[1])
+        return 0
+    f = lock_dir() / "vmstat.json"
+    now, cur = time.time(), read()
+    prev = _read(f) or {}
+    if not prev or now - prev.get("t", 0) > 60:
+        time.sleep(0.5); later = read(); rate = (later - cur) / 0.5; now, cur = time.time(), later
+    else:
+        rate = (cur - prev["pswpin"]) / max(now - prev["t"], 0.5) if now - prev["t"] >= 1 else prev.get("rate", 0.0)
+    if not prev or now - prev.get("t", 0) >= 1:
+        try:
+            f.write_text(json.dumps({"t": now, "pswpin": cur, "rate": rate}))
+        except OSError:
+            pass
+    return rate
+
+
 def tree_rss(pid: int) -> float:
     """Resident bytes of a process and all its descendants."""
     kids: dict[int, list[int]] = {}
@@ -182,9 +235,14 @@ def _fits(d: Path, kind: str) -> tuple[bool, str]:
         est = UNMEASURED_GB * GB   # no measured run yet: admitted as the largest kind measured, never alone
     if not running:   # alone on the machine it runs, whatever its estimate: waiting could never make more room
         return True, f"{kind} runs alone"
-    owed = sum(max(0.0, charge(e) - tree_rss(e["pid"])) for _, e in running)
+    # a running job is owed its growth, and every page it has in swap, which it will fault back into memory
+    owed = sum(max(tree_swap(e["pid"]), charge(e) - tree_rss(e["pid"])) for _, e in running)
     avail = mem_available()
     free = avail - owed - RESERVE
+    rate = swap_in_rate()
+    if rate > SWAPIN_MAX:   # the machine is thrashing: nothing new starts until it stops
+        return False, (f"{kind} waits: the machine is swapping ({rate:.0f} pages a second in, over {SWAPIN_MAX:.0f}); "
+                       f"running: {names}")
     return est <= free, (f"{kind} needs {est / GB:.1f} GB, free {free / GB:.1f} GB (available {avail / GB:.1f}, still "
                          f"owed to running jobs {owed / GB:.1f}, reserve {RESERVE / GB:.1f}); running: {names}")
 

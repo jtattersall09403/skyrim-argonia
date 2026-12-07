@@ -7,6 +7,10 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
 
 ## Every change
 
+- Any script of yours that may hold over about 1 GB (a scratch audit over several places, a loop of builds) runs
+  inside the machine's memory admission: `python3 -m tools.places.heavy_lock run --kind <a name for it> -- <command>`.
+  Outside it, it can push the whole machine into swap.
+
 - Every place's promise list must still agree with what the quests, stations and places say. `make land` runs it on
   every change (about 4 seconds), whatever kind of file you touched.
 

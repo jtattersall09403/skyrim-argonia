@@ -54,6 +54,11 @@ except Exception:
 m = open("/proc/meminfo").read()
 g = lambda k: int(re.search(rf"{k}:\s+(\d+)", m).group(1)) // 1024
 print(f"\nmemory available {g('MemAvailable')} MB, swap free {g('SwapFree')} of {g('SwapTotal')} MB, load {os.getloadavg()[0]:.1f}")
+vm = {k: int(v) for k, v in (ln.split() for ln in open("/proc/vmstat")) if k in ("pswpin", "pswpout")}
+time.sleep(1)
+vm2 = {k: int(v) for k, v in (ln.split() for ln in open("/proc/vmstat")) if k in ("pswpin", "pswpout")}
+print(f"swap in use {g('SwapTotal') - g('SwapFree')} of {g('SwapTotal')} MB; swapping {vm2['pswpin'] - vm['pswpin']} pages "
+      f"in and {vm2['pswpout'] - vm['pswpout']} out a second (healthy: 0); load {os.getloadavg()[0]:.1f} on {os.cpu_count()} cores")
 # the notices that wake no one (level_main, finalise, landings): the tick reads the ones of these hours
 NOTICES = os.path.expanduser("~/.argonia/state/notices.jsonl")
 if os.path.exists(NOTICES):

@@ -16,6 +16,11 @@ def is_verb(m) -> bool:
     return src.is_file() and "\ndef main(" in src.read_text()
 
 
+# verbs that load a whole place and ran outside the heavy lock (2026-12-07: `draft check helstrom` at 3.4 GB while the
+# machine swapped): they take it themselves; build, check and refresh take it for their own heavy steps
+HEAVY_VERBS = ("draft",)
+
+
 def main(argv: list[str]) -> int:
     verbs = sorted(m.name.replace("_", "-") for m in pkgutil.iter_modules(pkg.__path__)
                    if not m.name.startswith("_") and is_verb(m))
@@ -33,7 +38,12 @@ def main(argv: list[str]) -> int:
     from tools.places import timelog
     st, rc = timelog.begin(argv), 1
     try:
-        rc = int(mod.main(argv[1:]) or 0)
+        if name in HEAVY_VERBS:   # a verb that loads a whole place runs inside the machine-wide memory admission
+            from tools.places.heavy_lock import heavy_lock
+            with heavy_lock(f"places {name}"):
+                rc = int(mod.main(argv[1:]) or 0)
+        else:
+            rc = int(mod.main(argv[1:]) or 0)
         return rc
     except SystemExit as e:
         rc = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
