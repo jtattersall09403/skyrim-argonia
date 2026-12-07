@@ -988,7 +988,7 @@ topics:
   essential: false
   intent: 'Sesk, caged, as the player comes up to the cage: she speaks first, where she stands, so the player never has
     to aim at her through the bars. She leads, low, so the guards at the fire do not hear: she tells the stranger to keep
-    their voice down and come closer to the bars, and asks nothing, so the player''s "Who''s in the cage?" follows on
+    their voice down and come closer to the bars, and asks nothing, so the player''s "Why did they cage you?" follows on
     (its answer is topic.mn04-sesk-call). Never called out across the camp. Checks: nothing. Does: nothing.'
   uses: []
   new: true
@@ -1003,7 +1003,7 @@ topics:
   uses: []
   new: true
 - id: topic.mn04-sesk-call
-  label: "Who's in the cage?"
+  label: Why did they cage you?
   person: npc.mn.sesk
   core: true
   stages: [15]
@@ -1016,11 +1016,11 @@ topics:
     both will come. Checks: nothing. Does: sets stage 20."
   new: true
 - id: topic.mn04-sesk-who
-  label: Who are you?
+  label: Who are the Naga?
   person: npc.mn.sesk
   stages: [20, 30, 40]
   essential: false
-  intent: 'Sesk. Tells: a Naga: the Naga are tribeless Argonians of the deep marsh, tall and hard, who sell their blades
+  intent: 'Sesk, who has already given her name. Tells: the Naga are tribeless Argonians of the deep marsh, tall and hard, who sell their blades
     or their hands to whoever pays. She drew sap for the Unbound and tried to leave with her pay. Checks: nothing. Does:
     nothing.'
   new: true
@@ -1139,7 +1139,7 @@ topics:
   uses: []
   new: true
 - id: topic.mn04-weeltul-early
-  label: Can you send me somewhere by the rootworm?
+  label: Can I travel on from here?
   person: npc.mn.jal-veesa-minder
   stages: [10, 20, 30]
   essential: false
@@ -1149,7 +1149,7 @@ topics:
   uses: []
   new: true
 - id: topic.mn04-nesh-early
-  label: Are you Nesh-Deeka?
+  label: What do you do here?
   person: npc.mn.nesh-deeka
   stages: [10, 15, 20, 30]
   essential: false

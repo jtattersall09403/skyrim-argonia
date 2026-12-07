@@ -939,7 +939,7 @@ topics:
     draws its sap; every hatchling of the town comes to her on its naming day. Checks: nothing. Does: nothing."
   new: true
 - id: topic.mn02-weeltul-waiting
-  label: What are you waiting for?
+  label: Is there something you need?
   person: npc.mn.jal-veesa-minder
   stages: [10, 20]
   essential: false

@@ -39,7 +39,7 @@ RULES = ("schema", "vocabulary", "unique-ids", "stages-exist", "refs-exist", "pl
          "line-window", "switch-cause", "away", "must-live-fails", "must-live-window", "main-message", "death-hostile",
          "result-limits", "speaks-first-leads", "leads", "arrival", "same-thing", "stage-order", "trigger", "speaks-first", "answer", "prompt",
          "speaker", "hostile", "created", "line-said", "regard-range", "objective-left", "late-trigger", "check-label",
-         "spell", "enemy", "perk", "map-marker", "bounty", "room", "recipe", "actor-dialogue")
+         "spell", "enemy", "perk", "map-marker", "bounty", "room", "recipe", "actor-dialogue", "prompt-self")
 
 # A check on a prompt, as Skyrim shows it: in brackets, "(Persuade)" for Speech, the skill's name for any other,
 # "(<n> gold)" for gold; never a threshold.
@@ -354,6 +354,7 @@ def check(form, others: list[dict] | None = None) -> list[tuple[str, str]]:
     out += _left(fm)
     out += _late(fm)
     out += _labels(fm)
+    out += _prompt_self(fm)
     return out
 
 
@@ -448,6 +449,22 @@ def _labels(fm: Form):
         got = {(k, v) for k, v, _ in have}
         out += [("check-label", f"line {ids}: its {c[0]} check {c[1]} is not on its prompt: add "
                  f"({label_of(c)})") for c in sorted(want - got, key=str)]
+    return out
+
+
+def _prompt_self(fm: Form):
+    """A prompt is what the player says to the speaker, so it never calls the speaker by the name the game shows over
+    them: "Who is Nesh-Deeka?" or "Are you Nesh-Deeka?" said to Nesh-Deeka (dialogue-write section 4, "A topic makes
+    sense said to this person, here, now"). Calling them by it ("Sei-Wan, come home.", "Come home, Sei-Wan.") is
+    speaking to them, and passes."""
+    out = []
+    for ln in fm.lines:
+        name = (fm.refs.get(ln["speaker"]) or {}).get("name")
+        n = re.escape(name or "")
+        said = re.sub(rf"(?:^|(?<=[(.!?]\s)|(?<=\)\s)){n},|,\s*{n}\s*(?=[.!?]|$)", "", ln["prompt"] or "", flags=re.I)
+        if ln["prompt"] and name and re.search(rf"\b{n}\b", said, re.I):
+            out.append(("prompt-self", f"line {ln['id']}: the prompt {ln['prompt']!r} calls its own speaker "
+                        f"{name} by name: ask what the player would say to them, after what they have just said"))
     return out
 
 

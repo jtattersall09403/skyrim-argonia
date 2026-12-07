@@ -104,8 +104,14 @@ def curly_quote_in_a_line(f):
     line(f, "contact.ask")["text"] += " “The roll” — ask anyone…"
 
 
+def prompt_names_its_speaker(f):
+    next(r for r in f["refs"] if r["id"] == "npc.example.contact")["name"] = "Okeeh"
+    line(f, "contact.work")["prompt"] = "Are you Okeeh?"
+
+
 @pytest.mark.parametrize("breaks, rule", [
     (no_journal, "journal-text"),
+    (prompt_names_its_speaker, "prompt-self"),
     (curly_quote_in_a_line, "text-ascii"),
     (minor_with_message, "main-message"),
     (too_many_results, "result-limits"),
@@ -608,3 +614,10 @@ def test_a_step_asking_for_another_copy_of_a_given_spell_fails():
     assert any(r == "same-thing" for r, _ in rules.check_set([f]))
     f["triggers"][-1]["effect"] = "800001:Argonia.esp"
     assert not any(r == "same-thing" for r, _ in rules.check_set([f]))
+
+
+def test_a_prompt_may_call_its_speaker_by_name_to_address_them():
+    f = example()
+    next(r for r in f["refs"] if r["id"] == "npc.example.contact")["name"] = "Okeeh"
+    line(f, "contact.work")["prompt"] = "Okeeh, I was told you have work."
+    assert "prompt-self" not in failed_rules(f)

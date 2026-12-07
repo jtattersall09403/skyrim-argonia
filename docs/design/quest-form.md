@@ -156,6 +156,7 @@ failure is one line naming its rule.
 | `regard-range` | a `change_regard` step is 0 or beyond 4 either way, or a `regard_at_least` value is outside -4 to 4 (regard is Skyrim's relationship rank, kept between -4 and 4) |
 | `late-trigger` | a take, use or death trigger can fire while the quest stands at a later stage than the one it sets (not an ending): walked over what is done from the start (`rules.ways`: every result, line and trigger taken as able to fire, but a line asking for a thing a take trigger still waits for), it is open at such a stage; or its `until` is not above its prerequisite |
 | `check-label` | a line's skill or gold check is not labelled on its prompt, or the prompt of a speaker's lines carries a label none of them checks, another amount, or a threshold (`(Speech 25)`) |
+| `prompt-self` | a line's prompt calls its own speaker by the name the game shows over them ("Are you Nesh-Deeka?" said to Nesh-Deeka) |
 | `objective-left` | the quest can move from a stage an objective is shown at (by the stage's results, a line open there or a trigger whose prerequisite it is) to a stage that is not an ending and does not complete it |
 
 **The set.** `python3 -m tools.questform check --set <dir or forms...>` also checks the forms as the quests one game

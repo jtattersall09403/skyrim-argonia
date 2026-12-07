@@ -4,10 +4,10 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "Who's in the cage?",
+    "prompt": "Why did they cage you?",
     "lines": [
-     "Quiet. I am Sesk, of the Naga, the tribeless people of the deep marsh. I drew sap for the people who send their jars to this camp.",
-     "They caged me for trying to leave with my pay. Get me out, and I will tell you who takes the sap and what it is for.",
+     "I am Sesk, of the Naga, the tribeless people of the deep marsh. I drew sap for the people who send their jars to this camp.",
+     "They put me in here for trying to leave with my pay. Get me out, and I will tell you who takes the sap and what it is for.",
      "The key is on Jeeta-Sakka, the big one at the fire by the longhouse. The lock on this cage is a poor one.",
      "The guards never look this way. If they catch you at the cage or in Jeeta-Sakka's pouch, both of them will come."
     ],
@@ -20,10 +20,10 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "Who are you?",
+    "prompt": "Who are the Naga?",
     "lines": [
-     "Sesk, of the Naga. We are tribeless Argonians of the deep marsh, tall and hard.",
-     "The Naga sell their blades or their hands to whoever pays. I drew sap for the people who drain the trees.",
+     "We are tribeless Argonians of the deep marsh, tall and hard.",
+     "We sell our blades or our hands to whoever pays. I drew sap for the people who drain the trees.",
      "When I tried to leave with my pay, they put me in the cage."
     ],
     "facts": []
@@ -195,9 +195,9 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "Can you send me somewhere by the rootworm?",
+    "prompt": "Can I travel on from here?",
     "lines": [
-     "I can. Besides minding the tree, I am the root-tender here. A great worm travels the Hist roots under the mud, and I call it for riders.",
+     "Yes, by the rootworm. Besides minding the tree, I am the root-tender here. A great worm travels the Hist roots under the mud, and I call it for riders.",
      "From here the rootworm goes to one place, Helstrom, where it comes up under the city tree. The fare is twenty-five gold.",
      "Anyone who pays the fare rides, stranger or not, as on any boat.",
      "Other business with Jal-Veesa goes to Vosh-Leera, our root-herald. Her house is on the ring of banks round the Hist."
@@ -245,9 +245,9 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "Are you Nesh-Deeka?",
+    "prompt": "What do you do here?",
     "lines": [
-     "Yes, I am Nesh-Deeka. I am in charge of the city's runners. They carry loads out to the towns and bring word back to the Runners' Room.",
+     "I am Nesh-Deeka, and I am in charge of the city's runners. They carry loads out to the towns and bring word back to the Runners' Room.",
      "I do not take on runners I do not know. Someone I trust must vouch for you before I hire you."
     ],
     "facts": []

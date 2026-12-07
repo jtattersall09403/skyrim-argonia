@@ -102,7 +102,10 @@ Play
    and listing each place a walker would go wrong. This paper read against the world's data is the whole check of directions; no agent walks them in the game. Does `python3 -m tools.questform.directions check` (bookkeeping)
    pass? Does the entry follow §3a.4 (the thing, the place and the obstacle; no menu of ways, lint B22; not too vague)?
    Does any mention of another route say only that there is one, with its carrier at or before that stage?
-8. Can the player say each prompt with what they know at that stage, and is each a sentence? Does every question a
+8. Can the player say each prompt with what they know at that stage, and is each a sentence? Read each exchange in
+   the order the player meets it (the speaker's opener, then every topic open at that stage): does each prompt make
+   sense said to that person, there, after what they have just said (dialogue-write section 4, "A topic makes sense
+   said to this person, here, now")? Does every question a
    speaker asks have reply topics, and every offer the result that delivers it? Does any line refuse while it moves
    the quest? Stage by stage, who leads, and do they (quest-write rule 8)? Is each core exchange marked `core` and chained
    as rule 8a says?

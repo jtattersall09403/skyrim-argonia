@@ -162,6 +162,16 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 - **The prompt is the player's sentence.** A full sentence the player would say with what the brief lists under "the
   player already knows" ("the boat" is a label and no prompt; "Did you see who came to the tree?" is a prompt). The compiler
   adds a check's label; never write a threshold. A prompt that commits the player states the deal.
+- **A topic makes sense said to this person, here, now.** Read the exchange in the order the player meets it: the
+  speaker's opener or greeting, then every topic open at that stage, each prompt as the player's next words after what
+  the speaker has just said. A prompt never asks a person about themself in the third person or by their own name
+  ("Who's in the cage?" to the one in the cage, "Are you Nesh-Deeka?" to a woman who has just said she is); never asks
+  where a thing is of the person holding it or standing in it; never asks what the speaker's opener or the line before
+  has just told ("Who are you?" after they gave their name: ask on into what they left open, "Who are the Naga?");
+  never names a thing, person or place the player has not yet met by that stage; and is said from the player's side
+  ("Your work", never "My work"). The answer is touched only as far as it must be to follow the new prompt: an opener
+  that already said "speak low" is not said again. The quest form's `prompt-self` rule refuses a prompt that calls its
+  speaker by the name the game shows over them.
 - **Every skill or gold check has its own refusal** (quest-write rule 9) in the speaker's voice, which says what would change it (B09): the skill, the thing to bring or the price, in kind (a better tongue, a surer hand, coin, the thing itself in hand) and without a number. No failing check stands
   alone on the honest way through: the low-skill player gets a lesser outcome that still moves on.
 - **A talked route is an argument that settles the matter itself**: the player has nothing to promise or do afterwards.
