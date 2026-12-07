@@ -1015,3 +1015,23 @@ def test_our_crime_faction_is_ours_whichever_way_its_key_is_written():
     for cf in ("ArgoniaNWPlaces.esp:011897", "011897:ArgoniaNWPlaces.esp"):
         assert not [b for b in C.hostility_problems(n, {"crime_faction": cf}) if "crime faction" in b]
     assert [b for b in C.hostility_problems(n, {"crime_faction": "Skyrim.esm:028113"}) if "crime faction" in b]
+
+
+# A place check added to the build lands with its owed list in every drafted place, never red on them: every check
+# beyond those that stood before the rule (C.CHECKS_BEFORE_OWED) declares its list (C.OWED_LISTS), and each drafted
+# place carries that file, empty where the check found nothing (docs/design/what-your-change-is-tested-on.md).
+
+
+def drafted():
+    from tools.places.build import PLACES
+    return sorted(p.name for p in PLACES.iterdir() if (p / "place.json").is_file() and "@" not in p.name)
+
+
+def test_every_new_place_check_declares_its_owed_list():
+    new = [n for n in C.CHECKS if n not in C.CHECKS_BEFORE_OWED]
+    assert not [n for n in new if n not in C.OWED_LISTS], "a new place check lands with its owed list (OWED_LISTS)"
+
+
+def test_every_drafted_place_carries_each_owed_list():
+    missing = [f"{p}/{f}" for p in drafted() for f in C.OWED_LISTS.values() if not (C.B.PLACES / p / f).is_file()]
+    assert drafted() and not missing, f"owed lists missing: {missing}"

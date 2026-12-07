@@ -2417,7 +2417,13 @@ def check_footing(ctx) -> list[str]:
         pieces, world, _studio = footing.scene_pieces(ctx["place_id"], built)
         pieces = [p for p in pieces if p["id"] in built]          # what the game holds
     land = ctx.get("ground_fn") or ground(ctx)[0]
-    return [footing.line(r) for r in footing.measure(pieces, _BuiltLand(land), world)]
+    found = footing.measure(pieces, _BuiltLand(land), world)
+    pdir = Path(ctx.get("place_dir") or B.PLACES / ctx["place_id"])
+    fails, owed = footing.apply_owed(found, footing.owed_rows(pdir))
+    NOTES.extend(f"footing owed ({footing.OWED}): {o}" for o in owed)
+    if owed:
+        NOTES.append(f"footing: {len(owed)} owed in {pdir.name}/{footing.OWED}, each to be cured and its row deleted")
+    return fails
 
 
 def check_faces(ctx) -> list[str]:
@@ -2441,6 +2447,13 @@ CHECKS = {"plugin": check_plugin, "seat": check_seat, "overlap": check_overlap, 
           "faces": check_faces, "wildlife": check_wildlife, "footing": check_footing}
 
 
+# a place check added since 2026-12-07 lands with its owed list in every drafted place (one row a finding it makes there
+# on the day it lands, each cured by the place's agent and its row deleted), never red on them
+# (docs/design/what-your-change-is-tested-on.md; tools/tests/test_places_owed_lists.py)
+OWED_LISTS = {"footing": "footing_owed.jsonl"}
+CHECKS_BEFORE_OWED = ("plugin", "seat", "overlap", "doors", "people", "population", "navmesh", "streets", "land", "clear",
+                      "services", "nordic", "rulings", "rooms", "levelled", "jail", "primitives", "stock", "promises",
+                      "parity", "faces", "wildlife")
 ACCEPTABLE = ("overlap", "doors", "clear", "nordic", "parity", "streets", "footing")   # the checks a drafter may accept a finding of, after looking
 ACCEPT_ONLY = {"streets": re.compile(r"A\d ")}   # of these checks, only the findings this matches: the approach rows (approach.py)
 WITH_STILL = ("footing",)   # of these checks, an accepted row names the still it was judged from (`still`: a file)

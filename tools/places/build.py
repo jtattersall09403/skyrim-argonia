@@ -389,15 +389,15 @@ NOT_BUILT = {"timelog.jsonl", "promises.jsonl", "formids.json", "rulings.jsonl",
 def formids_part(name: str) -> bool:
     from tools.places import formids
     return formids.is_part(name)
-CHECKED_TOO = ("promises.jsonl", "quests.jsonl")
+CHECKED_TOO = ("promises.jsonl", "quests.jsonl", "footing_owed.jsonl")
 # files the build once read into its key and reads no more: a plan keyed with them still stands (key_stands);
 # quests.jsonl is the quest spots (the quest plugin places them; the checks read them), posts.json the proving
 # ground's station posts (tools/questform/provingground/stations.py reads them)
 ONCE_BUILT = ("quests.jsonl", "posts.json")
 # files of a place folder only the checks read, each with the checks that read it: a change to one reruns those checks
-# on the built plugin (check.recheck), never a build; a draft-check row's list of owed findings (`*_owed.json[l]`) is
-# read by the draft check alone, so no built check stands on it
-CHECK_READS = {"promises.jsonl": ("promises",), "quests.jsonl": ("promises",)}
+# on the built plugin (check.recheck), never a build; a list of owed findings (`*_owed.json[l]`) is never built: a
+# draft-check row's is read by the draft check alone, a built check's (footing_owed.jsonl) reruns that check
+CHECK_READS = {"promises.jsonl": ("promises",), "quests.jsonl": ("promises",), "footing_owed.jsonl": ("footing",)}
 CHECK_ONLY_SUFFIX = ("_owed.json", "_owed.jsonl")
 
 

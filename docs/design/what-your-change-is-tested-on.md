@@ -41,7 +41,9 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
   (**clear**), and does not sink into another piece (**overlap**).
 - Every leg of every structure, carried or ours, stands on the game's land or on a standing piece, never more than
   Skyrim's own 56 units over it, and no outside door has the ground over its sill by more than Skyrim's 8 units
-  (**footing**). A lean-to resting on a house still needs its front poles in the ground. The command above shows it;
+  (**footing**), but for the findings each place's `footing_owed.jsonl` lists (each owed to that place's agent, no worse
+  than its row, the row deleted when cured). A lean-to resting on a house still needs its front poles in the ground.
+  The command above shows it;
   `python -m tools.places footing <place>` lists it from the place files in about a minute.
 - The walking mesh joins across the place (**navmesh**); every door leads somewhere and back (**doors**).
 
@@ -77,6 +79,12 @@ starts, core holds, speaks first, hostiles at switch-on, reach), the same rows a
   reviewer's, never a test.
 
 ## A change to the tools that make places
+
+- A new or tightened place check lands with its owed list for the drafted places, never red on them: one row a
+  finding it makes in each drafted place that day, by ref and measure, in `<place>/<check>_owed.jsonl` (an empty file
+  where it finds nothing; `OWED_LISTS` in tools/places/check.py), each reported and counted but not failing; a
+  finding not listed, a listed one grown worse, and a row whose fault is cured (delete it) fail, so the list only
+  shrinks. `make land` holds a new check without its lists back (tools/tests/test_places_check.py).
 
 - A change to tools/places can change every place. Run `python -m tools.places refresh` (it makes and checks every
   place whose files it touches) before the change joins main.

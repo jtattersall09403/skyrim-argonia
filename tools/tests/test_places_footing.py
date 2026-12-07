@@ -113,3 +113,16 @@ def test_the_tolerances_are_measured_from_skyrim():
     c = footing.json.loads(footing.CALIBRATION.read_text())
     assert set(c["towns"]) == set(footing.SKYRIM_TOWNS) and c["percentile"] == 99.0
     assert t["float"] >= c["quantiles"]["float"]["99"] and t["door"] >= c["quantiles"]["door"]["99"]
+
+
+def test_an_owed_finding_passes_a_worse_new_or_stale_one_fails():
+    f = {"id": "p.a", "fault": "floats", "by": 60.0, "at": [0, 0], "feet": 1, "model": "m"}
+    rows = [{"id": "p.a", "fault": "floats", "by": 60.0, "why": "owed"}]
+    assert footing.apply_owed([f], rows) == ([], [footing.line(f)])
+    worse = dict(f, by=80.0)
+    fails, owed = footing.apply_owed([worse], rows)
+    assert len(fails) == 1 and "worse than owed" in fails[0] and not owed
+    fails, _ = footing.apply_owed([dict(f, id="p.b")], rows)
+    assert any("p.b" in x for x in fails) and any("stale owed footing row p.a" in x for x in fails)
+    fails, _ = footing.apply_owed([], [{"fault": "floats", "by": 3}])
+    assert fails and "without its ref" in fails[0]

@@ -212,6 +212,44 @@ def line(r: dict) -> str:
             f"({r.get('model')})")
 
 
+# ---- the place's owed list ----
+OWED = "footing_owed.jsonl"   # beside the place's other owed lists: {id, fault, by, why}, one row a finding
+WORSE = 8.0                   # units a listed finding may read more than its row before it is worse: one step of the
+#                               game's land heights (the studio's and the game's land differ by up to that)
+
+
+def owed_rows(place_dir: Path) -> list[dict]:
+    p = Path(place_dir) / OWED
+    return [json.loads(x) for x in p.read_text().splitlines() if x.strip()] if p.is_file() else []
+
+
+def apply_owed(found: list[dict], rows: list[dict]) -> tuple[list[str], list[str]]:
+    """(failures, owed): a finding listed in the place's owed list by its ref and fault, and no worse than the row's
+    measure, is owed (reported, counted, not failing); any other finding fails; a listed finding that got worse fails;
+    a row no finding matches any more is stale and fails (the cure is done: delete the row), so the list only shrinks.
+    Every row names one ref: no pattern, no blanket allowance."""
+    fails, owed = [], []
+    by = {(r.get("id"), r.get("fault")): r for r in rows}
+    seen = set()
+    for f in found:
+        k = (f["id"], f["fault"])
+        r = by.get(k)
+        if r is None:
+            fails.append(line(f))
+        elif f["by"] > float(r.get("by") or 0) + WORSE:
+            seen.add(k)
+            fails.append(f"{line(f)} [worse than owed: {OWED} lists {float(r['by']):.0f}]")
+        else:
+            seen.add(k)
+            owed.append(line(f))
+    for k, r in by.items():
+        if not k[0] or not k[1] or r.get("by") is None:
+            fails.append(f"{OWED}: a row without its ref, fault and measure is not an owed finding: {json.dumps(r)}")
+        elif k not in seen:
+            fails.append(f"stale owed footing row {k[0]} ({k[1]}): no finding now; delete it from {OWED}")
+    return fails, owed
+
+
 # ---- the place files' scene, and the game's pose and ground over it ----
 def scene_pieces(place_id: str, built: dict | None = None):
     """(pieces, world, studio ground) of a place: the look tool's scene (place files, bases, the world's own trees and

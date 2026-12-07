@@ -109,7 +109,8 @@ and walkway end against what it meets.
   its door, arch and deck, or by cutting the bank back with the land brush; never by stretching a post. A finding
   that is right as it stands (a post on a world rock the check does not read) is accepted only after looking, in
   `place.json` `draft.accepted_checks` as `{check: "footing", ids, why, still}`, `still` the path of the image it
-  was judged from. A tree stands with its trunk clear of every other trunk.
+  was judged from. A finding listed in the place's `footing_owed.jsonl` is owed, not failing, while it reads no worse
+  than its row; when it is cured, delete its row in the same commit (a row with no finding left fails as stale). A tree stands with its trunk clear of every other trunk.
 - **Posts short of our ground**: a mud mound under them with the land brush, `look <place> land <x,y> <radius> <dz>
   --why "<why>"` (eased to nothing at the radius, inside the footprint, within the land bound `fit.patch_max`;
   carried ground is bounded by `draft.ground_cap`). Where a mound would need more, bring the unit down instead.
