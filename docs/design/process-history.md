@@ -162,6 +162,7 @@ whatever is necessary, including overturning earlier rules."
 | 2026-12-03, stands (5f9e6059f) | **Hand-driven agent walks** (walk_ready.sh gets the game to a start point). | | |
 | 2026-12-06, stands (a6ff4e782) | **The walk queue** (`tooling/walk_queue.py`): who walks next, what, which game files, about how long (measured from the places' time logs). A walker finishing runs `done`, which names who is next. | Walks queued behind updates of the play machine and behind each other with nobody saying who was next. | |
 | 2026-12-06, stands (e80ea633d) | **A quest walk's fault is closed only when its cure is seen in the game and its class is taught**: a line in the quest skill that owns the step, and a check or a proven block (`faults teach`; `faults untaught` and churn list the rest). | Owner: the walks of MN01 to MN05 went round fault, fix, try again; "for future quests I want us to be able to get it all right first time". | |
+| 2026-12-07, stands (1bffef2cd) | **A quest walk goes through the whole quest**: faults listed, blocks forced past by console and written down (`walkfilm forced`), one list handed back, walked again until it ends with nothing forced (`walkfilm result`). | Owner: "go through the whole thing or as much of it as possible and write down all the faults, blocking and non-blocking". | |
 
 ### Checking a quest's directions
 
