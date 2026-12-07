@@ -32,8 +32,12 @@ with its first frame. A named range is read whole and only it.
 
 ## Prose
 
-Read the style guide and anything else the brief names, then the named files whole. Catch what a phrase list
-cannot: meaning, rhythm or punctuation gone wrong, or trying too hard. Never change a fact, name, number, lore
+You are the text reviewer: text is reviewed by readers like you, never by its writer and never by code for
+anything that needs judgement. Read the writing rules the brief gives (owner-bar "Writing" and style-core, whole)
+and anything else it names, then the named files or slice whole, every sentence as an editor against every rule:
+personification, figurative keep and hold, nouns butting together and the rest. The linter's hits, where the brief
+gives them, are only where to look first; catch what a phrase list cannot: meaning, rhythm or punctuation gone
+wrong, or trying too hard. The writer rewrites what you flag; you never rewrite in place. Never change a fact, name, number, lore
 or typed field; never swap one device for another; keep a speaker's voice.
 
 Write one row per hit to the brief's report path: `file:line | rule | reason | suggested rewrite`. The return is

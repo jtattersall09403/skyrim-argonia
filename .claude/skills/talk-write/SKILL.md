@@ -94,7 +94,8 @@ person who is also in a quest's cast says nothing in their own talk that the que
    shared answer, `_place.tsv`, is written once by the lead writer of the place from the record, after the people.
 4. **Lines.** `export ARGONIA_PRIVATE=/home/ubuntu/argonia-private` (the Morrowind corpus, for corpus-find). One
    `dialogue-writer` agent per person, started as dialogue-write section 3 says, all in parallel (they run inside the one Claude process, which held every running agent in 0.6 GB on 2026-12-07, so the only limit is the memory free then, `free -g`), each given its brief and an output path
-   (TSV `<topic>\t<text>`); each runs its own find step (dialogue-write section 3) and lint with `--race`.
+   (TSV `<topic>\t<text>`); each runs its own find step (dialogue-write section 3) and lint with `--race` (the very
+   basic faults only; the reader in step 6 judges the rest).
 5. **Echoes.** Within the place no two people share a fact, a seven-word run or a greeting's opening, and no one
    says a seven-word run in two topics: `python3 -m tools.argonia_world.echoes place --place P` reads 0 clusters;
    reword the later person's line.

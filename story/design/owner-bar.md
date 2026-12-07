@@ -506,6 +506,15 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   machine" (not deployed), "checked and added to the main copy" (not landed), "the part of the world that was
   changed" (not the lane), "the check that runs before a change is added" (not the gate), "the game files" (not the build, nor "the checked build": "the game files were made and checked") (lint B28, run with
   --owner-facing; owner_inbox.py runs it on every post and comment).
+- **Halls and places do not act** (owner, chat, 2026-12-07): "'Stormhold's trading halls pay them in kind' fails the
+  personification rule in our text rules. 'The tribe holds those ruins to be sick ground' fails the writing rule about
+  figurative use of the word 'holds', this should be 'believes' here." A hall, building, town or place, by its noun or
+  its name, never does a person's act and is never the doer of a passive; say which people act ("the merchants of
+  Stormhold's trading halls pay them in goods"). A body of people (the elders, a council, the Legion) may act.
+- **Text is reviewed by cheap reader agents** (owner, chat, 2026-12-07): "we do it using cheap reader agents, no?
+  code checker is fine for very basic things but most stuff needs an agent." Cheap `reader` agents, never the
+  writer, read every sentence against these rules; the linter catches only the very basic things; the Opus writer
+  rewrites each flagged section whole (the text-review skill).
 - **These rules are for every text a person reads** (owner, #108, 2026-11-30): artefacts, plans, research documents
   and issue posts as well as in-game text. They are followed while writing, by the lead and every sub-agent; a
   document is not given a full check and review pass.

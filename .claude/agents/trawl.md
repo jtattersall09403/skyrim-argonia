@@ -16,6 +16,7 @@ brief names is your one write (`mkdir -p` its folder).
   it in order, appending rows to the report as you go so an interruption loses nothing.
 - One row per finding in exactly the brief's columns; cite the source as `file:line` or the record's id and the
   field; quote the deciding words briefly. An item with no finding still gets one row saying `none`.
+- Prose against the writing rules is a `reader`'s review (the text-review skill), not a trawl.
 - Apply the brief's rules literally; where an item is unclear, write the row with `?` in its verdict column and
   the reason, never skip it.
 - Batch reads: several files per Bash call, a range of a big file, never one file at a time when many are small.

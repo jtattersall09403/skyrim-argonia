@@ -89,7 +89,10 @@ For each sentence, ask what else it is doing; any answer is a finding.
    is done and leave out what is not.
 7. **Personified things.** Ports, roads, rivers, houses and the marsh do not
    pay, want, remember or wait. Name the people who act, or state the
-   physical fact. Institutions may act. The same fault is a thing that
+   physical fact. A body of people may act (the Legion, the elders, a
+   council); a hall, a town or a region, by noun or by name, may not, nor be
+   the doer of a passive ("paid in kind by Stormhold's trading halls",
+   "Jal-Veesa keeps Stormhold's law out"). The same fault is a thing that
    "means", "shows", "says", "tells", "suggests" or "proves" something ("jars
    by a hide mean someone is keeping sap"), and it is compressed besides. Say
    who saw what and what they made of it, in full sentences: "In the vision, I

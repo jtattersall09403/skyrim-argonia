@@ -11,11 +11,16 @@ A ban with `severity: warn` is printed as a warning and never fails the run. A b
 when it hits more than N times in the file (one person's lines: B11's warm address); with `severity: warn` too it
 only warns (B19, "I'm to" in one quest record's journal text).
 A ban with `scope: owner-facing` (B28, process words) applies only with --owner-facing; owner_inbox.py runs the
-linter that way on every issue post and comment body, printing the warnings before it posts.
+linter that way on every issue post and comment body, printing the warnings before it posts. A ban with
+`scope: record` (B39 to B41) applies only with --record: place, region and culture records
+(tools/newworld/prose_lint.py runs it on every changed record row).
+The linter catches only mechanical faults; personification, figurative hold and keep, butting and the rest of the
+rules are judged by a reader agent (the text-review skill), never by this code.
 Exit code 1 when any other regex ban hits, 0 when none does, 2 on a usage error. The speaker's race is required
 (any case): a missing or misspelt race used to skip the race bans silently and pass a line that breaks them.
 """
 import argparse
+import functools
 import pathlib
 import re
 import sys
@@ -63,12 +68,14 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("lines")
     ap.add_argument("--owner-facing", action="store_true", help="also apply the bans with scope: owner-facing (B28)")
+    ap.add_argument("--record", action="store_true", help="also apply the bans with scope: record (B39 to B41)")
     ap.add_argument("--race", required=True, type=str.lower, choices=RACES, help="speaker race, for bans with appliesTo")
     args = ap.parse_args()
 
     bans = [b for b in yaml.safe_load(BANS.read_text())
             if (b.get("appliesTo") is None or args.race in [r.lower() for r in b["appliesTo"]])
-            and (b.get("scope") != "owner-facing" or args.owner_facing)]
+            and (b.get("scope") != "owner-facing" or args.owner_facing)
+            and (b.get("scope") != "record" or args.record)]
     rows = pathlib.Path(args.lines).read_text().splitlines()
     hits = warns = 0
     counted: dict[str, list] = {}
@@ -100,6 +107,28 @@ def main() -> int:
     review = [b["id"] for b in bans if b["detect"] == "review" or b.get("severity") == "warn"]
     print(f"{hits} regex hits, {warns} warnings; review by hand: {', '.join(review)}")
     return 1 if hits else 0
+
+
+@functools.lru_cache(maxsize=1)
+def _bans() -> list[dict]:
+    return yaml.safe_load(BANS.read_text())
+
+
+def record_hits(text: str) -> tuple[list[str], list[str]]:
+    """One record field's (hard hits, warnings), as an Argonian record with the record-scoped bans: a capped ban
+    counts within the field."""
+    hard, warn = [], []
+    row = text.replace("\n", " ")
+    for b in _bans():
+        if b["detect"] == "review" or b.get("scope") == "owner-facing" \
+                or (b.get("appliesTo") is not None and "argonian" not in [r.lower() for r in b["appliesTo"]]):
+            continue
+        got = matches(b, row)
+        if b.get("max_per_file") is not None:
+            got = got if len(got) > b["max_per_file"] else []
+        for m, tier in got:
+            (warn if b.get("severity") == "warn" or tier == "soft" else hard).append(f"{b['id']}: {m!r}")
+    return hard, warn
 
 
 def owner_text_warnings(text: str) -> list[str]:

@@ -335,9 +335,10 @@ People of one place look and sound like different people, as a Skyrim village's 
    sentences of backstory, every cite existing, and the story's people as one: a row's `cast` names a person a
    quest record places here, under the record's name, on one row only, and a name a quest record gives is carried
    only by the row that casts it.
-3. Text review (the skill `text-review`) of the people source by someone other than the writer: one reader pass
-   against the style guide, the rewrites applied, then the linter with `--race argonian` at 0 hard hits. Run the
-   check again afterwards.
+3. Text review (the skill `text-review`) of the people source: each backstory and note is written to the writing
+   rules (owner-bar "Writing" and style-core) and passes the linter with `--race argonian` before it is saved; then a
+   cheap `reader` agent, never the writer, reads every sentence against those rules, and the writer rewrites each
+   flagged note whole, facts unchanged. Run the check again afterwards.
 4. `python3 -m tools.places draft people <place_id>` writes each name onto the person's placement row, re-reads
    each person's services from the record's promises and gives each resident's promise to its keeper. Read its counts, then run `python3 -m tools.places draft check <place_id>`.
 5. Commit the people source, the tables the load rewrote (`newworld/story/data/db/`) and `people.jsonl` by path (`tooling/lane_commit.sh`), with the place's

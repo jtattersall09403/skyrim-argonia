@@ -10,7 +10,8 @@
    studio's browser tests;
 4. our SKSE plugin's C++ tests when skse/ changed (bash skse/check.sh, seconds);
 5. each changed place's own draft check without a build (`python -m tools.places draft check <id> --no-build`);
-6. every changed JSON, JSONL and YAML file parses.
+6. every changed JSON, JSONL and YAML file parses;
+7. the prose linter's mechanical bans on the place, region and culture record fields the change wrote.
 Nothing else: page state, cross-place consistency, the story stages and every built check are the deploy check's
 (`make check-all WHY=deploy`; docs/design/gate.md). Each step's red line says what to run.
 """
@@ -404,6 +405,12 @@ def main(argv=None) -> int:
                   "then fix the quest, station or place row it reads (place-story)")
     for pid in places_of(paths) if ok else []:   # its place rows kept by what they read (tools/places/draft/rowcache.py)
         ok = draft_check(pid, a.base) and ok
+    if ok and any(p.startswith("newworld/sources/research/") and p.endswith(".json") for p in paths):
+        # the record prose this change wrote: the linter's mechanical bans on new and changed fields only (rows not
+        # yet rewritten are listed by --all, never blocking); every other writing rule is a reader agent's
+        ok = step("record prose (new and changed fields)", [_py(), "-m", "tools.newworld.prose_lint", "--base", a.base or "HEAD"],
+                  "python -m tools.newworld.prose_lint --base <base> lists each field and ban: rewrite that field whole "
+                  "(text-review skill)")
     if ok and any(p.startswith("story/data/sick-hist-") or p.endswith("/states.jsonl") for p in paths):
         ok = step("sick Hist", [_py(), "-m", "tools.places.sick_hist"],
                   "python -m tools.places.sick_hist names the line or village; fix the line's stage or build the state")

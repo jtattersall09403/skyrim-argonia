@@ -43,7 +43,11 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    alone. What the Xeech-Leel and the Toh-Reel-Ka are at the place (`the_state`) is written by its drafter when the
    place is drafted (place-design, The state here).
 5. Write the record: every field, every aspect FORMAT.md requires (its `source` note among them), and its terrain
-   needs. The place's character notes (`idea`, `conflict`, `arrival`) are not research: `place-plan` writes them when
+   needs. Every sentence is written to the writing rules (the "Writing" section of `story/design/owner-bar.md` and
+   `story/design/text/style-core.md`, read whole first) and passes the linter before it is saved: a town, hall, fort,
+   source or place by name never does a person's act or is the doer of a passive (its elders, merchants or wardens
+   do; a source place has pieces, it does not give or lend them); keep and hold only literally ("believe", not "hold
+   to be"; "still bears its name", not "kept its name"); no one, someone and "rather than" are not used. The place's character notes (`idea`, `conflict`, `arrival`) are not research: `place-plan` writes them when
    the place is drafted, because the conflict and the arrival name its people. Every sentence of the summary, notes and gives passes the deliverability test (FORMAT.md, Deliverable in
    Skyrim): Skyrim and our mods can show or do it with at most a small addition (a thing placed, a person, a lock);
    every structure it names is in the sources or named in the `source` note as added, from which mod's pieces; it
@@ -139,8 +143,10 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    with people, an ore vein only with a mine) show 0 problems. `python3 -m pytest -q tools/tests/test_places_demographics.py` passes: every region's
    ten shares sum to one with their reasons, and every place's `demographics` sums to its population with a reason for
    each race but the Argonians. A water fault is fixed in the record's words, never by moving the place.
-3. Text review (the `text-review` skill) by someone other than the writer: reader passes over the exported prose,
-   the rewrites applied, then the linter at 0 hard hits.
+3. Text review (the `text-review` skill): cheap `reader` agents, never the writer, read every sentence of the new
+   or changed prose (`python3 -m tools.newworld.prose_lint --dump FILE` lists the fields) against the writing rules;
+   the writer rewrites each flagged field whole, facts unchanged; then `python3 -m tools.newworld.prose_lint --base
+   origin/main` reads 0 hard hits (the lane check runs it too).
 4. Whenever the places or the travel network changed, the landing records the Atlas as owed and the lead
    republishes it (`python3 tooling/pages.py owed`, then `mark atlas`; the `world-build` skill, section 7, step 2).
 

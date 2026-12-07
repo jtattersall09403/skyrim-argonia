@@ -39,16 +39,20 @@ The linter's hard bans, one example each:
 | `rather-than-twice`, `rather-than` (density) | "they pole rather than row" | "they pole their boats" |
 | `call-what` | "they call what they take a levy" | "They take a toll from every cart. They call it a levy." |
 | B25 (a noun butting against a noun, any verb) | "a town built around a Hist its people say is asleep" | "The town is built around a sleeping Hist." or "According to the people who live there, the Hist around which the town is built has been asleep for forty years." (vary the form: "Cats climb that tree", "sacred ground", a passive, two sentences) |
-| `squashed-relative` | "a column left unpaid at the recall hold a junction" | "The column was not paid when the Legion withdrew. Their grandsons hold a junction." |
+| `squashed-relative` | "a column left unpaid at the recall hold a junction" | "The column was not paid when the Legion withdrew. Their grandsons camp at a junction." |
 
 Five rules, each with its reason:
 
 1. **Never personify a thing.** Ports, roads, rivers, houses, stones and the
    marsh do not pay, want, remember, wait or forgive; nor do systems, tools,
    gates or code in our own docs ("the gate wants", "the miner decides").
-   Institutions may act
-   ("the Legion recruits from the river villages"); things may not. Name the
-   people who act, or state the physical fact.
+   A body of people may act ("the Legion recruits from the river villages",
+   "the elders refuse the courts"); a building, a hall, a town or a region,
+   by its name or its noun, may not, and is never the doer of a passive
+   either ("paid in kind by Stormhold's trading halls", "Jal-Veesa keeps
+   Stormhold's law out"). Name the people who act ("the merchants of
+   Stormhold's trading halls pay them in goods", "the elders of Jal-Veesa
+   refuse Stormhold's law"), or state the physical fact.
 2. **Write so "rather than" is not needed.** It is a machine tic. Do not swap
    in a stand-in ("instead of", "in place of"): state what is done, and leave
    out what is not.

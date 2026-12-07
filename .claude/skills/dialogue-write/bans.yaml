@@ -461,3 +461,44 @@
     - Hold the jar steady while I pour.
   detect: (?i)\b(?:hold|holds|held|holding)\b
   severity: warn
+- id: B37-register-vocab
+  rule: >-
+    No words of the AI register: nestled, testament, tapestry, intricate, delve, realm, pivotal, bustling, vibrant,
+    timeless, enduring, whispers of, steeped, boasts, a hub of. A number, a name or an object instead.
+  bad:
+    - The village is nestled among the reeds, a testament to its people's endurance.
+  good:
+    - The village stands among the reeds on six stilt houses.
+  detect: (?i)\b(?:nestled|nestles|testament|tapestry|intricate|delves?|delving|realm|pivotal|bustling|vibrant|timeless|enduring|whispers\s+of|steeped\s+in|boasts|a\s+hub\s+of)\b
+- id: B39-vague-person
+  scope: record
+  rule: >-
+    A place, region or culture record never says "nobody", "somebody", "no one", "someone", "anyone" or "anybody":
+    name the role ("the ferry crews") or state the fact ("the pool is not fished").
+  bad:
+    - No one fishes the pool.
+    - Someone leaves offerings at the stone.
+  good:
+    - The pool is not fished.
+    - The ferry families leave offerings at the stone.
+  detect: (?i)\b(?:nobody|somebody|no\s+one|no-one|someone|anyone|anybody)\b
+- id: B40-second-person
+  scope: record
+  rule: >-
+    A record is third person, never "you" or "your".
+  bad:
+    - You can hire a boat at the jetty.
+  good:
+    - Boatmen at the jetty take passengers for a fare.
+  detect: (?i)\b(?:you|your|yours|yourself)\b
+- id: B41-rather-than
+  scope: record
+  rule: >-
+    "Rather than" at most once in a record (and no stand-in: "instead of", "in place of"); state what is done and
+    leave out what is not.
+  bad:
+    - They fish rather than farm, and trade rather than raid.
+  good:
+    - They fish and trade.
+  detect: (?i)\b(?:rather\s+than|instead\s+of|in\s+place\s+of)\b
+  max_per_file: 1

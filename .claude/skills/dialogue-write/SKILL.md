@@ -277,7 +277,9 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 4. Run `python3 .claude/skills/dialogue-write/lint.py LINES.txt --race <speaker race>` (required; exit 1 on
    any hit, 0 when clean; a `warn` hit such as B10 never fails the run); fix every hit or note why it stands, and
    justify each B10 warning against `story/design/province-vibe.md` §9 or reword it; then check each `review`
-   ban by id.
+   ban by id. The linter catches only the very basic things; the lines are reviewed after by a cheap `reader`
+   agent with the rules (the `text-review` skill), and each topic it flags comes back to the writer, who rewrites
+   the topic whole.
 5. Once the lines are in their file (quest_lines JSON, quest_people.json with each reply's `facts`, or loaded talk
    lines), run `python3 -m tools.argonia_world.echoes check` (exit 1 on any cluster): two different speakers of one
    window stating one fact id or sharing a run of seven words (four of them more than glue, numbers and compass
