@@ -77,6 +77,9 @@ static class QuestForm
     public const string HeldPackage = "DefaultStayAtEditorLocation", HeldStayId = "ARG_HeldStayAtEditorLocation";
     // a held person freed walks out and away on a copy of Bethesda's freed captives' travel package
     public static readonly FormKey FreedCopy = FormKey.Factory("0CA34D:Skyrim.esm");   // dunFellglow_PrisonersFlee
+    // Bethesda's caged prisoner's stand (dunFellglow_CagedPrisonerStandStill): its interrupts are the held stay's, so no
+    // fight nearby, hello or corpse takes a held person off her stay to watch it
+    public static readonly FormKey CagedStand = FormKey.Factory("09362C:Skyrim.esm");
     public const string StagesScript = "ARG_QuestStages", LineScript = "ARG_LineEffects", AliasScript = "ARG_AliasEffects";
     public static readonly string FormIdsPath = Environment.GetEnvironmentVariable("QUESTFORM_IDS") ?? "plugin/questform-formids.json";
     public const string Kind = "questform";
@@ -1478,7 +1481,8 @@ static class QuestForm
         }
     }
 
-    // the one held stay package of the plugin: DefaultStayAtEditorLocation duplicated with Ignore Combat (captivestudy flags)
+    // the one held stay package of the plugin: DefaultStayAtEditorLocation duplicated with Ignore Combat and the caged
+    // prisoner's interrupts (captivestudy flags)
     static FormKey HeldStay(Ctx c, IPackageGetter stay)
     {
         var key = c.Key("pack:held-stay");
@@ -1486,6 +1490,9 @@ static class QuestForm
         var p = stay.Duplicate(key);
         p.EditorID = HeldStayId;
         p.Flags |= Package.Flag.IgnoreCombat;
+        var caged = c.Mods[0].Packages.FirstOrDefault(x => x.FormKey == CagedStand) ?? throw c.No("person", "vanilla dunFellglow_CagedPrisonerStandStill is not in the load order");
+        p.InterruptOverride = caged.InterruptOverride;
+        p.InterruptFlags = caged.InterruptFlags;
         c.Mod.Packages.Add(p);
         return key;
     }

@@ -736,3 +736,6 @@
 {"t": "cmd", "place": "proving-ground", "verb": "draft", "sub": "", "kind": "editing", "start": 1796596789.39, "end": 1796596799.43, "secs": 10.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796590335", "args": "check proving-ground --no-build", "counts": {}}
 {"t": "phase", "at": 1796596991.21, "name": "waiting on lead", "note": "", "pass": "p1796590335"}
 {"t": "pass", "at": 1796598899.63, "edge": "end", "what": "machine turn: station 43, then the list", "pass": "p1796590335"}
+{"t": "pass", "at": 1796632841.71, "edge": "start", "what": "four failed cures from the ab8a1785e walk: beard, cage collision, Sesk's package, away marker", "id": "p1796632841", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof3", "branch": "lane/pg-proof3"}
+{"t": "phase", "at": 1796632841.78, "name": "measure: the four causes", "note": "", "pass": "p1796632841"}
+{"t": "phase", "at": 1796633866.97, "name": "cure: held stay takes the caged prisoner's interrupts; quest checks", "note": "", "pass": "p1796632841"}
