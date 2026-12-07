@@ -149,6 +149,15 @@ def fetch_one(m, key):
     dest = archive_path(m)
     if dest.exists() and dest.stat().st_size > 0:
         return dest, "have"
+    if "built" in m["source"] and m.get("sha256"):
+        # a pack stored before packs were named by their content hash: taken up under its keyed name when it is the
+        # one the row records (locally, else from the private cache), never otherwise
+        old = MODS / f"built-{m['source']['built']}.tar"
+        if not (old.exists() and old.stat().st_size > 0) and cached_sha(old.name) == m["sha256"]:
+            s3("cp", f"s3://{CACHE_BUCKET}/mods/{old.name}", str(old))
+        if old.exists() and old.stat().st_size > 0 and sha256(old) == m["sha256"]:
+            shutil.copyfile(old, dest)
+            return dest, "have"
     s = m["source"]
     room(m.get("size_kb", 0) * 1024, f"fetch {m['id']}")
     if s3("cp", f"s3://{CACHE_BUCKET}/mods/{dest.name}", str(dest)).returncode == 0:
