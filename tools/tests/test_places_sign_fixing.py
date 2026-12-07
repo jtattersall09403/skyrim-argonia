@@ -128,3 +128,24 @@ def test_a_flat_hanging_s_rod_is_a_hand_longer_than_its_cloth_is_wide():
     rows = {r["id"][len("p.SIGNT"):]: r for r in sh.flat_on_rod("p", "T", "b", sheet(), 0, [10, 0, 300], 90, face,
                                                                 bounds, "w", 1.2)}
     assert rows["ROD"]["scale"] * 142 >= 90 * 1.2 + 2 * sh.ROD_MARGIN - 0.5
+
+
+def test_a_bellied_cloth_hangs_by_its_head_on_the_rod():
+    """A cloth whose lower part bellies back toward the wall rests its top band on the rod's front, its belly nearer
+    the wall, never its head standing off the rod."""
+    bounds = {sh.BEAM: [[-11, -71, -9], [11, 71, 9]], sh.ROPE: [[-2, -6, -62], [1, 2, 0]]}
+    a, b = [0, -45, 0], [0, 45, 0]
+    c, d = [8, 45, -100], [8, -45, -100]
+    e, f = [8, 45, -186], [8, -45, -186]
+    cloth = np.array([[a, b, c], [a, c, d], [d, c, e], [d, e, f]], float)
+    MODELS["belly.nif"] = cloth
+    BASES["belly"] = {"edid": "ArgoniaTradeBannerBelly", "model": "belly.nif", "type": "STAT"}
+    post = box(-30, 10, -15, 15, -500, 500)
+    rows = {r["id"][len("p.SIGNT"):]: r for r in sh.flat_on_rod("p", "T", "belly", cloth, 0, [10, 0, 300], 90, post,
+                                                                bounds, "w", 1.0)}
+    rows["ROD"]["base"] = "beam2"
+    MODELS["beam2.nif"] = box(-11, 11, -71, 71, -9, 9)
+    BASES["beam2"] = {"edid": "CypressStockadeWoodbeam04", "model": "beam2.nif"}
+    cl = sh._world(rows["BANNER"], cloth).reshape(-1, 3, 3)
+    rod = sh._world(rows["ROD"], MODELS["beam2.nif"]).reshape(-1, 3, 3)
+    assert sh._gap(cl, rod) <= sh.TOUCH
