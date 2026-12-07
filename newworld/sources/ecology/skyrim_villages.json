@@ -1,0 +1,364 @@
+{
+ "villages": {
+  "Riverwood": {
+   "doors": 7,
+   "edge_m": 29,
+   "middle": [
+    22085,
+    -46063
+   ],
+   "wild_calm": {
+    "100": 0,
+    "200": 10
+   },
+   "critters": {
+    "100": 5,
+    "200": 21
+   },
+   "nearest_calm_m": 134,
+   "nearest_critter_m": 17,
+   "nearest_hostile_m": 61,
+   "road_cells": 90,
+   "road_calm_a_cell": 0.19,
+   "road_critters_a_cell": 0.16
+  },
+  "Rorikstead": {
+   "doors": 4,
+   "edge_m": 33,
+   "middle": [
+    -84205,
+    7767
+   ],
+   "wild_calm": {
+    "100": 2,
+    "200": 12
+   },
+   "critters": {
+    "100": 11,
+    "200": 29
+   },
+   "nearest_calm_m": 89,
+   "nearest_critter_m": 20,
+   "nearest_hostile_m": 69,
+   "road_cells": 65,
+   "road_calm_a_cell": 0.17,
+   "road_critters_a_cell": 0.52
+  },
+  "DragonBridge": {
+   "doors": 5,
+   "edge_m": 32,
+   "middle": [
+    -101905,
+    83809
+   ],
+   "wild_calm": {
+    "100": 4,
+    "200": 13
+   },
+   "critters": {
+    "100": 10,
+    "200": 30
+   },
+   "nearest_calm_m": 11,
+   "nearest_critter_m": 31,
+   "nearest_hostile_m": 33,
+   "road_cells": 94,
+   "road_calm_a_cell": 0.31,
+   "road_critters_a_cell": 0.16
+  },
+  "Ivarstead": {
+   "doors": 2,
+   "edge_m": 25,
+   "middle": [
+    76423,
+    -63860
+   ],
+   "wild_calm": {
+    "100": 6,
+    "200": 21
+   },
+   "critters": {
+    "100": 16,
+    "200": 31
+   },
+   "nearest_calm_m": 57,
+   "nearest_critter_m": 7,
+   "nearest_hostile_m": 58,
+   "road_cells": 104,
+   "road_calm_a_cell": 0.34,
+   "road_critters_a_cell": 0.34
+  },
+  "Karthwasten": {
+   "doors": 6,
+   "edge_m": 44,
+   "middle": [
+    -133966,
+    39185
+   ],
+   "wild_calm": {
+    "100": 4,
+    "200": 10
+   },
+   "critters": {
+    "100": 8,
+    "200": 44
+   },
+   "nearest_calm_m": 25,
+   "nearest_critter_m": 21,
+   "nearest_hostile_m": 83,
+   "road_cells": 65,
+   "road_calm_a_cell": 0.22,
+   "road_critters_a_cell": 0.31
+  },
+  "ShorsStone": {
+   "doors": 4,
+   "edge_m": 31,
+   "middle": [
+    162233,
+    -60911
+   ],
+   "wild_calm": {
+    "100": 6,
+    "200": 22
+   },
+   "critters": {
+    "100": 2,
+    "200": 8
+   },
+   "nearest_calm_m": 24,
+   "nearest_critter_m": 53,
+   "nearest_hostile_m": 52,
+   "road_cells": 95,
+   "road_calm_a_cell": 0.48,
+   "road_critters_a_cell": 0.35
+  },
+  "DarkwaterCrossing": {
+   "doors": 2,
+   "edge_m": 23,
+   "middle": [
+    122723,
+    -34770
+   ],
+   "wild_calm": {
+    "100": 4,
+    "200": 15
+   },
+   "critters": {
+    "100": 14,
+    "200": 31
+   },
+   "nearest_calm_m": 76,
+   "nearest_critter_m": 5,
+   "nearest_hostile_m": 88,
+   "road_cells": 84,
+   "road_calm_a_cell": 0.5,
+   "road_critters_a_cell": 0.4
+  },
+  "Stonehills": {
+   "doors": 2,
+   "edge_m": 17,
+   "middle": [
+    -5091,
+    63996
+   ],
+   "wild_calm": {
+    "100": 0,
+    "200": 10
+   },
+   "critters": {
+    "100": 4,
+    "200": 7
+   },
+   "nearest_calm_m": 103,
+   "nearest_critter_m": 22,
+   "nearest_hostile_m": 84,
+   "road_cells": 100,
+   "road_calm_a_cell": 0.23,
+   "road_critters_a_cell": 0.29
+  },
+  "Kynesgrove": {
+   "doors": 2,
+   "edge_m": 28,
+   "middle": [
+    137056,
+    12460
+   ],
+   "wild_calm": {
+    "100": 6,
+    "200": 18
+   },
+   "critters": {
+    "100": 4,
+    "200": 24
+   },
+   "nearest_calm_m": 21,
+   "nearest_critter_m": 47,
+   "nearest_hostile_m": 103,
+   "road_cells": 71,
+   "road_calm_a_cell": 0.52,
+   "road_critters_a_cell": 0.2
+  },
+  "Morthal": {
+   "doors": 10,
+   "edge_m": 43,
+   "middle": [
+    -37745,
+    65215
+   ],
+   "wild_calm": {
+    "100": 3,
+    "200": 17
+   },
+   "critters": {
+    "100": 9,
+    "200": 49
+   },
+   "nearest_calm_m": 80,
+   "nearest_critter_m": 20,
+   "nearest_hostile_m": 27,
+   "road_cells": 98,
+   "road_calm_a_cell": 0.28,
+   "road_critters_a_cell": 0.57
+  },
+  "Dawnstar": {
+   "doors": 14,
+   "edge_m": 67,
+   "middle": [
+    31821,
+    104528
+   ],
+   "wild_calm": {
+    "100": 2,
+    "200": 7
+   },
+   "critters": {
+    "100": 5,
+    "200": 19
+   },
+   "nearest_calm_m": 86,
+   "nearest_critter_m": 12,
+   "nearest_hostile_m": 69,
+   "road_cells": 89,
+   "road_calm_a_cell": 0.17,
+   "road_critters_a_cell": 0.04
+  },
+  "Falkreath": {
+   "doors": 12,
+   "edge_m": 40,
+   "middle": [
+    -30619,
+    -87503
+   ],
+   "wild_calm": {
+    "100": 0,
+    "200": 1
+   },
+   "critters": {
+    "100": 3,
+    "200": 8
+   },
+   "nearest_calm_m": 167,
+   "nearest_critter_m": 30,
+   "nearest_hostile_m": 141,
+   "road_cells": 84,
+   "road_calm_a_cell": 0.25,
+   "road_critters_a_cell": 0.24
+  }
+ },
+ "wild_calm": {
+  "100": {
+   "median": 3.5,
+   "min": 0.0,
+   "max": 6.0
+  },
+  "200": {
+   "median": 12.5,
+   "min": 1.0,
+   "max": 22.0
+  }
+ },
+ "critters": {
+  "100": {
+   "median": 6.5,
+   "min": 2.0,
+   "max": 16.0
+  },
+  "200": {
+   "median": 26.5,
+   "min": 7.0,
+   "max": 49.0
+  }
+ },
+ "nearest_calm_m": {
+  "median": 78.0,
+  "min": 11.0,
+  "max": 167.0
+ },
+ "nearest_critter_m": {
+  "median": 20.5,
+  "min": 5.0,
+  "max": 53.0
+ },
+ "nearest_hostile_m": {
+  "median": 69.0,
+  "min": 27.0,
+  "max": 141.0
+ },
+ "road_calm_a_cell": {
+  "median": 0.265,
+  "min": 0.17,
+  "max": 0.52
+ },
+ "road_critters_a_cell": {
+  "median": 0.3,
+  "min": 0.04,
+  "max": 0.57
+ },
+ "road_reach_m": 600.0,
+ "rings_m": [
+  100.0,
+  200.0
+ ],
+ "critter_bases": [
+  "Skyrim.esm:02220C",
+  "Skyrim.esm:022219",
+  "Skyrim.esm:02221E",
+  "Skyrim.esm:026D75",
+  "Skyrim.esm:026D77",
+  "Skyrim.esm:02C692",
+  "Skyrim.esm:04BCFB",
+  "Skyrim.esm:06B2FF",
+  "Skyrim.esm:06B44D",
+  "Skyrim.esm:06B45B",
+  "Skyrim.esm:06B45C",
+  "Skyrim.esm:077235",
+  "Skyrim.esm:0A914E",
+  "Skyrim.esm:0A9169",
+  "Skyrim.esm:0AD0CC",
+  "Skyrim.esm:0B97AF",
+  "Skyrim.esm:0BA556",
+  "Skyrim.esm:0C2D3F",
+  "Skyrim.esm:0C51FF",
+  "Skyrim.esm:0C5208",
+  "Skyrim.esm:0C5209",
+  "Skyrim.esm:0C9AF7",
+  "Skyrim.esm:0D337F",
+  "Skyrim.esm:0D95C5",
+  "Skyrim.esm:0D95C7",
+  "Skyrim.esm:0D96C2",
+  "Skyrim.esm:0D96C3",
+  "Skyrim.esm:0DBB2B",
+  "Skyrim.esm:0DDF4C",
+  "Skyrim.esm:10581F",
+  "Skyrim.esm:105824",
+  "Skyrim.esm:10638E",
+  "Skyrim.esm:106D28",
+  "Skyrim.esm:106D29",
+  "Skyrim.esm:106D2A",
+  "Skyrim.esm:106D2B",
+  "Skyrim.esm:106D2C",
+  "Skyrim.esm:10B035",
+  "Skyrim.esm:10C3BA"
+ ],
+ "method": "The calm life round Skyrim's villages, from measure.scan's read of Skyrim.esm. A village is the exterior doors of its named cells; its middle their mean and its edge the 90th percentile of their distance from it. Per village: the wild calm animals (calm creatures not of TAME) and critter spawners within each ring beyond the edge, the nearest of each beyond the edge, the nearest wild hostile creature beyond the edge, and the calm animals and critter spawners a road cell within VILLAGE_ROAD_M of the edge. Medians and extremes over the villages."
+}

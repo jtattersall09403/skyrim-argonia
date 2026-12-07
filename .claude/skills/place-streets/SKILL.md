@@ -124,6 +124,15 @@ It is designed by hand and by eye, a stretch at a time; the tools measure, check
    ground (`look <place> land <x,y> <r> --level <z>` only where it is not), surfaced in the road's own material with
    a sharp edge (`look <place> paint "mud track" --polygon ... --softness 0.15`), cleared, and dressed at its edge
    facing in (stalls, benches, lamp posts), its middle open. Its namesake is in view from the street's mouth.
+10. **Life on the way in is the world's.** The calm animals and critters a traveller meets round the arrival, at
+   each threshold and along the roads near the place are laid by the world's ecology patch (`approach` row of
+   `newworld/sources/ecology_patches.jsonl`, the skill `world-build`), at Skyrim's numbers round its villages, from
+   the place's arrival, its `approaches.json` ways and their routes, its walks and what it built; it keeps them off
+   every walk, road and built thing and keeps hostiles away from the ways in. The place gives it true ways and an
+   arrival and places no wildlife of its own there. A place's own critters are its dressing: a Hist's torchbugs, a
+   sap pool's, insects over a garden or a pond inside it (`place-dressing`); the patch counts every critter the place
+   set among its outdoor things and adds only what they leave short. A walk fault of no life at the arrival goes to the
+   ecology patch (run the `ecology-patch` stage, then the place's walk again), never to a hand-placed spawner.
 
 Enforced by the streets check: `tools/places/townplan.py` (no building on the world road's bed, and in a city no
 rock; every road's way in met by a street; every porch within 300 units of a walk) and `tools/places/approach.py`

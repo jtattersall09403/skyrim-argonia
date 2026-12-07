@@ -262,6 +262,45 @@ spots and six country spots (`proof_spots.json`, written by `country spots` from
 calm animal or spawner, or under Skyrim's lower quartile if that is more. The six spots of a kind fail together under
 Skyrim's median.
 
+## Round a built place
+
+A traveller meets calm life where he arrives: at the place's arrival, at each threshold of its ways in
+(`approaches.json`) and along the roads that bring him. The ecology patch's `approach` row
+(`tools/newworld/ecology/approach.py`) lays it over the fixed base for every built place, at the numbers Skyrim keeps
+round its villages, measured by `python3 -m tools.newworld.ecology.country villages`
+(`newworld/sources/ecology/skyrim_villages.json`). Twelve villages and towns (Riverwood, Rorikstead, Dragon Bridge,
+Ivarstead, Karthwasten, Shor's Stone, Darkwater Crossing, Stonehills, Kynesgrove, Morthal, Dawnstar, Falkreath) are
+each the exterior doors of their named cells; the edge is the 90th percentile of the doors' distance from their mean.
+Wild calm animals are calm creatures that are not the village's own (chickens, cows, horses, dogs) or giants'.
+
+| Beyond a village's edge (Skyrim.esm) | Median | Fewest | Most |
+|---|---|---|---|
+| Wild calm animals within 100 m | 3.5 | 0 | 6 |
+| Wild calm animals within 200 m | 12.5 | 1 | 22 |
+| Critter spawners within 100 m | 6.5 | 2 | 16 |
+| Critter spawners within 200 m | 26.5 | 7 | 49 |
+| Nearest wild calm animal, m | 78 | 11 | 167 |
+| Nearest critter spawner, m | 20.5 | 5 | 53 |
+| Nearest hostile creature, m | 69 | 27 | 141 |
+| Calm animals a road cell within 600 m | 0.27 | 0.17 | 0.52 |
+| Critter spawners a road cell within 600 m | 0.30 | 0.04 | 0.57 |
+
+For each built place the rule takes every hostile creature or roaming person from within 69 m of a way in; gives each
+way in, arrival first, a calm group within 78 m where none stands; adds calm groups until the ways in hold 4 within
+100 m and 13 within 200 m, and critter spawners until they hold 7 and 27; and brings the road cells its ways' routes
+cross within 600 m to 0.27 calm animals and 0.30 spawners a cell. The critter spawners a place set among its own
+outdoor things (`spaces/exterior/refs.jsonl`) count toward every number. Each thing is laid as the stage lays it: the
+cell's region rows and band, its record's band actor at a fixed level, a group round its first, on its habitat's
+ground; never on water, a road surface or a slope for a walker; 20 m (`CLEAR_M`) from everything the place built and
+from its walks; 8 m from a road; 30 m from a hostile; within the cell's caps. The landcover's place pad is a
+footprint guessed before the place was built and is not read; a place's own carried ground is, at the world's height
+plus its `land.jsonl` lift. The ecology check holds those rows (ids `approach/<place>/...`) to the same clearance on
+carried ground and off road surfaces, and the patch check fails a built place whose arrival has no calm animal within
+78 m, or a hostile within 69 m.
+
+The place's own files never place wildlife round its ways in (place-streets); its critters are its dressing (a Hist's
+torchbugs, a pool's), counted here.
+
 ## Checks
 
 The stage's check (fails the stage): every walk spot's promised kinds within its distance; every actor on ground or water of its kind; none in a margin cell or on a place's

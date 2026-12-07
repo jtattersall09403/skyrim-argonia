@@ -968,7 +968,7 @@ def check(out: Path) -> int:
                 ok = {"water-fresh": FRESH, "water-salt": SALT, "water-brackish": BRACKISH}[o["hab"]]
                 if not wet or k not in ok:
                     faults.append(f"{o['id']}: a swimmer of {o['hab']} on {'land' if not wet else k}")
-            elif o["hab"] != "marsh" and (wet or fl & 10 or arr["slope"][sy, sx] >= MAX_SLOPE):
+            elif o["hab"] != "marsh" and (wet or fl & pad_flags(o) or arr["slope"][sy, sx] >= MAX_SLOPE):
                 faults.append(f"{o['id']}: a walker on water, a road, a place pad or a slope")
     for (cx, cy), k in per_cell.items():
         b = cells.get((cx // 2, cy // 2), {}).get("danger_band_id")
@@ -1048,12 +1048,20 @@ def check(out: Path) -> int:
     return 1 if faults else 0
 
 
+def pad_flags(o: dict) -> int:
+    """The landcover flags a walker may not stand on: a road surface (8) and a place pad (2); the approach rule's calm
+    life round a built place (ids `approach/...`) is held off what the place built instead of the pad guessed for it."""
+    return 8 if str(o["id"]).startswith("approach/") else 10
+
+
 def clear_faults(o: dict, held: set, carried: set, clear_pts: dict) -> list:
-    """A ref in a held or landing cell must be benign, off a place's carried ground and CLEAR_M from what is built."""
+    """A ref in a held or landing cell must be benign, off a place's carried ground and CLEAR_M from what is built. The
+    approach rule's calm life (tools/newworld/ecology/approach.py, ids `approach/...`) stands on a place's carried
+    ground at the place's own heights, held to the same clearance."""
     cell = tuple(o["cell"])
-    if cell in carried:
+    if cell in carried and not str(o["id"]).startswith("approach/"):
         return [f"{o['id']}: on a place's carried ground"]
-    if cell not in held:
+    if cell not in held and cell not in carried:
         return []
     if o["hostile"]:
         return [f"{o['id']}: hostile in a held or landing cell"]
@@ -1168,7 +1176,7 @@ def check_critters(d: Path, res: dict, bind: dict, seen: set, held: set, cells: 
                 ok = {"water-fresh": FRESH, "water-salt": SALT, "water-brackish": BRACKISH}[o["hab"]]
                 if not fl & 1 or k not in ok:
                     faults.append(f"{o['id']}: a water critter of {o['hab']} on {'land' if not fl & 1 else k}")
-            elif o["hab"] != "marsh" and (fl & 1 or fl & 10 or arr["slope"][sy, sx] >= MAX_SLOPE):
+            elif o["hab"] != "marsh" and (fl & 1 or fl & pad_flags(o) or arr["slope"][sy, sx] >= MAX_SLOPE):
                 faults.append(f"{o['id']}: a land critter on water, a road, a place pad or a slope")
     for (cx, cy), k in per_cell.items():
         if k > CRITTER_CAP:

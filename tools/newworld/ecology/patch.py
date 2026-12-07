@@ -14,7 +14,10 @@ everything after it reads. A row is one of:
   critter landing markers round every critter spawner of those bases, in the `landing` folder. A torchbug or moth
   goes to a plant of Skyrim's moth plant list (AAAMothPlantTypes, the marker its first entry) within 1000 units of
   its spawner and deletes itself ten seconds after it finds none (FireFly.psc, critterMoth.psc); our world's plants
-  are not on the list, so each spawner gets the markers Skyrim places beside its own (2,427 in Tamriel).
+  are not on the list, so each spawner gets the markers Skyrim places beside its own (2,427 in Tamriel);
+- {"op": "approach", "places": "built"}: calm animals and critter spawners round every built place's ways in and
+  along the roads near it, and no hostile near a way in, at Skyrim's numbers round its villages
+  (tools/newworld/ecology/approach.py).
 
 `swap` and `remove` may name "cells" to act there only. Every row names "why" and "by". With no rows the patched
 ecology is the base, byte for byte.
@@ -43,7 +46,7 @@ BASE = PLUGIN / "placed/ecology"
 OUT = PLUGIN / "ecology"
 PATCHES = REPO / "newworld/sources/ecology_patches.jsonl"
 SHARDS = ("", "critters", "harvest", "landing")     # the folders of cy*.jsonl rows, relative to the ecology folder
-OPS = ("swap", "remove", "replace", "landing")
+OPS = ("swap", "remove", "replace", "landing", "approach")
 
 
 def rows(path: Path | None = None) -> list[dict]:
@@ -160,7 +163,11 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
     tally = []
     for r in pats:
         where, n = _cells(r), Counter()
-        if r["op"] == "landing":
+        if r["op"] == "approach":
+            from tools.newworld.ecology import approach
+            for name, t in approach.lay(shards, actors, taken, Path(base).parents[1], log).items():
+                n.update({f"{name}:{k}": v for k, v in t.items()})
+        elif r["op"] == "landing":
             n["added"] = _landing(shards, r, taken, ground)
             log(f"ecology patch: landing {r['marker']}: {n['added']} markers round {len(r['spawners'])} spawner kinds")
         elif r["op"] == "replace":
@@ -261,10 +268,14 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
     pats = rows(patches)
     faults = []
     replaced = set().union(*[_cells(r) for r in pats if r["op"] == "replace"] or [set()])
-    srcs = {(r.get("from") or r.get("base")): _cells(r) for r in pats if r["op"] != "replace"}
+    srcs = {(r.get("from") or r.get("base")): _cells(r) for r in pats if r["op"] in ("swap", "remove")}
+    gone = None
+    if any(r["op"] == "approach" for r in pats):
+        from tools.newworld.ecology import approach
+        gone = approach.hostile_gone(base)
 
     def touched(o: dict) -> bool:
-        if tuple(o["cell"]) in replaced:
+        if tuple(o["cell"]) in replaced or (gone and gone(o)):
             return True
         s = src_of(o["actor"]) if "actor" in o else None
         return s in srcs and (srcs[s] is None or tuple(o["cell"]) in srcs[s])
@@ -298,6 +309,8 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
             g = out / f.relative_to(base)
             if not g.exists() or g.read_bytes() != f.read_bytes():
                 faults.append(f"{f.relative_to(base)}: not the base's with no patch rows")
+    from tools.newworld.ecology import approach
+    faults += approach.faults(Path(out).parents[0])
     for x in faults[:20]:
         log(f"FAIL {x}")
     log(f"ecology patch check: {len(pats)} rows, {len(fids)} things: {'FAIL' if faults else 'PASS'}")

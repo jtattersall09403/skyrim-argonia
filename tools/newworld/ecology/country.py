@@ -108,6 +108,92 @@ def skyrim(o: dict) -> dict:
             "method": __doc__.split("\n\n")[2].replace("\n", " ")}
 
 
+VILLAGES_OUT = SRC / "skyrim_villages.json"
+# Skyrim's villages and towns whose exterior cells carry their name (CELL EDID <Name>Exterior01, <Name>Edge, ...)
+VILLAGES = ("Riverwood", "Rorikstead", "DragonBridge", "Ivarstead", "Karthwasten", "ShorsStone", "DarkwaterCrossing",
+            "Stonehills", "Kynesgrove", "Morthal", "Dawnstar", "Falkreath")
+TAME = re.compile(r"^(Chicken|Cow|Horse|CartHorse|Dog|Giant|Mammoth)", re.I)   # the village's own beasts, and the giants'
+RINGS_M = (100.0, 200.0)   # the rings measured beyond a village's edge
+VILLAGE_ROAD_M = 600.0     # the road cells near a village: within this of its edge
+
+
+def villages(o: dict) -> dict:
+    """The calm life round Skyrim's villages, from measure.scan's read of Skyrim.esm. A village is the exterior doors
+    of its named cells; its middle their mean and its edge the 90th percentile of their distance from it. Per village:
+    the wild calm animals (calm creatures not of TAME) and critter spawners within each ring beyond the edge, the
+    nearest of each beyond the edge, the nearest wild hostile creature beyond the edge, and the calm animals and
+    critter spawners a road cell within VILLAGE_ROAD_M of the edge. Medians and extremes over the villages."""
+    from tools.newworld.ecology import measure as M
+
+    def creature(fid):
+        r = o["race"].get(o["npc"][fid]["race"], "")
+        return bool(r) and not any(h.lower() in r.lower() for h in M.HUMANOID)
+
+    def resolve(fid, seen=()):
+        if fid in o["npc"]:
+            t = o["npc"][fid]["tplt"]
+            if (t in o["lvln"] or t in o["npc"]) and t not in seen:
+                return resolve(t, seen + (fid,)) or [fid]
+            return [fid]
+        if fid in o["lvln"] and fid not in seen:
+            return [k for f in o["lvln"][fid][1] for k in resolve(f, seen + (fid,))]
+        return []
+    wild, foe = [], []
+    for fid, x, y, _, _ in o["achr"]:
+        kids = [k for k in resolve(fid) if k in o["npc"]]
+        if not kids or not all(creature(k) for k in kids):
+            continue
+        if any(TAME.match(o["race"].get(o["npc"][k]["race"], "")) for k in kids):
+            continue
+        (wild if all(calm(o["npc"][k]) for k in kids) else foe).append((x, y))
+    wild_a, foe_a = np.array(wild), np.array(foe)
+    crit = np.array([(x, y) for fid, x, y, _, _ in o["refr"] if fid in o["acti"]])
+    doors = [(x, y) for _, x, y, door, _ in o["refr"] if door]
+    nav = {xy for xy in o["navm"] if xy in o["cells"]}
+    road_tex = {fid for fid, e in o["ltex"].items() if ROAD_TEX.search(e or "")}
+    road = {xy for xy in nav if o["cells"][xy].get("tex", set()) & road_tex}
+    U = UNITS_PER_M
+    per = {}
+    for v in VILLAGES:
+        cells = {xy for xy, c in o["cells"].items() if re.match(rf"^{v}(Exterior\d*|Edge\d*|Path|Bridge|\d+)?$", c["edid"] or "")}
+        d = np.array([(x, y) for x, y in doors if M.cell_of(x, y) in cells])
+        if not len(d):
+            continue
+        mid = d.mean(0)
+        edge = float(np.percentile(np.hypot(*(d - mid).T), 90))
+
+        def beyond(p):
+            r = np.hypot(*(p - mid).T)
+            return (r[r > edge] - edge) / U
+        w, k, h = beyond(wild_a), beyond(crit), beyond(foe_a)
+        rc = [xy for xy in road if edge < math.hypot((xy[0] + .5) * CELL - mid[0], (xy[1] + .5) * CELL - mid[1]) <= edge + VILLAGE_ROAD_M * U]
+
+        def in_cells(p):
+            cs = Counter((math.floor(x / CELL), math.floor(y / CELL)) for x, y in p)
+            return round(float(np.mean([cs[c] for c in rc])), 2) if rc else None
+        per[v] = {"doors": len(d), "edge_m": round(edge / U), "middle": [round(float(mid[0])), round(float(mid[1]))],
+                  "wild_calm": {f"{r:.0f}": int((w <= r).sum()) for r in RINGS_M},
+                  "critters": {f"{r:.0f}": int((k <= r).sum()) for r in RINGS_M},
+                  "nearest_calm_m": round(float(w.min())), "nearest_critter_m": round(float(k.min())),
+                  "nearest_hostile_m": round(float(h.min())), "road_cells": len(rc),
+                  "road_calm_a_cell": in_cells(wild), "road_critters_a_cell": in_cells(crit.tolist())}
+
+    def stat(f):
+        a = np.array([f(p) for p in per.values()], dtype=float)
+        return {"median": float(np.median(a)), "min": float(a.min()), "max": float(a.max())}
+    return {"villages": per,
+            "wild_calm": {f"{r:.0f}": stat(lambda p, r=r: p["wild_calm"][f"{r:.0f}"]) for r in RINGS_M},
+            "critters": {f"{r:.0f}": stat(lambda p, r=r: p["critters"][f"{r:.0f}"]) for r in RINGS_M},
+            "nearest_calm_m": stat(lambda p: p["nearest_calm_m"]),
+            "nearest_critter_m": stat(lambda p: p["nearest_critter_m"]),
+            "nearest_hostile_m": stat(lambda p: p["nearest_hostile_m"]),
+            "road_calm_a_cell": stat(lambda p: p["road_calm_a_cell"]),
+            "road_critters_a_cell": stat(lambda p: p["road_critters_a_cell"]),
+            "road_reach_m": VILLAGE_ROAD_M, "rings_m": list(RINGS_M),
+            "critter_bases": sorted(f"Skyrim.esm:{fid & 0xFFFFFF:06X}" for fid in o["acti"] if fid >> 24 == 0),
+            "method": " ".join(villages.__doc__.split())}
+
+
 def arrivals(places: Path = PLACES) -> dict[str, tuple[float, float]]:
     out = {}
     for a in sorted(places.glob("*/arrival.json")):
@@ -315,16 +401,17 @@ def proof(dry: bool = False, run=None) -> int:
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m tools.newworld.ecology.country")
-    ap.add_argument("what", choices=("skyrim", "ours", "spots", "proof"))
+    ap.add_argument("what", choices=("skyrim", "villages", "ours", "spots", "proof"))
     ap.add_argument("--plugin", type=Path, default=PLUGIN)
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args(argv)
     if a.what == "proof":
         return proof(a.dry)
-    if a.what == "skyrim":
+    if a.what in ("skyrim", "villages"):
         from tools.newworld.ecology import measure as M
-        res = skyrim(M.scan(M.data_dir() / "Skyrim.esm"))
-        SKYRIM_OUT.write_text(json.dumps(res, indent=1) + "\n")
+        o = M.scan(M.data_dir() / "Skyrim.esm")
+        res = skyrim(o) if a.what == "skyrim" else villages(o)
+        (SKYRIM_OUT if a.what == "skyrim" else VILLAGES_OUT).write_text(json.dumps(res, indent=1) + "\n")
     elif a.what == "ours":
         res = ours(a.plugin)
     else:

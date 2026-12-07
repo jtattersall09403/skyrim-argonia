@@ -196,6 +196,12 @@ PLACE_STATIONS = "src:newworld/places/*/place.json#stations.found"
 PLACE_CELLS = "out:places/shards/*/plan.json#cells.x,cells.y"
 PLACE_CLEAR = ("out:places/shards/*/plan.json#land.x,land.y,refs.pos,refs.space,people.actors.pos,people.actors.space,"
                "people.markers.pos,people.markers.space")   # what the ecology keeps wildlife clear of
+# what the approach rule reads of each built place (tools/newworld/ecology/approach.py): its arrival, its ways in and
+# their routes, its walks, its own ground's lift, and Skyrim's numbers round its villages
+PLACE_APPROACH = ("src:newworld/places/*/arrival.json#x,y", "src:newworld/places/*/approaches.json#ways.threshold,ways.route",
+                  "src:newworld/places/*/paths.jsonl#points", "src:newworld/places/*/land.jsonl#cell,verts",
+                  "src:newworld/places/*/spaces/exterior/refs.jsonl#base,pos",
+                  "src:tools/newworld/ecology/approach.py", "src:newworld/sources/ecology/skyrim_villages.json")
 # A read named more narrowly than a stage's record names it: the record stands while the wider read it holds is
 # unchanged (the narrower one is then unchanged too), and is carried to the narrower name (Tree.carry).
 NARROWED = {PLACE_PEOPLE: "src:newworld/places/*/people.jsonl", PLACE_STATIONS: "src:newworld/places/*/place.json",
@@ -498,13 +504,15 @@ STAGES: tuple[Stage, ...] = (
           reads=(*ORIGIN, LAND, LANDCOVER, "out:newworld/landcover/legend.json", FLORA, "out:newworld/plugin/map/teleports.json",
                  "db:cell", "db:danger_band", "src:newworld/sources/ecology/**/*", "src:newworld/sources/magic/magic.json#hostile_spells", "src:newworld/sources/terrain_held.json",
                  "src:tools/newworld/ecology/place.py", "src:tools/newworld/ecology/harvest.py", "src:tools/newworld/ecology/toughness.py", "src:tools/newworld/ecology/critter_audit.py", "src:tools/newworld/ecology/country.py", "src:newworld/sources/ecology/skyrim_country.json", "src:newworld/sources/ecology/marsh_critters.json", "src:tools/newworld/ecology/roster_check.py", "src:tools/newworld/ecology/anim_audit.py", "src:tools/newworld/ecology/census.py", "src:tools/argonia_world/esm.py", "src:tools/places/assets/resolve.py",
-                 "out:newworld/cell_region.json", "out:newworld/water_classified.json", IDSPACE_ECOLOGY, PLACE_CLEAR, "src:tools/newworld/ecology/patch.py"),
+                 "out:newworld/cell_region.json", "out:newworld/water_classified.json", IDSPACE_ECOLOGY, PLACE_CLEAR, "src:tools/newworld/ecology/patch.py",
+                 "src:tools/newworld/ecology/approach.py"),
           writes=("out:newworld/plugin/placed/ecology/manifest.json", "out:newworld/plugin/placed/ecology/actors.json",
                   "out:newworld/plugin/placed/ecology/harvest/manifest.json", "out:newworld/plugin/placed/ecology/harvest/records.json"),
           agree=(("out:newworld/plugin/placed/ecology/manifest.json#build_id", "out:newworld/plugin/land/manifest.json#build_id", "eq"),),
           after=("navmesh",), base=True, gb=1.0, minutes=0.5),
     Stage("ecology-patch", "the world's creatures' local patches over their fixed base: each row of ecology_patches.jsonl "
-                           "swaps a record, removes one or re-places named cells; every other row the base's to the byte "
+                           "swaps a record, removes one, re-places named cells, sets landing markers or lays the calm "
+                           "life round built places' ways in; every other row the base's to the byte "
                            "(tools/newworld/ecology/patch.py); checked",
           cmds=((PY, "-m", "tools.newworld.ecology.patch", "apply"),),
           checks=((PY, "-m", "tools.newworld.ecology.patch", "check"),
@@ -517,7 +525,8 @@ STAGES: tuple[Stage, ...] = (
                  "src:tools/newworld/ecology/place.py", "src:tools/newworld/ecology/harvest.py", "src:tools/newworld/ecology/toughness.py", "src:tools/newworld/ecology/critter_audit.py", "src:tools/newworld/ecology/country.py", "src:newworld/sources/ecology/skyrim_country.json", "src:newworld/sources/ecology/marsh_critters.json", "src:tools/newworld/ecology/roster_check.py", "src:tools/newworld/ecology/anim_audit.py", "src:tools/newworld/ecology/census.py", "src:tools/argonia_world/esm.py", "src:tools/places/assets/resolve.py",
                  "out:newworld/cell_region.json", "out:newworld/water_classified.json", IDSPACE_ECOLOGY, PLACE_CLEAR,
                  "out:newworld/plugin/placed/ecology/manifest.json", "out:newworld/plugin/placed/ecology/actors.json",
-                 f"src:{ECOLOGY_PATCHES}", "src:tools/newworld/ecology/patch.py", "src:tools/newworld/place/place.py"),
+                 f"src:{ECOLOGY_PATCHES}", "src:tools/newworld/ecology/patch.py", "src:tools/newworld/place/place.py",
+                 *PLACE_APPROACH),
           writes=("out:newworld/plugin/ecology/manifest.json", "out:newworld/plugin/ecology/actors.json",
                   "out:newworld/plugin/ecology/check.json", "out:newworld/plugin/ecology/harvest/manifest.json",
                   "out:newworld/plugin/ecology/harvest/records.json", "out:newworld/plugin/ecology/harvest/check.json"),

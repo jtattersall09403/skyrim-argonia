@@ -49,7 +49,13 @@ bounded area:
   `{"op": "landing", "marker": SRC, "spawners": [SRC, ...], "per": N}`, N landing markers round every critter of
   those spawner records, each its `lift` above the ground at its own spot (over water, above the surface), in
   `ecology/landing` (flying insects die at once without a plant of Skyrim's list or a
-  landing marker in reach: docs/design/ecology.md, Torchbugs).
+  landing marker in reach: docs/design/ecology.md, Torchbugs); `{"op": "approach", "places": "built"}`, the calm
+  life round every built place's ways in and along the roads near it, at Skyrim's numbers round its villages, and no
+  hostile near a way in (`tools/newworld/ecology/approach.py`; docs/design/ecology.md, Round a built place). The
+  approach row stands before the landing row, so its insects get their landing markers. It reads each built place's
+  arrival, ways in, walks, own ground and own critters, so a place's change to those makes the stage stale; the
+  stage's check fails a built place with no calm animal within Skyrim's median distance of its arrival, or a hostile
+  nearer than Skyrim's.
   A swap or remove may name `cells` to act there only; every row names `why` and `by`. Before it writes, the stage
   prints each row's count (swapped, removed; kept, added, removed per replaced cell); `python -m
   tools.newworld.ecology.patch plan` prints the same without writing. With no rows the patched ecology is the base

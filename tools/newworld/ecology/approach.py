@@ -1,0 +1,494 @@
+"""Calm life round each built place's ways in and along the roads that come to it, as Skyrim keeps it round its villages.
+
+The ecology patch row {"op": "approach", "places": "built"} (tools/newworld/ecology/patch.py) lays it over the
+creatures' fixed base, for every built place (a folder of newworld/places with arrival.json and approaches.json and a
+built plan, out/places/shards/<place>/plan.json; never a variant). Skyrim's numbers are measured by `python3 -m
+tools.newworld.ecology.country villages` (newworld/sources/ecology/skyrim_villages.json): round twelve of its
+villages, the median count of wild calm animals and of critter spawners within 100 m and 200 m beyond the village's
+edge, the median distance from the edge to the nearest wild calm animal and to the nearest hostile creature, and the
+calm animals and critter spawners a road cell near the village.
+
+A place's ways in are its arrival and the threshold of each way of approaches.json; its roads near it are the routes of
+those ways. For each built place:
+
+1. Every hostile creature or roaming person within Skyrim's median nearest hostile of a way in is taken out.
+2. Each way in, arrival first, with no calm animal within Skyrim's median nearest calm animal gets a group of the
+   region's calm kinds within that distance.
+3. Calm groups are added until the ways in hold Skyrim's median of wild calm animals within each ring, nearer ring
+   first, and critter spawners of the region's critter kinds likewise.
+4. The road cells a route crosses within Skyrim's village road reach (600 m) hold Skyrim's calm animals and critter
+   spawners a road cell near a village, added beside the route where they fall short.
+
+The critter spawners a place set by hand among its own things (spaces/exterior/refs.jsonl: a Hist's torchbugs, life
+it dressed round its arrival) count toward every number, so the rule adds only what they leave short.
+
+A thing is laid as the ecology stage lays it (tools/newworld/ecology/place.py): the region's rows of the cell's
+region by its habitat, signature rows twice as likely and weighted by the band's size weights, the record and the
+band actor by the cell's band at its fixed level (never the player's), a group scattered round its first; never on
+water, a road surface or a slope for a walker, CLEAR_M from everything the place built and from its walks
+(paths.jsonl), ROAD_CELL_M off a road, PREY_GAP_M from a hostile, within the cell's cap. The landcover's place pad (a
+footprint guessed for the place before it was built, wider than what it built) is not read: the built things are the
+footprint. Where a place carries the ground itself (its land layer), the ground is the world's height plus the
+place's land.jsonl lift, so the place's own cells round its ways in are filled too.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import numpy as np
+
+from tools.newworld import frame as _frame
+from tools.newworld.ecology import place as P
+
+REPO = Path(__file__).resolve().parents[3]
+PLACES = REPO / "newworld/places"
+VILLAGES = REPO / "newworld/sources/ecology/skyrim_villages.json"
+U = 70.0
+CELL = 4096.0
+PATH_STEP = 4.0 * U        # a walk is kept clear at points this far apart along it
+PAD = 2                    # the landcover's place-pad flag (legend.json flags)
+
+
+def measures(path: Path | None = None) -> dict:
+    """Skyrim's numbers round its villages, as the rule reads them (medians over its villages)."""
+    v = json.loads(Path(path or VILLAGES).read_text())
+    return {"rings": {float(r): (math.ceil(v["wild_calm"][r]["median"]), math.ceil(v["critters"][r]["median"]))
+                      for r in v["wild_calm"]},
+            "nearest_calm_m": v["nearest_calm_m"]["median"],
+            "nearest_hostile_m": v["nearest_hostile_m"]["median"],
+            "road_calm": v["road_calm_a_cell"]["median"], "road_critters": v["road_critters_a_cell"]["median"]}
+
+
+def built(places: Path = PLACES, shards: Path | None = None) -> list[str]:
+    from tools.places import variant
+    shards = Path(shards or P.SHARDS)
+    return [p for p in variant.game_places(places)
+            if (places / p / "arrival.json").exists() and (places / p / "approaches.json").exists()
+            and (shards / p / "plan.json").exists()]
+
+
+def ways(name: str, places: Path = PLACES) -> tuple[list, list]:
+    """([(x, y)] of its ways in, arrival first; [[(x, y), ...]] the routes of its roads, each ending at its threshold)."""
+    a = json.loads((places / name / "arrival.json").read_text())
+    pts, routes = [(float(a["x"]), float(a["y"]))], []
+    for w in json.loads((places / name / "approaches.json").read_text()).get("ways", []):
+        t = w.get("threshold")
+        if t:
+            pts.append((float(t[0]), float(t[1])))
+        if w.get("route"):
+            routes.append([(float(p[0]), float(p[1])) for p in w["route"]] + ([tuple(map(float, t[:2]))] if t else []))
+    return pts, routes
+
+
+def walk_points(name: str, places: Path = PLACES) -> list:
+    """Points along every walk of the place, PATH_STEP apart."""
+    f = places / name / "paths.jsonl"
+    out = []
+    for ln in (f.read_text().splitlines() if f.exists() else []):
+        if not ln.strip():
+            continue
+        pts = [p[:2] for p in json.loads(ln).get("points") or []]
+        for a, b in zip(pts, pts[1:]):
+            n = max(1, int(math.dist(a, b) / PATH_STEP))
+            out += [(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n) for k in range(n)]
+        out += pts[-1:]
+    return out
+
+
+def lifts(places: Path = PLACES) -> dict:
+    """(row, col) of the world's height grid -> the lift every built place's land.jsonl gives that vertex."""
+    from tools.places import variant
+    man = json.loads((P.PLUGIN / "land/manifest.json").read_text())["grid"]
+    out = {}
+    for p in variant.game_places(places):
+        f = places / p / "land.jsonl"
+        for ln in (f.read_text().splitlines() if f.exists() else []):
+            if ln.strip():
+                row = json.loads(ln)
+                cx, cy = row["cell"]
+                for vr, vc, dz in row["verts"]:
+                    x, y = (cx * 32 + vc) * 128.0, (cy * 32 + vr) * 128.0
+                    out[(round((man["origin_y"] - y) / 128.0), round((x - man["origin_x"]) / 128.0))] = float(dz)
+    return out
+
+
+def critter_bases(villages: Path | None = None) -> frozenset:
+    """Skyrim.esm's critter spawners and critter activators (measured with its villages)."""
+    return frozenset(json.loads(Path(villages or VILLAGES).read_text()).get("critter_bases", []))
+
+
+def own_critters(places: Path = PLACES, bases: frozenset = frozenset()) -> list:
+    """(x, y) of every critter spawner a built place set among its own outdoor things (spaces/exterior/refs.jsonl)."""
+    out = []
+    for name in built(places):
+        f = places / name / "spaces/exterior/refs.jsonl"
+        for ln in (f.read_text().splitlines() if f.exists() else []):
+            if ln.strip():
+                r = json.loads(ln)
+                if r.get("base") in bases and r.get("pos"):
+                    out.append((float(r["pos"][0]), float(r["pos"][1])))
+    return out
+
+
+def near_ways(pts: list, x: float, y: float, metres: float) -> bool:
+    return any(math.hypot(x - a, y - b) <= metres * U for a, b in pts)
+
+
+class World:
+    """The cells round the built places, as the ecology stage sees them (Cellview), the ground lifted where a place
+    carries it."""
+
+    def __init__(self, out: Path):
+        self.out = out
+        man = json.loads((out / "land/manifest.json").read_text())
+        self.g = man["grid"]
+        self.legend = json.loads((P.LC / "legend.json").read_text())
+        self.arr = {k: np.load(P.LC / f"{k}.npy", mmap_mode="r") for k in ("habitat", "kind", "flags", "canopy", "slope", "shore", "road")}
+        self.hm = np.load(man["heightmap"], mmap_mode="r")
+        self.lift_by_cell: dict = defaultdict(list)   # a vertex on a cell's edge belongs to both cells' 33 samples
+        for (r, c), dz in lifts().items():
+            for cy in {self.g["cy_top"] - r // 32, self.g["cy_top"] - (r - 1) // 32}:
+                for cx in {self.g["cx0"] + c // 32, self.g["cx0"] + (c - 1) // 32}:
+                    self.lift_by_cell[(cx, cy)].append(((r, c), dz))
+        self.origin = tuple(self.legend["origin_world"])
+        self.flora: dict = {}
+        self.views: dict = {}
+
+    def _flora(self, cy: int) -> None:
+        if cy in self.flora:
+            return
+        res: dict = defaultdict(lambda: {"bush": [], "tree": [], "hist": []})
+        f = self.out / "refs/flora" / f"cy{cy:+04d}.jsonl"
+        for line in (f.read_text().splitlines() if f.exists() else []):
+            if line:
+                o = json.loads(line)
+                k = "bush" if o.get("cls") in P.BUSHY else "tree" if o.get("cls") in P.TREES else None
+                if k:
+                    res[(math.floor(o["x"] / CELL), math.floor(o["y"] / CELL))][k].append((o["x"], o["y"]))
+        self.flora[cy] = res
+
+    def view(self, cx: int, cy: int):
+        if (cx, cy) in self.views:
+            return self.views[(cx, cy)]
+        g = self.g
+        i = cx - g["cx0"]
+        if not (0 <= i < g["cells_x"] and g["cy_bottom"] <= cy <= g["cy_top"]):
+            return None
+        north = (g["cy_top"] - cy) * 32
+        rs, cs = slice(north, north + 33), slice(i * 32, i * 32 + 33)
+        sl = {k: np.asarray(self.arr[k][rs, cs]) for k in ("flags", "canopy", "slope", "shore", "road")}
+        sl["hab"], sl["kind"] = np.asarray(self.arr["habitat"][rs, cs]), np.asarray(self.arr["kind"][rs, cs])
+        hm = np.array(self.hm[rs, cs], dtype=np.float64)
+        lifted = np.zeros(hm.shape, bool)
+        for (r, c), dz in self.lift_by_cell.get((cx, cy), ()):
+            hm[r - north, c - i * 32] += dz
+            lifted[r - north, c - i * 32] = True
+        # the base's place pad is a footprint guessed before the place was built; round a built place the footprint is
+        # what it built (CLEAR_M from each thing), so the pad flag is not read here
+        sl["flags"] = sl["flags"] & np.array(0xFF ^ PAD, dtype=sl["flags"].dtype)
+        sl["hm"] = hm
+        self._flora(cy)
+        v = P.Cellview(sl, 0, self.legend, self.flora[cy][(cx, cy)], (self.origin[0] + i * 32 * P.SAMPLE, self.origin[1]), north)
+        if lifted.any():
+            # the place's own ground holds a walker only where it stands above the water and under the slope limit
+            # by its own heights as well as by the world's rasters
+            gy, gx = np.gradient(hm, 128.0)
+            bad = lifted & ((hm <= self.g["water"]) | (np.degrees(np.arctan(np.hypot(gx, gy))) >= P.MAX_SLOPE))
+            v.masks = {k: (mm & ~bad if not k.startswith("water") else mm) for k, mm in v.masks.items()}
+        self.views[(cx, cy)] = v
+        return v
+
+
+def _cells_near(pts: list, metres: float) -> set:
+    r = metres * U
+    return {(cx, cy) for x, y in pts for cx in range(math.floor((x - r) / CELL), math.floor((x + r) / CELL) + 1)
+            for cy in range(math.floor((y - r) / CELL), math.floor((y + r) / CELL) + 1)}
+
+
+def _route_cells(routes: list, ways_in: list, reach_m: float) -> set:
+    out = set()
+    for rt in routes:
+        for a, b in zip(rt, rt[1:]):
+            n = max(1, int(math.dist(a, b) / 512))
+            for k in range(n + 1):
+                x, y = a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n
+                if near_ways(ways_in, x, y, reach_m):
+                    out.add((math.floor(x / CELL), math.floor(y / CELL)))
+    return out
+
+
+def _route_near(routes: list, metres: float):
+    pts = []
+    for rt in routes:
+        for a, b in zip(rt, rt[1:]):
+            n = max(1, int(math.dist(a, b) / 256))
+            pts += [(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n) for k in range(n + 1)]
+    return np.array(pts) if pts else np.zeros((0, 2)), metres * U
+
+
+def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, places: Path = PLACES,
+        names: list | None = None, villages: Path | None = None) -> dict:
+    """Lay the approach rule into the patched shards (relative path -> lines) and actors, in place. -> per place tally."""
+    m = measures(villages)
+    rows, bind, _, _ = P.load_sources()
+    crow = P.critter_rows(bind)
+    foe = {r["id"]: r["foe_level"] for r in P.jsonl("danger_band")}
+    tough = P.toughness.load()
+    cells = {(c["x"], c["y"]): c for c in P.jsonl("cell")}
+    clear_pts, _, _ = P.place_clear(out)
+    world = World(out)
+    given = {int(f, 16) for f in taken}
+    rings = sorted(m["rings"].items())
+    reach = max(r for r, _ in rings)
+    road_reach = json.loads(Path(villages or VILLAGES).read_text()).get("road_reach_m", 600.0)
+
+    def parse(lines):
+        return [json.loads(ln) for ln in lines if ln]
+    animals, crits = [], []
+    for rel, lines in shards.items():
+        if rel.startswith(("critters/",)):
+            crits += [(rel, o) for o in parse(lines)]
+        elif "/" not in rel:
+            animals += [(rel, o) for o in parse(lines)]
+
+    def hostile(o):
+        return bool(actors.get(o.get("actor"), {}).get("hostile", o.get("hostile")))
+    tallies = {}
+    for name in (names if names is not None else built(places)):
+        pts, routes = ways(name, places)
+        walk = walk_points(name, places)
+        t = Counter()
+        # 1. hostiles out of reach of every way in
+        gone = set()
+        for rel, o in animals:
+            if hostile(o) and near_ways(pts, o["x"], o["y"], m["nearest_hostile_m"]):
+                gone.add(o["id"])
+        if gone:
+            for rel in [r for r in shards if "/" not in r]:
+                keep = []
+                for ln in shards[rel]:
+                    if ln and json.loads(ln)["id"] in gone:
+                        taken.discard(json.loads(ln)["fid"])
+                        continue
+                    keep.append(ln)
+                shards[rel] = keep
+            animals = [(r, o) for r, o in animals if o["id"] not in gone]
+            t["hostile_removed"] = len(gone)
+        calm_pts = [(o["x"], o["y"]) for _, o in animals if not hostile(o) and not o.get("people")]
+        foe_pts = [(o["x"], o["y"]) for _, o in animals if hostile(o)]
+        # the critters a place set by hand among its own things count as the world's: added only where they fall short
+        crit_pts = [(o["x"], o["y"]) for _, o in crits] + own_critters(places, critter_bases(villages))
+        per_cell = Counter(tuple(o["cell"]) for _, o in animals)
+        crit_cell = Counter(tuple(o["cell"]) for _, o in crits)
+        seed = int(hashlib.sha256(name.encode()).hexdigest()[:8], 16)
+        rng = np.random.default_rng((0xEC4, seed))
+        prepared: dict = {}
+
+        def cell_view(c):
+            if c in prepared:
+                return prepared[c]
+            info = cells.get((c[0] // 2, c[1] // 2))
+            v = world.view(*c) if info and not info.get("margin") and info.get("danger_band_id") else None
+            if v is not None:
+                v = _copy(v)
+                v.keep_clear(clear_pts.get(c, []), P.CLEAR_M)
+                v.keep_clear([q for q in walk if abs(q[0] - (c[0] + .5) * CELL) < CELL and abs(q[1] - (c[1] + .5) * CELL) < CELL], P.CLEAR_M)
+                road_ok = v.road >= P.ROAD_CELL_M
+                v.masks = {k: mm & road_ok for k, mm in v.masks.items()}
+                v.surface = {k: mm & road_ok for k, mm in v.surface.items()}
+            prepared[c] = (v, info)
+            return prepared[c]
+
+        def allow(v, c, centre_pts, metres, route=None):
+            jj, ii = np.mgrid[0:32, 0:32]
+            wx, wy = v.world(jj + 0.5, ii + 0.5)
+            ok = np.zeros((32, 32), bool)
+            for x, y in centre_pts:
+                ok |= np.hypot(wx - x, wy - y) <= metres * U
+            if route is not None:
+                rp, rr = route
+                near = np.zeros((32, 32), bool)
+                for x, y in rp:
+                    if abs(x - (c[0] + .5) * CELL) < CELL + rr and abs(y - (c[1] + .5) * CELL) < CELL + rr:
+                        near |= np.hypot(wx - x, wy - y) <= rr
+                ok &= near
+            gap = P.PREY_GAP_M * U
+            for x, y in foe_pts:
+                if abs(x - (c[0] + .5) * CELL) < CELL / 2 + gap and abs(y - (c[1] + .5) * CELL) < CELL / 2 + gap:
+                    ok &= np.hypot(wx - x, wy - y) > gap
+            return ok
+
+        def add_group(centre_pts, metres, route=None, within=None) -> int:
+            """One calm group on ground within metres of centre_pts (and of the route); -> members laid."""
+            cands = []
+            for c in sorted(within if within is not None else _cells_near(centre_pts, metres)):
+                v, info = cell_view(c)
+                if v is None or per_cell[c] >= P.CAP[info["danger_band_id"]]:
+                    continue
+                ok = allow(v, c, centre_pts, metres, route)
+                band = info["danger_band_id"]
+                for r in rows.get(info["region_id"], []):
+                    if r["hostility"] == "hostile":
+                        continue
+                    w = P.SIZE_WEIGHT[band][r["size_class"]] * (2 if r.get("signature") else 1)
+                    if w > 0 and (v.mask(r) & ok).any():
+                        cands.append((c, r, w, ok))
+            if not cands:
+                return 0
+            wts = np.array([w for _, _, w, _ in cands], float)
+            c, r, _, ok = cands[int(rng.choice(len(cands), p=wts / wts.sum()))]
+            v, info = cell_view(c)
+            band, reg = info["danger_band_id"], info["region_id"]
+            lo, hi = r["group"]
+            n = min(int(lo + round((hi - lo) * rng.beta(1 + P.BANDS.index(band) / 2, 2))), P.CAP[band] - per_cell[c])
+            got = P.spot(v, r, max(1, n), band, False, rng, *c, kind=r["kind"], size=r["size_class"],
+                         rec=P.pick_record(bind["kinds"][r["kind"]]["records"], band, rng), allow=ok)
+            for p in got:
+                ident = f"approach/{name}/{_frame.source_key(*c)}/{p['kind']}/{t['ordinal']}"
+                t["ordinal"] += 1
+                line = _actor_line(p, band, reg, v.cls(), c, ident, actors, foe, tough, given)
+                taken.add(json.loads(line)["fid"])
+                shards.setdefault(f"cy{c[1]:+04d}.jsonl", []).append(line)
+                per_cell[c] += 1
+                calm_pts.append((p["x"], p["y"]))
+            return len(got)
+
+        def add_critter(centre_pts, metres, route=None, within=None) -> int:
+            cands = []
+            for c in sorted(within if within is not None else _cells_near(centre_pts, metres)):
+                v, info = cell_view(c)
+                if v is None or crit_cell[c] >= P.CRITTER_CAP:
+                    continue
+                ok = allow(v, c, centre_pts, metres, route)
+                for r in crow.get(info["region_id"], []):
+                    if (v.mask(r) & ok).any():
+                        cands.append((c, r, 2.0 if r.get("signature") else 1.0, ok))
+            if not cands:
+                return 0
+            wts = np.array([w for _, _, w, _ in cands], float)
+            c, r, _, ok = cands[int(rng.choice(len(cands), p=wts / wts.sum()))]
+            v, info = cell_view(c)
+            b = bind["critter_kinds"][r["kind"]]
+            ys, xs = np.nonzero(v.mask(r) & ok)
+            k = int(rng.integers(len(ys)))
+            ry, rx = float(ys[k] + 0.05 + 0.9 * rng.random()), float(xs[k] + 0.05 + 0.9 * rng.random())
+            x, y = v.world(ry, rx)
+            z = world.g["water"] if r["habitat"].startswith("water") and r["size_class"] != "insect" else P.z_for(v, r, ry, rx)
+            ident = f"approach/{name}/{_frame.source_key(*c)}/critter/{r['kind']}/{t['cordinal']}"
+            t["cordinal"] += 1
+            p = {"base": b["critter"], "kind": r["kind"], "fn": b["function"], "time": b["time"], "row_time": r["time"],
+                 "hab": r["habitat"], "x": round(x, 1), "y": round(y, 1), "z": round(z, 1),
+                 "rz": round(float(rng.uniform(0, 2 * math.pi)), 3), "region": info["region_id"], "cell": list(c),
+                 "cls": v.cls(), "id": ident, "fid": f"{P.fid_of(ident, given):06X}"}
+            taken.add(p["fid"])
+            shards.setdefault(f"critters/cy{c[1]:+04d}.jsonl", []).append(json.dumps(p, sort_keys=True))
+            crit_pts.append((x, y))
+            crit_cell[c] += 1
+            return 1
+
+        def count(ps, centre_pts, metres):
+            return sum(1 for x, y in ps if near_ways(centre_pts, x, y, metres))
+        # 2. a calm group near every way in
+        for w in pts:
+            if not count(calm_pts, [w], m["nearest_calm_m"]):
+                t["calm"] += add_group([w], m["nearest_calm_m"])
+        # 3. the rings round the ways in, nearer first
+        for metres, (want_calm, want_crit) in rings:
+            for _ in range(4 * want_calm):
+                if count(calm_pts, pts, metres) >= want_calm or not (got := add_group(pts, metres)):
+                    break
+                t["calm"] += got
+            for _ in range(4 * want_crit):
+                if count(crit_pts, pts, metres) >= want_crit or not add_critter(pts, metres):
+                    break
+                t["critters"] += 1
+        # 4. the roads near the place
+        rc = _route_cells(routes, pts, reach + road_reach)
+        if rc:
+            near = _route_near(routes, reach)
+            for want, have, adder, key in ((m["road_calm"], calm_pts, add_group, "road_calm"),
+                                           (m["road_critters"], crit_pts, add_critter, "road_critters")):
+                target = math.ceil(want * len(rc))
+                for _ in range(4 * target):
+                    inside = sum(1 for x, y in have if (math.floor(x / CELL), math.floor(y / CELL)) in rc)
+                    if inside >= target or not (got := adder(pts, 1e9, near, rc)):
+                        break
+                    t[key] += got
+        t.pop("ordinal", None)
+        t.pop("cordinal", None)
+        tallies[name] = dict(t)
+        log(f"ecology patch: approach {name}: {t['calm'] + t['road_calm']} calm animals "
+            f"({t['road_calm']} by its roads), {t['critters'] + t['road_critters']} critter spawners "
+            f"({t['road_critters']} by its roads), {t['hostile_removed']} hostiles taken from its ways in")
+    return tallies
+
+
+def _copy(v):
+    c = object.__new__(type(v))
+    c.__dict__.update(v.__dict__)
+    c.masks, c.surface = dict(v.masks), dict(v.surface)
+    return c
+
+
+def _actor_line(p: dict, band: str, reg: str, cl: str, c: tuple, ident: str, actors: dict, foe: dict, tough, given: set) -> str:
+    """The ecology stage's actor row and band actor (place.build, actor_line) for one calm creature."""
+    rec = p.pop("rec")
+    p.pop("gear", None)
+    name = f"{rec}@{band}"
+    src = rec
+    lvl = P.band_level(band, p["size"], foe)
+    if name in actors and actors[name]["level"] != lvl:
+        name += f"/{p['size']}"
+    if name in actors and actors[name]["hostile"] != p["hostile"]:
+        name += ("-" if "/" in name else "/") + ("hostile" if p["hostile"] else "calm")
+    if name not in actors:
+        actors[name] = {"name": name, "src": src, "band": band, "level": lvl, "edid_suffix": P.edid_suffix(name, band),
+                        "health_mult": P.BAND_HEALTH[band], "kind": p["kind"], "size": p["size"], "hostile": False,
+                        **({"flees": True} if p["kind"] in P.FLEES else {}),
+                        "damage_bonus": P.toughness.bonus(src, p["size"], band, tough)}
+    p.update(actor=name, region=reg, band=band, cell=list(c), cls=cl, id=ident, fid=f"{P.fid_of(ident, given):06X}")
+    return json.dumps(p, sort_keys=True)
+
+
+def hostile_gone(base: Path, places: Path = PLACES, villages: Path | None = None):
+    """A predicate on a base row: a hostile the approach rule takes from a built place's ways in."""
+    m = measures(villages)
+    acts = {a["name"]: a for a in json.loads((Path(base) / "actors.json").read_text())["actors"]}
+    pts = [p for name in built(places) for p in ways(name, places)[0]]
+    return lambda o: "actor" in o and acts.get(o["actor"], {}).get("hostile", False) and near_ways(pts, o["x"], o["y"], m["nearest_hostile_m"])
+
+
+def faults(out: Path, places: Path = PLACES, villages: Path | None = None) -> list[str]:
+    """Each built place in this build's cells: a calm animal within Skyrim's median nearest calm animal of its
+    arrival, and no hostile within Skyrim's median nearest hostile of it."""
+    d = out / "ecology"
+    if not (d / "actors.json").exists() or not (out / "land/manifest.json").exists() or not Path(villages or VILLAGES).exists():
+        return []
+    m = measures(villages)
+    g = json.loads((out / "land/manifest.json").read_text())["grid"]
+    acts = {a["name"]: a for a in json.loads((d / "actors.json").read_text())["actors"]}
+    calm, foes = [], []
+    for f in sorted(d.glob("cy*.jsonl")):
+        for ln in f.read_text().splitlines():
+            if ln:
+                o = json.loads(ln)
+                (foes if acts.get(o["actor"], {}).get("hostile", True) else calm).append((o["x"], o["y"]))
+    res = []
+    for name in built(places):
+        a = json.loads((places / name / "arrival.json").read_text())
+        x, y = float(a["x"]), float(a["y"])
+        cx, cy = math.floor(x / CELL), math.floor(y / CELL)
+        if not (g["cx0"] <= cx < g["cx0"] + g["cells_x"] and g["cy_bottom"] <= cy <= g["cy_top"]):
+            continue
+        near = min((math.hypot(x - p, y - q) for p, q in calm), default=1e12) / U
+        if near > m["nearest_calm_m"]:
+            res.append(f"{name}: the nearest calm animal {near:.0f} m from its arrival, beyond Skyrim's median "
+                       f"{m['nearest_calm_m']:g} m round its villages")
+        foe = min((math.hypot(x - p, y - q) for p, q in foes), default=1e12) / U
+        if foe < m["nearest_hostile_m"]:
+            res.append(f"{name}: a hostile {foe:.0f} m from its arrival, nearer than Skyrim's median {m['nearest_hostile_m']:g} m")
+    return res
