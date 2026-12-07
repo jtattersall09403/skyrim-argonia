@@ -11,7 +11,8 @@ def _setup(tmp_path, monkeypatch, every="0"):
     out, state = tmp_path / "out", tmp_path / "state"
     out.mkdir()
     src = tmp_path / "board-src.json"
-    monkeypatch.setattr(B, "OUT", out)
+    monkeypatch.setenv("BOARD_OUT", str(out))
+    monkeypatch.setattr(B, "QUIET", 0.0)
     monkeypatch.setattr(B, "STATE", state)
     monkeypatch.setattr(B, "LOCK", state / "lock")
     monkeypatch.setattr(B, "DIRTY", state / "dirty")
@@ -50,3 +51,24 @@ def test_a_burst_waits_and_ends_in_one_wake_for_its_last_board(tmp_path, monkeyp
 def test_a_poke_inside_a_test_run_does_nothing(tmp_path, monkeypatch):
     _, state = _setup(tmp_path, monkeypatch)
     assert B.poke("x") == 0 and not state.exists()
+
+
+def test_the_board_goes_to_the_folder_the_state_file_names(tmp_path, monkeypatch):
+    monkeypatch.delenv("BOARD_OUT", raising=False)
+    monkeypatch.setattr(B, "STATE", tmp_path)
+    assert B.out_dir() == B.DEFAULT_OUT
+    (tmp_path / "board-publish-dir").write_text("/tmp/x/projection-page\n")
+    assert B.out_dir() == Path("/tmp/x/projection-page")
+
+
+def test_a_burst_of_marks_is_made_once_after_it(tmp_path, monkeypatch):
+    src, state = _setup(tmp_path, monkeypatch)
+    src.write_text(json.dumps({"headline": "a"}))
+    made = []
+    real = B.make
+    monkeypatch.setattr(B, "make", lambda out: made.append(1) or real(out))
+    monkeypatch.setattr(B, "QUIET", 0.3)
+    state.mkdir()
+    B.DIRTY.write_text("mark")                     # a mark just now: the runner waits for quiet, then makes once
+    assert B.run() == 0 and made == [1] and len(_wakes(state)) == 1
+    assert "made from origin/main at" in _wakes(state)[0]

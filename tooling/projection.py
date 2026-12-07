@@ -937,7 +937,9 @@ def board_data(now: float, repo: Path = ROOT, stills_dir: Path = STILLS) -> dict
     chk = checking_now(stills_dir)
     cards = board(now, faults + closed_rows(repo), items, pits, load_marks(repo), set(chk["cards"]),
                   set(chk.get("next_cards") or []))
-    return {"as_of": iso(now), "checking": chk, "board": cards, "headline": headline(cards)}
+    made = subprocess.run(["git", "-C", str(repo), "rev-parse", "--short", "HEAD"], capture_output=True,
+                          text=True).stdout.strip()
+    return {"as_of": iso(now), "made_from": made, "checking": chk, "board": cards, "headline": headline(cards)}
 
 
 def short(text: str, n: int = 110) -> str:

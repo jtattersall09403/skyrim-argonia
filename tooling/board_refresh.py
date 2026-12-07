@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Keep the dashboard's board true by itself: every event that moves a card or the play machine calls `poke`, which
-makes the board's data again at once (tooling/projection.py --board-only: the board alone, no history row) into the
-page's folder and, when it changed, wakes the lead to send that one file to the page.
+marks the board stale and returns at once; one detached runner makes the board's data again once the marks stop
+coming (QUIET), by origin/main's code from origin/main's ledgers (tooling/projection.py --board-only: the board
+alone, no history row), into the folder named in ~/.argonia/state/board-publish-dir (else ~/.argonia/projection),
+and, when it changed, wakes the lead to send that one file to the page, saying which commit it was made from and
+whether the main tree holds marks not yet on origin.
 
     python3 tooling/board_refresh.py poke [why]   from a hook: never fails, never waits (a runner does the work)
     python3 tooling/board_refresh.py run          the runner: makes the board until nothing new has come in
@@ -28,26 +31,60 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state"))
-OUT = Path(os.environ.get("BOARD_OUT", Path.home() / ".argonia" / "projection"))
+DEFAULT_OUT = Path.home() / ".argonia" / "projection"
 WAKE_EVERY = float(os.environ.get("BOARD_WAKE_EVERY", "60"))
+# a burst of marks (ten starts in a row, a walk's seen marks) is remade once, after this long with no new mark
+QUIET = float(os.environ.get("BOARD_QUIET", "10"))
 LOCK = STATE / "board-refresh.lock"
 DIRTY = STATE / "board-refresh.dirty"
 LAST = STATE / "board-refresh.last.json"      # {"hash": the board last woken for, "at": when}
 SLUG = "6e2b67f7-82be-4394-b96e-06113fae2e48"
 
 
-def make() -> Path:
-    """The board's data, made from origin/main's ledgers and this machine's walk state (projection_run.sh, the
-    projection's own checkout), written to OUT/board.json; BOARD_CMD replaces the command (tests)."""
+def out_dir() -> Path:
+    """Where board.json and pp-board.json go: BOARD_OUT, else the folder named in state/board-publish-dir (the one
+    the lead's session may publish from), else ~/.argonia/projection."""
+    if os.environ.get("BOARD_OUT"):
+        return Path(os.environ["BOARD_OUT"])
+    f = STATE / "board-publish-dir"
+    named = f.read_text().strip() if f.exists() else ""
+    return Path(named).expanduser() if named else DEFAULT_OUT
+
+
+def make(out: Path) -> Path:
+    """The board's data, made by origin/main's own code from origin/main's ledgers (projection_run.sh levels the
+    projection's own checkout with origin/main first) and this machine's walk state, written to out/board.json;
+    BOARD_CMD replaces the command (tests)."""
     cmd = os.environ.get("BOARD_CMD")
-    args = cmd.split() if cmd else [str(ROOT / "tooling" / "projection_run.sh"), "--board-only", "--out", str(OUT)]
+    args = cmd.split() if cmd else [str(ROOT / "tooling" / "projection_run.sh"), "--board-only", "--out", str(out)]
     subprocess.run(args, check=True, capture_output=True, text=True, timeout=600)
-    return OUT / "board.json"
+    return out / "board.json"
+
+
+def lag() -> str:
+    """What the board cannot show yet: commits of the main tree not on origin/main (marks made but not pushed)."""
+    main = ROOT
+    try:
+        common = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                                capture_output=True, text=True, timeout=30).stdout.strip()
+        main = Path(common).parent if common else ROOT
+        n = subprocess.run(["git", "-C", str(main), "rev-list", "--count", "origin/main..HEAD"],
+                           capture_output=True, text=True, timeout=30).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    return f"; stale by {n} commit(s) of the main tree not yet on origin" if n.isdigit() and int(n) else ""
+
+
+def quiet() -> None:
+    """Wait until no mark has come for QUIET seconds, so a burst is made once, after it."""
+    while DIRTY.exists() and time.time() - DIRTY.stat().st_mtime < QUIET:
+        time.sleep(max(0.05, QUIET - (time.time() - DIRTY.stat().st_mtime)))
 
 
 def digest(p: Path) -> str:
     d = json.loads(p.read_text())
-    d.pop("as_of", None)                       # the time alone is no change
+    d.pop("as_of", None)                       # the time alone is no change, nor a commit that moved no card
+    d.pop("made_from", None)
     return hashlib.sha256(json.dumps(d, sort_keys=True).encode()).hexdigest()[:16]
 
 
@@ -65,9 +102,14 @@ def run() -> int:
         except OSError:
             return 0                           # a runner is at work: it reads the dirty mark before it ends
         while True:
-            DIRTY.unlink(missing_ok=True)
             try:
-                h = digest(make())
+                quiet()
+            except FileNotFoundError:
+                pass
+            DIRTY.unlink(missing_ok=True)
+            out = out_dir()
+            try:
+                h = digest(make(out))
             except (subprocess.SubprocessError, OSError, ValueError) as e:
                 print(f"board_refresh: the board could not be made: {e}", file=sys.stderr)
                 return 1
@@ -79,8 +121,9 @@ def run() -> int:
                     DIRTY.touch()
                     continue
                 if wait <= 0:
+                    made = json.loads((out / "board.json").read_text()).get("made_from", "?")
                     wake(f"board changed: republish board.json (publish_files slug={SLUG} mode=patch, the files in "
-                         f"{OUT / 'pp-board.json'})")
+                         f"{out / 'pp-board.json'}); made from origin/main at {made}{lag()}")
                     LAST.write_text(json.dumps({"hash": h, "at": time.time()}))
             if not DIRTY.exists():
                 return 0
@@ -120,8 +163,8 @@ def main(argv=None) -> int:
         return run()
     if argv[:1] == ["status"]:
         last = json.loads(LAST.read_text()) if LAST.exists() else {}
-        b = OUT / "board.json"
-        print(f"folder {OUT}; board made {json.loads(b.read_text()).get('as_of') if b.exists() else 'never'}; "
+        b = out_dir() / "board.json"
+        print(f"folder {out_dir()}; board made {json.loads(b.read_text()).get('as_of') if b.exists() else 'never'}; "
               f"last wake {time.strftime('%H:%M:%S', time.gmtime(last['at'])) + ' UTC' if last else 'none'}; "
               f"{'a refresh is owed' if DIRTY.exists() else 'nothing owed'}")
         return 0
