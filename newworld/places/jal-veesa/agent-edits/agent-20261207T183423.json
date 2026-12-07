@@ -1,0 +1,109 @@
+{
+ "save_id": "agent-20261207T183423",
+ "place_id": "jal-veesa",
+ "name": "Doorway plants (draft check 14f): the three place plants whose leaves hung in the doors of the Elders' Hut (a tree, 89 points) and the Accommodation Hut (a tree, 6; a plant, 37) taken out",
+ "at": "2026-12-07T18:34:23Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.QY0GXXQWNXNFVE06J7VPW2EXJR",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.QY0GXXQWNXNFVE06J7VPW2EXJR",
+    "base": "Skyrim.esm:0B8A6F",
+    "kind": "tree",
+    "pos": [
+     -83425.15,
+     173387.52,
+     1228.52
+    ],
+    "rot": [
+     0,
+     0,
+     3.28319
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:198C51",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b05"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T18:34:23Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.0FS7G0W8PR4HKJ1BG8PAQ0Z5D1",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.0FS7G0W8PR4HKJ1BG8PAQ0Z5D1",
+    "base": "Skyrim.esm:0B8A70",
+    "kind": "tree",
+    "pos": [
+     -84274.42,
+     174833.27,
+     1449.01
+    ],
+    "rot": [
+     0.80000037,
+     0,
+     5.38319
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:193A9E",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b03"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-07T18:34:23Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.D46912MVHB1ARHMQMXCQATXKCB",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.D46912MVHB1ARHMQMXCQATXKCB",
+    "base": "Skyrim.esm:107A1E",
+    "kind": "plant",
+    "pos": [
+     -84124.5,
+     174841.35,
+     1308.66
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1.41,
+    "layer": "place",
+    "flags": [],
+    "src": "King of the Murkmire.esp:193A8A",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "b03"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-07T18:34:23Z"
+  }
+ ]
+}

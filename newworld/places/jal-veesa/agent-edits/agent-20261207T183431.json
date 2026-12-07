@@ -1,0 +1,202 @@
+{
+ "save_id": "agent-20261207T183431",
+ "place_id": "jal-veesa",
+ "name": "Torchbugs as swarms (owner's torchbug item): three more spawners at the sap pool's east rim beside its two (five within 12 m), three round the arrival's dragonfly-and-firefly spawner west of the road (four there)",
+ "at": "2026-12-07T18:34:31Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK174PLACE",
+    "base": "Skyrim.esm:0D96C3",
+    "kind": "activator",
+    "pos": [
+     -87530.0,
+     174220.0,
+     545.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "the sap pool's night torchbugs, a swarm at its east rim (owner's torchbug item: swarms, not a couple)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T18:34:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK175PLACE",
+    "base": "Skyrim.esm:0D96C3",
+    "kind": "activator",
+    "pos": [
+     -87560.0,
+     173820.0,
+     543.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "the sap pool's night torchbugs, a swarm at its east rim (owner's torchbug item: swarms, not a couple)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-07T18:34:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK176PLACE",
+    "base": "Skyrim.esm:0D96C3",
+    "kind": "activator",
+    "pos": [
+     -87480.0,
+     174060.0,
+     549.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "the sap pool's night torchbugs, a swarm at its east rim (owner's torchbug item: swarms, not a couple)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-07T18:34:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK177PLACE",
+    "base": "Skyrim.esm:0D96C3",
+    "kind": "activator",
+    "pos": [
+     -86250.0,
+     175900.0,
+     584.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "night torchbugs over the lupins west of the arrival with the dragonflies (owner's torchbug item: swarms, not a couple)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-07T18:34:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK178PLACE",
+    "base": "Skyrim.esm:0D96C3",
+    "kind": "activator",
+    "pos": [
+     -86300.0,
+     175750.0,
+     572.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "night torchbugs over the lupins west of the arrival with the dragonflies (owner's torchbug item: swarms, not a couple)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-07T18:34:31Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK179PLACE",
+    "base": "Skyrim.esm:0D96C3",
+    "kind": "activator",
+    "pos": [
+     -86200.0,
+     175650.0,
+     566.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "night torchbugs over the lupins west of the arrival with the dragonflies (owner's torchbug item: swarms, not a couple)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-07T18:34:31Z"
+  }
+ ]
+}
