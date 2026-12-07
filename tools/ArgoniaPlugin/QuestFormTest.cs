@@ -47,6 +47,21 @@ static class QuestFormTest
             { Console.WriteLine($"FAIL pieces: {string.Join(" | ", p.Select(x => x.Length))} / {string.Join(" | ", q.Select(x => x.Length))}"); bad++; }
             else Console.WriteLine("ok pieces: packed within 120, a long sentence whole");
         }
+        // the held stay's read-back: Ignore Combat and the caged prisoner's interrupts, both required
+        {
+            var m0 = new SkyrimMod(ModKey.FromFileName("Held.esp"), SkyrimRelease.SkyrimSE);
+            var cagedP = new Package(m0);
+            dynamic dp = cagedP;
+            dp.InterruptOverride = (dynamic)Enum.ToObject(typeof(Package).GetProperty("InterruptOverride")!.PropertyType, 3);
+            dp.InterruptFlags = (dynamic)Enum.ToObject(typeof(Package).GetProperty("InterruptFlags")!.PropertyType, 0x10);
+            var good = new Package(m0) { Flags = Package.Flag.IgnoreCombat, InterruptOverride = cagedP.InterruptOverride, InterruptFlags = cagedP.InterruptFlags };
+            var noOverride = new Package(m0) { Flags = Package.Flag.IgnoreCombat };
+            var noIgnore = new Package(m0) { InterruptOverride = cagedP.InterruptOverride, InterruptFlags = cagedP.InterruptFlags };
+            if (QuestFormRead.HeldStayFault(good, cagedP) is not null || QuestFormRead.HeldStayFault(noOverride, cagedP) is null
+                || QuestFormRead.HeldStayFault(noIgnore, cagedP) is null)
+            { Console.WriteLine("FAIL held stay: the read-back does not require the caged prisoner's interrupts and Ignore Combat"); bad++; }
+            else Console.WriteLine("ok held stay: Ignore Combat and the caged prisoner's interrupts required");
+        }
         // the load order: one plugin with one interior cell holding one persistent person; its placed key goes into each form
         var fx = new SkyrimMod(ModKey.FromFileName("Fixture.esm"), SkyrimRelease.SkyrimSE);
         var npc = new Npc(fx) { EditorID = "FxBase" };

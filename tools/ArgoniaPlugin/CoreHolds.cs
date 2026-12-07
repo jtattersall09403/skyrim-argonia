@@ -271,8 +271,9 @@ public static class CoreHolds
             return t;
         }
         var own = Info(who, 0x900); var place = Info(who, 0x901); var bos = Info(bo, 0x902); var forced = Info(who, 0x903);
+        var held = FormKey.Factory("010003:ArgoniaQuests.esp"); var placeHeld = Info(held, 0x904);
         Topic(q, 0x910, DialogBranch.Flag.TopLevel, own);
-        Topic(other, 0x920, DialogBranch.Flag.TopLevel, place, bos);
+        Topic(other, 0x920, DialogBranch.Flag.TopLevel, place, bos, placeHeld);
         Topic(other, 0x930, DialogBranch.Flag.Blocking, forced);
         var form = JsonDocument.Parse("""
             {"quest":{"editor_id":"ARG_CORE"},"stages":[{"number":10},{"number":20},{"number":30}],
@@ -280,10 +281,20 @@ public static class CoreHolds
              "lines":[{"speaker":"npc.a","first_stage":10,"last_stage":20,"core":true},
                       {"speaker":"npc.a","first_stage":30,"last_stage":30}]}
             """).RootElement;
-        var n = Apply(mod, [], [("fixture", form)]);
+        // a person the quest places (no existing ref) is found by the quest's alias named for them
+        var q2 = new Quest(FormKey.Factory("000802:Argonia.esp"), SkyrimRelease.SkyrimSE) { EditorID = "ARG_CORE2" };
+        var alias = new QuestAlias { Name = "npc.b" }; alias.ForcedReference.SetTo(held); q2.Aliases.Add(alias);
+        mod.Quests.Add(q2);
+        var placedForm = JsonDocument.Parse("""
+            {"quest":{"editor_id":"ARG_CORE2"},"stages":[{"number":40},{"number":50}],
+             "refs":[{"id":"npc.b","placement":{"base":{"kind":"template_person","id":"000007:Skyrim.esm"}}}],
+             "lines":[{"speaker":"npc.b","first_stage":40,"last_stage":40,"core":true}]}
+            """).RootElement;
+        var n = Apply(mod, [], [("fixture", form), ("placed", placedForm)]);
         static int[] Holds(DialogResponses i) => [.. i.Conditions.Where(c => c.Data is GetStageConditionData && c.CompareOperator == CompareOperator.NotEqualTo).Select(c => (int)((ConditionFloat)c).ComparisonValue)];
-        Check(n == 1, $"one other INFO held (got {n})");
+        Check(n == 2, $"two other INFOs held (got {n})");
         Check(Holds(place).SequenceEqual([10, 20]), "the person's place talk is held at the core stages 10 and 20, and not at 30");
+        Check(Holds(placeHeld).SequenceEqual([40]), "a person the quest places, found by its alias, has their place talk held at its core stage 40");
         Check(Holds(own).Length == 0, "the quest's own line is never held by its own window");
         Check(Holds(bos).Length == 0, "another person's talk is not held");
         Check(Holds(forced).Length == 0, "a line that is not player-chosen (a Blocking branch) is not held");

@@ -16,6 +16,17 @@ using Noggog;
 // force-greet, a condition outside the vocabulary, a scene, a trigger box) fails the read with one line naming it.
 static class QuestFormRead
 {
+    /// Why a held stay package would let a captive leave her cage: it must ignore combat and carry Bethesda's caged
+    /// prisoner's interrupts (dunFellglow_CagedPrisonerStandStill), else a fight, a hello or a corpse nearby replaces it.
+    public static string? HeldStayFault(IPackageGetter held, IPackageGetter? caged)
+    {
+        if (!held.Flags.HasFlag(Package.Flag.IgnoreCombat)) return "has no Ignore Combat: a fight nearby would take her out of her cage to watch";
+        if (caged is null) return "cannot be compared: the caged prisoner's package is not in the load order";
+        if (held.InterruptOverride != caged.InterruptOverride || held.InterruptFlags != caged.InterruptFlags)
+            return $"has interrupts {held.InterruptOverride}/{held.InterruptFlags}, not the caged prisoner's {caged.InterruptOverride}/{caged.InterruptFlags}: a fight nearby would replace her stay";
+        return null;
+    }
+
     sealed class Bad(string q, string what) : Exception($"questform-read {q}: {what}");
     static readonly Dictionary<int, string> ResultOf = QuestForm.Op.OfResult.ToDictionary(kv => kv.Value, kv => kv.Key);
     static readonly HashSet<string> StageProps = ["Op", "What", "Num", "Stages", "StageFrom", "StageTo", "QuestId", "Kind", "Labels"];
@@ -226,8 +237,9 @@ static class QuestFormRead
                     if (pks[0] == QuestForm.HeldStayId)
                     {
                         // a held person ignores a fight nearby (Bethesda's caged prisoner's flag), else she walks out to watch it
-                        if (c.Recs.GetValueOrDefault(b.Packages[^1].FormKey) is not IPackageGetter hp || !hp.Flags.HasFlag(Package.Flag.IgnoreCombat))
-                            throw No($"{a.Name}'s held stay package has no Ignore Combat: a fight nearby would take her out of her cage to watch");
+                        var why = c.Recs.GetValueOrDefault(b.Packages[^1].FormKey) is IPackageGetter hp
+                            ? HeldStayFault(hp, c.Recs.GetValueOrDefault(QuestForm.CagedStand) as IPackageGetter) : "is missing";
+                        if (why is not null) throw No($"{a.Name}'s held stay package {why}");
                         j["held"] = true;
                     }
                     bas = new JsonObject { ["kind"] = "template_person", ["id"] = b.Template.FormKey.ToString() };
