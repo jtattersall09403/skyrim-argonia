@@ -7,6 +7,14 @@
     22085,
     -46063
    ],
+   "ratio_calm": {
+    "100": 0.0,
+    "200": 1.066
+   },
+   "ratio_critters": {
+    "100": 0.965,
+    "200": 1.24
+   },
    "wild_calm": {
     "100": 0,
     "200": 10
@@ -29,6 +37,14 @@
     -84205,
     7767
    ],
+   "ratio_calm": {
+    "100": 0.659,
+    "200": 1.236
+   },
+   "ratio_critters": {
+    "100": 2.007,
+    "200": 1.654
+   },
    "wild_calm": {
     "100": 2,
     "200": 12
@@ -51,6 +67,14 @@
     -101905,
     83809
    ],
+   "ratio_calm": {
+    "100": 1.338,
+    "200": 1.352
+   },
+   "ratio_critters": {
+    "100": 1.853,
+    "200": 1.728
+   },
    "wild_calm": {
     "100": 4,
     "200": 13
@@ -73,6 +97,14 @@
     76423,
     -63860
    ],
+   "ratio_calm": {
+    "100": 2.202,
+    "200": 2.311
+   },
+   "ratio_critters": {
+    "100": 3.253,
+    "200": 1.89
+   },
    "wild_calm": {
     "100": 6,
     "200": 21
@@ -95,6 +127,14 @@
     -133966,
     39185
    ],
+   "ratio_calm": {
+    "100": 1.171,
+    "200": 0.955
+   },
+   "ratio_critters": {
+    "100": 1.297,
+    "200": 2.328
+   },
    "wild_calm": {
     "100": 4,
     "200": 10
@@ -117,6 +157,14 @@
     162233,
     -60911
    ],
+   "ratio_calm": {
+    "100": 2.03,
+    "200": 2.304
+   },
+   "ratio_critters": {
+    "100": 0.375,
+    "200": 0.464
+   },
    "wild_calm": {
     "100": 6,
     "200": 22
@@ -139,6 +187,14 @@
     122723,
     -34770
    ],
+   "ratio_calm": {
+    "100": 1.513,
+    "200": 1.68
+   },
+   "ratio_critters": {
+    "100": 2.932,
+    "200": 1.923
+   },
    "wild_calm": {
     "100": 4,
     "200": 15
@@ -161,6 +217,14 @@
     -5091,
     63996
    ],
+   "ratio_calm": {
+    "100": 0.0,
+    "200": 1.17
+   },
+   "ratio_critters": {
+    "100": 0.902,
+    "200": 0.454
+   },
    "wild_calm": {
     "100": 0,
     "200": 10
@@ -183,6 +247,14 @@
     137056,
     12460
    ],
+   "ratio_calm": {
+    "100": 2.113,
+    "200": 1.932
+   },
+   "ratio_critters": {
+    "100": 0.78,
+    "200": 1.427
+   },
    "wild_calm": {
     "100": 6,
     "200": 18
@@ -205,6 +277,14 @@
     -37745,
     65215
    ],
+   "ratio_calm": {
+    "100": 0.89,
+    "200": 1.638
+   },
+   "ratio_critters": {
+    "100": 1.48,
+    "200": 2.616
+   },
    "wild_calm": {
     "100": 3,
     "200": 17
@@ -227,6 +307,14 @@
     31821,
     104528
    ],
+   "ratio_calm": {
+    "100": 0.469,
+    "200": 0.575
+   },
+   "ratio_critters": {
+    "100": 0.649,
+    "200": 0.865
+   },
    "wild_calm": {
     "100": 2,
     "200": 7
@@ -249,6 +337,14 @@
     -30619,
     -87503
    ],
+   "ratio_calm": {
+    "100": 0.0,
+    "200": 0.098
+   },
+   "ratio_critters": {
+    "100": 0.506,
+    "200": 0.434
+   },
    "wild_calm": {
     "100": 0,
     "200": 1
@@ -319,6 +415,36 @@
   100.0,
   200.0
  ],
+ "country_per_km2": {
+  "calm": 57.9,
+  "critters": 104.5
+ },
+ "ratio_calm": {
+  "100": {
+   "median": 1.0305,
+   "min": 0.0,
+   "max": 2.202
+  },
+  "200": {
+   "median": 1.294,
+   "min": 0.098,
+   "max": 2.311
+  }
+ },
+ "ratio_critters": {
+  "100": {
+   "median": 1.131,
+   "min": 0.375,
+   "max": 3.253
+  },
+  "200": {
+   "median": 1.5405,
+   "min": 0.434,
+   "max": 2.616
+  }
+ },
+ "road_ratio_calm": 1.337,
+ "road_ratio_critters": 0.838,
  "critter_bases": [
   "Skyrim.esm:02220C",
   "Skyrim.esm:022219",
@@ -360,5 +486,5 @@
   "Skyrim.esm:10B035",
   "Skyrim.esm:10C3BA"
  ],
- "method": "The calm life round Skyrim's villages, from measure.scan's read of Skyrim.esm. A village is the exterior doors of its named cells; its middle their mean and its edge the 90th percentile of their distance from it. Per village: the wild calm animals (calm creatures not of TAME) and critter spawners within each ring beyond the edge, the nearest of each beyond the edge, the nearest wild hostile creature beyond the edge, and the calm animals and critter spawners a road cell within VILLAGE_ROAD_M of the edge. Medians and extremes over the villages."
+ "method": "The calm life round Skyrim's villages, from measure.scan's read of Skyrim.esm. A village is the exterior doors of its named cells; its middle their mean and its edge the 90th percentile of their distance from it. Per village: the wild calm animals (calm creatures not of TAME) and critter spawners within each ring beyond the edge, the nearest of each beyond the edge, the nearest wild hostile creature beyond the edge, and the calm animals and critter spawners a road cell within VILLAGE_ROAD_M of the edge. Medians and extremes over the villages. Each ring's density (its count over the ring's area) over the density of Skyrim's navmeshed country away from roads is how much a village thins or thickens its surroundings' life (`ratio_*`), and the road cells' life over the country's per cell likewise (`road_ratio_*`): the approach rule carries the surrounding country's own density in by these ratios."
 }

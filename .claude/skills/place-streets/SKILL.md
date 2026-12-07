@@ -126,7 +126,7 @@ It is designed by hand and by eye, a stretch at a time; the tools measure, check
    facing in (stalls, benches, lamp posts), its middle open. Its namesake is in view from the street's mouth.
 10. **Life on the way in is the world's.** The calm animals and critters a traveller meets round the arrival, at
    each threshold and along the roads near the place are laid by the world's ecology patch (`approach` row of
-   `newworld/sources/ecology_patches.jsonl`, the skill `world-build`), at Skyrim's numbers round its villages, from
+   `newworld/sources/ecology_patches.jsonl`, the skill `world-build`), at the surrounding country's own density carried in as Skyrim's villages carry theirs (Skyrim's counts the floor), from
    the place's arrival, its `approaches.json` ways and their routes, its walks and what it built; it keeps them off
    every walk, road and built thing and keeps hostiles away from the ways in. The place gives it true ways and an
    arrival and places no wildlife of its own there. A place's own critters are its dressing: a Hist's torchbugs, a

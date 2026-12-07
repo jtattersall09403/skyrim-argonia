@@ -403,6 +403,18 @@ def broken(name):
     elif name == "population":
         from tools.places import populations as P
         c["population_measure"] = P.Measure("x", P.RULES["outpost"], 8, 0, 0, 8.0)
+    elif name == "wildlife":   # a place whose arrival has no calm animal within Skyrim's 78 m in the world's ecology
+        import json
+        import tempfile
+        from pathlib import Path
+        root = Path(tempfile.mkdtemp())
+        (root / "places/camp").mkdir(parents=True)
+        (root / "places/camp/arrival.json").write_text(json.dumps({"x": 0.0, "y": 0.0}))
+        (root / "places/camp/approaches.json").write_text(json.dumps({"ways": []}))
+        (root / "eco/ecology").mkdir(parents=True)
+        (root / "eco/ecology/actors.json").write_text(json.dumps({"actors": [{"name": "calm", "hostile": False}]}))
+        (root / "eco/ecology/cy+000.jsonl").write_text(json.dumps({"actor": "calm", "hostile": False, "x": 9000.0, "y": 0.0}) + "\n")
+        c["place_dir"], c["eco_plugin"] = root / "places/camp", root / "eco"
     elif name == "parity":
         next(r for r in c["dump"]["refs"] if r["fk"] == k(1))["flags"] = 0x800   # the hut hidden at the start
     return c

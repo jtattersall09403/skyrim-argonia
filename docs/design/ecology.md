@@ -285,10 +285,20 @@ Wild calm animals are calm creatures that are not the village's own (chickens, c
 | Calm animals a road cell within 600 m | 0.27 | 0.17 | 0.52 |
 | Critter spawners a road cell within 600 m | 0.30 | 0.04 | 0.57 |
 
+Skyrim's villages do not thin the life round them: over Skyrim's navmeshed country away from roads (57.9 calm animals
+and 104.5 critter spawners per km2), a village's 100 m ring holds 1.03 times the calm animals and 1.13 times the
+spawners a km2, its 200 m ring 1.29 and 1.54 times (medians); its road cells 1.34 times the country's calm animals a
+cell and 0.84 times its spawners. Black Marsh is lusher than Skyrim (owner, 2026-12-07), so the rule carries each
+place's own surroundings in, with Skyrim's counts only as the floor.
+
 For each built place the rule takes every hostile creature or roaming person from within 69 m of a way in; gives each
-way in, arrival first, a calm group within 78 m where none stands; adds calm groups until the ways in hold 4 within
-100 m and 13 within 200 m, and critter spawners until they hold 7 and 27; and brings the road cells its ways' routes
-cross within 600 m to 0.27 calm animals and 0.30 spawners a cell. The critter spawners a place set among its own
+way in, arrival first, a calm group within 78 m where none stands; then fills each ring round the ways in (100 m,
+then 200 m) to the surrounding country's own density (calm animals and critter spawners per km2 of land within 1 km
+of the ways in, every place's own cells left out) on the ring's open land (dry, 20 m from what the place built and
+from its walks), times Skyrim's village ratio for that ring, never under Skyrim's median counts (4 and 13 calm
+animals, 7 and 27 spawners); and brings the road cells its ways' routes cross within 600 m to the country's density a
+cell times Skyrim's road ratio, never under Skyrim's 0.27 calm animals and 0.30 spawners a road cell. Kinds come from
+the cell's own region list. The critter spawners a place set among its own
 outdoor things (`spaces/exterior/refs.jsonl`) count toward every number. Each thing is laid as the stage lays it: the
 cell's region rows and band, its record's band actor at a fixed level, a group round its first, on its habitat's
 ground; never on water, a road surface or a slope for a walker; 20 m (`CLEAR_M`) from everything the place built and

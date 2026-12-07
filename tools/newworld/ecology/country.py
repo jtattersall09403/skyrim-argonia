@@ -122,7 +122,10 @@ def villages(o: dict) -> dict:
     of its named cells; its middle their mean and its edge the 90th percentile of their distance from it. Per village:
     the wild calm animals (calm creatures not of TAME) and critter spawners within each ring beyond the edge, the
     nearest of each beyond the edge, the nearest wild hostile creature beyond the edge, and the calm animals and
-    critter spawners a road cell within VILLAGE_ROAD_M of the edge. Medians and extremes over the villages."""
+    critter spawners a road cell within VILLAGE_ROAD_M of the edge. Medians and extremes over the villages. Each ring's
+    density (its count over the ring's area) over the density of Skyrim's navmeshed country away from roads is how much
+    a village thins or thickens its surroundings' life (`ratio_*`), and the road cells' life over the country's per cell
+    likewise (`road_ratio_*`): the approach rule carries the surrounding country's own density in by these ratios."""
     from tools.newworld.ecology import measure as M
 
     def creature(fid):
@@ -153,6 +156,12 @@ def villages(o: dict) -> dict:
     road_tex = {fid for fid, e in o["ltex"].items() if ROAD_TEX.search(e or "")}
     road = {xy for xy in nav if o["cells"][xy].get("tex", set()) & road_tex}
     U = UNITS_PER_M
+    km2 = (CELL / U) ** 2 / 1e6
+    country = nav - road
+    cc_calm = Counter((math.floor(x / CELL), math.floor(y / CELL)) for x, y in wild)
+    cc_crit = Counter((math.floor(x / CELL), math.floor(y / CELL)) for x, y in crit.tolist())
+    dens = {"calm": sum(cc_calm[c] for c in country) / max(1, len(country)) / km2,
+            "critters": sum(cc_crit[c] for c in country) / max(1, len(country)) / km2}
     per = {}
     for v in VILLAGES:
         cells = {xy for xy, c in o["cells"].items() if re.match(rf"^{v}(Exterior\d*|Edge\d*|Path|Bridge|\d+)?$", c["edid"] or "")}
@@ -171,7 +180,10 @@ def villages(o: dict) -> dict:
         def in_cells(p):
             cs = Counter((math.floor(x / CELL), math.floor(y / CELL)) for x, y in p)
             return round(float(np.mean([cs[c] for c in rc])), 2) if rc else None
+        ring_km2 = {r: math.pi * ((edge / U + r) ** 2 - (edge / U) ** 2) / 1e6 for r in RINGS_M}
         per[v] = {"doors": len(d), "edge_m": round(edge / U), "middle": [round(float(mid[0])), round(float(mid[1]))],
+                  "ratio_calm": {f"{r:.0f}": round(int((w <= r).sum()) / ring_km2[r] / max(dens["calm"], 1e-9), 3) for r in RINGS_M},
+                  "ratio_critters": {f"{r:.0f}": round(int((k <= r).sum()) / ring_km2[r] / max(dens["critters"], 1e-9), 3) for r in RINGS_M},
                   "wild_calm": {f"{r:.0f}": int((w <= r).sum()) for r in RINGS_M},
                   "critters": {f"{r:.0f}": int((k <= r).sum()) for r in RINGS_M},
                   "nearest_calm_m": round(float(w.min())), "nearest_critter_m": round(float(k.min())),
@@ -190,6 +202,11 @@ def villages(o: dict) -> dict:
             "road_calm_a_cell": stat(lambda p: p["road_calm_a_cell"]),
             "road_critters_a_cell": stat(lambda p: p["road_critters_a_cell"]),
             "road_reach_m": VILLAGE_ROAD_M, "rings_m": list(RINGS_M),
+            "country_per_km2": {k: round(x, 1) for k, x in dens.items()},
+            "ratio_calm": {f"{r:.0f}": stat(lambda p, r=r: p["ratio_calm"][f"{r:.0f}"]) for r in RINGS_M},
+            "ratio_critters": {f"{r:.0f}": stat(lambda p, r=r: p["ratio_critters"][f"{r:.0f}"]) for r in RINGS_M},
+            "road_ratio_calm": round(float(np.median([p["road_calm_a_cell"] for p in per.values()])) / max(dens["calm"] * km2, 1e-9), 3),
+            "road_ratio_critters": round(float(np.median([p["road_critters_a_cell"] for p in per.values()])) / max(dens["critters"] * km2, 1e-9), 3),
             "critter_bases": sorted(f"Skyrim.esm:{fid & 0xFFFFFF:06X}" for fid in o["acti"] if fid >> 24 == 0),
             "method": " ".join(villages.__doc__.split())}
 

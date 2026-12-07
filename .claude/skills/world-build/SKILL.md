@@ -50,7 +50,7 @@ bounded area:
   those spawner records, each its `lift` above the ground at its own spot (over water, above the surface), in
   `ecology/landing` (flying insects die at once without a plant of Skyrim's list or a
   landing marker in reach: docs/design/ecology.md, Torchbugs); `{"op": "approach", "places": "built"}`, the calm
-  life round every built place's ways in and along the roads near it, at Skyrim's numbers round its villages, and no
+  life round every built place's ways in and along the roads near it, at the surrounding country's density carried in as Skyrim's villages carry theirs (Skyrim's counts the floor), and no
   hostile near a way in (`tools/newworld/ecology/approach.py`; docs/design/ecology.md, Round a built place). The
   approach row stands before the landing row, so its insects get their landing markers. It reads each built place's
   arrival, ways in, walks, own ground and own critters, so a place's change to those makes the stage stale; the

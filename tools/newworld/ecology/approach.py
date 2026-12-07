@@ -14,10 +14,13 @@ those ways. For each built place:
 1. Every hostile creature or roaming person within Skyrim's median nearest hostile of a way in is taken out.
 2. Each way in, arrival first, with no calm animal within Skyrim's median nearest calm animal gets a group of the
    region's calm kinds within that distance.
-3. Calm groups are added until the ways in hold Skyrim's median of wild calm animals within each ring, nearer ring
-   first, and critter spawners of the region's critter kinds likewise.
-4. The road cells a route crosses within Skyrim's village road reach (600 m) hold Skyrim's calm animals and critter
-   spawners a road cell near a village, added beside the route where they fall short.
+3. Calm groups are added until each ring round the ways in (100 m, then 200 m) holds the surrounding country's own
+   density (calm animals and critter spawners per km2 of land within LOCAL_M, the places' own cells left out) on its
+   open land (dry, CLEAR_M from what the place built and from its walks), times how much Skyrim's villages thicken their
+   rings over Skyrim's country (`ratio_*`), and never fewer than Skyrim's median count round a village.
+4. The road cells a route crosses within Skyrim's village road reach (600 m) hold the surrounding country's density a
+   cell times Skyrim's road-to-country ratio near its villages, never under Skyrim's own count a road cell, added
+   beside the route where they fall short.
 
 The critter spawners a place set by hand among its own things (spaces/exterior/refs.jsonl: a Hist's torchbugs, life
 it dressed round its arrival) count toward every number, so the rule adds only what they leave short.
@@ -60,7 +63,9 @@ def measures(path: Path | None = None) -> dict:
                       for r in v["wild_calm"]},
             "nearest_calm_m": v["nearest_calm_m"]["median"],
             "nearest_hostile_m": v["nearest_hostile_m"]["median"],
-            "road_calm": v["road_calm_a_cell"]["median"], "road_critters": v["road_critters_a_cell"]["median"]}
+            "road_calm": v["road_calm_a_cell"]["median"], "road_critters": v["road_critters_a_cell"]["median"],
+            "ratio": {float(r): (v["ratio_calm"][r]["median"], v["ratio_critters"][r]["median"]) for r in v["ratio_calm"]},
+            "road_ratio": (v["road_ratio_calm"], v["road_ratio_critters"])}
 
 
 def built(places: Path = PLACES, shards: Path | None = None) -> list[str]:
@@ -239,7 +244,8 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, places: Pa
     foe = {r["id"]: r["foe_level"] for r in P.jsonl("danger_band")}
     tough = P.toughness.load()
     cells = {(c["x"], c["y"]): c for c in P.jsonl("cell")}
-    clear_pts, _, _ = P.place_clear(out)
+    clear_pts, carried, by_place = P.place_clear(out)
+    placed_cells = set().union(*by_place.values()) | carried if by_place else set(carried)
     world = World(out)
     given = {int(f, 16) for f in taken}
     rings = sorted(m["rings"].items())
@@ -396,8 +402,16 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, places: Pa
         for w in pts:
             if not count(calm_pts, [w], m["nearest_calm_m"]):
                 t["calm"] += add_group([w], m["nearest_calm_m"])
-        # 3. the rings round the ways in, nearer first
-        for metres, (want_calm, want_crit) in rings:
+        # 3. the rings round the ways in, nearer first: the surrounding country's own density carried in, as Skyrim's
+        # villages carry theirs, on the open land of each ring; never under Skyrim's own counts
+        dens = local_density(world, pts, animals, crits, hostile, placed_cells)
+        built_pts = [q for c in _cells_near(pts, reach + P.CLEAR_M) for q in clear_pts.get(c, [])] + walk
+        for metres, (floor_calm, floor_crit) in rings:
+            area = open_km2(world, pts, metres, built_pts)
+            rc_, rk_ = m["ratio"][metres]
+            want_calm = max(floor_calm, math.ceil(dens[0] * rc_ * area))
+            want_crit = max(floor_crit, math.ceil(dens[1] * rk_ * area))
+            t[f"want_calm_{metres:.0f}"], t[f"want_critters_{metres:.0f}"] = want_calm, want_crit
             for _ in range(4 * want_calm):
                 if count(calm_pts, pts, metres) >= want_calm or not (got := add_group(pts, metres)):
                     break
@@ -412,12 +426,14 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, places: Pa
             near = _route_near(routes, reach)
             for want, have, adder, key in ((m["road_calm"], calm_pts, add_group, "road_calm"),
                                            (m["road_critters"], crit_pts, add_critter, "road_critters")):
-                target = math.ceil(want * len(rc))
+                local = dens[0 if key == "road_calm" else 1] * (CELL / U) ** 2 / 1e6 * m["road_ratio"][0 if key == "road_calm" else 1]
+                target = math.ceil(max(want, local) * len(rc))
                 for _ in range(4 * target):
                     inside = sum(1 for x, y in have if (math.floor(x / CELL), math.floor(y / CELL)) in rc)
                     if inside >= target or not (got := adder(pts, 1e9, near, rc)):
                         break
                     t[key] += got
+        t["density_calm_km2"], t["density_critters_km2"] = round(dens[0], 1), round(dens[1], 1)
         t.pop("ordinal", None)
         t.pop("cordinal", None)
         tallies[name] = dict(t)
@@ -425,6 +441,53 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, places: Pa
             f"({t['road_calm']} by its roads), {t['critters'] + t['road_critters']} critter spawners "
             f"({t['road_critters']} by its roads), {t['hostile_removed']} hostiles taken from its ways in")
     return tallies
+
+
+LOCAL_M = 1000.0      # the surrounding country whose density a place's ways in carry
+
+
+def local_density(world: World, pts: list, animals: list, crits: list, hostile, placed: set) -> tuple[float, float]:
+    """(calm animals, critter spawners) per km2 of land in the country within LOCAL_M of the ways in, the cells a
+    place holds or carries left out (the ring the rule fills)."""
+    g = world.g
+    km2 = (CELL / U) ** 2 / 1e6
+    cells = {c for c in _cells_near(pts, LOCAL_M) if c not in placed
+             and g["cx0"] <= c[0] < g["cx0"] + g["cells_x"] and g["cy_bottom"] <= c[1] <= g["cy_top"]
+             and near_ways(pts, (c[0] + .5) * CELL, (c[1] + .5) * CELL, LOCAL_M)}
+    land = 0.0
+    for cx, cy in cells:
+        north, i = (g["cy_top"] - cy) * 32, cx - g["cx0"]
+        blk = np.asarray(world.arr["flags"][north:north + 32, i * 32:i * 32 + 32])
+        land += float(((blk & 1) == 0).mean()) * km2
+    if land <= 0:
+        return 0.0, 0.0
+    calm = sum(1 for _, o in animals if tuple(o["cell"]) in cells and not hostile(o) and not o.get("people"))
+    crit = sum(1 for _, o in crits if tuple(o["cell"]) in cells)
+    return calm / land, crit / land
+
+
+def open_km2(world: World, pts: list, metres: float, built: list) -> float:
+    """The open land within metres of the ways in: dry samples, none within CLEAR_M of what the place built or of its
+    walks (the footprint Skyrim's ring lies beyond)."""
+    from scipy.spatial import cKDTree
+    g = world.g
+    r = metres * U
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    c0, c1 = int((min(xs) - r - g["origin_x"]) / 128), int((max(xs) + r - g["origin_x"]) / 128) + 1
+    r0, r1 = int((g["origin_y"] - max(ys) - r) / 128), int((g["origin_y"] - min(ys) + r) / 128) + 1
+    c0, r0 = max(c0, 0), max(r0, 0)
+    blk = np.asarray(world.arr["flags"][r0:r1, c0:c1])
+    jj, ii = np.mgrid[r0:r1, c0:c1]
+    wx, wy = g["origin_x"] + ii * 128.0, g["origin_y"] - jj * 128.0
+    near = np.zeros(blk.shape, bool)
+    for x, y in pts:
+        near |= np.hypot(wx - x, wy - y) <= r
+    ok = near & ((blk & 1) == 0)
+    if built and ok.any():
+        d, _ = cKDTree(np.asarray(built, float)[:, :2]).query(np.c_[wx[ok], wy[ok]])
+        keep = d > P.CLEAR_M * U
+        ok[ok] = keep
+    return float(ok.sum()) * (128.0 / U) ** 2 / 1e6
 
 
 def _copy(v):

@@ -11,7 +11,9 @@ def _villages(tmp_path):
     stat = lambda m: {"median": m, "min": 0, "max": m * 2}
     f.write_text(json.dumps({"wild_calm": {"100": stat(3.5), "200": stat(12.5)}, "critters": {"100": stat(6.5), "200": stat(26.5)},
                              "nearest_calm_m": stat(78.0), "nearest_hostile_m": stat(69.0), "road_calm_a_cell": stat(0.265),
-                             "road_critters_a_cell": stat(0.3), "road_reach_m": 600.0, "critter_bases": ["Skyrim.esm:0C9AF7"]}))
+                             "road_critters_a_cell": stat(0.3), "road_reach_m": 600.0, "critter_bases": ["Skyrim.esm:0C9AF7"],
+                             "ratio_calm": {"100": stat(1.03), "200": stat(1.29)}, "ratio_critters": {"100": stat(1.13), "200": stat(1.54)},
+                             "road_ratio_calm": 1.34, "road_ratio_critters": 0.84}))
     return f
 
 
@@ -36,6 +38,7 @@ def test_measures_round_up_skyrims_medians(tmp_path):
     m = A.measures(_villages(tmp_path))
     assert m["rings"] == {100.0: (4, 7), 200.0: (13, 27)}
     assert m["nearest_calm_m"] == 78.0 and m["nearest_hostile_m"] == 69.0
+    assert m["ratio"] == {100.0: (1.03, 1.13), 200.0: (1.29, 1.54)} and m["road_ratio"] == (1.34, 0.84)
 
 
 def test_ways_in_are_the_arrival_then_each_threshold(tmp_path):
@@ -101,8 +104,9 @@ def test_villages_measures_beyond_the_edge():
     80 m out, a spawner 30 m out; the middle's road cell holds the deer."""
     U, M = 70.0, 2000.0
     doors = [(M + x * U, M + y * U, True) for x, y in ((10, 0), (-10, 0), (0, 10), (0, -10))]
-    o = {"cells": {(0, 0): {"edid": "RiverwoodExterior01", "tex": {9}}, (1, 0): {"edid": "", "tex": {9}}},
-         "navm": {(0, 0), (1, 0)}, "ltex": {9: "LDirtPath01"},
+    o = {"cells": {(0, 0): {"edid": "RiverwoodExterior01", "tex": {9}}, (1, 0): {"edid": "", "tex": {9}},
+                   (5, 5): {"edid": "", "tex": set()}},
+         "navm": {(0, 0), (1, 0), (5, 5)}, "ltex": {9: "LDirtPath01"},
          "race": {1: "DeerRace", 2: "ChickenRace", 3: "WolfRace"},
          "npc": {11: {"race": 1, "tplt": None, "aggr": 0, "conf": 0, "ring": 1},
                  12: {"race": 2, "tplt": None, "aggr": 0, "conf": 0, "ring": 0},
@@ -116,6 +120,12 @@ def test_villages_measures_beyond_the_edge():
     assert v["nearest_critter_m"] == 30 and v["nearest_hostile_m"] == 80
     assert res["critter_bases"] == ["Skyrim.esm:0C9AF7"]
     assert np.isclose(res["nearest_calm_m"]["median"], 50)
+    # the one country cell holds a deer: the village's 100 m ring (one deer over its area) against it
+    s5 = (5 * 4096 + 100.0, 5 * 4096 + 100.0)
+    o["achr"].append((11, *s5, False, None))
+    res = C.villages(o)
+    area = np.pi * (110 ** 2 - 10 ** 2) / 1e6
+    assert np.isclose(res["ratio_calm"]["100"]["median"], (1 / area) / res["country_per_km2"]["calm"], rtol=0.01)
 
 
 def test_way_faults_names_each_bare_way_in(tmp_path, monkeypatch):
