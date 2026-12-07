@@ -143,16 +143,25 @@ def joins(ctx: dict, cen: dict, navs: dict) -> list[set]:
     import numpy as np
     by_space: dict = {}
     for k, c in cen.items():
-        by_space.setdefault(navs_space(navs, k[0]), []).append((k, c))
+        sp = navs_space(navs, k[0])
+        if sp != "exterior":                          # outdoors the mesh and its door pairs join the place already
+            by_space.setdefault(sp, []).append((k, c))
+    arr = {sp: (list(zip(*v))[0], np.asarray(list(zip(*v))[1], float)) for sp, v in by_space.items()}
     out = []
     for o in ctx["dump"]["refs"]:
-        name = str(o.get("base_edid") or "").lower()
-        if not (o.get("door") or any(m in name for m in MOVERS)) or not o.get("pos"):
-            continue
         sp = o.get("space")
-        cand = by_space.get(sp) or next((v for k, v in by_space.items() if str(k).endswith(str(sp))), [])
+        if not sp or sp == "exterior" or not o.get("pos"):
+            continue
+        name = str(o.get("base_edid") or "").lower()
+        if not (o.get("door") or any(m in name for m in MOVERS)):
+            continue
+        key = sp if sp in arr else next((k for k in arr if str(k).endswith(str(sp))), None)
+        if key is None:
+            continue
+        keys, c = arr[key]
         p = np.asarray(o["pos"][:3], float)
-        g = {k for k, c in cand if np.linalg.norm((c - p)[:2]) <= JOIN and abs(c[2] - p[2]) <= JOIN}
+        near = (np.linalg.norm(c[:, :2] - p[:2], axis=1) <= JOIN) & (np.abs(c[:, 2] - p[2]) <= JOIN)
+        g = {keys[i] for i in np.flatnonzero(near)}
         if len(g) > 1:
             out.append(g)
     return out
