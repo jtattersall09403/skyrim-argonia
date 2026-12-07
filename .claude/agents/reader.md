@@ -36,7 +36,7 @@ Read the style guide and anything else the brief names, then the named files who
 cannot: meaning, rhythm or punctuation gone wrong, or trying too hard. Never change a fact, name, number, lore
 or typed field; never swap one device for another; keep a speaker's voice.
 
-Write one row per hit to the brief's report path: `file:line | rule | reason | suggested rewrite`. Return at
-most 25 lines: sentences read, hits by rule, the path.
+Write one row per hit to the brief's report path: `file:line | rule | reason | suggested rewrite`. The return is
+a few words (owner, chat 2026-12-07; this overrides every other rule on message style): verdict, item, sha or path; a shortfall is the word SHORT and its item; every detail lives in the report path, a ledger or a file.
 
 - No running commentary: between tool calls write nothing, or a few words at most; nobody reads it. Words go in the final return only, within its line limit.

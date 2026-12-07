@@ -1,29 +1,27 @@
-"""The proven set: the block shapes an owner's walk of the proving ground has proved in the engine, and the check
-that a quest is built only from them.
+"""The proven set: the block shapes the game has shown working, and the report of a quest's shapes against it.
 
-A shape is proved by a walk of its station in the game. Each proven shape keeps the key of what the game ran for its
-station: the station's built records in the walked plugin (every record whose editor id names the station, and each
-topic's lines; their bytes, canonical and hashed) and the content of every generic script those records attach. The
-check compares it with the same key of the station as built today (`plugin.sh pg-test` writes each built station's
-records hash, per builder, to the machine's `state/pg-keys.json`). A builder or script change that leaves a station's
-records and scripts as they were stales nothing; one that changes them returns exactly that station's shapes to it.
-A station not yet built on today's builder is not proven until `plugin.sh pg-test <station>` builds it.
+A shape is proven by a walk in the game: a station of the proving ground (made only to narrow down a fault a quest
+walk found and could not explain), or a quest walk that passed using the shape. Nothing refuses a quest for a shape
+no station has walked: the check reports and the quest's own walk is the proof.
 
-    python3 -m tools.questform proven <form.json|dir> ...    a quest's shapes against the set
+A station's proof keeps the key of what the game ran for it: the station's built records in the walked plugin (every
+record whose editor id names the station, and each topic's lines; their bytes, canonical and hashed) and the content
+of every generic script those records attach. The check compares it with the same key of the station as built today
+(`plugin.sh pg-test` writes each built station's records hash, per builder, to the machine's `state/pg-keys.json`).
+A builder or script change that leaves a station's records and scripts as they were stales nothing; one that changes
+them returns exactly that station's shapes to it. A quest walk's proof is the walk itself and stands as recorded.
+
+    python3 -m tools.questform proven <form.json|dir> ...    a quest's shapes against the set (a report, never a refusal)
     python3 -m tools.questform proven [--records MN01 ...]   each main-quest record's shapes and joints, proven or not,
                                                              with the station to walk (all records when none named)
     python3 -m tools.questform proven --record <walk.log> ... record each passed station's shapes as proven
     python3 -m tools.questform proven --hand <station> [--shapes a,b] <evidence>   record a station the walker passed
                                                              by hand (or only the shapes named, as each is seen), the
                                                              evidence (film, stills, console reads) kept with it
+    python3 -m tools.questform proven --quest-walk <form.json> <evidence>   record every shape of a quest whose walk
+                                                             in the game passed, the evidence kept with it
     python3 -m tools.questform proven --rekey               re-key proofs from the kept plugin files they were walked on
     python3 -m tools.questform proven --note-build <esp> <station>...   key the stations a pg-test built (plugin.sh)
-    python3 -m tools.questform proven --strict               turn the rule on
-
-The check reports while the set is in report mode (`"strict": false`) and refuses once it is strict. Recording a
-station never turns it on: the set is walked in parts, and a strict set with only some stations walked would refuse
-every quest built from a shape still waiting for its walk. `--strict` turns it on once the stations of the built
-quests are all proven.
 """
 from __future__ import annotations
 
@@ -326,7 +324,7 @@ def load(path: Path | None = None) -> dict:
     try:
         return json.loads(path.read_text())
     except (OSError, ValueError):
-        return {"strict": False, "shapes": {}}
+        return {"shapes": {}}
 
 
 def save(doc: dict, path: Path | None = None) -> None:
@@ -343,13 +341,15 @@ def faults(form: dict, doc: dict, repo: Path = REPO) -> list[str]:
     out = []
     for s in sorted(form_shapes(form)):
         row = doc["shapes"].get(s)
+        if row and row.get("quest"):    # a quest walk passed using it
+            continue
         now = current_key(row["station"], repo) if row and row.get("station") else None
         if row and now and row.get("hash") == now:
             continue
         where = ", ".join(cov.get(s, [])) or "none (a shape no station covers: add one, docs/design/block-test.md)"
         why = ("its station is not built on this builder yet (plugin.sh pg-test " + row["station"] + ")" if row and not now
                else "its station's built records or scripts changed since it was proven" if row else "not proven")
-        out.append(f"{form['quest']['id']}: {s} is {why}: walk station {where}")
+        out.append(f"{form['quest']['id']}: {s} is {why}: walk it in the quest, or station {where} to narrow a fault")
     return out
 
 
@@ -648,6 +648,18 @@ def record_hand(station: str, evidence: str, doc: dict, repo: Path = REPO, esp: 
     return covers
 
 
+def record_quest_walk(form: dict, evidence: str, doc: dict) -> list[str]:
+    """Every shape of a quest whose walk in the game passed, proven by that walk with the evidence kept."""
+    if not evidence.strip():
+        raise SystemExit("proven: a quest walk names its evidence (walk sheet, stills, console reads)")
+    qid = form["quest"]["id"]
+    shapes = sorted(form_shapes(form))
+    for s in shapes:
+        if not (doc["shapes"].get(s) or {}).get("quest"):
+            doc["shapes"][s] = {"quest": qid, "log": "quest walk: " + evidence.strip()}
+    return shapes
+
+
 def record_shapes(codes: list[str] | None = None) -> dict[str, list[str]]:
     """Each main-quest record's shapes and joints (the tally's reading of newworld/story/quests/main)."""
     from tools.questform.provingground import tally
@@ -684,7 +696,7 @@ def main(argv: list[str]) -> int:
         done = record([Path(p) for p in argv[1:]], doc)
         save(doc)
         print(f"proven: {len(done)} station(s) recorded ({', '.join(done) or 'none'}); "
-              f"{len(doc['shapes'])} shapes proven; strict {doc['strict']}")
+              f"{len(doc['shapes'])} shapes proven")
         return 0
     if argv and argv[0] == "--hand":
         only = None
@@ -731,10 +743,10 @@ def main(argv: list[str]) -> int:
         got = note_build(Path(argv[1]), argv[2:])
         print(f"proven: {len(got)} station(s) keyed on builder {builder_hash()}")
         return 0
-    if argv and argv[0] == "--strict":
-        doc["strict"] = True
+    if argv and argv[0] == "--quest-walk":
+        got = record_quest_walk(json.loads(Path(argv[1]).read_text()), " ".join(argv[2:]), doc)
         save(doc)
-        print("proven: strict; a quest with an unproven shape is refused")
+        print(f"proven: {len(got)} shape(s) proven by the walk of {argv[1]}")
         return 0
     if not argv or argv[0] == "--records":
         lines = records_report(doc, argv[1:])
@@ -745,13 +757,12 @@ def main(argv: list[str]) -> int:
     for f in files:
         bad += faults(json.loads(f.read_text()), doc)
     for b in bad:
-        print(("FAIL " if doc["strict"] else "report ") + b)
-    mode = "refuses" if doc["strict"] else "reports (strict once `proven --strict` turns it on)"
-    print(f"proven: {len(files)} quest(s), {len(bad)} shape(s) not proven; the check {mode}")
+        print("report " + b)
+    print(f"proven: {len(files)} quest(s), {len(bad)} shape(s) not yet walked; the check reports and never refuses")
     if not files:     # a check over no quest proves nothing: the caller pointed it at the wrong place
         print("FAIL proven: no quest form to check in " + " ".join(argv))
         return 1
-    return 1 if bad and doc["strict"] else 0
+    return 0
 
 
 if __name__ == "__main__":

@@ -99,7 +99,7 @@ Play
    give them? Follow every sent journey as a player would, from the giver's line and the journal alone, against
    quest-write §4 step 8 and dialogue-write section 4 Directions, walking it leg by leg on the world's data (`python3 -m
    tools.questform.directions facts FROM TO`, `python3 -m tools.questform.routes walk FROM TO --way road|marsh|water`)
-   and listing each place a walker would go wrong. Does `python3 -m tools.questform.directions check` (bookkeeping)
+   and listing each place a walker would go wrong. This paper read against the world's data is the whole check of directions; no agent walks them in the game. Does `python3 -m tools.questform.directions check` (bookkeeping)
    pass? Does the entry follow §3a.4 (the thing, the place and the obstacle; no menu of ways, lint B22; not too vague)?
    Does any mention of another route say only that there is one, with its carrier at or before that stage?
 8. Can the player say each prompt with what they know at that stage, and is each a sentence? Does every question a

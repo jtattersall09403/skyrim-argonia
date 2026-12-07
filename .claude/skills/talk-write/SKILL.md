@@ -26,7 +26,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
 
 ## The rules
 
-1. **Directions are routes, told the Morrowind way** (dialogue-write, "Directions as Morrowind gives them"). `talk.directions` answers what a stranger would ask this
+1. **Directions are routes, told the Morrowind way** (dialogue-write, "Directions as Morrowind gives them"). They are checked on paper against the world's data, never walked in the game. `talk.directions` answers what a stranger would ask this
    person the way to: the place's head and those who serve (trade, beds, food), and the ways out. The brief gives each as a route from the place's way in (`approaches.json`): the fixed things passed
    in order, what the person is by or the room they stay in, the road or water a way out follows and where it leads
    (a far place no way leads to is left out). Its landmarks carry the names the place gives them: a building by the

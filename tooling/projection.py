@@ -327,8 +327,19 @@ def load_pile(repo: Path = ROOT) -> dict:
                               "count": g.get("counts", {}).get(x),
                               "done_by": {k: sub(v) for k, v in (s.get("done") or {}).items()}})
     items += ask_items(repo)
+    dropped = dropped_items(repo)
+    items = [i for i in items if i["id"] not in dropped]
     d["items"] = items
     return d
+
+
+WORK_DROPPED = "docs/work-dropped.jsonl"
+
+
+def dropped_items(repo: Path) -> set[str]:
+    """Item ids taken out of the pile for good (tooling/work_status.py drop): counted in no total."""
+    f = repo / WORK_DROPPED
+    return {json.loads(x)["item"] for x in (f.read_text().splitlines() if f.exists() else []) if x.strip()}
 
 
 ASKS = "docs/asks.jsonl"

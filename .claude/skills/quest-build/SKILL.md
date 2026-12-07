@@ -35,7 +35,7 @@ The seed compiles every record that fits, builds every form into `plugin/Argonia
 makes every person of our places killable. The proving ground's stations are not in it: they
 are seeded alone into `ArgoniaProvingGround.esp` by `plugin.sh pg-test` and deployed only for a walk
 ([block-test](../../../docs/design/block-test.md)). The seed runs `python3 -m tools.questform proven` on every form:
-a shape no walk has proven is listed with the station to walk, and once the proven set is strict the seed refuses it.
+a shape no walk has proven is reported, never refused.
 
 - **The new world's quests are built apart**: `tooling/job_guard.sh run quests -- bash tools/ArgoniaPlugin/plugin.sh
   quests [ids]` compiles each record of `newworld/story/quests/`, lists every quest's refusal in one dry pass (fix
@@ -95,19 +95,18 @@ non-empty `.pex`. A changed script reaches the game only in a new game: an insta
 code and property values. A changed script drops out of the proven set the shapes of every station whose built records
 attach it, and a builder change those whose built records it changed; `plugin.sh pg-test` rekeys the stations on the
 new game files, and the stations it lists are walked again (below). A new operation gets its station in
-`tools/questform/provingground/stations.py` (`stations write`, `stations check`, `plugin.sh pg-test`), and no quest
-uses it before the owner has walked that station.
+`tools/questform/provingground/stations.py` (`stations write`, `stations check`, `plugin.sh pg-test`), and the quest that uses it is walked in the game.
 
 ### Proving a block
 
-A block is proved at the proving ground ([block-test](../../../docs/design/block-test.md)), never by a real quest's
-walk.
+The quest's own walk in the game is the proof of its blocks. A proving-ground station
+([block-test](../../../docs/design/block-test.md)) is made only to narrow down a fault a quest walk found and could not
+explain.
 
-1. **Before building a quest**, run `python3 -m tools.questform proven out/questform`. Each line gives a shape the
-   quest uses that is not proven and the station that proves it. Ask for those stations' walk before the quest's
-   own walk.
-2. **When the owner has walked**, fetch the `ArgoniaProof-*.log` files from the saves pool and run
-   `python3 -m tools.questform proven --record <logs>`. Commit `proven.json` with the logs' names.
+1. **Before building a quest**, run `python3 -m tools.questform proven out/questform`. It reports each shape the quest
+   uses that no walk has proven yet; it never refuses the quest. The quest's walk proves them.
+2. **When a quest walk has passed**, run `python3 -m tools.questform proven --quest-walk <form.json> "<walk sheet>"`.
+   After a station's walk, `python3 -m tools.questform proven --record <logs>` as before. Commit `proven.json`.
 3. **For each FAIL**, read its first mismatch and every check of that step in the log, and fix the block at its
    source: the builder, a generic script or the form's rules. Never fix it in the station. Then run
    `plugin.sh pg-test`, and the seed if quests use the block. Never run a world rebuild for this. Post the one
@@ -143,8 +142,7 @@ stand-in command that makes the game see that action (then the action itself don
 screen, and what is read from the state. `setstage` is used only where no stand-in exists; that row says "untested:
 setstage" and gives the trigger it skips. Where the step is itself the test (a person speaking first, a door or
 cage's prompt, a theft, finding a thing by looking, an exchange's order), the walker does it as a player would, by
-hand, with no console line; the row says so. The plan also lists the proving-ground stations that must be green first
-(`python3 -m tools.questform proven`). The lead orders the deploy and the walk; the lane never walks. The walker films
+hand, with no console line; the row says so. The directions a giver tells are not walked in the game: they were checked on paper against the world's data (quest-write §4 step 8, quest-review), and the walk plan has no row that follows them. The plan also lists the shapes no walk has proven yet (`python3 -m tools.questform proven`): this walk proves them. The lead orders the deploy and the walk; the lane never walks. The walker films
 the walk with `python3 -m tools.ingame.walkfilm start <walk id> --quest <quest code>` (a resumed walk with
 `--continue`, its parts joined into one film); the film reaches the progress dashboard's "Quest walks" group and the
 Atlas page of the place the quest starts in as the walk ends. The walk also takes the owed in-game checks of every place on its route

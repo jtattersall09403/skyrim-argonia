@@ -146,6 +146,7 @@ whatever is necessary, including overturning earlier rules."
 | 2026-12-05 (026308b93) | A station's proof was keyed by the builder's source, so any builder change sent every station back to a walk. | A builder change that leaves a station's records the same changes nothing. | keyed by the built records and scripts |
 | 2026-12-06, stands (3ebf88d16) | **Re-keying by difference**: a proof carries to new game files when the records differ only in fields a walk exercised (11 stations carried at once, ac524eca0). | | |
 
+| 2026-12-07 | A station for each block, walked before a quest used it, and a quest refused for a shape no station had walked. | The quest walk repeats the station (owner, chat 2026-12-07: "Why not just test it on the quest?"). | The quest walk is the proof (`proven --quest-walk`); a station is made only to narrow down a fault a quest walk could not explain; the check reports and never refuses; the open `station:*` items left the pile (`work_status.py drop`). |
 | 2026-12-06 | A proving-ground build of named stations failed on "no station covers" a shape, which only a build of every station can judge (3 runs). Now named, not failed, on a partial run. | | |
 
 | 2026-12-06, stands | Recording a hand walk with the fields it exercised now re-keys every other station by difference at once, so nobody has to remember to run it. | | |
@@ -289,6 +290,8 @@ the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and pr
 - One whole walk of everything at the end; a whole place re-walked after each fix.
 - Rebuilding the far view (LOD) with every change.
 - Keying a station's proof by the builder's source.
+- A station for every block before a quest may use it, and refusing a quest for an unwalked station.
+- An agent walking the directions people give in the game (they are checked on paper against the world's data).
 - Copying onto the play machine game files that no checked game files holds (`--quests-only`).
 - Proving a rule about what the game does with unit tests on our source alone.
 - Keying a build on what only its checks read.

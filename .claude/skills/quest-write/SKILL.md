@@ -309,7 +309,7 @@ The sections are those of [quest-record.md](quest-record.md) §2.
    listing the giver's topics in `lines`; how a way is told (the way on foot, the network's way, the rootworm, "ask
    there") is dialogue-write section 4 (Directions). Walk the
    journey first: `python3 -m tools.questform.directions facts FROM TO` gives the usual way and the way with most
-   walking, each leg with what a walker meets in order; open the studio's look view where a leg needs seeing. A road
+   walking, each leg with what a walker meets in order; open the studio's look view where a leg needs seeing. The check of a way is this paper walk and the fresh reviewer's, never a walk of the directions in the game. A road
    or way out the way relies on that has no sign at its spot is a signpost owed (a world patch, listed for the
    world-build lane). A send by paid travel gives the fare as a result of the line. Choose the way a sensible
    traveller would take, write it into `sends.routes` as your notes, and write the journal entry and the giver's

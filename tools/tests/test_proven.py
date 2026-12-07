@@ -19,10 +19,10 @@ def test_shapes_of_a_station_form():
 
 
 def test_report_mode_never_refuses(capsys):
-    doc = {"strict": False, "shapes": {}}
+    doc = {"shapes": {}}
     bad = proven.faults(_form(), doc)
-    assert bad and all("walk station" in b for b in bad)
-    assert any("trigger.take:thing@outside is not proven: walk station pg03" in b for b in bad)
+    assert bad and all("walk it in the quest" in b for b in bad)
+    assert any("trigger.take:thing@outside is not proven: walk it in the quest, or station pg03" in b for b in bad)
 
 
 import struct
@@ -72,7 +72,7 @@ def _proven(doc, shape, repo):
 def test_a_builder_change_with_the_same_output_stales_nothing(state):
     st, repo, esp = state
     proven.note_build(esp, ["pg01", "pg03"], repo)
-    doc = {"strict": True, "shapes": {}}
+    doc = {"shapes": {}}
     proven.record_hand("pg01", "stills 1", doc, repo)
     s = stations_first("pg01")
     assert _proven(doc, s, repo) and doc["shapes"][s]["esp_sha"]
@@ -85,7 +85,7 @@ def test_a_builder_change_with_the_same_output_stales_nothing(state):
 def test_a_change_to_one_stations_output_stales_that_station_only(state):
     st, repo, esp = state
     proven.note_build(esp, ["pg01", "pg03"], repo)
-    doc = {"strict": True, "shapes": {}}
+    doc = {"shapes": {}}
     proven.record_hand("pg01", "stills 1", doc, repo)
     proven.record_hand("pg03", "stills 3", doc, repo)
     new = st / "new.esp"
@@ -98,7 +98,7 @@ def test_a_change_to_one_stations_output_stales_that_station_only(state):
 def test_a_script_change_stales_only_the_stations_attaching_it(state):
     st, repo, esp = state
     proven.note_build(esp, ["pg01", "pg03"], repo)
-    doc = {"strict": True, "shapes": {}}
+    doc = {"shapes": {}}
     proven.record_hand("pg01", "stills 1", doc, repo)
     proven.record_hand("pg03", "stills 3", doc, repo)
     (repo / "papyrus/ARG_AliasEffects.psc").write_text("alias 2")
@@ -109,7 +109,7 @@ def test_an_old_proof_is_rekeyed_only_from_the_kept_file_it_was_walked_on(state)
     st, repo, esp = state
     proven.note_build(esp, ["pg01"], repo)
     s = stations_first("pg01")
-    doc = {"strict": False, "shapes": {s: {"hash": "old", "station": "pg01", "log": "hand: plugin aaaaaaaaaaaa, stills"},
+    doc = {"shapes": {s: {"hash": "old", "station": "pg01", "log": "hand: plugin aaaaaaaaaaaa, stills"},
                                        "x": {"hash": "old", "station": "pg01", "log": "hand: plugin bbbbbbbbbbbb"}}}
     assert proven.rekey(doc, st / "proof", repo) == [s]
     assert _proven(doc, s, repo) and doc["shapes"]["x"]["hash"] == "old"
@@ -119,20 +119,20 @@ def stations_first(station):
     return next(x for x in stations.STATIONS if x["id"] == station)["covers"][0]
 
 
-def test_record_never_turns_strict_and_a_failed_walk_proves_nothing(tmp_path):
-    doc = {"strict": False, "shapes": {}}
+def test_a_failed_walk_proves_nothing(tmp_path):
+    doc = {"shapes": {}}
     log = tmp_path / "ArgoniaProof-pg05-x.log"
     log.write_text("pg05 FAIL Step 2 (open her chest): objective 20 should be shown, but it is hidden.\n")
     assert proven.record([log], doc) == []
-    assert doc == {"strict": False, "shapes": {}}
+    assert doc == {"shapes": {}}
     log.write_text("pg11a PASS pg11a\n")
     assert proven.record([log], doc) == ["pg11"]
-    assert doc["strict"] is False and "trigger.quest_stage" in doc["shapes"]
+    assert "trigger.quest_stage" in doc["shapes"]
 
 
 def test_a_log_never_proves_a_station_with_steps_judged_by_eye(tmp_path):
     assert proven.eye_steps("pg42") and not proven.eye_steps("pg11")
-    doc = {"strict": False, "shapes": {}}
+    doc = {"shapes": {}}
     log = tmp_path / "ArgoniaProof-pg42-x.log"
     log.write_text("pg42 PASS pg42\n")  # an older recorder said PASS over steps it could not read
     assert proven.record([log], doc) == [] and doc["shapes"] == {}
@@ -150,7 +150,7 @@ def test_no_station_step_only_restates_what_it_waits_on():
 
 
 def test_a_hand_pass_names_its_evidence(tmp_path):
-    doc = {"strict": False, "shapes": {}}
+    doc = {"shapes": {}}
     covers = proven.record_hand("pg20", "film 2026-12-05-proving-ground, stills 2101 2102", doc)
     assert "trigger.arrive:marker@outside" in covers
     assert doc["shapes"]["trigger.arrive:marker@outside"]["log"].startswith("hand: film")
@@ -163,7 +163,7 @@ def test_the_main_quest_records_are_read_and_their_stations_named(state):
     proven.note_build(state[2], ["pg18"])
     by = proven.record_shapes(["MN01"])
     assert list(by) == ["MN01"] and "result.character_menu" in by["MN01"]
-    doc = {"strict": False, "shapes": {}}
+    doc = {"shapes": {}}
     lines = proven.records_report(doc, ["MN01"])
     assert lines[0].startswith("MN01: 0 of ")
     assert any("result.character_menu: walk pg18" in ln for ln in lines)
@@ -171,13 +171,21 @@ def test_the_main_quest_records_are_read_and_their_stations_named(state):
     assert any(ln.strip() == "proven     result.character_menu (pg18)" for ln in proven.records_report(doc, ["MN01"]))
 
 
-def test_main_refuses_only_when_strict(tmp_path, monkeypatch):
+def test_main_reports_and_never_refuses_a_quest_for_an_unwalked_station(tmp_path, monkeypatch):
     p = tmp_path / "proven.json"
-    p.write_text(json.dumps({"strict": False, "shapes": {}}))
+    p.write_text(json.dumps({"shapes": {}}))
     monkeypatch.setattr(proven, "PROVEN", p)
     assert proven.main([str(FORMS / "pg03.json")]) == 0
-    p.write_text(json.dumps({"strict": True, "shapes": {}}))
-    assert proven.main([str(FORMS / "pg03.json")]) == 1
+
+
+def test_a_quest_walk_proves_its_shapes_and_the_check_stops_listing_them(tmp_path):
+    form = json.loads((FORMS / "pg03.json").read_text())
+    doc = {"shapes": {}}
+    assert proven.faults(form, doc)
+    got = proven.record_quest_walk(form, "walk sheet 2026-12-07", doc)
+    assert got and not proven.faults(form, doc)
+    with pytest.raises(SystemExit, match="evidence"):
+        proven.record_quest_walk(form, " ", doc)
 
 
 def test_the_site_check_finds_a_margin_cell_and_a_near_place(tmp_path):
@@ -238,7 +246,7 @@ def test_a_check_over_no_quest_fails(tmp_path):
 
 
 def test_a_hand_pass_may_record_shape_by_shape(tmp_path):
-    doc = {"strict": False, "shapes": {}}
+    doc = {"shapes": {}}
     assert proven.record_hand("pg20", "still 2101", doc, only=["trigger.arrive:marker@outside"]) == [
         "trigger.arrive:marker@outside"]
     assert list(doc["shapes"]) == ["trigger.arrive:marker@outside"]
@@ -271,7 +279,7 @@ def _by_diff(snam=b"a", data=b"1"):
 def test_a_proof_is_rekeyed_by_diff_only_over_fields_a_walk_on_the_new_build_exercised(state):
     st, repo, esp = state
     esp.write_bytes(_esp(_by_diff()))
-    doc = {"strict": False, "shapes": {}}
+    doc = {"shapes": {}}
     proven.record_hand("pg01", "stills 1", doc, repo)
     proven.record_hand("pg03", "stills 3", doc, repo)
     new = st / "proof/ArgoniaProvingGround-bbbbbbbbbbbb.esp"
@@ -294,7 +302,7 @@ def test_a_proof_is_rekeyed_by_diff_only_over_fields_a_walk_on_the_new_build_exe
 def test_a_field_no_walk_exercised_or_a_changed_script_sends_the_station_to_be_walked(state):
     st, repo, esp = state
     esp.write_bytes(_esp(_by_diff()))
-    doc = {"strict": False, "shapes": {}}
+    doc = {"shapes": {}}
     proven.record_hand("pg03", "stills 3", doc, repo)
     new = st / "proof/ArgoniaProvingGround-cccccccccccc.esp"
     new.write_bytes(_esp(_by_diff(snam=b"b", data=b"2")))
@@ -308,7 +316,7 @@ def test_a_field_no_walk_exercised_or_a_changed_script_sends_the_station_to_be_w
     proven.note_exercised(doc, new, "pg01", ["CONT.SNAM"])
     (repo / "papyrus/ARG_AliasEffects.psc").write_text("alias 2")
     esp.write_bytes(_esp(_by_diff() + [("QUST", "ARG_PG_PG03", _sub("VMAD", b"ARG_AliasEffects"))]))
-    doc2 = {"strict": False, "shapes": {}}
+    doc2 = {"shapes": {}}
     (repo / "papyrus/ARG_AliasEffects.psc").write_text("alias 1")
     proven.record_hand("pg03", "stills 3", doc2, repo)
     (repo / "papyrus/ARG_AliasEffects.psc").write_text("alias 2")
@@ -331,7 +339,7 @@ def test_a_persons_template_flags_are_told_apart_from_the_rest_of_its_acbs():
 def test_a_hand_walk_with_fields_carries_the_other_stations_by_diff(monkeypatch, capsys):
     """Recording a hand walk with the fields it exercised runs the re-key by diff at once; nothing else is walked."""
     saved = []
-    monkeypatch.setattr(proven, "load", lambda: {"shapes": {}, "strict": False})
+    monkeypatch.setattr(proven, "load", lambda: {"shapes": {}})
     monkeypatch.setattr(proven, "save", lambda doc: saved.append(doc))
     monkeypatch.setattr(proven, "record_hand", lambda st, ev, doc, only=None: ["s1"])
     monkeypatch.setattr(proven, "note_exercised", lambda *a: None)
@@ -365,7 +373,7 @@ def test_a_hand_pass_is_recorded_against_the_staged_plugin_never_a_later_partial
     part = st / "proof/ArgoniaProvingGround-bbbbbbbbbbbb.esp"
     part.write_bytes(_esp([("QUST", "ARG_PG_PG03", b"VMADARG_AliasEffects")]))
     (st / "proof/latest.json").write_text(json.dumps({"esp": str(part)}))
-    doc = {"strict": True, "shapes": {}}
+    doc = {"shapes": {}}
     proven.record_hand("pg01", "stills 1", doc, repo)
     assert {r["esp"] for r in doc["shapes"].values()} == {esp.name}
     # a plugin that does not hold the station is refused, whichever it is

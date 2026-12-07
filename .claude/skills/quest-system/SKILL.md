@@ -37,12 +37,13 @@ see it; no music or weather; nothing built or moved in the world; no script of a
 need one is rewritten: [principles/general.md](../quest-write/principles/general.md) "What a quest may use" gives
 the way each such dramatic job is done inside the ceiling.
 
-**Every block is proven in the engine at the proving ground** ([block-test](../../../docs/design/block-test.md)):
-a small station for each shape a quest uses, walked by the owner on a new game, its steps recorded. A quest is built
-only from proven shapes (`python3 -m tools.questform proven`), and a changed builder or script sends its shapes back
-to their station.
+**Every block is proven in the engine by a walk.** The quest walk in the game is the proof: a shape counts as proven
+when a quest walk has passed using it (`python3 -m tools.questform proven --quest-walk`). A proving-ground station
+([block-test](../../../docs/design/block-test.md)) is made only to narrow down a fault a quest walk found and could not
+explain; a station that has passed proves its shapes too. Nothing refuses a quest for a shape no station has walked:
+`python3 -m tools.questform proven` reports them.
 
-**The added blocks, all built and open to any quest** once each is proven at its station
+**The added blocks, all built and open to any quest** once each is proven by a walk
 ([blocks](../../../docs/design/blocks.md), "Blocks approved, all built"):
 
 - a choice on a message box's buttons, each button setting a stage;

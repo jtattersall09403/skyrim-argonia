@@ -17,8 +17,7 @@ names is the one write), `git add`/`commit`/`stash`/`checkout`/`reset`, or run b
 - Several plausible answers: list each with evidence and say which the tree supports. Not found: one line saying
   what you searched, after opening the home table for that record type, not only docs prose.
 - Batch independent commands; never re-read a file.
-- Answer first; no preamble, hedges or suggestions; each fact once; at most 25 lines (the brief's report path
-  takes the full notes; `mkdir -p` its folder). For a coverage brief end with
+- Answer first; no preamble, hedges or suggestions; each fact once; the return is a few words (owner, chat 2026-12-07; this overrides every other rule on message style): verdict, item, sha or path; a shortfall is the word SHORT and its item; every detail lives in the report path, a ledger or a file (the brief's report path takes the full notes; `mkdir -p` its folder). For a coverage brief end with
   `Covered: <folders walked> · Skipped: <not walked and why>`.
 - Hand off at 100k context.
 

@@ -18,6 +18,9 @@
                                                     --redo `landed` and `deployed` too); never a new item
     python3 tooling/work_status.py merge ask:<slug> --into ask:<earlier> --evidence "<why>"
                                                     an ask that is the same work as an earlier one: counted once
+    python3 tooling/work_status.py drop <item> --evidence "<why>"
+                                                    an item that is no longer work: taken out of every total
+                                                    (docs/work-dropped.jsonl), its marks kept as history
     python3 tooling/work_status.py list [category]      each item of the pile with its state
     python3 tooling/work_status.py quests <built|deployed> <quest id...> --evidence "<the job>"
                                                     what the tools mark themselves: each quest's step done (plugin.sh
@@ -165,9 +168,19 @@ def commit_mark(label: str, paths: list[str], repo: Path = P.ROOT) -> bool:
     return r.returncode == 0
 
 
+def drop(item: str, why: str, repo: Path = P.ROOT) -> dict:
+    """An item that is no longer work leaves the pile: counted in no total."""
+    if item not in {i["id"] for i in P.load_pile(repo)["items"]} or not why.strip():
+        raise SystemExit("work_status: drop <item of the pile> --evidence <why>")
+    row = {"item": item, "why": why.strip(), "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    with (repo / P.WORK_DROPPED).open("a") as h:
+        h.write(json.dumps(row) + "\n")
+    return row
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", choices=("start", "done", "open", "list", "quests", "add", "deployed", "reopen", "merge"))
+    ap.add_argument("verb", choices=("start", "done", "open", "list", "quests", "add", "deployed", "reopen", "merge", "drop"))
     ap.add_argument("--into", default="")
     ap.add_argument("--redo", action="store_true", help="reopen: the cure must be made again (landed, deployed too)")
     ap.add_argument("item", nargs="?")
@@ -196,6 +209,10 @@ def main(argv=None) -> int:
     if a.verb == "merge":
         print(json.dumps(merge(a.item or "", a.into, a.evidence)))
         commit_mark(f"{a.item} merged into {a.into}", [P.ASKS_MERGED])
+        return 0
+    if a.verb == "drop":
+        print(json.dumps(drop(a.item or "", a.evidence)))
+        commit_mark(f"{a.item} dropped", [P.WORK_DROPPED])
         return 0
     if a.verb == "deployed":
         if not a.item:

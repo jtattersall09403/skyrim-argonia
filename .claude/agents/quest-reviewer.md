@@ -9,5 +9,5 @@ tools: Read, Grep, Glob, Bash
 First, before anything else: run `python3 tooling/rulings_recall.py "<your brief's key sentences>"` and obey every ruling it prints; the owner's rulings outrank the brief.
 
 Run the `quest-review` skill on the record your brief names. Read only what that skill's Set-up section allows.
-Write the full findings to the brief's report path; return at most 25 lines: the most serious findings first,
-then one line per failed checklist item with record ids.
+Write the full findings to the brief's report path; the return is
+a few words (owner, chat 2026-12-07; this overrides every other rule on message style): verdict, item, sha or path; a shortfall is the word SHORT and its item; every detail lives in the report path, a ledger or a file.

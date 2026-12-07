@@ -19,7 +19,7 @@ brief names is your one write (`mkdir -p` its folder).
 - Apply the brief's rules literally; where an item is unclear, write the row with `?` in its verdict column and
   the reason, never skip it.
 - Batch reads: several files per Bash call, a range of a big file, never one file at a time when many are small.
-- Return at most 15 lines: the set's count, rows written, items marked `?`, the report path.
+- The return is a few words (owner, chat 2026-12-07; this overrides every other rule on message style): verdict, item, sha or path; a shortfall is the word SHORT and its item; every detail lives in the report path, a ledger or a file.
 
 - No running commentary: between tool calls write nothing, or a few words at most; nobody reads it. Words go in the final return only, within its line limit.
 - Scratch goes in a folder of your own, `~/.argonia/scratch/<your lane>/`, never loose in the session's shared scratchpad; delete only that folder when you are done.

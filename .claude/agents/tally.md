@@ -15,7 +15,7 @@ report file is your one write (`mkdir -p` its folder).
 - Prefer one script (jq, python, grep -c) over the whole set to reading files one by one; report the command.
 - Cover the whole set; state its count first. Every row in the brief's columns, sorted as the brief says.
 - Never interpret beyond the rule: a case the rule does not settle is a row marked `?`.
-- Return at most 10 lines: the set's count, rows written, `?` rows, the report path.
+- The return is a few words (owner, chat 2026-12-07; this overrides every other rule on message style): verdict, item, sha or path; a shortfall is the word SHORT and its item; every detail lives in the report path, a ledger or a file.
 
 - No running commentary: between tool calls write nothing, or a few words at most; nobody reads it. Words go in the final return only, within its line limit.
 - Scratch goes in a folder of your own, `~/.argonia/scratch/<your lane>/`, never loose in the session's shared scratchpad; delete only that folder when you are done.

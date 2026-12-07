@@ -9,12 +9,9 @@ is counted in Skyrim.esm where [quest-block-precedent](../research/skyrim/quest-
 [quest-form-engine-facts](../research/skyrim/quest-form-engine-facts.md) gives it (decision 0034).
 
 Because every quest is built from the same blocks by the same builder, a block's shape proven in game is proven for
-every quest built in that shape. Each shape is proven at the proving ground ([block-test](block-test.md)): a station
-per shape, or per pair of shapes that meet in real quests, hand-driven in game by an agent on a new game, who reads the
-recorder's log and the screen for each result and loops cure-and-retry until it passes; a passed shape enters the proven set at the hash of the builder and scripts it is built
-from, and a quest is built only from proven shapes. A quest needing anything outside these blocks is rewritten (the
+every quest built in that shape. Each shape is proven by a walk in the game: the quest walk is the proof, and a proving-ground station ([block-test](block-test.md)) is made only to narrow down a fault a quest walk found and could not explain, hand-driven by an agent on a new game, who reads the recorder's log and the screen for each result and loops cure-and-retry until it passes; a shape a quest walk or a station has passed enters the proven set, and nothing refuses a quest for a shape no station has walked. A quest needing anything outside these blocks is rewritten (the
 dramatic jobs table in [principles/general.md](../../.claude/skills/quest-write/principles/general.md)); a new block
-is a change to the form, the builder, the reader and the paper game together, with its station at the proving ground.
+is a change to the form, the builder, the reader and the paper game together, with the quest walk that proves it.
 
 ## Triggers: what moves a stage
 
@@ -129,7 +126,7 @@ typed: a person on the winning navmesh (`plugin.sh inspect navnear`), a thing on
 
 The owner approved these six on 2026-11-13 and opened them to any quest on 2026-11-16 (the "Only for" column is
 where each was first asked for), and ten more below. Each is a change to the form, the builder, the reader and the
-paper game together, with its station at the proving ground, which an agent walks before a quest uses it.
+paper game together, with the quest walk that proves it (a station only to narrow down a fault that walk could not explain).
 
 Every one is in the form, with its station (block-test.md) and its recipe below: the ending with no speakers, the
 ending scene with speakers, the choice, the kill, the arrival, the name, the fight to a yield, the fade and the fade
@@ -167,8 +164,7 @@ before its first use. The middle column is where each was first asked for:
 
 ## How each approved block is built
 
-The recipe each approved block is built to, from how Skyrim's own quests build the same thing. Each is still proven once
-at its block-test station before a quest uses it; the station is named in the block test's walk note. What every
+The recipe each approved block is built to, from how Skyrim's own quests build the same thing. Each is proven by a quest walk that uses it; the block test's walk note names the station that narrows down a fault. What every
 block shares: the work runs in a stage's rows or an alias event, never in a script of the quest's own; conditions are
 only ever AND-ed (a row with the OR flag binds to the row after it before the ANDs around it, so an "A or B" is two
 lines, never an OR row); a reused vanilla spell or effect is checked for conditions that tie it to its own quest

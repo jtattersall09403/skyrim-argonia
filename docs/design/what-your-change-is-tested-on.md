@@ -44,7 +44,8 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
 ## A quest, a quest form, a line, a proving-ground station or the quest builder
 
 A change to any of these is finished only when you have made the quest files in your own tree and run the quest
-checks on them: `tooling/check_my_quests.sh` (under tooling/job_guard.sh). It prints one row a quest (read back from
+checks on them: `tooling/check_my_quests.sh` (under tooling/job_guard.sh). A shape no station has walked never fails
+them: the quest walk in the game is the proof (`python3 -m tools.questform proven` reports such shapes). It prints one row a quest (read back from
 the built files, matching its design) and one for the whole set (seed, talk, quest records, placements, every quest
 starts, core holds, speaks first), the same rows as the table the game files are judged on. Every row must read ok.
 - A change that adds a quest's topic, line, branch, package or ref needs new form ids. `check_my_quests.sh` gives them

@@ -31,5 +31,5 @@ route that ends "ask again" by a line that sends the player on to ask at a named
 say how far in words.
 
 The corpus is private: quoted lines go only to the report path, under `$ARGONIA_PRIVATE`, and never into a
-committed file. Write the report first, then return at most 25 lines: a heading per topic, then
-`id | race/sex | band | text — why (at most 8 words)`.
+committed file. Write the report first, each topic with a heading, then
+`id | race/sex | band | text — why (at most 8 words)` rows; return only its path and the count.

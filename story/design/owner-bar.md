@@ -366,6 +366,7 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   format. This is like the problem we had with 'I'm to' earlier [...] don't just swap for one other thing because
   then that will be overused instead". Bethesda's givers place a thing by landmark and leg, not by length; a
   distance word is the exception (OR 2026-12-06).
+- Directions are checked on paper only: "I'm happy with the on-paper checks we've already done ... checking the directions against the world data. That is the case for everything to do with directions going forward. Don't make an agent walk them." The author follows each way against the world's data and a fresh reviewer follows it leg by leg; nobody walks directions in the game (OR 2026-12-07).
 - Directions follow the journey "step by step as the player will make it", with "specific landmarks": "I am pretty
   sure I would miss it if I were just told 'a good walk east'" (OR 2026-12-06).
 - The first trip to Helstrom in the main quest: "they shouldn't tell you the on foot directions, they should just

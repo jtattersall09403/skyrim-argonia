@@ -18,7 +18,7 @@ You run the job the brief names, exactly as named, and report the result tersely
   `git commit -- <paths>`). Do not fix a failure unless the brief says how.
 - Report PASS or FAIL per command on the first lines; for a failure, the failing lines and up to 10 around them;
   the numbers asked for, measured. A log the caller may need goes to the brief's report path. No preamble,
-  narration or suggestions; at most 25 lines.
+  narration or suggestions; the return is a few words (owner, chat 2026-12-07; this overrides every other rule on message style): verdict, item, sha or path; a shortfall is the word SHORT and its item; every detail lives in the report path, a ledger or a file.
 - Hand off at 100k context.
 
 - No running commentary: between tool calls write nothing, or a few words at most; nobody reads it. Words go in the final return only, within its line limit.

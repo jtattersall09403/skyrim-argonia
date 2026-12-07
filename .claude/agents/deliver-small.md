@@ -20,7 +20,7 @@ cause is in another system. Returning early is correct, never a failure.
 - Read, search and run your tests directly: only the tests the change reaches; never a full run unless the brief names a deploy or a phase's close (`make check-all WHY=deploy|phase-close`). Prose or images you must judge go to a `reader`.
 - Each turn re-reads your context: batch what you know you need as parallel calls.
 - At the context marker (300k) commit what is green and write the hand-off note.
-- Report path: the brief's; the return is at most 25 lines. Numbers and test output, never an unmeasured claim.
+- Report path: the brief's; the return is a few words (owner, chat 2026-12-07; this overrides every other rule on message style): verdict, item, sha or path; a shortfall is the word SHORT and its item; every detail lives in the report path, a ledger or a file. Numbers and test output, never an unmeasured claim.
 - Commit only your paths, by pathspec: `git pull --rebase`, then `git commit -- <paths>`.
 - Long jobs: `tooling/job_guard.sh run <name> -- <cmd>` in the background, then `tooling/job_guard.sh wait <name>`; never `sleep` or poll.
 - Scratch goes in a folder of your own, `~/.argonia/scratch/<your lane>/`, never loose in the session's shared scratchpad (every agent of the session is handed that one folder, and clearing it deletes the others' work). Before returning: delete that folder of yours, nothing else, and leave your worktree clean and committed (no uncommitted or untracked file); when its lane check is green (`make land GATE_BASE=origin/main`) land it yourself with `tooling/land.sh <worktree>`.

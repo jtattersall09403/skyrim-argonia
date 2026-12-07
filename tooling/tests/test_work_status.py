@@ -57,3 +57,18 @@ def test_an_ask_enters_the_pile_with_its_steps_and_is_counted(tmp_path):
     assert list(its) == ["ask:homes:landed", "ask:homes:deployed", "ask:homes:seen", "ask:tidy:landed"]
     assert [its[k]["like"] for k in list(its)[:3]] == [None, "with_deploy", "per_check"]   # landing has no measured kind
     assert all(i["category"] == "ask" for i in its.values()) and its["ask:homes:landed"]["added"] > 0
+
+
+def test_a_dropped_item_leaves_the_pile_and_needs_a_reason(tmp_path, monkeypatch):
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "tooling").mkdir()
+    (tmp_path / "tooling" / "work_pile.json").write_text(json.dumps({"categories": [], "groups": [
+        {"category": "quest", "each": ["pg01", "pg02"], "steps": [{"id": "station:{x}", "what": "proof {x}"}]}]}))
+    assert [i["id"] for i in W.P.load_pile(tmp_path)["items"]] == ["station:pg01", "station:pg02"]
+    try:
+        W.drop("station:pg01", " ", tmp_path)
+        assert False
+    except SystemExit:
+        pass
+    W.drop("station:pg01", "owner, chat 2026-12-07: quest walk is the proof", tmp_path)
+    assert [i["id"] for i in W.P.load_pile(tmp_path)["items"]] == ["station:pg02"]

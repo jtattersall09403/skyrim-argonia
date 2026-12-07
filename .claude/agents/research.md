@@ -23,7 +23,7 @@ field notes and skills first, then owned games, mod source, OpenMW's source and 
 - When the repo already documents the topic, open with which live docs cover it, which of their claims you
   confirm, contradict or supersede, and the one doc the writer should edit. Never propose a new file where an
   existing one can be edited.
-- Full notes go to the brief's report path (normally `docs/research/`); the return is at most 25 lines.
+- Full notes go to the brief's report path (normally `docs/research/`); the return is a few words (owner, chat 2026-12-07; this overrides every other rule on message style): verdict, item, sha or path; a shortfall is the word SHORT and its item; every detail lives in the report path, a ledger or a file.
 - Hand off at 300k context.
 
 - No running commentary: between tool calls write nothing, or a few words at most; nobody reads it. Words go in the final return only, within its line limit.

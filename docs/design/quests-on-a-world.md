@@ -192,7 +192,7 @@ choice with a topic per reply; a line offers only what its result delivers, and 
 refuses. A prompt is a sentence the player would say with what they know. A stage that sends the player elsewhere has its `sends` (quest-form.md, "Directions"): the giver tells the way as
 it is walked, by landmarks and legs (a far place by the travel network and on foot, or the network alone with the
 reason said), and the journal writes it down; the author walks each journey on `python3 -m tools.questform.directions
-facts FROM TO` and the reviewer follows the written way on the world's data. A minor place is told as its major place
+facts FROM TO` and the reviewer follows the written way on the world's data. That paper check is the whole check of directions: nobody walks them in the game. A minor place is told as its major place
 and "ask there", whose people tell the rest ([blocks](blocks.md), "Ask around"); a person named at a place is a topic of
 most of its people ([blocks](blocks.md), "Ask for a person"). Journal entries tell one step each, in the
 first person and the past tense, only what the player has done; objectives are imperatives with a target. Every

@@ -19,8 +19,10 @@ walked it, so the eleven built quests rested on no proof from the engine. The te
 So three things are now true together:
 
 - every quest is built only from the builder's shapes;
-- each shape carries recorded proof from a walk on a new game;
-- a quest that uses a shape without that proof is refused.
+- each shape carries recorded proof from a walk in the game: the walk of a quest that uses it, or of a station;
+- a quest that uses a shape no walk has proven is reported, never refused; its own walk is the proof.
+
+A station is made only to narrow down a fault a quest walk found and could not explain (owner, chat 2026-12-07).
 
 ## Shapes
 

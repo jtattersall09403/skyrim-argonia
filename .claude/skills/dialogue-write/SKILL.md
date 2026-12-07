@@ -172,7 +172,7 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   0) wording are written only where the brief marks the line "after a regard change". All three wordings state the
   same facts and make the same commitment as the line's `sets`; only manner and length differ. Length follows
   warmth: cool is short, only warm is chatty.
-- **Directions as Morrowind gives them.** Bethesda's givers place a thing by landmark and leg, not by length. A way
+- **Directions as Morrowind gives them.** (Checked on paper against the world's data, never walked in the game.) Bethesda's givers place a thing by landmark and leg, not by length. A way
   is told by what the player will see as they walk it: where to leave, the road, path, shore or river and where it
   goes, each fork and which arm of its signpost to take, bridges and fords, streams and which way they run, buildings
   and ruins in sight and which side of the road or water they stand on, and the landmark that says you are there.
