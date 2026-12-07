@@ -84,6 +84,8 @@ LOGS = ("edits", "timelog.jsonl")
 
 
 def places_of(paths: list[str]) -> list[str]:
+    if str(REPO) not in sys.path:
+        sys.path.insert(0, str(REPO))
     from tools.places.check import OWED_LISTS   # a built check's owed list: that check reads it, no draft check does
     skip = set(LOGS) | set(OWED_LISTS.values())
     out = set()
