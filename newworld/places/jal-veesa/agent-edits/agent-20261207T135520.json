@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261207T135520",
+ "place_id": "jal-veesa",
+ "name": "F029: the dragonfly spawner seated 60 over the ground where it now stands",
+ "at": "2026-12-07T13:55:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK170PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86100.0,
+     175800.0,
+     587.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86100.0,
+     175800.0,
+     576.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 48.25
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T13:55:20Z"
+  }
+ ]
+}
