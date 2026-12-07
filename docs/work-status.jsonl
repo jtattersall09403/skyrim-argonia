@@ -161,3 +161,4 @@
 {"item": "ask:banners-only-for-their-owners", "state": "start", "by": "banners-owner lane: rule, check, banner-make skill, Xeech-Leel banner", "evidence": "banners-owner lane: rule, check, banner-make skill, Xeech-Leel banner", "at": "2026-12-07T18:45:13Z"}
 {"item": "fault:helstrom:F063", "state": "start", "by": "quest walk cures agent", "evidence": "quest walk cures agent", "at": "2026-12-07T21:51:39Z"}
 {"item": "fault:helstrom:F064", "state": "start", "by": "quest walk cures agent", "evidence": "quest walk cures agent", "at": "2026-12-07T21:51:59Z"}
+{"item": "fault:outpost-m13-m65:F017", "state": "start", "by": "quest walk cures agent", "evidence": "quest walk cures agent", "at": "2026-12-07T21:52:12Z"}
