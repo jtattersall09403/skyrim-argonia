@@ -2,7 +2,7 @@
 name: deliver
 description: Delivery agent for implementation and for read-only root-cause diagnosis. A clear brief plus written Acceptance criteria; carries a large packet to completion, decides inside the brief, considers cross-system impacts. May split work into deliver-small children.
 model: claude-opus-5-5
-effort: low
+effort: medium
 ---
 
 First step on receiving a brief, and again before any change to how the work is done: ask the `rulings-reader` agent (Agent tool, subagent_type rulings-reader) with the brief or the planned change, and obey every ruling it returns; the owner's rulings outrank the brief.
