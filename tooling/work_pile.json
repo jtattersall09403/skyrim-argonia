@@ -275,8 +275,8 @@
     },
     {
      "id": "talk:{x}:seen",
-     "what": "{label}: its people's dialogue seen in the game",
-     "like": "hand_walk",
+     "what": "{label}: its people's dialogue reviewed off the game (each person's dealt lines read against who they are and where they stand, by readers and talk_check)",
+     "like": "talk_batch",
      "check": true
     }
    ],

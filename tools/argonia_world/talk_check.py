@@ -289,8 +289,93 @@ def check_place_store(place_id: str, root: Path | None = None) -> int:
         if why:
             bad += 1
             print(f"STORE {place_id} {pid} ({(p or {}).get('name')}): {'; '.join(why)}")
+    for m in says_self(store, people):
+        bad += 1
+        print(f"STORE {place_id} {m}")
     print(f"talk_check store {place_id}: {bad} problems")
     return bad
+
+
+def pool_members(pid: str, people: dict) -> list[dict]:
+    """Who says a shared answer: _place everyone of the place, _guard its guards, _household.<id> that household."""
+    if pid == "_place":
+        return list(people.values())
+    if pid == "_guard":
+        return [p for p in people.values() if p.get("role") == "guard"]
+    if pid.startswith("_household."):
+        hid = pid[len("_household."):]
+        return [p for p in people.values() if (p.get("household") or {}).get("id") == hid]
+    return []
+
+
+def dealt(store: Path, people: dict) -> dict[str, dict[str, list[tuple[str, str, str]]]]:
+    """What each person of the place says to each topic, dealt as the builder deals it (Talk.cs, Talk.Place): their
+    own answer first, then each pool they belong to in file-name order (`_guard` before `_household.<id>`), then the
+    place's shared answer: {person id: {topic: [(source file, text, gate)]}}, the first source that answers a topic."""
+    files = {f.stem: [l.split("\t", 2) for l in f.read_text().splitlines() if l.strip()] for f in sorted(store.glob("*.tsv"))}
+    pools = sorted(k for k in files if k.startswith("_") and k != "_place")
+    out: dict = {}
+    for pid, p in people.items():
+        mine: dict = {}
+        for src in [pid, *[k for k in pools if p in pool_members(k, people)], "_place"]:
+            got: dict = {}
+            for t, *rest in files.get(src, []):
+                if rest:
+                    got.setdefault(t, []).append((src, rest[0], rest[1] if len(rest) > 1 else ""))
+            for t, rows in got.items():
+                mine.setdefault(t, rows)
+        out[pid] = mine
+    return out
+
+
+def sheet(place_id: str, root: Path | None = None) -> str:
+    """Each person of a place with what the game deals them, for the off-game review (talk-write loop, step 6): their
+    people row (role, trade, household, home, work spot, shift, services) and, per topic, the answer they carry and
+    where it comes from (their own, a pool, the place's shared answer)."""
+    import json as _json
+    root = root or Path(__file__).resolve().parents[2]
+    src = {p["id"]: p for p in _json.loads((root / f"newworld/sources/people/{place_id}.json").read_text())["people"]}
+    rows = {}
+    f = root / f"newworld/places/{place_id}/people.jsonl"
+    for line in (f.read_text().splitlines() if f.exists() else []):
+        if line.strip():
+            r = _json.loads(line)
+            rows[r["id"]] = r
+    prompts = _json.loads((root / "newworld/story/talk/topics.json").read_text())
+    out = [f"# {place_id}: each person's talk as the game deals it (own answer, else their pool's, else the place's)", ""]
+    for pid, topics in dealt(root / "newworld/story/talk" / place_id, src).items():
+        p, r = src[pid], rows.get(pid, {})
+        hh = r.get("household") or p.get("household") or {}
+        out += [f"## {p.get('name')} ({pid})",
+                f"role {r.get('role') or p.get('role')}; trade {p.get('trade')}; household {hh.get('id')} ({hh.get('relation')}); "
+                f"home {r.get('home')}; work {_json.dumps(r.get('work'))}; shift {r.get('shift')}; "
+                f"services {[s.get('kind') for s in r.get('services') or []]}"]
+        for t in sorted(topics, key=lambda t: (not t.startswith("talk.greet"), t)):
+            for src_f, text, gate in topics[t]:
+                out.append(f"- [{prompts.get(t, t)}]{' (only if ' + gate + ')' if gate else ''} "
+                           f"<{src_f if src_f.startswith('_') else 'own'}> {text}")
+        out.append("")
+    return "\n".join(out)
+
+
+def says_self(store: Path, people: dict) -> list[str]:
+    """No answer dealt to a person speaks of them by their own name, other than giving it ("I am Weeltul"): a shared
+    answer that names one of the people who say it ("Weeltul is at the shrine", said by Weeltul) or their house
+    ("go west past Dazhul-Tei's House", said by Dazhul-Tei). Give that person their own answer to the topic, told from
+    where they stand (dialogue-write section 4, "A line makes sense said by this person, here, now"; talk-write rule 1)."""
+    out = []
+    for pid, topics in dealt(store, people).items():
+        name = people[pid].get("name") or ""
+        if not name:
+            continue
+        for t, rows in topics.items():
+            if t == "talk.self" or t.startswith("talk.greet-"):
+                continue    # where a person gives their name
+            for src, text, _gate in rows:
+                rest = re.sub(rf"\b(?:I am|I'm|my name is|call me)\s+{re.escape(name)}\b", "", text, flags=re.I)
+                if re.search(rf"\b{re.escape(name)}\b", rest):
+                    out.append(f"{name}: {t} from {src} speaks of {name} by name, said by {name}")
+    return out
 
 
 def check_rumours(w, pl, recs) -> int:
@@ -373,7 +458,15 @@ def main() -> int:
     ap.add_argument("--settlement", action="append", help="the settlements whose facts and names are checked "
                     "(default: every settlement with a talker)")
     ap.add_argument("--place", action="append", help="a drafted place of the new world: its people's names")
+    ap.add_argument("--sheet", metavar="DIR", help="with --place: write each place's review sheet (what the game deals "
+                    "each person) to DIR/<place>.md for the off-game review, and check nothing")
     a = ap.parse_args()
+    if a.place and a.sheet:
+        Path(a.sheet).mkdir(parents=True, exist_ok=True)
+        for p in a.place:
+            (Path(a.sheet) / f"{p}.md").write_text(sheet(p))
+            print(f"talk_check sheet {p}: {Path(a.sheet) / (p + '.md')}")
+        return 0
     if a.place:
         return 1 if sum(check_place_names(p) + check_place_store(p) for p in a.place) else 0
     w = db.open()

@@ -182,6 +182,16 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   ("Your work", never "My work"). The answer is touched only as far as it must be to follow the new prompt: an opener
   that already said "speak low" is not said again. The quest form's `prompt-self` rule refuses a prompt that calls its
   speaker by the name the game shows over them.
+- **A line makes sense said by this person, here, now.** Read each answer as its speaker, standing where their routine
+  puts them (their work spot or home), to the stranger in front of them. A speaker never speaks of their own group or
+  of themself as if from outside it ("The guards here attack strangers on sight", said by a guard, becomes "anyone we do
+  not know who comes near the jars gets a blade"); never places a thing as seen from a spot they may not stand at (the
+  way in "from the south", said inside the longhouse; "down in the hold", said in the hold); never assumes how the
+  player came ("I watched you come up the creek"); and a greeting fits its standing (a stranger is not answered as if
+  they had asked something). A shared answer (`_place`, a pool) is said by every member without one of their own, so it
+  names none of them: the person it names gets their own answer to that topic (talk_check fails a shared answer that
+  names one of the people who say it). This is judged off the game, on what the built plugin deals each person
+  (talk-write, loop step 6a); the game proves each dialogue shape once and is never walked to hear lines.
 - **Every skill or gold check has its own refusal** (quest-write rule 9) in the speaker's voice, which says what would change it (B09): the skill, the thing to bring or the price, in kind (a better tongue, a surer hand, coin, the thing itself in hand) and without a number. No failing check stands
   alone on the honest way through: the low-skill player gets a lesser outcome that still moves on.
 - **A talked route is an argument that settles the matter itself**: the player has nothing to promise or do afterwards.

@@ -24,3 +24,16 @@ def test_ingredient_not_in_facts_is_caught():
 def test_side_not_in_row_is_caught():
     assert unbacked("They stand on the north side.", BACKING) == ["north side"]
     assert unbacked("They stand on the south side.", BACKING) == []
+
+
+def test_a_shared_answer_never_names_one_who_says_it(tmp_path):
+    from tools.argonia_world.talk_check import dealt, says_self
+    people = {"p.weeltul": {"id": "p.weeltul", "name": "Weeltul", "role": "resident"},
+              "p.guard": {"id": "p.guard", "name": "Vaxu-Teel", "role": "guard"}}
+    (tmp_path / "_place.tsv").write_text("talk.directions\tWeeltul is at the shrine by the Hist.\n")
+    (tmp_path / "p.guard.tsv").write_text("talk.self\tI am Vaxu-Teel.\n")
+    assert says_self(tmp_path, people) == [
+        "Weeltul: talk.directions from _place speaks of Weeltul by name, said by Weeltul"]
+    (tmp_path / "p.weeltul.tsv").write_text("talk.directions\tYou will find me at the shrine by the Hist.\n")
+    assert says_self(tmp_path, people) == []
+    assert dealt(tmp_path, people)["p.guard"]["talk.directions"][0][0] == "_place"

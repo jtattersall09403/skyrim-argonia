@@ -118,6 +118,12 @@
       "WB_PopulateLists_Quest",
       "TVR_PopulateSpellBooks2_Quest",
       "ZZEDMStartQuest"
+    ],
+    "Skyrim's own talk that reached our people (tools/ArgoniaPlugin/VanillaTalk.cs: an Orc voice's stronghold and crime lines, a Jarl's bounty letter, Riften's face-changer)": [
+      "RelationshipOrcs",
+      "DialogueCrimeOrcs",
+      "BQShared",
+      "DLC1Surgery"
     ]
   },
   "story_nodes_off": {

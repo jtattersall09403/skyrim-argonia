@@ -595,6 +595,8 @@ static partial class QuestCheck
         {
             fails.AddRange(Shutdown(mods, plan));
             fails.AddRange(MagicPatch(mods));
+            // no Skyrim line reaches one of our people by who they are or where they stand: read once, with the quests
+            if (Path.GetFileName(esp).Equals("ArgoniaQuests.esp", StringComparison.OrdinalIgnoreCase)) fails.AddRange(VanillaTalk.Faults(mods));
         }
         if (forms == 0 && n == 0)
         {

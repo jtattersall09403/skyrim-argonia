@@ -20,6 +20,13 @@ deploy is the last step, for what needs the whole build (the far view, the compi
 start), and is followed by one whole walk of every place. The recipe for driving the game by
 hand, its rules and its tools is [agent-walks](../../../docs/design/agent-walks.md), read whole before a walk.
 
+## Talk is not walked
+
+A walk never hears a place's people to judge their lines. Each dialogue shape (a greeting, a topic, a pool, a
+speaks-first opening, a service) is proven in the game once; every person's talk is then reviewed off the game, as
+talk-write's loop says: what the built plugin deals each person, read against who they are, where they stand and
+what the player knows, by readers and by `talk_check --place` and questcheck's vanilla-talk check.
+
 ## Reaching a thing
 
 The walk agent moves by console (`player.setpos`, `coc`) to beside the thing and walks only the last few steps and the

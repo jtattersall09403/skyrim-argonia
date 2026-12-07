@@ -1,0 +1,371 @@
+{
+ "_about": "Skyrim's own lines (by form id only; their text is the player's game, never kept here: decision 0003) that reach our people by who they are (a bandit, a trader, a trainer, a race) and are kept, each read and judged to name nothing of Skyrim (tools/ArgoniaPlugin/VanillaTalk.cs; decision 0012). A leak not listed here fails questcheck: hold its quest off in shutdown.json or take the person out of what it asks for.",
+ "accepted": [
+  {
+   "info": "000D68:unofficial skyrim special edition patch.esp",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction; GetInFaction JobTrainerSpeechcraftFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "000D69:unofficial skyrim special edition patch.esp",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction; GetInFaction JobTrainerSpeechcraftFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "000D6A:unofficial skyrim special edition patch.esp",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction; GetInFaction JobTrainerSpeechcraftFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "000D71:unofficial skyrim special edition patch.esp",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction; GetInFaction JobTrainerSmithingFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "000D72:unofficial skyrim special edition patch.esp",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction; GetInFaction JobTrainerSmithingFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "000D73:unofficial skyrim special edition patch.esp",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction; GetInFaction JobTrainerSmithingFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "000D74:unofficial skyrim special edition patch.esp",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction; GetInFaction JobTrainerRestorationFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "000D75:unofficial skyrim special edition patch.esp",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction; GetInFaction JobTrainerRestorationFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "000D76:unofficial skyrim special edition patch.esp",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction; GetInFaction JobTrainerRestorationFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "000D80:unofficial skyrim special edition patch.esp",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction; GetInFaction JobTrainerOneHandedFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "000D81:unofficial skyrim special edition patch.esp",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction; GetInFaction JobTrainerOneHandedFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "000D82:unofficial skyrim special edition patch.esp",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction; GetInFaction JobTrainerOneHandedFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "000D9C:unofficial skyrim special edition patch.esp",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction; GetInFaction JobTrainerMarksmanFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "000D9D:unofficial skyrim special edition patch.esp",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction; GetInFaction JobTrainerMarksmanFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "000D9E:unofficial skyrim special edition patch.esp",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction; GetInFaction JobTrainerMarksmanFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "06D94B:Skyrim.esm",
+   "quest": "DialogueGeneric",
+   "reaches_by": "GetIsRace ImperialRace",
+   "why": "a trader's, innkeeper's or race's generic line; it names nothing of Skyrim"
+  },
+  {
+   "info": "079B1A:Skyrim.esm",
+   "quest": "DialogueGeneric",
+   "reaches_by": "GetInFaction JobRentRoomFaction",
+   "why": "a trader's, innkeeper's or race's generic line; it names nothing of Skyrim"
+  },
+  {
+   "info": "07F6BC:Skyrim.esm",
+   "quest": "DialogueGeneric",
+   "reaches_by": "GetInFaction JobMerchantFaction",
+   "why": "a trader's, innkeeper's or race's generic line; it names nothing of Skyrim"
+  },
+  {
+   "info": "0806A0:Skyrim.esm",
+   "quest": "DialogueGeneric",
+   "reaches_by": "GetInFaction JobMerchantFaction; GetInFaction JobFletcherFaction",
+   "why": "a trader's, innkeeper's or race's generic line; it names nothing of Skyrim"
+  },
+  {
+   "info": "0806A4:Skyrim.esm",
+   "quest": "DialogueGeneric",
+   "reaches_by": "GetInFaction JobMerchantFaction; GetInFaction JobMiscFaction",
+   "why": "a trader's, innkeeper's or race's generic line; it names nothing of Skyrim"
+  },
+  {
+   "info": "0854A7:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "0854A8:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "0854A9:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "0854AA:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "0854AB:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "0854AC:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "0854AD:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "0854C6:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "0854CF:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "0854D0:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "0854D1:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "096507:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "096508:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "096509:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "09650A:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "096531:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "096532:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "096533:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "096534:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "09653F:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "096540:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "09655D:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "096587:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "096588:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "096589:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "09678F:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "096791:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "09CC93:Skyrim.esm",
+   "quest": "DialogueGeneric",
+   "reaches_by": "GetInFaction JobRentRoomFaction",
+   "why": "a trader's, innkeeper's or race's generic line; it names nothing of Skyrim"
+  },
+  {
+   "info": "09CC95:Skyrim.esm",
+   "quest": "DialogueGeneric",
+   "reaches_by": "GetInFaction JobRentRoomFaction",
+   "why": "a trader's, innkeeper's or race's generic line; it names nothing of Skyrim"
+  },
+  {
+   "info": "0A9638:Skyrim.esm",
+   "quest": "DialogueGeneric",
+   "reaches_by": "GetInFaction JobMerchantFaction; GetInFaction JobFletcherFaction",
+   "why": "a trader's, innkeeper's or race's generic line; it names nothing of Skyrim"
+  },
+  {
+   "info": "0A963D:Skyrim.esm",
+   "quest": "DialogueGeneric",
+   "reaches_by": "GetInFaction JobMerchantFaction; GetInFaction JobMiscFaction",
+   "why": "a trader's, innkeeper's or race's generic line; it names nothing of Skyrim"
+  },
+  {
+   "info": "0A963E:Skyrim.esm",
+   "quest": "DialogueGeneric",
+   "reaches_by": "GetInFaction JobMerchantFaction; GetInFaction JobMiscFaction",
+   "why": "a trader's, innkeeper's or race's generic line; it names nothing of Skyrim"
+  },
+  {
+   "info": "0B876B:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "0B876C:Skyrim.esm",
+   "quest": "DialogueCombatEncounterTypes",
+   "reaches_by": "GetInFaction BanditFaction",
+   "why": "a bandit's combat or idle bark, said by our bandits as by Skyrim's; it names nothing of Skyrim"
+  },
+  {
+   "info": "0BD7DF:Skyrim.esm",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "0BD7E0:Skyrim.esm",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "0BD7E1:Skyrim.esm",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "0BD7E3:Skyrim.esm",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction; GetInFaction JobTrainerAlchemyFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "0BD7E4:Skyrim.esm",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction; GetInFaction JobTrainerAlchemyFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "0BD7E5:Skyrim.esm",
+   "quest": "DialogueTrainers",
+   "reaches_by": "GetInFaction JobTrainerFaction; GetInFaction JobTrainerAlchemyFaction",
+   "why": "a trainer's service line; it names nothing of Skyrim"
+  },
+  {
+   "info": "0D4041:Skyrim.esm",
+   "quest": "DialogueGeneric",
+   "reaches_by": "GetIsRace DarkElfRace",
+   "why": "a trader's, innkeeper's or race's generic line; it names nothing of Skyrim"
+  }
+ ]
+}

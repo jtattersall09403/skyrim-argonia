@@ -8,6 +8,7 @@
   <ItemGroup>
     <PackageReference Include="Mutagen.Bethesda.Skyrim" Version="0.54.4" />
     <None Include="shutdown.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="vanilla_talk_accepted.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <!-- every build writes the digest of the sources it compiled beside its output (sources.sha256): the same sources
        compile to different bytes in another checkout, so tools/newworld/rebuild.py knows a build by this file -->

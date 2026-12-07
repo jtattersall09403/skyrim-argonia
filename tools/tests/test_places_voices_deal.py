@@ -6,7 +6,7 @@ import pytest
 from tools.places import voices as V
 
 SIX = ["helstrom", "jal-veesa", "outpost-m11-m63", "outpost-m13-m65", "outpost-m6-m66", "tribal-camp-m2-m68"]
-NEVER = ("Nord", "MaleGuard", "Khajiit", "ElfHaughty", "Bandit", "Forsworn", "Unique", "Accented", "DarkElf")
+NEVER = ("Nord", "MaleGuard", "Khajiit", "Orc", "ElfHaughty", "Bandit", "Forsworn", "Unique", "Accented", "DarkElf")
 
 
 def _row(i, sex="male", trade="reed-cutter", house=None, **kw):
@@ -26,9 +26,9 @@ def test_the_six_places_pass_and_deal_the_same_each_time(pid):
 
 
 def test_a_small_place_hears_each_voice_once_and_the_native_voice_once():
-    rows = [_row(i) for i in range(6)]
+    rows = [_row(i) for i in range(5)]   # a reed-cutter's five: native, even-toned, commoner, young-eager, brute
     got = V.deal("x", rows)
-    assert len(set(got.values())) == 6 and Counter(got.values())["MaleArgonian"] == 1
+    assert len(set(got.values())) == 5 and Counter(got.values())["MaleArgonian"] == 1
 
 
 def test_a_large_place_puts_about_a_third_on_the_native_voice_and_households_differ():

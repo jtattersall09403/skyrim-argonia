@@ -3,9 +3,9 @@ talk.greet-friend	Back again, friend? Sit, and speak as you like.
 talk.self	I am Nesh-Deeka, and this household is mine to run. In the city I am in charge of the runners, who carry the elders' word out to the towns. A visitor finds me only when somebody has told them the way.
 talk.place	Helstrom is one of the great cities of Black Marsh. It stands in the middle of the province, where many think that nobody can live well. Many call it the immortal capital of our people. Our own people govern it, and no far-off ruler does. The city also meets the Root Talk, when the Hist, which are our sacred trees, speak with every tribe. Ask Okaw-Neesa, the net-maker, about its history.
 talk.work	By day I work in the Runners' Room, behind the throne of the Xanmeer. The runners take small loads to the towns as well as word, and they bring word back.
-talk.directions	For a raft, find Poles-Upriver, who is master of the rafts at the city landing. That is a long walk to the west-north-west.
-talk.directions	Cheeval-Xu is the handler of the rootworm, a huge worm that bears travellers beneath the marsh. That handler works a long walk to the west-north-west.
-talk.directions	For trade, go to Weighs-Every-Coin, who sells feathers, sap, eggs and river fish. It is a fair way to the south-south-east.
+talk.directions	For a raft, find Poles-Upriver, who is master of the rafts, by the dock at the city landing, south-east of the South Gate.
+talk.directions	Cheeval-Xu is the handler of the rootworm, a huge worm that bears travellers beneath the marsh. Take the east way from the South Gate, past the Tree-Minders' Hall, and Cheeval-Xu is by the hut beyond it.
+talk.directions	For trade, go to Weighs-Every-Coin, who sells feathers, sap, eggs and river fish. The stall is in the Market Cave, north-west of the South Gate, beyond the Offering House.
 talk.runners-room	It is a room at the back of the Xanmeer, through the east door behind the throne. The runners come there for their loads and their pay.	!faction:faction.toh-reel-ka-contact
 talk.runners-room	The elders' assembly sends out more word than anyone in the city, and more comes back to it. So its runners work from a room behind its hall.	!faction:faction.toh-reel-ka-contact
 talk.runners	Word, mostly, from the elders to the towns and back again. Small loads as well, as much as one runner can carry.	!faction:faction.toh-reel-ka-contact

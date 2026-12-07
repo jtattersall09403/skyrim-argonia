@@ -1,5 +1,5 @@
-talk.greet-stranger	Traveller. This weir belongs to the Sedge-Wardens of Jal-Veesa.
-talk.greet-stranger	You come up from the road. Stay clear of the traps, please.
+talk.greet-stranger	Traveller. This weir belongs to the Veesa-Teeleel of Jal-Veesa.
+talk.greet-stranger	Mind your feet, and stay clear of the traps, please.
 talk.greet-stranger	Walk carefully on the bank, traveller. The log walk is slick.
 talk.greet-friend	Welcome back. Sit by the fire.
 talk.greet-friend	Sun on you. Your face is welcome here.
@@ -9,3 +9,4 @@ talk.place	The weirs were here before the Dunmer came. Families from Jal-Veesa t
 talk.place	The camp itself is safe. Do not follow the creek downstream toward Mirasel, because it is not.
 talk.work	Someone robs the traps at night, and my two wardens blame each other's ways. I see that they both do their work.
 talk.work	Who is right matters less to me than a turn that ends with the catch in.
+talk.directions	I stand watch by the cooking fire through the day. The lane from the north road leads to the fire, and the landing and the weir lie beyond it, down at the creek.

@@ -5,8 +5,8 @@ record (People.cs, `voice_type`); a person whose row names a voice, or an innkee
 
 The pool is vanilla's: no mod adds a usable Argonian voice type (King of the Murkmire's terms forbid its voices).
 Only the two native Argonian voices sound Argonian; the rest are human voices that read as neutral. Never on an
-Argonian: the Nord types, MaleGuard, the Khajiit types, ElfHaughty, Bandit, Forsworn, Unique types, the Accented and
-Dark Elf types.
+Argonian: the Nord types, MaleGuard, the Khajiit types, the Orc types (Skyrim gives an Orc voice its strongholds' talk:
+RelationshipOrcs, DialogueCrimeOrcs), ElfHaughty, Bandit, Forsworn, Unique types, the Accented and Dark Elf types.
 
     python -m tools.places.voices <place_id>...     each place's deal and its voice table, per sex
 """
@@ -36,9 +36,9 @@ CAPTAIN = {"male": "MaleCommander", "female": "FemaleCommander"}
 # the marked voices: each only where the row gives its reason, and at most MARKED_SHARE of a place's Argonians of a sex
 MARKED = {
     "male": [("MaleSlyCynical", "sly"), ("MaleCondescending", "standing"), ("MaleBrute", "rough"),
-             ("MaleOrc", "rough"), ("MaleCoward", "timid"), ("MaleDrunk", "regular")],
+             ("MaleCoward", "timid"), ("MaleDrunk", "regular")],
     "female": [("FemaleShrill", "shrill"), ("FemaleSultry", "sultry"), ("FemaleCondescending", "standing"),
-               ("FemaleOrc", "rough"), ("FemaleCoward", "timid")],
+               ("FemaleCoward", "timid")],
 }
 MARKED_SHARE = 0.06
 CHILD = {"male": "MaleChild", "female": "FemaleChild"}

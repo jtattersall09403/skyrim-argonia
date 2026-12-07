@@ -1,0 +1,21 @@
+FormKey: 02A73A:Skyrim.esm
+VersionControl: 79128
+EditorID: DialogueCrimeOrcs
+Version2: 6
+Flags:
+- AllowRepeatedStages
+- 0x10
+Priority: 90
+QuestFormVersion: 0
+Filter: Generic\Crime\
+DialogConditions:
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: GetIsVoiceTypeConditionData
+    VoiceTypeOrList: 035A26:Skyrim.esm
+  ComparisonValue: 1
+- MutagenObjectType: ConditionFloat
+  Data:
+    MutagenObjectType: IsGuardConditionData
+  ComparisonValue: 1
+NextAliasID: 0

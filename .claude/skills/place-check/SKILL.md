@@ -129,6 +129,8 @@ memory (`tools/places/heavy_lock.py`):
     The place goes to `place-people`.
 14. The walk in the game (`place-walk`), the place's tree laid by the bench: its faults come back here and are
     mended by the table below, each re-checked by a still from each stand it was judged from, until a walk is clean; after the deploy, one whole walk.
+    The place's talk is not part of the walk: it is reviewed off the game (talk-write's loop, step 6, and
+    `python -m tools.argonia_world.talk_check --place <place_id>`, which the lane check runs on every talk change).
 
 ## Accepted findings
 

@@ -360,6 +360,7 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   shown as "<Place> Guard" in a town or city, as Skyrim's "Whiterun Guard", and by who they are at a camp or
   outpost ("Unbound Guard", OR 2026-12-07); a guard who
   leads the watch and anyone a quest names keep their names.
+- Dialogue is reviewed off the game: "In-game we only really need to prove each dialogue 'shape' once (which we have now done), then get that in the skills and use them to deliver the dialogue for everyone, then I guess do any fast checks we can (e.g. code checks of the built files or plugins or whatever) and no need to test through walks" (owner, chat, 2026-12-07). Each person's dealt lines are read against who they are, where they stand and what the player knows, by readers and code checks.
 - Dialogue is unvoiced text, Morrowind-like in structure and style; lines read as if they were Morrowind's,
   adapted to Black Marsh (OR, "The game" and "Writing").
 - Everyone the player can walk up to talks, with a light backstory grounded in their place, trade and spot, their

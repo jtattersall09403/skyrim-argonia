@@ -31,8 +31,8 @@ person who is also in a quest's cast says nothing in their own talk that the que
    in order, what the person is by or the room they stay in, the road or water a way out follows and where it leads
    (a far place no way leads to is left out). Its landmarks carry the names the place gives them: a building by the
    name its door shows, a station by the one who works it ("Okeeh's cooking fire"), a landmark of `approaches.json`
-   by its name there. The writer tells each as dialogue-write sets out, with no "from here" (the speaker moves) and no list of everyone's bearing. A person gives directions only where they know a way of their own (the ferry from the ferryman); the place's shared answer
-   gives the rest.
+   by its name there. The writer tells each as dialogue-write sets out, with no "from here" (the speaker moves) and no list of everyone's bearing. The brief's route from the way in is the writer's map, never the words: the answer is heard anywhere in the place, inside a house too, so it sets each thing by the fixed things beside it and where each road leaves ("the market is south of the Weir-Warden's House, down by the jetty"; "the camp's path leaves from the fire"), never as the walk in ("you reach the town by the north road", "the path comes up from the south"). A person gives directions only where they know a way of their own (the ferry from the ferryman); the place's shared answer
+   gives the rest, and anyone it names by name gets their own answer, told from their own spot (dialogue-write section 4, "A line makes sense said by this person, here, now").
 2. **Address follows standing.** Topic replies are said to a stranger: neutral or cool by temperament. Greetings
    follow dialogue-write section 2, split at relationship rank 1 into `talk.greet-stranger` and `talk.greet-friend`
    (Skyrim's Hello way). At most two warm address terms in all of a person's lines, none to a stranger.
@@ -104,6 +104,20 @@ person who is also in a quest's cast says nothing in their own talk that the que
    `reader` pass over all the place's lines in the order a player meets them (style guide, bans, personification and noun-against-noun (B01, B24, B25) by id), asked: does everyone sound the same, in
    length, rhythm or way of answering? Does anyone read as a gimmick or a caricature? Does any line squash too much
    into too few words? Fix, and rerun steps 5 and 6.
+6a. **The review off the game, person by person.** Talk is never judged by hearing it in a walk: each dialogue shape
+   is proven in the game once, and every person's lines are reviewed here. `python3 -m tools.argonia_world.talk_check
+   --place P` reads 0 problems (its names, each file's person, and no answer dealt to a person that speaks of them by
+   name, the fault of a shared answer that names one of the people who say it; the lane check runs it on every talk
+   change). Then `talk_check --place P --sheet DIR` writes the place's sheet: each person's people row (role, trade,
+   household, home, work spot, shift, services) and the answer the game deals them for each topic, their own or the
+   pool's or the place's (a pool answers for a person with none of their own; `_guard` before `_household`). Reader
+   agents read it, a third of a city each, with the rule of dialogue-write section 4 ("A line makes sense said by
+   this person, here, now"): is each line true said by this person at their work spot or home, to a stranger, of
+   their trade, household and tribe as the people row and the place record give them? A pool or shared line that is
+   not true of one person it reaches is answered by giving that person their own line for the topic, never by
+   rewording the pool for them alone. Questcheck's vanilla-talk check (`ArgoniaPlugin vanillatalk`) reads what Skyrim's
+   own lines reach the same people. The review changes only which general lines a person carries and their words:
+   never topic order, a core exchange's holds, a quest's lines or a greeting that opens an exchange.
 7. **Build.** The lines are kept at `newworld/story/talk/<place id>/<person id>.tsv` (`<topic>\t<text>`, several lines
    of one topic are its responses in order; the topics and their menu prompts are `newworld/story/talk/topics.json`).
    `bash tools/ArgoniaPlugin/plugin.sh scenes` (`tools/ArgoniaPlugin/Talk.cs`, `Talk.Place`) turns them into one INFO
