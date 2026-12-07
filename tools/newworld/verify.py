@@ -1028,7 +1028,7 @@ def critter_rows(rep: Report, eco: Path, crit: dict) -> None:
             not out and not set(crit) - seen, ", ".join(sorted(set(crit) - seen)[:4]))
     # every script property binds in the game: the newer layout, its form in the plugin or a master, of the right type
     from tools.newworld.world import vmad
-    n_props, bad = vmad.faults(plugin / ESM)
+    n_props, bad = vmad.faults(eco.parent / ESM)
     rep.row("ecology", "every script property of the world file binds: the newer layout, its form held, of the type it takes "
             "(tools/newworld/world/vmad.py)", f"{n_props - len(bad)}/{n_props}", not bad, "; ".join(bad[:3]))
 
