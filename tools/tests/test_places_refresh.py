@@ -183,3 +183,17 @@ def test_a_kept_red_check_of_old_code_does_not_stand_either(tmp_path, monkeypatc
     from tools.places import outlink
     monkeypatch.setattr(outlink, "place_out", lambda out, pid: tmp_path / "out")
     assert handover.current_check(tmp_path, tmp_path / "out", "p")[1] is False
+
+
+def test_a_kept_check_does_not_make_a_place_current_when_its_plan_on_disk_is_of_other_files(tmp_path, monkeypatch):
+    """Ashgate: an undo brought back files checked before; the kept check stood, the plan on disk was the undone
+    change's, and the quests read the hold door where the undone change had put it."""
+    from tools.places import handover, refresh
+    out = tmp_path / "out/places"; (out / "shards/p").mkdir(parents=True)
+    (out / "shards/p/key.txt").write_text("PLAN-OF-UNDONE-CHANGE\n")
+    monkeypatch.setattr(refresh, "exact", lambda out, pid, sha: True)
+    monkeypatch.setattr(handover, "current_check",
+                        lambda root, o, pid: ({"stamp": {"plan_key": "PLAN-OF-THESE-FILES"}}, True, "kept check stands"))
+    assert refresh.current(tmp_path, out, "p", "sha")[0] is False
+    (out / "shards/p/key.txt").write_text("PLAN-OF-THESE-FILES\n")
+    assert refresh.current(tmp_path, out, "p", "sha")[0] is True

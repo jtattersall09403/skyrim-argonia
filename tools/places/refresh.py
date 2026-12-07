@@ -53,7 +53,14 @@ def current(root: Path, out: Path, pid: str, sha: str | None) -> tuple[bool, str
     if not exact(out, pid, sha):
         return False, "its check did not read the plugin on disk"
     from tools.places import handover
-    _, ok, line = handover.current_check(root, out.parent, pid)
+    rep, ok, line = handover.current_check(root, out.parent, pid)
+    # a check kept by content stands for these files, but the plugin is written from the plan on disk: when that plan
+    # is of other files (an undo back to files checked before), the place is made again (Ashgate's hold door, built
+    # where the undone change had moved it while its old check stood)
+    key = out / "shards" / pid / "key.txt"
+    plan_key = ((rep or {}).get("stamp") or {}).get("plan_key")
+    if ok and plan_key and key.exists() and key.read_text().strip() != plan_key:
+        return False, "its plan on disk is of other files than the check that stands: made again"
     return ok, line
 
 
