@@ -482,9 +482,9 @@
    "mute": 0,
    "field_sat": 0.3,
    "fade": 0.3,
-   "ratio": 5.0,
+   "ratio": 7.0,
    "tint": 0.2,
-   "breakup": 0.3,
+   "breakup": 0.15,
    "fit": "cloth",
    "recolour": {
     "texture": "textures/incaendo/banners/incaendo_banner54.dds",
@@ -511,7 +511,8 @@
     ],
     "ratio": 3.0,
     "held": true
-   }
+   },
+   "thicken": 2
   }
  ]
 }

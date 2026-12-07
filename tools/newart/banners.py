@@ -114,8 +114,8 @@ def ensure() -> bool:
 
 def check(root: Path | None = None) -> list[str]:
     """Faults, empty when every banner file is present, a DDS of the painted size with its full mip chain, and shows
-    its emblem: the cloth inside the emblem's box differs from the held cloth's by a clear margin there and hardly
-    anywhere else."""
+    its emblem: the light and dark inside the emblem's box spread far wider than over plain cloth of the same size
+    straight below it or above it (the quieter of the two, so a trim at the foot is not taken for plain cloth)."""
     import numpy as np
     from PIL import Image
     from tools.places.assets.dds import decode
@@ -144,7 +144,9 @@ def check(root: Path | None = None) -> list[str]:
         def spread(ya, yb):
             m = alpha[ya:yb, x0:x1]; v = lum[ya:yb, x0:x1][m]
             return float(np.percentile(v, 95) - np.percentile(v, 5)) if m.mean() > 0.5 else None
-        mark, plain = spread(y0, y1), spread(y1, y1 + (y1 - y0))
+        mark = spread(y0, y1)   # plain cloth: the box's height straight below the emblem, or above it where a trim
+        plains = [v for v in (spread(y1, y1 + (y1 - y0)), spread(max(0, 2 * y0 - y1), y0)) if v]   # runs below
+        plain = min(plains) if plains else None
         ratio = mark / max(plain, 1) if mark and plain else None
         if ratio is None or ratio < 1.5:
             faults.append(f"{p['id']}: the emblem does not stand out of the cloth (contrast {ratio})")
