@@ -58,3 +58,18 @@ def test_a_form_not_held_or_of_the_wrong_type_fails(tmp_path):
     assert "no record" in vmad.faults(_plugin(tmp_path, _vmad(2, 0x02000999)))[1][0]
     assert "not the FLST" in vmad.faults(_plugin(tmp_path, _vmad(2, 0x02000801), list_sig=b"MISC"))[1][0]
     assert "past the plugin" in vmad.faults(_plugin(tmp_path, _vmad(2, 0x05000801)))[1][0]
+
+
+def _spawner(rain):
+    obj = struct.pack("<HhI", 0, -1, 0x02000801)
+    props = [_wstr("CritterTypes") + bytes([1, 1]) + obj]
+    if rain is not None:
+        props.append(_wstr("bSpawnInPrecipitation") + bytes([5, 1]) + bytes([1 if rain else 0]))
+    return struct.pack("<hhH", 5, 2, 1) + _wstr("critterspawn") + b"\x00" + struct.pack("<H", len(props)) + b"".join(props)
+
+
+def test_a_spawner_of_ours_that_starts_nothing_in_rain_fails(tmp_path):
+    assert vmad.rain_faults(_plugin(tmp_path, _spawner(True))) == (1, [])
+    for rain in (False, None):
+        n, bad = vmad.rain_faults(_plugin(tmp_path, _spawner(rain)))
+        assert n == 1 and "in rain" in bad[0]

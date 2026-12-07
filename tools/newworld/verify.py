@@ -1016,7 +1016,9 @@ def critter_rows(rep: Report, eco: Path, crit: dict) -> None:
             if (int(r["cx"]), int(r["cy"])) != (math.floor(o["x"] / 4096), math.floor(o["y"] / 4096)):
                 wrong += 1
             # a critter no Skyrim spawner starts stands through a spawner of its own (NewWorld.cs SpawnerOf)
-            if r["base_edid"] not in (o["base"].split(":", 1)[1], "ANW_CritterSpawn_" + o["base"].split(":", 1)[1]):
+            # and every spawner of a master stands as the world's copy that spawns in rain too (NewWorld.cs RainSpawner)
+            if r["base_edid"] not in (o["base"].split(":", 1)[1], "ANW_CritterSpawn_" + o["base"].split(":", 1)[1],
+                                      "ANW_CritterRain_" + o["base"].split(":", 1)[1]):
                 base += 1
                 ex.append(f"{fid} base {r['base_edid']}")
     rep.row("ecology", "every critter shard ref stands as a REFR under its own form id, within 1 unit of its place",
@@ -1030,6 +1032,9 @@ def critter_rows(rep: Report, eco: Path, crit: dict) -> None:
     from tools.newworld.world import vmad
     if not (eco.parent / ESM).exists():
         return
+    n_sp, wet = vmad.rain_faults(eco.parent / ESM)
+    rep.row("ecology", "every critter spawner of the world file spawns in rain too (bSpawnInPrecipitation; NewWorld.cs RainSpawner)",
+            f"{n_sp - len(wet)}/{n_sp}", not wet and n_sp > 0, "; ".join(wet[:3]))
     n_props, bad = vmad.faults(eco.parent / ESM)
     rep.row("ecology", "every script property of the world file binds: the newer layout, its form held, of the type it takes "
             "(tools/newworld/world/vmad.py)", f"{n_props - len(bad)}/{n_props}", not bad, "; ".join(bad[:3]))

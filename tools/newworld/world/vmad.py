@@ -46,8 +46,9 @@ def _wstr(b: bytes, i: int) -> tuple[str, int]:
     return b[i + 2:i + 2 + n].decode("latin1"), i + 2 + n
 
 
-def properties(vmad: bytes):
-    """[(script, property, object format, form id)] of every object property (and object array member) of the scripts."""
+def properties(vmad: bytes, bools: dict | None = None):
+    """[(script, property, object format, form id)] of every object property (and object array member) of the scripts;
+    with `bools`, every bool property's value is put there by (script, property)."""
     ver, fmt, count = struct.unpack_from("<hhH", vmad, 0)
     i, out = 6, []
 
@@ -75,6 +76,8 @@ def properties(vmad: bytes):
             elif typ in (3, 4):
                 i += 4
             elif typ == 5:
+                if bools is not None:
+                    bools[(name.lower(), prop)] = bool(vmad[i])
                 i += 1
             elif typ in (11, 12, 13, 14, 15):
                 (k,) = struct.unpack_from("<I", vmad, i)
@@ -150,6 +153,28 @@ def faults(path: Path) -> tuple[int, list[str]]:
                 out.append(f"{where}: no record of the plugin's own holds it")
             elif idx == len(masters) and prop in EXPECT and own[local] != EXPECT[prop]:
                 out.append(f"{where}: a {own[local].decode()}, not the {EXPECT[prop].decode()} the property takes")
+    return n, out
+
+
+def rain_faults(path: Path) -> tuple[int, list[str]]:
+    """(critter spawners read, those that start nothing in rain): every critterspawn activator of the plugin's own sets
+    bSpawnInPrecipitation (NewWorld.cs RainSpawner); Skyrim's critterspawn holds its critters back in rain and snow
+    without it."""
+    masters, _, scripted = read(path)
+    n, out = 0, []
+    for sig, fid, edid, v in scripted:
+        if sig != b"ACTI" or fid >> 24 != len(masters):
+            continue
+        bools: dict = {}
+        try:
+            properties(v, bools)
+        except (ValueError, struct.error):
+            continue
+        if not any(k[0] == "critterspawn" for k in bools) and b"critterspawn" not in v.lower():
+            continue
+        n += 1
+        if not bools.get(("critterspawn", "bSpawnInPrecipitation")):
+            out.append(f"{edid or hex(fid)}: a critter spawner of ours that starts nothing in rain (bSpawnInPrecipitation unset)")
     return n, out
 
 

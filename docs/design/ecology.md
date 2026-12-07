@@ -169,7 +169,12 @@ hands its share to the next (`country_target`):
    ground: insects over their habitat or the water's surface, fish on water of their kind at the surface. No band
    thins them; at most 8 a cell. Every region whose lore lists such a kind has its spawners.
    They are written to `ecology/critters/cy<+NNN>.jsonl` (one REFR a line) and the world writer places each as a
-   REFR of its base, id in the ecology range.
+   REFR of its base, id in the ecology range. A spawner of a master is placed as the world's own copy of it (`ANW_CritterRain_<editor id>`), the
+   same in all but `bSpawnInPrecipitation` set: Skyrim's critterspawn starts nothing while the weather is rainy or snowy
+   without it (its IsActiveTime), and Black Marsh rains 17 to 56% of the time by region (median 36%; where the places
+   stand 43 to 56%) against Skyrim's usual 10% and its wettest, Falkreath, 55%. Skyrim's own spawners keep their
+   weather. The read-back fails a spawner of ours without it, and every script property that does not bind
+   (`tools/newworld/world/vmad.py`).
 
 Every draw is seeded by the cell, so a rerun writes the same bytes. Each actor's id is in the `ecology` range of
 tools/newworld/idspace.py (0xF00000..0xFDFFFF), its identity's digest (cell, kind, ordinal), probed on a collision.

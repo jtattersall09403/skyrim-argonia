@@ -668,6 +668,8 @@ static class NewWorld
                     var sc = acti?.VirtualMachineAdapter?.Scripts.FirstOrDefault()?.Name ?? "";
                     if (acti != null && CritterScripts(fc).Contains(sc))
                         bases[src] = bk = SpawnerOf(bk, sp[1], fc, ids, mod);
+                    else if (acti != null && sc.Equals("critterspawn", StringComparison.OrdinalIgnoreCase))
+                        bases[src] = bk = RainSpawner(acti, src, ids, mod);
                 }
                 var pos = new P3Float(G("x"), G("y"), G("z"));
                 var cell = ((int)Math.Floor(pos.X / CELL), (int)Math.Floor(pos.Y / CELL));
@@ -726,8 +728,31 @@ static class NewWorld
                 case ScriptFloatProperty f when f.Name == "fStartSpawnTime": f.Data = 0; break;
                 case ScriptFloatProperty f when f.Name == "fEndSpawnTime": f.Data = 24; break;
             }
+        InRain(sp);
         mod.Activators.Add(sp);
         return sp.FormKey;
+    }
+
+    // Skyrim's critterspawn starts nothing while the weather is rainy or snowy unless its bSpawnInPrecipitation is set
+    // (IsActiveTime: the hours, then the weather's classification under 2, or that property). Black Marsh rains a third
+    // of the time and more where the places stand (valley-of-storms 56%, Skyrim's wettest region Falkreath 55%, most
+    // 10%), and its insects, fish and birds live in that rain: every critter spawner the world places is a copy of its
+    // master's, the same in all but that property set (`critter-rain:<plugin>:<editor id>`), never the master's record,
+    // so Skyrim's own spawners keep their weather.
+    static FormKey RainSpawner(IActivatorGetter acti, string src, FormIds ids, SkyrimMod mod)
+    {
+        var sp = (Mutagen.Bethesda.Skyrim.Activator)acti.Duplicate(new FormKey(mod.ModKey, ids.Take("base", "critter-rain:" + src)));
+        sp.EditorID = $"ANW_CritterRain_{acti.EditorID}";
+        InRain(sp);
+        mod.Activators.Add(sp);
+        return sp.FormKey;
+    }
+
+    static void InRain(Mutagen.Bethesda.Skyrim.Activator sp)
+    {
+        var props = sp.VirtualMachineAdapter!.Scripts[0].Properties;
+        props.RemoveAll(p => p.Name == "bSpawnInPrecipitation");
+        props.Add(new ScriptBoolProperty { Name = "bSpawnInPrecipitation", Flags = ScriptProperty.Flag.Edited, Data = true });
     }
 
     // The ecology stage's harvestables (tools/newworld/ecology/harvest.py): <plugin dir>/ecology/harvest/records.json names
