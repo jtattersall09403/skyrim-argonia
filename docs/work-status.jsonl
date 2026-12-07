@@ -159,3 +159,4 @@
 {"item": "ask:new-game-face-then-name:deployed", "state": "done", "evidence": "5a94b2c3a on main; on the play machine at 22e76652a", "at": "2026-12-07T20:23:35Z"}
 {"item": "ask:cross-place-people-recorded:landed", "state": "done", "evidence": "5d82e2828 on main: 451 ties in newworld/sources/ties/ties.jsonl, gathered into both places' promise lists", "at": "2026-12-07T20:57:49Z"}
 {"item": "ask:banners-only-for-their-owners", "state": "start", "by": "banners-owner lane: rule, check, banner-make skill, Xeech-Leel banner", "evidence": "banners-owner lane: rule, check, banner-make skill, Xeech-Leel banner", "at": "2026-12-07T18:45:13Z"}
+{"item": "fault:helstrom:F063", "state": "start", "by": "quest walk cures agent", "evidence": "quest walk cures agent", "at": "2026-12-07T21:51:39Z"}
