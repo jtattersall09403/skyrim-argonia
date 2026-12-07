@@ -236,6 +236,8 @@ def ours_cells(plugin: Path) -> tuple[Counter, Counter, dict]:
         for ln in f.read_text().splitlines():
             if ln:
                 o = json.loads(ln)
+                if o.get("why") == "swarm":   # a swarm is its spot's (swarm.py): Skyrim's spot is one spawner
+                    continue
                 crit[(math.floor(o["x"] / CELL), math.floor(o["y"] / CELL))] += 1
     return benign, crit, kinds
 
@@ -298,6 +300,8 @@ def life_pts(plugin: Path) -> np.ndarray:
             if not ln:
                 continue
             o = json.loads(ln)
+            if o.get("why") == "swarm":   # a swarm is its spot's (swarm.py): one life
+                continue
             if o["kind"] == "torchbug" and o.get("why") in ("still", "hist"):
                 if any(math.dist(q, (o["x"], o["y"])) <= TORCH_SPOT_UNITS for q in bugs[-8:]):
                     continue

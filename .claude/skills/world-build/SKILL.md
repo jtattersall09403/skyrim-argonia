@@ -49,7 +49,8 @@ bounded area:
   `{"op": "landing", "marker": SRC, "spawners": [SRC, ...], "per": N}`, N landing markers round every critter of
   those spawner records, each its `lift` above the ground at its own spot (over water, above the surface), in
   `ecology/landing` (flying insects die at once without a plant of Skyrim's list or a
-  landing marker in reach: docs/design/ecology.md, Torchbugs); `{"op": "approach", "places": "built"}`, the calm
+  landing marker in reach: docs/design/ecology.md, Torchbugs); `{"op": "swarm", "per": 4, "hist": 5, "ring": [3, 14], "cap": 12}`, every torchbug spot of
+  the wilds grown to a swarm within the night spawner's leash (`tools/newworld/ecology/swarm.py`); `{"op": "approach", "places": "built"}`, the calm
   life round every built place's ways in and along the roads near it, at the surrounding country's density carried in as Skyrim's villages carry theirs (Skyrim's counts the floor), and no
   hostile near a way in (`tools/newworld/ecology/approach.py`; docs/design/ecology.md, Round a built place). The
   approach row stands before the landing row, so its insects get their landing markers. It reads each built place's

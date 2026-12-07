@@ -141,3 +141,31 @@ def test_landing_markers_stand_on_the_ground_at_their_own_spot(tmp_path):
     assert E.check(b, out, pat, log=lambda *_: None, ground=bank) == 0
     E.apply(b, out, pat, log=lambda *_: None)                  # set from the spawner's height: buried up the bank
     assert E.check(b, out, pat, log=lambda *_: None, ground=bank) == 1
+
+
+def test_a_swarm_grows_each_spot_within_the_leash_and_keeps_the_base():
+    """Two torchbug spawners of a spot become four, every added one 3 to 14 m from the first and never on top of it."""
+    import json
+    from tools.newworld.ecology import swarm
+    first = {"base": "Skyrim.esm:critterSpawnInsects_ManyNocturnalOnly", "cell": [0, 0], "fid": "F00001", "fn": "insects",
+             "hab": "marsh", "id": "0,0/critter/torchbug/0", "kind": "torchbug", "region": "r", "row_time": "night",
+             "rz": 0.0, "time": "night", "why": "still", "x": 2000.0, "y": 2000.0, "z": 16.0}
+    second = dict(first, id="0,0/critter/torchbug/1", fid="F00002", x=2100.0)
+
+    class G:
+        def at(self, x, y):
+            return "land"
+        height = staticmethod(lambda x, y: 0.0)
+    rows = [first, second]
+    shards = {"critters/cy+000.jsonl": [json.dumps(o, sort_keys=True) for o in rows]}
+    orig = swarm.Ground
+    swarm.Ground = lambda plugin, ground=None: G()
+    try:
+        n = swarm.grow(shards, {"per": 4, "hist": 5, "ring": [3, 14], "cap": 12}, {"F00001", "F00002"}, None, log=lambda *a: None)
+    finally:
+        swarm.Ground = orig
+    got = [json.loads(ln) for ln in shards["critters/cy+000.jsonl"]]
+    assert n["added"] == 2 and got[:2] == rows
+    for o in got[2:]:
+        d = ((o["x"] - 2000) ** 2 + (o["y"] - 2000) ** 2) ** 0.5 / 70
+        assert 3 <= d <= 14.01 and o["why"] == "swarm" and o["spot"] == first["id"] and o["spot_why"] == "still"

@@ -202,7 +202,8 @@ PLACE_CLEAR = ("out:places/shards/*/plan.json#land.x,land.y,refs.pos,refs.space,
 PLACE_APPROACH = ("src:newworld/places/*/arrival.json#x,y", "src:newworld/places/*/approaches.json#ways.threshold,ways.route",
                   "src:newworld/places/*/paths.jsonl#points", "src:newworld/places/*/land.jsonl#cell,verts",
                   "src:newworld/places/*/spaces/exterior/refs.jsonl#base,pos",
-                  "src:tools/newworld/ecology/approach.py", "src:newworld/sources/ecology/skyrim_villages.json")
+                  "src:tools/newworld/ecology/approach.py", "src:newworld/sources/ecology/skyrim_villages.json",
+                  "src:tools/newworld/ecology/swarm.py")
 # A read named more narrowly than a stage's record names it: the record stands while the wider read it holds is
 # unchanged (the narrower one is then unchanged too), and is carried to the narrower name (Tree.carry).
 NARROWED = {PLACE_PEOPLE: "src:newworld/places/*/people.jsonl", PLACE_STATIONS: "src:newworld/places/*/place.json",
@@ -506,7 +507,7 @@ STAGES: tuple[Stage, ...] = (
                  "db:cell", "db:danger_band", "src:newworld/sources/ecology/**/*", "src:newworld/sources/magic/magic.json#hostile_spells", "src:newworld/sources/terrain_held.json",
                  "src:tools/newworld/ecology/place.py", "src:tools/newworld/ecology/harvest.py", "src:tools/newworld/ecology/toughness.py", "src:tools/newworld/ecology/critter_audit.py", "src:tools/newworld/ecology/country.py", "src:newworld/sources/ecology/skyrim_country.json", "src:newworld/sources/ecology/marsh_critters.json", "src:tools/newworld/ecology/roster_check.py", "src:tools/newworld/ecology/anim_audit.py", "src:tools/newworld/ecology/census.py", "src:tools/argonia_world/esm.py", "src:tools/places/assets/resolve.py",
                  "out:newworld/cell_region.json", "out:newworld/water_classified.json", IDSPACE_ECOLOGY, PLACE_CLEAR, "src:tools/newworld/ecology/patch.py",
-                 "src:tools/newworld/ecology/approach.py"),
+                 "src:tools/newworld/ecology/approach.py", "src:tools/newworld/ecology/swarm.py"),
           writes=("out:newworld/plugin/placed/ecology/manifest.json", "out:newworld/plugin/placed/ecology/actors.json",
                   "out:newworld/plugin/placed/ecology/harvest/manifest.json", "out:newworld/plugin/placed/ecology/harvest/records.json"),
           agree=(("out:newworld/plugin/placed/ecology/manifest.json#build_id", "out:newworld/plugin/land/manifest.json#build_id", "eq"),),

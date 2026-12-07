@@ -105,8 +105,10 @@ def test_still_water_takes_torchbugs_at_skyrims_density_and_the_sea_none():
         km2 += float(cv.water[:32, :32].sum()) * (place.SAMPLE / 70) ** 2 / 1e6
         got = place.torchbugs(cv, [], np.random.default_rng(seed))
         assert all(g["base"] == place.TORCHBUG and g["time"] == "night" for g in got)
-        n += len(got)
-        assert len(got) % place.SPOT == 0                            # spots are groups, never a lone spawner
+        pairs = [g for g in got if g["why"] != "swarm"]
+        n += len(pairs)                                              # the spots by Skyrim's density; each grows a swarm
+        assert len(pairs) % place.SPOT == 0                          # spots are groups, never a lone spawner
+        assert len(got) - len(pairs) <= (place.SWARM - place.SPOT) * len(pairs) // place.SPOT
     assert 0.8 * place.STILL_PER_KM2 < n / km2 < 1.2 * place.STILL_PER_KM2
     for kind in ("ocean", "river"):
         assert not place.torchbugs(real_cell(kind, 16, {}), [], np.random.default_rng(1))
@@ -118,16 +120,18 @@ def test_the_draw_counts_toward_still_water_and_spots_stay_within_the_band():
     assert not place.torchbugs(cv, full, np.random.default_rng(3))
     for seed in range(30):
         for g in place.torchbugs(cv, [], np.random.default_rng(seed)):
-            assert (-g["y"]) / place.SAMPLE < 16 + (place.STILL_BAND_M + place.SPOT_M) * 70 / place.SAMPLE + 1
+            assert (-g["y"]) / place.SAMPLE < 16 + (place.STILL_BAND_M + place.SWARM_RING[1]) * 70 / place.SAMPLE + 1
 
 
 def test_every_hist_gets_a_group_unless_one_stands_by_it():
     hist = (16 * place.SAMPLE, -24 * place.SAMPLE)
     cv = real_cell("ocean", 0, {"hist": [hist, (hist[0] + 200, hist[1])]})   # two pieces of one tree, no still water
-    got = place.torchbugs(cv, [], np.random.default_rng(5))
+    every = place.torchbugs(cv, [], np.random.default_rng(5))
+    got = [g for g in every if g["why"] != "swarm"]
     assert len(got) == place.SPOT and all(g["why"] == "hist" for g in got)
-    for g in got:
-        assert math.hypot(g["x"] - hist[0], g["y"] - hist[1]) <= (place.HIST_RING_M[1] + place.SPOT_M) * 70 + 1
+    assert place.SPOT < len(every) <= place.HIST_SWARM                  # a Hist's swarm
+    for g in every:
+        assert math.hypot(g["x"] - hist[0], g["y"] - hist[1]) <= (place.HIST_RING_M[1] + place.SWARM_RING[1]) * 70 + 1
     assert math.hypot(got[0]["x"] - got[1]["x"], got[0]["y"] - got[1]["y"]) <= place.SPOT_M * 70 + 1
     near = [{"base": place.TORCHBUG, "x": hist[0] + 300, "y": hist[1]}]
     assert not place.torchbugs(cv, near, np.random.default_rng(5))
@@ -138,7 +142,7 @@ def test_flora_marks_living_hists_only():
     assert not place.living_hist("HistGland03Dead") and not place.living_hist("HistRoot04")
 
 
-def test_torchbugs_never_take_a_cell_past_the_critter_cap_and_tally_still_water():
+def test_torchbugs_never_take_a_cell_past_their_cap_and_tally_still_water():
     hist = (16 * place.SAMPLE, -24 * place.SAMPLE)
     for seed in range(200):
         for k in range(place.CRITTER_CAP + 1):
@@ -146,7 +150,9 @@ def test_torchbugs_never_take_a_cell_past_the_critter_cap_and_tally_still_water(
             tally = Counter()
             cv = real_cell("lake", 16, {"hist": [hist]})
             got = place.torchbugs(cv, have, np.random.default_rng(seed), tally)
-            assert k + len(got) <= place.CRITTER_CAP
+            still = [g for g in got if g["why"] == "still" or g.get("spot_why") == "still"]
+            assert len(still) <= place.TORCHBUG_CAP                  # still water's spots have a cap of their own
+            assert len(got) - len(still) <= place.HIST_SWARM          # the one Hist's swarm, its own
             assert tally["still_km2"] > 0
 
 

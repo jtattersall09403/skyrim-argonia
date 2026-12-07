@@ -110,8 +110,16 @@ hands its share to the next (`country_target`):
    Torchbugs (place.py `torchbugs`): over and beside inland still water (pond, lake, green marsh, blackwater swamp)
    a cell holds 500 night torchbug spawners per km2 of it, less the torchbug spawners its draw already holds, each
    over the water or on dry ground within 20 m, four times as likely within 6 m of a tree; and every living Hist of
-   the wilds without one within 12 m gets a spot 4 to 12 m from its trunk. Every spot is a group of two spawners within 3 m (up
-   to six bugs; Skyrim's spot is one spawner of three, 472 of its 486 spots within 20 m), never a lone bug. Skyrim's spawner
+   the wilds without one within 12 m gets a spot 4 to 12 m from its trunk. Every spot is a group of two spawners within 3 m, grown
+   to a swarm (`swarm.py`, the patch row `swarm`): four spawners in all (twelve bugs), a wild Hist's five (fifteen),
+   the added ones 3 to 14 m from the first, within the night spawner's 14 m leash, never bunched. Skyrim.esm, measured
+   2026-12-07: a torchbug spawner keeps three bugs, a median 3 within 14 m of one, its top ten spots 8.9 within 14 m and
+   12.1 within 21 m, at most 12 and 15; before the swarms 92.7% of ours held under 12 within 14 m (median 6), after
+   them a median 12 within 14 m and 15 within 21 m. The owner wants large-ish groups (2026-12-07). Spots per km2 are
+   unchanged; a cell holds at most 12 spawners of still-water spots, a wild Hist's swarm its own (a Murkwood cell holds
+   up to five Hists); a spot with no ground left in its leash, or only cells at that cap, keeps what it has and the
+   check counts it. A swarm's added spawners count as their spot's one life and one spawner in the country's measures.
+   Never a lone bug. Skyrim's spawner
    `critterSpawnInsects_ManyNocturnalOnly` (20 to 23 h, three at most, 14 m leash). Rivers, streams and the sea take
    none beyond the draw. Skyrim.esm, measured 2026-12-05 (with Update and Tropical Skyrim, which add none): 507
    spawners start torchbugs (401 `critterSpawnInsects_Many`, 58 `_Few`, 24 `DragonfliesFireflies24x7`, 15

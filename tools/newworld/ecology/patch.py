@@ -15,6 +15,8 @@ everything after it reads. A row is one of:
   goes to a plant of Skyrim's moth plant list (AAAMothPlantTypes, the marker its first entry) within 1000 units of
   its spawner and deletes itself ten seconds after it finds none (FireFly.psc, critterMoth.psc); our world's plants
   are not on the list, so each spawner gets the markers Skyrim places beside its own (2,427 in Tamriel);
+- {"op": "swarm", "per": 4, "hist": 5, "ring": [3, 14], "cap": 12}: every torchbug spot of the wilds grown to a
+  swarm of `per` spawners (a Hist's `hist`) within the night spawner's leash (tools/newworld/ecology/swarm.py);
 - {"op": "approach", "places": "built"}: calm animals and critter spawners round every built place's ways in and
   along the roads near it, and no hostile near a way in, at Skyrim's numbers round its villages
   (tools/newworld/ecology/approach.py).
@@ -46,7 +48,7 @@ BASE = PLUGIN / "placed/ecology"
 OUT = PLUGIN / "ecology"
 PATCHES = REPO / "newworld/sources/ecology_patches.jsonl"
 SHARDS = ("", "critters", "harvest", "landing")     # the folders of cy*.jsonl rows, relative to the ecology folder
-OPS = ("swap", "remove", "replace", "landing", "approach")
+OPS = ("swap", "remove", "replace", "landing", "approach", "swarm")
 
 
 def rows(path: Path | None = None) -> list[dict]:
@@ -163,7 +165,10 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
     tally = []
     for r in pats:
         where, n = _cells(r), Counter()
-        if r["op"] == "approach":
+        if r["op"] == "swarm":
+            from tools.newworld.ecology import swarm
+            n.update(swarm.grow(shards, r, taken, Path(base).parents[1], ground, log))
+        elif r["op"] == "approach":
             from tools.newworld.ecology import approach
             for name, t in approach.lay(shards, actors, taken, Path(base).parents[1], log).items():
                 n.update({f"{name}:{k}": v for k, v in t.items()})
@@ -309,8 +314,11 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
             g = out / f.relative_to(base)
             if not g.exists() or g.read_bytes() != f.read_bytes():
                 faults.append(f"{f.relative_to(base)}: not the base's with no patch rows")
-    from tools.newworld.ecology import approach
+    from tools.newworld.ecology import approach, swarm
     faults += approach.faults(Path(out).parents[0])
+    for r in pats:
+        if r["op"] == "swarm":
+            faults += swarm.faults(Path(out), r, Path(out).parents[0])
     for x in faults[:20]:
         log(f"FAIL {x}")
     log(f"ecology patch check: {len(pats)} rows, {len(fids)} things: {'FAIL' if faults else 'PASS'}")
@@ -337,11 +345,11 @@ def main(argv: list[str] | None = None) -> int:
     if a.step == "plan":
         pats = rows()
         if pats:
-            patch(BASE, pats, ground=world_ground() if any(r["op"] == "landing" for r in pats) else None)
+            patch(BASE, pats, ground=world_ground() if any(r["op"] in ("landing", "swarm") for r in pats) else None)
         else:
             print("ecology patch: no rows")
         return 0
-    land = any(r["op"] == "landing" for r in rows())
+    land = any(r["op"] in ("landing", "swarm") for r in rows())
     if a.step == "apply":
         apply(ground=world_ground() if land else None)
         return 0

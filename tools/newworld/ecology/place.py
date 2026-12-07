@@ -129,7 +129,9 @@ HIST_RING_M = (4.0, 12.0)  # each Hist has a spot this far from its trunk
 SPOT = 2                 # spawners at one spot, within SPOT_M: Skyrim's spot is one spawner of three bugs (472 of its 486
 SPOT_M = 3.0             # torchbug spots); ours doubles it so every spot shows a group of up to six, never a lone bug
 HIST_ONE_M = 15.0        # pieces of a Hist this near each other are one tree
-TORCHBUG_CAP = 6         # torchbug spawners added in one cell
+TORCHBUG_CAP = 12        # torchbug spawners of spots in one cell (three swarms of four)
+SWARM, HIST_SWARM = 4, 5  # a spot's spawners in all, a wild Hist's: 12 and 15 bugs, Skyrim's largest spots (swarm.py)
+SWARM_RING = (3.0, 14.0)  # a swarm's added spawners stand this far from the spot's first, within the night spawner's leash
 
 
 @functools.lru_cache(maxsize=1)
@@ -357,12 +359,13 @@ def torchbugs(cv, have: list, rng, tally: Counter | None = None) -> list[dict]:
     fresh = cv.surface["water-fresh"][:32, :32] & still
     dry = cv.masks["any"][:32, :32]
 
-    def add(ry: float, rx: float, why: str) -> None:
+    def add(ry: float, rx: float, why: str, spot_why: str | None = None) -> None:
         x, y = cv.world(ry, rx)
         wet = bool(fresh[int(ry), int(rx)])
         row = {"habitat": "water-fresh" if wet else "marsh", "size_class": "insect"}
         out.append({"base": TORCHBUG, "kind": "torchbug", "fn": "insects", "time": "night", "row_time": "night",
-                    "hab": "water-fresh" if wet else "marsh", "why": why, "x": round(x, 1), "y": round(y, 1),
+                    "hab": "water-fresh" if wet else "marsh", "why": why, **({"spot_why": spot_why} if spot_why else {}),
+                    "x": round(x, 1), "y": round(y, 1),
                     "z": round(z_for(cv, row, ry, rx), 1), "rz": round(float(rng.uniform(0, 2 * math.pi)), 3)})
 
     def spot_at(ry: float, rx: float, why: str, allow: np.ndarray) -> None:
@@ -377,18 +380,26 @@ def torchbugs(cv, have: list, rng, tally: Counter | None = None) -> list[dict]:
                     py, px = qy, qx
                     break
             add(py, px, why)
+        # the swarm: more spawners round the first, within the leash, never bunched (swarm.py, the patch row `swarm`)
+        for _ in range((HIST_SWARM if why == "hist" else SWARM) - SPOT):
+            for _ in range(8):
+                a, r = rng.uniform(0, 2 * math.pi), rng.uniform(*SWARM_RING) * 70 / SAMPLE
+                qy, qx = ry + r * math.sin(a), rx + r * math.cos(a)
+                if 0.05 <= qy <= 31.95 and 0.05 <= qx <= 31.95 and allow[int(qy), int(qx)]:
+                    add(qy, qx, "swarm", why)
+                    break
 
     km2 = float(still.sum()) * (SAMPLE / 70.0) ** 2 / 1e6
     if tally is not None:
         tally["still_km2"] += km2
-    room = min(TORCHBUG_CAP, CRITTER_CAP - len(have))
+    room = TORCHBUG_CAP - sum(1 for p in have if p.get("why") == "still" or p.get("spot_why") == "still")
     owed = km2 * STILL_PER_KM2 - sum(1 for p in have if p["base"].split(":")[-1] in TORCHBUG_BASES)
     if owed > 0:
         cand = fresh | (dry & grow(still, int(STILL_BAND_M * 70 / SAMPLE)))
         ys, xs = np.nonzero(cand)
         if len(ys):
             w = np.where(cv._near(cv.flora["tree"], TREE_M)[:32, :32][ys, xs], 4.0, 1.0)
-            for _ in range(min(int(rng.poisson(owed / SPOT)), max(0, room) // SPOT)):
+            for _ in range(min(int(rng.poisson(owed / SPOT)), max(0, room) // SWARM)):
                 k = int(rng.choice(len(ys), p=w / w.sum()))
                 spot_at(ys[k] + 0.05 + 0.9 * rng.random(), xs[k] + 0.05 + 0.9 * rng.random(), "still", cand)
     ok = dry | (cv.surface["water-fresh"][:32, :32])
@@ -397,8 +408,6 @@ def torchbugs(cv, have: list, rng, tally: Counter | None = None) -> list[dict]:
                if p["base"].split(":")[-1] in TORCHBUG_BASES):
             continue
         for _ in range(16):
-            if len(out) + SPOT > room:
-                break
             r, a = rng.uniform(*HIST_RING_M) * 70, rng.uniform(0, 2 * math.pi)
             x, y = hx + r * math.cos(a), hy + r * math.sin(a)
             rx, ry = (x - cv.ox) / SAMPLE - cv.i * 32, (cv.oy - y) / SAMPLE - cv.north
@@ -1143,7 +1152,7 @@ def check_critters(d: Path, res: dict, bind: dict, seen: set, held: set, cells: 
     """Every critter spawner on the ground or water of its kind, outside held and landing cells, of the base its kind
     binds (a night kind on a night-only spawner), its id in the ecology range and given once, at most CRITTER_CAP a
     cell, no class over 1.6 times Skyrim's spawners per cell, and every region expected to hold critters holding some."""
-    n, per_cell, per_kind, torch = 0, Counter(), Counter(), Counter()
+    n, per_cell, per_kind, torch, spot_cell = 0, Counter(), Counter(), Counter(), Counter()
     by_region, by_class = Counter(), Counter()
     for f in sorted((d / "critters").glob("cy*.jsonl"), key=_frame.source_path_key):
         for line in f.read_text().splitlines():
@@ -1152,11 +1161,13 @@ def check_critters(d: Path, res: dict, bind: dict, seen: set, held: set, cells: 
             o = json.loads(line)
             n += 1
             cx, cy = o["cell"]
-            per_cell[(cx, cy)] += 1
             by_region[o["region"]] += 1
-            if o["kind"] == "torchbug" and o.get("why") in ("still", "hist"):
-                torch[o["why"]] += 1   # measured by still water's km2 and by Hist, not by the class's cells
+            if o["kind"] == "torchbug" and o.get("why") in ("still", "hist", "swarm"):
+                torch[o["why"]] += 1   # measured by still water's km2 and by Hist, not by the class's cells; a swarm's
+                if o.get("why") == "still" or (o.get("why") == "swarm" and o.get("spot_why") != "hist"):
+                    spot_cell[(cx, cy)] += 1   # added spawners by its spot (swarm.py), within TORCHBUG_CAP a cell
             else:
+                per_cell[(cx, cy)] += 1
                 by_class[o["cls"]] += 1
             per_kind[(o["region"], o["kind"])] += 1
             fid = int(o["fid"], 16)
@@ -1181,6 +1192,9 @@ def check_critters(d: Path, res: dict, bind: dict, seen: set, held: set, cells: 
     for (cx, cy), k in per_cell.items():
         if k > CRITTER_CAP:
             faults.append(f"cell {cx},{cy}: {k} critter spawners over the cap {CRITTER_CAP}")
+    for (cx, cy), k in spot_cell.items():   # still-water spots and their swarms; a Hist's swarm is its own (swarm.py)
+        if k > max(TORCHBUG_CAP, CRITTER_CAP):
+            faults.append(f"cell {cx},{cy}: {k} torchbug spawners of spots over the cap {max(TORCHBUG_CAP, CRITTER_CAP)}")
     cr = res["critters"]
     for cl, e in cr["expected_by_class"].items():
         if e >= 20 and by_class.get(cl, 0) > TOLERANCE[1] * e:
