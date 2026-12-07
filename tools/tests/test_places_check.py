@@ -418,6 +418,18 @@ def broken(name):
         c["place_dir"], c["eco_plugin"] = root / "places/camp", root / "eco"
     elif name == "parity":
         next(r for r in c["dump"]["refs"] if r["fk"] == k(1))["flags"] = 0x800   # the hut hidden at the start
+    elif name == "owners":   # the Sisei-Xul's banner hung by the door of a hut whose records name no owner
+        import json
+        import tempfile
+        from pathlib import Path
+        pd = Path(tempfile.mkdtemp()) / "places/banner-camp"
+        for sid, nm in (("exterior", "Camp"), ("Hut", "A Hut")):
+            (pd / "spaces" / sid).mkdir(parents=True)
+            (pd / "spaces" / sid / "space.json").write_text(json.dumps({"name": nm}))
+        (pd / "spaces/exterior/refs.jsonl").write_text(
+            json.dumps({"id": "c.door", "base": "x", "kind": "door", "pos": [0, 0, 0], "door": {"to_space": "Hut"}}) + "\n"
+            + json.dumps({"id": "c.banner", "base": "ArgoniaOwn.esp:00D015", "kind": "clutter", "pos": [200, 0, 0]}) + "\n")
+        c["place_dir"] = pd
     elif name == "footing":   # a lean-to whose four posts stop 64 units over the land (tools/tests/test_places_footing.py)
         from tools.places import shape, xform
         from tools.tests.test_places_footing import mesh

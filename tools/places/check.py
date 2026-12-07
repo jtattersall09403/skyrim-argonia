@@ -2431,6 +2431,20 @@ def check_footing(ctx) -> list[str]:
     return fails
 
 
+def check_owners(ctx) -> list[str]:
+    """Every banner and sign hung only for what it was made for, on what its owner runs, and named under the
+    crosshair (tools/places/owners.py), less the place's owed list."""
+    from tools.places import owners
+    pdir = Path(ctx.get("place_dir") or B.PLACES / ctx["place_id"])
+    if not (pdir / "spaces").is_dir():
+        return []
+    fails, owed = owners.apply_owed(owners.faults(pdir.name, pdir.parent), owners.owed_rows(pdir))
+    NOTES.extend(f"owners owed ({owners.OWED}): {o}" for o in owed)
+    if owed:
+        NOTES.append(f"owners: {len(owed)} owed in {pdir.name}/{owners.OWED}, each to be cured and its row deleted")
+    return fails
+
+
 def footing_found(ctx) -> list[dict]:
     """The footing measure's findings for the place on the game's own land and the built poses."""
     from tools.places import footing
@@ -2470,13 +2484,13 @@ CHECKS = {"plugin": check_plugin, "seat": check_seat, "overlap": check_overlap, 
           "navmesh": check_navmesh, "streets": check_streets, "land": check_land, "clear": check_clear, "services": check_services,
           "nordic": check_nordic, "rulings": check_rulings, "rooms": check_rooms, "levelled": check_levelled, "jail": check_jail,
           "primitives": check_primitives, "stock": check_stock, "promises": check_promises, "parity": check_parity,
-          "faces": check_faces, "wildlife": check_wildlife, "footing": check_footing}
+          "faces": check_faces, "wildlife": check_wildlife, "footing": check_footing, "owners": check_owners}
 
 
 # a place check added since 2026-12-07 lands with its owed list in every drafted place (one row a finding it makes there
 # on the day it lands, each cured by the place's agent and its row deleted), never red on them
 # (docs/design/what-your-change-is-tested-on.md; tools/tests/test_places_owed_lists.py)
-OWED_LISTS = {"footing": "footing_owed.jsonl"}
+OWED_LISTS = {"footing": "footing_owed.jsonl", "owners": "owners_owed.jsonl"}
 CHECKS_BEFORE_OWED = ("plugin", "seat", "overlap", "doors", "people", "population", "navmesh", "streets", "land", "clear",
                       "services", "nordic", "rulings", "rooms", "levelled", "jail", "primitives", "stock", "promises",
                       "parity", "faces", "wildlife")

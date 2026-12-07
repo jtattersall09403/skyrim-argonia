@@ -128,3 +128,10 @@ def test_a_camp_is_wholly_its_holders(tmp_path):
     pdir, db = _place(tmp_path, [_r("B1", BANNER, 10300)], held_by="The Order's wardens")
     (db / "place.jsonl").write_text(json.dumps({"id": "town", "held_by": "The Order's wardens", "place_kind_id": "outpost"}) + "\n")
     assert owners.faults("town", pdir.parent, db=db, art=art, docs=tmp_path / "nodocs") == []
+
+
+def test_owed_rows_hold_their_findings_and_stale_rows_fail():
+    found = ["owners: town.B1 (k, made for X) hangs where ...", "owners: town.B2 (k) has no shown name ..."]
+    fails, owed = owners.apply_owed(found, [{"id": "town.B1"}, {"id": "town.B9"}])
+    assert owed == found[:1]
+    assert found[1] in fails and any("town.B9" in f and "no longer fails" in f for f in fails)

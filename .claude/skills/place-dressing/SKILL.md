@@ -218,7 +218,8 @@ none in its yard; a war camp 3 at its tents. A guild or temple flies its own ban
 the Temple of Mara, the Thieves Guild's cistern).
 
 `python -m tools.places owners <place>` prints every hung piece not tied to its owner, and `--list` what each one is
-tied to; the draft check fails an untied one. A new owner the records need a banner for (a state, an order, a
+tied to; the place's built check `owners` fails an untied one (a finding owed since the check landed is a row of
+the place's `owners_owed.jsonl`; cure it and delete the row). A new owner the records need a banner for (a state, an order, a
 company) gets one made by the skill `banner-make`; a piece is never taken over for another owner.
 
 Street name signs are a choice the design makes from what the place should feel like: an ordered city (Gideon,
@@ -242,8 +243,8 @@ it was, and the walking mesh treats it as that static. The crosshair shows the n
 since activating a sign does nothing: our SKSE plugin `ArgoniaSignNames` sends the engine's text-only crosshair line
 for any activator of the places plugin whose model is in its list (`skse/ArgoniaSignNames/core/signnames.h`: our sign
 and banner folders, then each held piece's model). A palette row added without its `shown_name` or `dressing`, or a
-model missing from that list, fails `tools/tests/test_sign_names.py`, and a hung one fails the draft check
-(`python -m tools.places owners <place>`). A change to the list is built into the plugin at the next play-machine
+model missing from that list, fails `tools/tests/test_sign_names.py`, and a hung one fails the place's `owners`
+check (`python -m tools.places owners <place>`). A change to the list is built into the plugin at the next play-machine
 update (`infra/gpu-box/skse_build.sh`). Place the palette's piece; the name comes with it.
 
 **The kinds, what each is, and what it tends to say to a player.**

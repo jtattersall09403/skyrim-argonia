@@ -326,6 +326,28 @@ def unnamed(place: str, places: Path = PLACES) -> list[str]:
     return bad
 
 
+OWED = "owners_owed.jsonl"   # this check's owed list in each drafted place (tools/places/check.py OWED_LISTS)
+
+
+def _ref_of(fault: str) -> str:
+    return fault.split()[1] if fault.startswith("owners: ") else ""
+
+
+def owed_rows(pdir: Path) -> list[dict]:
+    return _jsonl(pdir / OWED)
+
+
+def apply_owed(found: list[str], rows: list[dict]) -> tuple[list[str], list[str]]:
+    """(failures, owed): a finding whose ref an owed row names is owed, not failing; an owed row whose ref no longer
+    fails is stale and fails, so the list is cured row by row and never rots."""
+    ids = {r.get("id") for r in rows}
+    fails = [f for f in found if _ref_of(f) not in ids]
+    owed = [f for f in found if _ref_of(f) in ids]
+    hit = {_ref_of(f) for f in owed}
+    fails += [f"owners: owed row {r.get('id')} in {OWED} no longer fails: delete the row" for r in rows if r.get("id") not in hit]
+    return fails, owed
+
+
 def drafted() -> list[str]:
     return sorted(p.name for p in PLACES.iterdir() if (p / "spaces").is_dir() and "@" not in p.name)
 
