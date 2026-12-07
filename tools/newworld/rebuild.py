@@ -49,6 +49,7 @@ Out: `out/newworld/rebuild/` (stamps, `logs/<stage>.log`, `summary.json`, `run.p
 from __future__ import annotations
 
 import argparse
+import contextlib
 import fnmatch
 import hashlib
 import json
@@ -1266,7 +1267,9 @@ def preflight(tree: Tree, rows: list[dict]) -> list[tuple[str, bool, str]]:
     out.append((f"disk: {DISK_GB:.0f} GB free under out/", free >= DISK_GB, f"{free:.1f} GB free"))
     need = max((s.gb for s in stale), default=0.0) + RESERVE_GB
     have = mem_available_gb()
-    out.append((f"memory: {need:.1f} GB available (the largest stale stage's peak + {RESERVE_GB:.0f})", have >= need, f"{have:.1f} GB available"))
+    # memory is never a refusal: the run waits on the machine's heavy lock until its largest stale stage's peak fits
+    out.append((f"memory: the run is admitted by the heavy lock for {need - RESERVE_GB:.1f} GB (its largest stale stage's "
+                f"peak) and waits for room", True, f"{have:.1f} GB available now"))
     # every stale stage's tool starts: an import error is found now, not at its turn
     mods = sorted({m for s in stale for c in s.cmds + s.checks for m in tool_modules(c)})
     if mods:
@@ -1709,9 +1712,11 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
             if not print_preflight(preflight(tree, [r for r in rows if not patch or r["stage"] in todo or r["state"] in ("base", "broken")])):
                 print("preflight red: nothing was run")
                 return 2
-        budget = budget_gb if budget_gb is not None else max(mem_available_gb() - RESERVE_GB, 1.0)
-        print(f"run: {len(todo)} stages ({', '.join(n for n in names if n in todo)}); side by side within {budget:.1f} GB")
-        done = Run(tree, todo, budget).go(force)
+        need = max((tree.by_name[n].gb for n in todo), default=0.0)
+        with admitted(tree, need):
+            budget = budget_gb if budget_gb is not None else max(mem_available_gb() - RESERVE_GB, need, 1.0)
+            print(f"run: {len(todo)} stages ({', '.join(n for n in names if n in todo)}); side by side within {budget:.1f} GB")
+            done = Run(tree, todo, budget).go(force)
     finally:
         pidf.unlink(missing_ok=True)
         tree.save_cache()
@@ -1720,6 +1725,27 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
     if tree.regenerate_base and not doc["red"] and not doc["not_run"]:
         print(f"the owner asked for the province's ground to be made again: the new base is pinned ({pin_base(tree)})")
     return 1 if doc["red"] else 0
+
+
+@contextlib.contextmanager
+def admitted(tree: Tree, need_gb: float):
+    """The run on the main tree's out/ waits on the machine-wide heavy lock (tools/places/heavy_lock.py) for its largest
+    stale stage's measured peak, in turn with the place builds and checks, and holds it to the end; the jobs it starts
+    are the run and never queue behind it. The small world and tests run unadmitted."""
+    if tree.stages is not STAGES or os.environ.get("ARGONIA_REBUILD_NO_LOCK") == "1":
+        yield
+        return
+    from tools.places.heavy_lock import heavy_lock
+    with heavy_lock("world rebuild", expect_gb=need_gb):
+        old = os.environ.get("ARGONIA_HEAVY_HELD")
+        os.environ["ARGONIA_HEAVY_HELD"] = "1"
+        try:
+            yield
+        finally:
+            if old is None:
+                os.environ.pop("ARGONIA_HEAVY_HELD", None)
+            else:
+                os.environ["ARGONIA_HEAVY_HELD"] = old
 
 
 def refusal(what: str) -> str:

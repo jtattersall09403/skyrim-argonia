@@ -126,3 +126,15 @@ def test_a_kinds_heap_bound_is_its_measured_estimate_and_a_quarter_never_a_round
                                    capture_output=True, text=True).stdout.strip()
     assert out(kind) == ""   # never measured, no seed: no bound (plugin.sh keeps its default)
     assert out("seed-forms ArgoniaScenes") == hex(int(hl.SEED_GB["seed-forms ArgoniaScenes"] * hl.GB * hl.HEAP_HEADROOM))
+
+
+def test_a_caller_that_knows_its_runs_peak_is_admitted_for_the_larger(tmp_path, monkeypatch):
+    """A world rebuild gives its largest stale stage's measured peak; a smaller earlier run's peak never under-admits it."""
+    from tools.places import heavy_lock as HL
+    monkeypatch.setattr(HL, "EXPECT", {})
+    (tmp_path / "estimates.json").write_text(json.dumps({"world rebuild": [1.0, 1.0, 1.0]}))
+    assert abs(HL.estimate(tmp_path, "world rebuild") / HL.GB - 1.0) < 0.01
+    HL.EXPECT["world rebuild"] = 6.5
+    assert abs(HL.estimate(tmp_path, "world rebuild") / HL.GB - 6.5) < 0.01
+    HL.EXPECT["world rebuild"] = 0.5
+    assert abs(HL.estimate(tmp_path, "world rebuild") / HL.GB - 1.0) < 0.01

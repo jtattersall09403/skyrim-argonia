@@ -99,8 +99,20 @@ def estimates(d: Path) -> dict:
     return _read(d / "estimates.json") or {}
 
 
+EXPECT: dict = {}   # kind -> the peak its caller expects of this run (GB), from the caller's own measures
+
+
 def estimate(d: Path, kind: str) -> float | None:
-    """The kind's expected peak in bytes: the median of its last three measured runs and 15 %, never above the largest of the last five; else today's seed, else None."""
+    """The kind's expected peak in bytes: the median of its last three measured runs and 15 %, never above the largest of the last five; else today's seed, else None.
+    A caller that knows this run's own measured peak (a world rebuild: its largest stale stage's) gives it, and the larger
+    of the two stands."""
+    if kind in EXPECT:
+        own = _estimate(d, kind)
+        return max(own or 0.0, EXPECT[kind] * GB)
+    return _estimate(d, kind)
+
+
+def _estimate(d: Path, kind: str) -> float | None:
     e = estimates(d)
     runs = e.get(kind)
     code = os.environ.get("ARGONIA_HEAVY_CODE")
@@ -197,8 +209,10 @@ def record(d: Path, kind: str, peak: float) -> None:
 
 
 @contextmanager
-def heavy_lock(kind: str = "place build"):
+def heavy_lock(kind: str = "place build", expect_gb: float | None = None):
     global _depth, _held
+    if expect_gb is not None:
+        EXPECT[kind] = expect_gb
     if os.environ.get("ARGONIA_PLACES_NO_LOCK") == "1" or os.environ.get("ARGONIA_HEAVY_HELD") == "1":
         yield      # a job started inside an admitted job is that job: it never queues behind its own parent
         return
