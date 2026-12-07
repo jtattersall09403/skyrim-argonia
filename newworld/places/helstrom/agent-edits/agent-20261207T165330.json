@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261207T165330",
+ "place_id": "helstrom",
+ "name": "F020: the blue plant in the great rock's crevice moved with the rock",
+ "at": "2026-12-07T16:53:30Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.3ARMGTPM57078ZKY59H69WKCT9",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -78119.66,
+     54700.05,
+     334.22
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -78347.26,
+     54733.65,
+     334.22
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T16:53:30Z"
+  }
+ ]
+}
