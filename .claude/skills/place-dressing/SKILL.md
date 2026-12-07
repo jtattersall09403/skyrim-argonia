@@ -125,10 +125,12 @@ the people rows name are the eggs' keepers (`place-people`), and an ending that 
 it (the quest's dead-tree state).
 
 Every living Hist and every sap pool has torchbugs at night: Skyrim's `critterSpawnInsects_ManyNocturnalOnly`
-(Skyrim.esm:0D96C3; torchbugs and luna moths from 20 to 23 h, three at most), as a group: two placed by hand within 3 m of each other as
-exterior rows 4 to 12 m from the trunk, over the pool or at its rim, by a root or a tree, never on a street, a walk or a
-door's threshold. The world gives the wild Hists theirs; a place's Hist stands on ground the world keeps clear, so
-its torchbugs are the place's own. `draft check` fails every Hist or pool with none within 12 m
+(Skyrim.esm:0D96C3; torchbugs and luna moths from 20 to 23 h, three each), as a swarm: torchbugs come in large-ish
+groups, never a couple. A Hist or its sap pool has five spawners (fifteen insects, Skyrim's largest firefly gathering
+within 21 m), placed by hand as exterior rows 4 to 12 m from the trunk and spread round it a few metres apart, over the
+pool or at its rim, by a root or a tree, never on a street, a walk or a door's threshold; any other torchbug spot of a
+place has four spawners within 12 m (twelve insects, above Skyrim's top spots of about ten). The world gives the wild Hists theirs; a place's Hist stands on ground the world keeps clear, so
+its torchbugs are the place's own. `draft check` fails every Hist or pool with fewer than five within 12 m, and every torchbug spot with fewer than four
 (`python -m tools.places.draft.torchbugs list <place>` lists them) unless the place's `torchbugs_owed.json` lets it
 stand with a reason (`{"finding": ..., "why": ...}`, for a Hist whose ring holds no free spot); a place that adds
 them runs `owe` to drop the cured row. The places' writer rings each insect spawner with four of Skyrim's critter

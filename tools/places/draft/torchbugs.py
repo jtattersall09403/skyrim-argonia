@@ -1,11 +1,14 @@
-"""Torchbugs at a place's Hists: every living Hist and every Hist sap pool has a night torchbug spawner within REACH.
+"""Torchbugs at a place: every living Hist and every Hist sap pool has a swarm of night torchbug spawners within REACH,
+and every other torchbug spot is a swarm too, never a couple of bugs.
 
 Skyrim puts its torchbug spawners by still water and trees (docs/design/ecology.md, Torchbugs);
 a Hist and its pool of sap are both. The world's ecology stage gives each Hist of the wilds a group
 (tools/newworld/ecology/place.py `torchbugs`); a place's Hist stands on held ground the stage keeps clear, so its
 torchbugs are the place's own row: Skyrim's spawner SPAWNER (torchbugs and luna moths, 20 to 23 h, three at most),
 added by hand in the studio scene, HIST_RING_M from the trunk, over the pool or at its rim, never on a path or a door's
-threshold.
+threshold. Skyrim.esm's largest firefly gatherings hold about ten insects within 14 m and fifteen within 21 m (three
+a spawner; its median spot one spawner of three): a Hist or its pool has HIST_SWARM spawners (fifteen insects), any other
+torchbug spot SWARM (twelve), spread through the spawner's 14 m leash.
 
 Every finding fails the draft check unless the place's `torchbugs_owed.json` lets it stand with a reason (a row
 {"finding": ..., "why": ...}); a bare owed row still fails. A place cures one by adding the spawners, and the next
@@ -31,7 +34,8 @@ SPAWNERS = frozenset({"critterSpawnInsects_ManyNocturnalOnly", "critterSpawnInse
 REACH = 12.0 * 70                 # units: a spawner this near a trunk or a pool's centre is its torchbugs
 HIST_RING_M = (4.0, 12.0)
 OWED = "torchbugs_owed.json"
-GROUP = 2                         # spawners within REACH: a group, never a lone bug
+HIST_SWARM = 5                    # spawners within REACH of a Hist or its sap pool: fifteen insects
+SWARM = 4                         # spawners within REACH of any torchbug spawner: twelve insects, never a couple
 
 
 def is_spawner(r: dict, bases: dict) -> bool:
@@ -39,15 +43,20 @@ def is_spawner(r: dict, bases: dict) -> bool:
 
 
 def findings(ext: list[dict], bases: dict) -> list[str]:
-    """One line per living Hist and per sap pool with fewer than GROUP torchbug spawners within REACH."""
-    bugs = [r["pos"][:2] for r in ext if is_spawner(r, bases) and r.get("pos")]
+    """One line per living Hist and per sap pool with fewer than HIST_SWARM torchbug spawners within REACH, and per
+    torchbug spawner with fewer than SWARM within REACH of it (itself counted)."""
+    spawners = [r for r in ext if is_spawner(r, bases) and r.get("pos")]
+    bugs = [r["pos"][:2] for r in spawners]
     out = []
     for t in sap.pooled(ext, bases):
-        if sum(math.dist(b, t["pos"][:2]) <= REACH for b in bugs) < GROUP:
-            out.append(f"{t['id']}: a Hist with no torchbugs within {REACH / 70:.0f} m")
+        if (n := sum(math.dist(b, t["pos"][:2]) <= REACH for b in bugs)) < HIST_SWARM:
+            out.append(f"{t['id']}: a Hist with {n} torchbug spawners within {REACH / 70:.0f} m, fewer than {HIST_SWARM}")
     for p in ext:
-        if p.get("base") in sap.POOLS and sum(math.dist(b, sap.centre(p)) <= REACH for b in bugs) < GROUP:
-            out.append(f"{p['id']}: a sap pool with no torchbugs within {REACH / 70:.0f} m")
+        if p.get("base") in sap.POOLS and (n := sum(math.dist(b, sap.centre(p)) <= REACH for b in bugs)) < HIST_SWARM:
+            out.append(f"{p['id']}: a sap pool with {n} torchbug spawners within {REACH / 70:.0f} m, fewer than {HIST_SWARM}")
+    for r in spawners:
+        if (n := sum(math.dist(b, r["pos"][:2]) <= REACH for b in bugs)) < SWARM:
+            out.append(f"{r['id']}: a torchbug spot of {n} spawners within {REACH / 70:.0f} m, fewer than {SWARM}")
     return out
 
 
