@@ -396,16 +396,16 @@
    "stencil": "xeech-leel.png",
    "how": "dye",
    "colour": [
-    220,
+    235,
     200,
-    150
+    120
    ],
    "enlarge": 2,
    "mute": 0,
    "field_sat": 0.3,
    "fade": 0.3,
-   "ratio": 2.9,
-   "tint": 0.4,
+   "ratio": 3.2,
+   "tint": 0.2,
    "breakup": 0.6,
    "fit": "cloth",
    "recolour": {
@@ -424,7 +424,19 @@
     ]
    },
    "line": "story/lore/extrapolation/argonia-4e201-state.md §1 'The state — the Xeech-Leel' (the name: Xeech, the seed and planting month; the New Beginning); story/design/quests/lines/main-plot.md",
-   "look": "a planted nut split open on a band of earth, one straight shoot with two leaves rising from it, pale gold on deep indigo"
+   "look": "a planted nut split open on a band of earth, one straight shoot with two leaves rising from it, pale gold on deep indigo, the cloth edged with a gold-thread zigzag",
+   "trim": {
+    "colour": [
+     220,
+     175,
+     85
+    ],
+    "ratio": 3.0,
+    "zigzag": {
+     "stroke": 0.022,
+     "width": 0.08
+    }
+   }
   },
   {
    "id": "xeech-leel-xanmeer",
@@ -450,7 +462,7 @@
      0.2,
      0.03,
      0.8,
-     0.86
+     0.88
     ],
     "k": 1.0
    },
@@ -462,17 +474,17 @@
    "stencil": "xeech-leel.png",
    "how": "dye",
    "colour": [
-    220,
+    235,
     200,
-    150
+    120
    ],
    "enlarge": 2,
    "mute": 0,
    "field_sat": 0.3,
    "fade": 0.3,
-   "ratio": 2.9,
-   "tint": 0.4,
-   "breakup": 0.6,
+   "ratio": 5.0,
+   "tint": 0.2,
+   "breakup": 0.3,
    "fit": "cloth",
    "recolour": {
     "texture": "textures/incaendo/banners/incaendo_banner54.dds",
@@ -490,7 +502,16 @@
     ]
    },
    "line": "story/lore/extrapolation/argonia-4e201-state.md §1 'The state — the Xeech-Leel' (the name: Xeech, the seed and planting month; the New Beginning); story/design/quests/lines/main-plot.md",
-   "look": "a planted nut split open on a band of earth, one straight shoot with two leaves rising from it, pale gold on deep indigo"
+   "look": "a planted nut split open on a band of earth, one straight shoot with two leaves rising from it, pale gold on deep indigo, the cloth edged with a gold-thread zigzag",
+   "trim": {
+    "colour": [
+     220,
+     175,
+     85
+    ],
+    "ratio": 3.0,
+    "held": true
+   }
   }
  ]
 }

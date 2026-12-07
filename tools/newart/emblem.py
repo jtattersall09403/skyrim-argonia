@@ -12,6 +12,8 @@ A piece may carry `recolour` ({texture, model, texture_key} of another held clot
 that cloth's colour and lightness range, keeping its own weave, wear and fraying (a tattered banner in pale linen).
 A held banner that already carries a mark of its own (a mod's banner given our mark) carries `clear` ({box: fractions
 of the cloth's bounding box, k}): its old mark is taken out first and the field filled over it with the weave kept.
+`trim` ({colour, held: true} or {colour, zigzag: {...}}, ratio, breakup) works gold thread into the cloth after the
+mark: the held banner's own embroidered trim re-threaded, or a zigzag border down both long sides of a plain cloth.
 
 A stencil is a generated picture of the mark, black on a light ground. `mask` takes the ground's level from the
 picture's border, so a paper-coloured or slightly shaded ground still cuts clean, crops to the mark and pads it square.
@@ -270,6 +272,63 @@ def clear_mark(tex: Image.Image, cmask: np.ndarray, box, k: float = 1.0) -> Imag
     return im
 
 
+def held_trim(tex: Image.Image, cmask: np.ndarray, box, k: float = 1.0) -> np.ndarray:
+    """A held banner's own embroidered trim: the cloth's light pattern outside `box` (the mark's area, fractions of the
+    cloth's bounding box), as a soft mask."""
+    from scipy.ndimage import gaussian_filter
+    lum = np.asarray(tex.convert("RGB"), float).mean(-1)
+    ys, xs = np.nonzero(cmask); y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
+    out = cmask.copy(); out[int(y0 + box[1] * (y1 - y0)):int(y0 + box[3] * (y1 - y0)), int(x0 + box[0] * (x1 - x0)):int(x0 + box[2] * (x1 - x0))] = False
+    med = np.median(lum[cmask]); mad = np.median(np.abs(lum[cmask] - med)) + 1e-6
+    return np.clip((gaussian_filter(lum, 1.2) - med) / (1.6 * k * 1.4826 * mad), 0, 1) * out
+
+
+def zigzag_trim(cmask: np.ndarray, inset: float = 0.05, width: float = 0.07, period: float = 0.09, stroke: float = 0.014,
+                top: float = 0.04, foot: float = 0.88) -> np.ndarray:
+    """An embroidered border for a plain cloth, in the manner of the Xanmeer banners' trim: down each long side, a band
+    of a zigzag between two straight lines, set in from the cloth's (smoothed) edge, from near its top to above its
+    ragged foot. Fractions are of the cloth's median width, except top and foot (of its height)."""
+    from scipy.ndimage import median_filter
+    H, W = cmask.shape; rows = np.nonzero(cmask.any(1))[0]; r0, r1 = rows.min(), rows.max(); ch = r1 - r0
+    L = np.array([np.argmax(cmask[r]) if cmask[r].any() else 0 for r in range(H)], float)
+    R = np.array([W - 1 - np.argmax(cmask[r][::-1]) if cmask[r].any() else 0 for r in range(H)], float)
+    band = slice(int(r0 + top * ch), int(r0 + foot * ch))
+    L[band] = median_filter(L[band], 61); R[band] = median_filter(R[band], 61)
+    cw = float(np.median((R - L)[band])); ins, w, p, t = inset * cw, width * cw, period * cw, stroke * cw
+    yy, xx = np.mgrid[0:H, 0:W].astype(float)
+    m = np.zeros((H, W))
+    for edge, sgn in ((L, 1), (R, -1)):
+        d = (xx - edge[:, None]) * sgn                           # distance in from that side
+        ph = ((yy - r0) / p) % 1; tri = 1 - np.abs(ph * 2 - 1)   # 0..1..0 down the band
+        zig = ins + t + (w - 2 * t) * tri
+        for line in (ins, ins + w):                              # the two straight lines and the zigzag between
+            m = np.maximum(m, np.clip(1 - np.abs(d - line) / (0.45 * t), 0, 1))
+        m = np.maximum(m, np.clip(1 - np.abs(d - zig) / (0.6 * t), 0, 1))
+    m[:band.start] = 0; m[band.stop:] = 0
+    return m * cmask
+
+
+def gild(im: Image.Image, trim: np.ndarray, colour, seed: str, ratio: float = 2.6, breakup: float = 0.5) -> Image.Image:
+    """Gold thread worked into the cloth along `trim`: the thread's colour times the weave's own light and dark, its
+    brightness `ratio` times the field's, skipping the weave's raised threads and worn thinner in patches, so it
+    reads as stitching and not as a printed line."""
+    from scipy.ndimage import gaussian_filter
+    alpha = im.getchannel("A") if "A" in im.getbands() else None
+    t = np.asarray(im.convert("RGB"), float); lum = t.mean(-1); H, W = lum.shape
+    field = np.median(lum[(trim < 0.05) & (lum > 0)]) if (trim < 0.05).any() else np.median(lum)
+    col = np.array(colour, float); col = np.clip(col * (ratio * field / max(col.mean(), 1)), 0, 255)
+    weave = lum / max(field, 1)
+    hi = lum - gaussian_filter(lum, 2)
+    a = trim * (0.9 - 0.3 * _noise((H, W), seed + "gild", 30) ** 2)
+    a *= np.clip(1 - breakup * hi / max(np.percentile(np.abs(hi), 95), 1), 0, 1)
+    stitch = 0.85 + 0.3 * _noise((H, W), seed + "stitch", 2, stretch=(1, 3))     # the thread's own run of stitches
+    new = np.clip(col * (weave ** 0.8 * stitch)[..., None], 0, 255)
+    out = t * (1 - a[..., None]) + new * a[..., None]
+    o = Image.fromarray(np.clip(out, 0, 255).round().astype(np.uint8))
+    if alpha is not None: o.putalpha(alpha)
+    return o
+
+
 def held_texture(path: str) -> Image.Image:
     """A texture by file path, or by data path from the load order (the owner's archives and the enabled mods)."""
     from tools.places.assets.dds import decode
@@ -289,12 +348,16 @@ def painted(p: dict) -> tuple:
     tex = held_texture(p["texture"])
     if p.get("enlarge"):        # a fine weave the upscaler smooths away (it fails upscale.py's check): enlarged here, the mark painted at the new size
         tex = tex.resize((tex.size[0] * p["enlarge"], tex.size[1] * p["enlarge"]), Image.LANCZOS)
+    trim = None
+    if p.get("trim"):           # gold thread: the held banner's own trim ({"held": true}), or a zigzag border worked anew
+        cm = cloth(p["model"], tex, p["texture_key"])
+        trim = held_trim(tex, cm, p["clear"]["box"]) if p["trim"].get("held") else zigzag_trim(cm, **p["trim"].get("zigzag", {}))
+    if p.get("clear"):          # a held banner that carries a mark of its own: that mark taken out first ({"box", "k"})
+        tex = clear_mark(tex, cloth(p["model"], tex, p["texture_key"]), p["clear"]["box"], p["clear"].get("k", 1.0))
     if p.get("recolour"):       # the cloth takes another held cloth's colour and tone range: {"texture", "model", "texture_key"} of that cloth
         rc = p["recolour"]; rt = held_texture(rc["texture"])
         if p.get("enlarge"): rt = rt.resize((rt.size[0] * p["enlarge"], rt.size[1] * p["enlarge"]), Image.LANCZOS)
         tex = recolour(tex, cloth(p["model"], tex, p["texture_key"]), rt, cloth(rc["model"], rt, rc["texture_key"]))
-    if p.get("clear"):          # a held banner that carries a mark of its own: that mark taken out first ({"box", "k"})
-        tex = clear_mark(tex, cloth(p["model"], tex, p["texture_key"]), p["clear"]["box"], p["clear"].get("k", 1.0))
     mk = mask(Path(p["stencil"]), size=2048)
     if p.get("flat"):            # a brand or a reed dye carries a plain silhouette: the stencil's inner lines and highlights filled
         from scipy.ndimage import binary_fill_holes, binary_closing
@@ -303,8 +366,11 @@ def painted(p: dict) -> tuple:
         mk = Image.fromarray((b * 255).astype(np.uint8))
     if p.get("fit") == "cloth":                  # placed and sized on the cloth the model shows, not the texture's rectangle
         p["box"] = fit_box(cloth(p["model"], tex, p["texture_key"]), mk)
-    return lay(tex, mk, p["box"], p["how"], p["colour"], p["id"], p.get("breakup", 0), p.get("depth", 0.55), p.get("mute", 0), p.get("thicken", 0),
-               p.get("field_sat", 0), p.get("ratio", 0), p.get("tint", 0), p.get("fade", 0), p.get("lift", False), p.get("wear"))
+    im, num = lay(tex, mk, p["box"], p["how"], p["colour"], p["id"], p.get("breakup", 0), p.get("depth", 0.55), p.get("mute", 0), p.get("thicken", 0),
+                  p.get("field_sat", 0), p.get("ratio", 0), p.get("tint", 0), p.get("fade", 0), p.get("lift", False), p.get("wear"))
+    if trim is not None:
+        im = gild(im, trim, p["trim"]["colour"], p["id"], p["trim"].get("ratio", 2.6), p["trim"].get("breakup", 0.5))
+    return im, num
 
 
 def paint(spec: dict, outdir: Path) -> dict:

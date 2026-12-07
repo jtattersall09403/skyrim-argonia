@@ -77,6 +77,12 @@ Add one row to `newworld/sources/art/faction-banners.json`, after the last, with
   look at the cleared cloth before the mark goes on). The mesh stays the mod's, read from the player's install; only
   our texture is new. Its model joins ArgoniaSignNames' list (`skse/ArgoniaSignNames/core/signnames.h`) so its name
   shows alone. One owner may have a row per cloth it hangs on: the Xeech-Leel's pole banner and its Xanmeer cloth.
+- A ruling power's banner (a state, the party in power) may carry a gold-thread trim, never on the mark: `trim`
+  {colour (a muted gold, about [220, 175, 85]), ratio (about 3 times the field), and either `held: true` (the held
+  cloth's own embroidered trim, such as the Xanmeer banner's zigzag, re-threaded in gold) or `zigzag` {stroke,
+  width, inset, period} (a zigzag between two lines down both long sides of a plain cloth)}. The tool works it in as
+  stitching, skipping the weave's raised threads; keep it only if it reads as embroidery at walking distance and not
+  as a flat line.
 - `key` and `txst`: the next free pair of ArgoniaOwn.esp (keys from `00D010`, texture sets from `00D000`, in row
   order); check no other record uses them (`grep -rn` over `newworld/` and `tools/`).
 - `name`, `faction`, `shown` (`open`, or `secret` for a hidden mark), `shown_name` ("Banner of <the faction>", what
