@@ -51,3 +51,27 @@
 ## Judged in game (owner, 2026-12-06)
 - Local map: open it in Helstrom; every trader's door and every hall the quests send the player to shows its name
   on its door marker, as in Whiterun. No street name signs in Helstrom and no written guide to the city.
+
+## Signs and door names, read from the built game files (2026-12-07, out/places/plugin of main 8cee17af9)
+- Street name signs: none stand in Helstrom, inside or out, and none is owed. No sign, signpost or board in the
+  place names a street; the source's one Whiterun shop board is not built. Every sign below is a trade's or a
+  faction's and stays.
+- Signs outside, and what each shows when looked at: 21 banners of the Sisei-Xul (gates, the Xanmeer Way, the Hist
+  Square, the Tree-Minders' Hall, the Council House, the Wardens' Quarters, the Levy's Post); "Smith (stone-smith)"
+  twice at the Market Smithy; "Sap seller and alchemist" at the Balm House, the Scale-Groomer's Hut and twice at
+  Wujeel's House; "Lodge (inn)" at the Pilgrims' Rest, the mat-keepers' stall, the pier head and the Boatmen's
+  Lodge; "Spell seller" by the Tree-Minders' Hall; "Clothier" at the Weavers' Hall; "General trader" twice at the
+  Market Cave.
+- Owed, signs that show the wrong trade: "General trader" hangs at the Offering House (baskets and offerings), the
+  Carvers' Hall (jeweller), the Smokehouse (smoked fish), the Feather Exchange (fletcher) and the Trappers' Hut
+  (snares and game); "Clothier" hangs at the Hide House (leather and hides). Each wants the disc of its own trade.
+- Owed, signs that show nothing: the Stew Pot's board (ArgoniaPackSigninn_Helstrom, a plain static), the elders'
+  hide banner over the Xanmeer's door (ANW_ALH_00GV_Banner01) and the Xanmeer's banner at the West Road
+  (ANW_KotM_XanmeerBanner01) are statics with no name, so looking at them shows nothing.
+- Door names on the local map: every one of the 52 rooms with a way in from outside has one load door, none hidden
+  from the map, and each shows its room's name. The two rooms reached from inside (Council Strongroom, Ruusa-Wan's
+  House behind the Market Cave) show theirs on the inner door.
+- Owed, door names that disagree with design.md's names on the door: "Helstrom Xanmeer" should read "The Xanmeer";
+  "Market Cave", "Tree-Minders' Hall" and "Boatmen's Lodge" should read "The Market Cave", "The Tree-Minders' Hall"
+  and "The Boatmen's Lodge", like every other hall and trade of the city. Each is the `name` of its
+  spaces/*/space.json (HelstromXanmeer, 01cellDUPLICATE002, 01BlackRoseJail, 01Ship).

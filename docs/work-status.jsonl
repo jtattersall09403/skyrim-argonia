@@ -119,3 +119,8 @@
 {"item": "talk:outpost-m13-m65:seen", "state": "done", "evidence": "Okeeh 9075, Dralin 9113, Hara-Jeel 9142, Naa-wulm (Reed-Cutter) 9148 on main 0354a4cf0, film outpost-m13-m65-3", "at": "2026-12-07T12:44:11Z"}
 {"item": "ask:guards-no-jarl:seen", "state": "done", "evidence": "Reed-Sill: Zee-nassa's arrest stop speaks of the Owing and the elders, no Jarl (stills 9162-9169) on main 0354a4cf0", "at": "2026-12-07T13:03:05Z"}
 {"item": "ask:demographics-by-place:landed", "state": "done", "evidence": "ee90b74f3 (and 4877655ba)", "at": "2026-12-07T13:31:03Z"}
+{"item": "ask:rootworm-topic-fare:landed", "state": "done", "evidence": "61dc56856: Vosh-Leera's What is the rootworm? topic and giveGold 100+25 at MN04 stage 40; the ride's 25-gold fare is Weeltul's travel line (travel_route jal-veesa to helstrom fare 25, TIF_ARG_BoatTravel)", "at": "2026-12-07T13:28:49Z"}
+{"item": "ask:rootworm-topic-fare:deployed", "state": "done", "evidence": "walked on main 0354a4cf0 (61dc56856 is its ancestor): walkfilm outpost-m13-m65-3", "at": "2026-12-07T13:28:49Z"}
+{"item": "ask:rootworm-topic-fare:seen", "state": "done", "evidence": "walkfilm outpost-m13-m65-3 log: MN04 40 Vosh-Leera's Helstrom line, gold 57 to 182 (100 + 25), 'What is the rootworm?' read", "at": "2026-12-07T13:28:49Z"}
+{"item": "ask:street-signs-case-by-case:landed", "state": "done", "evidence": "37fc36079 (place-dressing recipe: none in Helstrom); built plugin of 8cee17af9 read: no street name sign in Helstrom (newworld/places/helstrom/STATE.md)", "at": "2026-12-07T13:28:49Z"}
+{"item": "ask:street-signs-case-by-case:deployed", "state": "done", "evidence": "37fc36079 is an ancestor of the deployed 0354a4cf0; Helstrom has no street name sign to remove", "at": "2026-12-07T13:28:49Z"}
