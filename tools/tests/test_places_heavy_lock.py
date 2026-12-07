@@ -107,25 +107,35 @@ def test_an_estimate_follows_a_cure_within_three_runs(tmp_path):
     assert abs(HL.estimate(d, "seed") / HL.GB - 4.7 * 1.15) < 0.01
 
 
-def test_a_new_builder_starts_its_estimate_afresh(tmp_path, monkeypatch):
+def test_an_estimate_is_always_measured_never_a_hand_figure(tmp_path):
+    """2026-12-07: peaks keyed to the builder's hash sent 173 of 336 admissions in at a guessed 5.5 GB (9,150 s of
+    waiting) for steps that peak at 2.2 GB; a new builder keeps its kind's peaks."""
     from tools.places import heavy_lock as HL
-    monkeypatch.setenv("ARGONIA_HEAVY_CODE", "old")
-    HL.record(tmp_path, "seed-forms X", 7.7 * HL.GB)
-    monkeypatch.setenv("ARGONIA_HEAVY_CODE", "new")
-    assert HL.estimate(tmp_path, "seed-forms X") is None            # no seed estimate: the first run of it runs alone
-    HL.record(tmp_path, "seed-forms X", 2.0 * HL.GB)
-    assert abs(HL.estimate(tmp_path, "seed-forms X") / HL.GB - 2.0) < 0.01   # never above its largest run
+    assert HL.estimate(tmp_path, "questform-read ArgoniaQuests") is None          # nothing measured on the machine
+    HL.record(tmp_path, "questform-read ArgoniaScenes", 2.1 * HL.GB)
+    HL.record(tmp_path, "seed-forms ArgoniaQuests", 4.6 * HL.GB)
+    # a kind with no run takes the largest measured of its family, else of any kind
+    assert abs(HL.estimate(tmp_path, "questform-read ArgoniaQuests") / HL.GB - 2.1) < 0.01
+    assert abs(HL.estimate(tmp_path, "placecheck ArgoniaQuests") / HL.GB - 4.6) < 0.01
+    HL.record(tmp_path, "questform-read ArgoniaQuests", 2.0 * HL.GB)
+    assert abs(HL.estimate(tmp_path, "questform-read ArgoniaQuests") / HL.GB - 2.0) < 0.01   # never above its largest run
 
 
 def test_a_kinds_heap_bound_is_its_measured_estimate_and_a_quarter_never_a_round_number(tmp_path):
     lock = tmp_path / "lock"
     env = {**_env(lock, 16), "ARGONIA_HEAVY_OWN": "1"}
     from tools.places import heavy_lock as hl
-    kind = "seed-forms Probe"
     out = lambda k: subprocess.run([sys.executable, "-m", "tools.places.heavy_lock", "bound", "--kind", k], cwd=ROOT, env=env,
                                    capture_output=True, text=True).stdout.strip()
-    assert out(kind) == ""   # never measured, no seed: no bound (plugin.sh keeps its default)
-    assert out("seed-forms ArgoniaScenes") == hex(int(hl.SEED_GB["seed-forms ArgoniaScenes"] * hl.GB * hl.HEAP_HEADROOM))
+    assert out("seed-forms Probe") == ""   # nothing measured: no bound (plugin.sh keeps its default)
+    old = os.environ.get("ARGONIA_PLACES_LOCK_FILE")
+    os.environ["ARGONIA_PLACES_LOCK_FILE"] = str(lock)
+    try:
+        d = hl.lock_dir(); d.mkdir(parents=True, exist_ok=True)
+        hl.record(d, "seed-forms ArgoniaScenes", 2.0 * hl.GB)
+    finally:
+        os.environ.pop("ARGONIA_PLACES_LOCK_FILE") if old is None else os.environ.__setitem__("ARGONIA_PLACES_LOCK_FILE", old)
+    assert out("seed-forms ArgoniaScenes") == hex(int(2.0 * hl.GB * hl.HEAP_HEADROOM))
 
 
 def test_a_caller_that_knows_its_runs_peak_is_admitted_for_the_larger(tmp_path, monkeypatch):

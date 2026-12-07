@@ -94,6 +94,10 @@ if [ -n "$stale" ] || [ ! -f "$esp" ]; then
   fi
   rout=$(mktemp); rrc=0
   "$hs_py" -m tools.places refresh $stale 2>&1 | tee "$rout" || rrc=$?   # pipefail: the refresh's own code
+  if [ "$rrc" -ge 128 ]; then
+    # killed (a signal), not failed: nothing to remember, the next run makes it again
+    echo "places deploy: the refresh was stopped by a signal (rc $rrc): run again" >&2; rm -f "$rout"; exit 1
+  fi
   if [ "$rrc" != 0 ]; then
     awk '/^FAIL /{n=3} n>0{print; n--} /^[a-z0-9-]+: /{print} /problems?$/{print}' "$rout" | grep -vE "^heavy:" | head -40 > "$KEY_DIR/refresh-failed.txt" || true
     echo "$fail_key" > "$KEY_DIR/refresh-failed.key"

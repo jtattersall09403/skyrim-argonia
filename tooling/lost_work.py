@@ -65,6 +65,20 @@ def cause(j: dict) -> str | None:
     return None
 
 
+
+OUTSIDE = (("rows checked against other game files", r"checked against other game files"),
+           ("an earlier run's remembered failure", r"stopped on the same faults as last time"),
+           ("a mod pack it fetches", r"refused: stack\.py fetch"),
+           ("the tree moved under it", r"moved under the (run|game files)"))
+
+
+def outside(log: str) -> str:
+    """Why a shared-test run went red for something other than the commit it judged, or ''."""
+    for why, pat in OUTSIDE:
+        if re.search(pat, log):
+            return why
+    return ""
+
 def judged(j: dict) -> str:
     m = re.findall(r"judged main at ([0-9a-f]{7,})|making main at ([0-9a-f]{7,})", j["log"])
     return "".join(m[-1]) if m else ""
@@ -83,6 +97,13 @@ def lost(since: float, now: float | None = None) -> dict[str, list[tuple[str, in
         if k[2] and k in seen:
             out["run again on the same commit"].append((j["name"], j["secs"]))
         seen.add(k)
+    # the shared test's own runs (one log a commit): red for a cause outside the commit it judged
+    runs = Path(os.environ.get("READY_RUNS", JOBS / "ready-build-runs"))
+    for f in sorted(runs.glob("ready-build-*.log")) if runs.is_dir() else []:
+        if f.stat().st_mtime < since:
+            continue
+        if why := outside(f.read_text(errors="ignore")):
+            out[f"shared test red for a cause outside its commit: {why}"].append((f.stem[len("ready-build-"):], 0))
     dep = STATE / "places-deploys.jsonl"
     prev = None
     for ln in (dep.read_text().splitlines() if dep.exists() else []):

@@ -20,6 +20,7 @@ repo=${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}
 state=${ARGONIA_STATE:-$HOME/.argonia/state}
 tree=${READY_TREE:-$HOME/.argonia/wt/ready}
 again=$state/ready-build.again
+case "${1:-}" in -h|--help) sed -n 2,20p "$0"; exit 0 ;; --start|"") ;; *) echo "ready_build.sh: unknown argument $1 (--help)" >&2; exit 2 ;; esac
 if [ "${1:-}" = --start ]; then
   if [ -f "$HOME/.argonia/jobs/ready-build.pid" ] && kill -0 "$(cat "$HOME/.argonia/jobs/ready-build.pid")" 2>/dev/null; then
     mkdir -p "$state"; touch "$again"; exit 0

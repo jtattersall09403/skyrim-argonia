@@ -51,7 +51,7 @@ tool() { mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" 
   case "$1" in seed-forms|questform-read|questcheck|placecheck) ;; *) dotnet "$bin/ArgoniaPlugin.dll" "$@"; return ;; esac
   mkdir -p "$HOME/.argonia/state/seed-phases"
   local err; err=$(mktemp)
-  run() { env DOTNET_gcServer=0 DOTNET_GCConserveMemory=7 ${1:+DOTNET_GCHeapHardLimit=$1} ARGONIA_HEAVY_CODE="$(sha256sum "$bin/ArgoniaPlugin.dll" | cut -c1-16)" \
+  run() { env DOTNET_gcServer=0 DOTNET_GCConserveMemory=7 ${1:+DOTNET_GCHeapHardLimit=$1} \
       ARGONIA_PHASES="${ARGONIA_PHASES:-$HOME/.argonia/state/seed-phases/$(basename "$3" .esp).jsonl}" \
       python3 -m tools.places.heavy_lock run --kind "$2 $(basename "$3" .esp)" -- dotnet "$bin/ArgoniaPlugin.dll" "${@:2}" 2> >(tee "$err" >&2); }
   # questcheck's form checks peak at 4 GB in a burst (full proving ground) and outgrow the bound: they run unbounded

@@ -4,8 +4,12 @@ A heavy job of a kind starts when the kind's expected peak fits in the memory av
 growth still owed by the heavy jobs already running (each one's expected peak less what its process tree holds now),
 less RESERVE. Otherwise it waits, in arrival order, a job the play machine or the landing queue waits on first
 (ARGONIA_HEAVY_PRIORITY=1), printing what it waits for. Each run's peak resident memory (its whole process tree,
-sampled every two seconds) is written to the kind's record and becomes the kind's next estimate (the largest of its
-last five runs). A kind with no measured run yet is admitted at UNMEASURED_GB, beside other jobs when that fits.
+sampled every two seconds) is written to the kind's record when it ends, and the kind's expected peak is always
+measured: the median of its last three peaks and a 15 % margin, never above the largest of its last five. A kind with
+no run yet expects the largest peak measured in its family (the kind's first word: questcheck, seed-forms, ...), else
+the largest of any kind; never a figure written by hand. A new builder keeps its kind's peaks: a build's memory
+moves with what it builds, not with each change to its code (2026-12-07: keying peaks to the builder's hash sent half
+of all admissions, 173 of 336 in a day, in at a guessed 5.5 GB, with 9,150 s of waiting, for steps that peak at 2.2).
 
 RESERVE (2.0 GB, measured 2026-12-05): the studio server 0.83 GB, the look daemon 0.65 GB and every Claude session
 0.92 GB hold 2.4 GB that MemAvailable already leaves out; the reserve is their growth (a studio scene load doubles
@@ -31,11 +35,8 @@ from pathlib import Path
 
 GB = 2**30
 RESERVE = float(os.environ.get("ARGONIA_HEAVY_RESERVE_GB", "2.0")) * GB
-UNMEASURED_GB = 5.5   # what a kind with no measured run is taken to need: the largest peak measured of any kind
-SEED_GB = {"place build": 7.0, "seed-forms ArgoniaProvingGround": 4.4, "seed-forms ArgoniaScenes": 2.9, "place check": 1.0,
-           "build_db": 1.0,
-           # a running look daemon's tree (studio server and headless browser) measured 3.4 GB resident, 2026-12-07
-           "look daemon": 3.4}
+UNMEASURED_GB = 5.5   # only when nothing at all has been measured on this machine yet
+MARGIN = 1.15         # over the median of a kind's last three measured peaks
 HEAP_HEADROOM = 1.25   # a seed's GC heap bound is its kind's measured peak and a quarter (plugin.sh), never a round number
 STUCK_S = float(os.environ.get("ARGONIA_HEAVY_STUCK_S", "30"))
 _depth = 0
@@ -113,15 +114,15 @@ def estimate(d: Path, kind: str) -> float | None:
 
 
 def _estimate(d: Path, kind: str) -> float | None:
-    e = estimates(d)
+    e = {k: v for k, v in estimates(d).items() if not k.startswith("_") and v}
     runs = e.get(kind)
-    code = os.environ.get("ARGONIA_HEAVY_CODE")
-    if code and e.get("_code", {}).get(kind) not in (None, code):
-        runs = None   # measured with another builder: today's seed until this builder is measured
     if runs:
         last = sorted(runs[-3:])
-        return min(max(runs[-5:]), last[len(last) // 2] * 1.15) * GB   # the median of the last three and 15 %: a cure counts at once
-    return SEED_GB[kind] * GB if kind in SEED_GB else None
+        return min(max(runs[-5:]), last[len(last) // 2] * MARGIN) * GB   # a cure counts at once
+    family = [max(v[-5:]) for k, v in e.items() if k.split()[0] == kind.split()[0]]
+    if family or e:
+        return max(family or [max(v[-5:]) for v in e.values()]) * GB
+    return None
 
 
 def _entries(d: Path, sub: str) -> list[tuple[Path, dict]]:
@@ -197,12 +198,8 @@ def record(d: Path, kind: str, peak: float) -> None:
     with open(d / "admit.lock", "w") as m:
         fcntl.flock(m, fcntl.LOCK_EX)
         e = estimates(d)
-        code = os.environ.get("ARGONIA_HEAVY_CODE")   # the kind's builder by content: a new builder's peaks start afresh
-        codes = e.setdefault("_code", {})
-        runs = [] if code and codes.get(kind) not in (None, code) else (e.get(kind) or [])
-        if code:
-            codes[kind] = code
-        e[kind] = runs[-4:] + [round(peak / GB, 2)]
+        e.pop("_code", None)
+        e[kind] = (e.get(kind) or [])[-4:] + [round(peak / GB, 2)]
         tmp = d / "estimates.json.tmp"
         tmp.write_text(json.dumps(e, indent=1, sort_keys=True) + "\n")
         tmp.replace(d / "estimates.json")

@@ -138,3 +138,12 @@ def test_the_agents_commands_parse_and_print_their_use():
     assert r.returncode == 2 and "check_my_place.sh <place>" in r.stdout
     q = (SH.parent / "check_my_quests.sh").read_text()
     assert "newworld/story/quests/formids.json" in q and "exit $rc" in q and "not committed" in q
+
+
+def test_help_prints_help_and_starts_nothing(tmp_path):
+    """2026-12-07 15:12: `ready_build.sh --help` started a run in the foreground and the run it killed went red."""
+    env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "ARGONIA_STATE": str(tmp_path / "state"),
+           "ARGONIA_MAIN": str(tmp_path / "nowhere"), "READY_TREE": str(tmp_path / "ready")}
+    r = subprocess.run(["bash", str(SH), "--help"], env=env, capture_output=True, text=True)
+    assert r.returncode == 0 and "Keeps main ready" in r.stdout and not (tmp_path / "ready").exists()
+    assert subprocess.run(["bash", str(SH), "--bogus"], env=env, capture_output=True).returncode == 2
