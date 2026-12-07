@@ -51,3 +51,10 @@ def test_a_job_wake_is_one_line_and_an_owner_comment_carries_the_start_up_block(
     assert "red: helstrom" in prompt and "handover" not in prompt and len(prompt) < 300
     owner = dry(tmp_path, inbox="--- comment #118 H (2026-12-07T11:00:00Z) https://github.com/o/r/issues/118#c2\nbody")
     assert "handover.md" in owner.split("prompt: ", 1)[1]
+
+
+def test_a_red_shared_test_wakes_even_while_someone_waits_on_the_run(tmp_path):
+    """2026-12-07 16:05: a red run's line reached the pending file, but a walker's wait on ready-build swallowed it."""
+    line = "2026-12-07T16:28:33Z job ready-build-red: main at 5dc57f9 red: reach; log L\n"
+    (tmp_path / "jobs").mkdir(exist_ok=True); (tmp_path / "jobs" / "ready-build.waited").touch()
+    assert dry(tmp_path, pending=line).startswith("would wake: job ready-build-red")

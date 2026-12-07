@@ -73,7 +73,7 @@ def judge(rows: list[dict], start, nearest, route, blocker) -> list[str]:
     return out
 
 
-def reach_findings(forms: Path, out: Path, places: Path = PLACES) -> list[str]:
+def reach_findings(forms: Path, out: Path, places: Path = PLACES, only: list[str] | None = None) -> list[str]:
     import json
 
 
@@ -86,8 +86,8 @@ def reach_findings(forms: Path, out: Path, places: Path = PLACES) -> list[str]:
     found = []
     for qf in sorted(places.glob("*/quests.jsonl")):
         pid = qf.parent.name
-        if "@" in pid or not (qf.parent / "place.json").exists():
-            continue                                  # a place's variant folder, not a place
+        if "@" in pid or not (qf.parent / "place.json").exists() or (only and pid not in only):
+            continue                                  # a place's variant folder, not a place, or a place not asked for
         rows = []
         for q in spacing.jsonl(qf):
             p = pl.get((q.get("quest"), q.get("ref"))) or {}
@@ -196,8 +196,10 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--forms", default="out/questform-nw")
     ap.add_argument("--out", default=None, help="the places build output (default this tree's out/places, else main's)")
     ap.add_argument("--only", choices=("hostiles", "reach"))
+    ap.add_argument("--places", nargs="*", help="only these places (a place change's own check)")
     o = ap.parse_args(argv)
-    bad = [] if o.only == "reach" else findings()
+    bad = [] if o.only == "reach" else [b for b in findings()
+                                        if not o.places or b.split()[1].rstrip(":") in o.places]
     for b in bad:
         print(b)
     if o.only != "reach":
@@ -206,7 +208,7 @@ def main(argv: list[str]) -> int:
         return 1 if bad else 0
     out = Path(o.out) if o.out else next(p for p in (Path("out/places"), Path("/home/ubuntu/skyrim-argonia/out/places"))
                                          if (p / "plugin").exists())
-    far = reach_findings(Path(o.forms), out)
+    far = reach_findings(Path(o.forms), out, only=o.places)
     for b in far:
         print(b)
     print(f"reach: {len(far)} quest things or people a player cannot reach, stand by or see")

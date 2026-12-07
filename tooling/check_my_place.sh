@@ -14,4 +14,17 @@ py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
 # so the two can never disagree
 "$py" -m tools.places refresh "$@" || true
 echo "What your change was checked on:"
-"$py" -m tools.places.verdicts --commit "$(git rev-parse HEAD)" --places "$@"
+"$py" -m tools.places.verdicts --commit "$(git rev-parse HEAD)" --places "$@"; rc=$?
+# the quests' world checks for every quest thing and person placed in these places, over the places as changed: a
+# place change that moves or removes a ref a quest uses is red here, as the shared test would find it
+placed=""; for p in "$@"; do [ -s "newworld/places/$p/quests.jsonl" ] && placed=1; done
+if [ -n "$placed" ]; then
+  forms=$(mktemp -d); trap 'rm -rf "$forms"' EXIT
+  "$py" -m tools.questform compile --world --out "$forms" >/dev/null 2>&1
+  if wc=$("$py" -m tools.questform.worldcheck --forms "$forms" --out out/places --places "$@" 2>&1); then
+    echo "  ok  quest world checks (reach, hostiles at switch-on) for the quests placed here"
+  else
+    grep -E '^FAIL' <<<"$wc" | sed 's/^/  NO  /' | head -20; rc=1
+  fi
+fi
+exit $rc

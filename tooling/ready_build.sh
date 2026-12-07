@@ -13,8 +13,9 @@
 # runs the full place and quest checks (infra/gpu-box/places_deploy.sh --preflight).
 # Passed: state/ready.json names the commit now ready to copy onto the play machine (tooling/update_play_machine.sh
 # copies the checked game files it names); it wakes no one: whoever waits blocks on `job_guard.sh wait ready-build`.
-# Failed: one notice, and one wake line (the commit, the red rows, the log), once per new cause; the last ready
-# version stands.
+# Failed: one notice, and one wake line (the commit, the red rows, the log), once per new cause, as the job
+# `ready-build-red`, which nobody waits on, so a walker waiting on the run never takes the lead's wake; the last
+# ready version stands.
 set -uo pipefail
 repo=${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}
 state=${ARGONIA_STATE:-$HOME/.argonia/state}
@@ -56,7 +57,7 @@ to = f" (to {', '.join(dict.fromkeys(lanes))})" if lanes else ""
 with open(s / "notices.jsonl", "a") as w:
     w.write(json.dumps({"at": at, "by": "ready_build", "lanes": list(dict.fromkeys(lanes)), "what": msg}) + "\n")
 with open(s / "agent-wake-pending", "a") as w:
-    w.write(f"{at} job ready-build{to}: {sys.argv[4] if len(sys.argv) > 4 else msg.splitlines()[0]}\n")
+    w.write(f"{at} job ready-build-red{to}: {sys.argv[4] if len(sys.argv) > 4 else msg.splitlines()[0]}\n")
 PY
 }
 

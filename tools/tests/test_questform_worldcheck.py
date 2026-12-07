@@ -48,3 +48,19 @@ def test_a_door_or_ladder_joins_a_patch_of_mesh():
     adj = {"a": {"b": 0}, "b": {"a": 0}, "c": {}}
     assert W.joined_from("a", adj, []) == {"a", "b"}
     assert W.joined_from("a", adj, [{"b", "c"}]) == {"a", "b", "c"}
+
+
+def test_a_place_changes_check_runs_the_quest_world_checks_for_its_places(tmp_path, monkeypatch):
+    """2026-12-07: a Helstrom change moved MN05's pack to a spot the quests' reach row fails; the place's own check
+    was green because it never ran that row."""
+    from pathlib import Path
+    from tools.questform import worldcheck as W
+    seen = []
+    monkeypatch.setattr(W, "findings", lambda: ["FAIL helstrom: a hostile too near", "FAIL jal-veesa: another"])
+    monkeypatch.setattr(W, "reach_findings", lambda forms, out, only=None: seen.append(only) or [])
+    (tmp_path / "plugin").mkdir()
+    assert W.main(["--out", str(tmp_path), "--places", "helstrom"]) == 1
+    assert seen == [["helstrom"]]
+    assert W.main(["--out", str(tmp_path), "--places", "outpost-m6-m66"]) == 0
+    s = (Path(__file__).resolve().parents[2] / "tooling/check_my_place.sh").read_text()
+    assert "tools.questform.worldcheck" in s and "--places" in s
