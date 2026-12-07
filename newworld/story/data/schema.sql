@@ -248,6 +248,31 @@ CREATE TABLE "place_influence" (
   PRIMARY KEY ("place_id", "ord")
 );
 
+-- What the ruling party and its secret order are at a place (research `the_state`; place-design, The state here): the
+-- place's relation to the body, what its people think of it, the local politics and the hooks, in prose ("none here,
+-- because ..." is an entry). One row per place and body ('xeech-leel', 'toh-reel-ka').
+CREATE TABLE "place_state" (
+  "place_id" TEXT NOT NULL REFERENCES "place"("id"),
+  "body" TEXT NOT NULL CHECK ("body" IN ('xeech-leel', 'toh-reel-ka')),
+  "text" TEXT NOT NULL,
+  "hooks" TEXT,
+  "statement_tier_id" TEXT NOT NULL REFERENCES "statement_tier"("id"),
+  "source" TEXT NOT NULL,
+  PRIMARY KEY ("place_id", "body")
+);
+
+-- The people an entry of place_state puts at the place for the body: their job, and for the secret order their cover
+-- (the trade and household the place's people source gives them).
+CREATE TABLE "place_state_person" (
+  "place_id" TEXT NOT NULL REFERENCES "place"("id"),
+  "body" TEXT NOT NULL,
+  "name" TEXT NOT NULL,
+  "job" TEXT NOT NULL,                   -- what they do for the body
+  "trade" TEXT NOT NULL,                 -- the trade the people source gives them (the cover, for the secret order)
+  "household" TEXT,                      -- the household id the people source gives them
+  PRIMARY KEY ("place_id", "body", "name")
+);
+
 -- Researched prose about a place, one row per aspect.
 CREATE TABLE "place_note" (
   "place_id" TEXT NOT NULL REFERENCES "place"("id"),

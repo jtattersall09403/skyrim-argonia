@@ -679,7 +679,29 @@
      "tier": "EXTRAPOLATED",
      "source": "the place record's held_by (newworld/sources/research/places/northwest.json, jal-veesa)"
     }
-   ]
+   ],
+   "the_state": {
+    "xeech-leel": {
+     "text": "None of the party's people live here, because Jal-Veesa is a Veesa-Teeleel town that its own elders govern and the party's working office for the north is at Stormhold, east along the road. The party is felt here through the tolls the Archwardens take at the crossings of the trunk roads, and through the Root Talk at Helstrom, to which the elders send their word by the root-herald. The Sedge-Wardens think well enough of a party that leaves their reed beds alone, but the traders who sell fish and mats to Stormhold resent its tolls.",
+     "people": [],
+     "hooks": "A mat trader wants a load taken to Stormhold by a way that pays the Archwardens no toll.",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §1 (Its offices, Where it stands), §10.2; the record's held_by and present notes"
+    },
+    "toh-reel-ka": {
+     "text": "Vosh-Leera, the root-herald who speaks for the elders to outsiders, serves the order without asking what it does: she brought the order that freed the player from the reed gang. To her town, and to a player she has not yet told, she is only the root-herald. In her house she tells the player whom she answers to, and from then her lines to a player in the order's work follow the main quest's own stages (its quest lines, not place talk).",
+     "people": [
+      {
+       "name": "Vosh-Leera",
+       "job": "serves the order, carrying its word, without asking what it does",
+       "trade": "root-herald of Jal-Veesa, speaks for the elders",
+       "household": "jal-veesa.household.CormarisCouncillorsHouse"
+      }
+     ],
+     "tier": "EXTRAPOLATED",
+     "source": "story/design/quests/lines/main-plot.md section 1 and the third quest; story/lore/extrapolation/argonia-4e201-state.md §2.5"
+    }
+   }
   },
   {
    "id": "fort-willowmoth",
@@ -6297,6 +6319,20 @@
      "ArgonianRace": 3
     },
     "why": {}
+   },
+   "the_state": {
+    "xeech-leel": {
+     "text": "None here, because the weir camp is Jal-Veesa's and its wardens are sent from the town in turns; the party is a distant thing to them, felt only in the tolls on the Stormhold road.",
+     "people": [],
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §1, §10.2; the record's present and people notes"
+    },
+    "toh-reel-ka": {
+     "text": "None here, because the order watches the trees through its dreamers and its handlers in the towns, and a weir camp of three gives it nobody worth placing.",
+     "people": [],
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §2.5"
+    }
    }
   },
   {
@@ -6555,6 +6591,20 @@
     },
     "why": {
      "DarkElfRace": "Dralin Uveran, the gang-master who runs the reed gang's days and keeps the strongbox key: a Dunmer of the Stormhold frontier, the region's oldest outsider people."
+    }
+   },
+   "the_state": {
+    "xeech-leel": {
+     "text": "None of the party's people are here, because an Owing reed camp is the gang-master's business, not the state's; the party lets the Owing be sold as days of work and takes its tolls on the barges that carry the reed.",
+     "people": [],
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §1, §10.2; story/lore/topics/labour-and-bondage.md"
+    },
+    "toh-reel-ka": {
+     "text": "None of the order live here, but it combs the work gangs for outsiders with no kin, and its word, carried by Jal-Veesa's root-herald, struck the player's name from the gang-master's roll. The gang-master does not know who sent the order, only that he cannot refuse it.",
+     "people": [],
+     "tier": "EXTRAPOLATED",
+     "source": "story/design/quests/lines/main-plot.md section 1"
     }
    }
   },
@@ -7073,6 +7123,20 @@
      "ArgonianRace": 3
     },
     "why": {}
+   },
+   "the_state": {
+    "xeech-leel": {
+     "text": "None here, because the weir camp is Jal-Veesa's and its wardens are sent from the town in turns; the party is a distant thing to them, felt only in the tolls on the Stormhold road.",
+     "people": [],
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §1, §10.2; the record's present and people notes"
+    },
+    "toh-reel-ka": {
+     "text": "None here, because the order watches the trees through its dreamers and its handlers in the towns, and a weir camp of three gives it nobody worth placing.",
+     "people": [],
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §2.5"
+    }
    }
   },
   {

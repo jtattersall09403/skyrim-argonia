@@ -106,7 +106,7 @@ the call; each skill below delivers what the call says follows.
 its watch), `hall` (a body's own building or quarter), `presence` (a body there that runs nothing). Read with them
 the province plan's seats and branches (`story/design/quests/lines/province-plan.md`), each body's page in
 `story/design/quests/lines/` and its lore (`story/lore/extrapolation/argonia-4e201-state.md` §1 for the
-Xeech-Leel, §2.5 for the Toh-Reel-Ka, §10.2 for who holds what). A body the lore or the province plan puts here that
+Xeech-Leel, §2.5 for the Toh-Reel-Ka, §10.2 for who has what). A body the lore or the province plan puts here that
 the influences lack goes back to `place-research` first.
 
 **Make the call, case by case.** Decide from those records whether anyone runs the place, who, and how strongly it
@@ -118,7 +118,7 @@ how many, a hall and its rooms, a banner, hooks). The design's own text says not
 measure of how much ([places-feel-owned](../../../docs/research/skyrim/places-feel-owned.md)): its cities and
 towns show their ruler in all these ways, and below them it shows little or nothing:
 
-| Kind | What Skyrim's of the kind show (measured over its 9 holds) |
+| Kind | What Skyrim's of the kind show (measured over its nine holds) |
 |---|---|
 | City, a ruler's seat | the court in its hall (ruler, steward, housecarl, court wizard; their beds and chests owned by their roles); the ruler's banners, three in four inside the keep; guards in the ruling body's cuirass, shield and helmet whose lines turn on the guard's own side and where he stands; 6 to 11% of the town's lines speak of the ruler; the ruler's people give its errands and bounties; each faction hall with its own members, banners and small perks |
 | Town | a headman or a ruler's small court; a few banners at the keep; guards only where a ruler sends them; 7 to 21% of lines speak of the ruler |
@@ -154,6 +154,56 @@ branch a head and a member or two; a presence, one or two or an agent under cove
 
 `python -m tools.places runner <place>` checks the call is recorded and that each thing it shows is there, and
 nothing more; the `owners` check judges the banners. Both run in the draft check.
+
+## The state here, and the Toh-Reel-Ka here
+
+The Xeech-Leel rule the whole province and the Toh-Reel-Ka are their secret order, so every place whose people do
+not attack a visitor (disposition friendly or wary) says what the two are there: two short entries of its research
+record, `the_state` (FORMAT.md, The state), written by the place's drafter after the call above and before its
+people are cast, with tiers and sources. "None here, because ..." is an entry, written down.
+
+**First read how the province has it.** `python -m tools.places state --all` prints every place's two entries with
+the people they name, and the tally of the party's jobs and the order's covers by place. Read it whole before
+writing, so no job, cover or hook is repeated and the province adds up as the lore has it: the party thick at its
+seat, at the forts and tolls the Archwardens man for it and at the ports where its customs are paid; thin in the
+interior villages, where the tribes and their tree-minders govern; at arm's length in Gideon and Lilmoth, which pay its customs and refuse its wardens.
+
+**The Xeech-Leel here.** From the lore's account of the party (`story/lore/extrapolation/argonia-4e201-state.md`
+§1: its programme, its offices, what people call it and where it stands; §10.2: who has what) and this place's
+own record (its people and tribe, its trade, how far it lies from Helstrom, its history with the An-Xileel, the
+Empire and the Dunmer):
+
+- its relation to the party: the seat, a working office, a fort or toll the Archwardens man, a port where its
+  customs are paid, a city or tribe that deals with it, or nothing at all;
+- what its people think of the party, a spread person by person (place-people gives each talker their stance);
+- the local politics: who here wants more of the party, who less, and why;
+- who if anyone is here for the party, and in what job, using only the offices the lore gives (a sitting elder of
+  the council and its envoys at the seat, the Archwardens at forts, crossings and tolls, the customs at the ports,
+  the licensed foreigner's papers at a port) or an office extrapolated from them, its tier marked; never an office
+  of rolls and counts;
+- how the place's people and its other factions treat them;
+- hooks, for when its minor quests are written (place-story, Hooks of who runs it).
+
+**The Toh-Reel-Ka here.** From the lore (§2.5: handlers in quiet houses in the cities, local people who pass things
+on without asking, members who wear no mark, the dreamers in the forts' cellars), the main quest's line
+(`story/design/quests/lines/main-plot.md`, read whole) and the cast roster (`story/design/quests/36-cast-roster.md`):
+
+- whether the order has anyone here, and each one's cover: a trade and a household that stand up as any other
+  person's do in `place-people` and `place-routines`;
+- what a player who is not of the order meets: the cover only, nothing that gives the order away;
+- what changes with the player's standing in the main quest (its stage and the player's rank): which lines open,
+  which door or cache, which service; built by conditions on the lines as the game does it, `in_faction` and
+  `rank_at_least` on the player and the stage conditions, and a gated place topic (dialogue-write, section 2); a
+  standing that needs a block not yet proven is listed as owed;
+- nothing here contradicts or comes before the main quest's own placements and reveals: check the quest records
+  and `docs/design/consistency.md`; the order's people the main quest already places are named here as they are.
+
+**Delivered from the entries.** Each person an entry names is cast in the people source with the trade and the
+household the entry gives (`place-people`, Members of who runs it), works and sleeps where the entry says
+(`place-routines`), carries their stance into their lines (`talk-write`, rule 10) and enters the promise list
+through their row (`place-plan`); the hooks go into the record's `hooks` note (`place-story`).
+`python -m tools.places state --check <place>` fails a drafted place that is not hostile without both entries, or
+with a person the people source does not give the trade and household it names.
 
 ## Carrying it out
 

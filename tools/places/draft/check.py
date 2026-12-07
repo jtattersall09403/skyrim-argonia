@@ -593,6 +593,9 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
     if places == io.PLACES:                  # a person speaking of another place has its tie recorded (place-people)
         from tools.places import ties
         bad += [x for x in ties.unrecorded() if f" of {place_id} speaks of " in x]
+    if places == io.PLACES:
+        from tools.places import runner, state    # who runs it, as the design's call says; the state and the order here
+        bad += runner.faults(place_id)[0] + state.faults(place_id)
     from tools.places.draft import fires
     bad += fires.stand_faults(refs, bases, fires.stands_of(refs, bases, io.read_jsonl(pdir / "people.jsonl"),
                                                             io.read_jsonl(pdir / "quests.jsonl")))

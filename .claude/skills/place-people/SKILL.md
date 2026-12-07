@@ -85,6 +85,10 @@ here and how many: a seat's leaders and its senior and middle-ranking people, a 
 town's elder and those who act for the elders; a place nobody runs, or one whose feel is its people's culture, has
 none. Cast them after the story's people and before anyone else:
 
+- **The state and the order.** Each person the place's `the_state` entries name (place-design, The state here) is
+  cast as the entry gives them: for the Xeech-Leel their job as their trade, for the Toh-Reel-Ka their cover as
+  their trade and household, with `factions` naming the body and the rank the entry gives; the cover stands up as
+  any neighbour's does, and nothing in their row a player can learn gives the order away.
 - **Who.** Each office the call gives is a person of the body, in its hall's household (the household's
   `home_space` is the hall the design gives it). Fill it first from the place's existing people whose trade and
   household already fit (a warden of the council's house is already the council's), then by recasting an

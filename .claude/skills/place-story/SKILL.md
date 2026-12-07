@@ -103,7 +103,8 @@ A faction's hall, camp, ship or hidden room that a story mentions may be told to
 
 ## Hooks of who runs it
 
-Where the design's call shows hooks (place-design, Who runs it), a few of the place's hooks come from the people of
+The place's `the_state` entries carry the Xeech-Leel's and the Toh-Reel-Ka's hooks there (place-design, The state
+here). Where the design's call shows hooks (place-design, Who runs it), a few of the place's hooks come from the people of
 the bodies that run it: an errand an officer cannot be seen to run, a warden's trouble at the hall, a rival body's scheme against
 it, a critic's grievance. They are written now as hooks, for when the place's minor quests are written: one or two
 sentences each in the record's `hooks` note (place-research, Change a record narrowly), naming the office and the

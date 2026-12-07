@@ -335,6 +335,9 @@ def build() -> db.World:
                      source_id=source(src["kind"], src["title"], src.get("locator"), src.get("url")) if src else None)
         write_notes(w, "place", p["id"], r, source)
         w.insert_many("place_influence", place_influences(p["id"], r))
+        st, stp = place_state(p["id"], r)
+        w.insert_many("place_state", st)
+        w.insert_many("place_state_person", stp)
         w.insert_many("place_give", place_gives(p["id"], r, give_kinds))
         for need in r.get("terrain_needs", []):
             w.insert("place_terrain_need", place_id=p["id"], terrain_need_id=need["id"], radius_m=need["radius_m"],
@@ -444,6 +447,28 @@ def place_influences(pid: str, r: dict) -> list[dict]:
                      "spaces": " ".join(spaces) or None, "statement_tier_id": inf.get("tier", "EXTRAPOLATED"),
                      "source": inf["source"].strip()})
     return rows
+
+
+STATE_BODIES = ("xeech-leel", "toh-reel-ka")
+
+
+def place_state(pid: str, r: dict) -> tuple[list[dict], list[dict]]:
+    """Rows of `place_state` and `place_state_person` from a research record's `the_state`: for each of the ruling
+    party and its secret order, what it is at the place (prose, hooks, tier, source) and the people it puts there."""
+    rows, people = [], []
+    for body, e in (r.get("the_state") or {}).items():
+        if body not in STATE_BODIES:
+            raise ValueError(f"{pid}: the_state {body!r} is not one of {STATE_BODIES}")
+        if not (e.get("text") or "").strip() or not (e.get("source") or "").strip():
+            raise ValueError(f"{pid}: the_state {body}: text and source are required")
+        rows.append({"place_id": pid, "body": body, "text": e["text"].strip(), "hooks": (e.get("hooks") or "").strip()
+                     or None, "statement_tier_id": e.get("tier", "EXTRAPOLATED"), "source": e["source"].strip()})
+        for who in e.get("people") or []:
+            if not all((who.get(k) or "").strip() for k in ("name", "job", "trade")):
+                raise ValueError(f"{pid}: the_state {body}: a person needs name, job and trade")
+            people.append({"place_id": pid, "body": body, "name": who["name"].strip(), "job": who["job"].strip(),
+                           "trade": who["trade"].strip(), "household": who.get("household")})
+    return rows, people
 
 
 def write_notes(w: db.World, kind: str, rid: str, r: dict, source) -> None:

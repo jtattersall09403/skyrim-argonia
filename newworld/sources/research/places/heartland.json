@@ -516,7 +516,60 @@
      "tier": "EXTRAPOLATED",
      "source": "story/design/quests/lines/chainbreakers-newworld.md:215"
     }
-   ]
+   ],
+   "the_state": {
+    "xeech-leel": {
+     "text": "Helstrom is the seat of the Xeech-Leel. The party's council sits in the Council House at the east end of the city and its open sittings are heard in the Xanmeer. The city governs itself through its assembly of elders and tree-minders, which allows the council its house and lends it a few of the levy to guard it by night. The interior is where the party was born, so most people here are proud of it or take it for granted, but raft-masters grumble about the tolls on the rivers, some tree-minders are uneasy about what the council asks of the trees, and the young have begun to call its people 'An-Xileel' as a joke. Two elders who sit on the council, Epeela and Soorka, live in the city among their own kin. Dru-Kaleel is the council's envoy to the tribes of the interior, and Lassi-Oom, of Epeela's household, poles the council's people and its word between the Council House and the river landings. People treat them as elders first: with respect at the market and with care at the Tree-Minders' Hall.",
+     "people": [
+      {
+       "name": "Epeela",
+       "job": "an elder who sits on the council of the Xeech-Leel",
+       "trade": "elder of the council of the Xeech-Leel",
+       "household": "helstrom.household.01ArgonianHouseinside.17"
+      },
+      {
+       "name": "Soorka",
+       "job": "an elder who sits on the council of the Xeech-Leel",
+       "trade": "elder of the council of the Xeech-Leel",
+       "household": "helstrom.household.01ArgonianHouseinside.12"
+      },
+      {
+       "name": "Dru-Kaleel",
+       "job": "the council's envoy to the tribes of the interior",
+       "trade": "the Xeech-Leel council's envoy to the interior tribes",
+       "household": "helstrom.household.01ArgonianHouseinside.11"
+      },
+      {
+       "name": "Lassi-Oom",
+       "job": "a hand of the council, who poles its people and its word on the rivers",
+       "trade": "a hand of the Xeech-Leel council, poling its people and its word between the Council House and the landings",
+       "household": "helstrom.household.01ArgonianHouseinside.17"
+      }
+     ],
+     "hooks": "A raft-master swears the Xeech-Leel's envoy came back from the tribes with fewer gifts than he took. One of the council's elders wants a quiet word carried to a tribe the Root Talk has not heard from in two seasons.",
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §1 (The state, Its offices, What people call it, Where it stands) and §10.2; story/design/quests/lines/province-plan.md; newworld/places/helstrom/design.md"
+    },
+    "toh-reel-ka": {
+     "text": "The order's handler for the main quest, Nesh-Deeka, works in the Runners' Room of the Xanmeer under the cover of the woman in charge of the city's runners, who carry the elders' word out to the towns. Its officer, Never-Writes-Twice, passes for a raft-pilot of the northern rivers and lodges in Nesh-Deeka's house in Mud Lane. A player who is not of the order meets only the cover: a busy woman handing out loads to runners, and a quiet pilot. A player in the order's work hears her own answer to the Runners' Room as the order's (the gated place topic proven at Helstrom); further lines by the player's rank follow the main quest's own stages, and nothing here comes before the main quest's reveals. Nothing in the city marks the order: no banner, no mark and no name on a door except 'Runners' Room'.",
+     "people": [
+      {
+       "name": "Nesh-Deeka",
+       "job": "the order's handler for the main quest",
+       "trade": "handler of the Toh-Reel-Ka, known in the city as the keeper of the city's runners, in the Runners' Room of the Xanmeer",
+       "household": "helstrom.household.01ArgonianHouseinside.8"
+      },
+      {
+       "name": "Never-Writes-Twice",
+       "job": "an officer of the order over the handler",
+       "trade": "officer of the Toh-Reel-Ka over Nesh-Deeka, known in the city as a raft-pilot",
+       "household": "helstrom.household.01ArgonianHouseinside.8"
+      }
+     ],
+     "tier": "EXTRAPOLATED",
+     "source": "story/lore/extrapolation/argonia-4e201-state.md §2.5; story/design/quests/lines/main-plot.md; newworld/places/helstrom/design.md (the Toh-Reel-Ka); docs/design/blocks.md (a place person's topic told two ways)"
+    }
+   }
   },
   {
    "id": "korydon",

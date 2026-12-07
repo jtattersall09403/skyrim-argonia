@@ -3159,7 +3159,8 @@
     "attitude": "civil",
     "cares": "fellrunners and the Murkwood; the price of feathers",
     "register": "plain",
-    "why": "a trapper who spends his nights among the trees and speaks slowly in town"
+    "why": "a trapper who spends his nights among the trees and speaks slowly in town",
+    "runner": "indifferent: he sets his snares in the Murkwood, far from the elders and the Wardens, and their business is not his"
    }
   },
   {
@@ -3202,7 +3203,8 @@
     "attitude": "civil",
     "cares": "feathers, straight arrows and good shooting; Beelum-Sah's trapping",
     "register": "plain",
-    "why": "a fletcher whose fletching hunters of three tribes buy"
+    "why": "a fletcher whose fletching hunters of three tribes buy",
+    "runner": "content: buyers who shoot badly give her plenty of work at the Feather Exchange, and the city's elders leave her trade alone"
    }
   },
   {
@@ -3216,7 +3218,7 @@
     "role": "elder"
    },
    "role": "resident",
-   "trade": "feather-sorter",
+   "trade": "the Xeech-Leel council's envoy to the interior tribes",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -3224,11 +3226,11 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "Beelum-Sah's father, he sorts the trapped feathers by length and sheen, light work he took up when his knees would no longer carry him into the wood.",
+     "text": "A feather-sorter who knew every hunting tribe that brought plumes to the Exchange, he now goes out to those tribes for the council and brings back their word for the Root Talk.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:helstrom/economy",
-      "story/lore/regions/middle-argonia.md"
+      "story/lore/extrapolation/argonia-4e201-state.md",
+      "newworld/sources/research/places/heartland.json (helstrom the_state)"
      ]
     }
    ],
@@ -3241,12 +3243,19 @@
    "age_band_why": "a grandparent (a parent of a parent)",
    "age_band": "old",
    "personality": {
-    "situation": "he sorts feathers at the Feather Exchange",
+    "situation": "between journeys he works at the Council House, readying gifts for the tribes and hearing what they sent back",
     "attitude": "civil",
-    "cares": "feathers by kind and quality, the hunters who bring them",
+    "cares": "the tribes of the interior and their quarrels; the roads and rivers to them",
     "register": "careful",
-    "why": "an elder sorter who judges every feather"
-   }
+    "why": "an elder who knows the hunting tribes and speaks for the council among them",
+    "runner": "he serves the council and thinks the tribes are fairly heard, but he admits the tolls make the river tribes sour"
+   },
+   "factions": [
+    {
+     "faction": "The Xeech-Leel",
+     "rank": 2
+    }
+   ]
   },
   {
    "id": "helstrom.BHNM413RZTQSZ9GQEBBHED0W6G",
@@ -3283,7 +3292,8 @@
     "attitude": "civil",
     "cares": "snares, traplines, feathers and small game",
     "register": "brisk",
-    "why": "a trapper's grown child who works the traplines with her household"
+    "why": "a trapper's grown child who works the traplines with her household",
+    "runner": "indifferent: snares and feathers fill her mornings, and who sits in the Council House is no business of hers"
    }
   },
   {
@@ -3321,7 +3331,8 @@
     "attitude": "civil",
     "cares": "feathers, the trappers' lines, the Exchange",
     "register": "plain",
-    "why": "a carrier of a trapping household"
+    "why": "a carrier of a trapping household",
+    "runner": "content: the Exchange pays the trappers fairly and she carries feathers past the Council House without trouble"
    }
   },
   {
@@ -3359,7 +3370,8 @@
     "attitude": "warm",
     "cares": "snares, small game, her household",
     "register": "plain",
-    "why": "a child who helps the snare-maker"
+    "why": "a child who helps the snare-maker",
+    "runner": "fond: she thinks the elders are the kind old people who sit under the trees, and the Wardens look very big"
    }
   },
   {
@@ -3424,7 +3436,8 @@
       "how": "his youngest, who carries jars"
      }
     ],
-    "why": "a gatherer who has tapped the Murkwood all his life"
+    "why": "a gatherer who has tapped the Murkwood all his life",
+    "runner": "loyal: the tree-minders in the assembly look after the trees he has tapped since boyhood"
    }
   },
   {
@@ -3467,7 +3480,8 @@
     "attitude": "civil",
     "cares": "sap and its boiling, the store behind its lock, the tree-minders' allowance",
     "register": "careful",
-    "why": "the sap-boiler, who answers for what the store holds"
+    "why": "the sap-boiler, who answers for what the store holds",
+    "runner": "wary: the Sap House store sits behind a lock, and she answers to the tree-minders for every jar she boils"
    }
   },
   {
@@ -3481,7 +3495,7 @@
     "role": "elder"
    },
    "role": "resident",
-   "trade": "jar-sealer",
+   "trade": "elder of the council of the Xeech-Leel",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -3489,11 +3503,11 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "Jaxuul-Em's mother, she seals each finished jar with wax and reed, a light task, and she keeps at it because she will not stop working.",
+     "text": "Long a jar-sealer of the sap trade, she was sent to the council by the sap-gathering families of the city, who wanted one of their own to speak for the sap.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:helstrom/economy",
-      "story/lore/topics/material-culture.md"
+      "story/lore/extrapolation/argonia-4e201-state.md",
+      "newworld/sources/research/places/heartland.json (helstrom the_state)"
      ]
     }
    ],
@@ -3506,12 +3520,19 @@
    "age_band_why": "a grandparent (a parent of a parent)",
    "age_band": "old",
    "personality": {
-    "situation": "she seals sap jars at the Pottery",
+    "situation": "she sits with the council in the Council House by day",
     "attitude": "civil",
-    "cares": "jars and seals, the sap trade",
-    "register": "plain",
-    "why": "an elder jar-sealer"
-   }
+    "cares": "the sap trade and the families who gather it; what the council asks of the trees",
+    "register": "careful",
+    "why": "an elder of the sap families who speaks for them on the council",
+    "runner": "loyal, but she argues inside the council against asking too much of the trees"
+   },
+   "factions": [
+    {
+     "faction": "The Xeech-Leel",
+     "rank": 3
+    }
+   ]
   },
   {
    "id": "helstrom.8MD2K0ANCPP0G310Z34MEHHEBM",
@@ -3561,7 +3582,8 @@
     "attitude": "warm",
     "cares": "sap, the gatherers, what she is learning",
     "register": "plain",
-    "why": "an apprentice gatherer, keen and talkative"
+    "why": "an apprentice gatherer, keen and talkative",
+    "runner": "proud: the Sap House belongs to the city, and she is learning its work from people the elders trust"
    }
   },
   {
@@ -3630,7 +3652,8 @@
       "how": "orders more jars than she can fire"
      }
     ],
-    "why": "a potter young enough to take every order and still keep her thumbprint on each jar"
+    "why": "a potter young enough to take every order and still keep her thumbprint on each jar",
+    "runner": "content: pilgrims coming for the Root Talk mean more jar orders, and she asks nothing more of anyone"
    }
   },
   {
@@ -3699,7 +3722,8 @@
       "how": "his parent"
      }
     ],
-    "why": "the youngest of his house, proud of the work he is given"
+    "why": "the youngest of his house, proud of the work he is given",
+    "runner": "proud: Wujeel trusts him with coin, and he thinks the elders must be trusted the same way"
    }
   },
   {
@@ -3768,7 +3792,8 @@
       "how": "his child, who weaves the baskets for his eggs"
      }
     ],
-    "why": "an egg-gatherer who knows the reed beds as his own yard"
+    "why": "an egg-gatherer who knows the reed beds as his own yard",
+    "runner": "indifferent: he poles into the reed beds at first light and meets neither elder nor warden there"
    }
   },
   {
@@ -3811,7 +3836,8 @@
     "attitude": "civil",
     "cares": "eggs, the market, the nest-finders",
     "register": "salesman",
-    "why": "an egg-carrier who sells as she goes"
+    "why": "an egg-carrier who sells as she goes",
+    "runner": "content: she carries eggs to the market each morning and finds it orderly, so she has no quarrel with those who rule"
    }
   },
   {
@@ -3876,7 +3902,8 @@
       "how": "his parent, who carries eggs in his baskets"
      }
     ],
-    "why": "a weaver, grown but living at home, who hears news from the stall"
+    "why": "a weaver, grown but living at home, who hears news from the stall",
+    "runner": "content: pilgrims buy his baskets for their offerings to the Hist, and the city's elders welcome them in"
    }
   },
   {
@@ -3914,7 +3941,8 @@
     "attitude": "civil",
     "cares": "nests, the marsh, the birds",
     "register": "plain",
-    "why": "a nest-finder of an egg household"
+    "why": "a nest-finder of an egg household",
+    "runner": "indifferent: she walks the marsh for nests, and no ruler of the city has ever asked her anything"
    }
   },
   {
@@ -3952,7 +3980,8 @@
     "attitude": "warm",
     "cares": "the baskets, the eggs, her household",
     "register": "plain",
-    "why": "a child who minds the nest baskets"
+    "why": "a child who minds the nest baskets",
+    "runner": "fond: she thinks the elders are the wise old ones who know the trees, and she minds her baskets"
    }
   },
   {
@@ -4017,7 +4046,8 @@
       "how": "his youngest, who is learning to lash"
      }
     ],
-    "why": "a builder whose rafts carry other men's goods and who must answer for them"
+    "why": "a builder whose rafts carry other men's goods and who must answer for them",
+    "runner": "grudging: a raft was lost on the river fork last month, and he says the Wardens take tolls but do not guard the water"
    }
   },
   {
@@ -4060,7 +4090,8 @@
     "attitude": "civil",
     "cares": "rope, the rafts, the raftwrights",
     "register": "plain",
-    "why": "a rope-twister of the raftwrights"
+    "why": "a rope-twister of the raftwrights",
+    "runner": "indifferent: rope is rope to her, whoever sits in the Council House"
    }
   },
   {
@@ -4103,7 +4134,8 @@
     "attitude": "civil",
     "cares": "poles, the river's depth, the raft crews",
     "register": "plain",
-    "why": "an elder pole-whittler"
+    "why": "an elder pole-whittler",
+    "runner": "scornful: he says the Xeech-Leel took over the old party's wardens and changed only the name"
    }
   },
   {
@@ -4141,7 +4173,8 @@
     "attitude": "curt",
     "cares": "rafts, her place in the yard, Teexu-Ri",
     "register": "brisk",
-    "why": "a raft-hand jealous of her place"
+    "why": "a raft-hand jealous of her place",
+    "runner": "indifferent: she is too busy quarrelling with Teexu-Ri in the raft yard to care who rules"
    }
   },
   {
@@ -4179,7 +4212,8 @@
     "attitude": "civil",
     "cares": "pitch, seams, the raft yard",
     "register": "plain",
-    "why": "a pitch-boiler of the raftwrights"
+    "why": "a pitch-boiler of the raftwrights",
+    "runner": "content: boiling pitch is steady work in the raft yard, and the assembly does not trouble it"
    }
   },
   {
@@ -4244,7 +4278,8 @@
       "how": "her parent, who has promised the next raft to whichever helper finishes first"
      }
     ],
-    "why": "the builder's youngest, quick and eager, with something to prove"
+    "why": "the builder's youngest, quick and eager, with something to prove",
+    "runner": "hopeful: she wants the next raft, and thinks the elders would say she has earned it"
    }
   },
   {
@@ -4295,7 +4330,8 @@
     "attitude": "civil",
     "cares": "lumberries and the hollows; getting to market early",
     "register": "plain",
-    "why": "a gatherer who found his own corner of the swamp"
+    "why": "a gatherer who found his own corner of the swamp",
+    "runner": "content: he picks lumberries in root-hollows nobody else visits, and sells them fresh before anyone asks him for anything"
    }
   },
   {
@@ -4338,7 +4374,8 @@
     "attitude": "warm",
     "cares": "cakes, lumberries, the Stew Pot's eaters",
     "register": "plain",
-    "why": "a cook who likes feeding people"
+    "why": "a cook who likes feeding people",
+    "runner": "amused: she hears young people at the Stew Pot call the party's officers An-Xileel, and she laughs and says nothing"
    }
   },
   {
@@ -4381,7 +4418,8 @@
     "attitude": "warm",
     "cares": "her pot, her eaters, and who is hungry",
     "register": "plain",
-    "why": "the elder of her house, who keeps the city's second hearth"
+    "why": "the elder of her house, who keeps the city's second hearth",
+    "runner": "loyal: the assembly is the city's own, and she says the Xeech-Leel are only guests in the Council House"
    }
   },
   {
@@ -4432,7 +4470,8 @@
     "attitude": "civil",
     "cares": "fruit, the trees round the city, the Stew Pot",
     "register": "plain",
-    "why": "a picker of a cooking household"
+    "why": "a picker of a cooking household",
+    "runner": "indifferent: he picks fruit from the trees round the city, and who rules does not change the fruit"
    }
   },
   {
@@ -4470,7 +4509,8 @@
     "attitude": "civil",
     "cares": "the stall, the market's prices, the buyers",
     "register": "salesman",
-    "why": "a stall-hand who calls her wares"
+    "why": "a stall-hand who calls her wares",
+    "runner": "wary: she hears market talk of the Wardens and the New Beginning, and she says nothing at her stall"
    }
   },
   {
@@ -4529,7 +4569,8 @@
     "attitude": "warm",
     "cares": "customers' faces and the stalls; her evening pipe with Nuexa-Lei",
     "register": "plain",
-    "why": "the youngest of her house, who runs errands and learns the market"
+    "why": "the youngest of her house, who runs errands and learns the market",
+    "runner": "awed: she thinks the grown people who rule must be very serious, and she runs past them quickly"
    }
   },
   {
@@ -4590,7 +4631,8 @@
       "how": "the tanner who buys his cured hides"
      }
     ],
-    "why": "a curer in a trade the water suits"
+    "why": "a curer in a trade the water suits",
+    "runner": "grudging: the toll at the river crossings eats into what the tanner pays him for river-beast hides"
    }
   },
   {
@@ -4651,7 +4693,8 @@
       "how": "her child, whose house she works in"
      }
     ],
-    "why": "an old carver, proud of her light work and sore about the bone"
+    "why": "an old carver, proud of her light work and sore about the bone",
+    "runner": "grudging: nobody on the assembly has settled what she is owed, while Neeshal sells his bone to others"
    }
   },
   {
@@ -4702,7 +4745,8 @@
     "attitude": "civil",
     "cares": "hides, scraping, the tanners",
     "register": "plain",
-    "why": "a hide-scraper of the tanners"
+    "why": "a hide-scraper of the tanners",
+    "runner": "content: scraping hides is honest work, and she has never had a reason to look up at those who rule"
    }
   },
   {
@@ -4740,7 +4784,8 @@
     "attitude": "civil",
     "cares": "leather, lacing, his father's hides",
     "register": "plain",
-    "why": "a leather-lacer in the hide-curer's household"
+    "why": "a leather-lacer in the hide-curer's household",
+    "runner": "proud: the leather he laces is Helstrom's own, and he thinks the city ran well before any party came"
    }
   },
   {
@@ -4791,7 +4836,8 @@
     "attitude": "warm",
     "cares": "the frames, the hides, her household",
     "register": "plain",
-    "why": "a child of the tanners"
+    "why": "a child of the tanners",
+    "runner": "curious: she likes watching the Wardens walk by the curing frames"
    }
   },
   {
@@ -4848,7 +4894,8 @@
       "how": "his youngest, who sorts the reed he weaves"
      }
     ],
-    "why": "a weaver whose mats the district uses"
+    "why": "a weaver whose mats the district uses",
+    "runner": "proud: half the district lies on his mats, and he says a city that makes good things needs few rulers"
    }
   },
   {
@@ -4891,7 +4938,8 @@
     "attitude": "civil",
     "cares": "dyes, colours, the mats",
     "register": "careful",
-    "why": "a dyer who measures her words as her dyes"
+    "why": "a dyer who measures her words as her dyes",
+    "runner": "amused: she dyes the Weavers' Hall mats in the party's colours for the pilgrims and says the New Beginning sells well"
    }
   },
   {
@@ -4905,7 +4953,7 @@
     "role": "elder"
    },
    "role": "resident",
-   "trade": "basket-weaver",
+   "trade": "elder of the council of the Xeech-Leel",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -4913,11 +4961,11 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "Dasheel-Ko's mother, she weaves the small baskets from the leavings of his mats, as she has always done.",
+     "text": "Dasheel-Ko's mother, she was chosen by the reed-weaving families of the interior to sit on the council of the Xeech-Leel, and she still weaves a basket while the council talks.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:helstrom/economy",
-      "story/lore/topics/material-culture.md"
+      "story/lore/extrapolation/argonia-4e201-state.md",
+      "newworld/sources/research/places/heartland.json (helstrom the_state)"
      ]
     }
    ],
@@ -4930,12 +4978,19 @@
    "age_band_why": "a grandparent (a parent of a parent)",
    "age_band": "old",
    "personality": {
-    "situation": "she weaves baskets at the Offering House in the mornings",
+    "situation": "she sits with the council in the Council House by day and comes home to her son's house at night",
     "attitude": "civil",
-    "cares": "baskets, reeds, the offerings for the Hist",
-    "register": "plain",
-    "why": "an elder basket-weaver"
-   }
+    "cares": "the council's work for the interior tribes; her family's weaving; the Root Talk",
+    "register": "careful",
+    "why": "an old weaver whom the interior families sent to the council",
+    "runner": "proud and plain about it: she sits on the council because the tribes sent her, and she says so"
+   },
+   "factions": [
+    {
+     "faction": "The Xeech-Leel",
+     "rank": 3
+    }
+   ]
   },
   {
    "id": "helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K",
@@ -4972,7 +5027,8 @@
     "attitude": "civil",
     "cares": "reeds, the marsh, the weavers",
     "register": "plain",
-    "why": "a reed-cutter of the weavers"
+    "why": "a reed-cutter of the weavers",
+    "runner": "indifferent: reeds grow the same under any party, and she cuts them before the sun is high"
    }
   },
   {
@@ -4986,7 +5042,7 @@
     "role": "grown child"
    },
    "role": "resident",
-   "trade": "thatch-layer",
+   "trade": "a hand of the Xeech-Leel council, poling its people and its word between the Council House and the landings",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -4994,11 +5050,11 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She lays reed thatch on the stilt houses of the district and is on a roof most days before the sun is.",
+     "text": "Epeela's granddaughter, she gave up laying thatch to pole the council's raft, and carries its elders and their word between the Council House and the river landings.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "place_note:helstrom/economy",
-      "story/lore/topics/material-culture.md"
+      "story/lore/extrapolation/argonia-4e201-state.md",
+      "newworld/sources/research/places/heartland.json (helstrom the_state)"
      ]
     }
    ],
@@ -5006,12 +5062,19 @@
    "age_band_why": "a grown child of the household",
    "age_band": "young",
    "personality": {
-    "situation": "she lays thatch and works at the Weavers' Hall in the afternoons",
+    "situation": "she poles the council's raft between the Council House and the landings by day",
     "attitude": "civil",
-    "cares": "thatch, roofs, the weavers",
+    "cares": "the council's raft and its passengers; the river landings; her grandmother",
     "register": "plain",
-    "why": "a thatch-layer of the weavers"
-   }
+    "why": "a young hand of the council, raised in a weavers' house",
+    "runner": "proud to serve the council her grandmother sits on, and quick to answer a joke about the An-Xileel"
+   },
+   "factions": [
+    {
+     "faction": "The Xeech-Leel",
+     "rank": 1
+    }
+   ]
   },
   {
    "id": "helstrom.YZJDRDTCVBY1H416H6H5M1WW9T",
@@ -5075,7 +5138,8 @@
       "how": "his parent, who weaves the sorted reed"
      }
     ],
-    "why": "the youngest of a weaver's house who thinks he knows reed better than the cutters"
+    "why": "the youngest of a weaver's house who thinks he knows reed better than the cutters",
+    "runner": "cross: the grown people who rule never listen, he says, and Kuzuul-Se does not listen either"
    }
   }
  ]

@@ -185,6 +185,9 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
 The design's call on who runs the place (`place-design`, Who runs it) sets which bodies have people here; this
 section sets where they work and sleep.
 
+- **The state and the order.** A person of the place's `the_state` entries works where their job or cover puts
+  them: a warden at the toll or the fort's gate, a councillor at the seat, the order's handler at the cover's own
+  work, never at a post that marks them.
 - **Officers at their hall.** A body's members (place-people, Members of who runs it) work by day in the hall the
   design gives it, as a jarl's court sits in the longhouse, and sleep in its quarters where the hall has beds,
   else at home; its head is in the hall through its open hours.

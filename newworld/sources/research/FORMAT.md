@@ -45,6 +45,12 @@ names. Rebuild after writing: `/home/ubuntu/.argonia/venv/bin/python -m tools.ne
  "influences": [{"faction": "The Xeech-Leel", "role": "state | governs | guards | hall | presence",
                  "what": "<plain words: what its hand in the place is>", "spaces": ["<space id>", "..."],
                  "tier": "CANON | EXTRAPOLATED", "source": "<lore page and section, or the owner's ruling>"}],
+ "the_state": {"xeech-leel": {"text": "<the party here: relation, views, politics, who serves it and how they are treated>",
+                              "people": [{"name": "...", "job": "...", "trade": "<their people-source trade>",
+                                          "household": "<household id>"}],
+                              "hooks": "...", "tier": "EXTRAPOLATED", "source": "<lore section, story page>"},
+               "toh-reel-ka": {"text": "<the order here: whether anyone, their cover, what a player meets by standing>",
+                               "people": [], "hooks": "...", "tier": "EXTRAPOLATED", "source": "..."}},
  "notes": [{"aspect": "overview", "text": "...", "tier": "EXTRAPOLATED",
             "sources": [{"kind": "uesp", "title": "Lore:Helstrom", "locator": "Lore:Helstrom",
                          "url": "https://en.uesp.net/wiki/Lore:Helstrom", "section": "History"}]}],
@@ -72,6 +78,11 @@ says it in prose; `"faction": "none"` when nobody runs the place); `guards` is t
 nothing. `faction` is the body's plain name, as `newworld/sources/art/faction-banners.json` writes it for a faction
 with a banner. A place with no influences has not had its runner recorded; the place-research skill says how they
 are found.
+
+The state (`place_state`, `place_state_person`): for a place whose people do not attack a visitor, what the
+ruling party and its secret order are there, written by the drafter (place-design, The state here). Each entry's
+`text` may be "None here, because ...". A person's `trade` and `household` are the ones the people source gives
+them; for the secret order the trade is the cover.
 
 Terrain needs (`id`): `flat-pad` (level built ground), `entrance-in-slope` (a bank or rise the entrance is cut into;
 give `facing_deg`, 0 north, clockwise), `shore-access`, `island`, `rise` (stands on a mound above the land),

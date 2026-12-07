@@ -552,7 +552,8 @@
       "how": "whose mats and rope he carries"
      }
     ],
-    "why": "the town's carrier, who talks easily of the road"
+    "why": "the town's carrier, who talks easily of the road",
+    "runner": "grudging: the Archwardens take a toll at every crossing on the road to Stormhold, and it eats into his pay by the load"
    }
   },
   {
@@ -591,7 +592,7 @@
     "attitude": "civil",
     "cares": "the town's Hist healed and the town left alone; the trees joined at the root",
     "register": "official",
-    "why": "a herald's formality when she speaks for the elders, plain when she speaks for herself; courteous to the stranger she freed and now must trust; never asks what the order does with what she tells it (main-plot §4)",
+    "why": "a herald's formality when she speaks for the elders, plain when she speaks for herself; courteous to the stranger she freed and now must trust; never asks what the order does with what she tells it (main-plot \u00a74)",
     "ties": [
      {
       "who": "Weeltul",
@@ -636,7 +637,8 @@
     "cares": "the sedge beds; his father's cutting knife",
     "register": "plain",
     "ties": [],
-    "why": "a sedge cutter who keeps early hours and few words"
+    "why": "a sedge cutter who keeps early hours and few words",
+    "runner": "indifferent: the elders govern and the Wardens are far off, and he poles out before dawn and sees neither"
    }
   },
   {
@@ -690,7 +692,8 @@
       "how": "her partner"
      }
     ],
-    "why": "a ruin-warden home between turns, weighing a judgement she will not hurry"
+    "why": "a ruin-warden home between turns, weighing a judgement she will not hurry",
+    "runner": "loyal: she serves the Veesa-Teeleel elders as ruin-warden at Loriasel, and she speaks for them before anyone"
    }
   },
   {
@@ -760,7 +763,8 @@
      }
     ],
     "plan": "complains that the trap fee is too high",
-    "why": "a fisher who says what he thinks of the fee to anyone"
+    "why": "a fisher who says what he thinks of the fee to anyone",
+    "runner": "scornful: he pays Jeshun-Tal's trap fee grumbling, and says any ruler is only another fee"
    }
   }
  ]

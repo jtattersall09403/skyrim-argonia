@@ -140,7 +140,10 @@ the Toh-Reel-Ka, is far longer than its open one.
   the first thing its critics say.
 - **The council** `EXTRAPOLATED`: the party's council sits at Helstrom. It has no
   title of its own beyond "the council of the Xeech-Leel"; the Organism is a name of
-  the dead party.
+  the dead party. Its elders are sent to it by the tribes, the delta and the northern
+  cities, and live among their own kin; it sends envoys out to the tribes for the Root
+  Talk, and its hands carry its people and its word on the rivers. Our records rank
+  them, lowest first: 1 a hand, 2 an envoy, 3 an elder who sits on the council.
 - **Vicecanons** stay a **city** office (§2.2), chosen by each city in its own way.
   They deal with the Xeech-Leel; they are not its officers.
 - **The Toh-Reel-Ka**: the party's elite intelligence and security organisation

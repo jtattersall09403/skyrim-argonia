@@ -40,7 +40,8 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    ruling party at its seat, the Archwardens at a fort they garrison); `guards` where the watch is someone else's
    people; a faction's seat, branch or hall is a `hall` row naming its spaces once the place is drafted; a body
    present without running anything is `presence`. A camp, an outpost, a ruin or a wreck needs its `governs` row
-   alone.
+   alone. What the Xeech-Leel and the Toh-Reel-Ka are at the place (`the_state`) is written by its drafter when the
+   place is drafted (place-design, The state here).
 5. Write the record: every field, every aspect FORMAT.md requires (its `source` note among them), and its terrain
    needs. The place's character notes (`idea`, `conflict`, `arrival`) are not research: `place-plan` writes them when
    the place is drafted, because the conflict and the arrival name its people. Every sentence of the summary, notes and gives passes the deliverability test (FORMAT.md, Deliverable in

@@ -71,3 +71,28 @@ def test_influences_are_validated():
         place_influences("p", {"influences": [{"faction": "none", "role": "state", "what": "x", "source": "y"}]})
     with pytest.raises(ValueError):
         place_influences("p", {"influences": [{"faction": "The Eelskins", "role": "hall", "what": "x", "source": "y"}]})
+
+
+def test_state_entries_and_people(tmp_path):
+    from tools.newworld.build_db import place_state
+    from tools.places import state
+    rows, people = place_state("town", {"the_state": {
+        "xeech-leel": {"text": "None here, because the elders govern.", "source": "lore §1"},
+        "toh-reel-ka": {"text": "A handler under a cover.", "source": "lore §2.5",
+                        "people": [{"name": "Aleel", "job": "handler", "trade": "net-mender", "household": "h1"}]}}})
+    db = tmp_path / "db"
+    _w(db / "place.jsonl", [{"id": "town", "name": "Reedtown", "place_kind_id": "town"}])
+    _w(db / "place_danger.jsonl", [{"place_id": "town", "disposition_id": "friendly"}])
+    _w(db / "place_state.jsonl", rows)
+    _w(db / "place_state_person.jsonl", people)
+    pdir = tmp_path / "people"
+    pdir.mkdir()
+    (pdir / "town.json").write_text(json.dumps({"people": [
+        {"name": "Aleel", "trade": "net-mender", "household": {"id": "h1"}}]}))
+    assert state.faults("town", db=db, people_dir=pdir) == []
+    (pdir / "town.json").write_text(json.dumps({"people": [{"name": "Aleel", "trade": "fisher"}]}))
+    assert "trade" in state.faults("town", db=db, people_dir=pdir)[0]
+    _w(db / "place_state.jsonl", rows[:1])
+    assert any("no `the_state` entry for toh-reel-ka" in f for f in state.faults("town", db=db, people_dir=pdir))
+    with pytest.raises(ValueError):
+        place_state("town", {"the_state": {"the-legion": {"text": "x", "source": "y"}}})

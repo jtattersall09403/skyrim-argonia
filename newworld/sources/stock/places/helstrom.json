@@ -3035,7 +3035,7 @@
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
      "count": 1,
      "worn": true,
-     "why": "feather-sorter: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
+     "why": "council's envoy: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
      "item": "PrvtI_ArgonianWeapons.esp:00082D",
@@ -3050,7 +3050,7 @@
      "why": "carried gold, 2-10 for W2 Poor"
     }
    ],
-   "why": "Dru-Kaleel: resident, feather-sorter, W2; best tier T1 (tool chosen from the trade)"
+   "why": "Dru-Kaleel: resident, council's envoy, W2; best tier T1 (tool chosen from the trade)"
   },
   {
    "person": "helstrom.1B0D0R0NB8YGKTRA0FBDG63D36",
@@ -3083,19 +3083,19 @@
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
      "count": 1,
      "worn": true,
-     "why": "basket-weaver: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
+     "why": "council elder: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
      "count": 1,
      "worn": true,
-     "why": "basket-weaver: plain fibre shoes, the city's everyday footwear (each person of the city dressed as their own, not a copy of a neighbour's)"
+     "why": "council elder: plain fibre shoes, the city's everyday footwear (each person of the city dressed as their own, not a copy of a neighbour's)"
     },
     {
      "item": "PrvtI_ArgonianWeapons.esp:00082D",
      "count": 1,
      "worn": true,
-     "why": "a bone blade for cutting reed and cord (kit weaver); bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this place"
+     "why": "a bone blade for cutting reed and cord: she still weaves while the council talks (kit weaver); bone, not flint: the only flint knives are the Naga's make, and the Naga are no people of this city"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -3104,7 +3104,7 @@
      "why": "carried gold, 2-10 for W2 Poor"
     }
    ],
-   "why": "Epeela: resident, basket-weaver, W2; best tier T1 (tool chosen from the trade)"
+   "why": "Epeela: resident, council elder, W2; best tier T1 (tool chosen from the trade)"
   },
   {
    "person": "helstrom.2291A6BWF2GAS93ES68NRXP33Y",
@@ -3209,19 +3209,19 @@
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
      "count": 1,
      "worn": true,
-     "why": "jar-sealer: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
+     "why": "council elder: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
      "count": 1,
      "worn": true,
-     "why": "jar-sealer: a leather hat, worn out of doors (each person of the city dressed as their own, not a copy of a neighbour's)"
+     "why": "council elder: a leather hat, worn out of doors (each person of the city dressed as their own, not a copy of a neighbour's)"
     },
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6D",
      "count": 1,
      "worn": true,
-     "why": "jar-sealer: plain fibre shoes, the city's everyday footwear (each person of the city dressed as their own, not a copy of a neighbour's)"
+     "why": "council elder: plain fibre shoes, the city's everyday footwear (each person of the city dressed as their own, not a copy of a neighbour's)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -3230,7 +3230,7 @@
      "why": "carried gold, 2-10 for W2 Poor"
     }
    ],
-   "why": "Soorka: resident, jar-sealer, W2; best tier T1 (a trade with no blade: gold and what is worn only)"
+   "why": "Soorka: resident, council elder, W2; best tier T1 (a trade with no blade: gold and what is worn only)"
   },
   {
    "person": "helstrom.79KD1MDRY5KH2ER77056CDDDZK",
@@ -4295,13 +4295,13 @@
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6F",
      "count": 1,
      "worn": true,
-     "why": "thatch-layer: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
+     "why": "council's hand: Rough Fiber Clothes (plain woven clothes: the dress of the trade (items.md, section Clothing)); chosen by hand for Helstrom: the interior's own dress (HTBM's native fibre clothes, King of the Murkmire's Saxhleel tunics), never a Naga's or a Kothringi's, which name other peoples (story/lore/tribes.md: Middle Argonia's Naga are tribeless and hostile; the Kothringi are long gone)"
     },
     {
      "item": "Here There Be Monsters - Curse of Cipactli.esp:1B0F6E",
      "count": 1,
      "worn": true,
-     "why": "thatch-layer: a leather hat, worn out of doors (each person of the city dressed as their own, not a copy of a neighbour's)"
+     "why": "council's hand: a leather hat, worn out of doors (each person of the city dressed as their own, not a copy of a neighbour's)"
     },
     {
      "item": "Skyrim.esm:00000F",
@@ -4310,7 +4310,7 @@
      "why": "carried gold, 2-10 for W2 Poor"
     }
    ],
-   "why": "Lassi-Oom: resident, thatch-layer, W2; best tier T1 (a trade with no blade: gold and what is worn only)"
+   "why": "Lassi-Oom: resident, council's hand, W2; best tier T1 (a trade with no blade: gold and what is worn only)"
   },
   {
    "person": "helstrom.YZJDRDTCVBY1H416H6H5M1WW9T",

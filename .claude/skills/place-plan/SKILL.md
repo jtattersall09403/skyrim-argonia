@@ -55,7 +55,8 @@ Before any source is looked at, list everything the place is promised to be: `ne
 4. **Who runs it is weighed.** Read the record's `influences`: a body's seat or hall there is chosen with the source
    in view. Once the design makes its call on who runs the place (place-design, Who runs it), each thing the call
    shows is a promise row: its people (`show: schedule`, `person` the head), its banner (`show: added`), its hall
-   (`show: kept` or `relabelled`).
+   (`show: kept` or `relabelled`); so is each person the place's `the_state` entries put there for the Xeech-Leel
+   or the Toh-Reel-Ka (place-design, The state here).
 5. **What is owed across places is promised here too.** A person or group of one place may work, guard, trade,
    travel or have kin at another, or speak of a thing that stands there. Each such tie is one row of
    `newworld/sources/ties/ties.jsonl` naming both places, with what each end must author, design and build; the

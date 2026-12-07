@@ -75,7 +75,10 @@ person who is also in a quest's cast says nothing in their own talk that the que
    nothing of them beyond plain fact. As many speak of them as the call gives, no two in the same way, and never one
    line dealt to all; where the call shows none, nobody is made to. The `_guard` pool says whom the watch answers to and
    speaks the place's own law (dialogue-write, guards); members answer a player of their own faction, a friend's
-   or a rival's apart where a line is gated on it (dialogue-write, section 2).
+   or a rival's apart where a line is gated on it (dialogue-write, section 2). The place's `the_state` entries
+   (place-design, The state here) say what the Xeech-Leel and the Toh-Reel-Ka are here; a person of the order
+   speaks as their cover to a player outside it, and their lines for a player of the order are gated on the
+   player's membership, rank and the main quest's stage, never before the main quest's own reveal.
 
 ## The loop
 

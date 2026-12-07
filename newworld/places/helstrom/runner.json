@@ -1,0 +1,33 @@
+{
+ "call": "several",
+ "how_strongly": "full",
+ "why": "Helstrom's own assembly of elders and tree-minders governs the city and its levy guards it, while the Xeech-Leel, who rule the province, have their seat and council in the Council House and the city carries their banner; the Sisei-Xul's tree-minders have their hall, and the Toh-Reel-Ka work unseen (the_state).",
+ "shows": [
+  {
+   "way": "members",
+   "faction": "The Xeech-Leel",
+   "count": 4
+  },
+  {
+   "way": "guards",
+   "faction": "The Helstrom assembly"
+  },
+  {
+   "way": "hall",
+   "faction": "The Xeech-Leel",
+   "spaces": [
+    "XeechLeelCouncilHouse",
+    "XeechLeelWardensQuarters",
+    "XeechLeelStrongroom"
+   ]
+  },
+  {
+   "way": "banner",
+   "faction": "The Xeech-Leel"
+  },
+  {
+   "way": "hooks",
+   "faction": "The Xeech-Leel"
+  }
+ ]
+}
