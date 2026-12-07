@@ -1,0 +1,271 @@
+{
+ "save_id": "agent-20261207T190825",
+ "place_id": "helstrom",
+ "name": "the spell seller's reed-mat banner by the Tree-Minders' Hall hung again on its pole by the real triangles: its rod fitted to the cloth, the cloth on the rod, the ties over it (signhang flat --rod; F051, owner 2026-12-07)",
+ "at": "2026-12-07T19:08:25Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLSPELLS1ROD",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNHALLSPELLS1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -70911.25,
+     53211.7,
+     468.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the tree-minders' hall: the spell seller's banner beside its mouth, for Taleeka-Ma's spells and healing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T19:08:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLSPELLS1BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNHALLSPELLS1BANNER",
+    "base": "ArgoniaOwn.esp:00D24C",
+    "kind": "clutter",
+    "pos": [
+     -70903.43,
+     53211.7,
+     466.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the tree-minders' hall: the spell seller's banner beside its mouth, for Taleeka-Ma's spells and healing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-07T19:08:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLSPELLS1TIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNHALLSPELLS1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -70904.18,
+     53244.05,
+     474.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the tree-minders' hall: the spell seller's banner beside its mouth, for Taleeka-Ma's spells and healing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-07T19:08:25Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLSPELLS1TIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNHALLSPELLS1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -70904.18,
+     53179.35,
+     474.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the tree-minders' hall: the spell seller's banner beside its mouth, for Taleeka-Ma's spells and healing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-07T19:08:25Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHALLSPELLS2ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -70908.08,
+     53212.69,
+     467.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.13506
+    ],
+    "scale": 0.663,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.POLEHALLSPELLS1"
+    },
+    "why": "the tree-minders' hall: the spell seller's banner beside its mouth, for Taleeka-Ma's spells and healing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-07T19:08:25Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHALLSPELLS2BANNER",
+    "base": "ArgoniaOwn.esp:00D24C",
+    "kind": "clutter",
+    "pos": [
+     -70903.96,
+     53212.72,
+     466.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.13506
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the tree-minders' hall: the spell seller's banner beside its mouth, for Taleeka-Ma's spells and healing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-07T19:08:25Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHALLSPELLS2TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -70898.36,
+     53245.11,
+     474.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.13506
+    ],
+    "scale": 0.289,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the tree-minders' hall: the spell seller's banner beside its mouth, for Taleeka-Ma's spells and healing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-07T19:08:25Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHALLSPELLS2TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -70897.94,
+     53180.41,
+     474.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.13506
+    ],
+    "scale": 0.289,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the tree-minders' hall: the spell seller's banner beside its mouth, for Taleeka-Ma's spells and healing",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-07T19:08:25Z"
+  }
+ ]
+}

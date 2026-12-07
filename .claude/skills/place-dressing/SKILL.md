@@ -308,10 +308,24 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
   the game hangs it straight. A record tilt that straightens it in the studio leans it 27 degrees in the game,
   through its post. Any other banner model carries its own lean at rest, measured from its mesh and taken out (a
   Morrowind shop banner, the Whiterun hall banner model, is turned 37 degrees). `--lean` sets another.
-- A banner hangs clear of the post or wall it hangs by: a skinned banner's own animation flutters it in place, flat
-  against the wall as Bethesda hangs it; an unskinned swaying cloth (an MSTT) swings about 39 degrees either way about
-  its top edge. `python -m tools.places signhang rehang <place> [--only <ids>]` hangs a place's banners again so, as
-  one agent edit; `draft check` fails a cloth that at rest or at its swing crosses its post or wall.
+- A banner hangs clear of the post or wall it hangs by and of everything else, through its whole sway. How far it
+  sways is read from its model's own animation (`signhang.swing_of`): Skyrim's GenericBannerRed01 and every banner
+  made from it key each bone to one pose, so it hangs still and its rest pose is all it ever covers; an unskinned
+  swaying cloth (an MSTT) swings about 39 degrees either way about its top edge; a cloth whose animation cannot be read
+  is taken to swing its full length any way from its top. Its lowest reach stays over the ground, and its sheet passes
+  through no wall, roof, stall or brazier beside it. `python -m tools.places signhang rehang <place> [--only <ids>]`
+  hangs again plumb, as one agent edit, a banner that hangs by a wall or post of its own; a banner carried by its own
+  rod or beam is hung again whole by `signhang --kind flat --rod` or `--kind banner`, never pushed off its rod.
+- Every sign is fixed to something by its real triangles, never by a box: a beam's inner end let into the wall or
+  post, a rod let into the post's face, the cloth's top band resting on the rod's front, the ties over the rod and the
+  cloth, the discs on their ties, a sign's own post sunk in the ground. Where no wall or post is within reach, the
+  sign stands on a post of ours from the palette, sunk, beside the door. A blade sign out over the street keeps its
+  lowest edge 1.9 m over the ground under it. `draft check` reads all of it from the meshes (`signhang.sign_faults`):
+  a set whose pieces do not meet, a set touching nothing ("not fixed" within 30 units, "in the air" beyond), a
+  blade sign under a walker's head, and a cloth into the ground or through a solid each fail; a finding waiting on a
+  call outside the place is owed in its `signs_owed.jsonl` with why.
+- A flat hanging's rod is a hand longer than its cloth is wide (`signhang` scales the rod to fit), so the ties go over
+  the rod and not past its ends.
 - A place's banners are one family of cloth (all hide, all woven reed, all one faction's dyed cloth), and a crest
   that reads near-black or mostly see-through at a distance (Incaendo's 01, 03, 05 and 11) is not used.
 - Every sign and banner is hung by `python -m tools.places signhang <place> <key> --kind

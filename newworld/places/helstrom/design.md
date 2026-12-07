@@ -32,10 +32,10 @@ Three streets meet by the South Gate. The Hist Road runs from the gate east past
 
 A player who comes through any way in sees roofs, light and work, with always something to walk towards.
 
-- **The South Gate,** the main way in. The road passes under a root of the Hist itself, raised over the road, between two banners of the Sisei-Xul and two braziers. The Levy's Post stands far from it, 90 m north of the Hist Square near the Market Smithy, where the levy keeps watch over the market and the Council House. Inside, the yard is trodden bare. The mat-keepers' crocodile-hide banner stands at the road's edge, broad face to the gate. The Pilgrims' Rest has its woven lodge banner where its path leaves the Hist Road. Two lamps lead up the terrace to the first houses of the Gate quarter. At about seven in the evening the pilgrim host Kuxeesh and the pilgrim guide Meeja-Tsoi argue on the walk beside the great cypress over which of them should lodge the pilgrims.
+- **The South Gate,** the main way in. The road passes under a root of the Hist itself, raised over the road, between two banners of the Xeech-Leel and two braziers. The Levy's Post stands far from it, 90 m north of the Hist Square near the Market Smithy, where the levy keeps watch over the market and the Council House. Inside, the yard is trodden bare. Two lamps lead up the terrace to the first houses of the Gate quarter. At about seven in the evening the pilgrim host Kuxeesh and the pilgrim guide Meeja-Tsoi argue on the walk beside the great cypress over which of them should lodge the pilgrims.
 - **The Xanmeer Way,** the road from the north. It runs between fallen pieces of the old stone city, and the walker enters Helstrom under the Xanmeer.
-- **The East Causeway.** A signpost at the road hub names the roads, and two Sisei-Xul banners and braziers stand at the causeway's head. Inside, the flat ground by the channel is worked. The raftwrights' yard has two hulls on racks, splitting blocks, a sawhorse and stacked poles. The trappers' racks have hides and catch drying on them. Nets and reeds hang on drying lines, and a rowboat lies pulled up on the bank. A line of four lamps runs along the road to the Causeway Watch at its head.
-- **The landing,** by water. A raft brings the player in at the foot of the Landing Walk, under the boatmen's lodge banner. At eight in the morning the two elders argue at the landing over whether a stranger may come ashore, until Hixee-Ra speaks for him.
+- **The East Causeway.** A signpost at the road hub names the roads, and two banners of the Xeech-Leel and braziers stand at the causeway's head. Inside, the flat ground by the channel is worked. The raftwrights' yard has two hulls on racks, splitting blocks, a sawhorse and stacked poles. The trappers' racks have hides and catch drying on them. Nets and reeds hang on drying lines, and a rowboat lies pulled up on the bank. A line of four lamps runs along the road to the Causeway Watch at its head.
+- **The landing,** by water. A raft brings the player in at the foot of the Landing Walk. At eight in the morning the two elders argue at the landing over whether a stranger may come ashore, until Hixee-Ra speaks for him.
 - **The root landing,** where the rootworm sets a traveller down under the city tree. A carved totem marks it, as the other ways in are marked.
 
 ## Who runs what
@@ -49,7 +49,7 @@ The city's power, law and learning are divided between four doors, and each door
 | The Levy's Post (16) | the levy, the city's guard | sees the law at work, and finds the Owing chest for stolen goods here |
 | The Tree-Minders' Hall (13) | the tree-minders | learns spells, is healed, trains Restoration and takes the Hist's communion |
 
-The Xeech-Leel are the party that rules Black Marsh in 4E 201. The tree-minders who sit in Helstrom's assembly are the Sisei-Xul, and their leaf-and-urn banner marks the city's public doors and ways in. By the lore the elders are respected but command no one, so the Xanmeer is a seat of talk, and the Xeech-Leel's real force lies in the Council House.
+The Xeech-Leel are the party that rules Black Marsh in 4E 201. The tree-minders who sit in Helstrom's assembly are the Sisei-Xul, and the Tree-Minders' Hall is their order's mother hall. By the lore the elders are respected but command no one, so the Xanmeer is a seat of talk, and the Xeech-Leel's real force lies in the Council House.
 
 The Toh-Reel-Ka are the Xeech-Leel's secret security order. Their handler for the main quest, Nesh-Deeka, is known in the city as the one in charge of its runners, and she works in the Runners' Room of the Xanmeer under that cover. Nothing in the city names the order: no banner, no mark and no name on a door except "Runners' Room". Her house in Mud Lane stays her home, and the order's officer, Never-Writes-Twice, lodges there at night.
 
@@ -71,7 +71,7 @@ The elders sit in it twice a day, and the city brings its quarrels to them at tw
 | The Runners' Room, through the east door behind the throne | where the city's runners collect their loads and their pay, and where the main quest's handler works | a table with two seats, shelves of parcels and wrapped loads, reed bundles, one lamp and three chests of loads. The door has an Adept lock. One chest is Nesh-Deeka's, which becomes the player's at main quest 5; the other two are the city's |
 | The stone door in the west wall | shut | the old halls behind it are dark and locked, and nothing is planned behind them |
 
-Outside the Xanmeer's door hang the clawed hide banner, the sign of a house where a tribe's elders gather, and the assembly's two banners, one on each side of the stone door.
+Outside the Xanmeer's door hang the clawed hide banner, the sign of a house where a tribe's elders gather, and the Xeech-Leel's two banners, one on each side of the stone door.
 
 ### Who is there
 
@@ -163,12 +163,10 @@ A home's door behaves as a door in Skyrim does. It is open while a member of the
 Discs mark trades and banners mark factions, and Helstrom has no town mark of its own. Every sign stands a few steps from the door that it names.
 
 - **Trade discs.** A woven disc with the trade's mark painted on it hangs on the door frame beside each shop's door: the Pilgrims' Rest, the Offering House, the Hide House, the Feather Exchange, the Smokehouse, the Carvers' Hall, the Balm House, the Weavers' Hall and the Trappers' Hut. The general trader's disc hangs at the Market Cave's mouth. The smith's disc stands by the Market Smithy's door and the sap seller's at Wujeel's stall. The lodging disc marks the pier head, the Boatmen's Lodge's door on the dock and the mat-keepers' stall inside the South Gate.
-- **The Stew Pot** has a board with a cook-pot and a tankard, hung from a rod over the street.
-- **The assembly's banner,** the Sisei-Xul's leaf and urn, stands on cypress poles at the South Gate, the East Causeway and the Xanmeer Way, at the Hist Square's way in from the Hist Road, beside the Tree-Minders' Hall, at both doors of the Council House, on each side of the Xanmeer's door, and at the Levy's Post, the Wardens' Quarters and the Causeway Watch. A waymarker banner on the road 138 m out from the South Gate begins the approach.
-- **The levy's claw banner** stands beside the Levy's Post and the Wardens' Quarters.
+- **The Stew Pot** has the lodge's woven disc, hung from a beam on its own post by the street.
+- **The Xeech-Leel's banner,** the state's, flanks the South Gate, the East Causeway's head and the Xanmeer Way, stands on the South Gate road 138 m out, either side of the Xanmeer's door and of both doors of the Council House, and at the Levy's Post and the Council Wardens' Quarters. **The Sisei-Xul's leaf and urn** hangs either side of the Tree-Minders' Hall's mouth, the order's mother hall, and nowhere else.
 - **The clawed hide banner** hangs over the Xanmeer's door, the sign of a house where a tribe's elders gather. It is used nowhere else.
-- **The Xanmeer's banner** stands where the West Road leaves the Hist Road, pointing the way to the seat.
-- **Lodge banners.** The boatmen's lodge banner stands at the landing, the Pilgrims' Rest's woven reed-mat banner at its path off the Hist Road, and the mat-keepers' crocodile-hide banner at the South Gate's street.
+- **Lodging marks** hang only at a door where someone lets a bed or a mat: the lodge's woven disc at the Boatmen's Lodge's door on the dock and at the Pilgrims' Rest's door.
 - **The spell seller's banner** stands beside the mouth of the Tree-Minders' Hall.
 - **Inside,** the Weavers' Hall hangs a clothier's reed-mat banner on its far wall and the Trappers' Hut a bundle of feathers behind its table. The Chainbreakers' scratched mark hangs inside their safe house, Ruusa-Wan's House behind the Market Cave, and never in the open.
 

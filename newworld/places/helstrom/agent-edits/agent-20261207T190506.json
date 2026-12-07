@@ -1,0 +1,2264 @@
+{
+ "save_id": "agent-20261207T190506",
+ "place_id": "helstrom",
+ "name": "the state's banners kept at the ways in, the Xanmeer's door, the Levy's Post, the waymark, the Council House and the Wardens' Quarters (owner 2026-12-07, a base change to come): their poles back and each cloth hung again by the real triangles on a rod fitted to its width, its head on the rod, its ties over it (signhang flat --rod; F051)",
+ "at": "2026-12-07T19:05:06Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEPOLE076",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83308.0,
+     88254.0,
+     325.27
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer Way, left: a cypress pole standing where the Cipactli long banner stood, for the banner of the Sisei-Xul, the tree-minders who share the city's rule in its assembly (owner #118: the arrival banners were another place's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE076ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83277.63,
+     88267.02,
+     457.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.74575
+    ],
+    "scale": 0.915,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.GATEPOLE076"
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE076BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -83272.96,
+     88268.97,
+     456.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.74575
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE076TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83284.75,
+     88318.53,
+     467.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.74575
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE076TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83245.99,
+     88225.76,
+     467.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.74575
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEPOLE078",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83585.0,
+     88962.0,
+     337.46
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer Way, right: a cypress pole standing where the Cipactli long banner stood, for the banner of the Sisei-Xul, the tree-minders who share the city's rule in its assembly (owner #118: the arrival banners were another place's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE078ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83554.63,
+     88975.02,
+     469.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.74575
+    ],
+    "scale": 0.915,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.GATEPOLE078"
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE078BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -83549.96,
+     88976.97,
+     468.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.74575
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE078TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83561.75,
+     89026.53,
+     479.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.74575
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE078TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83522.99,
+     88933.76,
+     479.67
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.74575
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEPOLE083",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -76415.1,
+     54490.7,
+     299.77
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate, left: a cypress pole standing where the Cipactli long banner stood, for the banner of the Sisei-Xul, the tree-minders who share the city's rule in its assembly (owner #118: the arrival banners were another place's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE083ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -76412.88,
+     54468.54,
+     431.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66901
+    ],
+    "scale": 0.915,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.GATEPOLE083"
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE083BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -76412.66,
+     54463.48,
+     430.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66901
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE083TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -76362.08,
+     54457.44,
+     441.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66901
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE083TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -76462.53,
+     54453.08,
+     441.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66901
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEPOLE085",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -75820.3,
+     54411.9,
+     321.42
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the South Gate, right: a cypress pole standing where the Cipactli long banner stood, for the banner of the Sisei-Xul, the tree-minders who share the city's rule in its assembly (owner #118: the arrival banners were another place's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE085ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -75818.08,
+     54389.74,
+     453.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66901
+    ],
+    "scale": 0.915,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.GATEPOLE085"
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE085BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -75817.86,
+     54384.68,
+     452.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66901
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE085TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -75767.28,
+     54378.64,
+     463.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66901
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE085TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -75867.73,
+     54374.28,
+     463.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66901
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEPOLE090",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65648.0,
+     73668.0,
+     256.4
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the East Causeway head, left: a cypress pole standing where the Cipactli long banner stood, for the banner of the Sisei-Xul, the tree-minders who share the city's rule in its assembly (owner #118: the arrival banners were another place's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE090ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65614.11,
+     73669.41,
+     388.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12428
+    ],
+    "scale": 0.915,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.GATEPOLE090"
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE090BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65609.05,
+     73669.49,
+     387.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12428
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE090TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65601.69,
+     73719.9,
+     398.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12428
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE090TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65599.95,
+     73619.37,
+     398.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12428
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.GATEPOLE092",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65648.0,
+     74308.0,
+     269.65
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the East Causeway head, right: a cypress pole standing where the Cipactli long banner stood, for the banner of the Sisei-Xul, the tree-minders who share the city's rule in its assembly (owner #118: the arrival banners were another place's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE092ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65614.11,
+     74309.41,
+     401.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12428
+    ],
+    "scale": 0.915,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.GATEPOLE092"
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE092BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65609.05,
+     74309.49,
+     400.36
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12428
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE092TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65601.7,
+     74359.9,
+     411.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12428
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNGATE092TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65599.95,
+     74259.37,
+     411.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12428
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.POLEXANMEER1",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -87601.6,
+     89780.54,
+     425.4
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets: its cypress pole",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNXANMEER1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -87576.17,
+     89763.93,
+     557.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.76621
+    ],
+    "scale": 0.915,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.POLEXANMEER1"
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNXANMEER1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -87572.06,
+     89760.96,
+     556.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.76621
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNXANMEER1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -87535.99,
+     89796.94,
+     567.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.76621
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNXANMEER1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -87594.79,
+     89715.37,
+     567.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.76621
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.POLEXANMEER2",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -87991.35,
+     89247.91,
+     425.4
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets: its cypress pole",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNXANMEER2ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -87957.48,
+     89251.09,
+     557.34
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.07009
+    ],
+    "scale": 0.915,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.POLEXANMEER2"
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNXANMEER2BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -87952.43,
+     89251.45,
+     556.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.07009
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNXANMEER2TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -87947.82,
+     89302.18,
+     567.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.07009
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNXANMEER2TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -87940.64,
+     89201.89,
+     567.57
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.07009
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.POLELEVY1",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -68506.0,
+     58254.99,
+     298.26
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the levy's claw banner on a pole by its door, so a stranger knows the guard's house from a home: its cypress pole",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLEVY1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -68473.56,
+     58256.2,
+     430.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12966
+    ],
+    "scale": 0.789,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.POLELEVY1"
+    },
+    "why": "the Levy's Post: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, so a stranger knows the guard's house from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLEVY1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -68468.97,
+     58256.26,
+     429.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12966
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, so a stranger knows the guard's house from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLEVY1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -68462.44,
+     58297.65,
+     439.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12966
+    ],
+    "scale": 0.326,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, so a stranger knows the guard's house from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNLEVY1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -68461.45,
+     58215.03,
+     439.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12966
+    ],
+    "scale": 0.326,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, so a stranger knows the guard's house from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.WAYMARKPOLE",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -82799.0,
+     51617.0,
+     277.26
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a waymarker 138 m out on the road to the South Gate: a cypress pole with the Sisei-Xul banner, the city's assembly's, so the approach begins before the outskirts camp (helstrom-approaches way 1, 150 m)"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNWAYMARKROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -82796.78,
+     51594.84,
+     409.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66901
+    ],
+    "scale": 0.915,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.WAYMARKPOLE"
+    },
+    "why": "a waymarker 138 m out on the road to the South Gate: a cypress pole with the Sisei-Xul banner, the city's assembly's, so the approach begins before the outskirts camp (helstrom-approaches way 1, 150 m)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNWAYMARKBANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -82796.56,
+     51589.78,
+     408.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66901
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a waymarker 138 m out on the road to the South Gate: a cypress pole with the Sisei-Xul banner, the city's assembly's, so the approach begins before the outskirts camp (helstrom-approaches way 1, 150 m)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNWAYMARKTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -82745.98,
+     51583.74,
+     419.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66901
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a waymarker 138 m out on the road to the South Gate: a cypress pole with the Sisei-Xul banner, the city's assembly's, so the approach begins before the outskirts camp (helstrom-approaches way 1, 150 m)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNWAYMARKTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -82846.43,
+     51579.38,
+     419.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.66901
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a waymarker 138 m out on the road to the South Gate: a cypress pole with the Sisei-Xul banner, the city's assembly's, so the approach begins before the outskirts camp (helstrom-approaches way 1, 150 m)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCIL1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -62766.36,
+     54602.0,
+     430.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12405
+    ],
+    "scale": 0.915,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.POLECOUNCIL1"
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCIL1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -62761.29,
+     54602.09,
+     429.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12405
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCIL1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -62753.95,
+     54652.5,
+     440.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12405
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCIL1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -62752.19,
+     54551.97,
+     440.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12405
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCIL2ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -62865.97,
+     54030.4,
+     430.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12405
+    ],
+    "scale": 0.915,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.POLECOUNCIL2"
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCIL2BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -62860.9,
+     54030.49,
+     429.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12405
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCIL2TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -62853.56,
+     54080.9,
+     440.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12405
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCIL2TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -62851.8,
+     53980.37,
+     440.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12405
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCILW1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -64974.63,
+     53926.29,
+     430.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.55702
+    ],
+    "scale": 0.915,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.POLECOUNCILW1"
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCILW1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -64980.56,
+     53929.98,
+     429.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.55702
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 60,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCILW1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65012.48,
+     53890.64,
+     440.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.55702
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 61,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCILW1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -64959.33,
+     53975.98,
+     440.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.55702
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 62,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCILW2ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65148.77,
+     54447.21,
+     430.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.55551
+    ],
+    "scale": 0.915,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.POLECOUNCILW2"
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 63,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCILW2BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65154.73,
+     54450.91,
+     429.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.55551
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 64,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCILW2TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65186.57,
+     54411.51,
+     440.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.55551
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 65,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCOUNCILW2TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65133.55,
+     54496.93,
+     440.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.55551
+    ],
+    "scale": 0.362,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 66,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNWARDENS1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65625.84,
+     54430.31,
+     433.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12966
+    ],
+    "scale": 0.789,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.POLEWARDENS1"
+    },
+    "why": "the Wardens' Quarters: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 67,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNWARDENS1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65621.25,
+     54430.36,
+     432.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12966
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 68,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNWARDENS1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65614.72,
+     54471.75,
+     442.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12966
+    ],
+    "scale": 0.326,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 69,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNWARDENS1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65613.74,
+     54389.14,
+     442.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.12966
+    ],
+    "scale": 0.326,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 70,
+   "stroke": 1,
+   "at": "2026-12-07T19:05:06Z"
+  }
+ ]
+}

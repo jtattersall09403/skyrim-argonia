@@ -15,7 +15,7 @@ The plan of the city, one line each: what runs where and why. Laid by hand on th
 - Against Bethesda (Riverwood, measured): each road's arrival is marked on its line; the world road is the main
   street; houses front it 5 to 9 m from its line; doors face it or a short lane; no door faces a back.
 
-## Ways in (each marked on the street's line by a carved totem and a Xanmeer banner either side, and a lamp post)
+## Ways in (each marked on the street's line by a carved totem and a banner of the Xeech-Leel either side, and a lamp post)
 
 - **Xanmeer Way**: road 266 from Gaxu-Reet and the north, where it reaches the city under the old Xanmeer.
 - **South Gate**: road 266 from Hutan-Ketu, where the main street turns east for the Hist Square.

@@ -1,0 +1,406 @@
+{
+ "save_id": "agent-20261207T190732",
+ "place_id": "helstrom",
+ "name": "the sap seller's and the smith's disc signs taken down, to be hung again whole (F051)",
+ "at": "2026-12-07T19:07:32Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERBEAM",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSAPSELLERBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83125.94,
+     76705.56,
+     330.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.5308
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T19:07:32Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERCHIME",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSAPSELLERCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -83116.25,
+     76731.37,
+     313.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.96
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-07T19:07:32Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERDISCA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSAPSELLERDISCA",
+    "base": "ArgoniaOwn.esp:00D210",
+    "kind": "clutter",
+    "pos": [
+     -83088.4,
+     76675.96,
+     288.75
+    ],
+    "rot": [
+     1.5708,
+     1.18159,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-07T19:07:32Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERDISCB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSAPSELLERDISCB",
+    "base": "ArgoniaOwn.esp:00D210",
+    "kind": "clutter",
+    "pos": [
+     -83173.46,
+     76710.84,
+     288.75
+    ],
+    "rot": [
+     4.71239,
+     5.1016,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-07T19:07:32Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERTIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSAPSELLERTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83125.09,
+     76707.65,
+     326.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.5308
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-07T19:07:32Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERTIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSAPSELLERTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83136.78,
+     76679.15,
+     326.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.5308
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-07T19:07:32Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSMITHYBEAM",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSMITHYBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65499.66,
+     56928.33,
+     289.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.49051
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smith's mark beside the Market Smithy's door, on its north side, clear of the great dead Hist gland south of the door: Meshu-Ka works and sells inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-07T19:07:32Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSMITHYCHIME",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSMITHYCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -65527.05,
+     56925.29,
+     272.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.2029
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smith's mark beside the Market Smithy's door, on its north side, clear of the great dead Hist gland south of the door: Meshu-Ka works and sells inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-07T19:07:32Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSMITHYDISCA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSMITHYDISCA",
+    "base": "ArgoniaOwn.esp:00D211",
+    "kind": "clutter",
+    "pos": [
+     -65490.24,
+     56975.2,
+     247.75
+    ],
+    "rot": [
+     4.71239,
+     6.2029,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smith's mark beside the Market Smithy's door, on its north side, clear of the great dead Hist gland south of the door: Meshu-Ka works and sells inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-07T19:07:32Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSMITHYDISCB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSMITHYDISCB",
+    "base": "ArgoniaOwn.esp:00D211",
+    "kind": "clutter",
+    "pos": [
+     -65482.87,
+     56883.56,
+     247.75
+    ],
+    "rot": [
+     1.5708,
+     0.08029,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smith's mark beside the Market Smithy's door, on its north side, clear of the great dead Hist gland south of the door: Meshu-Ka works and sells inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-07T19:07:32Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSMITHYTIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSMITHYTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65501.91,
+     56928.15,
+     285.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.49051
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smith's mark beside the Market Smithy's door, on its north side, clear of the great dead Hist gland south of the door: Meshu-Ka works and sells inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-07T19:07:32Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSMITHYTIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSMITHYTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65471.21,
+     56930.62,
+     285.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.49051
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the smith's mark beside the Market Smithy's door, on its north side, clear of the great dead Hist gland south of the door: Meshu-Ka works and sells inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-07T19:07:32Z"
+  }
+ ]
+}

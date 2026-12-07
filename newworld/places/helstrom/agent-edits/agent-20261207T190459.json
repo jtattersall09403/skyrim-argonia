@@ -1,0 +1,670 @@
+{
+ "save_id": "agent-20261207T190459",
+ "place_id": "helstrom",
+ "name": "the Council House's and the Wardens' Quarters' banners taken off their short rods, to be hung again whole (F051)",
+ "at": "2026-12-07T19:04:59Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCIL1BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCIL1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -62763.15,
+     54600.596,
+     429.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCIL1ROD",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCIL1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -62772.43,
+     54600.596,
+     432.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCIL1TIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCIL1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -62764.78,
+     54650.866,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCIL1TIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCIL1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -62764.78,
+     54550.326,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCIL2BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCIL2BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -62862.76,
+     54028.996,
+     429.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCIL2ROD",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCIL2ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -62872.04,
+     54028.996,
+     432.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCIL2TIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCIL2TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -62864.39,
+     54079.266,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCIL2TIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCIL2TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -62864.39,
+     53978.726,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCILW1BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCILW1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -64982.001,
+     53911.043,
+     429.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21338
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCILW1ROD",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCILW1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -64969.961,
+     53911.893,
+     432.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCILW1TIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCILW1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -64974.091,
+     53861.203,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCILW1TIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCILW1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -64981.101,
+     53961.503,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCILW2BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCILW2BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65156.111,
+     54431.953,
+     429.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21338
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCILW2ROD",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCILW2ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65144.101,
+     54432.793,
+     432.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCILW2TIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCILW2TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65148.231,
+     54382.113,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCILW2TIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNCOUNCILW2TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65155.241,
+     54482.413,
+     438.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.21337
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNWARDENS1BANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNWARDENS1BANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -65621.901,
+     54429.103,
+     432.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNWARDENS1ROD",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNWARDENS1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -65630.461,
+     54429.103,
+     435.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNWARDENS1TIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNWARDENS1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65623.101,
+     54470.413,
+     441.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNWARDENS1TIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNWARDENS1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -65623.101,
+     54387.793,
+     441.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, the wardens' barracks known from a home",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-07T19:04:59Z"
+  }
+ ]
+}
