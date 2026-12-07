@@ -6,27 +6,30 @@
 #                                    once more when it ends (changes that arrive meanwhile are covered by that run)
 #   tooling/ready_build.sh           one pass now, in the foreground
 #
-# Each pass makes the game files for only what changed on main since the last pass and runs the full place and
-# quest checks (infra/gpu-box/places_deploy.sh --preflight; heavy steps wait for memory, tools/places/heavy_lock.py).
-# Passed: state/ready.json names the commit now ready to copy onto the play machine
-# (tooling/update_play_machine.sh copies it). Failed: one notice and a wake naming the faults and the commits since the
-# last ready version that touched those places, so the lane that broke it fixes it; the last ready version stands.
+# Each pass runs in the test's own tree, ~/.argonia/wt/ready (READY_TREE), never the main tree: that tree is set to
+# origin/main's newest commit at the start of the pass and nothing else writes there, so a finished pass is always a
+# verdict on the commit it names. Its out/ is its own and made incrementally (its stage keys beside it, DEPLOY_KEY_DIR;
+# the heavy caches linked to the main tree's, tools/places/outlink.py). It makes the game files for what changed and
+# runs the full place and quest checks (infra/gpu-box/places_deploy.sh --preflight).
+# Passed: state/ready.json names the commit now ready to copy onto the play machine (tooling/update_play_machine.sh
+# copies the checked game files it names); it wakes no one: whoever waits blocks on `job_guard.sh wait ready-build`.
+# Failed: one notice, and one wake line (the commit, the red rows, the log), once per new cause; the last ready
+# version stands.
 set -uo pipefail
-here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 repo=${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}
 state=${ARGONIA_STATE:-$HOME/.argonia/state}
+tree=${READY_TREE:-$HOME/.argonia/wt/ready}
 again=$state/ready-build.again
 if [ "${1:-}" = --start ]; then
   if [ -f "$HOME/.argonia/jobs/ready-build.pid" ] && kill -0 "$(cat "$HOME/.argonia/jobs/ready-build.pid")" 2>/dev/null; then
     mkdir -p "$state"; touch "$again"; exit 0
   fi
-  # always the main tree's own copies: a lane's worktree that started it is deleted when it lands
   exec "$repo/tooling/job_guard.sh" run ready-build -- "$repo/tooling/ready_build.sh"
 fi
 
-note() {   # $1 the cause (the fault lines), $2 the whole message. One notice and one wake per new cause: the same
+note() {   # $1 the cause (the fault lines), $2 the whole message (the notice), $3 the one wake line. One notice and one wake per new cause: the same
   # fault found again by a later run says nothing more; the wake names the lanes whose landings brought the commits
-  python3 - "$state" "$1" "$2" <<'PY'
+  python3 - "$state" "$1" "$2" "${3:-}" <<'PY'
 import hashlib, json, re, subprocess, sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -52,33 +55,23 @@ to = f" (to {', '.join(dict.fromkeys(lanes))})" if lanes else ""
 with open(s / "notices.jsonl", "a") as w:
     w.write(json.dumps({"at": at, "by": "ready_build", "lanes": list(dict.fromkeys(lanes)), "what": msg}) + "\n")
 with open(s / "agent-wake-pending", "a") as w:
-    w.write(f"{at} job ready-build{to}: {msg.splitlines()[0]}\n")
+    w.write(f"{at} job ready-build{to}: {sys.argv[4] if len(sys.argv) > 4 else msg.splitlines()[0]}\n")
 PY
 }
 
-cd "$repo" || exit 1
+# the test's own tree: made once, then set to origin/main's newest commit at each pass (its own out/ is kept)
+if [ -z "${READY_IN_TREE:-}" ]; then
+  git -C "$repo" fetch -q origin 2>/dev/null || true
+  [ -d "$tree/.git" ] || [ -f "$tree/.git" ] || git -C "$repo" worktree add -q --detach "$tree" origin/main || exit 1
+  git -C "$tree" fetch -q origin 2>/dev/null || true
+  git -C "$tree" reset -q --hard origin/main || exit 1
+  exec env READY_IN_TREE=1 bash "$tree/tooling/ready_build.sh"
+fi
+cd "$tree" || exit 1
+export DEPLOY_KEY_DIR=$tree/out/deploy-keys
 while :; do
   rm -f "$again"
-  # only from a main tree level with origin, and only with origin's own copy of this script
-  git fetch -q origin 2>/dev/null || true
-  if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main 2>/dev/null)" ]; then
-    echo "ready-build: the main tree is not level with origin ($(git rev-parse --short HEAD) against $(git rev-parse --short origin/main 2>/dev/null)): levelling it first"
-    READY_HOLD_OK=1 "${READY_LEVEL:-$repo/tooling/level_main.sh}" >/dev/null 2>&1 || true
-  fi
-  if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main 2>/dev/null)" ]; then
-    note "unlevel:$(git rev-parse --short HEAD)" "ready-build refused: the main tree ($(git rev-parse --short HEAD)) could not be levelled with origin ($(git rev-parse --short origin/main)); nothing was judged. Level it with tooling/level_main.sh."
-    echo "ready-build: refused: the main tree is not level with origin"; exit 1
-  fi
-  if ! git show origin/main:tooling/ready_build.sh 2>/dev/null | cmp -s - "${BASH_SOURCE[0]}"; then
-    [ -z "${READY_REEXEC:-}" ] || { echo "ready-build: refused: this script is not origin's and could not be replaced"; exit 1; }
-    echo "ready-build: this script is older than origin's: running origin's"
-    exec env READY_REEXEC=1 bash "$repo/tooling/ready_build.sh"
-  fi
   head=$(git rev-parse HEAD)
-  # the run holds the main tree at $head: tooling/level_main.py waits for it, and tooling/lane_commit.sh refuses to
-  # commit files the game files read while it holds
-  hold=$state/ready-build.hold; mkdir -p "$state"; echo "$$ $head" > "$hold"; trap 'rm -f "$hold"' EXIT
-  export READY_HOLDER=1
   last=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$state/ready.json" 2>/dev/null || true)
   if [ "$head" = "$last" ]; then echo "ready-build: main at ${head:0:9} is already ready"
   else
@@ -87,23 +80,14 @@ while :; do
     ls -1t "$logs"/ready-build-*.log 2>/dev/null | tail -n +8 | xargs -r rm -f
     echo "ready-build: making main at ${head:0:9} ready (only what changed since ${last:0:9})"
     bash infra/gpu-box/places_deploy.sh --preflight 2>&1 | tee "$log"; rc=$?
-    # the run judged exactly $head: the tree may move only by the game files' own form-ids commit
-    # one rule for a move, the makers' own (infra/gpu-box/deploy_keys.sh inputs_moved): a ledger never counts
-    moved=$(bash -c 'source infra/gpu-box/deploy_keys.sh >/dev/null 2>&1; inputs_moved "$1"' _ "$head")
-    if [ -n "$moved" ]; then
-      note "moved:$head" "main at ${head:0:9} was not judged: the tree moved under the run (to $(git rev-parse --short HEAD)): ${moved:-history rewritten}; log $log"
-      echo "ready-build: FAILED: the tree moved under the run from ${head:0:9} to $(git rev-parse --short HEAD); nothing is ready"
-      [ -f "$again" ] || exit 1; continue
-    fi
     if [ $rc = 0 ]; then
       built=$(grep -oE "built from main [0-9a-f]+" "$log" | tail -1 | awk '{print $4}')
       key=$(grep -oE "build [0-9a-f]{16} checked at" "$log" | tail -1 | awk '{print $2}')
       # "ready" only when the table inside those game files is green on every row, judged against them
-      if [ -z "$key" ] || ! python3 "$repo/tooling/ready_table.py" "$state/seals/$key" | tee -a "$log"; then
-        note "table:$key" "main at ${head:0:9} passed its checks but the table it was judged from is not all green (game files ${key:-none}): not ready; log $log"
+      if [ -z "$key" ] || ! python3 "$tree/tooling/ready_table.py" "$state/seals/$key" | tee -a "$log"; then
+        note "table:$key" "main at ${head:0:9} passed its checks but the table it was judged from is not all green (game files ${key:-none}): not ready; log $log" "main at ${head:0:9} red: its table is not all green; log $log"
         echo "ready-build: main at ${head:0:9} NOT ready: its table is not all green (log $log)"
-        [ -f "$again" ] || break; continue
-      fi
+      else
       python3 - "$state/ready.json" "$(git rev-parse "${built:-$head}" 2>/dev/null || echo "$head")" "$key" "$(( SECONDS - t0 ))" "$state/seals/$key/verdicts.json" "$log" <<'PY'
 import json, sys, time
 json.dump({"commit": sys.argv[2], "build": sys.argv[3], "seconds": int(sys.argv[4]),
@@ -112,6 +96,7 @@ json.dump({"commit": sys.argv[2], "build": sys.argv[3], "seconds": int(sys.argv[
 PY
       rm -f "$state/ready-build.cause"
       echo "ready-build: main at ${head:0:9} is ready to copy onto the play machine ($(( SECONDS - t0 )) s)"
+      fi
     else
       faults=$(grep -E "^\s*FAIL|refused|problem|^\s{3,}\S" "$log" | grep -vE "^heavy|accepted:" | cut -c1-200 | head -12)
       places=$(grep -oE "^\s*[a-z0-9-]+: (its checks failed|its plan has problems|not checked)" "$log" | sed -E 's/^\s*//; s/:.*//' | sort -u)
@@ -122,13 +107,17 @@ PY
       who=""; for p in $places; do
         who+=$'\n'"  $p: $(git log -1 --format='%h %s' ${last:+$last..}HEAD -- "newworld/places/$p" | cut -c1-90)"
       done
+      red=$(grep -E '^\s+NO ' <<<"$table" | sed -E 's/^\s+NO\s+//; s/\s+[0-9]+ checks\s+/: /' | tr '\n' ';' | sed 's/;$//; s/;/; /g')
       note "$faults" "main at ${head:0:9} is not ready for the play machine: its checks failed ($(( SECONDS - t0 )) s); the last ready version (${last:0:9}) stands.
 ${faults}${who:+
 changed since the last ready version by:$who}
 the table it was judged on:
-${table}"
+${table}" "main at ${head:0:9} red: ${red:-$(head -1 <<<"$faults" | cut -c1-120)}; log $log"
       echo "ready-build: main at ${head:0:9} failed its checks (notice sent)"
     fi
   fi
   [ -f "$again" ] || break
+  # changes arrived during the pass: the next pass judges the newest commit
+  git fetch -q origin 2>/dev/null || true; git reset -q --hard origin/main || exit 1
+  exec env READY_IN_TREE=1 bash "$tree/tooling/ready_build.sh"
 done

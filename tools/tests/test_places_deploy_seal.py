@@ -313,17 +313,3 @@ def test_the_world_form_ids_the_check_gives_are_its_own_files():
     rx = re.search(r"SEAL_GENERATED='([^']+)'", s).group(1)
     assert re.match(rx, "newworld/sources/world_formids.json") and not re.match(rx, "newworld/sources/other.json")
 
-
-def test_one_rule_for_a_move_a_ledger_never_counts(tmp_path):
-    import subprocess as sp
-    g = lambda c: sp.run(c, shell=True, cwd=tmp_path, check=True, capture_output=True, text=True).stdout.strip()
-    g("git init -q && git -c user.email=a@b -c user.name=a commit -q --allow-empty -m base")
-    base = g("git rev-parse HEAD")
-    g("mkdir -p docs newworld/places/p && echo x > docs/work-status.jsonl && git add docs && "
-      "git -c user.email=a@b -c user.name=a commit -qm 'work status: done'")
-    ask = f"source {GPU / 'deploy_keys.sh'} >/dev/null 2>&1; inputs_moved {base}"
-    assert sp.run(["bash", "-c", ask], cwd=tmp_path, capture_output=True, text=True).stdout.strip() == ""
-    g("echo y > newworld/places/p/people.jsonl && git add newworld && git -c user.email=a@b -c user.name=a commit -qm people")
-    assert "people" in sp.run(["bash", "-c", ask], cwd=tmp_path, capture_output=True, text=True).stdout
-    s = (GPU / "places_deploy.sh").read_text() + (GPU.parents[1] / "tooling/ready_build.sh").read_text()
-    assert s.count("inputs_moved") >= 2

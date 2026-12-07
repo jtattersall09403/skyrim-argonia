@@ -344,6 +344,8 @@ def tidy_worktrees(main: Path, dry: bool, quiet: bool, log, ref: str = REF) -> l
 
     for w in worktrees(main):
         wt = w["path"]
+        if wt.name == "ready" and wt.parent.name == "wt":   # the shared test's own tree (tooling/ready_build.sh)
+            continue
         if not wt.is_dir():
             continue
         gd = git(wt, "rev-parse", "--path-format=absolute", "--git-dir", check=False).stdout.strip()

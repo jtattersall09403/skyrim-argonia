@@ -11,9 +11,11 @@ change, so we never go back to something already found slow.
    not load, the place's own drafting rules, the promises a quest's words make to its places) and puts the change on
    the shared copy of the project (main) itself, in seconds.
 2. **Main makes itself ready, in the background.** Every change that arrives starts one background job, which nobody
-   starts or waits on. It makes the game files for only what changed and runs every check of the places and quests.
-   If they pass, that version of main is marked ready for the play machine. If they fail, the job wakes the agent
-   whose change broke it with the failing rows, and the last ready version stays. Changes arriving while it runs are
+   starts or waits on. It runs in a copy of the project of its own (`~/.argonia/wt/ready`), set to main's newest
+   commit at its start, which nothing else writes, so every run ends in a verdict on the commit it names. It makes
+   the game files for only what changed and runs every check of the places and quests. If they pass, that version
+   of main is marked ready for the play machine and nobody is woken. If they fail, one line wakes the lead with the
+   commit, the failing rows and the log, and the last ready version stays. Changes arriving while it runs are
    covered by its next run, so it keeps up: on 2026-12-06 there were 56 changes to game files in a day, at most 13
    in an hour, and a run takes 3 to 15 minutes.
 3. **A walker's turn.** The walk queue (`tooling/walk_queue.py`) says who walks next and which change each walk must
@@ -118,6 +120,8 @@ whatever is necessary, including overturning earlier rules."
 | 2026-12-06 | A 559-second run was voided by a work-status commit made in the main tree: the game-files check had its own "the tree moved" test that counted any commit. | One rule for a move, in one place. | deploy_keys.sh inputs_moved: only a commit changing a file the makers read counts; the game-files check and the background run both ask it |
 | 2026-12-07 | The shared test at 294dba13c built MN01 with Ashgate's hold door where an undone change had put it: the undo brought back files checked before, a check kept by content stood, and the place was not made again, so the plugin still held the undone plan. | A place is current only when the plan the plugin is written from is of its files. | the refresh makes a place again when its plan on disk is of other files than the check that stands |
 | 2026-12-07 | A run was voided by a walker's raw `git pull -q --ff-only` in the main tree, past the run's hold. | Only the leveller moves the main tree, and it waits for the run. | the shell guard refuses a raw pull, merge, rebase or switch of the main tree while a run holds it |
+| 2026-12-07, stands | **The shared test in its own tree.** Runs had been thrown away all day because the main tree, which the studio serves and agents commit in, moved under them; each cure (a hold on the tree, a refusal when it moved, guards on lane_commit and on a raw pull) added a special case. The owner: "it feels like an orchestration mistake ... to allow some process thing like this to cause issues or slow us down. Sort it out". | A run is always a verdict on its commit, and the main tree is the studio's alone. | ready_build.sh runs in ~/.argonia/wt/ready, set to origin/main at each run's start; its out/ and its stage keys are its own and made incrementally, the heavy caches linked (outlink); the hold, the moved-tree refusals and their special cases are gone; the main tree is levelled freely |
+| 2026-12-07, stands | **Wakes cut to what needs a reader.** In the 24 hours to 11:00 there were 18 wakes, every one from the shared test (16 failures, 2 refusals about the main tree), each typing the 1.1 KB start-up block into the live session. | A wake costs a reader's turn: it carries only what to act on. | a pass wakes no one (a waiter blocks on `job_guard.sh wait ready-build`); a failure wakes with one line (commit, red rows, log); the start-up block goes only for an owner's comment on GitHub or when no lead session is live |
 
 ### Building for the play machine: game files check and checked game files
 
@@ -277,6 +281,8 @@ the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and pr
 - The play machine gets a checked game files, never one made at copy time. Copying onto the play machine from a moving build folder copied onto the play machine the
   wrong build.
 - A set of checked game files is made when a walk at the head of the walk queue needs new game files, not after every landing.
+- The shared test runs in its own tree, never the main tree: nothing can move under a run.
+- A wake carries one line to act on; a pass wakes no one.
 - Walks are by hand, place by place; a station's proof carries over when its built records did not change.
 
 ## Tried and found slow: do not go back to
@@ -289,6 +295,7 @@ the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and pr
 - A single lock, or a fixed number of slots, for heavy jobs.
 - Copying onto the play machine from the live build folder at copy time.
 - Making a new checked game files after every landing.
+- Running the shared test in the main tree, and any hold, refusal or guard to keep that tree still under it.
 - Spot play machines and standby machines.
 - Scripted walks and batches of stills.
 - One whole walk of everything at the end; a whole place re-walked after each fix.

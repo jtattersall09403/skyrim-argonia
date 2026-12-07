@@ -49,6 +49,7 @@ NEVER = (re.compile(r"^newworld/places/[^/]+/edits/"), re.compile(r"^\.claude/se
 
 
 
+
 def ready_hold(tree: Path) -> str:
     """The background run that holds the main tree at a commit while it judges it (tooling/ready_build.sh), or ""."""
     if tree.resolve() != Path(os.environ.get("ARGONIA_MAIN", "/home/ubuntu/skyrim-argonia")).resolve():
@@ -356,12 +357,11 @@ def drop_landed(tree: Path, target: str) -> list[str]:
         done.append(f"dropped {len(cherry)} local commit(s) already on origin")
     # form ids a game-files check gave and never committed (its run failed or stopped): the next run gives them again
     # from what is committed, so they never stand in the way of what landed
-    if not ready_hold(tree) or os.environ.get("READY_HOLD_OK"):
-        for f in out(tree, "diff", "--name-only", "HEAD").splitlines():
-            if GENERATED.match(f) and git(tree, "rev-parse", f"HEAD:{f}", check=False).returncode == 0:
-                (tree / f).write_bytes(git(tree, "show", f"HEAD:{f}", binary=True).stdout)
-                git(tree, "reset", "-q", "--", f)
-                done.append(f"set back {f} (form ids a game-files check gave and did not commit)")
+    for f in out(tree, "diff", "--name-only", "HEAD").splitlines():
+        if GENERATED.match(f) and git(tree, "rev-parse", f"HEAD:{f}", check=False).returncode == 0:
+            (tree / f).write_bytes(git(tree, "show", f"HEAD:{f}", binary=True).stdout)
+            git(tree, "reset", "-q", "--", f)
+            done.append(f"set back {f} (form ids a game-files check gave and did not commit)")
     for p in out(tree, "diff", "--cached", "--name-only").splitlines():
         idx = git(tree, "rev-parse", f":{p}", check=False).stdout.strip()
         org = git(tree, "rev-parse", f"{target}:{p}", check=False).stdout.strip()
@@ -408,12 +408,6 @@ def level(tree: Path, mode: str, auto: bool) -> dict:
         return res
     if mode in ("report", "check", "line", "line-nofetch"):
         res["code"] = (1 if res["behind"] or stale else 3 if real else 0) if mode != "check" else (1 if stale else 0)
-        return res
-    holder = ready_hold(tree)
-    if holder and not os.environ.get("READY_HOLD_OK") and (res["behind"] or stale):
-        JOBS.mkdir(parents=True, exist_ok=True)
-        (JOBS / PENDING).write_text(str(tree) + "\n")
-        res.update(code=4, deferred=holder)
         return res
     if auto and (jobs := running_jobs(tree)) and (res["behind"] or stale):
         JOBS.mkdir(parents=True, exist_ok=True)

@@ -19,18 +19,22 @@ cd "$REPO"
 line=$($INBOX 2>/dev/null | grep -E '^--- ' | sort -t'(' -k2 | tail -1 || true)
 latest=$(printf '%s' "$line" | grep -oE '\(20[0-9]{2}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z\)' | tr -d '()' || true)
 why=$(printf '%s' "$line" | grep -oE 'https://[^ ]+' | tail -1 || true)
+kind=owner
 pl=$(grep -E '^20[0-9-]{8}T[0-9:]{8}Z job [^ :]+:' "$STATE/agent-wake-pending" 2>/dev/null | tail -1 || true)
 if [ -n "$pl" ]; then
   pt=${pl:0:20}; job=$(printf '%s' "$pl" | sed -E 's/^[^ ]+ job ([^ :]+):.*/\1/')
   w="$JOBS/$job.waited"
   if [ -f "$w" ] && [ $(( $(date +%s) - $(stat -c %Y "$w") )) -lt 300 ]; then
     : # a session waits on it in the foreground: it sees the end itself
-  elif [ "$pt" \> "$latest" ]; then latest=$pt; why="job ${pl#* job }"; fi
+  elif [ "$pt" \> "$latest" ]; then latest=$pt; why="job ${pl#* job }"; kind=job; fi
 fi
 sent=$(cat "$STATE/owner-wake-sent" 2>/dev/null || echo "")
 if [ -z "$latest" ] || [ ! "$latest" \> "$sent" ]; then [ $DRY = 1 ] && echo "nothing new (latest '$latest', sent '$sent')"; exit 0; fi
+# a job's end, to a live session, is one line to act on; the start-up block goes with an owner's comment, and to a
+# fresh session (resume.sh), which needs it
 prompt="Woken by: $why. $(tr '\n' ' ' < infra/build-vm/prompts/wake.md)"
-[ $DRY = 1 ] && { echo "would wake: $why"; exit 0; }
+[ "${kind:-}" = job ] && prompt="Woken by: $why. (state/agent-wake-pending holds it; delete the file once read.)"
+[ $DRY = 1 ] && { echo "would wake: $why"; [ -n "${OWNER_WAKE_SHOW_PROMPT:-}" ] && echo "prompt: $prompt"; exit 0; }
 if pgrep -u "$(id -u)" -f '(^|/)claude( |$)' >/dev/null && tmux has-session -t argonia 2>/dev/null; then
   what="wake prompt typed into tmux argonia:0"
   if [ $DRY = 0 ]; then

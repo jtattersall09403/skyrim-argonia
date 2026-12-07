@@ -9,7 +9,8 @@
 #   sync_dir <local dir> <machine dir> <name> [subdir...]  copies (only the named subdirs, when given) the folder on the machine sending only what changed since the last
 #                       send, read against the key the folder holds (<machine dir>\.sent, so a folder another tool
 #                       rewrote or removed has none); when it is not the last one sent the folder is sent whole
-KEY_DIR="${ARGONIA_STATE:-$HOME/.argonia/state}/deploy-keys"
+# a tree's stage keys go with the outputs they stand for: the shared test's own tree keeps its own (DEPLOY_KEY_DIR)
+KEY_DIR="${DEPLOY_KEY_DIR:-${ARGONIA_STATE:-$HOME/.argonia/state}/deploy-keys}"
 
 # files no build reads, kept out of every key: a place's time log and state note, and the proving ground's proof ledger
 KEY_NOISE=(':(exclude,glob)**/timelog.jsonl' ':(exclude,glob)**/STATE.md' ':(exclude,glob)**/walk-faults.jsonl'
@@ -153,21 +154,6 @@ tree_foreign() {
 }
 tree_generated() {
   git status --porcelain --untracked-files=all -- "${SEAL_TREE[@]}" | cut -c4- | sed 's/.* -> //' | grep -E "$SEAL_GENERATED" || true
-}
-
-# inputs_moved <from> [<to>]: the commits between two that change a file the makers read (SEAL_TREE less KEY_NOISE and
-# KEY_BUILD_NOISE: ledgers, documents, walk records never count), one "<sha> <subject>" a line; the game-files check's
-# own form-ids commits never count; "history rewritten" when <from> is not an ancestor. The one rule every "the tree
-# moved under the run" test asks (places_deploy.sh, tooling/ready_build.sh).
-inputs_moved() {
-  local from=$1 to=${2:-HEAD} c
-  git merge-base --is-ancestor "$from" "$to" 2>/dev/null || { echo "history rewritten"; return 0; }
-  for c in $(git rev-list "$from..$to"); do
-    git log -1 --format='%s' "$c" | grep -q 'places preflight: the form ids its build gave' && continue
-    [ -n "$(git diff-tree --no-commit-id --name-only -r "$c" -- "${SEAL_TREE[@]}" "${KEY_NOISE[@]}" "${KEY_BUILD_NOISE[@]}")" ] \
-      && git log -1 --format='%h %s' "$c"
-  done
-  return 0
 }
 
 seal_make() {

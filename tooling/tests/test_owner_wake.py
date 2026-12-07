@@ -41,3 +41,13 @@ def test_a_chain_end_wakes_by_name_unless_a_session_waits_on_it(tmp_path):
     assert dry(tmp_path, pending=LEVEL + line).strip() == "would wake: job places-deploy: ended rc=0"
     (tmp_path / "jobs" / "places-deploy.waited").touch()
     assert dry(tmp_path, pending=LEVEL + line).startswith("nothing new")
+
+
+def test_a_job_wake_is_one_line_and_an_owner_comment_carries_the_start_up_block(tmp_path, monkeypatch):
+    """18 wakes in the 24 hours to 2026-12-07 11:00, every one a job's, each typed the 1.1 KB start-up block."""
+    monkeypatch.setenv("OWNER_WAKE_SHOW_PROMPT", "1")
+    job = dry(tmp_path, pending="2026-12-07T10:00:00Z job ready-build: main at abc red: helstrom: people red 2; log L\n")
+    prompt = job.split("prompt: ", 1)[1]
+    assert "red: helstrom" in prompt and "handover" not in prompt and len(prompt) < 300
+    owner = dry(tmp_path, inbox="--- comment #118 H (2026-12-07T11:00:00Z) https://github.com/o/r/issues/118#c2\nbody")
+    assert "handover.md" in owner.split("prompt: ", 1)[1]

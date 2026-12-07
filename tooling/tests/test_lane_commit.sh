@@ -7,7 +7,7 @@ t=$(mktemp -d)
 trap 'rm -rf "$t"' EXIT
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
 export LANE_GATE=true  # the repo under test has no gate
-export ARGONIA_STATE="$t/state"   # never the machine's own state (a run's hold there)
+export ARGONIA_STATE="$t/state"   # never the machine's own state
 fail() { echo "FAIL: $*" >&2; exit 1; }
 git init -q --bare -b main "$t/o.git"
 git clone -q "$t/o.git" "$t/a" 2>/dev/null
@@ -73,14 +73,4 @@ git -C "$t/o.git" cat-file -e main:six.txt || fail "origin lacks six"
 [ "$(git rev-list --count origin/main..HEAD)" = 0 ] || fail "local commit left ahead of origin: $out"
 git diff --cached --name-only | grep -q st.txt || fail "the staged file of another was touched"
 
-# 6: while a background run holds the main tree, the scratch route never moves it forward
-export ARGONIA_MAIN="$t/a"; mkdir -p "$t/state"
-tail -f /dev/null >/dev/null 2>&1 & p=$!; echo "$p held" > "$t/state/ready-build.hold"
-cd "$t/b"; git fetch -q origin; git merge -q --ff-only origin/main; echo seven > seven.txt
-"$script" -m "add seven" -- seven.txt >/dev/null || fail "b push seven"
-cd "$t/a"; git reset -q -- st.txt 2>/dev/null || true; before=$(git rev-parse HEAD); echo eight > docs8.txt
-out=$("$script" -m "add eight" -- docs8.txt) || fail "held route: $out"
-kill "$p"
-[ "$(git rev-parse HEAD)" = "$before" ] || fail "the held main tree moved: $out"
-git -C "$t/o.git" cat-file -e main:docs8.txt || fail "origin lacks eight"
 echo PASS
