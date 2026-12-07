@@ -152,3 +152,4 @@
 {"item": "talk:jal-veesa:seen", "state": "done", "evidence": "13 of 13 by hand on 0354a4cf0: newworld/places/jal-veesa/talk-seen.jsonl", "at": "2026-12-07T17:56:22Z"}
 {"item": "ask:place-prose-to-writing-rules", "state": "start", "by": "place prose agent", "evidence": "place prose agent", "at": "2026-12-07T18:24:43Z"}
 {"item": "ask:cross-place-people-recorded", "state": "start", "by": "cross-place agent", "evidence": "cross-place agent", "at": "2026-12-07T18:24:54Z"}
+{"item": "ask:places-feel-owned-by-their-faction", "state": "start", "by": "faction-feel lane: recipe and checks for a place's runner", "evidence": "faction-feel lane: recipe and checks for a place's runner", "at": "2026-12-07T18:55:13Z"}
