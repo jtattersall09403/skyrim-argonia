@@ -45,3 +45,4 @@
 {"slug": "topics-make-sense-in-context", "title": "A topic's wording makes sense said to that person at that moment (Sesk's 'Who is in the cage?')", "steps": ["landed"], "evidence": "owner, chat 2026-12-07", "at": "2026-12-07T13:58:25Z"}
 {"slug": "travel-routes-two-way", "title": "Every travel route goes both ways for the same fare", "steps": ["landed", "deployed", "seen"], "evidence": "owner, chat 2026-12-07", "at": "2026-12-07T13:47:51Z"}
 {"slug": "place-prose-to-writing-rules", "title": "Every place record's prose reviewed against the writing rules and the failing sections rewritten whole", "steps": ["landed"], "evidence": "owner, chat 2026-12-07", "at": "2026-12-07T18:23:16Z"}
+{"slug": "cross-place-people-recorded", "title": "People whose record involves another place: what must be built across both places is recorded on each", "steps": ["landed"], "evidence": "owner, chat 2026-12-07", "at": "2026-12-07T18:23:45Z"}
