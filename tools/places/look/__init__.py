@@ -157,16 +157,29 @@ def ensure() -> float:
     _daemon.reap()   # what a deleted checkout left running (a studio on this checkout's port) goes first
     LOOK_OUT.mkdir(parents=True, exist_ok=True)
     log = open(LOOK_OUT / "daemon.log", "a")
-    subprocess.Popen([sys.executable, "-m", "tools.places.look.daemon"], stdout=log, stderr=subprocess.STDOUT,
-                     start_new_session=True, cwd=os.getcwd())
-    for _ in range(1200):
+    proc = subprocess.Popen([sys.executable, "-m", "tools.places.look.daemon"], stdout=log, stderr=subprocess.STDOUT,
+                            start_new_session=True, cwd=os.getcwd())
+    # a daemon waiting its turn for memory (tools/places/heavy_lock.py) is waited for in the foreground as long as it
+    # lives; only one that has died, or that never opens its socket in START_S once admitted, is a failure
+    told = False
+    while proc.poll() is None or (_alive() and not SOCK.exists()):
         if SOCK.exists():
             try:
                 call({"verb": "_ping", "place": "", "args": []}, 5)
                 return time.time() - t0
             except (OSError, ValueError):
                 pass
-        time.sleep(0.1)
+        if not told and time.time() - t0 > 10:
+            print("look: the daemon waits its turn for memory (python3 -m tools.places.heavy_lock status)",
+                  file=sys.stderr)
+            told = True
+        time.sleep(0.5)
+    if SOCK.exists():
+        try:
+            call({"verb": "_ping", "place": "", "args": []}, 5)
+            return time.time() - t0
+        except (OSError, ValueError):
+            pass
     raise SystemExit(f"the look daemon did not start: see {LOOK_OUT / 'daemon.log'}")
 
 

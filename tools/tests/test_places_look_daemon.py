@@ -1,5 +1,6 @@
 """The look daemon leaves by itself: idle, its checkout gone, its browser or server dead; and daemons of deleted
 checkouts are reaped (look stop, the tidy)."""
+import pytest
 import os
 import subprocess
 import sys
@@ -187,3 +188,43 @@ def test_the_daemon_asks_the_machines_memory_admission_for_its_life(monkeypatch,
     except RuntimeError:
         pass
     assert kinds == ["look daemon", "in", "out"]
+
+
+def test_a_daemon_waiting_its_turn_for_memory_is_waited_for(tmp_path, monkeypatch):
+    """`look` waits in the foreground for a daemon queued by the heavy lock, however long, and fails only on one that
+    died without opening its socket."""
+    import tools.places.look as L
+    from tools.places.look import daemon as D
+    monkeypatch.setattr(L, "LOOK_OUT", tmp_path)
+    monkeypatch.setattr(L, "SOCK", tmp_path / "daemon.sock")
+    monkeypatch.setattr(L, "PIDF", tmp_path / "daemon.pid")
+    monkeypatch.setattr(D, "reap", lambda: None)
+    ticks = {"n": 0}
+
+    class Proc:
+        def __init__(self, dies_at=None):
+            self.dies_at = dies_at
+
+        def poll(self):
+            return 1 if self.dies_at is not None and ticks["n"] >= self.dies_at else None
+
+    def sleep(s):
+        ticks["n"] += 1
+        if ticks["n"] == 5000 and opens:      # admitted long after the old two-minute cap
+            L.SOCK.write_text("")
+
+    def call(req, timeout=900.0):
+        if not L.SOCK.exists():
+            raise OSError("no socket")
+        return {"ok": True}
+    monkeypatch.setattr(L.time, "sleep", sleep)
+    monkeypatch.setattr(L, "call", call)
+    opens = True
+    monkeypatch.setattr(L.subprocess, "Popen", lambda *a, **k: Proc())
+    L.ensure()
+    assert ticks["n"] >= 5000
+    L.SOCK.unlink()
+    ticks["n"], opens = 0, False
+    monkeypatch.setattr(L.subprocess, "Popen", lambda *a, **k: Proc(dies_at=3))
+    with pytest.raises(SystemExit):
+        L.ensure()

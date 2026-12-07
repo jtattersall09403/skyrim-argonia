@@ -1425,3 +1425,4 @@
 {"base":"Update.esm:003082","pos":[-82517.2,62317.4,176.8],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:6A532C"}
 {"base":"Update.esm:003082","pos":[-81330.9,66316.5,159],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:37D1BB"}
 {"base":"Update.esm:003082","pos":[-68480.7,92501.7,146.3],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:58B85C"}
+{"base":"ArgoniaNewWorld.esm:0023B0","pos":[-74612.5,53573.5,378],"by":"agent","why":"sightline: the great world cypress beside the South Gate road stood in the line from the gate's approach to the Hist's crown, hiding it at the gate in the game (F050, still 9287)","ref":"ArgoniaNewWorld.esm:44AC76"}
