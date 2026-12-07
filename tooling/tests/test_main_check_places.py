@@ -1,5 +1,4 @@
 import importlib.util
-import subprocess
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("main_check", Path(__file__).resolve().parents[1] / "main_check.py")
