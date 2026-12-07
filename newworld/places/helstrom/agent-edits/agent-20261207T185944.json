@@ -1,0 +1,305 @@
+{
+ "save_id": "agent-20261207T185944",
+ "place_id": "helstrom",
+ "name": "the Stew Pot's Skyrim inn board swapped for the lodge's woven disc on its own post; the Hide House's disc the general trader's (F055, owner 2026-12-07)",
+ "at": "2026-12-07T18:59:44Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSTEWPOTINN",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSTEWPOTINN",
+    "base": "ArgoniaOwn.esp:00C3DD",
+    "kind": "static",
+    "pos": [
+     -82294.26,
+     67858.956,
+     726.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's sign: the cook-pot and tankard board, hung by its hook from the rod over the street, so a stranger reads an eating house at 20 m",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T18:59:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSTEWPOTPOST",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "static",
+    "pos": [
+     -82310.0,
+     67859.0,
+     464.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's mark, the city's second hearth: the lodge's woven disc on a beam from its own post by the street, as at the Boatmen's Lodge's door, read by a stranger at 20 m (F055, owner 2026-12-07)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-07T18:59:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSTEWPOTBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -82262.15,
+     67859.0,
+     684.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.SIGNSTEWPOTPOST"
+    },
+    "why": "the Stew Pot's mark, the city's second hearth: the lodge's woven disc on a beam from its own post by the street, as at the Boatmen's Lodge's door, read by a stranger at 20 m (F055, owner 2026-12-07)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-07T18:59:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSTEWPOTDISCA",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "clutter",
+    "pos": [
+     -82249.01,
+     67904.97,
+     642.75
+    ],
+    "rot": [
+     4.71239,
+     0.0,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's mark, the city's second hearth: the lodge's woven disc on a beam from its own post by the street, as at the Boatmen's Lodge's door, read by a stranger at 20 m (F055, owner 2026-12-07)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-07T18:59:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSTEWPOTDISCB",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "clutter",
+    "pos": [
+     -82249.01,
+     67813.03,
+     642.75
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's mark, the city's second hearth: the lodge's woven disc on a beam from its own post by the street, as at the Boatmen's Lodge's door, read by a stranger at 20 m (F055, owner 2026-12-07)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-07T18:59:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSTEWPOTTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -82264.41,
+     67859.0,
+     680.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's mark, the city's second hearth: the lodge's woven disc on a beam from its own post by the street, as at the Boatmen's Lodge's door, read by a stranger at 20 m (F055, owner 2026-12-07)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-07T18:59:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSTEWPOTTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -82233.61,
+     67859.0,
+     680.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's mark, the city's second hearth: the lodge's woven disc on a beam from its own post by the street, as at the Boatmen's Lodge's door, read by a stranger at 20 m (F055, owner 2026-12-07)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-07T18:59:44Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSTEWPOTCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -82289.7,
+     67858.18,
+     667.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Stew Pot's mark, the city's second hearth: the lodge's woven disc on a beam from its own post by the street, as at the Boatmen's Lodge's door, read by a stranger at 20 m (F055, owner 2026-12-07)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-07T18:59:44Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNHIDEDISC",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D215",
+    "pos": [
+     -83920.52,
+     58658.81,
+     314.2
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sign of the Hide House, tannery and leather shop: the trade's mark painted on the woven disc, laid on the door's frame beside the door under the low eave, facing the way in",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D213",
+    "pos": [
+     -83920.52,
+     58658.81,
+     314.2
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sign of the Hide House, tannery and leather shop: the trade's mark painted on the woven disc, laid on the door's frame beside the door under the low eave, facing the way in (the general trader's disc: the Hide House sells hides and leather, a hunter-trader's goods, not clothes)",
+    "swapped_from": "ArgoniaOwn.esp:00D215"
+   },
+   "n": 9,
+   "stroke": 2,
+   "at": "2026-12-07T18:59:44Z"
+  }
+ ]
+}

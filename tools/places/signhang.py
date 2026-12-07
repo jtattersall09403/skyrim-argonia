@@ -538,7 +538,7 @@ def sign_faults(refs: list[dict], bases: dict, ground) -> list[str]:
             out.append(f"sign {names}: not fixed, its nearest surface {best:.0f} off ({by}): set its beam, rod or "
                        f"post into that surface")
         if any(r["id"].endswith("BEAM") for r in members):
-            hung = [r for r in members if not r["id"].endswith("BEAM")]
+            hung = [r for r in members if not r["id"].endswith(("BEAM", "POST", "POLE"))]   # what hangs, not what stands
             low = min((ground_low(W[r["id"]]) for r in hung), default=math.inf)
             if low < HEAD:
                 out.append(f"sign {names}: its lowest edge is {low:.0f} over the ground, under a walker's head "
@@ -923,11 +923,14 @@ def flat_on_rod(place: str, tag: str, banner: str, tris: np.ndarray, lean: float
     rod = _row(f"{place}.SIGN{tag}ROD", BEAM, "static", rod_c - rod_scale * Rr @ ((blo + bhi) / 2), Rr,
                round(rod_scale, 3), why)
     front = max(deps) - SET_IN + 2 * rod_half_out
-    got = flat(place, tag, banner, tris, lean, at, facing, wall_tris, why, scale, clear=front + GAP, need=0.0)
+    # the cloth's top band (as deep as the rod) rests on the rod's front: a cloth that bellies lower down hangs its
+    # belly nearer the wall, never its head off the rod
+    band = P[P[:, 2] >= P[:, 2].max() - rod_d]
+    got = flat(place, tag, banner, tris, lean, at, facing, wall_tris, why, scale,
+               clear=front + GAP - (P[:, 0].max() - band[:, 0].max()), need=0.0)
     rlo, rhi = (np.asarray(v, float) for v in bounds[ROPE])
     tie_scale = round((rod_d + 6.0) / (rhi[2] - rlo[2]), 3)  # over the rod's top and down past its underside
-    head = P[P[:, 2] > P[:, 2].max() - 0.1 * np.ptp(P[:, 2])]     # the cloth's top band, where the ties go over it
-    cloth_front = front + GAP + np.ptp(head[:, 0]) + 1.0
+    cloth_front = front + GAP + np.ptp(band[:, 0]) + 1.0          # the ties over the cloth's top band
     rows = [rod, got["row"]]
     for k, a in enumerate((-1, 1)):
         p = at + side * a * (width / 2 - TIE_IN) + out * cloth_front
