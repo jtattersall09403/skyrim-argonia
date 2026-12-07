@@ -1,6 +1,5 @@
 """tooling/lost_work.py (tick_jobs.py --lost): work whose result was not used, by cause."""
 import json
-import os
 import sys
 import time
 from pathlib import Path
