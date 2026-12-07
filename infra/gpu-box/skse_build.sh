@@ -21,8 +21,8 @@ preset=${2:-windows-dev}
 case "$stage" in tools|build|all|pack) ;; *) sed -n '2,4p' "$0"; exit 2 ;; esac
 run="$here/run.sh"
 
-# pack: the built player DLLs, ArgoniaDodgeBuffer, ArgoniaDoorNames, ArgoniaSignNames and ArgoniaNaming (and the inis from the tree) fetched back as the tar stack.py lays, ~/.argonia/mods/built-argonia-skse.tar
-# (reproducible: sorted, mtime 0, owner 0). Then: stack.py fetch --record --only argonia-skse (writes the row's sha256).
+# pack: the built player DLLs, ArgoniaDodgeBuffer, ArgoniaDoorNames, ArgoniaSignNames and ArgoniaNaming (and the inis from the tree) fetched back as the tar stack.py lays, ~/.argonia/mods/built-argonia-skse-<sha12>.tar
+# (reproducible: sorted, mtime 0, owner 0). Then: stack.py record-built argonia-skse <sha256> (writes this tree's row).
 if [ "$stage" = pack ]; then
   work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
   mkdir -p "$work/SKSE/Plugins" ~/.argonia/mods
@@ -32,8 +32,12 @@ if [ "$stage" = pack ]; then
   "$run" get "C:/argonia/skse/out/$preset/dist/SKSE/Plugins/ArgoniaNaming.dll" "$work/SKSE/Plugins/ArgoniaNaming.dll"
   cp "$repo/skse/ArgoniaDodgeBuffer/ArgoniaDodgeBuffer.ini" "$work/SKSE/Plugins/"
   cp "$repo/skse/ArgoniaSignNames/ArgoniaSignNames.ini" "$work/SKSE/Plugins/"
-  tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -cf ~/.argonia/mods/built-argonia-skse.tar -C "$work" SKSE
-  sha256sum ~/.argonia/mods/built-argonia-skse.tar
+  # named by its content hash, beside every other pack: main's recorded pack is never overwritten by a lane's
+  tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -cf "$work/pack.tar" -C "$work" SKSE
+  sha=$(sha256sum "$work/pack.tar" | cut -d' ' -f1)
+  mv "$work/pack.tar" ~/.argonia/mods/built-argonia-skse-"${sha:0:12}".tar
+  echo "packed ~/.argonia/mods/built-argonia-skse-${sha:0:12}.tar $sha"
+  echo "record it in this tree: python3 infra/gpu-box/stack.py record-built argonia-skse $sha"
   exit 0
 fi
 

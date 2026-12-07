@@ -123,7 +123,7 @@ step "refresh (plan, write, dump, checks of the places that changed)"
 # below before the stack is copied, so a deploy of the places carries the pack main records
 python3 "$(dirname "$0")/stack.py" fetch --only argonia-skse >/dev/null || { echo "places deploy refused: stack.py fetch argonia-skse" >&2; exit 1; }
 # staged again only when the pack or its row changed (the push below sends that row alone)
-stage_key=$(cat mods/dependencies.json "$HOME/.argonia/mods/built-argonia-skse.tar" "$(dirname "$0")/stack.py" | sha256sum | cut -c1-16)
+stage_key=$(cat mods/dependencies.json "$HOME/.argonia/mods/built-argonia-skse-$(python3 -c 'import json; print(next(m["sha256"][:12] for m in json.load(open("mods/dependencies.json"))["mods"] if m["id"] == "argonia-skse"))').tar" "$(dirname "$0")/stack.py" | sha256sum | cut -c1-16)
 if [ "$(cat "$HOME/.argonia/state/places-deploy-stage.key" 2>/dev/null)" != "$stage_key" ]; then
   python3 "$(dirname "$0")/stack.py" stage >/dev/null || { echo "places deploy refused: stack.py stage" >&2; exit 1; }
   mkdir -p "$HOME/.argonia/state"; echo "$stage_key" > "$HOME/.argonia/state/places-deploy-stage.key"

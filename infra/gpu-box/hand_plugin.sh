@@ -24,7 +24,7 @@ SKSE_TARGET=ArgoniaHandState "${HAND_BUILD:-$here/skse_build.sh}" build >/dev/nu
 dll='C:\argonia\skse\build\windows-dev\ArgoniaHandState\ArgoniaHandState.dll'
 p="$to\\argonia-hand\\SKSE\\Plugins"  # paths unquoted: they hold no spaces
 # the recorded pack, proved by its row's sha256, its files' own hashes kept for the proof on the machine
-tar="${ARGONIA_SKSE_PACK:-$HOME/.argonia/mods/built-argonia-skse.tar}"
+tar="${ARGONIA_SKSE_PACK:-$HOME/.argonia/mods/built-argonia-skse-${pack_sha:0:12}.tar}"
 [ -f "$tar" ] || "$py" "$here/stack.py" fetch --only argonia-skse >/dev/null
 [ "$(sha256sum "$tar" | cut -d' ' -f1)" = "$pack_sha" ] \
   || { echo "hand plugin: $tar is not the recorded argonia-skse pack ($pack_sha)" >&2; exit 1; }
