@@ -1152,7 +1152,7 @@ ID_PARTS = {"grid": "land", "refs/flora": "edits", "refs/mist": "mist", "refs/sh
 
 # ---- preflight ----------------------------------------------------------------------------------------------------
 
-BUSY = re.compile(r"python\S*\s+(-\S+\s+)*-m\s+tools\.(newworld\.(?!rebuild\s+(plan|preflight)|verify|map_page)|navmesh\s+build|places\s+(build|finalise|draft|seat|extract))"
+BUSY = re.compile(r"python\S*\s+(-\S+\s+)*-m\s+tools\.(newworld\.(?!rebuild\s+(plan|preflight)|verify|map_page|worldlock)|navmesh\s+build|places\s+(build|finalise|draft|seat|extract))"
                   r"|tools[./]places[./]finalise|(^|[\s/])(world|rebuild)\.sh(\s|$)")
 
 
@@ -1707,7 +1707,9 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
     if held:
         print(held, file=sys.stderr)
         return 2
+    world = held_world(tree)
     try:
+        world.__enter__()    # before its turn: no new reader of the world starts while the run waits for one
         if check_first:
             for _ in range(TURN_TRIES):
                 if tree.stages is STAGES:
@@ -1729,6 +1731,7 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
             print(f"run: {len(todo)} stages ({', '.join(n for n in names if n in todo)}); side by side within {budget:.1f} GB")
             done = Run(tree, todo, budget).go(force)
     finally:
+        world.__exit__(None, None, None)
         pidf.unlink(missing_ok=True)
         tree.save_cache()
     doc = summary(tree, rows, done)
@@ -1770,6 +1773,16 @@ def wait_turn(tree: Tree, poll: float = TURN_POLL_S, level=None) -> None:
         time.sleep(poll)
 
 
+def held_world(tree: Tree):
+    """The world lock held alone (tools/newworld/worldlock.py) from before the run waits its turn to its end: the world's
+    outputs switch in together, never under a reader (the shared test, a place build or check), and no new reader starts
+    while the run waits. The small world and tests take none."""
+    if tree.stages is not STAGES or os.environ.get("ARGONIA_REBUILD_NO_LOCK") == "1":
+        return contextlib.nullcontext()
+    from tools.newworld import worldlock
+    return worldlock.write()
+
+
 @contextlib.contextmanager
 def admitted(tree: Tree, need_gb: float):
     """The run on the main tree's out/ waits on the machine-wide heavy lock (tools/places/heavy_lock.py) for its largest
@@ -1780,9 +1793,7 @@ def admitted(tree: Tree, need_gb: float):
         return
     from tools.newworld import worldlock
     from tools.places.heavy_lock import heavy_lock
-    # the world's outputs switch in together, never under a reader (the shared test, a place build or check): the run
-    # holds the world lock from before its first stage to its end (tools/newworld/worldlock.py)
-    with worldlock.write(), heavy_lock("world rebuild", expect_gb=need_gb):
+    with heavy_lock("world rebuild", expect_gb=need_gb):
         old = {k: os.environ.get(k) for k in ("ARGONIA_HEAVY_HELD", worldlock.MARK)}
         os.environ["ARGONIA_HEAVY_HELD"] = "1"
         os.environ[worldlock.MARK] = "1"     # the run's own stages read what it writes

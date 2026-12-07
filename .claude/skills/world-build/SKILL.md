@@ -296,8 +296,8 @@ Then the full run:
   the navmesh's fast test for a change to the placement or the navmesh ([checks.md](checks.md)).
 - The run waits its turn and never refuses for it: while a place build, finalise or check runs it waits for it to
   end, a main tree behind `origin/main` is levelled by `tooling/level_main.sh`, and the heavy lock admits it when its
-  largest stale stage's measured peak fits. It then holds the world lock (`tools/newworld/worldlock.py`) from before
-  its first stage to its end: the shared test's pass and every place build or check read the world under that lock
+  largest stale stage's measured peak fits. It holds the world lock (`tools/newworld/worldlock.py`) from before it waits
+  its turn to its end, so no new reader starts while it waits: the shared test's pass and every place build or check read the world under that lock
   shared, so the world's outputs change only between their runs and switch in together. The places stood on the old
   world are then brought level (section 7, step 5) before anything else reads them.
 - The run starts each stale stage as soon as the stages it reads from are done, side by side where the machine's
