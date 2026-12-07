@@ -662,7 +662,15 @@
      "detail": "the Hist's communion: Cleanse (for 60 seconds no poison or disease takes hold, and the magic on you is dispelled), given once by Weeltul for a deed: once the main quest has healed the tree, take Sithis' beard from Reed-Sill Weir over the crocodile's shallows, from under its nose or by killing it",
      "count": 1
     }
-   ]
+   ],
+   "demographics": {
+    "basis": "as-built",
+    "reasoning": "Jal-Veesa as drafted is wholly Argonian, all Veesa-Teeleel, courteous to Dunmer without trusting them; the Stormhold buyers who lodge on market days are visitors, not residents. The owner ruled the places drafted before this plan fine as they stand.",
+    "counts": {
+     "ArgonianRace": 13
+    },
+    "why": {}
+   }
   },
   {
    "id": "fort-willowmoth",
@@ -3838,7 +3846,15 @@
      "detail": "the guards' pay and stolen goods in the longhouse",
      "count": 2
     }
-   ]
+   ],
+   "demographics": {
+    "basis": "as-built",
+    "reasoning": "Karsh-Naal Camp is a tribe's own camp, and its four people are Argonian. The owner ruled the places drafted before this plan fine as they stand.",
+    "counts": {
+     "ArgonianRace": 4
+    },
+    "why": {}
+   }
   },
   {
    "id": "slough-point",
@@ -6239,7 +6255,15 @@
      "detail": "Sithis' beard, a grey moss hanging on the woven weir",
      "count": 2
     }
-   ]
+   ],
+   "demographics": {
+    "basis": "as-built",
+    "reasoning": "Reed-Sill Weir's three wardens are Veesa-Teeleel Argonians, as a weir of the reed-wardens is. The owner ruled the places drafted before this plan fine as they stand.",
+    "counts": {
+     "ArgonianRace": 3
+    },
+    "why": {}
+   }
   },
   {
    "id": "outpost-m13-m65",
@@ -6478,7 +6502,18 @@
      "detail": "the gang-master's strongbox in the hut",
      "count": 1
     }
-   ]
+   ],
+   "demographics": {
+    "basis": "as-built",
+    "reasoning": "Ashgate Landing is a work camp of the Owing: three Argonians serve their days under a Dunmer gang-master, as its record says. The owner ruled the places drafted before this plan fine as they stand.",
+    "counts": {
+     "ArgonianRace": 3,
+     "DarkElfRace": 1
+    },
+    "why": {
+     "DarkElfRace": "Dralin Uveran, the gang-master who runs the reed gang's days and keeps the strongbox key: a Dunmer of the Stormhold frontier, the region's oldest outsider people."
+    }
+   }
   },
   {
    "id": "outpost-m16-m68",
@@ -6978,7 +7013,15 @@
      "detail": "the Hist's communion: Wall of Trees (trees rise where you point and block the way for 30 seconds), given once by the young tree when the player tells Heem-Jasa the truth about her tree or a comfort (main quest 3)",
      "count": 1
     }
-   ]
+   ],
+   "demographics": {
+    "basis": "as-built",
+    "reasoning": "Teel-Fen Weir's three wardens are Veesa-Teeleel Argonians, as a weir of the reed-wardens is. The owner ruled the places drafted before this plan fine as they stand.",
+    "counts": {
+     "ArgonianRace": 3
+    },
+    "why": {}
+   }
   },
   {
    "id": "farm-m6-m64",

@@ -453,7 +453,15 @@
      "count": 1
     }
    ],
-   "symbol_id": "settlement.metropolis"
+   "symbol_id": "settlement.metropolis",
+   "demographics": {
+    "basis": "as-built",
+    "reasoning": "Helstrom as drafted is wholly Argonian. Its region's reasoning allows a licensed handful of outsiders in the city (about three of 105: a Dunmer, an Imperial and a Khajiit trader or envoy); none is cast, and the owner ruled the places drafted before this plan fine as they stand.",
+    "counts": {
+     "ArgonianRace": 105
+    },
+    "why": {}
+   }
   },
   {
    "id": "korydon",

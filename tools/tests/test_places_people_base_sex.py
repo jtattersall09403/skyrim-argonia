@@ -1,5 +1,5 @@
-"""draft people: a person's actor base honours their identity's sex and race, and the draft refuses (never picks the
-other sex) when the pool has no base of that sex."""
+"""draft people: a person's actor base honours their identity's sex and race, and the draft refuses (never picks
+another sex or race) when the pool has no base of that sex and race."""
 import pytest
 
 from tools.places.draft import people
@@ -19,7 +19,8 @@ def test_the_base_follows_the_identitys_sex_and_race():
     assert pick("resident", {"sex": "male"}) == "m1"
     assert pick("resident", {"sex": "female", "race": "DarkElfRace"}) == "f2"
     assert pick("resident", {"sex": "female", "race": "ArgonianRace"}) == "f1"
-    assert pick("resident", {"sex": "female", "race": "KhajiitRace"}) in ("f1", "f2")   # no such race: sex still holds
+    with pytest.raises(people.NoBase, match=r"KhajiitRace.*people_from.*demographics actors KhajiitRace female"):
+        pick("resident", {"sex": "female", "race": "KhajiitRace"})     # no such race: the draft names what to add
 
 
 def test_rebase_moves_a_person_built_on_the_other_sex():

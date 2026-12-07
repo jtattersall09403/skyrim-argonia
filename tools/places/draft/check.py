@@ -542,12 +542,15 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
     for hh, hs in homes.items():
         if len(hs) != 1:
             bad.append(f"household {hh} lives in several homes {sorted(map(str, hs))}")
+    from tools.places.demographics import cast_races
+    races = cast_races(place_id, places)      # a person cast as a Nord may stand on a Nord actor
     for p in folk:
         if p["role"] == "guard" and len((p.get("patrol") or {}).get("points") or []) < 2:
             bad.append(f"guard {p['id']} has no patrol")
         if not p.get("base_from"):
             bad.append(f"{p['id']} ({p['role']}) has no actor base")
-        elif p["base_from"] in src.npcs and not people.usable(src.npcs[p["base_from"]], src.npcs):
+        elif p["base_from"] in src.npcs and not people.usable(src.npcs[p["base_from"]], src.npcs,
+                                                                             race_wanted=races.get(p["id"])):
             bad.append(f"{p['id']} built on a Nordic, levelled or beast actor {p['base_from']}")
 
     # no hearth sent more people at one hour than its seats and standing spots hold
@@ -581,6 +584,8 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
 
     from tools.places import rulings     # the place's standing rulings a machine can test (rulings.jsonl)
     bad += rulings.check_place(place_id, places)
+    from tools.places import demographics     # its people cast to the record's demographics (place-people)
+    bad += demographics.faults(place_id, places)
     from tools.places.draft import fires
     bad += fires.stand_faults(refs, bases, fires.stands_of(refs, bases, io.read_jsonl(pdir / "people.jsonl"),
                                                             io.read_jsonl(pdir / "quests.jsonl")))

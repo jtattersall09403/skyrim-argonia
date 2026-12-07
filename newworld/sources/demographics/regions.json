@@ -1,0 +1,1626 @@
+{
+ "about": "Each region's people in 4E 201: the share of each of the ten playable races among the people who live in it, from the lore and the region's places (story/design/world/92-demographics.md). A place's own demographics (its record's `demographics`) start from its region's shares and its kind (population-priors.json `kinds`), then follow the place's own facts.",
+ "races": [
+  "ArgonianRace",
+  "DarkElfRace",
+  "ImperialRace",
+  "KhajiitRace",
+  "WoodElfRace",
+  "HighElfRace",
+  "BretonRace",
+  "RedguardRace",
+  "NordRace",
+  "OrcRace"
+ ],
+ "regions": [
+  {
+   "region": "althii-archipelago",
+   "zone": "blackrose-lilmoth",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "Lilmoth was rebuilt smaller and wholly Argonian, but it is still the best harbour on the south coast, and its dock has a working foreign population that a lapsed law once confined to the quay. The estates, farms, forts and Three Waters villages behind it are Argonian: the estates' landholders and tenants are kin, and the forts have no Imperials. So nearly every outsider in the region lives on Lilmoth's dock, and Uluo hosts a few traders.",
+   "shares": {
+    "ArgonianRace": 0.891,
+    "DarkElfRace": 0.006,
+    "ImperialRace": 0.025,
+    "KhajiitRace": 0.03,
+    "WoodElfRace": 0.012,
+    "HighElfRace": 0.008,
+    "BretonRace": 0.02,
+    "RedguardRace": 0.004,
+    "NordRace": 0.0,
+    "OrcRace": 0.004
+   },
+   "why": {
+    "ArgonianRace": "Lilmoth-coast Argonians, the Three Waters Tribe, and the estates' and forts' Argonian families.",
+    "DarkElfRace": "A Dunmer trader off a ship out of Tear, on the coast trade line that runs through Lilmoth.",
+    "ImperialRace": "Imperial-descended trading families on Lilmoth's dock, left from the Empire's years.",
+    "KhajiitRace": "Khajiit seafarers work the Southern Sea trade, and some live on Lilmoth's dock between voyages.",
+    "WoodElfRace": "Bosmer sailors come along the Southern Sea from Valenwood, as they do to Soulrest.",
+    "HighElfRace": "An Altmer scholar or buyer of the Dominion, watched and few; Lilmoth once sealed an alliance against the Thalmor at its tree.",
+    "BretonRace": "Bretons have farmed rice here since Hereguard Plantation, one of the few Breton settlements in Argonia; their heirs trade on Lilmoth's dock.",
+    "RedguardRace": "A Redguard sailor: Kynareth is the sailors' goddess of Redguard ports, and Southern Sea crews take anyone who can work a sail.",
+    "NordRace": "No reason brings them to live on these islands: no trade route, no history and no story of the region speaks of them.",
+    "OrcRace": "An Orc smith: canon puts an Orc smith in Lilmoth learning slug shaping from an Argonian weaponsmith."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "region_note:althii-archipelago/people",
+     "place_note:fort-reedmoth/people",
+     "place_note:estate-15-m110/people"
+    ],
+    "DarkElfRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Archon",
+     "story/data/sources/demographics/population-priors.json#zones.blackrose-lilmoth"
+    ],
+    "ImperialRace": [
+     "place_note:lilmoth/people",
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Lilmoth"
+    ],
+    "KhajiitRace": [
+     "place_note:lilmoth/people",
+     "story/lore/regions/waters.md",
+     "story/lore/extrapolation/argonia-4e201-state.md §10.3"
+    ],
+    "WoodElfRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §10.3",
+     "story/data/sources/demographics/population-priors.json#zones.blackrose-lilmoth"
+    ],
+    "HighElfRace": [
+     "story/lore/lilmoth.md",
+     "story/lore/extrapolation/argonia-4e201-state.md §10.3"
+    ],
+    "BretonRace": [
+     "story/lore/lilmoth.md",
+     "story/lore/extrapolation/settlement-register.md",
+     "place_note:lilmoth/people"
+    ],
+    "RedguardRace": [
+     "story/lore/topics/wind-turning-kynareth.md"
+    ],
+    "NordRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Lilmoth",
+     "region_note:althii-archipelago/people"
+    ],
+    "OrcRace": [
+     "story/lore/topics/loading-facts.md (fact.slug-shaping)"
+    ]
+   }
+  },
+  {
+   "region": "aphon-isle",
+   "zone": "soulrest",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "The island has only Bramman's Watch and the smugglers' cave, both crewed by the Brethren: pirates of the bay whose crews are Argonian, Khajiit and Dunmer under a captain and a Dunmer quartermaster.",
+   "shares": {
+    "ArgonianRace": 0.77,
+    "DarkElfRace": 0.08,
+    "ImperialRace": 0.0,
+    "KhajiitRace": 0.15,
+    "WoodElfRace": 0.0,
+    "HighElfRace": 0.0,
+    "BretonRace": 0.0,
+    "RedguardRace": 0.0,
+    "NordRace": 0.0,
+    "OrcRace": 0.0
+   },
+   "why": {
+    "ArgonianRace": "Argonian pirates of the Brethren, the bosun among them.",
+    "DarkElfRace": "The Brethren's Dunmer quartermaster and a Dunmer pirate or two.",
+    "ImperialRace": "No pirate crew of the bay has any of them, and nobody else lives on the island.",
+    "KhajiitRace": "Khajiit sailors of the Brethren: most Southern Sea seafarers are Khajiit.",
+    "WoodElfRace": "No pirate crew of the bay has any of them, and nobody else lives on the island.",
+    "HighElfRace": "No pirate crew of the bay has any of them, and nobody else lives on the island.",
+    "BretonRace": "No pirate crew of the bay has any of them, and nobody else lives on the island.",
+    "RedguardRace": "No pirate crew of the bay has any of them, and nobody else lives on the island.",
+    "NordRace": "No pirate crew of the bay has any of them, and nobody else lives on the island.",
+    "OrcRace": "No pirate crew of the bay has any of them, and nobody else lives on the island."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "place_note:aphon-belvedere/people"
+    ],
+    "DarkElfRace": [
+     "place_note:aphon-belvedere/people"
+    ],
+    "ImperialRace": [
+     "place_note:aphon-belvedere/people",
+     "place_note:cave-m32-m92/people"
+    ],
+    "KhajiitRace": [
+     "place_note:cave-m32-m92/people",
+     "story/lore/regions/waters.md"
+    ],
+    "WoodElfRace": [
+     "place_note:aphon-belvedere/people",
+     "place_note:cave-m32-m92/people"
+    ],
+    "HighElfRace": [
+     "place_note:aphon-belvedere/people",
+     "place_note:cave-m32-m92/people"
+    ],
+    "BretonRace": [
+     "place_note:aphon-belvedere/people",
+     "place_note:cave-m32-m92/people"
+    ],
+    "RedguardRace": [
+     "place_note:aphon-belvedere/people",
+     "place_note:cave-m32-m92/people"
+    ],
+    "NordRace": [
+     "place_note:aphon-belvedere/people",
+     "place_note:cave-m32-m92/people"
+    ],
+    "OrcRace": [
+     "place_note:aphon-belvedere/people",
+     "place_note:cave-m32-m92/people"
+    ]
+   }
+  },
+  {
+   "region": "arnesian-jungle",
+   "zone": "thorn",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "Thorn is the grassland border city on the Tear road: about three in four of its people are Argonian, with a large Dunmer minority of mixed families whose ancestors stood on both sides of the coffles. The fort and the road posts add Dunmer quartermasters, runners and carters. Tsonac, the hamlets and the Stone-Sleepers' country are Argonian.",
+   "shares": {
+    "ArgonianRace": 0.836,
+    "DarkElfRace": 0.115,
+    "ImperialRace": 0.015,
+    "KhajiitRace": 0.006,
+    "WoodElfRace": 0.004,
+    "HighElfRace": 0.004,
+    "BretonRace": 0.002,
+    "RedguardRace": 0.004,
+    "NordRace": 0.012,
+    "OrcRace": 0.002
+   },
+   "why": {
+    "ArgonianRace": "Stone-Sleepers, Root-Folk hunters, Thorn's freed labourers' heirs and the fort's Archein-line families.",
+    "DarkElfRace": "Thorn's large Dunmer minority of mixed families, and Dunmer quartermasters, runners and carters on the Tear road.",
+    "ImperialRace": "A few Imperial-descended traders in Thorn.",
+    "KhajiitRace": "A Khajiit dealer on the Tear road, where money moves and the guards turn a blind eye.",
+    "WoodElfRace": "A Bosmer hunter come up the coast with the hide trade.",
+    "HighElfRace": "An Altmer buyer of saltrice or crystals, rare.",
+    "BretonRace": "A Breton trader on the Tear road, a trace.",
+    "RedguardRace": "A Redguard sword for hire with the Tear caravans.",
+    "NordRace": "A small Nord presence in Thorn: Nords come south with the Morrowind trade, and Stormhold's shellbacks once trained beside Nord infantry.",
+    "OrcRace": "An Orc caravan guard, a trace: the lore gives Orcs no home here, only work."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "region_note:arnesian-jungle/people",
+     "place_note:thorn/people"
+    ],
+    "DarkElfRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Thorn",
+     "place_note:thorn/people",
+     "place_note:fort-thornmoth/people",
+     "place_note:outpost-23-m64/people"
+    ],
+    "ImperialRace": [
+     "place_note:thorn/people",
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Thorn"
+    ],
+    "KhajiitRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Thorn",
+     "story/data/sources/demographics/population-priors.json#zones.thorn"
+    ],
+    "WoodElfRace": [
+     "story/data/sources/demographics/population-priors.json#zones.thorn"
+    ],
+    "HighElfRace": [
+     "story/data/sources/demographics/population-priors.json#zones.thorn",
+     "story/lore/extrapolation/argonia-4e201-state.md §10.3"
+    ],
+    "BretonRace": [
+     "story/data/sources/demographics/population-priors.json#zones.thorn"
+    ],
+    "RedguardRace": [
+     "story/data/sources/demographics/population-priors.json#zones.thorn"
+    ],
+    "NordRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Thorn",
+     "story/lore/extrapolation/argonia-4e201-state.md §3"
+    ],
+    "OrcRace": [
+     "story/data/sources/demographics/population-priors.json#zones_source.derived"
+    ]
+   }
+  },
+  {
+   "region": "aunike-ridge",
+   "zone": "helstrom",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "Aunike Ridge has only a few Chime-Keeper hamlets and a watch peak in the interior, with Paatru and Naga at its margin: no road, port or trade brings outsiders to live here.",
+   "shares": {
+    "ArgonianRace": 1,
+    "DarkElfRace": 0.0,
+    "ImperialRace": 0.0,
+    "KhajiitRace": 0.0,
+    "WoodElfRace": 0.0,
+    "HighElfRace": 0.0,
+    "BretonRace": 0.0,
+    "RedguardRace": 0.0,
+    "NordRace": 0.0,
+    "OrcRace": 0.0
+   },
+   "why": {
+    "ArgonianRace": "The Chime-Keepers of Nacydes and Tydeos.",
+    "DarkElfRace": "The interior admits no outsiders to live: no road, port or trade reaches the ridge.",
+    "ImperialRace": "The interior admits no outsiders to live: no road, port or trade reaches the ridge.",
+    "KhajiitRace": "The interior admits no outsiders to live: no road, port or trade reaches the ridge.",
+    "WoodElfRace": "The interior admits no outsiders to live: no road, port or trade reaches the ridge.",
+    "HighElfRace": "The interior admits no outsiders to live: no road, port or trade reaches the ridge.",
+    "BretonRace": "The interior admits no outsiders to live: no road, port or trade reaches the ridge.",
+    "RedguardRace": "The interior admits no outsiders to live: no road, port or trade reaches the ridge.",
+    "NordRace": "The interior admits no outsiders to live: no road, port or trade reaches the ridge.",
+    "OrcRace": "The interior admits no outsiders to live: no road, port or trade reaches the ridge."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "region_note:aunike-ridge/people"
+    ],
+    "DarkElfRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Helstrom",
+     "region_note:aunike-ridge/people"
+    ],
+    "ImperialRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Helstrom",
+     "region_note:aunike-ridge/people"
+    ],
+    "KhajiitRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Helstrom",
+     "region_note:aunike-ridge/people"
+    ],
+    "WoodElfRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Helstrom",
+     "region_note:aunike-ridge/people"
+    ],
+    "HighElfRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Helstrom",
+     "region_note:aunike-ridge/people"
+    ],
+    "BretonRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Helstrom",
+     "region_note:aunike-ridge/people"
+    ],
+    "RedguardRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Helstrom",
+     "region_note:aunike-ridge/people"
+    ],
+    "NordRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Helstrom",
+     "region_note:aunike-ridge/people"
+    ],
+    "OrcRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Helstrom",
+     "region_note:aunike-ridge/people"
+    ]
+   }
+  },
+  {
+   "region": "banujha-basin",
+   "zone": "helstrom",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "The Mine-Burner tribes burned the Imperial mines in 3E 427 and let no outsider settle in the basin: no Imperial-descended family lives at Jarecai, and ex-Imperial administrators from Soulrest are unwelcome. The one outsider is the Khajiit foreman of Redtimber Camp, come up from the port.",
+   "shares": {
+    "ArgonianRace": 0.986,
+    "DarkElfRace": 0.0,
+    "ImperialRace": 0.0,
+    "KhajiitRace": 0.014,
+    "WoodElfRace": 0.0,
+    "HighElfRace": 0.0,
+    "BretonRace": 0.0,
+    "RedguardRace": 0.0,
+    "NordRace": 0.0,
+    "OrcRace": 0.0
+   },
+   "why": {
+    "ArgonianRace": "Mine-Burner Argonians, Chime-Keepers, Root-Folk outposts and Paatru hunters.",
+    "DarkElfRace": "The Mine-Burners turn outsiders away from the basin.",
+    "ImperialRace": "The Mine-Burners turn outsiders away from the basin.",
+    "KhajiitRace": "The Khajiit foreman of Redtimber Camp, who came up from Soulrest.",
+    "WoodElfRace": "The Mine-Burners turn outsiders away from the basin.",
+    "HighElfRace": "The Mine-Burners turn outsiders away from the basin.",
+    "BretonRace": "The Mine-Burners turn outsiders away from the basin.",
+    "RedguardRace": "The Mine-Burners turn outsiders away from the basin.",
+    "NordRace": "The Mine-Burners turn outsiders away from the basin.",
+    "OrcRace": "The Mine-Burners turn outsiders away from the basin."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "region_note:banujha-basin/people"
+    ],
+    "DarkElfRace": [
+     "place_note:jarecai/people",
+     "story/lore/extrapolation/argonia-4e201-state.md §10.4"
+    ],
+    "ImperialRace": [
+     "place_note:jarecai/people",
+     "story/lore/extrapolation/argonia-4e201-state.md §10.4"
+    ],
+    "KhajiitRace": [
+     "place_note:logging-camp-m19-m101/people"
+    ],
+    "WoodElfRace": [
+     "place_note:jarecai/people",
+     "story/lore/extrapolation/argonia-4e201-state.md §10.4"
+    ],
+    "HighElfRace": [
+     "place_note:jarecai/people",
+     "story/lore/extrapolation/argonia-4e201-state.md §10.4"
+    ],
+    "BretonRace": [
+     "place_note:jarecai/people",
+     "story/lore/extrapolation/argonia-4e201-state.md §10.4"
+    ],
+    "RedguardRace": [
+     "place_note:jarecai/people",
+     "story/lore/extrapolation/argonia-4e201-state.md §10.4"
+    ],
+    "NordRace": [
+     "place_note:jarecai/people",
+     "story/lore/extrapolation/argonia-4e201-state.md §10.4"
+    ],
+    "OrcRace": [
+     "place_note:jarecai/people",
+     "story/lore/extrapolation/argonia-4e201-state.md §10.4"
+    ]
+   }
+  },
+  {
+   "region": "barsaebica",
+   "zone": "gideon",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "The frontier west of Stormhold, where Gideon's country meets the reed-wardens: Nibenese-descended families work in Fort Rustmoth's kitchens and live at Slough Point, Khajiit traders pass through, a Dunmer-descended farmer works Urvyn Farm, and a Dunmer gang-master runs Ashgate Landing.",
+   "shares": {
+    "ArgonianRace": 0.863,
+    "DarkElfRace": 0.045,
+    "ImperialRace": 0.07,
+    "KhajiitRace": 0.022,
+    "WoodElfRace": 0.0,
+    "HighElfRace": 0.0,
+    "BretonRace": 0.0,
+    "RedguardRace": 0.0,
+    "NordRace": 0.0,
+    "OrcRace": 0.0
+   },
+   "why": {
+    "ArgonianRace": "Veesa-Teeleel reed-wardens, the Lukiul of Slough Point and Archwarden soldiers.",
+    "DarkElfRace": "A Dunmer-descended farmer at Urvyn Farm and the Dunmer gang-master of Ashgate Landing.",
+    "ImperialRace": "Nibenese-descended families of the Gideon frontier, at Slough Point and in Fort Rustmoth's kitchens.",
+    "KhajiitRace": "A Khajiit trader passing through Slough Point.",
+    "WoodElfRace": "Nothing on this frontier brings them to live here.",
+    "HighElfRace": "Nothing on this frontier brings them to live here.",
+    "BretonRace": "Nothing on this frontier brings them to live here.",
+    "RedguardRace": "Nothing on this frontier brings them to live here.",
+    "NordRace": "Nothing on this frontier brings them to live here.",
+    "OrcRace": "Nothing on this frontier brings them to live here."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "region_note:barsaebica/people",
+     "place_note:slough-point/people"
+    ],
+    "DarkElfRace": [
+     "place_note:farm-m6-m64/people",
+     "place_note:outpost-m13-m65/people"
+    ],
+    "ImperialRace": [
+     "place_note:slough-point/people",
+     "place_note:fort-rustmoth/people"
+    ],
+    "KhajiitRace": [
+     "place_note:slough-point/people"
+    ],
+    "WoodElfRace": [
+     "region_note:barsaebica/people"
+    ],
+    "HighElfRace": [
+     "region_note:barsaebica/people"
+    ],
+    "BretonRace": [
+     "region_note:barsaebica/people"
+    ],
+    "RedguardRace": [
+     "region_note:barsaebica/people"
+    ],
+    "NordRace": [
+     "region_note:barsaebica/people"
+    ],
+    "OrcRace": [
+     "region_note:barsaebica/people"
+    ]
+   }
+  },
+  {
+   "region": "benthic-yobesh",
+   "zone": "archon",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "Only Bell Station is lived in on this sea floor: Argonian bell-divers, a steward of the Archein line and a few hired Khajiit and Imperial specialists.",
+   "shares": {
+    "ArgonianRace": 0.75,
+    "DarkElfRace": 0.0,
+    "ImperialRace": 0.125,
+    "KhajiitRace": 0.125,
+    "WoodElfRace": 0.0,
+    "HighElfRace": 0.0,
+    "BretonRace": 0.0,
+    "RedguardRace": 0.0,
+    "NordRace": 0.0,
+    "OrcRace": 0.0
+   },
+   "why": {
+    "ArgonianRace": "The bell-divers and their Archein-line steward.",
+    "DarkElfRace": "No diver or specialist of Bell Station is of this people.",
+    "ImperialRace": "A hired Imperial specialist at Bell Station.",
+    "KhajiitRace": "A hired Khajiit specialist at Bell Station.",
+    "WoodElfRace": "No diver or specialist of Bell Station is of this people.",
+    "HighElfRace": "No diver or specialist of Bell Station is of this people.",
+    "BretonRace": "No diver or specialist of Bell Station is of this people.",
+    "RedguardRace": "No diver or specialist of Bell Station is of this people.",
+    "NordRace": "No diver or specialist of Bell Station is of this people.",
+    "OrcRace": "No diver or specialist of Bell Station is of this people."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "place_note:bell-station/people"
+    ],
+    "DarkElfRace": [
+     "place_note:bell-station/people"
+    ],
+    "ImperialRace": [
+     "place_note:bell-station/people"
+    ],
+    "KhajiitRace": [
+     "place_note:bell-station/people"
+    ],
+    "WoodElfRace": [
+     "place_note:bell-station/people"
+    ],
+    "HighElfRace": [
+     "place_note:bell-station/people"
+    ],
+    "BretonRace": [
+     "place_note:bell-station/people"
+    ],
+    "RedguardRace": [
+     "place_note:bell-station/people"
+    ],
+    "NordRace": [
+     "place_note:bell-station/people"
+    ],
+    "OrcRace": [
+     "place_note:bell-station/people"
+    ]
+   }
+  },
+  {
+   "region": "blackwood",
+   "zone": "gideon",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "The Blackwood end of the Gideon country: Lukiul, Naka-Desh and Hutan-Tzel villages and outposts, with Nibenese-descended families two centuries settled, and the Leyawiin road bringing Khajiit through.",
+   "shares": {
+    "ArgonianRace": 0.85,
+    "DarkElfRace": 0.0,
+    "ImperialRace": 0.12,
+    "KhajiitRace": 0.03,
+    "WoodElfRace": 0.0,
+    "HighElfRace": 0.0,
+    "BretonRace": 0.0,
+    "RedguardRace": 0.0,
+    "NordRace": 0.0,
+    "OrcRace": 0.0
+   },
+   "why": {
+    "ArgonianRace": "Lukiul, Naka-Desh and Hutan-Tzel.",
+    "DarkElfRace": "No road or history of the Blackwood brings them to live here.",
+    "ImperialRace": "Nibenese-descended families of the Gideon country.",
+    "KhajiitRace": "A Khajiit trader off the Leyawiin road.",
+    "WoodElfRace": "No road or history of the Blackwood brings them to live here.",
+    "HighElfRace": "No road or history of the Blackwood brings them to live here.",
+    "BretonRace": "No road or history of the Blackwood brings them to live here.",
+    "RedguardRace": "No road or history of the Blackwood brings them to live here.",
+    "NordRace": "No road or history of the Blackwood brings them to live here.",
+    "OrcRace": "No road or history of the Blackwood brings them to live here."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "region_note:blackwood/people"
+    ],
+    "DarkElfRace": [
+     "region_note:blackwood/people"
+    ],
+    "ImperialRace": [
+     "region_note:blackwood/people",
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Gideon"
+    ],
+    "KhajiitRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Gideon",
+     "story/lore/extrapolation/argonia-4e201-state.md §10.3"
+    ],
+    "WoodElfRace": [
+     "region_note:blackwood/people"
+    ],
+    "HighElfRace": [
+     "region_note:blackwood/people"
+    ],
+    "BretonRace": [
+     "region_note:blackwood/people"
+    ],
+    "RedguardRace": [
+     "region_note:blackwood/people"
+    ],
+    "NordRace": [
+     "region_note:blackwood/people"
+    ],
+    "OrcRace": [
+     "region_note:blackwood/people"
+    ]
+   }
+  },
+  {
+   "region": "cape-percar",
+   "zone": "soulrest",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "Soulrest is the most mixed city in Argonia: about three in five are Argonian, Khajiit are a large share of its seafarers, the old administrators' families are Imperial-descended, and Bosmer and other sailors of the Southern Sea live by its port. Chasepoint's inn and yard are run by Imperial-descended families. The burned mines, quarries and coast villages are Argonian.",
+   "shares": {
+    "ArgonianRace": 0.695,
+    "DarkElfRace": 0.008,
+    "ImperialRace": 0.095,
+    "KhajiitRace": 0.125,
+    "WoodElfRace": 0.035,
+    "HighElfRace": 0.008,
+    "BretonRace": 0.01,
+    "RedguardRace": 0.012,
+    "NordRace": 0.006,
+    "OrcRace": 0.006
+   },
+   "why": {
+    "ArgonianRace": "Umber coast folk, Soulrest's Argonian majority, the quarry and timber hands.",
+    "DarkElfRace": "A Dunmer trader on the coast line from Tear.",
+    "ImperialRace": "The Imperial-descended families of Soulrest's old administration, and those who run Chasepoint's inn and yard.",
+    "KhajiitRace": "Khajiit seafarers: a large share of the Southern Sea's crews are Khajiit, and many settle in Soulrest.",
+    "WoodElfRace": "Bosmer seafarers on the Valenwood run, with silk and timber their Green Pact forbids them to fell.",
+    "HighElfRace": "An Altmer buyer or scholar: the Dominion's ships are watched off this coast.",
+    "BretonRace": "A Breton merchant's household on the Southern Sea trade.",
+    "RedguardRace": "Redguard sailors: Kynareth is popular among Redguard sailors, with shrines in port cities.",
+    "NordRace": "A Nord sailor who signed on in another port.",
+    "OrcRace": "An Orc ship's smith or sellsword of the port."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "region_note:cape-percar/people",
+     "place_note:soulrest/people"
+    ],
+    "DarkElfRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Archon",
+     "story/data/sources/demographics/population-priors.json#zones.soulrest"
+    ],
+    "ImperialRace": [
+     "place_note:soulrest/people",
+     "place_note:chasepoint/people"
+    ],
+    "KhajiitRace": [
+     "place_note:soulrest/people",
+     "story/lore/soulrest.md",
+     "story/lore/extrapolation/argonia-4e201-state.md §10.3"
+    ],
+    "WoodElfRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §10.3",
+     "place_note:soulrest/people"
+    ],
+    "HighElfRace": [
+     "story/lore/soulrest.md",
+     "story/lore/extrapolation/argonia-4e201-state.md §10.3"
+    ],
+    "BretonRace": [
+     "story/data/sources/demographics/population-priors.json#zones.soulrest"
+    ],
+    "RedguardRace": [
+     "story/lore/topics/wind-turning-kynareth.md",
+     "story/data/sources/demographics/population-priors.json#zones.soulrest"
+    ],
+    "NordRace": [
+     "story/data/sources/demographics/population-priors.json#zones.soulrest"
+    ],
+    "OrcRace": [
+     "story/data/sources/demographics/population-priors.json#zones_source.derived"
+    ]
+   }
+  },
+  {
+   "region": "chixathe-mesa",
+   "zone": "thorn",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "The mesa's hamlets, mines and camps are Argonian of several tribes, with Sarpa to the west. Its one outsider is the Dunmer quartermaster of Fort Chalkmoth, on the Thorn frontier.",
+   "shares": {
+    "ArgonianRace": 0.987,
+    "DarkElfRace": 0.013,
+    "ImperialRace": 0.0,
+    "KhajiitRace": 0.0,
+    "WoodElfRace": 0.0,
+    "HighElfRace": 0.0,
+    "BretonRace": 0.0,
+    "RedguardRace": 0.0,
+    "NordRace": 0.0,
+    "OrcRace": 0.0
+   },
+   "why": {
+    "ArgonianRace": "Stone-Sleepers, Root-Folk, Agaceph, Sedge-Wardens, Clay-Mound families and Sarpa.",
+    "DarkElfRace": "Fort Chalkmoth's Dunmer quartermaster.",
+    "ImperialRace": "Nothing on the mesa brings them to live here.",
+    "KhajiitRace": "Nothing on the mesa brings them to live here.",
+    "WoodElfRace": "Nothing on the mesa brings them to live here.",
+    "HighElfRace": "Nothing on the mesa brings them to live here.",
+    "BretonRace": "Nothing on the mesa brings them to live here.",
+    "RedguardRace": "Nothing on the mesa brings them to live here.",
+    "NordRace": "Nothing on the mesa brings them to live here.",
+    "OrcRace": "Nothing on the mesa brings them to live here."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "region_note:chixathe-mesa/people"
+    ],
+    "DarkElfRace": [
+     "place_note:fort-chalkmoth/people"
+    ],
+    "ImperialRace": [
+     "region_note:chixathe-mesa/people"
+    ],
+    "KhajiitRace": [
+     "region_note:chixathe-mesa/people"
+    ],
+    "WoodElfRace": [
+     "region_note:chixathe-mesa/people"
+    ],
+    "HighElfRace": [
+     "region_note:chixathe-mesa/people"
+    ],
+    "BretonRace": [
+     "region_note:chixathe-mesa/people"
+    ],
+    "RedguardRace": [
+     "region_note:chixathe-mesa/people"
+    ],
+    "NordRace": [
+     "region_note:chixathe-mesa/people"
+    ],
+    "OrcRace": [
+     "region_note:chixathe-mesa/people"
+    ]
+   }
+  },
+  {
+   "region": "hatandros-bight",
+   "zone": "thorn",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "The clay-mound people of Arorha, the Stone-Sleepers of Ysan, a Root-Folk watch and Sarpa: two or three Dunmer traders from Thorn lodge at Arorha while they buy, and smugglers use the landings.",
+   "shares": {
+    "ArgonianRace": 0.92,
+    "DarkElfRace": 0.06,
+    "ImperialRace": 0.0,
+    "KhajiitRace": 0.02,
+    "WoodElfRace": 0.0,
+    "HighElfRace": 0.0,
+    "BretonRace": 0.0,
+    "RedguardRace": 0.0,
+    "NordRace": 0.0,
+    "OrcRace": 0.0
+   },
+   "why": {
+    "ArgonianRace": "The clay-mound people, Stone-Sleepers, Root-Folk and Sarpa.",
+    "DarkElfRace": "Dunmer traders from Thorn who lodge at Arorha while they buy.",
+    "ImperialRace": "Nothing on the bight brings them to live here.",
+    "KhajiitRace": "A Khajiit smuggler at the landings.",
+    "WoodElfRace": "Nothing on the bight brings them to live here.",
+    "HighElfRace": "Nothing on the bight brings them to live here.",
+    "BretonRace": "Nothing on the bight brings them to live here.",
+    "RedguardRace": "Nothing on the bight brings them to live here.",
+    "NordRace": "Nothing on the bight brings them to live here.",
+    "OrcRace": "Nothing on the bight brings them to live here."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "region_note:hatandros-bight/people"
+    ],
+    "DarkElfRace": [
+     "place_note:arorha/people"
+    ],
+    "ImperialRace": [
+     "region_note:hatandros-bight/people"
+    ],
+    "KhajiitRace": [
+     "region_people:hatandros-bight/outlaw",
+     "story/lore/extrapolation/argonia-4e201-state.md §10.3"
+    ],
+    "WoodElfRace": [
+     "region_note:hatandros-bight/people"
+    ],
+    "HighElfRace": [
+     "region_note:hatandros-bight/people"
+    ],
+    "BretonRace": [
+     "region_note:hatandros-bight/people"
+    ],
+    "RedguardRace": [
+     "region_note:hatandros-bight/people"
+    ],
+    "NordRace": [
+     "region_note:hatandros-bight/people"
+    ],
+    "OrcRace": [
+     "region_note:hatandros-bight/people"
+    ]
+   }
+  },
+  {
+   "region": "kotherra-mangroves",
+   "zone": "gideon",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "Gideon is the easiest city in Argonia for a foreigner: a Lukiul majority beside Nibenese-descended families two centuries settled, the courthouse and written records of Cyrodiilic habit, and the Blackwood Road to Leyawiin. A Khajiit sailor or two live at Olvani, and a few Nibenese diggers at Giovesse. This is the province's most Imperial country.",
+   "shares": {
+    "ArgonianRace": 0.736,
+    "DarkElfRace": 0.016,
+    "ImperialRace": 0.16,
+    "KhajiitRace": 0.035,
+    "WoodElfRace": 0.008,
+    "HighElfRace": 0.006,
+    "BretonRace": 0.012,
+    "RedguardRace": 0.016,
+    "NordRace": 0.006,
+    "OrcRace": 0.005
+   },
+   "why": {
+    "ArgonianRace": "Lukiul Argonians who speak Cyrodiilic, Naka-Desh river-folk and Archein landholders.",
+    "DarkElfRace": "Dunmer herb dealers and hunters' buyers.",
+    "ImperialRace": "Nibenese-descended families of Gideon and Giovesse, about a fifth of the city.",
+    "KhajiitRace": "Khajiit traders on the Leyawiin road and sailors who came on a bay-boat and stayed.",
+    "WoodElfRace": "A Bosmer hunter or herb dealer.",
+    "HighElfRace": "An Altmer scholar at the courthouse records, rare.",
+    "BretonRace": "A Breton household come down the Leyawiin road for the herb trade.",
+    "RedguardRace": "Redguard traders and sellswords from the Leyawiin road.",
+    "NordRace": "A Nord who came south with Cyrodiil's trade.",
+    "OrcRace": "An Orc smith or sellsword of the road."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "place_note:gideon/people",
+     "region_note:kotherra-mangroves/people"
+    ],
+    "DarkElfRace": [
+     "story/data/sources/demographics/population-priors.json#zones.gideon"
+    ],
+    "ImperialRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Gideon",
+     "place_note:gideon/people",
+     "place_note:giovesse/people"
+    ],
+    "KhajiitRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Gideon",
+     "place_note:olvani/people"
+    ],
+    "WoodElfRace": [
+     "story/data/sources/demographics/population-priors.json#zones.gideon"
+    ],
+    "HighElfRace": [
+     "story/data/sources/demographics/population-priors.json#zones.gideon"
+    ],
+    "BretonRace": [
+     "story/data/sources/demographics/population-priors.json#zones.gideon",
+     "story/lore/extrapolation/argonia-4e201-state.md §10.3"
+    ],
+    "RedguardRace": [
+     "story/data/sources/demographics/population-priors.json#zones.gideon"
+    ],
+    "NordRace": [
+     "story/data/sources/demographics/population-priors.json#zones.gideon"
+    ],
+    "OrcRace": [
+     "story/data/sources/demographics/population-priors.json#zones_source.derived"
+    ]
+   }
+  },
+  {
+   "region": "lake-ulaish",
+   "zone": "blackrose-lilmoth",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "Truowa's quay takes Imperial, Khajiit and Bosmer traders up the river from Lilmoth's coast; Julo is a Dunmer house whose paddies are worked by Argonians bound by Owings; the hamlets and camps are Argonian.",
+   "shares": {
+    "ArgonianRace": 0.903,
+    "DarkElfRace": 0.05,
+    "ImperialRace": 0.02,
+    "KhajiitRace": 0.015,
+    "WoodElfRace": 0.012,
+    "HighElfRace": 0.0,
+    "BretonRace": 0.0,
+    "RedguardRace": 0.0,
+    "NordRace": 0.0,
+    "OrcRace": 0.0
+   },
+   "why": {
+    "ArgonianRace": "Root-Folk, clay-mound people, Tumnatu fishers and Gysilla's Archein families.",
+    "DarkElfRace": "Aldyne Ulvarys's household of Dunmer at Julo, and Dunmer in the stone-footed hamlets.",
+    "ImperialRace": "Imperial traders on Truowa's quay.",
+    "KhajiitRace": "Khajiit traders on Truowa's quay.",
+    "WoodElfRace": "Bosmer traders on Truowa's quay.",
+    "HighElfRace": "Nothing on the lake brings them to live here.",
+    "BretonRace": "Nothing on the lake brings them to live here.",
+    "RedguardRace": "Nothing on the lake brings them to live here.",
+    "NordRace": "Nothing on the lake brings them to live here.",
+    "OrcRace": "Nothing on the lake brings them to live here."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "region_note:lake-ulaish/people",
+     "place_note:fort-gysilla/people"
+    ],
+    "DarkElfRace": [
+     "place_note:julo/people",
+     "region_people:lake-ulaish/dunmer"
+    ],
+    "ImperialRace": [
+     "place_note:truowa/people"
+    ],
+    "KhajiitRace": [
+     "place_note:truowa/people"
+    ],
+    "WoodElfRace": [
+     "place_note:truowa/people"
+    ],
+    "HighElfRace": [
+     "region_note:lake-ulaish/people"
+    ],
+    "BretonRace": [
+     "region_note:lake-ulaish/people"
+    ],
+    "RedguardRace": [
+     "region_note:lake-ulaish/people"
+    ],
+    "NordRace": [
+     "region_note:lake-ulaish/people"
+    ],
+    "OrcRace": [
+     "region_note:lake-ulaish/people"
+    ]
+   }
+  },
+  {
+   "region": "murkwood",
+   "zone": "helstrom",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "Helstrom is the least Imperialised city in Argonia: overwhelmingly Argonian, drawn from the interior's exclusive breeds, with a very small, protected, licensed outsider presence, a handful at most. The forest's camps and outposts are the Root-Folk's, the Hutan-Tzel's, the Paatru's and the Naga's.",
+   "shares": {
+    "ArgonianRace": 0.982,
+    "DarkElfRace": 0.006,
+    "ImperialRace": 0.006,
+    "KhajiitRace": 0.006,
+    "WoodElfRace": 0.0,
+    "HighElfRace": 0.0,
+    "BretonRace": 0.0,
+    "RedguardRace": 0.0,
+    "NordRace": 0.0,
+    "OrcRace": 0.0
+   },
+   "why": {
+    "ArgonianRace": "The Root-Folk, the Hutan-Tzel, the Paatru and the Naga.",
+    "DarkElfRace": "A licensed Dunmer trader in Helstrom, one of its handful of outsiders.",
+    "ImperialRace": "A licensed Imperial scholar or envoy in Helstrom.",
+    "KhajiitRace": "A licensed Khajiit trader in Helstrom.",
+    "WoodElfRace": "Helstrom licenses only a handful of outsiders, and none of this people among them.",
+    "HighElfRace": "Helstrom licenses only a handful of outsiders, and none of this people among them.",
+    "BretonRace": "Helstrom licenses only a handful of outsiders, and none of this people among them.",
+    "RedguardRace": "Helstrom licenses only a handful of outsiders, and none of this people among them.",
+    "NordRace": "Helstrom licenses only a handful of outsiders, and none of this people among them.",
+    "OrcRace": "Helstrom licenses only a handful of outsiders, and none of this people among them."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "region_note:murkwood/people"
+    ],
+    "DarkElfRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Helstrom",
+     "place_note:helstrom/people"
+    ],
+    "ImperialRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Helstrom"
+    ],
+    "KhajiitRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Helstrom"
+    ],
+    "WoodElfRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Helstrom",
+     "place_note:helstrom/people"
+    ],
+    "HighElfRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Helstrom",
+     "place_note:helstrom/people"
+    ],
+    "BretonRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Helstrom",
+     "place_note:helstrom/people"
+    ],
+    "RedguardRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Helstrom",
+     "place_note:helstrom/people"
+    ],
+    "NordRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Helstrom",
+     "place_note:helstrom/people"
+    ],
+    "OrcRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Helstrom",
+     "place_note:helstrom/people"
+    ]
+   }
+  },
+  {
+   "region": "nha-enasa",
+   "zone": "gideon",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "Gul-Tej's Lukiul traders and Naka-Desh fishers trade with a few Nibenese herb dealers; the river stations and camps are Argonian.",
+   "shares": {
+    "ArgonianRace": 0.955,
+    "DarkElfRace": 0.0,
+    "ImperialRace": 0.045,
+    "KhajiitRace": 0.0,
+    "WoodElfRace": 0.0,
+    "HighElfRace": 0.0,
+    "BretonRace": 0.0,
+    "RedguardRace": 0.0,
+    "NordRace": 0.0,
+    "OrcRace": 0.0
+   },
+   "why": {
+    "ArgonianRace": "Naka-Desh river-folk, Lukiul traders and Paatru hunters.",
+    "DarkElfRace": "Nothing on the river brings them to live here.",
+    "ImperialRace": "Nibenese herb dealers at Gul-Tej.",
+    "KhajiitRace": "Nothing on the river brings them to live here.",
+    "WoodElfRace": "Nothing on the river brings them to live here.",
+    "HighElfRace": "Nothing on the river brings them to live here.",
+    "BretonRace": "Nothing on the river brings them to live here.",
+    "RedguardRace": "Nothing on the river brings them to live here.",
+    "NordRace": "Nothing on the river brings them to live here.",
+    "OrcRace": "Nothing on the river brings them to live here."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "region_note:nha-enasa/people"
+    ],
+    "DarkElfRace": [
+     "region_note:nha-enasa/people"
+    ],
+    "ImperialRace": [
+     "place_note:gul-tej/people"
+    ],
+    "KhajiitRace": [
+     "region_note:nha-enasa/people"
+    ],
+    "WoodElfRace": [
+     "region_note:nha-enasa/people"
+    ],
+    "HighElfRace": [
+     "region_note:nha-enasa/people"
+    ],
+    "BretonRace": [
+     "region_note:nha-enasa/people"
+    ],
+    "RedguardRace": [
+     "region_note:nha-enasa/people"
+    ],
+    "NordRace": [
+     "region_note:nha-enasa/people"
+    ],
+    "OrcRace": [
+     "region_note:nha-enasa/people"
+    ]
+   }
+  },
+  {
+   "region": "nushara-bayou",
+   "zone": "archon",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "Archon is the province's principal legal port: about four in five are Argonian, with a sizeable Dunmer minority from Tear a short sail away, a few Imperials and Khajiit, and a floating population of sailors. The Three Waters villages behind it are Argonian.",
+   "shares": {
+    "ArgonianRace": 0.86,
+    "DarkElfRace": 0.085,
+    "ImperialRace": 0.025,
+    "KhajiitRace": 0.012,
+    "WoodElfRace": 0.002,
+    "HighElfRace": 0.002,
+    "BretonRace": 0.002,
+    "RedguardRace": 0.006,
+    "NordRace": 0.006,
+    "OrcRace": 0.0
+   },
+   "why": {
+    "ArgonianRace": "The Three Waters Argonians, Archon's pilots, wharfingers and harbour folk.",
+    "DarkElfRace": "Archon's sizeable Dunmer minority from Tear.",
+    "ImperialRace": "A few Imperials in Archon, in the East Empire Company's old buildings and the harbour trade.",
+    "KhajiitRace": "A few Khajiit in Archon.",
+    "WoodElfRace": "A Bosmer sailor, a trace.",
+    "HighElfRace": "An Altmer buyer, a trace.",
+    "BretonRace": "A Breton trader, a trace.",
+    "RedguardRace": "A Redguard of the floating sailor population.",
+    "NordRace": "A Nord sailor off a ship out of Tear.",
+    "OrcRace": "No ship that puts into Archon brings this people to stay."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "region_note:nushara-bayou/people",
+     "place_note:archon/people"
+    ],
+    "DarkElfRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Archon",
+     "place_note:archon/people"
+    ],
+    "ImperialRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Archon",
+     "place_note:archon/people"
+    ],
+    "KhajiitRace": [
+     "place_note:archon/people"
+    ],
+    "WoodElfRace": [
+     "story/data/sources/demographics/population-priors.json#zones.archon"
+    ],
+    "HighElfRace": [
+     "story/data/sources/demographics/population-priors.json#zones.archon"
+    ],
+    "BretonRace": [
+     "story/data/sources/demographics/population-priors.json#zones.archon"
+    ],
+    "RedguardRace": [
+     "place_note:archon/people",
+     "story/lore/topics/wind-turning-kynareth.md"
+    ],
+    "NordRace": [
+     "place_note:archon/people",
+     "story/data/sources/demographics/population-priors.json#zones.archon"
+    ],
+    "OrcRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Archon"
+    ]
+   }
+  },
+  {
+   "region": "okuwun-rahei",
+   "zone": "archon",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "The Clay-Mound People of Aroxhu and the raft- and spray-folk are Argonian; the exception is Alten Corimont, the neutral port, whose ship-masters are Argonian and whose crews are of every race, with Dunmer chandlers whose families came with the Dunmer outbuildings and a Khajiit fence. Inoja hosts visiting Dunmer and Khajiit.",
+   "shares": {
+    "ArgonianRace": 0.929,
+    "DarkElfRace": 0.024,
+    "ImperialRace": 0.006,
+    "KhajiitRace": 0.018,
+    "WoodElfRace": 0.0,
+    "HighElfRace": 0.0,
+    "BretonRace": 0.006,
+    "RedguardRace": 0.006,
+    "NordRace": 0.006,
+    "OrcRace": 0.005
+   },
+   "why": {
+    "ArgonianRace": "The Oxhu-Teeleel, Agaceph and Spray-Folk, and Alten Corimont's ship-masters.",
+    "DarkElfRace": "Dunmer chandlers of Alten Corimont and visiting Dunmer at Inoja.",
+    "ImperialRace": "An Imperial sailor of a crew in port.",
+    "KhajiitRace": "Alten Corimont's Khajiit fence and Khajiit crewmen, and visiting Khajiit at Inoja.",
+    "WoodElfRace": "No crew or trade of Alten Corimont brings this people to stay.",
+    "HighElfRace": "No crew or trade of Alten Corimont brings this people to stay.",
+    "BretonRace": "A Breton sailor of a crew in port, heir to the Breton wrecks of the All Flags Navy.",
+    "RedguardRace": "A Redguard sailor: the port still has old Yokudan naval heirlooms, and its crews are of every race.",
+    "NordRace": "A Nord sailor of a crew in port.",
+    "OrcRace": "An Orc of a crew in port."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "region_note:okuwun-rahei/people",
+     "place_note:yulca/people"
+    ],
+    "DarkElfRace": [
+     "place_note:yulca/people",
+     "place_note:inoja/people"
+    ],
+    "ImperialRace": [
+     "place_note:yulca/people"
+    ],
+    "KhajiitRace": [
+     "place_note:yulca/people",
+     "place_note:inoja/people"
+    ],
+    "WoodElfRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Alten Corimont",
+     "place_note:yulca/people"
+    ],
+    "HighElfRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Alten Corimont",
+     "place_note:yulca/people"
+    ],
+    "BretonRace": [
+     "story/lore/alten-corimont.md",
+     "place_note:yulca/people"
+    ],
+    "RedguardRace": [
+     "story/lore/alten-corimont.md",
+     "place_note:yulca/people"
+    ],
+    "NordRace": [
+     "place_note:yulca/people"
+    ],
+    "OrcRace": [
+     "place_note:yulca/people",
+     "story/data/sources/demographics/population-priors.json#zones_source.derived"
+    ]
+   }
+  },
+  {
+   "region": "padomaic-ocean",
+   "zone": "archon",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "Nobody lives on the open sea. Its boats are Argonian pilots and fishers, chartered pirate crews and Dunmer traders from Tear; these shares describe the boats, and the province's tally counts no one here.",
+   "shares": {
+    "ArgonianRace": 0.85,
+    "DarkElfRace": 0.1,
+    "ImperialRace": 0.0,
+    "KhajiitRace": 0.05,
+    "WoodElfRace": 0.0,
+    "HighElfRace": 0.0,
+    "BretonRace": 0.0,
+    "RedguardRace": 0.0,
+    "NordRace": 0.0,
+    "OrcRace": 0.0
+   },
+   "why": {
+    "ArgonianRace": "Pilots and fishers of Seafalls and Archon, and most pirate crews.",
+    "DarkElfRace": "Dunmer traders from Tear.",
+    "ImperialRace": "No boat of these waters is crewed by this people.",
+    "KhajiitRace": "Khajiit in the pirate and smuggler crews.",
+    "WoodElfRace": "No boat of these waters is crewed by this people.",
+    "HighElfRace": "No boat of these waters is crewed by this people.",
+    "BretonRace": "No boat of these waters is crewed by this people.",
+    "RedguardRace": "No boat of these waters is crewed by this people.",
+    "NordRace": "No boat of these waters is crewed by this people.",
+    "OrcRace": "No boat of these waters is crewed by this people."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "region_note:padomaic-ocean/people"
+    ],
+    "DarkElfRace": [
+     "region_note:padomaic-ocean/people"
+    ],
+    "ImperialRace": [
+     "region_note:padomaic-ocean/people"
+    ],
+    "KhajiitRace": [
+     "region_note:skeith-isle/people"
+    ],
+    "WoodElfRace": [
+     "region_note:padomaic-ocean/people"
+    ],
+    "HighElfRace": [
+     "region_note:padomaic-ocean/people"
+    ],
+    "BretonRace": [
+     "region_note:padomaic-ocean/people"
+    ],
+    "RedguardRace": [
+     "region_note:padomaic-ocean/people"
+    ],
+    "NordRace": [
+     "region_note:padomaic-ocean/people"
+    ],
+    "OrcRace": [
+     "region_note:padomaic-ocean/people"
+    ]
+   }
+  },
+  {
+   "region": "sea-of-mists",
+   "zone": "blackrose-lilmoth",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "Only Mistfall Light is lived in, by an Argonian keeper's family; the sea's boats are Argonian fishers, Khajiit coasters and a few Bosmer seafarers.",
+   "shares": {
+    "ArgonianRace": 0.85,
+    "DarkElfRace": 0.0,
+    "ImperialRace": 0.0,
+    "KhajiitRace": 0.1,
+    "WoodElfRace": 0.05,
+    "HighElfRace": 0.0,
+    "BretonRace": 0.0,
+    "RedguardRace": 0.0,
+    "NordRace": 0.0,
+    "OrcRace": 0.0
+   },
+   "why": {
+    "ArgonianRace": "The keeper's family at Mistfall Light and the Argonian fishers.",
+    "DarkElfRace": "No boat of the Sea of Mists is crewed by this people.",
+    "ImperialRace": "No boat of the Sea of Mists is crewed by this people.",
+    "KhajiitRace": "Khajiit coasters.",
+    "WoodElfRace": "A few Bosmer seafarers.",
+    "HighElfRace": "No boat of the Sea of Mists is crewed by this people.",
+    "BretonRace": "No boat of the Sea of Mists is crewed by this people.",
+    "RedguardRace": "No boat of the Sea of Mists is crewed by this people.",
+    "NordRace": "No boat of the Sea of Mists is crewed by this people.",
+    "OrcRace": "No boat of the Sea of Mists is crewed by this people."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "place_note:lighthouse-9-m114/people",
+     "region_note:sea-of-mists/people"
+    ],
+    "DarkElfRace": [
+     "region_note:sea-of-mists/people"
+    ],
+    "ImperialRace": [
+     "region_note:sea-of-mists/people"
+    ],
+    "KhajiitRace": [
+     "region_note:sea-of-mists/people"
+    ],
+    "WoodElfRace": [
+     "region_note:sea-of-mists/people"
+    ],
+    "HighElfRace": [
+     "region_note:sea-of-mists/people"
+    ],
+    "BretonRace": [
+     "region_note:sea-of-mists/people"
+    ],
+    "RedguardRace": [
+     "region_note:sea-of-mists/people"
+    ],
+    "NordRace": [
+     "region_note:sea-of-mists/people"
+    ],
+    "OrcRace": [
+     "region_note:sea-of-mists/people"
+    ]
+   }
+  },
+  {
+   "region": "skeith-isle",
+   "zone": "archon",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "About forty outlaws of mixed origin: Argonian boat-crews, Dunmer from Tear, runaway Archein families and Khajiit moon-sugar dealers, with pirates who sailed with the chartered crews. A pirate crew takes anyone who can work a sail and say nothing.",
+   "shares": {
+    "ArgonianRace": 0.732,
+    "DarkElfRace": 0.115,
+    "ImperialRace": 0.0,
+    "KhajiitRace": 0.077,
+    "WoodElfRace": 0.0,
+    "HighElfRace": 0.0,
+    "BretonRace": 0.0,
+    "RedguardRace": 0.038,
+    "NordRace": 0.0,
+    "OrcRace": 0.038
+   },
+   "why": {
+    "ArgonianRace": "Argonian boat-crews of the Okuwun coast and runaway Archein families.",
+    "DarkElfRace": "Dunmer from Tear in the pirate and smuggler crews.",
+    "ImperialRace": "No crew of the island is of this people.",
+    "KhajiitRace": "Khajiit moon-sugar dealers and seamen.",
+    "WoodElfRace": "No crew of the island is of this people.",
+    "HighElfRace": "No crew of the island is of this people.",
+    "BretonRace": "No crew of the island is of this people.",
+    "RedguardRace": "A Redguard pirate, of a seafaring people the chartered crews took on.",
+    "NordRace": "No crew of the island is of this people.",
+    "OrcRace": "An Orc pirate who fights for the Brethren's pay."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "place_note:outlaw-camp-36-m80/people",
+     "place_note:outlaw-camp-38-m77/people"
+    ],
+    "DarkElfRace": [
+     "place_note:outlaw-camp-36-m80/people",
+     "place_note:outlaw-camp-38-m77/people"
+    ],
+    "ImperialRace": [
+     "region_note:skeith-isle/people"
+    ],
+    "KhajiitRace": [
+     "place_note:outlaw-camp-36-m80/people",
+     "story/lore/extrapolation/argonia-4e201-state.md §10.3"
+    ],
+    "WoodElfRace": [
+     "region_note:skeith-isle/people"
+    ],
+    "HighElfRace": [
+     "region_note:skeith-isle/people"
+    ],
+    "BretonRace": [
+     "region_note:skeith-isle/people"
+    ],
+    "RedguardRace": [
+     "region_note:skeith-isle/people",
+     "story/lore/topics/wind-turning-kynareth.md"
+    ],
+    "NordRace": [
+     "region_note:skeith-isle/people"
+    ],
+    "OrcRace": [
+     "region_note:skeith-isle/people",
+     "story/data/sources/demographics/population-priors.json#zones_source.derived"
+    ]
+   }
+  },
+  {
+   "region": "topal-bay",
+   "zone": "soulrest",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "Only Fort Shellmoth is lived in on the bay: Argonian soldiers of Archein descent with a Khajiit pilot. The bay's seafarers, many of them Khajiit, and Bosmer pilots live in the ports around it.",
+   "shares": {
+    "ArgonianRace": 0.875,
+    "DarkElfRace": 0.0,
+    "ImperialRace": 0.0,
+    "KhajiitRace": 0.125,
+    "WoodElfRace": 0.0,
+    "HighElfRace": 0.0,
+    "BretonRace": 0.0,
+    "RedguardRace": 0.0,
+    "NordRace": 0.0,
+    "OrcRace": 0.0
+   },
+   "why": {
+    "ArgonianRace": "The fort's Argonian soldiers.",
+    "DarkElfRace": "Nobody of this people lives at the fort.",
+    "ImperialRace": "Nobody of this people lives at the fort.",
+    "KhajiitRace": "The fort's Khajiit pilot.",
+    "WoodElfRace": "Nobody of this people lives at the fort.",
+    "HighElfRace": "Nobody of this people lives at the fort.",
+    "BretonRace": "Nobody of this people lives at the fort.",
+    "RedguardRace": "Nobody of this people lives at the fort.",
+    "NordRace": "Nobody of this people lives at the fort.",
+    "OrcRace": "Nobody of this people lives at the fort."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "place_note:fort-shellmoth/people"
+    ],
+    "DarkElfRace": [
+     "place_note:fort-shellmoth/people"
+    ],
+    "ImperialRace": [
+     "place_note:fort-shellmoth/people"
+    ],
+    "KhajiitRace": [
+     "place_note:fort-shellmoth/people"
+    ],
+    "WoodElfRace": [
+     "place_note:fort-shellmoth/people"
+    ],
+    "HighElfRace": [
+     "place_note:fort-shellmoth/people"
+    ],
+    "BretonRace": [
+     "place_note:fort-shellmoth/people"
+    ],
+    "RedguardRace": [
+     "place_note:fort-shellmoth/people"
+    ],
+    "NordRace": [
+     "place_note:fort-shellmoth/people"
+    ],
+    "OrcRace": [
+     "place_note:fort-shellmoth/people"
+    ]
+   }
+  },
+  {
+   "region": "tulmek-washes",
+   "zone": "blackrose-lilmoth",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "Blackrose has the province's oddest mix: prison staff families and their descendants, ex-prisoners, deserters, refugees and coerced migrants, round an Argonian majority. In the Rose live the Blackguards' heirs, prison-born families three generations deep, exiles and outlaws. Mir-Xal has Khajiit teamsters and two Imperial-descended families at its toll house; Salaxul has Khajiit coasters; Lujei has inmates' descendants. An Imperial prison drew convicts from every province, so this is where all ten peoples meet.",
+   "shares": {
+    "ArgonianRace": 0.796,
+    "DarkElfRace": 0.016,
+    "ImperialRace": 0.06,
+    "KhajiitRace": 0.03,
+    "WoodElfRace": 0.012,
+    "HighElfRace": 0.008,
+    "BretonRace": 0.02,
+    "RedguardRace": 0.022,
+    "NordRace": 0.022,
+    "OrcRace": 0.014
+   },
+   "why": {
+    "ArgonianRace": "Lake-folk, Chime-Keepers, delta farmers and Blackrose's Argonian majority.",
+    "DarkElfRace": "Refugees and coerced migrants out of Morrowind, and exiles in the Rose.",
+    "ImperialRace": "Prison staff families and their descendants, and the Imperial-descended families of Mir-Xal's toll house.",
+    "KhajiitRace": "Khajiit teamsters at Mir-Xal and coasters at Salaxul.",
+    "WoodElfRace": "Bosmer boatmen on Bramman's river, the concealed way from Topal Bay to Blackrose's lakes.",
+    "HighElfRace": "An Altmer exile hiding in the Rose from the Dominion.",
+    "BretonRace": "Ex-prisoners, refugees and Blackguards' heirs of Breton blood.",
+    "RedguardRace": "Ex-prisoners and Blackguards' heirs of Redguard convicts, and deserters.",
+    "NordRace": "Ex-prisoners and deserters, and Blackguards' heirs of Nord convicts sent to the Imperial prison.",
+    "OrcRace": "Orc exiles and outlaws in the Rose, and an Orc ex-prisoner in the city."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "region_note:tulmek-washes/people",
+     "place_note:blackrose/people"
+    ],
+    "DarkElfRace": [
+     "place_note:blackrose/people",
+     "place_note:blackrose-prison/people"
+    ],
+    "ImperialRace": [
+     "place_note:blackrose/people",
+     "place_note:mir-xal/people",
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Blackrose"
+    ],
+    "KhajiitRace": [
+     "place_note:mir-xal/people",
+     "place_note:salaxul/people"
+    ],
+    "WoodElfRace": [
+     "story/lore/soulrest.md",
+     "story/data/sources/demographics/population-priors.json#zones.blackrose-lilmoth"
+    ],
+    "HighElfRace": [
+     "place_note:blackrose-prison/people",
+     "story/data/sources/demographics/population-priors.json#zones.blackrose-lilmoth"
+    ],
+    "BretonRace": [
+     "place_note:blackrose/people",
+     "place_note:blackrose-prison/people"
+    ],
+    "RedguardRace": [
+     "place_note:blackrose/people",
+     "place_note:blackrose-prison/people"
+    ],
+    "NordRace": [
+     "place_note:blackrose/people",
+     "place_note:blackrose-prison/people",
+     "story/lore/topics/prisons.md"
+    ],
+    "OrcRace": [
+     "place_note:blackrose-prison/people",
+     "place_note:blackrose/people"
+    ]
+   }
+  },
+  {
+   "region": "ultherus-swamp",
+   "zone": "helstrom",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "The Chime-Keepers of Korydon, Nemeon and Myroleon, Tumnatu hunters and a few Root-Folk boatmen: interior country no road or port brings outsiders to.",
+   "shares": {
+    "ArgonianRace": 1,
+    "DarkElfRace": 0.0,
+    "ImperialRace": 0.0,
+    "KhajiitRace": 0.0,
+    "WoodElfRace": 0.0,
+    "HighElfRace": 0.0,
+    "BretonRace": 0.0,
+    "RedguardRace": 0.0,
+    "NordRace": 0.0,
+    "OrcRace": 0.0
+   },
+   "why": {
+    "ArgonianRace": "The Chime-Keepers, Tumnatu hunters and Root-Folk boatmen.",
+    "DarkElfRace": "No road or port reaches the swamp, and its towns are Chime-Keeper and Tumnatu.",
+    "ImperialRace": "No road or port reaches the swamp, and its towns are Chime-Keeper and Tumnatu.",
+    "KhajiitRace": "No road or port reaches the swamp, and its towns are Chime-Keeper and Tumnatu.",
+    "WoodElfRace": "No road or port reaches the swamp, and its towns are Chime-Keeper and Tumnatu.",
+    "HighElfRace": "No road or port reaches the swamp, and its towns are Chime-Keeper and Tumnatu.",
+    "BretonRace": "No road or port reaches the swamp, and its towns are Chime-Keeper and Tumnatu.",
+    "RedguardRace": "No road or port reaches the swamp, and its towns are Chime-Keeper and Tumnatu.",
+    "NordRace": "No road or port reaches the swamp, and its towns are Chime-Keeper and Tumnatu.",
+    "OrcRace": "No road or port reaches the swamp, and its towns are Chime-Keeper and Tumnatu."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "region_note:ultherus-swamp/people"
+    ],
+    "DarkElfRace": [
+     "region_note:ultherus-swamp/people",
+     "place_note:korydon/people"
+    ],
+    "ImperialRace": [
+     "region_note:ultherus-swamp/people",
+     "place_note:korydon/people"
+    ],
+    "KhajiitRace": [
+     "region_note:ultherus-swamp/people",
+     "place_note:korydon/people"
+    ],
+    "WoodElfRace": [
+     "region_note:ultherus-swamp/people",
+     "place_note:korydon/people"
+    ],
+    "HighElfRace": [
+     "region_note:ultherus-swamp/people",
+     "place_note:korydon/people"
+    ],
+    "BretonRace": [
+     "region_note:ultherus-swamp/people",
+     "place_note:korydon/people"
+    ],
+    "RedguardRace": [
+     "region_note:ultherus-swamp/people",
+     "place_note:korydon/people"
+    ],
+    "NordRace": [
+     "region_note:ultherus-swamp/people",
+     "place_note:korydon/people"
+    ],
+    "OrcRace": [
+     "region_note:ultherus-swamp/people",
+     "place_note:korydon/people"
+    ]
+   }
+  },
+  {
+   "region": "valley-of-storms",
+   "zone": "stormhold",
+   "tier": "EXTRAPOLATED",
+   "reasoning": "Stormhold has the largest and oldest Dunmer minority in Argonia, about a fifth of the city, descended from a colonial population. Surkina, Tenmal, Tenmal Pits, Vandrel Farm and Ranvos Landing are mixed Argonian and Dunmer families of the river road. Jal-Veesa and the camps are Veesa-Teeleel. The border with Morrowind brings a few Nords, and Stormhold's crystal trade a few buyers.",
+   "shares": {
+    "ArgonianRace": 0.786,
+    "DarkElfRace": 0.16,
+    "ImperialRace": 0.012,
+    "KhajiitRace": 0.006,
+    "WoodElfRace": 0.006,
+    "HighElfRace": 0.006,
+    "BretonRace": 0.006,
+    "RedguardRace": 0.006,
+    "NordRace": 0.012,
+    "OrcRace": 0.0
+   },
+   "why": {
+    "ArgonianRace": "Argonians of Stormhold and the Veesa-Teeleel reed-wardens.",
+    "DarkElfRace": "Stormhold's Dunmer, about a fifth of the city, and the Dunmer farm, pit and ferry families of the river road.",
+    "ImperialRace": "Imperial-descended families of the old customs offices.",
+    "KhajiitRace": "A Khajiit trader on the river to Alten Corimont.",
+    "WoodElfRace": "A Bosmer scholar of the crystals and the marsh's plants.",
+    "HighElfRace": "An Altmer buyer of Stormhold crystals.",
+    "BretonRace": "A Breton mage who buys crystals in the Ayleid guild halls.",
+    "RedguardRace": "A Redguard sword hired for the frontier screen.",
+    "NordRace": "A few Nords at the border: the Ebonheart Pact's Black Marsh capital was Stormhold, and its shellbacks trained beside Nord infantry.",
+    "OrcRace": "Nothing on the border or in Stormhold's history brings them to live here."
+   },
+   "cites": {
+    "ArgonianRace": [
+     "region_note:valley-of-storms/people"
+    ],
+    "DarkElfRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Stormhold",
+     "place_note:stormhold/people",
+     "place_note:surkina/people",
+     "place_note:tenmal/people",
+     "place_note:farm-m1-m64/people"
+    ],
+    "ImperialRace": [
+     "story/data/sources/demographics/population-priors.json#zones.stormhold"
+    ],
+    "KhajiitRace": [
+     "story/data/sources/demographics/population-priors.json#zones.stormhold"
+    ],
+    "WoodElfRace": [
+     "story/lore/topics/loading-facts.md (fact.deslandra-crystals)",
+     "story/data/sources/demographics/population-priors.json#zones.stormhold"
+    ],
+    "HighElfRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Stormhold",
+     "story/data/sources/demographics/population-priors.json#zones.stormhold"
+    ],
+    "BretonRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Stormhold",
+     "story/data/sources/demographics/population-priors.json#zones.stormhold"
+    ],
+    "RedguardRace": [
+     "story/data/sources/demographics/population-priors.json#zones.stormhold"
+    ],
+    "NordRace": [
+     "story/lore/topics/foreign-powers.md",
+     "story/lore/extrapolation/argonia-4e201-state.md §3",
+     "story/data/sources/demographics/population-priors.json#zones.stormhold"
+    ],
+    "OrcRace": [
+     "story/lore/extrapolation/argonia-4e201-state.md §4 Stormhold"
+    ]
+   }
+  }
+ ]
+}

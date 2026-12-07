@@ -41,7 +41,7 @@ TABLES = ("lock_level", "stock_tier", "place_wealth_band", "person_wealth_band",
           "security_level", "effort_level", "container_kind", "item_kind", "item", "tier_item", "item_material",
           "good", "good_material", "good_kind", "item_good", "place_good", "region_profile", "region_people",
           "region_culture", "region_material", "region_good", "trade_kit", "trade_kit_item", "trade_kit_never",
-          "recipe", "recipe_ingredient", "race", "person_role", "household_role", "relation_kind",
+          "recipe", "recipe_ingredient", "race", "region_race", "place_demographics", "place_race", "person_role", "household_role", "relation_kind",
           "household", "person", "person_note", "person_note_source", "person_relation", "person_faction",
           "stock_container", "stock_container_item", "stock_container_key", "stock_loose", "person_item", "trader", "trader_item",
           "stock_container_source", "trader_source", "unique_item", "give_delivery")
@@ -141,6 +141,8 @@ def load(w) -> None:
     lk = _json(PEOPLE / "lookups.json")
     for t in ("race", "person_role", "household_role", "relation_kind"):
         w.insert_many(t, lk[t])
+    from tools.places import demographics     # each region's and place's people by race
+    demographics.load(w)
     for p in sorted(PEOPLE.glob("*.json")):
         if p.name == "lookups.json":
             continue

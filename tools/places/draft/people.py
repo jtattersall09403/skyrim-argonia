@@ -353,14 +353,16 @@ def role_score(npc: dict, role: str, races: dict | None = None) -> float:
 PERSON_RACE = re.compile(r"(Argonian|Breton|DarkElf|HighElf|Imperial|Khajiit|Nord|Orc|Redguard|WoodElf|Elder)Race", re.I)
 
 
-def usable(npc: dict, npcs: dict | None = None, _seen: frozenset = frozenset()) -> bool:
-    """No levelled actor and no Nordic one. A base that takes anything from a template (stats, inventory, spells)
-    is levelled unless the template is a base of `npcs` that is itself usable: a template outside them is taken
-    for what Skyrim's are, a levelled actor list (LvlBanditMelee1H)."""
+def usable(npc: dict, npcs: dict | None = None, _seen: frozenset = frozenset(), race_wanted: str | None = None) -> bool:
+    """No levelled actor and no Nordic one. A Nord actor serves only a person cast as a Nord (`race_wanted`, from the
+    place's demographics), never a person whose race the cast leaves to the pool. A base that takes anything from a
+    template (stats, inventory, spells) is levelled unless the template is a base of `npcs` that is itself usable: a
+    template outside them is taken for what Skyrim's are, a levelled actor list (LvlBanditMelee1H)."""
     t = str(npc.get("type") or npc.get("record") or "NPC_")
     race = str(npc.get("race_edid") or npc.get("race") or "")
     blob = f"{npc.get('edid', '')} " + " ".join(str(f.get("edid", "")) for f in npc.get("factions") or [])
-    if (t in ("LVLN", "LeveledNpc") or npc.get("nordic") or re.search(r"\bnord", race, re.I)
+    nord_cast = str(race_wanted or "").lower() == "nordrace"
+    if (t in ("LVLN", "LeveledNpc") or npc.get("nordic") or (re.search(r"\bnord", race, re.I) and not nord_cast)
             or re.search(r"corpse|bandit|dremora|draugr", blob, re.I)):
         return False
     if npc.get("race_edid") and not PERSON_RACE.match(str(npc["race_edid"])):
@@ -371,7 +373,7 @@ def usable(npc: dict, npcs: dict | None = None, _seen: frozenset = frozenset()) 
     tpl = npc.get("template")
     if tpl and npc.get("template_flags"):
         up = (npcs or {}).get(tpl)
-        return up is not None and tpl not in _seen and usable(up, npcs, _seen | {tpl})
+        return up is not None and tpl not in _seen and usable(up, npcs, _seen | {tpl}, race_wanted)
     return True
 
 
@@ -402,8 +404,8 @@ def base_pool(src, dec: dict, load) -> tuple[list, dict, list[str]]:
 
 
 class NoBase(ValueError):
-    """No usable base in the pool has the sex a person's identity names: the draft refuses, never builds them on the
-    other sex."""
+    """No usable base in the pool has the sex and race a person's identity names: the draft refuses, never builds them
+    on another sex or race."""
 
 
 def fits(npc: dict, want: dict | None) -> tuple[bool, bool]:
@@ -417,12 +419,15 @@ def fits(npc: dict, want: dict | None) -> tuple[bool, bool]:
 
 def base_picker(pool: list, npcs: dict, used: dict[str, int] | None = None):
     """pick(role, want=None): the usable base that best fits the role, the least used first. `want` (the person's
-    identity row) is honoured: only a base of its sex, and one of its race whenever the pool has one; NoBase when
-    the pool has no usable base of that sex."""
+    identity row, cast to the place's demographics) decides: only a base of its sex and its race; NoBase when the
+    pool has none, naming what to add (a source that holds one, in draft.people_from:
+    `python -m tools.places demographics actors <race> <sex>` lists them)."""
     used = {} if used is None else used
-    cands = sorted({r["base"] for _, r in pool if usable(npcs[r["base"]], npcs)})
+    keys = sorted({r["base"] for _, r in pool})
 
     def pick(role: str, want: dict | None = None, who: str = "a person") -> str | None:
+        rc = (want or {}).get("race")
+        cands = [k for k in keys if usable(npcs[k], npcs, race_wanted=rc)]
         if not cands:
             return None
         ok = [k for k in cands if fits(npcs[k], want)[0]]
@@ -430,6 +435,10 @@ def base_picker(pool: list, npcs: dict, used: dict[str, int] | None = None):
             raise NoBase(f"{who}: the identity is {want.get('sex')}, and no usable actor base in the pool is "
                          f"({', '.join(sorted({str(npcs[k].get('sex')) for k in cands}))} only): name a source with "
                          f"one in draft.people_from, or recast the person")
+        if rc and not any(fits(npcs[k], want)[1] for k in ok):
+            raise NoBase(f"{who}: the identity is a {want.get('sex') or ''} {rc}, and no usable actor base in the pool "
+                         f"is: name a source with one in draft.people_from (`python -m tools.places demographics "
+                         f"actors {rc}{' ' + want['sex'] if want.get('sex') else ''}`)")
         best = max(ok, key=lambda k: (fits(npcs[k], want)[1], role_score(npcs[k], role), -used.get(k, 0), k))
         used[best] = used.get(best, 0) + 1
         return best
@@ -450,7 +459,7 @@ def rebase(folk: list[dict], src_npcs: dict, pool: list, npcs: dict, who: dict[s
         b = p.get("base_from")
         want = who.get(p["id"])
         have = npcs.get(b) or src_npcs.get(b) if b else None
-        if b and not (b in src_npcs and not usable(src_npcs[b], src_npcs)) and \
+        if b and not (b in src_npcs and not usable(src_npcs[b], src_npcs, race_wanted=(want or {}).get("race"))) and \
                 (have is None or all(fits(have, want))):
             continue
         nb = pick(p.get("role") or "resident", want, p["id"])

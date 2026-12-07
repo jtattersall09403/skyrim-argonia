@@ -1287,6 +1287,37 @@ CREATE TABLE "region_people" (
   PRIMARY KEY ("region_id", "people")
 );
 
+-- Each region's people in 4E 201: every playable race's share of the people who live in it, with why and the lore
+-- it rests on (newworld/sources/demographics/regions.json; story/design/world/92-demographics.md). Shares sum to 1.
+CREATE TABLE "region_race" (
+  "region_id" TEXT NOT NULL REFERENCES "region"("id"),
+  "race_id" TEXT NOT NULL REFERENCES "race"("id"),
+  "share" REAL NOT NULL CHECK ("share" >= 0 AND "share" <= 1),
+  "why" TEXT NOT NULL,
+  "cites" TEXT NOT NULL,                 -- the lore and records the share rests on, space-separated
+  "statement_tier_id" TEXT NOT NULL REFERENCES "statement_tier"("id"),
+  PRIMARY KEY ("region_id", "race_id")
+);
+
+-- A place's demographics: the race of each of its people, designed when the place is researched (planned, from its
+-- region's shares and its own facts) or counted from its people as drafted (as-built). The place record's
+-- `demographics` (newworld/sources/research/places/*.json).
+CREATE TABLE "place_demographics" (
+  "place_id" TEXT NOT NULL PRIMARY KEY REFERENCES "place"("id"),
+  "basis" TEXT NOT NULL CHECK ("basis" IN ('planned', 'as-built')),
+  "reasoning" TEXT NOT NULL
+);
+
+-- How many of a place's people are of each race, and why they live there.
+CREATE TABLE "place_race" (
+  "place_id" TEXT NOT NULL REFERENCES "place_demographics"("place_id"),
+  "race_id" TEXT NOT NULL REFERENCES "race"("id"),
+  "count" INTEGER NOT NULL CHECK ("count" >= 0),
+  "why" TEXT,
+  "stray" TEXT,                          -- why the people as cast may differ from the count, where they do
+  PRIMARY KEY ("place_id", "race_id")
+);
+
 -- The cultures of a region's places and how many places each holds (generated from place; never authored).
 CREATE TABLE "region_culture" (
   "region_id" TEXT NOT NULL REFERENCES "region"("id"),

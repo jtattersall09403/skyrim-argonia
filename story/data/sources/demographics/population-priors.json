@@ -1,41 +1,52 @@
 {
-  "$schema": "community demographic priors, master plan §82 (r/ElderScrolls charts; image hashes recorded there)",
-  "confidence": "COMMUNITY_CONSENSUS",
-  "note": "Zone shares are rounded community estimates and do not sum cleanly; location-specific causal history overrides these priors (plan §82). Zones map to culture territories and anchor hinterlands.",
-  "derivedShares": "breton and orc are absent from the community charts; every zone row carries a derived 0.5 for both (grounding: Lore:Lilmoth, Hereguard Plantation as one of the few Breton settlements; no Black Marsh page exists for Orcs, so the weight is a trace). DERIVED, not community data.",
-  "provinceHeadline": { "argonian": 72, "dunmer": 10, "imperial": 8, "khajiit": 5, "nord": 2, "bosmer": 2, "altmer": 1, "redguard": 1 },
+  "about": "The priors a region's and a place's demographics start from (story/design/world/92-demographics.md). `zones`: community estimates of each race's share in seven zones of Black Marsh, at the scale of the zone's main city; each region of the new world gives its zone in newworld/sources/demographics/regions.json, and its own shares, reasoned from the lore and its places, are the plan. `kinds`: how much of its region's outsider share a place of each kind has, measured from Skyrim where Skyrim has the kind. Location-specific history always outranks a prior.",
+  "zones_source": {
+    "confidence": "COMMUNITY_CONSENSUS",
+    "what": "r/ElderScrolls demographic charts of Black Marsh, one per race for eight races (image hashes in 92-demographics.md section 2); the zones are named by their anchor cities. Rounded by race, so a row does not sum to 100.",
+    "derived": "Breton and Orc are absent from the charts: every zone carries a derived 0.5 for each (DERIVED, not community data). Bretons: Hereguard Plantation near Lilmoth is one of the few Breton settlements in Argonia (story/lore/lilmoth.md). Orcs: no Black Marsh home in the lore; an Orc smith worked in Lilmoth (story/lore/topics/loading-facts.md, fact.slug-shaping), so the weight is a trace of smiths and sellswords."
+  },
+  "province_headline": {"ArgonianRace": 72, "DarkElfRace": 10, "ImperialRace": 8, "KhajiitRace": 5, "NordRace": 2, "WoodElfRace": 2, "HighElfRace": 1, "RedguardRace": 1},
   "zones": {
-    "stormhold": { "argonian": 75, "dunmer": 22, "imperial": 2, "khajiit": 2, "nord": 7, "bosmer": 2, "altmer": 2, "redguard": 2, "breton": 0.5, "orc": 0.5 },
-    "thorn": { "argonian": 75, "dunmer": 20, "imperial": 2, "khajiit": 1, "nord": 3, "bosmer": 1, "altmer": 1, "redguard": 1, "breton": 0.5, "orc": 0.5 },
-    "helstrom": { "argonian": 97, "dunmer": 1, "imperial": 1, "khajiit": 1, "nord": 1, "bosmer": 1, "altmer": 1, "redguard": 1, "breton": 0.5, "orc": 0.5 },
-    "gideon": { "argonian": 70, "dunmer": 3, "imperial": 22, "khajiit": 6, "nord": 1, "bosmer": 1, "altmer": 1, "redguard": 3, "breton": 0.5, "orc": 0.5 },
-    "soulrest": { "argonian": 60, "dunmer": 1, "imperial": 13, "khajiit": 19, "nord": 1, "bosmer": 5, "altmer": 1, "redguard": 1, "breton": 0.5, "orc": 0.5 },
-    "archon": { "argonian": 79, "dunmer": 15, "imperial": 5, "khajiit": 0.5, "nord": 0.5, "bosmer": 0.5, "altmer": 0.5, "redguard": 0.5, "breton": 0.5, "orc": 0.5 },
-    "blackrose-lilmoth": { "argonian": 80, "dunmer": 3, "imperial": 7, "khajiit": 6, "nord": 0.5, "bosmer": 10, "altmer": 3, "redguard": 1, "breton": 0.5, "orc": 0.5 }
+    "stormhold": {"ArgonianRace": 75, "DarkElfRace": 22, "ImperialRace": 2, "KhajiitRace": 2, "NordRace": 7, "WoodElfRace": 2, "HighElfRace": 2, "RedguardRace": 2, "BretonRace": 0.5, "OrcRace": 0.5},
+    "thorn": {"ArgonianRace": 75, "DarkElfRace": 20, "ImperialRace": 2, "KhajiitRace": 1, "NordRace": 3, "WoodElfRace": 1, "HighElfRace": 1, "RedguardRace": 1, "BretonRace": 0.5, "OrcRace": 0.5},
+    "helstrom": {"ArgonianRace": 97, "DarkElfRace": 1, "ImperialRace": 1, "KhajiitRace": 1, "NordRace": 1, "WoodElfRace": 1, "HighElfRace": 1, "RedguardRace": 1, "BretonRace": 0.5, "OrcRace": 0.5},
+    "gideon": {"ArgonianRace": 70, "DarkElfRace": 3, "ImperialRace": 22, "KhajiitRace": 6, "NordRace": 1, "WoodElfRace": 1, "HighElfRace": 1, "RedguardRace": 3, "BretonRace": 0.5, "OrcRace": 0.5},
+    "soulrest": {"ArgonianRace": 60, "DarkElfRace": 1, "ImperialRace": 13, "KhajiitRace": 19, "NordRace": 1, "WoodElfRace": 5, "HighElfRace": 1, "RedguardRace": 1, "BretonRace": 0.5, "OrcRace": 0.5},
+    "archon": {"ArgonianRace": 79, "DarkElfRace": 15, "ImperialRace": 5, "KhajiitRace": 0.5, "NordRace": 0.5, "WoodElfRace": 0.5, "HighElfRace": 0.5, "RedguardRace": 0.5, "BretonRace": 0.5, "OrcRace": 0.5},
+    "blackrose-lilmoth": {"ArgonianRace": 80, "DarkElfRace": 3, "ImperialRace": 7, "KhajiitRace": 6, "NordRace": 0.5, "WoodElfRace": 10, "HighElfRace": 3, "RedguardRace": 1, "BretonRace": 0.5, "OrcRace": 0.5}
   },
-  "cultureZoneMap": {
-    "imperial-fringe": "gideon",
-    "dunmer-north": ["stormhold", "thorn"],
-    "mercantile-coast": ["soulrest", "blackrose-lilmoth"],
-    "argonian-settled": ["archon", "blackrose-lilmoth"],
-    "hist-heartland": "helstrom",
-    "imperial-penal-south": "blackrose-lilmoth",
-    "saxhleel-coast": "archon",
-    "naga-kur-deeps": "helstrom",
-    "pirate-freeholds": "soulrest"
-  },
-  "placeTypeOutsiderMultiplier": { "capital": 1.0, "port": 2.0, "border-town": 1.5, "village": 0.4, "camp": 0.1, "works": 0.8, "shrine": 0.3, "hist-village": 0.1 },
-  "placeTypeNote": "Modelling choice grounded in the fringe-versus-interior pattern (Lore:Black Marsh, Lore:Gideon, Lore:Stormhold); no source for the numbers. The Argonian share is the zone row's figure at capital scale; the other races split the rest in proportion to their row values. A place type multiplies that rest (capped at 100).",
-  "placeTypeOf": {
-    "note": "A place's type is read from its catalogue record's classification: the most specific key wins (type, then class/family, then class). A place matching no key takes multiplier 1.0.",
-    "type": { "port-town": "port", "neutral-free-port": "port", "legal-harbour-city": "port", "island-confluence-city": "port", "rebuilt-stilt-city": "port", "contested-ex-capital": "port", "hist-village": "hist-village" },
-    "family": {
-      "settlement/major-city": "capital", "settlement/free-port": "port",
-      "settlement/mixed-settlement": "border-town", "settlement/imperial-settlement": "border-town",
-      "settlement/dry-village": "village", "settlement/tribal-village": "village",
-      "settlement/water-village": "village", "settlement/outcast-settlement": "village",
-      "settlement/homestead": "village"
-    },
-    "class": { "camp": "camp", "works": "works", "sacred": "shrine" }
+  "kinds_source": "Skyrim measured (tools/places/skyrim_populations, its people at the start of a game with hostiles and Civil War spawns set aside, children and elders counted with their race): outsiders, everyone but Nords, are 0.53 of a city's people (375 people, all ten races), 0.24 of a town's (139, eight races), 0.41 of a village's, farm's, mill's, mine's or camp's (93, eight races) and 0.09 of a garrison's (77, six races). A weight is the kind's outsider share against a city's. Black Marsh's villages and camps are tribal and look inward (Lore:Black Marsh; story/lore/extrapolation/argonia-4e201-state.md section 4), so they take the earlier plan's lower weights; the rest follow Skyrim.",
+  "kinds": {
+    "city": {"weight": 1.0, "why": "The measure: a city has its region's full outsider share (Skyrim's cities have people of all ten races)."},
+    "town": {"weight": 0.45, "why": "Skyrim's towns: 0.24 outsiders against its cities' 0.53."},
+    "village": {"weight": 0.4, "why": "A tribal village looks inward: the earlier plan's village weight, under Skyrim's 0.77."},
+    "hamlet": {"weight": 0.4, "why": "As a village."},
+    "outpost": {"weight": 0.4, "why": "A watch post or waystation of the region's own people, as a village."},
+    "belvedere": {"weight": 0.4, "why": "A lookout house, as an outpost."},
+    "farm": {"weight": 0.4, "why": "A farm family, as a village."},
+    "homestead": {"weight": 0.4, "why": "A lone household, as a farm."},
+    "estate": {"weight": 0.4, "why": "A landholder's kin and tenants, as a farm."},
+    "ferry": {"weight": 0.4, "why": "A ferry family of the river, as a village."},
+    "lighthouse": {"weight": 0.4, "why": "A keeper's family, as a village."},
+    "station": {"weight": 0.8, "why": "A working platform hires specialists from anywhere, as a mine (Skyrim's mines: 0.6 outsiders)."},
+    "mine": {"weight": 0.8, "why": "Works hire labour from anywhere: Skyrim's mines are 0.6 outsiders; the earlier plan's works weight."},
+    "quarry": {"weight": 0.8, "why": "As a mine."},
+    "logging-camp": {"weight": 0.8, "why": "As a mine."},
+    "fort": {"weight": 0.17, "why": "Skyrim's garrisons: 0.09 outsiders against its cities' 0.53."},
+    "keep": {"weight": 0.17, "why": "As a fort."},
+    "prison": {"weight": 1.0, "why": "A prison's people come from every province that sent convicts, as a city's."},
+    "outlaw-camp": {"weight": 1.0, "why": "A pirate or smuggler crew takes anyone who can work a sail, as a city's mix (each crew's own record says so)."},
+    "cave": {"weight": 0.4, "why": "A cave lived in by a crew or a breed of the region, as a village."},
+    "tribal-camp": {"weight": 0.1, "why": "A tribe's own camp: the earlier plan's camp weight."},
+    "peak": {"weight": 0.1, "why": "A watcher of the region's own people, as a camp."},
+    "landmark": {"weight": 0.1, "why": "As a peak."},
+    "shipwreck": {"weight": 1.0, "why": "A crew of any people, as a city."},
+    "abandoned-village": {"weight": 0.1, "why": "Nobody lives in a ruin; scavengers are the region's own."},
+    "ayleid-ruin": {"weight": 0.1, "why": "As an abandoned village."},
+    "imperial-ruin": {"weight": 0.1, "why": "As an abandoned village."},
+    "kothringi-ruin": {"weight": 0.1, "why": "As an abandoned village."},
+    "lilmothiit-ruin": {"weight": 0.1, "why": "As an abandoned village."},
+    "velothi-ruin": {"weight": 0.1, "why": "As an abandoned village."},
+    "sunken-ruin": {"weight": 0.1, "why": "As an abandoned village."}
   }
 }
