@@ -1845,7 +1845,12 @@ def check_wildlife(ctx) -> list[str]:
     """Calm life round the place's ways in, as the world's ecology patch lays it (tools/newworld/ecology/approach.py)."""
     from tools.newworld.ecology import approach
     pdir = Path(ctx.get("place_dir") or B.PLACES / ctx.get("place_id", ""))
-    return approach.way_faults(pdir.name, pdir.parent, ctx.get("eco_plugin"))
+    eco = ctx.get("eco_plugin")
+    if not approach.laid(pdir.name, Path(eco) / "ecology" if eco else None):
+        NOTES.append(f"wildlife: waiting for the ecology-patch stage to lay {pdir.name}'s ways in "
+                     f"(tools/newworld/rebuild.sh run --patch ecology-patch); not judged on an older world file")
+        return []
+    return approach.way_faults(pdir.name, pdir.parent, eco)
 
 
 def check_levelled(ctx) -> list[str]:

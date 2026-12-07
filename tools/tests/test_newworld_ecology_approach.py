@@ -65,7 +65,7 @@ def _plugin(tmp_path, rows):
     (pl / "land/manifest.json").write_text(json.dumps({"grid": {"cx0": -5, "cells_x": 10, "cy_bottom": -5, "cy_top": 5}}))
     (pl / "ecology/actors.json").write_text(json.dumps({"actors": [{"name": "calm", "hostile": False},
                                                                    {"name": "foe", "hostile": True}]}))
-    (pl / "ecology/cy+000.jsonl").write_text("".join(json.dumps(dict(r, id="r")) + "\n" for r in rows))
+    (pl / "ecology/cy+000.jsonl").write_text("".join(json.dumps(dict(r, id="approach/camp/0,0/x/0")) + "\n" for r in rows))
     return pl
 
 
@@ -137,3 +137,12 @@ def test_way_faults_names_each_bare_way_in(tmp_path, monkeypatch):
     pl = _plugin(tmp_path, [{"actor": "calm", "x": 1000 - 75 * 70, "y": 1000, "hostile": False}])
     got = A.way_faults("camp", places, pl, v)
     assert len(got) == 1 and "its way in at 1500,1000" in got[0]   # 75 m from the arrival, 82 m from the threshold
+
+
+def test_a_world_file_before_the_rule_is_not_judged(tmp_path, monkeypatch):
+    """A place the approach rule has not laid yet (the stage not run since it landed) waits, never fails."""
+    places, shards = _place(tmp_path)
+    pl = _plugin(tmp_path, [])
+    (pl / "ecology/cy+000.jsonl").write_text(json.dumps({"actor": "calm", "x": 9e6, "y": 0, "id": "0,0/x/0"}) + "\n")
+    assert not A.laid("camp", pl / "ecology")
+    assert A.way_faults("camp", places, pl, _villages(tmp_path)) == []

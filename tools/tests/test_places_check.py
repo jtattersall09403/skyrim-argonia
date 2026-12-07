@@ -413,7 +413,8 @@ def broken(name):
         (root / "places/camp/approaches.json").write_text(json.dumps({"ways": []}))
         (root / "eco/ecology").mkdir(parents=True)
         (root / "eco/ecology/actors.json").write_text(json.dumps({"actors": [{"name": "calm", "hostile": False}]}))
-        (root / "eco/ecology/cy+000.jsonl").write_text(json.dumps({"actor": "calm", "hostile": False, "x": 9000.0, "y": 0.0}) + "\n")
+        (root / "eco/ecology/cy+000.jsonl").write_text(json.dumps({"actor": "calm", "hostile": False, "x": 9000.0, "y": 0.0,
+                                                                   "id": "approach/camp/0,0/x/0"}) + "\n")
         c["place_dir"], c["eco_plugin"] = root / "places/camp", root / "eco"
     elif name == "parity":
         next(r for r in c["dump"]["refs"] if r["fk"] == k(1))["flags"] = 0x800   # the hut hidden at the start

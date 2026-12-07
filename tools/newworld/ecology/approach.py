@@ -557,6 +557,14 @@ def faults(out: Path, places: Path = PLACES, villages: Path | None = None) -> li
     return res
 
 
+def laid(name: str, ecology: Path | None = None) -> bool:
+    """Whether the world's ecology as built holds the approach rule's rows of this place: a world file made before the
+    rule ran for it (a new place, or the rule not yet run) is not judged by the place's wildlife check, which waits."""
+    d = Path(ecology or Path(P.PLUGIN) / "ecology")
+    tag = f'"approach/{name}/'
+    return any(tag in f.read_text() for f in [*sorted(d.glob("cy*.jsonl")), *sorted((d / "critters").glob("cy*.jsonl"))])
+
+
 def way_faults(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list[str]:
     """One built place's ways in against the world's ecology as built (out/newworld/plugin/ecology): each way in has a
     calm animal within Skyrim's median nearest calm animal round its villages. A place drafted or moved since the
@@ -568,6 +576,8 @@ def way_faults(name: str, places: Path = PLACES, plugin: Path | None = None, vil
     acts = {a["name"]: a for a in json.loads((d / "actors.json").read_text())["actors"]}
     pts, _ = ways(name, places)
     reach = m["nearest_calm_m"] * U
+    if not laid(name, d):
+        return []
     calm = []
     for f in sorted(d.glob("cy*.jsonl")):
         for ln in f.read_text().splitlines():
