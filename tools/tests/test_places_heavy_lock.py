@@ -205,7 +205,7 @@ def test_a_settled_daemon_is_charged_what_it_holds_and_small_jobs_pass_a_head_th
     assert not HL.may_run(d, small, "build_db", q, True, time.time())
 
 
-def test_nothing_new_starts_while_the_machine_swaps_and_swapped_pages_are_owed(tmp_path, monkeypatch):
+def test_nothing_new_starts_while_the_machine_swaps_and_stale_swap_costs_nothing(tmp_path, monkeypatch):
     """2026-12-07 19:40: admission went by "available" while swap was full and 1,500 pages a second came back in."""
     from tools.places import heavy_lock as HL
     d = tmp_path
@@ -223,8 +223,8 @@ def test_nothing_new_starts_while_the_machine_swaps_and_swapped_pages_are_owed(t
     assert not ok and "swapping" in why
     monkeypatch.setattr(HL, "swap_in_rate", lambda: 0.0)
     assert HL._fits(d, "build_db")[0]                      # 4.0 - 1.0 owed - 1.0 reserve = 2.0 free
-    monkeypatch.setattr(HL, "tree_swap", lambda pid: 2.5 * HL.GB)   # 2.5 GB of it in swap: owed back
-    assert not HL._fits(d, "build_db")[0]
+    monkeypatch.setattr(HL, "tree_swap", lambda pid: 3.5 * HL.GB)   # stale swap that is not coming back costs nothing
+    assert HL._fits(d, "build_db")[0]
 
 
 def test_a_draft_runs_inside_the_lock():
@@ -243,3 +243,10 @@ def test_the_lowest_class_never_runs_while_what_the_play_machine_waits_on_waits_
     assert HL.may_run(d, low, "places draft", HL._entries(d, "queue"), True, time.time())
     (d / "running" / "0-1-9").write_text(json.dumps({"kind": "seed-forms ArgoniaQuests", "pid": 9, "cwd": "/x", "est": 1}))
     assert not HL.may_run(d, low, "places draft", HL._entries(d, "queue"), True, time.time())
+
+
+def test_a_waiter_follows_the_rule_as_it_stands_on_disk(tmp_path):
+    """2026-12-07 20:31: waiters started under an older rule kept it for half an hour after it changed."""
+    from tools.places import heavy_lock as HL
+    m = HL._rules()
+    assert hasattr(m, "_fits") and hasattr(m, "may_run") and HL._rules() is m   # reloaded only when the file changes

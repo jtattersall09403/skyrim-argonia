@@ -237,8 +237,9 @@ def _fits(d: Path, kind: str) -> tuple[bool, str]:
         est = UNMEASURED_GB * GB   # no measured run yet: admitted as the largest kind measured, never alone
     if not running:   # alone on the machine it runs, whatever its estimate: waiting could never make more room
         return True, f"{kind} runs alone"
-    # a running job is owed its growth, and every page it has in swap, which it will fault back into memory
-    owed = sum(max(tree_swap(e["pid"]), charge(e) - tree_rss(e["pid"])) for _, e in running)
+    # a running job is owed its growth; pages it left in swap cost nothing while they stay there (2026-12-07: 3.5 GB of
+    # an idle daemon's stale swap held three waiters for half an hour); pages coming back in gate by the swap-in rate
+    owed = sum(max(0.0, charge(e) - tree_rss(e["pid"])) for _, e in running)
     avail = mem_available()
     free = avail - owed - RESERVE
     rate = swap_in_rate()
@@ -273,6 +274,30 @@ def release_by() -> str:
     except OSError:
         return "?"
 
+
+_RULES: dict = {}
+
+
+def _rules():
+    """This module as its file stands now (reloaded when the file changes), so every waiter's poll follows the
+    admission rule as it is on disk, never the one it started under."""
+    import importlib.util
+    f = Path(__file__)
+    try:
+        st = f.stat().st_mtime_ns
+    except OSError:
+        return sys.modules[__name__]
+    if _RULES.get("mtime") != st:
+        try:
+            spec = importlib.util.spec_from_file_location("argonia_heavy_lock_rules", f)
+            m = importlib.util.module_from_spec(spec)
+            os.environ["ARGONIA_HEAVY_OWN"] = "1"
+            spec.loader.exec_module(m)
+            _RULES.update(mtime=st, mod=m)
+        except Exception:   # a half-written file mid-landing: keep the last good rule
+            return _RULES.get("mod") or sys.modules[__name__]
+    return _RULES["mod"]
+
 def acquire(kind: str) -> Path:
     """Wait to be admitted; return the running entry (the job counts as running while it exists)."""
     global WAITED
@@ -297,8 +322,9 @@ def acquire(kind: str) -> Path:
                 now = time.time()
                 q = [(f, e) for f, e in _entries(d, "queue") if f == ticket or now - f.stat().st_mtime < STUCK_S]
                 first = bool(q) and q[0][0] == ticket
-                ok, why = _fits(d, kind)
-                if may_run(d, ticket, kind, q, ok, now):
+                rules = _rules()   # the rule as it stands on disk now: a waiter started under an older one follows it
+                ok, why = rules._fits(d, kind)
+                if rules.may_run(d, ticket, kind, q, ok, now):
                     est = estimate(d, kind) or UNMEASURED_GB * GB
                     run = d / "running" / name
                     run.write_text(json.dumps({**me, "est": est, "t0": time.time(),
@@ -398,9 +424,18 @@ def main(argv=None) -> int:
     d = lock_dir()
     if a.cmd == "status":
         print(f"admission {VERSION} ({__file__}); available {mem_available() / GB:.1f} GB, reserve {RESERVE / GB:.1f} GB")
-        for s in ("running", "queue"):
-            for _, e in _entries(d, s) if (d / s).is_dir() else []:
-                print(f"{s}: {e['kind']} pid {e['pid']} in {e['cwd']}")
+        for _, e in _entries(d, "running") if (d / "running").is_dir() else []:
+            print(f"running: {e['kind']} pid {e['pid']} in {e['cwd']}: charged {charge(e) / GB:.1f} GB, holds "
+                  f"{tree_rss(e['pid']) / GB:.1f} GB, {tree_swap(e['pid']) / GB:.1f} GB in swap")
+        q = _entries(d, "queue") if (d / "queue").is_dir() else []
+        now = time.time()
+        for f, e in q:
+            ok, why = _fits(d, e["kind"])
+            waited = now - int(f.name.split("-")[1]) / 1e9
+            state = "runs at its next poll" if may_run(d, f, e["kind"], q, ok, now) else (
+                why if not ok else f"fits, but waits its turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}")
+            print(f"queue: {e['kind']} pid {e['pid']} (class {f.name[0]}, waited {waited:.0f} s): {state.split('; running:')[0]}")
+        print(f"swap: {swap_in_rate():.0f} pages a second coming back in (new work waits over {SWAPIN_MAX:.0f})")
         for k in sorted(set(estimates(d)) - {"_code"}):
             print(f"estimate {k}: {(estimate(d, k) or 0) / GB:.1f} GB (measured runs {estimates(d).get(k, [])})")
         return 0
