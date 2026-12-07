@@ -23,6 +23,9 @@ def test_causes_are_told_apart(tmp_path, monkeypatch):
     job(tmp_path, "pf", "infra/gpu-box/places_deploy.sh --preflight", "1", "places game-files check refused: the tree is not its commit\n")
     job(tmp_path, "cmq6", "tooling/check_my_quests.sh", "1", "questform: x\n" + table, cwd="/t")
     job(tmp_path, "land1", "make land", "1", "FAILED tests\n")
+    # a change refused for its own fault is the change's red, not a refusal to judge
+    job(tmp_path, "pg37", "bash tools/ArgoniaPlugin/plugin.sh pg-test pg37", "1",
+        "Unhandled exception. QuestForm+Refused: questform quest.pg.pg37: placement: door has no name\n")
     (tmp_path / "places-deploys.jsonl").write_text("".join(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                                                                         "esp_sha256": "e", "world_sha256": "w", "commit": "c"}) + "\n"
                                                              for _ in range(2)))
@@ -31,7 +34,7 @@ def test_causes_are_told_apart(tmp_path, monkeypatch):
     assert got["voided"] == ["rb1"] and got["refused before judging"] == ["pf"]
     assert len(got["play machine updated with the same game files"]) == 1
     fails = got["failed for the tool's own state"] + got["voided"] + got["refused before judging"]
-    assert "cmq5" not in fails and "land1" not in sum(got.values(), [])
+    assert "cmq5" not in fails and "pg37" not in fails and "land1" not in sum(got.values(), [])
     assert len(got["run again on the same commit"]) == 2   # three runs of one command on one commit
 
 

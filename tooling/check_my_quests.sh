@@ -13,6 +13,9 @@
 set -uo pipefail
 case "${1:-}" in -h|--help) sed -n 2,10p "$0"; exit 0 ;; esac
 main=${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}
+# at its first second, never after minutes of work: what it reads must be its own tree's
+[ "$(git rev-parse --show-toplevel)" != "$(cd "$main" && pwd -P)" ] \
+  || { echo "check_my_quests: refused at once: run it in your own worktree (tooling/worktree.sh <path>), not the main tree"; exit 2; }
 state=${ARGONIA_STATE:-$HOME/.argonia/state}
 py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
 ready=$state/seals/$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["build"])' "$state/ready.json" 2>/dev/null)

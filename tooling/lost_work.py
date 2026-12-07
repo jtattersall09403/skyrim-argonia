@@ -26,7 +26,9 @@ JOBS = Path(os.environ.get("JOBS_DIR", Path.home() / ".argonia/jobs"))
 STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia/state"))
 
 VOID = re.compile(r"moved under the (run|game files)|thrown away|nothing is ready", re.I)
-REFUSED = re.compile(r"refused:|not level with origin|is not its commit|could not be levelled|already running", re.I)
+# a tool refusing to judge (the tree, a lock), never a change refused for its own fault (QuestForm+Refused: ...)
+REFUSED = re.compile(r"(?:preflight|check|ready-build|deploy) refused|not level with origin|is not its commit|"
+                     r"could not be levelled|already running", re.I)
 TOOL = re.compile(r"can't open file|table it was judged from is not all green", re.I)
 # the shared test and the agents' own commands for it: the jobs whose verdicts this reads
 CHECKS = re.compile(r"ready_build|places_deploy|check_my_place|check_my_quests|plugin\.sh|pg-test")
