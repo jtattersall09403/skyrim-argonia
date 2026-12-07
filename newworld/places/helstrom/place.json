@@ -2680,14 +2680,6 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.SIGNWATCHPOLE",
-     "helstrom.SIGNWATCHROD"
-    ],
-    "why": "a banner's cross rod set through the top of its pole: still 0011 shows the banner hanging from the rod on the pole"
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.LOOK780PLACE",
      "helstrom.WINDOWLOOK780090"
     ],
@@ -2724,22 +2716,6 @@
      "helstrom.LOOK757PLACE"
     ],
     "why": "a chimney or round window set flush in its house's roof or wall by the flush tool: still 0006 shows the chimney standing on the roof's crown over the hearth, the window seated in the wall"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.LOOK7010000",
-     "helstrom.LOOK7020000"
-    ],
-    "why": "a banner's cross rod set through the top of its pole: still 0011 shows the banner hanging from the rod on the pole"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.SIGNMATKEEPERSPOLE",
-     "helstrom.SIGNMATKEEPERSROD"
-    ],
-    "why": "a banner's cross rod set through the top of its pole: still 0011 shows the banner hanging from the rod on the pole"
    },
    {
     "check": "overlap",
@@ -3680,10 +3656,10 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.LOOK8120000",
-     "helstrom.LOOK8130000"
+     "helstrom.LOOK001PLACE",
+     "helstrom.SIGNWARDENS1ROD"
     ],
-    "why": "a banner's cross rod set through the top of its pole, as at the Causeway Watch: the bend stall's banner hangs from the rod on its pole"
+    "why": "the Wardens' banner rod, let into its pole on open ground 2,500 units from the Hist's trunk, under the far edge of its crown; the outline shared is the crown's, overhead"
    }
   ],
   "accepted_faults": [
