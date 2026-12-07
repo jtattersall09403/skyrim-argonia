@@ -185,3 +185,4 @@
 {"item": "ask:new-game-face-then-name:seen", "state": "open", "evidence": "reopened: walk on 22e76652a: Done still asks the name (10689); the race text under Okeeh's name box (10721)", "at": "2026-12-07T22:39:30Z"}
 {"item": "ask:new-game-face-then-name:landed", "state": "open", "evidence": "reopened: walk on 22e76652a: Done still asks the name (10689); the race text under Okeeh's name box (10721)", "at": "2026-12-07T22:39:30Z"}
 {"item": "ask:new-game-face-then-name:deployed", "state": "open", "evidence": "reopened: walk on 22e76652a: Done still asks the name (10689); the race text under Okeeh's name box (10721)", "at": "2026-12-07T22:39:30Z"}
+{"item": "ask:opening-spells:seen", "state": "done", "evidence": "outpost-m13-m65-4 (22e76652a): nightblade at Okeeh gives Sludge (Destruction) and Clairvoyance (Illusion), the table's spells (still 11056)", "at": "2026-12-07T23:23:50Z"}
