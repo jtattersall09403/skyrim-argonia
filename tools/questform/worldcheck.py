@@ -76,7 +76,6 @@ def judge(rows: list[dict], start, nearest, route, blocker) -> list[str]:
 def reach_findings(forms: Path, out: Path, places: Path = PLACES) -> list[str]:
     import json
 
-    import numpy as np
 
     from tools.places import check as C
     from tools.places import quest_spots
