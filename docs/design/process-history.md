@@ -315,6 +315,7 @@ the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and pr
 - Our SKSE pack is stored under its content hash (`built-argonia-skse-<sha12>.tar`, local and the private cache), and a lane records its own with `stack.py record-built`; main's row moves only when the lane lands. A lane's pack written over the one name main records turned the shared test red (2026-12-07).
 - The shared test refuses a version while any pack of ours the update copies (argonia-skse, argonia-soundtrack) is neither here nor cached by its recorded hash (`stack.py packs-present` in places_deploy's preflight): an update failed on a pack only the legacy name held (2026-12-07).
 - The update copies the mods from a tree of its own at the ready commit (`stack.py stage --ready`), never the main working tree, which stopped it while main had moved on; every job but the shared test and the update stands first for the out-of-memory killer (OOMScoreAdjust 500), after the update was killed mid-copy (2026-12-07).
+- A stream is a connected viewer that is being sent a picture (over 2000 kbps out), never a viewer alone: a connection left open in Sunshine's or DCV's record read as the owner streaming while agents walked and filmed, and stopped their work (owner, 2026-12-07).
 
 ## Tried and found slow: do not go back to
 
