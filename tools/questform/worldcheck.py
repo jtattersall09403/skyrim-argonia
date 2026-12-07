@@ -128,8 +128,53 @@ def reach_findings(forms: Path, out: Path, places: Path = PLACES) -> list[str]:
                     scenes[sp] = str(e)
             S = scenes[sp]
             return None if isinstance(S, str) else S.blocker(eye, tgt)
-        found += judge(rows, start, nearest, lambda a, b: a is not None and R.solve(navs, pairs, a, b)["yes"], blocker)
+        reached = joined_from(start, R.neighbours(navs, pairs), joins(ctx, cen, navs)) if start is not None else set()
+        found += judge(rows, start, nearest, lambda a, b: b in reached, blocker)
     return found
+
+
+JOIN = 160.0      # a door, a ladder or trapdoor, or a room's arrival point joins every mesh triangle this near it
+MOVERS = ("door", "ladder", "trapdoor", "hatch", "xmarkerheading")
+
+
+def joins(ctx: dict, cen: dict, navs: dict) -> list[set]:
+    """Groups of triangles a player passes between other than by walking the mesh: every triangle near one load door,
+    ladder, trapdoor or hatch (activators that move the player) or arrival marker of a room is joined to the rest."""
+    import numpy as np
+    by_space: dict = {}
+    for k, c in cen.items():
+        by_space.setdefault(navs_space(navs, k[0]), []).append((k, c))
+    out = []
+    for o in ctx["dump"]["refs"]:
+        name = str(o.get("base_edid") or "").lower()
+        if not (o.get("door") or any(m in name for m in MOVERS)) or not o.get("pos"):
+            continue
+        sp = o.get("space")
+        cand = by_space.get(sp) or next((v for k, v in by_space.items() if str(k).endswith(str(sp))), [])
+        p = np.asarray(o["pos"][:3], float)
+        g = {k for k, c in cand if np.linalg.norm((c - p)[:2]) <= JOIN and abs(c[2] - p[2]) <= JOIN}
+        if len(g) > 1:
+            out.append(g)
+    return out
+
+
+def joined_from(start, adj: dict, groups: list[set]) -> set:
+    """Every triangle reached from start over the mesh's own joins and the groups."""
+    member: dict = {}
+    for i, g in enumerate(groups):
+        for t in g:
+            member.setdefault(t, []).append(i)
+    seen, todo = {start}, [start]
+    while todo:
+        t = todo.pop()
+        nxt = list(adj.get(t, {}))
+        for i in member.get(t, []):
+            nxt += list(groups[i])
+        for u in nxt:
+            if u not in seen:
+                seen.add(u)
+                todo.append(u)
+    return seen
 
 
 def navs_space(navs, fk):

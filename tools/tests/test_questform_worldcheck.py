@@ -42,3 +42,9 @@ def test_reach_judges_mesh_route_and_sight():
     out = W.judge(rows, "t0", lambda sp, pos, r: by_pos[tuple(pos)], lambda a, b: b != "t9",
                   lambda sp, eye, tgt: "a wall" if tgt[0] < 0 else None)
     assert [o.split(":")[0] for o in out] == ["FAIL q/far", "FAIL q/island", "FAIL q/walled"]
+
+
+def test_a_door_or_ladder_joins_a_patch_of_mesh():
+    adj = {"a": {"b": 0}, "b": {"a": 0}, "c": {}}
+    assert W.joined_from("a", adj, []) == {"a", "b"}
+    assert W.joined_from("a", adj, [{"b", "c"}]) == {"a", "b", "c"}
