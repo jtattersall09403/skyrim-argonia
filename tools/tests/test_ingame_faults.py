@@ -561,3 +561,15 @@ def test_teach_refuses_a_place_fault(env, tmp_path):
     F.add("town", 1, "a disc on its rim", places=places, stills=stills, **O)
     with pytest.raises(SystemExit):
         F.teach("town", "F001", "s.md", check="seat", places=places, repo=tmp_path)
+
+
+def test_unreachable_fault_needs_route_evidence(env, tmp_path):
+    places, stills = env
+    for what in ("the hold's door is unreachable on foot", "no way to the stair", "Blocked by a crate"):
+        with pytest.raises(SystemExit):
+            F.add("town", 1, what, places=places, stills=stills, **O)
+    ev = tmp_path / "route.txt"
+    ev.write_text("no: A is on an island of 12 triangles; the nearest it comes to B is 300 units off")
+    r = F.add("town", 1, "the hold's door is unreachable on foot", places=places, stills=stills, route_evidence=str(ev), **O)
+    assert r["id"] == "F001"
+    assert F.add("town", 3, "a disc on its rim", places=places, stills=stills, **O)["id"] == "F002"

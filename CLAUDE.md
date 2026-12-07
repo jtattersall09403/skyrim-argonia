@@ -23,6 +23,7 @@ collection xyf1u3 + FreeClimb, with our storyline, quests and factions built in 
 
 - Never commit a game or mod file, converted or not, decompiles, or secrets ([0003](docs/decisions/0003-nothing-shipped-that-players-do-not-own.md)); never bypass the no-assets guard.
 - Never make art, except music, which we make with Fal (owner, 2026-11-17), and the new art the owner approved, made only as [nw-art](docs/phases/nw-art.md) schedules it (owner, #94, 2026-11-30); Nordic pieces in places are judged case by case: keep what is nearly fine, prefer the Tropical Skyrim version, take an easy swap, never laboriously replace (owner, 2026-11-20; [0006](docs/decisions/0006-black-marsh-immersion-nothing-we-add-is-nordic.md) as amended).
+- Never judge in the game whether a way exists on foot: an in-game agent moves by console to beside the thing and walks only its last few steps and the act; "cannot reach / blocked" is recorded, and a place changed for it, only with `python -m tools.places reach` (or probe --mesh, playwalk) attached (owner, chat, 2026-12-07; [place-walk](.claude/skills/place-walk/SKILL.md)).
 - Never level anything against the player ([0035](docs/decisions/0035-nothing-is-levelled-against-the-player.md)).
 - Never update the pinned runtime outside a decision ([0002](docs/decisions/0002-one-pinned-skyrim-runtime.md)); never bypass DRM or ownership checks.
 - Never test in game yourself when the owner can: the lead posts an owner check on the issue it belongs to instead ([PLAN §2](docs/PLAN.md)).

@@ -248,6 +248,8 @@ end that does not meet.
 
 ## A failed check
 
+A reach failure is read from `python -m tools.places reach <place> --from A --to B` (yes with the route, or no with where the mesh ends), never from a walker's report of a thing it could not find a way to (`place-walk`, "Reaching a thing").
+
 The build's `streets`, `doors`, `navmesh` and `people` checks list a walk or patrol point off the network, a door off
 a path, an island. Full lists: `out/places/shards/<place_id>/check_failures/<check>.txt`; `python3 -m tools.places
 check <place_id> --reach [person]` says what is cut off from what. Mend the cause: a flight or ramp missing to an

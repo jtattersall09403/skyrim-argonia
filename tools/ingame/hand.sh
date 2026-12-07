@@ -2,10 +2,15 @@
 # One hand action on the play machine's running game and one still back: an agent's check worked by hand.
 #   hand.sh aerial <place>... [--from se]: each place seen whole from the air, in the game (tools/ingame/aerial.py)
 #   hand.sh <label> [hand.ps1 args...]    e.g. hand.sh menu -Keys ENTER ; hand.sh gate -Console 'player.getpos x'
+# The rule of every in-game move: go by console to beside the thing (player.setpos, coc), walk only its last few steps and
+# do the act (E, talk, pick, fight) by play. Never judge in the game whether a way exists on foot: that is settled outside
+# it by `python -m tools.places reach <place> --from A --to B` (or probe --mesh, playwalk); a fault "cannot reach / blocked"
+# is recorded only with that measurement (`faults add --route-evidence`), and a place changed for it only with it attached.
 # Refuses while the owner is streaming. The still lands at ~/.argonia/state/ingame-check/<NNN>-<label>.jpg with the
 # game's state line beside it (<NNN>-<label>.json) and burnt into a caption strip under it (tools/ingame/state.py) (never
 # in the repo: decision 0003). HAND_PUT=1 sends hand.ps1 to the machine first (once per session).
 set -euo pipefail
+case "${1:-}" in -h|--help|help) sed -n '2,12p' "$0"; exit 0 ;; esac
 # hand.sh inv <label> <ref>: the console's inventory of a reference as a still, the console closed again after it
 if [ "${1:-}" = inv ] && [ $# -eq 3 ]; then
   p=$("$0" "$2" -Console "prid $3|inv" -KeepConsole | tail -1); "$0" "$2-closed" -Keys TILDE >/dev/null

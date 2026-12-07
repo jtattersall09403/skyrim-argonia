@@ -135,6 +135,8 @@ To put newer work on the play machine, run step 1 again first.
 
 ## 7. The agent's walk
 
+The walker moves by console to beside each thing and walks only its last few steps and the act; whether a way exists on foot is measured by `python -m tools.places reach`, never judged by the walk (`place-walk`, "Reaching a thing").
+
 Before the owner sees a quest, an agent walks it in the deployed game by hand, as
 [agent-walks](../../../docs/design/agent-walks.md) "A quest's walk" sets out. The lane writes the walk plan from the
 read-back form, one row per stage: the stage with its journal entry and objective text, the player's action, the

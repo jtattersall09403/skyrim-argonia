@@ -50,6 +50,7 @@ read what is there. Rule on faults, never on taste: whether a look is liked is t
      stretched or smeared texture, dark specks.
    - **In-game stills also**: HUD prompt text under the crosshair (a prompt names what the player may activate: does
      it fit what is there?), and every fact of the caption line (cell, hour, facing, music) against what is seen.
+   - **Reach**: a still never shows that a way is missing on foot (a stair not found, a door not walked to). Do not rule "unreachable"; say what is seen and that the route is measured by `python -m tools.places reach`.
    - **Studio stills also**: a red capture-failed banner means the picture is not judged for its subject; the other
      faults in it still count.
 5. After the tiles, enlarge again: crop (PIL, in Bash) and enlarge 4x every fire, lamp, candle and hanging thing,

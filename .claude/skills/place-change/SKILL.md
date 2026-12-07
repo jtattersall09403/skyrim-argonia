@@ -10,6 +10,8 @@ changes (the lead continues it); a change is as narrow as it can be correct.
 
 ## By hand, or by the stage that owns it
 
+A door or a way is moved for reachability only with `python -m tools.places reach` showing no route attached; an in-game walker's report that it could not get to a thing is no such measurement (`place-walk`, "Reaching a thing").
+
 - A thing to move, turn, sink, prune, add or relabel is done by hand in the studio scene and `look commit`
   (`place-look`), by the recipe of the step that owns it (`place-site`, `place-adapt`, `place-story`).
 - A raise or lower of a seated thing (a door on its house, a box on a deck) is the seat's own `dz`: the studio's lift

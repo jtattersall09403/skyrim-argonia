@@ -137,6 +137,8 @@ shown apart and never failing; an entry that no longer matches a finding fails a
 
 ## A failure
 
+Whether a reach failure is real is read from `python -m tools.places reach` and the island report, never from a walk in the game (`place-walk`, "Reaching a thing").
+
 Each failure's full list is in `out/places/shards/<place_id>/check_failures/<check>.txt`; `check <place_id> --reach
 [person]` says what is cut off from what. Mend it at its cause, by the skill that owns it:
 

@@ -477,9 +477,27 @@ def refind(row: dict, what: str, item: str | None, check: str | None, tile: str 
                 or (check and tile and row.get("check") == check and row.get("tile") == tile)
                 or (norm(what) and norm(row.get("what")) == norm(what)))
 
+UNREACHABLE = re.compile(r"unreachable|not reachable|cannot reach|can'?t reach|can ?not be reached|blocked|no way (to|in|up|down|through|across)|"
+                         r"no route|no path|cut off|can'?t get (to|in|up|down|past)|cannot get (to|in|up|down|past)", re.I)
+
+
+def reach_evidence_needed(what: str, check: str | None, evidence_file: str | None) -> None:
+    """A fault of the kind "cannot reach / blocked / no way to" is recorded only with the route measurement attached
+    (`python -m tools.places reach`, probe --mesh, playwalk or the navmesh reader): whether a way exists on foot is never
+    judged in the game, whose walkers are unreliable route finders."""
+    if not UNREACHABLE.search(f"{what} {check or ''}"):
+        return
+    p = Path(evidence_file) if evidence_file else None
+    if p is None or not p.is_file() or not p.read_text().strip():
+        raise SystemExit("faults: this fault says something cannot be reached on foot. Whether a way exists is settled outside "
+                         "the game: run `python -m tools.places reach <place> --from <ref> --to <ref>` (or probe --mesh) and "
+                         "give its output as --route-evidence <file>; a walker's failure to find a way is no evidence.")
+
+
 def add(place: str, n: int, what: str, tile: str | None = None, item: str | None = None, check: str | None = None,
         places: Path = PLACES, stills: Path = STILLS, origin: str | None = None, evidence: str | None = None,
-        out: Path | None = None, also: list | None = None) -> dict:
+        out: Path | None = None, also: list | None = None, route_evidence: str | None = None) -> dict:
+    reach_evidence_needed(what, check, route_evidence)
     if origin not in ORIGINS or not evidence:
         raise SystemExit(f"faults: add needs --origin ({'|'.join(ORIGINS)}) and --origin-evidence")
     rows = read(place, places)
@@ -907,6 +925,8 @@ def main(argv: list[str]) -> int:
     a.add_argument("--what", required=True); a.add_argument("--owner-item"); a.add_argument("--check")
     a.add_argument("--quest", help="the quest or proving-ground station whose walk found it (a quest fault)")
     a.add_argument("--origin", required=True, choices=ORIGINS)
+    a.add_argument("--route-evidence", help="a file holding the route measurement (tools.places reach, probe --mesh) a fault of the "
+                   "kind unreachable / blocked / no way to must carry; never judged by a walk in the game")
     a.add_argument("--origin-evidence", required=True, help="what shows it: the commit and the row it cured, or the earlier still")
     sub.add_parser("deployed", help="record the places deploy of out/places/plugin (places_deploy.sh runs it)").add_argument(
         "--out", help="the folder whose places/plugin was laid (places_deploy.sh's staged copy)")
@@ -954,7 +974,7 @@ def main(argv: list[str]) -> int:
     if o.verb == "add":
         if (o.still is None) != o.unseen:
             raise SystemExit("faults add: give --still, or --unseen for a fault no still shows yet")
-        row = add(o.place, None if o.unseen else o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also)
+        row = add(o.place, None if o.unseen else o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also, route_evidence=o.route_evidence)
         if o.quest:
             rows = read(o.place)
             next(r for r in rows if r["id"] == row["id"])["quest"] = o.quest

@@ -20,6 +20,23 @@ deploy is the last step, for what needs the whole build (the far view, the compi
 start), and is followed by one whole walk of every place. The recipe for driving the game by
 hand, its rules and its tools is [agent-walks](../../../docs/design/agent-walks.md), read whole before a walk.
 
+## Reaching a thing
+
+The walk agent moves by console (`player.setpos`, `coc`) to beside the thing and walks only the last few steps and the
+act itself (E, talk, pick, fight) by play; walkers are poor route finders, so the walk is never the evidence that a way
+exists or does not. Whether a thing can be reached on foot is settled outside the game, from the place's built walking
+mesh and the collision floor under it:
+
+- `python -m tools.places reach <place> --from <ref|x,y,z> --to <ref|x,y,z>` answers yes with the route's length and
+  steepest step, or no with the island A is on and where the mesh ends nearest B. The studio's `probe --mesh` and
+  `playwalk`, and the navmesh and nif collision readers, give the same from the other side.
+- A fault of the kind "cannot reach / blocked / no way to" is recorded only with that output:
+  `python3 -m tools.ingame.faults add ... --route-evidence <file>` refuses it without. A walker's failure to find a way
+  is a still to read, never a fault.
+- A place agent changes a door, a stair or a way for reach only when the measurement shows no route; a route that
+  exists is left as it stands, and the walker is shown it.
+- `hand.sh --help` prints the rule.
+
 ## What only the game shows
 
 The studio is the place to build and to judge shape. The game adds what a studio still cannot stand in for, and a
