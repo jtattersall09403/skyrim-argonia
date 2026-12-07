@@ -24,10 +24,14 @@ HANDS = ("move", "turn", "tilt", "roll", "sink", "scale", "delete", "duplicate",
 
 def _opts(args: list[str], flags: dict) -> tuple[list[str], dict]:
     """Split positional words from --flags (flags: name -> takes a value). A value may follow its flag or be joined
-    to it with '=' (`--stand=-76030,44240`, the only way to pass a value that starts with '-')."""
+    to it with '=' (`--stand=-76030,44240`); a bare `--` ends the flags, so every word after it is positional
+    (`flush --why w -- <base> <target> -62081,46560`)."""
     pos, o, i = [], {}, 0
     while i < len(args):
         a = args[i]
+        if a == "--":
+            pos.extend(args[i + 1:])
+            break
         if a.startswith("--") and "=" in a and a[2:].split("=", 1)[0] in flags:
             k, v = a[2:].split("=", 1)
             o[k] = v if flags[k] else True
