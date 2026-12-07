@@ -159,7 +159,7 @@ player to hold), and the walk runs from its first stage to its end and stops onc
 seam). Owed quests that follow one another may be walked back to back by one walker in one game; an earlier quest
 is never walked to reach a later one. A walk again after a cure goes by console straight to the cured stage.
 
-The walk goes through the whole quest, start to end, as a place walk goes past its blocks (place-walk, "A block on the way"):
+The walk is taken in first person (place-walk, "The camera"), and goes through the whole quest, start to end, as a place walk goes past its blocks (place-walk, "A block on the way"):
 
 1. A fault that does not block is listed (`python3 -m tools.ingame.walkfilm fault "<what>"`) and the walk goes on.
 2. A fault that blocks is listed (`fault "<what>" --blocking`), then passed by console (`setstage`, `startquest`,

@@ -67,6 +67,13 @@ walk looks at each:
   still none, the walker films a slow full orbit of about a minute round the tree, the camera on it, under the walk's
   film name, so the owner can look himself, and says so in the row.
 
+## The camera
+
+A walk is taken in first person, whatever view the game starts in: `walk_ready.sh` puts the game into first person
+once it is loaded, and stills and films are first person. The walker switches to third person (`hand.sh ... -Cmd
+'view=third'`) only to judge something that needs it (the player's body or gear, the view through a door or in a tight
+room) and back to first (`view=first`) at once.
+
 ## Filming a walk
 
 A place's whole walk is filmed: its first walk, and the whole walk after a deploy (a re-check of a few faults is
