@@ -1,6 +1,7 @@
 {
- "about": "Skyrim's hall music (MUSCastle) against its town music (MUSTownTest's four town day tracks), measured by tools/newworld/music/traits.py from the owned game's files (hall.py relation). ratio: hall mean over town mean; lufs_gap: hall mean less town mean; hall_bass_share and hall_modes: the halls' own values.",
- "hall": {
+ "about": "Skyrim's hall music (MUSCastle) against its town music (MUSTownTest's four town day tracks), measured by tools/newworld/music/traits.py from the owned game's files (hall.py relation). ratio: room mean over town mean; lufs_gap: room mean less town mean; bass_share and modes: the room tracks' own values, held only where `rules` says so.",
+ "kind": "hall",
+ "room": {
   "mus_castle_imperial_01": {
    "seconds": 138.3,
    "lufs": -22.1,
@@ -103,11 +104,15 @@
   "high_share": 0.245
  },
  "lufs_gap": 2.45,
- "hall_bass_share": [
+ "bass_share": [
   0.56,
   0.695
  ],
- "hall_modes": [
+ "modes": [
   "minor"
- ]
+ ],
+ "rules": {
+  "bass": true,
+  "mode": true
+ }
 }

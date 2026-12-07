@@ -1,0 +1,164 @@
+{
+ "about": "Skyrim's tavern music (MUSTavern and MUSTavernB) against its town music (MUSTownTest's four town day tracks), measured by tools/newworld/music/traits.py from the owned game's files (hall.py relation). ratio: room mean over town mean; lufs_gap: room mean less town mean; bass_share and modes: the room tracks' own values, held only where `rules` says so.",
+ "kind": "tavern",
+ "room": {
+  "mus_tavern_01": {
+   "seconds": 181.1,
+   "lufs": -30.0,
+   "lra_lu": 3.0,
+   "centroid_hz": 369,
+   "onsets_per_s": 1.77,
+   "percussive": 0.092,
+   "bass_share": 0.105,
+   "high_share": 0.124,
+   "mode": "major",
+   "key": "Bb major",
+   "pulse_bpm": 57,
+   "quiet_share": 0.036,
+   "side_mid": 0.175
+  },
+  "mus_tavern_02": {
+   "seconds": 148.1,
+   "lufs": -29.6,
+   "lra_lu": 4.7,
+   "centroid_hz": 556,
+   "onsets_per_s": 2.28,
+   "percussive": 0.098,
+   "bass_share": 0.16,
+   "high_share": 0.369,
+   "mode": "major",
+   "key": "C major",
+   "pulse_bpm": 55,
+   "quiet_share": 0.051,
+   "side_mid": 0.284
+  },
+  "mus_tavern_03": {
+   "seconds": 201.3,
+   "lufs": -27.2,
+   "lra_lu": 5.7,
+   "centroid_hz": 242,
+   "onsets_per_s": 1.61,
+   "percussive": 0.276,
+   "bass_share": 0.34,
+   "high_share": 0.046,
+   "mode": "minor",
+   "key": "A minor",
+   "pulse_bpm": 55,
+   "quiet_share": 0.042,
+   "side_mid": 0.162
+  },
+  "mus_tavern_04": {
+   "seconds": 192.9,
+   "lufs": -25.6,
+   "lra_lu": 6.8,
+   "centroid_hz": 288,
+   "onsets_per_s": 0.96,
+   "percussive": 0.085,
+   "bass_share": 0.623,
+   "high_share": 0.253,
+   "mode": "minor",
+   "key": "G minor",
+   "pulse_bpm": 56,
+   "quiet_share": 0.091,
+   "side_mid": 0.171
+  },
+  "mus_tavern_05": {
+   "seconds": 190.3,
+   "lufs": -25.4,
+   "lra_lu": 3.6,
+   "centroid_hz": 299,
+   "onsets_per_s": 1.73,
+   "percussive": 0.196,
+   "bass_share": 0.422,
+   "high_share": 0.113,
+   "mode": "minor",
+   "key": "A minor",
+   "pulse_bpm": 81,
+   "quiet_share": 0.034,
+   "side_mid": 0.197
+  }
+ },
+ "town": {
+  "mus_town_day_01": {
+   "seconds": 226.1,
+   "lufs": -24.8,
+   "lra_lu": 11.8,
+   "centroid_hz": 523,
+   "onsets_per_s": 1.5,
+   "percussive": 0.092,
+   "bass_share": 0.074,
+   "high_share": 0.263,
+   "mode": "minor",
+   "key": "G minor",
+   "pulse_bpm": 89,
+   "quiet_share": 0.075,
+   "side_mid": 0.649
+  },
+  "mus_town_day_02": {
+   "seconds": 304.0,
+   "lufs": -25.4,
+   "lra_lu": 16.3,
+   "centroid_hz": 524,
+   "onsets_per_s": 2.02,
+   "percussive": 0.097,
+   "bass_share": 0.088,
+   "high_share": 0.257,
+   "mode": "major",
+   "key": "F major",
+   "pulse_bpm": 72,
+   "quiet_share": 0.168,
+   "side_mid": 0.62
+  },
+  "mus_town_day_03": {
+   "seconds": 244.8,
+   "lufs": -25.1,
+   "lra_lu": 12.5,
+   "centroid_hz": 414,
+   "onsets_per_s": 1.89,
+   "percussive": 0.074,
+   "bass_share": 0.128,
+   "high_share": 0.176,
+   "mode": "major",
+   "key": "E major",
+   "pulse_bpm": 89,
+   "quiet_share": 0.084,
+   "side_mid": 0.586
+  },
+  "mus_town_day_04": {
+   "seconds": 281.0,
+   "lufs": -24.7,
+   "lra_lu": 12.8,
+   "centroid_hz": 585,
+   "onsets_per_s": 1.04,
+   "percussive": 0.089,
+   "bass_share": 0.168,
+   "high_share": 0.332,
+   "mode": "minor",
+   "key": "Ab minor",
+   "pulse_bpm": 96,
+   "quiet_share": 0.073,
+   "side_mid": 0.686
+  }
+ },
+ "ratio": {
+  "seconds": 0.692,
+  "lra_lu": 0.357,
+  "centroid_hz": 0.686,
+  "onsets_per_s": 1.036,
+  "percussive": 1.698,
+  "side_mid": 0.311
+ },
+ "lufs_gap": -2.56,
+ "bass_share": [
+  0.105,
+  0.623
+ ],
+ "modes": [
+  "major",
+  "minor"
+ ],
+ "rules": {
+  "bass": false,
+  "mode": false
+ }
+}

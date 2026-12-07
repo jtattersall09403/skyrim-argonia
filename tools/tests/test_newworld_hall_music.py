@@ -8,12 +8,15 @@ from tools.places import room_music
 
 REPO = Path(__file__).resolve().parents[2]
 PIECES = json.loads((REPO / "newworld/sources/music/pieces.json").read_text())["pieces"]
-REL = json.loads(hall.RELATION.read_text())
+REL = json.loads(hall.relation_file("hall").read_text())
 
 
 def test_the_relationship_is_whole():
-    assert set(REL["ratio"]) == set(hall.RATIO) and REL["hall"] and REL["town"]
-    assert REL["hall_modes"] == ["minor"] and 0 < REL["hall_bass_share"][0] <= REL["hall_bass_share"][1] < 1
+    for kind, k in hall.KINDS.items():
+        rel = json.loads(hall.relation_file(kind).read_text())
+        assert set(rel["ratio"]) == set(k["ratio"]) and rel["room"] and rel["town"] and rel["kind"] == kind
+        assert rel["rules"] == {"bass": k["bass"], "mode": k["mode"]}
+    assert REL["modes"] == ["minor"] and 0 < REL["bass_share"][0] <= REL["bass_share"][1] < 1
 
 
 def test_hall_pieces_name_their_town_piece_and_level():

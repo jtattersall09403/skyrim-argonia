@@ -1,17 +1,17 @@
-"""Hall music: what a seat of rule plays inside, made from its town's music by Skyrim's measured relationship
-(docs/design/music.md "Hall music"; the exercise is the skill `hall-music`).
+"""Room music: what a seat of rule (hall) or a lodge (tavern) plays inside, made from its town's music by Skyrim's
+measured relationship (docs/design/music.md "Hall music", "Tavern music"; the exercise is the skill `hall-music`).
 
-Skyrim's walled cities play one town type in their houses, shops and streets (MUSTownTest) and one hall type in a
-jarl's hall (MUSCastle). The relationship between the two, trait by trait, is kept as numbers in
-newworld/sources/music/hall_relation.json; a hall piece of ours is briefed and picked so it stands to its own town's
-piece as Skyrim's halls stand to theirs.
+Skyrim's walled cities play one town type in their houses, shops and streets (MUSTownTest), one hall type in a jarl's
+hall (MUSCastle) and one tavern type in an inn (MUSTavern, MUSTavernB). The relationship of each room type to the
+town's, trait by trait, is kept as numbers in newworld/sources/music/<kind>_relation.json; a piece of ours is briefed
+and picked so it stands to its own town's piece as Skyrim's stand to theirs.
 
-    python3 -m tools.newworld.music.hall relation --hall <file>... --town <file>...
-                    measure Skyrim's hall and town tracks (the owned game's files, read from the player's archive into
+    python3 -m tools.newworld.music.hall relation [--kind hall|tavern] --room <file>... --town <file>...
+                    measure Skyrim's room and town tracks (the owned game's files, read from the player's archive into
                     the private folder) and write the relationship
-    python3 -m tools.newworld.music.hall target <town piece>
-                    the traits a hall piece of that town should have
-    python3 -m tools.newworld.music.hall fit <take> <town piece>
+    python3 -m tools.newworld.music.hall target [--kind K] <town piece>
+                    the traits a piece of that kind for that town should have
+    python3 -m tools.newworld.music.hall fit [--kind K] <take> <town piece>
                     each trait of a take against the target, and whether it passes
 
 Needs numpy and scipy (the tools' venv, ~/.argonia/venv). One file is measured at a time (about 0.5 GB at its peak).
@@ -23,9 +23,18 @@ import math
 import sys
 from pathlib import Path
 
-RELATION = Path(__file__).resolve().parents[3] / "newworld/sources/music/hall_relation.json"
-# traits that scale with the town piece: the hall's value is the town's times Skyrim's ratio
-RATIO = ("seconds", "lra_lu", "centroid_hz", "onsets_per_s", "percussive", "high_share")
+MUSIC = Path(__file__).resolve().parents[3] / "newworld/sources/music"
+# traits that scale with the town piece: the room's value is the town's times Skyrim's ratio. A hall is held to the
+# halls' bass share and mode too; a tavern's keys are mixed (two major, three minor) and its bass varies, so neither
+KINDS = {
+    "hall": {"ratio": ("seconds", "lra_lu", "centroid_hz", "onsets_per_s", "percussive", "high_share"), "bass": True, "mode": True},
+    "tavern": {"ratio": ("seconds", "lra_lu", "centroid_hz", "onsets_per_s", "percussive", "side_mid"), "bass": False, "mode": False},
+}
+RATIO = KINDS["hall"]["ratio"]
+
+
+def relation_file(kind: str) -> Path:
+    return MUSIC / f"{kind}_relation.json"
 TOLERANCE = 1.5          # a ratio trait passes within this factor of its target, either way
 TONAL = (0.2, 0.45)      # measure.distance from the town piece: kin, not a copy (Skyrim's halls: 0.29-0.34 from the
                          # town tracks in their own minor family; the project's floor for a distinct piece is 0.2)
@@ -43,41 +52,48 @@ def _mean(rows: list[dict], k: str) -> float:
     return sum(r[k] for r in rows) / len(rows)
 
 
-def relation(hall: list[str], town: list[str]) -> dict:
+TYPES = {"hall": "MUSCastle", "tavern": "MUSTavern and MUSTavernB"}
+
+
+def relation(room: list[str], town: list[str], kind: str = "hall") -> dict:
     from tools.newworld.music.traits import traits
-    h = {Path(f).stem: _row(traits(f)) for f in hall}
+    h = {Path(f).stem: _row(traits(f)) for f in room}
     t = {Path(f).stem: _row(traits(f)) for f in town}
     hr, tr = list(h.values()), list(t.values())
-    out = {"about": "Skyrim's hall music (MUSCastle) against its town music (MUSTownTest's four town day tracks), "
+    k = KINDS[kind]
+    out = {"about": f"Skyrim's {kind} music ({TYPES[kind]}) against its town music (MUSTownTest's four town day tracks), "
                     "measured by tools/newworld/music/traits.py from the owned game's files (hall.py relation). "
-                    "ratio: hall mean over town mean; lufs_gap: hall mean less town mean; hall_bass_share and "
-                    "hall_modes: the halls' own values.",
-           "hall": h, "town": t,
-           "ratio": {k: round(_mean(hr, k) / _mean(tr, k), 3) for k in RATIO},
+                    "ratio: room mean over town mean; lufs_gap: room mean less town mean; bass_share and modes: the "
+                    "room tracks' own values, held only where `rules` says so.",
+           "kind": kind, "room": h, "town": t,
+           "ratio": {x: round(_mean(hr, x) / _mean(tr, x), 3) for x in k["ratio"]},
            "lufs_gap": round(_mean(hr, "lufs") - _mean(tr, "lufs"), 2),
-           "hall_bass_share": [min(r["bass_share"] for r in hr), max(r["bass_share"] for r in hr)],
-           "hall_modes": sorted({r["mode"] for r in hr})}
+           "bass_share": [min(r["bass_share"] for r in hr), max(r["bass_share"] for r in hr)],
+           "modes": sorted({r["mode"] for r in hr}),
+           "rules": {"bass": k["bass"], "mode": k["mode"]}}
     return out
 
 
 def target(town: dict, rel: dict) -> dict:
-    out = {k: round(town[k] * rel["ratio"][k], 3) for k in RATIO}
-    out["bass_share_at_least"] = rel["hall_bass_share"][0]
-    out["mode"] = rel["hall_modes"][0] if len(rel["hall_modes"]) == 1 else rel["hall_modes"]
+    out = {k: round(town[k] * v, 3) for k, v in rel["ratio"].items()}
+    if rel["rules"]["bass"]:
+        out["bass_share_at_least"] = rel["bass_share"][0]
+    if rel["rules"]["mode"]:
+        out["mode"] = rel["modes"][0] if len(rel["modes"]) == 1 else rel["modes"]
     out["lufs_over_town"] = rel["lufs_gap"]
     return out
 
 
 def fit(take: dict, town: dict, distance: float, rel: dict) -> dict:
     """Each trait's factor off its target (1 is on it), the score (the sum of their logs, smaller is nearer) and the
-    traits that fail: a ratio trait more than TOLERANCE off, the bass share under the halls', a mode not theirs, a
-    tonal distance from the town piece outside TONAL."""
+    traits that fail: a ratio trait more than TOLERANCE off, where the kind holds them the bass share under the room
+    tracks' and a mode not theirs, a tonal distance from the town piece outside TONAL."""
     tg = target(town, rel)
-    off = {k: round(take[k] / tg[k], 2) if tg[k] else 0.0 for k in RATIO}
+    off = {k: round(take[k] / tg[k], 2) if tg[k] else 0.0 for k in rel["ratio"]}
     fails = [k for k, v in off.items() if not (1 / TOLERANCE <= v <= TOLERANCE)]
-    if take["bass_share"] < tg["bass_share_at_least"]:
+    if rel["rules"]["bass"] and take["bass_share"] < tg["bass_share_at_least"]:
         fails.append("bass_share")
-    if take["mode"] not in rel["hall_modes"]:
+    if rel["rules"]["mode"] and take["mode"] not in rel["modes"]:
         fails.append("mode")
     if not TONAL[0] <= distance <= TONAL[1]:
         fails.append("tonal_distance")
@@ -94,13 +110,17 @@ def measure_pair(take_file: str, town_file: str) -> tuple[dict, dict, float]:
 
 
 def main(argv: list[str]) -> int:
+    kind = "hall"
+    if "--kind" in argv:
+        i = argv.index("--kind")
+        kind, argv = argv[i + 1], argv[:i] + argv[i + 2:]
     if argv[:1] == ["relation"]:
-        hall = argv[argv.index("--hall") + 1:argv.index("--town")]
+        room = argv[argv.index("--room") + 1:argv.index("--town")]
         town = argv[argv.index("--town") + 1:]
-        RELATION.write_text(json.dumps(relation(hall, town), indent=1) + "\n")
-        print(RELATION)
+        relation_file(kind).write_text(json.dumps(relation(room, town, kind), indent=1) + "\n")
+        print(relation_file(kind))
         return 0
-    rel = json.loads(RELATION.read_text())
+    rel = json.loads(relation_file(kind).read_text())
     if argv[:1] == ["target"]:
         from tools.newworld.music.traits import traits
         print(json.dumps(target(_row(traits(argv[1])), rel)))

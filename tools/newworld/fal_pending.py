@@ -30,8 +30,9 @@ MUSIC = REPO / "newworld/sources/music"
 SOUND = REPO / "newworld/sources/soundscape"
 BUCKET = "s3://argonia-private-050977237313"
 ROUND = f"{BUCKET}/nw/music/round6/"
-TAKES = {"city music": 2, "town music": 1, "hall music": 2}   # a city matters most: two candidates, picked by the measures;
-# a hall's type holds two tracks, as Skyrim's MUSCastle does: two hall pieces, each picked from its own two takes
+TAKES = {"city music": 2, "town music": 1, "hall music": 2, "tavern music": 2}   # a city matters most: two candidates,
+# picked by the measures; a hall's or tavern's type holds several tracks, as Skyrim's MUSCastle and MUSTavern do: each
+# piece picked from its own two takes
 FLOOR = 0.2   # the least distance (music/measure.py) from every exploring piece of its region for a place piece to count as distinct
 MANIFEST = MUSIC / "manifest.json"
 
@@ -110,7 +111,7 @@ def pick(only=None):
                     ms[tk] = measure(f, ROUND + f.name)
                 if not ms:
                     continue
-                if music and p["role"] == "hall music":
+                if music and p["role"] in ("hall music", "tavern music"):
                     best = hall_pick(p, ms, tks, t)
                     dest = f"{BUCKET}/nw/music/ours/{p['id']}.mp3"
                 elif music:
@@ -144,8 +145,8 @@ def pick(only=None):
 
 
 def hall_pick(p, ms, tks, t):
-    """A hall piece's take: the one that stands to its town's piece as Skyrim's halls stand to theirs (music/hall.py
-    fit): a take with no failing trait first, then the smallest score."""
+    """A hall or tavern piece's take: the one that stands to its town's piece as Skyrim's halls or taverns stand to
+    theirs (music/hall.py fit --kind): a take with no failing trait first, then the smallest score."""
     town, key = t / f"{p['town_piece']}.mp3", f"{BUCKET}/nw/music/ours/{p['town_piece']}.mp3"
     if not town.exists() and s3("cp", key, str(town)).returncode:
         sys.exit(f"{p['id']}: its town piece {key} is not in the bucket")
@@ -153,7 +154,7 @@ def hall_pick(p, ms, tks, t):
     fits = {}
     for tk in tks:
         f = t / f"{p['id']}-{tk}.mp3"
-        r = subprocess.run([str(py), "-m", "tools.newworld.music.hall", "fit", str(f), str(town)], cwd=REPO,
+        r = subprocess.run([str(py), "-m", "tools.newworld.music.hall", "fit", "--kind", p["role"].split()[0], str(f), str(town)], cwd=REPO,
                            capture_output=True, text=True)
         fits[tk] = json.loads(r.stdout)
         print(f"{p['id']} {tk}: score {fits[tk]['score']}, fails {fits[tk]['fails'] or 'none'}")
