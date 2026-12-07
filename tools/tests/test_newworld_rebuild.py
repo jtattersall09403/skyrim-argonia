@@ -1316,3 +1316,15 @@ def test_the_small_worlds_cut_reads_what_no_stage_of_it_makes_as_absent(tmp_path
              py=sys.executable)
     miss = R.missing_outputs(t, [{"stage": "a", "state": "stale"}])
     assert len(miss) == 1 and "elsewhere.json" in miss[0] and "no stage writes it" in miss[0]
+
+
+def test_a_run_waits_its_turn_rather_than_refusing(monkeypatch, tmp_path):
+    """A place job running, then the tree behind: the run waits, levels the tree, and goes on."""
+    seen = iter([["123: python -m tools.places build x"], [], []])
+    monkeypatch.setattr(R, "others_running", lambda: next(seen))
+    behind = iter(["2", "0"])
+    monkeypatch.setattr(R, "_git", lambda repo, *a: type("G", (), {"returncode": 0, "stdout": next(behind) if a[0] == "rev-list" else ""})())
+    levelled = []
+    tree = type("T", (), {"repo": tmp_path})()
+    R.wait_turn(tree, poll=0.0, level=lambda: levelled.append(1))
+    assert levelled == [1]

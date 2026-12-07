@@ -1707,6 +1707,8 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
         print(held, file=sys.stderr)
         return 2
     try:
+        if check_first and tree.stages is STAGES:
+            wait_turn(tree)
         if check_first:
             print("preflight")
             if not print_preflight(preflight(tree, [r for r in rows if not patch or r["stage"] in todo or r["state"] in ("base", "broken")])):
@@ -1725,6 +1727,36 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
     if tree.regenerate_base and not doc["red"] and not doc["not_run"]:
         print(f"the owner asked for the province's ground to be made again: the new base is pinned ({pin_base(tree)})")
     return 1 if doc["red"] else 0
+
+
+TURN_POLL_S = 10.0
+
+
+def wait_turn(tree: Tree, poll: float = TURN_POLL_S, level=None) -> None:
+    """Before the preflight, wait for the run's turn rather than refuse it: while a place build, finalise, check or
+    stage tool runs (others_running) the run waits for it to end, and while the main tree is behind origin/main it is
+    brought level by its own tool (tooling/level_main.sh) between those jobs. What it waits for is printed when it
+    changes."""
+    import time
+    level = level or (lambda: subprocess.run([str(tree.repo / "tooling/level_main.sh")], cwd=tree.repo, capture_output=True))
+    said = None
+    while True:
+        busy = others_running()
+        behind = "0"
+        if not busy:
+            if _git(tree.repo, "fetch", "--quiet", "origin", "main").returncode == 0:
+                behind = _git(tree.repo, "rev-list", "--count", "HEAD..origin/main").stdout.strip()
+                if behind != "0":
+                    level()
+                    behind = _git(tree.repo, "rev-list", "--count", "HEAD..origin/main").stdout.strip()
+        if not busy and behind == "0":
+            return
+        why = ("waiting for: " + "; ".join(b.split(":", 1)[0] + ":" + b.split(":", 1)[1][:90] for b in busy[:3])) if busy \
+            else f"waiting for the main tree to be levelled ({behind} commits behind)"
+        if why != said:
+            print(f"turn: {why}", flush=True)
+            said = why
+        time.sleep(poll)
 
 
 @contextlib.contextmanager
