@@ -255,7 +255,7 @@ def main(argv=None) -> int:
         for s in ("running", "queue"):
             for _, e in _entries(d, s) if (d / s).is_dir() else []:
                 print(f"{s}: {e['kind']} pid {e['pid']} in {e['cwd']}")
-        for k in sorted((set(SEED_GB) | set(estimates(d))) - {"_code"}):
+        for k in sorted(set(estimates(d)) - {"_code"}):
             print(f"estimate {k}: {(estimate(d, k) or 0) / GB:.1f} GB (measured runs {estimates(d).get(k, [])})")
         return 0
     if a.cmd == "bound":
