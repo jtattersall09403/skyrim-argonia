@@ -13,7 +13,7 @@
 #   3. The mods and the game profile, when mods/dependencies.json changed since the play machine's last update.
 #   4. The world file and its map, when the world file changed since the map was last made: the map made again on it (the
 #      map alone, never the far landscape), then the world file sent (lod.sh send: each file only when the machine's
-#      copy differs); the places' lay reads the world file back from the game's Data folder.
+#      copy differs); the places' copy reads the world file back from the game's Data folder.
 #   5. The places, quests, scenes, scripts and faces of the ready version (only files that differ), then the game is
 #      started and checked to reach its main menu.
 #   6. The far landscape (LOD) is never built or copied here: it is made once at the very end.
@@ -21,11 +21,12 @@
 set -uo pipefail
 # the play machine waits on this: its heavy steps go ahead of every waiting lane step (tools/places/heavy_lock.py)
 export ARGONIA_HEAVY_PRIORITY=1
+self=$(readlink -f "$0")   # this file, read for --help before the cd below moves the relative path elsewhere
 repo=${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}; cd "$repo" || exit 1
 gpu=$repo/infra/gpu-box
 state=${ARGONIA_STATE:-$HOME/.argonia/state}
 dry=0; [ "${1:-}" = --dry-run ] && dry=1
-case "${1:-}" in -h|--help) sed -n '2,19p' "$0"; exit 0 ;; esac
+case "${1:-}" in -h|--help) sed -n '2,/^set -uo/p' "$self" | sed '$d'; exit 0 ;; esac
 log=$(mktemp); summary=()
 say() { summary+=("$1"); }
 finish() { echo; echo "Summary:"; for s in "${summary[@]}"; do echo "  - $s"; done; rm -f "$log"
