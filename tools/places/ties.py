@@ -5,6 +5,7 @@ tools/newworld/tiesdb.py), naming both places; the promise list of either place 
 end meets it. The travel network's routes (travel_route) are ties of their own and are never repeated here.
 
   python -m tools.places ties <place_id>     the ties touching the place, at either end, with what each end owes
+  python -m tools.places ties --sources <tie id>...   each tie with the words of every record it rests on
   python -m tools.places ties --check        the source's faults, and every person of a people source whose words
                                              name another place with no tie for that pair (a tie said at one end
                                              only) and no row of not_ties.jsonl ({person, place, why}) saying why
@@ -86,7 +87,7 @@ def unrecorded(path: Path | None = None, people: Path = PEOPLE, db: Path = DB, n
     return out
 
 
-def faults(path: Path | None = None, db: Path = DB) -> list[str]:
+def faults(path: Path | None = None, db: Path = DB, people: Path = PEOPLE) -> list[str]:
     places = {r["id"] for r in jsonl(db / "place.jsonl")}
     persons = {r["id"]: r.get("place_id") for r in jsonl(db / "person.jsonl")}
     bad, seen = [], set()
@@ -110,7 +111,61 @@ def faults(path: Path | None = None, db: Path = DB) -> list[str]:
                 bad.append(f"tie {tid}: person {pid} is not in a people source")
             elif persons and persons[pid] not in (t.get("home"), t.get("other")):
                 bad.append(f"tie {tid}: person {pid} lives at {persons[pid]}, neither end")
+        if places:
+            for s in t.get("said") or []:
+                if source_text(s, db, people) is None:
+                    bad.append(f"tie {tid}: said {s} points to no record")
     return bad
+
+
+QUESTS = ROOT / "newworld" / "story" / "quests" / "main"
+
+
+def source_text(said: str, db: Path = DB, people: Path = PEOPLE) -> str | None:
+    """The record words a tie's `said` key points to: a place note's text, a place give's detail, a person's trade and
+    notes (one note when the key gives its aspect), or a quest record's path and the part named; None when the key
+    points to nothing."""
+    kind, _, rest = said.partition(":")
+    if kind == "place_note":
+        place, _, aspect = rest.partition("/")
+        return next((n["text"] for n in jsonl(db / "place_note.jsonl")
+                     if n.get("place_id") == place and n.get("aspect_id") == aspect), None)
+    if kind == "place_give":
+        place, _, seq = rest.partition("/")
+        return next((f"{g['give_kind_id']}: {g['detail']}" for g in jsonl(db / "place_give.jsonl")
+                     if g.get("place_id") == place and str(g.get("seq")) == seq), None)
+    if kind == "person":
+        pid, _, aspect = rest.partition("/")
+        f = people / f"{pid.split('.')[0]}.json"
+        doc = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        p = next((x for x in doc.get("people") or [] if x.get("id") == pid), None)
+        if p is None:
+            return None
+        notes = [n for n in p.get("notes") or [] if not aspect or n.get("aspect") == aspect]
+        if aspect in ("trade", "") or not notes:
+            notes = [{"aspect": "trade", "text": p.get("trade") or ""}] + notes
+        return f"{p.get('name')}: " + " ".join(f"[{n['aspect']}] {n['text']}" for n in notes)
+    if kind == "quest":
+        f, _, part = rest.partition("/")
+        return f"newworld/story/quests/main/{f} ({part})" if (QUESTS / f).exists() else None
+    return None
+
+
+def sources(tie_ids: list[str], path: Path | None = None) -> int:
+    """Each tie with the words of every record it rests on, for a reader to check it against."""
+    rows = {t["id"]: t for t in ties(path)}
+    for tid in tie_ids:
+        t = rows.get(tid)
+        if t is None:
+            print(f"{tid}: no such tie")
+            continue
+        print(f"## {t['id']} [{t['kind']}] who: {t['who']}; home {t['home']}, other {t['other']}")
+        for k in ("tie", "home_owed", "other_owed", "open"):
+            if t.get(k):
+                print(f"  {k}: {t[k]}")
+        for s in t["said"]:
+            print(f"  > {s}: {source_text(s) or 'NOTHING: the key points to no record'}")
+    return 0
 
 
 def show(place_id: str, path: Path | None = None) -> int:
@@ -133,7 +188,10 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places ties")
     ap.add_argument("place_id", nargs="?")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--sources", nargs="+", metavar="TIE_ID", help="each tie with the words of the records it rests on")
     a = ap.parse_args(argv)
+    if a.sources:
+        return sources(a.sources)
     if a.check:
         bad = faults() + unrecorded()
         for b in bad:

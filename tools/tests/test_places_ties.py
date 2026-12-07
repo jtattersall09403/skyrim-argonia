@@ -56,11 +56,12 @@ def test_unrecorded_lists_a_person_speaking_of_another_place_until_tied_or_said_
 
 
 def test_faults(world):
-    db, _, src = world
-    assert T.faults(src, db) == []
-    jl(src, [TIE, dict(TIE, other="town", kind="visits", people=["town.Z"], home_owed="")])
-    bad = "\n".join(T.faults(src, db))
-    for want in ("id twice", "no home_owed", "kind 'visits'", "same place", "town.Z is not in a people source"):
+    db, people, src = world
+    assert T.faults(src, db, people) == []
+    jl(src, [TIE, dict(TIE, other="town", kind="visits", people=["town.Z"], home_owed="", said=["place_note:town/x"])])
+    bad = "\n".join(T.faults(src, db, people))
+    for want in ("id twice", "no home_owed", "kind 'visits'", "same place", "town.Z is not in a people source",
+                 "said place_note:town/x points to no record"):
         assert want in bad
 
 
@@ -78,3 +79,12 @@ def test_the_loader_writes_both_tables(world):
     tiesdb.load(W(), world[2])
     assert [t for t, _ in rows] == ["place_tie", "place_tie_person"]
     assert rows[0][1]["said"] == "person:town.A" and rows[1][1] == {"tie_id": TIE["id"], "person_id": "town.A"}
+
+
+def test_sources_give_the_record_words(world):
+    db, people, _ = world
+    jl(db / "place_note.jsonl", [{"place_id": "ruin", "aspect_id": "hooks", "text": "A warden's fire at dusk."}])
+    assert T.source_text("place_note:ruin/hooks", db, people) == "A warden's fire at dusk."
+    assert "warden on turn at Loria" in T.source_text("person:town.A", db, people)
+    assert "[backstory] She was born" in T.source_text("person:town.A/backstory", db, people)
+    assert T.source_text("place_note:ruin/look", db, people) is None
