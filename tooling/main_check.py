@@ -10,10 +10,11 @@ tick) with its lane (the commit's subject), its sha and the failing check's line
 forward as a new small lane. Nothing here builds a place, a plugin or world data. Last it runs each place's draft
 check on the head, so the place rows it keeps are current for the next lane (tools/places/draft/rowcache.py).
 
-After the lane check it also looks for faults that otherwise show only when a place is built for the play machine:
-every drafted place's promise list against the quests' current words (about 3 seconds in all), and, for a place whose
-people or streets files changed since the last green check, `tools.places check <place> --only people,streets` on the
-place as last built (about 2 minutes). Each failing place gets one notice; a clean run says nothing.
+After the lane check it also checks every drafted place's promise list against the quests' current words (about 3
+seconds in all); each failing place gets one notice. A place's own checks are the shared test's (tooling/ready_build.sh,
+every place before an update), never repeated here. Its one heavy step, warming the place rows of the places changed
+since the last green check, goes through the machine's memory admission at the lowest class: never beside what the
+play machine waits on, never while the machine swaps.
 """
 from __future__ import annotations
 
@@ -46,7 +47,6 @@ def notice(what: str) -> None:
         w.write(json.dumps({"at": f"{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ}", "by": "main_check", "what": what}) + "\n")
 
 
-PEOPLE_STREETS = ("people.jsonl", "paths.jsonl", "streets.md")
 IGNORED = ("timelog", "STATE", "edits/", "agent-edits/")
 
 
@@ -83,13 +83,13 @@ PROMISES = ("import json,sys\nfrom tools.places import promises\n"
 
 
 def place_checks(tree: Path, last: str, head: str, run=subprocess.run, now=None) -> int:
-    """Promise lists of every drafted place and people/streets of the places whose rows changed; one notice each
-    failing place. Returns the number of failing places. Never raises: it must not hold a landing's check."""
+    """Promise lists of every drafted place (about 3 seconds); one notice each failing place. Returns the number of
+    failing places. Never raises: it must not hold a landing's check. A place's own checks (people, streets and the
+    rest) are the shared test's, which runs every place's checks before an update (tooling/ready_build.sh)."""
     import time
     now = now or time.time
     t0, bad = now(), 0
     try:
-        changed = changed_places(last, head)
         allf = run_json(tree, "import json\nfrom tools.places import promises_all\nprint(json.dumps(promises_all.all_faults()))", "-")
         if isinstance(allf, dict):   # main's own faults: a landing is held only for faults it brings (land_gate.py)
             STATE.mkdir(parents=True, exist_ok=True)
@@ -105,20 +105,6 @@ def place_checks(tree: Path, last: str, head: str, run=subprocess.run, now=None)
                        f"({len(faults)} faults; first: {' | '.join(f[:160] for f in faults[:3])}); touched since the "
                        f"last green check by: {commits_touching(last, head, pid)}; a new small lane fixes it "
                        f"[{now() - t0:.0f} s]")
-        for pid, files in sorted(changed.items()):
-            if not any(f in PEOPLE_STREETS for f in files):
-                continue
-            t1 = now()
-            r = run(["nice", "-n", "10", venv_python(), "-m", "tools.places", "check", pid, "--only",
-                     "people,streets"], cwd=REPO, capture_output=True, text=True)
-            if r.returncode != 0:
-                bad += 1
-                lines = [ln.strip() for ln in (r.stdout + r.stderr).splitlines()
-                         if ln.strip() and ("RED" in ln or "FAIL" in ln or "off" in ln)][:4]
-                notice(f"place {pid}: the people or streets check fails on the place as last built "
-                       f"({' | '.join(l[:160] for l in lines) or (r.stdout + r.stderr)[-300:]}); touched since the "
-                       f"last green check by: {commits_touching(last, head, pid)}; a new small lane fixes it "
-                       f"[{now() - t1:.0f} s]")
     except Exception as e:  # never blocks
         print(f"main_check: place checks stopped: {e}")
     print(f"main_check: place checks {bad} failing, {now() - t0:.0f} s")
@@ -159,15 +145,18 @@ def main() -> int:
             notice(f"main is red at {head[:9]} but no one commit alone: {out[-400:]}")
             return 1
         finally:
-            warm(tree)
+            warm(tree, changed_places(last, head))
             git("worktree", "remove", "--force", str(tree))
 
 
-def warm(tree: Path) -> None:
-    """Each place's draft check on main's head, its result ignored: the place rows it keeps (rowcache, by what they
-    read) are then current for every lane cut from main, so a lane's check of a place reruns only what it changed."""
+def warm(tree: Path, changed: dict) -> None:
+    """The draft check of each place changed since the last green check, on main's head, its result ignored: its
+    place rows (rowcache, by what they read) are then current for every lane cut from main. An unchanged place's rows
+    are current already. Each draft check takes the memory admission itself, at the lowest class (2)."""
     py = Path.home() / ".argonia" / "venv" / "bin" / "python"
     for pdir in sorted((tree / "newworld" / "places").glob("*/place.json")):
+        if pdir.parent.name not in changed:
+            continue
         subprocess.run(["nice", "-n", "10", str(py if py.exists() else sys.executable), "-m", "tools.places", "draft",
                         "check", pdir.parent.name, "--no-build"], cwd=tree, capture_output=True,
                        env={**os.environ, "ARGONIA_HEAVY_PRIORITY": "2"})

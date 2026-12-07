@@ -212,6 +212,8 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
     still be passed, and no smaller waiter ahead of it fits too."""
     if not fits or not q:
         return False
+    if ticket.name.startswith("2-") and any(f.name.startswith("0-") for f, _ in q + _entries(d, "running")):
+        return False   # the lowest class never runs beside, or ahead of, what the play machine waits on
     if q[0][0] == ticket:
         return True
     hp, ht = q[0][0].name.split("-")[:2]

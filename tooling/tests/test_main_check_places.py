@@ -7,34 +7,30 @@ mc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mc)
 
 
-def test_place_checks_notice_only_failures(tmp_path, monkeypatch):
+def test_after_landing_it_checks_promises_only_never_a_place_s_own_checks(tmp_path, monkeypatch):
+    """2026-12-07 19:58: the after-landing check ran Helstrom's whole draft check at 3.7 GB outside the lock while the
+    machine swapped; a place's own checks are the shared test's."""
     for pid in ("a", "b"):
         d = tmp_path / "newworld" / "places" / pid
         d.mkdir(parents=True)
         (d / "place.json").write_text("{}")
         (d / "promises.jsonl").write_text("")
-    seen = []
+    seen, calls = [], []
     monkeypatch.setattr(mc, "notice", seen.append)
     monkeypatch.setattr(mc, "run_json", lambda tree, code, pid: ["promise p1: open"] if pid == "a" else [])
-    monkeypatch.setattr(mc, "changed_places", lambda l, h: {"b": ["people.jsonl"], "a": ["place.json"]})
     monkeypatch.setattr(mc, "commits_touching", lambda *a: "abc123 a lane")
+    assert mc.place_checks(tmp_path, "x", "y", run=lambda cmd, **kw: calls.append(cmd)) == 1
+    assert len(seen) == 1 and "place a" in seen[0] and not calls
+
+
+def test_warm_runs_only_the_changed_places_at_the_lowest_class(tmp_path, monkeypatch):
+    for pid in ("a", "b"):
+        d = tmp_path / "newworld" / "places" / pid
+        d.mkdir(parents=True); (d / "place.json").write_text("{}")
     calls = []
-
-    def fake_run(cmd, **kw):
-        calls.append(cmd)
-        return subprocess.CompletedProcess(cmd, 1, "2 work stops off the walking mesh RED\n", "")
-
-    assert mc.place_checks(tmp_path, "x", "y", run=fake_run) == 2
-    assert len(seen) == 2 and "place a" in seen[0] and "abc123" in seen[0]
-    assert "place b" in seen[1] and "people,streets" in calls[0]
-
-
-def test_green_says_nothing(tmp_path, monkeypatch):
-    seen = []
-    monkeypatch.setattr(mc, "notice", seen.append)
-    monkeypatch.setattr(mc, "changed_places", lambda l, h: {"b": ["people.jsonl"]})
-    ok = lambda cmd, **kw: subprocess.CompletedProcess(cmd, 0, "", "")
-    assert mc.place_checks(tmp_path, "x", "y", run=ok) == 0 and not seen
+    monkeypatch.setattr(mc.subprocess, "run", lambda cmd, **kw: calls.append((cmd, kw["env"].get("ARGONIA_HEAVY_PRIORITY"))))
+    mc.warm(tmp_path, {"b": ["people.jsonl"]})
+    assert len(calls) == 1 and "b" in calls[0][0] and calls[0][1] == "2"
 
 
 def test_changed_places_ignores_bookkeeping(monkeypatch):

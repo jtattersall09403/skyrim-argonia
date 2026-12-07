@@ -23,6 +23,9 @@ def test_causes_are_told_apart(tmp_path, monkeypatch):
     job(tmp_path, "pf", "infra/gpu-box/places_deploy.sh --preflight", "1", "places game-files check refused: the tree is not its commit\n")
     job(tmp_path, "cmq6", "tooling/check_my_quests.sh", "1", "questform: x\n" + table, cwd="/t")
     job(tmp_path, "land1", "make land", "1", "FAILED tests\n")
+    # 2026-12-07 19:09: an update stopped on a missing soundtrack pack; another on the main tree behind
+    job(tmp_path, "upm3", "tooling/update_play_machine.sh", "1", "fetch failed: soundtrack pack\n")
+    job(tmp_path, "upm1", "tooling/update_play_machine.sh", "0", "copied\n")
     # a change refused for its own fault is the change's red, not a refusal to judge
     job(tmp_path, "pg37", "bash tools/ArgoniaPlugin/plugin.sh pg-test pg37", "1",
         "Unhandled exception. QuestForm+Refused: questform quest.pg.pg37: placement: door has no name\n")
@@ -31,6 +34,7 @@ def test_causes_are_told_apart(tmp_path, monkeypatch):
                                                              for _ in range(2)))
     got = {c: sorted(n for n, _ in items) for c, items in L.lost(time.time() - 3600).items()}
     assert got["failed for the tool's own state"] == ["cmq3", "cmq6"]
+    assert got["play machine update failed"] == ["upm3"]
     assert got["voided"] == ["rb1"] and got["refused before judging"] == ["pf"]
     assert len(got["play machine updated with the same game files"]) == 1
     fails = got["failed for the tool's own state"] + got["voided"] + got["refused before judging"]

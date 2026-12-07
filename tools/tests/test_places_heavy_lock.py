@@ -230,3 +230,16 @@ def test_nothing_new_starts_while_the_machine_swaps_and_swapped_pages_are_owed(t
 def test_a_draft_runs_inside_the_lock():
     from tools.places import __main__ as M
     assert "draft" in M.HEAVY_VERBS
+
+
+def test_the_lowest_class_never_runs_while_what_the_play_machine_waits_on_waits_or_runs(tmp_path, monkeypatch):
+    from tools.places import heavy_lock as HL
+    d = tmp_path
+    for s in ("queue", "running"):
+        (d / s).mkdir()
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    me = os.getpid()
+    low = _q(d, "2", 5, "places draft", me + 2)
+    assert HL.may_run(d, low, "places draft", HL._entries(d, "queue"), True, time.time())
+    (d / "running" / "0-1-9").write_text(json.dumps({"kind": "seed-forms ArgoniaQuests", "pid": 9, "cwd": "/x", "est": 1}))
+    assert not HL.may_run(d, low, "places draft", HL._entries(d, "queue"), True, time.time())

@@ -50,6 +50,8 @@ def jobs(since: float, now: float) -> list[dict]:
 
 def cause(j: dict) -> str | None:
     log = j["log"]
+    if re.search(r"update_play_machine", j["cmd"]) or re.match(r"(upm|update-play)", j["name"]):
+        return "play machine update failed" if j["rc"] != "0" else None
     if not CHECKS.search(j["cmd"]):
         return None
     if VOID.search(log):
