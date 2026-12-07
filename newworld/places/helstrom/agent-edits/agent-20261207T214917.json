@@ -1,0 +1,713 @@
+{
+ "save_id": "agent-20261207T214917",
+ "place_id": "helstrom",
+ "name": "the state's banners: the 15 on poles to the Xeech-Leel's, the four on the Xanmeer to the Xanmeer cloth with the Xeech-Leel's mark (owner 2026-12-07)",
+ "at": "2026-12-07T21:49:17Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNGATE083BANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D015",
+    "pos": [
+     -76412.66,
+     54463.48,
+     430.56
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D019",
+    "pos": [
+     -76412.66,
+     54463.48,
+     430.56
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the state's banner: the Xeech-Leel's (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "swapped_from": "ArgoniaOwn.esp:00D015"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNGATE085BANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D015",
+    "pos": [
+     -75817.86,
+     54384.68,
+     452.16
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D019",
+    "pos": [
+     -75817.86,
+     54384.68,
+     452.16
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the state's banner: the Xeech-Leel's (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "swapped_from": "ArgoniaOwn.esp:00D015"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNGATE090BANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D015",
+    "pos": [
+     -65609.05,
+     73669.49,
+     387.16
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D019",
+    "pos": [
+     -65609.05,
+     73669.49,
+     387.16
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the state's banner: the Xeech-Leel's (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "swapped_from": "ArgoniaOwn.esp:00D015"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNGATE092BANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D015",
+    "pos": [
+     -65609.05,
+     74309.49,
+     400.36
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D019",
+    "pos": [
+     -65609.05,
+     74309.49,
+     400.36
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the state's banner: the Xeech-Leel's (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "swapped_from": "ArgoniaOwn.esp:00D015"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNGATE076BANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D015",
+    "pos": [
+     -83272.96,
+     88268.97,
+     456.06
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D019",
+    "pos": [
+     -83272.96,
+     88268.97,
+     456.06
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the state's banner: the Xeech-Leel's (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "swapped_from": "ArgoniaOwn.esp:00D015"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNGATE078BANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D015",
+    "pos": [
+     -83549.96,
+     88976.97,
+     468.26
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D019",
+    "pos": [
+     -83549.96,
+     88976.97,
+     468.26
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the state's banner: the Xeech-Leel's (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); the gate's banner: the Sisei-Xul's leaf and urn, the tree-minders who sit in Helstrom's assembly and keep the order's mother hall here, so a traveller knows whose city he walks into (owner #118: banners of ours at the ways in)",
+    "swapped_from": "ArgoniaOwn.esp:00D015"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNWAYMARKBANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D015",
+    "pos": [
+     -82796.56,
+     51589.78,
+     408.05
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a waymarker 138 m out on the road to the South Gate: a cypress pole with the Sisei-Xul banner, the city's assembly's, so the approach begins before the outskirts camp (helstrom-approaches way 1, 150 m)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D019",
+    "pos": [
+     -82796.56,
+     51589.78,
+     408.05
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the state's banner: the Xeech-Leel's (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); a waymarker 138 m out on the road to the South Gate: a cypress pole with the Sisei-Xul banner, the city's assembly's, so the approach begins before the outskirts camp (helstrom-approaches way 1, 150 m)",
+    "swapped_from": "ArgoniaOwn.esp:00D015"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNXANMEER1BANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D015",
+    "pos": [
+     -87572.06,
+     89760.96,
+     556.16
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D019",
+    "pos": [
+     -87572.06,
+     89760.96,
+     556.16
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the state's banner: the Xeech-Leel's (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "swapped_from": "ArgoniaOwn.esp:00D015"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNXANMEER2BANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D015",
+    "pos": [
+     -87952.43,
+     89251.45,
+     556.16
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D019",
+    "pos": [
+     -87952.43,
+     89251.45,
+     556.16
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the state's banner: the Xeech-Leel's (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); the Xanmeer's door: the assembly's banners either side of the stone door, where the council holds its open sittings and the Root Talk meets",
+    "swapped_from": "ArgoniaOwn.esp:00D015"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCIL1BANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D015",
+    "pos": [
+     -62761.29,
+     54602.09,
+     429.06
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D019",
+    "pos": [
+     -62761.29,
+     54602.09,
+     429.06
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the state's banner: the Xeech-Leel's (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "swapped_from": "ArgoniaOwn.esp:00D015"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCIL2BANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D015",
+    "pos": [
+     -62860.9,
+     54030.49,
+     429.06
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D019",
+    "pos": [
+     -62860.9,
+     54030.49,
+     429.06
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the state's banner: the Xeech-Leel's (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); the council house's banners: the Sisei-Xul's leaf and urn either side of its door, the tree-minders who sit in Helstrom's assembly with the interior naheesh",
+    "swapped_from": "ArgoniaOwn.esp:00D015"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCILW1BANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D015",
+    "pos": [
+     -64980.56,
+     53929.98,
+     429.06
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D019",
+    "pos": [
+     -64980.56,
+     53929.98,
+     429.06
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the state's banner: the Xeech-Leel's (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "swapped_from": "ArgoniaOwn.esp:00D015"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNCOUNCILW2BANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D015",
+    "pos": [
+     -65154.73,
+     54450.91,
+     429.06
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D019",
+    "pos": [
+     -65154.73,
+     54450.91,
+     429.06
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the state's banner: the Xeech-Leel's (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); the council house's door toward the Hist Square: the Sisei-Xul's banners either side, so the assembly's house is known from the square's side",
+    "swapped_from": "ArgoniaOwn.esp:00D015"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNLEVY1BANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D015",
+    "pos": [
+     -68468.97,
+     58256.26,
+     429.7
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Levy's Post: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, so a stranger knows the guard's house from a home",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D019",
+    "pos": [
+     -68468.97,
+     58256.26,
+     429.7
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the state's banner: the Xeech-Leel's (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); the Levy's Post: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, so a stranger knows the guard's house from a home",
+    "swapped_from": "ArgoniaOwn.esp:00D015"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNWARDENS1BANNER",
+   "call": "fault",
+   "before": {
+    "base": "ArgoniaOwn.esp:00D015",
+    "pos": [
+     -65621.25,
+     54430.36,
+     432.2
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Wardens' Quarters: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, the wardens' barracks known from a home",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D019",
+    "pos": [
+     -65621.25,
+     54430.36,
+     432.2
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the state's banner: the Xeech-Leel's (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); the Wardens' Quarters: the assembly's banner, the Sisei-Xul leaf and urn, on a pole by its door, the wardens' barracks known from a home",
+    "swapped_from": "ArgoniaOwn.esp:00D015"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANN1",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:4B5B24",
+    "pos": [
+     16600,
+     2702,
+     296.8
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D01A",
+    "pos": [
+     16600,
+     2702,
+     296.8
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xeech-Leel's mark on the Xanmeer's cloth (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "swapped_from": "King of the Murkmire.esp:4B5B24"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANN2",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:4B5B24",
+    "pos": [
+     16720,
+     2742,
+     296.8
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D01A",
+    "pos": [
+     16720,
+     2742,
+     296.8
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xeech-Leel's mark on the Xanmeer's cloth (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "swapped_from": "King of the Murkmire.esp:4B5B24"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANS1",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:4B5B24",
+    "pos": [
+     16600,
+     2290,
+     296.8
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D01A",
+    "pos": [
+     16600,
+     2290,
+     296.8
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xeech-Leel's mark on the Xanmeer's cloth (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "swapped_from": "King of the Murkmire.esp:4B5B24"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANS2",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:4B5B24",
+    "pos": [
+     16720,
+     2250,
+     296.8
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D01A",
+    "pos": [
+     16720,
+     2250,
+     296.8
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xeech-Leel's mark on the Xanmeer's cloth (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "swapped_from": "King of the Murkmire.esp:4B5B24"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-07T21:49:17Z"
+  }
+ ]
+}

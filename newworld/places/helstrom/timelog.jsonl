@@ -461,3 +461,5 @@
 {"t": "cmd", "place": "helstrom", "verb": "draft", "sub": "", "kind": "editing", "start": 1796678397.92, "end": 1796678431.86, "secs": 33.9, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796668102", "args": "check helstrom --no-build", "counts": {}}
 {"t": "cmd", "place": "helstrom", "verb": "refresh", "sub": "", "kind": "other", "start": 1796673351.61, "end": 1796679990.63, "secs": 6639.0, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796668102", "args": "helstrom", "counts": {"dotnet_s": 217, "refs": 11647, "checks_green": 21, "checks": 22}}
 {"t": "pass", "at": 1796680141.71, "edge": "end", "what": "signs and banners F051, F055 sign part: measure by mesh, cure, make the check measure meshes", "pass": "p1796668102"}
+{"t": "pass", "at": 1796680152.77, "edge": "start", "what": "state banners to the Xeech-Leel bases (00D019, 00D01A)", "id": "p1796680152", "tree": "/home/ubuntu/.argonia/wt/helstrom-signs", "branch": "lane/helstrom-signs"}
+{"t": "pass", "at": 1796680189.3, "edge": "end", "what": "state banners to the Xeech-Leel bases (00D019, 00D01A)", "pass": "p1796680152"}

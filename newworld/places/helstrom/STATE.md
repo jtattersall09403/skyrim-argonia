@@ -54,14 +54,15 @@
 
 ## Signs and banners (2026-12-07, lane helstrom-signs; verdicts ~/.argonia/state/banners-owner/helstrom-verdicts.md)
 - No street name signs. The draft check reads every sign's fixing, headroom and cloth sweep from the meshes: 0 open.
-- Banners: 15 of the state's (now Sisei-Xul cloth, base swap to the Xeech-Leel's 00D019 owed when it lands, rows
-  kept): the three ways in, the waymark, the Xanmeer's door, the Council House's two doors, the Levy's Post, the
-  Wardens' Quarters; 2 Sisei-Xul at the Tree-Minders' Hall; each on a rod fitted to its cloth. Down: Hist Square,
-  Causeway Watch, the bend stall, the Xanmeer banner at the West Road fork, lodging marks away from a lodge's door.
+- Banners: 15 of the Xeech-Leel's (00D019) on poles: the three ways in, the waymark, the Xanmeer's door, the
+  Council House's two doors, the Levy's Post, the Wardens' Quarters; 4 on the Xanmeer inside its hall (00D01A, the
+  Xanmeer cloth with the Xeech-Leel's mark); 2 Sisei-Xul at the Tree-Minders' Hall; each pole banner on a rod fitted
+  to its cloth. Down: Hist Square, Causeway Watch, the bend stall, the West Road fork, stray lodging marks. Owed: the
+  4 Xanmeer hall banners still hang on short 0.4 rods (ties past the rod's ends; the check reads the exterior only).
 - Trade signs: the Stew Pot's general trader's disc on its own post (it lets no beds; the Skyrim board gone); the
   clawed hide banner, now the hunters' and trappers', on a pole at the Hide House's door (down from the Xanmeer,
   the Hide House's disc gone); the sap seller's beam let into its porch; the smith's disc on its porch wall; the
-  spell seller's banner on its rod. Owed: the four Xanmeer banners on the Xanmeer to 00D01A with the pole banners.
+  spell seller's banner on its rod.
 - Owed, discs of the wrong trade: "General trader" at the Offering House, Carvers' Hall, Smokehouse, Feather
   Exchange and Trappers' Hut; each wants the disc of its own trade (the Trappers' Hut may take the hide banner).
 - Door names on the local map: every one of the 52 rooms with a way in from outside has one load door, none hidden
