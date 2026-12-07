@@ -192,7 +192,9 @@ trade.
 - **The faction that runs the place** (the place record's holder, or its `state` influence: the Xeech-Leel at
   Helstrom, the Archwardens at a fort they garrison) flies its banner on the ways in, flanking each gate and on the
   road out, at its seat of power and at the place's civic buildings (a council house, a levy's or guard's post, a
-  jail, a keep).
+  jail, a keep). A place's guard or levy is its ruler's and flies its ruler's banner; it has none of its own. A small
+  ground wholly its holder's (an outpost, a camp, a fort) may fly it anywhere in it, as Skyrim's war camps do at
+  their tents.
 - **Another faction** hangs its banner on its own hall, post, ship, camp or stall: a room the place's influences give
   it (`hall`), or one whose design row names it as theirs. Where several factions share a place, each area flies
   whoever runs it.
@@ -200,7 +202,10 @@ trade.
   facing the street: a lodge's mark where someone lets a bed or a mat, an inn board on an inn. Each trader, smith, inn
   and healer by a way's street has one (town-approaches.md; the approach check's A6).
 - **No town has a mark of its own**: no disc or banner is hung as "the town's" or "the place's". A state's banner is a
-  faction's banner.
+  faction's banner, and a tribe that runs a place flies its own weave as its banner (the Veesa-Teeleel's).
+- **A banner carried from a mod** stands for that mod's world, so in general it is replaced by our own version: the
+  same held model with our cloth carrying the mark of whoever it hangs for, made by `banner-make` (the Xanmeer banners
+  of a xanmeer the Xeech-Leel sit in carry the Xeech-Leel's mark).
 
 Within that, where, which and how many is decided case by case from the record, its people and its stories. Skyrim's
 measure is a guide, never a quota (Skyrim.esm, a hold's banner): on the road out 0 to 6 (Whiterun 6, Riften 4);
@@ -226,8 +231,8 @@ hanging", "faction banner"), and `--kind sign` keeps a query to signs and banner
 
 **What the crosshair shows.** Every banner and sign hung in a place names what it stands for when the player looks
 at it, with no "Activate", as a road sign's board names its town: a faction's banner "Banner of <the faction>"
-("Banner of the Xeech-Leel"), a trade's banner or sign its trade ("General trader", "Sap seller and alchemist"), any
-other palette piece its row's `shown_name` ("Elders' house", "Xanmeer banner", "Saxhleel tapestry"). A household's
+("Banner of the Xeech-Leel"), a trade's banner or sign its trade ("General trader", "Hunter and trapper"), any other
+palette piece its row's `shown_name` ("Weaving of the Veesa-Teeleel", "Xanmeer banner"). A household's
 hanging that is no sign (a chime, a totem, bunting, a feathered basket) is marked `dressing` and shows nothing. The
 build writes each banner and sign as a named activator with no script (`own_bases.py` `shown_name`; a held piece over
 its own model and painted cloth, `NAMED`; the writer's `modelactivator`), the same model and collision as the static
@@ -254,16 +259,17 @@ update (`infra/gpu-box/skse_build.sh`). Place the palette's piece; the name come
 - *Trade banner*: a hanging in leather, reed mat, crocodile hide or snakeskin carrying a trade's emblem. Says the
   same as the disc in a heavier, more public way; a market or a busy wharf reads it from further off.
 - *Argonian hangings*: the totem, bone chimes and drum of Mud Mother Grove, King of the
-  Murkmire's Saxhleel tapestries, bunting and feathered baskets, the Xanmeer banners of Murkmire and Cipactli.
-  Dressing: a household's or a festival's, or the old ruins' own; not a trade and not a place's mark. The clawed hide banner is
-  not among them: it has the one meaning below.
+  Murkmire's second Saxhleel tapestry, bunting and feathered baskets, the Xanmeer banners of Murkmire and Cipactli.
+  Dressing: a household's or a festival's, or the old ruins' own; not a trade and not a place's mark. The clawed hide
+  banner and the black-and-gold Saxhleel tapestry are not among them: each has the one meaning below.
 
 **Signs of ours with one meaning.** Each is used for that and for nothing else; a place that needs another meaning
 takes another piece from the palette.
 
 | Sign | What it means | Where it hangs | Never used for |
 |---|---|---|---|
-| Clawed hide banner (`ArgonianLakeHouse.esl:00003F`, Mud Mother Grove's dark hide with a pale claw foot; our `SIGNELDERS*` set: banner, rod, two ties) | The elders' house of a tribe: the hut where the naheesh (the tribe's elders, keepers of the Root Talk) gather. | On the front of the elders' house of a native place (the building whose design row is the elders'), hung upright on its rod at its own scale, clear of the wall, where a walker meets it first (`signhang --kind flat --rod`). One per tribe's elders' house. | Wardens, a way in, a weir, a camp's gate, a faction, a trade, a test rig; a place without an elders' house hangs none. |
+| Clawed hide banner (`ArgonianLakeHouse.esl:00003F`, Mud Mother Grove's dark hide with a pale claw foot; hung by `signhang --kind flat --rod`: banner, rod, two ties) | The hunters' and trappers' trade: a shop or stall that sells hides, game, snares and feathers (a worker with the trader-hunter service). Shows "Hunter and trapper". | Beside the door or stall of that trade, upright on its rod at its own scale, clear of the wall, where a walker meets it first. | An elders' house, wardens, a way in, a weir, a faction, a test rig. |
+| Black-and-gold Saxhleel tapestry (`King of the Murkmire.esp:0157EC`) | The Veesa-Teeleel's weaving: the banner of that tribe where it runs the place (its towns, wardens' posts and weirs). Shows "Weaving of the Veesa-Teeleel". | Where the tribe runs the ground, as a faction's banner hangs (ways in, the wardens' post). | Any other tribe's or household's place. |
 - *Dunmer shop banner*: Journey to Baan Malur's Morrowind-style cloth banners (smith, cornerclub, clothier,
   bookseller, alchemist, goods, pawn, welcome, danger, Telvanni), and Raven Rock's two trade banners. A Dunmer
   hall's way of naming a trade: cloth on the wall beside the door.

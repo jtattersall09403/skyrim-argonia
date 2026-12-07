@@ -11,19 +11,20 @@ from tools.places.assets.catalogue import descriptor
 SPEC = json.loads((Path(__file__).resolve().parents[2] / "newworld/sources/art/faction-banners.json").read_text())
 
 
-def test_nine_banners_each_a_static_of_ours_with_its_cloth_swapped():
-    assert len(SPEC["pieces"]) == 9
+def test_each_banner_a_static_of_ours_with_its_cloth_swapped():
+    n = len(SPEC["pieces"])
+    assert n >= 9 and [p["id"] for p in SPEC["pieces"][:9]][0] == "archwardens"   # the approved nine come first
     keys = [p["key"] for p in SPEC["pieces"]] + [p["txst"] for p in SPEC["pieces"]]
     others = set(own_bases.STATICS) | set(own_bases.FURNITURE) | set(own_bases.TWINS) | set(own_bases.PACK_STATICS) \
         | set(own_bases.ACTIVATORS) | set(own_bases.WATER) | set(own_bases.MATERIALS)
-    assert len(set(keys)) == 18 and not set(keys) & others
+    assert len(set(keys)) == 2 * n and not set(keys) & others
     for p in SPEC["pieces"]:
         b = own_bases.BANNERS[p["key"]]
-        assert b["edid"].startswith("ArgoniaBanner") and b["model"].lower() == p["model"].removeprefix("meshes/")
+        assert b["edid"].startswith("ArgoniaBanner") and b["model"].lower() == own_bases.still_model(p["model"].removeprefix("meshes/"), p["key"]).lower()
         (shape, index, txst), = b["swaps"]
         assert (shape, index) == tuple(SPEC["shape"]) and txst == p["txst"]
         t = own_bases.TEXTURE_SETS[txst]
-        assert t["diffuse"] == f"textures/argonia/banners/{p['id']}.dds" and t["normal"] == SPEC["normal"]
+        assert t["diffuse"] == f"textures/argonia/banners/{p['id']}.dds" and t["normal"] == (p.get("normal") or SPEC["normal"])
 
 
 def test_a_drafter_reads_whose_it_is_and_where_it_hangs():

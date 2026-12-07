@@ -436,9 +436,11 @@ if BANNER_FILE.exists():
     for _p in _bspec["pieces"]:
         _model = _p["model"].removeprefix("meshes/")
         TEXTURE_SETS[_p["txst"]] = {"edid": _p["edid"] + "Cloth", "diffuse": f"textures/argonia/banners/{_p['id']}.dds",
-                                    "normal": _bspec["normal"]}
-        BANNERS[_p["key"]] = {"edid": _p["edid"], "name": _p["name"], "model": _bpack[_model]["model"],
-                              "bounds": _bpack[_model]["bounds"], "swaps": [[*_bspec["shape"], _p["txst"]]],
+                                    "normal": _p.get("normal") or _bspec["normal"]}
+        # a held plugin's banner model (a mod's banner given our mark) carries its own bounds; Incaendo's are pack statics
+        _mb = (still_model(_model, _p["key"]), _p["bounds"]) if _p.get("bounds") else (_bpack[_model]["model"], _bpack[_model]["bounds"])
+        BANNERS[_p["key"]] = {"edid": _p["edid"], "name": _p["name"], "model": _mb[0],
+                              "bounds": _mb[1], "swaps": [[*_bspec["shape"], _p["txst"]]],
                               "faction": _p["faction"], "shown": _p["shown"], "where": _p["where"],
                               "shown_name": _p.get("shown_name") or _p["faction"],
                               "replaces": _p["replaces"], "look": _p["look"], "line": _p["line"]}

@@ -1,5 +1,5 @@
 {
- "_about": "The nine faction banners, final (owner, #94, 2026-12-01: 'finalise and use them'). Each piece is a faction emblem dyed or scratched into one of Incaendo's held banners by tools/newart/emblem.py; tools/newart/banners.py builds the game textures from these rows on the machine (decision 0014: derived from the mod's cloth, never committed) and tools/places/own_bases.py makes each a static of ours (key, txst) over the held banner model with its cloth swapped to ours. Stencils are our own pictures, kept in the bucket at `stencils`. A piece's `where` and `replaces` are what a drafter reads in the piece index; `shown` secret means its hidden rooms only. Hang straight: the model's rest pose leans 27 degrees.",
+ "_about": "The faction banners. The first nine are final (owner, #94, 2026-12-01: 'finalise and use them'). Each piece is a faction emblem dyed or scratched into one of Incaendo's held banners by tools/newart/emblem.py; tools/newart/banners.py builds the game textures from these rows on the machine (decision 0014: derived from the mod's cloth, never committed) and tools/places/own_bases.py makes each a static of ours (key, txst) over the held banner model with its cloth swapped to ours. Stencils are our own pictures, kept in the bucket at `stencils`. A piece's `where` and `replaces` are what a drafter reads in the piece index; `shown` secret means its hidden rooms only. Hang straight: the model's rest pose leans 27 degrees.",
  "stencils": "s3://argonia-private-050977237313/nw/art/emblem-stencils/",
  "normal": "textures/clutter/genericbanner01_n.dds",
  "shape": [
@@ -381,6 +381,116 @@
     ]
    },
    "shown_name": "Banner of the Chainbreakers"
+  },
+  {
+   "id": "xeech-leel",
+   "edid": "ArgoniaBannerXeechLeel",
+   "model": "meshes/incaendo/banners/incaendo_banner47.nif",
+   "texture": "textures/incaendo/banners/incaendo_banner47.dds",
+   "texture_key": "textures/incaendo/banners/incaendo_banner47.dds",
+   "key": "ArgoniaOwn.esp:00D019",
+   "txst": "ArgoniaOwn.esp:00D009",
+   "name": "The Xeech-Leel faction banner",
+   "where": "what the Xeech-Leel run: at Helstrom, the state's seat, the city's ways in (the South Gate, the East Causeway's head, the Xanmeer Way and the South Gate road), the Xanmeer's door, both doors of the Council House, the Levy's Post and the Council Wardens' Quarters; elsewhere only a hall or office the records give the party (its customs offices at Stormhold and Archon when drafted)",
+   "replaces": "a held or source banner standing for the state or the city's rulers where the Xeech-Leel run the ground (at Helstrom the Sisei-Xul's banners hung at the ways in and civic doors)",
+   "stencil": "xeech-leel.png",
+   "how": "dye",
+   "colour": [
+    220,
+    200,
+    150
+   ],
+   "enlarge": 2,
+   "mute": 0,
+   "field_sat": 0.3,
+   "fade": 0.3,
+   "ratio": 2.9,
+   "tint": 0.4,
+   "breakup": 0.6,
+   "fit": "cloth",
+   "recolour": {
+    "texture": "textures/incaendo/banners/incaendo_banner54.dds",
+    "model": "meshes/incaendo/banners/incaendo_banner54.nif",
+    "texture_key": "textures/incaendo/banners/incaendo_banner54.dds"
+   },
+   "faction": "The Xeech-Leel",
+   "shown": "open",
+   "shown_name": "Banner of the Xeech-Leel",
+   "made_for": "The Xeech-Leel",
+   "owner": {
+    "faction": "Xeech-Leel",
+    "words": [
+     "xeech-leel"
+    ]
+   },
+   "line": "story/lore/extrapolation/argonia-4e201-state.md §1 'The state — the Xeech-Leel' (the name: Xeech, the seed and planting month; the New Beginning); story/design/quests/lines/main-plot.md",
+   "look": "a planted nut split open on a band of earth, one straight shoot with two leaves rising from it, pale gold on deep indigo"
+  },
+  {
+   "id": "xeech-leel-xanmeer",
+   "edid": "ArgoniaBannerXeechLeelXanmeer",
+   "model": "meshes/argonia/xanmeer/detail/xanmeerbanner01.nif",
+   "texture": "textures/argonia/xanmeer/lambert3_albedo.dds",
+   "texture_key": "textures/argonia/xanmeer/lambert3_albedo.dds",
+   "normal": "textures/argonia/xanmeer/lambert3_normal.dds",
+   "bounds": [
+    [
+     -10.6,
+     -45.5,
+     -156.7
+    ],
+    [
+     4.2,
+     44.1,
+     0.2
+    ]
+   ],
+   "clear": {
+    "box": [
+     0.2,
+     0.03,
+     0.8,
+     0.86
+    ],
+    "k": 1.0
+   },
+   "key": "ArgoniaOwn.esp:00D01A",
+   "txst": "ArgoniaOwn.esp:00D00A",
+   "name": "The Xeech-Leel faction banner (Xanmeer cloth)",
+   "where": "the Xanmeer banners of a xanmeer the Xeech-Leel hold their sittings in: at Helstrom the Xanmeer's own banners",
+   "replaces": "King of the Murkmire's Xanmeer banner (King of the Murkmire.esp:4B5B24) at a xanmeer the Xeech-Leel run: the mod's cloth with its old mark taken out and the party's put on",
+   "stencil": "xeech-leel.png",
+   "how": "dye",
+   "colour": [
+    220,
+    200,
+    150
+   ],
+   "enlarge": 2,
+   "mute": 0,
+   "field_sat": 0.3,
+   "fade": 0.3,
+   "ratio": 2.9,
+   "tint": 0.4,
+   "breakup": 0.6,
+   "fit": "cloth",
+   "recolour": {
+    "texture": "textures/incaendo/banners/incaendo_banner54.dds",
+    "model": "meshes/incaendo/banners/incaendo_banner54.nif",
+    "texture_key": "textures/incaendo/banners/incaendo_banner54.dds"
+   },
+   "faction": "The Xeech-Leel",
+   "shown": "open",
+   "shown_name": "Banner of the Xeech-Leel",
+   "made_for": "The Xeech-Leel",
+   "owner": {
+    "faction": "Xeech-Leel",
+    "words": [
+     "xeech-leel"
+    ]
+   },
+   "line": "story/lore/extrapolation/argonia-4e201-state.md §1 'The state — the Xeech-Leel' (the name: Xeech, the seed and planting month; the New Beginning); story/design/quests/lines/main-plot.md",
+   "look": "a planted nut split open on a band of earth, one straight shoot with two leaves rising from it, pale gold on deep indigo"
   }
  ]
 }

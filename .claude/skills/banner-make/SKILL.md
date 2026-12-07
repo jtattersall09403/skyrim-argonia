@@ -70,6 +70,13 @@ Add one row to `newworld/sources/art/faction-banners.json`, after the last, with
   field's brightness; under 1 for a dark mark on pale cloth), `tint` 0.4, `breakup` 0.6, `fade` 0.3, `mute` 0;
   `thicken` for thin strokes; `recolour` {texture, model, texture_key of another held cloth} to take its colour;
   `wear` for a mark worn by hand.
+- A mod's banner given our mark (a banner carried from a mod is in general replaced by our own version): the row's
+  `model`, `texture`, `texture_key` and `normal` are the held banner's own, its `bounds` copied from the catalogue
+  (`tools.places.draft.io.catalogue_bases`), and `clear` ({box, k}) takes the mod's own mark out of the cloth before
+  ours goes on (box: the fractions of the cloth's bounding box the old mark sits in, clear of the cloth's border;
+  look at the cleared cloth before the mark goes on). The mesh stays the mod's, read from the player's install; only
+  our texture is new. Its model joins ArgoniaSignNames' list (`skse/ArgoniaSignNames/core/signnames.h`) so its name
+  shows alone. One owner may have a row per cloth it hangs on: the Xeech-Leel's pole banner and its Xanmeer cloth.
 - `key` and `txst`: the next free pair of ArgoniaOwn.esp (keys from `00D010`, texture sets from `00D000`, in row
   order); check no other record uses them (`grep -rn` over `newworld/` and `tools/`).
 - `name`, `faction`, `shown` (`open`, or `secret` for a hidden mark), `shown_name` ("Banner of <the faction>", what

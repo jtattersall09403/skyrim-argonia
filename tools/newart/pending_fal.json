@@ -1,20 +1,4 @@
 {
  "about": "Fal generations that wait on the owner (Fal credit, issue #109). Each job is ready to send exactly as written, in order, by the fal tools (run_model or submit_job), with its submission_key unchanged so a second send returns the first job instead of paying twice. Inputs that name a file upload it first (upload_file, prepare_upload, then PUT the file). After a job: download its output to `save_to` under out/newart/ of the main tree, and carry on with `then`. Delete a job's entry once its outputs are saved and its asset record updated.",
- "jobs": [
-  {
-   "id": "xeech-leel-stencil",
-   "for": "the Xeech-Leel faction banner (skill banner-make; newworld/sources/art/faction-banners.json row xeech-leel)",
-   "endpoint": "fal-ai/nano-banana-2",
-   "submission_key": "banner-xeech-leel-stencil-v1",
-   "input": {
-    "prompt": "A single heraldic emblem for the Xeech-Leel, the People of the New Beginning, the party that rules the Argonian marsh and whose name means the seed and the planting month: a planted nut split open at its top, one straight young shoot with two small leaves rising from the split, the nut set in a short band of earth below it; the whole mark tall and narrow, reading from the shoot at the top down to the earth at the foot. Flat solid black ink silhouette on a plain white background, centered, bold simple shapes readable at a small size, slightly irregular hand-cut stencil edges, no text, no letters, no border, no shading, no gradient, no texture.",
-    "num_images": 4,
-    "aspect_ratio": "1:1",
-    "output_format": "png"
-   },
-   "cost": "4 images at $0.08 (list price, 2026-11-30): $0.32",
-   "save_to": "out/newart/faction-emblems/xeech-leel/candidates/xeech-leel.c{n}.png (n = 1 to 4, in the order returned)",
-   "then": "tell the banners lane the four saved paths; it picks one by eye against the nine, cleans it and stores it in the stencil bucket (banner-make, steps 3 and 4)"
-  }
- ]
+ "jobs": []
 }

@@ -10,6 +10,8 @@ weave, for a mark that would otherwise read as printed.
 
 A piece may carry `recolour` ({texture, model, texture_key} of another held cloth): its cloth is first recoloured to
 that cloth's colour and lightness range, keeping its own weave, wear and fraying (a tattered banner in pale linen).
+A held banner that already carries a mark of its own (a mod's banner given our mark) carries `clear` ({box: fractions
+of the cloth's bounding box, k}): its old mark is taken out first and the field filled over it with the weave kept.
 
 A stencil is a generated picture of the mark, black on a light ground. `mask` takes the ground's level from the
 picture's border, so a paper-coloured or slightly shaded ground still cuts clean, crops to the mark and pads it square.
@@ -244,6 +246,30 @@ def recolour(tex: Image.Image, cmask: np.ndarray, ref: Image.Image, rmask: np.nd
     return im
 
 
+def clear_mark(tex: Image.Image, cmask: np.ndarray, box, k: float = 1.0) -> Image.Image:
+    """A held banner's own mark taken out before ours goes on: inside `box` (fractions of the cloth's bounding box),
+    each cloth pixel whose smoothed lightness stands more than k times the cloth's spread from the field's (the mark,
+    grown by three pixels) is painted over with the field: the field's own colour there, smoothed from the unmarked
+    cloth around it, and a grain drawn from the unmarked weave, so no outline of the old mark is left; the cut edge
+    (alpha) is kept."""
+    from scipy.ndimage import binary_dilation, gaussian_filter
+    t = np.asarray(tex.convert("RGB"), float); lum = t.mean(-1)
+    ys, xs = np.nonzero(cmask); y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
+    bx = (int(x0 + box[0] * (x1 - x0)), int(y0 + box[1] * (y1 - y0)), int(x0 + box[2] * (x1 - x0)), int(y0 + box[3] * (y1 - y0)))
+    inside = np.zeros_like(cmask); inside[bx[1]:bx[3], bx[0]:bx[2]] = True; inside &= cmask
+    med = np.median(lum[inside]); mad = np.median(np.abs(lum[inside] - med)) + 1e-6
+    mark = binary_dilation(inside & (np.abs(gaussian_filter(lum, 1.5) - med) > k * 1.4826 * mad), iterations=3) & inside
+    field = cmask & ~mark
+    w = gaussian_filter(field.astype(float), 12) + 1e-6
+    smooth = np.stack([gaussian_filter(t[..., c] * field, 12) / w for c in range(3)], -1)     # the field's colour, mark left out
+    grain = (lum - gaussian_filter(lum, 3))[field & inside]
+    rng = np.random.default_rng(int(mark.sum()))
+    t[mark] = np.clip(smooth[mark] + rng.choice(grain, int(mark.sum()))[:, None], 0, 255)
+    im = Image.fromarray(t.round().astype(np.uint8))
+    if "A" in tex.getbands(): im.putalpha(tex.getchannel("A"))
+    return im
+
+
 def held_texture(path: str) -> Image.Image:
     """A texture by file path, or by data path from the load order (the owner's archives and the enabled mods)."""
     from tools.places.assets.dds import decode
@@ -267,6 +293,8 @@ def painted(p: dict) -> tuple:
         rc = p["recolour"]; rt = held_texture(rc["texture"])
         if p.get("enlarge"): rt = rt.resize((rt.size[0] * p["enlarge"], rt.size[1] * p["enlarge"]), Image.LANCZOS)
         tex = recolour(tex, cloth(p["model"], tex, p["texture_key"]), rt, cloth(rc["model"], rt, rc["texture_key"]))
+    if p.get("clear"):          # a held banner that carries a mark of its own: that mark taken out first ({"box", "k"})
+        tex = clear_mark(tex, cloth(p["model"], tex, p["texture_key"]), p["clear"]["box"], p["clear"].get("k", 1.0))
     mk = mask(Path(p["stencil"]), size=2048)
     if p.get("flat"):            # a brand or a reed dye carries a plain silhouette: the stencil's inner lines and highlights filled
         from scipy.ndimage import binary_fill_holes, binary_closing

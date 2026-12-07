@@ -19,7 +19,8 @@ What a hung piece is tied to:
 A room is also a faction's where the place's influences (newworld/story/data/db/place_influence.jsonl) give it that
 faction's hall. A faction's banner is also tied where the place record's holder (`held_by`) or a "state" influence
 names that faction, the faction whose banner the place carries: at a way in (within WAY_REACH of its threshold in approaches.json, or beside its road out within
-ROUTE_REACH) and at the place's seat of power and civic buildings (a room whose records name a seat, council, levy,
+ROUTE_REACH), at the place's seat of power and civic buildings, and anywhere in a small ground wholly its holder's
+(an outpost, a camp, a fort: WHOLE) (a room whose records name a seat, council, levy,
 guard, watch, barracks, jail, keep and the like). Another faction's banner hangs on its own room or locale; a trade's
 sign on a room or stall of that trade.
 
@@ -46,6 +47,12 @@ STORY_DB = ROOT / "story" / "data" / "db"
 DESIGN_DOCS = ROOT / "docs" / "design" / "places"
 SIGNS = re.compile(r"banner|sign|disc\b|discs\b")   # a line that tells where signs hang is not a record of whose
 REACH = 10 * 70.0
+# a test ground of stations, not a place of the world: its posts tell stations apart (the lead, 2026-12-07)
+EXEMPT = {"proving-ground"}
+# a small ground wholly its holder's (Skyrim's war camps fly their side's banners at the tents, its forts on gate and
+# walls): the holder's banner may hang anywhere in it
+WHOLE = {"outpost", "tribal-camp", "outlaw-camp", "logging-camp", "fort", "keep", "lighthouse", "station", "ferry", "mine",
+         "quarry", "farm", "homestead"}
 WAY_REACH = 20 * 70.0        # a banner flanking a way in stands within 20 m of its threshold
 ROUTE_REACH = 8 * 70.0       # or on a pole beside its road out to the world (Skyrim's approach banners)
 # a place's seat of power and civic buildings: where the faction that runs the place flies its banner
@@ -63,6 +70,7 @@ TRADES = {
     "bookseller": ({"trader-bookseller", "trader-books"}, ["bookseller", "books", "scribe"]),
     "fletcher": ({"trader-fletcher", "trader-hunter"}, ["fletcher", "arrows", "trapper", "hunter"]),
     "pawnbroker": ({"trader-pawnbroker", "trader-fence"}, ["pawnbroker"]),
+    "hunter": ({"trader-hunter"}, ["hunter", "trapper", "hide house", "hides", "snares"]),
     "general": (None, ["trader", "shop", "market", "stall", "goods"]),   # None: any trader-* service
 }
 TRADE_ALIAS = {"general trader": "general", "spell seller": "spells", "bookseller or scribe": "bookseller",
@@ -135,6 +143,7 @@ class Records:
         self.place_text = _text(rec.get("name"), rec.get("held_by"), rec.get("summary"), *notes, *factions)
         infl = [r for r in _jsonl(db / "place_influence.jsonl") if r.get("place_id") == place]
         self.ruler_text = _text(rec.get("held_by"), *(r.get("faction") for r in infl if r.get("role") == "state"))
+        self.whole = rec.get("place_kind_id") in WHOLE
         self.halls = {}     # space id -> the factions whose own hall or part it is, by the record
         for r in infl:
             if r.get("role") == "hall":
@@ -247,7 +256,9 @@ def ties(place: str, pdir: Path | None = None, db: Path = DB, art: Path = ART, d
             if not row["tied"] and owner.get("faction") and rec.says(owner, rec.ruler_text, set()):
                 # the faction that runs the place: its ways in, its seat and its civic buildings
                 way = rec.at_way_in(r["pos"][:2]) if space == "exterior" else None
-                if way:
+                if rec.whole:
+                    row["tied"] = "the place, wholly its holder's"
+                elif way:
                     row["tied"] = f"the way in {way}, the place being its"
                 else:
                     civic = [w for w, text, _ in cands if w.startswith("room ") and rec.civic(text)]
@@ -259,7 +270,7 @@ def ties(place: str, pdir: Path | None = None, db: Path = DB, art: Path = ART, d
 
 def faults(place: str, places: Path = PLACES, **kw) -> list[str]:
     pdir = places / place
-    if not (pdir / "spaces").exists():
+    if place in EXEMPT or not (pdir / "spaces").exists():
         return []
     bad = unnamed(place, places) if not kw else []
     for t in ties(place, pdir, **kw):

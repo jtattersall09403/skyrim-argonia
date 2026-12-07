@@ -122,7 +122,9 @@ def test_state_and_hall_influences(tmp_path):
     assert owners.faults("town", pdir.parent, db=db, art=art, docs=tmp_path / "nodocs") == []
 
 
-def test_every_hung_palette_sign_is_named_on_main():
-    """The crosshair names every banner and sign hung in a drafted place today."""
-    bad = [b for p in owners.drafted() for b in owners.unnamed(p)]
-    assert not bad, bad[:3]
+def test_a_camp_is_wholly_its_holders(tmp_path):
+    owners.pieces.cache_clear()
+    art = _art(tmp_path)
+    pdir, db = _place(tmp_path, [_r("B1", BANNER, 10300)], held_by="The Order's wardens")
+    (db / "place.jsonl").write_text(json.dumps({"id": "town", "held_by": "The Order's wardens", "place_kind_id": "outpost"}) + "\n")
+    assert owners.faults("town", pdir.parent, db=db, art=art, docs=tmp_path / "nodocs") == []

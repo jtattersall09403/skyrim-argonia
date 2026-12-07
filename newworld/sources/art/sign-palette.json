@@ -472,16 +472,14 @@
   {
    "key": "ArgonianLakeHouse.esl:00003F",
    "kind": "argonian-hanging",
-   "trade": "",
-   "shows": "an Argonian hide banner with a claw (Mud Mother Grove): the sign of a tribe's elders' house, used for that alone",
-   "words": "argonian claw banner hide tribal",
-   "made_for": "a tribe's elders' house, over its door, and nowhere else",
+   "trade": "hunter",
+   "shows": "an Argonian hide banner with a pale claw foot (Mud Mother Grove): the sign of the hunters and trappers",
+   "words": "hide claw banner hunter trapper hides leather snares game argonian sign",
+   "made_for": "a hunter's, trapper's or hide-seller's shop or stall",
    "owner": {
-    "words": [
-     "elders"
-    ]
+    "trade": "hunter"
    },
-   "shown_name": "Elders' house"
+   "shown_name": "Hunter and trapper"
   },
   {
    "key": "ArgonianLakeHouse.esl:000013",
@@ -514,10 +512,16 @@
    "key": "King of the Murkmire.esp:0157EC",
    "kind": "argonian-hanging",
    "trade": "",
-   "shows": "a Saxhleel tapestry (King of the Murkmire)",
+   "shows": "a Saxhleel tapestry, black and gold (King of the Murkmire): the Veesa-Teeleel's weaving",
    "words": "argonian saxhleel tapestry wall hanging",
-   "made_for": "any Argonian household or place: no one owner",
-   "shown_name": "Saxhleel tapestry"
+   "made_for": "the Veesa-Teeleel: their wardens' posts, weirs and the places they run",
+   "shown_name": "Weaving of the Veesa-Teeleel",
+   "owner": {
+    "faction": "Veesa-Teeleel",
+    "words": [
+     "veesa-teeleel"
+    ]
+   }
   },
   {
    "key": "King of the Murkmire.esp:0157ED",
