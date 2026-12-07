@@ -1,6 +1,7 @@
-// `musicstudy <Data dir> <plugins...>`: how Skyrim makes a town's music play outdoors, as the load order's last winner.
-// Prints every MUSC (priority, flags, fade), every worldspace's music, every LCTN with a music type, and every
-// exterior cell that sets its own music (XCMO) with its world, grid and regions. Read only.
+// `musicstudy <Data dir> <plugins...>`: how Skyrim makes a town's music play outdoors and in its rooms, as the load order's last winner.
+// Prints every MUSC (priority, flags, fade), every worldspace's music, every LCTN with a music type, every
+// exterior cell that sets its own music (XCMO) with its world, grid and regions, and every interior cell with its music,
+// location and parent location (ICELL). Read only.
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Cache;
@@ -33,6 +34,17 @@ static class MusicStudy
                     if (!c.Music.IsNull || town)
                         Console.WriteLine($"CELL {w.EditorID} {c.Grid?.Point} {c.EditorID} music={Id(c.Music.FormKey)} loc={Id(c.Location.FormKey)} regions={regs}");
                 }
+        // Interiors: every interior cell, its own music type (XCMO; "-" plays what the engine falls back to), its
+        // location and that location's parent, so a hall's music can be set against its town's houses and shops.
+        var seenI = new HashSet<FormKey>();
+        foreach (var m in Enumerable.Reverse(mods))
+            foreach (var b in m.Cells.Records) foreach (var sb in b.SubBlocks) foreach (var c in sb.Cells)
+            {
+                if (!seenI.Add(c.FormKey)) continue;
+                var loc = cache.TryResolve<ILocationGetter>(c.Location.FormKey, out var l) ? l : null;
+                var parent = loc is null ? "-" : Id(loc.ParentLocation.FormKey);
+                Console.WriteLine($"ICELL {c.EditorID} music={Id(c.Music.FormKey)} loc={Id(c.Location.FormKey)} parent={parent} name={c.Name?.String}");
+            }
         return 0;
     }
 }

@@ -1,0 +1,113 @@
+{
+ "about": "Skyrim's hall music (MUSCastle) against its town music (MUSTownTest's four town day tracks), measured by tools/newworld/music/traits.py from the owned game's files (hall.py relation). ratio: hall mean over town mean; lufs_gap: hall mean less town mean; hall_bass_share and hall_modes: the halls' own values.",
+ "hall": {
+  "mus_castle_imperial_01": {
+   "seconds": 138.3,
+   "lufs": -22.1,
+   "lra_lu": 5.2,
+   "centroid_hz": 204,
+   "onsets_per_s": 2.38,
+   "percussive": 0.132,
+   "bass_share": 0.695,
+   "high_share": 0.085,
+   "mode": "minor",
+   "key": "G minor",
+   "pulse_bpm": 78,
+   "quiet_share": 0.101,
+   "side_mid": 0.759
+  },
+  "mus_castle_stormcloaks": {
+   "seconds": 140.9,
+   "lufs": -23.0,
+   "lra_lu": 8.1,
+   "centroid_hz": 197,
+   "onsets_per_s": 2.18,
+   "percussive": 0.189,
+   "bass_share": 0.56,
+   "high_share": 0.041,
+   "mode": "minor",
+   "key": "D minor",
+   "pulse_bpm": 103,
+   "quiet_share": 0.071,
+   "side_mid": 0.491
+  }
+ },
+ "town": {
+  "mus_town_day_01": {
+   "seconds": 226.1,
+   "lufs": -24.8,
+   "lra_lu": 11.8,
+   "centroid_hz": 523,
+   "onsets_per_s": 1.5,
+   "percussive": 0.092,
+   "bass_share": 0.074,
+   "high_share": 0.263,
+   "mode": "minor",
+   "key": "G minor",
+   "pulse_bpm": 89,
+   "quiet_share": 0.075,
+   "side_mid": 0.649
+  },
+  "mus_town_day_02": {
+   "seconds": 304.0,
+   "lufs": -25.4,
+   "lra_lu": 16.3,
+   "centroid_hz": 524,
+   "onsets_per_s": 2.02,
+   "percussive": 0.097,
+   "bass_share": 0.088,
+   "high_share": 0.257,
+   "mode": "major",
+   "key": "F major",
+   "pulse_bpm": 72,
+   "quiet_share": 0.168,
+   "side_mid": 0.62
+  },
+  "mus_town_day_03": {
+   "seconds": 244.8,
+   "lufs": -25.1,
+   "lra_lu": 12.5,
+   "centroid_hz": 414,
+   "onsets_per_s": 1.89,
+   "percussive": 0.074,
+   "bass_share": 0.128,
+   "high_share": 0.176,
+   "mode": "major",
+   "key": "E major",
+   "pulse_bpm": 89,
+   "quiet_share": 0.084,
+   "side_mid": 0.586
+  },
+  "mus_town_day_04": {
+   "seconds": 281.0,
+   "lufs": -24.7,
+   "lra_lu": 12.8,
+   "centroid_hz": 585,
+   "onsets_per_s": 1.04,
+   "percussive": 0.089,
+   "bass_share": 0.168,
+   "high_share": 0.332,
+   "mode": "minor",
+   "key": "Ab minor",
+   "pulse_bpm": 96,
+   "quiet_share": 0.073,
+   "side_mid": 0.686
+  }
+ },
+ "ratio": {
+  "seconds": 0.529,
+  "lra_lu": 0.498,
+  "centroid_hz": 0.392,
+  "onsets_per_s": 1.414,
+  "percussive": 1.824,
+  "high_share": 0.245
+ },
+ "lufs_gap": 2.45,
+ "hall_bass_share": [
+  0.56,
+  0.695
+ ],
+ "hall_modes": [
+  "minor"
+ ]
+}

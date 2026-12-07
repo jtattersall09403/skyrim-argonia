@@ -38,8 +38,11 @@ def loudness(path: str) -> tuple[float, float]:
 
 def frames(x: np.ndarray) -> np.ndarray:
     n = 1 + (len(x) - N) // HOP
-    idx = np.arange(N)[None, :] + HOP * np.arange(n)[:, None]
-    return np.abs(np.fft.rfft(x[idx] * np.hanning(N), axis=1))
+    win, out = np.hanning(N), np.empty((n, N // 2 + 1))
+    for a in range(0, n, 1000):  # a thousand frames at a time: the whole index grid of a long piece is over a gigabyte
+        idx = np.arange(N)[None, :] + HOP * np.arange(a, min(n, a + 1000))[:, None]
+        out[a:a + len(idx)] = np.abs(np.fft.rfft(x[idx] * win, axis=1))
+    return out
 
 
 def measure(path: str) -> dict:
