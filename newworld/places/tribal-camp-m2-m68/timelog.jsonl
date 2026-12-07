@@ -932,3 +932,5 @@
 {"t": "cmd", "place": "tribal-camp-m2-m68", "verb": "refresh", "sub": "", "kind": "other", "start": 1796634264.41, "end": 1796634375.79, "secs": 111.4, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796633095", "args": "tribal-camp-m2-m68", "counts": {"dotnet_s": 46, "refs": 1153, "checks_green": 21, "checks": 21}}
 {"t": "cmd", "place": "tribal-camp-m2-m68", "verb": "draft", "sub": "", "kind": "editing", "start": 1796634401.49, "end": 1796634414.75, "secs": 13.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796633095", "args": "check tribal-camp-m2-m68 --no-build", "counts": {}}
 {"t": "pass", "at": 1796636118.86, "edge": "end", "what": "four failed cures: cage collision, Sesk's package, away marker", "pass": "p1796633095"}
+{"t": "pass", "at": 1796659884.11, "edge": "start", "what": "machine: talk seen, tribal camp and Jal-Veesa", "id": "p1796659884", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof3", "branch": "lane/pg-proof3"}
+{"t": "pass", "at": 1796662149.13, "edge": "end", "what": "machine: talk seen, tribal camp and Jal-Veesa", "pass": "p1796659884"}
