@@ -39,6 +39,7 @@ code changes.
 |---|---|
 | Every fault in the place | `probe --all` (floats, missing base, unresolved model, walkway end with nothing under it, door with no ground) |
 | One piece's feet, rest and neighbours | `probe <thing>` |
+| Every leg of every structure on the ground, every door's sill clear of it | `python -m tools.places footing <place>` (the seating measure, `place-site`) |
 | Where each stair, bridge and walkway end meets its deck or the ground | `python -m tools.places units <place> --joints`, then a `section` through each end it names |
 | Heights at a glance; proof a piece is seated | `section <thing> --axis` or `section <x1,y1> <x2,y2>` |
 | Judge a structure from every side at once | `survey <place> [<structure or unit> ...]`, `survey <place> --changed`, `survey <place> --all` (every unit in one call); a sheet that runs past its time budget fails the tiles it did not reach, said so: the sheet is the index; read each tile in `survey/<structure>/tiles/` (1280x960, listed with its score in `table.txt`) for detail |

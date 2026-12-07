@@ -91,14 +91,25 @@ The units table measures each on our ground (standing level against the ground u
 each door sill, each join) and flags each fault by name; `units <place_id> --joints` lists every stair, ramp, bridge
 and walkway end against what it meets.
 
-- **Every leg on the ground**: a tent's poles and stilts, a stall's or rack's legs, a platform's posts and a tree's
-  trunk foot are legs like a house's: after a thing is laid, moved or turned on sloping ground, `look <place> probe
-  <piece>` and read `feet_over_ground`; every value at or below 0 (in the ground) is the bar, one leg above it is a
-  fault, seen or not. A thing that stands on the ground is seated to it (seat `ground`, or `clear` for a raised
-  floor); a `free` seat is only for a piece another thing carries (a gangway hung on a deck), and `seat` and the
-  floating check pass a free piece by, so every free piece standing over ground is probed by hand until each foot is
-  in it. `look <place> sink <piece> --until-feet-buried --depth 4 --piece` seats a tent by its highest-standing leg.
-  A tree stands with its trunk clear of every other trunk.
+- **Every leg on the ground, every door clear of it**: one measure seats every structure, carried or ours, alone or
+  one piece of a unit, whatever its seat rule (`free` too): `python -m tools.places footing <place>` reads each
+  piece's mesh, finds its legs (its feet a step or more below the body of its underside: a tent's poles, a stall's
+  legs, a lean-to's front poles, a platform's posts, stilts) and measures each leg's lowest triangles against the
+  ground under that leg; a leg more than the float tolerance over the ground with no standing mesh under it is a
+  fault, even when the piece touches a wall or a roof (a lean-to resting on a house still needs its front poles in
+  the ground). A piece with no legs (a crate on a deck, a chimney in a roof, a lantern on its arm, a span between two
+  decks) is held as a whole by what it rests on, is set into or hangs from, through a chain that reaches the ground.
+  Every outside door's sill is measured against the ground at both jambs and the middle, on the sill line and two
+  paces either side: ground over the sill by more than the door tolerance is a sunk building (a bank against an arch,
+  a house set too deep), judged by its door, never by its floor. The two tolerances are Skyrim's own, measured over
+  its villages (`footing --calibrate`, kept in `tools/places/footing_calibration.json`: a leg 56 units, a sill 8).
+  The build runs the same measure on the game's own land as its `footing` check, so `tooling/check_my_place.sh`
+  shows it before landing. Cure a floating leg by sinking the piece or its unit until every leg is in the ground
+  (`look <place> sink <piece> --until-feet-buried --depth 4 --piece`), a sunk door by raising its house whole with
+  its door, arch and deck, or by cutting the bank back with the land brush; never by stretching a post. A finding
+  that is right as it stands (a post on a world rock the check does not read) is accepted only after looking, in
+  `place.json` `draft.accepted_checks` as `{check: "footing", ids, why, still}`, `still` the path of the image it
+  was judged from. A tree stands with its trunk clear of every other trunk.
 - **Posts short of our ground**: a mud mound under them with the land brush, `look <place> land <x,y> <radius> <dz>
   --why "<why>"` (eased to nothing at the radius, inside the footprint, within the land bound `fit.patch_max`;
   carried ground is bounded by `draft.ground_cap`). Where a mound would need more, bring the unit down instead.
@@ -134,8 +145,9 @@ and walkway end against what it meets.
   are the river bottom's underwater rock grass breaking the surface where the water is shallow (no ref of ours stands
   there). Paint the shallows `riverbed_edge`, which grows no grass, with a stroke along the channel kept to the water.
 
-Enforced by the checks: nothing floating, nothing buried (`draft check`; `look probe --all`), the build's `seat`,
-`overlap` and `land` checks, `seat <place_id>` reporting 0 refs moved.
+Enforced by the checks: every leg on the ground and every door clear of it (`footing`, the build's check of the
+same name), nothing floating, nothing buried (`draft check`; `look probe --all`), the build's `seat`, `overlap` and
+`land` checks, `seat <place_id>` reporting 0 refs moved.
 
 ## A place that moves
 

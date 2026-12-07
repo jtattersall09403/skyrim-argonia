@@ -1,0 +1,313 @@
+"""Footing: every structure of a place, carried or ours, alone or one piece of a unit, measured foot by foot from its
+mesh's real lowest triangles against the ground under each foot, and every outside door's threshold against the
+ground touching it. The one seating measure: the build's `footing` check (tools/places/check.py) runs it on the game's
+own ground (the built land), `python -m tools.places footing <place> [...]` lists what it finds on the place files.
+
+A structure is any piece the one classifier (classify.py) does not call a plant, tree, rock, ground piece, water,
+light, effect, marker, boat, door or loose clutter (place-dressing's), whatever its name says (an "overhang" is a lean-to, not a hanging thing). Its
+feet are the mesh's lowest places (look/geom.legs: the local lows within FOOT_BAND of its lowest point, so a deck's
+underside over its posts is no foot); a foot a step or more below the body of its underside is a leg.
+
+  floats  a foot stands more than the float tolerance over the ground under it, and no other solid mesh (the place's
+          or the world's) holds that foot (shape.legs_held: on its top or a walked surface, or set into it). Every
+          leg is judged on its own, never excused by the piece touching something: a lean-to whose back rests on a
+          house still floats when its front posts stop short. A piece with no legs (a lantern on its arm, a chimney
+          set in a roof, a crate on a deck, a hung banner) is held as a whole by the probe's rules (look/geom.grounding:
+          what it rests on, is set into, hangs from or is fixed to, by a chain of holds that reaches the ground, with
+          the probe's own tolerance, look/geom.FLOAT_TOL): what `look probe --all` calls floating, now in the build.
+  door    a building sunk: an outside door's sill (its mesh's lowest point) has the ground over it by more than the
+          door tolerance at either jamb or the middle, on the sill line or up to two paces either side of it: the
+          ground climbing a door, a bank in front of an arch. A house is judged by its door, never by its floor:
+          Skyrim sets its houses' bodies and walkways deep (Riverwood's farmhouse floors lie 140 units under the
+          ground at the median, 360 at worst), and posts and rock feet in the ground are fine.
+
+The leg and door tolerances are Skyrim's own: `python -m tools.places footing --calibrate` measures the same two numbers over
+Bethesda's villages on the open world's land (SKYRIM_TOWNS: the walled cities' streets are worldspaces of their own,
+which their source bundles do not carry as ground, and Helgen is a fortress ruin), the same kinds as ours (SAME_KINDS
+and buildings' doors) and writes footing_calibration.json; each tolerance is
+the 99th percentile there, so a seating as rough as Skyrim's worst one in a hundred passes and nothing rougher.
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+
+CALIBRATION = Path(__file__).with_name("footing_calibration.json")
+DOOR_SIDES = (-48.0, -24.0, 0.0, 24.0, 48.0)   # across a door's sill line: where the ground touching it is read
+PERCENTILE = 99.0
+SKYRIM_TOWNS = ("skyrim.riverwood", "skyrim.dawnstarlocation", "skyrim.dushnikhyallocation")
+# the kinds a village of ours stands of; Skyrim's fortress and dungeon kits (models under dungeons/) stand on mountain
+# rock its source bundles do not carry, so their feet read as in the air there and are not Skyrim's seating
+SAME_KINDS = {"building body", "deck", "span", "post", "steps", "railing", "furniture"}
+NOT_MEASURED = {"plant", "tree", "rock", "ground piece", "water", "light", "effect", "marker", "boat", "door", "clutter"}
+
+
+def tolerances() -> dict:
+    """{float, door}: units, from footing_calibration.json."""
+    c = json.loads(CALIBRATION.read_text())
+    return {k: float(c["tolerance"][k]) for k in ("float", "door")}
+
+
+def structure(p: dict) -> bool:
+    from tools.places.classify import kind_of
+    from tools.places.look import geom
+    return bool(p.get("resolved") and p.get("model")) and not geom.effect(p) and kind_of(p) not in NOT_MEASURED \
+        and not geom.editor_only(str(p["model"]))
+
+
+def outside_door(p: dict) -> bool:
+    """A building's door: no gate in a palisade (a gate stands across a slope), no teleport marker (nothing drawn)."""
+    from tools.places.look import geom
+    m = str(p.get("model") or "").lower()
+    return bool(p.get("resolved") and m) and p.get("kind") == "door" and "gate" not in m and "marker" not in m \
+        and not geom.editor_only(m)
+
+
+def feet_of(S) -> tuple[list[dict], list[dict]]:
+    """(legs, feet): a mesh's feet (look/geom.legs) split into legs, which reach down a step or more below the body of
+    its underside (a post, a stilt, a lean-to's front poles), and the underside's own low places (a slab, a body)."""
+    from tools.places import shape
+    from tools.places.look import geom
+    feet = geom.legs(S)
+    U = S.under[~np.isnan(S.under)]
+    body = float(np.median(U)) if U.size else None
+    legs = [f for f in feet if body is not None and f["z"] <= body - shape.STEP]
+    return legs, [f for f in feet if f not in legs]
+
+
+def _held(x: float, y: float, z: float, posed: list) -> str | None:
+    """The other solid mesh a foot at (x, y, z) stands on or is set into, else None."""
+    from tools.places import shape
+    e = {"reach": z, "reach_at": [x, y], "at": [x, y, z]}
+    for oid, o in posed:
+        if shape.legs_held(e, [(oid, o)], None):
+            return oid
+    return None
+
+
+def measure(pieces: list[dict], ground, world: list[dict] = (), tol: dict | None = None,
+            raw: bool = False) -> list[dict]:
+    """Every footing fault of these pieces on this ground (`ground.height(x, y)`), worst first. `raw`: every measured
+    foot and door with its numbers, faults or not (the calibration's samples)."""
+    from tools.places import shape
+    from tools.places.classify import kind_of
+    from tools.places.look import geom
+    tol = tol or tolerances()
+    solids = [q for q in list(pieces) + list(world) if geom.solid(q)]
+    boxes = {q["id"]: geom.aabb(q) for q in solids}
+    lo = np.array([boxes[q["id"]][0] for q in solids]).reshape(-1, 3)
+    hi = np.array([boxes[q["id"]][1] for q in solids]).reshape(-1, 3)
+    tree = np.array([q.get("kind") == "tree" and "root" not in str(q.get("edid") or "").lower() for q in solids], bool)
+
+    def others(x, y, z, skip):
+        near = np.nonzero((lo[:, 0] - 16 <= x) & (x <= hi[:, 0] + 16) & (lo[:, 1] - 16 <= y) & (y <= hi[:, 1] + 16)
+                          & (lo[:, 2] <= z + shape.STEP) & (hi[:, 2] >= z - shape.STEP) & ~tree)[0]
+        return [(solids[k]["id"], shape.posed(solids[k])) for k in near if solids[k]["id"] != skip]
+
+    # the probe's whole-piece holds (rests on, set into, hangs from, fixed to a wall) and their chains to the ground
+    gr = geom.grounding([q for q in pieces if geom.solid(q)], ground, world=list(world))
+
+    def standing(i):
+        return i is not None and (i not in gr or gr[i]["grounded"])
+
+    out = []
+    for p in pieces:
+        if structure(p):
+            S = shape.posed(p)
+            # a hung or wall-fixed thing hangs; a span's ends rest on what it joins (the probe's end rule): no legs
+            legs = feet_of(S)[0] if kind_of(p) not in ("hanging fixture", "wall part", "span") else []
+            if not legs:
+                # no legs (a lantern on its arm, a chimney in a roof, a crate on a deck, a hung banner): held as a
+                # whole, by the probe's rules, through a chain of holds that reaches the ground
+                g, cl = gr.get(p["id"]), S.clearance(ground)
+                if not g or g["over"] is None or cl is None:
+                    continue
+                row = {"id": p["id"], "kind": p.get("kind"), "model": p.get("model"), "cluster": p.get("cluster"),
+                       "at": [round(v) for v in cl["at"]], "foot_z": cl["z"], "ground": cl["ground"],
+                       "over": g["over"], "cells": 0, "leg": False}
+                if raw:
+                    out.append(dict(row, sample="float" if g["over"] > 0 else "foot",
+                                    held_by=None if not g["grounded"] else "grounded"))
+                elif not g["grounded"]:
+                    out.append(dict(row, fault="floats", by=round(g["over"], 1)))
+                continue
+            for f in legs:
+                (x, y), z = f["at"], float(f["z"])
+                g = ground.height(x, y)
+                if g is None:
+                    continue
+                over = z - g
+                row = {"id": p["id"], "kind": p.get("kind"), "model": p.get("model"), "cluster": p.get("cluster"),
+                       "at": [round(x), round(y)], "foot_z": round(z, 1), "ground": round(g, 1),
+                       "over": round(over, 1), "cells": f["cells"], "leg": True}
+                if over <= tol["float"]:
+                    if raw:
+                        out.append(dict(row, sample="foot"))
+                    continue
+                by = _held(x, y, z, others(x, y, z, p["id"]))   # each leg on its own: on or in a standing mesh
+                by = by if standing(by) else None
+                if raw:
+                    out.append(dict(row, sample="float", held_by=by))
+                elif by is None:
+                    out.append(dict(row, fault="floats", by=round(over, 1)))
+        elif outside_door(p):
+            d = door_threshold(p, ground)
+            if d is None:
+                continue
+            row = {"id": p["id"], "kind": "door", "model": p.get("model"), "cluster": p.get("cluster"), **d}
+            if raw:
+                out.append(dict(row, sample="door"))
+            elif d["ground_over_sill"] > tol["door"]:
+                out.append(dict(row, fault="door sunk", by=d["ground_over_sill"]))
+    if raw:
+        return out
+    # one line a piece: its worst foot
+    worst: dict = {}
+    for r in out:
+        k = (r["id"], r["fault"])
+        if k not in worst or r["by"] > worst[k]["by"]:
+            worst[k] = dict(r, feet=(worst.get(k) or {}).get("feet", 0) + 1)
+        else:
+            worst[k]["feet"] += 1
+    return sorted(worst.values(), key=lambda r: -r["by"])
+
+
+def door_threshold(p: dict, ground) -> dict | None:
+    """The sill (the door mesh's lowest point) against the ground at both jambs and the middle, on the sill line and a
+    pace either side of it: the most the ground stands over the sill there, and where."""
+    from tools.places import shape
+    S = shape.posed(p)
+    m = np.asarray(p["m"], float)
+    lo, hi = p["lo"], p["hi"]
+    ax = 0 if (hi[0] - lo[0]) < (hi[1] - lo[1]) else 1     # the door's thin axis: across its plane
+    w = 1 - ax
+    sill = S.low()
+    s = float(np.linalg.norm(m[:3, ax])) or 1.0
+    best = None
+    for t in (0.1, 0.5, 0.9):
+        for off in DOOR_SIDES:
+            q = [0.0, 0.0, 0.0, 1.0]
+            q[w] = lo[w] + (hi[w] - lo[w]) * t
+            q[ax] = (lo[ax] + hi[ax]) / 2 + off / s
+            q[2] = lo[2]
+            X = m @ np.array(q)
+            g = ground.height(float(X[0]), float(X[1]))
+            if g is not None and (best is None or g - sill > best[0]):
+                best = (g - sill, float(X[0]), float(X[1]))
+    if best is None:
+        return None
+    return {"sill": round(sill, 1), "ground_over_sill": round(best[0], 1), "at": [round(best[1]), round(best[2])]}
+
+
+def line(r: dict) -> str:
+    where = f"at {r['at'][0]},{r['at'][1]}"
+    if r["fault"] == "floats":
+        return (f"{r['id']}: floats: a foot of its mesh {r['by']:.0f} units ({r['by'] / 70:.1f} m) over the ground "
+                f"{where}, nothing under it ({r['feet']} foot/feet; {r.get('model')})")
+    return (f"{r['id']}: door sunk: the ground {r['by']:.0f} units ({r['by'] / 70:.1f} m) over its sill {where} "
+            f"({r.get('model')})")
+
+
+# ---- the place files' scene, and the game's pose and ground over it ----
+def scene_pieces(place_id: str, built: dict | None = None):
+    """(pieces, world, studio ground) of a place: the look tool's scene (place files, bases, the world's own trees and
+    rocks about it). `built`: {ref id: {pos, rot, scale}} as the game has them, which replace the files' poses."""
+    from tools.places import xform
+    from tools.places.look.scene import Scene
+    sc = Scene(place_id)
+    pieces = sc.pieces
+    if built:
+        pieces = []
+        for p in sc.pieces:
+            b = built.get(p["id"])
+            if b:
+                p = dict(p, m=xform.matrix(b["pos"], b.get("rot") or [0, 0, 0], float(b.get("scale") or 1.0)))
+            pieces.append(p)
+    return pieces, sc.world, sc.ground
+
+
+# ---- calibration: how Skyrim seats the same kinds ----
+def calibrate(towns=SKYRIM_TOWNS) -> dict:
+    """The two numbers over Bethesda's towns, each town's source seen as a view-only place on its own ground."""
+    import subprocess
+    from tools.places.look import srcview
+    samples: dict[str, list[float]] = {"float": [], "door": []}
+    per = {}
+    for sid in towns:
+        pid = srcview.prepare(sid)       # the town as a view-only place, in the source view's own folders
+        r = subprocess.run([sys.executable, "-m", "tools.places.footing", "--sample", pid], capture_output=True,
+                           text=True, cwd=str(Path(__file__).resolve().parents[2]), env=srcview.env())
+        if r.returncode != 0:
+            print(f"{sid}: {r.stderr.strip().splitlines()[-1:] or r.returncode}", file=sys.stderr)
+            continue
+        got = json.loads(r.stdout)
+        per[sid] = {k: {"n": len(v), "p99": round(float(np.percentile(v, PERCENTILE)), 1) if v else None}
+                    for k, v in got.items()}
+        for k in samples:
+            samples[k] += got[k]
+    tol = {k: _round_up(float(np.percentile(v, PERCENTILE))) if v else None for k, v in samples.items()}
+    out = {"how": f"python -m tools.places footing --calibrate: the {PERCENTILE:.0f}th percentile over Skyrim's towns "
+                  "of (float) the height of a structure's leg standing over the ground with nothing under it, (door) the "
+                  "most the ground stands over an outside door's sill within two paces of it (0 when under it)",
+           "percentile": PERCENTILE, "towns": per, "samples": {k: len(v) for k, v in samples.items()},
+           "quantiles": {k: {q: round(float(np.percentile(v, q)), 1) for q in (50, 90, 95, 99)} if v else None
+                         for k, v in samples.items()},
+           "tolerance": tol}
+    CALIBRATION.write_text(json.dumps(out, indent=1) + "\n")
+    return out
+
+
+def _round_up(v: float, step: float = 4.0) -> float:
+    return float(max(step, math.ceil(v / step) * step))
+
+
+def sample(pid: str) -> dict:
+    """One Skyrim town's samples, its view place `pid` (run in its own process, under the source view's environment:
+    the place folders are read when the look modules are imported)."""
+    big = {"float": -1e9, "door": 1e9}   # every foot and door, whatever the tolerance
+    from tools.places.look.scene import Scene
+    sc = Scene(pid)
+    from tools.places.classify import kind_of
+    by = {p["id"]: p for p in sc.pieces}
+    rows = [r for r in measure(sc.pieces, sc.ground, sc.world, tol=big, raw=True)
+            if not str(r.get("model") or "").lower().startswith("dungeons/")
+            and (kind_of(by[r["id"]]) in SAME_KINDS if r["sample"] != "door"
+                 else str(r.get("model") or "").lower().startswith("architecture/"))]   # a house's door, never one set in a rock
+    out: dict[str, list[float]] = {"float": [], "door": []}
+    for r in rows:
+        if r["sample"] == "door":
+            out["door"].append(max(0.0, r["ground_over_sill"]))
+            continue
+        if r["sample"] == "float" and r["leg"] and r.get("held_by") is None and r["over"] > 0:
+            out["float"].append(r["over"])          # a foot over the ground with nothing under it: how far
+    return out
+
+
+def main(argv: list[str]) -> int:
+    if argv[:1] == ["--calibrate"]:
+        c = calibrate()
+        print(json.dumps({k: c[k] for k in ("samples", "quantiles", "tolerance")}, indent=1))
+        return 0
+    if argv[:1] == ["--sample"]:
+        print(json.dumps(sample(argv[1])))
+        return 0
+    if not argv:
+        print("usage: python -m tools.places footing <place> [...] | --calibrate", file=sys.stderr)
+        return 2
+    bad = 0
+    for pid in argv:
+        pieces, world, ground = scene_pieces(pid)
+        got = measure(pieces, ground, world)
+        bad += len(got)
+        print(f"{pid}: {len(got)} footing fault(s) (tolerances {tolerances()})")
+        for r in got:
+            print("  " + line(r))
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

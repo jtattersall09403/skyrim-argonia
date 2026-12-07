@@ -1,6 +1,6 @@
 ---
 name: place-check
-description: Verify a drafted place once at the end - draft check, the seat check, the game files with the carried walking mesh, the eighteen checks with their accepted findings, truth, units and joints, probe --all and --mesh, the playwalk tour, the survey and the owner captures, then the walk in the game (a block forced past by console, place-walk) - each heavy step run under job_guard and the machine-wide lock. Use before hand-over and when a check fails, to find which skill owns the failure.
+description: Verify a drafted place once at the end - draft check, the seat check, the game files with the carried walking mesh, the build's checks (footing among them) with their accepted findings, truth, units and joints, probe --all and --mesh, the playwalk tour, the survey and the owner captures, then the walk in the game (a block forced past by console, place-walk) - each heavy step run under job_guard and the machine-wide lock. Use before hand-over and when a check fails, to find which skill owns the failure.
 ---
 
 # Verify once
@@ -57,9 +57,10 @@ memory (`tools/places/heavy_lock.py`):
    (`--list` prints the names) runs just those checks on the place's current build and prints the rows a full check prints;
    it stamps nothing, so the full check below is still the one that counts. A stale build is said so and built for that
    place only.
-5. `python3 -m tools.places check <place_id> [<place_id> ...] [--keep-going]` (several places share one read of the plugin; exit 1 if any fails): the eighteen checks green (`plugin`, `seat`, `overlap`, `doors`,
-   `people`, `navmesh`, `streets`, `land`, `clear`, `services`, `nordic`, `rooms`, `levelled`, `jail`, `primitives`,
-   `stock`, `promises`, `parity`). `parity` holds the game to the studio: every row the studio shows at the start
+5. `python3 -m tools.places check <place_id> [<place_id> ...] [--keep-going]` (several places share one read of the plugin; exit 1 if any fails): the build's checks green (`plugin`, `seat`, `footing`, `overlap`,
+   `doors`, `people`, `navmesh`, `streets`, `land`, `clear`, `services`, `nordic`, `rooms`, `levelled`, `jail`,
+   `primitives`, `stock`, `promises`, `parity`). `footing` measures every structure leg by leg and every outside
+   door's sill against the game's own land, by the one seating measure `place-site` owns. `parity` holds the game to the studio: every row the studio shows at the start
    is built and shown at the game's start, its model and every texture the model names are copied into the NewWorld
    profile, a load door has its teleport, a scale suits its kind (a door, seat or chest 0.75 to 1.35), a `free` row's
    mesh reaches the ground by its lowest feet or touches another piece, and an added door stands at a building. The
@@ -152,7 +153,7 @@ Each failure's full list is in `out/places/shards/<place_id>/check_failures/<che
 | a front, a yard, a door's fit, grass on a street, a way in that reads shut | `place-streets` (Doors and fronts) |
 | a room unlike its outside, an arrival facing a wall, outside showing through | `place-rooms` |
 | a sign fallen or a thing on its rim, in the air, in a row or a mirrored pair | `place-dressing` (Things outdoors) |
-| `seat`, `land`, `clear`, `nordic`, `levelled`, floating or buried pieces, unit flags | `place-site` (and `place-look`) |
+| `seat`, `footing`, `land`, `clear`, `nordic`, `levelled`, floating or buried pieces, unit flags | `place-site` (and `place-look`) |
 | `overlap` with something added, moved or pruned | `place-adapt` |
 | `streets`, `doors`, `navmesh`, reach | `place-streets` |
 | `rooms`, room names | `place-rooms` |

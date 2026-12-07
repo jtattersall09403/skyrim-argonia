@@ -418,6 +418,15 @@ def broken(name):
         c["place_dir"], c["eco_plugin"] = root / "places/camp", root / "eco"
     elif name == "parity":
         next(r for r in c["dump"]["refs"] if r["fk"] == k(1))["flags"] = 0x800   # the hut hidden at the start
+    elif name == "footing":   # a lean-to whose four posts stop 64 units over the land (tools/tests/test_places_footing.py)
+        from tools.places import shape, xform
+        from tools.tests.test_places_footing import mesh
+        shape.register("test/leanto-check.nif", *mesh((0, 0, 200, 300, 120, 220), (0, 0, 0, 16, 16, 200),
+                                                      (284, 0, 0, 300, 16, 200), (0, 104, 0, 16, 120, 200),
+                                                      (284, 104, 0, 300, 120, 200)))
+        lean = {"id": "t.leanto", "model": "test/leanto-check.nif", "m": xform.matrix([0, 0, 64], [0, 0, 0], 1.0),
+                "lo": [0, 0, 0], "hi": [300, 120, 220], "resolved": True, "kind": "building", "edid": "leanto"}
+        c["footing_scene"], c["ground_fn"] = ([lean], []), (lambda x, y: 0.0)
     return c
 
 

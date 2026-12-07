@@ -29,7 +29,7 @@ from tools.places.classify import (HANG_WORDS, HULL_WORDS, PART_WORDS, WALL_WORD
                                    WALKED_SPAN_WORDS as SPAN_WORDS, PLANT_KINDS as PLANTS,
                                    STRUCTURAL_KINDS as STRUCTURAL, NO_SOLID_KINDS as NO_SOLID)  # noqa: F401  STRUCTURAL: scene.py
 from tools.places import shape  # noqa: E402  every geometric number comes from the piece's mesh
-from tools.places.classify import effect as _effect, kind_of as _kind_of  # noqa: E402
+from tools.places.classify import effect as _effect, hanging as _hanging, kind_of as _kind_of  # noqa: E402
 GAME_MASTERS = ("skyrim.esm:", "update.esm:", "dawnguard.esm:", "hearthfires.esm:", "dragonborn.esm:")
 REACH = 160.0               # a supporter's top may rise this far past what rests on it (a post through a deck)
 
@@ -86,13 +86,11 @@ def _words(p: dict) -> str:
 
 
 def wall_fixed(p: dict) -> bool:
-    words = f"{p.get('edid') or ''} {p.get('model') or ''}".lower()
-    return any(w in words for w in WALL_WORDS)
+    return _hanging(p, WALL_WORDS)
 
 
 def hangs(p: dict) -> bool:
-    words = f"{p.get('edid') or ''} {p.get('model') or ''}".lower()
-    return any(w in words for w in HANG_WORDS)
+    return _hanging(p, HANG_WORDS)
 
 
 def vessel(p: dict) -> bool:

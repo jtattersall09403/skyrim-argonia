@@ -48,6 +48,18 @@ CLASSES = ("building body", "deck", "post", "steps", "door", "hanging fixture", 
            "thing")
 
 
+NOT_HANG_WORDS = ("overhang",)   # a lean-to's roof on poles: it stands, it hangs from nothing
+
+
+def hanging(p: dict, ws=HANG_WORDS) -> bool:
+    """Named as a thing that hangs (or, with WALL_WORDS, is fixed to a wall): a word of the list in its edid or model,
+    a lean-to's "overhang" never counting as one."""
+    w = words(p)
+    for n in NOT_HANG_WORDS:
+        w = w.replace(n, "")
+    return any(x in w for x in ws)
+
+
 def words(p: dict) -> str:
     """The edid and the model path, lower case, the path led by "/" so a word like "/landscape/" matches at its start."""
     return f"{p.get('edid') or ''} /{p.get('model') or ''}".lower().replace("\\", "/")
@@ -75,7 +87,7 @@ def classify(p: dict) -> tuple[str, bool]:
     if effect(p):
         return "effect", False
     if k == "light":
-        return ("hanging fixture" if has(p, HANG_WORDS) else "light"), False
+        return ("hanging fixture" if hanging(p) else "light"), False
     if k in ("marker", "sound", "actor") or has(p, ("/markers/", "/critters/", "/sky/")):
         return "marker", False
     if k == "door":
@@ -96,7 +108,7 @@ def classify(p: dict) -> tuple[str, bool]:
         return "boat", False
     if STEPS_RE.search(w) and k in ("building", "static"):
         return "steps", False
-    if has(p, HANG_WORDS):
+    if hanging(p):
         return "hanging fixture", False
     if has(p, FRAME_WORDS):
         return "wall part", False

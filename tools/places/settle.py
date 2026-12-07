@@ -128,7 +128,7 @@ def hangs(p: dict, pieces: list[dict], stands: list[dict]) -> str | None:
     from tools.places import classify
     if hung_on_wall(p, pieces, stands=stands):
         return "set on a wall by design (a flat piece with its face against the wall): never dropped"
-    if any(h in _words(p) for h in classify.HANG_WORDS):
+    if classify.hanging(p):
         r = rest(p, stands)
         if r is None or r[0] < -RISE:
             return "hangs (a hook, chain or beam holds it, nothing stands under it): never dropped"

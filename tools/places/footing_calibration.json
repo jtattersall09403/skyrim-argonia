@@ -1,0 +1,58 @@
+{
+ "how": "python -m tools.places footing --calibrate: the 99th percentile over Skyrim's towns of (float) the height of a structure's leg standing over the ground with nothing under it, (door) the most the ground stands over an outside door's sill within two paces of it (0 when under it)",
+ "percentile": 99.0,
+ "towns": {
+  "skyrim.riverwood": {
+   "float": {
+    "n": 14,
+    "p99": 30.5
+   },
+   "door": {
+    "n": 7,
+    "p99": 3.4
+   }
+  },
+  "skyrim.dawnstarlocation": {
+   "float": {
+    "n": 4,
+    "p99": 7.7
+   },
+   "door": {
+    "n": 13,
+    "p99": 0.0
+   }
+  },
+  "skyrim.dushnikhyallocation": {
+   "float": {
+    "n": 3,
+    "p99": 53.4
+   },
+   "door": {
+    "n": 1,
+    "p99": 5.4
+   }
+  }
+ },
+ "samples": {
+  "float": 21,
+  "door": 21
+ },
+ "quantiles": {
+  "float": {
+   "50": 17.6,
+   "90": 51.3,
+   "95": 52.8,
+   "99": 53.3
+  },
+  "door": {
+   "50": 0.0,
+   "90": 0.0,
+   "95": 3.6,
+   "99": 5.0
+  }
+ },
+ "tolerance": {
+  "float": 56.0,
+  "door": 8.0
+ }
+}

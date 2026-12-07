@@ -39,6 +39,10 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
   The command above shows it.
 - Every outdoor piece sits on the built ground (**seat**, **land**), is cleared of world plants where it stands
   (**clear**), and does not sink into another piece (**overlap**).
+- Every leg of every structure, carried or ours, stands on the game's land or on a standing piece, never more than
+  Skyrim's own 56 units over it, and no outside door has the ground over its sill by more than Skyrim's 8 units
+  (**footing**). A lean-to resting on a house still needs its front poles in the ground. The command above shows it;
+  `python -m tools.places footing <place>` lists it from the place files in about a minute.
 - The walking mesh joins across the place (**navmesh**); every door leads somewhere and back (**doors**).
 
 ## A room, a source piece or a sign

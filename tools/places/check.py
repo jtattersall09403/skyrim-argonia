@@ -2391,6 +2391,35 @@ def _parity_footing(ctx, built: dict, rows: dict) -> list[str]:
     return bad
 
 
+class _BuiltLand:
+    """The built land as a ground the shape tools read (`height(x, y)`)."""
+    def __init__(self, z):
+        self.height = z
+
+
+def check_footing(ctx) -> list[str]:
+    """Every exterior structure, carried or ours, alone or in a unit, foot by foot from its mesh's real lowest
+    triangles against the game's land under each foot, and every outside door's sill against the ground touching it:
+    floating, sunk or a door in the ground beyond Skyrim's own tolerances (tools/places/footing.py)."""
+    from tools.places import footing
+    if ctx.get("footing_scene") is not None:          # a test's pieces and world, as the scene would give them
+        pieces, world = ctx["footing_scene"]
+    else:
+        if not (Path(ctx.get("place_dir") or B.PLACES / ctx["place_id"]) / "place.json").exists():
+            return []          # no place files: nothing the scene could read (a test's fixture plugin)
+        m = mine(ctx)
+        built = {}
+        for fk, got in m["refs"].items():
+            row = m["rows"].get(fk)
+            if row and row.get("space") == "exterior":
+                built[row["id"]] = {"pos": list(got["pos"]), "rot": list(got.get("rot") or row.get("rot") or [0, 0, 0]),
+                                    "scale": got.get("scale") or row.get("scale") or 1.0}
+        pieces, world, _studio = footing.scene_pieces(ctx["place_id"], built)
+        pieces = [p for p in pieces if p["id"] in built]          # what the game holds
+    land = ctx.get("ground_fn") or ground(ctx)[0]
+    return [footing.line(r) for r in footing.measure(pieces, _BuiltLand(land), world)]
+
+
 def check_faces(ctx) -> list[str]:
     """Every person's face and dress (tools/places/faces.py): a face the player's files hold, no two people of the
     place with one face, one look or one set of clothes, no full-head headgear on more than half of them, the record
@@ -2409,11 +2438,12 @@ CHECKS = {"plugin": check_plugin, "seat": check_seat, "overlap": check_overlap, 
           "navmesh": check_navmesh, "streets": check_streets, "land": check_land, "clear": check_clear, "services": check_services,
           "nordic": check_nordic, "rulings": check_rulings, "rooms": check_rooms, "levelled": check_levelled, "jail": check_jail,
           "primitives": check_primitives, "stock": check_stock, "promises": check_promises, "parity": check_parity,
-          "faces": check_faces, "wildlife": check_wildlife}
+          "faces": check_faces, "wildlife": check_wildlife, "footing": check_footing}
 
 
-ACCEPTABLE = ("overlap", "doors", "clear", "nordic", "parity", "streets")   # the checks a drafter may accept a finding of, after looking
+ACCEPTABLE = ("overlap", "doors", "clear", "nordic", "parity", "streets", "footing")   # the checks a drafter may accept a finding of, after looking
 ACCEPT_ONLY = {"streets": re.compile(r"A\d ")}   # of these checks, only the findings this matches: the approach rows (approach.py)
+WITH_STILL = ("footing",)   # of these checks, an accepted row names the still it was judged from (`still`: a file)
 OWN_READER = ("spacing", "life")   # accepted rows another tool reads itself (tools/places/spacing.py, life.py): not this check's
 WHY_WORDS = 6                                           # an accepted finding's reason is at least a sentence
 
@@ -2451,6 +2481,11 @@ def apply_accepted(res: dict[str, list[str]], rows: list[dict]) -> tuple[dict[st
             fails.setdefault(key, []).append(
                 f"accepted entry {chk} {ids} is invalid: a check of {', '.join(ACCEPTABLE)}, the ref ids and a reason "
                 f"of at least a sentence ({WHY_WORDS} words) are required")
+            continue
+        if chk in WITH_STILL and not (r.get("still") and Path(str(r["still"])).expanduser().is_file()):
+            fails.setdefault(key, []).append(
+                f"accepted entry {chk} {ids} is invalid: it names no still that was looked at (`still`: the image's "
+                f"path, a file that exists)")
             continue
         hit = [f for f in res.get(chk, []) if all(_names(f, i) for i in ids)
                and (chk not in ACCEPT_ONLY or ACCEPT_ONLY[chk].match(f))]
@@ -2512,6 +2547,10 @@ def check_codes() -> dict[str, str]:
             todo += [x.id for x in ast.walk(node) if isinstance(x, ast.Name) and isinstance(x.ctx, ast.Load)
                      and x.id not in local]
         _CODES[name] = hashlib.sha256("".join(strip(defs[k]) for k in sorted(seen)).encode()).hexdigest()[:16]
+    # footing's measure and Skyrim's tolerances live in their own files: either changing reruns it
+    from tools.places import footing
+    extra = footing.Path(footing.__file__).read_bytes() + footing.CALIBRATION.read_bytes()
+    _CODES["footing"] = hashlib.sha256(_CODES["footing"].encode() + extra).hexdigest()[:16]
     return dict(_CODES)
 
 
