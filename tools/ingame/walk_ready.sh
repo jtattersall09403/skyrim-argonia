@@ -57,14 +57,20 @@ else
   hand ng-new -Keys S -Settle 2
   hand ng-enter -Keys ENTER -Settle 2
   hand ng-yes -Keys ENTER -Settle 25
-  # a new game wakes in the opening quest's start (ArgoniaNWStart), in first person, and its race menu waits on a line
-  # of the quest: the console's showracemenu stands in for that line
-  hand ng-menu -Console showracemenu -Settle 4
+  # a new game opens the race, face and body screen itself (ANW_TravelGive), Argonian six entries up (W), R is Done; with
+  # the opening, Done closes it and the name is asked later by the opening's first speaker (ArgoniaNaming). A build
+  # before that opened no menu: the console's showracemenu stands in for the opening's line, and the menu ends in
+  # "Finish and name your character?" (Enter), the name box (key codes) and Enter
+  menu_open() { "$HOME/.argonia/venv/bin/python" -c 'import json,sys; s=json.load(open(sys.argv[1])).get("state") or {}; print("yes" if s.get("menu") else "")' "$("$here/tools/ingame/hand.sh" "$1" -Settle 1 2>/dev/null | tail -1 | sed 's/jpg$/json/')"; }
+  opened=$(menu_open ng-look)
+  [ -n "$opened" ] || hand ng-menu -Console showracemenu -Settle 4
   hand ng-race -Keys 'W,W,W,W,W,W' -Settle 2
-  hand ng-done -Keys R -Settle 2
-  hand ng-ok -Keys ENTER -Settle 2
-  hand ng-name -Type "$name" -Settle 1
-  hand ng-accept -Keys ENTER -Settle 10
+  hand ng-done -Keys R -Settle 3
+  if [ -n "$(menu_open ng-asked)" ]; then
+    hand ng-ok -Keys ENTER -Settle 2
+    hand ng-name -Type "$name" -Settle 1
+    hand ng-accept -Keys ENTER -Settle 10
+  fi
   # the block proof walks at the proving ground: the recorder is armed by the new game, so the console takes the player
   # there (lower case: a capital letter in the console's text can open a mod's panel)
   if [ -n "$proof" ]; then

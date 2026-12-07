@@ -1,0 +1,23 @@
+#include "naming.h"
+
+#include <cstdio>
+#include <cstdlib>
+
+using namespace argonia::naming;
+
+#define CHECK(x) do { if (!(x)) { std::printf("FAIL %s:%d %s\n", __FILE__, __LINE__, #x); std::exit(1); } } while (0)
+
+int main() {
+  CHECK(on_confirm_done(Mode::off) == Act::pass);
+  CHECK(on_confirm_done(Mode::shape) == Act::close);
+  CHECK(on_confirm_done(Mode::name) == Act::pass);
+  CHECK(on_change_name(Mode::off, true) == Act::pass);
+  CHECK(on_change_name(Mode::shape, true) == Act::pass);
+  CHECK(on_change_name(Mode::name, true) == Act::close_after);
+  CHECK(on_change_name(Mode::name, false) == Act::reshow);
+  CHECK(after(Mode::shape, Act::close) == Mode::off);
+  CHECK(after(Mode::name, Act::close_after) == Mode::off);
+  CHECK(after(Mode::name, Act::reshow) == Mode::name);
+  std::puts("naming: ok");
+  return 0;
+}

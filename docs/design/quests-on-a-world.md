@@ -23,9 +23,10 @@ as any change to the method; the quest skills carry it step by step, and their m
 - **A new game starts in the world**, through a start quest of our own that replaces the vanilla opening: MQ101's
   stage-0 fragment (`ARG_QF_MQ101`) moves the player to the start and stops, as Live Another Life's does. The story's
   first quest is the opening: its record names a place's own ref as `opening`, the quest plugin overrides MQ101 with
-  that ref as the start and the quest as the one it starts, and the quest opens the character menu itself
-  (`character_menu`); until then the view is first person, as Skyrim's cart ride hides the default body. With no
-  opening built, the start is the world's start marker and the menu opens at once. The player's base record carries no starting spell; the start quest's trade teaches one
+  that ref as the start and the quest as the one it starts. A new game opens the race, face and body screen once, with
+  no name asked (Done closes it), then the player wakes in first person; the opening asks the name by
+  `character_menu`, the race menu's name entry alone (our SKSE plugin ArgoniaNaming). With no opening built, the start
+  is the world's start marker and the menu opens at once, name and all, as Skyrim's. The player's base record carries no starting spell; the start quest's trade teaches one
   novice spell for each school of magic it raises, from one table (`newworld/story/data/opening-school-spells.yaml`),
   each the game's own spell under its own name, so a tome of it later teaches nothing new.
 - **The base game is quarantined:** its main quest, radiant and courier quests, world events and start-game quests

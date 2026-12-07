@@ -1,5 +1,5 @@
 Scriptname ANW_TravelGive extends Quest
-{ANW_TravelGive (ArgoniaNewWorld.esm, start game enabled): gives the player the test lesser powers "Argonia Travel" and "Argonia Unlock" (any new game, and any save the plugin joins) and runs the new world's own start: ARG_QF_MQ101 (Argonia.esp) puts a new game's player on ArgoniaNWStartMarker and calls BeginNewGame, which opens character creation, dresses the player and puts the power on the shout button. Engine glue only.}
+{ANW_TravelGive (ArgoniaNewWorld.esm, start game enabled): gives the player the test lesser powers "Argonia Travel" and "Argonia Unlock" (any new game, and any save the plugin joins) and runs the new world's own start: ARG_QF_MQ101 (Argonia.esp) puts a new game's player on ArgoniaNWStartMarker and calls BeginNewGame, which opens the race, face and body screen, dresses the player and puts the power on the shout button. Engine glue only.}
 
 Spell Property Power Auto
 Spell Property Unlock Auto
@@ -19,9 +19,10 @@ EndEvent
 Bool showMenu = True
 Quest openingQuest
 
-; showsMenu False: the opening quest (akOpening) opens the character menu itself; until it does the player sees the hold
-; in first person, as Skyrim's cart ride hides the default body. The opening is started here once the player is dressed,
-; so what its first stage gives is kept
+; The race, face and body screen opens once the cell around the marker is loaded. With the opening (akOpening) it asks
+; no name: Done closes it (ArgoniaNaming.Shape), the player wakes in the hold in first person, and the opening's first
+; speaker asks the name with the name entry alone. showsMenu False skips the screen. The opening is started here once
+; the player is dressed, so what its first stage gives is kept
 Function BeginNewGame(Bool showsMenu = True, Quest akOpening = None)
 	showMenu = showsMenu
 	openingQuest = akOpening
@@ -38,8 +39,14 @@ Event OnUpdate()
 	If showMenu
 		Game.ForceThirdPerson()
 		Game.PrecacheCharGen()
+		If openingQuest
+			ArgoniaNaming.Shape()
+		EndIf
 		Game.ShowRaceMenu()
 		Utility.Wait(0.1) ; game time only: returns after the race menu closes
+		If openingQuest
+			Game.ForceFirstPerson()
+		EndIf
 	Else
 		Game.ForceFirstPerson()
 		Game.PrecacheCharGen()
@@ -58,7 +65,7 @@ Event OnUpdate()
 		player.AddSpell(Unlock, False)
 	EndIf
 	player.EquipSpell(Power, 2) ; slot 2 is the voice slot: the shout button casts the power
-	If showMenu
+	If showMenu && !openingQuest
 		Game.ForceThirdPerson()
 	EndIf
 	If openingQuest

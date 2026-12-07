@@ -294,10 +294,10 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   `to`), then the stage's row kills the person's alias (`Kill()`), which fires the person's death triggers as any death.
 - **A fade after which a person is gone.** The fade in, the person disabled behind it (a row like `switch_off`), the
   fade out; the person is disabled, never deleted, so a later stage can bring them back.
-- **The player's name set from a conversation** (`setPlayerName`, `character_menu`; station 21). The character menu
-  (`Game.ShowRaceMenu`) opened by a stage's rows after the line ends, as Skyrim's opening opens it at a stage: looks
-  and name together. The new world's start opens the same menu as a new game begins, so a record that sets the name
-  later is the moment the opening's menu moves to.
+- **The player's name set from a conversation** (`setPlayerName`, `character_menu`; station 21). Skyrim's race menu
+  opened by a stage's rows after the line ends on its name entry alone (`ArgoniaNaming.NameOnly`, our SKSE plugin: the
+  race, face and body panels hidden, the name given closes it). A new game opens the race, face and body screen once,
+  with no name asked (`ArgoniaNaming.Shape`: Done closes it), so the name is given only when the opening asks it.
 - **Learning a power with the word-wall look** (`learn_power`; station 26). The Greybeards' word-giving effect shader
   on the player (`GreybeardPlayerPowerAbsorbFXS` 091870, five seconds) and their rumble (`QSTGreybeardRumbleSD`
   10F85E), then the power taught as `teach_spell`; a vanilla power reused under our name passes `spell-gated`.

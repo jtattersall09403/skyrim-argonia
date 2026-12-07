@@ -34,7 +34,7 @@ Function Fragment_0()
 		prompted.SetValueInt(1)
 	EndIf
 	player.MoveTo(nwMarker)
-	nwGive.BeginNewGame(!Opening, Opening)   ; the opening starts once the player is there and dressed
+	nwGive.BeginNewGame(True, Opening)   ; the race, face and body screen, then the opening once the player is dressed
 	Stop()
 EndFunction
 ;END FRAGMENT

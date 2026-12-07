@@ -222,6 +222,7 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 				black = False
 			EndIf
 		ElseIf o == 52
+			ArgoniaNaming.NameOnly() ; the race menu's name entry alone: the face and body were made at the new game
 			Game.ShowRaceMenu()
 			Utility.Wait(0.1)
 		ElseIf o == 53

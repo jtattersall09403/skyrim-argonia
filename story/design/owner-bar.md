@@ -337,6 +337,7 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - The opening offers one topic at a time: "Okeeh initial new game topics first needs to just be the one about your name, then your trade, then unlock the others" (owner, session, 2026-12-05). At a new game
   Okeeh offers the name topic alone, then the trade topic alone, and her other topics only once the trade is picked.
   The lead's reading, labelled as his: a first conversation that sets the character up offers one topic at a time.
+  Superseded in part (owner, chat, 2026-12-07): "it should just come up with the race picker and face and body creation screen first, like normal, but then not ask you for your name, and then you only get named when you speak to Okeeh": the race, face and body screen comes at the new game with no name asked, and Okeeh's name topic opens the name entry alone.
 - Who lives in a place, by race, is worked out from the lore, place by place: "I want this to be intentionally
   designed and delivered place by place when we get to each of them ... Across our province in total we should have
   all 10 races represented, in sensible proportions for each region and each place"; "focus more on getting the
