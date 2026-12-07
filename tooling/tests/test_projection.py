@@ -400,4 +400,44 @@ def test_cards_being_checked_now_come_from_the_walk_on_the_machine(tmp_path):
     assert "1 being checked in the game now" in P.headline(P.board(NOW, rows, [], [], [], set(ck["cards"])))
     q.write_text(json.dumps({"walks": [{"id": 2, "who": "jal walker", "walk": "Jal-Veesa", "state": "queued"}]}))
     ck = P.checking_now(tmp_path, q)                                  # the turn ended (walk_queue done)
-    assert ck["walk"] is None and ck["next"] == "jal walker: Jal-Veesa"
+    assert ck["walk"] is None and ck["next"] == "Jal-Veesa (jal walker)"
+
+
+def test_the_board_says_what_the_machine_is_doing_and_what_comes_next(tmp_path, monkeypatch):
+    """A walk shows its subject and since when; an update of the play machine shows while it runs; between walks the
+    next walk's cards show as about to be checked, counted still as waiting."""
+    films = tmp_path / "walkfilm"
+    (films / "mn05-1").mkdir(parents=True)
+    (films / "mn05-1" / "log.jsonl").write_text(json.dumps({"t": NOW - 600, "kind": "start", "quest": "mn05",
+                                                            "cards": ["quest:MN05"]}) + "\n")
+    q = tmp_path / "walk-queue.json"
+    q.write_text(json.dumps({"walks": [{"id": 1, "who": "mn05", "walk": "MN05 quest walk", "state": "walking"},
+                                       {"id": 2, "who": "helstrom", "walk": "Helstrom's list", "state": "queued"}]}))
+    (films / "current").write_text("mn05-1")
+    monkeypatch.setattr(P, "_turn_cards", lambda place, quest: [f"fault:{place}:F001"] if place else [])
+    ck = P.checking_now(tmp_path, q, tmp_path / "updating")
+    assert ck["subject"] == "MN05" and ck["since"] == P.iso(NOW - 600) and ck["updating_since"] is None
+    (films / "current").unlink()
+    (tmp_path / "updating").write_text("")
+    q.write_text(json.dumps({"walks": [{"id": 2, "who": "helstrom", "walk": "Helstrom's list", "state": "queued"}]}))
+    monkeypatch.setattr(P, "ROOT", tmp_path)
+    (tmp_path / "newworld" / "places" / "helstrom").mkdir(parents=True)
+    ck = P.checking_now(tmp_path, q, tmp_path / "updating")
+    assert ck["walk"] is None and ck["updating_since"] and ck["next_cards"] == ["fault:helstrom:F001"]
+    rows = [{"place": "helstrom", "id": "F001", "what": "w", "log": [], "events": [(NOW - 50, "cured")]}]
+    cards = P.board(NOW, rows, [], [], [], set(), set(ck["next_cards"]))
+    c = next(x for x in cards if x["id"] == "fault:helstrom:F001")
+    assert c["state"] == "checking" and c["line"].startswith("about to be checked")
+    assert "1 waiting for their check in the game, 0 being checked" in P.headline(cards)
+
+
+def test_a_board_refresh_writes_the_board_alone_and_no_history_row(tmp_path, monkeypatch):
+    hist = tmp_path / "history.jsonl"
+    monkeypatch.setattr(P, "HISTORY", hist)
+    monkeypatch.setattr(P, "board_data", lambda now: {"as_of": P.iso(now), "board": [], "checking": {}, "headline": "h"})
+    monkeypatch.setattr(P, "compute", lambda now: (_ for _ in ()).throw(AssertionError("the whole projection ran")))
+    assert P.main(["--board-only", "--out", str(tmp_path / "out")]) == 0
+    assert not hist.exists() and json.loads((tmp_path / "out" / "board.json").read_text())["headline"] == "h"
+    files = json.loads((tmp_path / "out" / "pp-board.json").read_text())
+    assert [f["as"] for f in files] == ["board.json"]
+    assert all(p["as"] != "pp-board.json" for b in P.batches(tmp_path / "out") for p in b)

@@ -76,6 +76,8 @@ def mark(item: str, state: str, evidence: str, repo: Path = P.ROOT, at: str | No
            "at": at or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     with (repo / "docs" / "work-status.jsonl").open("a") as f:
         f.write(json.dumps(row) + "\n")
+    import board_refresh                      # the dashboard's board moves with every mark
+    board_refresh.poke_quietly(f"work status {item} {state}")
     return row
 
 

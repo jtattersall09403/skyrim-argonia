@@ -126,6 +126,16 @@ def turn_cards(place: str | None, quest: str | None, places: Path | None = None)
     return out
 
 
+def board_poke(why: str) -> None:
+    """The dashboard's board shows the walk on the play machine: it moves at start, checking and stop."""
+    sys.path.insert(0, str(REPO / "tooling"))
+    try:
+        import board_refresh
+        board_refresh.poke_quietly(why)
+    except ImportError:
+        pass
+
+
 def running() -> str | None:
     return CURRENT.read_text().strip() or None if CURRENT.exists() else None
 
@@ -630,12 +640,14 @@ def main(argv=None) -> int:
                         **({"continue": True} if a.resume else {}), "cards": cards})
         remote_start(a.walk)
         CURRENT.write_text(a.walk)
+        board_poke(f"walk {a.walk} started")
         print(f"walkfilm: recording {a.walk}; checking now: {', '.join(cards) or 'no card'}")
     elif a.cmd == "checking":
         w = running()
         if not w:
             raise SystemExit("walkfilm: no walk is recording")
         append(w, {"kind": "checking", "cards": a.cards})
+        board_poke(f"walk {w} checking")
     elif a.cmd in ("note", "move"):
         w = running()
         if not w:
@@ -663,6 +675,7 @@ def main(argv=None) -> int:
         if not w:
             raise SystemExit("walkfilm: no walk is recording")
         CURRENT.unlink()
+        board_poke(f"walk {w} stopped")
         t_video = remote_stop(w, FILMS / w)
         append(w, {"kind": "start", "t_video": t_video})
         quit_game()   # the walk's game is closed with its film: a deploy after it finds Data free

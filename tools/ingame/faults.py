@@ -90,6 +90,17 @@ def write(place: str, rows: list[dict], places: Path = PLACES) -> None:
     if not p.parent.is_dir():
         raise SystemExit(f"faults: no place {place!r} under {places}")
     p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    board_poke(f"faults {place}")
+
+
+def board_poke(why: str) -> None:
+    """The dashboard's board moves with every ledger write (tooling/board_refresh.py)."""
+    sys.path.insert(0, str(REPO / "tooling"))
+    try:
+        import board_refresh
+        board_refresh.poke_quietly(why)
+    except ImportError:
+        pass
 
 
 def still(n, stills: Path = STILLS) -> tuple[str, dict]:

@@ -160,6 +160,10 @@ def main(argv=None) -> int:
             for w in owed:
                 print(_line(w))
             print(f"{len(owed)} walk(s) owed, about {sum(w['minutes'] for w in owed)} min")
+    if o.cmd in ("add", "next", "done", "drop"):     # the dashboard's board shows the machine's turn and what is next
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import board_refresh
+        board_refresh.poke_quietly(f"walk queue {o.cmd}")
     return 0
 
 

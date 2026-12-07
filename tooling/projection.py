@@ -861,38 +861,83 @@ BOARD = ("not started", "doing", "queued", "checking", "done")
 WALK_QUEUE = Path(os.environ.get("WALK_QUEUE", Path.home() / ".argonia" / "state" / "walk-queue.json"))
 
 
-def checking_now(stills: Path = STILLS, queue: Path | None = None) -> dict:
+def _turn_cards(place, quest) -> list[str]:
+    sys.path.insert(0, str(ROOT))
+    from tools.ingame.walkfilm import turn_cards
+    return turn_cards(place, quest)
+
+
+def next_cards(w: dict) -> list[str]:
+    """The cards the walk at the head of the queue will check: its quests' (MN05 in its words) and its places'."""
+    quests = re.findall(r"\b(MN\d\d|pg\d\d)\b", f"{w.get('walk', '')} {w.get('who', '')}", re.I)
+    out: list[str] = []
+    for q in dict.fromkeys(x.upper() for x in quests):
+        out += [c for c in _turn_cards(None, q) if c not in out]
+    known = {d.name for d in (ROOT / "newworld" / "places").iterdir() if d.is_dir()} if (ROOT / "newworld" / "places").is_dir() else set()
+    named = [x for x in re.findall(r"[a-z0-9-]+", f"{w.get('who', '')} {w.get('walk', '')}".lower()) if x in known]
+    for p in dict.fromkeys([*(w.get("places") or []), *([] if quests else named)]):
+        out += [c for c in _turn_cards(p, None) if c not in out]
+    return out
+
+
+PLAY_UPDATING = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state")) / "play-machine-updating"
+
+
+def checking_now(stills: Path = STILLS, queue: Path | None = None, updating: Path | None = None) -> dict:
     """The play machine's present turn: the walk recording now (tools/ingame/walkfilm.py start writes its id to
     walkfilm/current and its cards into the walk's log: `--cards`, or by itself the quest's card and its cured fault
     rows, or the place's cured rows and dialogue; `walkfilm checking <card ...>` adds more), while the walk queue holds
-    a walk walking. Ends at `walkfilm stop` or `walk_queue.py done`. With nobody on the machine: what is next."""
+    a walk walking. Ends at `walkfilm stop` or `walk_queue.py done`. With nobody walking: whether the play machine is
+    being updated (tooling/update_play_machine.sh), and the walk next in the queue with the cards it will check."""
     queue = queue or WALK_QUEUE
+    updating = updating or PLAY_UPDATING
     try:
         q = json.loads(queue.read_text()) if queue.exists() and queue.read_text().strip() else {"walks": []}
     except ValueError:
         q = {"walks": []}
     walking = [w for w in q.get("walks", []) if w.get("state") == "walking"]
     queued = [w for w in q.get("walks", []) if w.get("state") == "queued"]
-    nxt = f"{queued[0].get('who')}: {queued[0].get('walk')}" if queued else None
+    nxt = f"{queued[0].get('walk')} ({queued[0].get('who')})" if queued else None
+    upd = updating.stat().st_mtime if updating.exists() else None
     cur = stills / "walkfilm" / "current"
     walk = cur.read_text().strip() if cur.exists() else ""
+    base = {"next": nxt, "next_cards": next_cards(queued[0]) if queued else [],
+            "updating_since": iso(upd) if upd else None}
     if not walk or (queue.exists() and not walking):
-        return {"walk": None, "cards": [], "next": nxt}
+        return {"walk": None, "cards": [], **base}
     cards: list[str] = []
+    since, subject = None, walk
     log = stills / "walkfilm" / walk / "log.jsonl"
     for ln in (log.read_text().splitlines() if log.exists() else []):
         try:
             e = json.loads(ln)
         except ValueError:
             continue
+        if e.get("kind") == "start" and since is None:
+            since = e.get("t")
+            subject = (e.get("quest") or "").upper() or place_label(e.get("place") or walk)
         if e.get("kind") == "start" and "cards" not in e and (e.get("place") or e.get("quest")):
-            sys.path.insert(0, str(ROOT))       # a walk started before turns named their cards: the ledgers' default
-            from tools.ingame.walkfilm import turn_cards
-            e["cards"] = turn_cards(e.get("place"), e.get("quest"))
+            e["cards"] = _turn_cards(e.get("place"), e.get("quest"))   # a walk started before turns named cards
         if e.get("kind") in ("start", "checking"):
             cards += [c for c in e.get("cards", []) if c not in cards]
     who = walking[0].get("who") if walking else None
-    return {"walk": walk, "who": who, "cards": cards, "next": nxt}
+    return {"walk": walk, "subject": subject, "since": iso(since) if since else None, "who": who, "cards": cards,
+            **base}
+
+
+def board_data(now: float, repo: Path = ROOT, stills_dir: Path = STILLS) -> dict:
+    """The board alone, for a refresh between projections (tooling/board_refresh.py): its cards, the play machine's
+    turn, the headline, and the time it was made."""
+    places = repo / "newworld" / "places"
+    faults = churn_faults(repo) or load_faults(places)
+    pile = load_pile(repo)
+    broken = set(pile.get("owner_items", {}).get("broken_down", {}))
+    items = [{**i, "category": item_category(pile, i["k"])} for i in load_items(repo) if str(i["k"]) not in broken]
+    pits = pile_items(repo, pile, now)
+    chk = checking_now(stills_dir)
+    cards = board(now, faults + closed_rows(repo), items, pits, load_marks(repo), set(chk["cards"]),
+                  set(chk.get("next_cards") or []))
+    return {"as_of": iso(now), "checking": chk, "board": cards, "headline": headline(cards)}
 
 
 def short(text: str, n: int = 110) -> str:
@@ -912,7 +957,7 @@ def seen_line(evidence: str) -> str:
     return f"seen right in the game, film {film.group(1)}" if film else "done"
 
 
-def board(t: float, faults, items, pits, marks: list[dict], checking=()) -> list[dict]:
+def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcoming=()) -> list[dict]:
     """Every piece of work as one card on the board, in one of four columns: done (seen right in the game, or done
     where there is nothing to see), queued (fix made and in the shared copy, waiting for its check in the game), doing
     (an agent has it now, by its start mark) and not started. Counted as the chart counts them."""
@@ -928,6 +973,8 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=()) -> list
             state, line = "doing", f"with {who}"
         if state == "queued" and cid in checking:
             state, line = "checking", "being looked at in the game now"
+        elif state == "queued" and cid in upcoming:
+            state, line = "checking", "about to be checked: in the next walk on the play machine"
         out.append({"id": cid, "title": short(title), "full": title, "where": where, "category": cat, "state": state, "line": line,
                     "at": iso(at) if at else None, "reopened": reopened})
 
@@ -1004,7 +1051,9 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=()) -> list
 
 
 def headline(cards: list[dict]) -> str:
+    soon = sum(c["state"] == "checking" and c["line"].startswith("about") for c in cards)   # still waiting
     n = {k: sum(c["state"] == k for c in cards) for k in BOARD}
+    n["queued"], n["checking"] = n["queued"] + soon, n["checking"] - soon
     return (f"{n['not started']} not started, {n['doing']} being worked on, {n['queued']} waiting for their check in "
             f"the game, {n['checking']} being checked in the game now")
 
@@ -1258,8 +1307,7 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
         "observed": observed(est := [{"at": iso(p["at"]), "central": p["central"], "kind": p["kind"]} for p in seq]),
         "split": split(est, faults, items),
         "units": units_at(now, faults, items),
-        "checking": (chk := checking_now(stills_dir)),
-        "board": board(now, faults + closed_rows(repo), items, pits, load_marks(repo), set(chk["cards"])),
+        **{k: v for k, v in board_data(now, repo, stills_dir).items() if k in ("checking", "board")},
     }
 
 
@@ -1328,7 +1376,8 @@ BATCH_MIB = 60   # a publish call carries at most 64 MiB
 
 def batches(out: Path, limit: float = BATCH_MIB) -> list[list[dict]]:
     """The page's files split into publish calls under the size limit: index.html first, then films, then stills."""
-    files = sorted((p for p in out.rglob("*") if p.is_file() and not p.name.startswith("pp-files-")),
+    files = sorted((p for p in out.rglob("*") if p.is_file() and not p.name.startswith("pp-")
+                    and not p.name.endswith(".tmp")),
                    key=lambda p: (p.name != "index.html", p.suffix != ".mp4", p.as_posix()))
     out_b, cur, size = [], [], 0.0
     for p in files:
@@ -1341,15 +1390,34 @@ def batches(out: Path, limit: float = BATCH_MIB) -> list[list[dict]]:
     return out_b + ([cur] if cur else [])
 
 
+def write_board(out: Path, data: dict) -> Path:
+    """board.json beside the page (it reads it at load and every minute), and pp-board.json, the one-file publish."""
+    out.mkdir(parents=True, exist_ok=True)
+    tmp = out / "board.json.tmp"
+    tmp.write_text(json.dumps(data, separators=(",", ":")))
+    tmp.replace(out / "board.json")
+    (out / "pp-board.json").write_text(json.dumps([{"as": "board.json", "path": str((out / "board.json").resolve())}]))
+    return out / "board.json"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", help="folder for index.html")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--gap", action="store_true",
                     help="print the cards nobody has started (reopened first) and who has each card being worked on")
+    ap.add_argument("--board-only", action="store_true",
+                    help="with --out: write only the board's data (board.json) and its publish list; no history row")
     ap.add_argument("--now", help="ISO time to compute at (tests)")
     a = ap.parse_args(argv)
     now = ts(a.now) if a.now else dt.datetime.now(dt.timezone.utc).timestamp()
+    if a.board_only:
+        if not a.out:
+            ap.error("--board-only needs --out")
+        out = write_board(Path(a.out).expanduser(), board_data(now))
+        print(f"wrote {out}; send it alone: mcp__claude-artifacts__publish_files slug={SLUG} mode=patch, the files in "
+              f"{out.parent / 'pp-board.json'}")
+        return 0
     d = compute(now)
     last = d["curve"][-1]
     if a.gap:
@@ -1387,6 +1455,8 @@ def main(argv=None) -> int:
         d["stills"] = place_stills(out / "stills")
         d["films"] = walk_films(out / "film")
         (out / "index.html").write_text(render(d))
+        write_board(out, {"as_of": d["now"], "checking": d["checking"], "board": d["board"],
+                          "headline": headline(d["board"])})
         for old in out.glob("pp-files-*.json"):
             old.unlink()
         bs = batches(out)

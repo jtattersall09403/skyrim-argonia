@@ -40,6 +40,17 @@ walk) are its progress. The board under the chart puts every card in one column,
 - Not started: everything else. A card whose fix did not hold carries a "reopened" mark and sits here until an agent
   takes it again.
 
+The board keeps itself current between projections. Every event that moves a card or the play machine (walkfilm
+start, checking and stop; walk_queue add, next, done and drop; every fault ledger write; every work-status mark; the
+play machine's update starting and ending) calls `tooling/board_refresh.py poke`, which makes the board's data again
+at once (`projection.py --board-only --out ~/.argonia/projection`: board.json and its one-file publish list
+pp-board.json, no history row) and, when the board changed, wakes the lead ("job board: board changed: republish
+board.json"); a burst of marks makes one wake a minute. On that wake the lead publishes the one file
+(`mcp__claude-artifacts__publish_files` with the slug, base_version from get_artifact, mode patch, the files in
+pp-board.json); the page reads board.json at load and every minute while open, so only the data moves. The board
+says when it was made and what the play machine is doing ("as of 20:51 UTC: MN05 is being walked since 20:55";
+"nobody is on the play machine. Next: ..."), and between walks the next walk's cards show as about to be checked.
+
 `python3 tooling/projection.py --gap` prints the Not started cards (reopened first, the last steps last), the cards
 being checked now with the walk on the machine (or what is next), and the Doing cards with who has them; the
 headline reads "N not started, M being worked on, K waiting for their check in the game, C being checked in the game

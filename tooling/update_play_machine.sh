@@ -28,7 +28,9 @@ dry=0; [ "${1:-}" = --dry-run ] && dry=1
 case "${1:-}" in -h|--help) sed -n '2,19p' "$0"; exit 0 ;; esac
 log=$(mktemp); summary=()
 say() { summary+=("$1"); }
-finish() { echo; echo "Summary:"; for s in "${summary[@]}"; do echo "  - $s"; done; rm -f "$log"; exit "$1"; }
+finish() { echo; echo "Summary:"; for s in "${summary[@]}"; do echo "  - $s"; done; rm -f "$log"
+  if [ $dry = 0 ]; then rm -f "$state/play-machine-updating"; python3 "$repo/tooling/board_refresh.py" poke "update ended" || true; fi
+  exit "$1"; }
 mods_key() { sha256sum mods/dependencies.json | cut -c1-16; }
 world_key() { [ -f out/newworld/plugin/ArgoniaNewWorld.esm ] && sha256sum < out/newworld/plugin/ArgoniaNewWorld.esm | cut -c1-16; }
 mods_moved() { [ "$(cat "$state/play-machine-mods.key" 2>/dev/null)" != "$(mods_key)" ]; }   # no record yet: sent once
@@ -39,6 +41,8 @@ ready_field() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[
 . "$gpu/stream_guard.sh"
 if [ $dry = 0 ]; then
   stream_guard || { say "Nothing changed: the owner is watching the play machine. Run again when he stops."; finish 4; }
+  # the dashboard's board says the play machine is being updated while this runs (tooling/board_refresh.py)
+  touch "$state/play-machine-updating"; python3 "$repo/tooling/board_refresh.py" poke "update started" || true
 else
   say "The owner watching the play machine: $( [ "$(stream_state 2>/dev/null)" = streaming ] && echo yes || echo no)."
 fi
