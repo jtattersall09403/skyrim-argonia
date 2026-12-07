@@ -33,7 +33,7 @@ JOBS = Path(os.environ.get("ARGONIA_JOBS", Path.home() / ".argonia" / "jobs"))
 STILLS = Path(os.environ.get("ARGONIA_STILLS", Path.home() / ".argonia" / "state" / "ingame-check"))
 ISSUE = 118
 START = dt.datetime(2026, 12, 2, 19, 49, tzinfo=dt.timezone.utc).timestamp()   # the owner's #118 walk ended
-SLUG = "3043d1d1-8253-4957-9f4c-1e24eb0f6137"   # the dashboard artifact: claude.ai/artifact/6xgJMJ44rcq9hb7EqAD9e6
+SLUG = "6e2b67f7-82be-4394-b96e-06113fae2e48"   # the dashboard artifact: claude.ai/artifact/Ec3YujQ2pMJWzx9W79mAf9
 TAIL_STEPS = ("making the far landscape, once, at the very end", "making the SKSE plugin and the quests into game files",
               "the full test of the game files", "the last update of the play machine",
               "confirmations on the issues", "the Atlas and story explorer pages")

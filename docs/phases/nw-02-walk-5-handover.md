@@ -20,7 +20,7 @@ are beside it in `tmp/`). The quest half of that file is another session's.
 - **World data now in the database** (`tools.argonia_world.db.open("newworld")`, sources under
   `newworld/sources`): the travel network (`docs/design/travel-network.md`), the four danger facts per place and
   the ground band per cell (`docs/design/danger.md`), people, the stocking scale and place wealth, stock.
-- **The Atlas** is republished at https://claude.ai/artifact/SwMRMPndRrXfEKtTuodNsb (built by
+- **The Atlas** is republished at https://claude.ai/artifact/UcYeNUb7dGUGcFftC3KpgJ (built by
   `python3 -m tools.newworld.map_page`; republish to that link after a rebuild). Its water edits are the record
   in `newworld/sources/water_overrides.json`; the pull keeps what the file holds.
 

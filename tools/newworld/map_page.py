@@ -197,8 +197,13 @@ def signpost_data() -> list:
     settlements its arms name, farthest first, as the post carries them top down."""
     from tools.newworld import signposts
     fp = signposts.footprints()   # a junction inside a place's built area has no post: the place's streets sign it
-    return [{"x": round(p["px"] * SCALE, 1), "y": round(p["py"] * SCALE, 1), "arms": [a["name"] for a in p["arms"]]}
-            for p in signposts.plan() if not signposts.inside(fp, p["x"], p["y"])]
+    out = []
+    for p in signposts.plan():
+        if signposts.inside(fp, p["x"], p["y"]):
+            continue
+        px, py = (p["px"], p["py"]) if p["px"] is not None else f.world_to_px(p["x"], p["y"])   # a patched post has no pixel
+        out.append({"x": round(px * SCALE, 1), "y": round(py * SCALE, 1), "arms": [a["name"] for a in p["arms"]]})
+    return out
 
 
 def data(w: db.World) -> dict:

@@ -44,7 +44,7 @@ dependencies, made of:
 - **Everything done more than once is a skill** that reads as a clean recipe: `world-build` and `world-lod` for
   the world, `place-system` and its sub-skills for places, `quest-system` and its sub-skills for story, quests
   and dialogue.
-- **The owner works in three windows and the game.** The [Atlas](https://claude.ai/artifact/SwMRMPndRrXfEKtTuodNsb)
+- **The owner works in three windows and the game.** The [Atlas](https://claude.ai/artifact/UcYeNUb7dGUGcFftC3KpgJ)
   shows the province and its places; the place studio (https://studio.jacktat-play.stream) is where he opens,
   edits and finalises each drafted place; the story explorer is where he reads the story and leaves notes. He
   walks the built world on the play machine. Agents do not test in game when he can: they prove work off game

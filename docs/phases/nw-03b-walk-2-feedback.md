@@ -92,6 +92,6 @@ Commands from the lanes still owed, in order, after the full rebuild:
 3. `python3 infra/gpu-box/stack.py stage` (lays `argonia-recolours`, SmoothCam.json, FreeClimb Diagnostics=1, Skyrim's own splash over BM&V's): staged green 2026-11-13; `stack.py push`, then `infra/gpu-box/run.sh ps 'C:\argonia\infra\stack.ps1 on -World NewWorld'` and `... on -World Argonia`; bring `~/.argonia/stack/installed-NewWorld.json` level.
 4. `tooling/job_guard.sh run --gpu nw-lod-selftest -- infra/gpu-box/lod.sh selftest`, then `tooling/job_guard.sh wait nw-lod-selftest`.
 5. `NW_LOD=1 LOD_FORCE="texgen dyndolod" tooling/job_guard.sh run --gpu nw-lod -- infra/gpu-box/lod.sh stage`, then `tooling/job_guard.sh wait nw-lod`; `out/newworld/lod/check.txt` shows 0 stale billboards.
-6. Atlas: `python3 -m tools.newworld.map_page`, publish `out/newworld/map/index.html` to https://claude.ai/artifact/SwMRMPndRrXfEKtTuodNsb.
+6. Atlas: `python3 -m tools.newworld.map_page`, publish `out/newworld/map/index.html` to https://claude.ai/artifact/UcYeNUb7dGUGcFftC3KpgJ.
 7. `python -m tools.newworld.place.audit refs out/newworld/plugin/refs/flora`: 0 in every class.
 8. After the owner's climb: read `C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition\Data\SKSE\FreeClimb.log` on the play machine.
