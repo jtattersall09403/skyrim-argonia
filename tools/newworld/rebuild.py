@@ -1707,12 +1707,20 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
         print(held, file=sys.stderr)
         return 2
     try:
-        if check_first and tree.stages is STAGES:
-            wait_turn(tree)
         if check_first:
-            print("preflight")
-            if not print_preflight(preflight(tree, [r for r in rows if not patch or r["stage"] in todo or r["state"] in ("base", "broken")])):
-                print("preflight red: nothing was run")
+            for _ in range(TURN_TRIES):
+                if tree.stages is STAGES:
+                    wait_turn(tree)
+                print("preflight")
+                pre = preflight(tree, [r for r in rows if not patch or r["stage"] in todo or r["state"] in ("base", "broken")])
+                if print_preflight(pre):
+                    break
+                # a job that began between the turn and the preflight, or a landing that moved main: wait again
+                if tree.stages is not STAGES or any(not ok and what not in TURN_ROWS for what, ok, _ in pre):
+                    print("preflight red: nothing was run")
+                    return 2
+            else:
+                print("preflight red: nothing was run (no turn came)")
                 return 2
         need = max((tree.by_name[n].gb for n in todo), default=0.0)
         with admitted(tree, need):
@@ -1730,6 +1738,8 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
 
 
 TURN_POLL_S = 10.0
+TURN_TRIES = 30          # turns a run takes before it gives up: each ended by a job that began in the gap
+TURN_ROWS = ("the tree is level with origin/main", "no other rebuild, place build, studio finalise or stage tool is running")
 
 
 def wait_turn(tree: Tree, poll: float = TURN_POLL_S, level=None) -> None:
