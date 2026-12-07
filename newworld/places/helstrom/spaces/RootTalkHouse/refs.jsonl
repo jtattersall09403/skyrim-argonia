@@ -1,3 +1,4 @@
+{"id":"King of the Murkmire.esp:01AAC6","edid":null,"base":"Skyrim.esm:057F91","kind":"clutter","pos":[7238.444,-3752.657,6397.854],"rot":[4.725278,1.5568738,3.1546266],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:01AAC6","seat":{"mode":"free"}}
 {"id":"helstrom.7DDCJW4Z068ZZA3KQJ8M0BWZ8T","src":"King of the Murkmire.esp:01AA45","removed":true}
 {"id":"helstrom.9B6CBWETV7ZYACEKGZNQ8TPD84","edid":null,"base":"King of the Murkmire.esp:089921","kind":"door","pos":[7778.676,-3989.3792,6490.9775],"rot":[0,0,2.4707963],"scale":1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:0CC274","seat":{"mode":"free"},"door":{"to_space":"exterior","to_ref":"helstrom.MVK3WWE2X046Y8B82GA7986EWG","to_pos":[-70666.55,67018.96,251.17],"to_rot":[0.0,0.0,5.87619],"flags":"0"}}
 {"id":"helstrom.KPYRBP73BAGZ6B4GY21SV1A94H","src":"King of the Murkmire.esp:01AAC5","removed":true}

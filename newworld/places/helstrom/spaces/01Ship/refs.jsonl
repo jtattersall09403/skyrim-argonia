@@ -1,7 +1,10 @@
+{"id":"Black Marsh North.esp:083163","edid":null,"base":"Skyrim.esm:064B3A","kind":"clutter","pos":[1635.988,7047.102,10585.195],"rot":[1.5803639,-0.025042223,5.7383733],"scale":1,"layer":"place","flags":[],"src":"Black Marsh North.esp:083163","seat":{"mode":"free"}}
+{"id":"Black Marsh North.esp:0B8B1C","edid":null,"base":"Skyrim.esm:064B3A","kind":"clutter","pos":[-792.702,3724.472,11640.079],"rot":[1.5803639,-0.025042223,5.7383733],"scale":1,"layer":"place","flags":[],"src":"Black Marsh North.esp:0B8B1C","seat":{"mode":"free"}}
 {"id":"Black Marsh.esm:0AA6CA","src":"Black Marsh.esm:0AA6CA","removed":true}
 {"id":"Black Marsh.esm:0AA6CC","src":"Black Marsh.esm:0AA6CC","removed":true}
 {"id":"Black Marsh.esm:0AA72B","src":"Black Marsh.esm:0AA72B","removed":true}
 {"id":"Black Marsh.esm:0AA742","edid":null,"base":"Skyrim.esm:097F54","kind":"container","pos":[3110.977,4121.585,7180.594],"rot":[0.29259935,0.067191646,4.4930954],"scale":0.75,"layer":"place","flags":[],"src":"Black Marsh.esm:0AA742","seat":{"mode":"free"}}
+{"id":"Black Marsh.esm:0AA746","edid":null,"base":"Skyrim.esm:064B3A","kind":"clutter","pos":[3327.919,4667.408,7081.684],"rot":[1.5803639,-0.025042223,5.7383733],"scale":1,"layer":"place","flags":[],"src":"Black Marsh.esm:0AA746","seat":{"mode":"free"}}
 {"id":"Black Marsh.esm:0AA759","src":"Black Marsh.esm:0AA759","removed":true}
 {"id":"Black Marsh.esm:0AA7D4","src":"Black Marsh.esm:0AA7D4","removed":true}
 {"id":"Black Marsh.esm:0AA7F7","src":"Black Marsh.esm:0AA7F7","removed":true}
@@ -13,6 +16,7 @@
 {"id":"Black Marsh.esm:23D4B4","edid":null,"base":"Skyrim.esm:097F54","kind":"container","pos":[6224.0747,6094.1445,7979.166],"rot":[0.29259935,0.067191646,4.4930954],"scale":0.75,"layer":"place","flags":[],"src":"Black Marsh.esm:23D4B4","seat":{"mode":"free"}}
 {"id":"Black Marsh.esm:23D51B","src":"Black Marsh.esm:23D51B","removed":true}
 {"id":"Black Marsh.esm:23D559","src":"Black Marsh.esm:23D559","removed":true}
+{"id":"Black Marsh.esm:23D5DE","edid":null,"base":"Skyrim.esm:064B3A","kind":"clutter","pos":[6441.016,6639.967,7880.256],"rot":[1.5803639,-0.025042223,5.7383733],"scale":1,"layer":"place","flags":[],"src":"Black Marsh.esm:23D5DE","seat":{"mode":"free"}}
 {"id":"Black Marsh.esm:23D60A","src":"Black Marsh.esm:23D60A","removed":true}
 {"id":"Black Marsh.esm:23D612","src":"Black Marsh.esm:23D612","removed":true}
 {"id":"Black Marsh.esm:23D633","src":"Black Marsh.esm:23D633","removed":true}

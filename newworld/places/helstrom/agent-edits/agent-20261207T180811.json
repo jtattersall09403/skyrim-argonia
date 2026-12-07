@@ -1,0 +1,848 @@
+{
+ "save_id": "agent-20261207T180811",
+ "place_id": "helstrom",
+ "name": "Helstrom: 14 picked-up things that sat a few units into their table, shelf or bench raised onto it, so the game does not throw them to the floor (F041's cause: baked potatoes in the Boatmen's Lodge, books on the Xanmeer's record shelf, fish, feathers, a doll's book, hanging moss)",
+ "at": "2026-12-07T18:08:11Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "CarversHall",
+   "id": "helstrom.RP23058",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7165.0,
+     -5400.0,
+     5743.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.RP23051"
+    }
+   },
+   "after": {
+    "pos": [
+     7165.0,
+     -5400.0,
+     5747.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.0472
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.RP23051"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR10FeatherExchange",
+   "id": "helstrom.RPHR10002",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7099.0,
+     -5188.6,
+     5712.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91987
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7099.0,
+     -5188.6,
+     5717.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.91987
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKLILMOTH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5172.0,
+     -57.04
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5172.0,
+     -52.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBOOKROOT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16881.0,
+     5179.0,
+     -50.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     16881.0,
+     5179.0,
+     -46.86
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SGW1NetMender",
+   "id": "helstrom.RPSGW1012",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -118.8,
+     -168.9,
+     74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.61799
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -118.8,
+     -168.9,
+     78.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.61799
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SGW1NetMender",
+   "id": "helstrom.RPSGW1013",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -97.4,
+     -215.8,
+     74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.31613
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -97.4,
+     -215.8,
+     78.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.31613
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.14",
+   "id": "King of the Murkmire.esp:0A5B81",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7701.3438,
+     -4256.2188,
+     5854.3174
+    ],
+    "rot": [
+     0.0047459262,
+     -0.003510237,
+     5.3750567
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7701.344,
+     -4256.219,
+     5862.817
+    ],
+    "rot": [
+     0.0047459262,
+     -0.003510237,
+     5.3750567
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.4",
+   "id": "King of the Murkmire.esp:41621D",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4238.1104,
+     -7351.526,
+     5904.9243
+    ],
+    "rot": [
+     -1.5725952,
+     0.85988283,
+     0.001246819
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     4238.11,
+     -7351.526,
+     5920.724
+    ],
+    "rot": [
+     -1.5725952,
+     0.85988283,
+     0.001246819
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01Ship",
+   "id": "Black Marsh North.esp:083163",
+   "call": "fault",
+   "before": {
+    "pos": [
+     1635.9885,
+     7047.1016,
+     10577.295
+    ],
+    "rot": [
+     1.5803639,
+     -0.025042223,
+     5.7383733
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     1635.988,
+     7047.102,
+     10585.195
+    ],
+    "rot": [
+     1.5803639,
+     -0.025042223,
+     5.7383733
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01Ship",
+   "id": "Black Marsh North.esp:0B8B1C",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -792.70215,
+     3724.4722,
+     11632.179
+    ],
+    "rot": [
+     1.5803639,
+     -0.025042223,
+     5.7383733
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -792.702,
+     3724.472,
+     11640.079
+    ],
+    "rot": [
+     1.5803639,
+     -0.025042223,
+     5.7383733
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01Ship",
+   "id": "Black Marsh.esm:0AA746",
+   "call": "fault",
+   "before": {
+    "pos": [
+     3327.9185,
+     4667.4077,
+     7073.784
+    ],
+    "rot": [
+     1.5803639,
+     -0.025042223,
+     5.7383733
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     3327.919,
+     4667.408,
+     7081.684
+    ],
+    "rot": [
+     1.5803639,
+     -0.025042223,
+     5.7383733
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01Ship",
+   "id": "Black Marsh.esm:23D5DE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6441.016,
+     6639.9673,
+     7872.356
+    ],
+    "rot": [
+     1.5803639,
+     -0.025042223,
+     5.7383733
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     6441.016,
+     6639.967,
+     7880.256
+    ],
+    "rot": [
+     1.5803639,
+     -0.025042223,
+     5.7383733
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "CausewayWatch",
+   "id": "King of the Murkmire.esp:0FCE2C",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8117.192,
+     -4601.895,
+     5953.9985
+    ],
+    "rot": [
+     3.1932194,
+     4.9728007,
+     0.007511897
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8117.192,
+     -4601.895,
+     5960.198
+    ],
+    "rot": [
+     3.1932194,
+     4.9728007,
+     0.007511897
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR08NetLoft",
+   "id": "King of the Murkmire.esp:85F8DA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8927.661,
+     -5546.3066,
+     5862.0845
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8927.661,
+     -5546.307,
+     5865.685
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR40EggHouse",
+   "id": "King of the Murkmire.esp:B9DD18",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8728.353,
+     -4694.85,
+     6362.679
+    ],
+    "rot": [
+     0,
+     0,
+     3.5831945
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8728.353,
+     -4694.85,
+     6367.979
+    ],
+    "rot": [
+     0,
+     0,
+     3.5831945
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "RootTalkHouse",
+   "id": "King of the Murkmire.esp:01AAC6",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7238.4443,
+     -3752.6565,
+     6383.1543
+    ],
+    "rot": [
+     4.725278,
+     1.5568738,
+     3.1546266
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7238.444,
+     -3752.657,
+     6397.854
+    ],
+    "rot": [
+     4.725278,
+     1.5568738,
+     3.1546266
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "RootTalkHouse",
+   "id": "King of the Murkmire.esp:0157F2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7215.952,
+     -3995.2812,
+     6163.693
+    ],
+    "rot": [
+     0.0007120943,
+     0.00048171086,
+     0.06627015
+    ],
+    "scale": 0.71,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7215.952,
+     -3995.281,
+     6196.893
+    ],
+    "rot": [
+     0.0007120943,
+     0.00048171086,
+     0.06627015
+    ],
+    "scale": 0.71,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SGW1NetMender",
+   "id": "helstrom.RPSGW1021",
+   "call": "fault",
+   "before": {
+    "pos": [
+     240.2,
+     -203.0,
+     90
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     240.2,
+     -203.0,
+     126.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "RootTalkHouse",
+   "id": "King of the Murkmire.esp:0157F2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7215.952,
+     -3995.281,
+     6196.893
+    ],
+    "rot": [
+     0.0007120943,
+     0.00048171086,
+     0.06627015
+    ],
+    "scale": 0.71,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7215.952,
+     -3995.281,
+     6163.693
+    ],
+    "rot": [
+     0.0007120943,
+     0.00048171086,
+     0.06627015
+    ],
+    "scale": 0.71,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-07T18:08:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SGW1NetMender",
+   "id": "helstrom.RPSGW1021",
+   "call": "fault",
+   "before": {
+    "pos": [
+     240.2,
+     -203.0,
+     126.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     240.2,
+     -203.0,
+     90.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.0944
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-07T18:08:11Z"
+  }
+ ]
+}

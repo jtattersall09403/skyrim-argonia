@@ -3,6 +3,7 @@
 {"id":"King of the Murkmire.esp:0FCE06","src":"King of the Murkmire.esp:0FCE06","removed":true}
 {"id":"King of the Murkmire.esp:0FCE14","src":"King of the Murkmire.esp:0FCE14","removed":true}
 {"id":"King of the Murkmire.esp:0FCE2B","src":"King of the Murkmire.esp:0FCE2B","removed":true}
+{"id":"King of the Murkmire.esp:0FCE2C","edid":null,"base":"ccBGSSSE001-Fish.esm:000F25","kind":"clutter","pos":[8117.192,-4601.895,5960.198],"rot":[3.1932194,4.9728007,0.007511897],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:0FCE2C","seat":{"mode":"free"}}
 {"id":"helstrom.3DWYHARC9WSHFT13R1JRKMJ8WZ","src":"King of the Murkmire.esp:0FCE26","removed":true}
 {"id":"helstrom.5321XQQKAJT78RS93P4MTM307Z","src":"King of the Murkmire.esp:0FCE29","removed":true}
 {"id":"helstrom.C990NZQA38GY3RPBBKE9SXQY69","src":"King of the Murkmire.esp:0FCE03","removed":true}
