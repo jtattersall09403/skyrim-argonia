@@ -857,7 +857,42 @@ def taken(keys: set[str], marks: list[dict], since: float) -> dict | None:
     return best
 
 
-BOARD = ("not started", "doing", "queued", "done")
+BOARD = ("not started", "doing", "queued", "checking", "done")
+WALK_QUEUE = Path(os.environ.get("WALK_QUEUE", Path.home() / ".argonia" / "state" / "walk-queue.json"))
+
+
+def checking_now(stills: Path = STILLS, queue: Path | None = None) -> dict:
+    """The play machine's present turn: the walk recording now (tools/ingame/walkfilm.py start writes its id to
+    walkfilm/current and its cards into the walk's log: `--cards`, or by itself the quest's card and its cured fault
+    rows, or the place's cured rows and dialogue; `walkfilm checking <card ...>` adds more), while the walk queue holds
+    a walk walking. Ends at `walkfilm stop` or `walk_queue.py done`. With nobody on the machine: what is next."""
+    queue = queue or WALK_QUEUE
+    try:
+        q = json.loads(queue.read_text()) if queue.exists() and queue.read_text().strip() else {"walks": []}
+    except ValueError:
+        q = {"walks": []}
+    walking = [w for w in q.get("walks", []) if w.get("state") == "walking"]
+    queued = [w for w in q.get("walks", []) if w.get("state") == "queued"]
+    nxt = f"{queued[0].get('who')}: {queued[0].get('walk')}" if queued else None
+    cur = stills / "walkfilm" / "current"
+    walk = cur.read_text().strip() if cur.exists() else ""
+    if not walk or (queue.exists() and not walking):
+        return {"walk": None, "cards": [], "next": nxt}
+    cards: list[str] = []
+    log = stills / "walkfilm" / walk / "log.jsonl"
+    for ln in (log.read_text().splitlines() if log.exists() else []):
+        try:
+            e = json.loads(ln)
+        except ValueError:
+            continue
+        if e.get("kind") == "start" and "cards" not in e and (e.get("place") or e.get("quest")):
+            sys.path.insert(0, str(ROOT))       # a walk started before turns named their cards: the ledgers' default
+            from tools.ingame.walkfilm import turn_cards
+            e["cards"] = turn_cards(e.get("place"), e.get("quest"))
+        if e.get("kind") in ("start", "checking"):
+            cards += [c for c in e.get("cards", []) if c not in cards]
+    who = walking[0].get("who") if walking else None
+    return {"walk": walk, "who": who, "cards": cards, "next": nxt}
 
 
 def short(text: str, n: int = 110) -> str:
@@ -877,7 +912,7 @@ def seen_line(evidence: str) -> str:
     return f"seen right in the game, film {film.group(1)}" if film else "done"
 
 
-def board(t: float, faults, items, pits, marks: list[dict]) -> list[dict]:
+def board(t: float, faults, items, pits, marks: list[dict], checking=()) -> list[dict]:
     """Every piece of work as one card on the board, in one of four columns: done (seen right in the game, or done
     where there is nothing to see), queued (fix made and in the shared copy, waiting for its check in the game), doing
     (an agent has it now, by its start mark) and not started. Counted as the chart counts them."""
@@ -891,6 +926,8 @@ def board(t: float, faults, items, pits, marks: list[dict]) -> list[dict]:
     def card(cid, title, where, cat, state, line, at=None, reopened=False, who=None, keys=()):
         if state == "not started" and who:
             state, line = "doing", f"with {who}"
+        if state == "queued" and cid in checking:
+            state, line = "checking", "being looked at in the game now"
         out.append({"id": cid, "title": short(title), "full": title, "where": where, "category": cat, "state": state, "line": line,
                     "at": iso(at) if at else None, "reopened": reopened})
 
@@ -969,7 +1006,7 @@ def board(t: float, faults, items, pits, marks: list[dict]) -> list[dict]:
 def headline(cards: list[dict]) -> str:
     n = {k: sum(c["state"] == k for c in cards) for k in BOARD}
     return (f"{n['not started']} not started, {n['doing']} being worked on, {n['queued']} waiting for their check in "
-            f"the game")
+            f"the game, {n['checking']} being checked in the game now")
 
 
 def gap(t: float, faults, items, pits, marks=()) -> list[dict]:
@@ -1221,7 +1258,8 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
         "observed": observed(est := [{"at": iso(p["at"]), "central": p["central"], "kind": p["kind"]} for p in seq]),
         "split": split(est, faults, items),
         "units": units_at(now, faults, items),
-        "board": board(now, faults + closed_rows(repo), items, pits, load_marks(repo)),
+        "checking": (chk := checking_now(stills_dir)),
+        "board": board(now, faults + closed_rows(repo), items, pits, load_marks(repo), set(chk["cards"])),
     }
 
 
@@ -1322,6 +1360,12 @@ def main(argv=None) -> int:
         for c in n["not started"]:
             print(f"  {'REOPENED ' if c['reopened'] else ''}{c['id']}  {c['where'] + ': ' if c['where'] else ''}"
                   f"{c['title'][:110]}")
+        ck = d["checking"]
+        print(f"Being checked in the game now ({len(n['checking'])}): "
+              + (f"walk {ck['walk']}" + (f" by {ck['who']}" if ck.get("who") else "") if ck["walk"]
+                 else f"nobody is on the play machine; next: {ck['next'] or 'nothing queued'}"))
+        for c in n["checking"]:
+            print(f"  {c['id']}  {c['title'][:90]}")
         print(f"Doing ({len(n['doing'])}):")
         for c in n["doing"]:
             print(f"  {c['id']}  {c['title'][:80]}  [{c['line'][5:] if c['line'].startswith('with ') else c['line']}]")

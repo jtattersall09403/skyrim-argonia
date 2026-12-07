@@ -32,12 +32,18 @@ walk) are its progress. The board under the chart puts every card in one column,
 - Doing: an agent has it now: a `start` mark (`python3 tooling/work_status.py start <card> --by "<who>"`, for an ask,
   quest, owner item `item:118.31`, fault row `fault:<place>:<Fid>` or step) newer than the card's last change. A fix
   recorded or a reopening after the mark spends it.
+- Being checked in the game now: a queued card the walk on the play machine is looking at in its turn: the cards its
+  `walkfilm start` named (`--cards`, or by itself the quest's card and its cured fault rows, or the place's cured
+  rows and dialogue) and any `walkfilm checking <card>` added, while the film records and the walk queue holds a walk
+  walking; it leaves when marked seen or reopened, or when the film stops. With nobody on the machine the column says
+  what is next in the queue.
 - Not started: everything else. A card whose fix did not hold carries a "reopened" mark and sits here until an agent
   takes it again.
 
-`python3 tooling/projection.py --gap` prints the Not started cards (reopened first, the last steps last) and the
-Doing cards with who has them; the headline reads "N not started, M being worked on, K waiting for their check in
-the game".
+`python3 tooling/projection.py --gap` prints the Not started cards (reopened first, the last steps last), the cards
+being checked now with the walk on the machine (or what is next), and the Doing cards with who has them; the
+headline reads "N not started, M being worked on, K waiting for their check in the game, C being checked in the game
+now".
 
 A walk whose judgements are void (`kind: void` in
 `docs/projection-events.jsonl`, with its still range) gives no evidence: its seen and reopen events and the rows it

@@ -1,7 +1,12 @@
 """A film of an agent's walk: the game's screen recorded on the play machine, cut to the action, captioned in plain
 English from the walker's own notes.
 
-    python3 -m tools.ingame.walkfilm start <walk-id>     start recording the game's screen (720p, 15 fps)
+    python3 -m tools.ingame.walkfilm start <walk-id> [--cards <card> ...]
+                                                         start recording the game's screen (720p, 15 fps); the cards
+                                                         the turn checks show as "being checked in the game now" on
+                                                         the dashboard until stop (default: a quest's card and its
+                                                         cured fault rows, or a place's cured rows and its dialogue)
+    python3 -m tools.ingame.walkfilm checking <card> ...  more cards this turn checks (an ask:<slug>, item:118.N ...)
     python3 -m tools.ingame.walkfilm note "<text>"       a caption: what I am checking, what I see, what I conclude
     python3 -m tools.ingame.walkfilm stop                stop, fetch the recording and cut the film
     python3 -m tools.ingame.walkfilm cut <walk-id>       cut (again) from a fetched recording
@@ -104,6 +109,21 @@ def quit_game() -> None:
     """Close the game the walk ran on the play machine (never fails the stop)."""
     subprocess.run([str(RUN), "ps", "Stop-Process -Name SkyrimSE, skse64_loader -Force -EA SilentlyContinue"],
                    capture_output=True)
+
+
+def turn_cards(place: str | None, quest: str | None, places: Path | None = None) -> list[str]:
+    """The cards a walk's turn checks when the walker names none: a quest's card and the cured fault rows its walks
+    found; a place's cured fault rows (its retakes) and its people's dialogue."""
+    places = places or REPO / "newworld" / "places"
+    out = [f"quest:{quest.upper()}"] if quest else ([f"talk:{place}"] if place else [])
+    for f in sorted(places.glob("*/walk-faults.jsonl")):
+        for ln in f.read_text().splitlines():
+            r = json.loads(ln) if ln.strip() else {}
+            if r.get("state") != "cured":
+                continue
+            if (quest and str(r.get("quest", "")).upper() == quest.upper()) or (not quest and f.parent.name == place):
+                out.append(f"fault:{f.parent.name}:{r['id']}")
+    return out
 
 
 def running() -> str | None:
@@ -576,6 +596,9 @@ def main(argv=None) -> int:
     st.add_argument("--quest", help="the quest walked (its code, as mn01): the film is filed as the quest's walk")
     st.add_argument("--continue", dest="resume", action="store_true",
                     help="this walk continues the subject's film (a walk paused and resumed): its parts are joined")
+    st.add_argument("--cards", nargs="+", help="the board's cards this turn checks (ask:<slug>, quest:MN04, item:118.N, "
+                    "fault:<place>:<Fid>, talk:<place>); default: the quest's or the place's, from the ledgers")
+    sub.add_parser("checking").add_argument("cards", nargs="+")
     sub.add_parser("index")
     sub.add_parser("note").add_argument("text")
     sub.add_parser("move").add_argument("label")       # hand.sh's own log line
@@ -602,11 +625,17 @@ def main(argv=None) -> int:
             place = place_for_start(a.walk, a.place) if a.place else quest_place(quest)
         else:
             quest, place = None, place_for_start(a.walk, a.place)
+        cards = a.cards or turn_cards(place, quest)
         append(a.walk, {"kind": "start", **({"place": place} if place else {}), **({"quest": quest} if quest else {}),
-                        **({"continue": True} if a.resume else {})})
+                        **({"continue": True} if a.resume else {}), "cards": cards})
         remote_start(a.walk)
         CURRENT.write_text(a.walk)
-        print(f"walkfilm: recording {a.walk}")
+        print(f"walkfilm: recording {a.walk}; checking now: {', '.join(cards) or 'no card'}")
+    elif a.cmd == "checking":
+        w = running()
+        if not w:
+            raise SystemExit("walkfilm: no walk is recording")
+        append(w, {"kind": "checking", "cards": a.cards})
     elif a.cmd in ("note", "move"):
         w = running()
         if not w:

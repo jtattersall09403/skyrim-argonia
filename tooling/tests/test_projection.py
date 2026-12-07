@@ -375,3 +375,29 @@ def test_a_done_card_says_where_it_was_seen():
     assert P.seen_line("Okeeh 9075, Dralin 9113 on main, film outpost-m13-m65-3") == \
         "seen right in the game, film outpost-m13-m65-3"
     assert P.seen_line("plugin.sh rc 0") == "done"
+
+
+def test_cards_being_checked_now_come_from_the_walk_on_the_machine(tmp_path):
+    """The walk recording now, while the queue holds a walk walking, moves its queued cards to being checked; with
+    nobody on the machine the column is empty and says what is next."""
+    films = tmp_path / "walkfilm"
+    (films / "helstrom-9").mkdir(parents=True)
+    (films / "helstrom-9" / "log.jsonl").write_text(
+        json.dumps({"kind": "start", "place": "helstrom", "cards": ["fault:pl:F001"]}) + "\n"
+        + json.dumps({"kind": "checking", "cards": ["fault:pl:F002"]}) + "\n")
+    q = tmp_path / "walk-queue.json"
+    q.write_text(json.dumps({"walks": [{"id": 1, "who": "helstrom walker", "walk": "Helstrom", "state": "walking"},
+                                       {"id": 2, "who": "jal walker", "walk": "Jal-Veesa", "state": "queued"}]}))
+    assert P.checking_now(tmp_path, q)["walk"] is None                # nothing recording
+    (films / "current").write_text("helstrom-9")
+    ck = P.checking_now(tmp_path, q)
+    assert ck["walk"] == "helstrom-9" and ck["cards"] == ["fault:pl:F001", "fault:pl:F002"]
+    rows = [{"place": "pl", "id": f, "what": "w", "log": [], "events": [(NOW - 50, s)]}
+            for f, s in (("F001", "cured"), ("F002", "seen"), ("F003", "cured"))]
+    cards = {c["id"]: c["state"] for c in P.board(NOW, rows, [], [], [], set(ck["cards"]))}
+    assert cards["fault:pl:F001"] == "checking" and cards["fault:pl:F002"] == "done"
+    assert cards["fault:pl:F003"] == "queued"
+    assert "1 being checked in the game now" in P.headline(P.board(NOW, rows, [], [], [], set(ck["cards"])))
+    q.write_text(json.dumps({"walks": [{"id": 2, "who": "jal walker", "walk": "Jal-Veesa", "state": "queued"}]}))
+    ck = P.checking_now(tmp_path, q)                                  # the turn ended (walk_queue done)
+    assert ck["walk"] is None and ck["next"] == "jal walker: Jal-Veesa"

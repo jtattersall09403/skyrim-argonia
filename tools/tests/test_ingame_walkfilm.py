@@ -135,7 +135,8 @@ def test_start_files_the_walk_under_a_known_place(tmp_path, monkeypatch):
         wf.main(["start", "2026-12-05-ashgate"])
     assert events == []
     assert wf.main(["start", "2026-12-05-ashgate", "--place", "outpost-m13-m65"]) == 0
-    assert events == [("2026-12-05-ashgate", {"kind": "start", "place": "outpost-m13-m65"})]
+    assert events == [("2026-12-05-ashgate", {"kind": "start", "place": "outpost-m13-m65",
+                                              "cards": ["talk:outpost-m13-m65"]})]
     with pytest.raises(SystemExit, match="names no known place"):
         wf.main(["start", "outpost-m13-m65-2", "--place", "not-a-place"])
 
@@ -217,3 +218,28 @@ def test_a_walk_passes_only_at_its_end_with_nothing_forced():
     assert not W.result([fault])[0]                       # the last stage not reached
     ok, text = W.result([fault, end])
     assert ok and text.endswith("stands") and "faults 1 (0 blocking)" in text
+
+
+def test_a_turn_names_the_cards_it_checks(tmp_path, monkeypatch):
+    """The cards a turn checks: given with --cards, or by themselves from the ledgers (a quest's card and the cured
+    rows its walks found; a place's cured rows and its dialogue); `checking` adds more while the walk records."""
+    places = tmp_path / "newworld" / "places"
+    for p, rows in (("helstrom", [{"id": "F001", "state": "cured"}, {"id": "F002", "state": "open"},
+                                  {"id": "F003", "state": "cured", "quest": "MN04"}]),
+                    ("jal", [{"id": "F009", "state": "cured", "quest": "MN04"}])):
+        (places / p).mkdir(parents=True)
+        (places / p / "walk-faults.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    assert wf.turn_cards("helstrom", None, places) == ["talk:helstrom", "fault:helstrom:F001", "fault:helstrom:F003"]
+    assert wf.turn_cards("helstrom", "mn04", places) == ["quest:MN04", "fault:helstrom:F003", "fault:jal:F009"]
+    (places / "helstrom" / "place.json").write_text("{}")
+    monkeypatch.setattr(wf, "REPO", tmp_path)
+    monkeypatch.setattr(wf, "remote_start", lambda walk: None)
+    monkeypatch.setattr(wf, "CURRENT", tmp_path / "current")
+    events = []
+    monkeypatch.setattr(wf, "append", lambda walk, ev: events.append((walk, ev)))
+    monkeypatch.setattr(wf, "running", lambda: None)
+    wf.main(["start", "helstrom-9", "--cards", "ask:local-map", "item:118.31"])
+    assert events[-1][1]["cards"] == ["ask:local-map", "item:118.31"]
+    monkeypatch.setattr(wf, "running", lambda: "helstrom-9")
+    wf.main(["checking", "fault:helstrom:F001"])
+    assert events[-1] == ("helstrom-9", {"kind": "checking", "cards": ["fault:helstrom:F001"]})

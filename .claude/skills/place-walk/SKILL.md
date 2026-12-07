@@ -83,7 +83,10 @@ room) and back to first (`view=first`) at once.
 A place's whole walk is filmed: its first walk, and the whole walk after a deploy (a re-check of a few faults is
 not). The walker runs `python3 -m tools.ingame.walkfilm start <place-id>-<n>` (a resumed walk with `--continue`; its parts are joined into one film) once the game is loaded, before the
 first move (`--place <place-id>` when the walk id is not of that form); it records the game's screen at 720p, with its
-sound when the play machine has a capture device that hears the game. Every `hand.sh` move is logged by itself. At
+sound when the play machine has a capture device that hears the game. The start names the cards the turn checks,
+which the dashboard shows as being checked in the game until the film stops: by itself the place's cured fault rows
+and its dialogue; `--cards <card> ...` names others (an ask, an owner item), and `walkfilm checking <card> ...` adds
+one mid-walk. Every `hand.sh` move is logged by itself. At
 each stand and each verdict the walker runs `python3 -m tools.ingame.walkfilm note "<text>"`: one or two plain
 sentences for a viewer who knows nothing of the project, saying what is being checked, what is seen and what is
 concluded (no ids, file names or tool names). A note is written after its stills are read cold and says only what
