@@ -114,3 +114,4 @@
 {"item": "quest:MN02:deployed", "state": "done", "evidence": "0354a4cf0 walk outpost-m13-m65-3: beard plant harvested by E, MN02 moved on (stills 8809, 8810)", "at": "2026-12-07T11:22:05Z"}
 {"item": "quest:MN02:walked", "state": "done", "evidence": "0354a4cf0 walk outpost-m13-m65-3: beard plant harvested by E, MN02 moved on (stills 8809, 8810)", "at": "2026-12-07T11:22:17Z"}
 {"item": "ask:setting-quest-markers:seen", "state": "done", "evidence": "settings page Argonia by hand on main 0354a4cf0, stills 9043, 9044-9047, 9099, 9111 (film outpost-m13-m65-3)", "at": "2026-12-07T12:40:52Z"}
+{"item": "ask:setting-cities-on-map:seen", "state": "done", "evidence": "settings page Argonia by hand on main 0354a4cf0, stills 9043, 9044-9047, 9099, 9111 (film outpost-m13-m65-3)", "at": "2026-12-07T12:41:12Z"}
