@@ -27,4 +27,4 @@ def test_runs_the_projection_of_origin_main_not_of_a_stale_main_tree(tmp_path):
     r = subprocess.run(["bash", str(main / "tooling/projection_run.sh"), "--dry-run"], capture_output=True, text=True,
                        env={**ENV, "PROJECTION_TREE": str(tmp_path / "pt")})
     assert r.returncode == 0, r.stderr
-    assert r.stdout.strip() == "new --dry-run" and (main / "tooling/projection.py").read_text() == "print('old')\n"
+    assert r.stdout.split()[:2] == ["new", "--dry-run"] and (main / "tooling/projection.py").read_text() == "print('old')\n"

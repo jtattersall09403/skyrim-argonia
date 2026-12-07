@@ -116,7 +116,8 @@ def churn_faults(repo: Path) -> list[dict] | None:
         return None
     rows = []
     for place, r in raw:
-        live = [e for e in r.get("log", []) if not e.get("void")]
+        # a log entry that is only a note (no time, no state) is no event
+        live = [e for e in r.get("log", []) if not e.get("void") and "at" in e and "state" in e]
         if live:
             rows.append({**r, "place": place, "events": [(ts(e["at"]), e["state"]) for e in live]})
     return rows
