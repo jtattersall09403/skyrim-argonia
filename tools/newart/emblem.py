@@ -219,17 +219,18 @@ def cloth(model: str, tex: Image.Image, texture_key: str = None) -> np.ndarray:
     return c
 
 
-def fit_box(c: np.ndarray, stencil: Image.Image) -> list:
+def fit_box(c: np.ndarray, stencil: Image.Image, fit: dict | None = None) -> list:
     """The emblem's square box (fractions) on the cloth mask c: centred on the cloth's centre line, its full width no
     more than FIT["width"] of the narrowest clear width over the emblem's rows, its height no more than FIT["height"] of
     the cloth's height, its top FIT["top"] of the way down: so the field frames it on both sides, as on Skyrim's banners."""
+    F = {**FIT, **(fit or {})}   # a cloth whose own mark was larger (a mod's banner) takes that mark's measure
     H, W = c.shape; ys = np.nonzero(c.any(1))[0]; top, bot = ys.min(), ys.max(); ch = bot - top
     a = np.asarray(stencil, float) > 127; yy, xx = np.nonzero(a); aspect = (np.ptp(xx) + 1) / (np.ptp(yy) + 1)
-    rows = range(int(top + FIT["top"] * ch), int(top + (FIT["top"] + FIT["height"]) * ch))
+    rows = range(int(top + F["top"] * ch), int(top + (F["top"] + F["height"]) * ch))
     left = np.array([np.argmax(c[r]) for r in rows]); right = np.array([W - 1 - np.argmax(c[r][::-1]) for r in rows])
     cx = float(np.median((left + right) / 2)); clear = float(np.min(np.minimum(cx - left, right - cx))) * 2
-    ew = min(FIT["width"] * clear, FIT["height"] * ch * aspect); eh = ew / aspect; side = max(ew, eh)
-    cy = top + FIT["top"] * ch + eh / 2
+    ew = min(F["width"] * clear, F["height"] * ch * aspect); eh = ew / aspect; side = max(ew, eh)
+    cy = top + F["top"] * ch + eh / 2
     return [(cx - side / 2) / W, (cy - side / 2) / H, (cx + side / 2) / W, (cy + side / 2) / H]
 
 
@@ -280,7 +281,7 @@ def held_trim(tex: Image.Image, cmask: np.ndarray, box, k: float = 1.0) -> np.nd
     ys, xs = np.nonzero(cmask); y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
     out = cmask.copy(); out[int(y0 + box[1] * (y1 - y0)):int(y0 + box[3] * (y1 - y0)), int(x0 + box[0] * (x1 - x0)):int(x0 + box[2] * (x1 - x0))] = False
     med = np.median(lum[cmask]); mad = np.median(np.abs(lum[cmask] - med)) + 1e-6
-    return np.clip((gaussian_filter(lum, 1.2) - med) / (1.6 * k * 1.4826 * mad), 0, 1) * out
+    return np.clip((gaussian_filter(lum, 0.8) - med) / (k * 1.4826 * mad) - 1.5, 0, 1) * out
 
 
 def zigzag_trim(cmask: np.ndarray, inset: float = 0.05, width: float = 0.07, period: float = 0.09, stroke: float = 0.014,
@@ -308,7 +309,7 @@ def zigzag_trim(cmask: np.ndarray, inset: float = 0.05, width: float = 0.07, per
     return m * cmask
 
 
-def gild(im: Image.Image, trim: np.ndarray, colour, seed: str, ratio: float = 2.6, breakup: float = 0.5) -> Image.Image:
+def gild(im: Image.Image, trim: np.ndarray, colour, seed: str, ratio: float = 2.6, breakup: float = 0.5, tinted: float = 0) -> Image.Image:
     """Gold thread worked into the cloth along `trim`: the thread's colour times the weave's own light and dark, its
     brightness `ratio` times the field's, skipping the weave's raised threads and worn thinner in patches, so it
     reads as stitching and not as a printed line."""
@@ -323,10 +324,27 @@ def gild(im: Image.Image, trim: np.ndarray, colour, seed: str, ratio: float = 2.
     a *= np.clip(1 - breakup * hi / max(np.percentile(np.abs(hi), 95), 1), 0, 1)
     stitch = 0.85 + 0.3 * _noise((H, W), seed + "stitch", 2, stretch=(1, 3))     # the thread's own run of stitches
     new = np.clip(col * (weave ** 0.8 * stitch)[..., None], 0, 255)
+    if tinted:                  # a held trim re-threaded: its own light and wear kept, only its colour turned to the thread's
+        new = np.clip(lum[..., None] * (np.array(colour, float) / max(np.mean(colour), 1)) * tinted, 0, 255)
+        a = trim
     out = t * (1 - a[..., None]) + new * a[..., None]
     o = Image.fromarray(np.clip(out, 0, 255).round().astype(np.uint8))
     if alpha is not None: o.putalpha(alpha)
     return o
+
+
+def rehue(tex: Image.Image, cmask: np.ndarray, colour) -> Image.Image:
+    """A held cloth dyed another colour as the same cloth: each pixel keeps its own lightness, weave and wear, and its
+    colour moves to `colour`'s hue as far as the pixel was coloured (the field fully, a pale trim or print hardly)."""
+    t = np.asarray(tex.convert("RGB"), float); lum = t.mean(-1, keepdims=True)
+    sat = (t.max(-1) - t.min(-1)) / np.maximum(t.max(-1), 1)
+    fs = max(float(np.median(sat[cmask])), 1e-3)
+    c = np.array(colour, float); cn = c / max(c.mean(), 1)
+    k = np.clip(sat / fs, 0, 1)[..., None]
+    out = np.clip(t * (1 - k) + lum * cn * k, 0, 255)
+    im = Image.fromarray(out.round().astype(np.uint8))
+    if "A" in tex.getbands(): im.putalpha(tex.getchannel("A"))
+    return im
 
 
 def held_texture(path: str) -> Image.Image:
@@ -354,6 +372,8 @@ def painted(p: dict) -> tuple:
         trim = held_trim(tex, cm, p["clear"]["box"]) if p["trim"].get("held") else zigzag_trim(cm, **p["trim"].get("zigzag", {}))
     if p.get("clear"):          # a held banner that carries a mark of its own: that mark taken out first ({"box", "k"})
         tex = clear_mark(tex, cloth(p["model"], tex, p["texture_key"]), p["clear"]["box"], p["clear"].get("k", 1.0))
+    if p.get("rehue"):          # the held cloth dyed another colour, its own lightness, weave and pale trim kept
+        tex = rehue(tex, cloth(p["model"], tex, p["texture_key"]), p["rehue"])
     if p.get("recolour"):       # the cloth takes another held cloth's colour and tone range: {"texture", "model", "texture_key"} of that cloth
         rc = p["recolour"]; rt = held_texture(rc["texture"])
         if p.get("enlarge"): rt = rt.resize((rt.size[0] * p["enlarge"], rt.size[1] * p["enlarge"]), Image.LANCZOS)
@@ -365,11 +385,11 @@ def painted(p: dict) -> tuple:
         b = binary_fill_holes(binary_closing(np.pad(m0, r), iterations=r))[r:-r, r:-r]   # one flat shape per part: lines closed, insides filled
         mk = Image.fromarray((b * 255).astype(np.uint8))
     if p.get("fit") == "cloth":                  # placed and sized on the cloth the model shows, not the texture's rectangle
-        p["box"] = fit_box(cloth(p["model"], tex, p["texture_key"]), mk)
+        p["box"] = fit_box(cloth(p["model"], tex, p["texture_key"]), mk, p.get("fit_size"))
     im, num = lay(tex, mk, p["box"], p["how"], p["colour"], p["id"], p.get("breakup", 0), p.get("depth", 0.55), p.get("mute", 0), p.get("thicken", 0),
                   p.get("field_sat", 0), p.get("ratio", 0), p.get("tint", 0), p.get("fade", 0), p.get("lift", False), p.get("wear"))
     if trim is not None:
-        im = gild(im, trim, p["trim"]["colour"], p["id"], p["trim"].get("ratio", 2.6), p["trim"].get("breakup", 0.5))
+        im = gild(im, trim, p["trim"]["colour"], p["id"], p["trim"].get("ratio", 2.6), p["trim"].get("breakup", 0.5), p["trim"].get("tinted", 0))
     return im, num
 
 

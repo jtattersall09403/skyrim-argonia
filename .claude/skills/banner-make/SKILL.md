@@ -108,6 +108,17 @@ Add one row to `newworld/sources/art/faction-banners.json`, after the last, with
   from a standing eye at 2, 8 and 30 m beside the game's red banner, and the cloths of the whole set side by side
   (`fit-sheet.png`). Read it cold: does the mark read at 30 m, does it look dyed into the cloth and not printed on it,
   is it distinct from every other banner of the set?
+- A banner made over a mod's cloth is judged whole, at full size, beside the mod's original, in a loop:
+  `python -m tools.newart.flatview <mesh> <out.png> <held texture> <our texture>` lays both on the mesh face on at
+  the same size and light. Write what falls short of the original (weave, wear, depth of the dye, how the mark and
+  the trim sit in the cloth, the edges, the mark's scale against the original's, resolution), change the row, render
+  again, and keep each round's pair under `out/newart/faction-emblems/<id>/` (never committed), until the two read as
+  one hand. What made the Xanmeer cloth match: `rehue` (the held cloth dyed another colour, its own lightness, weave
+  and pale trim kept) in place of `recolour`; no `enlarge` (the original's resolution); `clear` with `k` low enough to
+  leave no ghost of the old mark; `fit_size` taking the old mark's height; the mark worn with fine, small `wear`
+  (patches and breaks, no bleed or warp) and a high `breakup`, so it prints into the weave as the original's did; the
+  trim re-threaded with `tinted`. On the last round a `reader` with no brief is shown the pair, ours on the left, and
+  asked which is the original; it passes when the reader cannot tell or picks ours.
 - In the studio, hang it where it belongs in one place and look at it there (`look <place> at <ref>`).
 - The owner judges the look: post the still and the fit sheet for his word (the lead posts). Until he approves, the
   banner hangs only in the place that needed it.

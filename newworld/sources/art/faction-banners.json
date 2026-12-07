@@ -460,11 +460,11 @@
    "clear": {
     "box": [
      0.2,
-     0.03,
+     0.0,
      0.8,
      0.88
     ],
-    "k": 1.0
+    "k": 0.6
    },
    "key": "ArgoniaOwn.esp:00D01A",
    "txst": "ArgoniaOwn.esp:00D00A",
@@ -474,23 +474,18 @@
    "stencil": "xeech-leel.png",
    "how": "dye",
    "colour": [
-    235,
-    200,
-    120
+    210,
+    185,
+    130
    ],
-   "enlarge": 2,
+   "enlarge": 1,
    "mute": 0,
-   "field_sat": 0.3,
+   "field_sat": 0,
    "fade": 0.3,
-   "ratio": 7.0,
-   "tint": 0.2,
-   "breakup": 0.15,
+   "ratio": 2.2,
+   "tint": 0.0,
+   "breakup": 0.9,
    "fit": "cloth",
-   "recolour": {
-    "texture": "textures/incaendo/banners/incaendo_banner54.dds",
-    "model": "meshes/incaendo/banners/incaendo_banner54.nif",
-    "texture_key": "textures/incaendo/banners/incaendo_banner54.dds"
-   },
    "faction": "The Xeech-Leel",
    "shown": "open",
    "shown_name": "Banner of the Xeech-Leel",
@@ -502,17 +497,41 @@
     ]
    },
    "line": "story/lore/extrapolation/argonia-4e201-state.md §1 'The state — the Xeech-Leel' (the name: Xeech, the seed and planting month; the New Beginning); story/design/quests/lines/main-plot.md",
-   "look": "a planted nut split open on a band of earth, one straight shoot with two leaves rising from it, pale gold on deep indigo, the cloth edged with a gold-thread zigzag",
+   "look": "the Xanmeer banner's own cloth dyed deep indigo, its old mark taken out, the planted nut and shoot printed pale gold in the same worn hand, its zigzag trim re-threaded in gold",
    "trim": {
     "colour": [
-     220,
-     175,
-     85
+     205,
+     170,
+     95
     ],
-    "ratio": 3.0,
-    "held": true
+    "held": true,
+    "tinted": 1.05
    },
-   "thicken": 2
+   "thicken": 0,
+   "rehue": [
+    78,
+    70,
+    112
+   ],
+   "fit_size": {
+    "height": 0.62,
+    "width": 0.6,
+    "top": 0.09
+   },
+   "wear": {
+    "warp": 0,
+    "warp_px": 6,
+    "swell": 0,
+    "swell_px": 5,
+    "edge": 0.6,
+    "fine": 0.55,
+    "fine_px": 1,
+    "patches": 0.45,
+    "patch_px": 6,
+    "lost": 0.08,
+    "breaks": 0.6,
+    "bleed": 0.0
+   }
   }
  ]
 }
