@@ -171,6 +171,14 @@
      "outpost-m6-m66.TF29POT"
     ],
     "why": "the cook pot hangs on its stand's hook over the burner's flame, the flame licking up round it, as a cook fire is laid (place-dressing, A camp fire); seen from all four sides with the stand on the burner's rim (orbit 045225201-0001)"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "outpost-m6-m66.TF91SAPPOT"
+    ],
+    "why": "the minder's sap pot sits in the crook of the young Hist's roots, its base on the root: the footing measure does not read a tree's mesh as a surface, so it sees 60 units of air to the ground below the root",
+    "still": "out/places/look/b0276f6a/outpost-m6-m66/222746521-0004-at-TF91SAPPOT-s.png"
    }
   ],
   "fit_tilt_kept": [
