@@ -27,6 +27,8 @@ def test_the_tables_refresh_progress_lines_are_not_files():
 
 def test_a_time_log_runs_no_place_check():
     assert g.places_of(["newworld/places/proving-ground/timelog.jsonl"]) == []
+    # a walk's fault rows: no draft check reads them, so a ledger commit never waits minutes on a place's check
+    assert g.places_of(["newworld/places/proving-ground/walk-faults.jsonl"]) == []
     assert g.places_of(["newworld/places/proving-ground/people.jsonl"]) == ["proving-ground"]
 
 

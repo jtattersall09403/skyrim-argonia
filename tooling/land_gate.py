@@ -79,8 +79,9 @@ def tests_for(paths: list[str]) -> list[str]:
     return list(dict.fromkeys(picked))[:MAX_TESTS]
 
 
-# a place's files no draft check reads: its edits, and its append-only logs (merged by union, read by projection.py)
-LOGS = ("edits", "timelog.jsonl")
+# a place's files no draft check reads: its edits, its append-only logs (merged by union, read by projection.py) and its
+# in-game walk's fault ledger (tools/ingame/faults.py; never built: tools/places/build.py NOT_BUILT)
+LOGS = ("edits", "timelog.jsonl", "walk-faults.jsonl")
 
 
 def places_of(paths: list[str]) -> list[str]:
