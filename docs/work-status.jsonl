@@ -156,3 +156,4 @@
 {"item": "ask:helstrom-jal-veesa-feel-owned", "state": "start", "by": "faction-feel lane: people, routine and stock rows for the runners' members", "evidence": "faction-feel lane: people, routine and stock rows for the runners' members", "at": "2026-12-07T19:05:37Z"}
 {"item": "ask:places-feel-owned-by-their-faction:landed", "state": "done", "evidence": "fd35697ae: recipe in the place and talk skills, place_influence, runner check", "at": "2026-12-07T19:40:49Z"}
 {"item": "ask:new-game-face-then-name:landed", "state": "done", "evidence": "5a94b2c3a on main; on the play machine at 22e76652a", "at": "2026-12-07T20:23:19Z"}
+{"item": "ask:new-game-face-then-name:deployed", "state": "done", "evidence": "5a94b2c3a on main; on the play machine at 22e76652a", "at": "2026-12-07T20:23:35Z"}
