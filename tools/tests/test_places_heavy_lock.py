@@ -16,7 +16,7 @@ CODE = ("import sys,time\nfrom tools.places.heavy_lock import heavy_lock\n"
 def _env(lock, mem, prio=False):
     env = {**os.environ, "ARGONIA_PLACES_LOCK_FILE": str(lock), "ARGONIA_HEAVY_MEM_GB": str(mem),
            "ARGONIA_HEAVY_RESERVE_GB": "1", "ARGONIA_HEAVY_PRIORITY": "1" if prio else "0",
-           "ARGONIA_HEAVY_SWAPIN": "0"}
+           "ARGONIA_HEAVY_OWN": "1"}   # this checkout's rule under test, never the main tree's copy
     env.pop("ARGONIA_PLACES_NO_LOCK", None)
     return env
 
@@ -186,7 +186,6 @@ def test_a_settled_daemon_is_charged_what_it_holds_and_small_jobs_pass_a_head_th
     monkeypatch.setattr(HL, "_alive", lambda pid: True)
     monkeypatch.setattr(HL, "tree_rss", lambda pid: 1.0 * HL.GB)
     monkeypatch.setattr(HL, "mem_available", lambda: 5.6 * HL.GB)
-    monkeypatch.setattr(HL, "swap_in_rate", lambda: 0.0)
     monkeypatch.setattr(HL, "tree_swap", lambda pid: 0.0)
     monkeypatch.setattr(HL, "RESERVE", 1.0 * HL.GB)
     run = d / "running" / "1-0-1"
@@ -205,8 +204,10 @@ def test_a_settled_daemon_is_charged_what_it_holds_and_small_jobs_pass_a_head_th
     assert not HL.may_run(d, small, "build_db", q, True, time.time())
 
 
-def test_nothing_new_starts_while_the_machine_swaps_and_stale_swap_costs_nothing(tmp_path, monkeypatch):
-    """2026-12-07 19:40: admission went by "available" while swap was full and 1,500 pages a second came back in."""
+def test_admission_is_memory_alone_swap_traffic_never_holds_work(tmp_path, monkeypatch):
+    """2026-12-07 22:52: seven jobs waited 15 to 29 minutes with 10.2 GB available because three refreshes read
+    their own pages back from swap; a swap-in rate guard read that recovery as pressure. Admission is available
+    memory less what running jobs are still owed less the reserve, nothing else."""
     from tools.places import heavy_lock as HL
     d = tmp_path
     for s in ("queue", "running"):
@@ -217,15 +218,10 @@ def test_nothing_new_starts_while_the_machine_swaps_and_stale_swap_costs_nothing
     monkeypatch.setattr(HL, "mem_available", lambda: 4.0 * HL.GB)
     monkeypatch.setattr(HL, "RESERVE", 1.0 * HL.GB)
     (d / "running" / "1-0-1").write_text(json.dumps({"kind": "place build", "pid": 1, "cwd": "/x", "est": 2.0 * HL.GB}))
-    monkeypatch.setattr(HL, "tree_swap", lambda pid: 0.0)
-    monkeypatch.setattr(HL, "swap_in_rate", lambda: 1500.0)
-    ok, why = HL._fits(d, "build_db")
-    assert not ok and "swapping" in why
-    monkeypatch.setattr(HL, "swap_in_rate", lambda: 0.0)
+    assert not hasattr(HL, "swap_in_rate")
     assert HL._fits(d, "build_db")[0]                      # 4.0 - 1.0 owed - 1.0 reserve = 2.0 free
-    monkeypatch.setattr(HL, "tree_swap", lambda pid: 3.5 * HL.GB)   # stale swap that is not coming back costs nothing
-    assert HL._fits(d, "build_db")[0]
-
+    monkeypatch.setattr(HL, "mem_available", lambda: 2.5 * HL.GB)
+    assert not HL._fits(d, "build_db")[0]                  # 0.5 free
 
 def test_a_draft_runs_inside_the_lock():
     from tools.places import __main__ as M

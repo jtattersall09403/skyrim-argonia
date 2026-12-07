@@ -87,36 +87,6 @@ def tree_swap(pid: int) -> float:
     return float(total)
 
 
-SWAPIN_MAX = float(os.environ.get("ARGONIA_HEAVY_SWAPIN_MAX", "200"))   # pages a second: a healthy machine shows ~0
-
-
-def swap_in_rate() -> float:
-    """Pages swapped in a second (/proc/vmstat pswpin), over the time since the last sample any waiter took (kept in
-    the lock folder), so the admission never sleeps to measure."""
-    if os.environ.get("ARGONIA_HEAVY_SWAPIN"):                       # tests
-        return float(os.environ["ARGONIA_HEAVY_SWAPIN"])
-    if os.environ.get("ARGONIA_HEAVY_MEM_GB"):                       # tests of the memory rule alone
-        return 0.0
-    def read():
-        for ln in open("/proc/vmstat"):
-            if ln.startswith("pswpin "):
-                return int(ln.split()[1])
-        return 0
-    f = lock_dir() / "vmstat.json"
-    now, cur = time.time(), read()
-    prev = _read(f) or {}
-    if not prev or now - prev.get("t", 0) > 60:
-        time.sleep(0.5); later = read(); rate = (later - cur) / 0.5; now, cur = time.time(), later
-    else:
-        rate = (cur - prev["pswpin"]) / max(now - prev["t"], 0.5) if now - prev["t"] >= 1 else prev.get("rate", 0.0)
-    if not prev or now - prev.get("t", 0) >= 1:
-        try:
-            f.write_text(json.dumps({"t": now, "pswpin": cur, "rate": rate}))
-        except OSError:
-            pass
-    return rate
-
-
 def tree_rss(pid: int) -> float:
     """Resident bytes of a process and all its descendants."""
     kids: dict[int, list[int]] = {}
@@ -242,10 +212,6 @@ def _fits(d: Path, kind: str) -> tuple[bool, str]:
     owed = sum(max(0.0, charge(e) - tree_rss(e["pid"])) for _, e in running)
     avail = mem_available()
     free = avail - owed - RESERVE
-    rate = swap_in_rate()
-    if rate > SWAPIN_MAX:   # the machine is thrashing: nothing new starts until it stops
-        return False, (f"{kind} waits: the machine is swapping ({rate:.0f} pages a second in, over {SWAPIN_MAX:.0f}); "
-                       f"running: {names}")
     return est <= free, (f"{kind} needs {est / GB:.1f} GB, free {free / GB:.1f} GB (available {avail / GB:.1f}, still "
                          f"owed to running jobs {owed / GB:.1f}, reserve {RESERVE / GB:.1f}); running: {names}")
 
@@ -435,7 +401,6 @@ def main(argv=None) -> int:
             state = "runs at its next poll" if may_run(d, f, e["kind"], q, ok, now) else (
                 why if not ok else f"fits, but waits its turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}")
             print(f"queue: {e['kind']} pid {e['pid']} (class {f.name[0]}, waited {waited:.0f} s): {state.split('; running:')[0]}")
-        print(f"swap: {swap_in_rate():.0f} pages a second coming back in (new work waits over {SWAPIN_MAX:.0f})")
         for k in sorted(set(estimates(d)) - {"_code"}):
             print(f"estimate {k}: {(estimate(d, k) or 0) / GB:.1f} GB (measured runs {estimates(d).get(k, [])})")
         return 0
