@@ -309,3 +309,5 @@
 {"t": "phase", "at": 1796658763.29, "name": "check", "note": "", "pass": "p1796653902"}
 {"t": "cmd", "place": "helstrom", "verb": "refresh", "sub": "", "kind": "other", "start": 1796658763.53, "end": 1796660438.59, "secs": 1675.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796653902", "args": "helstrom", "counts": {"dotnet_s": 90, "refs": 11706, "checks_green": 21, "checks": 21}}
 {"t": "pass", "at": 1796660581.58, "edge": "end", "what": "Stew Pot rows F025 F038 F041 F047: why the earlier cures failed in game, cure", "pass": "p1796653902"}
+{"t": "pass", "at": 1796661666.44, "edge": "start", "what": "MN05 pack: the sight check's shell fault", "id": "p1796661666", "tree": "/home/ubuntu/.argonia/wt/helstrom-pack2", "branch": "lane/helstrom-pack2"}
+{"t": "pass", "at": 1796661841.9, "edge": "end", "what": "MN05 pack: the sight check's shell fault", "pass": "p1796661666"}

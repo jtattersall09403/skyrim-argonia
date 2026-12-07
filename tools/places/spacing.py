@@ -191,6 +191,15 @@ class Sight:
         g = self.ground.height(x, y)
         return default if g is None else g
 
+    def holds(self, p, a) -> bool:
+        """Whether point a lies inside piece p's column (between its mesh's under and top at a's x, y)."""
+        blo, bhi = self._box[p["id"]]
+        if not (blo[0] <= a[0] <= bhi[0] and blo[1] <= a[1] <= bhi[1] and blo[2] <= a[2] <= bhi[2]):
+            return False
+        S = self.posed(p)
+        u, top = S.at(a[0], a[1], "under"), S.at(a[0], a[1], "top")
+        return u is not None and top is not None and u + 4 < a[2] < top - 4
+
     def blocker(self, a, b) -> str | None:
         """What stands between eye point a and point b (3D), or None when b is seen."""
         d = math.dist(a[:2], b[:2])
@@ -198,6 +207,18 @@ class Sight:
         lo = np.minimum(a, b) - 1
         hi = np.maximum(a, b) + 1
         near = [p for p in self.pieces if np.all(self._box[p["id"]][1][:2] >= lo[:2]) and np.all(self._box[p["id"]][0][:2] <= hi[:2])]
+        # a piece the eye itself stands inside is the room's shell (a ship's hull, a hall's walls): no solid column,
+        # so it is struck by its real triangles, the segment's first crossing of a wall, deck or beam of it
+        shells = [p for p in near if self.holds(p, a)]
+        near = [p for p in near if p not in shells]
+        if shells:
+            from tools.places.look import rays
+            o, dv = np.asarray(a, float), np.asarray(b, float) - np.asarray(a, float)
+            ln = float(np.linalg.norm(dv))
+            for p in shells:
+                h = rays.hit_tris(rays.world_tris(p), o, dv / ln) if ln > 0 else None
+                if h and h[0] < ln - 4:
+                    return p["id"]
         for i in range(1, n):
             t = i / n
             x, y, z = (a[k] + (b[k] - a[k]) * t for k in range(3))
