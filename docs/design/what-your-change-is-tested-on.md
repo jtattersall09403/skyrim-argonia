@@ -43,6 +43,10 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
   (**nordic**); no piece breaks the place's standing rulings (**rulings**).
 - What the studio shows is what the game shows (**parity**); every link in the place's records resolves (**plugin**).
 - The place's law and jail follow its kind (**jail**); nothing is levelled against the player (**levelled**).
+- Every way in (the arrival and each threshold of approaches.json) has a calm animal within Skyrim's 78 m
+  (**wildlife**), laid by the world's ecology patch from the place's arrival, ways, walks and what it built: a new or
+  moved way in, or a new place, is red here until `tools/newworld/rebuild.sh run --patch ecology-patch` has run in the
+  main tree after it lands (the lead's, under the job guard).
 
 ## A quest, a quest form, a line, a proving-ground station or the quest builder
 

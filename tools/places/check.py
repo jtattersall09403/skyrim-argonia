@@ -1841,6 +1841,13 @@ def check_rooms(ctx) -> list[str]:
     return bad
 
 
+def check_wildlife(ctx) -> list[str]:
+    """Calm life round the place's ways in, as the world's ecology patch lays it (tools/newworld/ecology/approach.py)."""
+    from tools.newworld.ecology import approach
+    pdir = Path(ctx.get("place_dir") or B.PLACES / ctx.get("place_id", ""))
+    return approach.way_faults(pdir.name, pdir.parent)
+
+
 def check_levelled(ctx) -> list[str]:
     return [f"levelled: {x}" for x in ctx["dump"]["levelled"]]
 
@@ -2397,7 +2404,7 @@ CHECKS = {"plugin": check_plugin, "seat": check_seat, "overlap": check_overlap, 
           "navmesh": check_navmesh, "streets": check_streets, "land": check_land, "clear": check_clear, "services": check_services,
           "nordic": check_nordic, "rulings": check_rulings, "rooms": check_rooms, "levelled": check_levelled, "jail": check_jail,
           "primitives": check_primitives, "stock": check_stock, "promises": check_promises, "parity": check_parity,
-          "faces": check_faces}
+          "faces": check_faces, "wildlife": check_wildlife}
 
 
 ACCEPTABLE = ("overlap", "doors", "clear", "nordic", "parity", "streets")   # the checks a drafter may accept a finding of, after looking

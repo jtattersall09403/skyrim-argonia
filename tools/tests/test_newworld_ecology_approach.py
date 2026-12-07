@@ -116,3 +116,14 @@ def test_villages_measures_beyond_the_edge():
     assert v["nearest_critter_m"] == 30 and v["nearest_hostile_m"] == 80
     assert res["critter_bases"] == ["Skyrim.esm:0C9AF7"]
     assert np.isclose(res["nearest_calm_m"]["median"], 50)
+
+
+def test_way_faults_names_each_bare_way_in(tmp_path, monkeypatch):
+    places, shards = _place(tmp_path)
+    monkeypatch.setattr(P, "SHARDS", shards)
+    v = _villages(tmp_path)
+    pl = _plugin(tmp_path, [{"actor": "calm", "x": 1000 + 20 * 70, "y": 1000, "hostile": False}])
+    assert A.way_faults("camp", places, pl, v) == []               # 20 m from the arrival, 13 m from the threshold
+    pl = _plugin(tmp_path, [{"actor": "calm", "x": 1000 - 75 * 70, "y": 1000, "hostile": False}])
+    got = A.way_faults("camp", places, pl, v)
+    assert len(got) == 1 and "its way in at 1500,1000" in got[0]   # 75 m from the arrival, 82 m from the threshold

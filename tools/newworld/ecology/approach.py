@@ -492,3 +492,30 @@ def faults(out: Path, places: Path = PLACES, villages: Path | None = None) -> li
         if foe < m["nearest_hostile_m"]:
             res.append(f"{name}: a hostile {foe:.0f} m from its arrival, nearer than Skyrim's median {m['nearest_hostile_m']:g} m")
     return res
+
+
+def way_faults(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list[str]:
+    """One built place's ways in against the world's ecology as built (out/newworld/plugin/ecology): each way in has a
+    calm animal within Skyrim's median nearest calm animal round its villages. A place drafted or moved since the
+    `ecology-patch` stage last ran fails here until that stage runs."""
+    d = Path(plugin or P.PLUGIN) / "ecology"
+    if not (d / "actors.json").exists() or not (places / name / "arrival.json").exists() or not Path(villages or VILLAGES).exists():
+        return []
+    m = measures(villages)
+    acts = {a["name"]: a for a in json.loads((d / "actors.json").read_text())["actors"]}
+    pts, _ = ways(name, places)
+    reach = m["nearest_calm_m"] * U
+    calm = []
+    for f in sorted(d.glob("cy*.jsonl")):
+        for ln in f.read_text().splitlines():
+            if ln and '"hostile": false' in ln:
+                o = json.loads(ln)
+                if not acts.get(o["actor"], {}).get("hostile", True) and near_ways(pts, o["x"], o["y"], m["nearest_calm_m"] + 1):
+                    calm.append((o["x"], o["y"]))
+    out = []
+    for i, (x, y) in enumerate(pts):
+        if not any(math.hypot(x - a, y - b) <= reach for a, b in calm):
+            what = "its arrival" if i == 0 else f"its way in at {x:.0f},{y:.0f}"
+            out.append(f"no calm animal within {m['nearest_calm_m']:g} m of {what} (Skyrim's median round its villages): "
+                       f"the ecology-patch stage has not laid this place's ways in (tools/newworld/rebuild.sh run --patch ecology-patch)")
+    return out
