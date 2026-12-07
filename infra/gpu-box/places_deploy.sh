@@ -43,6 +43,7 @@ plugdir=out/places/plugin
 . "$(dirname "$0")/deploy_keys.sh"
 from_seal=0
 fc_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-faces"
+shared_fc=$fc_dir   # the faces folder every game-files check builds from; a bake made during an update goes back into it
 if [ $preflight = 0 ]; then
   # the update: the checked game files, shipped as the game files check that made it left it
   seal=$(seal_pick "$seal_key") || { echo "places deploy refused: no checked game files${seal_key:+ $seal_key}: run places_deploy.sh --preflight" >&2; exit 1; }
@@ -389,7 +390,10 @@ bake() {
   [ "$todo" != 0 ] || return 0   # with nothing to bake, the check before the bake above is the one check
   FACES_BUILT=1 FACES_ESP="$esp" "$here/records_jobs.sh" facegen &&   # the faces were built above: not built twice
   send_faces && stack_on_world NewWorld &&   # the plugins were read back above and are unchanged
-  "$hs_py" -m tools.places.faces check | tail -40
+  "$hs_py" -m tools.places.faces check | tail -40 &&
+  # the faces baked here go back into the folder the next game-files check builds from, each with its signature, so
+  # the next checked game files carry them and the next update neither deletes them nor bakes them again
+  { [ "$fc_dir" = "$shared_fc" ] || "$hs_py" -m tools.places.faces share "$fc_dir" "$shared_fc"; }
 }
 lay_step bake "$lay_key" bake
 mark "face bake (only faces whose inputs changed) and faces laid again"

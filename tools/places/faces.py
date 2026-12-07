@@ -403,6 +403,28 @@ def take_baked(src: Path, people: list[dict], root: Path | None = None) -> dict:
     return {"taken": taken, "still_missing": sorted(set(missing))}
 
 
+
+def share_baked(src: Path, dst: Path) -> list[str]:
+    """Every baked face of src (stamped "bake:<form key>" with its signature) into dst, with its stamp, where dst
+    lacks it or holds another signature: a bake made during an update (into the checked game files' copy) goes back
+    to the folder the next game-files check builds from. Returns the form keys copied."""
+    ss, ds = _stamps(src), _stamps(dst)
+    done = []
+    for k, sig in sorted(ss.items()):
+        if not k.startswith("bake:") or ds.get(k) == sig:
+            continue
+        fk = k[len("bake:"):]
+        files = pair(fk)
+        if not all((src / p).exists() for p in files):
+            continue
+        for p in files:
+            _write(dst / p, (src / p).read_bytes())
+        ds[k] = sig
+        done.append(fk)
+    if done:
+        _write(dst / "stamps.json", json.dumps(ds, indent=1, sort_keys=True).encode())
+    return done
+
 def built_findings(people: list[dict], resolver, root: Path | None = None) -> list[tuple]:
     f, out = folder(root), []
     stamps = _stamps(f)
@@ -433,6 +455,10 @@ KINDS = {"copy": "made from the source's face", "template": "drawn from a templa
 
 def main(argv: list[str]) -> int:
     cmd, rest = (argv[0] if argv else "plan"), argv[1:]
+    if cmd == "share":   # faces share <from folder> <into folder>: the update's bake back to the check's folder
+        got = share_baked(Path(rest[0]), Path(rest[1]))
+        print(f"faces: {len(got)} baked face(s) kept for the next game files ({', '.join(got[:8])})")
+        return 0
     if cmd == "take":
         src, rest = Path(rest[0]), rest[1:]
     before_bake = "--before-bake" in rest   # check: a missing bake is the deploy's own next step, not a finding yet
