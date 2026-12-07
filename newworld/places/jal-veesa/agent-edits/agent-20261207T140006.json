@@ -1,0 +1,44 @@
+{
+ "save_id": "agent-20261207T140006",
+ "place_id": "jal-veesa",
+ "name": "Jal-Veesa: the rootworm's landing from Helstrom, beside Weeltul at the Hist, facing into the town (owner's rootworm item, by the lead)",
+ "at": "2026-12-07T14:00:06Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.ARRIVALROOTWORM",
+    "base": "Skyrim.esm:000034",
+    "kind": "marker",
+    "pos": [
+     -88712.0,
+     174547.0,
+     1222.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.24
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [
+     "persistent"
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "where the rootworm from Helstrom comes up: beside Weeltul at the Hist, facing into the town",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T14:00:06Z"
+  }
+ ]
+}

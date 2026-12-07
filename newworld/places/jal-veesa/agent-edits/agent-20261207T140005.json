@@ -1,0 +1,75 @@
+{
+ "save_id": "agent-20261207T140005",
+ "place_id": "jal-veesa",
+ "name": "F029: the dragonfly spawner placed fresh at its spot west of the road, 60 over the ground there",
+ "at": "2026-12-07T14:00:05Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK170PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK170PLACE",
+    "base": "Skyrim.esm:0C9AF7",
+    "kind": "activator",
+    "pos": [
+     -86100.0,
+     175800.0,
+     576.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 48.25
+    },
+    "why": "F029 (owner #118 item 8: no animals near the arrival): dragonflies by day and torchbugs at night over the lupins and reeds west of the arrival, as the ecology gives every marsh (reed-borer); off the road",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T14:00:05Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK173PLACE",
+    "base": "Skyrim.esm:0C9AF7",
+    "kind": "activator",
+    "pos": [
+     -86100.0,
+     175800.0,
+     576.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "F029 (owner #118 item 8: no animals near the arrival): dragonflies by day and torchbugs at night over the lupins and reeds west of the arrival, as the ecology gives every marsh (reed-borer); off the road",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-07T14:00:05Z"
+  }
+ ]
+}

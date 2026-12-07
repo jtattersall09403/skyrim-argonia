@@ -37,16 +37,13 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
   locked (Novice), the Jetty Market's Adept, the Levy Bunkhouse open; a guard's arrest stop speaks of the Owing,
   never a Jarl; the three moved lantern posts stand beside their walks, none in a walker's way.
 
-## Deploy walk 1 (2026-12-05, walk 2026-12-05-jal-veesa-deploy1, stills 1555-1704, film jal-veesa-1 23.4 MiB)
-- Seen cured: F001 F002 F004 F006 F009 F011 F012 F016 F018 F020 F021 F027 F028 F030 F031.
-- Cured (landed --place): stall trader Mizeera 8-18 at LOOK033; F022 steps LOOK148 sunk; F025 frames LOOK130/139/142;
-  F026 banner rehung; F032 tripod gone; F033 flight LOOK146STEPS to the Stormhold road; F034 bench off the mouth.
-- Closed: F023, F035 not-a-fault. Left: F029 (wildlife lane), F036 (scenes builder lane; facts sent).
-- Deploy walk 2 (film jal-veesa-2): seen F025 x3, F032-F034, stall trader. Steps walk zone added.
-- F025 (owner: doors outsized, raised; cause: add rows with no scale laid 1.0): source scales back (houses 1.3, upper
-  1.05, lean-to 1.3, frames 0.95, doors 1.0); market house moved whole, dockmaster sunk 22; doorfit at 1.3 all pass
-  (window 1.25-1.35). Dock spur ends on the bunk walk; bunk walk round its east side; edge rocks; lamps 170-175.
-  Next: filmed re-walk at the next deploy that holds it (F022 steps, F025 three doors, the sign) closes F025.
+## Walk rows (2026-12-07): F022 F025 F029 F032 F033 F036 cured, F034 not a fault (owner: the sand heap and bench fine)
+- F022 steps LOOK148 (1f16cf774); F025 all 12 outside doors framed in their walls (doorfit 11 pass; 2SVR..FQT9's
+  frame head meets the source's low thatch eave, looked at, framed); F032 tripod gone; F033 flight LOOK146STEPS,
+  reach road to east walk yes; F036 cured by the scenes builder (b04b30125, held 0; town-14 13-18).
+- F029: arrival life: dragonflies/torchbugs LOOK170 (lupins west of the road), bees LOOK171 (lupins NE), hawk
+  LOOK172 over the meadow north. light_pairs no longer gives critters a light (its row LOOK170PLACEL removed).
+- In-game re-check after the next update: by day at the arrival, dragonflies west, bees NE, a hawk circling north.
 ## Earlier: walk 1's 21 rows closed (a01fe2f3f, 80480cce4); foul pool by default; mud bank, ramp not flight.
 
 ## In-game list
