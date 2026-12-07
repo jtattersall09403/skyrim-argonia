@@ -122,6 +122,9 @@ step "refresh (plan, write, dump, checks of the places that changed)"
 # our own SKSE pack (argonia-skse: door and sign names, the dodge buffer) staged here at its recorded sha256, pushed
 # below before the stack is copied, so a deploy of the places carries the pack main records
 python3 "$(dirname "$0")/stack.py" fetch --only argonia-skse >/dev/null || { echo "places deploy refused: stack.py fetch argonia-skse" >&2; exit 1; }
+# every pack of ours the update will copy (argonia-skse, argonia-soundtrack) is here or cached by its recorded hash:
+# a version is never called ready while a pack its update needs is absent
+python3 "$(dirname "$0")/stack.py" packs-present || { echo "places deploy refused: a pack of ours the update copies is missing (stack.py packs-present)" >&2; exit 1; }
 # staged again only when the pack or its row changed (the push below sends that row alone)
 stage_key=$(cat mods/dependencies.json "$HOME/.argonia/mods/built-argonia-skse-$(python3 -c 'import json; print(next(m["sha256"][:12] for m in json.load(open("mods/dependencies.json"))["mods"] if m["id"] == "argonia-skse"))').tar" "$(dirname "$0")/stack.py" | sha256sum | cut -c1-16)
 if [ "$(cat "$HOME/.argonia/state/places-deploy-stage.key" 2>/dev/null)" != "$stage_key" ]; then

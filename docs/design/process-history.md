@@ -303,6 +303,7 @@ the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and pr
 - Walks are by hand, place by place; a station's proof carries over when its built records did not change.
 - `check_my_quests.sh` builds over the ready version's places only when its seal holds each place's built shard (the reach check reads them); a seal of the plugin alone falls back to main's places, as a seal without shards stopped every lane's reach check (2026-12-07).
 - Our SKSE pack is stored under its content hash (`built-argonia-skse-<sha12>.tar`, local and the private cache), and a lane records its own with `stack.py record-built`; main's row moves only when the lane lands. A lane's pack written over the one name main records turned the shared test red (2026-12-07).
+- The shared test refuses a version while any pack of ours the update copies (argonia-skse, argonia-soundtrack) is neither here nor cached by its recorded hash (`stack.py packs-present` in places_deploy's preflight): an update failed on a pack only the legacy name held (2026-12-07).
 
 ## Tried and found slow: do not go back to
 

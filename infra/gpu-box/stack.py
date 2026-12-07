@@ -192,6 +192,35 @@ def cache(path, h):
             raise SystemExit(f"cache {path.name}: {r.stderr[-300:]}")
 
 
+def built_missing(doc):
+    """Our own packs (built rows: made by a tool, never downloadable) the update would fetch and could not: neither its
+    content-hash name, nor the legacy name hashing to the row's record, locally, nor the private cache holding either
+    with that hash."""
+    missing = []
+    for m in doc["mods"]:
+        if "built" not in m["source"] or not m.get("sha256"):
+            continue
+        keyed, old = archive_path(m), MODS / f"built-{m['source']['built']}.tar"
+        if keyed.exists() and keyed.stat().st_size > 0:
+            continue
+        if old.exists() and old.stat().st_size > 0 and sha256(old) == m["sha256"]:
+            continue
+        if m["sha256"] in (cached_sha(keyed.name), cached_sha(old.name)):
+            continue
+        missing.append(f"{m['id']}: {keyed.name}")
+    return missing
+
+
+def cmd_packs_present(a):
+    """The shared test's row: every pack of ours the update will copy is here or cached by its recorded hash."""
+    missing = built_missing(manifest())
+    for x in missing:
+        print(f"MISSING {x}: build it by its tool's own step (skse_build.sh build, pack; record-built)")
+    if missing:
+        raise SystemExit(f"{len(missing)} pack(s) of ours missing")
+    print("packs present: every built pack the update copies is here or cached by its hash")
+
+
 def cmd_record_built(a):
     """A lane's own pack recorded in its tree's manifest: the keyed archive skse_build.sh pack made (the sha256 it
     printed), checked, cached and its row's sha256 moved. Main's row moves only when the lane lands."""
@@ -1633,6 +1662,7 @@ def main():
     f = sub.add_parser("fetch")
     f.add_argument("--record", action="store_true")
     f.add_argument("--only", nargs="*")
+    sub.add_parser("packs-present", help="every built pack the update copies is here or cached by its recorded hash")
     rb = sub.add_parser("record-built", help="record a lane's own skse pack (the sha256 skse_build.sh pack printed)")
     rb.add_argument("id")
     rb.add_argument("sha")
@@ -1666,7 +1696,7 @@ def main():
         os.environ["ARGONIA_PLAY"] = a.machine  # run.sh reads it
     {"fetch": cmd_fetch, "stage": cmd_stage, "plan": cmd_plan, "push": cmd_push, "install": cmd_install, "menu": cmd_menu,
      "verify": cmd_verify, "prune": cmd_prune, "evict": cmd_evict, "animdata": cmd_animdata,
-     "proven-pushed": cmd_proven_pushed, "pscheck": cmd_pscheck, "record-built": cmd_record_built}[a.cmd](a)
+     "proven-pushed": cmd_proven_pushed, "pscheck": cmd_pscheck, "record-built": cmd_record_built, "packs-present": cmd_packs_present}[a.cmd](a)
 
 
 if __name__ == "__main__":
