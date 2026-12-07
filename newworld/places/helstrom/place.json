@@ -5,7 +5,7 @@
  "draft": {
   "room_names": {
    "01cellDUPLICATE002": {
-    "name": "Market Cave",
+    "name": "The Market Cave",
     "why": "the source cell has no name (Black Marsh.esm 01cellDUPLICATE002) and no household or promise of ours is kept in it; what a player finds inside is three market stalls, an armour rack, a weapon rack and food stores in a cave, so it is named for that (AGENT_INVENTED)"
    },
    "XeechLeelCouncilHouse": {
@@ -29,7 +29,7 @@
     "why": "the place record's the levy's post (gives and source note), a room of ours behind an added door (AGENT_INVENTED)"
    },
    "HelstromXanmeer": {
-    "name": "Helstrom Xanmeer",
+    "name": "The Xanmeer",
     "why": "the place record names it the old Xanmeer on the city's north-western edge; the room is its hall, where the council of the Xeech-Leel holds its open sittings and the Root Talk meets (AGENT_INVENTED)"
    },
    "01ArgonianHouseinside.8": {
@@ -1277,13 +1277,13 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -81788.02,
-     58192.5
+     -81791.91,
+     58208.43
     ],
     "rot_z": 3.1236,
     "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
-    "dz": -120.48,
-    "scale": 1.1,
+    "dz": -118.78,
+    "scale": 1.33,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior01",
@@ -4586,6 +4586,7 @@
   "agent-20261207T111619",
   "agent-20261207T125511",
   "agent-20261207T141330",
+  "agent-20261207T150918",
   "agent-20261207T154518"
  ],
  "wholesale": {

@@ -109,12 +109,18 @@ def solve(navs: dict, pairs: dict, a: tuple, b: tuple, pa=None, pb=None) -> dict
     return {"yes": True, "length": best[0], "tris": len(path), "path": path, "steep": steep}
 
 
+def mesh_space(space: str, spaces: set) -> str:
+    """The name a space's walking mesh carries: a room's plan name lacks the cell prefix its mesh has (01Ship, ANP_01Ship)."""
+    return space if space in spaces else next((x for x in sorted(spaces) if x.endswith(space)), space)
+
+
 def point(ctx: dict, text: str, space: str) -> tuple[str, list[float]]:
     """(space, [x, y, z]) of a ref of the place by id or key, or of `x,y,z`."""
+    spaces = {n.space for n in ctx["navs"].values()}
     try:
         v = [float(x) for x in text.split(",")]
         if len(v) == 3:
-            return space, v
+            return mesh_space(space, spaces), v
     except ValueError:
         pass
     t = text.strip().lower()
@@ -125,10 +131,7 @@ def point(ctx: dict, text: str, space: str) -> tuple[str, list[float]]:
         whole = (str(r.get("id")).lower(), str(r.get("fk")).lower(), str(r.get("src")).lower())
         if t in whole or any(w.rsplit(":", 1)[-1].lstrip("0") == tail for w in whole[1:] if ":" in w) \
                 or (len(tail) >= 7 and str(r.get("fk")).lower().rsplit(":", 1)[-1].lstrip("0") == tail[-6:].lstrip("0")):
-            spaces = {n.space for n in ctx["navs"].values()}
-            sp = r["space"]   # a room's plan name lacks the cell prefix its mesh carries (01dock3to4, ANP_01dock3to4)
-            sp = sp if sp in spaces else next((x for x in sorted(spaces) if x.endswith(sp)), sp)
-            return sp, list(r["pos"][:3])
+            return mesh_space(r["space"], spaces), list(r["pos"][:3])
     raise SystemExit(f"reach: {text!r} is neither a ref of the place nor x,y,z")
 
 
@@ -138,7 +141,10 @@ def answer(ctx: dict, frm: str, to: str, space: str = "exterior") -> tuple[int, 
     sb, pb = point(ctx, to, space)
     idx = C.nav_index(ctx)
     ta, tb = idx.at(sa, pa), idx.at(sb, pb)
-    for what, t, p in (("from", ta, pa), ("to", tb, pb)):
+    spaces = {n.space for n in ctx["navs"].values()}
+    for what, s_, t, p in (("from", sa, ta, pa), ("to", sb, tb, pb)):
+        if s_ not in spaces:
+            return 2, f"no walking mesh: the room {s_} has none, so its people cannot move and followers cannot enter"
         if t is None:
             return 2, f"off the mesh: the {what} point {[round(x) for x in p]} stands on no walking mesh"
     r = solve(ctx["navs"], C.door_pairs(ctx), ta, tb, pa, pb)

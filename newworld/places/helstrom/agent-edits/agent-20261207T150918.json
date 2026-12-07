@@ -1,0 +1,591 @@
+{
+ "save_id": "agent-20261207T150918",
+ "place_id": "helstrom",
+ "name": "Helstrom F057/F051: square plank doors fill the square openings at -74044,65721 and Meshu-Ka's House; Paxu-Lei's hut gets a plank door as wide as its opening; the sap disc that lay on the ground is set on the hut's arch",
+ "at": "2026-12-07T15:09:18Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SPXR35NGE7XF7BGVQ6BPPM306H",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -74044.33,
+     65721.15,
+     159.961
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.0X1PGJ61Y1T09C4KGRS1KPEKVQ",
+     "dz": -126.05
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -74044.33,
+     65721.15,
+     159.961
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.0X1PGJ61Y1T09C4KGRS1KPEKVQ",
+     "dz": -126.05
+    },
+    "why": "a square-topped plank door that fills the arch's square opening: the arched leaf left its top corners open onto the dome behind (walk helstrom-6, F057)",
+    "swapped_from": "Here There Be Monsters - Curse of Cipactli.esp:029DC6"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T15:09:18Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SPXR35NGE7XF7BGVQ6BPPM306H",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74044.33,
+     65721.15,
+     159.961
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.524
+    ],
+    "scale": 0.9998,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.0X1PGJ61Y1T09C4KGRS1KPEKVQ",
+     "dz": -126.05
+    }
+   },
+   "after": {
+    "pos": [
+     -74044.33,
+     65721.15,
+     159.961
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.524
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.0X1PGJ61Y1T09C4KGRS1KPEKVQ",
+     "dz": -126.05
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-07T15:09:18Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SPXR35NGE7XF7BGVQ6BPPM306H",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74044.33,
+     65721.15,
+     159.961
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.524
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.0X1PGJ61Y1T09C4KGRS1KPEKVQ",
+     "dz": -126.05
+    }
+   },
+   "after": {
+    "pos": [
+     -74052.28,
+     65719.88,
+     159.961
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.524
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.0X1PGJ61Y1T09C4KGRS1KPEKVQ",
+     "dz": -126.05
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-07T15:09:18Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.9G97K75RF0DTW6V4C2Q3V4826H",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -93858.88,
+     76120.4,
+     299.363
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.PMAKGSGHSVK8XQGKD4013GQGY4",
+     "dz": -128.56
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -93858.88,
+     76120.4,
+     299.363
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.PMAKGSGHSVK8XQGKD4013GQGY4",
+     "dz": -128.56
+    },
+    "why": "a square-topped plank door that fills the arch's square opening: the arched leaf left its top corner open to daylight (walk helstrom-6, F057, Meshu-Ka's House)",
+    "swapped_from": "Here There Be Monsters - Curse of Cipactli.esp:029DC6"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-07T15:09:18Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.9G97K75RF0DTW6V4C2Q3V4826H",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -93858.88,
+     76120.4,
+     299.363
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.72399
+    ],
+    "scale": 0.9999,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.PMAKGSGHSVK8XQGKD4013GQGY4",
+     "dz": -128.56
+    }
+   },
+   "after": {
+    "pos": [
+     -93858.88,
+     76120.4,
+     299.363
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.72399
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.PMAKGSGHSVK8XQGKD4013GQGY4",
+     "dz": -128.56
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-07T15:09:18Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.9G97K75RF0DTW6V4C2Q3V4826H",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -93858.88,
+     76120.4,
+     299.363
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.72399
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.PMAKGSGHSVK8XQGKD4013GQGY4",
+     "dz": -128.56
+    }
+   },
+   "after": {
+    "pos": [
+     -93862.95,
+     76127.35,
+     299.363
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.72399
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.PMAKGSGHSVK8XQGKD4013GQGY4",
+     "dz": -128.56
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-07T15:09:18Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.5JTQ5FPWGNNAYJ2TJ5XZNT5H26",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -81788.02,
+     58192.5,
+     346.35
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
+     "dz": -120.48
+    },
+    "why": "the door of building 3 (it stood shut), into the Scale-Groomer's Hut, Paxu-Lei's poor hut: Curse of Cipactli's one-room hut (the city design, #118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -81788.02,
+     58192.5,
+     346.35
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
+     "dz": -120.48
+    },
+    "why": "a door as wide as the hut's opening: the plank door was 22 narrower, pale gaps at both sides (walk helstrom-6, F057, Paxu-Lei's hut)",
+    "swapped_from": "King of the Murkmire.esp:093D0D"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-07T15:09:18Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.5JTQ5FPWGNNAYJ2TJ5XZNT5H26",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -81788.02,
+     58192.5,
+     346.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1236
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
+     "dz": -120.48
+    }
+   },
+   "after": {
+    "pos": [
+     -81788.02,
+     58192.5,
+     346.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1236
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
+     "dz": -120.48
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-07T15:09:18Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.5JTQ5FPWGNNAYJ2TJ5XZNT5H26",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -81788.02,
+     58192.5,
+     346.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1236
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
+     "dz": -120.48
+    }
+   },
+   "after": {
+    "pos": [
+     -81791.01,
+     58208.45,
+     347.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1236
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
+     "dz": -118.88
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-07T15:09:18Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.5JTQ5FPWGNNAYJ2TJ5XZNT5H26",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -81791.01,
+     58208.45,
+     347.95
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
+     "dz": -118.88
+    },
+    "why": "a door as wide as the hut's opening: the plank door was 22 narrower, pale gaps at both sides (walk helstrom-6, F057, Paxu-Lei's hut)",
+    "swapped_from": "King of the Murkmire.esp:093D0D"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -81791.01,
+     58208.45,
+     347.95
+    ],
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
+     "dz": -118.88
+    },
+    "why": "a square-topped plank door that fills the hut's square opening; the arched leaf left its top corners open (walk helstrom-6, F057, Paxu-Lei's hut)",
+    "swapped_from": "King of the Murkmire.esp:093D0D"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-07T15:09:18Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.5JTQ5FPWGNNAYJ2TJ5XZNT5H26",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -81791.01,
+     58208.45,
+     347.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1236
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
+     "dz": -118.88
+    }
+   },
+   "after": {
+    "pos": [
+     -81791.01,
+     58208.45,
+     347.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1236
+    ],
+    "scale": 1.33,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
+     "dz": -118.88
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-07T15:09:18Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.5JTQ5FPWGNNAYJ2TJ5XZNT5H26",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -81791.01,
+     58208.45,
+     347.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1236
+    ],
+    "scale": 1.33,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
+     "dz": -118.88
+    }
+   },
+   "after": {
+    "pos": [
+     -81791.91,
+     58208.43,
+     348.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1236
+    ],
+    "scale": 1.33,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
+     "dz": -118.78
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-07T15:09:18Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK107PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK107PLACE",
+    "base": "ArgoniaOwn.esp:00D210",
+    "kind": "building",
+    "pos": [
+     -81640.0,
+     58260.0,
+     352.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the sap seller's disc on its post beside the scale-groomer's hut: Paxu-Lei sells balms there (A6, a shop's sign within 10 m of its door)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-07T15:09:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK113FLUSH",
+    "base": "ArgoniaOwn.esp:00D210",
+    "kind": "building",
+    "pos": [
+     -81566.45,
+     58207.25,
+     500.13
+    ],
+    "rot": [
+     0.01308,
+     0.05255,
+     4.95654
+    ],
+    "scale": 1.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's disc on the hut's arch beside the door: Paxu-Lei sells draughts and balms here (A6, a shop's sign within 10 m of its door)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-07T15:09:18Z"
+  }
+ ]
+}

@@ -273,6 +273,10 @@ static class Write
                 {
                     var c = r.GetProperty("cell");
                     var cell = Ext(c[0].GetInt32(), c[1].GetInt32());
+                    // a persistent ref lives in the world's persistent cell, which has no location: it carries its
+                    // cell's location itself (XLRL, as the Creation Kit writes it), so the engine knows where it is
+                    // while its cell is not loaded (a load door's destination names its city: ArgoniaDoorNames)
+                    if (persistent && !cell.Location.IsNull) o.PersistentLocation.SetTo(cell.Location.FormKey);
                     if (persistent) wso.TopCell.Persistent.Add(o); else cell.Temporary.Add(o);
                 }
                 else
