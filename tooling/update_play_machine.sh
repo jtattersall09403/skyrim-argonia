@@ -10,12 +10,14 @@
 # checks them; this command builds nothing unless no version has ever been ready. In order:
 #   1. It refuses while the owner is watching the play machine (a connected Moonlight or DCV viewer).
 #   2. It takes the newest ready version, and says which changes on main are not in it yet.
-#   3. The mods and the game profile, when mods/dependencies.json changed since the play machine's last update.
+#   3. Our SKSE plugins, compiled on the play machine, packed and recorded on main, when their source differs from
+#      what the recorded pack was built from (infra/gpu-box/skse_source.py); then the mods and the game profile, when
+#      the mod list changed since the play machine's last update.
 #   4. The world file and its map, when the world file changed since the map was last made: the map made again on it (the
 #      map alone, never the far landscape), then the world file sent (lod.sh send: each file only when the machine's
 #      copy differs); the places' copy reads the world file back from the game's Data folder.
 #   5. The places, quests, scenes, scripts and faces of the ready version (only files that differ), then the game is
-#      started and checked to reach its main menu.
+#      started and checked to reach its main menu, each of our SKSE plugins read from the game's SKSE log as loaded.
 #   6. The far landscape (LOD) is never built or copied here: it is made once at the very end.
 # It ends with one summary: what went on, what was skipped and why, what failed.
 set -uo pipefail
@@ -75,23 +77,46 @@ if [ -n "$ready" ]; then
   else say "Every change on main is in it."; fi
 fi
 
-# 3. mods and profile
-if mods_moved; then
-  if [ $dry = 1 ]; then say "Mods: the mod list changed since the play machine's last update; the changed mods and the game profile would be copied."
+# 3. our SKSE plugins, the mods and the profile, from a tree of the ready commit's own: never the main working tree,
+# which may stand behind or ahead of what the shared test made ready
+skse_why=""; [ -n "$ready" ] && ! skse_why=$(python3 "$gpu/skse_source.py" stale "$ready") || skse_why=""
+rebuilt=0
+if mods_moved || [ -n "$skse_why" ]; then
+  if [ $dry = 1 ]; then
+    [ -z "$skse_why" ] || say "Our SKSE plugins: ${skse_why#stale: }; they would be compiled on the play machine, packed, recorded on main and copied."
+    mods_moved && say "Mods: the mod list changed since the play machine's last update; the changed mods and the game profile would be copied."
   else
-    echo "== Mods and the game profile"
-    # the mods as the ready commit has them, from a tree of its own at that commit: never the main working tree,
-    # which may stand behind or ahead of what the shared test made ready
+    echo "== Our SKSE plugins, the mods and the game profile"
     rt=$(mktemp -d "$HOME/.argonia/wt/upd-mods.XXXXXX"); rmdir "$rt"
-    git worktree add -q --detach "$rt" "$ready" \
-      && "$gpu/run.sh" up >/dev/null && (cd "$rt" && python3 infra/gpu-box/stack.py fetch \
-        && git diff --quiet -- mods/dependencies.json \
+    fail() { git worktree remove --force "$rt" 2>/dev/null; say "$1"; finish 1; }
+    git worktree add -q --detach "$rt" "$ready" && "$gpu/run.sh" up >/dev/null || fail "The play machine could not be started; nothing was copied."
+    if [ -n "$skse_why" ]; then
+      # compiled on the machine from the ready commit's skse/ (the build writes the source key), packed beside the
+      # other packs, recorded in the tree the mods are copied from, then on main
+      echo "== Compiling our SKSE plugins (${skse_why#stale: })"
+      pk=$(cd "$rt" && infra/gpu-box/skse_build.sh build >&2 && infra/gpu-box/skse_build.sh pack) \
+        || fail "Our SKSE plugins did not compile on the play machine (C:\\argonia\\logs\\skse-build.log); nothing was copied."
+      sha=$(sed -n 's/^packed .* \([0-9a-f]\{64\}\)$/\1/p' <<<"$pk")
+      [ -n "$sha" ] && (cd "$rt" && python3 infra/gpu-box/stack.py record-built argonia-skse "$sha") \
+        || fail "Our SKSE plugins compiled but were not packed ($pk); nothing was copied."
+      rebuilt=1
+    fi
+    cp "$rt/mods/dependencies.json" "$state/play-machine-deps.json"
+    (cd "$rt" && python3 infra/gpu-box/stack.py fetch && cmp -s mods/dependencies.json "$state/play-machine-deps.json" \
         && python3 infra/gpu-box/stack.py stage --ready && python3 infra/gpu-box/stack.py push) \
-      || { git worktree remove --force "$rt" 2>/dev/null; say "The mods could not be copied (above); nothing else was copied, so the machine is as it was."; finish 1; }
+      || fail "The mods could not be copied (above); nothing else was copied, so the machine is as it was."
     git worktree remove --force "$rt" 2>/dev/null
-    mods_key > "$state/play-machine-mods.key"; say "Mods: the changed mods and the game profile were copied."
+    sha256sum < "$state/play-machine-deps.json" | cut -c1-16 > "$state/play-machine-mods.key"
+    say "Mods: the changed mods and the game profile were copied."
+    if [ $rebuilt = 1 ]; then
+      # main records the pack the machine now holds, so the next update finds it current
+      (cd "$repo" && python3 infra/gpu-box/stack.py record-built argonia-skse "$sha" \
+        && tooling/lane_commit.sh -m "Our SKSE plugins built on the play machine from main at ${ready:0:9} and recorded (pack ${sha:0:12})" -- mods/dependencies.json) \
+        && say "Our SKSE plugins: compiled on the play machine from main at ${ready:0:9}, packed (${sha:0:12}), copied and recorded on main." \
+        || say "Our SKSE plugins: compiled, packed (${sha:0:12}) and copied, but main's record of the pack was not committed: run python3 infra/gpu-box/stack.py record-built argonia-skse $sha, then tooling/lane_commit.sh -- mods/dependencies.json."
+    fi
   fi
-else say "Mods: unchanged since the play machine's last update."; fi
+else say "Our SKSE plugins and the mods: unchanged since the play machine's last update."; fi
 
 # 4. the world map
 if [ -z "$(world_key)" ]; then say "World map: no world file on this machine; skipped."
@@ -116,6 +141,14 @@ else
   echo "== Copying the ready version onto the play machine"
   bash "$gpu/places_deploy.sh" --seal="$build" 2>&1 | tee "$log" || { say "Copying stopped part way (above); run the update again: it carries on where it stopped."; finish 1; }
   say "Places, quests, scenes, scripts and faces of main at ${ready:0:9}: copied (only files that differ); the game reached its main menu."
+  # each of our SKSE plugins as the game loaded it, read from its SKSE log at the start proof (a start of its own when
+  # the proof was done for this build already and the plugins were compiled again)
+  if ! grep -q "step start-proof: start" "$log" && [ $rebuilt = 1 ]; then python3 "$gpu/stack.py" menu --world NewWorld >> "$log" 2>&1 || true; fi
+  if grep -q "loaded correctly" "$log"; then
+    got=$(python3 "$gpu/skse_source.py" loaded < "$log"); rc=$?
+    while IFS= read -r l; do say "${l^}."; done <<<"$got"
+    [ $rc = 0 ] || { say "The game started without one of our SKSE plugins (above): the update is not complete."; finish 1; }
+  else say "Our SKSE plugins: the game was not started again (its start proof was done for this build)."; fi
   # every piece of work that reached main at or before this version is now on the play machine: its step is marked
   while IFS= read -r l; do say "$l"; done < <(cd "$repo" && python3 tooling/work_status.py deployed "$ready" 2>&1 | grep -E "^(deployed|landed with no commit)")
 fi

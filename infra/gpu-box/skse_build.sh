@@ -36,6 +36,10 @@ if [ "$stage" = pack ]; then
   tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -cf "$work/pack.tar" -C "$work" SKSE
   sha=$(sha256sum "$work/pack.tar" | cut -d' ' -f1)
   mv "$work/pack.tar" ~/.argonia/mods/built-argonia-skse-"${sha:0:12}".tar
+  # the source the packed DLLs were built from, as their build wrote it on the machine (skse_source.py reads it)
+  src=$("$run" ps "Get-Content C:\\argonia\\skse\\out\\$preset\\skse.source -EA SilentlyContinue" 2>/dev/null | tr -d '\r\n ' || true)
+  if [ -n "$src" ]; then printf '%s\n' "$src" > ~/.argonia/mods/built-argonia-skse-"${sha:0:12}".from
+  else echo "skse: the machine's build wrote no source key (skse.source): this pack will be built again by the next update" >&2; fi
   echo "packed ~/.argonia/mods/built-argonia-skse-${sha:0:12}.tar $sha"
   echo "record it in this tree: python3 infra/gpu-box/stack.py record-built argonia-skse $sha"
   exit 0
@@ -81,4 +85,6 @@ grep -q "SKSE-BUILD OK" <<<"$out" || [ "$stage" = tools ] || { echo "no SKSE-BUI
 # the stamp deploy.sh reads to skip an unchanged build: written only after success, and only for a clean skse/ tree
 if [ "$stage" != tools ] && { [ "$worktree" = 0 ] || [ -z "$(cd "$repo" && git status --porcelain -- skse)" ]; }; then
   "$run" ps "Set-Content -NoNewline -Path C:\\argonia\\skse\\out\\$preset\\skse.stamp -Value '$(cd "$repo" && git rev-parse HEAD:skse):$preset'" >/dev/null
+  # the packed plugins' source key (infra/gpu-box/skse_source.py), which `pack` copies beside the pack
+  [ -n "${SKSE_TARGET:-}" ] || "$run" ps "Set-Content -NoNewline -Path C:\\argonia\\skse\\out\\$preset\\skse.source -Value '$(cd "$repo" && python3 "$here/skse_source.py" key HEAD)'" >/dev/null
 fi
