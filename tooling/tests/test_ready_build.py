@@ -147,3 +147,28 @@ def test_help_prints_help_and_starts_nothing(tmp_path):
     r = subprocess.run(["bash", str(SH), "--help"], env=env, capture_output=True, text=True)
     assert r.returncode == 0 and "Keeps main ready" in r.stdout and not (tmp_path / "ready").exists()
     assert subprocess.run(["bash", str(SH), "--bogus"], env=env, capture_output=True).returncode == 2
+
+
+def test_a_quest_change_touching_one_place_builds_over_every_place(tmp_path):
+    """2026-12-07: a quest change that touched one place's file rebuilt that place's game file alone, and the place
+    talk built over it failed on a Helstrom person the file did not hold."""
+    repo, ready = tmp_path / "lane", tmp_path / "ready/out/places/shards"
+    for pid in ("helstrom", "p1"):
+        (ready / pid).mkdir(parents=True); (ready / pid / "plan.json").write_text(f'"{pid} ready"')
+    (repo / "newworld/places/p1").mkdir(parents=True); (repo / "newworld/places/p1/people.jsonl").write_text("a\n")
+    (repo / "tools/places").mkdir(parents=True)
+    (repo / "tools/__init__.py").write_text(""); (repo / "tools/places/__init__.py").write_text("")
+    # the stand-in refresh records which shards it was given, then stops the command
+    (repo / "tools/places/__main__.py").write_text(
+        "import pathlib, sys\nd = pathlib.Path('out/places/shards')\n"
+        "print('SHARDS', sorted(p.name for p in d.iterdir()), (d / 'p1').exists() and (d / 'p1/plan.json').read_text())\n"
+        "sys.exit(1)\n")
+    (repo / ".gitignore").write_text("out/\n__pycache__/\n")
+    env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "ARGONIA_STATE": str(tmp_path / "state"),
+           "ARGONIA_MAIN": str(tmp_path / "main"), "READY_TREE": str(tmp_path / "ready")}
+    (tmp_path / "main").mkdir()
+    git(repo, env, "git init -q -b main && git add -A && git -c user.email=a@b -c user.name=a commit -qm one && "
+                   "git init -q --bare ../o.git && git remote add origin ../o.git && git push -q origin main && "
+                   "echo b >> newworld/places/p1/people.jsonl")
+    r = subprocess.run(["bash", str(SH.parent / "check_my_quests.sh")], cwd=repo, env=env, capture_output=True, text=True)
+    assert "SHARDS ['helstrom'] False" in r.stdout, r.stdout + r.stderr

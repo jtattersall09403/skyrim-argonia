@@ -23,6 +23,17 @@ git fetch -q origin 2>/dev/null || true
 mine=$( { git diff --name-only origin/main...HEAD; git status --porcelain | cut -c4-; } 2>/dev/null | sort -u)
 changed=$(grep -oE '^newworld/places/[^/]+/' <<<"$mine" | cut -d/ -f3 | sort -u | tr '\n' ' ')
 if [ -n "${changed// }" ]; then
+  # the places plugin must hold every place (the talk and the quests name people of all of them): every place this
+  # change does not touch is the shared test's own plan of main's newest commit (its tree, READY_TREE), then the
+  # touched ones are made over them
+  rshards=${READY_TREE:-$HOME/.argonia/wt/ready}/out/places/shards
+  if [ -d "$rshards" ]; then
+    mkdir -p out/places/shards
+    for sh in "$rshards"/*/; do
+      pid=$(basename "$sh"); case " $changed " in *" $pid "*) continue ;; esac
+      rm -rf "out/places/shards/$pid"; cp -a "${sh%/}" "out/places/shards/$pid"
+    done
+  fi
   "$py" -m tools.places refresh $changed || { echo "check_my_quests: the places your change touches could not be made (above)"; exit 1; }
   places=out/places/plugin
 # the ready version's places when its seal holds what the reach check reads (each place's built shard), else main's
