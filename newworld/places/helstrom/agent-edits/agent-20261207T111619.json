@@ -1,0 +1,219 @@
+{
+ "save_id": "agent-20261207T111619",
+ "place_id": "helstrom",
+ "name": "The Boatmen's Lodge's load door (XSGMEE): the hidden auto-load door at scale 0.2, 118 above the deck, is now the ship's own load door ShipDoor01Load at scale 1, standing on the deck over the cabin's carved door, with its prompt",
+ "at": "2026-12-07T11:16:19Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PQWZQVN6QW2ZV1GSDP19XSGMEE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:031897",
+    "pos": [
+     -62214.52,
+     46619.13,
+     149.38
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0C227B",
+    "pos": [
+     -62214.52,
+     46619.13,
+     8.259
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the ship's own load door (ShipDoor01Load, as the lodge's inside door), so the player sees a door and its prompt; the invisible auto-load door gave neither",
+    "swapped_from": "Skyrim.esm:031897"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-07T11:16:19Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PQWZQVN6QW2ZV1GSDP19XSGMEE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -62214.52,
+     46619.13,
+     8.259
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 0.2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -62214.52,
+     46619.13,
+     8.259
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-07T11:16:19Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PQWZQVN6QW2ZV1GSDP19XSGMEE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -62214.52,
+     46619.13,
+     8.259
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -62235.3,
+     46631.13,
+     -114.141
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-07T11:16:19Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PQWZQVN6QW2ZV1GSDP19XSGMEE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -62235.3,
+     46631.13,
+     -114.141
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -62209.3,
+     46617.13,
+     69.359
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-07T11:16:19Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PQWZQVN6QW2ZV1GSDP19XSGMEE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -62209.3,
+     46617.13,
+     69.359
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -62226.6,
+     46627.13,
+     72.559
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-07T11:16:19Z"
+  }
+ ]
+}
