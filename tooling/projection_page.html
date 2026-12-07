@@ -118,7 +118,7 @@ $('asof').textContent='Measured from the logs at '+fmtD(now,1)+'. Hours are cloc
 $('spent').innerHTML=Math.round(D.spent_h)+'<small> h</small>';$('spentp').textContent='since '+fmtD(start,1);
 if(nf){$('left').innerHTML='no finish';$('leftp').textContent=Math.round(sum)+' h of known work in the logs, but at the rate so far work is being found faster than it is done';
 $('fin').textContent='none yet';$('finp').textContent='a finish date appears once the estimate starts coming down'}
-else{$('left').innerHTML='about '+Math.round(cal.p50)+'<small> h</small>';$('leftp').textContent=Math.round(sum)+' h of known work, plus the new work walks keep finding; likely '+Math.round(cal.p25)+' to '+Math.round(cal.p75)+' h';
+else{$('left').innerHTML='about '+Math.round(cal.p50)+'<small> h</small>';$('leftp').textContent=Math.round(sum)+' h of known work, plus the new work that walks keep finding; likely '+Math.round(cal.p25)+' to '+Math.round(cal.p75)+' h';
 $('fin').textContent=fmtW(f50);$('finp').textContent='about '+p2(new Date(f50).getUTCHours())+':00 UTC; likely '+fmtS(f25)+' to '+fmtS(f75)}
 $('verdict').textContent=nf?'No finish at this rate.':cal.burn>=0.9?'On track.':cal.burn>0.05?'Slipping.':'Stuck.';[...$('meter').children].forEach(s=>s.classList.toggle('on',!nf&&s.textContent===cal.confidence));if(nf){$('meter').style.display='none';$('meter').previousElementSibling.style.display='none'}
 $('why').textContent=nf&&cat!=='all'&&sum<=0?'No measured hours are left in this category'+((BY[cat]||{}).unestimated?'; its open items are not yet estimated (see below).':'.'):nf?D.confidence+(D.observed?' '+obsLine(D.observed):''):`The work left adds up to ${Math.round(sum)} h in the logs, but past estimates fell only ${cal.burn.toFixed(2)} h per hour passed, not 1, as new faults turned up; so it is stretched to ${Math.round(cal.p50)} h. Medium means 0.4 to 0.75.`;}
@@ -132,7 +132,7 @@ function chart1(){
  let g='';
  for(let v=0;v<=ymax;v+=ymax/4)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
  const day=24*H,step=(xmax-start)/day>W/(W<520?110:80)?2*day:day;for(let t=Math.ceil(start/day)*day;t<=xmax;t+=step)g+=`<text x="${x(t)}" y="${base+16}" text-anchor="middle">${fmtS(t)}</text>`;
- g+=`<text x="${m.l}" y="${m.t-6}" style="fill:var(--ink)">pieces of work (each item, fault or final step counts one)</text>`;
+ g+=`<text x="${m.l}" y="${m.t-6}" style="fill:var(--ink)">pieces of work (each item, fault or last step counts one)</text>`;
  g+=`<path d="${path(c=>c.scope)}" fill="none" stroke="var(--grey)" stroke-width="2"/><path d="${path(c=>c.done+c.fixed)}" fill="none" stroke="var(--fix)" stroke-width="2" stroke-dasharray="5 4"/><path d="${path(c=>c.done)}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
  if(!nf){g+=`<line x1="${x(now)}" y1="${y(last.scope)}" x2="${x(f50)}" y2="${y(M)}" stroke="var(--grey)" stroke-width="2" stroke-dasharray="6 5"/>`;
  g+=`<text x="${x(now)+(x(f50)-x(now))*0.3}" y="${y(last.scope+(M-last.scope)*0.3)-12}" text-anchor="middle" style="fill:var(--ink)">new work still being found: ${(gr).toFixed(1)} pieces an hour</text>`;
@@ -154,7 +154,7 @@ function chart1(){
   g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${cy+8}" y2="${base}" stroke="var(--ink)"/><circle cx="${x(t)}" cy="${cy}" r="8" fill="var(--bg)" stroke="var(--ink)"/><text x="${x(t)}" y="${cy+4}" text-anchor="middle" class="lab" style="font-size:11px">${n}</text>`;
   li+=`<li><b>${n}</b> ${esc(fmtD(t,1))}: ${esc(e.what)}</li>`}
  $('ev').innerHTML=li;
- {const c=D.churn;$('churn').textContent=c?`Cures seen holding ${c.seen}, reopened ${c.reopened}, new faults made by cures ${c.regression} (${c.proven_rounds?'walks whose build is proven':'no walk of a proven build yet'}).`:''}
+ {const c=D.churn;$('churn').textContent=c?`Cures seen holding ${c.seen}, reopened ${c.reopened}, new faults made by cures ${c.regression} (${c.proven_rounds?'walks of game files whose contents are on record':'no walk of recorded game files yet'}).`:''}
  g+=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${base-m.t}" fill="transparent" id="h1"/>`;s.innerHTML=g;
  const h=s.querySelector('#h1');h.onpointermove=ev=>{const r=s.getBoundingClientRect(),px=ev.clientX-r.left,t=start+(px-m.l)/(W-m.l-m.r)*(xmax-start);
   if(t>now)return tp.show(px,ev.clientY-r.top,fmtD(t)+'<br>projection');let c=CV[0];for(const k of CV)if(T(k.t)<=t)c=k;
@@ -191,12 +191,12 @@ function chart2(){
 function table(){
  if(cat!=='all')return pileTable();
  $('pile').innerHTML='';
- const rows=[['Fixing the places and checking each fix in the game',bu.parts['place loop']],['Issue 118 items not yet done, at their pace so far',bu.parts.items],['Quest and dialogue steps, from measured like work'+(bu.unestimated&&bu.unestimated.length?` (${bu.unestimated.length} more not yet estimated, counted apart)`:''),bu.parts.pile||0],['Final steps: world rebuild, LOD, SKSE and quest builds, full gate, deploy, one whole walk',bu.parts.tail],
-  ['tot','Sum from the logs: the longer of the place work and the items with the steps (they run side by side), then the final steps',sum],...(nf?[]:[['tot','Stretched by the slip: about the sum divided by '+cal.burn.toFixed(2),cal.p50]])];
+ const rows=[['Fixing the places and checking each fix in the game',bu.parts['place loop']],['Items of the owner\'s issue 118 not yet done, at their pace so far',bu.parts.items],['Quest and dialogue steps, timed from like work already done'+(bu.unestimated&&bu.unestimated.length?` (${bu.unestimated.length} more not yet estimated, counted apart)`:''),bu.parts.pile||0],['The last steps, once at the very end: the far landscape, the SKSE plugin and quests made into game files, the full test, the last update of the play machine, the confirmations and the Atlas and story explorer pages',bu.parts.tail],
+  ['tot','Sum from the logs: the longer of the place work and the items with their steps (they run side by side), then the last steps',sum],...(nf?[]:[['tot','Stretched by the slip: about the sum divided by '+cal.burn.toFixed(2),cal.p50]])];
  const mx=Math.max(...rows.map(r=>r[r.length-1]));
  $('tb').innerHTML=rows.map(r=>{const c=r.length>2?r[0]:'',v=r[r.length-1];return `<tr class="${c}"><td>${r[r.length-2]}</td><td class="n">${v.toFixed(1)}</td><td class="b"><div class="bar" style="width:${(v/mx*100).toFixed(1)}%"></div></td></tr>`}).join('');
  const i=bu.inputs;
- $('how').textContent=`Every number comes from the logs. An open fault costs ${(i.hours_per_fault[1]*60).toFixed(0)} minutes of place work; ${Math.round(i.reopen_share[1]*100)}% of fixes come back at the retake; each round adds a landing, a bench deploy and one still per fault, until under one fault is expected. Final steps are the longest measured run of each; the SKSE and quest builds have no timed run yet, so each counts as the longest step. The stretch is a Bayesian straight-line fit to how the estimates' finish dates have moved, starting from the usual finding that projects take about one and a half times their estimate. Walk 3 tested an old build, so its judgements are left out.`;
+ $('how').textContent=`Every number comes from the logs. An open fault costs ${(i.hours_per_fault[1]*60).toFixed(0)} minutes of place work; ${Math.round(i.reopen_share[1]*100)}% of fixes come back at the retake; each round of fixes adds the time to finish them, one update of the play machine and one picture per fault to check, until under one fault is expected. The last steps are counted at the longest measured run of each; a step with no timed run yet counts as the longest step. There is no single whole walk at the end: each quest is walked alone when it is owed, and each place is walked in its own checks, so their time is in the work above. The stretch is a Bayesian straight-line fit to how the estimates' finish dates have moved, starting from the usual finding that projects take about one and a half times their estimate. Walk 3 tested out-of-date game files, so its judgements are left out.`;
  $('places').textContent='Each place alone, in hours (two places are worked at once): '+Object.entries(bu.parts.chains).map(([k,v])=>k.replace(/-/g,' ')+' '+v.toFixed(1)).join(', ')+'.';
 }
 function pileTable(){

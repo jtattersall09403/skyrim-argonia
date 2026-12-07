@@ -15,7 +15,7 @@
   },
   {
    "id": "tools",
-   "label": "Tools and process"
+   "label": "Tools and how we work"
   },
   {
    "id": "ask",
@@ -23,7 +23,7 @@
   },
   {
    "id": "chain",
-   "label": "End-of-work chain"
+   "label": "The last steps, at the very end"
   }
  ],
  "faults": "place",
@@ -99,7 +99,7 @@
    "steps": [
     {
      "id": "quest:{x}:fit",
-     "what": "{x}: the record fitted to the built places",
+     "what": "{x}: the quest's record fitted to the places as made",
      "like": "record_fit"
     },
     {
@@ -114,17 +114,17 @@
     },
     {
      "id": "quest:{x}:built",
-     "what": "{x}: built into the plugin",
+     "what": "{x}: made into game files",
      "like": "quest_build"
     },
     {
      "id": "quest:{x}:deployed",
-     "what": "{x}: deployed to the play machine",
+     "what": "{x}: the play machine updated with it",
      "like": "deploy"
     },
     {
      "id": "quest:{x}:walked",
-     "what": "{x}: walked in the game by an agent, by hand",
+     "what": "{x}: walked alone in the game by an agent, by hand, from its start to the next quest seen started",
      "like": "hand_walk"
     },
     {
@@ -141,7 +141,7 @@
    "steps": [
     {
      "id": "quest:plumbing",
-     "what": "The first new-world quest build's plumbing (MN01's lane)",
+     "what": "The first new-world quest's making machinery (done with MN01)",
      "like": "plumbing"
     }
    ]
@@ -161,7 +161,7 @@
    "steps": [
     {
      "id": "station:{x}",
-     "what": "Block proof, station {x} (used by MN01 to MN05)",
+     "what": "Proving ground station {x} (a test of one kind of quest step, used by MN01 to MN05)",
      "done": {
       "station": "{x}"
      },
@@ -185,7 +185,7 @@
    "steps": [
     {
      "id": "station:{x}",
-     "what": "Block proof, station {x} (second wave)",
+     "what": "Proving ground station {x} (second group)",
      "done": {
       "station": "{x}"
      },
@@ -218,7 +218,7 @@
    "steps": [
     {
      "id": "station:{x}",
-     "what": "Block proof, station {x} (the remaining stations)",
+     "what": "Proving ground station {x} (the remaining stations)",
      "done": {
       "station": "{x}"
      },
@@ -254,7 +254,7 @@
     },
     {
      "id": "talk:{x}:built",
-     "what": "{label}: its people's dialogue built into the plugin",
+     "what": "{label}: its people's dialogue made into game files",
      "like": "talk_build"
     },
     {
@@ -283,12 +283,12 @@
  ],
  "kinds": {
   "record_fit": {
-   "label": "Fitting a quest record to the built world",
+   "label": "Fitting a quest record to the world as made",
    "measure": [
     {
      "agents": "deliver",
      "desc": "fix quest records|move main-quest meetings|xanmeer hearing scene|opening into the game",
-     "says": "agent runs that fitted quest records"
+     "says": "agent runs that fitted quest records to the world"
     }
    ]
   },
@@ -311,29 +311,29 @@
    ]
   },
   "quest_build": {
-   "label": "Building quests into the plugin",
+   "label": "Making quests into game files",
    "measure": [
     {
      "jobs": "quest",
-     "says": "quest and station builds to green, red tries counted"
+     "says": "quest and station runs until they passed, failed tries counted"
     },
     {
      "jobs": "scenes",
-     "says": "scenes builds to green by the same builder (plugin.sh)"
+     "says": "scene runs until they passed, by the same maker"
     }
    ]
   },
   "deploy": {
-   "label": "A deploy to the play machine",
+   "label": "One update of the play machine",
    "measure": [
     {
      "jobs": "deploy",
-     "says": "deploys to green, red tries counted"
+     "says": "updates until they passed, failed tries counted"
     }
    ]
   },
   "hand_walk": {
-   "label": "An agent's hand walk in the game",
+   "label": "An agent's walk in the game, by hand",
    "measure": [
     {
      "walks": true,
@@ -346,21 +346,21 @@
    ]
   },
   "plumbing": {
-   "label": "Quest-build plumbing",
+   "label": "Quest making machinery",
    "measure": [
     {
      "agents": "deliver",
      "desc": "quest blocks|owed quest block|opening into the game",
-     "says": "agent runs that built quest machinery"
+     "says": "agent runs that made the quest machinery"
     }
    ]
   },
   "station": {
-   "label": "Proving one station of the block proof",
+   "label": "Proving one station of the proving ground",
    "measure": [
     {
      "timelog": "block proof",
-     "says": "block-proof passes in the proving ground's time log"
+     "says": "proving ground passes in its time log"
     }
    ]
   },
@@ -374,11 +374,11 @@
    ]
   },
   "talk_build": {
-   "label": "Building a place's talk into the plugin",
+   "label": "Making a place's dialogue into game files",
    "measure": [
     {
      "jobs": "scenes",
-     "says": "scenes builds to green"
+     "says": "scene runs until they passed"
     }
    ]
   }

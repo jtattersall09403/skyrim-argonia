@@ -34,7 +34,9 @@ STILLS = Path(os.environ.get("ARGONIA_STILLS", Path.home() / ".argonia" / "state
 ISSUE = 118
 START = dt.datetime(2026, 12, 2, 19, 49, tzinfo=dt.timezone.utc).timestamp()   # the owner's #118 walk ended
 SLUG = "3043d1d1-8253-4957-9f4c-1e24eb0f6137"   # the dashboard artifact: claude.ai/artifact/6xgJMJ44rcq9hb7EqAD9e6
-TAIL_STEPS = ("world rebuild", "LOD", "SKSE build", "quest build", "full gate", "deploy", "final walk")
+TAIL_STEPS = ("making the far landscape, once, at the very end", "making the SKSE plugin and the quests into game files",
+              "the full test of the game files", "the last update of the play machine",
+              "confirmations on the issues", "the Atlas and story explorer pages")
 # Reference class (planning fallacy: people finish later than they forecast; Buehler 1994, Flyvbjerg 2006): the
 # typical software or project forecast slips by a factor near 1.5, so the prior on the finish drift k (hours the
 # projected finish moves per hour that passes) is centred on 1 - 1/1.5 = 0.33. Its sd is 1.0, weak against the
@@ -343,9 +345,9 @@ def dropped_items(repo: Path) -> set[str]:
 
 
 ASKS = "docs/asks.jsonl"
-ASK_STEPS = {"landed": ("landed on main", None),
-             "deployed": ("in the game (deployed to the play machine)", "with_deploy"),
-             "seen": ("seen in the game by an agent's hand walk", "per_check")}
+ASK_STEPS = {"landed": ("finished and in the shared copy of the project", None),
+             "deployed": ("in the game (the play machine updated)", "with_deploy"),
+             "seen": ("seen in the game by an agent walking it by hand", "per_check")}
 
 
 ASKS_MERGED = "docs/asks-merged.jsonl"
@@ -703,7 +705,7 @@ def bottom_up(t: float, faults, worklog, items, jobs, stills, pile_its=(), roles
         item_h[i["id"]] = [round(h, 2) if h is not None else None, how]
 
     tail, measured = {}, {}
-    for kind in ("rebuild", "lod", "gate", "deploy", "skse", "quest"):
+    for kind in ("lod", "gate", "deploy", "skse", "quest"):
         seq = sequences(jobs, kind, t)
         if kind in MEASURED_ELSEWHERE and (not seq or max(seq) < MEASURED_ELSEWHERE[kind][0] / 4):
             tail[kind], measured[kind] = MEASURED_ELSEWHERE[kind]
@@ -717,10 +719,7 @@ def bottom_up(t: float, faults, worklog, items, jobs, stills, pile_its=(), roles
         if tail[k] is None:
             tail[k] = stand_in
             measured[k] = "not measured: counted as the longest measured tail step"
-    tail["walk"] = walk_n * per_still
-    measured["walk"] = "measured"
-    tail_h = (tail["rebuild"] + max(tail["lod"] + tail["skse"], tail["gate"] + tail["quest"]) + tail["deploy"]
-              + tail["walk"]) / 3600
+    tail_h = (max(tail["lod"] + tail["skse"], tail["gate"] + tail["quest"]) + tail["deploy"]) / 3600
     c = max(loop_c, items_h + pile_h) + tail_h
     lo = max(loop_lo, items_h * 0.8 + pile_h) + tail_h
     hi = max(loop_hi, items_h * 1.25 + pile_h) + tail_h
