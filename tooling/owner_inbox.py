@@ -9,7 +9,12 @@ so only the owner's own words count.
 The rules the verbs enforce:
 - Work that comes from something the owner wrote on an issue is acknowledged, reported and confirmed on that same
   issue, item by item of what he wrote. The items live in one tracked ledger, docs/owner-items.jsonl: the issue, his
-  comment, the item in his own words, its state (open, doing, done), the commit, the confirming comment's url.
+  comment, the item in his own words, its state (open, doing, done, merged, dropped), the commit, the confirming
+  comment's url.
+- An item whose fix has landed and waits only for its look in the game is `doing` with that fix's commit
+  (--item-state --commit): it counts as fixed and ready to check until --confirm makes it done. An item that is the
+  same work as another of the issue is `merged` into it (--into K): counted once, as that item. An item his later
+  words withdrew or overtook is `dropped`, with those words as its note. Neither is counted as work.
 - When the lead acknowledges an owner comment it splits it into items (--item-add); --ack refuses a multi-point comment
   with no items recorded. A comment is multi-point when two or more of its lines start with a list or heading mark
   ("-", "*", "•", "#", "1.") or it has three or more paragraphs.
@@ -21,7 +26,10 @@ The rules the verbs enforce:
   owner_inbox.py --items [N]                              items with their states (all open issues, or issue N)
   owner_inbox.py --item-add N --comment-id ID --item TEXT [--state open|doing|done] [--commit SHA] [--confirm-url U] [--one-off]
                                                           (an item from the text of an issue he opened: --comment-id 0)
-  owner_inbox.py --item-state N --item K --state open|doing [--note TEXT]
+  owner_inbox.py --item-state N --item K --state open|doing [--commit SHA] [--note TEXT]
+                                                          (doing with --commit: the fix landed, its look owed)
+  owner_inbox.py --item-state N --item K --state merged --into K2 --note WHY    the same work as item K2
+  owner_inbox.py --item-state N --item K --state dropped --note "<his words>"   withdrawn or overtaken by him
   owner_inbox.py --ack N --body-file F                    "Acknowledged" + how each item will be actioned
   owner_inbox.py --confirm N --item K[,K...] --commit SHA --body-file F   post one confirmation on N; the items are done
   owner_inbox.py --confirm N --item K[,K...] --confirm-url U          the confirming comment is already on N
@@ -68,7 +76,8 @@ PARTS = {
 READ_MARK = pathlib.Path.home() / ".argonia" / "state" / "inbox-read"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 STATUS_HOURS = 4   # an issue with items in work gets a status comment at least this often
-STATES = ("open", "doing", "done")
+STATES = ("open", "doing", "done", "merged", "dropped")
+SETTLED = ("done", "merged", "dropped")   # no longer work: never listed as left, never holding an issue open
 MARK_RE = re.compile(r"^\s*([-*•#]|\d+[.)])\s")
 
 
@@ -142,11 +151,12 @@ def last_touch(rows, issue):
 def show(rows, issue=None):
     its = items_of(rows, issue)
     if issue is None:
-        its = [r for r in its if r["state"] != "done" or not r.get("confirm")]
+        its = [r for r in its if r["state"] not in ("merged", "dropped") and (r["state"] != "done" or not r.get("confirm"))]
     if not its:
         print("no items" + (f" on #{issue}" if issue else " open"))
     for r in its:
         tail = f" {r['commit']}" if r.get("commit") else ""
+        tail += f" into item {r['into']}" if r["state"] == "merged" else ""
         tail += " confirmed" if r.get("confirm") else (" NOT CONFIRMED" if r["state"] == "done" else "")
         print(f"#{r['issue']} item {r['k']} [{r['state']}]{tail}: {r['item']}")
 
@@ -298,7 +308,7 @@ def confirm(issue, ks, sha, body, url=""):
 
 def status(issue):
     rows = load()
-    left = [r for r in items_of(rows, issue) if r["state"] != "done"]
+    left = [r for r in items_of(rows, issue) if r["state"] not in SETTLED]
     if not left:
         raise SystemExit(f"#{issue} has no open or doing items; confirm what landed with --confirm")
     word = {"open": "Not started", "doing": "In progress"}
@@ -395,7 +405,7 @@ def hook():
 
 def stop_check():
     rows = load()
-    left = [r for r in items_of(rows) if r["state"] != "done"]
+    left = [r for r in items_of(rows) if r["state"] not in SETTLED]
     for r in left:
         print(f"still {r['state']}: #{r['issue']} item {r['k']}: {r['item']}")
     faults = [f for f in ledger_faults(rows) if "not confirmed" in f]
@@ -433,6 +443,7 @@ def main():
     p.add_argument("--comment-id", "--from", dest="comment_id", type=int, help="the owner's comment id")
     p.add_argument("--state", choices=STATES, default=None)
     p.add_argument("--note", default="")
+    p.add_argument("--into", help="with --item-state --state merged: the item of the same issue it is the same work as")
     p.add_argument("--confirm-url", default="")
     p.add_argument("--one-off", action="store_true", help="with --item-add or --item-state: a fault with one fix, not a "
                    "standing ruling of a place (tools/places/rulings.py --audit asks no rulings row for it)")
@@ -457,11 +468,26 @@ def main():
             return
         add_item(a.item_add, a.comment_id, a.item, a.state or "open", a.commit or "", a.confirm_url, a.one_off)
     elif a.item_state:
-        if a.state not in ("open", "doing") or not a.item:
-            p.error("--item-state N needs --item K and --state open|doing (done is reached by --confirm)")
+        if a.state not in ("open", "doing", "merged", "dropped") or not a.item:
+            p.error("--item-state N needs --item K and --state open|doing|merged|dropped (done is reached by --confirm)")
+        if a.commit and a.state != "doing":
+            p.error("--commit goes with --state doing: the fix that landed, its look in the game owed")
+        if a.state == "merged" and not (a.into and a.note):
+            p.error("--state merged needs --into K (the item it is the same work as) and --note (why)")
+        if a.state == "dropped" and not a.note:
+            p.error("--state dropped needs --note with the owner's words that withdrew or overtook it")
+        if a.commit and not landed(a.commit):
+            raise SystemExit(f"{a.commit} is not on origin/main: an item counts as fixed once its fix has landed")
         rows = load()
         r = find_item(rows, a.item_state, int(a.item))
-        r.update(state=a.state, note=a.note or r.get("note", ""), **({"one_off": True} if a.one_off else {}))
+        if a.state == "merged":
+            if int(a.into) == r["k"]:
+                p.error("--into names another item")
+            find_item(rows, a.item_state, int(a.into))
+        r.update(state=a.state, note=a.note or r.get("note", ""), **({"one_off": True} if a.one_off else {}),
+                 **({"commit": a.commit} if a.commit else {}), **({"into": int(a.into)} if a.state == "merged" else {}))
+        if a.state != "merged":
+            r.pop("into", None)
         save(rows)
         show(rows, a.item_state)
     elif a.confirm:
@@ -504,7 +530,8 @@ def main():
         if not a.commit:
             p.error("--done and --close need --commit")
         n = a.done or a.close
-        left = [r for r in items_of(load(), n) if r["state"] != "done" or not r.get("confirm")]
+        left = [r for r in items_of(load(), n)
+                if r["state"] not in ("merged", "dropped") and (r["state"] != "done" or not r.get("confirm"))]
         if left:
             raise SystemExit(f"#{n} still has {len(left)} item(s) not done and confirmed; see --items {n}")
         text = f"**Done** in {a.commit}. {body}" if a.done else f"Answer recorded in {a.commit}. Closing."

@@ -206,6 +206,8 @@ def load_items(repo: Path) -> list[dict]:
                 it["done"] = c if it["done"] is None else min(c, it["done"])
             if r.get("state") != "done":
                 it["done"] = None
+            if r.get("state") in ("merged", "dropped"):   # counted as the item it joined, or no longer work
+                items.pop(r["k"], None)
     return sorted(items.values(), key=lambda i: i["k"])
 
 

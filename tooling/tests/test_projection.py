@@ -311,3 +311,18 @@ def test_a_look_at_work_made_counts_fixed_and_the_owners_act_is_no_item(tmp_path
     # the fault of MN05's walk cured: its walk is ready to check
     faults[0]["events"].append((t - 1, "cured"))
     assert P.pile_fixed(pits[3], t, {i["id"]: i["done"] for i in pits}, faults)
+
+
+def test_owner_items_merged_or_dropped_leave_the_count_and_a_landed_fix_is_fixed(tmp_path):
+    """An owner item merged into another, or dropped on his later words, is no work of its own; one `doing` with the
+    commit of a landed fix is fixed and ready to check, not in the gap."""
+    (tmp_path / "docs").mkdir()
+    rows = [{"kind": "item", "issue": P.ISSUE, "k": 1, "item": "doors", "state": "doing", "commit": "abc"},
+            {"kind": "item", "issue": P.ISSUE, "k": 2, "item": "doors again", "state": "merged", "into": 1},
+            {"kind": "item", "issue": P.ISSUE, "k": 3, "item": "spiral", "state": "dropped", "note": "his words"},
+            {"kind": "item", "issue": P.ISSUE, "k": 4, "item": "wildlife", "state": "doing", "commit": ""}]
+    (tmp_path / "docs" / "owner-items.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    items = P.load_items(tmp_path)
+    assert [i["k"] for i in items] == [1, 4]
+    gap = [g["what"] for g in P.gap(NOW, [], [{**i, "added": NOW - 10} for i in items], [])]
+    assert not any("item 1:" in g for g in gap) and any("item 4:" in g for g in gap)

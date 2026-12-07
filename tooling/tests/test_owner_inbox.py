@@ -219,3 +219,28 @@ def test_seeded_ledger_is_well_formed():
         assert r["state"] in oi.STATES and r["item"] and isinstance(r["issue"], int)
         assert (r["issue"], r["k"]) not in seen
         seen.add((r["issue"], r["k"]))
+
+
+def test_item_state_records_a_landed_fix_a_merge_and_a_drop(hub, monkeypatch, capsys):
+    """doing with --commit (landed only) is a fix waiting for its look; merged names the item it joins; dropped
+    carries his words; neither merged nor dropped is left work for --stop-check."""
+    for t in ("the doors", "the doors in thin air", "the spiral"):
+        add(monkeypatch, text=t)
+    run(monkeypatch, "--item-state", "108", "--item", "1", "--state", "doing", "--commit", "abc123")
+    assert oi.load()[0]["commit"] == "abc123"
+    with pytest.raises(SystemExit):
+        run(monkeypatch, "--item-state", "108", "--item", "1", "--state", "doing", "--commit", "notlanded")
+    with pytest.raises(SystemExit):
+        run(monkeypatch, "--item-state", "108", "--item", "2", "--state", "merged", "--note", "same doors")
+    with pytest.raises(SystemExit):
+        run(monkeypatch, "--item-state", "108", "--item", "2", "--state", "merged", "--into", "2", "--note", "x")
+    run(monkeypatch, "--item-state", "108", "--item", "2", "--state", "merged", "--into", "1", "--note", "same doors")
+    with pytest.raises(SystemExit):
+        run(monkeypatch, "--item-state", "108", "--item", "3", "--state", "dropped")
+    run(monkeypatch, "--item-state", "108", "--item", "3", "--state", "dropped", "--note", "'not hung' (owner)")
+    rows = oi.load()
+    assert rows[1]["state"] == "merged" and rows[1]["into"] == 1 and rows[2]["state"] == "dropped"
+    capsys.readouterr()
+    oi.stop_check()
+    out = capsys.readouterr().out
+    assert "item 1" in out and "item 2" not in out and "item 3" not in out
