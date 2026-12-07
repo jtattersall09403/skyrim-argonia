@@ -236,3 +236,31 @@ def test_a_console_clear_is_dropped_as_the_game_has_none():
     from pathlib import Path
     src = Path(__file__).parents[2].joinpath("infra/gpu-box/hand.ps1").read_text()
     assert "@('clr', 'cls', 'clear')" in src and "continue" in src
+
+
+def _ps1():
+    return Path(__file__).parents[2].joinpath("infra/gpu-box/hand.ps1").read_text(encoding="utf-8")
+
+
+def test_an_extended_key_goes_as_its_scancode_with_the_extended_flag():
+    """Helstrom's settings check: the journal ignored the arrow keys. They were sent as scancode 0xC8 (the DirectInput
+    code itself, no key); the up arrow is scancode 0x48 with the extended flag (E0 48)."""
+    import re
+    src = _ps1()
+    table = {k: int(v, 16) for k, v in re.findall(r"\b([A-Z0-9]+) = 0x([0-9A-F]+)", src[src.index("$sc = @{"):src.index("$sc.ESCAPE")])}
+    assert "if (s >= 0x80) { f |= 1; s &= 0x7F; }" in src
+    def sent(code):
+        return (code & 0x7F, True) if code >= 0x80 else (code, False)
+    assert {k: sent(table[k]) for k in ("UP", "DOWN", "LEFT", "RIGHT")} == {
+        "UP": (0x48, True), "DOWN": (0x50, True), "LEFT": (0x4B, True), "RIGHT": (0x4D, True)}
+    assert sent(table["ENTER"]) == (0x1C, False) and sent(table["ESC"]) == (0x01, False)
+    assert all(v < 0x100 for v in table.values()), "every key is a DirectInput code, one byte"
+
+
+def test_a_menu_is_clicked_by_moving_its_own_cursor():
+    """A menu's cursor follows the mouse's relative movement, never the Windows cursor that 'pick' sets: 'menu,x,y'
+    pushes it into the top-left corner, moves it by x,y and clicks there."""
+    src = _ps1()
+    a = src.index("elseif ($Mouse -like 'menu,*')")
+    body = src[a:src.index("elseif ($Mouse -like 'wheel,*')")]
+    assert "[Hand]::Move(-100, -100)" in body and "[Hand]::Click()" in body and "SetCursorPos" not in body

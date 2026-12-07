@@ -1,11 +1,15 @@
 # One hand action on the running game, then one still: the agent's hands and eyes for a check worked by hand.
 # Run in the desktop session (tools/ingame/hand.sh wraps run.sh desktop). Never a sequence: one action per call.
-#   hand.ps1 -Keys 'ENTER'              press keys in turn (names below, or 0xNN scancodes); 'W:1.5' holds W 1.5 s
+#   hand.ps1 -Keys 'ENTER'              press keys in turn (names below, or 0xNN DirectInput codes); 'W:1.5' holds W 1.5 s
 #   hand.ps1 -Console 'tgm|tcl'          open the console, enter each line ('|' between lines), close it again
 #                                        (-KeepConsole leaves it open so the still shows the replies); a call must
 #                                        start with the console closed: open/closed is state the game does not report
 #   hand.ps1 -Mouse '400,0'              move the mouse by dx,dy (turns the camera); 'click' left-clicks;
-#                                        'pick,x,y' clicks screen pixel x,y (with the console open: selects that reference)
+#                                        'pick,x,y' clicks screen pixel x,y (with the console open: selects that reference;
+#                                        it sets the Windows cursor, which only the console follows)
+#                                        'menu,x,y' clicks pixel x,y of an open menu (the journal, the settings pages):
+#                                        a menu's cursor moves only by the mouse's own movement, so it is pushed to the
+#                                        top-left corner and moved from there by x,y
 #                                        'wheel,10' scrolls 10 notches in (first person), 'wheel,-10' out
 #   hand.ps1 -Type 'Check'               type text (a name box)
 #   hand.ps1 -Cmd 'pos=x,y,z|drop=1|angle=ax,az|view=first' -Wait
@@ -34,8 +38,10 @@ public static class Hand {
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
   [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
   static void K(ushort scan, ushort vk, uint flags) { var i = new IN[1]; i[0].type = 1; i[0].ki.scan = scan; i[0].ki.vk = vk; i[0].ki.flags = flags; SendInput(1, i, Marshal.SizeOf(typeof(IN))); }
-  public static void Down(ushort s) { uint f = 8; if (s > 0xFF) { f |= 1; s &= 0xFF; } K(s, 0, f); }
-  public static void Up(ushort s) { uint f = 8 | 2; if (s > 0xFF) { f |= 1; s &= 0xFF; } K(s, 0, f); }
+  // a key is its DirectInput code (DIK_*), as the game reads it: a code of 0x80 or more is an extended key, sent as its
+  // scancode (the code less 0x80) with the extended flag (DIK_UP 0xC8 is E0 48); the bare code is no key at all
+  public static void Down(ushort s) { uint f = 8; if (s >= 0x80) { f |= 1; s &= 0x7F; } K(s, 0, f); }
+  public static void Up(ushort s) { uint f = 8 | 2; if (s >= 0x80) { f |= 1; s &= 0x7F; } K(s, 0, f); }
   public static void Char(char c) { K((ushort)c, 0, 4); K((ushort)c, 0, 4 | 2); }
   public static void Move(int dx, int dy) { var i = new IN[1]; i[0].type = 0; i[0].mi.dx = dx; i[0].mi.dy = dy; i[0].mi.flags = 1; SendInput(1, i, Marshal.SizeOf(typeof(IN))); }
   public static void Wheel(int n) { var i = new IN[1]; i[0].type = 0; i[0].mi.data = (uint)n; i[0].mi.flags = 0x800; SendInput(1, i, Marshal.SizeOf(typeof(IN))); }
@@ -45,13 +51,13 @@ public static class Hand {
 $sc = @{ ESC = 0x01; ENTER = 0x1C; TAB = 0x0F; SPACE = 0x39; TILDE = 0x29; E = 0x12; W = 0x11; A = 0x1E; S = 0x1F; D = 0x20
          R = 0x13; F = 0x21; Q = 0x10; T = 0x14; Y = 0x15; Z = 0x2C; X = 0x2D; C = 0x2E; V = 0x2F; M = 0x32; J = 0x24
          SHIFT = 0x2A; CTRL = 0x1D; ALT = 0x38; BACK = 0x0E; F5 = 0x3F; F9 = 0x43
-         UP = 0x1C8; DOWN = 0x1D0; LEFT = 0x1CB; RIGHT = 0x1CD }
+         UP = 0xC8; DOWN = 0xD0; LEFT = 0xCB; RIGHT = 0xCD }
 $sc.ESCAPE = $sc.ESC; $sc.RETURN = $sc.ENTER; $sc.BACKSPACE = $sc.BACK
 # every key is known before any is pressed: a name neither in the table nor a hex scancode stops the call with the names
 foreach ($k in ($Keys -split ',' | Where-Object { $_.Trim() })) {
   $n = ($k.Trim() -split ':')[0]
-  if (-not $sc.ContainsKey($n) -and $n -notmatch '^(0x)?[0-9A-Fa-f]{1,3}$') {
-    throw "unknown key $n (known: $(($sc.Keys | Sort-Object) -join ', '), or a hex scancode)" } }
+  if (-not $sc.ContainsKey($n) -and $n -notmatch '^(0x)?[0-9A-Fa-f]{1,2}$') {
+    throw "unknown key $n (known: $(($sc.Keys | Sort-Object) -join ', '), or a hex DirectInput code)" } }
 $g = Get-Process SkyrimSE -EA SilentlyContinue | Select -First 1
 if ($g -and $g.MainWindowHandle -ne 0) { [Hand]::SetForegroundWindow($g.MainWindowHandle) | Out-Null }
 function Press($tok) {
@@ -96,6 +102,13 @@ if ($Console) {
 }
 if ($Mouse -eq 'click') { [Hand]::Click() }
 elseif ($Mouse -like 'pick,*') { $p = $Mouse -split ','; [Hand]::SetCursorPos([int]$p[1], [int]$p[2]) | Out-Null; Start-Sleep -Milliseconds 100; [Hand]::Click() }
+elseif ($Mouse -like 'menu,*') {
+  # the menu's cursor reads relative movement (DirectInput), never the Windows cursor: push it into the corner, then
+  # move it by the pixel's offset in small steps (a large one is clamped or dropped), then click where it stands
+  $p = $Mouse -split ','; for ($i = 0; $i -lt 60; $i++) { [Hand]::Move(-100, -100); Start-Sleep -Milliseconds 5 }
+  $x = [int]$p[1]; $y = [int]$p[2]
+  while ($x -gt 0 -or $y -gt 0) { $mx = [math]::Min($x, 40); $my = [math]::Min($y, 40); [Hand]::Move($mx, $my); $x -= $mx; $y -= $my; Start-Sleep -Milliseconds 5 }
+  Start-Sleep -Milliseconds 150; [Hand]::Click() }
 elseif ($Mouse -like 'wheel,*') { $n = [int]($Mouse -split ',')[1]; for ($i = 0; $i -lt [math]::Abs($n); $i++) { [Hand]::Wheel([math]::Sign($n) * 120); Start-Sleep -Milliseconds 40 } }
 elseif ($Mouse) { $dx, $dy = $Mouse -split ','; for ($i = 0; $i -lt 10; $i++) { [Hand]::Move([int]$dx / 10, [int]$dy / 10); Start-Sleep -Milliseconds 15 } }
 $waited = 'no'

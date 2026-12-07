@@ -741,3 +741,6 @@
 {"t": "phase", "at": 1796633866.97, "name": "cure: held stay takes the caged prisoner's interrupts; quest checks", "note": "", "pass": "p1796632841"}
 {"t": "phase", "at": 1796634450.49, "name": "design: a quest plant picked by E (flora block)", "note": "", "pass": "p1796632841"}
 {"t": "pass", "at": 1796636118.78, "edge": "end", "what": "four failed cures from the ab8a1785e walk: beard, cage collision, Sesk's package, away marker", "pass": "p1796632841"}
+{"t": "pass", "at": 1796640894.12, "edge": "start", "what": "tool fix: hand tool keys/clicks ignored in the journal menu", "id": "p1796640894", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof3", "branch": "lane/pg-proof3"}
+{"t": "phase", "at": 1796640894.22, "name": "tool fix: hand.ps1 menu input", "note": "", "pass": "p1796640894"}
+{"t": "pass", "at": 1796640956.96, "edge": "end", "what": "tool fix: hand tool keys/clicks ignored in the journal menu", "pass": "p1796640894"}
