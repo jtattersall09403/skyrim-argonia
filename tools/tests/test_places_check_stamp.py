@@ -148,7 +148,7 @@ def test_a_quest_spot_or_post_change_stales_no_plan_and_reruns_the_promises_chec
     shard = root / "out/places/shards/fen"
     shard.mkdir(parents=True)
     monkeypatch.setattr(B, "code_key", lambda: "c")
-    monkeypatch.setattr(B, "travel_routes", lambda pid: [])
+    monkeypatch.setattr(B, "travel_routes", lambda pid: {})
     monkeypatch.setattr(B, "DB", tmp_path / "db")
     from tools.places.stock import plan as stockplan
     monkeypatch.setattr(stockplan, "key", lambda pid: "s")
@@ -156,7 +156,7 @@ def test_a_quest_spot_or_post_change_stales_no_plan_and_reruns_the_promises_chec
     (shard / "files.json").write_text(json.dumps(was))
     import hashlib
     h = hashlib.sha256(("w" + "c" + "s").encode())
-    h.update(json.dumps([[], []], sort_keys=True).encode())
+    h.update(json.dumps([[], {}, {}], sort_keys=True).encode())   # stops, routes, their ends
     for rel, sha in sorted(was.items()):
         h.update(f"{rel}:{sha}".encode())
     held = h.hexdigest()
