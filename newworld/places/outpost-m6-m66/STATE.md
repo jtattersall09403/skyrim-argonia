@@ -24,7 +24,12 @@ sap disc. Heem-Jasa works 8-20 at the kneel LOOK022; Paa-shei brings her food 12
 ## Audit 2026-12-06
 scenes 0 never; people, services, jail (lock list, arrest talk), stock, doors, rooms, population green; everyone has talk; traders' lists built.
 ## In-game list (next lay): 12-07 retake on 0354a4cf0: arrest PASS (Hulzeeth awake, 9599, "the elders want", no Jarl);
-  torchbugs none in 12 stills from four sides at 21:47-22:17 clear (9514-9528); orbit filmed (outpost-m6-m66-2) for the owner
+  torchbugs none in 12 stills from four sides at 21:47-22:17 clear (9514-9528); orbit filmed (outpost-m6-m66-2) for the owner.
+  No row change since the pass at 7676 (spawners and their landing markers as built 12-06). CritterSpawn (vanilla
+  source): on OnLoad it loops every 2 s until the player is within 4000, the hour is 20-23 and the weather is not
+  rain/snow, then spawns its batch once (3 less iCurrentCritterCount) and stops until it unloads. Next turn: arrive
+  by 19:30 clear, stay, at 21:00 prid 1C0304CD, sv (iCurrentCritterCount, bLooping); Morthal's vanilla spawner the
+  control, same arrival
 - Arrival from the Ushaan road: the Hist, the sap disc on its pole, the wardens' banner west on the platform.
 - 10-13 at the young Hist: the arrival scene (Paa-shei brings Heem-Jasa fish; the sealed scar).
 - Walk-up and E: Heem-Jasa trades (fungus, remedies) at the kneel by day; Hulzeeth on the creek path; Paa-shei;
