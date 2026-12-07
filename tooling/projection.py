@@ -5,7 +5,8 @@
                                                     write DIR/index.html (the dashboard, data inline) and print the
                                                     publish call
     python3 tooling/projection.py --dry-run          recompute and print the estimate; write nothing
-    python3 tooling/projection.py --gap              print every piece of work with no fix started yet; write nothing
+    python3 tooling/projection.py --gap              the board's cards nobody has started (reopened first), then those
+                                                    being worked on with who has them; write nothing
 
 No hand input: every number comes from the place fault ledgers (newworld/places/*/walk-faults.jsonl), the place time
 logs (timelog.jsonl), the owner items ledger and its git history (docs/owner-items.jsonl), the job records
@@ -98,7 +99,8 @@ def closed_rows(repo: Path) -> list[dict]:
             r = json.loads(line) if line.strip() else None
             log = (r or {}).get("log", [])
             if log and all(e.get("void") for e in log):
-                rows.append({"place": f.parent.name, "events": [(ts(log[0]["at"]), "void")]})
+                rows.append({"place": f.parent.name, "id": r.get("id"), "what": r.get("what", ""),
+                             "events": [(ts(log[0]["at"]), "void")]})
     return rows
 
 
@@ -328,6 +330,10 @@ def load_pile(repo: Path = ROOT) -> dict:
         for x in g["each"]:
             sub = lambda s: s.replace("{x}", x).replace("{label}", g.get("labels", {}).get(x, x))
             fixes = [sub(s["id"]) for s in g["steps"] if not s.get("check") and not s.get("owner")]
+            steps = [s for s in g["steps"] if not s.get("owner")]
+            card = sub(steps[0]["id"]).rsplit(":", 1)[0] if len(steps) > 1 else sub(steps[0]["id"])
+            title = sub(g["card"]) if g.get("card") else sub(steps[0]["what"])
+            where = sub(g["where"]) if g.get("where") else ""
             for s in g["steps"]:
                 if s.get("owner"):
                     continue                  # the owner's own act: never an item of the pile
@@ -337,7 +343,8 @@ def load_pile(repo: Path = ROOT) -> dict:
                               "done_by": {k: sub(v) for k, v in (s.get("done") or {}).items()},
                               "check": bool(s.get("check")),
                               "needs": [f for f in fixes if f != sub(s["id"])] if s.get("check") else [],
-                              "faults": {k: sub(v) for k, v in (s.get("faults") or {}).items()}})
+                              "faults": {k: sub(v) for k, v in (s.get("faults") or {}).items()},
+                              "card": card, "title": title, "where": where})
     items += ask_items(repo)
     dropped = dropped_items(repo)
     items = [i for i in items if i["id"] not in dropped]
@@ -392,7 +399,8 @@ def ask_items(repo: Path) -> list[dict]:
             out.append({"id": f"ask:{a['slug']}:{st}", "what": f"ask: {a['title']} ({what})", "category": "ask",
                         "like": like, "scale": None, "count": None, "done_by": {},
                         "check": check, "needs": [f"ask:{a['slug']}:landed"] if check and "landed" in a["steps"] else [],
-                        "faults": {}, "added": ts(a["at"]) if a.get("at") else None})
+                        "faults": {}, "added": ts(a["at"]) if a.get("at") else None,
+                        "card": f"ask:{a['slug']}", "title": a["title"], "where": "your ask"})
     return out
 
 
@@ -815,19 +823,158 @@ def place_label(p: str) -> str:
     return p.replace("-", " ").capitalize()
 
 
-def gap(t: float, faults, items, pits) -> list[dict]:
-    """Every open piece of work at t with its fix still owed (not done, not fixed and ready to check), by name: the
-    owner's items, the pile's items, the place fault rows, then the last steps."""
+def cards_of(pits) -> dict[str, list[dict]]:
+    """The pile's items grouped into cards: one card per thing (an ask, a quest, a place's dialogue, a station), its
+    steps the items; an item with no card of its own is its own card."""
+    out: dict[str, list[dict]] = {}
+    for n, i in enumerate(pits):
+        out.setdefault(i.get("card") or i.get("id") or f"#{n}", []).append(i)
+    return out
+
+
+def card_counts(steps: list[dict], t: float, done_at: dict, faults) -> tuple[bool, bool] | None:
+    """(done, fixed and ready to check) of one pile card at t, or None before any of its steps is known: done when
+    every step is done; ready when every open step is a look at work already made."""
+    have = [i for i in steps if i["added"] <= t]
+    if not have:
+        return None
+    left = [i for i in have if not (i["done"] and i["done"] <= t)]
+    return not left, bool(left) and all(pile_fixed(i, t, done_at, faults) for i in left)
+
+
+def load_marks(repo: Path) -> list[dict]:
+    f = repo / STATUS.relative_to(ROOT)
+    return status_rows(f) if f.exists() else []
+
+
+def taken(keys: set[str], marks: list[dict], since: float) -> dict | None:
+    """The agent on a card now: its latest `start` mark (tooling/work_status.py start <id> --by <who>) made after the
+    card last changed (a fix recorded, a reopening, a cure); None when nobody has it."""
+    best = None
+    for r in marks:
+        if r.get("item") in keys and r.get("state") == "start" and ts(r["at"]) > since:
+            best = r
+    return best
+
+
+BOARD = ("not started", "doing", "queued", "done")
+
+
+def short(text: str, n: int = 110) -> str:
+    """A card's title: the first sentence, without its still references, cut at a word near n characters."""
+    t = re.split(r"(?<=[.;!?])\s", (text or "").strip(), maxsplit=1)[0].rstrip(".;")
+    t = re.sub(r"^\d+ r\dc\d(, \d+ r\dc\d)*: ", "", t)
+    t = re.sub(r"\s*\((inspector|owner|lead)[^)]*\)$", "", t)
+    return t if len(t) <= n else t[: n - 1].rsplit(" ", 1)[0] + "\u2026"
+
+
+def seen_line(evidence: str) -> str:
+    """Where a done card was seen, from its evidence: the stills' numbers, else the walk's film, else done."""
+    st = re.findall(r"\bstills? (\d{3,5}(?:\s*(?:-|to|\u2013)\s*\d{3,5})?)", evidence or "")
+    if st:
+        return f"seen right in the game, still{'s' if len(st) > 1 or '-' in st[0] else ''} {', '.join(dict.fromkeys(st))}"
+    film = re.search(r"\bfilm ([\w-]+)", evidence or "")
+    return f"seen right in the game, film {film.group(1)}" if film else "done"
+
+
+def board(t: float, faults, items, pits, marks: list[dict]) -> list[dict]:
+    """Every piece of work as one card on the board, in one of four columns: done (seen right in the game, or done
+    where there is nothing to see), queued (fix made and in the shared copy, waiting for its check in the game), doing
+    (an agent has it now, by its start mark) and not started. Counted as the chart counts them."""
     done_at = {i["id"]: i["done"] for i in pits if "id" in i}
     rows = owner_rows(faults)
-    out = [{"category": i.get("category", "tools"), "what": f"Issue {ISSUE}, item {i['k']}: {i['item']}"}
-           for i in items if i["added"] <= t and not (i["done"] and i["done"] <= t) and not item_fixed(i, t, rows)]
-    out += [{"category": i["category"], "what": i["what"]} for i in pits
-            if i["added"] <= t and not (i["done"] and i["done"] <= t) and not pile_fixed(i, t, done_at, faults)]
-    out += [{"category": "place", "what": f"{place_label(r['place'])} {r.get('id', '')}: {r.get('what', '')}".strip()}
-            for r in faults if state_at(r["events"], t) in OWED]
-    out += [{"category": "chain", "what": f"{s} (waits for everything else)"} for s in TAIL_STEPS]
+    last = {}
+    for r in marks:
+        last.setdefault(r.get("item"), []).append(r)
+    out = []
+
+    def card(cid, title, where, cat, state, line, at=None, reopened=False, who=None, keys=()):
+        if state == "not started" and who:
+            state, line = "doing", f"with {who}"
+        out.append({"id": cid, "title": short(title), "full": title, "where": where, "category": cat, "state": state, "line": line,
+                    "at": iso(at) if at else None, "reopened": reopened})
+
+    for cid, steps in cards_of(pits).items():
+        c = card_counts(steps, t, done_at, faults)
+        if c is None:
+            continue
+        done, ready = c
+        ids = {cid, *(i.get("id") for i in steps)}
+        mine = sorted((r for k in ids for r in last.get(k, []) if ts(r["at"]) <= t), key=lambda r: ts(r["at"]))
+        changes = [ts(r["at"]) for r in mine if r.get("state") in ("done", "open")]
+        reopened = bool(mine) and any(r.get("state") == "open" and str(r.get("evidence", "")).startswith("reopened")
+                                      for r in mine[-len(steps):]) and not done
+        s0 = steps[0]
+        title, where = s0.get("title") or s0.get("what", cid), s0.get("where", "")
+        if done:
+            ev = next((r.get("evidence", "") for r in reversed(mine) if r.get("state") == "done"), "")
+            card(cid, title, where, s0["category"], "done", seen_line(ev),
+                 max((i["done"] for i in steps if i["done"]), default=None))
+        elif ready:
+            dep = any(i["id"].endswith(":deployed") and i["done"] and i["done"] <= t for i in steps)
+            waits = "on the play machine; " if dep else ""
+            card(cid, title, where, s0["category"], "queued", f"fix made; {waits}waits for its check in the game")
+        else:
+            who = taken(ids, mine, max(changes, default=0.0))
+            why = next((r["evidence"] for r in reversed(mine) if r.get("state") == "open"), "") if reopened else ""
+            card(cid, title, where, s0["category"], "not started", why[:140] or "nobody has it yet", reopened=reopened,
+                 who=who and (who.get("by") or who.get("evidence")))
+    for i in items:
+        if i["added"] > t:
+            continue
+        cid = f"item:{ISSUE}.{i['k']}"
+        linked = rows.get(f"{ISSUE}.{i['k']}", [])
+        reopened = any(state_at(r["events"], t) == "reopened" for r in linked)
+        title = i["item"]
+        if i["done"] and i["done"] <= t:
+            card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "done", "done", i["done"])
+        elif item_fixed(i, t, rows):
+            card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "queued",
+                 "fix made; waits for its check in the game")
+        else:
+            since = max((e[0] for r in linked for e in r["events"] if e[0] <= t), default=0.0)
+            who = taken({cid}, [r for r in marks if ts(r["at"]) <= t], since)
+            card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "not started",
+                 "reopened: a fix did not hold in the game" if reopened else "nobody has it yet", reopened=reopened,
+                 who=who and (who.get("by") or who.get("evidence")))
+    for r in faults:
+        st = state_at(r["events"], t)
+        if not st:
+            continue
+        cid = f"fault:{r['place']}:{r.get('id')}"
+        title, where = (r.get("what") or "").strip(), f"{place_label(r['place'])}, fault {r.get('id')}"
+        when = max(e[0] for e in r["events"] if e[0] <= t)
+        if st in ("seen", "not-a-fault", "void"):
+            still = next((e.get("still") for e in reversed(r.get("log", [])) if e.get("state") == "seen"
+                          and e.get("still") is not None and not e.get("void")), None)
+            line = {"seen": f"seen fixed in the game{f', still {still}' if still is not None else ''}",
+                    "not-a-fault": "ruled not a fault", "void": "set aside: its walk saw old game files"}[st]
+            card(cid, title, where, "place", "done", line, when)
+        elif st == "cured":
+            card(cid, title, where, "place", "queued", "fix made; waits for its check in the game")
+        else:
+            who = taken({cid}, [m for m in marks if ts(m["at"]) <= t], when)
+            card(cid, title, where, "place", "not started",
+                 "reopened: the fix did not hold in the game" if st == "reopened" else "nobody has it yet",
+                 reopened=st == "reopened", who=who and (who.get("by") or who.get("evidence")))
+    for n, s in enumerate(TAIL_STEPS):
+        card(f"last:{n}", s[:1].upper() + s[1:], "the last steps", "chain", "not started",
+             "waits for everything else, at the very end")
+    order = {k: n for n, k in enumerate(BOARD)}
+    out.sort(key=lambda c: (order[c["state"]], c["category"] == "chain", not c["reopened"],
+                            -(ts(c["at"]) if c["at"] else 0)))
     return out
+
+
+def headline(cards: list[dict]) -> str:
+    n = {k: sum(c["state"] == k for c in cards) for k in BOARD}
+    return (f"{n['not started']} not started, {n['doing']} being worked on, {n['queued']} waiting for their check in "
+            f"the game")
+
+
+def gap(t: float, faults, items, pits, marks=()) -> list[dict]:
+    """The cards nobody has started: reopened first, the last steps last."""
+    return [c for c in board(t, faults, items, pits, list(marks)) if c["state"] == "not started"]
 
 
 # ---- (a) scope and done over time --------------------------------------------------------------------------------
@@ -857,10 +1004,10 @@ def curve(t0: float, t1: float, faults, items, step: float = 1800, pile_its=(), 
             if i["added"] <= t:
                 d = bool(i["done"] and i["done"] <= t)
                 add(i.get("category", "tools"), 1, d, not d and item_fixed(i, t, rows))
-        for i in pile_its:
-            if i["added"] <= t:
-                d = bool(i["done"] and i["done"] <= t)
-                add(i["category"], 1, d, not d and pile_fixed(i, t, done_at, faults))
+        for steps in cards_of(pile_its).values():
+            c = card_counts(steps, t, done_at, faults)
+            if c:
+                add(steps[0]["category"], 1, c[0], c[1])
         add(tcat, len(TAIL_STEPS))
         tot = {k: sum(b[k] for b in by.values()) for k in ("scope", "done", "fixed")}
         out.append({"t": t, **tot, "by": by})
@@ -1074,7 +1221,7 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
         "observed": observed(est := [{"at": iso(p["at"]), "central": p["central"], "kind": p["kind"]} for p in seq]),
         "split": split(est, faults, items),
         "units": units_at(now, faults, items),
-        "gap": gap(now, faults, items, pits),
+        "board": board(now, faults + closed_rows(repo), items, pits, load_marks(repo)),
     }
 
 
@@ -1160,17 +1307,24 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", help="folder for index.html")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--gap", action="store_true", help="print each piece of work with no fix started yet; write nothing")
+    ap.add_argument("--gap", action="store_true",
+                    help="print the cards nobody has started (reopened first) and who has each card being worked on")
     ap.add_argument("--now", help="ISO time to compute at (tests)")
     a = ap.parse_args(argv)
     now = ts(a.now) if a.now else dt.datetime.now(dt.timezone.utc).timestamp()
     d = compute(now)
     last = d["curve"][-1]
     if a.gap:
-        print(f"known {last['scope']}, done {last['done']}, fixed and ready to check {last['fixed']}, "
-              f"no fix started yet {len(d['gap'])}")
-        for g in d["gap"]:
-            print(f"  [{g['category']}] {g['what']}")
+        n = {k: [c for c in d["board"] if c["state"] == k] for k in BOARD}
+        print(headline(d["board"]) + f"; {len(n['done'])} done (chart: known {last['scope']}, done {last['done']}, "
+              f"waiting for their check {last['fixed']})")
+        print(f"Not started ({len(n['not started'])}): give each an agent (work_status.py start <id> --by <who>)")
+        for c in n["not started"]:
+            print(f"  {'REOPENED ' if c['reopened'] else ''}{c['id']}  {c['where'] + ': ' if c['where'] else ''}"
+                  f"{c['title'][:110]}")
+        print(f"Doing ({len(n['doing'])}):")
+        for c in n["doing"]:
+            print(f"  {c['id']}  {c['title'][:80]}  [{c['line'][5:] if c['line'].startswith('with ') else c['line']}]")
         return 0
     c = d["calibrated"]
     print(f"spent {d['spent_h']:.1f} h; left (calibrated) {c['p50']} h, 50% {c['p25']}-{c['p75']}, "
@@ -1179,7 +1333,7 @@ def main(argv=None) -> int:
         print(f"  {k}: {v['open']} open, {v['hours']:.1f} h" + (f", {v['unestimated']} not yet estimated"
                                                                   if v["unestimated"] else ""))
     if a.dry_run:
-        print(f"no fix started yet: {len(d['gap'])} (--gap lists them)")
+        print(headline(d["board"]) + " (--gap lists them)")
         return 0
     with HISTORY.open("a") as f:
         f.write(json.dumps(history_row(d)) + "\n")

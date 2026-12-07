@@ -1,6 +1,7 @@
 import json
 import subprocess
 import sys
+import pytest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -72,3 +73,24 @@ def test_a_dropped_item_leaves_the_pile_and_needs_a_reason(tmp_path, monkeypatch
         pass
     W.drop("station:pg01", "owner, chat 2026-12-07: quest walk is the proof", tmp_path)
     assert [i["id"] for i in W.P.load_pile(tmp_path)["items"]] == ["station:pg02"]
+
+
+def test_start_takes_a_card_of_the_board_with_who_has_it(tmp_path, monkeypatch):
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "tooling").mkdir()
+    (tmp_path / "tooling" / "work_pile.json").write_text(json.dumps({"categories": [], "groups": []}))
+    W.add_ask("homes", "homes open by day", ["landed", "seen"], "chat", tmp_path)
+    (tmp_path / "docs" / "owner-items.jsonl").write_text(json.dumps(
+        {"kind": "item", "issue": W.P.ISSUE, "k": 31, "item": "doors", "state": "doing"}) + "\n")
+    pl = tmp_path / "newworld" / "places" / "pl"
+    pl.mkdir(parents=True)
+    (pl / "walk-faults.jsonl").write_text(json.dumps({"id": "F039", "state": "open", "log": []}) + "\n")
+    for card in ("ask:homes", "118.31", "fault:pl:F039", "ask:homes:landed"):
+        row = W.mark(card, "start", "", tmp_path, by="the Helstrom agent")
+        assert row["by"] == "the Helstrom agent" and row["state"] == "start"
+    assert row["item"] == "ask:homes:landed"
+    assert json.loads((tmp_path / "docs" / "work-status.jsonl").read_text().splitlines()[1])["item"] == "item:118.31"
+    with pytest.raises(SystemExit):
+        W.mark("fault:pl:F999", "start", "", tmp_path, by="x")
+    with pytest.raises(SystemExit):
+        W.mark("ask:homes", "start", "", tmp_path)

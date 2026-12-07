@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 """Mark a step of the work pile done (or open again) in docs/work-status.jsonl, which the time-left dashboard reads.
 
-    python3 tooling/work_status.py start <item> --evidence "<the lane or job>"   when the step begins (its real
-                                                    duration, start to done, then times its kind)
+    python3 tooling/work_status.py start <card> --by "<the agent and what it is doing>"
+                                                    an agent takes a card of the board: an ask (ask:<slug>), a
+                                                    quest (quest:MN04), an owner item (item:118.31 or 118.31), a fault
+                                                    row (fault:<place>:<Fid>) or one step; the card shows in Doing
+                                                    until its fix is recorded or it is reopened (a step's start row
+                                                    also times its kind, start to done)
     python3 tooling/work_status.py done <item> --evidence "<what shows it: a commit, a job, a walk sheet>"
     python3 tooling/work_status.py open <item> --evidence "<why it is open again>"
     python3 tooling/work_status.py add ask:<slug> --title "<plain words>" [--steps landed,deployed,seen]
@@ -41,13 +45,34 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import projection as P  # noqa: E402
 
 
-def mark(item: str, state: str, evidence: str, repo: Path = P.ROOT, at: str | None = None) -> dict:
+def card_ids(repo: Path) -> set[str]:
+    """Every card a `start` may name besides the pile's steps: the pile's cards, the owner items, the fault rows."""
+    pile = P.load_pile(repo)
+    ids = {i.get("card") for i in pile["items"]} - {None}
+    ids |= {f"item:{P.ISSUE}.{i['k']}" for i in P.load_items(repo)}
+    for f in (repo / "newworld" / "places").glob("*/walk-faults.jsonl"):
+        ids |= {f"fault:{f.parent.name}:{json.loads(x)['id']}" for x in f.read_text().splitlines() if x.strip()}
+    return ids
+
+
+def card_id(item: str) -> str:
+    """118.31, item:118.31 and #118.31 name the same owner item."""
+    x = item.removeprefix("item:").lstrip("#")
+    return f"item:{x}" if x.replace(".", "", 1).isdigit() and "." in x else item
+
+
+def mark(item: str, state: str, evidence: str, repo: Path = P.ROOT, at: str | None = None, by: str = "") -> dict:
     ids = {i["id"] for i in P.load_pile(repo)["items"]}
-    if item not in ids:
+    if state == "start":
+        item = card_id(item)
+        if item not in ids and item not in card_ids(repo):
+            raise SystemExit(f"work_status: no card or pile item {item!r} (python3 tooling/projection.py --gap)")
+    elif item not in ids:
         raise SystemExit(f"work_status: no pile item {item!r} (python3 tooling/work_status.py list)")
-    if not evidence.strip():
-        raise SystemExit("work_status: name the evidence")
-    row = {"item": item, "state": state, "evidence": evidence.strip(),
+    evidence = evidence.strip() or by.strip()
+    if not evidence:
+        raise SystemExit("work_status: name the evidence (for start: --by \"<the agent and what it does>\")")
+    row = {"item": item, "state": state, **({"by": by.strip()} if by.strip() else {}), "evidence": evidence,
            "at": at or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     with (repo / "docs" / "work-status.jsonl").open("a") as f:
         f.write(json.dumps(row) + "\n")
@@ -186,6 +211,7 @@ def main(argv=None) -> int:
     ap.add_argument("item", nargs="?")
     ap.add_argument("quests", nargs="*")
     ap.add_argument("--evidence", default="")
+    ap.add_argument("--by", default="", help="start: the agent that has the card and what it is doing")
     ap.add_argument("--title", default="")
     ap.add_argument("--steps", default="landed,deployed,seen")
     ap.add_argument("--at", default=None, help="the time the row is true from (ISO, UTC); default now")
@@ -230,7 +256,7 @@ def main(argv=None) -> int:
         print(json.dumps(add_ask(a.item, a.title, [x for x in a.steps.split(",") if x], a.evidence, at=a.at)))
         commit_mark(f"{a.item} add", ["docs/work-status.jsonl", "docs/asks.jsonl"])
         return 0
-    print(json.dumps(mark(a.item, a.verb, a.evidence, at=a.at)))
+    print(json.dumps(mark(a.item, a.verb, a.evidence, at=a.at, by=a.by)))
     commit_mark(f"{a.item} {a.verb}", ["docs/work-status.jsonl"])
     return 0
 

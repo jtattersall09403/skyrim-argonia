@@ -45,6 +45,15 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 .shot figcaption{font-size:13px;color:var(--mute);margin-top:5px}.air{margin:0 0 6px;max-width:640px}
 .filt{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.filt button{font:inherit;font-size:14px;font-weight:700;padding:6px 12px;min-height:36px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .none{color:var(--mute);font-size:14px;margin:0}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:14px;align-items:start}
+@media(max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}}
+.col{border-top:4px solid var(--ink);padding-top:8px}.col.ns{border-top-color:var(--red)}.col.dn{border-top-color:var(--grey)}
+.col h3{font-size:15px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}.col h3 b{font-variant-numeric:tabular-nums}
+.cards{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.card{border:1px solid var(--rule);padding:8px 10px;background:var(--bg)}.card .t{font-weight:700;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.card .w{font-size:13px;color:var(--mute)}.card .l{font-size:13px;margin-top:4px;overflow-wrap:anywhere}
+.card .re{display:inline-block;font-size:12px;font-weight:700;color:var(--red);border:1px solid var(--red);padding:0 5px;margin-right:6px}
+.col.dn .card .t{font-weight:600}.more{font:inherit;font-size:14px;font-weight:700;margin-top:8px;padding:6px 12px;min-height:36px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;width:100%}
 #box{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:14px}#box[hidden]{display:none}
 #box figure{margin:0;max-width:min(1280px,100%);display:flex;flex-direction:column;gap:8px}#box img{width:100%;height:auto;max-height:calc(100vh - 130px);object-fit:contain}
 #box figcaption{color:#eee;font-size:15px}#box button{align-self:flex-end;font:inherit;padding:6px 14px;background:#222;color:#eee;border:1px solid #666;cursor:pointer}
@@ -65,13 +74,15 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 <h2>Progress</h2>
 <p class="lede">Only work that our agents do and check for you is counted. New work turns up while work is finished; the finish is where the two lines meet, and the bars there show the range.</p>
 <div class="fig" id="f1"><svg></svg><div class="tip"></div></div>
-<div class="key"><span><i style="border-color:var(--grey)"></i>Work known</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Done and seen in the game</span><span><i style="border-color:var(--fix);border-top-style:dashed"></i>Done, plus fixed and ready to check in the game</span><span><i style="border-color:var(--red);border-top-style:dotted;border-top-width:3px"></i>Done, carried forward</span><span><i style="border-color:var(--grey);border-top-style:dashed"></i>Work known, carried forward</span><span><b style="color:var(--grey)">&#9679;</b> The finish if no new work turned up</span></div>
+<div class="key"><span><i style="border-color:var(--grey)"></i>Work known</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Done and seen in the game</span><span><i style="border-color:var(--fix);border-top-style:dashed"></i>Done, plus those waiting for their check in the game</span><span><i style="border-color:var(--red);border-top-style:dotted;border-top-width:3px"></i>Done, carried forward</span><span><i style="border-color:var(--grey);border-top-style:dashed"></i>Work known, carried forward</span><span><b style="color:var(--grey)">&#9679;</b> The finish if no new work turned up</span></div>
 <p class="lede" id="catnote"></p>
 <p class="small" id="churn"></p>
 <ul class="ev" id="ev"></ul>
-<h3 style="margin:22px 0 4px">No fix started yet</h3>
-<p class="lede" id="gapnote"></p>
-<ul class="ev" id="gap"></ul>
+</section>
+<section class="band">
+<h2 id="bhead">Every piece of work</h2>
+<p class="lede">Each card is one piece of work. It moves from not started to being worked on when an agent takes it, to waiting for its check once its fix is made, and to done when an agent has seen it right in the game. A fix that did not hold goes back, marked reopened.</p>
+<div class="board" id="board"></div>
 </section>
 <section class="band">
 <h2>Is the estimate coming down as it should?</h2>
@@ -135,7 +146,7 @@ function chart1(){
  let g='';
  for(let v=0;v<=ymax;v+=ymax/4)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
  const day=24*H,step=(xmax-start)/day>W/(W<520?110:80)?2*day:day;for(let t=Math.ceil(start/day)*day;t<=xmax;t+=step)g+=`<text x="${x(t)}" y="${base+16}" text-anchor="middle">${fmtS(t)}</text>`;
- g+=`<text x="${m.l}" y="${m.t-6}" style="fill:var(--ink)">pieces of work (each item, fault or last step counts one)</text>`;
+ g+=`<text x="${m.l}" y="${m.t-6}" style="fill:var(--ink)">pieces of work (each card below counts one)</text>`;
  g+=`<path d="${path(c=>c.scope)}" fill="none" stroke="var(--grey)" stroke-width="2"/><path d="${path(c=>c.done+c.fixed)}" fill="none" stroke="var(--fix)" stroke-width="2" stroke-dasharray="5 4"/><path d="${path(c=>c.done)}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
  if(!nf){g+=`<line x1="${x(now)}" y1="${y(last.scope)}" x2="${x(f50)}" y2="${y(M)}" stroke="var(--grey)" stroke-width="2" stroke-dasharray="6 5"/>`;
  g+=`<text x="${x(now)+(x(f50)-x(now))*0.3}" y="${y(last.scope+(M-last.scope)*0.3)-12}" text-anchor="middle" style="fill:var(--ink)">new work still being found: ${(gr).toFixed(1)} pieces an hour</text>`;
@@ -144,7 +155,7 @@ function chart1(){
  g+=`<line x1="${x(now)}" x2="${x(fFlat)}" y1="${y(last.scope)}" y2="${y(last.scope)}" stroke="var(--grey)" stroke-dasharray="1 4"/><circle cx="${x(fFlat)}" cy="${y(last.scope)}" r="4" fill="var(--grey)"/><text x="${x(fFlat)-8}" y="${y(last.scope)+(W<520?20:-8)}" text-anchor="end">if no new work turned up: ${fmtS(fFlat)}, ${p2(new Date(fFlat).getUTCHours())}:00</text>`;
  g+=`<line x1="${x(now)}" x2="${x(now)}" y1="${m.t}" y2="${base}" stroke="var(--ink)"/><text class="lab" x="${x(now)-6}" y="${m.t+10}" text-anchor="end">now</text>`;
  const lx=x(now)-8,lab=(v,txt,dy)=>`<text x="${lx}" y="${y(v)+4+dy}" text-anchor="end" class="lab">${txt}</text>`;
- g+=lab(last.scope,last.scope+' known',-10)+lab(last.done+last.fixed,(last.fixed)+' fixed, ready to check',-8)+lab(last.done,last.done+' done',-8);
+ g+=lab(last.scope,last.scope+' known',-10)+lab(last.done+last.fixed,(last.fixed)+' waiting for their check',-8)+lab(last.done,last.done+' done',-8);
  // the range on the time axis, at the meeting level
  const yb=y(M);
  if(!nf){g+=`<line x1="${x(f5)}" x2="${x(f95==null?xmax:f95)}" y1="${yb}" y2="${yb}" stroke="var(--red)" stroke-width="2"/>`;
@@ -161,7 +172,7 @@ function chart1(){
  g+=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${base-m.t}" fill="transparent" id="h1"/>`;s.innerHTML=g;
  const h=s.querySelector('#h1');h.onpointermove=ev=>{const r=s.getBoundingClientRect(),px=ev.clientX-r.left,t=start+(px-m.l)/(W-m.l-m.r)*(xmax-start);
   if(t>now)return tp.show(px,ev.clientY-r.top,fmtD(t)+'<br>projection');let c=CV[0];for(const k of CV)if(T(k.t)<=t)c=k;
-  tp.show(px,ev.clientY-r.top,`${fmtD(T(c.t))}<br>known ${c.scope}, done ${c.done}, fixed and ready to check ${c.fixed}`)};h.onpointerleave=tp.hide;
+  tp.show(px,ev.clientY-r.top,`${fmtD(T(c.t))}<br>known ${c.scope}, done ${c.done}, waiting for their check ${c.fixed}`)};h.onpointerleave=tp.hide;
 }
 function chart2(){
  const fig=$('f2'),s=fig.querySelector('svg'),W=fig.clientWidth,Hh=fig.clientHeight,m={l:44,r:W<520?12:40,t:18,b:30},tp=tipper(fig);
@@ -211,10 +222,14 @@ function pileTable(){
  const un=P.filter(i=>!i.done&&IH[i.id]&&IH[i.id][0]==null);
  $('pile').innerHTML=smp+(un.length?`<p class="lede">Not yet estimated, because no like work has been measured: ${un.map(i=>esc(i.what)).join('; ')}.</p>`:'')+(P.length?`<h2 style="margin-top:18px">Each piece of work</h2><table><thead><tr><th>Work</th><th>State</th><th style="text-align:right">Hours</th></tr></thead><tbody>${P.map(i=>{const h=IH[i.id];return `<tr><td>${esc(i.what)}${h&&h[1]?`<br><small style="color:var(--mute)">${esc(h[1])}</small>`:''}</td><td>${i.done?'done '+esc(fmtS(T(i.done))):'open'}</td><td class="n">${h&&h[0]!=null?h[0].toFixed(1):'&ndash;'}</td></tr>`}).join('')}</tbody></table>`:'');
 }
-function gapList(){
- const G=(D.gap||[]).filter(g=>cat==='all'||g.category===cat);
- $('gapnote').textContent=G.length?`${G.length} piece${G.length===1?'':'s'} of work with no fix made yet. Everything else is done, or fixed and waiting only to be checked in the game.`:'Every piece of work here has a fix made.';
- $('gap').innerHTML=G.map(g=>`<li>${esc(g.what)}</li>`).join('')}
+const COLS=[['not started','Not started','ns',8],['doing','Doing','dg',8],['queued','Queued for its check in the game','qd',8],['done','Done','dn',4]],OPEN={};
+function boardView(){
+ const B=(D.board||[]).filter(c=>cat==='all'||c.category===cat),n=k=>B.filter(c=>c.state===k).length;
+ $('bhead').textContent=`${n('not started')} not started, ${n('doing')} being worked on, ${n('queued')} waiting for their check in the game`;
+ $('board').innerHTML=COLS.map(([k,lab,cls,show])=>{const C=B.filter(c=>c.state===k),all=OPEN[k],vis=all?C:C.slice(0,show);
+  const card=c=>`<li class="card">${c.reopened?'<span class="re">reopened</span>':''}<div class="t" title="${esc(c.full||c.title)}">${esc(c.title)}</div>${c.where?`<div class="w">${esc(c.where)}</div>`:''}<div class="l">${esc(c.line)}${c.state==='done'&&c.at?' &middot; '+esc(fmtS(T(c.at))):''}</div></li>`;
+  return `<div class="col ${cls}"><h3><span>${lab}</span><b>${C.length}</b></h3><ul class="cards">${vis.map(card).join('')||'<li class="none">None.</li>'}</ul>${C.length>show?`<button type="button" class="more" data-col="${k}" aria-expanded="${!!all}">${all?'Show fewer':'Show all '+C.length}</button>`:''}</div>`}).join('')}
+$('board').addEventListener('click',e=>{const b=e.target.closest('button[data-col]');if(b){OPEN[b.dataset.col]=!OPEN[b.dataset.col];boardView()}});
 function stills(){
  const S=D.stills;if(!S||!S.places.length)return;$('stills').hidden=false;
  const fig=(x,cls='')=>`<figure class="shot ${cls}"><button data-src="${esc(x.file)}" data-cap="${esc(x.caption)}" aria-label="See this still large"><img src="${esc(x.file)}" width="${x.w}" height="${x.h}" loading="lazy" alt="${esc(x.caption)}"></button><figcaption>${esc(x.caption)}</figcaption></figure>`;
@@ -230,7 +245,7 @@ function stills(){
 if(D.films&&D.films.length){$('film').hidden=false;const fcard=f=>`<h3>${esc(f.name)}</h3><video controls preload="metadata" playsinline src="${esc(f.file)}" style="width:100%;max-width:1280px;aspect-ratio:16/9;background:#000"></video><p class="none">Filmed ${esc(f.made||'')} UTC${f.secs?`, ${Math.round(f.secs/60)} min ${Math.round(f.secs%60)} s`:''}${f.parts>1?`, ${f.parts} parts joined`:''}${f.sound===false?', without sound':''}. <button type="button" data-film="${esc(f.file)}" data-name="${esc(f.place)}-walk.mp4">Download the film${f.mib?` (${f.mib.toFixed(1)} MB)`:''}</button> <span role="status"></span></p>`;const fg=(t,g)=>{const l=D.films.filter(f=>(f.group||'place')===g);return l.length?`<h3 style="margin-top:1.2em">${t}</h3>`+l.map(fcard).join(''):''};$('films').innerHTML=fg('Place walks','place')+fg('Quest walks','quest')}
 const filt=$('filt');filt.innerHTML=[{id:'all',label:'Everything'},...CATS].map(c=>`<button type="button" data-cat="${esc(c.id)}">${esc(c.label)}</button>`).join('');
 const draw=()=>{chart1();chart2()};
-const go=()=>{setCat(decodeURIComponent((location.hash.match(/cat=([^&]+)/)||[])[1]||'all'));$('splitline').hidden=$('churn').hidden=cat!=='all';[...filt.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));const b=BY[cat];$('catnote').textContent=cat==='all'?'':`Showing ${((CATS.find(c=>c.id===cat)||{}).label||cat).toLowerCase()} only: its own pieces of work and its own hours. The finish line is stretched by the same slip as the whole.`+(b&&b.unestimated?` ${b.unestimated} open pieces are not yet estimated and add no hours.`:'');tiles();table();gapList();draw()};
+const go=()=>{setCat(decodeURIComponent((location.hash.match(/cat=([^&]+)/)||[])[1]||'all'));$('splitline').hidden=$('churn').hidden=cat!=='all';[...filt.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));const b=BY[cat];$('catnote').textContent=cat==='all'?'':`Showing ${((CATS.find(c=>c.id===cat)||{}).label||cat).toLowerCase()} only: its own pieces of work and its own hours. The finish line is stretched by the same slip as the whole.`+(b&&b.unestimated?` ${b.unestimated} open pieces are not yet estimated and add no hours.`:'');tiles();table();boardView();draw()};
 filt.onclick=e=>{const b=e.target.closest('button[data-cat]');if(b)location.hash=b.dataset.cat==='all'?'':'cat='+encodeURIComponent(b.dataset.cat)};addEventListener('hashchange',go);
 stills();go();const ro=new ResizeObserver(draw);ro.observe($('f1'));
 }

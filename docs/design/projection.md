@@ -19,12 +19,25 @@ the ledger's git history, or its confirmation time) plus a fault row seen cured 
 what agents do and check: the owner's own confirmations are no pieces of work (a step marked `owner` in
 tooling/work_pile.json is never an item).
 
-An open piece is "fixed, ready to check" when every step before its look in the game is done, derived from the
-ledgers: a fault row cured; a pile step marked `check` (a quest's walk, a place's dialogue seen, an ask's steps after
-`landed`) once every other step of its group for the same thing is done and no fault row it names in `faults` (the
-quest whose walk found it) is open or reopened; an owner item whose fault rows are all cured or seen, or, with no
-rows, whose fix is recorded (its commit) and not withdrawn. Every other open piece owes a fix: it is the gap, listed
-by name under the chart ("No fix started yet") and by `python3 tooling/projection.py --gap`, the final steps last.
+Each thing is one card, counted once: an owner item, a fault row, an ask, a quest, a place's dialogue, a station, a
+last step; a card's steps (an ask's landed, deployed and seen; a quest's record, dialogue, game files, update and
+walk) are its progress. The board under the chart puts every card in one column, from the ledgers alone:
+- Done: seen right in the game (a fault row seen, a card whose every step is done; its line gives the stills or the
+  film), or ruled not a fault, or set aside by a void walk.
+- Queued for its check in the game: its fix is made and in the shared copy, and only the look is left: a fault row
+  cured; a card whose open steps are all marked `check` in tooling/work_pile.json (a quest's walk, a place's
+  dialogue seen, an ask's steps after `landed`) with no fault row it names in `faults` open or reopened; an owner
+  item whose fault rows are all cured or seen, or, with no rows, whose fix is recorded (its commit). The chart's
+  "waiting for their check" line counts the same cards.
+- Doing: an agent has it now: a `start` mark (`python3 tooling/work_status.py start <card> --by "<who>"`, for an ask,
+  quest, owner item `item:118.31`, fault row `fault:<place>:<Fid>` or step) newer than the card's last change. A fix
+  recorded or a reopening after the mark spends it.
+- Not started: everything else. A card whose fix did not hold carries a "reopened" mark and sits here until an agent
+  takes it again.
+
+`python3 tooling/projection.py --gap` prints the Not started cards (reopened first, the last steps last) and the
+Doing cards with who has them; the headline reads "N not started, M being worked on, K waiting for their check in
+the game".
 
 A walk whose judgements are void (`kind: void` in
 `docs/projection-events.jsonl`, with its still range) gives no evidence: its seen and reopen events and the rows it

@@ -126,3 +126,23 @@
 {"item": "ask:street-signs-case-by-case:deployed", "state": "done", "evidence": "37fc36079 is an ancestor of the deployed 0354a4cf0; Helstrom has no street name sign to remove", "at": "2026-12-07T13:28:49Z"}
 {"item": "ask:travel-routes-two-way:landed", "state": "done", "evidence": "8530a3626 6a616f9dd: rides offered only with a return operator, one-way line fails check.py, arrival at <place>.ARRIVAL<MODE>; Helstrom and Jal-Veesa arrival rows handed to their place agents", "at": "2026-12-07T14:24:57Z"}
 {"item": "ask:setting-fast-travel:seen", "state": "done", "evidence": "switch off, map: 'Fast travel is currently unavailable from this location' (still 9660) on main 0354a4cf0, film outpost-m13-m65-4", "at": "2026-12-07T14:51:19Z"}
+{"item": "ask:new-game-face-then-name", "state": "start", "by": "the opening agent: written; waits for the play machine to compile it", "evidence": "the opening agent: written; waits for the play machine to compile it", "at": "2026-12-07T14:59:38Z"}
+{"item": "ask:topics-make-sense-in-context", "state": "start", "by": "the dialogue agent", "evidence": "the dialogue agent", "at": "2026-12-07T14:59:39Z"}
+{"item": "ask:helstrom-local-map", "state": "start", "by": "Helstrom's own agent (the door names on the local map)", "evidence": "Helstrom's own agent (the door names on the local map)", "at": "2026-12-07T14:59:40Z"}
+{"item": "fault:helstrom:F039", "state": "start", "by": "Helstrom's own agent", "evidence": "Helstrom's own agent", "at": "2026-12-07T14:59:40Z"}
+{"item": "fault:helstrom:F057", "state": "start", "by": "Helstrom's own agent", "evidence": "Helstrom's own agent", "at": "2026-12-07T14:59:41Z"}
+{"item": "fault:helstrom:F051", "state": "start", "by": "Helstrom's own agent", "evidence": "Helstrom's own agent", "at": "2026-12-07T14:59:42Z"}
+{"item": "fault:helstrom:F055", "state": "start", "by": "Helstrom's own agent", "evidence": "Helstrom's own agent", "at": "2026-12-07T14:59:42Z"}
+{"item": "fault:helstrom:F050", "state": "start", "by": "Helstrom's own agent", "evidence": "Helstrom's own agent", "at": "2026-12-07T14:59:43Z"}
+{"item": "item:118.31", "state": "start", "by": "Helstrom's own agent", "evidence": "Helstrom's own agent", "at": "2026-12-07T14:59:43Z"}
+{"item": "item:118.33", "state": "start", "by": "Helstrom's own agent", "evidence": "Helstrom's own agent", "at": "2026-12-07T14:59:44Z"}
+{"item": "item:118.43", "state": "start", "by": "Helstrom's own agent", "evidence": "Helstrom's own agent", "at": "2026-12-07T14:59:44Z"}
+{"item": "fault:helstrom:F025", "state": "start", "by": "the Stew Pot helper (Helstrom)", "evidence": "the Stew Pot helper (Helstrom)", "at": "2026-12-07T14:59:45Z"}
+{"item": "fault:helstrom:F038", "state": "start", "by": "the Stew Pot helper (Helstrom)", "evidence": "the Stew Pot helper (Helstrom)", "at": "2026-12-07T14:59:46Z"}
+{"item": "fault:helstrom:F041", "state": "start", "by": "the Stew Pot helper (Helstrom)", "evidence": "the Stew Pot helper (Helstrom)", "at": "2026-12-07T14:59:47Z"}
+{"item": "fault:helstrom:F047", "state": "start", "by": "the Stew Pot helper (Helstrom)", "evidence": "the Stew Pot helper (Helstrom)", "at": "2026-12-07T14:59:48Z"}
+{"item": "fault:helstrom:F040", "state": "start", "by": "Helstrom's second helper", "evidence": "Helstrom's second helper", "at": "2026-12-07T14:59:48Z"}
+{"item": "fault:helstrom:F013", "state": "start", "by": "Helstrom's second helper", "evidence": "Helstrom's second helper", "at": "2026-12-07T14:59:49Z"}
+{"item": "fault:helstrom:F020", "state": "start", "by": "Helstrom's second helper", "evidence": "Helstrom's second helper", "at": "2026-12-07T14:59:50Z"}
+{"item": "fault:helstrom:F022", "state": "start", "by": "Helstrom's second helper", "evidence": "Helstrom's second helper", "at": "2026-12-07T14:59:50Z"}
+{"item": "fault:helstrom:F050", "state": "start", "by": "Helstrom's second helper", "evidence": "Helstrom's second helper", "at": "2026-12-07T15:00:01Z"}

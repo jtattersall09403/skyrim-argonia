@@ -304,10 +304,11 @@ def test_a_look_at_work_made_counts_fixed_and_the_owners_act_is_no_item(tmp_path
     c = P.curve(t, t, faults, items, pile_its=pits, roles={"faults": "place", "tail": "chain"})[-1]
     # fixed: MN04 walked, ask a deployed and seen, item 7 (its row cured), row F002 cured
     assert c["by"]["quest"]["fixed"] == 1 and c["by"]["ask"]["fixed"] == 2 and c["by"]["place"]["fixed"] == 2
-    owed = [g["what"] for g in P.gap(t, faults, items, pits)]
-    assert owed[:5] == ["Issue 118, item 8: eight", "MN05 walked", "b landed", "b seen", "Pl F001: w"]
-    assert len(owed) == 5 + len(P.TAIL_STEPS)
-    assert c["scope"] == c["done"] + c["fixed"] + len(owed)
+    owed = sorted(g["id"] for g in P.gap(t, faults, items, pits) if g["category"] != "chain")
+    assert owed == ["ask:b:landed", "ask:b:seen", "fault:pl:F001", "item:118.8", "quest:MN05"]
+    cards = P.board(t, faults, items, pits, [])
+    assert len(cards) == c["scope"] and sum(x["state"] == "queued" for x in cards) == c["fixed"]
+    assert sum(x["state"] == "done" for x in cards) == c["done"]
     # the fault of MN05's walk cured: its walk is ready to check
     faults[0]["events"].append((t - 1, "cured"))
     assert P.pile_fixed(pits[3], t, {i["id"]: i["done"] for i in pits}, faults)
@@ -324,5 +325,53 @@ def test_owner_items_merged_or_dropped_leave_the_count_and_a_landed_fix_is_fixed
     (tmp_path / "docs" / "owner-items.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     items = P.load_items(tmp_path)
     assert [i["k"] for i in items] == [1, 4]
-    gap = [g["what"] for g in P.gap(NOW, [], [{**i, "added": NOW - 10} for i in items], [])]
-    assert not any("item 1:" in g for g in gap) and any("item 4:" in g for g in gap)
+    gap = [g["id"] for g in P.gap(NOW, [], [{**i, "added": NOW - 10} for i in items], [])]
+    assert "item:118.1" not in gap and "item:118.4" in gap
+
+
+def _iso(t):
+    return P.iso(t)
+
+
+def test_the_board_moves_a_card_from_not_started_to_doing_to_queued_and_back_when_reopened():
+    """A card is doing while an agent's start mark is newer than its last change; a fix made moves it to queued and
+    clears the mark; a reopening sends it back, marked reopened, not started until an agent takes it again."""
+    t = NOW
+    pits = [{"id": f"ask:a:{s}", "what": s, "category": "ask", "added": t - 100, "check": s != "landed",
+             "needs": ["ask:a:landed"] if s != "landed" else [], "faults": {}, "done": None, "card": "ask:a",
+             "title": "A thing he asked for", "where": "your ask"} for s in ("landed", "seen")]
+    row = {"place": "pl", "id": "F001", "what": "A door hangs in the air. (inspector reading 2, out)",
+           "log": [], "events": [(t - 90, "open")]}
+    state = lambda cid, marks, faults=(row,): next(c for c in P.board(t, list(faults), [], pits, marks) if c["id"] == cid)
+    assert state("ask:a", [])["state"] == "not started"
+    marks = [{"item": "ask:a", "state": "start", "by": "the opening agent", "at": _iso(t - 50)},
+             {"item": "fault:pl:F001", "state": "start", "by": "helper", "at": _iso(t - 50)}]
+    c = state("ask:a", marks)
+    assert c["state"] == "doing" and c["line"] == "with the opening agent"
+    f = state("fault:pl:F001", marks)
+    assert f["state"] == "doing" and f["title"] == "A door hangs in the air"
+    pits[0]["done"] = t - 20                                  # the fix landed: queued, the mark spent
+    marks.append({"item": "ask:a:landed", "state": "done", "evidence": "abc1234", "at": _iso(t - 20)})
+    assert state("ask:a", marks)["state"] == "queued"
+    pits[0]["done"] = None                                    # reopened with --redo: back, marked, nobody on it
+    marks.append({"item": "ask:a:landed", "state": "open", "evidence": "reopened: did not hold", "at": _iso(t - 10)})
+    c = state("ask:a", marks)
+    assert c["state"] == "not started" and c["reopened"]
+    marks.append({"item": "ask:a", "state": "start", "by": "the opening agent", "at": _iso(t - 5)})
+    assert state("ask:a", marks)["state"] == "doing"
+    row["events"].append((t - 40, "cured"))                    # the fault's fix made after the mark
+    assert state("fault:pl:F001", marks)["state"] == "queued"
+    row["events"].append((t - 30, "reopened"))
+    f = state("fault:pl:F001", marks)
+    assert f["state"] == "not started" and f["reopened"]
+    row["events"].append((t - 30, "seen"))
+    row["log"] = [{"state": "seen", "still": 9327, "at": _iso(t - 30)}]
+    assert state("fault:pl:F001", marks)["line"] == "seen fixed in the game, still 9327"
+
+
+def test_a_done_card_says_where_it_was_seen():
+    assert P.seen_line("Reed-Sill: no Jarl (stills 9162-9169) on main 0354a4cf0") == \
+        "seen right in the game, stills 9162-9169"
+    assert P.seen_line("Okeeh 9075, Dralin 9113 on main, film outpost-m13-m65-3") == \
+        "seen right in the game, film outpost-m13-m65-3"
+    assert P.seen_line("plugin.sh rc 0") == "done"
