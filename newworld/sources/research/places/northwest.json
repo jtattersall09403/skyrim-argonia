@@ -3572,6 +3572,22 @@
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
+   "influences": [
+    {
+     "faction": "The Unbound",
+     "role": "governs",
+     "what": "the sap-takers' cult keeps its drawn sap here and its cage for those who try to leave",
+     "tier": "EXTRAPOLATED",
+     "source": "newworld/sources/research/places/northwest.json, the record's present and people notes"
+    },
+    {
+     "faction": "Tribeless Naga",
+     "role": "guards",
+     "what": "a few tribeless Naga guard the camp for the Unbound's pay; they have no chief of their own",
+     "tier": "EXTRAPOLATED",
+     "source": "newworld/sources/research/places/northwest.json, the record's present and people notes"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
@@ -5983,6 +5999,15 @@
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
+   "influences": [
+    {
+     "faction": "The Veesa-Teeleel elders",
+     "role": "governs",
+     "what": "Jal-Veesa's elders send Veesa-Teeleel families in turn to work the weir and its traps, which feed Jal-Veesa's market",
+     "tier": "EXTRAPOLATED",
+     "source": "newworld/sources/research/places/northwest.json, the record's present and people notes"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
@@ -6281,6 +6306,15 @@
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
+   "influences": [
+    {
+     "faction": "The gang-master",
+     "role": "governs",
+     "what": "a Dunmer gang-master, Dralin Uveran, runs the camp and works its reed-cutters, who serve days of the Owing",
+     "tier": "EXTRAPOLATED",
+     "source": "newworld/sources/research/places/northwest.json, the record's present and people notes; story/design/quests/lines/main-plot.md section 1"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",
@@ -6771,6 +6805,15 @@
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
+   "influences": [
+    {
+     "faction": "The Veesa-Teeleel elders",
+     "role": "governs",
+     "what": "the camp of Jal-Veesa's weir-wardens, round a young Hist grown from the roots of Jal-Veesa's tree; Jal-Veesa's elders send its wardens",
+     "tier": "EXTRAPOLATED",
+     "source": "newworld/sources/research/places/northwest.json, the record's present and people notes"
+    }
+   ],
    "notes": [
     {
      "aspect": "overview",

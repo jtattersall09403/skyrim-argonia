@@ -167,7 +167,12 @@ tools at a bench. Each lies on a ref or at a position, with an owner where peopl
   (no `on`, no `pos`) with an owner and the reason. To replace it, keep none and add a new row. Anything without a
   row is not built; list it under `removed` with the reason.
 - A thing in a home is the household's: give `owner_faction` the household's id. A thing in a shared room is the
-  town's (`<place>.town`).
+  town's (`<place>.town`). A thing in a body's hall (place-design, Who runs it) is the hall household's; its
+  members' chest and its officers' things say whose they are by what they are (the council's sealed jars, a warden's
+  spare spear), never by a document.
+- Gear follows who runs the place: the guards' issue row is chosen by the place's holder (`guard_issue`, above),
+  and a body's members wear its own gear where its page gives one (a warden's scale, a council elder's fine robe at
+  their wealth band); everyone else wears their own.
 - What lies open in a street is the open tier. A source's display of fine or exceptional things in the open goes.
 
 **Food and drink** in a house, a store or on a table are the place's own: by far most of them grown, caught or

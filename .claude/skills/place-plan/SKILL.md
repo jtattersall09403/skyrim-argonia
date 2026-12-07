@@ -30,7 +30,8 @@ place and who stands on each side; `arrival`, the moment that meets the player a
 spot). Write them from the record and the lore, read the candidate sources (section 3) with the idea in view, and
 once place-people has named the people, rewrite the conflict and the arrival to name them. Run
 `python3 -m tools.newworld.refresh` to load them. Nothing else about the place's life is written down twice: who
-rules is `held_by`, the secret is `hooks`, the source's character is `source`, the day is the people's routines.
+rules is `held_by` and its `influences` (place-research), the secret is `hooks`, the source's character is
+`source`, the day is the people's routines.
 `python -m tools.places character <place_id>` checks the notes, news, services by size and ties.
 
 ## 2. Make the promise list
@@ -51,12 +52,16 @@ Before any source is looked at, list everything the place is promised to be: `ne
 3. Every `[state]` sentence is a quest state the place must show: name it now as a row of `states.jsonl`
    (`place-story`, Quest states) so the source is chosen with it in view (a living and a dead Hist on the source's own
    enable parent is worth more than a bare tree).
-4. **Magic is promised like any give.** Read the place's rows in `newworld/sources/magic/magic.json`: a `sellers`
+4. **Who runs it is weighed.** Read the record's `influences`: a body's seat or hall there is chosen with the source
+   in view. Once the design makes its call on who runs the place (place-design, Who runs it), each thing the call
+   shows is a promise row: its people (`show: schedule`, `person` the head), its banner (`show: added`), its hall
+   (`show: kept` or `relabelled`).
+5. **Magic is promised like any give.** Read the place's rows in `newworld/sources/magic/magic.json`: a `sellers`
    or `trainers` row naming the place (or its culture, `culture:<id>`, or its kind, `kind:<id>`), a `communion` row
    naming it (its tree's scar, the deed's things and the minder are promises: `state` and `quest` rows), and its
    culture's `people_cast`. Each is a promise row, so the source is chosen with the seller's hall, the scar's tree and
    the deed's site in view. A place named in `communion_rules.no_communion` has a blessing and no scar.
-5. `python -m tools.places promises <place_id> --check` lists what is still unsaid or unbuilt; `draft check` and the
+6. `python -m tools.places promises <place_id> --check` lists what is still unsaid or unbuilt; `draft check` and the
    build's `promises` check fail on the same, so the list is met as the draft goes, not at hand-over. When a record,
    person or quest text changes, `--gather --new` shows the new sentences and the check names the rows whose words
    went.

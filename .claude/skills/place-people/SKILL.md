@@ -78,6 +78,35 @@ gang-master, the tree-minder) and where its `need` stands them. That person's ro
 A person the record places here whom the drafted people lack (a prisoner in a hold, a visitor) is the quest's to
 place, and gets no row here. Every other person is invented below.
 
+## Members of who runs it
+
+The design's call on who runs the place (`place-design`, Who runs it; `runner.json`) says which bodies show members
+here and how many: a seat's leaders and its senior and middle-ranking people, a branch's head and members, a
+town's elder and those who act for the elders; a place nobody runs, or one whose feel is its people's culture, has
+none. Cast them after the story's people and before anyone else:
+
+- **Who.** Each office the call gives is a person of the body, in its hall's household (the household's
+  `home_space` is the hall the design gives it). Fill it first from the place's existing people whose trade and
+  household already fit (a warden of the council's house is already the council's), then by recasting an
+  unremarkable resident into the office (no quest, story or other person's line names them; Change a person
+  narrowly, below), moving their household only as `place-design` step 6 allows; a new person only where neither
+  serves, inside the population (How many people the place holds). A quest's person is never recast.
+- **Rank.** The row's `factions`: `[{"faction": "<the body's name as the influences write it>", "rank": n}]`, the
+  rank the body's own page or lore gives (its leader highest); a body whose ranks are not written down gets them
+  written in its lore page first, by extrapolation, as few as it needs.
+- **Trade and backstory.** The office in Black Marsh's own words: an elder who sits on the council, an envoy to the
+  tribes, a warden-captain, a speaker at the Root Talk; never a clerk, a keeper of rolls, a tally or a count (the
+  owner's bar, "not a bureaucratic place"). The backstory says how they came to it and why they are here, true to
+  the body's lore.
+- **Stance.** Where the call shows people speaking of who runs the place, every talker has a sheet `runner` (step 5b): how they stand toward whoever runs the
+  place and why. A member's comes from their rank and what the body asks of them; anyone else's from their own
+  faction, backstory, trade, wealth and lot, as the body's lore says its friends and critics see it (the
+  Xeech-Leel: real in the north and the interior, thin on the coasts; that they kept the old party's wardens is the
+  first thing their critics say). A place's people differ in it: proud, loyal, indifferent, grudging, wary,
+  scornful, each for a reason of their own.
+
+`python -m tools.places runner <place>` counts each body's members against the call.
+
 ## Cast the people to the place's demographics
 
 The place's `demographics` decide how many of its people are of each race; its households and its reasons decide who
@@ -220,6 +249,8 @@ the kinds of difference Morrowind's people show: `{"situation", "attitude", "car
 - `cares`: what they know and care about through their trade, their people or their trouble.
 - `register`: `plain`, `careful`, `brisk`, `arch`, `salesman` or `official`. Most are plain.
 - `why`: how the sheet follows from their trade, age, standing and backstory.
+- `runner` (every talker of a place whose call shows talk of its runner): how they stand toward whoever runs the place, and why (Members of
+  who runs it, Stance).
 
 Over a place of eight or more, at least two in five are civil and at least half plain. No trait scales, habits of
 speech or pet subjects. `python3 -m tools.argonia_world.personality check --place <place_id>` reads 0 faults;
@@ -229,7 +260,8 @@ speech or pet subjects. `python3 -m tools.argonia_world.personality check --plac
 
 The source holds `{place_id, about, guard_body, households, people}`; each person's row is
 `{id, name, sex, race, culture_id, household: {id, role}, role, trade, wealth, level: null, status: "alive",
-tier: "AGENT_INVENTED", notes: [...], relations: [...], personality: {...}}`, and `cast` on the row of a person a quest record places
+tier: "AGENT_INVENTED", notes: [...], relations: [...], factions: [...], personality: {...}}` (`factions` only on
+a member of a body with a hand in the place), and `cast` on the row of a person a quest record places
 here. `sex` and `race` are the cast's (above), and the built-on actor follows them. `culture_id` is
 the place's culture unless the backstory makes the person an outsider. `level` stays null.
 

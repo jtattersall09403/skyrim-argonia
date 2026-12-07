@@ -454,6 +454,15 @@ def brief(pl: Place, person: dict) -> str:
     if gv:
         L.append("- what the place gives: " + "; ".join(gv))
     L.append("")
+    runs = pl.w.query("SELECT faction, role, what, spaces FROM place_influence WHERE place_id = ? ORDER BY ord", rec["id"])
+    if runs:
+        sheet = person.get("personality") or {}
+        L += ["## Who runs the place (from its record; what you say of them comes from who you are)"]
+        L += [f"- {r['role']}: {r['faction']}: {r['what']}" + (f" (in {r['spaces']})" if r["spaces"] else "")
+              for r in map(dict, runs)]
+        L += [f"- you belong to {f['faction']}, rank {f['rank']}" for f in person.get("factions") or []]
+        L += [f"- your stance toward them: {sheet['runner']}" if sheet.get("runner") else
+              "- your stance toward them: none on your sheet; say nothing of them beyond plain fact", ""]
     idea, conflict = notes.get("idea"), notes.get("conflict")
     if idea:
         L += ["## The place's idea (every line of yours sits inside it; from its record)", f"- {idea}"]

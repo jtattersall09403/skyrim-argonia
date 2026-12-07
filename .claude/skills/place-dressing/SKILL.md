@@ -181,6 +181,9 @@ of a village's or camp's outdoors.
 
 ## Banners and signs
 
+Whose a place, a hall or a quarter is, and whether it shows at all, is the design's call (`place-design`, Who
+runs it); this section hangs what the call gives.
+
 Signs and banners say who holds a ground and what a door offers. A faction's banner says whose ground, hall, camp or
 ship this is; a trade's sign (a woven disc, a trade banner or a board) says what a door offers. A town, fort, camp or
 ship has no mark of its own: no disc and no banner is ever hung as "the town's" or "the place's" mark. A way in's

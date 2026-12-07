@@ -16,6 +16,9 @@ their lines (talk_place for place talk, quest-write/brief.py for quest lines):
   would send you to or warn you off}`, true to the people source and households; where A speaks of B, B's sheet
   knows it.
 - plan (optional): a plan or a complaint the place record gives them.
+- runner (optional; every talker of a place whose design's call shows talk of its runner): how they stand toward whoever runs the place (the
+  record's influences) and why, from their own faction, backstory, trade, wealth and lot ("proud: her mother sat
+  on the council"; "wary: the wardens took her brother's boat at the toll"); a place's people differ in it.
 No trait scales, no habits, no pet subjects and no catchphrases: Morrowind's people have none (dialogue-write,
 "Who a person is").
 
@@ -79,6 +82,7 @@ def card(s: dict) -> list[str]:
             f"directions about {KIND['directions'][0]}), in full plain sentences",
             *[f"- tie: {t['who']}: {t['how']}" for t in s.get("ties", [])],
             *([f"- plan or complaint: {s['plan']}"] if s.get("plan") else []),
+            *([f"- toward whoever runs the place: {s['runner']}"] if s.get("runner") else []),
             f"- why: {s['why']}"]
 
 
@@ -143,7 +147,7 @@ def sheet_faults(p: dict) -> list[str]:
         out.append(f"{p['id']}: attitude {s.get('attitude')!r} is not one of {ATTITUDES}")
     if s.get("register") not in REGISTERS:
         out.append(f"{p['id']}: register {s.get('register')!r} is not one of {REGISTERS}")
-    extra = set(s) - {"situation", "attitude", "cares", "register", "why", "ties", "plan"}
+    extra = set(s) - {"situation", "attitude", "cares", "register", "why", "ties", "plan", "runner"}
     ties = s.get("ties", [])
     if not isinstance(ties, list) or any(not isinstance(t, dict) or set(t) != {"who", "how"} for t in ties):
         out.append(f"{p['id']}: ties is a list of {{who, how}}, no other key")

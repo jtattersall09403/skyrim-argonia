@@ -31,6 +31,16 @@ One researcher per batch of about 30 places, grouped by neighbouring regions, ea
    place follows by extrapolation from the lore, its kind, its culture, its region and its neighbours on the map.
    A neighbouring province may be drawn on with the reason (a wreck out of Morrowind, Cyrodiil, Elsweyr or
    Valenwood). Every extrapolation agrees with the one story and timeline in `story/lore/extrapolation/`.
+   Who holds it is written twice over: `held_by` in plain words, and `influences` (FORMAT.md, Influences), one row
+   per body with a hand in the place, each with its source. Read for them the lore's who-holds-what
+   (`story/lore/extrapolation/argonia-4e201-state.md` §1, §2.5, §10.2: the Xeech-Leel's seat, its working offices,
+   the Archwardens' forts and tolls, each city's government), the province plan's seats and branches
+   (`story/design/quests/lines/province-plan.md`) and every line's page that puts a hall here. The body that
+   decides day to day `governs` (`none` where nobody does); the body whose banner the place carries is `state` (the
+   ruling party at its seat, the Archwardens at a fort they garrison); `guards` where the watch is someone else's
+   people; a faction's seat, branch or hall is a `hall` row naming its spaces once the place is drafted; a body
+   present without running anything is `presence`. A camp, an outpost, a ruin or a wreck needs its `governs` row
+   alone.
 5. Write the record: every field, every aspect FORMAT.md requires (its `source` note among them), and its terrain
    needs. The place's character notes (`idea`, `conflict`, `arrival`) are not research: `place-plan` writes them when
    the place is drafted, because the conflict and the arrival name its people. Every sentence of the summary, notes and gives passes the deliverability test (FORMAT.md, Deliverable in

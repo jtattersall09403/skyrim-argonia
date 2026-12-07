@@ -42,6 +42,9 @@ names. Rebuild after writing: `/home/ubuntu/.argonia/venv/bin/python -m tools.ne
  "lore_page": "Lore:<Name> or null",
  "statement_tier_id": "<the tier of the place's identity as a whole>",
  "aliases": [{"alias": "...", "source": {"kind": "uesp", "title": "Lore:X", "locator": "Lore:X"}}],
+ "influences": [{"faction": "The Xeech-Leel", "role": "state | governs | guards | hall | presence",
+                 "what": "<plain words: what its hand in the place is>", "spaces": ["<space id>", "..."],
+                 "tier": "CANON | EXTRAPOLATED", "source": "<lore page and section, or the owner's ruling>"}],
  "notes": [{"aspect": "overview", "text": "...", "tier": "EXTRAPOLATED",
             "sources": [{"kind": "uesp", "title": "Lore:Helstrom", "locator": "Lore:Helstrom",
                          "url": "https://en.uesp.net/wiki/Lore:Helstrom", "section": "History"}]}],
@@ -61,6 +64,14 @@ sentences: the main source place and its mod, what it holds that matters (its bu
 is, doors, water, notable containers), how it serves this place and what must be added or changed for the record to
 be true; where it does not fit, say so and name the better-fitting alternate source; read from
 `python3 -m tools.newworld.place_card --mined <place>`). The atlas shows it as "Built from".
+
+Influences (`place_influence`): who has a hand in the place, one row per body and role. `state` is the body whose
+banner the place carries at its ways in, its seat and its civic buildings; `governs` decides day to day (`held_by`
+says it in prose; `"faction": "none"` when nobody runs the place); `guards` is the body whose people man its watch;
+`hall` is a body's own building or part, its `spaces` the place's space ids; `presence` is a body there that runs
+nothing. `faction` is the body's plain name, as `newworld/sources/art/faction-banners.json` writes it for a faction
+with a banner. A place with no influences has not had its runner recorded; the place-research skill says how they
+are found.
 
 Terrain needs (`id`): `flat-pad` (level built ground), `entrance-in-slope` (a bank or rise the entrance is cut into;
 give `facing_deg`, 0 north, clockwise), `shore-access`, `island`, `rise` (stands on a mound above the land),

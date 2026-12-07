@@ -14,6 +14,15 @@
    "lore_page": null,
    "statement_tier_id": "EXTRAPOLATED",
    "aliases": [],
+   "influences": [
+    {
+     "faction": "none",
+     "role": "governs",
+     "what": "a clearing set aside for the quest proving ground; nobody lives or rules here",
+     "tier": "EXTRAPOLATED",
+     "source": "docs/design/block-test.md"
+    }
+   ],
    "notes": [
     {
      "aspect": "source",

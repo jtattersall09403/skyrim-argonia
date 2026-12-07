@@ -66,6 +66,16 @@ person who is also in a quest's cast says nothing in their own talk that the que
    it in their greetings, so the player hears it from either.
 9. **No shared formula.** No opening or closing phrase is used by more than two people of a place (the friend
    greeting most of all), and no "ask X" closing recurs across the place (`personality gimmicks` flags both).
+10. **Who runs the place, as each speaker sees it.** The brief's "Who runs the place" gives the record's influences
+   (place-design, Who runs it), the speaker's own membership and rank, and their sheet's `runner` stance
+   (place-people, Members of who runs it). Where the design's call shows it (place-design, Who runs it), people speak
+   of their rulers as Skyrim's townsfolk speak of their jarl: under `talk.place` or `talk.self`, in their own stance and for their own reason (a member
+   with pride or caution, a trader of what the tolls cost, a tree-minder of what the council asks of the trees, a
+   young speaker with the joke the lore gives), every stance true to the body's lore; a speaker with no stance says
+   nothing of them beyond plain fact. As many speak of them as the call gives, no two in the same way, and never one
+   line dealt to all; where the call shows none, nobody is made to. The `_guard` pool says whom the watch answers to and
+   speaks the place's own law (dialogue-write, guards); members answer a player of their own faction, a friend's
+   or a rival's apart where a line is gated on it (dialogue-write, section 2).
 
 ## The loop
 

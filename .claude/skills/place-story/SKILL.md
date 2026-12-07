@@ -101,6 +101,16 @@ shows).
 
 A faction's hall, camp, ship or hidden room that a story mentions may be told to the player by its banner, or left untold by having none, as the story wants it known (`place-dressing`, Banners and signs).
 
+## Hooks of who runs it
+
+Where the design's call shows hooks (place-design, Who runs it), a few of the place's hooks come from the people of
+the bodies that run it: an errand an officer cannot be seen to run, a warden's trouble at the hall, a rival body's scheme against
+it, a critic's grievance. They are written now as hooks, for when the place's minor quests are written: one or two
+sentences each in the record's `hooks` note (place-research, Change a record narrowly), naming the office and the
+hall, never a quest, a stage or a new tie to the main quest. Nothing is built for them now; `quest-write` takes a
+minor quest's premise from them later (A new premise). A place whose stories the owner has parked keeps its hooks
+as parked drafts, never a promise.
+
 ## Needs and the sight test
 
 1. `python3 -m tools.places needs open <place_id>` lists the needs not yet judged. Judge each from the player's

@@ -1,6 +1,6 @@
 ---
 name: place-design
-description: Design a settlement as a place in a game before its rooms are made or dressed - what each building is for to the player, who works it and when it is open, where each function sits for a walker, its quarters, what a player sees first inside each way in, signs and locks - written as one table of every building, sized to the kind of place (all of it for a city, a page for a town, a paragraph for a camp). Use after the baseline is laid and before adaptation, rooms and dressing, and again whenever buildings, households or trades of a drafted place change.
+description: Design a settlement as a place in a game before its rooms are made or dressed - what each building is for to the player, who works it and when it is open, where each function sits for a walker, its quarters, what a player sees first inside each way in, signs and locks, who runs it and how a player can tell - written as one table of every building, sized to the kind of place (all of it for a city, a page for a town, a paragraph for a camp). Use after the baseline is laid and before adaptation, rooms and dressing, and again whenever buildings, households or trades of a drafted place change.
 ---
 
 # The design of a settlement
@@ -90,6 +90,68 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
 
    Count it against the yardsticks: the share of homes, of doors open by day, of buildings holding nothing. A
    difference from Skyrim is a choice the design names, with its reason.
+
+## Who runs it, and how a player can tell
+
+A place may belong to someone, and then a player can tell whose it is without being told: by its banners, its
+guards and what they say, who its people are, what they say of their rulers, how a member greets a player of their
+own faction or a rival's, and where the hooks of its work come from. Many places belong to no faction: a Naga camp
+is its own, a village is its tribe's, and its feel is its people's culture, not a faction's marks. This section owns
+the call; each skill below delivers what the call says follows.
+
+**Read the records.** The runners are the record's influences (`place_influence`, written by `place-research`):
+`governs` (who decides day to day, or `none`), `state` (whose banner the place carries), `guards` (whose people man
+its watch), `hall` (a body's own building or quarter), `presence` (a body there that runs nothing). Read with them
+the province plan's seats and branches (`story/design/quests/lines/province-plan.md`), each body's page in
+`story/design/quests/lines/` and its lore (`story/lore/extrapolation/argonia-4e201-state.md` §1 for the
+Xeech-Leel, §2.5 for the Toh-Reel-Ka, §10.2 for who holds what). A body the lore or the province plan puts here that
+the influences lack goes back to `place-research` first.
+
+**Make the call, case by case.** Decide from those records whether anyone runs the place, who, and how strongly it
+should show, and write it with its reason in `newworld/places/<place>/runner.json` (the format is in
+`tools/places/runner.py`): `call` nobody, culture (a tribe or a people whose feel is their own way of life), one
+body, or several by area; `how_strongly` none, light or full; `why`, from the records; and `shows`, each thing the
+call means a player will meet (members and how many, guards who say whom they answer to, people who speak of it and
+how many, a hall and its rooms, a banner, hooks). The design's own text says nothing of it twice. Skyrim is the
+measure of how much ([places-feel-owned](../../../docs/research/skyrim/places-feel-owned.md)): its cities and
+towns show their ruler in all these ways, and below them it shows little or nothing:
+
+| Kind | What Skyrim's of the kind show (measured over its 9 holds) |
+|---|---|
+| City, a ruler's seat | the court in its hall (ruler, steward, housecarl, court wizard; their beds and chests owned by their roles); the ruler's banners, three in four inside the keep; guards in the ruling body's cuirass, shield and helmet whose lines turn on the guard's own side and where he stands; 6 to 11% of the town's lines speak of the ruler; the ruler's people give its errands and bounties; each faction hall with its own members, banners and small perks |
+| Town | a headman or a ruler's small court; a few banners at the keep; guards only where a ruler sends them; 7 to 21% of lines speak of the ruler |
+| Village, farm, mill, mine | no ruler's banner, almost no guard, 0 to 6% of lines about a ruler; ownership is the households' and the shop's |
+| Camp, outpost, fort | whoever is there: a garrison's banners and gear at a fort, a camp's own people and whether they attack |
+
+Where several bodies have a hand, the call says which shows where: a quarter or a hall each (a faction's seat in a
+city's quarter, the ruler's at the seat of power). A body's people follow from its strength there, as Skyrim's
+capitals and guild halls have them (the research page, "Members"): at a seat of a ruling body its heads and a few
+senior and middle-ranking people who do its work; at a faction's seat its leader, senior members and trainers; at a
+branch a head and a member or two; a presence, one or two or an agent under cover.
+
+**What the call can mean**, each delivered by the skill that owns it:
+
+1. **Banners**: the banner of the body that carries the place (`state`) and of each hall, where the banner rule
+   hangs them; no body's banner on what it does not run (`place-dressing`, Banners and signs; the `owners` check).
+2. **Its people**: the body's members and officers, in Black Marsh's own words for what they do (an elder of the
+   council, an envoy to the tribes, a warden-captain), never an office of rolls and counts (`place-people`, Members
+   of who runs it); where they work and sleep: the body's hall (`place-routines`).
+3. **Its guards**: whose they are, their faction and crime faction, their gear, and what they say: a guard says whom
+   the watch answers to and speaks the place's own law (`place-routines`; `place-stock`, the guards' issue;
+   `talk-write`, the `_guard` pool).
+4. **What people say of who runs it**: a spread of stances, each from the speaker's own faction, backstory, trade,
+   wealth and lot, as in Morrowind and Skyrim; never one line dealt to all (`talk-write`, rule 10).
+5. **How members treat the player**: a member greets a player of their own faction, a friend's or a rival's in a
+   line conditioned on the player's membership, as Skyrim's guild members do at their own hall; guards and shops
+   never turn on the player's faction (Skyrim: 0 of 437 guard lines) (`dialogue-write`, section 2).
+6. **Members' perks**: small perks at the body's own hall (a bed, a chest, a trainer, a members' door), as Skyrim's
+   guilds give; a city's services, streets and ordinary doors are never barred by faction, and a body nobody can join
+   (the Xeech-Leel) gives none (`place-routines`, Who runs it).
+7. **Hooks**: a few of the place's hooks from its runners' people, for when its minor quests are written
+   (`place-story`, Hooks of who runs it).
+
+`python -m tools.places runner <place>` checks the call is recorded and that each thing it shows is there, and
+nothing more; the `owners` check judges the banners. Both run in the draft check.
 
 ## Carrying it out
 

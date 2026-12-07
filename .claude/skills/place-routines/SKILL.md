@@ -180,6 +180,25 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
   the public (a healer's hall, a mage's room), as Skyrim's court wizards do; a trainer of a school teaches where they
   work.
 
+## Who runs it: officers, guards and members' doors
+
+The design's call on who runs the place (`place-design`, Who runs it) sets which bodies have people here; this
+section sets where they work and sleep.
+
+- **Officers at their hall.** A body's members (place-people, Members of who runs it) work by day in the hall the
+  design gives it, as a jarl's court sits in the longhouse, and sleep in its quarters where the hall has beds,
+  else at home; its head is in the hall through its open hours.
+- **Guards are whose the record says.** The place's guards are the `guards` body's people (`guard_body` in the
+  people source); they share the one guard faction and the place's crime faction (The law, below), wear its issue
+  (`place-stock`, the guards' issue) and say whom they answer to in the `_guard` pool (talk-write, rule 10). Where a
+  hall has its own wardens (a council's house by night), they are of the place's guard faction and stand at the
+  hall.
+- **Members' doors and beds, small.** A body's own hall may give its members a perk, as Skyrim's guild halls do: a
+  bed or a chest owned by the faction (its members may use them, anyone else is trespassing or stealing), an inner
+  door locked with a key its members are given. Only the hall's inner rooms: the hall's front door, the city's
+  streets, its shops, inns, temples and every ordinary door stay open to everyone, whatever the player's factions. A
+  body the player cannot join owns its rooms and things for its own people, and gives the player no perk.
+
 ## Indoors by kind of place
 
 Buildings are worth entering because people work and live in them. Skyrim's measure is in

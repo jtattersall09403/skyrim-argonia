@@ -26,7 +26,10 @@ memory (`tools/places/heavy_lock.py`):
    check run.
 2. `python3 -m tools.places seat <place_id>`: 0 refs moved. `python -m tools.places character <place_id>`: ok (the
    record's idea, conflict and arrival, news tellers, services by size, ties across households; a failure goes to
-   `place-plan` for the notes, `place-people` for news and ties).
+   `place-plan` for the notes, `place-people` for news and ties). `python -m tools.places runner <place_id>`: ok (the
+   design's call on who runs it is recorded and each thing it shows is there; a failure goes to `place-design` for
+   the call, `place-research` for the influences, `place-people` for members, `talk-write` for lines), and the
+   banners by `python -m tools.places owners <place_id>` (`place-dressing`).
 3. Correct the record's radius to what was built: `place.json` `radius_m` into the research record's
    `footprint_radius_m`, then `python3 -m tools.newworld.refresh`: the tables, the story digest and the story explorer, in order; it says
    what changed (commit it by path); the story explorer and the Atlas are republished by the lead after the landing, never here.

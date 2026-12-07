@@ -332,6 +332,7 @@ def build() -> db.World:
             w.insert("place_alias", place_id=p["id"], alias=al["alias"],
                      source_id=source(src["kind"], src["title"], src.get("locator"), src.get("url")) if src else None)
         write_notes(w, "place", p["id"], r, source)
+        w.insert_many("place_influence", place_influences(p["id"], r))
         w.insert_many("place_give", place_gives(p["id"], r, give_kinds))
         for need in r.get("terrain_needs", []):
             w.insert("place_terrain_need", place_id=p["id"], terrain_need_id=need["id"], radius_m=need["radius_m"],
@@ -412,6 +413,33 @@ def place_gives(pid: str, r: dict, kinds: dict[str, dict]) -> list[dict]:
             raise ValueError(f"{pid}: give {i} ({kind}): only a nearby fight names a spot")
         rows.append({"place_id": pid, "seq": i, "give_kind_id": kind, "detail": g["detail"].strip(), "count": count,
                      "reward_kind_id": reward, "setting": setting, **spot})
+    return rows
+
+
+INFLUENCE_ROLES = ("state", "governs", "guards", "hall", "presence")
+
+
+def place_influences(pid: str, r: dict) -> list[dict]:
+    """Rows of `place_influence` from a research record's `influences`: who has a hand in the place, each with its
+    role, plain words, the spaces it runs (a hall, a quarter), its tier and its source. 'none' is a body only as the
+    one who governs (nobody runs the place)."""
+    rows = []
+    for i, f in enumerate(r.get("influences") or []):
+        faction, role = (f.get("faction") or "").strip(), f.get("role")
+        if not faction:
+            raise ValueError(f"{pid}: influence {i}: no faction")
+        if role not in INFLUENCE_ROLES:
+            raise ValueError(f"{pid}: influence {i}: role {role!r} is not one of {INFLUENCE_ROLES}")
+        if faction == "none" and role != "governs":
+            raise ValueError(f"{pid}: influence {i}: 'none' only governs (nobody runs the place)")
+        if not (f.get("what") or "").strip() or not (f.get("source") or "").strip():
+            raise ValueError(f"{pid}: influence {i} ({faction}): plain words (what) and a source are required")
+        spaces = f.get("spaces") or []
+        if role == "hall" and not spaces:
+            raise ValueError(f"{pid}: influence {i} ({faction}): a hall names its spaces")
+        rows.append({"place_id": pid, "ord": i, "faction": faction, "role": role, "what": f["what"].strip(),
+                     "spaces": " ".join(spaces) or None, "statement_tier_id": f.get("tier", "EXTRAPOLATED"),
+                     "source": f["source"].strip()})
     return rows
 
 

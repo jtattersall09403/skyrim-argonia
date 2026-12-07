@@ -232,6 +232,22 @@ CREATE TABLE "place_alias" (
   PRIMARY KEY ("place_id", "alias")
 );
 
+-- Who has a hand in a place, one row per body and role (research `influences`): the body whose banner the place
+-- carries (state), who decides day to day (governs; faction 'none' when nobody runs it), whose people man its watch
+-- (guards), a body's own hall or part of the place (hall, with its spaces), a body present without running anything
+-- (presence). A place with no rows has not had its runner recorded yet.
+CREATE TABLE "place_influence" (
+  "place_id" TEXT NOT NULL REFERENCES "place"("id"),
+  "ord" INTEGER NOT NULL,
+  "faction" TEXT NOT NULL,               -- the body's plain name as faction-banners.json writes it, or 'none'
+  "role" TEXT NOT NULL CHECK ("role" IN ('state', 'governs', 'guards', 'hall', 'presence')),
+  "what" TEXT NOT NULL,                  -- plain words: what its hand in the place is
+  "spaces" TEXT,                         -- space ids of the place it runs, space-separated (a hall, a quarter)
+  "statement_tier_id" TEXT NOT NULL REFERENCES "statement_tier"("id"),
+  "source" TEXT NOT NULL,                -- the lore page and section, or the owner's ruling
+  PRIMARY KEY ("place_id", "ord")
+);
+
 -- Researched prose about a place, one row per aspect.
 CREATE TABLE "place_note" (
   "place_id" TEXT NOT NULL REFERENCES "place"("id"),
