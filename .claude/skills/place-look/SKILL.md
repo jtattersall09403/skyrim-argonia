@@ -119,7 +119,10 @@ how to tell the viewer from a real fault in one step; a question marked for the 
 1. `overview`, `probe --all` and `measure`; the measure table's flags are the fault list to start from. A probe
    fault seen to be the source's own arrangement and reading as built (posts on roots, a span's end on a deck) is
    accepted in `place.json` `draft.accepted_faults` `[{id, fault, why}]`: listed apart, drawn without red.
-2. For each fault a `section` through it; `pick` anything in the image the probe did not name.
+2. For each fault a `section` through it; `pick` anything in the image the probe did not name. A fault seen in a
+   game still is found from the still's own stand: `at <x,y,z> --stand <the still's pos, eye 120 up> --plain`, then
+   `pick` at the fault's pixel; the answer's `ground` is the world point to cure, never a point guessed from the
+   still.
 3. `snapshot <name>`; act with a hand and its `--view`: `move <thing> dx dy dz`, `turn <thing> deg`, `tilt <piece> deg` (about its own across axis, front end down) and `roll <piece> deg` (about its own length), `sink <thing>
    [units | --until-feet-buried [--depth 8] [--force]]` (the mesh's feet go that deep; over 200 is refused without --force), `delete <thing>`, `duplicate <thing> [dx dy] --why "<why>"`, `swap <piece> <base> [--same] --why "<why>"` (the piece's model changed for another held base, keeping its id, pose, owner and seat, its new mesh's underside where the old one's was; the session's views draw it as its new model at once, so swap, look and decide in one sitting and commit only what you keep; the answer lists what the new mesh cuts into: `place-adapt`, the swap pass), `place <base> <x,y[,z]> [--rot deg] [--above dz [--on surface|ground]] [--radius r] [--within <id>] --why "<why>"` (one piece of any base, of its own kind; a marker or furniture `--above` sits on the walked surface of a deck or platform over the ground there, `--on ground` for the terrain under it; a sound marker (a SOUN, drawn as a green bulb with a ring where it falls silent) takes `--radius` to be heard nearer or farther than its sound's own; `--within` the thing it rests in: an egg in its nest or pool, a basket on a stall), `flush <base> <target ref> <heading deg | x,y[,z]> [--height h | --roof [--along d]] [--scale s] [--sink d] [--roll deg] [--face +y|-y|+x|-x] --why "<why>"` (a window into a mud wall, a sign or hanging onto a wall or post, a chimney onto a roof: a ray from outside at the target's floor plus `--height`, aimed at its centre from the heading or the point, strikes the target's real triangles; the piece's face (its model +y unless `--face`) turns along the normal there, stays as upright as the face allows, so a wall leaning in tilts it back with it, turns `--roll` about the normal, and its back goes `--sink` into the surface; `--roof` casts straight down at the point or `--along` units out on the heading, stands the piece upright turned `--roll`, its underside at the lowest roof under its footprint less `--sink`; the answer prints the hit, the normal and what was struck; "no hit" when nothing is struck, refused naming the other ref when that is struck first), `steps <deck,
    structure, walkway or door> <point or thing>`, `land <x,y> <radius> <dz> --why "<why>"` (raise or lower the ground
@@ -173,7 +176,9 @@ blocker, and its plan view is framed on its furnishing with what roofs it left o
 3. `in <room> at <thing> --eye` for what a player sees; `in <room> walk door <thing>` from the way in.
 4. The hands work there as outside; a copy keeps its height.
 5. `python -m tools.places interiors <place> check --space <room> --session`: floaters, hard things cut into
-   another or into a wall, loose things alone, ruled rows, scale against the rule, furniture half on a rug, books
+   another or into a wall, loose things alone, ruled rows, scale against the rule, picked-up things sunk into a
+   table, shelf or wall's collision (thrown: the game pushes them out to the floor at cell load, though the studio
+   draws them in place; lift them clear), furniture half on a rug, books
    doubled or too many, more than two tapestry designs and kit pieces off the grid, of what the hands placed, moved
    or swapped (`--all` reads the source's own too); `interiors <place> alike` for rooms that are near copies
    (`place-rooms`).

@@ -126,7 +126,10 @@ A room fits the building it is behind, judged early, once its shell is chosen an
 
 - **Made of what the outside is made of.** A cracked-mud house opens on mud walls, a plank hall on planks, a reed
   hut on reed: the shell is chosen for its material as much as its plan, and a shell of another material is never
-  carried behind a door.
+  carried behind a door. A furnished timber hall already carried behind a mud door is faced inside, wall by wall,
+  with the mud facings (`ArgoniaOwn.esp:000A29`, `000A2A`: King of the Murkmire's plank wall panels in the towers'
+  cracked mud, timber battens kept), swapped for its plank facings by `swap`; its posts, beams and vault stay timber,
+  as the towers' trim rings are.
 - **Windows agree.** Outside and room agree wall by wall: a window seen outside is a window in the room's matching
   wall, and a room's window is a lit pane in its wall, never the sky let in. A room with no window outside has none
   inside and is lit by its fixtures.

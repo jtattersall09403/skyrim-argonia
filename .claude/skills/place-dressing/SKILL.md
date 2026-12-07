@@ -29,6 +29,10 @@ baseline carried from the source (its lights with fixtures, its lanterns, its co
   (or tap a wall when adding one) puts its back on the wall's real face, turned to face out, seated on that wall.
 - Every glow has a fixture in view and every fixture glows: a lit shell, a white streak on a post or a glow at a
   wall's foot with no lamp or fire is a light to move onto its fixture or take out.
+- A light shaft (`FXAmbBeam*`, a sunbeam through mist) hangs as Skyrim hangs it: its origin is its bright top, at
+  the opening or the canopy, and its faded foot reaches the ground (`probe` gives the foot's height over the ground:
+  raise the shaft until it is 0). One sunk with its origin near the ground puts its bright core at eye level, a white
+  glare with no source. The studio does not draw it (`look undrawn`): place it by the probe and judge it in the game.
 - Daylight in a room comes through a window the player sees: a lit pane in the wall, with its window light; a room
   with no opening (a mud dome, a root cave) is lit by its fixtures alone.
 - The mud hut's amber panes (`MudHutWindow01`, `MudHutWindow02`) carry a back-light map and glow by day as by night:

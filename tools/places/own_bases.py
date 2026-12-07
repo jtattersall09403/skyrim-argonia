@@ -201,6 +201,18 @@ STATICS[MUD_DOME] = {"edid": "ArgoniaMudDome", "copy": "Black Marsh.esm:1CE8FC",
                      "model": "architecture/phitt/stronghold/dome.nif", "bounds": [[-640, -640, -256], [640, 640, 328]],
                      "swaps": [["Objekt01:4", 2, TIMBER], ["Objekt01:3", 3, MUD_CRACKED], ["Objekt01:2", 4, MUD_CRACKED],
                                ["Objekt01:1", 5, TIMBER]]}
+# Mud wall facings for a room inside a mud house: King of the Murkmire's two plank wall panels (a stockade scaffold
+# top stood on its edge) with the siding in the towers' cracked mud and the battens kept in timber, so a hall whose
+# shell is planks reads from inside as the mud tower it stands in.
+MUD_FACING, MUD_FACING_B = f"{PLUGIN}:000A29", f"{PLUGIN}:000A2A"
+STATICS[MUD_FACING] = {"edid": "ArgoniaMudFacing01", "copy": "King of the Murkmire.esp:0158D7", "own": True,
+                       "model": "argonia/stockades/stockadescaffoldtop0sided01.nif",
+                       "bounds": [[-125, -131, -15], [123, 131, 4]],
+                       "swaps": [["StockadeScaffoldTop0Sided01:1 - L2_Accessories:1", 1, MUD_CRACKED]]}
+STATICS[MUD_FACING_B] = {"edid": "ArgoniaMudFacing02", "copy": "King of the Murkmire.esp:0158D8", "own": True,
+                         "model": "argonia/stockades/stockadescaffoldtop0sided01b.nif",
+                         "bounds": [[-125, -131, -8], [123, 131, 4]],
+                         "swaps": [["StockadeScaffoldTop0Sided01B:1", 0, MUD_CRACKED]]}
 REPLACES = {s["copy"]: k for k, s in STATICS.items() if not s.get("own")}
 
 

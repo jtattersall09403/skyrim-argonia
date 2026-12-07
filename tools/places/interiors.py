@@ -28,6 +28,10 @@ Furnishing and clutter): what a hand pass inside a room must leave true, measure
 - SCALED: a piece at a scale a hand may not give it: a thing a player picks up is never scaled (dropped again it
   comes back at 1), nor a crate, barrel or chest (standard sizes); furniture 0.9 at least, a basket or urn 0.9 to 1.1,
   a sack 0.75 at least.
+- THROWN: a thing a player picks up whose collision, at the size the game simulates it (scale 1, whatever its ref
+  says), sinks more than SUNK units into the collision of a fixed piece (a table top, a shelf board, a wall): the game
+  pushes it out at cell load and it lands on the floor, knocking what stands beside it. The studio draws it where it
+  was put, so only this measure finds it.
 - A STRADDLE is furniture or a container standing partly on a rug and partly beside it (its lowest cells, the feet
   it stands on, part inside the rug's outline): a piece stands wholly on a rug or wholly off it.
 - BOOKS: two copies of one book in a room, or more than three books in a room that is no bookseller's, library,
@@ -52,6 +56,7 @@ import sys
 from collections import Counter
 
 BLEED = 8.0        # a hard thing cut this deep into another is a bleeder
+SUNK = 3.0         # a picked-up thing's collision this deep in a fixed piece's is thrown out by the game
 NEAR = 72.0        # a loose thing this close to a wall, furniture or structure stands against it (about a metre)
 CLUSTER = 96.0     # loose things this close together are one group
 GROUP = 3          # a group this big reads as kept together
@@ -375,6 +380,80 @@ def scaled(pieces: list[dict], types: dict[str, str]) -> list[dict]:
     return out
 
 
+def _tri_z(T, x: float, y: float):
+    """The heights at (x, y) of the triangles T (n, 3, 3) whose plan covers it."""
+    import numpy as np
+    a, e1, e2 = T[:, 0], T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]
+    den = e1[:, 0] * e2[:, 1] - e2[:, 0] * e1[:, 1]
+    ok = np.abs(den) > 1e-9
+    d = np.where(ok, den, 1.0)
+    px, py = x - a[:, 0], y - a[:, 1]
+    u, w = (px * e2[:, 1] - e2[:, 0] * py) / d, (e1[:, 0] * py - px * e1[:, 1]) / d
+    ins = ok & (u >= 0) & (w >= 0) & (u + w <= 1)
+    return (a[:, 2] + u * e1[:, 2] + w * e2[:, 2])[ins]
+
+
+def _world_tris(tris, m, unscale: bool = False):
+    import numpy as np
+    M = np.asarray(m, float)
+    R = M[:3, :3] / (_scale({"m": m}) if unscale else 1.0)
+    return (np.asarray(tris, float).reshape(-1, 3) @ R.T + M[:3, 3]).reshape(-1, 3, 3)
+
+
+def thrown(pieces: list[dict], types: dict[str, str], coll=None, sunk: float = SUNK) -> list[dict]:
+    """Picked-up things the game throws off at cell load: the thing's collision at scale 1 (the game simulates a moving
+    body at its model's size) has a bottom point more than `sunk` under the collision top of a fixed piece below it,
+    within that piece's plan. `coll(model)` gives a model's solid collision triangles (seat._collision_tris).
+    [{id, edid, into, into_edid, depth}]."""
+    if coll is None:
+        from tools.places.seat import _collision_tris as coll
+    cache: dict = {}
+
+    def tris(p, unscale):
+        m = p.get("model") or ""
+        if m not in cache:
+            try:
+                cache[m] = coll(m)
+            except Exception:  # noqa: BLE001 - an unreadable model has no collision to judge
+                cache[m] = None
+        t = cache[m]
+        return None if t is None or not len(t) else _world_tris(t, p["m"], unscale)
+
+    loose = [p for p in pieces if types.get(p.get("base"), "") in PICKUP_TYPES]
+    fixed = [p for p in pieces if types.get(p.get("base"), "") not in PICKUP_TYPES and p.get("kind") in FIXED_KINDS]
+    fw = {}
+    out = []
+    for p in loose:
+        t = tris(p, True)
+        if t is None:
+            continue
+        v = t.reshape(-1, 3)
+        lo, hi = v.min(0), v.max(0)
+        bottom = v[v[:, 2] < lo[2] + 1.0]
+        best = None
+        for q in fixed:
+            if q["id"] not in fw:
+                fw[q["id"]] = tris(q, False)
+            w = fw[q["id"]]
+            if w is None:
+                continue
+            qv = w.reshape(-1, 3)
+            qlo, qhi = qv.min(0), qv.max(0)
+            if (qlo[:2] > hi[:2]).any() or (qhi[:2] < lo[:2]).any() or qlo[2] > hi[2] or qhi[2] < lo[2]:
+                continue
+            for b in bottom:
+                zs = _tri_z(w, b[0], b[1])
+                zs = zs[(zs > b[2]) & (zs < hi[2] + 1.0)]   # a face of q over the thing's foot, not one far above it
+                if len(zs):
+                    d = float(zs.max() - b[2])
+                    if d > sunk and (best is None or d > best[1]):
+                        best = (q, d)
+        if best:
+            out.append({"id": p["id"], "edid": p.get("edid"), "into": best[0]["id"], "into_edid": best[0].get("edid"),
+                        "depth": round(best[1], 1)})
+    return out
+
+
 def books(pieces: list[dict], types: dict[str, str], room_name: str = "") -> list[dict]:
     """A book shelved twice in one room (books are content: a second copy is a decoration), and more than HOME_BOOKS
     books in a room that is no bookseller's, library, study or temple. [{base, edid, count, rule}]."""
@@ -642,6 +721,7 @@ def check_space(sc, mine: set | None = None) -> dict:
     name = ((getattr(sc, "info", None) or {}).get("name") or "") if sc.space != "exterior" else ""
     sz, st = scaled(sc.pieces, types), straddles(sc.pieces)
     room = sc.space != "exterior"
+    tw = thrown(sc.pieces, types) if room else []
     bk = books(sc.pieces, types, name) if room else []
     hg = hangings(sc.pieces) if room else []
     og = off_grid(sc.pieces) if room else []
@@ -653,6 +733,7 @@ def check_space(sc, mine: set | None = None) -> dict:
         ln = [x for x in ln if x["id"] in mine]
         rw = [x for x in rw if set(x["ids"]) & mine]
         sz = [x for x in sz if x["id"] in mine]
+        tw = [x for x in tw if x["id"] in mine or x["into"] in mine]
         st = [x for x in st if x["id"] in mine or x["rug"] in mine]
         hand_bases = {p["base"] for p in sc.pieces if p["id"] in mine}
         bk = [x for x in bk if x["base"] in hand_bases or (x["base"] is None and hand_bases & {p["base"] for p in sc.pieces if types.get(p["base"]) in ("Book", "BOOK")})]
@@ -661,10 +742,10 @@ def check_space(sc, mine: set | None = None) -> dict:
     north = any(re.search(r"northmarker", p.get("edid") or "", re.I) for p in sc.pieces)
     return {"space": sc.space, "pieces": len(sc.pieces), "over_refs": room and len(sc.pieces) > REFS_P90,
             "north_marker": north if room else None, "floaters": floats, "bleeders": bl, "lone": ln, "rows": rw,
-            "scaled": sz, "straddles": st, "books": bk, "hangings": hg, "off_grid": og, "lights": cl, "outside": ot}
+            "scaled": sz, "thrown": tw, "straddles": st, "books": bk, "hangings": hg, "off_grid": og, "lights": cl, "outside": ot}
 
 
-FAULTS = ("floaters", "bleeders", "lone", "rows", "scaled", "straddles", "books", "hangings", "off_grid", "lights",
+FAULTS = ("floaters", "bleeders", "lone", "rows", "scaled", "thrown", "straddles", "books", "hangings", "off_grid", "lights",
           "outside")
 
 
