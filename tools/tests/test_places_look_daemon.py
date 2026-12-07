@@ -157,3 +157,33 @@ def test_a_daemon_leaves_when_its_code_changes_so_no_old_warning_outlives_a_land
     assert daemon.why_leave(d, now, now, tmp_path) is None
     f.write_text("changed")
     assert "code changed" in daemon.why_leave(d, now, now, tmp_path)
+
+
+def test_the_daemon_asks_the_machines_memory_admission_for_its_life(monkeypatch, tmp_path):
+    from tools.places import heavy_lock
+    kinds = []
+
+    class Held:
+        def __enter__(self):
+            kinds.append("in")
+
+        def __exit__(self, *a):
+            kinds.append("out")
+
+    monkeypatch.setattr(heavy_lock, "heavy_lock", lambda kind="x": (kinds.append(kind), Held())[1])
+    monkeypatch.setattr(daemon, "LOOK_OUT", tmp_path)
+    monkeypatch.setattr(daemon, "PIDF", tmp_path / "pid")
+
+    def stop(self):
+        raise RuntimeError("stop before the server starts")
+
+    monkeypatch.setattr(daemon.Daemon, "start_server", stop)
+    monkeypatch.setattr(daemon.Daemon, "stop", lambda self: None)
+    monkeypatch.setattr(daemon, "code_stamp", lambda: "c")
+    monkeypatch.setattr(daemon, "data_out", lambda: tmp_path)
+    monkeypatch.setattr(daemon, "own_out", lambda a, b: tmp_path)
+    try:
+        daemon.serve()
+    except RuntimeError:
+        pass
+    assert kinds == ["look daemon", "in", "out"]

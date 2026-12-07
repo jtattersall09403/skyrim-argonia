@@ -5,6 +5,7 @@
                                                     write DIR/index.html (the dashboard, data inline) and print the
                                                     publish call
     python3 tooling/projection.py --dry-run          recompute and print the estimate; write nothing
+    python3 tooling/projection.py --gap              print every piece of work with no fix started yet; write nothing
 
 No hand input: every number comes from the place fault ledgers (newworld/places/*/walk-faults.jsonl), the place time
 logs (timelog.jsonl), the owner items ledger and its git history (docs/owner-items.jsonl), the job records
@@ -36,7 +37,7 @@ START = dt.datetime(2026, 12, 2, 19, 49, tzinfo=dt.timezone.utc).timestamp()   #
 SLUG = "6e2b67f7-82be-4394-b96e-06113fae2e48"   # the dashboard artifact: claude.ai/artifact/Ec3YujQ2pMJWzx9W79mAf9
 TAIL_STEPS = ("making the far landscape, once, at the very end", "making the SKSE plugin and the quests into game files",
               "the full test of the game files", "the last update of the play machine",
-              "confirmations on the issues", "the Atlas and story explorer pages")
+              "telling you on each issue what was done", "the Atlas and story explorer pages")
 # Reference class (planning fallacy: people finish later than they forecast; Buehler 1994, Flyvbjerg 2006): the
 # typical software or project forecast slips by a factor near 1.5, so the prior on the finish drift k (hours the
 # projected finish moves per hour that passes) is centred on 1 - 1/1.5 = 0.33. Its sd is 1.0, weak against the
@@ -199,6 +200,7 @@ def load_items(repo: Path) -> list[dict]:
             if r.get("kind") != "item" or r.get("issue") != ISSUE:
                 continue
             it = items.setdefault(r["k"], {"k": r["k"], "item": r["item"], "added": START, "done": None})
+            it["state"], it["commit"] = r.get("state"), r.get("commit") or ""
             if r.get("confirmed_at"):
                 c = ts(r["confirmed_at"])
                 it["done"] = c if it["done"] is None else min(c, it["done"])
@@ -323,11 +325,17 @@ def load_pile(repo: Path = ROOT) -> dict:
     for g in d.get("groups", []):
         for x in g["each"]:
             sub = lambda s: s.replace("{x}", x).replace("{label}", g.get("labels", {}).get(x, x))
+            fixes = [sub(s["id"]) for s in g["steps"] if not s.get("check") and not s.get("owner")]
             for s in g["steps"]:
+                if s.get("owner"):
+                    continue                  # the owner's own act: never an item of the pile
                 items.append({"id": sub(s["id"]), "what": sub(s["what"]), "category": s.get("category", g["category"]),
                               "like": s.get("like"), "scale": s.get("scale"),
                               "count": g.get("counts", {}).get(x),
-                              "done_by": {k: sub(v) for k, v in (s.get("done") or {}).items()}})
+                              "done_by": {k: sub(v) for k, v in (s.get("done") or {}).items()},
+                              "check": bool(s.get("check")),
+                              "needs": [f for f in fixes if f != sub(s["id"])] if s.get("check") else [],
+                              "faults": {k: sub(v) for k, v in (s.get("faults") or {}).items()}})
     items += ask_items(repo)
     dropped = dropped_items(repo)
     items = [i for i in items if i["id"] not in dropped]
@@ -345,6 +353,7 @@ def dropped_items(repo: Path) -> set[str]:
 
 
 ASKS = "docs/asks.jsonl"
+# the steps after `landed` are the look at a fix already made: open, they count as fixed and ready to check
 ASK_STEPS = {"landed": ("finished and in the shared copy of the project", None),
              "deployed": ("in the game (the play machine updated)", "with_deploy"),
              "seen": ("seen in the game by an agent walking it by hand", "per_check")}
@@ -377,9 +386,11 @@ def ask_items(repo: Path) -> list[dict]:
             continue
         for st in a["steps"]:
             what, like = ASK_STEPS[st]
+            check = st != "landed"
             out.append({"id": f"ask:{a['slug']}:{st}", "what": f"ask: {a['title']} ({what})", "category": "ask",
                         "like": like, "scale": None, "count": None, "done_by": {},
-                        "added": ts(a["at"]) if a.get("at") else None})
+                        "check": check, "needs": [f"ask:{a['slug']}:landed"] if check and "landed" in a["steps"] else [],
+                        "faults": {}, "added": ts(a["at"]) if a.get("at") else None})
     return out
 
 
@@ -592,8 +603,26 @@ def beta_q(a: float, b: float, qs: tuple, seed: int = 7) -> list[float]:
     return [quantile(s, q) for q in qs]
 
 
-def lanes(chains: list[float], n: int = 2) -> float:
-    """Longest of n parallel lanes when the place chains are dealt longest first (at most two place agents run)."""
+def place_lanes() -> int:
+    """How many places are worked at once: as many as the machine's memory holds side by side, never a fixed count:
+    (total memory less the heavy admission's reserve) over the measured peak of a place build (tools/places/heavy_lock
+    estimates), at least one. ARGONIA_PLACE_LANES gives the number (tests)."""
+    if os.environ.get("ARGONIA_PLACE_LANES"):
+        return max(1, int(os.environ["ARGONIA_PLACE_LANES"]))
+    try:
+        sys.path.insert(0, str(ROOT))
+        from tools.places import heavy_lock as hl
+        total = next(int(r.split()[1]) * 1024 for r in Path("/proc/meminfo").read_text().splitlines()
+                     if r.startswith("MemTotal:"))
+        need = hl.estimate(hl.lock_dir(), "place build") or hl.UNMEASURED_GB * hl.GB
+        return max(1, int((total - hl.RESERVE) // need))
+    except (ImportError, OSError, StopIteration, ValueError):
+        return 1
+
+
+def lanes(chains: list[float], n: int | None = None) -> float:
+    """Longest of n parallel lanes when the place chains are dealt longest first (n: place_lanes())."""
+    n = n or place_lanes()
     ls = [0.0] * n
     for c in sorted(chains, reverse=True):
         ls[ls.index(min(ls))] += c
@@ -741,16 +770,73 @@ def bottom_up(t: float, faults, worklog, items, jobs, stills, pile_its=(), roles
         "by_cat": by_cat, "unestimated": unest, "samples": samples, "item_hours": item_h,
         "parts": {"place loop": round(loop_c, 2), "items": round(items_h, 2), "pile": round(pile_h, 2),
                   "tail": round(tail_h, 2),
-                  "chains": dict(dominant)},
+                  "chains": dict(dominant), "lanes": place_lanes()},
     }
+
+
+# ---- fixed and ready to check, or a fix still owed ---------------------------------------------------------------
+
+OWED = ("open", "reopened")      # a fault row in these states still owes its fix
+
+
+def owner_rows(faults) -> dict[str, list[dict]]:
+    """The fault rows of each owner item ('118.22'), from the rows' owner_item field."""
+    by: dict[str, list[dict]] = {}
+    for r in faults:
+        if r.get("owner_item"):
+            by.setdefault(str(r["owner_item"]), []).append(r)
+    return by
+
+
+def pile_fixed(i: dict, t: float, done_at: dict, faults) -> bool:
+    """An open pile item is fixed and ready to check at t when it is the look in the game at work already made (a
+    'check' step), every other step for the same thing is done by t, and no fault row it names is open or reopened."""
+    if not i.get("check"):
+        return False
+    if any(n in done_at and not (done_at[n] and done_at[n] <= t) for n in i.get("needs", ())):
+        return False
+    want = i.get("faults") or {}
+    return not (want and any(all(r.get(k) == v for k, v in want.items()) and state_at(r["events"], t) in OWED
+                             for r in faults))
+
+
+def item_fixed(i: dict, t: float, rows: dict) -> bool:
+    """An open owner item is fixed and ready to check at t when its fault rows are all cured or seen (none open or
+    reopened); one with no fault rows, when a fix of it is recorded (its commit) and it was not withdrawn."""
+    linked = [s for s in (state_at(r["events"], t) for r in rows.get(f"{ISSUE}.{i.get('k')}", [])) if s]
+    if linked:
+        return not any(s in OWED for s in linked) and any(s in ("cured", "seen") for s in linked)
+    return bool(i.get("commit")) and i.get("state") == "doing"
+
+
+def place_label(p: str) -> str:
+    return p.replace("-", " ").capitalize()
+
+
+def gap(t: float, faults, items, pits) -> list[dict]:
+    """Every open piece of work at t with its fix still owed (not done, not fixed and ready to check), by name: the
+    owner's items, the pile's items, the place fault rows, then the last steps."""
+    done_at = {i["id"]: i["done"] for i in pits if "id" in i}
+    rows = owner_rows(faults)
+    out = [{"category": i.get("category", "tools"), "what": f"Issue {ISSUE}, item {i['k']}: {i['item']}"}
+           for i in items if i["added"] <= t and not (i["done"] and i["done"] <= t) and not item_fixed(i, t, rows)]
+    out += [{"category": i["category"], "what": i["what"]} for i in pits
+            if i["added"] <= t and not (i["done"] and i["done"] <= t) and not pile_fixed(i, t, done_at, faults)]
+    out += [{"category": "place", "what": f"{place_label(r['place'])} {r.get('id', '')}: {r.get('what', '')}".strip()}
+            for r in faults if state_at(r["events"], t) in OWED]
+    out += [{"category": "chain", "what": f"{s} (waits for everything else)"} for s in TAIL_STEPS]
+    return out
 
 
 # ---- (a) scope and done over time --------------------------------------------------------------------------------
 
 def curve(t0: float, t1: float, faults, items, step: float = 1800, pile_its=(), roles=None) -> list[dict]:
-    """Work known, done and fixed-waiting over time, in all and by category (each piece counts one)."""
+    """Work known, done and fixed-waiting over time, in all and by category (each piece counts one). Fixed and
+    waiting: a fault row cured, an owner item whose fix is made, a pile item that is only the look at work made."""
     roles = roles or {}
     fcat, tcat = roles.get("faults", "place"), roles.get("tail", "chain")
+    done_at = {i["id"]: i["done"] for i in pile_its if "id" in i}
+    rows = owner_rows(faults)
     out, t = [], t0
     while True:
         by: dict[str, dict] = {}
@@ -767,10 +853,12 @@ def curve(t0: float, t1: float, faults, items, step: float = 1800, pile_its=(), 
                 add(fcat, 1, s in ("seen", "not-a-fault", "void"), s == "cured")
         for i in items:
             if i["added"] <= t:
-                add(i.get("category", "tools"), 1, bool(i["done"] and i["done"] <= t))
+                d = bool(i["done"] and i["done"] <= t)
+                add(i.get("category", "tools"), 1, d, not d and item_fixed(i, t, rows))
         for i in pile_its:
             if i["added"] <= t:
-                add(i["category"], 1, bool(i["done"] and i["done"] <= t))
+                d = bool(i["done"] and i["done"] <= t)
+                add(i["category"], 1, d, not d and pile_fixed(i, t, done_at, faults))
         add(tcat, len(TAIL_STEPS))
         tot = {k: sum(b[k] for b in by.values()) for k in ("scope", "done", "fixed")}
         out.append({"t": t, **tot, "by": by})
@@ -984,6 +1072,7 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
         "observed": observed(est := [{"at": iso(p["at"]), "central": p["central"], "kind": p["kind"]} for p in seq]),
         "split": split(est, faults, items),
         "units": units_at(now, faults, items),
+        "gap": gap(now, faults, items, pits),
     }
 
 
@@ -1069,10 +1158,18 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", help="folder for index.html")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--gap", action="store_true", help="print each piece of work with no fix started yet; write nothing")
     ap.add_argument("--now", help="ISO time to compute at (tests)")
     a = ap.parse_args(argv)
     now = ts(a.now) if a.now else dt.datetime.now(dt.timezone.utc).timestamp()
     d = compute(now)
+    last = d["curve"][-1]
+    if a.gap:
+        print(f"known {last['scope']}, done {last['done']}, fixed and ready to check {last['fixed']}, "
+              f"no fix started yet {len(d['gap'])}")
+        for g in d["gap"]:
+            print(f"  [{g['category']}] {g['what']}")
+        return 0
     c = d["calibrated"]
     print(f"spent {d['spent_h']:.1f} h; left (calibrated) {c['p50']} h, 50% {c['p25']}-{c['p75']}, "
           f"90% {c['p5']}-{c['p95']}; bottom-up {d['bottom_up']['central']} h; burn {c['burn']}")
@@ -1080,6 +1177,7 @@ def main(argv=None) -> int:
         print(f"  {k}: {v['open']} open, {v['hours']:.1f} h" + (f", {v['unestimated']} not yet estimated"
                                                                   if v["unestimated"] else ""))
     if a.dry_run:
+        print(f"no fix started yet: {len(d['gap'])} (--gap lists them)")
         return 0
     with HISTORY.open("a") as f:
         f.write(json.dumps(history_row(d)) + "\n")

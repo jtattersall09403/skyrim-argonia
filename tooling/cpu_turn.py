@@ -1,5 +1,8 @@
-"""Gates and test runs take turns for the machine's processors: at most SLOTS at once (the build machine has four
-cores; a gate is one pytest process at a time, its stages run one after another, so a gate counts as one).
+"""Gates and test runs take turns for the machine's processors, admitted by measured processor room, never a count:
+a run starts when it is first in the order and either nothing is running or the busy cores now (tools/cpu_room.py,
+two reads of /proc/stat 0.3 s apart), plus 1 core for each run admitted in the last SETTLE (5) seconds whose use does
+not yet show in that reading, plus the 1 core it needs, are within the machine's cores (four on the build machine).
+A run alone always starts.
 
     with cpu_turn.turn("gate ..."):   # the old gate.py run, and every pytest run through conftest.py
 
@@ -16,8 +19,12 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
 
-SLOTS = int(os.environ.get("CPU_TURN_SLOTS", "2"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # the repo root, for tools.cpu_room
+from tools import cpu_room  # noqa: E402
+
+SETTLE = 5.0   # seconds a newly admitted run is counted as one core not yet in the processor reading
 D = os.environ.get("CPU_TURN_DIR") or os.path.expanduser("~/.argonia/locks")
 
 
@@ -75,7 +82,9 @@ def turn(what: str, poll: float = 2.0):
                 fcntl.flock(gate, fcntl.LOCK_EX)
                 running, waiting = _held("cpu.run."), _held("cpu.wait.")
                 first = min(waiting, key=order, default=me)
-                if len(running) < SLOTS and order(first) >= order(me):
+                now = time.time()
+                if order(first) >= order(me) and (
+                        not running or cpu_room.fits(sum(1 for r in running if now - r.get("at", 0) < SETTLE))):
                     _drop(wait)
                     wait = None
                     run = _file("run", {**me, "at": time.time()})

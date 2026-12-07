@@ -15,8 +15,18 @@ The unit is one piece of work: an item on #118, a fault row in a place ledger (n
 or one final step. Pieces are counted, not weighted, because only fault rows have a measured cost each; the hours come
 from the estimate below, and the chart shows only how much is known and how much is done. Scope at a time is every
 piece that existed then, so it climbs when a walk opens new rows. Done is an item marked done (its first done state in
-the ledger's git history, or its confirmation time) plus a fault row seen cured in the game. A row that is cured but
-not yet seen is "fixed" and is not done. A walk whose judgements are void (`kind: void` in
+the ledger's git history, or its confirmation time) plus a fault row seen cured in the game. The chart counts only
+what agents do and check: the owner's own confirmations are no pieces of work (a step marked `owner` in
+tooling/work_pile.json is never an item).
+
+An open piece is "fixed, ready to check" when every step before its look in the game is done, derived from the
+ledgers: a fault row cured; a pile step marked `check` (a quest's walk, a place's dialogue seen, an ask's steps after
+`landed`) once every other step of its group for the same thing is done and no fault row it names in `faults` (the
+quest whose walk found it) is open or reopened; an owner item whose fault rows are all cured or seen, or, with no
+rows, whose fix is recorded (its commit) and not withdrawn. Every other open piece owes a fix: it is the gap, listed
+by name under the chart ("No fix started yet") and by `python3 tooling/projection.py --gap`, the final steps last.
+
+A walk whose judgements are void (`kind: void` in
 `docs/projection-events.jsonl`, with its still range) gives no evidence: its seen and reopen events and the rows it
 opened are left out.
 
@@ -30,8 +40,9 @@ As of any time t, using only data that existed at t:
   percentiles. The prior Beta(2, 2) has its mean of 0.5 in the middle of the first measured shares (0.32 to 0.75).
 - Each place loops: fix the open rows (rows x m), land it, deploy its bench, retake one still per row, then expect
   r x (rows checked) back; stop when under one row is expected. Landing and bench are median green job times; the
-  still cost is the median seconds per still of the walk sessions. The place chains are dealt to two lanes, as at
-  most two place agents run at once.
+  still cost is the median seconds per still of the walk sessions. The place chains are dealt to as many places at once as
+  the machine's memory holds side by side: total memory less the heavy admission's reserve, over the measured peak of
+  a place build (`python3 -m tools.places.heavy_lock status`), never a fixed count.
 - Items: the items not done, divided by the rate at which items have been done since the start.
 - Tail: rebuild + max(LOD + SKSE, gate + quest build) + deploy + the whole walk. Each step is its longest run to green
   with red tries counted; LOD from docs/phases/nw-02 (5,208 s); a step with no timed run counts as the longest step.

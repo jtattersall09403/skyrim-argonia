@@ -33,7 +33,9 @@ GB = 2**30
 RESERVE = float(os.environ.get("ARGONIA_HEAVY_RESERVE_GB", "2.0")) * GB
 UNMEASURED_GB = 5.5   # what a kind with no measured run is taken to need: the largest peak measured of any kind
 SEED_GB = {"place build": 7.0, "seed-forms ArgoniaProvingGround": 4.4, "seed-forms ArgoniaScenes": 2.9, "place check": 1.0,
-           "build_db": 1.0}
+           "build_db": 1.0,
+           # a running look daemon's tree (studio server and headless browser) measured 3.4 GB resident, 2026-12-07
+           "look daemon": 3.4}
 HEAP_HEADROOM = 1.25   # a seed's GC heap bound is its kind's measured peak and a quarter (plugin.sh), never a round number
 STUCK_S = float(os.environ.get("ARGONIA_HEAVY_STUCK_S", "30"))
 _depth = 0

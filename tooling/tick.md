@@ -58,6 +58,16 @@ tick by cause (`python3 tooling/tick_jobs.py`). Finished work waiting more than 
 twice for any reason that is not a fault in the work, is a process fault: remove its cause at the root in that
 tick (delete the check, make the tool cure it, change the order), never retry and wait.
 
+Work nobody is on, at every tick: run `python3 tooling/projection.py --gap`, the list of every piece of known work
+with no fix made yet. Each item on it with no agent working on it gets one in that tick, briefed and started,
+unless a stated dependency stops it (it needs another item's result first: say which) or a resource limit read at
+that moment does: free memory (`free -g`), processor load (`uptime`) and what the machine's admission is running
+and holding back (`python3 -m tools.places.heavy_lock status`). Start as much at once as those measurements
+allow; never hold work back by a count of agents or jobs. Heavy steps and the look daemon wait for their measured
+memory by themselves, and test runs and headless renders for processor room, so a started agent queues safely
+rather than running the machine out. Say in the tick's reply how many gap items were started and, for each one
+left, its dependency or the measurement that held it.
+
 Lost work, at every tick, by count: `python3 tooling/tick_jobs.py --lost` lists, since the last tick and over the
 last 24 hours, every run whose result was not used: thrown away, voided, refused before it judged anything, failed
 for a cause outside the change it was testing, or run again on the same inputs; and every piece of work undone or

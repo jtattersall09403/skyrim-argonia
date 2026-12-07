@@ -256,7 +256,7 @@ class Daemon:
             self.stamps = {**getattr(self, "stamps", {}), place: stamp}
         from tools.browser_slots import browser_slot
         from tools.places.look import verbs
-        with browser_slot(f"look {place} {verb}"):   # at most a few software-rendered browsers work at once
+        with browser_slot(f"look {place} {verb}"):   # admitted by the machine's measured processor room
             out = verbs.run(self, place, sess, verb, args)
         out["ms"] = round((time.time() - t0) * 1000)
         out["drew"] = drew_of(self, place)
@@ -430,6 +430,9 @@ def answer(d, conn) -> str | None:
 
 
 def serve() -> int:
+    """Admitted by the machine's measured memory (heavy_lock, kind "look daemon": its server and browser, held for its
+    life and its peak recorded at exit), so scene-opening place work in several worktrees never runs the machine out
+    of memory."""
     LOOK_OUT.mkdir(parents=True, exist_ok=True)
     if PIDF.exists():
         try:
@@ -439,42 +442,44 @@ def serve() -> int:
         except (OSError, ValueError):
             pass
     PIDF.write_text(str(os.getpid()))
-    d = Daemon()
-    d.code = code_stamp()
-    d.shared_out = data_out()
-    os.environ["PLACES_OUT"] = str(own_out(d.shared_out, LOOK_OUT / "data"))
-    signal.signal(signal.SIGTERM, lambda *_: (d.stop(), sys.exit(0)))
-    t0 = time.time()
-    try:
-        d.start_server()
-        d.start_browser()
-        d.timing["start_s"] = round(time.time() - t0, 1)
+    from tools.places import heavy_lock
+    with heavy_lock.heavy_lock("look daemon"):
+        d = Daemon()
+        d.code = code_stamp()
+        d.shared_out = data_out()
+        os.environ["PLACES_OUT"] = str(own_out(d.shared_out, LOOK_OUT / "data"))
+        signal.signal(signal.SIGTERM, lambda *_: (d.stop(), sys.exit(0)))
+        t0 = time.time()
         try:
-            SOCK.unlink()
-        except OSError:
-            pass
-        s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        s.bind(str(SOCK))
-        s.listen(16)   # callers wait their turn behind a long call
-        s.settimeout(30)   # a blocking wait for a request, waking every 30 s to ask whether to leave: never a busy loop
-        last = time.time()
-        while True:
-            why = why_leave(d, last, time.time())
-            if why:
-                print(f"look daemon leaves: {why}", flush=True)
-                break
+            d.start_server()
+            d.start_browser()
+            d.timing["start_s"] = round(time.time() - t0, 1)
             try:
-                conn, _ = s.accept()
-            except socket.timeout:
-                continue
+                SOCK.unlink()
+            except OSError:
+                pass
+            s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            s.bind(str(SOCK))
+            s.listen(16)   # callers wait their turn behind a long call
+            s.settimeout(30)   # a blocking wait for a request, waking every 30 s to ask whether to leave: never a busy loop
             last = time.time()
-            with conn:
-                if answer(d, conn) == "stop":
+            while True:
+                why = why_leave(d, last, time.time())
+                if why:
+                    print(f"look daemon leaves: {why}", flush=True)
                     break
-            last = time.time()
-    finally:
-        d.stop()
-    return 0
+                try:
+                    conn, _ = s.accept()
+                except socket.timeout:
+                    continue
+                last = time.time()
+                with conn:
+                    if answer(d, conn) == "stop":
+                        break
+                last = time.time()
+        finally:
+            d.stop()
+        return 0
 
 
 if __name__ == "__main__":

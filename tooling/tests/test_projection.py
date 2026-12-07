@@ -276,3 +276,38 @@ def test_page_data_lists_place_and_quest_films(tmp_path, monkeypatch):
     assert got["quest-mn01"]["name"] == "A Name for the Marsh" and got["quest-mn01"]["parts"] == 2
     assert got["quest-mn01"]["file"] == "film/quest-mn01.mp4"
     assert "Quest walks" in P.PAGE.read_text()
+
+
+def test_a_look_at_work_made_counts_fixed_and_the_owners_act_is_no_item(tmp_path):
+    """A quest's walk is fixed and ready to check once its other steps are done and no fault of its walk is open; an
+    ask's look steps once it is landed; the owner's confirmation is never an item; whatever owes a fix is the gap."""
+    pile = _pile(tmp_path, [{"category": "quest", "each": ["MN04", "MN05"], "steps": [
+        {"id": "quest:{x}:built", "what": "{x} made"},
+        {"id": "quest:{x}:walked", "what": "{x} walked", "check": True, "faults": {"quest": "{x}"}},
+        {"id": "quest:{x}:confirmed", "what": "{x} confirmed", "owner": True}]}])
+    assert [i["id"] for i in pile["items"]] == ["quest:MN04:built", "quest:MN04:walked",
+                                                "quest:MN05:built", "quest:MN05:walked"]
+    t = NOW
+    done = {"quest:MN04:built": t - 50, "quest:MN05:built": t - 50}
+    pits = [{**i, "added": t - 100, "done": done.get(i["id"])} for i in pile["items"]]
+    pits += [{"id": f"ask:a:{s}", "what": f"a {s}", "category": "ask", "added": t - 100, "check": s != "landed",
+              "needs": ["ask:a:landed"] if s != "landed" else [], "faults": {},
+              "done": t - 40 if s == "landed" else None} for s in ("landed", "deployed", "seen")]
+    pits += [{"id": f"ask:b:{s}", "what": f"b {s}", "category": "ask", "added": t - 100, "check": s != "landed",
+              "needs": ["ask:b:landed"] if s != "landed" else [], "faults": {}, "done": None}
+             for s in ("landed", "seen")]
+    faults = [{"place": "pl", "id": "F001", "what": "w", "quest": "MN05", "events": [(t - 30, "open")]},
+              {"place": "pl", "id": "F002", "what": "c", "owner_item": "118.7", "events": [(t - 30, "cured")]}]
+    items = [{"k": 7, "item": "seven", "added": t - 100, "done": None, "state": "doing", "commit": "",
+              "category": "place"},
+             {"k": 8, "item": "eight", "added": t - 100, "done": None, "state": "doing", "commit": "", "category": "place"}]
+    c = P.curve(t, t, faults, items, pile_its=pits, roles={"faults": "place", "tail": "chain"})[-1]
+    # fixed: MN04 walked, ask a deployed and seen, item 7 (its row cured), row F002 cured
+    assert c["by"]["quest"]["fixed"] == 1 and c["by"]["ask"]["fixed"] == 2 and c["by"]["place"]["fixed"] == 2
+    owed = [g["what"] for g in P.gap(t, faults, items, pits)]
+    assert owed[:5] == ["Issue 118, item 8: eight", "MN05 walked", "b landed", "b seen", "Pl F001: w"]
+    assert len(owed) == 5 + len(P.TAIL_STEPS)
+    assert c["scope"] == c["done"] + c["fixed"] + len(owed)
+    # the fault of MN05's walk cured: its walk is ready to check
+    faults[0]["events"].append((t - 1, "cured"))
+    assert P.pile_fixed(pits[3], t, {i["id"]: i["done"] for i in pits}, faults)

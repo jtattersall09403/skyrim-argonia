@@ -1,5 +1,5 @@
 {
- "_about": "The work pile's categories and the items the logs do not list. Read by tooling/projection.py. A new category is a new row of categories and a category value on items; no code changes. Done-ness: every item is done when docs/work-status.jsonl holds a done row for its id (tooling/work_status.py); an item's 'done' names an extra signal read from data the lanes already write. 'like' names the measured work its hours come from (a job kind of the job records); an item without one is counted as not yet estimated. Each kind of 'kinds' says how its like work is measured: job records (jobs), finished agent runs by type and description (agents), place time-log passes (timelog), walks read from the stills (walks); finished pile items (work-status start and done rows) count first. A kind with under three samples is shown as thin.",
+ "_about": "The work pile's categories and the items the logs do not list. Read by tooling/projection.py. A new category is a new row of categories and a category value on items; no code changes. Done-ness: every item is done when docs/work-status.jsonl holds a done row for its id (tooling/work_status.py); an item's 'done' names an extra signal read from data the lanes already write. 'like' names the measured work its hours come from (a job kind of the job records); an item without one is counted as not yet estimated. Each kind of 'kinds' says how its like work is measured: job records (jobs), finished agent runs by type and description (agents), place time-log passes (timelog), walks read from the stills (walks); finished pile items (work-status start and done rows) count first. A kind with under three samples is shown as thin. An item marked 'check' is the look in the game at work already done: open, it counts as fixed and ready to check once every other step of its group for the same thing is done and no fault row it names in 'faults' (fields of the place fault ledgers' rows, e.g. the quest whose walk found it) is open or reopened; else it counts as a fix still owed. The pile holds only what agents do and check: the owner's own confirmations are not items.",
  "categories": [
   {
    "id": "place",
@@ -120,16 +120,17 @@
     {
      "id": "quest:{x}:deployed",
      "what": "{x}: the play machine updated with it",
-     "like": "deploy"
+     "like": "deploy",
+     "check": true
     },
     {
      "id": "quest:{x}:walked",
      "what": "{x}: walked alone in the game by an agent, by hand, from its start to the next quest seen started",
-     "like": "hand_walk"
-    },
-    {
-     "id": "quest:{x}:confirmed",
-     "what": "{x}: confirmed by the owner"
+     "like": "hand_walk",
+     "check": true,
+     "faults": {
+      "quest": "{x}"
+     }
     }
    ]
   },
@@ -260,7 +261,8 @@
     {
      "id": "talk:{x}:seen",
      "what": "{label}: its people's dialogue seen in the game",
-     "like": "hand_walk"
+     "like": "hand_walk",
+     "check": true
     }
    ],
    "labels": {

@@ -6,11 +6,12 @@ machine has room for it, waiting until it does. Admission is by measured memory,
     what they need (MEASURED below: a place check 3 GB, a place build 5 GB, the stations' read-back 4 GB, questcheck 5 GB, pg-test
     8 GB; measured peaks on the 15.7 GB build machine, 2026-11-29, docs/machine-moves.md "What the heavy tools
     need"); any other job that loads the whole world through dotnet about 10 GB; a job of 6 GB or more is a
-    whole-world job and only one of those runs at a time; a gate or a test run about 3 GB; anything else 1.5 GB;
+    whole-world job; a gate or a test run about 3 GB; anything else 1.5 GB;
   - a lighter command starts when the memory available now, less what the commands admitted in the last minute have
     not yet taken, covers its need (and leaves room for a whole-world job that is waiting);
-  - whole-world jobs take turns, the longest waiting first: one starts when no other is running and about 5 GB is
-    free, and after ten minutes' wait in any case, so none is starved by a stream of lighter jobs.
+  - whole-world jobs take turns, the longest waiting first: one starts when the memory available now, less what the
+    commands admitted in the last minute have not yet taken, covers its need, or when nothing else runs; while one
+    waits, lighter commands leave it room, so none is starved by a stream of lighter jobs. No count of jobs decides.
 
 HEAVY_NEED_MB overrides the need for one call. The state is ~/.argonia/locks/heavy.* (held locks die with the process).
 The copy that runs is ~/.argonia/bin/heavy (every worktree uses the same one); this file is its source.
@@ -71,8 +72,7 @@ def mem_available_mb() -> int:
 
 
 t0 = time.time()
-BIG_FLOOR = 5000      # a whole-world job starts when it is the only one and this much memory is free: it then takes
-                      # what it needs from the lighter jobs' pages; two together are what the kernel kills
+BIG_FLOOR = 5000      # the room lighter commands leave free while a whole-world job waits for its turn
 
 
 def held(prefix: str) -> list:
@@ -113,10 +113,10 @@ while mine is None:
     calm = os.getloadavg()[0] < 4 * CORES
     if big:
         first = min((w.get("t0", t0) for w in waiting), default=t0) >= t0     # nobody has waited longer than I
-        fits = first and not any(r.get("big") for r in live) and (room >= BIG_FLOOR or time.time() - t0 > 600)
+        fits = first and (room >= need or not live)
     else:
         # a lighter job never takes the memory a waiting whole-world job is about to need
-        keep = BIG_FLOOR if waiting and not any(r.get("big") for r in live) else 0
+        keep = BIG_FLOOR if waiting else 0
         fits = (room - keep >= need and calm) or not live
     if fits:
         mine = open(os.path.join(D, f"heavy.run.{os.getpid()}"), "w+")

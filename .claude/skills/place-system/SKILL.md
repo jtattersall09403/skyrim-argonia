@@ -212,8 +212,11 @@ with builds and checks run beside his editing:
   start, every minute after and every opened place level the main tree with `origin/main`
   (`tooling/level_main.sh`), and the studio restarts itself for landed studio code once the owner has nothing in
   flight. Nobody fast-forwards, restores or restarts anything by hand.
-- The heavy steps (5 to 7 GB each) share one machine-wide lock (`tools/places/heavy_lock.py`); nothing heavy runs
-  beside a world rebuild. Touch nothing in the place while a build or `draft check` is running.
+- The heavy steps, and the look daemon that opens a place's scene, are admitted machine-wide by measured memory
+  (`tools/places/heavy_lock.py`): each starts when the memory free then covers its kind's measured peak, so as many
+  places are worked at once as the machine holds, never a fixed count of agents; `python3 -m tools.places.heavy_lock
+  status` shows what runs, what waits and each kind's need. Touch nothing in the place while a build or `draft check`
+  is running.
 
 ## How the skills learn
 

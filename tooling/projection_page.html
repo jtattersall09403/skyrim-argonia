@@ -63,12 +63,15 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 </header>
 <section class="band">
 <h2>Progress</h2>
-<p class="lede">Work keeps being found while it is finished; the finish is where the two lines meet, and the bars there show the range.</p>
+<p class="lede">Only work that our agents do and check for you is counted. New work turns up while work is finished; the finish is where the two lines meet, and the bars there show the range.</p>
 <div class="fig" id="f1"><svg></svg><div class="tip"></div></div>
-<div class="key"><span><i style="border-color:var(--grey)"></i>Work known</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Done and seen in the game</span><span><i style="border-color:var(--fix);border-top-style:dashed"></i>Done plus fixed and waiting to be seen</span><span><i style="border-color:var(--red);border-top-style:dotted;border-top-width:3px"></i>Done, carried forward</span><span><i style="border-color:var(--grey);border-top-style:dashed"></i>Work known, carried forward</span><span><b style="color:var(--grey)">&#9679;</b> The finish if no new work turned up</span></div>
+<div class="key"><span><i style="border-color:var(--grey)"></i>Work known</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Done and seen in the game</span><span><i style="border-color:var(--fix);border-top-style:dashed"></i>Done, plus fixed and ready to check in the game</span><span><i style="border-color:var(--red);border-top-style:dotted;border-top-width:3px"></i>Done, carried forward</span><span><i style="border-color:var(--grey);border-top-style:dashed"></i>Work known, carried forward</span><span><b style="color:var(--grey)">&#9679;</b> The finish if no new work turned up</span></div>
 <p class="lede" id="catnote"></p>
 <p class="small" id="churn"></p>
 <ul class="ev" id="ev"></ul>
+<h3 style="margin:22px 0 4px">No fix started yet</h3>
+<p class="lede" id="gapnote"></p>
+<ul class="ev" id="gap"></ul>
 </section>
 <section class="band">
 <h2>Is the estimate coming down as it should?</h2>
@@ -90,7 +93,7 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 </section>
 <section class="band" id="stills" hidden>
 <h2>What the places look like now</h2>
-<p class="lede">For each place: a view of the whole place from the air, then the latest stills from the game. Bad stills show a fault still to fix. Good stills show a fault that was fixed and then seen fixed in the game, from the spot where it was found, on a build whose files are recorded. Only stills that someone has read and judged are shown. Tap a place to open or close it, and a still to see it large.</p>
+<p class="lede">For each place: a view of the whole place from the air, then the latest stills from the game. Bad stills show a fault still to fix. Good stills show a fault that was fixed and then seen fixed in the game, from the spot where it was found, in game files whose contents are on record. Only stills that someone has read and judged are shown. Tap a place to open or close it, and a still to see it large.</p>
 <div id="places-shots"></div>
 </section>
 <div id="box" hidden role="dialog" aria-modal="true"><figure><img alt=""><figcaption></figcaption><button>Close</button></figure></div>
@@ -141,7 +144,7 @@ function chart1(){
  g+=`<line x1="${x(now)}" x2="${x(fFlat)}" y1="${y(last.scope)}" y2="${y(last.scope)}" stroke="var(--grey)" stroke-dasharray="1 4"/><circle cx="${x(fFlat)}" cy="${y(last.scope)}" r="4" fill="var(--grey)"/><text x="${x(fFlat)-8}" y="${y(last.scope)+(W<520?20:-8)}" text-anchor="end">if no new work turned up: ${fmtS(fFlat)}, ${p2(new Date(fFlat).getUTCHours())}:00</text>`;
  g+=`<line x1="${x(now)}" x2="${x(now)}" y1="${m.t}" y2="${base}" stroke="var(--ink)"/><text class="lab" x="${x(now)-6}" y="${m.t+10}" text-anchor="end">now</text>`;
  const lx=x(now)-8,lab=(v,txt,dy)=>`<text x="${lx}" y="${y(v)+4+dy}" text-anchor="end" class="lab">${txt}</text>`;
- g+=lab(last.scope,last.scope+' known',-10)+lab(last.done+last.fixed,(last.fixed)+' fixed, waiting',-8)+lab(last.done,last.done+' done',-8);
+ g+=lab(last.scope,last.scope+' known',-10)+lab(last.done+last.fixed,(last.fixed)+' fixed, ready to check',-8)+lab(last.done,last.done+' done',-8);
  // the range on the time axis, at the meeting level
  const yb=y(M);
  if(!nf){g+=`<line x1="${x(f5)}" x2="${x(f95==null?xmax:f95)}" y1="${yb}" y2="${yb}" stroke="var(--red)" stroke-width="2"/>`;
@@ -158,7 +161,7 @@ function chart1(){
  g+=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${base-m.t}" fill="transparent" id="h1"/>`;s.innerHTML=g;
  const h=s.querySelector('#h1');h.onpointermove=ev=>{const r=s.getBoundingClientRect(),px=ev.clientX-r.left,t=start+(px-m.l)/(W-m.l-m.r)*(xmax-start);
   if(t>now)return tp.show(px,ev.clientY-r.top,fmtD(t)+'<br>projection');let c=CV[0];for(const k of CV)if(T(k.t)<=t)c=k;
-  tp.show(px,ev.clientY-r.top,`${fmtD(T(c.t))}<br>known ${c.scope}, done ${c.done}, fixed and waiting ${c.fixed}`)};h.onpointerleave=tp.hide;
+  tp.show(px,ev.clientY-r.top,`${fmtD(T(c.t))}<br>known ${c.scope}, done ${c.done}, fixed and ready to check ${c.fixed}`)};h.onpointerleave=tp.hide;
 }
 function chart2(){
  const fig=$('f2'),s=fig.querySelector('svg'),W=fig.clientWidth,Hh=fig.clientHeight,m={l:44,r:W<520?12:40,t:18,b:30},tp=tipper(fig);
@@ -191,13 +194,13 @@ function chart2(){
 function table(){
  if(cat!=='all')return pileTable();
  $('pile').innerHTML='';
- const rows=[['Fixing the places and checking each fix in the game',bu.parts['place loop']],['Items of the owner\'s issue 118 not yet done, at their pace so far',bu.parts.items],['Quest and dialogue steps, timed from like work already done'+(bu.unestimated&&bu.unestimated.length?` (${bu.unestimated.length} more not yet estimated, counted apart)`:''),bu.parts.pile||0],['The last steps, once at the very end: the far landscape, the SKSE plugin and quests made into game files, the full test, the last update of the play machine, the confirmations and the Atlas and story explorer pages',bu.parts.tail],
+ const rows=[['Fixing the places and checking each fix in the game',bu.parts['place loop']],['Items of the owner\'s issue 118 not yet done, at their pace so far',bu.parts.items],['Quest and dialogue steps, timed from like work already done'+(bu.unestimated&&bu.unestimated.length?` (${bu.unestimated.length} more not yet estimated, counted apart)`:''),bu.parts.pile||0],['The last steps, once at the very end: the far landscape, the SKSE plugin and quests made into game files, the full test, the last update of the play machine, telling you on each issue what was done, and the Atlas and story explorer pages',bu.parts.tail],
   ['tot','Sum from the logs: the longer of the place work and the items with their steps (they run side by side), then the last steps',sum],...(nf?[]:[['tot','Stretched by the slip: about the sum divided by '+cal.burn.toFixed(2),cal.p50]])];
  const mx=Math.max(...rows.map(r=>r[r.length-1]));
  $('tb').innerHTML=rows.map(r=>{const c=r.length>2?r[0]:'',v=r[r.length-1];return `<tr class="${c}"><td>${r[r.length-2]}</td><td class="n">${v.toFixed(1)}</td><td class="b"><div class="bar" style="width:${(v/mx*100).toFixed(1)}%"></div></td></tr>`}).join('');
  const i=bu.inputs;
  $('how').textContent=`Every number comes from the logs. An open fault costs ${(i.hours_per_fault[1]*60).toFixed(0)} minutes of place work; ${Math.round(i.reopen_share[1]*100)}% of fixes come back at the retake; each round of fixes adds the time to finish them, one update of the play machine and one picture per fault to check, until under one fault is expected. The last steps are counted at the longest measured run of each; a step with no timed run yet counts as the longest step. There is no single whole walk at the end: each quest is walked alone when it is owed, and each place is walked in its own checks, so their time is in the work above. The stretch is a Bayesian straight-line fit to how the estimates' finish dates have moved, starting from the usual finding that projects take about one and a half times their estimate. Walk 3 tested out-of-date game files, so its judgements are left out.`;
- $('places').textContent='Each place alone, in hours (two places are worked at once): '+Object.entries(bu.parts.chains).map(([k,v])=>k.replace(/-/g,' ')+' '+v.toFixed(1)).join(', ')+'.';
+ $('places').textContent='Each place alone, in hours ('+(bu.parts.lanes||1)+' places are worked at once, as many as the machine\'s memory has room for side by side): '+Object.entries(bu.parts.chains).map(([k,v])=>k.replace(/-/g,' ')+' '+v.toFixed(1)).join(', ')+'.';
 }
 function pileTable(){
  const b=BY[cat]||{hours:0,open:0,unestimated:0,how:[]},lab=(CATS.find(c=>c.id===cat)||{}).label||cat;
@@ -208,6 +211,10 @@ function pileTable(){
  const un=P.filter(i=>!i.done&&IH[i.id]&&IH[i.id][0]==null);
  $('pile').innerHTML=smp+(un.length?`<p class="lede">Not yet estimated, because no like work has been measured: ${un.map(i=>esc(i.what)).join('; ')}.</p>`:'')+(P.length?`<h2 style="margin-top:18px">Each piece of work</h2><table><thead><tr><th>Work</th><th>State</th><th style="text-align:right">Hours</th></tr></thead><tbody>${P.map(i=>{const h=IH[i.id];return `<tr><td>${esc(i.what)}${h&&h[1]?`<br><small style="color:var(--mute)">${esc(h[1])}</small>`:''}</td><td>${i.done?'done '+esc(fmtS(T(i.done))):'open'}</td><td class="n">${h&&h[0]!=null?h[0].toFixed(1):'&ndash;'}</td></tr>`}).join('')}</tbody></table>`:'');
 }
+function gapList(){
+ const G=(D.gap||[]).filter(g=>cat==='all'||g.category===cat);
+ $('gapnote').textContent=G.length?`${G.length} piece${G.length===1?'':'s'} of work with no fix made yet. Everything else is done, or fixed and waiting only to be checked in the game.`:'Every piece of work here has a fix made.';
+ $('gap').innerHTML=G.map(g=>`<li>${esc(g.what)}</li>`).join('')}
 function stills(){
  const S=D.stills;if(!S||!S.places.length)return;$('stills').hidden=false;
  const fig=(x,cls='')=>`<figure class="shot ${cls}"><button data-src="${esc(x.file)}" data-cap="${esc(x.caption)}" aria-label="See this still large"><img src="${esc(x.file)}" width="${x.w}" height="${x.h}" loading="lazy" alt="${esc(x.caption)}"></button><figcaption>${esc(x.caption)}</figcaption></figure>`;
@@ -223,7 +230,7 @@ function stills(){
 if(D.films&&D.films.length){$('film').hidden=false;const fcard=f=>`<h3>${esc(f.name)}</h3><video controls preload="metadata" playsinline src="${esc(f.file)}" style="width:100%;max-width:1280px;aspect-ratio:16/9;background:#000"></video><p class="none">Filmed ${esc(f.made||'')} UTC${f.secs?`, ${Math.round(f.secs/60)} min ${Math.round(f.secs%60)} s`:''}${f.parts>1?`, ${f.parts} parts joined`:''}${f.sound===false?', without sound':''}. <button type="button" data-film="${esc(f.file)}" data-name="${esc(f.place)}-walk.mp4">Download the film${f.mib?` (${f.mib.toFixed(1)} MB)`:''}</button> <span role="status"></span></p>`;const fg=(t,g)=>{const l=D.films.filter(f=>(f.group||'place')===g);return l.length?`<h3 style="margin-top:1.2em">${t}</h3>`+l.map(fcard).join(''):''};$('films').innerHTML=fg('Place walks','place')+fg('Quest walks','quest')}
 const filt=$('filt');filt.innerHTML=[{id:'all',label:'Everything'},...CATS].map(c=>`<button type="button" data-cat="${esc(c.id)}">${esc(c.label)}</button>`).join('');
 const draw=()=>{chart1();chart2()};
-const go=()=>{setCat(decodeURIComponent((location.hash.match(/cat=([^&]+)/)||[])[1]||'all'));$('splitline').hidden=$('churn').hidden=cat!=='all';[...filt.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));const b=BY[cat];$('catnote').textContent=cat==='all'?'':`Showing ${((CATS.find(c=>c.id===cat)||{}).label||cat).toLowerCase()} only: its own pieces of work and its own hours. The finish line is stretched by the same slip as the whole.`+(b&&b.unestimated?` ${b.unestimated} open pieces are not yet estimated and add no hours.`:'');tiles();table();draw()};
+const go=()=>{setCat(decodeURIComponent((location.hash.match(/cat=([^&]+)/)||[])[1]||'all'));$('splitline').hidden=$('churn').hidden=cat!=='all';[...filt.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===cat));const b=BY[cat];$('catnote').textContent=cat==='all'?'':`Showing ${((CATS.find(c=>c.id===cat)||{}).label||cat).toLowerCase()} only: its own pieces of work and its own hours. The finish line is stretched by the same slip as the whole.`+(b&&b.unestimated?` ${b.unestimated} open pieces are not yet estimated and add no hours.`:'');tiles();table();gapList();draw()};
 filt.onclick=e=>{const b=e.target.closest('button[data-cat]');if(b)location.hash=b.dataset.cat==='all'?'':'cat='+encodeURIComponent(b.dataset.cat)};addEventListener('hashchange',go);
 stills();go();const ro=new ResizeObserver(draw);ro.observe($('f1'));
 }

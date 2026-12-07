@@ -191,7 +191,7 @@ def _build_tool() -> None:
 
 
 def tool(*args: str) -> None:
-    with heavy_lock():   # 5 to 7 GB each: one at a time across every worktree
+    with heavy_lock():   # admitted machine-wide when the memory free covers a place build's measured peak
         t0 = time.time()
         r = subprocess.run(["dotnet", str(TOOL), *args], env=DOTNET_ENV, capture_output=True, text=True)
         from tools.places import timelog

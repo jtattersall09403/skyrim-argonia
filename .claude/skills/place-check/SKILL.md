@@ -10,8 +10,8 @@ Step 11 of the place path ([place-system](../place-system/SKILL.md)). The inner 
 
 ## Heavy steps
 
-`draft check`, the game files and `check` take minutes each and queue on the machine-wide lock
-(`tools/places/heavy_lock.py`):
+`draft check`, the game files and `check` take minutes each and wait for the machine-wide admission by measured
+memory (`tools/places/heavy_lock.py`):
 
 1. Commit the place files by path, in the lane's own worktree.
 2. Run it under `tooling/job_guard.sh run <name> -- <cmd>` in the background, then `tooling/job_guard.sh wait

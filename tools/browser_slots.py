@@ -1,10 +1,12 @@
-"""A machine-wide cap on software-rendered headless browsers working at once (the look daemon's renders, the studio's
-browser tests, the art look tools). Each holds one of N slots (ARGONIA_BROWSER_SLOTS, default 3) while it renders; a
-caller beyond N waits in the foreground for a slot, saying so once. Ten at once on four cores made a 30-second still
-take fifteen minutes; three at once keep each near its idle time.
+"""Software-rendered headless browsers (the look daemon's renders, the studio's browser tests, the art look tools) are
+admitted by the machine's measured processor room, never a count. A software-rendered render is processor-bound: ten
+at once on four cores made a 30-second still take fifteen minutes. A render is admitted when the busy cores now
+(tools/cpu_room.py), plus 1 core for each render admitted in the last SETTLE (5) seconds whose use does not yet show,
+plus the 1 core it needs, are within the machine's cores; a render alone always is. A caller not admitted waits in the
+foreground, saying so once. ARGONIA_BROWSER_SLOTS=0 means no admission at all (tests).
 
-The slots are flock'd files in ~/.argonia/locks (ARGONIA_BROWSER_SLOT_DIR overrides): the kernel drops a slot when its
-holder exits, so a crash never leaves one held. Re-entrant within one process.
+Each holder owns a flock'd file in ~/.argonia/locks (ARGONIA_BROWSER_SLOT_DIR overrides) holding its start time: the
+kernel drops the claim when its holder exits, so a crash never leaves one. Re-entrant within one process.
 """
 from __future__ import annotations
 
@@ -15,53 +17,69 @@ import time
 from contextlib import contextmanager
 from pathlib import Path
 
+from tools import cpu_room
+
+SETTLE = 5.0
+
 _held: dict = {"fd": None, "depth": 0}
 _mutex = threading.RLock()
-
-
-def slots() -> int:
-    try:
-        return max(1, int(os.environ.get("ARGONIA_BROWSER_SLOTS") or 3))
-    except ValueError:
-        return 3
 
 
 def slot_dir() -> Path:
     return Path(os.environ.get("ARGONIA_BROWSER_SLOT_DIR") or Path.home() / ".argonia" / "locks")
 
 
-def _try(n: int, what: str) -> int | None:
+def _try(what: str) -> int | None:
+    """Claim a holder file if the processor room allows, else None."""
     d = slot_dir()
     d.mkdir(parents=True, exist_ok=True)
-    for i in range(n):
-        fd = os.open(d / f"browser-slot-{i}.lock", os.O_RDWR | os.O_CREAT, 0o644)
-        try:
-            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
+    with open(d / "browser-admit.lock", "w") as gate:
+        fcntl.flock(gate, fcntl.LOCK_EX)
+        now, running, recent = time.time(), 0, 0
+        for p in d.glob("browser-run-*.lock"):
+            try:
+                fd = os.open(p, os.O_RDWR)
+            except OSError:
+                continue
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)   # nobody holds it: its owner is gone
+                os.close(fd)
+                p.unlink(missing_ok=True)
+                continue
+            except BlockingIOError:
+                pass
+            running += 1
+            try:
+                if now - float(os.pread(fd, 40, 0).split()[0]) < SETTLE:
+                    recent += 1
+            except (ValueError, IndexError):
+                pass
             os.close(fd)
-            continue
+        if running and not cpu_room.fits(recent):
+            return None
+        fd = os.open(d / f"browser-run-{os.getpid()}-{time.time_ns()}.lock", os.O_RDWR | os.O_CREAT, 0o644)
+        fcntl.flock(fd, fcntl.LOCK_EX)
         os.ftruncate(fd, 0)
-        os.pwrite(fd, f"pid {os.getpid()} {what} since {time.strftime('%H:%M:%S')}".encode(), 0)
+        os.pwrite(fd, f"{now:.3f} pid {os.getpid()} {what} since {time.strftime('%H:%M:%S')}".encode(), 0)
         return fd
-    return None
 
 
 @contextmanager
 def browser_slot(what: str = "a headless browser"):
-    """Hold one of the machine's browser slots for the body; waits (in the foreground) while all are taken."""
+    """Be admitted by the machine's processor room for the body; waits (in the foreground) until there is room."""
     if os.environ.get("ARGONIA_BROWSER_SLOTS") == "0":
         yield
         return
     with _mutex:
         if _held["depth"] == 0:
-            n, said = slots(), False
-            fd = _try(n, what)
+            said = False
+            fd = _try(what)
             while fd is None:
                 if not said:
-                    print(f"waiting for a browser slot ({n} in use machine-wide): {what}", flush=True)
+                    print(f"waiting for a browser slot (no processor room machine-wide): {what}", flush=True)
                     said = True
                 threading.Event().wait(0.5)
-                fd = _try(n, what)
+                fd = _try(what)
             _held["fd"] = fd
         _held["depth"] += 1
         try:

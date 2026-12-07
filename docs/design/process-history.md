@@ -124,6 +124,7 @@ whatever is necessary, including overturning earlier rules."
 | 2026-12-07, stands | **Wakes cut to what needs a reader.** In the 24 hours to 11:00 there were 18 wakes, every one from the shared test (16 failures, 2 refusals about the main tree), each typing the 1.1 KB start-up block into the live session. | A wake costs a reader's turn: it carries only what to act on. | a pass wakes no one (a waiter blocks on `job_guard.sh wait ready-build`); a failure wakes with one line (commit, red rows, log); the start-up block goes only for an owner's comment on GitHub or when no lead session is live |
 | 2026-12-07 | Of eight runs of the agents' quest command ending red that morning, five were the tool's own: four exited red with every row green (a table with no places rows read as not green), one built the quests over a places file the tree had made before an undo. Measured from the job logs over 24 hours: 17 runs failed for the tool's own state (4,859 s), 4 refused before judging (966 s), 6 run again on the same commit (1,403 s). | A check never fails for its own state, and the tick sees every kind of lost run. | `tick_jobs.py --lost` (tooling/lost_work.py) lists lost runs by cause each tick; the quests-only table is green when its quest rows are; check_my_quests builds over the ready version's checked game files, or over the places and scenes made from the tree's own files where the change touches them |
 | 2026-12-07 | Every update of the play machine deleted the 8 faces the Creation Kit bakes (Helstrom people) and baked them again: 865 s and 906 s in the last two updates. The bake during an update went into the checked game files' copy and never back to the faces folder the next game-files check builds from. | A face is baked once while its person is unchanged. | after a bake, the update copies each baked face with its signature back to that folder (faces share), so the next checked game files carry it and the next update neither deletes nor bakes it |
+| 2026-12-07, stands | The time-left chart counted as "fixed, waiting" only cured place fault rows: 49 of 394. Asks finished and waiting only for their look in the game, quests made and waiting for their walk, and the owner's own confirmations all counted as work not started, and about 20 real fixes sat with nobody on them unseen. | Owner: "this chart should only be for things agents are doing and checking for me"; a made fix is "fixed, ready to check". | an open item whose every step before the look is done counts as fixed, ready to check (work_pile.json `check` and `faults`, ask steps after `landed`, owner items by their fault rows or recorded fix); the owner's confirmations are no items; the rest is the gap, listed under the chart and by `projection.py --gap`: 389 known, 274 done, 70 fixed, 45 gap at the change |
 
 ### Building for the play machine: game files check and checked game files
 
@@ -187,6 +188,7 @@ whatever is necessary, including overturning earlier rules."
 | 2026-10-31 to 11-29 | Speed ticks: status reports from lanes. | They read commit times, not how the work was done. | the 20-minute tick |
 | 2026-11-29, stands (f31e22863) | **The 20-minute tick**: a conversation with each lane about approach and quality. It reads the walk queue. | | |
 | 2026-12-04, stands (850f90097, c47eb12b7) | **The two-hourly projection tick**: find the bottleneck by measurement and fix it in that tick. | | |
+| 2026-12-07, stands | **Work nobody is on, every tick**: `projection.py --gap`, and an agent for every gap item nobody is on unless a stated dependency or a measurement read then (`free -g`, `uptime`, `heavy_lock status`) stops it. Fixed counts went: two place agents at a time (in the projection's estimate and the old briefs), two test runs at once (cpu_turn), three headless renders (browser_slots), one whole-world job at a time (tooling/heavy), twenty dialogue writers at once (talk-write); memory and processors are admitted by measurement (heavy_lock, which now also admits the look daemon that opens a place's scene; tools/cpu_room.py). | Owner: "About 20 were real fixes nobody was working on - don't allow this going forward ... Do not use arbitrary caps". | |
 
 ### Proving a rule in the game
 
@@ -297,10 +299,11 @@ the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and pr
 - Checking the web pages at landing.
 - A tool judging directions prose against the world (headings, landmark order, distance words, a phrase cap).
 - A single lock, or a fixed number of slots, for heavy jobs.
+- A fixed number of agents, test runs or renders at once; known work left with no agent on it.
 - Copying onto the play machine from the live build folder at copy time.
 - Making a new checked game files after every landing.
 - Running the shared test in the main tree, and any hold, refusal or guard to keep that tree still under it.
-- Spot play machines and standby machines.
+- Spot play machines and standby machines; a second play machine (owner, 2026-12-07: "We will only ever have one play machine").
 - Scripted walks and batches of stills.
 - One whole walk of everything at the end; a whole place re-walked after each fix.
 - Rebuilding the far view (LOD) with every change.

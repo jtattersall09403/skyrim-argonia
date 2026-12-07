@@ -12,9 +12,9 @@ HOLD = ("import sys, time; sys.path.insert(0, sys.argv[1]); import cpu_turn\n"
         "    while sys.argv[4] == 'hold' and not __import__('os').path.exists(sys.argv[3] + '.go'): time.sleep(0.05)\n")
 
 
-def _start(tmp, name, hold, landing=False):
+def _start(tmp, name, hold, landing=False, busy="0"):
     env = {k: v for k, v in os.environ.items() if k not in ("CPU_TURN_HELD", "LANE_LANDING")}
-    env |= {"CPU_TURN_DIR": str(tmp / "locks"), "CPU_TURN_SLOTS": "2", **({"LANE_LANDING": "1"} if landing else {})}
+    env |= {"CPU_TURN_DIR": str(tmp / "locks"), "ARGONIA_BUSY_CORES": busy, **({"LANE_LANDING": "1"} if landing else {})}
     return subprocess.Popen([sys.executable, "-c", HOLD, str(TOOLING), name, str(tmp / "order"), str(hold)],
                             env=env, stderr=subprocess.PIPE, text=True)
 
@@ -34,3 +34,38 @@ def test_a_run_inside_a_turn_takes_none(tmp_path, monkeypatch):
     with cpu_turn.turn("nested"):
         pass
     assert not (tmp_path / "none").exists()
+
+
+def _order(tmp):
+    return (tmp / "order").read_text().split() if (tmp / "order").exists() else []
+
+
+def test_a_run_alone_always_starts_even_when_every_core_is_busy(tmp_path):
+    p = _start(tmp_path, "alone", "nohold", busy="4")
+    assert p.wait(20) == 0 and _order(tmp_path) == ["alone"]
+
+
+def test_a_second_run_waits_for_room_and_runs_when_cores_are_free(tmp_path):
+    a = _start(tmp_path, "a", "hold", busy="0")
+    _until(tmp_path, 1)
+    b = _start(tmp_path, "b", "nohold", busy="0")     # room measured: starts beside a
+    assert b.wait(20) == 0
+    c = _start(tmp_path, "c", "nohold", busy="4")     # no room: waits behind a
+    time.sleep(1.5)
+    assert c.poll() is None and _order(tmp_path) == ["a", "b"]
+    (tmp_path / "order.go").write_text("")            # a ends: c is then alone and starts
+    assert c.wait(20) == 0 and a.wait(20) == 0
+    assert _order(tmp_path) == ["a", "b", "c"]
+
+
+def test_a_landing_goes_first_and_nobody_starves(tmp_path):
+    a = _start(tmp_path, "a", "hold", busy="4")
+    _until(tmp_path, 1)
+    lane = _start(tmp_path, "lane", "nohold", busy="4")
+    time.sleep(0.5)
+    landing = _start(tmp_path, "landing", "nohold", landing=True, busy="4")
+    time.sleep(1.0)
+    (tmp_path / "order.go").write_text("")
+    for p in (a, landing, lane):
+        assert p.wait(30) == 0
+    assert _order(tmp_path) == ["a", "landing", "lane"]

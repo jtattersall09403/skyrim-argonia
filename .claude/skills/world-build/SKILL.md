@@ -281,7 +281,8 @@ Then the full run:
     tooling/job_guard.sh wait nw-rebuild
 
 - A world rebuild runs only when the owner has asked for one. Run it in the main tree, level with `origin/main`.
-  One rebuild at a time, never beside a place build or a studio finalise. `preflight` proves all of that, the base
+  One rebuild at a time, never beside a place build or a studio finalise: they read and write the world file and the
+  places it rewrites (a dependency, not a memory limit; memory is admitted by measurement, `tools/places/heavy_lock.py`). `preflight` proves all of that, the base
   against its pin, the inputs, the accepted records, the small world's proof of every stale stage's code, the disk
   and the memory, and that every stale stage's tool starts; `run` runs it first and starts nothing if it is red.
 - Before a run that reaches a long stage (`navmesh`, `esm`), clear what can be cleared first: `make check`, and
