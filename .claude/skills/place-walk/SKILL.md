@@ -73,10 +73,14 @@ walk looks at each:
 
 ## The camera
 
-A walk is taken in first person, whatever view the game starts in: `walk_ready.sh` puts the game into first person
-once it is loaded, and stills and films are first person. The walker switches to third person (`hand.sh ... -Cmd
-'view=third'`) only to judge something that needs it (the player's body or gear, the view through a door or in a tight
-room) and back to first (`view=first`) at once.
+A walk is taken in true first person, whatever view the game starts in: `walk_ready.sh` ends with `hand.sh first`,
+which sends view=first and reads the camera back until the game shows true first person (the camera at the eye, the
+player's own head out of view). A view set while a menu is open is lost or leaves the camera inside the head, so after
+a new game the walker runs `tools/ingame/hand.sh first` once the race menu and the name box have closed. While a walk
+is filmed, a still not in true first person is refused, and the fault ledger takes no refused still: run `hand.sh
+first` and take it again. The walker switches to third person (`hand.sh ... -Cmd 'view=third'`) only to judge
+something that needs it (the player's body or gear, the view through a door or in a tight room), and back with
+`hand.sh first` at once.
 
 ## Filming a walk
 

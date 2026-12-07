@@ -9,8 +9,12 @@
 # Refuses while the owner is streaming. The still lands at ~/.argonia/state/ingame-check/<NNN>-<label>.jpg with the
 # game's state line beside it (<NNN>-<label>.json) and burnt into a caption strip under it (tools/ingame/state.py) (never
 # in the repo: decision 0003). HAND_PUT=1 sends hand.ps1 to the machine first (once per session).
+# While a walk is filmed, a still not in true first person is refused (its sidecar's view_refused), unless the walker's
+# last view command was view=third; `hand.sh first` puts the game into true first person.
 set -euo pipefail
-case "${1:-}" in -h|--help|help) sed -n '2,12p' "$0"; exit 0 ;; esac
+case "${1:-}" in -h|--help|help) sed -n '2,13p' "$0"; exit 0 ;; esac
+# hand.sh first: true first person, sent again until the game shows it (tools/ingame/first.py)
+[ "${1:-}" = first ] && [ $# -eq 1 ] && { cd "$(dirname "$0")/../.." && exec "${HAND_PY:-$HOME/.argonia/venv/bin/python}" -m tools.ingame.first; }
 # hand.sh inv <label> <ref>: the console's inventory of a reference as a still, the console closed again after it
 if [ "${1:-}" = inv ] && [ $# -eq 3 ]; then
   p=$("$0" "$2" -Console "prid $3|inv" -KeepConsole | tail -1); "$0" "$2-closed" -Keys TILDE >/dev/null
@@ -55,7 +59,10 @@ hs=$(sed -n 's/^STAMP //p' <<<"$out" | tr 'A-Z' 'a-z')
 hp=$(printf '%s\n' "$hs" | sed -n 's/^argonianwplaces\.esp \([0-9a-f]\{64\}\)$/\1/p' | tail -1)
 hw=$(printf '%s\n' "$hs" | sed -n 's/^argonianewworld\.esm \([0-9a-f]\{64\}\)$/\1/p' | tail -1)
 hg=$(printf '%s\n' "$hs" | sed -n 's/^argoniaprovingground\.esp \([0-9a-f]\{64\}\)$/\1/p' | tail -1)
-(cd "$here" && "${HAND_PY:-$HOME/.argonia/venv/bin/python}" -m tools.ingame.state "$dir/$n-$label.jpg" "$dir/$n-$label.answer" --plugin "$hp" --world "$hw" --proof "$hg" >&2)
+# the view the walker last asked for (view=third / view=first in a -Cmd), so a third-person still it asked for stands
+case "$q" in *view=third*) echo third > "$dir/.view" ;; *view=first*) echo first > "$dir/.view" ;; esac
+vw=(); [ -s "$wf/current" ] && vw+=(--walk); [ "$(cat "$dir/.view" 2>/dev/null)" = third ] && vw+=(--third-asked)
+(cd "$here" && "${HAND_PY:-$HOME/.argonia/venv/bin/python}" -m tools.ingame.state "$dir/$n-$label.jpg" "$dir/$n-$label.answer" --plugin "$hp" --world "$hw" --proof "$hg" "${vw[@]}" >&2)
 rm -f "$dir/$n-$label.answer"
 # a scene still changing after its wait (things fading in, or rain and leaves past the match): the last frame is kept
 # under an -unsettled name, never lost, and said loudly

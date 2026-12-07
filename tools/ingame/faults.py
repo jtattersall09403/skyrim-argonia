@@ -134,6 +134,8 @@ def still(n, stills: Path = STILLS) -> tuple[str, dict]:
         raise SystemExit(f"faults: no still {n} in {stills}")
     hits.sort(key=lambda p: ("unsettled" in p.name, p.name))
     d = json.loads(hits[0].read_text())
+    if d.get("view_refused"):   # a walk's still not in true first person (tools/ingame/state.py)
+        raise SystemExit(f"faults: still {hits[0].stem} is refused: {d['view_refused']}; then take the still again")
     st = d.get("state") or {}
     f = st.get("facing") or {}
     spot = {"pos": st.get("pos"), "heading": f.get("z"), "pitch": f.get("x"), "cell": st.get("cell"),

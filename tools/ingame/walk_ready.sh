@@ -30,7 +30,7 @@ if [ $keep = 1 ]; then
   side=$("$here/tools/ingame/hand.sh" clear -Settle 1 2>/dev/null | tail -1 | sed 's/jpg$/json/') || side=
   if why=$(python3 "$here/tools/ingame/keep_check.py" $running "${side:-/nonexistent}" "$here/out/places/plugin/ArgoniaNWPlaces.esp" $new $([ -n "$proof" ] && echo 1 || echo 0)); then
     echo "kept: the running game on build $why (no new game)"
-    "$here/tools/ingame/hand.sh" ready -Cmd 'view=first' -Wait
+    "$here/tools/ingame/hand.sh" first
     exit 0
   fi
   echo "walk_ready: --keep not used: ${why#NO: }; starting as usual" >&2
@@ -87,5 +87,8 @@ for i in 1 2 3 4 5 6; do
 done
 # god mode: a fall or a creature never ends the walk in a reload (a reload refuses every engine save after it)
 "$here/tools/ingame/hand.sh" god -Console 'tgm' >/dev/null
-# the game's state now: the caption names the cell, hour and weather, or why the still cannot be trusted
-"$here/tools/ingame/hand.sh" ready -Cmd 'view=first' -Wait
+# true first person, sent again until the game shows it; a new game's name box (asked later by the opening's first
+# speaker) holds it off: the walker runs `hand.sh first` once that box has closed
+if ! "$here/tools/ingame/hand.sh" first; then
+  echo "walk_ready: not yet in true first person; once the name box has closed, run tools/ingame/hand.sh first" >&2
+fi

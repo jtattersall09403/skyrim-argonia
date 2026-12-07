@@ -19,6 +19,26 @@ import sys
 from pathlib import Path
 
 
+EYE = 4.4        # camera_to_head below which the camera is half inside the head: true first person reads 4.8 standing
+#                  still (8,909 stills), 4.5 to 4.7 clean; the stills with the head in view read 1.5 to 4.3 (the owner's
+#                  10744, 10769, 10772: 1.6, 3.1, 3.8; 4230 and 4240: 4.2 and 4.3, horns at the top of the view)
+OVER_FEET = 0.3  # ... with the camera straight over the feet (a step or a combat stance moves it 0.4 to 4 and shows no head)
+
+
+def view(s: dict) -> str:
+    """The camera as a player sees it: "first" (true first person), "head" (the game says first person, but the camera
+    sits inside the player's own head, which fills part of the view: the state a view=first sent before a new game's
+    name box closed leaves) or "third"."""
+    if not s.get("first_person"):
+        return "third"
+    pos, cam, c2h = s.get("pos") or [], s.get("camera") or [], s.get("camera_to_head") or 0.0
+    over = ((cam[0] - pos[0]) ** 2 + (cam[1] - pos[1]) ** 2) ** 0.5 if len(pos) >= 2 and len(cam) >= 2 else 99.0
+    return "head" if 0 < c2h < EYE and over < OVER_FEET else "first"
+
+
+VIEW_WORDS = {"first": "first person", "head": "first person, HEAD IN VIEW", "third": "third person"}
+
+
 def caption(answer: dict) -> str:
     s = answer.get("state")
     if not s:
@@ -28,7 +48,7 @@ def caption(answer: dict) -> str:
     h = float(s.get("hour") or 0)
     parts = [f"at {x:.0f},{y:.0f},{z:.0f}", f"cell {s.get('cell') or '?'}", f"facing {f.get('z', 0):.0f} deg, pitch {f.get('x', 0):.0f}",
              f"hour {int(h):02d}:{int(round((h % 1) * 60)) % 60:02d}", f"weather {s.get('weather') or '?'}",
-             "first person" if s.get("first_person") else "third person"]
+             VIEW_WORDS[view(s)]]
     if answer.get("wait") == "not settled":
         parts.append("NOT SETTLED")
     return " | ".join(parts)
@@ -106,12 +126,22 @@ STILL_MATCH = 2.0   # hand.ps1 -StillMatch: the percent of a shrunk grey copy's 
 #                     under which two stills match (weather moves every pixel a little and stays under it)
 
 
-def refusal(answer: dict) -> str | None:
-    """Why this still cannot be trusted as a look, in plain words; None when it can."""
+FIRST = "run `tools/ingame/hand.sh first`, which sets first person until the game shows it"
+
+
+def refusal(answer: dict, walk: bool = False, third_asked: bool = False) -> str | None:
+    """Why this still cannot be trusted as a look, in plain words; None when it can. In a walk (`walk`) a still is
+    taken in true first person, or in third person only after the walker asked for it (view=third, `third_asked`)."""
     s = answer.get("state")
     if not s:
         return "the game's state could not be read (ArgoniaHandState not loaded), so the still's camera is unproven"
     why = []
+    v = view(s)
+    if v == "head":
+        why.append(f"the game is not in true first person: the camera sits inside the player's own head, which fills "
+                   f"part of the view (camera to head {s.get('camera_to_head')}, true first person reads 4.8); {FIRST}")
+    elif v == "third" and walk and not third_asked:
+        why.append(f"the game is in third person, which a walk uses only when the walker asks for it (view=third); {FIRST}")
     if s.get("inside"):
         why.append(f"the camera is inside something ({s.get('why') or 'walled in'})")
     if s.get("pressed"):
@@ -128,11 +158,11 @@ def refusal(answer: dict) -> str | None:
     return "; ".join(why) or None
 
 
-def burn(still: Path, answer: dict, stamp: dict | None = None) -> Path:
+def burn(still: Path, answer: dict, stamp: dict | None = None, walk: bool = False, third_asked: bool = False) -> Path:
     """The caption burnt into a strip under the still (the same file), and the answer written beside it as JSON."""
     from PIL import Image, ImageDraw, ImageFont
     im = Image.open(still).convert("RGB")
-    text, bad = caption(answer), refusal(answer)
+    text, bad = caption(answer), refusal(answer, walk, third_asked)
     font = ImageFont.load_default()
     more = reads(answer)
     lines = [text] + ([more] if more else []) + ([f"REFUSED: {bad}"] if bad else [])
@@ -145,6 +175,8 @@ def burn(still: Path, answer: dict, stamp: dict | None = None) -> Path:
     out.save(still, quality=90)
     side = still.with_suffix(".json")
     side.write_text(json.dumps({**answer, "caption": text, "reads": more, "refused": bad,
+                                  "view": view(answer["state"]) if answer.get("state") else None,
+                                  "view_refused": next((w for w in (bad or "").split("; ") if "first person" in w), None),
                                   "stamp": {"plugin": (stamp or {}).get("plugin"), "world": (stamp or {}).get("world"),
                                             "proof": (stamp or {}).get("proof")}}, indent=1))
     return side
@@ -155,12 +187,14 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="tools.ingame.state")
     ap.add_argument("still"); ap.add_argument("answer"); ap.add_argument("--plugin", default=""); ap.add_argument("--world", default="")
     ap.add_argument("--proof", default="")
+    ap.add_argument("--walk", action="store_true", help="a walk is being filmed: a still must be in true first person")
+    ap.add_argument("--third-asked", action="store_true", help="the walker's last view command was view=third")
     o = ap.parse_args(argv)
     still, ans = Path(o.still), Path(o.answer)
     stamp = {"plugin": o.plugin.lower() or None, "world": o.world.lower() or None, "proof": o.proof.lower() or None}
     answer = json.loads(ans.read_text(encoding="utf-8-sig")) if ans.exists() and ans.stat().st_size else {"state": None}
-    burn(still, answer, stamp)
-    bad = refusal(answer)
+    burn(still, answer, stamp, o.walk, o.third_asked)
+    bad = refusal(answer, o.walk, o.third_asked)
     more = reads(answer)
     print(caption(answer) + (f"\n{more}" if more else "") + (f"\nREFUSED: {bad}" if bad else ""))
     return 0
