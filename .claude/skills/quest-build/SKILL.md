@@ -159,8 +159,8 @@ A fault the walk finds is a row of the in-game faults ledger, `python3 -m tools.
 1. its cure is seen in the game, from a still of a build that contains the cure (`faults state ... seen`);
 2. its class can no longer reach the next quest: the skill that owns the step where it could first have been
    prevented states the right way, and a check catches it before the game (a `check_my_quests.sh` row, a form rule)
-   or the block is proven at its proving-ground station. Record both with `python3 -m tools.ingame.faults teach
-   <place> <id> --skill <the skill file> --check <the check>` (or `--block <station>`, or `--no-check "<why none can
+   or the block is proven by a quest walk that passed using it. Record both with `python3 -m tools.ingame.faults teach
+   <place> <id> --skill <the skill file> --check <the check>` (or `--block <the walk or station that proved it>`, or `--no-check "<why none can
    exist>"`).
 
 `python3 -m tools.ingame.faults untaught` lists every seen quest fault not yet taught, and `faults churn` counts them.
