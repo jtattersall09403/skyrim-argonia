@@ -6,6 +6,7 @@ import time
 from pathlib import Path
 
 TOOLING = Path(__file__).resolve().parents[1]
+FULL = str(os.cpu_count() or 4)   # every core measured busy
 HOLD = ("import sys, time; sys.path.insert(0, sys.argv[1]); import cpu_turn\n"
         "with cpu_turn.turn(sys.argv[2], poll=0.1):\n"
         "    open(sys.argv[3], 'a').write(sys.argv[2] + '\\n')\n"
@@ -13,7 +14,7 @@ HOLD = ("import sys, time; sys.path.insert(0, sys.argv[1]); import cpu_turn\n"
 
 
 def _start(tmp, name, hold, landing=False, busy="0"):
-    env = {k: v for k, v in os.environ.items() if k not in ("CPU_TURN_HELD", "LANE_LANDING")}
+    env = {k: v for k, v in os.environ.items() if k not in ("CPU_TURN_HELD", "CPU_TURN_OFF", "LANE_LANDING")}
     env |= {"CPU_TURN_DIR": str(tmp / "locks"), "ARGONIA_BUSY_CORES": busy, **({"LANE_LANDING": "1"} if landing else {})}
     return subprocess.Popen([sys.executable, "-c", HOLD, str(TOOLING), name, str(tmp / "order"), str(hold)],
                             env=env, stderr=subprocess.PIPE, text=True)
@@ -41,7 +42,7 @@ def _order(tmp):
 
 
 def test_a_run_alone_always_starts_even_when_every_core_is_busy(tmp_path):
-    p = _start(tmp_path, "alone", "nohold", busy="4")
+    p = _start(tmp_path, "alone", "nohold", busy=FULL)
     assert p.wait(20) == 0 and _order(tmp_path) == ["alone"]
 
 
@@ -50,7 +51,7 @@ def test_a_second_run_waits_for_room_and_runs_when_cores_are_free(tmp_path):
     _until(tmp_path, 1)
     b = _start(tmp_path, "b", "nohold", busy="0")     # room measured: starts beside a
     assert b.wait(20) == 0
-    c = _start(tmp_path, "c", "nohold", busy="4")     # no room: waits behind a
+    c = _start(tmp_path, "c", "nohold", busy=FULL)     # no room: waits behind a
     time.sleep(1.5)
     assert c.poll() is None and _order(tmp_path) == ["a", "b"]
     (tmp_path / "order.go").write_text("")            # a ends: c is then alone and starts
@@ -59,11 +60,11 @@ def test_a_second_run_waits_for_room_and_runs_when_cores_are_free(tmp_path):
 
 
 def test_a_landing_goes_first_and_nobody_starves(tmp_path):
-    a = _start(tmp_path, "a", "hold", busy="4")
+    a = _start(tmp_path, "a", "hold", busy=FULL)
     _until(tmp_path, 1)
-    lane = _start(tmp_path, "lane", "nohold", busy="4")
+    lane = _start(tmp_path, "lane", "nohold", busy=FULL)
     time.sleep(0.5)
-    landing = _start(tmp_path, "landing", "nohold", landing=True, busy="4")
+    landing = _start(tmp_path, "landing", "nohold", landing=True, busy=FULL)
     time.sleep(1.0)
     (tmp_path / "order.go").write_text("")
     for p in (a, landing, lane):
