@@ -56,12 +56,21 @@ Before any source is looked at, list everything the place is promised to be: `ne
    in view. Once the design makes its call on who runs the place (place-design, Who runs it), each thing the call
    shows is a promise row: its people (`show: schedule`, `person` the head), its banner (`show: added`), its hall
    (`show: kept` or `relabelled`).
-5. **Magic is promised like any give.** Read the place's rows in `newworld/sources/magic/magic.json`: a `sellers`
+5. **What is owed across places is promised here too.** A person or group of one place may work, guard, trade,
+   travel or have kin at another, or speak of a thing that stands there. Each such tie is one row of
+   `newworld/sources/ties/ties.jsonl` naming both places, with what each end must author, design and build; the
+   gather prints it at either end as `tie <id>`. `python -m tools.places ties <place_id>` shows each tie touching the
+   place, what this end owes and what the far end owes. The tie's row here is built like any other: a warden's post
+   and bedroll `added`, a person away on set days by their `schedule`, a buyer or a line of talk by its person. A
+   tie whose far end is not drafted yet is still built at this end; what this end cannot build until the far end
+   exists is `accepted`, its reason saying which place it waits on. A design question in the tie's `open` is settled
+   in the plan and written back into the tie.
+6. **Magic is promised like any give.** Read the place's rows in `newworld/sources/magic/magic.json`: a `sellers`
    or `trainers` row naming the place (or its culture, `culture:<id>`, or its kind, `kind:<id>`), a `communion` row
    naming it (its tree's scar, the deed's things and the minder are promises: `state` and `quest` rows), and its
    culture's `people_cast`. Each is a promise row, so the source is chosen with the seller's hall, the scar's tree and
    the deed's site in view. A place named in `communion_rules.no_communion` has a blessing and no scar.
-6. `python -m tools.places promises <place_id> --check` lists what is still unsaid or unbuilt; `draft check` and the
+7. `python -m tools.places promises <place_id> --check` lists what is still unsaid or unbuilt; `draft check` and the
    build's `promises` check fail on the same, so the list is met as the draft goes, not at hand-over. When a record,
    person or quest text changes, `--gather --new` shows the new sentences and the check names the rows whose words
    went.

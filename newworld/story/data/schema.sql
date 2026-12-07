@@ -903,6 +903,38 @@ CREATE TABLE "need_change" (
   FOREIGN KEY ("place_id", "need_seq") REFERENCES "place_need"("place_id", "seq")
 );
 
+-- ---------------------------------------------------------------------------------------------------------
+-- Owed across places: a person's or a group's tie to a place other than their home (they work, guard, trade,
+-- travel or have kin there, or know of a thing that is there), and what must be authored, designed and built for
+-- it at each end when that place is drafted. One row a tie, naming both places: the promise list of either place
+-- gathers it (tools/places/promises.py), so a drafter of either end meets it. `tie` restates what the records say
+-- (their keys in `said`); `home_owed`, `other_owed` and `open` are planning notes, never lore.
+-- Source: newworld/sources/ties/ties.jsonl, loaded by tools/newworld/tiesdb.py; `python -m tools.places ties`.
+-- The travel network's routes are ties of their own (travel_route) and are never repeated here.
+-- ---------------------------------------------------------------------------------------------------------
+CREATE TABLE "place_tie" (
+  "id" TEXT NOT NULL PRIMARY KEY,        -- <home>.<slug>
+  "who" TEXT NOT NULL,                   -- the person or group in words: 'Azhuuk-Ma and Keeshu-Ra, ruin-wardens'
+  "home_place_id" TEXT NOT NULL REFERENCES "place"("id"),
+  "other_place_id" TEXT NOT NULL REFERENCES "place"("id"),
+  "kind" TEXT NOT NULL CHECK ("kind" IN ('works', 'guards', 'trades', 'travels', 'kin', 'sent-from', 'owes',
+                                         'wanted', 'carries', 'knows', 'hook', 'quest')),
+  "tie" TEXT NOT NULL,                   -- what the records say of it, in a sentence or two
+  "home_owed" TEXT NOT NULL,             -- planning: what the home place must author, design and build for it
+  "other_owed" TEXT NOT NULL,            -- planning: what the other place must author, design and build for it
+  "open" TEXT,                           -- planning: the design questions left for the drafter, if any
+  "said" TEXT NOT NULL,                  -- the record keys that say it, comma-separated (place_note:<place>/<aspect>,
+                                         -- place_give:<place>/<seq>, person:<person id>, quest:<file>/<where>)
+  CHECK ("home_place_id" <> "other_place_id")
+);
+
+-- The people of a drafted place a tie is about (none for a group of an undrafted place).
+CREATE TABLE "place_tie_person" (
+  "tie_id" TEXT NOT NULL REFERENCES "place_tie"("id"),
+  "person_id" TEXT NOT NULL REFERENCES "person"("id"),
+  PRIMARY KEY ("tie_id", "person_id")
+);
+
 CREATE TABLE "region_note" (
   "region_id" TEXT NOT NULL REFERENCES "region"("id"),
   "aspect_id" TEXT NOT NULL REFERENCES "note_aspect"("id"),

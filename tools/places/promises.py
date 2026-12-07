@@ -165,6 +165,13 @@ def gather(place_id: str, db: Path = DB, quests: Path = QUESTS) -> list[dict]:
     lm = Path(__file__).resolve().parents[2] / "story/data/landmark_promises" / f"{rec}.jsonl"
     for i, r in enumerate(jsonl(lm) if lm.exists() else []):     # named as a landmark before it was drafted
         _cand(out, seen, f"landmark {r.get('quest')} {i}", f"Seen as a landmark: {r.get('promise')}.", always=True)
+    from tools.places import ties
+    for t in ties.touching(rec):        # owed across places: keyed by the tie alone, so its words may be reworded
+        here = "home" if t.get("home") == rec else "other"
+        far = t.get("other") if here == "home" else t.get("home")
+        far = next((r["name"] for r in jsonl(db / "place.jsonl") if r.get("id") == far), far)
+        _cand(out, seen, f"tie {t.get('id')}", f"Owed across places with {far} (a planning note): {t.get('who')}: {t.get('tie')} "
+              f"Owed here: {t.get(here + '_owed')}", always=True, by_ref=True)
     for c in out:
         c.pop("words_", None)
     return out

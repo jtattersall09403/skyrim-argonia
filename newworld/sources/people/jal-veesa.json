@@ -400,7 +400,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "A ruin-warden of the Veesa-Teeleel, she teaches archery in the town between her turns at Gemin. She lives alone and stores her bowstrings in the rafters out of the damp.",
+     "text": "A ruin-warden of the Veesa-Teeleel, she teaches archery in the town between her turns at Loriasel. She lives alone and stores her bowstrings in the rafters out of the damp.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:jal-veesa/economy",
@@ -433,7 +433,7 @@
    "age_band_why": "the household's head",
    "age_band": "grown",
    "personality": {
-    "situation": "she is home between her turns watching the ruins at Gemin and teaches archery in the town",
+    "situation": "she is home between her turns watching the ruins at Loriasel and teaches archery in the town",
     "attitude": "civil",
     "cares": "the bow and teaching it; the ruins the Veesa-Teeleel keep",
     "register": "plain",

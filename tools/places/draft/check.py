@@ -590,6 +590,9 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
     bad += rulings.check_place(place_id, places)
     from tools.places import demographics     # its people cast to the record's demographics (place-people)
     bad += demographics.faults(place_id, places)
+    if places == io.PLACES:                  # a person speaking of another place has its tie recorded (place-people)
+        from tools.places import ties
+        bad += [x for x in ties.unrecorded() if f" of {place_id} speaks of " in x]
     from tools.places.draft import fires
     bad += fires.stand_faults(refs, bases, fires.stands_of(refs, bases, io.read_jsonl(pdir / "people.jsonl"),
                                                             io.read_jsonl(pdir / "quests.jsonl")))

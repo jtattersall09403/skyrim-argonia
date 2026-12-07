@@ -232,6 +232,14 @@ One note per person with `aspect: backstory`: one or two sentences, plain, in th
   It never invents a fact about the world that the record or the lore does not hold.
 - It may touch one of the record's hooks from where the person stands. It never resolves one.
 - No sentence is shared between two people with only the names changed.
+- **A tie to another place is recorded at once.** When a person works, guards, trades, travels or has kin at
+  another place, owes or is wanted there, or speaks of a thing that stands there, the tie is a row of
+  `newworld/sources/ties/ties.jsonl` the same hour: who, both places, what the records say, what each place must
+  author, design and build for it when it is drafted (a post and a bedroll, a person away on set days, a buyer, a
+  line of talk), the design questions left with the reason each waits, and the keys that say it. The one row is
+  gathered into both places' promise lists. Where the person's words speak of a place with no tie to it (a buyer
+  "from Stormhold" at the home market), a row of `not_ties.jsonl` says why. `python -m tools.places ties --check`
+  reads 0 faults; it lists every person whose words speak of another place with neither.
 - `cites` lists every source the note draws on, at least one: a repo path (`story/lore/topics/material-culture.md`)
   or a database row (`place_note:<place>/<aspect>`, `place_give:<place>/<seq>`, `culture:<id>`, `region:<id>`).
 - The note's `tier` (its statement tier: how far the statement rests on canon) is `AGENT_INVENTED`, or `EXTRAPOLATED` where the cited lore gives the reasoning.
