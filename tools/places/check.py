@@ -1659,7 +1659,9 @@ def check_services(ctx) -> list[str]:
             continue
         ok = False
         if k in TRADE_JOB:
-            ok = any(TRADE_JOB[k] in n["factions"] and any(facts.get(f, {}).get("vendor") and facts[f].get("chest") for f in n["faction_keys"]) for n in npcs)
+            # vanilla's barter line needs JobMerchantFaction beside the trade's own job faction
+            ok = any(TRADE_JOB[k] in n["factions"] and "JobMerchantFaction" in n["factions"]
+                     and any(facts.get(f, {}).get("vendor") and facts[f].get("chest") for f in n["faction_keys"]) for n in npcs)
         elif k == "trainer":
             ok = any("JobTrainerFaction" in n["factions"] and classes.get(n["class"], {}).get("teaches") for n in npcs)
         elif k == "inn-room":

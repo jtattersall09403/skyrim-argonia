@@ -439,14 +439,16 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                 chest_ref = ids(f"ref:chest:{who}:{g}")
                 out["markers"].append({"fk": chest_ref, "base": chest_base, "space": "__chests__", "pos": [0.0, 0.0, 0.0],
                                        "rot": [0.0, 0.0, 0.0], "cell": None})
-                work = next((s for s in p.get("routine", []) if s["kind"] == "work"), None)
+                start, end = vendor_hours(p.get("routine", []))
                 fk = ids(f"fact:vendor:{who}:{g}")
                 out["factions"].append({"fk": fk, "edid": f"ANP_{pid}_{_edid(who)}_{g}", "name": f"{p.get('name') or who} ({g})",
-                                        "vendor": {"list": sk(flst), "chest": chest_ref,
-                                                   "start": int(work["start"]) if work else 8,
-                                                   "end": (int(work["start"]) + int(round(float(work["hours"])))) % 24 if work else 20,
+                                        "vendor": {"list": sk(flst), "chest": chest_ref, "start": start, "end": end,
                                                    "stolen_only": g == "fence"}})
+                # vanilla's barter line (DialogueGeneric OfferServicesTopic) asks for JobMerchantFaction as well as the
+                # trade's own job faction, inside the vendor faction's hours (GetOffersServicesNow)
                 factions += [{"faction": fk, "rank": 0}, {"faction": sk(job), "rank": 0}]
+                if not any(f["faction"] == JOB_MERCHANT for f in factions):
+                    factions.append({"faction": JOB_MERCHANT, "rank": 0})
                 gives.append(g)
             elif g == "trainer":
                 skill, level = sv.get("skill"), sv.get("level")
@@ -557,6 +559,17 @@ GO_TO_JAIL = "Skyrim.esm:0267DD"   # DGCrimeGoToJail, the arrest dialogue's "go 
 RESIST_TOPIC = "Skyrim.esm:0267DC"  # DGCrimeResistArrest, the arrest dialogue's resist topic
 RESIST_SCRIPT = "TIF_ARG_NoSurrender"  # papyrus/: SetPlayerResistingArrest() and the guard faction made the player's enemy
 RESIST_REPLY = "You refused the Owing. There is no second offer."  # the guard's answer (no voice: a subtitle)
+
+
+def vendor_hours(routine: list[dict]) -> tuple[int, int]:
+    """A trader's VENV hours: from the first work stop's start to the last work stop's end, so every hour the routine
+    puts them at work they trade (a split day, 8 to 9 and 10 to 15, trades 8 to 15); 8 to 20 with no work stop."""
+    work = [s for s in routine if s["kind"] == "work"]
+    if not work:
+        return 8, 20
+    work.sort(key=lambda s: (int(s["start"]) - 4) % 24)  # the day starts at four, so a stop past midnight comes last
+    first, last = work[0], work[-1]
+    return int(first["start"]), (int(last["start"]) + int(round(float(last["hours"])))) % 24
 
 
 def jail_plan(P: dict, by_id: dict, pid: str) -> dict | None:
