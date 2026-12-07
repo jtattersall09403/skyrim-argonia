@@ -13,7 +13,7 @@
     python3 -m tools.ingame.faults more <place> <id> --at x,y[,z]@heading[,pitch][,hour] --at ... [--cell C]
                                      (further planned stands for a row: depth wants two directions; z given in a room)
     python3 -m tools.ingame.faults stand <place> --what "..." --owner-item 118.28 --note "<the cure that landed>"
-                                     --at x,y[,z]@heading[,pitch][,hour] --at ...   (a cure of an owner item with no still yet:
+                                     --at x,y[,z]@heading[,pitch][,hour] --at ... [--cell C]   (a cure of an owner item with no still yet:
                                      a cured row whose stands are planned, each a retake spot; z read from the ground)
     python3 -m tools.ingame.faults retakes <place> [--sh FILE]                   (every cured row's spot, as hand.sh calls)
     python3 -m tools.ingame.faults tally [<place>]
@@ -596,11 +596,13 @@ def move(place: str, fid: str, to: str, note: str | None = None, n: int | None =
         if row.get("walked_on") and (st.get("plugin") or "").lower() == row["walked_on"]["plugin"]:
             raise SystemExit(f"faults: {fid} was seen on the build of {row['walked_on']['commit'][:12]}; still {name} is "
                              f"of that same build: its re-check is a still of a later build")
-        ev.update(still=int(name.split("-")[0]), name=name, session=spot["session"])
+        ev.update(still=int(name.split("-")[0]), name=name, session=spot["session"], spot=spot)
         if st.get("holds_cure"):
             ev["built_from"] = st["built_from"]
         if also:
             ev["also"] = extra_stills(place, also, stills, out)
+        if to == "reopen":   # the walker's stands, wherever it judged best to stand, are where the next look starts
+            row["stand"] = {"spot": spot, "also": ev.get("also") or []}
     if forced:
         ev["forced"] = forced
     if to == "reopen":
@@ -881,14 +883,17 @@ def place_ground(place: str):
     return height
 
 
-def stand(place: str, what: str, item: str, note: str, ats: list[str], places: Path = PLACES, ground=None) -> dict:
+def stand(place: str, what: str, item: str, note: str, ats: list[str], places: Path = PLACES, ground=None,
+          cell: str | None = None) -> dict:
     """A cure of an owner item that no walk still showed yet: a row cured at once, its stands the planned retake spots
     (the first the row's own spot, the rest its `also`), so `retakes` lists them as where the walking agent starts, and `state ... seen --still N`
     judges them as any row."""
     if not ats or not note or not item:
         raise SystemExit("faults: stand needs --owner-item, --note and at least one --at")
     rows = read(place, places)
-    spots = [parse_at(a, ground) for a in ats]
+    spots = [parse_at(a, None if cell else ground) for a in ats]
+    for sp in spots if cell else ():   # a stand in a room: the retake goes into its cell before the position
+        sp.update(cell=cell, worldspace="")
     row = {"id": f"F{len(rows) + 1:03d}", "state": "cured", "what": what, "still": None, "name": None, "tile": None,
            "spot": spots[0], "also": [{"still": None, "name": None, "spot": sp} for sp in spots[1:]], "owner_item": item,
            "check": None, "origin": {"kind": "missed", "evidence": f"owner item {item}: the owner saw it in the game", "by": "stand",
@@ -921,31 +926,37 @@ RETAKEN = ("open", "reopened", "cured")   # every row not yet seen fixed nor rul
 
 def retake_stands(place: str, places: Path = PLACES) -> list[dict]:
     """Every open, reopened or cured row's stands, each one still to take: outside in walking order; then each room by
-    its cell (a coc to it once), its spots in walking order. Each is {label, args (hand.ps1's), what}."""
+    its cell, its spots in walking order. A stand in a room carries the coc into its cell in the same call, so any one
+    line takes the player there from anywhere. Each is {label, args (hand.ps1's), what}. A stand is where the walker
+    starts: it moves, turns and steps back from it as the thing needs, and the still it judges by is what the row
+    records."""
     rows = []
     for r in read(place, places):
         if r["state"] in RETAKEN and (r.get("spot") or {}).get("pos"):
-            rows.append(r)
+            # where the walker last judged it from (a reopen's stills), else where it was first seen and planned
+            last = r.get("stand") or {"spot": r["spot"], "also": r.get("also") or []}
+            rows.append({**r, "spot": last["spot"]})
             # each further stand the row was judged from is retaken too: a cure is seen only when no angle shows it
-            rows += [{**r, "id": f"{r['id']}-{chr(98 + i)}", "spot": e["spot"]} for i, e in enumerate(r.get("also") or [])
+            rows += [{**r, "id": f"{r['id']}-{chr(98 + i)}", "spot": e["spot"]} for i, e in enumerate(last["also"])
                      if (e.get("spot") or {}).get("pos")]
-    out_rows = [r for r in rows if outside(r["spot"])]
-    rooms: dict[str, list[dict]] = {}
-    for r in rows:
-        if r not in out_rows:
-            rooms.setdefault(r["spot"]["cell"], []).append(r)
-
     def shot(r: dict) -> dict:
         s = r["spot"]
         x, y, z = s["pos"]
         hour = s.get("hour", 12) if s.get("planned") else 12   # at midday, as a look is taken, or a planned stand's hour
         cmd = f"pos={x:.1f},{y:.1f},{z + OVER:.1f}|drop=1|angle={s['pitch']},{s['heading']}|view=first|hour={hour:g}"
-        return {"label": f"retake-{place}-{r['id']}", "args": {"Cmd": cmd, "Wait": True}, "what": r["what"][:60],
-                "place": place, "row": r["id"], "state": r["state"], "room": None if outside(s) else s["cell"]}
+        args = {"Cmd": cmd, "Wait": True}
+        room = None if outside(s) else s.get("cell")
+        if room:   # a jump of position stays in the cell the player is in: a stand in a room goes into the room first
+            args = {"Console": f"coc {room.split()[0]}", **args}
+        return {"label": f"retake-{place}-{r['id']}", "args": args, "what": r["what"][:60],
+                "place": place, "row": r["id"], "state": r["state"], "room": room}
+    out_rows = [r for r in rows if outside(r["spot"])]
+    rooms: dict[str, list[dict]] = {}
+    for r in rows:
+        if r not in out_rows:
+            rooms.setdefault(r["spot"].get("cell") or "", []).append(r)
     out = [shot(r) for r in order(out_rows)]
     for cell, rs in sorted(rooms.items()):
-        out.append({"label": f"coc-{place}-{cell.split()[0]}", "args": {"Console": f"coc {cell.split()[0]}", "Wait": True},
-                    "what": f"room {cell}", "place": place, "move": True})
         out += [shot(r) for r in order(rs)]
     return out
 
@@ -955,7 +966,7 @@ def retakes(place: str, places: Path = PLACES) -> list[str]:
     lines = []
     for st in retake_stands(place, places):
         a = st["args"]
-        arg = f"-Cmd '{a['Cmd']}'" if "Cmd" in a else f"-Console '{a['Console']}'"
+        arg = " ".join(f"-{k} '{a[k]}'" for k in ("Console", "Cmd") if k in a)
         lines.append(f"tools/ingame/hand.sh {st['label']} {arg} -Wait   # {st['what']}")
     return lines
 
@@ -1021,6 +1032,7 @@ def main(argv: list[str]) -> int:
     st = sub.add_parser("stand", help="a cured row for an owner item, its stands planned (no still yet)")
     st.add_argument("place"); st.add_argument("--what", required=True); st.add_argument("--owner-item", required=True)
     st.add_argument("--note", required=True, help="the cure that landed"); st.add_argument("--at", action="append", required=True)
+    st.add_argument("--cell", help="a room's cell, as a still names it (ANP_StewPot 1B0153FE); each --at then gives z")
     r = sub.add_parser("retakes", aliases=["retake"])
     r.add_argument("place"); r.add_argument("--sh", help="also write the calls to this file, to run with bash")
     t = sub.add_parser("tally")
@@ -1084,7 +1096,7 @@ def main(argv: list[str]) -> int:
         row = more(o.place, o.id, o.at, o.cell, ground=None if o.cell else place_ground(o.place))
         print(f"{row['id']} {1 + len(row['also'])} stands")
     elif o.verb == "stand":
-        row = stand(o.place, o.what, o.owner_item, o.note, o.at, ground=place_ground(o.place))
+        row = stand(o.place, o.what, o.owner_item, o.note, o.at, ground=None if o.cell else place_ground(o.place), cell=o.cell)
         print(f"{row['id']} cured, {1 + len(row['also'])} stands")
     elif o.verb in ("retakes", "retake"):
         lines = retakes(o.place)

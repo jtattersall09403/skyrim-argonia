@@ -116,9 +116,15 @@ place's open items are kept current in `STATE.md` and the fault rows for any wal
 ## The stills
 
 Each still is taken standing where a player stands, with `python3 -m tools.ingame.look <place> <from> <at>` (it
-waits for the game to settle and refuses a still that did not); a thing is looked at from `stand`, the stand the
-studio chooses on walked ground with the thing in sight (`look <place> stand <ref>`), never from an offset off it.
-By hand: `tools/ingame/hand.sh`.
+waits for the game to settle and refuses a still that did not); the first look at a thing starts from `stand`, the
+stand the studio chooses on walked ground with the thing in sight (`look <place> stand <ref>`). By hand:
+`tools/ingame/hand.sh`.
+
+A recorded or planned stand is a starting suggestion, never a constraint. The walker reasons about each stand as it
+goes: it faces the thing, checks the heading and the pitch, frames the thing whole with what it rests on, and takes
+a second angle where one view could hide the fault; where the stand does not frame it well it moves, turns, steps
+back or goes round to another side, and takes the still from where it judges best. The still it judges by is the stand
+the row records, and the next look at that row starts there.
 
 1. **Each way in**: from 60 m out, a still every 20 m to the threshold and two steps past it, looking on along the
    way.
@@ -148,8 +154,8 @@ By hand: `tools/ingame/hand.sh`.
 banner read face on needs one still. Anything with depth (a post meeting the ground, a piece through another, a fire
 in a burner, a floating or sunk piece, a door in its frame) is looked at from at least two directions about 90 degrees
 apart and, where height matters, once from low or from above. A thing can look wrong from one angle and be fine, or
-look fine and be wrong from another, so one still never decides it. The first stand stays the one a player would use
-(the recorded spot and heading); the others are added with `--also`.
+look fine and be wrong from another, so one still never decides it. The first stand is one a player would use; the others
+are added with `--also`.
 
 A place is walked whole once, and whole again only before the owner sees it; between, a re-check is a still from each stand the row was judged from.
 
@@ -195,7 +201,9 @@ state ... seen` and `... reopen`, and by `faults walk`: take it again on the cur
 The rows go to the place's agent ordered by how soon a player meets them: the way in first, then the fronts on the
 main street, then each door, then each room. The agent mends each at its cause, by the skill that owns it
 (`place-check`, A failure). Its cure is checked by the walking agent by hand: `faults retakes` lists the row's recorded stands (the first and each
-further one of every cured, open or reopened row), and they are where the agent starts. It makes each move itself
+further one of every cured, open or reopened row, from the stills it was last judged from), and they are where the agent
+starts; a stand in a room carries the coc into its cell in the same line, so each line takes the player there from
+anywhere. It makes each move itself
 with `hand.sh`, looks at each still as it comes, and moves again (another side, nearer, lower, another hour) until it
 can judge the thing in 3D. A planned stand from files is only a starting point and proves nothing by itself; no step
 takes stills in bulk without an agent looking between them. The place is not walked whole again; a cure is seen only

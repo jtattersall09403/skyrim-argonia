@@ -79,9 +79,12 @@ def test_retakes_walk_order_and_rooms(env):
         F.move("town", f"F{n:03d}", "cured", "done", places=places, stills=stills)
     lines = F.retakes("town", places)
     assert [ln.split()[1] for ln in lines] == ["retake-town-F001", "retake-town-F003", "retake-town-F002",
-                                              "coc-town-ANP_Hut", "retake-town-F004"]
+                                              "retake-town-F004"]
     assert all("|hour=12'" in ln for ln in lines if "retake-" in ln)   # walk 3's retakes came out at 08:20
-    assert "pos=0.0,0.0,170.0|drop=1|angle=5.0,90.0|view=first" in lines[0] and "coc ANP_Hut" in lines[3]
+    assert "pos=0.0,0.0,170.0|drop=1|angle=5.0,90.0|view=first" in lines[0] and "coc" not in lines[0]
+    # a stand inside a room is reached from anywhere: its own line goes into the room, then to the spot (F025, F038 in
+    # Helstrom's Stew Pot were jumped to within the street's cell)
+    assert "-Console 'coc ANP_Hut' -Cmd 'pos=1.0,2.0,163.0" in lines[3]
 
 
 def test_retakes_of_a_name_with_no_place_folder_is_refused_not_empty(env):
@@ -605,3 +608,16 @@ def test_a_log_entry_with_no_state_is_refused_and_a_note_goes_in_the_row(env):
     r = F.note("town", "F001", "kept here", places=places)
     assert r["note"].splitlines()[0].endswith("merge into the earlier row refused") and r["note"].endswith("kept here")
     assert [e["state"] for e in F.read("town", places)[0]["log"]] == ["open"] and r["state"] == "open"
+
+
+def test_a_planned_stand_in_a_room_keeps_its_cell_and_the_walkers_stand_is_what_a_reopen_records(env):
+    places, stills = env
+    r = F.stand("town", "a dark seam in the floor", "118.40", "seam closed", ["5,6,7@90"], places=places,
+                cell="ANP_StewPot 1B0153FE")
+    assert r["spot"]["cell"] == "ANP_StewPot 1B0153FE" and r["spot"]["worldspace"] == ""
+    assert "-Console 'coc ANP_StewPot' -Cmd 'pos=5.0,6.0,167.0" in F.retakes("town", places)[0]
+    F.add("town", 1, "a disc on its rim", places=places, stills=stills, **O)
+    F.move("town", "F002", "cured", "done", places=places, stills=stills)
+    row = F.move("town", "F002", "reopen", None, 3, "still on its rim", places=places, stills=stills)   # judged from 3
+    assert row["spot"]["pos"] == [0.0, 0.0, 10.0] and row["log"][-1]["spot"]["pos"] == [100.0, 0.0, 10.0]
+    assert "pos=100.0,0.0,170.0" in [ln for ln in F.retakes("town", places) if "F002" in ln][0]   # starts there next

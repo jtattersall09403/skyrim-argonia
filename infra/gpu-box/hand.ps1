@@ -12,7 +12,7 @@
 #                                        top-left corner and moved from there by x,y
 #                                        'wheel,10' scrolls 10 notches in (first person), 'wheel,-10' out
 #   hand.ps1 -Type 'Check'               type text (a name box)
-#   hand.ps1 -Cmd 'pos=x,y,z|drop=1|angle=ax,az|view=first' -Wait
+#   hand.ps1 -Cmd 'pos=x,y,z|drop=1|angle=ax,az|view=first' -Wait   (with -Console 'coc <cell>' first: into that room, then the stand)
 #                                        a command to ArgoniaHandState (skse/ArgoniaHandState): move, seat on the surface
 #                                        under the point, face, first or third person; 'hour=22' sets the hour;
 #                                        'ref=selected' (the console's picked reference) or 'ref=<hex id>' reads that
@@ -99,6 +99,12 @@ if ($Console) {
   if (-not $KeepConsole) {
     Start-Sleep -Milliseconds 700; $st = State
     if (-not $st -or $st.console) { Press 'TILDE'; Start-Sleep -Milliseconds 300 } }
+  # a console line and a command in one call (a coc into a room, then the stand's position in it): the command waits
+  # for the load the console line started, or the position would be applied in the cell being left
+  if ($Cmd -and $Wait) {
+    Start-Sleep 1; $t0 = Get-Date
+    while (((Get-Date) - $t0).TotalSeconds -lt $WaitCap) {
+      $s = State; if ($s -and $s.settled -and -not $s.loading) { break }; Start-Sleep -Milliseconds 250 } }
 }
 if ($Mouse -eq 'click') { [Hand]::Click() }
 elseif ($Mouse -like 'pick,*') { $p = $Mouse -split ','; [Hand]::SetCursorPos([int]$p[1], [int]$p[2]) | Out-Null; Start-Sleep -Milliseconds 100; [Hand]::Click() }
