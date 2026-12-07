@@ -240,6 +240,10 @@ static class QuestFormRead
                         var why = c.Recs.GetValueOrDefault(b.Packages[^1].FormKey) is IPackageGetter hp
                             ? HeldStayFault(hp, c.Recs.GetValueOrDefault(QuestForm.CagedStand) as IPackageGetter) : "is missing";
                         if (why is not null) throw No($"{a.Name}'s held stay package {why}");
+                        // and never joins a fight: Bethesda's captives' AI data (QuestForm.HeldAI)
+                        if (b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData)
+                            || b.AIData.Aggression != Aggression.Unaggressive || b.AIData.Assistance != Assistance.HelpsNobody)
+                            throw No($"{a.Name} is held but would join a fight (aggression {b.AIData.Aggression}, assistance {b.AIData.Assistance}): her captors' fight would keep her in combat, unable to talk");
                         j["held"] = true;
                     }
                     bas = new JsonObject { ["kind"] = "template_person", ["id"] = b.Template.FormKey.ToString() };
@@ -357,7 +361,15 @@ static class QuestFormRead
             refs.Add(j);
         }
         string RefName(FormKey k, string what) => refOf.TryGetValue(k, out var n) ? n : throw No($"{what} names {k}, which no alias holds");
-        foreach (var (fj, (fs, ft)) in freedOf) fj["freed"] = new JsonObject { ["stage"] = fs, ["to"] = RefName(ft, $"{fj["id"]}'s freed walk") };
+        foreach (var (fj, (fs, ft)) in freedOf)
+        {
+            var to = RefName(ft, $"{fj["id"]}'s freed walk");
+            // a travel package to a ref the game holds disabled finds nowhere to go: the freed person keeps no package
+            // and stands in her open cage (Bethesda's freed captives walk to an enabled marker, dunFellglow 0CA34B)
+            if (refs.Cast<JsonObject>().FirstOrDefault(x => (string?)x["id"] == to) is { } tj && tj["enabled"]?.GetValue<bool>() == false)
+                throw No($"{fj["id"]}'s freed walk goes to {to}, which is disabled: she would find nowhere to go");
+            fj["freed"] = new JsonObject { ["stage"] = fs, ["to"] = to };
+        }
         // a place that changes: a ref of ours hanging on a marker of the form (its enable parent)
         foreach (var j in refs.Cast<JsonObject>())
         {

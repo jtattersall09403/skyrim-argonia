@@ -1053,6 +1053,10 @@ class Compiler:
                     self.refuse("placement", where, f"{ref}: freed is the second half of a held person; add held")
                 if r["freed_to"] not in self.rows:
                     self.refuse("placement", where, f"{r['freed_to']}: add a placements row for where {ref} walks when freed")
+                elif not self.rows[r["freed_to"]]["enabled"]:
+                    # a travel package to a ref the game holds disabled finds no place to go: she stands in her open
+                    # cage with no package at all (Bethesda's freed captives walk to an enabled marker, 0CA34B)
+                    self.refuse("placement", where, f"{r['freed_to']}: where {ref} walks when freed must be enabled")
                 o["freed"] = {"stage": r["freed_stage"], "to": r["freed_to"]}
             at = self._at(r)
             if at:

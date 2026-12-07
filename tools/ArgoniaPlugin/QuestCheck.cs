@@ -606,11 +606,12 @@ static partial class QuestCheck
         return fails.Count == 0 ? 0 : 1;
     }
 
-    /// A person the player fights (a form-built base that does not take its template's AI data) keeps a ring: its aggro
+    /// A person the player fights (a form-built base that does not take its template's AI data and is not Unaggressive) keeps a ring: its aggro
     /// radius on, with an attack radius, so it never engages or chases beyond it (QuestForm.HostileAI).
     public static List<string> HostileRings(ISkyrimModGetter mod) =>
         [.. mod.Npcs.Where(n => n.FormKey.ModKey == mod.ModKey && n.EditorID is { } e && e.StartsWith("ARG_R_") && e.EndsWith("_Base")
                 && !n.Template.IsNull && !n.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData)
+                && n.AIData.Aggression != Aggression.Unaggressive   // a held person's own AI data fights nobody (QuestForm.HeldAI)
                 && (!n.AIData.AggroRadiusBehavior || n.AIData.Attack == 0))
             .Select(n => $"FAIL hostile: {n.EditorID} fights the player with no aggro radius (it would engage or chase anyone it sees)")];
 

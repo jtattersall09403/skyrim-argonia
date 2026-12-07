@@ -1537,6 +1537,19 @@ static class QuestForm
         c.Mod.Packages.Add(p);
         return key;
     }
+    static AIData HeldAI(Ctx c, INpcGetter t)
+    {
+        var seen = new HashSet<FormKey>();
+        while (!t.Template.IsNull && t.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData) && seen.Add(t.FormKey)
+               && c.Npcs.TryGetValue(t.Template.FormKey, out var up))
+            t = up.rec;
+        var a = t.AIData;
+        return new AIData
+        {
+            Aggression = Aggression.Unaggressive, Confidence = a.Confidence, EnergyLevel = a.EnergyLevel, Responsibility = a.Responsibility,
+            Mood = a.Mood, Assistance = Assistance.HelpsNobody, AggroRadiusBehavior = false, Warn = a.Warn, WarnOrAttack = a.WarnOrAttack, Attack = a.Attack,
+        };
+    }
     static AIData HostileAI(Ctx c, INpcGetter t)
     {
         var seen = new HashSet<FormKey>();
@@ -1623,6 +1636,14 @@ static class QuestForm
         }
         if (r.Hostile)
             n.AIData = HostileAI(c, t);
+        else if (held)
+        {
+            // a held person never joins a fight: Bethesda's captives are Unaggressive and help nobody (captivestudy:
+            // dunFellglow_LvlVampirePrisoner, dunPrisonerFaction's members), so her captors' fight with the player, whose
+            // faction she may share, leaves her out of combat and free to talk at her open cage
+            n.AIData = HeldAI(c, t);
+            n.Configuration.TemplateFlags &= ~NpcConfiguration.TemplateFlag.AIData;
+        }
         // a person of ours keeps the law of where it stands, never a Skyrim hold's: the template's factions are written
         // on the base without any faction that tracks crime outside our plugins (a Windhelm template's
         // CrimeFactionEastmarch would charge a murder in Black Marsh to Eastmarch), and its crime faction is the

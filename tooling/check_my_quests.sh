@@ -25,7 +25,8 @@ changed=$(grep -oE '^newworld/places/[^/]+/' <<<"$mine" | cut -d/ -f3 | sort -u 
 if [ -n "${changed// }" ]; then
   "$py" -m tools.places refresh $changed || { echo "check_my_quests: the places your change touches could not be made (above)"; exit 1; }
   places=out/places/plugin
-elif [ -f "$ready/places/plugin/ArgoniaNWPlaces.esp" ]; then places=$ready/places/plugin
+# the ready version's places when its seal holds what the reach check reads (each place's built shard), else main's
+elif [ -f "$ready/places/plugin/ArgoniaNWPlaces.esp" ] && [ -d "$ready/places/shards" ]; then places=$ready/places/plugin
 else places=$main/out/places/plugin; fi
 if grep -qE '^newworld/story/(scenes|talk)/' <<<"$mine"; then
   ARGONIA_PLACES_DIR="$places" bash tools/ArgoniaPlugin/plugin.sh scenes || exit 1

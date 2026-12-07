@@ -286,6 +286,7 @@ the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and pr
 - The shared test runs in its own tree, never the main tree: nothing can move under a run.
 - A wake carries one line to act on; a pass wakes no one.
 - Walks are by hand, place by place; a station's proof carries over when its built records did not change.
+- `check_my_quests.sh` builds over the ready version's places only when its seal holds each place's built shard (the reach check reads them); a seal of the plugin alone falls back to main's places, as a seal without shards stopped every lane's reach check (2026-12-07).
 
 ## Tried and found slow: do not go back to
 

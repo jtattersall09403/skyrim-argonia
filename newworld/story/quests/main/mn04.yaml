@@ -303,6 +303,7 @@ placements:
     place: tribal-camp-m2-m68
     rule: navmesh
     need: past the camp's south edge on its own path out, where Sesk walks once she has told what she knows
+  enabled: true
 - ref: thing.mn04.cage
   kind: door
   formKey: tribal-camp-m2-m68:ref:tribal-camp-m2-m68.LOOK036PLACE
