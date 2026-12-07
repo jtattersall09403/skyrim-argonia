@@ -9,7 +9,9 @@ feet are the mesh's lowest places (look/geom.legs: the local lows within FOOT_BA
 underside over its posts is no foot); a foot a step or more below the body of its underside is a leg.
 
   floats  a foot stands more than the float tolerance over the ground under it, and no other solid mesh (the place's
-          or the world's) holds that foot (shape.legs_held: on its top or a walked surface, or set into it). Every
+          or the world's) meets that foot: land (under water, the bed: a pile in water stands on the bed), or another
+          seated structure's real triangles (its top or walked surface within a foot's reach, or the foot set into
+          it: a tent on a scaffold deck, a pile on a rock, a post in a deck), never a plant or a lantern. Every
           leg is judged on its own, never excused by the piece touching something: a lean-to whose back rests on a
           house still floats when its front posts stop short. A piece with no legs (a lantern on its arm, a chimney
           set in a roof, a crate on a deck, a hung banner) is held as a whole by the probe's rules (look/geom.grounding:
@@ -60,11 +62,14 @@ def structure(p: dict) -> bool:
 
 
 def outside_door(p: dict) -> bool:
-    """A building's door: no gate in a palisade (a gate stands across a slope), no teleport marker (nothing drawn)."""
+    """A building's door: no gate in a palisade (a gate stands across a slope), no teleport marker (nothing drawn), no
+    door set in rock or the ground by design (a cave's, a mine's, a sewer hole, a hatch: models under dungeons/ or
+    clutter/)."""
     from tools.places.look import geom
-    m = str(p.get("model") or "").lower()
+    m = str(p.get("model") or "").lower().replace("\\", "/")
     return bool(p.get("resolved") and m) and p.get("kind") == "door" and "gate" not in m and "marker" not in m \
-        and not geom.editor_only(m)
+        and not m.startswith(("dungeons/", "clutter/", "meshes/dungeons/", "meshes/clutter/")) \
+        and "/dungeons/" not in m and not geom.editor_only(m)
 
 
 def feet_of(S) -> tuple[list[dict], list[dict]]:
@@ -79,11 +84,34 @@ def feet_of(S) -> tuple[list[dict], list[dict]]:
     return legs, [f for f in feet if f not in legs]
 
 
+def _feet_met(S, ground, others, skip: str, tol: float) -> bool:
+    """Every foot of a legless piece's underside within tol of the land under it or meeting another mesh (_held)."""
+    from tools.places.look import geom
+    for f in geom.legs(S):
+        (x, y), z = f["at"], float(f["z"])
+        g = ground.height(x, y)
+        if g is not None and z - g <= tol:
+            continue
+        if _held(x, y, z, others(x, y, z, skip)) is None:
+            return False
+    return True
+
+
+HOLDS_NOTHING = {"plant", "effect", "marker", "light", "hanging fixture"}   # a fern or a lantern holds no leg up
+
+
 def _held(x: float, y: float, z: float, posed: list) -> str | None:
-    """The other solid mesh a foot at (x, y, z) stands on or is set into, else None."""
+    """The other solid mesh a leg's foot at (x, y, z) meets, else None: a top or walked surface of it within a foot's
+    reach (STEP across, STEP up or down: a tent's pole at a scaffold deck's edge, a pile on a rock), the foot set into
+    it (inside its column there: a post in a rock or a deck), or the shape tools' own leg rule (shape.legs_held)."""
     from tools.places import shape
     e = {"reach": z, "reach_at": [x, y], "at": [x, y, z]}
     for oid, o in posed:
+        if o.surface_near(x, y, z, shape.STEP, shape.STEP) is not None:
+            return oid
+        u, t = o.at(x, y, "under"), o.at(x, y, "top")
+        if u is not None and t is not None and u - shape.STEP <= z <= t:
+            return oid
         if shape.legs_held(e, [(oid, o)], None):
             return oid
     return None
@@ -104,9 +132,11 @@ def measure(pieces: list[dict], ground, world: list[dict] = (), tol: dict | None
     tree = np.array([q.get("kind") == "tree" and "root" not in str(q.get("edid") or "").lower() for q in solids], bool)
 
     def others(x, y, z, skip):
-        near = np.nonzero((lo[:, 0] - 16 <= x) & (x <= hi[:, 0] + 16) & (lo[:, 1] - 16 <= y) & (y <= hi[:, 1] + 16)
+        r = shape.STEP + shape.CELL           # a foot's reach across, and the cell its middle stands in
+        near = np.nonzero((lo[:, 0] - r <= x) & (x <= hi[:, 0] + r) & (lo[:, 1] - r <= y) & (y <= hi[:, 1] + r)
                           & (lo[:, 2] <= z + shape.STEP) & (hi[:, 2] >= z - shape.STEP) & ~tree)[0]
-        return [(solids[k]["id"], shape.posed(solids[k])) for k in near if solids[k]["id"] != skip]
+        return [(solids[k]["id"], shape.posed(solids[k])) for k in near
+                if solids[k]["id"] != skip and kind_of(solids[k]) not in HOLDS_NOTHING]
 
     # the probe's whole-piece holds (rests on, set into, hangs from, fixed to a wall) and their chains to the ground
     gr = geom.grounding([q for q in pieces if geom.solid(q)], ground, world=list(world))
@@ -122,7 +152,8 @@ def measure(pieces: list[dict], ground, world: list[dict] = (), tol: dict | None
             legs = feet_of(S)[0] if kind_of(p) not in ("hanging fixture", "wall part", "span") else []
             if not legs:
                 # no legs (a lantern on its arm, a chimney in a roof, a crate on a deck, a hung banner): held as a
-                # whole, by the probe's rules, through a chain of holds that reaches the ground
+                # whole by the probe's rules (a chain of holds that reaches the ground), or every low place of its
+                # underside meets land or a seated structure's surface (a bench on a porch inside a house's mesh)
                 g, cl = gr.get(p["id"]), S.clearance(ground)
                 if not g or g["over"] is None or cl is None:
                     continue
@@ -132,7 +163,7 @@ def measure(pieces: list[dict], ground, world: list[dict] = (), tol: dict | None
                 if raw:
                     out.append(dict(row, sample="float" if g["over"] > 0 else "foot",
                                     held_by=None if not g["grounded"] else "grounded"))
-                elif not g["grounded"]:
+                elif not g["grounded"] and not _feet_met(S, ground, others, p["id"], tol["float"]):
                     out.append(dict(row, fault="floats", by=round(g["over"], 1)))
                 continue
             for f in legs:

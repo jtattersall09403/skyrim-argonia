@@ -95,8 +95,10 @@ and walkway end against what it meets.
   one piece of a unit, whatever its seat rule (`free` too): `python -m tools.places footing <place>` reads each
   piece's mesh, finds its legs (its feet a step or more below the body of its underside: a tent's poles, a stall's
   legs, a lean-to's front poles, a platform's posts, stilts) and measures each leg's lowest triangles against the
-  ground under that leg; a leg more than the float tolerance over the ground with no standing mesh under it is a
-  fault, even when the piece touches a wall or a roof (a lean-to resting on a house still needs its front poles in
+  ground under that leg; a leg is seated when it meets the land (under water, the bed), another standing
+  structure's top or walked surface within a foot's reach (a tent's pole at a scaffold deck's edge), or is set into
+  one (a post in a rock or a deck), never a plant or a lantern; a leg more than the float tolerance over the land and
+  seated on nothing is a fault, even when the piece touches a wall or a roof (a lean-to resting on a house still needs its front poles in
   the ground). A piece with no legs (a crate on a deck, a chimney in a roof, a lantern on its arm, a span between two
   decks) is held as a whole by what it rests on, is set into or hangs from, through a chain that reaches the ground.
   Every outside door's sill is measured against the ground at both jambs and the middle, on the sill line and two

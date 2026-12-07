@@ -126,3 +126,14 @@ def test_an_owed_finding_passes_a_worse_new_or_stale_one_fails():
     assert any("p.b" in x for x in fails) and any("stale owed footing row p.a" in x for x in fails)
     fails, _ = footing.apply_owed([], [{"fault": "floats", "by": 3}])
     assert fails and "without its ref" in fails[0]
+
+
+def test_a_pole_just_past_a_deck_edge_stands_on_the_deck():
+    shape.register("test/pole.nif", *mesh((0, 0, 0, 16, 16, 200)))
+    shape.register("test/deck.nif", *mesh((0, 0, 0, 400, 400, 320)))
+    shape._POSED.clear()
+    deck = piece("deck", "test/deck.nif", (1000, 1000, 0), kind="building", edid="platform deck")
+    pole = piece("pole", "test/pole.nif", (1400 + 8, 1100, 312), kind="building", edid="tentpole")
+    tent = dict(pole, id="tent")
+    got = footing.measure([deck, tent], Ground(lambda x, y: 0.0), tol=TOL)
+    assert not [r for r in got if r["id"] == "tent"]
