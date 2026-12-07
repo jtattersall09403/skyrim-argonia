@@ -8,7 +8,8 @@ light, effect, marker, boat, door or loose clutter (place-dressing's), whatever 
 feet are the mesh's lowest places (look/geom.legs: the local lows within FOOT_BAND of its lowest point, so a deck's
 underside over its posts is no foot); a foot a step or more below the body of its underside is a leg.
 
-  floats  a foot stands more than the float tolerance over the ground under it, and no other solid mesh (the place's
+  floats  a foot stands more than the float tolerance over what is under it (the land, or the highest top or walked
+          surface of another standing mesh within a foot's reach: a rock, a deck), and no other solid mesh (the place's
           or the world's) meets that foot: land (under water, the bed: a pile in water stands on the bed), or another
           seated structure's real triangles (its top or walked surface within a foot's reach, or the foot set into
           it: a tent on a scaffold deck, a pile on a rock, a post in a deck), never a plant or a lantern. Every
@@ -97,6 +98,27 @@ def _feet_met(S, ground, others, skip: str, tol: float) -> bool:
     return True
 
 
+def _below(x: float, y: float, z: float, posed: list) -> tuple[float | None, str | None]:
+    """The highest top or walked surface of another mesh within a foot's reach across (STEP) at or under the foot
+    (no higher than STEP over it): what a leg stands over when it stands over a rock or a deck, not over the land."""
+    from tools.places import shape
+    best, by = None, None
+    for oid, o in posed:
+        i0 = int(np.floor((x - shape.STEP) / shape.CELL)) - o.i0
+        i1 = int(np.floor((x + shape.STEP) / shape.CELL)) - o.i0 + 1
+        j0 = int(np.floor((y - shape.STEP) / shape.CELL)) - o.j0
+        j1 = int(np.floor((y + shape.STEP) / shape.CELL)) - o.j0 + 1
+        i0, j0 = max(i0, 0), max(j0, 0)
+        if i0 >= o.under.shape[0] or j0 >= o.under.shape[1] or i1 <= 0 or j1 <= 0:
+            continue
+        for F in (o.top, o.walk, o.walk_low):
+            w = F[i0:i1, j0:j1]
+            w = w[~np.isnan(w) & (w <= z + shape.STEP)]
+            if w.size and (best is None or float(w.max()) > best):
+                best, by = float(w.max()), oid
+    return best, by
+
+
 HOLDS_NOTHING = {"plant", "effect", "marker", "light", "hanging fixture"}   # a fern or a lantern holds no leg up
 
 
@@ -134,7 +156,7 @@ def measure(pieces: list[dict], ground, world: list[dict] = (), tol: dict | None
     def others(x, y, z, skip):
         r = shape.STEP + shape.CELL           # a foot's reach across, and the cell its middle stands in
         near = np.nonzero((lo[:, 0] - r <= x) & (x <= hi[:, 0] + r) & (lo[:, 1] - r <= y) & (y <= hi[:, 1] + r)
-                          & (lo[:, 2] <= z + shape.STEP) & (hi[:, 2] >= z - shape.STEP) & ~tree)[0]
+                          & (lo[:, 2] <= z + shape.STEP) & (hi[:, 2] >= z - tol["float"] - shape.STEP) & ~tree)[0]
         return [(solids[k]["id"], shape.posed(solids[k])) for k in near
                 if solids[k]["id"] != skip and kind_of(solids[k]) not in HOLDS_NOTHING]
 
@@ -171,6 +193,10 @@ def measure(pieces: list[dict], ground, world: list[dict] = (), tol: dict | None
                 g = ground.height(x, y)
                 if g is None:
                     continue
+                near = others(x, y, z, p["id"])
+                below, under_id = _below(x, y, z, [(i, o) for i, o in near if standing(i)])
+                if below is not None and below > g:
+                    g = below     # the leg stands over another standing mesh's surface (a rock, a deck): that is its seat
                 over = z - g
                 row = {"id": p["id"], "kind": p.get("kind"), "model": p.get("model"), "cluster": p.get("cluster"),
                        "at": [round(x), round(y)], "foot_z": round(z, 1), "ground": round(g, 1),
@@ -179,7 +205,7 @@ def measure(pieces: list[dict], ground, world: list[dict] = (), tol: dict | None
                     if raw:
                         out.append(dict(row, sample="foot"))
                     continue
-                by = _held(x, y, z, others(x, y, z, p["id"]))   # each leg on its own: on or in a standing mesh
+                by = _held(x, y, z, near)   # each leg on its own: on or in a standing mesh
                 by = by if standing(by) else None
                 if raw:
                     out.append(dict(row, sample="float", held_by=by))
