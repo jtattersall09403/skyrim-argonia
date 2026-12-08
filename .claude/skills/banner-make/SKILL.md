@@ -130,4 +130,5 @@ Add one row to `newworld/sources/art/faction-banners.json`, after the last, with
 
 Hand the key to the places whose records give the owner ground; each place's agent hangs or swaps it there by
 `place-dressing` (`signhang`, `look <place> swap <piece> <key>`), and `python -m tools.places owners <place>` shows it
-tied. Record the cost (images times $0.08) in the hand-back.
+tied. A banner that replaces a carried one goes in by `swap`, like for like, at the carried banner's own position,
+turn and scale. Record the cost (images times $0.08) in the hand-back.

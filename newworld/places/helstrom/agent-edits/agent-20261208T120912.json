@@ -1,0 +1,270 @@
+{
+ "save_id": "agent-20261208T120912",
+ "place_id": "helstrom",
+ "name": "the Xanmeer hall as it was: the added braziers and fires out again (the game's hall is lighter than the studio's; walk row F065 judges the banners)",
+ "at": "2026-12-08T12:09:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK117PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK117PLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     16560.0,
+     2800.0,
+     -39.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "King of the Murkmire.esp:84061E",
+     "dz": 232.5
+    },
+    "why": "the hall's own brazier and its fire set before the Xeech-Leel banners so the fire lights their faces and their mark reads from the hall's way in (place-dressing: a light on what we add)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T12:09:12Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK117PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK117PLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     16560.0,
+     2802.3,
+     92.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T12:09:12Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK118PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK118PLACE",
+    "base": "Skyrim.esm:033DA9",
+    "kind": "other",
+    "pos": [
+     16560.0,
+     2800.0,
+     114.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "King of the Murkmire.esp:840617",
+     "dz": 146.51
+    },
+    "why": "the hall's own brazier and its fire set before the Xeech-Leel banners so the fire lights their faces and their mark reads from the hall's way in (place-dressing: a light on what we add)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T12:09:12Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK118PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK118PLACEL",
+    "base": "Skyrim.esm:088243",
+    "kind": "light",
+    "pos": [
+     16557.5,
+     2800.1,
+     163.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:033DA9 carries where the game places it"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T12:09:12Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK119PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK119PLACE",
+    "base": "King of the Murkmire.esp:056D2E",
+    "kind": "static",
+    "pos": [
+     16560.0,
+     2180.0,
+     -38.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "King of the Murkmire.esp:84061D",
+     "dz": 233.54
+    },
+    "why": "the hall's own brazier and its fire set before the Xeech-Leel banners so the fire lights their faces and their mark reads from the hall's way in (place-dressing: a light on what we add)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-08T12:09:12Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK119PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK119PLACEL",
+    "base": "Skyrim.esm:0879AC",
+    "kind": "light",
+    "pos": [
+     16560.0,
+     2182.3,
+     93.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light King of the Murkmire.esp:056D2E carries where the game places it"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-08T12:09:12Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK120PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK120PLACE",
+    "base": "Skyrim.esm:033DA9",
+    "kind": "other",
+    "pos": [
+     16560.0,
+     2180.0,
+     115.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "on",
+     "on": "King of the Murkmire.esp:840619",
+     "dz": 147.52
+    },
+    "why": "the hall's own brazier and its fire set before the Xeech-Leel banners so the fire lights their faces and their mark reads from the hall's way in (place-dressing: a light on what we add)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-08T12:09:12Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK120PLACEL",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK120PLACEL",
+    "base": "Skyrim.esm:088243",
+    "kind": "light",
+    "pos": [
+     16557.5,
+     2180.1,
+     164.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:033DA9 carries where the game places it"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-08T12:09:12Z"
+  }
+ ]
+}

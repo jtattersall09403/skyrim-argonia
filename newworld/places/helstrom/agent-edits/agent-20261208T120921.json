@@ -1,0 +1,315 @@
+{
+ "save_id": "agent-20261208T120921",
+ "place_id": "helstrom",
+ "name": "the Tree-Minders' Hall mouth: its rock back up to its source height; the Sisei-Xul banners taken down to be hung again",
+ "at": "2026-12-08T12:09:21Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.HD819ZSCJS8P22TGW3NYCEE2VV",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71286.36,
+     53732.82,
+     511.61
+    ],
+    "rot": [
+     5.95359,
+     5.77225,
+     5.3228
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -71286.36,
+     53732.82,
+     640.61
+    ],
+    "rot": [
+     5.95359,
+     5.77225,
+     5.3228
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T12:09:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLLBANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNHALLLBANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -70941.88,
+     53736.33,
+     437.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66344
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner beside the mouth of the tree-minders' hall, the order's mother hall: Okan-Zeel's grave-singers keep it openly",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T12:09:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLLROD",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNHALLLROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -70948.03,
+     53739.86,
+     439.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66345
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner beside the mouth of the tree-minders' hall, the order's mother hall: Okan-Zeel's grave-singers keep it openly",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T12:09:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLLTIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNHALLLTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -70930.49,
+     53756.76,
+     444.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66345
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner beside the mouth of the tree-minders' hall, the order's mother hall: Okan-Zeel's grave-singers keep it openly",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T12:09:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLLTIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNHALLLTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -70953.81,
+     53716.21,
+     444.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66345
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner beside the mouth of the tree-minders' hall, the order's mother hall: Okan-Zeel's grave-singers keep it openly",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-08T12:09:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLRBANNER",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNHALLRBANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -70980.53,
+     53412.41,
+     445.08
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66344
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner beside the mouth of the tree-minders' hall, the order's mother hall: Okan-Zeel's grave-singers keep it openly",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-08T12:09:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLRROD",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNHALLRROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -70986.68,
+     53415.94,
+     447.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66345
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner beside the mouth of the tree-minders' hall, the order's mother hall: Okan-Zeel's grave-singers keep it openly",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-08T12:09:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLRTIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNHALLRTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -70969.14,
+     53432.83,
+     452.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66345
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner beside the mouth of the tree-minders' hall, the order's mother hall: Okan-Zeel's grave-singers keep it openly",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-08T12:09:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLRTIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNHALLRTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -70992.46,
+     53392.29,
+     452.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66345
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner beside the mouth of the tree-minders' hall, the order's mother hall: Okan-Zeel's grave-singers keep it openly",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-08T12:09:21Z"
+  }
+ ]
+}

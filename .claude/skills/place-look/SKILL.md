@@ -31,7 +31,9 @@ verdict: look at the picture and decide by eye whether it shows its subject well
 line, and take another angle only when by your own eye it does not. A camera fault is never a fault of the place. A room is drawn in its cell's own
 ambient and lights as the game mixes them (no shadows, no flicker), its walls with their relief, lit fires with a
 simple flame and glazes with a sheen; a still shows each light's effect, never its mark (`--helpers` shows the
-marks). Outside, the view is lit by day. When something looks impossible, suspect the viewer first: read the
+marks). Outside, the view is lit by day. How light or dark a room or a thing in it is gets judged in the game, never
+from a studio still: the game draws rooms lighter than the studio does, so a still decides nothing about brightness,
+and a doubt about it becomes a walk row with its stand. When something looks impossible, suspect the viewer first: read the
 view's `census` and `drew`, and run `look truth`; run `look truth` whenever the look tool or the studio's drawing
 code changes.
 

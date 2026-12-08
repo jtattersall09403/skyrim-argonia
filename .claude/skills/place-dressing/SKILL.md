@@ -292,8 +292,11 @@ sign. A board lettered in English, or naming one Skyrim inn, reads as Skyrim and
 
 **Two ways to use them.** A swap: a source's banner or sign that says the wrong thing for our place (another power's
 banner, a Nordic shop board) is swapped in place for one that says the right thing, keeping its spot
-(`look <place> swap <piece> <key>`, `place-adapt`), or deleted where the place needs nothing there. A piece placed
-fresh: added where the place, a locale or a thing needs to be known for what it is.
+(`look <place> swap <piece> <key>`, `place-adapt`), or deleted where the place needs nothing there. A banner carried
+from a mod is replaced like for like by our own version of it: the same held model with our cloth, exactly where the
+carried one hangs, at its position, turn and scale (`swap` keeps them), never moved or rehung; none is added where
+the source had none unless the owners rule needs one. A piece placed fresh: added where the place, a locale or a
+thing needs to be known for what it is.
 
 **For reference, a comparator.** `python -m tools.places search signs-count <source-bundle> [--space S]` counts a
 held place's placed signs and banners by kind and space from its references (Riverwood, Whiterun, Raven Rock, a

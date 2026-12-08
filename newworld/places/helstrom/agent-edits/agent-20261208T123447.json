@@ -1,0 +1,115 @@
+{
+ "save_id": "agent-20261208T123447",
+ "place_id": "helstrom",
+ "name": "the Xanmeer hall: each of its own three Xanmeer banners the Xeech-Leel's cloth, like for like in its maker's place (owner 2026-12-08)",
+ "at": "2026-12-08T12:34:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "King of the Murkmire.esp:840695",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:4B5B24",
+    "pos": [
+     18992,
+     2166,
+     174
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D01A",
+    "pos": [
+     18992,
+     2166,
+     174.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the Xeech-Leel's mark on the hall's own Xanmeer banner, like for like in the place its maker hung it (owner 2026-12-08)",
+    "swapped_from": "King of the Murkmire.esp:4B5B24"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T12:34:47Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "King of the Murkmire.esp:840698",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:4B5B24",
+    "pos": [
+     16874,
+     64,
+     174
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D01A",
+    "pos": [
+     16874,
+     64,
+     174.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the Xeech-Leel's mark on the hall's own Xanmeer banner, like for like in the place its maker hung it (owner 2026-12-08)",
+    "swapped_from": "King of the Murkmire.esp:4B5B24"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T12:34:47Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "King of the Murkmire.esp:8406BC",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:4B5B24",
+    "pos": [
+     16214,
+     64,
+     174
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "ArgoniaOwn.esp:00D01A",
+    "pos": [
+     16214,
+     64,
+     174.0
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the Xeech-Leel's mark on the hall's own Xanmeer banner, like for like in the place its maker hung it (owner 2026-12-08)",
+    "swapped_from": "King of the Murkmire.esp:4B5B24"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T12:34:47Z"
+  }
+ ]
+}
