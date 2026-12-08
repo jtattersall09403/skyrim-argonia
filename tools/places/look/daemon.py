@@ -429,6 +429,9 @@ def answer(d, conn) -> str | None:
             _send(conn, b'{"ok": true}\n')
             return "stop"
         out = {"ok": True, **d.handle(req)}
+        if req.get("place"):   # its scene loaded: charged what it holds from now on, never its load-time estimate
+            from tools.places import heavy_lock
+            heavy_lock.settle()
     except Exception as e:   # one bad call never takes the daemon down
         import traceback
         out = {"ok": False, "error": f"{type(e).__name__}: {e}", "trace": traceback.format_exc()[-1500:]}
@@ -454,7 +457,10 @@ def serve() -> int:
             pass
     PIDF.write_text(str(os.getpid()))
     from tools.places import heavy_lock
-    with heavy_lock.heavy_lock("look daemon"):
+    # charged from the start as the place it is opened for (ARGONIA_LOOK_PLACE, set by the first call): Helstrom's
+    # scene is not the proving ground's; a daemon with no place yet is the plain kind until its first call relabels it
+    first = os.environ.get("ARGONIA_LOOK_PLACE", "").strip()
+    with heavy_lock.heavy_lock(f"look daemon {first}" if first else "look daemon"):
         d = Daemon()
         d.code = code_stamp()
         d.shared_out = data_out()

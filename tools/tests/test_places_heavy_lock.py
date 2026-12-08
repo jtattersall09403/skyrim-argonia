@@ -531,3 +531,27 @@ def test_a_look_daemon_never_passes_a_waiting_first_class_head(tmp_path, monkeyp
     monkeypatch.setattr(HL, "_admissible", lambda d, f, e, q: False)
     monkeypatch.setattr(HL, "world_free", lambda d, t, e, q: (True, ""))
     assert not HL.may_run(tmp_path, daemon, "look daemon", HL._entries(tmp_path, "queue"), True, time.time())
+
+
+def test_a_loaded_look_daemon_is_charged_what_it_holds_relabelled_or_not(tmp_path, monkeypatch):
+    """2026-12-08 08:49: the proving ground's daemon held 0.7 GB and was charged 5.3 (the plain kind's largest run),
+    and a relabelled daemon ("look daemon helstrom") was never counted as long-lived; two daemons waited 27 minutes."""
+    from tools.places import heavy_lock as HL
+    monkeypatch.setattr(HL, "lock_dir", lambda: tmp_path)
+    run = tmp_path / "running" / "1-0-1"
+    run.parent.mkdir()
+    run.write_text(json.dumps({"kind": "look daemon proving-ground", "pid": os.getpid(), "cwd": "/x",
+                               "est": 5.3 * HL.GB, "t0": time.time()}))
+    monkeypatch.setattr(HL, "_held", run)
+    assert HL.charge(json.loads(run.read_text())) == 5.3 * HL.GB   # loading: its estimate
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.7 * HL.GB)
+    HL.settle()   # its first call answered: the scene is loaded
+    e = json.loads(run.read_text())
+    assert e["settled"] and abs(HL.charge(e) / HL.GB - 0.7 * HL.MARGIN) < 0.01
+    assert HL.long_lived("look daemon helstrom") and HL.long_lived("look daemon") and not HL.long_lived("look daemonx")
+
+
+def test_the_machine_copy_is_registered_so_its_jobs_find_their_own_entry():
+    src = (ROOT / "tools/places/heavy_lock.py").read_text()
+    assert "sys.modules[_spec.name] = _m" in src
+    assert 'relabel = getattr(_m, "relabel", relabel)' in src and 'settle = getattr(_m, "settle", settle)' in src

@@ -236,9 +236,14 @@ def _entries(d: Path, sub: str) -> list[tuple[Path, dict]]:
 def charge(e: dict) -> float:
     """What a running job is charged: its expected peak; a settled long-lived job, its recent resident size and the
     margin (heavy_lock's sampler writes "recent", the largest resident size of the last ten minutes)."""
-    if e.get("kind") in LONG_LIVED and e.get("recent") and time.time() - e.get("t0", time.time()) >= SETTLE_S:
+    if long_lived(e.get("kind")) and e.get("recent") and (e.get("settled") or time.time() - e.get("t0", time.time()) >= SETTLE_S):
         return min(e["est"], e["recent"] * MARGIN)
     return e["est"]
+
+
+def long_lived(kind) -> bool:
+    """A look daemon, plain or relabelled as the place it opens ("look daemon helstrom")."""
+    return any(str(kind or "") == k or str(kind or "").startswith(k + " ") for k in LONG_LIVED)
 
 
 def _need(d: Path, kind: str) -> float:
@@ -254,7 +259,7 @@ def world_mode(e: dict) -> str:
     m = e.get("world")
     if m in WORLD_MODES:
         return m
-    return "write" if e.get("kind") == "world rebuild" else "none" if e.get("kind") in LONG_LIVED else "read"
+    return "write" if e.get("kind") == "world rebuild" else "none" if long_lived(e.get("kind")) else "read"
 
 
 def _fits_entry(d: Path, e: dict) -> tuple[bool, str]:
@@ -503,6 +508,25 @@ def relabel(kind: str) -> None:
     tmp.write_text(json.dumps(e))
     tmp.replace(held)
 
+def settle() -> None:
+    """A long-lived job whose work is loaded (a look daemon after a call: its scene open) is charged from now on what
+    it holds and the margin, never its load-time estimate (charge)."""
+    held = getattr(sys.modules.get(heavy_lock.__module__), "_held", None) or _held
+    if held is None:
+        return
+    try:
+        e = json.loads(held.read_text())
+    except (OSError, ValueError):
+        return
+    now = tree_rss(os.getpid())
+    if e.get("settled") and e.get("recent", 0) >= now:
+        return
+    e.update(settled=True, recent=max(now, e.get("recent", 0.0) if e.get("settled") else now))
+    tmp = held.parent.parent / f"tmp-{held.name}"
+    tmp.write_text(json.dumps(e))
+    tmp.replace(held)
+
+
 @contextmanager
 def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: bool = True, world: str | None = None,
                fixed_gb: float | None = None):
@@ -533,7 +557,7 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
                     now_rss = tree_rss(os.getpid())
                     peak[0] = max(peak[0], now_rss)
                     window = [(t, r) for t, r in window if time.time() - t < 600] + [(time.time(), now_rss)]
-                    if kind in LONG_LIVED and time.time() - last_w >= 30 and _held is not None:
+                    if long_lived(kind) and time.time() - last_w >= 30 and _held is not None:
                         last_w = time.time()
                         try:   # what it holds lately: the lock charges a settled long-lived job this
                             e = json.loads(_held.read_text())
@@ -659,11 +683,15 @@ if (_mc := _machine_copy()) is not None:
     import importlib.util as _iu
     _spec = _iu.spec_from_file_location("argonia_heavy_lock_machine", _mc)
     _m = _iu.module_from_spec(_spec)
+    sys.modules[_spec.name] = _m   # its jobs find their own running entry by module name (relabel, settle)
     _spec.loader.exec_module(_m)
     heavy_lock, acquire, record, estimate, estimates, lock_dir, mem_available, tree_rss, VERSION = (
         _m.heavy_lock, _m.acquire, _m.record, _m.estimate, _m.estimates, _m.lock_dir, _m.mem_available, _m.tree_rss,
         getattr(_m, "VERSION", "main-before-versions"))
     _entries, _holders_of, main = _m._entries, getattr(_m, "_holders", None), _m.main
+    # a running job's own entry is the machine copy's: relabel and settle act on it there (the copy's own functions)
+    relabel = getattr(_m, "relabel", relabel)
+    settle = getattr(_m, "settle", settle)
     globals().update({k: getattr(_m, k) for k in ("SLOTS", "RESERVE", "SEED_GB") if hasattr(_m, k)})
     del WAITED   # read through the machine copy (module __getattr__ below), which counts it
 

@@ -135,6 +135,9 @@ def _alive() -> bool:
         return False
 
 
+FIRST_PLACE: dict = {}   # the place of the call that starts the daemon (call sets it)
+
+
 def ensure() -> float:
     """The daemon up; returns the seconds it took to start (0 when it was warm)."""
     try:
@@ -158,7 +161,8 @@ def ensure() -> float:
     LOOK_OUT.mkdir(parents=True, exist_ok=True)
     log = open(LOOK_OUT / "daemon.log", "a")
     proc = subprocess.Popen([sys.executable, "-m", "tools.places.look.daemon"], stdout=log, stderr=subprocess.STDOUT,
-                            start_new_session=True, cwd=os.getcwd())
+                            start_new_session=True, cwd=os.getcwd(),
+                            env={**os.environ, "ARGONIA_LOOK_PLACE": FIRST_PLACE.get("place", "")})   # its charge: that place's
     # a daemon waiting its turn for memory (tools/places/heavy_lock.py) is waited for in the foreground as long as it
     # lives; only one that has died, or that never opens its socket in START_S once admitted, is a failure
     told = False
@@ -220,6 +224,7 @@ def main(argv: list[str]) -> int:
             print(f"stopped {kill_daemon()}")
         return 0
     place, verb, args = argv[0], argv[1], argv[2:]
+    FIRST_PLACE["place"] = place
     started = ensure()
     if verb == "versus":   # two places on one source, the same views on one sheet (look/versus.py)
         from tools.places.look import versus
