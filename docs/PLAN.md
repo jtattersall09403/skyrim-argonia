@@ -46,9 +46,9 @@ dependencies, made of:
   and dialogue.
 - **The owner works in three windows and the game.** The [Atlas](https://claude.ai/artifact/UcYeNUb7dGUGcFftC3KpgJ)
   shows the province and its places; the place studio (https://studio.jacktat-play.stream) is where he opens,
-  edits and finalises each drafted place; the story explorer is where he reads the story and leaves notes. He
-  walks the built world on the play machine. Agents do not test in game when he can: they prove work off game
-  and post one owner check.
+  edits and finalises each drafted place; the story explorer is where he reads the story and leaves notes. Agents
+  walk the built world on the play machine by hand first, in the loop's session; only feel, sound balance or taste
+  goes to him as an owner check.
 - **The world's ground is a fixed base.** It is never regenerated unless the owner asks; a change is a local
   patch, and `tools/newworld/rebuild.sh` runs only the stages a change made stale. A world rebuild runs only when
   he asks.

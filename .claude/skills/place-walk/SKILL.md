@@ -1,23 +1,21 @@
 ---
 name: place-walk
-description: The agent's walk of a drafted place in the game, loaded from the place's tree by the bench, the loop that cures what only the game shows before the owner sees it - what the game shows that the studio cannot, the route planned from the place's files, the stills to take on each way in, at each building and through each door, stills read tile by tile by an inspector with no brief, faults sent back to the place's agent in the order a player meets them, each fault kept as a row with the spot it was seen from and re-checked by a still from each of its stands, and the walk's honest tally. Use once a place's checks are green, and for every round of its fixes, until a walk is clean; and once more, whole, after the deploy.
+description: The agent's walk of a drafted place in the game, walked in the one session that follows each full update of the play machine, the loop that cures what only the game shows before the owner sees it - what the game shows that the studio cannot, the route planned from the place's files, the stills to take on each way in, at each building and through each door, stills read tile by tile by an inspector with no brief, faults sent back to the place's agent in the order a player meets them, each fault kept as a row with the spot it was seen from and re-checked by a still from each of its stands, and the walk's honest tally. Use in every session after a full update of the play machine, for every place whose cards it holds, until its walk is clean.
 ---
 
 # The walk in the game
 
 Step 11a of the place path ([place-system](../place-system/SKILL.md)). Before: the place's checks green
-(`place-check`). After: the deploy, one whole walk of every place, then the owner's check of what only a person can
-judge.
+(`place-check`). After: the owner's check of what only a person can judge.
 
 ## The loop
 
-The loop is per place and runs from a tree, with no deploy in it: the place's agent cures faults in its worktree;
-the walk agent lays that tree in the running game by the bench (`infra/gpu-box/bench_deploy.sh <place> --tree
-<worktree>`, then `--live` for each later change; agent-walks.md, The bench) and looks; an inspector reads the
-stills; the faults go back. The play machine is the scarce thing, so one launch serves the hand walks of every
-place that tree holds, one agent after another, and the walk agent never waits on a reader; readers work while it walks the next place. The
-deploy is the last step, for what needs the whole build (the far view, the compiled plugins, a new game from the
-start), and is followed by one whole walk of every place. The recipe for driving the game by
+Every known item is fixed first; only then is the play machine updated once, with everything
+(`tooling/update_play_machine.sh`); then one session walks all of it, every place and quest whose cards the
+update carries, and each card is kept open or marked done; then the reopened cards are fixed and the loop goes
+round again. The play machine is off between; nothing starts it for part of a batch, and the walk agent never
+waits on a reader: readers work while it walks the next place. The closing steps (the far view and the other final
+tickets) come once, when every card is confirmed done, never in front of an update. The recipe for driving the game by
 hand, its rules and its tools is [agent-walks](../../../docs/design/agent-walks.md), read whole before a walk.
 
 ## Talk is not walked

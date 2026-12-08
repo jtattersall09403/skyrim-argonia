@@ -1,7 +1,8 @@
 # 0008: Infrastructure: AWS, an on-demand build VM run 8 to 10 hours a day, an on-demand GPU play machine, under $150 a month
 
-**Status:** decided 2026-10-27 (owner: AWS, "as cheaply as possible"). The limit is $150 a month (owner, 2026-11-10)
-and $200 for November 2026 alone (owner, 2026-11-18).
+**Status:** decided 2026-10-27 (owner: AWS, "as cheaply as possible"). $150 a month is a target, not a stop, until
+the #118 and #119 work is complete (owner, 2026-12-07: "150 was just a target - keep going until this work is
+completed. After it is, I will consider what we can do to work more cheaply going forward.").
 
 ## Decision
 

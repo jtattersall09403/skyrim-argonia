@@ -146,16 +146,6 @@ def test_confirm_refuses_unlanded_commit(hub, monkeypatch, tmp_path):
     assert hub.posted == [] and oi.load()[0]["state"] == "open"
 
 
-def test_status_lists_open_and_doing(hub, monkeypatch):
-    add(monkeypatch)
-    add(monkeypatch, text="the hide", state="doing")
-    add(monkeypatch, text="the chest", state="done")
-    run(monkeypatch, "--status", "108")
-    text = hub.posted[0][2]
-    assert "the boat** Not started" in text and "the hide** In progress" in text and "the chest" not in text
-    assert any(r.get("kind") == "status" for r in oi.load())
-
-
 def test_post_refuses_without_a_home_and_lists_owner_issues(hub, monkeypatch, tmp_path):
     with pytest.raises(SystemExit) as e:
         run(monkeypatch, "--post", "check", "--title", "T", "--body-file", body(tmp_path))

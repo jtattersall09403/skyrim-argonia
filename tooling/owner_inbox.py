@@ -19,7 +19,7 @@ The rules the verbs enforce:
   with no items recorded. A comment is multi-point when two or more of its lines start with a list or heading mark
   ("-", "*", "•", "#", "1.") or it has three or more paragraphs.
 - When an item lands on main, its confirmation is posted on that issue the same hour (--confirm): what was done,
-  where he can see it, what is still open. While items are long in work, --status posts where each stands.
+  where he can see it, what is still open.
 - A new issue is opened only for a topic no open issue covers: --post needs --on N (a comment on N) or --new-topic.
 - Commit docs/owner-items.jsonl with the work: the ledger is the record.
 
@@ -33,7 +33,6 @@ The rules the verbs enforce:
   owner_inbox.py --ack N --body-file F                    "Acknowledged" + how each item will be actioned
   owner_inbox.py --confirm N --item K[,K...] --commit SHA --body-file F   post one confirmation on N; the items are done
   owner_inbox.py --confirm N --item K[,K...] --confirm-url U          the confirming comment is already on N
-  owner_inbox.py --status N                               post one comment listing every open and doing item of N
   owner_inbox.py --post check|call --title T --body-file F (--on N | --new-topic WHY) [--part 0]
   owner_inbox.py --comment N --body-file F
   owner_inbox.py --done N --commit SHA [--body-file F]    what was done, then close (refused while items are open)
@@ -44,7 +43,7 @@ The rules the verbs enforce:
   owner_inbox.py --stop-check                             for agent_stop.sh: open items; exit 1 if a done item
                                                           has no confirmation
   owner_inbox.py --hook                                   for the PostToolUse hook (throttled): unread owner words,
-                                                          missing acks, unconfirmed done items, stale statuses
+                                                          missing acks, unconfirmed done items
   owner_inbox.py --setup                                  labels and part milestones (idempotent)
 """
 import argparse
@@ -305,21 +304,6 @@ def confirm(issue, ks, sha, body, url=""):
     save(rows)
 
 
-def status(issue):
-    rows = load()
-    left = [r for r in items_of(rows, issue) if r["state"] not in SETTLED]
-    if not left:
-        raise SystemExit(f"#{issue} has no open or doing items; confirm what landed with --confirm")
-    word = {"open": "Not started", "doing": "In progress"}
-    lines = [f"- **{r['item']}** {word[r['state']]}." + (f" {r['note']}" if r.get("note") else "") for r in left]
-    url = comment(issue, "Where each point still open stands:\n\n" + "\n".join(lines))
-    rows = load()
-    touch(rows, issue, "status", url)
-    save(rows)
-
-
-# ---- reading ---------------------------------------------------------------------------------------------------
-
 def owner_items(since):
     """The owner's own comments and opened issues (not agent posts), oldest first."""
     found = []
@@ -392,7 +376,7 @@ def hook():
     lines += faults
     note = ("The owner's issues need you. Read new words with `python3 tooling/owner_inbox.py --unread`; split each "
             "owner comment into items (`--item-add`) and acknowledge it on the same issue (`--ack N`); confirm each "
-            "landed item there (`--confirm N --item K`); post `--status N` where work is long. Only the lead posts.\n- "
+            "landed item there (`--confirm N --item K`); no status comments. Only the lead posts.\n- "
             + "\n- ".join(lines))
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": note}}))
 
@@ -425,7 +409,6 @@ def main():
     g.add_argument("--item-add", type=int)
     g.add_argument("--item-state", type=int)
     g.add_argument("--confirm", type=int)
-    g.add_argument("--status", type=int)
     g.add_argument("--stop-check", action="store_true")
     p.add_argument("--title")
     p.add_argument("--body-file")
@@ -490,8 +473,6 @@ def main():
                     "(what was done, where he can see it, what is still open), or --confirm-url U of the comment "
                     "already on the issue that confirms them")
         confirm(a.confirm, [int(k) for k in a.item.split(",")], a.commit or "", body, a.confirm_url)
-    elif a.status:
-        status(a.status)
     elif a.stop_check:
         sys.exit(stop_check())
     elif a.post:
