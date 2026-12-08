@@ -1,0 +1,57 @@
+{
+ "save_id": "agent-20261208T082638",
+ "place_id": "helstrom",
+ "name": "doors: the jail's, the hut rooms' and the Stew Pot's room doors each its source's own leaf (restoredoor; owner 2026-12-08)",
+ "at": "2026-12-08T08:26:38Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "Dawnguard.esm:005EB3",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:04E300",
+    "pos": [
+     2790.5679,
+     -6967.1387,
+     6970.39
+    ],
+    "rot": [
+     0,
+     0,
+     3.129206
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:04E2C2",
+    "pos": [
+     2790.5679,
+     -6967.1387,
+     6970.39
+    ],
+    "rot": [
+     0,
+     0,
+     3.129206
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T08:26:38Z"
+  }
+ ]
+}

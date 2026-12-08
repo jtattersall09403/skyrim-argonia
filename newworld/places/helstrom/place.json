@@ -624,11 +624,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -74041.38,
-     64226.6
+     -73959.64,
+     64177.11
     ],
-    "rot_z": 2.12399,
-    "scale": 1.0,
+    "rot_z": 3.65281,
+    "scale": 0.7712,
     "dz": -135.07,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -652,11 +652,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -74463.31,
-     62843.4
+     -74479.1,
+     62848.07
     ],
-    "rot_z": 1.80718,
-    "scale": 1.0,
+    "rot_z": 3.336,
+    "scale": 0.7712,
     "dz": -130.77,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -1241,13 +1241,13 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -77174.95,
-     58095.67
+     -77196.7,
+     58096.12
     ],
-    "rot_z": 4.60718,
+    "rot_z": 4.536,
     "on": "helstrom.YQ4VQ8QDT8V377ETEAPJ6P39G9",
     "dz": -101.27,
-    "scale": 1.0,
+    "scale": 1.1862,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothBakeryInt",
@@ -1310,13 +1310,13 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -83903.83,
-     58534.6
+     -83925.58,
+     58535.05
     ],
-    "rot_z": 4.60718,
+    "rot_z": 4.536,
     "on": "helstrom.RGHRRBKJKQ0WKF0M4Z8FM9W11D",
     "dz": -101.27,
-    "scale": 1.0,
+    "scale": 1.1862,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothCarpenters",
@@ -1388,11 +1388,11 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -75632.65,
-     55533.21
+     -75610.94,
+     55531.75
     ],
-    "rot_z": 1.51184,
-    "scale": 1.2,
+    "rot_z": 1.44066,
+    "scale": 1.1862,
     "on": "helstrom.LOOK758PLACE",
     "dz": -101.27,
     "tier": "AGENT_INVENTED",
@@ -1487,11 +1487,11 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -67033.21,
-     74287.35
+     -67031.75,
+     74309.06
     ],
-    "rot_z": 6.22424,
-    "scale": 1.2,
+    "rot_z": 6.15306,
+    "scale": 1.1862,
     "on": "helstrom.LOOK784PLACE",
     "dz": -101.27,
     "tier": "AGENT_INVENTED",
@@ -1511,11 +1511,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -85530.25,
-     63660.92
+     -85552.0,
+     63661.37
     ],
-    "rot_z": 4.60718,
-    "scale": 1.0,
+    "rot_z": 4.536,
+    "scale": 1.1862,
     "on": "helstrom.74HBCHK593YJEXTHC8W0RM2RFR",
     "dz": -101.27,
     "name": "The Pottery",
@@ -1656,11 +1656,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -86212.56,
-     60581.03
+     -86190.91,
+     60580.11
     ],
-    "rot_z": 1.52399,
-    "scale": 1.0,
+    "rot_z": 1.45281,
+    "scale": 1.1862,
     "on": "helstrom.FYBWE5666G7NAJDCAN5B2X7K1R",
     "dz": -111.97,
     "name": "The Smokehouse",
@@ -4607,7 +4607,9 @@
   "agent-20261208T065427",
   "agent-20261208T065437",
   "agent-20261208T065446",
-  "agent-20261208T065456"
+  "agent-20261208T065456",
+  "agent-20261208T082457",
+  "agent-20261208T082638"
  ],
  "wholesale": {
   "offset": 180.0,
