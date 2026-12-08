@@ -289,6 +289,8 @@ WALL_AHEAD = 64.0
 WALL_BEHIND = 48.0    # a surface this near behind the leaf's back reads as the frame or wall round it; deeper, a hole
 EDGE_CELLS = 1        # a crossing counts this many cells in from the leaf's outline (the clouds' error is 10 units)
 BACKING = 0.25
+BACKED_GAP = 32.0     # a surface this near behind the leaf's back is the wall it stands on
+BACKED_SHARE = 0.4    # over this share of the leaf's face (a dome's wall curves away above it): on a wall
 CORE = 0.3            # the leaf's middle: cells further in from its outline than this share of its width
 STAND = (16.0, 64.0, 32.0)   # where a person stands before a door: this far out from its face, from this high up
 STAND_POINTS = 6
@@ -396,8 +398,15 @@ def outline(door: dict, refs: list[dict], bases: dict, ground=None, out: float |
         crossed[:] = False      # a plane across the leaf's middle at its depth: the shut slab of the leaf's own shape
         #                         Skyrim's houses carry behind their leaves, never a frame (a frame comes in from the edge)
     # open cells: nothing of the surround from just behind the leaf's back to WALL_AHEAD in front of its face
+    # a leaf standing on a wall (its back on a surface over most of its face, as a door at the back of a porch or a
+    # vestibule stands): any surface behind it is that wall, however it slopes away; only a hole through is open
+    on_wall = np.zeros((nu, nz), bool)
+    tight = (sn <= back + 2.0) & (sn >= back - BACKED_GAP)
+    on_wall[si[tight], sj[tight]] = True
+    on_wall = ndimage.binary_dilation(on_wall, iterations=1)     # a surface sampled 8 apart covers its cells
+    backed = inner.any() and (on_wall & inner).sum() >= BACKED_SHARE * inner.sum()
     walled = np.zeros((nu, nz), bool)
-    band = (sn >= back - WALL_BEHIND) & (sn <= front + WALL_AHEAD)
+    band = (sn >= back - (WALL_SEEK if backed else WALL_BEHIND)) & (sn <= front + WALL_AHEAD)
     for k_ in np.unique(sk_[band]):      # each surface closed over the spacing its points were laid at
         w = np.zeros((nu, nz), bool)
         b_ = band & (sk_ == k_)
@@ -415,7 +424,7 @@ def outline(door: dict, refs: list[dict], bases: dict, ground=None, out: float |
     top, sides = bool(gap[:, -1].sum() >= 3), int(gap[0, :].sum() >= 3) + int(gap[-1, :].sum() >= 3)
     thin_air = bool((top and sides) or sides == 2)      # nothing round it over its head and to a side, or either side
     m = {"door": door["id"], "leaf_w": round(u1 - u0, 1), "leaf_h": round(H, 1),
-         "cross": int(crossed.sum()), "gap": int(gap.sum()), "thin_air": thin_air}
+         "cross": int(crossed.sum()), "gap": int(gap.sum()), "thin_air": thin_air, "on_wall": bool(backed)}
     uc = (u0 + u1) / 2
     cu = u_lo + (np.arange(nu) + 0.5) * CELL - uc
     cz = z_lo + (np.arange(nz) + 0.5) * CELL

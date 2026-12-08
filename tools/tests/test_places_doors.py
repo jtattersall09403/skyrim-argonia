@@ -352,3 +352,17 @@ def test_a_seated_doors_ops_name_the_position_the_place_files_hold():
     op = verbs.seatdoor_ops(sc, ["d1"], {"why": "on its floor"})[0]
     assert op["before"]["pos"] == [0.0, 0.0, 33.0]
     assert verbs._filed(refs[0])["pos"] == [0.0, 0.0, 33.0] and "_filed_pos" not in verbs._filed(refs[0])
+
+
+def test_a_leaf_on_the_back_wall_of_a_vestibule_is_judged_against_that_wall():
+    """Helstrom's dwelling entrances: the leaf stands on the mud wall at the back of a vestibule, behind its timber
+    doorway, as Black Marsh sets its own leaf; the wall curves away above it. Open space round it that has the wall
+    behind is no gap; only a hole through is."""
+    _reg("t/backwall.nif", ((-300, 4, 0), (400, 20, 120)), ((-300, 60, 120), (400, 76, 300)))   # flush low, set back high
+    _reg("t/porch.nif", ((-150, -200, 0), (-120, -170, 260)), ((220, -200, 0), (250, -170, 260)),
+         ((-150, -200, 260), (250, -170, 280)))
+    bases = dict(BASES, backwall={"model": "t/backwall.nif", "edid": "MudDome"}, porch={"model": "t/porch.nif", "edid": "Porch"})
+    refs = [door(), piece("w1", "backwall", "building"), piece("p1", "porch", "static"), piece("f1", "floor")]
+    m = doors.measure(refs[0], refs, bases)
+    ol = doors.outline(refs[0], refs, bases, None, m["_pose"]["out"])
+    assert ol["on_wall"] and ol["gap"] == 0 and not ol["thin_air"], ol

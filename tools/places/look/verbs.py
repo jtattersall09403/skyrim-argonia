@@ -1925,9 +1925,10 @@ def restoredoor_ops(sc, pos: list[str], o: dict) -> list[dict]:
 
 def fitleaf_ops(sc, pos: list[str], o: dict) -> list[dict]:
     """`fitleaf <door id> <leaf base> --scale s --why "<why>"`: a held leaf put in a door's opening at the scale the
-    place-doors table gives for that opening's kind, in the plane the door stood in (its frame's), moved along the wall
-    to the opening's middle and onto the floor, as one ref.move: the row keeps its id, its pair, its room and its
-    arrival. Used on one door with a look after it."""
+    place-doors table gives for that opening's kind, seated as `seatdoor` seats one (its foot on the floor, its face on
+    the wall's face, its middle on the opening's middle) and stepped out from the wall until nothing of it crosses the
+    leaf, as one ref.move: the row keeps its id, its pair, its room and its arrival. Used on one door with a look after
+    it."""
     from tools.places.draft import doors as doors_mod
     why = str(o.get("why") or "").strip()
     if len(pos) < 2 or not why or o.get("scale") is None:
@@ -1944,12 +1945,18 @@ def fitleaf_ops(sc, pos: list[str], o: dict) -> list[dict]:
     if sc.piece({"id": "_", "base": pos[1], "pos": [0, 0, 0]}).get("missing"):
         raise ValueError(f"{pos[1]} is not in the catalogue")
     m = doors_mod.measure(cand, [cand if r is d else r for r in rows], sc.bases, sc.ground)
-    if m is None or "_pose" not in m:
-        raise ValueError(f"{d['id']}: the leaf {pos[1]} has no mesh to fit")
-    # in the plane the door stood in (its frame's): along the wall to the opening's middle, and onto the floor
-    yaw = m["_pose"]["yaw"]
-    du, dz = float(m.get("open_mid") or 0.0), -float(m.get("sill") or 0.0)
-    mv = [round(du * math.cos(yaw), 2), round(du * math.sin(yaw), 2), round(dz, 2)]
+    mv = doors_mod.seat_shift(m) if m else None
+    if mv is None:
+        raise ValueError(f"{d['id']}: no building found beside the door to seat the leaf in")
+    # out from the wall's face, a step at a time, until nothing of the wall (a dome's flared foot) crosses the leaf
+    yaw, out = m["_pose"]["yaw"], m["_pose"]["out"]
+    nx, ny = -math.sin(yaw) * out, math.cos(yaw) * out
+    for t in (0.0, 4.0, 8.0, 12.0, 16.0, 24.0):
+        trial = dict(cand, pos=[d["pos"][0] + mv[0] + nx * t, d["pos"][1] + mv[1] + ny * t, d["pos"][2] + mv[2]])
+        ol = doors_mod.outline(trial, [trial if r is d else r for r in rows], sc.bases, sc.ground, out)
+        if ol is None or (ol.get("cross_in") or 0) <= doors_mod.CROSS_IN:
+            mv = [mv[0] + nx * t, mv[1] + ny * t, mv[2]]
+            break
     keys = ("base", "pos", "rot", "scale", "seat", "why", "swapped_from")
     after = dict(copy.deepcopy(raw), base=pos[1], scale=float(o["scale"]), why=why, seat={"mode": "free"},
                  swapped_from=raw.get("swapped_from") or raw.get("base"),

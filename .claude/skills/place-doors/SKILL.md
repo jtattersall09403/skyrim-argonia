@@ -85,20 +85,12 @@ no gap round it reaches 10 units out, and it stands 160 or more tall):
 | Black Marsh's dome tower entrance (ArgoniaMudDomeTowerEntrance, round arch) | 144 by 186 at 1.02 | King of the Murkmire's round-topped double door OldImpDoorL01 at 0.96, by `fitleaf` | 0.95; 6; 8 to 12 |
 | King of the Murkmire's mud hut doorway (MudHutDoorway02B) | its pair | MudHutLDoor02 at the pair's offset and ratio, by `restoredoor` | a shipped pair |
 | A Cipactli mud hut room's own doorway (120 by 168) | 120 by 168 | Curse of Cipactli's village hut door CIPHTBMVillageHutDoorLoad at 0.90, by `fitleaf` | 0.98; 0; 6 |
-| Black Marsh's dwelling entrance (ArgoniaMudDwellingEntrance: a square timber doorway at the front of a mud vestibule) | 108 by 144 at 0.83; 130 by 174 at 1.0 | none held at a person's size at 0.83; at 1.0 the house unit whole (`place-site`) | see below |
+| Black Marsh's dwelling entrance (ArgoniaMudDwellingEntrance: a square timber doorway at the front of a mud vestibule) | the vestibule's back wall, 220 behind the doorway at 1.0 (Black Marsh sets its own leaf there) | Curse of Cipactli's village hut door CIPHTBMVillageHutDoorLoad at 1.0 on the back wall, by `fitleaf` (it steps the leaf off the wall's flared foot) | on its wall; crossing 0; gap 0 |
 | An opening the sources fill with their own leaf (a cave mouth, a ship's hatch, a Xanmeer's door) | its own | the source's own leaf, as its source carries it | as shipped |
-
-The dwelling entrance's front doorway is 144 tall at 0.83, under every person-sized leaf (Skyrim's house doors stand
-176 in openings of about 180); at the house's scale 1.0 it is 130 by 174, the size of Skyrim's own. There no
-Argonian leaf held fits its square outline within the limits: Curse of Cipactli's hut door at 0.94 leaves its
-corners 16 open (a round leaf in a square opening), King of the Murkmire's square OldImpDoorInt01 at 0.92 leaves 14;
-the one held leaf that fits (Hearthfire's HHDoor02 at 0.87: overlap 0.99, crossing 6, gap 6) is a homestead plank
-door of Skyrim's. Which of these, or a new leaf, is the owner's call.
 
 A leaf that fills the frame its house ships is held to that frame, not to the town door's height: it stands at least a
 person's height and 8 (136); a leaf in no frame of its own is held to Skyrim's own range (its smallest upright load
-leaf is Windhelm's, 168 tall). `fitleaf` keeps the leaf in the plane its door stood in (the frame's), and moves it
-only along the wall to the opening's middle and down or up to the floor.
+leaf is Windhelm's, 168 tall).
 
 ## An added door
 
@@ -158,6 +150,8 @@ triangles, square on to the door:
 | `scale` (draft check 14e, every piece at its source's scale) | a leaf or frame off its source's scale | scale the unit whole, frame and leaf together, never the leaf alone |
 | the built `doors` check | a partner that does not lead back, a load door not persistent, no navmesh door link, an arrival off the walking mesh or inside a body | `draft add`, `place-rooms`; the arrival by `place-streets` |
 
+A leaf standing on a wall (a door at the back of a porch or a vestibule, its back on the wall over much of its
+face) is judged against that wall: the wall behind it, however it slopes away, is no gap; only a hole through is.
 A finding the source's own door shows the same, carried as shipped (same leaf, same frame, same offset and ratio),
 is the source's arrangement and is not ours to cure. A door that reads right from the street though the check
 names it (a second source's own leaf in its own frame, at that source's offsets) is accepted after looking, with
