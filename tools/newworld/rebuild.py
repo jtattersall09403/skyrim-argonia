@@ -1738,21 +1738,31 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
                         print("preflight red: nothing was run")
                         return 2
                     continue
-            with admitted(tree, need):
-                try:
-                    world = held_world(tree, timeout=WORLD_TRY_S)
-                    world.__enter__()
-                except TimeoutError:
+            if tree.stages is STAGES:
+                wait_memory(need)                       # holding nothing
+            world = held_world(tree, timeout=WORLD_TRY_S)
+            try:
+                world.__enter__()                       # waits for the world's readers, holding only the gate
+            except TimeoutError:
+                continue
+            try:
+                if check_first and tree.stages is STAGES and differ(tree, todo):
+                    print("turn: main moved under the run's files as it took the world: the world given back, its turn again")
                     continue
                 try:
-                    if check_first and tree.stages is STAGES and differ(tree, todo):
-                        print("turn: main moved under the run's files as it took the world: the world given back, its turn again")
-                        continue
+                    adm = admitted(tree, need, wait=False)
+                    adm.__enter__()
+                except BlockingIOError:
+                    print("turn: the memory went to another job as the run took the world: the world given back, its turn again")
+                    continue
+                try:
                     budget = budget_gb if budget_gb is not None else max(mem_available_gb() - RESERVE_GB, need, 1.0)
                     print(f"run: {len(todo)} stages ({', '.join(n for n in names if n in todo)}); side by side within {budget:.1f} GB")
                     done = Run(tree, todo, budget).go(force)
                 finally:
-                    world.__exit__(None, None, None)
+                    adm.__exit__(None, None, None)
+            finally:
+                world.__exit__(None, None, None)
             break
         else:
             print("preflight red: nothing was run (no turn came)")
@@ -1768,7 +1778,7 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
 
 
 TURN_POLL_S = 10.0
-TURN_TRIES = 30          # turns a run takes before it gives up: each ended by a job that began in the gap
+TURN_TRIES = 500          # turns a run takes before it gives up: each ended by a job that began in the gap
 TURN_ROWS = ("every file the run reads is origin/main's", "no other rebuild, place build, studio finalise or stage tool is running")
 
 
@@ -1833,8 +1843,26 @@ def held_world(tree: Tree, timeout: float | None = None):
     return held()
 
 
+def wait_memory(need_gb: float, poll: float = TURN_POLL_S) -> None:
+    """Wait, holding nothing, until the heavy lock would admit the run's largest stale stage's measured peak."""
+    assert not WORLD_HELD[0], "a world rebuild never waits while it holds the world"
+    import time
+    from tools.places import heavy_lock as H
+    H.EXPECT["world rebuild"] = need_gb
+    os.environ.setdefault("ARGONIA_HEAVY_PRIORITY", "1")   # what the play machine's update waits on: the queue's front
+    said = None
+    while True:
+        ok, why = H.fits_now("world rebuild")
+        if ok:
+            return
+        if why != said:
+            print(f"turn: waiting for memory: {why[:160]}", flush=True)
+            said = why
+        time.sleep(poll)
+
+
 @contextlib.contextmanager
-def admitted(tree: Tree, need_gb: float):
+def admitted(tree: Tree, need_gb: float, wait: bool = True):
     """The run on the main tree's out/ waits on the machine-wide heavy lock (tools/places/heavy_lock.py) for its largest
     stale stage's measured peak, in turn with the place builds and checks, and holds it to the end; the jobs it starts
     are the run and never queue behind it. The small world and tests run unadmitted."""
@@ -1843,7 +1871,7 @@ def admitted(tree: Tree, need_gb: float):
         return
     from tools.newworld import worldlock
     from tools.places.heavy_lock import heavy_lock
-    with heavy_lock("world rebuild", expect_gb=need_gb):
+    with heavy_lock("world rebuild", expect_gb=need_gb, wait=wait):
         old = {k: os.environ.get(k) for k in ("ARGONIA_HEAVY_HELD", worldlock.MARK)}
         os.environ["ARGONIA_HEAVY_HELD"] = "1"
         os.environ[worldlock.MARK] = "1"     # the run's own stages read what it writes

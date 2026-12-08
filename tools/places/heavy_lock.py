@@ -269,8 +269,9 @@ def _rules():
             return _RULES.get("mod") or sys.modules[__name__]
     return _RULES["mod"]
 
-def acquire(kind: str) -> Path:
-    """Wait to be admitted; return the running entry (the job counts as running while it exists)."""
+def acquire(kind: str, wait: bool = True) -> Path:
+    """Wait to be admitted; return the running entry (the job counts as running while it exists). With wait False,
+    admitted now or BlockingIOError (a caller holding another lock never waits here)."""
     global WAITED
     d = lock_dir()
     for sub in ("queue", "running"):
@@ -303,6 +304,8 @@ def acquire(kind: str) -> Path:
                     WAITED += time.time() - t0
                     print(f"heavy: admitted {kind} at {time.strftime('%H:%M:%S')} after {time.time() - t0:.0f} s waiting (admission {VERSION}, expects {(est or 0) / GB:.1f} GB)", file=sys.stderr, flush=True)
                     return run
+            if not wait:
+                raise BlockingIOError(why)
             if prio == "0" and first and time.time() - release_asked() > 60:
                 ask_release(kind)   # what the play machine waits on: every look daemon finishes its call and quits
             line = why if first else f"waiting in turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}; {why}"
@@ -313,6 +316,11 @@ def acquire(kind: str) -> Path:
             time.sleep(2.0)
     finally:
         ticket.unlink(missing_ok=True)
+
+
+def fits_now(kind: str) -> tuple[bool, str]:
+    """Whether the kind would be admitted by memory now (nothing taken)."""
+    return _rules()._fits(lock_dir(), kind)
 
 
 def record(d: Path, kind: str, peak: float) -> None:
@@ -339,7 +347,7 @@ def _world(kind: str):
 
 
 @contextmanager
-def heavy_lock(kind: str = "place build", expect_gb: float | None = None):
+def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: bool = True):
     global _depth, _held
     if expect_gb is not None:
         EXPECT[kind] = expect_gb
@@ -352,7 +360,7 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None):
         world = _world(kind)
         peak, stop = [0.0], threading.Event()
         if _depth == 0:
-            _held = acquire(kind)
+            _held = acquire(kind, wait)
             t_run = time.time()
 
             def sample():

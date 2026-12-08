@@ -297,9 +297,10 @@ Then the full run:
 - The run waits its turn and never refuses for it, and never waits while it holds the world. First, holding
   nothing: it waits while a stage tool or another rebuild runs, and while a file its stale stages read is not
   `origin/main`'s (the main tree levelled by `tooling/level_main.sh`; the rest of the tree, a ledger line or another
-  lane's work, is no concern of it); then its preflight; then the heavy lock admits it when its largest stale stage's
-  measured peak fits. Only then does it take the world lock (`tools/newworld/worldlock.py`), waiting for the readers
-  reading the world to end; held, it checks once more that its files are `origin/main`'s and gives it back if not. The
+  lane's work, is no concern of it); then its preflight; then it waits until the heavy lock would admit its largest stale
+  stage's measured peak. Only then does it take the world lock (`tools/newworld/worldlock.py`), waiting for the
+  readers reading the world to end; held, it asks the heavy lock once, without waiting, and checks once more that its
+  files are `origin/main`'s, and gives the world back for another turn if either fails. The
   shared test's pass and every place build or check read the world under that lock shared, each only once the heavy
   lock has admitted it (never while queued for memory), so the world's outputs change only between their runs and switch in together. The
   places stood on the old world are then brought level (section 7, step 5) before anything else reads them.

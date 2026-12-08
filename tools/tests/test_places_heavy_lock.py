@@ -277,3 +277,18 @@ def test_each_place_and_step_is_charged_its_own_peak(tmp_path):
     assert abs(HL.estimate(tmp_path, "place build plan jal-veesa") / HL.GB - 6.0) < 0.01   # unmeasured: the step's largest
     assert B.tool_kind(("plan", "helstrom", "--fast")) == "place build plan helstrom"
     assert B.tool_kind(("write", "out/places/shards/helstrom/plan.json")) == "place build write"
+
+
+def test_a_job_that_must_not_wait_is_refused_at_once(tmp_path, monkeypatch):
+    """A caller holding another lock (the world rebuild holding the world) asks once and is told at once."""
+    import pytest
+    from tools.places import heavy_lock as HL
+    monkeypatch.setenv("ARGONIA_PLACES_LOCK_FILE", str(tmp_path / "h.lock"))
+    monkeypatch.delenv("ARGONIA_PLACES_NO_LOCK", raising=False)
+    monkeypatch.setattr(HL, "mem_available", lambda: 0.5 * HL.GB)
+    (tmp_path / "h.pool" / "running").mkdir(parents=True)
+    (tmp_path / "h.pool" / "running" / "1-0-1").write_text(json.dumps({"kind": "place build", "pid": os.getpid(), "cwd": ".", "est": 9 * HL.GB}))
+    t = time.time()
+    with pytest.raises(BlockingIOError):
+        HL.acquire("world rebuild", wait=False)
+    assert time.time() - t < 5
