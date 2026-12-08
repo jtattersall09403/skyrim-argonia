@@ -58,7 +58,7 @@ walk ends with nothing forced.
 **A quest walk's faults teach the skills.** Every fault a quest walk finds reaches the next quest only through
 the skills: a lane that cures one also writes the right way into the quest skill that owns the step where it could
 first have been prevented (rewriting that section whole, so the skill still reads as one recipe), adds the check that
-catches it before the game or proves its block at the proving ground, and records both with `faults teach`. The
+catches it before the game, and records both with `faults teach`. The
 lead reads that skill line at the landing read; a row `faults untaught` lists is a shortfall sent back to the lane.
 
 **What the lead keeps for itself.** The piece of a job that most needs judgement across lanes (a design that
