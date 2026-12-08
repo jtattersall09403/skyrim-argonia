@@ -801,8 +801,48 @@ def read(d: dict, refs: list[dict], bases: dict, ground=None, bundles: Path | No
     ol = outline(d, refs, bases, ground, m["_pose"]["out"])
     sm, sol = source_reading(d, bundles) if d.get("src") else (None, None)
     got = findings(m, ol)
-    return {"m": m, "ol": ol, "findings": [f for f in got if not as_source(f, m, ol, sm, sol)],
-            "as_source": [f for f in got if as_source(f, m, ol, sm, sol)]}
+    pair = paired_with(d, refs, bases)
+    kept = [f for f in got if not as_source(f, m, ol, sm, sol) and not (pair and f.split()[0] in OUTLINE_KINDS)]
+    return {"m": m, "ol": ol, "findings": kept, "as_source": [f for f in got if f not in kept], "pair": pair}
+
+
+# a leaf against its own frame (its outline, its face, its foot on the frame's sill, its size): a shipped pair fits by
+# construction; the frame's own seating (ground in the doorway, standing room, headroom) is still read
+OUTLINE_KINDS = {"crosses", "smaller", "in", "proud", "sill", "sunk:", "door"}
+CO_ORIGIN = 2.0       # a leaf this near its frame's origin, turned with it, at its scale: modelled as one pair
+HOST_RE = re.compile(r"frame|doorway|entrance|cage|jail|partition|door", re.I)   # a piece made to hold a leaf
+PAIR_POSE = 8.0       # a leaf this near where its sources set it in its frame (their offset, turn and ratio)
+
+
+def paired_with(d: dict, refs: list[dict], bases: dict) -> str | None:
+    """The built piece a leaf ships with as a pair, or None. A kit models some leaves to share their frame's origin
+    and turn (125 of the 1,907 source doors: Redoran door frames, Imperial jail doors and frames, Riften partitions,
+    Skyrim's cage doors and cages); a frame's sources set others at one offset, turn and scale ratio (`pairs()`). A
+    leaf standing so in its frame fits it by construction, and its outline against the frame is not read as a fault."""
+    ps = None
+    for r in refs:
+        if r is d or not r.get("pos") or r.get("kind") not in BUILT_AROUND or r.get("removed"):
+            continue
+        dist = float(np.linalg.norm(np.subtract(r["pos"], d["pos"])))
+        if dist > PAIR_NEAR + 200:
+            continue
+        dyaw = abs((float((r.get("rot") or [0, 0, 0])[2]) - float((d.get("rot") or [0, 0, 0])[2]) + np.pi)
+                   % (2 * np.pi) - np.pi)
+        same_scale = abs(float(r.get("scale") or 1) - float(d.get("scale") or 1)) <= 0.02
+        b = bases.get(r.get("base")) or {}
+        if dist <= CO_ORIGIN and dyaw <= 0.02 and same_scale and HOST_RE.search(f"{b.get('edid') or ''} {b.get('model') or ''}"):
+            return r["id"]
+        if ps is None:
+            ps = pairs()
+        for p in ps.get(frame_key(r.get("base")), []):
+            if p["leaf"] != d.get("base"):
+                continue
+            want = source_leaf(r, {frame_key(r.get("base")): [p]}) if not p.get("nordic") else None
+            if want and float(np.linalg.norm(np.subtract(want["pos"], d["pos"]))) <= PAIR_POSE \
+                    and abs((want["rot"][2] - float(d["rot"][2]) + np.pi) % (2 * np.pi) - np.pi) <= 0.035 \
+                    and abs(want["scale"] - float(d.get("scale") or 1)) <= 0.03:
+                return r["id"]
+    return None
 
 
 def faults(refs: list[dict], bases: dict, ground=None, bundles: Path | None = None, space: str = "exterior",

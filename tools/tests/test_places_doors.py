@@ -17,14 +17,14 @@ def _reg(name, *boxes):
     shape.register(name, T.reshape(-1, 3), np.arange(len(T) * 3).reshape(-1, 3))
 
 
-def _arch_wall(name, w=100.0, spring=140.0, y0=0.0, y1=16.0):
-    """A wall with a round-topped opening w wide, its arch springing at `spring`, as stepped boxes."""
+def _arch_wall(name, w=100.0, spring=140.0, y0=0.0, y1=16.0, dx=0.0):
+    """A wall with a round-topped opening w wide, its arch springing at `spring`, as stepped boxes (moved dx)."""
     r = w / 2
     boxes = [((-300, y0, 0), (0, y1, 300)), ((w, y0, 0), (w + 300, y1, 300)), ((0, y0, spring + r), (w, y1, 300))]
     for z in np.arange(spring, spring + r, 4.0):
         half = math.sqrt(max(r * r - (z + 2 - spring) ** 2, 0.0))
         boxes += [((0, y0, z), (r - half, y1, z + 4)), ((r + half, y0, z), (w, y1, z + 4))]
-    _reg(name, *boxes)
+    _reg(name, *[((a[0] + dx, a[1], a[2]), (b[0] + dx, b[1], b[2])) for a, b in boxes])
 
 
 def _round_leaf(name, w=100.0, spring=140.0, y0=-4.0, y1=4.0):
@@ -52,6 +52,7 @@ def meshes(monkeypatch):
     # a square doorway 112 wide and 200 high (a mud house's square recess, F029)
     _reg("t/square.nif", ((-300, 0, 0), (-6, 16, 300)), ((106, 0, 0), (400, 16, 300)), ((-6, 0, 200), (106, 16, 300)))
     _arch_wall("t/arch.nif")
+    _arch_wall("t/arch_off.nif", dx=-50.0)
     _arch_wall("t/bigarch.nif", w=160.0, spring=170.0)
     _reg("t/floor.nif", ((-400, -300, -10), (500, 0, 0)))
     _reg("t/rock.nif", ((20, -60, 0), (80, -20, 120)))
@@ -60,7 +61,8 @@ def meshes(monkeypatch):
 
 BASES = {"door": {"model": "t/door.nif", "edid": "Door"}, "house": {"model": "t/house.nif", "edid": "House"},
          "floor": {"model": "t/floor.nif", "edid": "Porch"}, "arch": {"model": "t/arch.nif", "edid": "MudArchEntrance"},
-         "bigarch": {"model": "t/bigarch.nif", "edid": "TowerEntrance"}, "round": {"model": "t/round.nif", "edid": "RoundDoor"},
+         "bigarch": {"model": "t/bigarch.nif", "edid": "TowerEntrance"},
+         "arch_off": {"model": "t/arch_off.nif", "edid": "MudArchEntrance"}, "round": {"model": "t/round.nif", "edid": "RoundDoor"},
          "wide": {"model": "t/wide.nif", "edid": "WideDoor"}, "narrow": {"model": "t/narrow.nif", "edid": "NarrowDoor"},
          "rock": {"model": "t/rock.nif", "edid": "Rock"}, "square": {"model": "t/square.nif", "edid": "MudHouseFront"}}
 
@@ -120,7 +122,8 @@ def test_a_door_hidden_at_a_fifth_of_its_size_is_no_door_for_a_person():
 
 def test_a_square_leaf_in_a_round_arch_crosses_it_at_its_head_corners():
     """(A) Helstrom film 0:44: a square-cornered plank leaf in a round timber arch, its top corners through the arch."""
-    refs = [door(), piece("a1", "arch", "building"), piece("f1", "floor")]
+    refs = [door(), dict(piece("a1", "arch", "building"), pos=[50, 0, 0]), piece("f1", "floor")]
+    refs[1]["base"] = "arch_off"     # the arch's origin at its middle, as a kit's arch has it: no shared origin
     got = found(refs)
     assert "crosses its frame" in got and "head corner" in got, got
     refs[0]["base"] = "round"                          # cured: the leaf made for a round arch
@@ -308,3 +311,16 @@ def test_a_door_out_of_a_room_names_its_city_only_when_it_lands_in_the_citys_loc
     room["door"]["to_pos"] = [5000.0, 100.0, 0.0]
     (pdir / "spaces" / "Room" / "refs.jsonl").write_text(json.dumps(room) + "\n")
     assert "outside Helstrom's location" in " ".join(doors.name_faults("p", tmp_path, loc))
+
+
+def test_a_leaf_shipped_at_its_frames_origin_fits_by_construction():
+    """Karsh-Naal: Skyrim's cage door (MetalCageDoor01) stands at its cage's origin and turn, as Bethesda pairs them
+    (125 of the sources' 1,907 doors share their frame's origin: jail doors, Redoran frames, cages); its outline
+    against the cage's open bars is never a fault."""
+    _reg("t/cage.nif", ((-150, 0, 0), (0, 8, 260)), ((100, 0, 0), (250, 8, 260)), ((-150, -200, 0), (250, -192, 260)))
+    bases = dict(BASES, cage={"model": "t/cage.nif", "edid": "MetalCage01"}, cagedoor={"model": "t/narrow.nif", "edid": "MetalCageDoor01"})
+    refs = [door("cagedoor"), piece("c1", "cage", "static"), piece("f1", "floor")]
+    assert doors.paired_with(refs[0], refs, bases) == "c1"
+    assert doors.faults(refs, bases, frames=False) == []
+    refs[0]["pos"] = [5, 0, 0]          # moved off its cage's origin: read as any leaf in an opening
+    assert doors.paired_with(refs[0], refs, bases) is None
