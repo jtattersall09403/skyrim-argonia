@@ -131,8 +131,23 @@ def point(ctx: dict, text: str, space: str) -> tuple[str, list[float]]:
         whole = (str(r.get("id")).lower(), str(r.get("fk")).lower(), str(r.get("src")).lower())
         if t in whole or any(w.rsplit(":", 1)[-1].lstrip("0") == tail for w in whole[1:] if ":" in w) \
                 or (len(tail) >= 7 and str(r.get("fk")).lower().rsplit(":", 1)[-1].lstrip("0") == tail[-6:].lstrip("0")):
+            ctx.setdefault("_reach_refs", {})[text] = r
             return mesh_space(r["space"], spaces), list(r["pos"][:3])
     raise SystemExit(f"reach: {text!r} is neither a ref of the place nor x,y,z")
+
+
+def door_link(ctx: dict, text: str):
+    """A door's real link to the walking mesh: the triangle its navmesh names as its door triangle (the one the build
+    links it by, where people path through it), never the triangle nearest its position (a door raised onto a step
+    stands over the floor but is linked to the step)."""
+    r = (ctx.get("_reach_refs") or {}).get(text)
+    if not r or not r.get("door") or not r.get("fk"):
+        return None
+    for n in ctx["navs"].values():
+        for ti, d in n.doors:
+            if d == r["fk"]:
+                return (n.fk, ti)
+    return None
 
 
 def answer(ctx: dict, frm: str, to: str, space: str = "exterior") -> tuple[int, str]:
@@ -140,7 +155,8 @@ def answer(ctx: dict, frm: str, to: str, space: str = "exterior") -> tuple[int, 
     sa, pa = point(ctx, frm, space)
     sb, pb = point(ctx, to, space)
     idx = C.nav_index(ctx)
-    ta, tb = idx.at(sa, pa), idx.at(sb, pb)
+    ta = door_link(ctx, frm) or idx.at(sa, pa)
+    tb = door_link(ctx, to) or idx.at(sb, pb)
     spaces = {n.space for n in ctx["navs"].values()}
     for what, s_, t, p in (("from", sa, ta, pa), ("to", sb, tb, pb)):
         if s_ not in spaces:

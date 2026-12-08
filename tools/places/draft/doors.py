@@ -287,6 +287,7 @@ CELL = 6.0
 PAD = 72.0
 WALL_AHEAD = 64.0
 WALL_BEHIND = 48.0    # a surface this near behind the leaf's back reads as the frame or wall round it; deeper, a hole
+FRONT_SKIN = 8.0      # a surface crossing the leaf is seen where it comes through the leaf's face; inside, the face hides it
 EDGE_CELLS = 1        # a crossing counts this many cells in from the leaf's outline (the clouds' error is 10 units)
 BACKING = 0.25
 BACKED_GAP = 32.0     # a surface this near behind the leaf's back is the wall it stands on
@@ -382,7 +383,7 @@ def outline(door: dict, refs: list[dict], bases: dict, ground=None, out: float |
     # crossing: a surround surface inside the leaf's outline (an edge cell in from it) at the leaf's depth there
     inner = ndimage.binary_erosion(leaf, iterations=EDGE_CELLS)
     above_foot = np.arange(nz)[None, :] * CELL + z_lo >= FOOT
-    at_depth = (sn >= nlo[si] - 1.0) & (sn <= nhi[si] + 1.0)
+    at_depth = (sn >= nhi[si] - FRONT_SKIN) & (sn <= nhi[si] + 1.0)   # through the leaf's face: inside it, unseen
     crossed = np.zeros((nu, nz), bool)
     hit = at_depth & inner[si, sj]
     crossed[si[hit], sj[hit]] = True
@@ -464,6 +465,8 @@ def outline(door: dict, refs: list[dict], bases: dict, ground=None, out: float |
         f = face[np.isfinite(face)]
         if len(f):
             m["proud"] = round(front - float(np.median(f)), 1)
+    if backed and tight.any():   # on a wall: proud of the wall it stands on, not of a dome curving away round it
+        m["proud"] = round(front - float(np.median(sn[tight])), 1)
     if DEBUG:
         m["_grid"] = (leaf, walled, gap, crossed, u_lo - (u0 + u1) / 2, z_lo)
     return m
@@ -582,25 +585,29 @@ _PAIRS: dict = {}
 
 
 def source_leaf(frame: dict, bases_pairs: dict | None = None) -> dict | None:
-    """The leaf the sources set in this frame, posed in it: {base, pos, rot, scale, why}. The frame's own source
-    leaf where the frame was carried from a source that set one in it; else the leaf its sources set most; never a
-    Nordic leaf (a Solitude house door in an Argonian arch is swapped, place-doors): None where the sources set only
-    one, and a native leaf made for the frame's shape is chosen by hand."""
+    """The leaf this frame's maker set in it, posed as the maker set it: {base, pos, rot, scale, why}. The frame's own
+    source leaf, of whatever culture, where the frame was carried from a source that set one in it; else, for a frame
+    we added, the maker's choice for its kind (MAKER_CHOICE), else the leaf its sources set in it most."""
     from tools.places import xform
     ps = (bases_pairs if bases_pairs is not None else pairs()).get(frame_key(frame.get("base")))
     if not ps:
         return None
-    native = [p for p in ps if not p.get("nordic")]      # a leaf of another culture is never put back
-    if not native:
-        return None
-    own = next((p for p in native if frame.get("src") in p["srcs"]), None)
-    p = own or native[0]
+    own = next((p for p in ps if frame.get("src") in p["srcs"]), None)
+    chosen = next((p for p in ps if p["leaf"] == MAKER_CHOICE.get(frame_key(frame.get("base")))), None)
+    p = own or chosen or ps[0]
     R = np.asarray(xform.rotation(frame.get("rot") or [0, 0, 0]), float)
     fs = float(frame.get("scale") or 1.0)
     pos = (np.asarray(frame["pos"], float) + R @ (np.asarray(p["off"], float) * fs)).round(3).tolist()
     rot = [0.0, 0.0, round((float(frame["rot"][2]) + p["dyaw"]) % (2 * np.pi), 5)]
     return {"base": p["leaf"], "pos": pos, "rot": rot, "scale": round(fs * p["ratio"], 4),
-            "why": ("the frame's own source leaf" if own else f"the leaf its sources set in this frame ({p['n']} times)")}
+            "why": ("the frame's own source leaf" if own else "its maker's choice for this frame" if chosen
+                    else f"the leaf its sources set in this frame ({p['n']} times)")}
+
+
+# A frame we added (no source leaf of its own) takes the leaf its maker sets in that kind of frame where the maker set
+# more than one: Black Marsh's mud dwelling entrance holds its Nordic ruin door ten times and Solitude's house door
+# seven; the owner chose Solitude's (2026-12-08).
+MAKER_CHOICE = {"Black Marsh.esm:1CE8D6": "Skyrim.esm:0453D8"}
 
 
 
@@ -628,6 +635,25 @@ def frame_of(door: dict, refs: list[dict], bases: dict) -> dict | None:
 
 
 FRAME_FIT = 96.0
+
+
+def frame_normal(frame: dict, bases: dict) -> float | None:
+    """The yaw (radians) of a frame's way through: its model's thinner horizontal axis (an arch, a doorway or a
+    vestibule is walked through along its shallower side), turned with the frame; None when it has no mesh."""
+    from tools.places import shape
+    b = bases.get(frame.get("base")) or {}
+    m = shape.model(b.get("model")) if b.get("model") else None
+    if m is None or not m.mesh or not len(m.P):
+        return None
+    P = np.asarray(m.P, float)
+    ext = P.max(0) - P.min(0)
+    axis = 0.0 if ext[0] <= ext[1] else np.pi / 2
+    return -float((frame.get("rot") or [0, 0, 0])[2]) + axis     # a record's z turn is clockwise (xform.rotation)
+
+
+def square_to(frame_yaw: float, leaf_normal: float) -> float:
+    """The turn (radians, within a quarter turn either way) that sets a leaf's normal along its frame's way through."""
+    return float((frame_yaw - leaf_normal + np.pi / 2) % np.pi - np.pi / 2)
 
 def seat_shift(m: dict) -> list[float] | None:
     """The world move [dx, dy, dz] that seats a measured door (and its frame with it) in its building: its foot on
@@ -663,10 +689,14 @@ def findings(m: dict, ol: dict | None = None) -> list[str]:
     fills = ol is not None and not ol.get("thin_air") and (ol.get("gap_in") or 0) <= GAP_IN \
         and (ol.get("cross_in") or 0) <= CROSS_IN and ol.get("gap") is not None
     low = FILLED_MIN if fills else HEIGHT_MIN     # a leaf that fills the frame its house ships is held to the frame
-    if m["height"] < low or m["height"] > HEIGHT_MAX:
+    if m.get("at_source_size"):   # a leaf at the size its sources ship it (a Xanmeer's or a keep's great door)
+        low, high = 0.0, 1e9
+    else:
+        high = HEIGHT_MAX
+    if m["height"] < low or m["height"] > high:
         out.append(f"door {m['height']:.0f} tall for a person {PERSON_H:.0f} tall (Skyrim's doors: {HEIGHT_MIN:.0f} to "
                    f"{HEIGHT_MAX:.0f})")
-    if m["width"] < WIDTH_MIN or m["width"] > WIDTH_MAX:
+    if not m.get("at_source_size") and (m["width"] < WIDTH_MIN or m["width"] > WIDTH_MAX):
         out.append(f"door {m['width']:.0f} wide (Skyrim's doors: {WIDTH_MIN:.0f} to {WIDTH_MAX:.0f})")
     if "headroom" in m and m["headroom"] < HEADROOM_MIN:
         out.append(f"headroom {m['headroom']:.0f} on the way in, under a person's {PERSON_H:.0f} "
@@ -804,6 +834,16 @@ def entered_from(d: dict, refs: list[dict], bases: dict, ground=None, space: str
     return best[1]
 
 
+def at_source_size(d: dict) -> bool:
+    """Whether a leaf stands at the one scale its sources place its base at (a monumental door its source ships at
+    that size is held to its source, never to a town door's range)."""
+    from tools.places.draft import scales
+    try:
+        s = scales.source_scale(d.get("base"))
+    except OSError:
+        return False
+    return s is not None and abs(float(d.get("scale") or 1.0) - float(s)) <= 0.02
+
 def read(d: dict, refs: list[dict], bases: dict, ground=None, bundles: Path | None = None,
          space: str = "exterior") -> dict | None:
     """One door read whole: its measure, its outline, the source's reading of the same leaf and its findings. In a
@@ -812,6 +852,7 @@ def read(d: dict, refs: list[dict], bases: dict, ground=None, bundles: Path | No
     m = measure(d, refs, bases, ground, out)
     if m is None:
         return None
+    m["at_source_size"] = at_source_size(d)
     ol = outline(d, refs, bases, ground, m["_pose"]["out"])
     sm, sol = source_reading(d, bundles) if d.get("src") else (None, None)
     got = findings(m, ol)
@@ -851,7 +892,7 @@ def paired_with(d: dict, refs: list[dict], bases: dict) -> str | None:
         for p in ps.get(frame_key(r.get("base")), []):
             if p["leaf"] != d.get("base"):
                 continue
-            want = source_leaf(r, {frame_key(r.get("base")): [p]}) if not p.get("nordic") else None
+            want = source_leaf(r, {frame_key(r.get("base")): [p]})
             if want and float(np.linalg.norm(np.subtract(want["pos"], d["pos"]))) <= PAIR_POSE \
                     and abs((want["rot"][2] - float(d["rot"][2]) + np.pi) % (2 * np.pi) - np.pi) <= 0.035 \
                     and abs(want["scale"] - float(d.get("scale") or 1)) <= 0.03:
@@ -873,9 +914,29 @@ def faults(refs: list[dict], bases: dict, ground=None, bundles: Path | None = No
         to = (d.get("door") or {}).get("to_space") or "-"
         for f in got["findings"]:
             out.append(f"door {d['id']} ({name} in {space} to {to}): {f}")
+        mk = maker_fault(d, refs, bases)
+        if mk:
+            out.append(f"door {d['id']} ({name} in {space} to {to}): {mk}")
     if frames:
         out += empty_frames(refs, bases, space)
     return out
+
+
+def maker_fault(d: dict, refs: list[dict], bases: dict) -> str | None:
+    """A building's door is the leaf its maker set in its frame, at the maker's place, turn and scale (place-doors):
+    a frame whose sources set a leaf in it, holding another leaf or the same one elsewhere, is a fault."""
+    fr = frame_of(d, refs, bases)
+    sl = source_leaf(fr) if fr else None
+    if sl is None:
+        return None
+    dyaw = abs((float(sl["rot"][2]) - float((d.get("rot") or [0, 0, 0])[2]) + np.pi) % (2 * np.pi) - np.pi)
+    off = float(np.linalg.norm(np.subtract(sl["pos"], d["pos"])))
+    if sl["base"] == d.get("base") and off <= PAIR_POSE and dyaw <= 0.035 \
+            and abs(sl["scale"] - float(d.get("scale") or 1)) <= 0.03:
+        return None
+    name = (bases.get(sl["base"]) or {}).get("edid") or sl["base"]
+    return (f"not its maker's leaf: its frame {fr['id']} holds {name} at scale {sl['scale']} as its maker set it "
+            f"({sl['why']}); restoredoor")
 
 
 def empty_frames(refs: list[dict], bases: dict, space: str = "exterior") -> list[str]:
@@ -898,11 +959,8 @@ def empty_frames(refs: list[dict], bases: dict, space: str = "exterior") -> list
         if any(np.hypot(q["pos"][0] - at[0], q["pos"][1] - at[1]) <= FRAME_NEAR and abs(q["pos"][2] - at[2]) <= 200
                for q in leaves):
             continue
-        native = [q for q in p if not q.get("nordic")]
-        name = (bases.get(p[0]["leaf"]) or {}).get("edid") or p[0]["leaf"]
-        out.append(f"frame {r['id']} ({b.get('edid')} in {space}): stands empty; "
-                   + (f"its sources set {(bases.get(native[0]['leaf']) or {}).get('edid') or native[0]['leaf']} in it"
-                      if native else f"its sources set only {name}, of another culture: a native leaf made for its shape"))
+        out.append(f"frame {r['id']} ({b.get('edid')} in {space}): stands empty; its maker sets "
+                   f"{(bases.get((posed or {}).get('base')) or {}).get('edid') or (posed or {}).get('base')} in it")
     return out
 
 
@@ -1143,7 +1201,7 @@ def place_faults(place_id: str, places: Path | None = None, bundles: Path | None
             refs, bases, ground = place_inputs(place_id, places, bundles, sp)
             out += faults(refs, bases, ground, bundles, space=sp)
             _POSED.clear()             # each space's clouds held only while it is read
-    return out + name_faults(place_id, places)
+    return out + name_faults(place_id, places) + arrival_faults(place_id, places, bundles)
 
 
 def name_faults(place_id: str, places: Path | None = None, locations: Path | None = None) -> list[str]:
@@ -1180,6 +1238,128 @@ def name_faults(place_id: str, places: Path | None = None, locations: Path | Non
                            f"persistent, so the game cannot read the city it stands in for its name")
     return out
 
+
+def room_mesh(sdir: Path, bundles: Path) -> tuple[list, list]:
+    """A copied room's carried walking mesh: (vertices, triangles), its room's part of a shared cell, else every
+    navmesh of its source cell."""
+    from tools.places.draft import interiors, io
+    sj = sdir / "space.json"
+    info = json.loads(sj.read_text()) if sj.exists() else {}
+    copy_of = info.get("copy_of")
+    if not copy_of or "/" not in copy_of:
+        return [], []
+    if info.get("room"):
+        m = (interiors._partition(copy_of).get(info["room"]) or {}).get("mesh") or {}
+        return list(m.get("verts") or []), [list(t)[:3] for t in m.get("tris") or []]
+    bid, cell = copy_of.split("/", 1)
+    f = bundles / f"src.{bid}" / "spaces" / cell / "navmesh.jsonl"
+    V, T = [], []
+    for n in io.read_jsonl(f) if f.exists() else []:
+        off = len(V)
+        V += n.get("verts") or []
+        T += [[off + t[0], off + t[1], off + t[2]] for t in n.get("tris") or []]
+    return V, T
+
+
+def islands(V: list, T: list) -> list[int]:
+    """Each triangle's island: triangles joined by a shared vertex (by position, across navmeshes)."""
+    key = {}
+    vid = [key.setdefault((round(v[0]), round(v[1]), round(v[2])), len(key)) for v in V]
+    parent = list(range(len(key)))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for t in T:
+        a = find(vid[t[0]])
+        for i in t[1:]:
+            b = find(vid[i])
+            if a != b:
+                parent[b] = a
+    return [find(vid[t[0]]) for t in T]
+
+
+def island_at(V: list, T: list, isl: list[int], pos) -> int | None:
+    """The island of the triangle a standing point is on (the nearest within the build's reach of a stop)."""
+    best = None
+    for k, t in enumerate(T):
+        cx = sum(V[i][0] for i in t) / 3
+        cy = sum(V[i][1] for i in t) / 3
+        cz = sum(V[i][2] for i in t) / 3
+        dd = math.hypot(cx - pos[0], cy - pos[1])
+        if dd <= 2 * STAND_PLAN and abs(cz - pos[2]) <= STAND_Z and (best is None or dd + abs(cz - pos[2]) < best[0]):
+            best = (dd + abs(cz - pos[2]), isl[k])
+    return best[1] if best else None
+
+
+STAND_PLAN, STAND_Z = 96.0, 128.0     # a standing point is on a mesh within these (the build's COVER_PLAN, COVER_Z)
+
+
+DOOR_ABOVE_FLOOR = 16.0   # a room door's foot this far above its home floor stands on a step
+
+
+def floor_z(V: list, T: list, isl: list[int], homes: set, pos) -> float | None:
+    """The height of the room's home floor (an island holding its beds) nearest a point, within reach in plan."""
+    best = None
+    for k, t in enumerate(T):
+        if isl[k] not in homes:
+            continue
+        cx = sum(V[i][0] for i in t) / 3
+        cy = sum(V[i][1] for i in t) / 3
+        cz = sum(V[i][2] for i in t) / 3
+        dd = math.hypot(cx - pos[0], cy - pos[1])
+        if dd <= 2 * STAND_PLAN and (best is None or dd + abs(cz - pos[2]) < best[0]):
+            best = (dd + abs(cz - pos[2]), cz)    # the nearest floor: a room's upper storey is its own floor
+    return best[1] if best else None
+
+def arrival_faults(place_id: str, places: Path | None = None, bundles: Path | None = None) -> list[str]:
+    """Every way into a room lands on the island of its carried walking mesh that holds the room's beds: the in-room
+    arrival of each door out (its row's `arrival`), the landing of each door in (the outside door's `to_pos`) and the
+    door's own foot, where the build links it to the mesh. A door raised onto its threshold step links to the step's
+    island, and nobody reaches a bed."""
+    from tools.places.draft import interiors, io
+    places, bundles = places or io.PLACES, bundles or io.BUNDLES
+    pdir = places / place_id
+    ext = io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl") if (pdir / "spaces" / "exterior" / "refs.jsonl").exists() else []
+    out = []
+    for sp in spaces_of(place_id, places):
+        if sp == "exterior":
+            continue
+        V, T = room_mesh(pdir / "spaces" / sp, bundles)
+        if not T:
+            continue
+        isl = islands(V, T)
+        refs, sbases = room_refs(pdir / "spaces" / sp, io.read_jsonl(pdir / "spaces" / sp / "refs.jsonl"), bundles)
+        rb = with_catalogue(refs, sbases)
+        beds = [r for r in refs if r.get("pos") and r.get("kind") == "furniture" and interiors.is_bed(rb.get(r.get("base")) or {})]
+        homes = {island_at(V, T, isl, b["pos"]) for b in beds} - {None}
+        if not homes:
+            continue
+        lands = [(r["id"], (r.get("door") or {}).get("arrival")) for r in refs if r.get("kind") == "door"
+                 and (r.get("door") or {}).get("arrival")]
+        lands += [(r["id"], (r.get("door") or {}).get("to_pos")) for r in ext if (r.get("door") or {}).get("to_space") == sp]
+        # the door itself: the build links it to the walking mesh at its foot; a door raised off the floor its home
+        # island holds (onto a threshold step) is linked to the step's own mesh when the room is meshed again
+        for r in refs:
+            if r.get("kind") != "door" or not r.get("pos") or (r.get("door") or {}).get("to_space") != "exterior":
+                continue
+            got = _pose_pts(r, rb.get(r.get("base")) or {})
+            foot = float(got[0][:, 2].min()) if got is not None else None
+            fz = floor_z(V, T, isl, homes, r["pos"])
+            if foot is not None and fz is not None and foot - fz > DOOR_ABOVE_FLOOR:
+                out.append(f"door {r['id']} (in {sp}): its foot stands {foot - fz:.0f} above the floor of the room's "
+                           f"walking mesh (limit {DOOR_ABOVE_FLOOR:.0f}): raised onto a step, the build links it to the "
+                           f"step's mesh and nobody reaches the beds; seat it on the floor, its arrival on the floor")
+        for did, at in lands:
+            if not at or len(at) < 3:
+                continue
+            i = island_at(V, T, isl, at)
+            if i is not None and i not in homes:
+                out.append(f"door {did} (into {sp}): its arrival {[round(v) for v in at]} lands on an island of the room's "
+                           f"walking mesh that holds none of its beds (a step or a ledge): set it on the room's floor")
+    return out
 
 def norm(bundle_ids: list[str]) -> list[dict]:
     """Every outside load door of the named source bundles (Skyrim's and the source mods' places as authored),

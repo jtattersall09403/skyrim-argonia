@@ -1,13 +1,13 @@
 {"base": "Black Marsh North.esp:0787CF", "edid": "01mjfire", "model": "architecture/highhrothgar/hhfirepit.nif", "verdict": "nordic", "why": "High Hrothgar's carved stone fire pit"}
 {"base": "Black Marsh.esm:1DE559", "edid": "01mossground", "model": "architecture/windhelm/whgroundpiece.nif", "verdict": "neutral", "why": "a flat patch of moss and earth; nothing of Windhelm shows"}
-{"base": "Black Marsh.esm:1DE5DF", "edid": "01loaddoorArg", "model": "dungeons/nordic/doors/animated/mediumdoor/ruinsmediumdoorload01.nif", "verdict": "nordic", "why": "the Nordic-ruin carved double door with its iron bands (BM&V gives it no texture set of its own)"}
+{"base": "Black Marsh.esm:1DE5DF", "edid": "01loaddoorArg", "model": "dungeons/nordic/doors/animated/mediumdoor/ruinsmediumdoorload01.nif", "verdict": "kept", "why": "the Nordic-ruin carved double door with its iron bands (BM&V gives it no texture set of its own); kept as the door its building's maker set (owner, 2026-12-08)"}
 {"base": "Black Marsh.esm:1DEE16", "edid": "01lightpost", "model": "architecture/solitude/clutter/slightpost01.nif", "verdict": "neutral", "why": "a plain wooden post with a crossbar"}
 {"base": "Black Marsh.esm:1E44EC", "edid": "01ArgThrone", "model": "furniture/nordic/ruins_chairshadow01.nif", "verdict": "nordic", "why": "the Nordic-ruin high-backed stone chair"}
 {"base": "Black Marsh.esm:1E9860", "edid": "01mosspike", "model": "architecture/whiterun/wrscaffold/wrscafguardtowerspikes01.nif", "verdict": "neutral", "why": "sharpened wooden stakes"}
 {"base": "Skyrim.esm:03611F", "edid": "SolitudeInnCandleDefault", "model": null, "verdict": "neutral", "why": "a light source, no model"}
 {"base": "Skyrim.esm:036170", "edid": "SSingleDoorInt01Load", "model": "architecture/solitude/doors/ssingledoorint01load.nif", "verdict": "nordic", "why": "Solitude's iron-strapped red door"}
 {"base": "Skyrim.esm:03C308", "edid": "NorDoorMedium01", "model": "dungeons/nordic/doors/animated/mediumdoor/ruinsmediumdoor01.nif", "verdict": "nordic", "why": "the Nordic-ruin carved door"}
-{"base": "Skyrim.esm:0453D8", "edid": "SHouseDoor02", "model": "architecture/solitude/doors/shousedoor02.nif", "verdict": "nordic", "why": "Solitude's panelled house door"}
+{"base": "Skyrim.esm:0453D8", "edid": "SHouseDoor02", "model": "architecture/solitude/doors/shousedoor02.nif", "verdict": "kept", "why": "Solitude's panelled house door; kept as the door its building's maker set (owner, 2026-12-08)"}
 {"base": "Skyrim.esm:047A5D", "edid": "RiftenRWHall1Way01", "model": "dungeons/riften/ratwayhall/riftenrwhall1way01.nif", "verdict": "neutral", "why": "a rough stone and plank tunnel piece, no carving"}
 {"base": "Skyrim.esm:0484C2", "edid": "RiftenRWHallArch01", "model": "dungeons/riften/ratwayhall/riftenrwhallarch01.nif", "verdict": "neutral", "why": "a rough stone arch, no carving"}
 {"base": "Skyrim.esm:050D03", "edid": "MrkMetalCage01", "model": "architecture/markarth/mrkmetalcage01.nif", "verdict": "neutral", "why": "a plain iron hanging cage"}

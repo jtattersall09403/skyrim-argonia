@@ -366,3 +366,36 @@ def test_a_leaf_on_the_back_wall_of_a_vestibule_is_judged_against_that_wall():
     m = doors.measure(refs[0], refs, bases)
     ol = doors.outline(refs[0], refs, bases, None, m["_pose"]["out"])
     assert ol["on_wall"] and ol["gap"] == 0 and not ol["thin_air"], ol
+
+
+def test_a_room_door_raised_onto_its_step_fails(tmp_path, monkeypatch):
+    """Helstrom's Mat-Keepers' room door, raised 27.6 onto its threshold step: the build linked it to the step's mesh
+    and two people could not reach their beds. The draft check reads it from the room's carried walking mesh."""
+    pdir = tmp_path / "p"
+    (pdir / "spaces" / "exterior").mkdir(parents=True)
+    (pdir / "spaces" / "Room").mkdir(parents=True)
+    (pdir / "spaces" / "exterior" / "refs.jsonl").write_text("")
+    (pdir / "spaces" / "Room" / "refs.jsonl").write_text("")
+    V = [[0, 0, 0], [400, 0, 0], [0, 400, 0], [400, 400, 0]]
+    T = [[0, 1, 2], [1, 3, 2]]
+    door_row = {"id": "rd", "kind": "door", "base": "door", "pos": [50.0, 50.0, 30.0], "rot": [0, 0, 0],
+                "door": {"to_space": "exterior"}}
+    bed = {"id": "b", "kind": "furniture", "base": "bed", "pos": [300.0, 300.0, 0.0]}
+    monkeypatch.setattr(doors, "room_mesh", lambda sdir, bundles: (V, T))
+    monkeypatch.setattr(doors, "room_refs", lambda sdir, rows, bundles: ([door_row, bed], {**BASES, "bed": {"edid": "BedRoll"}}))
+    got = doors.arrival_faults("p", tmp_path, tmp_path)
+    assert any("above the floor" in f for f in got), got
+    door_row["pos"] = [50.0, 50.0, 0.0]
+    assert doors.arrival_faults("p", tmp_path, tmp_path) == []
+
+
+def test_reach_starts_a_door_at_its_real_link_not_its_nearest_triangle():
+    """The Mat-Keepers' door: raised onto its step, it still stood over the floor, so reach said yes from the triangle
+    nearest it; the build links it to the triangle its navmesh names (the step's)."""
+    from types import SimpleNamespace
+
+    from tools.places import reach
+    ctx = {"navs": {"n": SimpleNamespace(fk="n", doors=[(3, "D")], space="Room")},
+           "_reach_refs": {"rd": {"fk": "D", "door": {"to_space": "exterior"}}}}
+    assert reach.door_link(ctx, "rd") == ("n", 3)
+    assert reach.door_link(ctx, "1,2,3") is None

@@ -1944,23 +1944,36 @@ def fitleaf_ops(sc, pos: list[str], o: dict) -> list[dict]:
     cand = dict(copy.deepcopy(d), base=pos[1], scale=float(o["scale"]))
     if sc.piece({"id": "_", "base": pos[1], "pos": [0, 0, 0]}).get("missing"):
         raise ValueError(f"{pos[1]} is not in the catalogue")
-    m = doors_mod.measure(cand, [cand if r is d else r for r in rows], sc.bases, sc.ground)
+    others = [r for r in rows if r is not d]
+    fr = doors_mod.frame_of(d, rows, sc.bases)
+    fy = doors_mod.frame_normal(fr, sc.bases) if fr else None
+    m = doors_mod.measure(cand, [cand] + others, sc.bases, sc.ground)
+    if fy is not None and m is not None:        # square to its frame's way through, as its house was turned
+        turn = doors_mod.square_to(fy, m["_pose"]["yaw"] + math.pi / 2)
+        rot = list(cand.get("rot") or [0, 0, 0])
+        rot[2] = round((float(rot[2]) - turn) % (2 * math.pi), 5)     # a record's z turn is clockwise
+        cand["rot"] = rot
+        m = doors_mod.measure(cand, [cand] + others, sc.bases, sc.ground)
+    if fr is not None:     # from its frame's middle (a leaf left off its house, or at the vestibule's front, is found)
+        cand["pos"] = [float(fr["pos"][0]), float(fr["pos"][1]), float(cand["pos"][2])]
+        m = doors_mod.measure(cand, [cand] + others, sc.bases, sc.ground)
     mv = doors_mod.seat_shift(m) if m else None
     if mv is None:
         raise ValueError(f"{d['id']}: no building found beside the door to seat the leaf in")
     # out from the wall's face, a step at a time, until nothing of the wall (a dome's flared foot) crosses the leaf
     yaw, out = m["_pose"]["yaw"], m["_pose"]["out"]
     nx, ny = -math.sin(yaw) * out, math.cos(yaw) * out
+    base_pos = cand["pos"]
     for t in (0.0, 4.0, 8.0, 12.0, 16.0, 24.0):
-        trial = dict(cand, pos=[d["pos"][0] + mv[0] + nx * t, d["pos"][1] + mv[1] + ny * t, d["pos"][2] + mv[2]])
-        ol = doors_mod.outline(trial, [trial if r is d else r for r in rows], sc.bases, sc.ground, out)
+        trial = dict(cand, pos=[base_pos[0] + mv[0] + nx * t, base_pos[1] + mv[1] + ny * t, base_pos[2] + mv[2]])
+        ol = doors_mod.outline(trial, [trial] + others, sc.bases, sc.ground, out)
         if ol is None or (ol.get("cross_in") or 0) <= doors_mod.CROSS_IN:
             mv = [mv[0] + nx * t, mv[1] + ny * t, mv[2]]
             break
     keys = ("base", "pos", "rot", "scale", "seat", "why", "swapped_from")
     after = dict(copy.deepcopy(raw), base=pos[1], scale=float(o["scale"]), why=why, seat={"mode": "free"},
-                 swapped_from=raw.get("swapped_from") or raw.get("base"),
-                 pos=[round(d["pos"][i] + mv[i], 3) for i in range(3)])
+                 swapped_from=raw.get("swapped_from") or raw.get("base"), rot=cand.get("rot"),
+                 pos=[round(base_pos[i] + mv[i], 3) for i in range(3)])
     return [{"op": "ref.move", "space": sc.space, "id": d["id"], "call": "fault",
              "before": {k: copy.deepcopy(raw.get(k)) for k in keys}, "after": {k: copy.deepcopy(after.get(k)) for k in keys}}]
 

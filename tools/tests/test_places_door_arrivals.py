@@ -36,3 +36,19 @@ def test_a_door_moved_takes_its_arrival_and_its_partners_landing_with_it():
     out = apply(files, [op])
     assert out["spaces"]["exterior"]["refs"][0]["door"]["arrival"] == [10.0, 5.0, 40.0]
     assert out["spaces"]["hold"]["refs"][0]["door"]["to_pos"] == [10.0, 5.0, 40.0]
+
+
+def test_a_door_raised_onto_its_step_keeps_its_arrival_on_the_floor():
+    """Helstrom's Mat-Keepers' room door, raised 27.6 onto its threshold step: its arrival rose with it, the door's
+    link to the walking mesh landed on the step's island and two people could not reach their beds."""
+    files = {"place": {}, "clear": [], "land": [], "paths": [], "people": [],
+             "spaces": {"exterior": {"space": None, "refs": [
+                 {"id": "d", "kind": "door", "pos": [0.0, 0.0, 100.0], "rot": [0, 0, 0],
+                  "door": {"to_space": "hold", "to_ref": "b", "arrival": [10.0, 5.0, 100.0]}}]},
+                 "hold": {"space": None, "refs": [
+                     {"id": "b", "kind": "door", "pos": [0, 0, 0], "rot": [0, 0, 0],
+                      "door": {"to_space": "exterior", "to_ref": "d", "to_pos": [10.0, 5.0, 100.0]}}]}}}
+    op = {"n": 1, "op": "ref.move", "space": "exterior", "id": "d", "before": {"pos": [0.0, 0.0, 100.0]},
+          "after": {"pos": [4.0, 0.0, 127.6]}}
+    out = apply(files, [op])
+    assert out["spaces"]["exterior"]["refs"][0]["door"]["arrival"] == [14.0, 5.0, 100.0]

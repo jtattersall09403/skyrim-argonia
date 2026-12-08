@@ -45,50 +45,37 @@ never apart.
 
 ## A building keeps the doors that ship with it
 
-1. **Carry the source's own leaf in its own frame**, at the source's offset, turn and scale ratio. It is the door
-   that fits the opening, because the source made them together.
-2. **A door to a new room is re-pointed, never replaced.** When a building is given a room (its own copy of a
-   shared cell, a household's room from another plan, a kit room: `place-rooms`), the source's leaf stays where it is
-   and only its pair changes: the door row that carries `room` takes the source leaf's base, pose and scale
-   (`look <place> restoredoor <door> --why "<why>"` sets them from the frame by the sources' pairing, then look at
-   it from the street and from inside). A source leaf
-   that "leads nowhere" is a leaf waiting for its room, never a leaf to delete.
-3. **A building moves, turns, sinks and scales as one unit with its frames and leaves** (`look unit.move`,
-   `sink` and `scale` take a structure's doors with it; `place-site`, `place-change`). Scaling a frame without its
-   leaf, or a leaf without its frame, is never done. A building too big for a person is cured at the building's scale,
-   frame and leaf together (`place-adapt`, The door arithmetic), or by the source's smaller kit, never by scaling the
-   leaf alone.
-4. **A building that comes without a leaf** (the source left the opening shut, or open as a doorway) takes the leaf
-   its sources set in that frame (`restoredoor` again), or stays a doorway where the record wants it open.
+The one rule: every door of a carried building is the leaf its maker set in it (the source mod's leaf for that very
+building, or the leaf the building is designed for), in the place its maker put it, at the maker's turn and scale,
+whatever its culture. No swap pass, no Nordic review and no taste removes a door a building's maker gave it.
 
-## Swapping a leaf
+1. **Carry the maker's leaf in its own frame**, at the maker's offset, turn and scale ratio. It is the door that fits
+   the opening, because the maker made them together: in Black Marsh's mud dwelling entrance that is the leaf on the
+   vestibule's back wall, about 220 behind the timber doorway, not in the doorway.
+2. **A door to a new room is re-pointed, never replaced.** When a building is given a room (its own copy of a shared
+   cell, a household's room from another plan, a kit room: `place-rooms`), the maker's leaf stays where it is and only
+   its pair changes: the door row that carries `room` takes the maker's leaf, pose and scale (`look <place>
+   restoredoor <door> --why "<why>"` sets them from the frame, then look at it from the street and from inside). A
+   leaf that "leads nowhere" is a leaf waiting for its room, never a leaf to delete.
+3. **A frame we added** (a building of the maker's kind laid by us, whose frame was carried with no leaf) takes the
+   leaf its maker sets in that kind of frame; where the maker set more than one, the one chosen for the kind
+   (`MAKER_CHOICE` in `tools/places/draft/doors.py`: Black Marsh's dwelling entrance takes Solitude's house door).
+   `restoredoor` sets it.
+4. **A building moves, turns, sinks and scales as one unit with its frames and leaves** (`look unit.move`, `sink`
+   and `scale` take a structure's doors with it; `place-site`, `place-change`). Scaling a frame without its leaf, or a
+   leaf without its frame, is never done.
+5. **A building that comes without a leaf** (the maker left the opening shut, or open as a doorway) takes the leaf
+   its maker sets in that frame elsewhere (`restoredoor`), or stays a doorway where the record wants it open.
 
-A building's own leaf, the one it ships with or the one it is designed for, stays in the place its maker put it,
-Nordic or not (decision 0006): Black Marsh's Nordic ruin door (01loaddoorArg) stays on the back wall of its own mud
-vestibules, and a Solitude house door stays in its Solitude house. A leaf is never removed, refused or swapped for
-its culture. A leaf is swapped only where it is not the building's own (one we added that does not fit its opening)
-or where a ruling of the owner's for that place asks for it. The new leaf is one made for the **same frame
-shape**: a round-topped leaf for a round arch, a square one for a square opening, a cave mouth's black door for a
-cave mouth. Find it by the piece index (`python -m tools.places swap <place> candidates <door>`) and keep only
-candidates whose outline matches the opening's (`look <place> doors <door>` reads both). When no held leaf fits the
-frame, swap the frame and leaf together for a held pair the sources use (`pairs()`), placed by `restoredoor`. A
-leaf of another shape is never forced into a frame: a square leaf in a round arch shows its corners through the
-arch, and a round leaf in a square opening leaves its corners open.
+## A door with no maker's leaf
 
-A held leaf goes into an opening its sources leave without a native one by `look <place> fitleaf <door> <leaf base>
---scale s --why "<why>"` (the leaf at the table's scale, seated on the floor, the wall face and the opening's
-middle, one door at a time, looked at from its arrival after). The held leaves that fit each opening kind, measured
-as the door check reads them (the opening's outline, square on, against each of the 85 held non-Nordic leaves 120 to
-330 units tall, at its best uniform scale; a leaf fits when nothing of the frame crosses it more than 10 units in and
-no gap round it reaches 10 units out, and it stands 160 or more tall):
-
-| Opening kind | Its opening | Leaf, scale, seat | Fit (outline overlap; crossing; gap) |
-|---|---|---|---|
-| Black Marsh's dome tower entrance (ArgoniaMudDomeTowerEntrance, round arch) | 144 by 186 at 1.02 | King of the Murkmire's round-topped double door OldImpDoorL01 at 0.96, by `fitleaf` | 0.95; 6; 8 to 12 |
-| King of the Murkmire's mud hut doorway (MudHutDoorway02B) | its pair | MudHutLDoor02 at the pair's offset and ratio, by `restoredoor` | a shipped pair |
-| A Cipactli mud hut room's own doorway (120 by 168) | 120 by 168 | Curse of Cipactli's village hut door CIPHTBMVillageHutDoorLoad at 0.90, by `fitleaf` | 0.98; 0; 6 |
-| Black Marsh's dwelling entrance (ArgoniaMudDwellingEntrance: a square timber doorway at the front of a mud vestibule) | the vestibule's back wall, 220 behind the doorway (Black Marsh sets its own leaf there) | Black Marsh's own leaf, 01loaddoorArg, where Black Marsh sets it on the back wall, by `restoredoor` | as shipped |
-| An opening the sources fill with their own leaf (a cave mouth, a ship's hatch, a Xanmeer's door) | its own | the source's own leaf, as its source carries it | as shipped |
+Where no maker's leaf exists (a building from another source whose own door is lost, a room's doorway its source
+leaves bare, a kit room's way in), a held leaf is fitted by hand with `look <place> fitleaf <door> <leaf base>
+--scale s --why "<why>"`: squared to its frame's way through, seated on the floor, the wall face and the opening's
+middle, one door at a time, looked at from its arrival after. Choose a leaf of the same frame shape (a round-topped
+leaf for a round arch, a square one for a square opening), found by the piece index and read against the opening's
+outline with `look <place> doors <door>`; a leaf of another shape is never forced into a frame. A Cipactli mud hut
+room's own doorway (120 by 168) takes Curse of Cipactli's village hut door at the room's own scale.
 
 A leaf that fills the frame its house ships is held to that frame, not to the town door's height: it stands at least a
 person's height and 8 (136); a leaf in no frame of its own is held to Skyrim's own range (its smallest upright load
@@ -115,6 +102,10 @@ inner door, a strongroom):
   pair comes from the source. A load door is persistent.
 - **An arrival on each side**, a step out from the door on the walking mesh, facing away from the door
   (`place-streets`, Ways and arrivals), clear of every other piece.
+- **The arrival stays on the floor the door opens onto.** A door raised onto its threshold step keeps its arrival,
+  and its link to the walking mesh, on the floor that holds the room's beds: an arrival rides down with its door,
+  never up. The draft check fails a room door whose foot stands more than 16 above its room's floor; `reach` starts a
+  door at the triangle the build links it to.
 - **The name it shows.** A door into a room shows the room's name (`place-rooms`, Room names). A door out of a room
   shows the name of where it leads: the city's own for a city's rooms, "Argonia" for every other place on the
   mainland, an isle's own on an isle.
@@ -128,7 +119,7 @@ inner door, a strongroom):
 | A unit moved, turned, sunk or raised | its frames and leaves go with it; arrivals move with it | move the unit whole (`unit.move`, `sink`), never a building without its door |
 | A building scaled | the frame and leaf must take the same factor | scale the unit whole; read `doors` after |
 | A room given or changed (a copy, a rehouse, a kit room) | the leaf's pair changes | re-point the source leaf (`restoredoor` on the row with `room`); never a new leaf |
-| A leaf swapped (not the building's own, or a ruling asks) | the leaf's shape may change | a leaf made for the same frame shape, or frame and leaf together |
+| A leaf swapped (not the building's own, or a ruling asks) | a door its maker set is never swapped | the maker's leaf stays (`restoredoor` puts it back) |
 | A building added from a second source | its door comes from that source | carry the source's frame and leaf at its offsets |
 | Ground raised or lowered near a door | the threshold may float or the opening may be buried | the land brush clear of the door's opening and its standing room |
 
@@ -142,6 +133,7 @@ triangles, square on to the door:
 
 | Finding | What it is | Cure |
 |---|---|---|
+| `not its maker's leaf` | a frame whose maker set a leaf in it holds another, or the maker's leaf elsewhere | `restoredoor` |
 | `crosses its frame` (with where: head corner, head middle, side, foot) | the leaf's outline passes through its frame, arch or wall where nothing hides it | restore the frame's own leaf (`restoredoor`); else a leaf made for this frame's shape; a leaf scaled apart from its frame takes the frame's ratio |
 | `smaller than its opening` (gap, where) | open space round the leaf inside its opening: a round leaf in a square hole, a leaf narrower or shorter than its arch | the same |
 | `in thin air` | no frame or wall round the leaf at all | seat it in its building's opening with its frame (`seatdoor`), or move it with its unit |
@@ -152,7 +144,8 @@ triangles, square on to the door:
 | `scale` (draft check 14e, every piece at its source's scale) | a leaf or frame off its source's scale | scale the unit whole, frame and leaf together, never the leaf alone |
 | the built `doors` check | a partner that does not lead back, a load door not persistent, no navmesh door link, an arrival off the walking mesh or inside a body | `draft add`, `place-rooms`; the arrival by `place-streets` |
 
-A leaf standing on a wall (a door at the back of a porch or a vestibule, its back on the wall over much of its
+A leaf at the one scale its sources set it at (a Xanmeer's or a keep's great door) is held to its sources' size,
+not to a town door's. A leaf standing on a wall (a door at the back of a porch or a vestibule, its back on the wall over much of its
 face) is judged against that wall: the wall behind it, however it slopes away, is no gap; only a hole through is.
 A finding the source's own door shows the same, carried as shipped (same leaf, same frame, same offset and ratio),
 is the source's arrangement and is not ours to cure. A door that reads right from the street though the check

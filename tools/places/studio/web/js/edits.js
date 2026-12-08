@@ -175,9 +175,10 @@ function linkPartner(m, row, was) {
 function carryArrival(m, row, was, after) {
   const d = row.door;
   if ('door' in after || !('pos' in after) || was.length < 3 || !d?.arrival) return;
-  const delta = row.pos.map((v, i) => v - was[i]);
+  // down with the door but never up: a door raised onto its step still opens onto the floor its walking mesh holds
+  const delta = row.pos.map((v, i) => (i < 2 ? v - was[i] : Math.min(v - was[i], 0)));
   if (!delta.some((v) => Math.abs(v) > TOL)) return;
-  row.door = { ...d, arrival: d.arrival.map((v, i) => Math.round((v + delta[i]) * 100) / 100) };
+  row.door = { ...d, arrival: d.arrival.map((v, i) => Math.round((v + (delta[i] || 0)) * 100) / 100) };
   linkPartner(m, row, d.arrival);
 }
 

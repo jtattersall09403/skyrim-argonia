@@ -320,11 +320,14 @@ def _conflict(op, msg):
 
 def _carry_arrival(files, row, was, after) -> None:
     """A door moved takes its arrival with it, and its partner door's landing: both shift by the door's own move
-    (unless the op sets the arrival itself); the streets stage then seats the arrival on the walkable ground."""
+    (unless the op sets the arrival itself), down with it but never up: a door raised onto its threshold step still
+    opens onto the floor its room's walking mesh holds; the streets stage then seats the arrival on the walkable
+    ground."""
     d = row.get("door") or {}
     if "door" in after or "pos" not in after or len(was) < 3 or not d.get("arrival"):
         return
     delta = [n - o for n, o in zip(row["pos"], was)]
+    delta[2] = min(delta[2], 0.0)
     if not any(abs(v) > TOL for v in delta):
         return
     row["door"] = {**d, "arrival": [round(v + dv, 2) for v, dv in zip(d["arrival"], delta)]}
