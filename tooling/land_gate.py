@@ -403,6 +403,15 @@ def main(argv=None) -> int:
                                              str(main_faults)],
                   "this change breaks a place's promise list (above): python -m tools.places promises <place> --check, "
                   "then fix the quest, station or place row it reads (place-story)")
+    if ok and places_of(paths):   # every accepted entry holds wherever the place is checked (seconds, no build)
+        from tools.places import accept
+        bad_acc = [f for pid in places_of(paths) for f in accept.faults(REPO / "newworld/places" / pid)]
+        for f in bad_acc:
+            print(f"land gate: {f}")
+        if bad_acc:
+            print("land gate: cure: python -m tools.places accept <place> --check <check> --ids ... --why ... --still FILE",
+                  flush=True)
+            ok = False
     for pid in places_of(paths) if ok else []:   # its place rows kept by what they read (tools/places/draft/rowcache.py)
         ok = draft_check(pid, a.base) and ok
     if ok and any(p.startswith("newworld/sources/research/") and p.endswith(".json") for p in paths):

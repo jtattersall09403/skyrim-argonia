@@ -47,6 +47,13 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
   `python -m tools.places footing <place>` lists it from the place files in about a minute.
 - The walking mesh joins across the place (**navmesh**); every door leads somewhere and back (**doors**).
 
+## Accepting a check's finding
+
+- A finding of a built check is accepted with `python -m tools.places accept <place> --check <check> --ids <ref ids>
+  --why "<what was seen>"`, and for a check judged from a still (footing) `--still <the still looked at>`: the
+  tool copies the still under ~/.argonia/state/accepted-stills/ and writes that path, so the entry holds in every
+  tree. `make land` fails an accepted entry whose still is not there.
+
 ## A room, a source piece or a sign
 
 - Every door, outside and in, keeps the leaf its building ships with, fitted to its frame: no leaf crossing its

@@ -2490,11 +2490,11 @@ def apply_accepted(res: dict[str, list[str]], rows: list[dict]) -> tuple[dict[st
                 f"accepted entry {chk} {ids} is invalid: a check of {', '.join(ACCEPTABLE)}, the ref ids and a reason "
                 f"of at least a sentence ({WHY_WORDS} words) are required")
             continue
-        if chk in WITH_STILL and not (r.get("still") and Path(str(r["still"])).expanduser().is_file()):
-            fails.setdefault(key, []).append(
-                f"accepted entry {chk} {ids} is invalid: it names no still that was looked at (`still`: the image's "
-                f"path, a file that exists)")
-            continue
+        if chk in WITH_STILL:
+            from tools.places import accept
+            if why_still := accept.still_fault(r):   # the one rule, the lane check's too
+                fails.setdefault(key, []).append(f"accepted entry {chk} {ids} is invalid: {why_still}")
+                continue
         hit = [f for f in res.get(chk, []) if all(_names(f, i) for i in ids)
                and (chk not in ACCEPT_ONLY or ACCEPT_ONLY[chk].match(f))]
         if not hit:
