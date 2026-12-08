@@ -1,0 +1,272 @@
+{
+ "save_id": "agent-20261208T094849",
+ "place_id": "jal-veesa",
+ "name": "Signs: the market's reed-mat banner on its rod on the Jetty Market's front wall beside its door, clear of the wall",
+ "at": "2026-12-08T09:48:49Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNMARKETROD",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNMARKETROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -84442.29,
+     169132.35,
+     600.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18682
+    ],
+    "scale": 0.417,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69"
+    },
+    "why": "the market's reed-mat banner hung again whole on its rod, let into the Jetty Market's wall, ties over the rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T09:48:49Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNMARKETBANNER",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNMARKETBANNER",
+    "base": "ArgoniaOwn.esp:00D24B",
+    "kind": "clutter",
+    "pos": [
+     -84443.49,
+     169135.32,
+     599.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18682
+    ],
+    "scale": 0.41,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the market's reed-mat banner hung again whole on its rod, let into the Jetty Market's wall, ties over the rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T09:48:49Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNMARKETTIEA",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNMARKETTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -84458.58,
+     169132.96,
+     605.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18682
+    ],
+    "scale": 0.218,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the market's reed-mat banner hung again whole on its rod, let into the Jetty Market's wall, ties over the rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T09:48:49Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNMARKETTIEB",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNMARKETTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -84431.0,
+     169144.1,
+     605.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18682
+    ],
+    "scale": 0.218,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the market's reed-mat banner hung again whole on its rod, let into the Jetty Market's wall, ties over the rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T09:48:49Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNMARKETROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -84358.92,
+     168926.18,
+     600.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.417,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69"
+    },
+    "why": "the market's reed-mat banner hung again whole on its rod, let into the Jetty Market's front wall a pace beside its door, facing the lane its door looks at",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T09:48:49Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNMARKETBANNER",
+    "base": "ArgoniaOwn.esp:00D24B",
+    "kind": "clutter",
+    "pos": [
+     -84361.89,
+     168924.99,
+     599.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.41,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the market's reed-mat banner hung again whole on its rod, let into the Jetty Market's front wall a pace beside its door, facing the lane its door looks at",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 5,
+   "at": "2026-12-08T09:48:49Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNMARKETTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -84359.53,
+     168909.9,
+     605.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.218,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the market's reed-mat banner hung again whole on its rod, let into the Jetty Market's front wall a pace beside its door, facing the lane its door looks at",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 5,
+   "at": "2026-12-08T09:48:49Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNMARKETTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -84370.67,
+     168937.48,
+     605.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.218,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the market's reed-mat banner hung again whole on its rod, let into the Jetty Market's front wall a pace beside its door, facing the lane its door looks at",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 5,
+   "at": "2026-12-08T09:48:49Z"
+  }
+ ]
+}

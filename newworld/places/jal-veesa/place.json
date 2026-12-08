@@ -1077,6 +1077,14 @@
     ],
     "why": "the Jetty Market's door is the second source's (Alten Meerhleel's) own leaf in its own frame at that source's offsets and scales; it crosses its frame by 12 against a limit of 10 at one jamb; seen from the street the leaf sits in its frame; putting back the frame's paired leaf made it cross by 54 (lead's call, 2026-12-08)",
     "still": "/home/ubuntu/.argonia/state/accepted-stills/jal-veesa/c132c02be2444966.png"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.MFSTZXD2ETFP05RGHR25KX19F5",
+     "jal-veesa.6Y8NWDPFXDQ2G07V31KEXXTZHN"
+    ],
+    "why": "the dockmaster's house door stands in its own house's opening, the leaf its maker sets in that frame at the maker's place and scale (restoredoor, owner 2026-12-08): a door inside its own building's wall, seen in its frame from the street"
    }
   ],
   "sap": {
@@ -2293,7 +2301,8 @@
   "agent-20261208T051430",
   "agent-20261208T061910",
   "agent-20261208T082708",
-  "agent-20261208T093045"
+  "agent-20261208T093045",
+  "agent-20261208T094849"
  ],
  "wholesale": {
   "offset": 470.0,
