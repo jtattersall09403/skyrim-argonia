@@ -1,0 +1,327 @@
+{
+ "save_id": "agent-20261208T095711",
+ "place_id": "helstrom",
+ "name": "doors: the jail's, the hut rooms' and the Stew Pot's room doors each its source's own leaf (restoredoor; owner 2026-12-08)",
+ "at": "2026-12-08T09:57:11Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "helstrom.KHG860SYZ99MHHDHAWGKSZCTZT",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:5E249F",
+    "pos": [
+     -1265.5,
+     -2348.2,
+     6656
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:03C308",
+    "pos": [
+     -1264,
+     -1952,
+     6656
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T09:57:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "helstrom.6RMDVXGB0T5EQGXQZE3CRYA5EN",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:5E249F",
+    "pos": [
+     1797.76,
+     -6015.23,
+     7166.883
+    ],
+    "rot": [
+     0,
+     0,
+     4.71239
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:03C308",
+    "pos": [
+     1401.5596,
+     -6013.7275,
+     7166.883
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T09:57:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ECN2Trappers",
+   "id": "helstrom.H7S0NFH0AFV4BRDJVR3ZJ1RYCV",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -165.17,
+     95.83,
+     6.8
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 1,
+    "seat": null,
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -172,
+     100,
+     4
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 1.0,
+    "seat": null,
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T09:57:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SGE1MatKeepers",
+   "id": "helstrom.AC1J3HXQJRZNB5E8ED8YZHHZQM",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -172,
+     100,
+     4
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -172,
+     100,
+     4
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T09:57:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SGE2Hut",
+   "id": "helstrom.0P5QEN5GNJS78MEJJP7FDZBSHV",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -165.17,
+     95.83,
+     6.8
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 1,
+    "seat": null,
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -172,
+     100,
+     4
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 1.0,
+    "seat": null,
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T09:57:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SGW1NetMender",
+   "id": "helstrom.YVG6VSVD1N3800ZEZ7KRZ8Z5HR",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -165.17,
+     95.83,
+     6.8
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 1,
+    "seat": null,
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -172,
+     100,
+     4
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 1.0,
+    "seat": null,
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-08T09:57:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "helstrom.D3T2XK08A1YBXS93SHW26VPMC3",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     7769.0,
+     -3685.0,
+     5835.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the Stew Pot's door out, the same bamboo hut door the street sees from outside, so the door is one door from both sides (#118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     7674.989,
+     -3606.8884,
+     5835.0566
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-08T09:57:11Z"
+  }
+ ]
+}

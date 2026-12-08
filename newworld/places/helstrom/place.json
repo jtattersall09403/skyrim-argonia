@@ -546,10 +546,10 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -68938.44,
-     58507.25
+     -68875.06,
+     58486.09
     ],
-    "rot_z": 3.38571,
+    "rot_z": 4.88571,
     "on": "helstrom.B4GMRVF5BZCJ6JHYW5D5RY8ZE5",
     "dz": 0.0,
     "tier": "AGENT_INVENTED",
@@ -564,7 +564,7 @@
     },
     "why": "the levy's post's door (MudHutLDoor02), into a copy of King of the Murkmire's Lilmoth Guardhouse",
     "key": "22",
-    "scale": 0.7193
+    "scale": 1.1859
    },
    {
     "base": "Black Marsh.esm:084B54",
@@ -764,11 +764,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -85442.92,
-     72348.8
+     -85510.24,
+     72281.02
     ],
-    "rot_z": 3.92399,
-    "scale": 0.9998,
+    "rot_z": 5.45281,
+    "scale": 0.771,
     "dz": -101.25,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -820,11 +820,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -85633.35,
-     76867.26
+     -85540.73,
+     76890.63
     ],
-    "rot_z": 1.32399,
-    "scale": 0.9998,
+    "rot_z": 2.85281,
+    "scale": 0.771,
     "dz": -101.25,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -1213,13 +1213,13 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -77314.73,
-     56347.09
+     -77334.2,
+     56337.38
     ],
-    "rot_z": 4.12399,
+    "rot_z": 4.05281,
     "on": "helstrom.C5WWYN4F2Z79097WNBZABE3EVP",
     "dz": -101.25,
-    "scale": 0.9998,
+    "scale": 1.1859,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLodgingHouse",
@@ -1285,13 +1285,13 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -81791.91,
-     58208.43
+     -81792.68,
+     58178.15
     ],
-    "rot_z": 3.1236,
+    "rot_z": 3.05281,
     "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
     "dz": -118.78,
-    "scale": 1.33,
+    "scale": 1.429,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "heretherebemonsterscurseofcipactli.cluster.shedet.-4.0/CIPHTBMHutInterior01",
@@ -1680,11 +1680,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -89972.61,
-     74734.63
+     -90015.46,
+     74649.26
     ],
-    "rot_z": 3.60718,
-    "scale": 0.9998,
+    "rot_z": 5.136,
+    "scale": 0.771,
     "on": "helstrom.4SCDT2PHR2XAN65B5BHQSJ296K",
     "dz": -101.25,
     "name": "The Weavers' Hall",
@@ -1777,11 +1777,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -88672.87,
-     65095.74
+     -88670.7,
+     65125.62
     ],
-    "rot_z": 6.12381,
-    "scale": 1.2047,
+    "rot_z": 6.05263,
+    "scale": 1.429,
     "on": "helstrom.6EZ5AP3A3WKM2K7A3GNDGHA55Z",
     "dz": -122.0,
     "name": "Zeexa-Num's Hut",
@@ -4610,7 +4610,9 @@
   "agent-20261208T065456",
   "agent-20261208T082457",
   "agent-20261208T082638",
-  "agent-20261208T111743"
+  "agent-20261208T111743",
+  "agent-20261208T095711",
+  "agent-20261208T102741"
  ],
  "wholesale": {
   "offset": 180.0,

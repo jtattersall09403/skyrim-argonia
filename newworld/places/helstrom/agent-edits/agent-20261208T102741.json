@@ -1,0 +1,451 @@
+{
+ "save_id": "agent-20261208T102741",
+ "place_id": "helstrom",
+ "name": "doors: nine more dwelling doors each its maker's leaf where its maker set it (restoredoor, one pass; owner 2026-12-08)",
+ "at": "2026-12-08T10:27:41Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.72YEQTBMVHZ08SMRWYTEEE6VWW",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -85258.95,
+     82800.35,
+     169.37
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.724
+    ],
+    "scale": 0.9998,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.K39G9B3ZR1WQAPSWBPPPVV9MG8",
+     "dz": -101.25
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -85242.614,
+     82814.708,
+     225.307
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T10:27:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.BV38VWG4CT14SYRVG42CHRYFP2",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -85633.35,
+     76867.26,
+     198.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.32399
+    ],
+    "scale": 0.9998,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.BBZ9QX0W54HFA1AXW56PF38YJT",
+     "dz": -101.25
+    },
+    "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -85540.732,
+     76890.632,
+     196.279
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.85281
+    ],
+    "scale": 0.771,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T10:27:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.CSQRG2ANC6DDW2S7SPG3EKJ4ZN",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -89972.61,
+     74734.63,
+     182.924
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.60718
+    ],
+    "scale": 0.9998,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.4SCDT2PHR2XAN65B5BHQSJ296K",
+     "dz": -101.25
+    },
+    "why": "the door of The Weavers' Hall, building 37 of the city design (the shop and dye works of reed mats, dyed cloth and thatch), in its building's own doorway, into its own room (#118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -90015.457,
+     74649.261,
+     181.183
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.136
+    ],
+    "scale": 0.771,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T10:27:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.JWD2FXF2XBHP13DNV5D2CT1DE1",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -73396.4,
+     52845.99,
+     104.559
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.20719
+    ],
+    "scale": 0.9998,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.4SFCW5B57BP7Y9VZZ4WAEETBBF",
+     "dz": -101.25
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -73416.607,
+     52837.94,
+     160.496
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.13601
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T10:27:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.58A9FSWFKT7PG833QGNKH9A6AF",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -85442.92,
+     72348.8,
+     160.385
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.92399
+    ],
+    "scale": 0.9998,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.DQCCBF05D73YG7H9J32W1RXP3C",
+     "dz": -101.25
+    },
+    "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -85510.239,
+     72281.024,
+     158.644
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.45281
+    ],
+    "scale": 0.771,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T10:27:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.5JTQ5FPWGNNAYJ2TJ5XZNT5H26",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -81791.91,
+     58208.43,
+     348.05
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1236
+    ],
+    "scale": 1.31,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.SS1KFGWGFKR3KXP1FMPJR860KR",
+     "dz": -118.78
+    },
+    "why": "a square-topped plank door that fills the hut's square opening; the arched leaf left its top corners open (walk helstrom-6, F057, Paxu-Lei's hut)",
+    "swapped_from": "King of the Murkmire.esp:093D0D"
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -81792.679,
+     58178.15,
+     412.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.05281
+    ],
+    "scale": 1.429,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-08T10:27:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.C5ERQGNG5JT9XZYQATVVRZ2QEY",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -88672.87,
+     65095.74,
+     158.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.12381
+    ],
+    "scale": 1.2047,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.6EZ5AP3A3WKM2K7A3GNDGHA55Z",
+     "dz": -122.0
+    },
+    "why": "the door of Zeexa-Num's Hut, building 20 of the city design (the frog-catcher's poor home by the water), in its building's own doorway, into its own room (#118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -88670.703,
+     65125.62,
+     220.776
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.05263
+    ],
+    "scale": 1.429,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-08T10:27:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.CXXX1XT5NDP6E76T932ZDN93N1",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -77314.73,
+     56347.09,
+     272.909
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.12399
+    ],
+    "scale": 0.9998,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.C5WWYN4F2Z79097WNBZABE3EVP",
+     "dz": -101.25
+    },
+    "why": "the door of building 1 (it stood shut), into the Pilgrims' Rest, the city's lodging hall: King of the Murkmire's Lilmoth Lodging House (the city design, #118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -77334.196,
+     56337.383,
+     328.846
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.05281
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-08T10:27:41Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.HQZ4KBZM0F9QCV0GW8Q4PKS7PW",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -68854.79,
+     58478.21,
+     121.22
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.95689
+    ],
+    "scale": 0.9998,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LEVYENTRANCE",
+     "dz": -101.25
+    },
+    "why": "the levy's post's door (MudHutLDoor02), into a copy of King of the Murkmire's Lilmoth Guardhouse",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -68875.063,
+     58486.086,
+     177.157
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88571
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-08T10:27:41Z"
+  }
+ ]
+}
