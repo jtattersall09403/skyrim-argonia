@@ -16,7 +16,10 @@ holds a point, so a blocked line says what stands in it.
 """
 from __future__ import annotations
 
+import hashlib
 import math
+import os
+from pathlib import Path
 
 import numpy as np
 
@@ -26,6 +29,65 @@ CELL = 32.0
 NOT_SOLID = re.compile(r"^effects/|^sky/|(^|/)fx|marker|glow|lightbeam|mist|fog", re.I)   # light, mist, water spray
 EYE = 120.0            # a standing walker's eye over the ground (Skyrim's first-person camera, about 1.7 m)
 UNITS_PER_M = 70.0
+
+
+COLS_CACHE = Path(os.environ.get("ARGONIA_SIGHT_CACHE") or Path(__file__).resolve().parents[2] / "out" / "places" / "cache" / "sight")
+_CODE: list = []
+
+
+def _code() -> str:
+    """This file's and shape.py's code: a change to either makes every kept column set stale."""
+    if not _CODE:
+        from tools.places import shape
+        _CODE.append(hashlib.sha256(Path(__file__).read_bytes() + Path(shape.__file__).read_bytes()).hexdigest()[:12])
+        import shutil
+        import time
+        for d in COLS_CACHE.iterdir() if COLS_CACHE.is_dir() else []:   # other code's columns, a day unused, go
+            if d.name != _CODE[0] and time.time() - d.stat().st_mtime > 86400:
+                shutil.rmtree(d, ignore_errors=True)
+    return _CODE[0]
+
+
+def piece_columns(p: dict):
+    """A piece's solid columns in the world: (x, y of each occupied shape cell's middle, its underside, its top), or
+    None when it has none. Read from the piece's posed real mesh (shape.Posed), kept on disk by the model's converted
+    content, the pose and this code: a town's 4,500 pieces took 136 s to pose on every check, and keeping each Posed
+    for the run held 1.1 GB."""
+    from tools.places import shape
+    name = str(p.get("model") or "").lower()
+    part = shape.WOOD if name.endswith(shape.WOOD) else ""
+    mk = name[: -len(part)] if part else name
+    mkey = None if mk in shape._REG or not shape.REAL else shape._index_key(mk)
+    m = np.round(np.asarray(p["m"], float).ravel(), 3)
+    f = None
+    if mkey:
+        k = hashlib.sha256(f"{mkey}|{part}|{p.get('lo')}|{p.get('hi')}".encode() + m.tobytes()).hexdigest()
+        f = COLS_CACHE / _code() / k[:2] / f"{k}.npz"
+        try:
+            with np.load(f) as z:
+                return None if not len(z["x"]) else (z["x"].astype(float), z["y"].astype(float), z["u"], z["t"])
+        except (OSError, ValueError, KeyError):
+            pass
+    key = (name, tuple(m), tuple(p.get("lo") or ()), tuple(p.get("hi") or ()))
+    S = shape._POSED.get(key) or shape.Posed(p)   # posed here and let go: never kept for the run
+    if S.occ.any():
+        ii, jj = np.nonzero(S.occ)
+        wx, wy = S.cell_xy(ii, jj)
+        got = (np.asarray(wx, float), np.asarray(wy, float), S.under[ii, jj].astype(np.float32), S.top[ii, jj].astype(np.float32))
+    else:
+        got = None
+    if f is not None:
+        try:
+            f.parent.mkdir(parents=True, exist_ok=True)
+            tmp = f.with_suffix(f".{os.getpid()}.tmp.npz")
+            e = np.zeros(0, np.float32)
+            # a cell's middle is a multiple of half a shape cell: exact in float32 anywhere in the world
+            np.savez(tmp, x=got[0].astype(np.float32) if got else e, y=got[1].astype(np.float32) if got else e,
+                     u=got[2] if got else e, t=got[3] if got else e)
+            os.replace(tmp, f)
+        except OSError:
+            pass
+    return got
 
 
 class Field:
@@ -40,7 +102,6 @@ class Field:
     @classmethod
     def build(cls, pieces: list[dict], height_at, box, skip=lambda p: False) -> "Field":
         """box = (x0, y0, x1, y1). height_at(x, y) -> land height or None."""
-        from tools.places import shape
         x0, y0, x1, y1 = box
         nx, ny = int(math.ceil((x1 - x0) / CELL)), int(math.ceil((y1 - y0) / CELL))
         F = cls(x0, y0, nx, ny)
@@ -50,16 +111,14 @@ class Field:
         for p in pieces:
             if skip(p) or not p.get("model") or NOT_SOLID.search(p["model"]):
                 continue
-            S = shape.posed(p)
-            if not S.occ.any():
+            cols = piece_columns(p)
+            if cols is None:
                 continue
-            ii, jj = np.nonzero(S.occ)
-            wx, wy = S.cell_xy(ii, jj)
+            wx, wy, u, t = cols
             gi = np.floor((wx - x0) / CELL).astype(int)
             gj = np.floor((wy - y0) / CELL).astype(int)
             ok = (gi >= 0) & (gi < nx) & (gj >= 0) & (gj < ny)
-            gi, gj = gi[ok], gj[ok]
-            u, t = S.under[ii[ok], jj[ok]], S.top[ii[ok], jj[ok]]
+            gi, gj, u, t = gi[ok], gj[ok], u[ok], t[ok]
             np.minimum.at(F.under, (gi, gj), u.astype(np.float32))
             np.maximum.at(F.top, (gi, gj), t.astype(np.float32))
             cells.append(gi * ny + gj)

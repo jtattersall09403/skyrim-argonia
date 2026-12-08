@@ -313,3 +313,29 @@ def test_a_quest_states_switched_off_ref_stands_in_no_line_and_the_landmark_in_a
             {"id": "p.HUT", "pos": [500.0, 0.0, 0.0]}]
     assert {r["id"] for r in A.at_start("p", refs)} == {"p.SICKHIST", "p.HUT"}
     assert A.landmark_own({"landmarks": [{"id": "hist", "refs": ["p.HIST"]}]}, refs) == {"p.HIST", "p.DEADHIST", "p.SICKHIST"}
+
+
+def test_a_pieces_columns_are_kept_on_disk_and_the_field_is_the_same_warm_or_cold(tmp_path, monkeypatch):
+    """2026-12-08: Helstrom's sight field posed its 4,509 pieces again on every check (136 s) and kept each pose for
+    the run (1.1 GB). A piece's columns are kept on disk by its model's content, its pose and the code; the field read
+    from them is the one posed afresh, to the byte, and no pose is kept for the run."""
+    from tools.places import shape
+    v = np.array([[0, 0, 0], [300, 0, 0], [300, 300, 0], [0, 300, 0], [0, 0, 400], [300, 0, 400], [300, 300, 400],
+                  [0, 300, 400]], float)
+    f = np.array([[0, 1, 2], [0, 2, 3], [4, 5, 6], [4, 6, 7], [0, 1, 5], [0, 5, 4], [2, 3, 7], [2, 7, 6]])
+    shape.register("test/box300.nif", v, f)
+    monkeypatch.setattr(SF, "COLS_CACHE", tmp_path / "sight")
+    monkeypatch.setattr(shape, "_index_key", lambda mk: "k-" + mk.replace("/", "_"))
+    # the registered mesh stands in for a converted model: read through posing, then from the kept file
+    real_model = shape.model
+    monkeypatch.setattr(shape, "model", lambda n, lo=None, hi=None: real_model("test/box300.nif" if n == "test/real300.nif" else n, lo, hi))
+    pieces = [{"id": f"p{i}", "model": "test/real300.nif", "m": [[1, 0, 0, 200 * i], [0, 1, 0, 50 * i], [0, 0, 1, 0], [0, 0, 0, 1]]}
+              for i in range(3)]
+    box = (-500.0, -500.0, 1500.0, 1500.0)
+    shape._POSED.clear()
+    cold = SF.Field.build(pieces, lambda x, y: 0.0, box)
+    assert len(list((tmp_path / "sight").rglob("*.npz"))) == 3 and not shape._POSED
+    warm = SF.Field.build(pieces, lambda x, y: 0.0, box)
+    for a, b in zip(cold.spans, warm.spans):
+        assert np.array_equal(a, b)
+    assert np.array_equal(cold.owner, warm.owner) and np.array_equal(cold.top, warm.top)
