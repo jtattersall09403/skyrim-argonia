@@ -22,12 +22,12 @@ Orc-built house that holds the pay. Not hung, and why: the band is tribeless (no
 banner is the Veesa-Teeleel's); the Unbound are secret and have no banner (Sesk names them only once freed); nothing
 is sold to strangers (hostile camp), so no trade mark; bunting, tapestries and feathered baskets belong to a
 settled tribe or a festival. Bone already marks the camp at every scale (trophy pole, totem, shrine).
-**Walks 1-3 (2026-12-04) done. Pass 2026-12-08:** F019 cured (hard paint over the shallows, d3a796c45); F017 cured
-(stand: deck -44400,125685 at 20:30, arrive by 19:30); F020 (freed Sesk stays caged) open: records match Fellglow's.
+**Walks 1-3 (2026-12-04) done. Pass 2026-12-08:** F019 cured (hard paint over the shallows, d3a796c45); F017 closed:
+the owner dropped the arrival scene (2026-12-08); F020 cured by the quest lane (5d934ebec: the cage doorway meshed wide).
 **Pass 2026-12-04 evening (#118 items 28, 29; lead's adds).**
 - People: the record's 6 is 4 own + 2 quest people (guard-1, Sesk), as `populations` counts; the consistency rule
-  now counts them too (test). Hesseth and Vuxalt sit at the landing fire 20-23 (the arrival scene's speakers; scenes
-  check 0 faults); Mazh-Teel patrols 20-8, overlapping Jeeta-Sakka 20-21. Outdoors by day 2.9 (hostile camp, 3).
+  now counts them too (test). Hesseth and Vuxalt spend their days and evenings in the longhouse (no arrival scene:
+  the owner dropped it, 2026-12-08); Mazh-Teel patrols 20-8, overlapping Jeeta-Sakka 20-21. Outdoors by day 2.9 (hostile camp, 3).
 - Cage (28): MetalCage01 (LOOK017PLACE) at z 236, every corner leg in the ground; its door is the place's own,
   MetalCageDoor01 (LOOK036PLACE) hung in the doorway at the cage's origin and turn (lead's ruling); MN04's
   thing.mn04.cage row names that ref, the quest only locks and opens it; its collision closes all sides (test, 12-07:
@@ -43,7 +43,6 @@ scenes 0 never; people, services, jail (lock list, arrest talk), stock, doors, r
 ## In-game list (next lay)
 - Guards attack on sight (hostile camp: no law, so no arrest talk; the jail check holds them out of every guard talk
   faction): Jeeta-Sakka by day 9-21, Mazh-Teel by night 20-9.
-- 20-23 at the landing fire: the arrival scene; arrive by 19:30 and wait (an hour set on arrival finds them walking).
 - Walk-up and E (Hesseth, Vuxalt do not fight): each answers; the longhouse door with its bone chime; the cellar
   door locked (key 06566A).
 - Stands: cage -45150,127636 W and -45518,127250 N; north rock -45900,129100 E; bank -46700,128900 E; south
