@@ -178,7 +178,20 @@ def current_runs(raw: dict) -> dict[str, list[float]]:
     return out
 
 
+def known_places() -> set[str]:
+    root = Path(__file__).resolve().parents[2] / "newworld" / "places"
+    return {p.name for p in root.iterdir() if p.is_dir() and (p / "place.json").exists()} if root.is_dir() else set()
+
+
 def _estimate(d: Path, kind: str) -> float | None:
+    words = kind.split()
+    places = known_places()
+    named = [w for w in words if w in places]
+    if len(named) > 1:   # a step over several places: the sum of each place's own charge (never another place's)
+        prefix = [w for w in words if w not in places]
+        parts = [_estimate(d, " ".join(prefix + [pid])) for pid in named]
+        if all(x is not None for x in parts):
+            return sum(parts)
     raw = estimates(d)
     e = current_runs(raw)
     runs = e.get(kind)
@@ -239,10 +252,10 @@ def world_mode(e: dict) -> str:
 
 def _fits_entry(d: Path, e: dict) -> tuple[bool, str]:
     """_fits for a waiter, by the peak it declared when it gave one (a world rebuild's largest stale stage, a parent
-    that holds only the world), else by its kind's measure."""
+    that holds only the world), else by its kind's measure; what the waiter already holds counts toward it."""
     if e.get("fixed") is None:
-        return _fits(d, e["kind"])
-    return _fits(d, e["kind"], float(e["fixed"]))
+        return _fits(d, e["kind"], pid=e.get("pid"))
+    return _fits(d, e["kind"], float(e["fixed"]), pid=e.get("pid"))
 
 
 def world_free(d: Path, ticket: Path, e: dict, q: list) -> tuple[bool, str]:
@@ -298,14 +311,20 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
             return False   # a smaller (or as small) waiter ahead runs first
     return True
 
-def _fits(d: Path, kind: str, fixed: float | None = None) -> tuple[bool, str]:
+def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None) -> tuple[bool, str]:
     running = _entries(d, "running")
     names = "; ".join(f"{e['kind']} pid {e['pid']} in {e['cwd']}" for _, e in running) or "none"
     est = estimate(d, kind) if fixed is None else fixed
     if est is None:
         est = UNMEASURED_GB * GB   # no measured run yet: admitted as the largest kind measured, never alone
-    if not running:   # alone on the machine it runs, whatever its estimate: waiting could never make more room
-        return True, f"{kind} runs alone"
+    # what the waiter already holds (a refresh loads its place before it asks) is part of its need, not memory missing
+    if pid:
+        est = max(0.0, est - tree_rss(int(pid)))
+    # alone on the machine it runs, whatever its estimate: waiting could never make more room. Running jobs charged
+    # nothing (a holder whose work runs in its children: the shared test) never free anything either (2026-12-08 05:30:
+    # a 9.1 GB head behind a 0.0 GB holder waited forever, six fitting jobs behind it)
+    if not [e for _, e in running if float(e.get("est") or 0.0) > 0.2 * GB]:
+        return True, f"{kind} runs alone (nothing charged is running)"
     # a running job is owed its growth; pages it left in swap cost nothing while they stay there (2026-12-07: 3.5 GB of
     # an idle daemon's stale swap held three waiters for half an hour); pages coming back in gate by the swap-in rate
     owed = sum(max(0.0, charge(e) - tree_rss(e["pid"])) for _, e in running)
@@ -406,7 +425,7 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                 q = [(f, e) for f, e in _entries(d, "queue") if f == ticket or now - f.stat().st_mtime < STUCK_S]
                 first = bool(q) and q[0][0] == ticket
                 rules = _rules()   # the rule as it stands on disk now: a waiter started under an older one follows it
-                ok, why = rules._fits(d, kind) if fixed is None else rules._fits(d, kind, fixed)
+                ok, why = rules._fits(d, kind, pid=os.getpid()) if fixed is None else rules._fits(d, kind, fixed, pid=os.getpid())
                 why = (rules.world_free(d, ticket, me, q)[1] if hasattr(rules, "world_free") else "") or why
                 if rules.may_run(d, ticket, kind, q, ok, now):
                     est = (estimate(d, kind) or UNMEASURED_GB * GB) if fixed is None else fixed

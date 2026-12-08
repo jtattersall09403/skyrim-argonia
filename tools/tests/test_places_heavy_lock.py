@@ -199,7 +199,7 @@ def test_a_settled_daemon_is_charged_what_it_holds_and_small_jobs_pass_a_head_th
                                                   "build_db": [1.0]}))
     me = os.getpid()
     monkeypatch.setattr(HL, "_alive", lambda pid: True)
-    monkeypatch.setattr(HL, "tree_rss", lambda pid: 1.0 * HL.GB)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 1.0 * HL.GB if pid == 1 else 0.0)   # the daemon holds 1 GB
     monkeypatch.setattr(HL, "mem_available", lambda: 5.6 * HL.GB)
     monkeypatch.setattr(HL, "tree_swap", lambda pid: 0.0)
     monkeypatch.setattr(HL, "RESERVE", 1.0 * HL.GB)
@@ -479,3 +479,27 @@ def test_a_look_daemon_is_charged_and_measured_as_the_place_it_opens(tmp_path, m
     HL.relabel("look daemon outpost-m6-m66")
     e = json.loads(run.read_text())
     assert e["kind"] == "look daemon outpost-m6-m66" and abs(e["est"] / HL.GB - 1.1) < 0.01
+
+
+def test_the_status_of_05_30_clears(tmp_path, monkeypatch):
+    """2026-12-08 05:30: only the shared test (charged 0.0) ran; the head, a place check of an outpost and a camp
+    charged 9.1 GB (Helstrom's), waited forever with six fitting jobs behind it, while the waiters held the memory."""
+    from tools.places import heavy_lock as HL
+    for s in ("queue", "running"):
+        (tmp_path / s).mkdir()
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "mem_available", lambda: 9.7 * HL.GB)
+    monkeypatch.setattr(HL, "RESERVE", 1.0 * HL.GB)
+    monkeypatch.setattr(HL, "known_places", lambda: {"helstrom", "outpost-m13-m65", "tribal-camp-m2-m68"})
+    HL.record(tmp_path, "place check helstrom", 9.1 * HL.GB)
+    HL.record(tmp_path, "place check outpost-m13-m65", 0.9 * HL.GB)
+    HL.record(tmp_path, "place check tribal-camp-m2-m68", 0.8 * HL.GB)
+    # the charge of a check of two places is theirs, not Helstrom's
+    assert abs(HL.estimate(tmp_path, "place check outpost-m13-m65 tribal-camp-m2-m68") / HL.GB - 1.7) < 0.01
+    (tmp_path / "running" / "0-1-9").write_text(json.dumps({"kind": "shared test", "pid": 9, "cwd": "/r", "est": 0.0}))
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.0)
+    assert HL._fits(tmp_path, "place check helstrom")[0]          # nothing charged is running: the head runs
+    (tmp_path / "running" / "1-2-8").write_text(json.dumps({"kind": "place build", "pid": 8, "cwd": "/r", "est": 3.0 * HL.GB}))
+    assert not HL._fits(tmp_path, "place check helstrom")[0]      # 9.7 - 3.0 - 1.0 = 5.7 free
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 4.0 * HL.GB if pid == 77 else 0.0)
+    assert HL._fits(tmp_path, "place check helstrom", pid=77)[0]   # it holds 4.0 already: 5.1 more fits
