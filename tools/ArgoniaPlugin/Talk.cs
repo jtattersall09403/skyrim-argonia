@@ -433,8 +433,11 @@ static class Talk
         var f = Path.GetFullPath(Path.Combine(talkDir, "..", "..", "sources", "people", place + ".json"));
         var d = new Dictionary<string, string>(StringComparer.Ordinal);
         if (!File.Exists(f)) return d;
-        foreach (var p in JsonDocument.Parse(File.ReadAllText(f)).RootElement.GetProperty("people").EnumerateArray())
-            if (p.TryGetProperty("name", out var n) && n.GetString() is { Length: > 0 } s && s != "Guard") d[p.GetProperty("id").GetString()!] = s;
+        var root = JsonDocument.Parse(File.ReadAllText(f)).RootElement;
+        if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("people", out var people)) return d;   // lookups.json and the like
+        foreach (var p in people.EnumerateArray())
+            if (p.TryGetProperty("name", out var n) && n.GetString() is { Length: > 0 } s && s != "Guard"
+                && p.TryGetProperty("id", out var id) && id.GetString() is { } pid) d[pid] = s;
         return d;
     }
 
