@@ -455,6 +455,26 @@ def record(d: Path, kind: str, peak: float) -> None:
 GRANT = "ARGONIA_WORLD_GRANT"   # set for the children of a job holding the world: their parent's grant covers them
 
 
+
+def relabel(kind: str) -> None:
+    """A running job that learns what it works on (a look daemon opening a place) takes that kind: its charge becomes
+    the larger of what it holds now and that kind's measured peak, and its peak is recorded under it when it ends."""
+    # the running entry of whichever copy of this module admitted the job (a worktree's import runs the main tree's)
+    held = getattr(sys.modules.get(heavy_lock.__module__), "_held", None) or _held
+    if held is None:
+        return
+    try:
+        e = json.loads(held.read_text())
+    except (OSError, ValueError):
+        return
+    if e.get("kind") == kind:
+        return
+    est = estimate(lock_dir(), kind)
+    e.update(kind=kind, est=max(tree_rss(os.getpid()), est if est else e.get("est", 0.0)))
+    tmp = held.parent.parent / f"tmp-{held.name}"
+    tmp.write_text(json.dumps(e))
+    tmp.replace(held)
+
 @contextmanager
 def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: bool = True, world: str | None = None,
                fixed_gb: float | None = None):
@@ -505,6 +525,10 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
             if _depth == 0:
                 stop.set()
                 peak[0] = max(peak[0], tree_rss(os.getpid()))
+                try:   # the kind it ends as (relabel): a daemon's peak is its place's
+                    kind = json.loads(_held.read_text()).get("kind", kind)
+                except (OSError, ValueError):
+                    pass
                 _held.unlink(missing_ok=True)
                 _held = None
                 print(f"heavy: done {kind} at {time.strftime('%H:%M:%S')} in {time.time() - t_run:.0f} s, peak "

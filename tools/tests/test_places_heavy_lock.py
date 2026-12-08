@@ -464,3 +464,18 @@ def test_a_measurement_waiting_long_is_served_as_work(tmp_path):
     names = [p.name for p in (d / "queue").glob("*")] + [p.name for p in (d / "running").glob("*")]
     holder.wait(30); low.wait(30)
     assert low.returncode == 0 and not any(n.startswith("2-") for n in names), names
+
+
+def test_a_look_daemon_is_charged_and_measured_as_the_place_it_opens(tmp_path, monkeypatch):
+    """2026-12-08: every look daemon was charged 6.0 GB, the largest any daemon ever held, whatever its place."""
+    from tools.places import heavy_lock as HL
+    monkeypatch.setattr(HL, "lock_dir", lambda: tmp_path)
+    (tmp_path / "queue").mkdir(); (tmp_path / "running").mkdir()
+    HL.record(tmp_path, "look daemon outpost-m6-m66", 1.1 * HL.GB)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.5 * HL.GB)
+    run = tmp_path / "running" / "1-0-1"
+    run.write_text(json.dumps({"kind": "look daemon", "pid": os.getpid(), "cwd": "/x", "est": 6.0 * HL.GB}))
+    monkeypatch.setattr(HL, "_held", run)
+    HL.relabel("look daemon outpost-m6-m66")
+    e = json.loads(run.read_text())
+    assert e["kind"] == "look daemon outpost-m6-m66" and abs(e["est"] / HL.GB - 1.1) < 0.01

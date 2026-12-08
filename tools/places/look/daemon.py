@@ -247,6 +247,9 @@ class Daemon:
     # ---------- requests ----------
     def handle(self, req: dict) -> dict:
         place, verb, args = req["place"], req["verb"], list(req.get("args") or [])
+        if place:   # charged and measured as the place it opens (Helstrom's scene is not an outpost's)
+            from tools.places import heavy_lock
+            heavy_lock.relabel(f"look daemon {place}")
         sess = load_session(place)
         t0 = time.time()
         stamp = files_stamp(place)
