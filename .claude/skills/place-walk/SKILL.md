@@ -192,7 +192,7 @@ in open air on walked ground: a still that shows the backs of a door or of wall 
 nothing round them, was taken from inside a wall; the stand is moved (`look <place> stand --for <thing>`, then
 `faults more`) and the thing judged again from there.
 
-A walk records against the owed items first: each owed row is seen from its stands and closed or reopened. A new row is added only for what stops a player going on or is plainly visually broken: a door not attached to its building, a thing sunk in the ground or hovering, people clipping through each other or walking through walls, an obvious artefact such as grey planes blocking the screen. Anything else the walker sees is left unrecorded.
+A walk checks whether the work it walks was done properly: each owed row is seen from its stands and closed or reopened, and every fault of that work, blocking or not, reopens the card it came from, never a new one. A new row is added only for something very clearly broken: it stops a player going on, or is plainly visually broken (a door not attached to its building, a thing sunk in the ground or hovering, people clipping through each other or walking through walls, an obvious artefact such as grey planes blocking the screen), and belongs to no older work; where it belongs to older work, that work is reopened. Anything else the walker sees is left unrecorded.
 
 A fault is a row of the place's ledger (`python3 -m tools.ingame.faults`); its log holds only events, each with a time
 and a state, and anything else said of a row goes in its note (`faults note <place> <id> --text "..."`). A row holds the still and tile, every other still of

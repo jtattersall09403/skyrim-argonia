@@ -174,7 +174,7 @@ The walk is taken in first person (place-walk, "The camera"), and goes through t
    fixed and the quest walked again, until a walk reaches its end with nothing forced; `result` refuses any other
    walk, and a forced walk proves nothing it forced past. The verdict on what was seen is the walker's, by eye.
 
-The walker proves the owed items first. It adds a new row only for what stops a player going on or is plainly visually broken (a door off its doorway, a thing sunk or hovering, people clipping through each other or walls, an obvious artefact such as grey planes on screen). A cure that fails in the game, or was delivered but leaves the item's intent unmet, reopens its own row and is never a new one.
+The walk checks whether the quest was built as intended. Every fault of it, blocking or not, is written down and reopens the card it came from, never a new one; so does a cure that fails in the game or leaves its card's intent unmet. A new row only for something very clearly broken (it stops a player going on, or is plainly visually broken: a door off its doorway, a thing sunk or hovering, people clipping through each other or walls, an artefact such as grey planes on screen) that belongs to no older work; where it belongs to older work, that work is reopened.
 
 A fault the walk finds is a row of the in-game faults ledger, `python3 -m tools.ingame.faults add <place> ... --quest
 <code>`. It is closed only when both are true:

@@ -6,9 +6,6 @@ text standing beside new. This is what was done. Each subject now has one row in
 their trigger words kept, and the old text was deleted from the files that said it (`docs/owner-rulings.md`,
 `story/design/owner-bar.md`, CLAUDE.md, the decisions and the skills). Git keeps the history.
 
-One pair is still open, because your words do not show which you mean now: what a walk writes down. It is in
-[rulings-to-settle](rulings-to-settle.md).
-
 ## The three urgent subjects
 
 | Subject | The one rule | Its row | Rows folded in or deleted |
@@ -25,7 +22,7 @@ One pair is still open, because your words do not show which you mean now: what 
 | The walk session | One session after each update checks every card from one list: new-game cards together, then place by place, then each owed quest from its own start state set by console. | W-one-session-checks-everything | D-walk-each-quest-alone, D-walk-only-owed-quests, A-walk-until-clean |
 | Passing a block | A walk passes a block by console, writes down how, and checks the rest; a forced look proves nothing. | D-walk-whole-quest-force-past-blocks | D-place-walk-force-past-blocks |
 | Hand-driven checks | No scripted or bulk still runs in any check. | D-hand-driven-checks-no-blind-scripts | F-hand-driven-checks, D-experiment-hand-checks-never-gate |
-| Burning down known work | Walks prove what is owed; a failed cure reopens its own card. | F-burn-down-known-work | S-walks-burn-down-not-new-faults |
+| What a walk writes down | A walk checks whether the work it walks was done properly and writes down every fault of that work, blocking or not; each reopens the card it came from. A new card only for something very clearly broken that belongs to no older work. (Settled by you on 2026-12-08.) | F-burn-down-known-work | S-walks-burn-down-not-new-faults; the fault part of D-walk-whole-quest-force-past-blocks |
 | Proving blocks | The quest walk proves its blocks; a proving-ground station is made only to narrow down a fault. | S-quest-walk-is-the-block-proof | A-no-proving-ground-moves, C-quests-only-from-proven-blocks, S-proving-ground-walk-is-block-proof |
 | A test that went red | Whoever fixes it also writes the line in the skill that would have prevented it. | F-know-the-tests-up-front | (your ruling of 2026-12-08 added to it) |
 | AWS money | $150 a month is a target, not a stop, until this work is done. | A-aws-150-is-a-target-until-118-done | B-aws-limit |
