@@ -939,7 +939,7 @@ def faults(refs: list[dict], bases: dict, ground=None, bundles: Path | None = No
         to = (d.get("door") or {}).get("to_space") or "-"
         for f in got["findings"]:
             out.append(f"door {d['id']} ({name} in {space} to {to}): {f}")
-        mk = maker_fault(d, refs, bases)
+        mk = maker_fault(d, refs, bases, bundles)
         if mk:
             out.append(f"door {d['id']} ({name} in {space} to {to}): {mk}")
     if frames:
@@ -947,9 +947,26 @@ def faults(refs: list[dict], bases: dict, ground=None, bundles: Path | None = No
     return out
 
 
-def maker_fault(d: dict, refs: list[dict], bases: dict) -> str | None:
+def shipped(d: dict, bundles: Path | None = None) -> bool:
+    """Whether a leaf is carried as its source place set it: its source ref holds the same base at the same scale.
+    That leaf is its maker's, whatever the frame's other uses are."""
+    if not d.get("src"):
+        return False
+    hit = _src_index(bundles).get(d["src"])
+    if not hit:
+        return False
+    srefs, _, _ = _source_space(*hit, bundles)
+    sd = next((r for r in srefs if r.get("id") == d["src"]), None)
+    return sd is not None and sd.get("base") == d.get("base") \
+        and abs(float(sd.get("scale") or 1) - float(d.get("scale") or 1)) <= 0.03
+
+
+def maker_fault(d: dict, refs: list[dict], bases: dict, bundles: Path | None = None) -> str | None:
     """A building's door is the leaf its maker set in its frame, at the maker's place, turn and scale (place-doors):
-    a frame whose sources set a leaf in it, holding another leaf or the same one elsewhere, is a fault."""
+    a frame whose sources set a leaf in it, holding another leaf or the same one elsewhere, is a fault. A leaf carried
+    as its own source set it is its maker's and passes."""
+    if shipped(d, bundles):
+        return None
     fr = frame_of(d, refs, bases)
     sl = source_leaf(fr) if fr else None
     if sl is None:

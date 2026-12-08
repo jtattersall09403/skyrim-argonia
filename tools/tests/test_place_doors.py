@@ -324,3 +324,17 @@ def test_a_door_finding_accepted_after_looking_no_longer_fails_and_a_stale_one_d
     fail, problems = D.accepted_split(found, tmp_path)
     assert fail == ["door p.DOOR2: in thin air"]
     assert len(problems) == 1 and "stale" in problems[0] and "p.GONE" in problems[0]
+
+
+def test_a_leaf_carried_as_its_source_set_it_is_its_makers(monkeypatch):
+    from tools.places.draft import doors as D
+    src_refs = [{"id": "S:1", "base": "K:THATCH", "scale": 1.0}]
+    monkeypatch.setattr(D, "_src_index", lambda bundles=None: {"S:1": ("src.x", "room")})
+    monkeypatch.setattr(D, "_source_space", lambda *a: (src_refs, {}, None))
+    monkeypatch.setattr(D, "frame_of", lambda *a: {"id": "F"})
+    monkeypatch.setattr(D, "source_leaf", lambda fr, *a: {"base": "K:MUD", "pos": [0, 0, 0], "rot": [0, 0, 0],
+                                                         "scale": 1.15, "why": "the leaf its sources set"})
+    carried = {"id": "S:1", "src": "S:1", "base": "K:THATCH", "scale": 1.0, "pos": [5, 0, 0], "rot": [0, 0, 0]}
+    assert D.maker_fault(carried, [], {}) is None
+    swapped = dict(carried, base="K:OTHER")
+    assert "not its maker's leaf" in D.maker_fault(swapped, [], {})

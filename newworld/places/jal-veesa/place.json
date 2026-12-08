@@ -233,10 +233,10 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -85324.3,
-     169080.4
+     -85326.19,
+     169079.26
     ],
-    "rot_z": 3.8686,
+    "rot_z": 3.86852,
     "on": "jal-veesa.6Y8NWDPFXDQ2G07V31KEXXTZHN",
     "dz": 72.3,
     "tier": "AGENT_INVENTED",
@@ -251,7 +251,7 @@
     },
     "why": "the house's door, where Alten Meerhleel sets it, into a copy of Mexhira's House",
     "key": "13",
-    "scale": 1.0
+    "scale": 1.0326
    },
    {
     "base": "Skyrim.esm:0A56FD",
@@ -2291,7 +2291,9 @@
   "agent-20261208T033137",
   "agent-20261208T033549",
   "agent-20261208T051430",
-  "agent-20261208T061910"
+  "agent-20261208T061910",
+  "agent-20261208T082708",
+  "agent-20261208T093045"
  ],
  "wholesale": {
   "offset": 470.0,

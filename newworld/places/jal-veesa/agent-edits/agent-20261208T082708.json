@@ -1,0 +1,1026 @@
+{
+ "save_id": "agent-20261208T082708",
+ "place_id": "jal-veesa",
+ "name": "Signs: the elders' hut hangs the Weaving of the Veesa-Teeleel on its rod (the hunters' hide banner down, a trade's); the market's reed-mat banner hung again whole on its rod on the Jetty Market's wall; the lodge disc hanging at Mizeera's stall taken down (her stall keeps the general trader's discs)",
+ "at": "2026-12-08T08:27:08Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSROD",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNELDERSROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83820.0,
+     173468.93,
+     1303.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.547KQNCSANA2V5E1EFAVBH64YD"
+    },
+    "why": "F026 (owner #118 item 4: the elders' banner small and dark, hard to find): hung again on its rod at the hide banner's own scale 1.0, clear of the wall, so it reads from the bridge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSBANNER",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNELDERSBANNER",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "clutter",
+    "pos": [
+     -83820.0,
+     173478.89,
+     1302.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F026 (owner #118 item 4: the elders' banner small and dark, hard to find): hung again on its rod at the hide banner's own scale 1.0, clear of the wall, so it reads from the bridge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSTIEA",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNELDERSTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83861.31,
+     173476.27,
+     1308.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F026 (owner #118 item 4: the elders' banner small and dark, hard to find): hung again on its rod at the hide banner's own scale 1.0, clear of the wall, so it reads from the bridge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSTIEB",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNELDERSTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83778.69,
+     173476.27,
+     1308.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "F026 (owner #118 item 4: the elders' banner small and dark, hard to find): hung again on its rod at the hide banner's own scale 1.0, clear of the wall, so it reads from the bridge",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83820.0,
+     173475.13,
+     1305.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.789,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.547KQNCSANA2V5E1EFAVBH64YD"
+    },
+    "why": "the elders' hut, the town's seat, hangs the Weaving of the Veesa-Teeleel, the tribe that runs Jal-Veesa (in place of the hunters' clawed hide banner, which is a trade's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSBANNER",
+    "base": "King of the Murkmire.esp:0157EC",
+    "kind": "clutter",
+    "pos": [
+     -83820.0,
+     173479.62,
+     1304.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hut, the town's seat, hangs the Weaving of the Veesa-Teeleel, the tribe that runs Jal-Veesa (in place of the hunters' clawed hide banner, which is a trade's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 5,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83861.31,
+     173486.6,
+     1314.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.326,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hut, the town's seat, hangs the Weaving of the Veesa-Teeleel, the tribe that runs Jal-Veesa (in place of the hunters' clawed hide banner, which is a trade's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 5,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83778.69,
+     173486.6,
+     1314.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.326,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hut, the town's seat, hangs the Weaving of the Veesa-Teeleel, the tribe that runs Jal-Veesa (in place of the hunters' clawed hide banner, which is a trade's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 5,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNMARKETROD",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNMARKETROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -84367.4,
+     168945.9,
+     595.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the rod of the jetty market's sign, fixed across the lane-facing front of the store's post beside the door; its offset from the house scaled with it to the source's 1.3 (F025)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 9,
+   "stroke": 6,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNMARKETBANNER",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNMARKETBANNER",
+    "base": "ArgoniaOwn.esp:00D24B",
+    "kind": "clutter",
+    "pos": [
+     -84375.1,
+     168942.8,
+     594.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89922
+    ],
+    "scale": 0.41,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the jetty market's sign: a woven reed-mat trade banner with the general trader's mark on the post beside the store's door, facing the lane from the fish racks; reed mats are what the market sells; its offset from the house scaled with it to the source's 1.3 (F025)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 7,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNMARKETTIEA",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNMARKETTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -84368.0,
+     168924.8,
+     603.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a tie of the jetty market's reed-mat banner over its rod; its offset from the house scaled with it to the source's 1.3 (F025)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 8,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNMARKETTIEB",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNMARKETTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -84382.5,
+     168960.6,
+     603.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.89921
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "a tie of the jetty market's reed-mat banner over its rod; its offset from the house scaled with it to the source's 1.3 (F025)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 9,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNMARKETROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -84442.29,
+     169132.35,
+     600.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18682
+    ],
+    "scale": 0.417,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69"
+    },
+    "why": "the market's reed-mat banner hung again whole on its rod, let into the Jetty Market's wall, ties over the rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 13,
+   "stroke": 10,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNMARKETBANNER",
+    "base": "ArgoniaOwn.esp:00D24B",
+    "kind": "clutter",
+    "pos": [
+     -84443.49,
+     169135.32,
+     599.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18682
+    ],
+    "scale": 0.41,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the market's reed-mat banner hung again whole on its rod, let into the Jetty Market's wall, ties over the rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 10,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNMARKETTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -84458.58,
+     169132.96,
+     605.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18682
+    ],
+    "scale": 0.218,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the market's reed-mat banner hung again whole on its rod, let into the Jetty Market's wall, ties over the rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 10,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNMARKETTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -84431.0,
+     169144.1,
+     605.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18682
+    ],
+    "scale": 0.218,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the market's reed-mat banner hung again whole on its rod, let into the Jetty Market's wall, ties over the rod",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 10,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNSTALLPOST",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNSTALLPOST",
+    "base": "King of the Murkmire.esp:01FA38",
+    "kind": "static",
+    "pos": [
+     -84550.0,
+     170270.0,
+     368.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sign post of Mizeera's fish-smoker's stall: Alten Meerhleel's own mud-hut pole, set 30 units into the ground at the stall's north-west corner beside the lane down from the town, to carry the stall's woven disc mark (owner #118: the market stall trader has a sign)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 17,
+   "stroke": 11,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNSTALLBEAM",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNSTALLBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -84600.44,
+     170270.0,
+     596.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Mizeera's fish-smoker's stall, the town's food and drink (trader-innkeeper): the lodge's woven disc mark hung from a short beam let into the stall's sign post at its north-west corner, its faces turned north to the lane down from the town and south to the market (owner #118: the market stall trader has a sign, as every trader here does)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 18,
+   "stroke": 12,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNSTALLCHIME",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNSTALLCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -84572.89,
+     170270.83,
+     579.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Mizeera's fish-smoker's stall, the town's food and drink (trader-innkeeper): the lodge's woven disc mark hung from a short beam let into the stall's sign post at its north-west corner, its faces turned north to the lane down from the town and south to the market (owner #118: the market stall trader has a sign, as every trader here does)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 19,
+   "stroke": 13,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNSTALLDISCA",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNSTALLDISCA",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "clutter",
+    "pos": [
+     -84613.58,
+     170224.03,
+     554.75
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Mizeera's fish-smoker's stall, the town's food and drink (trader-innkeeper): the lodge's woven disc mark hung from a short beam let into the stall's sign post at its north-west corner, its faces turned north to the lane down from the town and south to the market (owner #118: the market stall trader has a sign, as every trader here does)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 20,
+   "stroke": 14,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNSTALLDISCB",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNSTALLDISCB",
+    "base": "ArgoniaOwn.esp:00D212",
+    "kind": "clutter",
+    "pos": [
+     -84613.58,
+     170315.97,
+     554.75
+    ],
+    "rot": [
+     4.71239,
+     0.0,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Mizeera's fish-smoker's stall, the town's food and drink (trader-innkeeper): the lodge's woven disc mark hung from a short beam let into the stall's sign post at its north-west corner, its faces turned north to the lane down from the town and south to the market (owner #118: the market stall trader has a sign, as every trader here does)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 21,
+   "stroke": 15,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNSTALLTIEA",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNSTALLTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -84598.18,
+     170270.0,
+     592.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Mizeera's fish-smoker's stall, the town's food and drink (trader-innkeeper): the lodge's woven disc mark hung from a short beam let into the stall's sign post at its north-west corner, its faces turned north to the lane down from the town and south to the market (owner #118: the market stall trader has a sign, as every trader here does)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 22,
+   "stroke": 16,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNSTALLTIEB",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNSTALLTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -84628.98,
+     170270.0,
+     592.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Mizeera's fish-smoker's stall, the town's food and drink (trader-innkeeper): the lodge's woven disc mark hung from a short beam let into the stall's sign post at its north-west corner, its faces turned north to the lane down from the town and south to the market (owner #118: the market stall trader has a sign, as every trader here does)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 23,
+   "stroke": 17,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSROD",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNELDERSROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83820.0,
+     173475.13,
+     1305.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.789,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.547KQNCSANA2V5E1EFAVBH64YD"
+    },
+    "why": "the elders' hut, the town's seat, hangs the Weaving of the Veesa-Teeleel, the tribe that runs Jal-Veesa (in place of the hunters' clawed hide banner, which is a trade's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 18,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSBANNER",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNELDERSBANNER",
+    "base": "King of the Murkmire.esp:0157EC",
+    "kind": "clutter",
+    "pos": [
+     -83820.0,
+     173479.62,
+     1304.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hut, the town's seat, hangs the Weaving of the Veesa-Teeleel, the tribe that runs Jal-Veesa (in place of the hunters' clawed hide banner, which is a trade's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 19,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSTIEA",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNELDERSTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83861.31,
+     173486.6,
+     1314.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.326,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hut, the town's seat, hangs the Weaving of the Veesa-Teeleel, the tribe that runs Jal-Veesa (in place of the hunters' clawed hide banner, which is a trade's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 20,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.SIGNELDERSTIEB",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.SIGNELDERSTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83778.69,
+     173486.6,
+     1314.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.326,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hut, the town's seat, hangs the Weaving of the Veesa-Teeleel, the tribe that runs Jal-Veesa (in place of the hunters' clawed hide banner, which is a trade's)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 27,
+   "stroke": 21,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83820.0,
+     173470.7,
+     1305.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.536,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "jal-veesa.547KQNCSANA2V5E1EFAVBH64YD"
+    },
+    "why": "the elders' hut, the town's seat, hangs the Weaving of the Veesa-Teeleel, the tribe that runs Jal-Veesa (in place of the hunters' clawed hide banner, which is a trade's), at the scale the wardens' outposts hang it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 28,
+   "stroke": 22,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSBANNER",
+    "base": "King of the Murkmire.esp:0157EC",
+    "kind": "clutter",
+    "pos": [
+     -83820.0,
+     173474.29,
+     1304.87
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hut, the town's seat, hangs the Weaving of the Veesa-Teeleel, the tribe that runs Jal-Veesa (in place of the hunters' clawed hide banner, which is a trade's), at the scale the wardens' outposts hang it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 29,
+   "stroke": 22,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83843.39,
+     173478.88,
+     1311.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.253,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hut, the town's seat, hangs the Weaving of the Veesa-Teeleel, the tribe that runs Jal-Veesa (in place of the hunters' clawed hide banner, which is a trade's), at the scale the wardens' outposts hang it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 22,
+   "at": "2026-12-08T08:27:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.SIGNELDERSTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83796.61,
+     173478.88,
+     1311.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.253,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the elders' hut, the town's seat, hangs the Weaving of the Veesa-Teeleel, the tribe that runs Jal-Veesa (in place of the hunters' clawed hide banner, which is a trade's), at the scale the wardens' outposts hang it",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 22,
+   "at": "2026-12-08T08:27:08Z"
+  }
+ ]
+}

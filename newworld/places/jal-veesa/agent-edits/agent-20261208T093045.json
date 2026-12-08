@@ -1,0 +1,59 @@
+{
+ "save_id": "agent-20261208T093045",
+ "place_id": "jal-veesa",
+ "name": "Doors: the dockmaster's house door is the leaf its maker sets in its frame, in the maker's place (restoredoor; owner, 2026-12-08); what remains of it the source's own door shows the same",
+ "at": "2026-12-08T09:30:45Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.MFSTZXD2ETFP05RGHR25KX19F5",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -85324.3,
+     169080.4,
+     432.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.8686
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.6Y8NWDPFXDQ2G07V31KEXXTZHN",
+     "dz": 94.3
+    },
+    "why": "the house's door, where Alten Meerhleel sets it, into a copy of Mexhira's House",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -85326.188,
+     169079.257,
+     432.195
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.86852
+    ],
+    "scale": 1.0326,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the dockmaster's house door: the leaf its maker sets in this frame, in the maker's place (owner, 2026-12-08) (the leaf its sources set in this frame (43 times))",
+    "swapped_from": null
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T09:30:45Z"
+  }
+ ]
+}
