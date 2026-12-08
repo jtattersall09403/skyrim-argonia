@@ -174,7 +174,13 @@ def main(argv: list[str]) -> int:
         return 0
     if len(a.why.split()) < 6:
         ap.error("--why takes a sentence: why this plan fits the building and its household")
-    print(json.dumps(rehouse(a.place, a.space, a.copy_of, a.why, a.door, refit=a.refit), indent=1, ensure_ascii=False))
+    got = rehouse(a.place, a.space, a.copy_of, a.why, a.door, refit=a.refit)
+    # the room's doors seated again in the plan they now stand in, by the code restoredoor uses (place-doors)
+    from tools.places.draft import doors
+    rows = _jsonl(PLACES / a.place / "spaces" / a.space / "refs.jsonl")
+    got["doors"] = doors.reseat(a.place, {r.get("id") for r in rows} | {r.get("src") for r in rows if r.get("src")},
+                                f"the room re-housed: {a.why}")
+    print(json.dumps(got, indent=1, ensure_ascii=False))
     return 0
 
 

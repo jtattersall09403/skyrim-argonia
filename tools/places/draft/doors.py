@@ -1238,8 +1238,11 @@ def owed_split(found: list[str], pdir: Path) -> tuple[list[str], list[str]]:
     """(failing, owed): a finding of a door a fault row holds open is owed to that row."""
     o = owed(pdir)
     bad, held = [], []
+    moved = changed_ids(pdir) if any(MAKER_WORDS[0] in f or MAKER_WORDS[1] in f for f in found) else set()
     for f in found:     # a step-out point in its arch strands the rooms behind it: never held, whatever is owed
-        (held if door_of(f) in o and not any(w in f for w in NEVER_OWED) else bad).append(f)
+        fresh = (MAKER_WORDS[0] in f or MAKER_WORDS[1] in f) and (
+            door_of(f) in moved or any(f"frame {i} " in f for i in moved))   # its surround changed in this change
+        (held if door_of(f) in o and not fresh and not any(w in f for w in NEVER_OWED) else bad).append(f)
     # a row whose door no finding names, the draft's or the last built check's doors, is stale: its cure deletes it
     built = pdir.parents[2] / "out" / "places" / "shards" / pdir.name / "check_failures" / "doors.txt"
     if built.exists():
@@ -1249,7 +1252,30 @@ def owed_split(found: list[str], pdir: Path) -> tuple[list[str], list[str]]:
     return bad, held
 
 
-NEVER_OWED = ("step-out point", "lands on an island", "does not lead back")
+MAKER_WORDS = ("not its maker's leaf", "stands empty")
+
+
+def changed_ids(pdir: Path, base: str = "origin/main") -> set:
+    """The row ids this change touches in the place's spaces (the working tree against `base`): a maker's-leaf finding
+    on a door or frame among them is never held by an owed row, for its surround changed in this very change."""
+    import os
+    import subprocess
+    base = os.environ.get("GATE_BASE") or base
+    try:
+        diff = subprocess.run(["git", "-C", str(pdir), "diff", base, "--", "spaces"], capture_output=True, text=True,
+                              timeout=60).stdout
+    except (OSError, subprocess.SubprocessError):
+        return set()
+    out = set()
+    for ln in diff.splitlines():
+        if ln[:1] in "+-" and not ln.startswith(("+++", "---")):
+            m = re.search(r'"id":\s*"([^"]+)"', ln)
+            if m:
+                out.add(m.group(1))
+    return out
+
+
+NEVER_OWED = ("step-out point", "lands on an island", "does not lead back", "writes back the row")
 
 
 def door_of(finding: str) -> str | None:
@@ -1418,7 +1444,7 @@ def place_faults(place_id: str, places: Path | None = None, bundles: Path | None
             out += faults(refs, bases, ground, bundles, space=sp)
             _POSED.clear()             # each space's clouds held only while it is read
     return out + name_faults(place_id, places) + arrival_faults(place_id, places, bundles) \
-        + pair_faults(place_id, places, bundles)
+        + pair_faults(place_id, places, bundles) + written_back(place_id, places)
 
 
 def name_faults(place_id: str, places: Path | None = None, locations: Path | None = None) -> list[str]:
@@ -1690,6 +1716,125 @@ def main(argv=None) -> int:
         print(f"{pid}: {len(fail)} failing, {len(held)} owed to open fault rows", file=sys.stderr)
     return 1 if bad else 0
 
+
+
+# ---------- re-seating the doors of a changed surround ----------
+
+RESEAT_REACH = 400.0   # a door this near a changed built piece (a shell, a frame, a doorway) is re-seated with it
+
+
+def reseat_ops(place_id: str, changed: set, places: Path | None = None, bundles: Path | None = None
+               ) -> tuple[list[dict], list[str], list[str]]:
+    """The doors of a surround that changed (rehoused, swapped, added, moved or raised whole) seated again by the code
+    `restoredoor` uses: each the leaf of the frame it now stands in, at that frame's maker's pose; a door with no frame
+    keeps its own source row's leaf where it stands. (ops, refused, done): ref.move ops for the doors that move, the
+    doors no maker's pair decides (to do by hand), and a line for each door seated."""
+    from tools.places.look import verbs
+    ops, refused, done = [], [], []
+    if not changed:
+        return ops, refused, done
+    for sp in spaces_of(place_id, places):
+        try:
+            refs, bases, _ = place_inputs(place_id, places, bundles, space=sp)
+        except (FileNotFoundError, OSError):     # a place whose sources are not in this tree (a test's): nothing to seat
+            continue
+        ids = {r.get("id") for r in refs if r.get("id") in changed or r.get("src") in changed}
+        moved = [r for r in refs if r.get("id") in ids and r.get("pos") and r.get("kind") in BUILT]
+        for d in doors_of(refs):
+            if not d.get("pos"):
+                continue
+            near = d["id"] in ids or any(
+                float(np.linalg.norm(np.subtract(m["pos"], d["pos"]))) <= RESEAT_REACH for m in moved)
+            if not near:
+                continue
+            fr = frame_of(d, refs, bases)
+            leaf = source_leaf(fr) if fr is not None else None
+            if leaf is None:
+                own = own_leaf(d, bundles) if d.get("src") else None
+                if own is None:
+                    if fr is not None or (d.get("door") or {}).get("to_space"):
+                        refused.append(f"{d['id']} in {sp}: no maker's leaf for the frame it stands in; seat it by hand "
+                                       f"(look {place_id} restoredoor/fitleaf, then look)")
+                    continue
+                leaf = dict(own, pos=list(d["pos"]), rot=list(d.get("rot") or [0, 0, 0]))
+            dyaw = abs((float(leaf["rot"][2]) - float((d.get("rot") or [0, 0, 0])[2]) + np.pi) % (2 * np.pi) - np.pi)
+            if leaf["base"] == d.get("base") and float(np.linalg.norm(np.subtract(leaf["pos"], d["pos"]))) <= 2 \
+                    and dyaw <= 0.01 and abs(float(leaf["scale"]) - float(d.get("scale") or 1)) <= 0.005:
+                continue
+            keys = ("base", "pos", "rot", "scale")
+            op = {"op": "ref.move", "space": sp, "id": d["id"], "call": "fault",
+                  "before": {k: d.get(k) for k in keys},
+                  "after": {"base": leaf["base"], "pos": leaf["pos"], "rot": leaf["rot"], "scale": leaf["scale"]}}
+            if verbs.keeps_arrival(d, leaf["pos"]):
+                op["keep_arrival"] = True
+            ops.append(op)
+            done.append(f"{d['id']} in {sp}: seated as {(bases.get(leaf['base']) or {}).get('edid') or leaf['base']} "
+                        f"at {leaf['scale']} ({leaf.get('why', 'its own source leaf')})")
+    return ops, refused, done
+
+
+def reseat(place_id: str, changed: set, why: str, places: Path | None = None, bundles: Path | None = None) -> dict:
+    """reseat_ops written as one agent save (the path of `look commit`); raises naming the doors to do by hand."""
+    ops, refused, done = reseat_ops(place_id, changed, places, bundles)
+    got = {"reseated": done}
+    if ops:
+        from tools.places.look.verbs import write_agent_save
+        got["save"] = write_agent_save(place_id, [ops], f"doors re-seated in the surround they stand in: {why}",
+                                       places, bundles)
+    for line in done:
+        print(f"doors: {line}", file=sys.stderr)
+    if refused:
+        raise ValueError("doors to seat by hand (no maker's pair decides): " + "; ".join(refused))
+    return got
+
+
+WRITTEN_BACK_DEPTH = 60   # main's commits of a space's rows read back for an older door row
+
+
+def written_back(place_id: str, places: Path | None = None, base: str = "origin/main") -> list[str]:
+    """A change never writes back an older door row: a door row this change sets (the working tree against `base`) to
+    exactly what an earlier commit of `base` held, after `base` changed it since, is a batch or a rebase that took its
+    own stale copy (Helstrom's raise batches put two restored doors back to the leaves they had before)."""
+    import os
+    import subprocess
+    from tools.places.draft import io
+    base = os.environ.get("GATE_BASE") or base
+    pdir = (places or io.PLACES) / place_id
+    out = []
+    for f in sorted((pdir / "spaces").glob("*/refs.jsonl")):
+        rel = str(f.relative_to(pdir))
+        try:
+            now_txt = subprocess.run(["git", "-C", str(pdir), "show", f"{base}:./{rel}"], capture_output=True,
+                                     text=True, timeout=60)
+        except (OSError, subprocess.SubprocessError):
+            return out
+        if now_txt.returncode:
+            continue
+        main_rows = {r.get("id"): r for r in (json.loads(x) for x in now_txt.stdout.splitlines() if x.strip())}
+        mine = [r for r in io.read_jsonl(f) if r.get("kind") == "door" and r.get("id") in main_rows
+                and r != main_rows[r["id"]]]
+        if not mine:
+            continue
+        shas = subprocess.run(["git", "-C", str(pdir), "log", f"-{WRITTEN_BACK_DEPTH}", "--format=%H", base, "--",
+                               rel], capture_output=True, text=True, timeout=60).stdout.split()[1:]
+        for sha in shas:
+            old = subprocess.run(["git", "-C", str(pdir), "show", f"{sha}:./{rel}"], capture_output=True, text=True,
+                                 timeout=60)
+            if old.returncode:
+                continue
+            rows = {}
+            for x in old.stdout.splitlines():
+                if x.strip():
+                    r = json.loads(x)
+                    rows[r.get("id")] = r
+            for r in list(mine):
+                if rows.get(r["id"]) == r:
+                    out.append(f"door {r['id']} (in {f.parent.name}): this change writes back the row it had at "
+                               f"{sha[:9]}, which main has changed since; take main's row and make your change on it")
+                    mine.remove(r)
+            if not mine:
+                break
+    return out
 
 if __name__ == "__main__":
     sys.exit(main())

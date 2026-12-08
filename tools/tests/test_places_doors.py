@@ -690,3 +690,59 @@ def test_a_door_restored_at_its_frames_makers_scale_is_in_scale(monkeypatch):
     monkeypatch.setattr(doors, "makers_scale", lambda d, r, b: True)
     assert scales._makers_door("p", "piece p.d (b): scale 1.075, its source ref s stands at 1",
                                [{"id": "p.d", "kind": "door"}], {"p.d": "Room"}, None, None)
+
+
+def _git(cwd, *a):
+    import subprocess
+    subprocess.run(["git", "-C", str(cwd), *a], check=True, capture_output=True)
+
+
+def test_a_batch_never_writes_back_an_older_door_row(tmp_path, monkeypatch):
+    """Helstrom's raise batch 1ab144637: the Stew Pot's door, restored as its maker's (01loaddoorArg) on main, was
+    written back to the Cipactli hut door it had before by a batch working from its own stale copy."""
+    monkeypatch.delenv("GATE_BASE", raising=False)
+    pdir = tmp_path / "p"
+    (pdir / "spaces" / "exterior").mkdir(parents=True)
+    f = pdir / "spaces" / "exterior" / "refs.jsonl"
+    old = {"id": "p.RPOUTSTEWPOT", "kind": "door", "base": "Cipactli:029DC6", "pos": [0, 0, 0]}
+    new = dict(old, base="Black Marsh.esm:1DE5DF", pos=[0, -11, -265])
+    _git(tmp_path, "init", "-q")
+    _git(tmp_path, "config", "user.email", "t@t")
+    _git(tmp_path, "config", "user.name", "t")
+    f.write_text(json.dumps(old) + "\n")
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "commit", "-qm", "the door before")
+    f.write_text(json.dumps(new) + "\n")
+    _git(tmp_path, "commit", "-qam", "restoredoor: its maker's door")
+    assert doors.written_back("p", tmp_path, base="HEAD") == []
+    f.write_text(json.dumps(old) + "\n")       # the batch's stale copy
+    got = doors.written_back("p", tmp_path, base="HEAD")
+    assert got and "writes back the row" in got[0]
+    f.write_text(json.dumps(dict(new, pos=[0, -11, -200])) + "\n")     # a change made on main's row passes
+    assert doors.written_back("p", tmp_path, base="HEAD") == []
+
+
+def test_a_maker_finding_on_a_surround_changed_in_this_change_is_never_held(tmp_path, monkeypatch):
+    monkeypatch.setattr(doors, "owed", lambda pdir: {"p.D": {"fault": "F057"}})
+    monkeypatch.setattr(doors, "changed_ids", lambda pdir, base="origin/main": {"p.F"})
+    f = "door p.D (in exterior): not its maker's leaf: its frame p.F holds X at scale 1 as its maker set it; restoredoor"
+    assert doors.owed_split([f], tmp_path) == ([f], [])
+    monkeypatch.setattr(doors, "changed_ids", lambda pdir, base="origin/main": set())
+    assert doors.owed_split([f], tmp_path) == ([], [f])
+
+
+def test_a_changed_surround_has_its_doors_seated_again(monkeypatch):
+    d = {"id": "p.D", "kind": "door", "base": "old", "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1.0,
+         "door": {"to_space": "Room", "arrival": [0, -150, 0]}}
+    fr = {"id": "p.F", "kind": "building", "base": "frame", "pos": [0, 0, 100], "rot": [0, 0, 0], "scale": 1.0}
+    monkeypatch.setattr(doors, "spaces_of", lambda *a: ["exterior"])
+    monkeypatch.setattr(doors, "place_inputs", lambda *a, **k: ([d, fr], {}, None))
+    monkeypatch.setattr(doors, "frame_of", lambda dd, r, b: fr)
+    monkeypatch.setattr(doors, "source_leaf", lambda f: {"base": "maker", "pos": [0, 40, -87], "rot": [0, 0, 0],
+                                                         "scale": 1.075, "why": "w"})
+    ops, refused, done = doors.reseat_ops("p", {"p.F"})
+    assert len(ops) == 1 and ops[0]["after"]["base"] == "maker" and not refused and done
+    assert doors.reseat_ops("p", {"p.X"})[0] == []          # a change elsewhere leaves the door alone
+    monkeypatch.setattr(doors, "source_leaf", lambda f: None)
+    monkeypatch.setattr(doors, "own_leaf", lambda dd, b=None: None)
+    assert doors.reseat_ops("p", {"p.F"})[1]                  # no maker's pair decides: named, never silent

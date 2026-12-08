@@ -1421,9 +1421,30 @@ def commit(place: str, sess: dict, args: list[str], places=None, bundles=None) -
     if not sess["strokes"]:
         return {"committed": 0, "why": "the session has no strokes"}
     got = write_agent_save(place, sess["strokes"], why, places, bundles, answers=answers, lead=lead)
+    changed = touched_ids(sess["strokes"])
     sess["strokes"], sess["snapshots"] = [], {}
     save_session(place, sess)
+    # a changed surround (a shell or doorway swapped, added, moved or raised whole) has its doors seated again by the
+    # code restoredoor uses, in the same step; a door no maker's pair decides fails the commit, named (place-doors)
+    from tools.places.draft import doors as doors_mod
+    got["doors"] = doors_mod.reseat(place, changed, why, places, bundles)
     return got
+
+
+def touched_ids(strokes: list[list[dict]]) -> set:
+    """Every row id a session's strokes touch: moved, swapped, added or removed, a unit's members too."""
+    out = set()
+    for stroke in strokes:
+        for op in stroke:
+            for k in ("id",):
+                if op.get(k):
+                    out.add(op[k])
+            if isinstance(op.get("ref"), dict) and op["ref"].get("id"):
+                out.add(op["ref"]["id"])
+            for m in op.get("refs") or []:
+                if isinstance(m, dict) and m.get("id"):
+                    out.add(m["id"])
+    return out
 
 
 def owner_note_text(place: str, note_id: str, pdir) -> str:

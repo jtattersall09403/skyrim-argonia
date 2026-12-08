@@ -110,7 +110,8 @@ furniture on the same spots).
    choice out (the room keeps its space, name and door; its household is put in the new room's beds; `--refit` takes
    an agent's own furnishing out with the old plan, never an owner's; a room added by hand is re-housed behind its door outside, once that door is laid). A room a quest stands in keeps its plan. Choose a
    home that sleeps the whole household (its beds, doubles for two, and floor for a mat); a household moves whole and
-   only by `rehouse`: no stage moves who lives where, and the streets stage refuses a run that would.
+   only by `rehouse`: no stage moves who lives where, and the streets stage refuses a run that would. `rehouse`
+   seats the room's doors again in the plan they now stand in and names any door no maker's pair decides, to fit by hand.
    Small houses share a few shells and differ by household, as Whiterun's do: the first room of a shell is made
    whole as a block (the shell, its layout, its light, its door pair and arrival, furnished and looked at in the
    game), and what the proven empty shell is gets written in the place's notes; only then is it copied. Run

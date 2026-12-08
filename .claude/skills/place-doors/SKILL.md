@@ -65,7 +65,9 @@ King of the Murkmire's mud hut doorways are King of the Murkmire's.
    a carried door (a mud hut doorway of King of the Murkmire's round a Cipactli door), its maker is that frame's
    maker, and `restoredoor` sets that frame's leaf where its maker sets it (the sources' rooms are read for it too);
    the door's own source leaf at its source pose is right only while its source surround is still carried round it.
-   A hand raise or swap of a building moves its doors with it and never writes back an older door row.
+   The tools that change a surround (`look commit` of a swap, add, move or whole-unit raise, `rehouse`) seat its
+   doors again in the same step and name any door no maker's pair decides; the draft check never holds a
+   maker's-leaf finding on a surround changed in the change, and fails a door row written back from an older copy.
 2. **Putting back the maker's leaf changes the door's look only.** `restoredoor` sets the leaf's base, place, turn and
    scale; the door keeps its pair both ways (it leads to our room, and our room's door leads back out to it), its room,
    lock, owner, name and marker as our place files have them, and it still stands on its building. A shut door in a
