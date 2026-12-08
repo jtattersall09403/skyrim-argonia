@@ -34,7 +34,10 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
   hall, inn, temple or barracks; anyone else sent to work there makes a player who follows them trespass. The draft
   check in `make land` runs it.
 - Every person has a face and clothes the player's files hold, and no two people of a place share one (**faces**).
-- A trader, smith or innkeeper has their service, stock and hours (**services**, **stock**).
+- A trader, smith or innkeeper has their service, stock and hours (**services**, **stock**). A person's service
+  copies the record's give word for word, so a change to a record's give (its wording too) is finished only when
+  `python -m tools.places draft people <place>` has read it again; `make land` runs
+  `python -m tools.places.services_match` (seconds) on every change to a record, a people file or the gives table.
 - A place's people are cast by race to its record's `demographics`: a place whose people are cast has the entry in its
   record, and each race is cast within a whole person of its count, or the entry says why not (`strays`). The place's
   draft check, in `make land`, runs it; `python -m tools.places demographics <place>` shows it.
@@ -135,3 +138,4 @@ Each became a sentence above the same day.
 | 17:xx | quests: 4 of 5 quests read back, from a quest change that passed `make land` | A quest change | yes, `tooling/check_my_quests.sh` |
 | 2026-12-08 | Helstrom's plan: three people working in a private room not on its lock list | A person or work stop | yes, now in `make land` |
 | 2026-12-08 | Helstrom **owners** (28): owed rows a sign cure had made stale | A room, a source piece or a sign | yes, now in `make land` |
+| 2026-12-08 | Jal-Veesa and Teel-Fen **services** (1 each): a communion's reworded detail left behind in the people file | A person or work stop | yes, now in `make land` |
