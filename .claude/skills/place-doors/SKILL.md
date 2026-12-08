@@ -159,7 +159,10 @@ triangles, square on to the door:
 | the built `doors` check | a partner that does not lead back, a load door not persistent, no navmesh door link, an arrival off the walking mesh or inside a body | `draft add`, `place-rooms`; the arrival by `place-streets` |
 
 A finding the source's own door shows the same, carried as shipped (same leaf, same frame, same offset and ratio),
-is the source's arrangement and is not ours to cure. A door that an open fault row of the place's walk, or an open
+is the source's arrangement and is not ours to cure. A door that reads right from the street though the check
+names it (a second source's own leaf in its own frame, at that source's offsets) is accepted after looking, with
+the still it was judged from: `python -m tools.places accept <place> --check doorfit --ids <door> --why "<what was
+seen>" --still <png>`; the draft check reads those rows itself and fails one that names no finding. A door that an open fault row of the place's walk, or an open
 item of the owner's (`#118.22`), holds is listed as owed to it in `doors_owed.jsonl` with its cure, and cured by
 it; nothing else is owed, and a closed row owes nothing. The limits are Skyrim's own towns' doors read
 the same way (`python3 -m tools.places.draft.doors --norm`).
