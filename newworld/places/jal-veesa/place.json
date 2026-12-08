@@ -1069,6 +1069,13 @@
      "SeekhatEldersHut"
     ],
     "why": "the record promises a guest's sleeping mat in the elders' hut (gives: free-bed x1, a mat in the elders' hut): the mat jal-veesa.LOOK112PLACE is that promise, a traveller's place beside the elders' own bed,, put back as promised in 7e94f9378"
+   },
+   {
+    "check": "doors",
+    "ids": [
+     "jal-veesa.KW6A8AR0SAXCJJA8DSTMEXNKQQ"
+    ],
+    "why": "the Jetty Market's door is the second source's (Alten Meerhleel's) own leaf in its own frame at that source's offsets and scales; it crosses its frame by 12 against a limit of 10 at one jamb; seen from the street the leaf sits in its frame; putting back the frame's paired leaf made it cross by 54 (lead's call, 2026-12-08)"
    }
   ],
   "sap": {
@@ -2281,7 +2288,8 @@
   "agent-20261207T183431",
   "agent-20261208T002715",
   "agent-20261208T033137",
-  "agent-20261208T033549"
+  "agent-20261208T033549",
+  "agent-20261208T051430"
  ],
  "wholesale": {
   "offset": 470.0,

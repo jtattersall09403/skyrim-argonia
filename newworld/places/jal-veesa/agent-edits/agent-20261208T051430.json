@@ -1,0 +1,178 @@
+{
+ "save_id": "agent-20261208T051430",
+ "place_id": "jal-veesa",
+ "name": "footing: the cone under dock end 540606 widened into a broad low rise of the bank's slope",
+ "at": "2026-12-08T05:14:30Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    42
+   ],
+   "verts": [
+    [
+     19,
+     13,
+     204.6,
+     202.9
+    ],
+    [
+     19,
+     14,
+     183.1,
+     71.8
+    ],
+    [
+     19,
+     15,
+     37.0,
+     35.3
+    ],
+    [
+     20,
+     14,
+     87.4,
+     76.4
+    ]
+   ],
+   "call": "fault",
+   "note": "footing: the narrow cone under the dock end 540606's post taken back",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T05:14:30Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    42
+   ],
+   "verts": [
+    [
+     17,
+     12,
+     389.8,
+     389.9
+    ],
+    [
+     17,
+     13,
+     190.1,
+     197.9
+    ],
+    [
+     17,
+     14,
+     69.0,
+     74.8
+    ],
+    [
+     18,
+     12,
+     408.0,
+     433.0
+    ],
+    [
+     18,
+     13,
+     206.8,
+     274.2
+    ],
+    [
+     18,
+     14,
+     74.0,
+     133.7
+    ],
+    [
+     18,
+     15,
+     38.1,
+     52.1
+    ],
+    [
+     19,
+     11,
+     588.4,
+     589.1
+    ],
+    [
+     19,
+     12,
+     401.8,
+     450.2
+    ],
+    [
+     19,
+     13,
+     202.9,
+     311.5
+    ],
+    [
+     19,
+     14,
+     71.8,
+     169.9
+    ],
+    [
+     19,
+     15,
+     35.3,
+     66.7
+    ],
+    [
+     20,
+     12,
+     396.9,
+     425.3
+    ],
+    [
+     20,
+     13,
+     200.9,
+     274.5
+    ],
+    [
+     20,
+     14,
+     76.4,
+     141.8
+    ],
+    [
+     20,
+     15,
+     24.6,
+     41.0
+    ],
+    [
+     21,
+     12,
+     397.0,
+     397.6
+    ],
+    [
+     21,
+     13,
+     187.9,
+     199.4
+    ],
+    [
+     21,
+     14,
+     57.8,
+     66.7
+    ]
+   ],
+   "call": "fault",
+   "note": "footing: a broad low rise of the bank's own slope under the dock end 540606's post, joining the bank rocks (place-site, posts short of our ground)",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T05:14:30Z"
+  }
+ ]
+}
