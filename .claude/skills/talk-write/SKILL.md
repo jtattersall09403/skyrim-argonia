@@ -92,8 +92,8 @@ person who is also in a quest's cast says nothing in their own talk that the que
    travel fares, from `people.jsonl` services and the giver's work hours. It is the place's shared answer, and each
    giver has their own (their service first, then where the others are). Services take the traders, beds, food,
    healing and travel out of the shared Directions answer, which keeps the ways out, the head and the landmarks.
-   Their where-by-hour clauses are plain facts and recur by design, so echoes and gimmicks read a person's other
-   topics, not these; vary the shape of the answers across a place all the same, as dialogue-write says.
+   They are lines like any other: the prose linter, echoes, gimmicks and the reader pass read them, so the where-by-hour
+   clauses are said a different way by each speaker and in each answer, never one frame for all.
    `python3 -m tools.argonia_world.talk_names briefs --place P --out DIR` writes the briefs: one per heard person, and
    the services brief. `talk_check --place P` fails a heard name with no shared answer, a shared or tie answer that makes a
    speaker name themself (their own house is "my house"), and a service giver with no Services answer of their own

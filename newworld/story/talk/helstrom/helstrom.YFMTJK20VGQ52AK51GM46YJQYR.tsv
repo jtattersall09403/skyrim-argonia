@@ -10,15 +10,18 @@ talk.work	Everyone wants a raft before the Root Talk, and the fork of the river 
 talk.directions	The Boatmen's Lodge is a short walk from the South Gate. Head south-east past Cheeval-Xu's House and Wujeel's alchemy table, then one more house.
 talk.directions	The lodge comes next, and Sleeps-Last is inside.
 talk.directions	To leave by water, come down to the dock at the landing. My raft goes upriver from there, and so do the others.
-talk.name:helstrom.235848SZ2REAN855Y2BFV3TP49	Okaw-Neesa is an elder of my household. She goes to the Net Loft each morning and comes back to my house for the evening meal.
-talk.name:helstrom.YFMTJK20VGQ52AK51GM46YJQYR	I am Poles-Upriver, master of the rafts. Through the day I work at the city landing. After supper I sit a while in the Boatmen's Lodge before I go home to sleep.
-talk.services	I am a raft-master at the city landing, from eight in the morning until eight at night.
-talk.services	Julo is 20 gold, Truowa 30, Korydon 40. Gul-Tej and Stormhold are 25 each. Cheeval-Xu calls the rootworm, if you would rather ride.
-talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Mornings, Jeelixus is at my house, where he lives. He is a young fisher who goes after trodh.
-talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	From mid-morning until evening he is out of doors, and in the afternoon he fishes. He eats at home, then goes out again until midnight.
-talk.name:helstrom.82Z8NX6PFJJAFJTXPT9AFW5F4G	Xuhal-Teeus builds rafts. In the working day you will find him at the Raftwrights' Tower.
-talk.name:helstrom.82Z8NX6PFJJAFJTXPT9AFW5F4G	In the evening and through the night he is at my house.
-talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta unloads the rafts at the landing. She works there from early morning until the middle of the afternoon.
-talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	The rest of the time she is at my house with her kin.
-talk.name:helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0	Ohanga-Tsei is an old net-mender, an elder of Cheeval-Xu's House. From early morning until late afternoon she mends in the Net Loft.
-talk.name:helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0	She eats and sleeps in Cheeval-Xu's House. Late in the evening she visits my house.
+talk.name:helstrom.235848SZ2REAN855Y2BFV3TP49	Okaw-Neesa is the eldest in my house. Each morning, after we have eaten, she goes off to the Net Loft to make nets.
+talk.name:helstrom.235848SZ2REAN855Y2BFV3TP49	She is back with us by late afternoon. She does not go out again before morning.
+talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Jeelixus is a grown child of my household. He spends his afternoons fishing for trodh.
+talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Until mid-morning he is in my house. He comes back to eat at evening, then goes out again until late.
+talk.name:helstrom.82Z8NX6PFJJAFJTXPT9AFW5F4G	Xuhal-Teeus is my partner. He builds the rafts for my trade, up in the Raftwrights' Tower, from nine until six.
+talk.name:helstrom.82Z8NX6PFJJAFJTXPT9AFW5F4G	He comes home to my house at six and stays until he goes back to work next morning.
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta lives in my house with her kin. She unloads the rafts at the landing, where I work.
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	She starts at seven and carries cargo until three in the afternoon. Then she comes home.
+talk.name:helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0	Ohanga-Tsei mends nets in the Net Loft. She is an elder in Cheeval-Xu's household.
+talk.name:helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0	She sits with us at my house in the evenings. When it is time for bed, she walks home to Cheeval-Xu's House.
+talk.name:helstrom.YFMTJK20VGQ52AK51GM46YJQYR	That is me. You will find me down by my rafts all day, until eight at night.
+talk.name:helstrom.YFMTJK20VGQ52AK51GM46YJQYR	After I have eaten, I sit in the Boatmen's Lodge until midnight. Then I go home to sleep.
+talk.services	My rafts leave from the city landing. I take passengers between eight in the morning and eight at night.
+talk.services	Julo is 20 gold, Truowa 30, Korydon 40. Gul-Tej and Stormhold are 25 each.
+talk.services	If you would rather ride the rootworm, Cheeval-Xu calls it under the city tree.

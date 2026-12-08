@@ -171,13 +171,6 @@ def spread_faults(people: list[dict], label: str) -> list[str]:
     return out
 
 
-def standing(topic: str) -> bool:
-    """A standing topic made from the place's data (talk-write rule 11): a heard name's topic or the Services topic.
-    Its answers tell who is where and when in plain words, so a phrase of hours or rooms recurs by design: gimmicks
-    and echoes read the person's own talk, not these."""
-    return topic.startswith("talk.name:") or topic.split(" [")[0] == "talk.services"
-
-
 def replies(path: pathlib.Path) -> dict[str, str]:
     by: dict[str, list[str]] = {}
     for ln in path.read_text(encoding="utf-8").splitlines():
@@ -394,11 +387,8 @@ def main() -> int:
         for pl in ps:
             names = {p["id"]: p["name"] for p in load(pl)}
             for f in files(pl):
-                rp = {t: x for t, x in replies(f).items() if not standing(t)}
-                rw = {t: x for t, x in rows(f).items() if not standing(t)}
-                faults += gimmicks(names.get(f.stem, f.stem), rp) + frames(names.get(f.stem, f.stem), rw, known)
-            faults += referrals(pl, {names.get(f.stem, f.stem): {t: x for t, x in replies(f).items() if not standing(t)}
-                                     for f in files(pl)})
+                faults += gimmicks(names.get(f.stem, f.stem), replies(f)) + frames(names.get(f.stem, f.stem), rows(f), known)
+            faults += referrals(pl, {names.get(f.stem, f.stem): replies(f) for f in files(pl)})
     for x in faults:
         print("FAIL " + x)
     print(f"personality {a.cmd}: {len(faults)} fault(s)")

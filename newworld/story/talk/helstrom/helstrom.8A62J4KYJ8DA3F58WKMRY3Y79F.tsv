@@ -17,9 +17,10 @@ talk.directions	Poles-Upriver works by the dock. From the South Gate, go south-e
 talk.directions	Beyond them you pass a hut, and then you come to the dock. The rafts leave from there, if you mean to go by water.
 talk.news	The boatmen who stay with me say the river fork is running high this season. Take care at the water.
 talk.news	If you are a stranger here, sleep at the lodge. The boatmen say that is safer than sleeping in the alleys.
-talk.name:helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F	You have found him. I run the Boatmen's Lodge, in the ship at the end of the pier. I am in it day and night, so come whenever you need a bed.
-talk.name:helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS	A good friend of mine. You can find him at the anvil of the Market Smithy all day. In the late evening, look for him at the Boatmen's Lodge.
-talk.name:helstrom.YFMTJK20VGQ52AK51GM46YJQYR	Poles-Upriver? A friend of long standing, and the best raft-master on this water. She is at the city landing by day.
-talk.name:helstrom.YFMTJK20VGQ52AK51GM46YJQYR	Late every evening she comes to my lodge. I always find her a seat.
-talk.services	I let beds and serve hot meals at the Boatmen's Lodge, whatever the hour. I am always there to let you in.
-talk.services	If my price is too high, Kuxeesh lets cheaper mats at the Pilgrims' Rest. He takes lodgers only from eleven until four.
+talk.name:helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F	Here I am. My lodge is the ship at the end of the pier. I sleep aboard her, so come for a bed whenever it suits you.
+talk.name:helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS	Meshu-Ka is a good friend of mine. By day he stands at his anvil in the Market Smithy.
+talk.name:helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS	Late in the evening he comes over to my lodge and sits until near midnight.
+talk.name:helstrom.YFMTJK20VGQ52AK51GM46YJQYR	She is an old friend of mine. I know of no better raft-master on this water.
+talk.name:helstrom.YFMTJK20VGQ52AK51GM46YJQYR	In daylight you will find her by the rafts at the city landing. From nine at night she sits in my lodge until midnight.
+talk.services	I let beds and cook hot meals at the Boatmen's Lodge. I never close, so come whenever you need a bed.
+talk.services	My beds cost more than the mats Kuxeesh lets at the Pilgrims' Rest. He only takes lodgers between eleven and four.

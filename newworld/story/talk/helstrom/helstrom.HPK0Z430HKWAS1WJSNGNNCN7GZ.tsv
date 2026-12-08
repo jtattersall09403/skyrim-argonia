@@ -7,10 +7,13 @@ talk.self	My children work the hides with me. Ruzeel-Ai scrapes them, Gojeel-Mur
 talk.work	I cure the hides of river beasts on racks above the water. In the damp they stay supple while they cure.
 talk.work	When a hide is ready, I sell it to Neeshal the tanner or to the cobbler. Neeshal takes most of them.
 talk.work	I also sell leather, leather strips and hides at the Hide House, from morning until eight at night.
-talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	Fuleeka is my mother. She sells her rings and necklaces at the Carvers' Hall until the middle of the afternoon.
-talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	She walks about the town until evening. At night she is at home with me, in my house.
-talk.name:helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ	Xaleet-Ur, the hide-curer. I sell leather and hides at the Hide House between eight and eight.
-talk.name:helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ	Outside those hours I am at home.
-talk.services	I sell leather and hides at the Hide House, from eight in the morning until eight at night.
-talk.services	Fuleeka sells rings and necklaces at the Carvers' Hall in the morning and early afternoon.
-talk.name:helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R	Vexaa is a child who minds the curing frames for the tanner. She does not leave my house, so look for her there.
+talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	Fuleeka is my mother and the eldest of my house. Until three in the afternoon she is selling her jewellery in the Carvers' Hall.
+talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	Then she walks the town until about eight. Come to my house after that and you will find her.
+talk.name:helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ	That is me. I cure hides. My shop is the Hide House, where I sell leather and hides.
+talk.name:helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ	I am at the Hide House from the time I have eaten in the morning until it grows dark. At night I am at home with my family.
+talk.name:helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R	Vexaa is my youngest. Neeshal the tanner has her mind his curing frames.
+talk.name:helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R	She does not leave my house, so look for her there.
+talk.name:helstrom.J0GE8Y1M5WTZVE2JB5HS98VWCX	Gojeel-Mur is my son. He laces leather beside me at the Hide House while the light lasts.
+talk.name:helstrom.J0GE8Y1M5WTZVE2JB5HS98VWCX	He has his own house now, Gojeel-Mur's House. He goes there for supper and sleeps there.
+talk.services	Leather and hides are my trade. I sell them at the Hide House, opening at eight in the morning and closing at eight at night.
+talk.services	Fuleeka has rings and necklaces at the Carvers' Hall in the morning and early afternoon.

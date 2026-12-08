@@ -13,16 +13,19 @@ talk.work	My stall is in the Market Cave. Hixee-Ra spoke for me when the stalls 
 talk.work	Kassa-Weel carries for me while she works off what she owes me.
 talk.news	Feathers are fetching more this month than they did last month.
 talk.news	I have not yet repaid Hixee-Ra for the favour of my stall. I would rather pay it in coin. Hixee-Ra has not yet asked me for anything.
-talk.name:helstrom.27HEYZ8JQ16G29JJ49V6PW551Z	Nuexa-Lei lives in my house. She dresses feathers at the Feather Exchange until evening. I sell what she dresses at my stall.
-talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	You have found her. My stall in the Market Cave is open from eight until eight, for feathers, sap, eggs and river fish.
-talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	Late in the evening I am in the Boatmen's Lodge. The rest of the time I am at home.
-talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	Kassa-Weel owes me days of labour, and she pays them by carrying. By day she is at Cheeval-Xu's House. After dark she wanders the town, and I hope she is not idle.
-talk.services	I trade in the Market Cave from eight until eight. Bring me what you want to sell. I buy as well as sell.
-talk.services	Dasheel-Ko sells reed mats and dyed cloth at the Weavers' Hall, from ten until seven.
-talk.name:helstrom.8MD2K0ANCPP0G310Z34MEHHEBM	Veexa-Oon is apprenticed to the sap-gatherers. In the afternoon she works at the Sap House. She eats and sleeps at Jaxuul-Em's House.
-talk.name:helstrom.8MD2K0ANCPP0G310Z34MEHHEBM	Before noon she comes and goes from Jaxuul-Em's House. Late in the evening she visits my house.
-talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra is a naheesh, one of the elders of the assembly that runs the city. Early each morning she goes to the landing before the assembly sits.
-talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	She sits in the Xanmeer until early afternoon, then in the Root Talk House until supper.
-talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	She eats and sleeps at my house. In the evening she visits Nolu-Jeel's House.
-talk.name:helstrom.TQRTJ0F942RQNR31D17MBB4J60	Tsaxi-Rei rides the rootworm as a courier. Mornings and late afternoons he is at the Xanmeer; at midday he is out about the city.
-talk.name:helstrom.TQRTJ0F942RQNR31D17MBB4J60	At night he sleeps at my house.
+talk.name:helstrom.27HEYZ8JQ16G29JJ49V6PW551Z	Nuexa-Lei lives in my house. By day she is at the Feather Exchange, dressing the feathers that I sell at my stall.
+talk.name:helstrom.27HEYZ8JQ16G29JJ49V6PW551Z	After she has eaten with us at night, she goes out walking. Mornings are the surest time to find her in my house.
+talk.name:helstrom.8MD2K0ANCPP0G310Z34MEHHEBM	Veexa-Oon is Jaxuul-Em's girl, learning the sap trade. She comes to my house every evening at eight and stays until midnight.
+talk.name:helstrom.8MD2K0ANCPP0G310Z34MEHHEBM	By day, try the Sap House after one, or Jaxuul-Em's House in the morning.
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra lives in my house. She is a naheesh, an elder of the assembly.
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	First thing she visits the landing, then the Xanmeer, where the assembly sits until two. After that she is at the Root Talk House.
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	She comes back to us for supper at six. Later she goes over to Nolu-Jeel's House, then returns here to sleep.
+talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	You have found her. I sell feathers, sap, eggs and river fish at my stall in the Market Cave, all day until eight at night.
+talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	After supper at home I go to the Boatmen's Lodge and sit there till midnight. Then home to my bed.
+talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	That porter owes me days of labour. She pays them off by carrying for me.
+talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	Look for her in Cheeval-Xu's House while it is light. After dark I cannot say what she does.
+talk.name:helstrom.TQRTJ0F942RQNR31D17MBB4J60	Tsaxi-Rei lives under my roof. He carries messages on the rootworm.
+talk.name:helstrom.TQRTJ0F942RQNR31D17MBB4J60	Look for him at the Xanmeer in the morning or late in the afternoon. From supper on, he is with us at home.
+talk.services	The Market Cave is where I trade, every day from eight until eight. Murkwood feathers, sap, eggs and river fish are my goods.
+talk.services	I buy as well as sell, so bring me your goods.
+talk.services	For reed mats and dyed cloth, see Dasheel-Ko in the Weavers' Hall. He sells there between ten and seven.

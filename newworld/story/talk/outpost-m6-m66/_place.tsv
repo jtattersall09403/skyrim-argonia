@@ -1,8 +1,12 @@
 talk.place	This is Teel-Fen Weir, the Veesa-Teeleel weir nearest Jal-Veesa, on the creek south of the town. The wardens here set the fish traps for Jal-Veesa.
 talk.directions	The road from Ushaan Camp comes into the camp beside the young Hist. Heem-Jasa stays by the tree, south-east of where the road comes in. Ushaan Camp lies at the other end of that road.
-talk.name:outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82	Paa-shei cooks for the wardens, at the pot by the drying rack. Look for her there first. She is never far from the platforms, by day or by night.
-talk.name:outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD	Hulzeeth leads the wardens on the night watch. From nightfall until morning he walks the weir and the traps. Through the day he eats and then sleeps in the camp.
-talk.name:outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V	Heem-Jasa minds the young Hist, the sacred tree of this camp. She sells remedies and teaches alchemy beside it, from morning until evening. At night she does not go far from it.
-talk.services	Heem-Jasa, who minds the young Hist, sells swamp fungus and remedies by the tree, from eight in the morning until eight at night.
-talk.services	In the same hours she teaches alchemy, as far as an adept's skill.
-talk.services	Once, the young Hist may give its communion to one who has spoken to Heem-Jasa about her tree, with the truth or with comfort. Its gift is a wall of trees that rises where you point and bars the way for a short time.
+talk.name:outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82	Paa-shei cooks for the wardens, at the pot by the drying rack. Look for her there first.
+talk.name:outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82	If she is not at the pot, she is out on the platforms. At night she beds down near them.
+talk.name:outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD	Hulzeeth leads the wardens on the night watch. From nine at night until nine in the morning he walks the weir and the traps.
+talk.name:outpost-m6-m66.BNWFXXF0AM8MRVF4KM7MPGHHVD	Through the day he eats, then lies down out in the camp until dark.
+talk.name:outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V	Heem-Jasa minds the young Hist, the sacred tree of this camp. She sells remedies and teaches alchemy beside it, from morning until eight in the evening.
+talk.name:outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V	After dark she stays close to the tree.
+talk.services	Swamp fungus and remedies are sold by Heem-Jasa, the tree's minder, beside the young Hist, between eight in the morning and eight at night.
+talk.services	She teaches alchemy in the same hours, up to an adept's skill.
+talk.services	Once, the young Hist may give its communion to a traveller who has told Heem-Jasa the truth about her tree, or comforted her over it.
+talk.services	With that communion, trees rise where you point and block the way for half a minute.

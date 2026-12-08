@@ -5,6 +5,10 @@ talk.work	Each morning I turn the town's eggs. They lie in the sap pool at the f
 talk.work	I give the blessing at the pool. It guards you against poison.
 talk.work	Travellers bound for Helstrom come to me too. I call the rootworm at the pool, and it carries them there under the marsh.
 talk.directions	You will find me at the shrine by the Hist, west of Dazhul-Tei's House, and Keeshu-Ra's House lies beyond it. The market is down by the jetty, and the north road leaves by the Weir-Warden's House.
-talk.name:jal-veesa.2W0S9FR08886SKP3HS2VPP27C9	You have found her. Through the day I am at the Hist's sap pool, but I eat my midday meal in Sells-Dry-Fish's House. I live there with Sells-Dry-Fish. After dark I walk for a while before I sleep.
-talk.name:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF	Sells-Dry-Fish is my mate. She trades in the Jetty Market for most of the day. At night she comes home to Sells-Dry-Fish's House, where we live together.
-talk.services	I call the rootworm at the Hist's sap pool, from eight until noon and from one until eight. The fare to Helstrom is 25 gold. Once, for a deed, I give the Hist's communion of Cleanse. For a minute after it, poison and sickness have no effect on you. Any magic on you is washed away. For a bed, ask in Sells-Dry-Fish's House, where I live.
+talk.name:jal-veesa.2W0S9FR08886SKP3HS2VPP27C9	You have found me. I tend our Hist, so through the day I stand at its sap pool, except for the hour after noon.
+talk.name:jal-veesa.2W0S9FR08886SKP3HS2VPP27C9	That hour, my meals and my nights I spend at home with my mate, Sells-Dry-Fish. I walk a while after supper before I go to bed.
+talk.name:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF	Sells-Dry-Fish is my mate. Her trade is in the Jetty Market, down by the jetty, for most of the day.
+talk.name:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF	She comes home to eat at eight. After her evening walk she is home for the night.
+talk.services	I call the rootworm at the sap pool, from eight until noon and from one until eight. It is 25 gold to ride it to Helstrom.
+talk.services	When the Hist is healed, I will give its communion of Cleanse once, to the traveller who brings me Sithis' beard from Reed-Sill Weir.
+talk.services	For a minute after it, poison and sickness cannot harm you, nor can any spell stay on you. For a bed, ask Sells-Dry-Fish at our house.

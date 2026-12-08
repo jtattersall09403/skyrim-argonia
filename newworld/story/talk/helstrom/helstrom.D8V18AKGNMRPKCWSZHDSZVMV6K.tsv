@@ -4,10 +4,9 @@ talk.greet-friend	Back again. That pleases us. Say what you wish.
 talk.greet-friend	The water was low today, and the reeds were good.
 talk.self	I am Kuzuul-Se, a reed-cutter. My father is Dasheel-Ko, the mat weaver.
 talk.self	At low water I wade into the reed beds and cut the long stalks for his mats. Nothing has bitten me yet.
-talk.name:helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K	Kuzuul-Se, yes. I am out cutting reed all day, from nine in the morning until eight at night.
-talk.name:helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K	Before and after that I am at Dasheel-Ko's House. It is my father's house.
-talk.name:helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q	He is my father. I cut the reed, and he weaves it into mats at the Weavers' Hall through the day. At night he comes home to our house.
-talk.name:helstrom.YZJDRDTCVBY1H416H6H5M1WW9T	My little brother. He sorts the reed that I cut. He likes to tell everyone what is wrong with it.
-talk.name:helstrom.YZJDRDTCVBY1H416H6H5M1WW9T	By day he is mostly at our father's house, Dasheel-Ko's House. Of an evening he is out somewhere in the town.
-talk.name:helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K	Kuzuul-Se, yes. I am out cutting reed all day, from nine in the morning until eight at night.
-talk.name:helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K	Before and after that I am at Dasheel-Ko's House. It is my father's house.
+talk.name:helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K	Yes. I am out cutting reed from nine in the morning until about eight at night.
+talk.name:helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K	Otherwise, look in Dasheel-Ko's House. It belongs to my father.
+talk.name:helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q	My father weaves the reed that I cut. He is in the Weavers' Hall from ten until seven, working it into mats.
+talk.name:helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q	Early in the morning and late at night he is at home with us.
+talk.name:helstrom.YZJDRDTCVBY1H416H6H5M1WW9T	He is younger than I am. He sorts the reed that I cut.
+talk.name:helstrom.YZJDRDTCVBY1H416H6H5M1WW9T	In the day he is mostly at our father's house. In the evening he goes off into the town until late.

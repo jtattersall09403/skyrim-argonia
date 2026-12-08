@@ -5,7 +5,5 @@ talk.greet-friend	Good. You, I trust.
 talk.self	I am Haj-Teesh, head warden to the council. I stand the night's watch at the council house.
 talk.self	I carry no key but my own sword. The strongroom's key stays with the treasurer.
 talk.work	The council house is the Xeech-Leel's, and they rule all of Black Marsh. Their business there is closed to strangers, and my wardens see that it stays so.
-talk.name:helstrom.CWA9CJ68VPK5676GCNK6NK109T	You are speaking to him. I am out on watch from nine at night until nine in the morning.
-talk.name:helstrom.CWA9CJ68VPK5676GCNK6NK109T	After that I eat and sleep in the Council Wardens' Quarters. Do not wake me without cause.
-talk.name:helstrom.CWA9CJ68VPK5676GCNK6NK109T	You are speaking to him. I am out on watch from nine at night until nine in the morning.
-talk.name:helstrom.CWA9CJ68VPK5676GCNK6NK109T	After that I eat and sleep in the Council Wardens' Quarters. Do not wake me without cause.
+talk.name:helstrom.CWA9CJ68VPK5676GCNK6NK109T	You have him. I guard the council's house through the night, from nine in the evening to nine in the morning.
+talk.name:helstrom.CWA9CJ68VPK5676GCNK6NK109T	By day I sleep in the Council Wardens' Quarters. Do not wake me there unless it matters.

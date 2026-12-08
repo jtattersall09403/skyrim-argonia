@@ -8,7 +8,12 @@ talk.work	I sell what we make here: reed boats, mats, rope and dried fish. The b
 talk.work	From nine until noon I stand at my racks by the cooking fire and call my dried fish to the Stormhold buyers. The Jetty Market stays shut until noon, and then I trade there until eight in the evening.
 talk.news	Mizeera sells smoked fish on the lane to the jetty. Her fish goes bad before the buyers can get it home to Stormhold, and they know it. My fish is dried, so it lasts the journey.
 talk.directions	My fish are in the Jetty Market, south of the Weir-Warden's House, and Mizeera is at the cooking fire. The south road starts from the market lane below the market, and the north road leaves by the Weir-Warden's House.
-talk.name:jal-veesa.2W0S9FR08886SKP3HS2VPP27C9	Weeltul is my mate. She minds the Hist, so by day you will find her at its sap pool. She comes home to my house to eat and to sleep.
-talk.name:jal-veesa.66SDMA56E38FGAF0NT42B0GGE7	He works for me. He carries my rope and mats to the buyers at Stormhold. By day look for him about the town. At night he is in Walks-To-Stormhold's House.
-talk.name:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF	You are looking at her. I am in the Jetty Market from eight to nine in the morning, then again from noon until eight. In the late morning I call my fish to the Stormhold buyers, out by Mizeera's racks. At night I am in my house.
-talk.services	I sell reed boats, mats, rope and dried fish in the Jetty Market, from eight to nine in the morning and from noon until eight at night. For a bed, ask for the guest mat in my house. To travel, ask my mate Weeltul at the Hist's pool. She calls the rootworm.
+talk.name:jal-veesa.2W0S9FR08886SKP3HS2VPP27C9	Weeltul is my mate. She minds the Hist, so in working hours look for her by its sap pool.
+talk.name:jal-veesa.2W0S9FR08886SKP3HS2VPP27C9	She comes home to eat with me. Late in the evening she is out for a walk, but she is home for the night by midnight.
+talk.name:jal-veesa.66SDMA56E38FGAF0NT42B0GGE7	He works for me, carrying my rope and mats to the buyers at Stormhold. By day he is about the town.
+talk.name:jal-veesa.66SDMA56E38FGAF0NT42B0GGE7	In Walks-To-Stormhold's House he has his meals and his bed.
+talk.name:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF	Then you need look no further. I trade in the Jetty Market for an hour from eight, and again from noon until eight at night.
+talk.name:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF	Between those hours I stand by Mizeera's racks and call my fish to the Stormhold buyers.
+talk.name:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF	I eat my supper at home. After it I walk out until midnight.
+talk.services	My stall in the Jetty Market has boats of reed, rope, mats and dried fish. I am there from eight to nine in the morning and from noon until eight.
+talk.services	For a bed, ask for the guest mat at my house. To travel, ask my mate Weeltul at the sap pool. She can call the rootworm for you.
