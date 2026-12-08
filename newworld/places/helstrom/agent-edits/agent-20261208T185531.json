@@ -1,0 +1,31 @@
+{
+ "save_id": "agent-20261208T185531",
+ "place_id": "helstrom",
+ "name": "Helstrom: the Singing House door clear on both sides",
+ "at": "2026-12-08T18:55:31Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -20,
+    15
+   ],
+   "verts": [
+    [
+     6,
+     1,
+     -48.3,
+     -120.0
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground at the Singing House door inner side cut to its sill (footing: 64 over)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T18:55:31Z"
+  }
+ ]
+}

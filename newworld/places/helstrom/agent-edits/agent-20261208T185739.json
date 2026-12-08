@@ -1,0 +1,76 @@
+{
+ "save_id": "agent-20261208T185739",
+ "place_id": "helstrom",
+ "name": "Helstrom: the ground round the Singing House door cut to its sill",
+ "at": "2026-12-08T18:57:39Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    15
+   ],
+   "verts": [
+    [
+     6,
+     32,
+     -46.8,
+     -100.7
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground round the Singing House door cut to its sill (footing: 55 over at its jamb)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T18:57:39Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -20,
+    15
+   ],
+   "verts": [
+    [
+     5,
+     1,
+     -49.0,
+     -80.1
+    ],
+    [
+     5,
+     2,
+     -17.7,
+     -20.7
+    ],
+    [
+     6,
+     0,
+     -46.8,
+     -100.7
+    ],
+    [
+     6,
+     2,
+     -49.0,
+     -120.0
+    ],
+    [
+     7,
+     2,
+     -32.4,
+     -116.2
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground round the Singing House door cut to its sill (footing: 55 over at its jamb)",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T18:57:39Z"
+  }
+ ]
+}

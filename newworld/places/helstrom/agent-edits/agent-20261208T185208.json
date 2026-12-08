@@ -1,0 +1,127 @@
+{
+ "save_id": "agent-20261208T185208",
+ "place_id": "helstrom",
+ "name": "Helstrom: the ground before two tower doors cut to their sills",
+ "at": "2026-12-08T18:52:08Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    15
+   ],
+   "verts": [
+    [
+     25,
+     8,
+     263.2,
+     250.8
+    ],
+    [
+     25,
+     9,
+     268.8,
+     175.4
+    ],
+    [
+     26,
+     8,
+     274.7,
+     180.5
+    ],
+    [
+     26,
+     9,
+     275.9,
+     174.0
+    ],
+    [
+     26,
+     10,
+     268.4,
+     243.5
+    ],
+    [
+     27,
+     9,
+     277.4,
+     258.7
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground before a tower door cut to its sill: 96 over it, a door no one could walk to (owner: only a badly blocked doorway)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T18:52:08Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    15
+   ],
+   "verts": [
+    [
+     7,
+     32,
+     -45.0,
+     -120.0
+    ],
+    [
+     8,
+     32,
+     2.0,
+     -120.0
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground before the Singing House door cut to its sill: 72 over it, a door no one could walk to",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T18:52:08Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -20,
+    15
+   ],
+   "verts": [
+    [
+     7,
+     0,
+     -45.0,
+     -120.0
+    ],
+    [
+     7,
+     1,
+     -45.0,
+     -120.0
+    ],
+    [
+     8,
+     0,
+     2.0,
+     -120.0
+    ],
+    [
+     8,
+     1,
+     -8.3,
+     -120.0
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground before the Singing House door cut to its sill: 72 over it, a door no one could walk to",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-08T18:52:08Z"
+  }
+ ]
+}
