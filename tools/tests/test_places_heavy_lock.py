@@ -410,3 +410,14 @@ def test_cycle_6_a_readers_child_runs_past_a_writer_waiting_for_that_reader(tmp_
     q = _queue(HL, d)
     assert not HL.may_run(d, w, "world rebuild", q, True, time.time())     # it waits for the reader
     assert HL.may_run(d, c, "places extract jal-veesa", q, True, time.time())   # the reader's child goes past it
+
+
+def test_cycle_7_a_writer_never_joins_a_queue_of_older_admission_code(tmp_path, monkeypatch):
+    """03:10: the shared test's child had loaded the admission from before a fix and kept waiting behind a rebuild by
+    the old rule. A writer now waits outside the queue, holding nothing, while any job runs an older admission."""
+    HL, d = _pool(tmp_path, monkeypatch)
+    _waiting(d, "0-0001-1", "places extract outpost-m13-m65", "none", 6.0)      # no admission stamp: older code
+    assert HL.older_admissions(d)
+    for f in (d / "queue").iterdir():
+        e = json.loads(f.read_text()); e["admission"] = HL.VERSION; f.write_text(json.dumps(e))
+    assert not HL.older_admissions(d)

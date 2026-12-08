@@ -338,7 +338,10 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
     # 0: what the play machine or the landing waits on; 1: work; 2: a measurement, which never goes ahead of work
     prio = {"1": "0", "2": "2"}.get(os.environ.get("ARGONIA_HEAVY_PRIORITY", ""), "1")
     name = f"{prio}-{time.time_ns():020d}-{os.getpid()}"
-    me = {"kind": kind, "pid": os.getpid(), "cwd": os.getcwd(), "world": world, **({"fixed": fixed} if fixed is not None else {})}
+    me = {"kind": kind, "pid": os.getpid(), "cwd": os.getcwd(), "world": world, "admission": VERSION,
+          **({"fixed": fixed} if fixed is not None else {})}
+    if world == "write":
+        _wait_one_version(d, kind)   # a writer joins only a queue whose every job runs this admission's code
     ticket = d / "queue" / name
     ticket.write_text(json.dumps(me))
     t0, said = time.time(), ""
@@ -376,6 +379,27 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
             time.sleep(2.0)
     finally:
         ticket.unlink(missing_ok=True)
+
+
+def older_admissions(d: Path) -> list[dict]:
+    """The waiting jobs that run another admission's code than this one (started before it landed): a waiter keeps the
+    code it loaded, so a rule changed since does not reach it. A job already admitted decides nothing more, so a
+    running one (a studio's look daemon lives for hours) is no concern."""
+    return [e for _, e in _entries(d, "queue") if e.get("admission") != VERSION]
+
+
+def _wait_one_version(d: Path, kind: str) -> None:
+    """A writer of the world waits outside the queue, holding nothing, while any job runs an older admission's code."""
+    said = ""
+    while True:
+        old = older_admissions(d)
+        if not old:
+            return
+        line = f"{kind} waits outside the queue for {len(old)} job(s) of an older admission: {old[0]['kind']} pid {old[0]['pid']}"
+        if line != said:
+            print(f"heavy: waiting: {line}", flush=True)
+            said = line
+        time.sleep(5.0)
 
 
 def fits_now(kind: str) -> tuple[bool, str]:
