@@ -405,6 +405,24 @@ Riverwood's reads "Skyrim". The rule is data: a place whose record's kind is cit
 that. Proved by `skse/ArgoniaDoorNames/tests` (the rule) and one in-game reading per deploy; shipped in the stack's
 `argonia-skse` row (`infra/gpu-box/skse_build.sh pack`).
 
+### A room below a hatch
+
+Skyrim enters a room below by a hatch in the floor above and leaves it by a ceiling trapdoor with its ladder: two load
+doors paired both ways, no door in a wall. Measured from Skyrim.esm (bundles `src.skyrim.*`):
+
+| Place | Hatch above (base, pose) | Inside (base, pose) | Arrival below | Arrival above | Lock |
+|---|---|---|---|---|---|
+| Dushnikh Yal longhouse to its cellar | `ShipTrapdoor01` 02834E in the longhouse floor, rot (1.57, -0.24, 3.14) | `TrapdoorLadder01` 05AD3C, z 232, rot (0, 0, 0) | 18 off the ladder's foot, 2 over it | 5 off the hatch, 3 over it | key 06566A, level 0 |
+| Cracked Tusk Keep from outside | `ShipTrapdoor01` 02834E in the ground, rot (1.57, -1.38, 3.14) | `TrapdoorLadder01` 05AD3C, z 208, rot (0, 0, 2.36) | 34 off the ladder's foot, level with it | 44 off the hatch, 6 over it | none |
+| The Katariah, deck to below | `ShipKatariahTrapdoor01` 098584 in the deck, rot (-1.58, 0.3, 6.28) | `TrapdoorLadder01` 05AD3C, z 467, rot (0, 0, 3.14) | 25 off the ladder's foot, on the deck 147 over it | on the hatch, 6 over it | none |
+
+So: the hatch above is a flat trapdoor door (`ShipTrapdoor01`, 114 by 104 and 10 thick, laid flat by a quarter turn
+about x) seated flush in the floor; the inside end is the one `TrapdoorLadder01` (a ceiling trapdoor with its ladder,
+393 tall, its origin at the ladder's foot) standing on the room's floor, and the ladder carries the teleport up;
+arrivals stand a step from each end on the floor that end opens onto; door flags 0; the prompt reads the room's name
+going down and the place's going up (A door's name); a lock only where the story keeps the room shut. Our place layer
+builds it with the same two bases and the same pairing (place-rooms, A room below a hatch).
+
 ### A sign's name
 
 Bethesda's signs are unnamed statics (Skyrim.esm, Update, Dawnguard, Dragonborn: 38 STAT, 40 MSTT, 5 ACTI with "sign"
