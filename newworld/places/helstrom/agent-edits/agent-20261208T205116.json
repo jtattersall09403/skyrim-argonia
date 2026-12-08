@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261208T205116",
+ "place_id": "helstrom",
+ "name": "the Council House: a facing board out of the display case's headroom",
+ "at": "2026-12-08T20:51:16Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "XeechLeelCouncilHouse",
+   "id": "helstrom.FACEBLHOUSE121",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEBLHOUSE121",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7988.56,
+     -5999.93,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T20:51:16Z"
+  }
+ ]
+}
