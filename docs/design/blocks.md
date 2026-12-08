@@ -235,6 +235,18 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   phases with no conditions, and the scene's end ends it): ours runs hidden from the game's start, an `arrive` box of
   the quest at the room's way in sets stage 10, whose `play_scene` plays the scene once, and its last line sets stage
   20, where the quest rests (station 37).
+- **An overheard scene** (a place's scene of kind `overheard`, with `while` and `within`). Two people of a place,
+  often a hostile one, talk at a spot while a quest stands at the stages that send the player there, and a player who
+  comes near unseen hears them, as Skyrim's camp scenes are made (`dunHaltedStreamCampQST` 0A409D, `dunPinewatchQST`
+  0786B9, `DLC1dunRedwaterDenQST` 02007C4F: the speakers already in place, the first phase waiting on GetDistance to
+  the player, the actors ending the scene on a fight or a death). Built with the quests, since it follows one: its quest
+  starts at the `from` stage; a wait (`waits`, an alias sandbox within 128 of the spot) holds each speaker there at any
+  hour; the scene's first phase waits for the player within `within` (GetDistance on the speaker), each later phase is
+  one line, and its actors end it on a fight or a death, so a camp that sees the player is never heard; the last line,
+  or the quest passing `to`, sets the quest's resting stage, where the wait ends and their routines take them back.
+- **A hearing that follows the main quest** (a hearing with `while`): its Story Manager node holds the quest's stage
+  window as GetStage conditions, as Windhelm's palace scenes hold `DialogueWindhelm` 03502E's stage; built with the
+  quests, whose plugin can read the main quest.
 - **A chest and a bed given** (`give_ownership`; station 38). The ref's owner set to the player
   (`SetActorOwner` of the player's base), as a quest gives a room's chest and bed: taking from it is no theft, and
   the bed may be slept in.

@@ -185,7 +185,8 @@ scene whose speakers' routines never have them both outdoors and awake at one ho
 not built: its pair or its people's routines change. A hall's hearings are scenes of the same data (kind `hearing`,
 blocks.md "A hearing in a hall"): each is a town scene of that room, offered whenever its speakers are in it, resting
 24 game days after it plays, as Skyrim's courts; one heard on the player's first coming in is played once by an
-`arrive` box at the room's way in.
+`arrive` box at the room's way in. A scene that follows a quest (a hostile place's overheard scene, a hearing of
+the main quest) is data of the same file with `while`, and is built with the quests, whose plugin can read that quest.
 
 ## 7. Write the quest dialogue
 

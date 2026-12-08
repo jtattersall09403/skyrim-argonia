@@ -147,7 +147,10 @@ general.md's table of dramatic jobs, not scripted.
    rests 24 game days, so a hall the player passes through often has enough of them that he seldom hears one twice
    (count his passes through it over the quests that send him there; at about one hearing a pass, write at least
    that many); each is a matter someone must go and act on, cites its record row, and the few that follow the main
-   quest carry that quest's stage as their gate.
+   quest carry that quest's stages (`while: {quest, from, to}`). A hostile place, where nobody can be spoken to, may
+   still be heard: an overheard scene (`kind: overheard`, `while`, `within`) holds two of its people at a spot while
+   the quest sends the player there and plays when he comes near unseen; a fight ends it. Nothing in such a place is a
+   teller, a quest-giver or a rumour.
 8. **Whoever the player expects to take the initiative leads.** One who sent for the player, one the player is
    brought before, a guard who stops them, one reacting to what the player carries or did: their line opens the
    exchange and the player's first prompt answers it. Go through the stages
