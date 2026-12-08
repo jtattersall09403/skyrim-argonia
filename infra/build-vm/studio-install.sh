@@ -11,7 +11,7 @@ if ! echo "$CF_SHA  $bin" | sha256sum -c --quiet 2>/dev/null; then
   curl -sSfL -o "$bin.part" "https://github.com/cloudflare/cloudflared/releases/download/$CF_VERSION/cloudflared-linux-amd64"
   echo "$CF_SHA  $bin.part" | sha256sum -c --quiet && mv "$bin.part" "$bin" && chmod +x "$bin"
 fi
-"$HOME/.argonia/venv/bin/pip" install -q aiohttp==3.14.5 brotli==1.2.1 onnxruntime==1.31.1 tokenizers==0.23.3
+"$HOME/.argonia/venv/bin/pip" install -q aiohttp==3.14.5 brotli==1.2.1 onnxruntime==1.31.1 tokenizers==0.23.3 trimesh==5.2.2   # trimesh: the made signs and banners measure their held models (tools/newart/held.py)
 (cd "$repo" && "$HOME/.argonia/venv/bin/python" -c "from tools.places.search.embed import fetch; fetch()")
 grep -q '^CLOUDFLARE_TUNNEL_TOKEN_STUDIO=' "$HOME/.argonia/secrets.env" || python3 "$here/studio_gate.py" apply
 mkdir -p "$HOME/.config/systemd/user"

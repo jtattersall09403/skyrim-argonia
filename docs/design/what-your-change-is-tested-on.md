@@ -134,6 +134,8 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   `infra/gpu-box/records_jobs.sh papyrus` has compiled it (it starts the play machine when off and stops it after;
   refused while the owner streams). A script that does not compile fails the game files check.
 
+- A tool the game files check runs imports only what the build VM's Python holds (`~/.argonia/venv`, its extra packages pinned in `infra/build-vm/studio-install.sh`): a new import adds its pin there in the same change, and is tried with `~/.argonia/venv/bin/python -m <tool>` before it joins main.
+
 ## Reds found only after a change reached main, 2026-12-06
 
 Each became a sentence above the same day.

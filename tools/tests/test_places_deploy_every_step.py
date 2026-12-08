@@ -59,3 +59,10 @@ def test_a_changed_script_must_land_compiled():
     assert land_gate.scripts_changed(["papyrus/generated/X.psc", "docs/a.md"])
     assert land_gate.scripts_changed(["infra/gpu-box/records_jobs.ps1"])
     assert not land_gate.scripts_changed(["papyrus/README.md", "tools/x.py"])
+
+
+def test_a_made_file_that_fails_to_build_is_a_red_not_the_end_of_the_run():
+    """2026-12-08 at 1b18aa360: the signs build stopped the run on a missing module before its one table printed."""
+    b = SRC[SRC.index("mark \"preflight"):SRC.index("# the one table of every red this run found")]
+    builds = [ln for ln in b.splitlines() if re.match(r'^"\$hs_py" -m tools\.\S+ (build|whole|check)', ln)]
+    assert builds and all("|| red" in ln or "&&" in ln for ln in builds), builds

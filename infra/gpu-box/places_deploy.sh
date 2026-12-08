@@ -313,7 +313,7 @@ if ! grep -q '"bake:' "$fc_dir/stamps.json" 2>/dev/null; then
 fi
 step "seq, faces restore"
 mark "preflight (refresh, scripts, SKSE stage, scenes, checks, borders)"
-"$hs_py" -m tools.places.faces build
+"$hs_py" -m tools.places.faces build || red "faces: python -m tools.places.faces build failed (above)"
 "$hs_py" -m tools.places.faces check --before-bake | tail -40 || red "faces: the findings above"
 # the checked game files is whole or not made: every person of every place the plugin holds has a face (a few new ones baked after
 # the update); a build that saw no people, or lost a folder, stops here (2026-12-06: a checked game files of 0 faces for 132 people)
@@ -331,10 +331,10 @@ sg_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-signs"
 st_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-still"
 sw_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-sway"
 mc_dir="$repo/mcm"   # the player's settings page (MCM Helper's MCM/Config/Argonia), our own committed files
-"$hs_py" -m tools.places.hist_states build
-"$hs_py" -m tools.newart.banners build
+"$hs_py" -m tools.places.hist_states build || red "Hist states: python -m tools.places.hist_states build failed (above)"
+"$hs_py" -m tools.newart.banners build || red "banners: python -m tools.newart.banners build failed (above)"
 "$hs_py" -m tools.newart.banners check >/dev/null || red "banners: python -m tools.newart.banners check"
-"$hs_py" -m tools.newart.signs build
+"$hs_py" -m tools.newart.signs build || red "signs: python -m tools.newart.signs build failed (above)"
 "$hs_py" -m tools.newart.signs check >/dev/null || red "signs: python -m tools.newart.signs check"
 "$hs_py" -m tools.newart.still build >/dev/null && "$hs_py" -m tools.newart.still check >/dev/null \
   || red "still copies: python -m tools.newart.still build, then check"
