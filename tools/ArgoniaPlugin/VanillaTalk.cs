@@ -59,7 +59,8 @@ static class VanillaTalk
         var voices = people.Where(p => p.ForeignVoice != null).Select(p => $"FAIL vanilla talk: {p.Name} ({p.Base}) speaks with a {p.ForeignVoice} voice, so Skyrim's {p.ForeignVoice} talk reaches them: deal a voice of their own race (tools/places/voices.py)").ToList();
         var bad = leaks.Where(l => !accepted.Contains(l.Info)).GroupBy(l => l.Info).ToList();
         var outp = bad.Select(g => $"FAIL vanilla talk: {g.First().Quest} {g.Key} \"{Cut(g.First().Text)}\" reaches {string.Join(", ", g.Select(l => l.Person).Distinct().Take(4))}{(g.Select(l => l.Person).Distinct().Count() > 4 ? " and more" : "")} ({g.First().Why}): hold its quest off (shutdown.json) or take the person out of what it asks for").ToList();
-        Console.WriteLine($"vanillatalk: {bad.Count} vanilla line(s) reach our people by who they are or where they stand ({accepted.Count} accepted)");
+        foreach (var f in voices.Concat(outp)) Console.WriteLine(f);
+        Console.WriteLine($"vanillatalk: {bad.Count} vanilla line(s) reach our people by who they are or where they stand ({accepted.Count} accepted), {voices.Count} people speak with another race's voice");
         return [.. voices, .. outp];
     }
 
