@@ -7,6 +7,9 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
 
 ## Every change
 
+- `make land` runs the tests beside what you changed: a module's own tests (test_<name>.py, or a test that imports it),
+  a tooling module's or a script's (.sh, .ps1) every test that names its file, since such a test runs it as a file.
+
 - Any script of yours that may hold over about 1 GB (a scratch audit over several places, a loop of builds) runs
   inside the machine's memory admission: `python3 -m tools.places.heavy_lock run --kind <a name for it> -- <command>`.
   Outside it, it can push the whole machine into swap.

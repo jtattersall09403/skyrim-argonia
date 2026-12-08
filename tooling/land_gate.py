@@ -80,6 +80,12 @@ def tests_for(paths: list[str]) -> list[str]:
         # a test that runs the module as a file (copies it into a repo of its own, as test_land.py does land_gate.py)
         picked += [t for t in pool if t not in named and f"{Path(m).name}" in (REPO / t).read_text(errors="ignore")
                    and Path(m).parent.name in ("tooling",)]
+    # a script (shell, PowerShell) is tested by the tests that run it: test_<its name>.py, or any test that names its
+    # file (2026-12-08: tooling/land.sh changed and test_land.py, which runs it, was never picked)
+    for sc in sorted(p for p in paths if p.endswith((".sh", ".ps1")) and p.startswith(("tools/", "tooling/", "infra/"))):
+        name, stem = Path(sc).name, Path(sc).stem
+        picked += [t for t in pool if Path(t).stem == f"test_{stem}"
+                   or re.search(rf"(?<![\w.-]){re.escape(name)}\b", (REPO / t).read_text(errors="ignore"))]
     return list(dict.fromkeys(picked))[:MAX_TESTS]
 
 

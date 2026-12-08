@@ -48,3 +48,10 @@ def test_the_promises_check_names_a_row_whose_quest_words_went(tmp_path):
     got = promises.said_faults("outpost-m13-m65", d)
     assert any("p01" in x and "no longer said" in x for x in got)
     assert any(x.startswith("unsaid:") for x in got)
+
+
+def test_a_changed_script_picks_the_tests_that_run_it():
+    """2026-12-08: tooling/land.sh changed and test_land.py, which runs it, was never picked; four tests went red."""
+    assert "tooling/tests/test_land.py" in g.tests_for(["tooling/land.sh"])
+    assert "tooling/tests/test_ready_build.py" in g.tests_for(["tooling/ready_build.sh"])
+    assert "tooling/tests/test_land.py" in g.tests_for(["tooling/land_gate.py"])   # a module a test runs as a file
