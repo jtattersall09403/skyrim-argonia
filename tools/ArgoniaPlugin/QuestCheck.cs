@@ -593,8 +593,11 @@ static partial class QuestCheck
         // (ArgoniaProvingGround.esp, deployed only for a walk) holds neither
         if (!Path.GetFileName(esp).Equals("ArgoniaProvingGround.esp", StringComparison.OrdinalIgnoreCase))
         {
-            fails.AddRange(Shutdown(mods, plan));
-            fails.AddRange(MagicPatch(mods));
+            // each failure printed as found (the lines above were printed before these were added)
+            var late = new List<string>(Shutdown(mods, plan));
+            late.AddRange(MagicPatch(mods));
+            foreach (var f in late) Console.WriteLine(f);
+            fails.AddRange(late);
             // no Skyrim line reaches one of our people by who they are or where they stand: read once, with the quests
             if (Path.GetFileName(esp).Equals("ArgoniaQuests.esp", StringComparison.OrdinalIgnoreCase)) fails.AddRange(VanillaTalk.Faults(mods));
         }

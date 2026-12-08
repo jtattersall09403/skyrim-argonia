@@ -122,6 +122,12 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 - A change to tools/places can change every place. Run `python -m tools.places refresh` (it makes and checks every
   place whose files it touches) before the change joins main.
 
+- A change to `tools/ArgoniaPlugin/shutdown.json` or `plugin/Argonia` is judged only on an `Argonia.esp` built from it:
+  `bash tools/ArgoniaPlugin/plugin.sh seed` in your tree before `check_my_quests.sh`; the quest checks otherwise read
+  the ready game files' older `Argonia.esp`, and its quests show as not held off.
+- A change to a place's talk (`newworld/story/talk/<place>`): `python -m tools.argonia_world.talk_check --place <place>`
+  (in `make land`); its review off the game is talk-write's loop, step 6a.
+
 ## A script
 
 - A changed script lands compiled: `make land` refuses a change to `papyrus/*.psc` until

@@ -78,7 +78,11 @@ a shape no walk has proven is reported, never refused.
    Optional fills from the plugins the quest loads with, so the game can start the quest): 0 failures
    (every quest's stages, starts, endings, offers and doors; every person's alias filling alive or dead; every spell
    a quest teaches free of conditions tied to its own quest; every person on navmesh and not inside a static, every
-   thing resting on its surface).
+   thing resting on its surface). Questcheck also reads the shutdown (every quest of `shutdown.json` held off in the
+   load order's winner) and, with `ArgoniaQuests.esp`, every vanilla line that could reach one of our people
+   (`ArgoniaPlugin vanillatalk`). It judges whatever `Argonia.esp` the load order holds: after a change to
+   `shutdown.json` or `plugin/Argonia`, run `plugin.sh seed` (or `build`) in your tree first, or the older game
+   files' `Argonia.esp` reads as quests not held off.
 5. `bash tools/ArgoniaPlugin/plugin.sh inspect silent`: every person the plugin places has a line.
 
 ## 4. The generic scripts

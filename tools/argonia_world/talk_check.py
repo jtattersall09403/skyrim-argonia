@@ -213,8 +213,16 @@ def check_names(w, settlements: list[str]) -> int:
 
 
 def check_place_names(place_id: str) -> int:
-    """The names rules (rule 4) over one drafted place of the new world: its people source's names."""
+    """The names rules (rule 4) over one drafted place of the new world: its people source's names. A place with no
+    people of its own (the proving ground) and no talk has nothing to check."""
     from tools.argonia_world.talk_place import Place
+    root = Path(__file__).resolve().parents[2]
+    if not (root / f"newworld/sources/people/{place_id}.json").exists():
+        if (root / "newworld/story/talk" / place_id).is_dir():
+            print(f"NAMES {place_id}: talk with no people source (newworld/sources/people/{place_id}.json)")
+            return 1
+        print(f"talk_check names {place_id}: no people of its own, no talk")
+        return 0
     pl = Place(place_id)
     banned, canon = never_reuse(), CANON | lore_names()
     people = [p for p in pl.people if p.get("name")]
@@ -279,7 +287,10 @@ def check_place_store(place_id: str, root: Path | None = None) -> int:
     if not store.is_dir():
         print(f"talk_check store {place_id}: no talk yet")
         return 0
-    people = {p["id"]: p for p in _json.loads((root / f"newworld/sources/people/{place_id}.json").read_text())["people"]}
+    src = root / f"newworld/sources/people/{place_id}.json"
+    if not src.exists():
+        return 0   # no people of its own: check_place_names says whether talk was written anyway
+    people = {p["id"]: p for p in _json.loads(src.read_text())["people"]}
     topics = set(_json.loads((root / "newworld/story/talk/topics.json").read_text()))
     refs = set()
     for f in (root / "newworld/places" / place_id).glob("formids*.json"):
