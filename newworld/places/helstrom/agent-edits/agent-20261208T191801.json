@@ -1,0 +1,170 @@
+{
+ "save_id": "agent-20261208T191801",
+ "place_id": "helstrom",
+ "name": "trial facing 3",
+ "at": "2026-12-08T19:18:01Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACECOUNCILY00",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8209.68,
+     -5764.0,
+     5892.92
+    ],
+    "rot": [
+     0,
+     0,
+     3.141592653589793
+    ],
+    "scale": 0.32,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over the plaster above the door heads, under the ceiling beam"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T19:18:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACECOUNCILY01",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8367.76,
+     -5765.5,
+     5892.92
+    ],
+    "rot": [
+     0,
+     0,
+     3.141592653589793
+    ],
+    "scale": 0.32,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over the plaster above the door heads, under the ceiling beam"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T19:18:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACECOUNCILY02",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8525.84,
+     -5764.0,
+     5892.92
+    ],
+    "rot": [
+     0,
+     0,
+     3.141592653589793
+    ],
+    "scale": 0.32,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over the plaster above the door heads, under the ceiling beam"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T19:18:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACECOUNCILY08",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8372,
+     -5776,
+     5916.77
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post between the two doors"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T19:18:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACECOUNCILY09",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8489.6,
+     -5763,
+     5679.44
+    ],
+    "rot": [
+     0,
+     0,
+     3.141592653589793
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a low board along the foot of the wall under the strongroom door's step"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-08T19:18:01Z"
+  }
+ ]
+}

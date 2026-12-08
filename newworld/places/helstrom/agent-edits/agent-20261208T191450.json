@@ -1,0 +1,234 @@
+{
+ "save_id": "agent-20261208T191450",
+ "place_id": "helstrom",
+ "name": "trial facing 2",
+ "at": "2026-12-08T19:14:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACECOUNCILX00",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8117,
+     -5776,
+     5916.77
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the north wall's frame beside the doors, standing over the plaster"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T19:14:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACECOUNCILX01",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8168,
+     -5776,
+     5916.77
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the north wall's frame beside the doors, standing over the plaster"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T19:14:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACECOUNCILX02",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8540,
+     -5776,
+     5916.77
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the north wall's frame beside the doors, standing over the plaster"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T19:14:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACECOUNCILX03",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8572,
+     -5776,
+     5916.77
+    ],
+    "rot": [
+     0,
+     0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the north wall's frame beside the doors, standing over the plaster"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T19:14:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACECOUNCILX10",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7976.16,
+     -5851,
+     6094.54
+    ],
+    "rot": [
+     0,
+     0,
+     3.141592653589793
+    ],
+    "scale": 0.34,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "small boards over the strip of plaster beside the stair"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-08T19:14:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACECOUNCILX11",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7976.16,
+     -5851,
+     6183.62
+    ],
+    "rot": [
+     0,
+     0,
+     3.141592653589793
+    ],
+    "scale": 0.34,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "small boards over the strip of plaster beside the stair"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-08T19:14:50Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACECOUNCILX12",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7976.16,
+     -5851,
+     6272.7
+    ],
+    "rot": [
+     0,
+     0,
+     3.141592653589793
+    ],
+    "scale": 0.34,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "small boards over the strip of plaster beside the stair"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-08T19:14:50Z"
+  }
+ ]
+}
