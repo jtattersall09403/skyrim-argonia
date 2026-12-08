@@ -306,3 +306,21 @@ def test_every_hand_of_a_shop_holds_its_key_not_its_trader_alone():
     rooms = doors.kinds(people, HOUSEHOLDS, PERSONS)
     assert rooms["Store"]["holders"] == ["p.c", "p.h"]
     assert doors.strangers(people, rooms) == []
+
+
+def test_a_door_finding_accepted_after_looking_no_longer_fails_and_a_stale_one_does(tmp_path, monkeypatch):
+    import json as _json
+    from tools.places import accept
+    from tools.places.draft import doors as D
+    monkeypatch.setattr(accept, "STILLS", tmp_path / "stills")
+    still = tmp_path / "stills" / "p" / "a.png"
+    still.parent.mkdir(parents=True)
+    still.write_bytes(b"x")
+    why = "the second source's own leaf in its own frame, seen sitting in it from the street"
+    rows = [{"check": "doorfit", "ids": ["p.DOOR1"], "why": why, "still": str(still)},
+            {"check": "doorfit", "ids": ["p.GONE"], "why": why, "still": str(still)}]
+    (tmp_path / "place.json").write_text(_json.dumps({"draft": {"accepted_checks": rows}}))
+    found = ["door p.DOOR1: crosses its frame: 12 in from the leaf's edge", "door p.DOOR2: in thin air"]
+    fail, problems = D.accepted_split(found, tmp_path)
+    assert fail == ["door p.DOOR2: in thin air"]
+    assert len(problems) == 1 and "stale" in problems[0] and "p.GONE" in problems[0]

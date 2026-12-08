@@ -933,6 +933,31 @@ def _owner_items(pdir: Path) -> dict:
 
 
 OPEN_STATES = {"seen", "open", "reopened", "new"}
+
+def accepted_split(found: list[str], pdir: Path) -> tuple[list[str], list[str]]:
+    """(failing, problems): a door finding the drafter accepted after looking (place.json `draft.accepted_checks` rows
+    of check `doorfit`, each naming its door and the still it was judged from: `python -m tools.places accept`) no longer
+    fails; a row that is invalid (no still, a reason under a sentence) or names no finding now (stale) is a problem."""
+    from tools.places import accept
+    from tools.places.check import WHY_WORDS
+    try:
+        rows = [r for r in ((json.loads((pdir / "place.json").read_text()).get("draft") or {}).get("accepted_checks") or [])
+                if r.get("check") == "doorfit"]
+    except (OSError, ValueError):
+        rows = []
+    out, problems = list(found), []
+    for r in rows:
+        ids, why = [str(i) for i in (r.get("ids") or [])], str(r.get("why") or "").strip()
+        bad = accept.still_fault(r) or ("" if ids and len(why.split()) >= WHY_WORDS else "no ids or a reason under a sentence")
+        if bad:
+            problems.append(f"accepted entry doorfit {ids} is invalid: {bad}")
+            continue
+        hit = [f for f in out if all(re.search(rf"(?<![\w.:-]){re.escape(i)}(?![\w-])", f) for i in ids)]
+        if not hit:
+            problems.append(f"stale accepted entry doorfit {ids}: no door finding names them now; delete it")
+        out = [f for f in out if f not in hit]
+    return out, problems
+
 OWED = "doors_owed.jsonl"
 
 

@@ -430,8 +430,9 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     # each leaf against a person, its building and its opening, read from the meshes and the ground as built; a frame
     # its sources fill standing empty. A finding a walk's open fault row holds is owed to that row (doors_owed.jsonl).
     from tools.places.draft import doors as doors_mod
-    door_bad, door_owed = doors_mod.owed_split(doors_mod.place_faults(place_id, places, bundles), pdir)
-    bad += door_bad
+    door_found, door_problems = doors_mod.accepted_split(doors_mod.place_faults(place_id, places, bundles), pdir)
+    door_bad, door_owed = doors_mod.owed_split(door_found, pdir)
+    bad += door_bad + door_problems
     if door_owed:
         print(f"  doors (14d): {len(door_owed)} finding(s) owed to open fault rows ({doors_mod.OWED})")
     # 14f. no plant, the place's or the world's, with its leaves in a doorway or its approach, read from its whole drawn
