@@ -47,6 +47,7 @@ st="${ARGONIA_STATE:-$HOME/.argonia/state}"; mkdir -p "$st" && "$PY" -c 'import 
   "$(git -C "$wt" rev-parse --short HEAD)" "$branch" "$(( $(date +%s) - t0 ))" "$landed" >> "$st/landings.jsonl" 2>/dev/null || true
 "$PY" "$here/pages.py" owe "$wt" >/dev/null 2>&1 || echo "land: recording the owed pages failed: python3 tooling/pages.py owe $wt" >&2
 "$here/level_main.sh" --tree "$main" --auto || true   # the studio tree fast-forwards (while a job runs from it: at its end)
+"$here/heavy_install.sh" "$main" || true   # the machine's one admission, as origin/main now holds it
 if [ "${LANE_KEEP:-0}" != 1 ]; then
   "$PY" "$here/tidy.py" remove "$wt" >/dev/null 2>&1 || echo "land: the worktree $wt is kept for now (tidy removes it once nothing uses it)"
 fi

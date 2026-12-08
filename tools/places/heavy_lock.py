@@ -342,11 +342,22 @@ def release_by() -> str:
 _RULES: dict = {}
 
 
+def installed() -> Path:
+    """The one copy of the admission every process on the machine runs, whatever tree it runs from: written from
+    origin/main by `install` (tooling/level_main.sh and tooling/land.sh), outside every worktree."""
+    return Path(os.environ.get("ARGONIA_HEAVY_LIB") or Path.home() / ".argonia" / "lib" / "heavy_lock") / "heavy_lock.py"
+
+
+def _testing() -> bool:
+    """A test of this checkout's admission: it runs this file, never the installed one."""
+    return os.environ.get("ARGONIA_HEAVY_TEST") == "1"
+
+
 def _rules():
-    """This module as its file stands now (reloaded when the file changes), so every waiter's poll follows the
-    admission rule as it is on disk, never the one it started under."""
+    """The admission rule as the installed copy stands now (reloaded when it changes; this file's under a test), so
+    every waiter's poll follows the rule installed now, never the one it started under: a fix reaches the waiting."""
     import importlib.util
-    f = Path(__file__)
+    f = Path(__file__) if _testing() or not installed().is_file() else installed()
     try:
         st = f.stat().st_mtime_ns
     except OSError:
@@ -355,7 +366,6 @@ def _rules():
         try:
             spec = importlib.util.spec_from_file_location("argonia_heavy_lock_rules", f)
             m = importlib.util.module_from_spec(spec)
-            os.environ["ARGONIA_HEAVY_OWN"] = "1"
             spec.loader.exec_module(m)
             _RULES.update(mtime=st, mod=m)
         except Exception:   # a half-written file mid-landing: keep the last good rule
@@ -373,10 +383,7 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
     prio = {"1": "0", "2": "2"}.get(os.environ.get("ARGONIA_HEAVY_PRIORITY", ""), "1")
     name = f"{prio}-{time.time_ns():020d}-{os.getpid()}"
     me = {"kind": kind, "pid": os.getpid(), "cwd": os.getcwd(), "world": world, "admission": VERSION,
-          "admission_at": VERSION_AT,
           **({"fixed": fixed} if fixed is not None else {})}
-    if world == "write":
-        _wait_one_version(d, kind)   # a writer joins only a queue whose every job runs this admission's code
     ticket = d / "queue" / name
     ticket.write_text(json.dumps(me))
     t0, said = time.time(), ""
@@ -414,27 +421,6 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
             time.sleep(2.0)
     finally:
         ticket.unlink(missing_ok=True)
-
-
-def older_admissions(d: Path) -> list[dict]:
-    """The waiting jobs that run an older admission's code than this one (loaded before it landed): a waiter keeps the
-    code it loaded, so a rule changed since does not reach it. A job already admitted decides nothing more, so a
-    running one (a studio's look daemon lives for hours) is no concern."""
-    return [e for _, e in _entries(d, "queue") if e.get("admission") != VERSION and e.get("admission_at", 0.0) < VERSION_AT]
-
-
-def _wait_one_version(d: Path, kind: str) -> None:
-    """A writer of the world waits outside the queue, holding nothing, while any job runs an older admission's code."""
-    said = ""
-    while True:
-        old = older_admissions(d)
-        if not old:
-            return
-        line = f"{kind} waits outside the queue for {len(old)} job(s) of an older admission: {old[0]['kind']} pid {old[0]['pid']}"
-        if line != said:
-            print(f"heavy: waiting: {line}", flush=True)
-            said = line
-        time.sleep(5.0)
 
 
 def fits_now(kind: str) -> tuple[bool, str]:
@@ -547,6 +533,8 @@ def main(argv=None) -> int:
                         "holds the world: the shared test's pass); else they are the command and never queue")
     r.add_argument("command", nargs=argparse.REMAINDER)
     sub.add_parser("status", help="running and waiting jobs, and each kind's estimate")
+    ins = sub.add_parser("install", help="write this checkout's file (or --from FILE) over the machine's installed copy")
+    ins.add_argument("--from", dest="src")
     b = sub.add_parser("bound", help="the kind's heap bound in hex bytes (its measured estimate and a quarter), or nothing")
     b.add_argument("--kind", required=True)
     a = ap.parse_args(argv)
@@ -568,6 +556,10 @@ def main(argv=None) -> int:
         for k in sorted(set(estimates(d)) - {"_code"}):
             print(f"estimate {k}: {(estimate(d, k) or 0) / GB:.1f} GB (measured runs {estimates(d).get(k, [])})")
         return 0
+    if a.cmd == "install":
+        changed = install(Path(a.src) if a.src else None)
+        print(f"heavy lock: {'installed' if changed else 'already installed'} at {installed()}")
+        return 0
     if a.cmd == "bound":
         e = estimate(d, a.kind)
         print(hex(int(e * HEAP_HEADROOM)) if e else "")
@@ -578,29 +570,36 @@ def main(argv=None) -> int:
         return subprocess.run(cmd, env=env).returncode
 
 
-# One program for the machine: a lane's worktree runs the main tree's copy of this file, so a rule change reaches every
-# lane at once, without a rebase (ARGONIA_HEAVY_OWN=1 runs this copy: tests, and the main tree itself)
+# One program for the machine: every process, from whatever tree, runs the installed copy of this file (installed()),
+# written from origin/main when it changes; a checkout's own copy runs only under its tests (ARGONIA_HEAVY_TEST=1)
 VERSION = __import__("hashlib").sha256(Path(__file__).read_bytes()).hexdigest()[:12]
-VERSION_AT = Path(__file__).stat().st_mtime   # when this admission's code reached the tree: a newer waiter is no concern
+
+
+def install(src: Path | None = None) -> bool:
+    """Write `src` (this checkout's file) over the installed copy, atomically, when it differs. -> whether it changed."""
+    src = Path(src or __file__)
+    dst = installed()
+    data = src.read_bytes()
+    if dst.is_file() and dst.read_bytes() == data:
+        return False
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_name(f".{dst.name}.{os.getpid()}")
+    tmp.write_bytes(data)
+    os.replace(tmp, dst)
+    return True
 
 
 def _machine_copy() -> Path | None:
-    if os.environ.get("ARGONIA_HEAVY_OWN") == "1":
+    if _testing():
         return None
-    try:
-        common = subprocess.run(["git", "-C", str(Path(__file__).parent), "rev-parse", "--path-format=absolute",
-                                 "--git-common-dir"], capture_output=True, text=True, timeout=10).stdout.strip()
-    except (OSError, subprocess.SubprocessError):
-        return None
-    main_copy = Path(common).parent / "tools" / "places" / "heavy_lock.py"
-    return main_copy if common and main_copy.is_file() and main_copy.resolve() != Path(__file__).resolve() else None
+    f = installed()
+    return f if f.is_file() and f.resolve() != Path(__file__).resolve() else None
 
 
 if (_mc := _machine_copy()) is not None:
     import importlib.util as _iu
     _spec = _iu.spec_from_file_location("argonia_heavy_lock_machine", _mc)
     _m = _iu.module_from_spec(_spec)
-    os.environ["ARGONIA_HEAVY_OWN"] = "1"      # the machine copy runs as itself
     _spec.loader.exec_module(_m)
     heavy_lock, acquire, record, estimate, estimates, lock_dir, mem_available, tree_rss, VERSION = (
         _m.heavy_lock, _m.acquire, _m.record, _m.estimate, _m.estimates, _m.lock_dir, _m.mem_available, _m.tree_rss,

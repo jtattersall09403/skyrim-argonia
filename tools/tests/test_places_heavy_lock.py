@@ -16,7 +16,7 @@ CODE = ("import sys,time\nfrom tools.places.heavy_lock import heavy_lock\n"
 def _env(lock, mem, prio=False):
     env = {**os.environ, "ARGONIA_PLACES_LOCK_FILE": str(lock), "ARGONIA_HEAVY_MEM_GB": str(mem),
            "ARGONIA_HEAVY_RESERVE_GB": "1", "ARGONIA_HEAVY_PRIORITY": "1" if prio else "0",
-           "ARGONIA_HEAVY_OWN": "1"}   # this checkout's rule under test, never the main tree's copy
+           "ARGONIA_HEAVY_TEST": "1"}   # this checkout's rule under test, never the main tree's copy
     env.pop("ARGONIA_PLACES_NO_LOCK", None)
     return env
 
@@ -139,7 +139,7 @@ def test_an_estimate_is_always_measured_never_a_hand_figure(tmp_path):
 
 def test_a_kinds_heap_bound_is_its_measured_estimate_and_a_quarter_never_a_round_number(tmp_path):
     lock = tmp_path / "lock"
-    env = {**_env(lock, 16), "ARGONIA_HEAVY_OWN": "1"}
+    env = {**_env(lock, 16), "ARGONIA_HEAVY_TEST": "1"}
     from tools.places import heavy_lock as hl
     out = lambda k: subprocess.run([sys.executable, "-m", "tools.places.heavy_lock", "bound", "--kind", k], cwd=ROOT, env=env,
                                    capture_output=True, text=True).stdout.strip()
@@ -170,11 +170,11 @@ def test_a_first_class_job_short_of_memory_asks_idle_look_daemons_to_quit(tmp_pa
     lock = tmp_path / "lock"
     from tools.places import heavy_lock as HL
     holder = subprocess.Popen([sys.executable, "-c", "from tools.places.heavy_lock import heavy_lock\nimport time\n"
-                               "with heavy_lock('big'):\n    time.sleep(8)"], cwd=ROOT, env={**_env(lock, 6), "ARGONIA_HEAVY_OWN": "1"})
+                               "with heavy_lock('big'):\n    time.sleep(8)"], cwd=ROOT, env={**_env(lock, 6), "ARGONIA_HEAVY_TEST": "1"})
     time.sleep(2)
     first = subprocess.Popen([sys.executable, "-c", "from tools.places.heavy_lock import heavy_lock\n"
                               "with heavy_lock('big'):\n    pass"], cwd=ROOT,
-                             env={**_env(lock, 6, prio=True), "ARGONIA_HEAVY_OWN": "1"})
+                             env={**_env(lock, 6, prio=True), "ARGONIA_HEAVY_TEST": "1"})
     time.sleep(3)
     d = Path(str(lock)).parent / (Path(str(lock)).stem + ".pool")
     assert (d / HL.RELEASE).exists()
@@ -410,19 +410,27 @@ def test_cycle_6_a_readers_child_runs_past_a_writer_waiting_for_that_reader(tmp_
     assert HL.may_run(d, c, "places extract jal-veesa", q, True, time.time())   # the reader's child goes past it
 
 
-def test_cycle_7_a_writer_never_joins_a_queue_of_older_admission_code(tmp_path, monkeypatch):
-    """03:10: the shared test's child had loaded the admission from before a fix and kept waiting behind a rebuild by
-    the old rule. A writer now waits outside the queue, holding nothing, while any job runs an older admission."""
-    HL, d = _pool(tmp_path, monkeypatch)
-    _waiting(d, "0-0001-1", "places extract outpost-m13-m65", "none", 6.0)      # no admission stamp: older code
-    assert HL.older_admissions(d)
-    for f in (d / "queue").iterdir():
-        e = json.loads(f.read_text()); e["admission"] = "newer"; e["admission_at"] = HL.VERSION_AT + 60; f.write_text(json.dumps(e))
-    assert not HL.older_admissions(d)                     # a waiter of a newer admission is no concern
-    for f in (d / "queue").iterdir():
-        e = json.loads(f.read_text()); e["admission"] = HL.VERSION; e["admission_at"] = HL.VERSION_AT; f.write_text(json.dumps(e))
-    assert not HL.older_admissions(d)
-
+def test_cycle_7_a_waiter_started_under_one_admission_follows_the_one_installed_since(tmp_path):
+    """03:10: a waiter kept the admission code it had loaded and waited by the old rule after a fix landed. Every
+    process now runs the one installed copy, and a waiter re-reads it at each poll: a waiter started on version A (which
+    admits nothing) is admitted once version B is installed."""
+    lib = tmp_path / "lib"
+    good = (ROOT / "tools/places/heavy_lock.py").read_text()
+    bad = good.replace("def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -> bool:",
+                       "def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -> bool:\n    return False\n\n\ndef _may_run_unused(d, ticket, kind, q, fits, now):")
+    assert bad != good
+    lib.mkdir()
+    (lib / "heavy_lock.py").write_text(bad)                     # version A
+    env = {**_env(tmp_path / "h.lock", 16), "ARGONIA_HEAVY_LIB": str(lib)}
+    env.pop("ARGONIA_HEAVY_TEST")                                 # a real process: it runs the installed copy
+    w = subprocess.Popen([sys.executable, "-c", CODE, "0.1", "place build"], cwd=ROOT, env=env, stdout=subprocess.PIPE, text=True)
+    time.sleep(4)
+    assert w.poll() is None                                       # A admits nothing: it waits
+    tmp = lib / ".next"
+    tmp.write_text(good)
+    os.replace(tmp, lib / "heavy_lock.py")                        # version B installed
+    out = w.communicate(timeout=30)[0]
+    assert "got place build" in out
 
 def test_runs_of_an_earlier_memory_program_never_count_and_a_place_takes_its_own_class(tmp_path, monkeypatch):
     """2026-12-08 03:50: Helstrom's draft was still charged 6.0 GB by two runs of the program before the cloud
