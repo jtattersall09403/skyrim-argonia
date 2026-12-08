@@ -124,8 +124,9 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 
 ## A script
 
-- Papyrus scripts are compiled when the game files are made; a script that does not compile fails them. Compile it
-  first as the quest-build skill says.
+- A changed script lands compiled: `make land` refuses a change to `papyrus/*.psc` until
+  `infra/gpu-box/records_jobs.sh papyrus` has compiled it (it starts the play machine when off and stops it after;
+  refused while the owner streams). A script that does not compile fails the game files check.
 
 ## Reds found only after a change reached main, 2026-12-06
 

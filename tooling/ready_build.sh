@@ -108,7 +108,8 @@ PY
       (cd "$tree" && "${HOME}/.argonia/venv/bin/python" -m tools.ingame.walklist wake-check 2>&1 | tail -1) || true
       fi
     else
-      faults=$(grep -E "^\s*FAIL|refused|problem|^\s{3,}\S" "$log" | grep -vE "^heavy|accepted:" | cut -c1-200 | head -12)
+      # the run's one table of reds (places_deploy.sh: every step runs whatever an earlier one found) first
+      faults=$( { grep -E "^  RED " "$log"; grep -E "^\s*FAIL|refused|problem|^\s{3,}\S" "$log" | grep -vE "^heavy|accepted:|^  RED "; } | cut -c1-200 | head -30)
       places=$(grep -oE "^\s*[a-z0-9-]+: (its checks failed|its plan has problems|not checked)" "$log" | sed -E 's/^\s*//; s/:.*//' | sort -u)
       # a red run shows its table too: every place as its checks stand now, red rows included
       mkdir -p "$state"; py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3

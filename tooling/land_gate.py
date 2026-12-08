@@ -113,6 +113,11 @@ def places_of(paths: list[str]) -> list[str]:
     return sorted(out)
 
 
+def scripts_changed(paths: list[str]) -> bool:
+    """A change to a Papyrus source (or the compile script) whose compiled scripts the lane must bring."""
+    return any(re.fullmatch(r"papyrus/(generated/)?[^/]+\.psc", p) or p == "infra/gpu-box/records_jobs.ps1" for p in paths)
+
+
 def parse_faults(paths: list[str]) -> list[str]:
     bad = []
     for p in paths:
@@ -369,6 +374,11 @@ def main(argv=None) -> int:
                   f"{_py()} -m pytest -q {' '.join(tests)}", budget=TEST_BUDGET)
     if ok and any(p.startswith("skse/") for p in paths):
         ok = step("skse", ["bash", "skse/check.sh"], "bash skse/check.sh, and fix the C++ test it names")
+    if ok and scripts_changed(paths):
+        # a changed script lands compiled: the compile is the lane's, never left for the shared test to find
+        ok = step("papyrus compiled", ["env", "PAPYRUS_CHECK_ONLY=1", "bash", "infra/gpu-box/records_jobs.sh", "papyrus"],
+                  "infra/gpu-box/records_jobs.sh papyrus (it starts the play machine when off and stops it after; "
+                  "refused while the owner streams), then make land again")
     if ok and places_of(paths):   # the place files in canonical order (the draft check's round trip demands it)
         r = subprocess.run([_py(), "-m", "tools.places.canonical", *places_of(paths)], cwd=REPO, capture_output=True, text=True)
         if r.returncode or r.stdout.strip():

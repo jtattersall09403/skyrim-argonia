@@ -243,17 +243,17 @@ def test_a_failed_plan_is_the_preflights_failure_and_is_remembered_until_its_inp
     (repo / "newworld/places/helstrom/people.jsonl").write_text("{}\n")
     (repo / ".gitignore").write_text("refresh-ran\n__pycache__/\n")
     sh(repo, "git add -A && git -c user.email=a@b -c user.name=a commit -qm p", state)
-    r = sh(repo, "bash infra/gpu-box/places_deploy.sh --preflight", state, check=False)
+    r = sh(repo, "PREFLIGHT_REFRESH_ONLY=1 bash infra/gpu-box/places_deploy.sh --preflight", state, check=False)
     assert r.returncode == 1 and "GAME FILES CHECK OK" not in r.stdout
     assert "helstrom: its plan has problems" in r.stderr and "trainer skill None" in r.stdout
     # again, nothing moved: red from the remembered result, not planned again
-    r = sh(repo, "bash infra/gpu-box/places_deploy.sh --preflight", state, check=False)
+    r = sh(repo, "PREFLIGHT_REFRESH_ONLY=1 bash infra/gpu-box/places_deploy.sh --preflight", state, check=False)
     assert r.returncode == 1 and "same faults as last time" in r.stderr and "trainer skill None" in r.stderr
     assert (repo / "refresh-ran").read_text() == "x"
     # its rows move: planned again
     (repo / "newworld/places/helstrom/people.jsonl").write_text('{"id": 1}\n')
     sh(repo, "git -c user.email=a@b -c user.name=a commit -qam rows", state)
-    sh(repo, "bash infra/gpu-box/places_deploy.sh --preflight", state, check=False)
+    sh(repo, "PREFLIGHT_REFRESH_ONLY=1 bash infra/gpu-box/places_deploy.sh --preflight", state, check=False)
     assert (repo / "refresh-ran").read_text() == "xx"
 
 
@@ -289,7 +289,7 @@ def test_a_refusal_names_only_the_places_whose_checks_failed(tmp_path):
     (repo / "tools/places/__main__.py").write_text(FAKE_CHECKS)
     (repo / ".gitignore").write_text("__pycache__/\n")
     sh(repo, "git add -A && git -c user.email=a@b -c user.name=a commit -qm p", state)
-    r = sh(repo, "bash infra/gpu-box/places_deploy.sh --preflight", state, check=False)
+    r = sh(repo, "PREFLIGHT_REFRESH_ONLY=1 bash infra/gpu-box/places_deploy.sh --preflight", state, check=False)
     assert r.returncode == 1
     assert "helstrom: its checks failed: people (2), streets (48)" in r.stderr and "tribal-camp" not in r.stderr
 

@@ -1,0 +1,61 @@
+"""The game files check runs every step whatever an earlier one found, and prints every red in one table."""
+import re
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC = (ROOT / "infra/gpu-box/places_deploy.sh").read_text()
+RJ = (ROOT / "infra/gpu-box/records_jobs.sh").read_text()
+
+
+def _build_part() -> str:
+    return SRC[SRC.index("if [ $from_seal = 0 ]; then"):SRC.index("# the one table of every red this run found")]
+
+
+def test_no_step_of_the_build_stops_the_run_on_a_red():
+    # the only stops left: a signal, no places plugin at all, the plugin moving while copied, a script file gone
+    allowed = ("stopped by a signal", "no places plugin at all", "changed while it was copied", "records_jobs.sh papyrus\" >&2; exit 1",
+               "reds_out || exit 1", "the tree is not its commit")
+    stops = [ln for ln in _build_part().splitlines() if re.search(r"\bexit 1\b", ln) and not ln.lstrip().startswith("#")]
+    assert [ln for ln in stops if not any(a in ln for a in allowed)] == []
+
+
+def test_the_reds_table_comes_before_anything_is_saved_or_sent():
+    t = SRC.index("reds_out || exit 1\n")
+    assert t < SRC.index("seal_make \"$lay_key\"") and t < SRC.index("lay_key=$(input_key")
+    assert SRC.index("[ $dry = 1 ] && { reds_out || exit 1;") < SRC.index("seal_make \"$lay_key\"")
+
+
+def test_a_place_whose_plan_fails_is_held_on_its_last_good_plan_and_the_quests_say_so():
+    b = _build_part()
+    assert 'held="$held $planfail"' in b and "the steps below run on the last good plans of" in b
+    assert "quests: built over the places plugin with the last good plans of" in b
+    assert b.index("planfail=") < b.index("plugin.sh quests")
+
+
+def test_reds_out_prints_every_red_and_fails(tmp_path):
+    fns = SRC[SRC.index("reds=(); red()"):SRC.index("\n}\n", SRC.index("reds_out()")) + 3]
+    r = subprocess.run(["bash", "-c", fns + 'red "a: one"; red "b: two"; reds_out'], capture_output=True, text=True)
+    assert r.returncode == 1 and "  RED a: one" in r.stderr and "  RED b: two" in r.stderr and "2 reds" in r.stderr
+    r = subprocess.run(["bash", "-c", fns + "reds_out"], capture_output=True, text=True)
+    assert r.returncode == 0 and r.stderr == ""
+
+
+def test_the_compile_starts_the_play_machine_only_after_the_stream_check_and_never_for_unchanged_scripts():
+    fresh = RJ.index('pex_fresh && { echo "papyrus: unchanged')
+    only = RJ.index("PAPYRUS_CHECK_ONLY")
+    stream = RJ.index("streaming) echo \"papyrus: not compiled: the owner is streaming")
+    up = RJ.index('"$run" up')
+    first_use = RJ.index('"$run" ps', fresh)
+    assert fresh < only < stream < up < first_use
+    assert "trap '\"$run\" stop || true' EXIT" in RJ   # a machine this compile started is stopped after it
+
+
+def test_a_changed_script_must_land_compiled():
+    import sys
+    sys.path.insert(0, str(ROOT / "tooling"))
+    import land_gate
+    assert land_gate.scripts_changed(["papyrus/ARG_Effects.psc"])
+    assert land_gate.scripts_changed(["papyrus/generated/X.psc", "docs/a.md"])
+    assert land_gate.scripts_changed(["infra/gpu-box/records_jobs.ps1"])
+    assert not land_gate.scripts_changed(["papyrus/README.md", "tools/x.py"])

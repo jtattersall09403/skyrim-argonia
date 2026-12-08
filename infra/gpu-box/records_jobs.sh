@@ -56,6 +56,9 @@ for a in "$@"; do
   if [ -d "$a" ]; then compgen -G "$a/*.psc" >/dev/null && srcs+=("$a"/*.psc) || true; else srcs+=("$a"); fi
 done
 for f in "${srcs[@]}"; do [ -f "$f" ] || { echo "no such .psc: $f" >&2; exit 2; }; done
+# one out/gpu for every tree: a worktree without it reads and writes the main tree's (tooling/worktree.sh links it so)
+main_tree=$(cd "$(git -C "$repo" rev-parse --git-common-dir)/.." && pwd)
+if [ ! -e "$repo/out/gpu" ] && [ "$main_tree" != "$repo" ]; then mkdir -p "$repo/out" "$main_tree/out/gpu"; ln -s "$main_tree/out/gpu" "$repo/out/gpu"; fi
 mkdir -p "$repo/out/gpu"
 
 # Unchanged sources (and compile script) since the last good compile skip it: ~55 s a deploy (planner, 2026-10-31).
@@ -63,6 +66,22 @@ mkdir -p "$repo/out/gpu"
 stamp=$(cat "${srcs[@]}" "$here/records_jobs.ps1" | sha256sum | cut -c1-64)
 pex_fresh() { [ "$(cat "$repo/out/gpu/papyrus.stamp" 2>/dev/null)" = "$stamp" ] && ls "$repo"/out/gpu/papyrus/*.pex >/dev/null 2>&1; }
 [ "$stage" = papyrus ] && pex_fresh && { echo "papyrus: unchanged (${stamp:0:12}), compile skipped"; exit 0; }
+# PAPYRUS_CHECK_ONLY=1: say whether the compiled scripts are of these sources, touching no machine (the lane check's
+# rule: a change to a script lands with its compile done, tooling/land_gate.py)
+[ "${PAPYRUS_CHECK_ONLY:-}" = 1 ] && { echo "papyrus: owed: the compiled scripts are not of these sources (${stamp:0:12}): infra/gpu-box/records_jobs.sh papyrus"; exit 1; }
+# the compiler is on the play machine: off, it is started here and stopped again when this compile alone started it;
+# never touched while the owner streams (exit 4)
+. "$here/stream_guard.sh"
+started=0
+case "$(stream_state)" in
+  streaming) echo "papyrus: not compiled: the owner is streaming on the play machine (nothing sent to it)" >&2; exit 4 ;;
+  idle) ;;
+  *) st=$(stream_instance_state)
+     echo "papyrus: the play machine is ${st:-off}: starting it for the compile"; "$run" up >/dev/null || { echo "papyrus: the play machine would not start (run.sh up)" >&2; exit 3; }
+     case "$st" in stopped|stopping|None|"") started=1 ;; esac
+     [ "$(stream_state)" != streaming ] || { echo "papyrus: not compiled: the owner is streaming on the play machine" >&2; exit 4; } ;;
+esac
+[ $started = 0 ] || trap '"$run" stop || true' EXIT
 
 "$run" ps 'New-Item -ItemType Directory -Force C:\argonia\infra,C:\argonia\records\in\papyrus,C:\argonia\records\in\skse | Out-Null'
 # SKSE's own script sources (its Papyrus functions: a potion's effects, a reference's inventory), from the staged mod,

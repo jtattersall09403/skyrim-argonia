@@ -34,6 +34,14 @@ for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --quests-only) echo "places d
 # each step's time, as deploy.sh prints its "== N s" lines
 mark_t=$SECONDS; mark() { echo "== $1: $(( SECONDS - mark_t )) s"; mark_t=$SECONDS; }
 step_t=$SECONDS; step() { echo "-- $1: $(( SECONDS - step_t )) s, at $(date +%T)"; step_t=$SECONDS; }   # each part of a mark, timed
+# every red of the run, gathered: no step stops the run for an earlier step's red; the reds come out in one table at
+# the end, and nothing is saved as checked game files (nothing copied, nothing marked ready) unless there are none
+reds=(); red() { reds+=("$1"); echo "RED: $1" >&2; }
+reds_out() {
+  [ ${#reds[@]} = 0 ] && return 0
+  echo "GAME FILES CHECK RED: ${#reds[@]} reds; every step ran; no checked game files saved:" >&2
+  printf '  RED %s\n' "${reds[@]}" >&2; return 1
+}
 esp=out/places/plugin/ArgoniaNWPlaces.esp; esm=out/newworld/plugin/ArgoniaNewWorld.esm; scenes=out/ArgoniaScenes.esp
 seq=out/places/plugin/SEQ/ArgoniaNWPlaces.seq; pex=()
 hs_py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
@@ -85,63 +93,90 @@ if [ $preflight = 1 ]; then
 fi
 if [ $from_seal = 0 ]; then
 stale=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}')
+held=""   # places whose plan failed: every step below runs on their last good plan, and says so
 if [ -n "$stale" ] || [ ! -f "$esp" ]; then
   echo "places deploy: refreshing first: ${stale:-the plugin is missing}"
-  # a changed place whose plan fails is this build's failure: never the previous plugin checked under a commit whose
-  # rows it does not hold. A failed plan is remembered by its inputs and reported red again, unplanned, until they move
+  # a failed plan is remembered by its inputs and reported red again, unplanned, until they move; the other places
+  # are still made and checked, and every later step still runs (every red of a run in one table, never one a run)
   # shellcheck disable=SC2086
   fail_key=$(input_key -- $(for p in $stale; do echo "newworld/places/$p"; done) tools/places "${KEY_NOISE[@]}" "${KEY_BUILD_NOISE[@]}")
-  if [ -f "$KEY_DIR/refresh-failed.key" ] && [ "$(cat "$KEY_DIR/refresh-failed.key")" = "$fail_key" ]; then
+  if [ -f "$KEY_DIR/refresh-failed.key" ] && [ "$(cat "$KEY_DIR/refresh-failed.key")" = "$fail_key" ] && [ -s "$KEY_DIR/refresh-failed.places" ]; then
     cat "$KEY_DIR/refresh-failed.txt" >&2
-    echo "making the game files stopped on the same faults as last time (above; the files of ${stale% } have not changed since)" >&2; exit 1
+    held=$(cat "$KEY_DIR/refresh-failed.places")
+    red "refresh: the plans of ${held% } stopped on the same faults as last time (above; their files have not changed since)"
   fi
-  rout=$(mktemp); rrc=0
-  "$hs_py" -m tools.places refresh $stale 2>&1 | tee "$rout" || rrc=$?   # pipefail: the refresh's own code
-  if [ "$rrc" -ge 128 ]; then
-    # killed (a signal), not failed: nothing to remember, the next run makes it again
-    echo "places deploy: the refresh was stopped by a signal (rc $rrc): run again" >&2; rm -f "$rout"; exit 1
-  fi
-  if [ "$rrc" != 0 ]; then
-    awk '/^FAIL /{n=3} n>0{print; n--} /^[a-z0-9-]+: /{print} /problems?$/{print}' "$rout" | grep -vE "^heavy:" | head -40 > "$KEY_DIR/refresh-failed.txt" || true
-    echo "$fail_key" > "$KEY_DIR/refresh-failed.key"
+  todo=$(for p in $stale; do [[ " $held " == *" $p "* ]] || echo "$p"; done | tr '\n' ' ')
+  first=1; failed=0; redp=""; : > "$KEY_DIR/refresh-failed.new"
+  while [ -n "${todo// }" ] || { [ $first = 1 ] && [ -z "$stale" ]; }; do
+    first=0; rout=$(mktemp); rrc=0
+    # shellcheck disable=SC2086
+    "$hs_py" -m tools.places refresh $todo 2>&1 | tee "$rout" || rrc=$?   # pipefail: the refresh's own code
+    if [ "$rrc" -ge 128 ]; then
+      # killed (a signal), not failed: nothing to remember, the next run makes it again
+      echo "places deploy: the refresh was stopped by a signal (rc $rrc): run again" >&2; rm -f "$rout"; exit 1
+    fi
+    [ "$rrc" != 0 ] || { rm -f "$rout"; break; }
+    failed=1
+    awk '/^FAIL /{n=3} n>0{print; n--} /^[a-z0-9-]+: /{print} /problems?$/{print}' "$rout" | grep -vE "^heavy:" | head -40 >> "$KEY_DIR/refresh-failed.new" || true
     # only the places that failed, each with its red checks (a plan with problems, or checks short of all green)
     why=$(awk '/^FAIL /{f = f (f ? ", " : "") $2 " " $3} /^check [a-z0-9-]+: [0-9]+\/[0-9]+ green/{split($3, n, "/"); if (n[1] < n[2]) print $2 " its checks failed: " f; f = ""} /^build [a-z0-9-]+: planned .* [1-9][0-9]* problems?$/{print $2 " its plan has problems (rows above)"}' "$rout")
-    echo "$why" >> "$KEY_DIR/refresh-failed.txt"
-    echo "making the game files stopped on faults; nothing checked or copied:" >&2
-    echo "${why:-  the refresh failed (above)}" | sed 's/^/  /' >&2; rm -f "$rout"; exit 1
+    echo "$why" >> "$KEY_DIR/refresh-failed.new"
+    while IFS= read -r w; do [ -n "$w" ] && red "refresh: $w"; done <<<"${why:-the refresh failed (above)}"
+    redp="$redp $(awk '{sub(":", "", $1); print $1}' <<<"$why" | tr '\n' ' ')"   # red already: not checked again below
+    # a place whose plan failed stops the build at it: the rest are made again without it, its last good plan kept
+    planfail=$(awk '/^build [a-z0-9-]+: planned .* [1-9][0-9]* problems?$/{sub(":", "", $2); print $2}' "$rout" | tr '\n' ' '); rm -f "$rout"
+    was=$todo
+    todo=$(for p in $todo; do [[ " $planfail " == *" $p "* ]] || echo "$p"; done | tr '\n' ' ')
+    # nothing more held back (checks red, or a plan failed outside the named places): the plugin stands as written
+    [ "$todo" != "$was" ] || break
+    held="$held $planfail"
+  done
+  if [ $failed = 1 ]; then
+    mv "$KEY_DIR/refresh-failed.new" "$KEY_DIR/refresh-failed.txt"; echo "$fail_key" > "$KEY_DIR/refresh-failed.key"
+    echo "$held" > "$KEY_DIR/refresh-failed.places"
+  else
+    rm -f "$KEY_DIR/refresh-failed.new"
+    [ -n "${held// }" ] || rm -f "$KEY_DIR/refresh-failed.key" "$KEY_DIR/refresh-failed.txt" "$KEY_DIR/refresh-failed.places"
   fi
-  rm -f "$rout" "$KEY_DIR/refresh-failed.key" "$KEY_DIR/refresh-failed.txt"
   # places checked against the plugin before this refresh changed it are checked again once, against the new one
-  left=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}' | tr '\n' ' ')
+  # (those this refresh made, and those it found red or held, are not: they were judged against it just now)
+  left=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}' | while read -r p; do [[ " $held $redp $(echo $stale) " == *" $p "* ]] || echo "$p"; done | tr '\n' ' ')
   if [ -n "${left// }" ]; then
     echo "places deploy: checking again against the new game files: $left"
     # shellcheck disable=SC2086
-    "$hs_py" -m tools.places refresh $left || { echo "making the game files stopped: checking $left again failed (above)" >&2; exit 1; }
-    left=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}' | tr '\n' ' ')
+    "$hs_py" -m tools.places refresh $left || red "refresh: checking $left again failed (above)"
+    left=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}' | while read -r p; do [[ " $held $redp $(echo $stale) " == *" $p "* ]] || echo "$p"; done | tr '\n' ' ')
   fi
-  [ -z "${left// }" ] || { echo "making the game files stopped: still out of date after checking again: $left" >&2; exit 1; }
+  [ -z "${left// }" ] || red "refresh: still out of date after checking again: $left"
+  [ -z "${held// }" ] || echo "places deploy: the steps below run on the last good plans of:$held (the plugin holds them as they were before their change)"
 fi
+[ -f "$esp" ] || { reds_out; echo "places deploy: no places plugin at all ($esp): no later step can run" >&2; exit 1; }
+# the tests of the refresh stop here (PREFLIGHT_REFRESH_ONLY=1): every later step needs the real tools and machines
+[ -z "${PREFLIGHT_REFRESH_ONLY:-}" ] || { reds_out || exit 1; exit 0; }
 step "refresh (plan, write, dump, checks of the places that changed)"
 # our own SKSE pack (argonia-skse: door and sign names, the dodge buffer) staged here at its recorded sha256, pushed
 # below before the stack is copied, so a deploy of the places carries the pack main records
-python3 "$(dirname "$0")/stack.py" fetch --only argonia-skse >/dev/null || { echo "places deploy refused: stack.py fetch argonia-skse" >&2; exit 1; }
+python3 "$(dirname "$0")/stack.py" fetch --only argonia-skse >/dev/null || red "SKSE pack: stack.py fetch argonia-skse"
 # every pack of ours the update will copy (argonia-skse, argonia-soundtrack) is here or cached by its recorded hash:
 # a version is never called ready while a pack its update needs is absent
-python3 "$(dirname "$0")/stack.py" packs-present || { echo "places deploy refused: a pack of ours the update copies is missing (stack.py packs-present)" >&2; exit 1; }
+python3 "$(dirname "$0")/stack.py" packs-present || red "packs: a pack of ours the update copies is missing (stack.py packs-present)"
 # staged again only when the pack or its row changed (the push below sends that row alone)
 stage_key=$(cat mods/dependencies.json "$HOME/.argonia/mods/built-argonia-skse-$(python3 -c 'import json; print(next(m["sha256"][:12] for m in json.load(open("mods/dependencies.json"))["mods"] if m["id"] == "argonia-skse"))').tar" "$(dirname "$0")/stack.py" | sha256sum | cut -c1-16)
 if [ "$(cat "$HOME/.argonia/state/places-deploy-stage.key" 2>/dev/null)" != "$stage_key" ]; then
-  python3 "$(dirname "$0")/stack.py" stage >/dev/null || { echo "places deploy refused: stack.py stage" >&2; exit 1; }
-  mkdir -p "$HOME/.argonia/state"; echo "$stage_key" > "$HOME/.argonia/state/places-deploy-stage.key"
+  if python3 "$(dirname "$0")/stack.py" stage >/dev/null; then
+    mkdir -p "$HOME/.argonia/state"; echo "$stage_key" > "$HOME/.argonia/state/places-deploy-stage.key"
+  else red "SKSE stage: stack.py stage"; fi
 fi
 # and every compiled script of ours the world file's records name (ANW_*: the travel, unlock and light powers ...),
 # so the start proof's Papyrus read finds them bound before a full deploy has run
 for s in papyrus/*.psc; do   # the quests plugin names the generic quest scripts and MQ101's opening too   # a script with no compiled copy, or an older one, is compiled first
   c=out/gpu/papyrus/$(basename "$s" .psc).pex; [ -f "$c" ] && [ "$c" -nt "$s" ] && continue
-  echo "papyrus: $s not compiled: records_jobs.sh papyrus"; "$(dirname "$0")/records_jobs.sh" papyrus || exit 1; break
+  # the compiler is on the play machine: records_jobs.sh starts it when off (and stops it after), never while the owner streams
+  echo "papyrus: $s not compiled: records_jobs.sh papyrus"
+  "$(dirname "$0")/records_jobs.sh" papyrus || red "papyrus: not compiled (above; out/gpu/compile.log): the steps below read the last compiled scripts"
+  break
 done
 for f in out/gpu/papyrus/*.pex; do [ -f "papyrus/$(basename "$f" .pex).psc" ] && pex+=("$f"); done
-[ -f "$esp" ] || { echo "no $esp: run python -m tools.places build" >&2; exit 1; }
 # the update copies a copy taken now, with its build.json: a landing that rebuilds out/places meanwhile changes neither
 # what is copied nor what the record names (the record is this copy, whose readback must match)
 stg=$(mktemp -d); trap 'rm -rf "$stg"' EXIT; checks=$stg/checks.txt
@@ -160,30 +195,35 @@ for p in "${pex[@]}"; do [ -f "$p" ] || { echo "no $p: run infra/gpu-box/records
 argonia=out/Argonia.esp
 argonia_key=$(input_key -- plugin/Argonia tools/ArgoniaPlugin "${KEY_BUILD_NOISE[@]}")
 if [ -f "$argonia" ] && key_fresh argonia "$argonia_key"; then echo "argonia: sources unchanged, $argonia kept"; else
-  bash tools/ArgoniaPlugin/plugin.sh build || { echo "places deploy refused: plugin.sh build (Argonia.esp, above)" >&2; exit 1; }
-  key_mark argonia "$argonia_key"
+  if bash tools/ArgoniaPlugin/plugin.sh build; then key_mark argonia "$argonia_key"
+  else red "Argonia.esp: plugin.sh build failed (above)$( [ -f "$argonia" ] && echo ": the steps below read the last one built")"; fi
 fi
 step "Argonia.esp"
 scenes_key=$(input_key "$esp" "$esm" "$argonia" out/questform-windows.json "$scenes" tools/questform/provingground/loadorder.py \
   -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")
 if key_fresh scenes "$scenes_key"; then echo "scenes: inputs unchanged, $scenes kept"; else
-  ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh scenes \
-    || { echo "places deploy refused: plugin.sh scenes (above)" >&2; exit 1; }
+  if ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh scenes; then
   key_mark scenes "$(input_key "$esp" "$esm" "$argonia" out/questform-windows.json "$scenes" tools/questform/provingground/loadorder.py \
     -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")"
+  else red "scenes: plugin.sh scenes failed (above)$( [ -f "$scenes" ] && echo ": the quests below are built over the last scenes built")"; fi
 fi
 step "SKSE stage, papyrus, scenes"
-[ -f "$scenes" ] || { echo "no $scenes: plugin.sh scenes built none" >&2; exit 1; }
+[ -f "$scenes" ] || red "scenes: no $scenes: plugin.sh scenes built none"
 # the new world's quests (plugin.sh quests; DEPLOY_QUESTS="<ids>" names the ones this deploy carries), built over this places plugin, read back to zero and checked, with their SEQ
 quests=out/ArgoniaQuests.esp; quests_seq=out/SEQ/ArgoniaQuests.seq; scenes_seq=out/SEQ/ArgoniaScenes.seq
-[ -f "$scenes_seq" ] || { echo "no $scenes_seq: plugin.sh scenes writes it (ARG_PlaceTalk is Start Game Enabled: no SEQ, no place talk)" >&2; exit 1; }
+[ -f "$scenes_seq" ] || red "scenes: no $scenes_seq: plugin.sh scenes writes it (ARG_PlaceTalk is Start Game Enabled: no SEQ, no place talk)"
 quests_key=$(input_key "$esp" "$esm" "$argonia" "$scenes" "$quests" tools/questform/provingground/loadorder.py -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")
 if key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests kept"
   [ -f out/questform-nw-verdicts.prev ] && mv out/questform-nw-verdicts.prev out/questform-nw-verdicts.jsonl
 else
-  FORMIDS_FROZEN=1 ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" ARGONIA_SCENES="$scenes" bash tools/ArgoniaPlugin/plugin.sh quests ${DEPLOY_QUESTS:-} \
-    || { echo "places deploy refused: plugin.sh quests (above)" >&2; exit 1; }
+  # run whatever the places found: on the last good plan of a place whose plan failed (held above), and said so
+  [ -z "${held// }" ] || echo "quests: built over the places plugin with the last good plans of:$held"
+  if [ ! -f "$scenes" ]; then red "quests: not built: no scenes plugin to build them over"
+  elif ! FORMIDS_FROZEN=1 ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" ARGONIA_SCENES="$scenes" bash tools/ArgoniaPlugin/plugin.sh quests ${DEPLOY_QUESTS:-}; then
+    red "quests: plugin.sh quests failed (above; each quest's row in the table)"
+  else
   key_mark quests "$(input_key "$esp" "$esm" "$argonia" "$scenes" "$quests" tools/questform/provingground/loadorder.py -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")"
+  fi
 fi
 step "quests (seed, read back, diff, checks)"
 # the quests held to the proven set: a check alone, rerun when the ledger, the stations or the quest forms move
@@ -193,7 +233,8 @@ if ! key_fresh proven "$proven_key"; then
   key_mark proven "$proven_key"
 fi
 step "quests held to the proven set"
-VERDICTS_OUT="$stg/verdicts.json" VERDICTS_COMMIT="${built_from:-}" python3 - "$esm" "$esp" > "$checks" <<'PY' || { cat "$checks"; [ -n "${PLACES_FORCE:-}" ] && echo "PLACES_FORCE: deployed past the faults above" >> "$checks"; } || exit 1
+VERDICTS_OUT="$stg/verdicts.json" VERDICTS_COMMIT="${built_from:-}" python3 - "$esm" "$esp" > "$checks" <<'PY' || { cat "$checks"; [ -n "${PLACES_FORCE:-}" ] && echo "PLACES_FORCE: deployed past the faults above" >> "$checks"; } \
+  || red "places: the plugin's places are not all green (the lines above)"
 import json, os, sys
 sys.path.insert(0, "")
 from pathlib import Path
@@ -238,8 +279,8 @@ borders=("$esm" "$esp"); [ -f out/ArgoniaProvingGround.esp ] && borders+=(out/Ar
 border_key=$(input_key "${borders[@]}" -- tools/ArgoniaPlugin "${KEY_BUILD_NOISE[@]}")
 if ! key_fresh borders "$border_key"; then
   DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" dotnet out/tools/ArgoniaPlugin/ArgoniaPlugin.dll nwborders check "${borders[@]}" \
-    || [ -n "${PLACES_FORCE:-}" ] || { echo "places deploy: a plugin's cells or markers miss their border (above)" >&2; exit 1; }
-  key_mark borders "$border_key"
+    && key_mark borders "$border_key" \
+    || [ -n "${PLACES_FORCE:-}" ] || red "borders: a plugin's cells or markers miss their border (above)"
 fi
 step "borders"
 # every script property of the world file, the place layer and our plugin binds in the game: the newer script layout,
@@ -248,8 +289,8 @@ vm_files=("${borders[@]}"); [ -f out/Argonia.esp ] && vm_files+=(out/Argonia.esp
 vmad_key=$(input_key "${vm_files[@]}" -- tools/newworld/world/vmad.py)
 if ! key_fresh vmad "$vmad_key"; then
   "$HOME/.argonia/venv/bin/python" -m tools.newworld.world.vmad "${vm_files[@]}" \
-    || [ -n "${PLACES_FORCE:-}" ] || { echo "places deploy: a script property binds to no form of its kind (above)" >&2; exit 1; }
-  key_mark vmad "$vmad_key"
+    && key_mark vmad "$vmad_key" \
+    || [ -n "${PLACES_FORCE:-}" ] || red "script properties: a script property binds to no form of its kind (above)"
 fi
 step "script properties"
 export DOTNET_ROOT="$HOME/.dotnet" PATH="$HOME/.dotnet:$PATH" DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
@@ -274,13 +315,13 @@ fi
 step "seq, faces restore"
 mark "preflight (refresh, scripts, SKSE stage, scenes, checks, borders)"
 "$hs_py" -m tools.places.faces build
-"$hs_py" -m tools.places.faces check --before-bake | tail -40 || { echo "places deploy refused: the faces findings above" >&2; exit 1; }
+"$hs_py" -m tools.places.faces check --before-bake | tail -40 || red "faces: the findings above"
 # the checked game files is whole or not made: every person of every place the plugin holds has a face (a few new ones baked after
 # the update); a build that saw no people, or lost a folder, stops here (2026-12-06: a checked game files of 0 faces for 132 people)
-"$hs_py" -m tools.places.faces whole > "$stg/faces.json" || { cat "$stg/faces.json"; echo "places deploy refused: the faces are not whole (above)" >&2; exit 1; }
+"$hs_py" -m tools.places.faces whole > "$stg/faces.json" || red "faces: not whole: $(tr '\n' ' ' < "$stg/faces.json" | cut -c1-200)"
 cat "$stg/faces.json"
 echo "stage: $esp ($(stat -c %s "$esp") bytes), ${seq} ($( [ -f "$seq" ] && stat -c %s "$seq" || echo none)), ${pex[*]}"
-[ $dry = 1 ] && { echo "dry run: nothing sent"; exit 0; }
+[ $dry = 1 ] && { reds_out || exit 1; echo "dry run: nothing sent"; exit 0; }
 # the made files, built and checked here before anything reaches the machine: the Hist's sick and dead textures
 # (tools/places/hist_states.py), the factions' banners (tools/newart/banners.py), the trade signs (tools/newart/signs.py)
 # and the still and swaying copies (tools/newart/still.py), each painted or copied from the player's own files
@@ -293,12 +334,14 @@ sw_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-sway"
 mc_dir="$repo/mcm"   # the player's settings page (MCM Helper's MCM/Config/Argonia), our own committed files
 "$hs_py" -m tools.places.hist_states build
 "$hs_py" -m tools.newart.banners build
-"$hs_py" -m tools.newart.banners check >/dev/null || { echo "places deploy refused: tools.newart.banners check" >&2; exit 1; }
+"$hs_py" -m tools.newart.banners check >/dev/null || red "banners: python -m tools.newart.banners check"
 "$hs_py" -m tools.newart.signs build
-"$hs_py" -m tools.newart.signs check >/dev/null || { echo "places deploy refused: tools.newart.signs check" >&2; exit 1; }
-"$hs_py" -m tools.newart.still build >/dev/null || { echo "places deploy refused: tools.newart.still build" >&2; exit 1; }
-"$hs_py" -m tools.newart.still check >/dev/null || { echo "places deploy refused: tools.newart.still check" >&2; exit 1; }
+"$hs_py" -m tools.newart.signs check >/dev/null || red "signs: python -m tools.newart.signs check"
+"$hs_py" -m tools.newart.still build >/dev/null && "$hs_py" -m tools.newart.still check >/dev/null \
+  || red "still copies: python -m tools.newart.still build, then check"
 mark "faces, banners, signs, still copies (build VM)"
+# the one table of every red this run found: any red, and nothing is saved, copied or marked ready
+reds_out || exit 1
 # the game files this update carries: every machine step below is stamped with it, so a rerun of the same build starts at the
 # first step not done, and any change of what is copied copies it all again
 lay_key=$(input_key "$esm" "$esp" "$argonia" "$scenes" "$scenes_seq" "$seq" "$quests" "$quests_seq" "${pex[@]}" "$fc_dir/bake.json" "$fc_dir/stamps.json" \
