@@ -1,0 +1,287 @@
+{
+ "save_id": "agent-20261208T200034",
+ "place_id": "helstrom",
+ "name": "doors as their makers set them in the frames they stand in (the Raftwrights' and Mat-Keepers' room doors in King of the Murkmire's mud hut doorway; the tower doors MVK3 and the Stew Pot back to their makers'); the Carvers' Hall door poles clear of its leaf",
+ "at": "2026-12-08T20:00:34Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.MVK3WWE2X046Y8B82GA7986EWG",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259D3",
+    "pos": [
+     -70619.265,
+     66908.251,
+     263.037
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.89441
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "doors: King of the Murkmire's round-topped double door in the dome tower's round arch, at the tower's own 1.02 (the table's 0.96 left 12 open at the sides; 1.02 fills it), seated on the floor, the wall's face and the opening's middle (fitleaf)",
+    "swapped_from": "King of the Murkmire.esp:093D0D"
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -70600.556,
+     66840.488,
+     311.036
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.10679
+    ],
+    "scale": 1.5692,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door where its maker sets it in the frame it stands in (owner, 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "keep_arrival": true,
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T20:00:34Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.RPOUTSTEWPOT",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -82483.973,
+     68097.238,
+     489.784
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.60661
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the door of the Stew Pot, the city's cook-house (room 18), on its building's own doorway (the interiors lane's room, #118) (a plank door, Cipactli's village door, in place of the mud hut's grille, so it reads as a door that opens)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -82719.377,
+     68075.957,
+     489.774
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.95281
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door where its maker sets it in the frame it stands in (owner, 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "keep_arrival": true,
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T20:00:34Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "CarversHall",
+   "id": "helstrom.RP23436",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6831.0,
+     -5203.0,
+     5655.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.35,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6819.0,
+     -5203.0,
+     5655.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.35,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T20:00:34Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "CarversHall",
+   "id": "helstrom.RP23437",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6912.0,
+     -5203.0,
+     5655.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.35,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6924.0,
+     -5203.0,
+     5655.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.35,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T20:00:34Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ECN1Raftwright",
+   "id": "helstrom.JTRWZX3TNEPY6B6GHQNWSF9F56",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     7845.091,
+     -4732.8706,
+     5836.063
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415925
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     7844.2,
+     -4728.6,
+     5833.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.075,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door where its maker sets it in the frame it stands in (owner, 2026-12-08) (the leaf its sources set in this frame (19 times))",
+    "swapped_from": null
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T20:00:34Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SGE1MatKeepers",
+   "id": "helstrom.AC1J3HXQJRZNB5E8ED8YZHHZQM",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -172,
+     100,
+     4
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -167.797,
+     98.656,
+     0.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23599
+    ],
+    "scale": 1.075,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door where its maker sets it in the frame it stands in (owner, 2026-12-08) (the leaf its sources set in this frame (19 times))",
+    "swapped_from": null
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-08T20:00:34Z"
+  }
+ ]
+}

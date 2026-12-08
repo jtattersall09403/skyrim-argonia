@@ -254,8 +254,9 @@ def measure(door: dict, refs: list[dict], bases: dict, ground=None, out: float |
     tops = []
     for r, b, L, N in near + under_foot + ([(None, None, frame[0], frame[1])] if frame is not None else []):
         n = (L[:, 1] - nd) * out_sign
-        # a floor over the door's foot is the floor (a tower's plinth the door is set down into), up to a body's height
-        k = (N[:, 2] > 0.7) & (n > 16) & (n < 96) & (np.abs(L[:, 0] - uc) < W / 2) & (L[:, 2] < FLOOR_OVER) \
+        # a floor over the door's foot is the floor (a tower's plinth the door is set down into), where a person standing
+        # on it still fits under the door's head
+        k = (N[:, 2] > 0.7) & (n > 16) & (n < 96) & (np.abs(L[:, 0] - uc) < W / 2) & (L[:, 2] < min(FLOOR_OVER, H - PERSON_H)) \
             & (L[:, 2] > -200)
         if k.any():
             tops.append(float(L[k, 2].max()))
@@ -265,7 +266,7 @@ def measure(door: dict, refs: list[dict], bases: dict, ground=None, out: float |
             x = o[0] - s * t * out_sign
             y = o[1] + c * t * out_sign
             h = ground.height(x, y)
-            if h is not None and h - o[2] < 48 and not any(t > h - o[2] - 16 for t in tops):
+            if h is not None and h - o[2] < 48 and not any(t >= h - o[2] - 2 for t in tops):
                 tops.append(float(h - o[2]))     # the land, where no built floor covers it
     if tops:
         m["sill"] = round(-max(tops), 1)               # + : a step up from the floor to the door's foot
@@ -706,6 +707,22 @@ def makers_scale(d: dict, refs: list[dict], bases: dict) -> bool:
     sl = source_leaf(fr) if fr else None
     return bool(sl and sl["base"] == d.get("base") and near(sl["scale"], d.get("scale") or 1.0))
 
+def source_scales(base: str | None, bundles: Path | None = None) -> set:
+    """Every scale any source sets this base at, rooms too."""
+    from tools.places.draft import io
+    if "scales" not in _SRC:
+        sc: dict = {}
+        root = bundles or io.BUNDLES
+        for bdir in sorted(root.iterdir()) if root.exists() else []:
+            if not bdir.name.startswith("src."):
+                continue
+            for f in sorted((bdir / "spaces").glob("*/refs.jsonl")):
+                for r in io.read_jsonl(f):
+                    if r.get("kind") == "door":
+                        sc.setdefault(r.get("base"), set()).add(round(float(r.get("scale") or 1.0), 3))
+        _SRC["scales"] = sc
+    return _SRC["scales"].get(base, set())
+
 # A frame we added (no source leaf of its own) takes the leaf its maker sets in that kind of frame where the maker set
 # more than one: Black Marsh's mud dwelling entrance holds its Nordic ruin door ten times and Solitude's house door
 # seven; the owner chose Solitude's (2026-12-08).
@@ -826,6 +843,10 @@ def findings(m: dict, ol: dict | None = None) -> list[str]:
         out.append(f"no standing room before it: {ol['no_room']}")
     if own_porch:
         out = [f for f in out if f.split()[0] not in OWN_PORCH_KINDS]
+    if m["height"] > HEIGHT_MAX and m.get("great_at_source_size"):
+        # a great door (a Xanmeer's, a keep's) at a size its sources set it: its size, its head against an eave and the
+        # portal its own mesh carries are its maker's, never a finding
+        out = [f for f in out if f.split()[0] not in GREAT_KINDS]
     return out
 
 
@@ -954,6 +975,8 @@ def as_source(finding: str, m: dict, ol: dict | None, sm: dict | None, sol: dict
         return False
     if k == "in":
         return bool((sol or {}).get("thin_air"))
+    if k in ("sunk:", "sill") and sm.get("sill") is None:
+        return True     # the source reads no floor at its sill (its plinth over open land): its own pose is the measure
     # the source's reading at our size: a maker's leaf set at another scale than its source's keeps its proportions
     return float(f(m, ol)) - size * float(f(sm, sol)) <= AS_SOURCE
 
@@ -994,6 +1017,7 @@ def read(d: dict, refs: list[dict], bases: dict, ground=None, bundles: Path | No
     if m is None:
         return None
     m["at_source_size"] = at_source_size(d)
+    m["great_at_source_size"] = any(abs(float(d.get("scale") or 1.0) - s_) <= 0.03 for s_ in source_scales(d.get("base")))
     own = own_leaf(d, bundles) if d.get("src") else None
     m["own_source_size"] = bool(own and own["base"] == d.get("base")
                                 and abs(own["scale"] - float(d.get("scale") or 1.0)) <= 0.02)
@@ -1009,6 +1033,7 @@ def read(d: dict, refs: list[dict], bases: dict, ground=None, bundles: Path | No
 
 # a door mesh that is its own porch or cave mouth: its size, its outline against what stands round it and its head
 # against an eave are its maker's, never a doorway's
+GREAT_KINDS = {"door", "head", "in", "proud"}
 PORCH_DEPTH = 160.0    # a leaf, however great, is a slab (a Xanmeer great door 75); a mesh this deep front to back carries its porch or mouth
 OWN_PORCH_KINDS = {"crosses", "smaller", "in", "proud", "head", "door"}
 

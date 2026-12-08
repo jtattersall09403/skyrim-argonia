@@ -675,3 +675,10 @@ def test_a_step_out_point_in_its_arch_is_never_held_as_owed(tmp_path, monkeypatc
 def test_a_door_at_its_makers_scale_is_in_scale(monkeypatch):
     monkeypatch.setattr(doors, "own_leaf", lambda d, b=None: {"base": "cave", "scale": 1.7})
     assert doors.makers_scale({"id": "d", "src": "S:1", "base": "cave", "scale": 1.7, "pos": [0, 0, 0]}, [], {})
+
+
+def test_a_great_door_at_its_sources_size_raises_no_size_eave_or_portal_finding():
+    m = {"height": 294.0, "width": 321.0, "eave": 147.0, "headroom": 300.0, "great_at_source_size": True}
+    ol = {"thin_air": True, "gap": 2046, "proud": 77.0}
+    assert doors.findings(m, ol) == []
+    assert doors.findings(dict(m, great_at_source_size=False), ol)
