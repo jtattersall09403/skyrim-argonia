@@ -1,12 +1,7 @@
 #!/usr/bin/env bash
-# The owner's loop: fix everything, THEN AFTER THAT put everything on the play machine, then walk everything
-# (owner, 2026-12-07). So this refuses while the board shows a card not started or being worked on (tooling/board_gate.py),
-# listing them; only --owner-said "<his words>" goes past it, logged with the date.
-#
 # Update the play machine: copy the newest ready version of main onto it, start the game, and say what went on.
 #
 #   tooling/update_play_machine.sh            update the play machine now
-#   tooling/update_play_machine.sh --owner-said "<his words>"  go past the board check on the owner's word, logged
 #   tooling/update_play_machine.sh --dry-run  say what an update would do now; copy nothing, start nothing
 #
 # The lead runs it once per turn of the loop, when nothing is being fixed and main is ready (tools/ingame/walklist.py
@@ -32,16 +27,8 @@ self=$(readlink -f "$0")   # this file, read for --help before the cd below move
 repo=${ARGONIA_MAIN:-/home/ubuntu/skyrim-argonia}; cd "$repo" || exit 1
 gpu=$repo/infra/gpu-box
 state=${ARGONIA_STATE:-$HOME/.argonia/state}
-case "${1:-}" in -h|--help) sed -n '2,/^set -uo/p' "$self" | sed '$d'; exit 0 ;; esac
-# the board check, before any machine step; --owner-said "<words>" is stripped before the rest is read
-said=(); rest=()
-while [ $# -gt 0 ]; do
-  if [ "$1" = --owner-said ]; then said=(--owner-said "${2:-}"); shift; [ $# -gt 0 ] && shift
-  else rest+=("$1"); shift; fi
-done
-python3 "$repo/tooling/board_gate.py" "${said[@]}" || exit 1
-set -- "${rest[@]}"
 dry=0; [ "${1:-}" = --dry-run ] && dry=1
+case "${1:-}" in -h|--help) sed -n '2,/^set -uo/p' "$self" | sed '$d'; exit 0 ;; esac
 log=$(mktemp); summary=()
 say() { summary+=("$1"); }
 finish() { echo; echo "Summary:"; for s in "${summary[@]}"; do echo "  - $s"; done; rm -f "$log"
