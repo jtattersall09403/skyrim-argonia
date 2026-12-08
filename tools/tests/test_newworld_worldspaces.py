@@ -225,12 +225,14 @@ def test_a_patch_run_never_takes_in_the_stages_before_it():
 
 def test_the_place_deploy_holds_its_plugins_to_their_borders():
     """places_deploy.sh runs `nwborders check` over the world file, the place layer and the proving ground's plugin
-    before anything is sent, and stops on a cell override or marker outside its border."""
+    before anything is sent: a cell override or marker outside its border is a red of the run's one table, and
+    nothing is saved or sent while it stands."""
     from pathlib import Path
     s = (Path(__file__).resolve().parents[2] / "infra/gpu-box/places_deploy.sh").read_text()
     i = s.index("nwborders check")
     assert '"$esm" "$esp"' in s and "ArgoniaProvingGround.esp" in s
-    assert i < s.index('stream_raw') and "exit 1" in s[i:i + 300]
+    assert i < s.index('stream_raw') and 'red "borders:' in s[i:i + 300]
+    assert i < s.index("reds_out || exit 1\n") < s.index("seal_make \"$lay_key\"")
 
 
 def test_others_same_lets_a_regions_areas_alone_differ():
