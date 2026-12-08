@@ -191,3 +191,30 @@ def test_an_agent_check_on_inputs_already_judged_gives_that_result_again(tmp_pat
     (repo / "f").write_text("b\n")             # a change not committed is a new input
     assert "checked already" not in go("p").stdout and (tmp_path / "count").read_text().count("ran") == 2
     assert "checked already" not in go("p", "--again").stdout
+
+
+def test_a_quest_change_touching_no_place_writes_this_commits_places_never_another_trees(tmp_path):
+    """2026-12-08: a quest check with no place change fell back to the main tree's places game file of 05:45 and judged
+    a walk on a walking mesh nine hours old. Every place's plan is taken from the shared test's tree, the plugin
+    written here for this commit's files (python -m tools.places build), never another tree's file."""
+    repo, ready = tmp_path / "lane", tmp_path / "ready/out/places/shards"
+    for pid in ("helstrom", "p1"):
+        (ready / pid).mkdir(parents=True); (ready / pid / "plan.json").write_text(f'"{pid} ready"')
+    (repo / "newworld/story").mkdir(parents=True); (repo / "newworld/story/q.yaml").write_text("a\n")
+    (repo / "tools/places").mkdir(parents=True)
+    (repo / "tools/__init__.py").write_text(""); (repo / "tools/places/__init__.py").write_text("")
+    (repo / "tools/places/variant.py").write_text("def game_places(p):\n    return ['helstrom', 'p1']\n")
+    (repo / "tools/places/__main__.py").write_text(
+        "import pathlib, sys\nd = pathlib.Path('out/places/shards')\n"
+        "print('VERB', sys.argv[1], sys.argv[2:], sorted(p.name for p in d.iterdir()), file=sys.stderr)\nsys.exit(1)\n")
+    (repo / ".gitignore").write_text("out/\n__pycache__/\n")
+    env = {"PATH": "/usr/bin:/bin", "HOME": str(tmp_path), "ARGONIA_STATE": str(tmp_path / "state"),
+           "ARGONIA_MAIN": str(tmp_path / "main"), "READY_TREE": str(tmp_path / "ready")}
+    (tmp_path / "main/out/places/plugin").mkdir(parents=True)   # the main tree's old places: never read
+    git(repo, env, "git init -q -b main && git add -A && git -c user.email=a@b -c user.name=a commit -qm one && "
+                   "git init -q --bare ../o.git && git remote add origin ../o.git && git push -q origin main && "
+                   "echo b >> newworld/story/q.yaml")
+    r = subprocess.run(["bash", str(SH.parent / "check_my_quests.sh")], cwd=repo, env=env, capture_output=True, text=True)
+    out = r.stdout + r.stderr
+    assert "VERB build ['helstrom', 'p1'] ['helstrom', 'p1']" in out, out
+    assert "could not be written for this commit" in out and str(tmp_path / "main") not in out
