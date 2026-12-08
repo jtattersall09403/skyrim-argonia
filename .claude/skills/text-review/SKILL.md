@@ -51,7 +51,7 @@ Who does what:
    and a true rewrite. Fix each at its source, one way only: the line (through dialogue-write's change of a line),
    or, inside the quest ceiling's world edits, the placement. Note under each row how it was fixed, or why it stands.
 5. **The rewrite.** Group the faults by section (a record's note, a person's topic) and send each group to the
-   writer with the rules file. The writer rewrites each flagged section whole to every rule, varying the fix from
+   writer with the rules file. A person's service `detail` copies the place record's promise word for word, so a rewrite of either changes both in the same change. The writer rewrites each flagged section whole to every rule, varying the fix from
    one section to the next, and changes no fact; a sentence that cannot be put right without deciding a fact is
    listed for the lead. Records are written back through their source (`newworld/sources/research/`, then
    `~/.argonia/venv/bin/python -m tools.newworld.refresh`), never in a generated table. Some values are read from a

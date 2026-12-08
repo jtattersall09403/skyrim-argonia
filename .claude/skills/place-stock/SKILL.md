@@ -235,6 +235,8 @@ its seq; the place files give it (the skill `place-routines`). When the place's 
 place files do not yet give them the service (a rootworm handler at the root landing for a `rootworm-stop`), run `python3 -m tools.places draft people <place>`, which gives a resident's promise to its keeper (the skill `place-people`, section 2). A promised station the files lack is `draft stations <place>`. Only when neither stage can give it, write the
 delivery `open`, `by: person`, naming them, with a `why` that says which service at which seq and where they work.
 
+A person's service `detail` copies the place record's promise word for word. Rewording either one means changing both in the same change.
+
 ## 7. What stocking never breaks
 
 - A thing a quest names is the quest's: never moved, removed or restocked.
