@@ -44,6 +44,7 @@ CROSS_IN = 10.0       # a leaf crossed by its frame this far in from its edge, w
 CROSS_CELLS = 4       # and over this many cells
 GAP_IN = 10.0         # open space this far out from the leaf's edge inside its opening
 GAP_CELLS = 8
+FLOOR_OVER = 120.0    # a walked surface this far over a door's foot, just before it, is still the floor it opens onto
 PROUD_MAX = 30.0      # a leaf's face this far out from the wall round its opening
 SILL_MAX = 10.0       # a sill this high above the floor it is entered from
 PERSON_H = 128.0      # the player standing: Skyrim's skeleton at race height 1.0 (a man's 1.83 m at 70 units a metre)
@@ -253,7 +254,9 @@ def measure(door: dict, refs: list[dict], bases: dict, ground=None, out: float |
     tops = []
     for r, b, L, N in near + under_foot + ([(None, None, frame[0], frame[1])] if frame is not None else []):
         n = (L[:, 1] - nd) * out_sign
-        k = (N[:, 2] > 0.7) & (n > 16) & (n < 96) & (np.abs(L[:, 0] - uc) < W / 2) & (L[:, 2] < 48) & (L[:, 2] > -200)
+        # a floor over the door's foot is the floor (a tower's plinth the door is set down into), up to a body's height
+        k = (N[:, 2] > 0.7) & (n > 16) & (n < 96) & (np.abs(L[:, 0] - uc) < W / 2) & (L[:, 2] < FLOOR_OVER) \
+            & (L[:, 2] > -200)
         if k.any():
             tops.append(float(L[k, 2].max()))
     if ground is not None:
@@ -262,8 +265,8 @@ def measure(door: dict, refs: list[dict], bases: dict, ground=None, out: float |
             x = o[0] - s * t * out_sign
             y = o[1] + c * t * out_sign
             h = ground.height(x, y)
-            if h is not None and h - o[2] < 48:
-                tops.append(float(h - o[2]))
+            if h is not None and h - o[2] < 48 and not any(t > h - o[2] - 16 for t in tops):
+                tops.append(float(h - o[2]))     # the land, where no built floor covers it
     if tops:
         m["sill"] = round(-max(tops), 1)               # + : a step up from the floor to the door's foot
     # the headroom a person has on the way to the door: the lowest of anything (a porch roof, an eave, a lintel, the
@@ -555,10 +558,13 @@ def pairs(bundles: Path | None = None) -> dict:
         return _PAIRS[key]
     acc: dict = {}
     root = bundles or io.BUNDLES
-    for bdir in sorted(root.iterdir()) if root.exists() else []:
-        f = bdir / "spaces" / "exterior" / "refs.jsonl"
+    # every space of every source, rooms too: a room's doorway frame and its leaf are paired by their maker as an
+    # outside one is (King of the Murkmire's mud hut doorway holds its plank door 40 in, 87 down, at 1.075)
+    spaces = [(bdir, f) for bdir in (sorted(root.iterdir()) if root.exists() else []) if bdir.name.startswith("src.")
+              for f in sorted((bdir / "spaces").glob("*/refs.jsonl"))]
+    for bdir, f in spaces:
         bf = bdir / "bases.jsonl"
-        if not bdir.name.startswith("src.") or not f.exists() or not bf.exists():
+        if not bf.exists():
             continue
         bases = {r["key"]: r for r in io.read_jsonl(bf)}
         refs = [r for r in io.read_jsonl(f) if r.get("pos")]

@@ -97,7 +97,9 @@ def test_a_lean_to_named_overhang_is_no_hanging_thing():
     assert geom.hangs({"kind": "static", "model": "clutter/lantern01.nif"})
 
 
-def test_an_accepted_footing_finding_needs_a_still(tmp_path: Path):
+def test_an_accepted_footing_finding_needs_a_still(tmp_path: Path, monkeypatch):
+    from tools.places import accept
+    monkeypatch.setattr(accept, "STILLS", tmp_path)     # an accepted still lives under the accepted-stills folder
     res = {"footing": ["helstrom.X: floats: a foot of its mesh 80 units (1.1 m) over the ground at 1,2, nothing"]}
     why = "the posts stand on the rock the world places there, seen in the still from the street"
     fails, acc = check.apply_accepted(res, [{"check": "footing", "ids": ["helstrom.X"], "why": why}])
@@ -126,3 +128,16 @@ def test_an_owed_finding_passes_a_moved_or_shrunk_one_passes_a_worse_or_new_one_
     assert [x for x in fails if "p.b" in x] and any("p.a" in n and "cured" in n for n in notes)
     fails, _, _ = footing.apply_owed([], [{"fault": "floats", "by": 3}])
     assert fails and "without its ref" in fails[0]
+
+
+def test_land_hidden_under_a_towers_plinth_floor_is_never_ground_over_its_door_sill(monkeypatch):
+    """Helstrom's Y9TQ and JMJN (2026-12-08): the land under the tower entrance's raised plinth floor read 98 and 71
+    over their maker's doors' sills; a walker stands on the plinth, not the land under it."""
+    from types import SimpleNamespace
+
+    from tools.places import footing, shape
+    monkeypatch.setattr(shape, "posed", lambda p: SimpleNamespace(low=lambda: 382.0))
+    p = {"m": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]], "lo": [-88, -8, 0], "hi": [88, 8, 292]}
+    ground = SimpleNamespace(height=lambda x, y: 478.0)
+    assert footing.door_threshold(p, ground)["ground_over_sill"] == 96.0
+    assert footing.door_threshold(p, ground, lambda x, y, g: 475.0) is None

@@ -231,7 +231,10 @@ def measure(pieces: list[dict], ground, world: list[dict] = (), tol: dict | None
                 elif by is None:
                     out.append(dict(row, fault="floats", by=round(over, 1)))
         elif outside_door(p):
-            d = door_threshold(p, ground)
+            def floor_at(x, y, g, pid=p["id"]):     # a built floor over the land there: the floor a walker stands on
+                top, _ = _below(x, y, g + COVER, others(x, y, g, pid))
+                return top if top is not None and top >= g - COVER else None
+            d = door_threshold(p, ground, floor_at)
             if d is None:
                 continue
             row = {"id": p["id"], "kind": "door", "model": p.get("model"), "cluster": p.get("cluster"), **d}
@@ -252,9 +255,14 @@ def measure(pieces: list[dict], ground, world: list[dict] = (), tol: dict | None
     return sorted(worst.values(), key=lambda r: -r["by"])
 
 
-def door_threshold(p: dict, ground) -> dict | None:
+COVER = 16.0   # a built surface this near the land's height, or over it, is the floor there: the land under it is hidden
+
+
+def door_threshold(p: dict, ground, floor_at=None) -> dict | None:
     """The sill (the door mesh's lowest point) against the ground at both jambs and the middle, on the sill line and a
-    pace either side of it: the most the ground stands over the sill there, and where."""
+    pace either side of it: the most the ground stands over the sill there, and where. Where a built floor covers the
+    land (a tower entrance's raised plinth, a deck), that sample is the building's own floor, not ground, and is not
+    read (`floor_at(x, y, ground)` gives the floor's top there, or None)."""
     from tools.places import shape
     S = shape.posed(p)
     m = np.asarray(p["m"], float)
@@ -272,6 +280,8 @@ def door_threshold(p: dict, ground) -> dict | None:
             q[2] = lo[2]
             X = m @ np.array(q)
             g = ground.height(float(X[0]), float(X[1]))
+            if g is not None and floor_at is not None and floor_at(float(X[0]), float(X[1]), g) is not None:
+                continue     # the land hidden under a floor is never the ground over a sill
             if g is not None and (best is None or g - sill > best[0]):
                 best = (g - sill, float(X[0]), float(X[1]))
     if best is None:
