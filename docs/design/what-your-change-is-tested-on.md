@@ -122,6 +122,10 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   measures them as well as on the place files, each reported and counted but not failing, also when a land stroke or
   a door cut beside it moves or shrinks it; a finding on a piece not listed fails, and so does a listed one grown
   worse by more than two land steps; a cured row is reported for deletion. `make land` holds a new check without its lists back (tools/tests/test_places_check.py).
+  A machine rule on a ruling row lands the same way: a rule that measures whole rooms (`open_glaze`) owes by room in
+  `<place>/glaze_owed.jsonl`, every room it fails on main and in each open place lane's tree that day listed in the
+  same commit as the rule; an owed room passes whatever it measures until the commit that cures it deletes its row,
+  and only a room not listed fails. Before landing such a rule, run `rulings.check_place` fresh on every drafted place.
 
 - A change to tools/places can change every place. Run `python -m tools.places refresh` (it makes and checks every
   place whose files it touches) before the change joins main.
