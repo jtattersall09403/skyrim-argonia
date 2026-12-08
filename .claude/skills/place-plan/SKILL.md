@@ -91,7 +91,8 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
    or stand alone, half in a bank or facing nothing. Grade it **good** (a light adaptation: swaps, a few prunes, the
    rooms furnished for our people), **fair** (some buildings re-planned, rooms added to shut shells) or **poor**
    (the settlement designed again before any building is touched: `place-design` in full). The grade and the
-   adaptation it implies go in the plan's `source` line, so the size of the work is known before it starts.
+   adaptation it implies go in the plan's `source` line, so the size of the work is known before it starts. Black
+   Marsh & Valenwood is a poor source: a place another mod can give is drafted from that mod, and where a piece (a building, a frame, a leaf, a fixture, a piece of furniture) is used in more than one mod, how and where it is used (its leaf, offset, scale, setting, what stands with it) is read from a mod other than Black Marsh & Valenwood first; Black Marsh & Valenwood's own use of it is followed only when no other mod uses that piece.
 3. Test each against the promise list: **within the footprint, over half of the source's pieces would be kept as
    built** against the record's look and the list's rows, its quest states shown cheaply, and **the quests' rooms are present or come cheaply from one other
    source**. Between two that pass, the better grade wins over the closer look. A place the main quest uses gets its closest match. Weigh, too, whether its people

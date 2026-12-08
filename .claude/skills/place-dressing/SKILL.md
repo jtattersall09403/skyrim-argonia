@@ -377,6 +377,8 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
 
 ## Furnishing a room
 
+Where a piece (a building, a frame, a leaf, a fixture, a piece of furniture) is used in more than one mod, how and where it is used (its leaf, offset, scale, setting, what stands with it) is read from a mod other than Black Marsh & Valenwood first; Black Marsh & Valenwood's own use of it is followed only when no other mod uses that piece.
+
 Each room is furnished by hand inside it, for the household `place-rooms` gave it, looking from the way in at eye
 level (`look <place> in <room> overview`, `at <thing> --eye`, `--lit` to judge shape). The tools are the hands
 (`move`, `turn`, `tilt`, `roll`, `sink`, `scale`, `delete`, `duplicate`, `swap`, `place --within`) in a scratch session.

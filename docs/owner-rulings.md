@@ -578,34 +578,36 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   both states, without shadows, so the owner can judge whether a place is lit enough and add or remove lights and
   see the effect. Notes are part of editing: the owner changes one thing or several and leaves one note for the
   agent about them, smoothly, without a separate step.
-- 2026-11-10 (in session, night): redrafts. A whole place is never redrafted to change one part of it. What needs
-  changing is changed and the rest is kept; a whole redraft only when a narrow change truly cannot be correct.
-- 2026-11-10 (in session, night): the narrow-change rule stands for all future work, and the owner's edits made
-  in the studio are applied the same way: only what the edit touches changes, and no later draft step regenerates
-  over a place the owner has edited. The rule is a line in CLAUDE.md.
-- 2026-11-10 (issue #60, the owner's reply): A, the fights removed from small settlements are restored as
-  encounters near the place. B, a friendly place's goods are capped by its wealth as well as by the land round it.
-  C, Helstrom stays in wealth band 4. D, the studio needs no shadows; in the game there is no cap on
-  shadow-casting lights: each room keeps the source's own. E, Nordic pieces: the Nordic rule
-  under The game. F, the travel network stands as built.
+- 2026-11-10 (in session, night): redrafts. A whole place is never redrafted to change one part of it: what needs
+  changing is changed and the rest is kept, and a whole redraft only when a narrow change truly cannot be correct. The
+  rule stands for all future work, and the owner's edits made in the studio are applied the same way: only what the
+  edit touches changes, and no later draft step regenerates over a place the owner has edited. The rule is a line in
+  CLAUDE.md.
+- 2026-11-10 (issue #60, the owner's reply): A, the fights removed from small settlements are restored as encounters
+  at the measured minimum distance from the place (hostiles are never in or right beside a friendly place,
+  2026-11-30). B, a friendly place's goods are capped by its wealth as well as by the land round it. C, Helstrom stays
+  in wealth band 4. D, the studio needs no shadows; in the game no spot of a room has more lights reaching it than in
+  any Skyrim room: four that cast shadows, six in all (2026-11-29). E, Nordic pieces: the Nordic rule under The game.
+  F, the travel network stands as built, and every route is a two-way pair with an operator at each end (2026-12-07).
 - 2026-11-10 (in session, night): law. A native Argonian place has no jail (the lore: the Owing, no cell). The
   Owing is the playable sentence: the game's jail mechanism re-dressed as days of work, no cell. Capital
   punishment is part of native law: a person who resists arrest is fought to the death by the guards. The studio
   shows a kept invisible wall as a faint box when selecting, as it shows lights.
-- 2026-11-11 (in session, morning): the LOD is built for our worldspace only (ArgoniaBlackMarsh), never for any
-  other world in the load order. Each LOD run is checked for it: xLODGen's world list, DynDOLOD's preset and the
-  folders and logs each tool writes.
+- 2026-11-11 (in session, morning): the LOD is built for our worldspace only (Argonia), never for any other world in
+  the load order. Each LOD run is checked for it: xLODGen's world list, DynDOLOD's preset and the folders and logs
+  each tool writes.
 - 2026-11-11 (in session, morning, before leaving the session unattended): (1) Far-off shapes (LOD models) for the
   placed things that have none and are too heavy to draw far off as they are (fallen logs, stumps, boulders): "how
-  simple would it be to just make these too, in whatever is the most Skyrim native way that you can do? ... If
-  there's a known simple and reliable way then just do it please." So a lighter far-off model derived from a
-  placed model is allowed where a known, simple and reliable way exists (the lead's reading: this is a derived
-  build output like the rest of the LOD, generated on the machines and never committed; it is the one exception to
-  "we make no art"). (2) Parallelism wherever sensible. (3) Everything rerunnable must be right first time: clean
-  recipe skills are written and maintained for whatever of this work agents will need again (the object and tree
-  LOD will be rebuilt after places are built). (4) Long jobs run once: every check that can be made before a long
-  job is made before it, and what it finds is fixed and checked again first; checks are not a formality. (5) Break
-  bad patterns and going round in circles when found.
+  simple would it be to just make these too, in whatever is the most Skyrim native way that you can do? ... If there's
+  a known simple and reliable way then just do it please." So a lighter far-off model derived from a placed model is
+  allowed where a known, simple and reliable way exists (the lead's reading: this is a derived build output like the
+  rest of the LOD, generated on the machines and never committed; it is the one exception to "we make no art"). (2)
+  Parallelism wherever sensible: an agent on every known item unless a stated dependency or a measured resource limit
+  stops it, with no fixed counts (2026-12-05, 2026-12-07). (3) Everything rerunnable must be right first time: clean
+  recipe skills are written and maintained for whatever of this work agents will need again (the object and tree LOD
+  is built once, at the very end, 2026-12-05). (4) Long jobs run once: every check that can be made before a long job
+  is made before it, and what it finds is fixed and checked again first; checks are not a formality. (5) Break bad
+  patterns and going round in circles when found.
 - 2026-11-11 (in session, morning): the skills for rebuilding the world and its LOD say plainly to run only what
   needs to be run: nothing that has not changed, or is already right, is regenerated. Each recipe names, for each
   kind of change, the stages it makes stale and the stages it leaves alone.
@@ -619,72 +621,49 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   is always a fast way to find faults and test fixes (for the LOD, a small world first): it is built before the
   long job is relied on.
 - 2026-11-11 (in session, evening): the owner edits placed plants and rocks one at a time. "I will also want to be
-  able to edit plants without having to regenerate/re-place all of them (e.g. if I remove a tree or move a rock in
-  the studio it would be madness to re-place everything else)." An owner's edit of a placed thing in the world
-  (remove, move, add) is its own record applied over the placement; it never re-places anything else, and a
-  rebuild after it redoes only what that thing touches.
-- 2026-11-12 (in session, nw-03b and nw-04): (a) the owner needs a way into the new world from a phone with the
-  game pad alone, "whatever is simplest/easiest to deliver"; (b) a delivery must not leave the owner sitting
-  through Community Shaders' "compiling shaders" again: the cache is kept per card, archived, and proved complete
-  at the end of a deploy; (c) the grey untextured grass at ArgoniaNWStart: "find all cases (could be others beyond
-  this type) and fix"; groundcover changes are allowed for that fix ("I can rule back in groundcover changes for
-  dealing with that issue"); terrain, trees, scatter placement and LOD stay untouched in nw-03b; (d) hostile NPC
-  bands are "widely varied (in a lore consistent way) in terms of appearance and gear", gear quality and value by
-  danger band and by who they are (the owner's edit of the phase file).
-- 2026-11-12 (in session, nw-04 check #64): (a) "yes happy with nordic layouts as the base (they get adapted to
-  our land anyway)": Skyrim's towns stay layout sources for our places; the call is dropped from the sources page;
-  (b) "yes please source more ruin mods to mine. please do the same for any other bad gaps as well (e.g. the
-  villages that got mapped to shrines)": every kind whose allocated sources are of another kind or culture, or
-  score low, gets more sources, first by mining what we hold more finely, then by new mods taken as layout
-  sources and asset dependencies the player downloads (never redistributed).
-- 2026-11-12 (in session, nw-04 calls, issue #64): Skyrim's Nordic towns are accepted as layout sources ("they
-  get adapted to our land anyway"); more mods are sourced and mined for ruins and "any other bad gaps as well (e.g.
-  the villages that got mapped to shrines)". Sourcing mods is the lane's own job: "I do not want to be just
-  presented with a list of mods to download at the end"; a gap is reported only after a proper search ("Improve
-  your search ability").
+  able to edit plants without having to regenerate/re-place all of them (e.g. if I remove a tree or move a rock in the
+  studio it would be madness to re-place everything else)." An owner's edit of a placed thing in the world (remove,
+  move, add) is its own record applied over the placement; it never re-places anything else, and a rebuild after it
+  redoes only what that thing touches, which since 2026-12-06 is only the cells a row of
+  newworld/sources/flora_patches.jsonl names (the `place` stage never runs again unless he asks).
+- 2026-11-12 (in session, nw-03b): hostile NPC bands are "widely varied (in a lore consistent way) in terms of
+  appearance and gear", gear quality and value by danger band and by who they are (the owner's edit of the phase
+  file).
+- 2026-11-12 (in session, nw-04 calls, issue #64): Skyrim's Nordic towns are accepted as layout sources ("they get
+  adapted to our land anyway"); more mods are sourced and mined for ruins and "any other bad gaps as well (e.g. the
+  villages that got mapped to shrines)". Sourcing mods is the lane's own job: "I do not want to be just presented with
+  a list of mods to download at the end"; a gap is reported only after a proper search ("Improve your search
+  ability"). Every kind whose allocated sources are of another kind or culture, or score low, gets more sources, first
+  by mining what we hold more finely, then by new mods taken as layout sources and asset dependencies the player
+  downloads (never redistributed).
 - 2026-11-12 (in session, regional distinctiveness): after the walk of the new world the regions "still don't feel
-  that different to each other". The owner asked for all of the lead's levers (sound, music, a wider air, water
-  look, ground-cover colour, small signature things, creatures), planned in nw-03b's "Regional distinctiveness"
-  section and delivered. Music: "our own versions of every Morrowind track, using Suno to adapt them to our Black
-  Marsh game theme", consistent as one soundtrack yet distinct. Unmet creatures: "do a loop of reauthoring &
-  searching & sourcing until you have a broad enough set of creatures meeting all the requirements".
-- 2026-11-12 (in session, music, issue #65): the owner wants the actual Morrowind tracks as the base ("use the
-  actual track as the base ... recreate the same motifs/harmonies/etc but with new instruments"). The agent
-  declined to generate music that recreates Morrowind's compositions; it delivers an original soundtrack to the
-  same roles, and a music system with one named slot per role and a drop-in folder, so any file the owner makes
-  himself replaces a piece without a code change.
+  that different to each other". The owner asked for all of the lead's levers (sound, music, a wider air, water look,
+  ground-cover colour, small signature things, creatures), planned in nw-03b's "Regional distinctiveness" section and
+  delivered. Music: our own, made with Fal in the style of our existing soundtrack (2026-11-17), consistent as one
+  soundtrack yet distinct.
+- 2026-11-12 (in session, music, issue #65): Morrowind's compositions are not recreated. The soundtrack is original,
+  to the roles Morrowind's tracks have, with a music system of one named slot per role and a drop-in folder, so any
+  file the owner makes himself replaces a piece without a code change; the music is made with Fal in the style of our
+  existing soundtrack (2026-11-17).
 - 2026-11-12 (in session, creature mods of lanes C and D3): "I have checked and we have permission to use them in
   this way if we don't ship their assets directly and we make their mods dependencies for ours." Recorded on each of
   the eighteen creature mods' rows in mods/sourcing-register.json (`permission`, `permission_condition`). Before
   release the creature mods' plugins become real masters of our world file rather than record copies (owed in
   docs/archive/5-scale.md).
-- 2026-11-12 (in session, nw-03b music and lanterns): (a) discovery sting: "Let's just use Skyrim's for now": in the
-  new world discovering a place plays Skyrim's own discovery music (our discovery override removed from
-  NewWorldMusic.cs and music/records.json; the slot stays in the pack unused); the death sting is ours and approved;
-  the level-up sting is recut from the owner's own Overture. (b) Wild Hist lanterns stay only near places ("they are
-  presumably placed there by people"): within 2 cells of a place in Murkwood, as built.
-- 2026-11-12 (in session, evening): stings: the death sting is approved; discovering a place plays Skyrim's own
-  sting for now; the level-up sting is cut from the owner's own Overture, at about the length of Skyrim's level-up
-  sting (measured, not guessed). Hist lanterns hang only near places ("they are presumably placed there by
-  people"); Helstrom gets its lanterns now, and Helstrom is deployed only "after I have done my editing and feedback
-  on the draft in the studio".
-- 2026-11-12 (evening, nw-03b music): the discovery sting is ours again (slot sting-discovery, recut to its first 4 s
-  with a fade ending near 7 s), reversing (a) above: our override of the four discovery music types is restored. The
-  level-up follows Skyrim's two parts: the UI sound UILevelUp plays our 8 s sting (sting-levelup), the level-up music
-  type a 19 s cut of the Overture (music-levelup).
-- 2026-11-12 (evening, nw-04 sense check, issue #64): "I think it looks good. Make the population match the source
-  population though don't cut it down like we have done so far, that will just make them feel weirdly empty." A lived
-  place's population is now its source's residents, with no blend or clamp (empty places stay 0; never under the
-  people the record names; a source counting nobody keeps the estimate).
-- 2026-11-12 (walk 6, the quests; tmp/walk-6-quests-feedback.md):
-  the opening and the start of the main quest were "a complete mess". "Let's have nothing more complicated than
-  Morrowind-level scripting for all of our quests, and do much less world-editing for each quest." The barge is
-  kept; outside its door the man starts the talk himself: the player is not on his list, owes nobody, and is sent
-  to a named place and person who inducts them into the main quest's faction. Everything authored so far is
-  reviewed and rowed back, keeping the spirit. Quest markers on the map and in game for objectives and things to
-  pick up or use. "Anyone in our game can die", with a message like Morrowind's when a main-quest person dies. An
-  off-game paper playtest played by a fresh agent, on the game's own built version, part of authoring, never a
-  gate, with a broad brief and an artifact to explore the runs. Issue #68.
+- 2026-11-12 (in session, nw-03b music and lanterns): the death sting is ours and approved; the level-up sting is
+  recut from the owner's own Overture. Wild Hist lanterns stay only near places ("they are presumably placed there by
+  people"): within 2 cells of a place in Murkwood, as built.
+- 2026-11-12 (evening, nw-03b music): the discovery sting is ours (slot sting-discovery, recut to its first 4 s with a
+  fade ending near 7 s): our override of the four discovery music types is restored. The level-up follows Skyrim's two
+  parts: the UI sound UILevelUp plays our 8 s sting (sting-levelup), the level-up music type a 19 s cut of the
+  Overture (music-levelup).
+- 2026-11-12 (walk 6, the quests; tmp/walk-6-quests-feedback.md): the opening and the start of the main quest were "a
+  complete mess". "Let's have nothing more complicated than Morrowind-level scripting for all of our quests, and do
+  much less world-editing for each quest." The barge is kept; the player starts locked in its hold, is named by Okeeh,
+  and Dralin speaks first on the landing (2026-11-16, 2026-12-06). Quest markers on the map and in game for objectives
+  and things to pick up or use. "Anyone in our game can die" (who gets the message is ruled next). An off-game paper
+  playtest played by a fresh agent, on the game's own built version, part of authoring, never a gate, tests only the
+  information the player is given (2026-11-17, 2026-12-05). Issue #68.
 - 2026-11-12 (in session, walk 6, anyone can die): "only people who are essential for *major* quests get our version
   of the 'thread of prophecy' message if they die. Main quest and factions, not just any old minor side quest. If
   you kill someone necessary for a minor side quest it should just close the quest as failed or something with a
@@ -698,14 +677,14 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   quest is really key to the fun as well btw)". For nw-05: the factions and the spirit are kept; everything else
   may be rewritten so the story grows out of the new world's places, people and regions; every quest is played
   with the game's own skills.
-- 2026-11-12 (in session, who writes the story, nw-05): "The overall story for the main quest and each major
-  faction should be written by Fable by the way, it's comfortably the best writer. It should be aware of our
-  various quest rules though and Morrowind level scripting so it doesn't write an overall story that is
-  undeliverable. The art really is in achieving what Morrowind achieved: beautiful storytelling, deep world
-  building, compelling narrative lines, moral ambiguity, genuinely interesting conflict (of various kinds) all
-  within the constraints of minimal scripting". The main quest's and each major faction's overall story is written
-  by Fable (the lead, or a lane forced to Fable 5.2), with the quest rules and the Morrowind-level ceiling in its
-  brief; delivery lanes on Opus build quests from that story.
+- 2026-11-12 (in session, who writes the story, nw-05): "The overall story for the main quest and each major faction
+  should be written by Fable by the way, it's comfortably the best writer. It should be aware of our various quest
+  rules though and Morrowind level scripting so it doesn't write an overall story that is undeliverable. The art
+  really is in achieving what Morrowind achieved: beautiful storytelling, deep world building, compelling narrative
+  lines, moral ambiguity, genuinely interesting conflict (of various kinds) all within the constraints of minimal
+  scripting". The main quest's and each major faction's overall story is written by Fable where available, else Opus
+  5.5 at medium effort (2026-11-13, 2026-11-16), with the quest rules and the Morrowind-level ceiling in its brief;
+  delivery lanes build quests from that story; each agent's model lives in `.claude/agents/` frontmatter.
 - 2026-11-12 (in session, walk 6, the skills learn from the paper players): "the feedback from these agent players
   should be used to improve the skills as we go along (obeying the other rules about always having them simply as
   clean recipes for how to deliver high quality output). Especially after agent players give good feedback on
@@ -717,34 +696,32 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   there) is generalised into the recipe that produced the fault, as owner-verified fixes are; the lead may add,
   split and restructure the quest skills into one connected set.
 - 2026-11-12 (in session, nw-05, a reader loop for the story itself): the owner proposed "something like the 'agent
-  player' loop" for the story and factions rewrite: "You author an overall story, then you take a fresh agent
-  through it chapter by chapter or quest by quest without it knowing the context or what the ending will be, and it
-  does the same sorts of things ... thinking aloud and giving its feedback. You use that feedback to improve your
-  story, and loop until you decide you've reached the Morrowind level quality bar. For the main quest and each of
-  the factions." Adopted by the lead for nw-05 (the owner asked "what do you think?"; no objection is recorded yet):
-  the story is told to fresh readers one quest at a time as a player would meet it; at each step they say what they
-  think is going on, whom they trust, what they expect and what they would choose; fresh readers every round; a
-  separate reader checks each chapter can be built at the ceiling; readers are evidence, not votes; it stops when a
-  round can retell it, wants the next chapter, splits on the conflicts meant to be ambiguous and raises nothing new
-  the author agrees with.
+  player' loop" for the story and factions rewrite: "You author an overall story, then you take a fresh agent through
+  it chapter by chapter or quest by quest without it knowing the context or what the ending will be, and it does the
+  same sorts of things ... thinking aloud and giving its feedback. You use that feedback to improve your story, and
+  loop until you decide you've reached the Morrowind level quality bar. For the main quest and each of the factions."
+  Adopted by the lead for nw-05 (the owner asked "what do you think?"; no objection is recorded yet): the story is
+  told to fresh readers one quest at a time as a player would meet it; at each step they say what they think is going
+  on and what they expect (since 2026-11-17 paper readers test only whether the player gets the information needed at
+  each stage, with no personas and no opinion or taste checks); fresh readers every round; a separate reader checks
+  each chapter can be built at the ceiling; readers are evidence, not votes; it stops when a round can retell it and
+  raises nothing new the author agrees with.
 - 2026-11-12 (in session, review loops must not go in circles): "with your overlapping checks (e.g. the separate
-  deliverability check) ... you must not create circular issues - e.g. the player readers giving some feedback
-  that leads to a change that the deliverability reader then says is undeliverable that leads to a change that
-  then the player reader doesn't like... I think you need to get the feedback from all of them and make coherent
-  sets of changes that resolve everything together and leaves the output in a state that resolved all of their
-  issues without creating any new ones." And on fresh agents being agreeable: "you should consider this in the
-  persona that you prompt them with (don't make them *too* harsh though or we'll never pass)." Every round gathers
-  all readers' findings first (players and the deliverability reader), the author makes one set of changes that
-  answers them together inside the ceiling, and the next round checks that set whole; a reader's persona is honest
-  and a little hard to please, never hostile.
-- 2026-11-12 (in session, nw-05, the story rewrite's vibe): "remember our golden rule about the vibe of Argonia,
-  about minimising bureaucracy, and avoiding 'tallies' and 'rolls' and ledgers and paperwork and bureaucracy and
-  process generally. Lean towards activity and action (of various kinds, I don't just mean combat, use your
-  imagination and anchor on the variety of in game skills) over processes and procedures and records. And remember
-  about different builds being able to complete main; factions have their own build leanings". For the rewrite: no
-  quest turns on a document, a count, a hearing or a procedure; each turns on something the player does with a
-  skill; the main quest can be finished by any build (each main quest offers ways through for different skills);
-  each faction's line leans on that faction's own skills.
+  deliverability check) ... you must not create circular issues - e.g. the player readers giving some feedback that
+  leads to a change that the deliverability reader then says is undeliverable that leads to a change that then the
+  player reader doesn't like... I think you need to get the feedback from all of them and make coherent sets of
+  changes that resolve everything together and leaves the output in a state that resolved all of their issues without
+  creating any new ones." Every round gathers all readers' findings first (players and the deliverability reader), the
+  author makes one set of changes that answers them together inside the ceiling, and the next round checks that set
+  whole.
+- 2026-11-12 (in session, nw-05, the story rewrite's vibe): "remember our golden rule about the vibe of Argonia, about
+  minimising bureaucracy, and avoiding 'tallies' and 'rolls' and ledgers and paperwork and bureaucracy and process
+  generally. Lean towards activity and action (of various kinds, I don't just mean combat, use your imagination and
+  anchor on the variety of in game skills) over processes and procedures and records. And remember about different
+  builds being able to complete main; factions have their own build leanings". For the rewrite: each quest turns on
+  something the player does with a skill (records and paperwork are rare, as the next entry says); the main quest can
+  be finished by any build (each main quest offers ways through for different skills); each faction's line leans on
+  that faction's own skills.
 - 2026-11-13 (in session, the vibe ruling softened): "Doesn't have to be absolutely *no* records or ledgers or
   whatever, should just be at most a very small amount across the board. Might be some particular people or
   factions or contexts where it's appropriate. Use your judgment". Records, rolls and paperwork are rare, kept for
@@ -769,15 +746,12 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   built: what exists and reads as what it is called, where things are relative to things that do not move, what
   the world's systems do (no tides), and what the speaker is actually seen to do. It is built into the skills and
   checked, and kept to.
-- 2026-11-13 (in session, truth of the world built into how quests are made): "behind quests I never play needs to
-  be the thing about quests and dialogue consistent with the real game world. Not just as a check but somehow built
-  into how quests are created in the first place. The built places aren't in yet though so bear that in mind (see
-  the nw phase plan for the proposed sequencing regarding story authoring, place building and quest implementing)".
-  The method (quest-system): a story names places by what the world's data says they are and lists anything
-  physical it needs as a need of that place; the place's record carries the needs as promises and the place is
-  built to them; a quest's record and its words are written only on a built place, from measured spots and the
-  speaker's surroundings sheet; the truth reader is the last check, not the method. This follows the new world
-  plan's order: story (nw-05), places (nw-06, nw-08, nw-09), quests on them (nw-07, nw-08, nw-10, nw-12).
+- 2026-11-13 (in session, truth of the world built into how quests are made): "behind quests I never play needs to be
+  the thing about quests and dialogue consistent with the real game world. Not just as a check but somehow built into
+  how quests are created in the first place. ". The method (quest-system): a story names places by what the world's
+  data says they are and lists anything physical it needs as a need of that place; the place's record carries the
+  needs as promises and the place is built to them; a quest's record and its words are written only on a built place,
+  from measured spots and the speaker's surroundings sheet; the truth reader is the last check, not the method.
 - 2026-11-13 (in session, what the player can know): "agents will be like 'ok we'll use this house for the hatching
   shed that the quest needs', but then to the player there's no way to know it's supposed to be a hatching shed, it
   just looks like a house ... the agent doesn't think about what the player will know or how they'll know. That
@@ -785,31 +759,22 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   its look, the names the game shows on doors, rooms, markers and things, what stands there, what a person has told
   them. Every promised place and thing carries how the player will know it, and that is tested by a fresh reader
   given only what the player would see.
-- 2026-11-13 (in session, nw-05): (a) the story hooks in each place's data: "I hadn't checked whether [they] were
-  any good or not. They were kind of rough I think and not based on that much. You can and should review and change
-  them wherever you think it's a good idea to, in order to make our story better." The hooks are raw material, not
-  canon: a writer may take, change or drop one, and the place's notes are then brought into line with the story.
-  (b) "Echo deep instead of lost city sounds good to me." (c) On the deliverability reader finding none of Act I's
-  outlines buildable: "if it's easy for a reader to tell this, it should be easy for the writer to know it as well,
-  and therefore to write buildable output in the first place. Make it so. Agents follow instructions, its
-  instructions should clearly say how to design something buildable." The story-line skill tells the writer how to
-  design a buildable quest and gives a mechanical check to run before any reader sees it; a reader finding an
-  outline unbuildable is then a fault in the skill, fixed there.
+- 2026-11-13 (in session, nw-05): (a) the story hooks in each place's data: "I hadn't checked whether [they] were any
+  good or not. They were kind of rough I think and not based on that much. You can and should review and change them
+  wherever you think it's a good idea to, in order to make our story better." The hooks are raw material, not canon: a
+  writer may take, change or drop one, and the place's notes are then brought into line with the story. (b) On the
+  deliverability reader finding none of Act I's outlines buildable: "if it's easy for a reader to tell this, it should
+  be easy for the writer to know it as well, and therefore to write buildable output in the first place. Make it so.
+  Agents follow instructions, its instructions should clearly say how to design something buildable." The story-line
+  skill tells the writer how to design a buildable quest and gives a mechanical check to run before any reader sees
+  it; a reader finding an outline unbuildable is then a fault in the skill, fixed there.
 - 2026-11-13 (in session, the place studio and the story): "stuff about the story may affect decisions I make about
-  whether and how to edit places. It must always be mindful of the fact that I won't have the story in my head or
-  know who people are etc, generally won't have much context for any of it." And: "I'm going to be editing and
-  building Helstrom now as the first place before the slices so surely we need something now?" The studio shows, for
-  any place and first for Helstrom, what the stories need of it in plain words that assume no knowledge of the
-  story, who each person is to a player, and a warning (never a block) when an edit touches something a quest
-  needs; the owner's edit stands and the story is changed to fit the place. Built now, in nw-05, not left to nw-06.
-- 2026-11-13 (in session): (a) on every paper player making the same choice: it "might just be because they're all
-  the same AI model right, they're not actually different people, so you probably need to give them personalities
-  that are more different in order for that to be a fair test." A choice is tested by readers who are given
-  different things to value, on different models where possible, each also arguing the options they did not take.
-  (b) Helstrom is not redrafted for the stories ("It's a bit of a faff"): the stories and quests are fitted to what
-  is already drafted; only small narrow additions (a lock, a named door, a thing placed) are made where a story
-  cannot do without, and nothing larger without asking. (c) The owner does not open the studio until told it is
-  ready.
+  whether and how to edit places. It must always be mindful of the fact that I won't have the story in my head or know
+  who people are etc, generally won't have much context for any of it." The studio shows, for any place, what the
+  stories need of it in plain words that assume no knowledge of the story, who each person is to a player, and a
+  warning (never a block) when an edit touches something a quest needs; the owner's edit stands and the story is
+  changed to fit the place. The panel is generated from the story sources each time it is opened, never hand-written
+  (2026-11-13).
 - 2026-11-13 (in session, what a choice or ending means in play): "what matters here is what the different endings
   mean for the player. Beyond just description and text I mean. Like, what are the actual gameplay impacts? In terms
   of powers, rewards, abilities, unlocking fun stuff, etc. there must be some more we can research online about how
@@ -822,52 +787,39 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   other types of in game impact could quests have? We should have the same, plus any other equally simple ideas you
   can come up with. You are very welcome to make engine changes or whatever you need." And: "'Standing' by itself
   doesn't sound like very much ... 'standing' is only as useful as what it unlocks/enables": standing is never an
-  outcome alone; it is named with what it opens or closes. (b) On Helstrom's faults found by the sight test
-  ("presumably you are actioning and fixing these right? What are you expecting me to do vs you?"): the agents fix
-  them (names on rooms and doors, the small things a story needs, the stories fitted to the place); the owner need
-  do nothing for the story and edits Helstrom only for his own reasons.
-- 2026-11-13 (in session, the studio): (a) "Opening the studio - make it start the build machine, like how opening
-  the play stream starts the play machine." (b) Notes: those attached to changes travel with the save and are read
-  when the owner finalises, as now. Other notes: "I don't want them acted on immediately, I'd like to be able to
-  write a bunch (however many I want), and for them to travel with the save, and then for me to decide when I want
-  to send them for actioning as a batch." (c) Rewards: items and gold are the simplest and stand first; also
-  "crafting recipes, potions recipes, perhaps some other fun stuff from Morrowind like unlocking spellmaking in an
-  Argonian lore friendly way (we'd need to build a plugin for that presumably but would be cool if we could, later
-  on, with it added to the plan)".
-- 2026-11-13 (in session, closing nw-05): the session is drawn to a neat close to save usage ("a smaller amount of
-  high quality output completed ... rather than a large amount partially completed"), the rest split into nw-05b.
-  Then: "I would like the *overall* story shape and plot for the main quest at least done to completion please
-  through as many rounds as necessary ... Try using sonnet 5.5 medium [for the player agents] so they're faster and
-  cheaper. And you don't have to have done it quest by quest in all the detail. I just want to make sure our overall
-  main quest plot is good enough". The main quest's plot is taken to the stop rule as a short treatment
-  (story/design/quests/lines/main-plot.md); paper readers are Sonnet 5.5 at medium effort from now on.
+  outcome alone; it is named with what it opens or closes.
+- 2026-11-13 (in session, the studio): (a) "Opening the studio - make it start the build machine, like how opening the
+  play stream starts the play machine." (b) Notes: those attached to changes travel with the save and are read when
+  the owner finalises; submitted notes are actioned at once over his open autosaved session (2026-11-23). (c) Rewards:
+  items and gold are the simplest and stand first; also "crafting recipes, potions recipes, perhaps some other fun
+  stuff from Morrowind"; spell crafting is dropped (2026-12-02; he can reverse it with `spell crafting: keep it`).
+- 2026-11-13 (in session, closing nw-05): "Try using sonnet 5.5 medium [for the player agents] so they're faster and
+  cheaper": paper readers are Sonnet 5.5 at medium effort.
 - 2026-11-13 (in session): "Don't make 'choices divide the readers' a hard bar". Whether paper readers split on a
   choice is weighed, never required: each option must have an honest case and something of its own to give in play,
   and then the choice stands however the readers chose.
-- 2026-11-13 (story explorer notes on the main plot, read from his drafts): (a) the main quest's plot is
-  overhauled to his outline: freed from an Owing gang by the Toh-Reel-Ka, which hauls ties-less outsiders out of gangs as
-  disposable spies; sick Hist trees; the Unbound draining sap; a long treasure hunt "like the film National
-  Treasure" for the Eye of Argonia; the Toh-Reel-Ka's dream cellars as the twist; three endings (take, use, give) with play
-  effects; Opus at medium effort rewrites the overall plot alone, with no review loop and no faction changes yet.
-  (b) Everything in a story must be known to be deliverable, chosen while writing from the known set. (c) "Talker"
-  is not a build; builds are melee, ranged, stealth and magic in their mixes, stealth always paired. (d) Every story
-  and quest passes through the text rules; paragraphs a few sentences at most. (e) Something early "sells" why the
-  trees matter. (f) Riddle side quests with no marker until found, their rewards made for the final fight. (g) Faction
-  ranks with proportionate rewards. (h) A power explained once at the right point needs no "each says why". (i) He
-  leans to fewer factions. (j) Endings as visions with end music, trees shown dying and
-  villages abandoned; post-game hard dungeons with a mark of achievement. Recorded in owner-bar the same day.
-- 2026-11-13 (in session, the knock-ons of the main plot's rewrite): (a) "Studio story panels mist be made to update
-  automatically": the place studio's story panel is generated from the story sources whenever it is opened, never
-  hand-written. (c) "Ledger, part of province plan, roster - update then": the consistency ledger, the province plan's main-quest
-  section and the cast roster are brought up to the new plot.
-- 2026-11-13 (#71, the main plot's six ceiling calls): "Approved on all 6." Each is approved only for its use in the
-  plot: one staged ending scene (fade to black, music, the trees shown changing) for the endings' visions; the final
-  choice on a message box; Cuts-the-Old-Knot called and sent away by a power as the Give ending's reward; a stage
-  that kills one named person (the Eye in the Use ending); riddle side quests with no marker until found; sick Hist
-  bark darkened by the recolour tool. Each is a new block proven once before use. On the ally: "are you talking
-  about the antagonist in the finale? They wouldn't have been "summoned" at that point, they would already be there
-  when you arrive, like I said": in the finale Cuts-the-Old-Knot is already there when the player arrives, never
-  summoned, and nobody follows the player through the door.
+- 2026-11-13 (story explorer notes on the main plot, read from his drafts): (a) the main quest's plot is overhauled to
+  his outline: freed from an Owing gang by the Toh-Reel-Ka, which hauls ties-less outsiders out of gangs as disposable
+  spies; sick Hist trees; the Unbound draining sap; a long treasure hunt "like the film National Treasure" for the Eye
+  of Argonia; the Toh-Reel-Ka's dream cellars as the twist; three endings (take, use, give) with play effects. (b)
+  Everything in a story must be known to be deliverable, chosen while writing from the known set. (c) "Talker" is not
+  a build; builds are melee, ranged, stealth and magic in their mixes, stealth always paired. (d) Every story and
+  quest passes through the text rules; paragraphs a few sentences at most. (e) Something early "sells" why the trees
+  matter. (f) Riddle side quests with no marker until found, their rewards made for the final fight. (g) Faction ranks
+  with proportionate rewards. (h) A power explained once at the right point needs no "each says why". (i) He leans to
+  fewer factions. (j) Endings as visions with end music, trees shown dying and villages abandoned; post-game hard
+  dungeons with a mark of achievement. Recorded in owner-bar the same day.
+- 2026-11-13 (#71, the main plot's six ceiling calls): "Approved on all 6." The six are: one staged ending scene (fade
+  to black, music, the trees shown changing) for the endings' visions; the final choice on a message box;
+  Cuts-the-Old-Knot called and sent away by a power as the Give ending's reward; a stage that kills one named person
+  (the Eye in the Use ending); riddle side quests with no marker until found; sick Hist bark darkened by the recolour
+  tool. Each is a new block proven once before its first use. All but the staged ending scene are open to any quest
+  (2026-11-16); the staged ending scene is for the main quest's ending visions only: "The ending visions: a fade to
+  black, music and effects on the trees at the endings. Yes means the ceiling is raised to allow one staged ending
+  scene." The cutscenes he asked for at the endings are that staged scene; there is no film block. On the ally: "are
+  you talking about the antagonist in the finale? They wouldn't have been "summoned" at that point, they would already
+  be there when you arrive, like I said": in the finale Cuts-the-Old-Knot is already there when the player arrives,
+  never summoned, and nobody follows the player through the door.
 - 2026-11-16 (story explorer batch of 77 notes; 21 were his earlier drafts, answered on 2026-11-13; 56 new). His
   two long notes are kept word for word in
   [nw-05c](phases/nw-05c-factions-overhaul.md). **The main plot:** (a) the player starts locked
@@ -899,55 +851,42 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   the skills first, the old faction stories and quests deleted, the plots written first with no reader or player
   loops, by Opus 5.5 at medium effort. Every faction's line climbs an objective ladder of difficulty with
   hand-made rewards in proportion. Recorded in owner-bar the same day.
-- 2026-11-16, reward gear: "Yes to the Reed rank armour. Find unique interesting reward items for the other factions too if you can. I am happy to auto approve. You decide for me." Stormhold Warrior Armor (Nexus 96559) is the Toh-Reel-Ka's rank armour; six more asset-only reward mods were chosen and added as rows and credits without asking; the table is story/design/quests/reward-gear.md.
-- 2026-11-16, tests: "Are there any tests that aren't necessary? Either unnecessary for this work specifically (in which case skip them for this work), or unnecessary in general and leftover from some legacy thing, in which case we can delete them?" and "can you make it so future work only runs the tests it needs, automatically, without me having to remember to ask". `make check` now runs only the checks a change reaches (the old gate.py, map the old gate_map.toml), lane_commit and lane_land use it, and `make check-all` runs everything before a deploy and at a phase's close. No test was found guarding dead code, so none was deleted.
-- 2026-11-16 (in session, on #73): "I'm happy with all 11 ceiling things on that issue". The eleven blocks beyond
-  the ceiling that the main plot and the faction plots use are approved, each only for its named use and each
-  proven once before a quest uses it: listed in docs/design/blocks.md ("Blocks approved, all built"), quest-system and owner-bar.
-- 2026-11-16 (in session): "Let the quest authoring thing use all these blocks though if they want to". The eleven
-  blocks of #73 are open to any quest, not only the use each was first asked for. Each is still proven once before
-  its first use. The six of #71 keep their narrow uses.
-- 2026-11-16 (in session): "Yes open those too". The six blocks of #71 are open to any quest as well, each proven
-  once before its first use. All seventeen added blocks are now general vocabulary.
-- 2026-11-16 (in session): "Oh but actually not the one about cut scenes. They will be a pain to make I think. So
-  whichever one that is, only narrow for that (the end of the main quest)". The film played by a stage is for the
-  main quest's three ending visions only. The other sixteen added blocks stay open to any quest.
-- 2026-11-16 (in session): the staged ending scene of #71 stays narrow, "only the use I described: 'The ending
-  visions: a fade to black, music and effects on the trees at the endings. Yes means the ceiling is raised to allow
-  one staged ending scene.'" So two added blocks are for the main quest's ending visions only (the staged scene and
-  the film); the other fifteen are open to any quest.
-- 2026-11-16 (in session): "I don't think those are different things. The 'film' you're referring to *is* the
-  staged scene. That was my intention anyway". The cutscenes he asked for at the endings are the staged ending
-  scene of #71, not a recorded film. There is no film block. One added block is narrow (the staged ending scene,
-  for the main quest's ending visions only); the other fifteen are open to any quest.
-- 2026-11-16 (in session): "I don't like the [old] name for the pirates (now Bramman's Brethren). All factions should have well
-  researched lore-grounded names appropriate for their region and culture and role in society and goals. Change that
-  one, and give me some alternative options for all of them (but don't change the others yet, post as an issue for
-  my call)". The pirates are renamed Bramman's Brethren, after Red Bramman, the canon pirate-king of Topal Bay whose
-  heirs they are; three researched alternatives for each faction's name go to him as a call, and no other name
-  changes before he rules. The rule is in the owner's bar under "The factions".
-- 2026-11-17 (story explorer notes on the plot pages): four writing rules. "Hold" is overused for a group occupying a place ("unbound scouts hold the cave"): use a variety of words and structures. "You also overuse the passive voice": the actor is the subject, "the player fights them or passes them by stealth". "You cannot fight a yard or a hall, you fight people or creatures in them." Agents are too concise about buying and selling ("sell that" for "sell this information"; "sold the course of the best ship" meant telling other privateers where it would sail, for gold): say in full who gave what to whom for what. Added to story/design/text/style-core.md and style-guide.md, the dialogue linter (B14 to B17) and the owner's bar under "People and talk".
+- 2026-11-16, reward gear: "Yes to the Reed rank armour. Find unique interesting reward items for the other factions too if you can. I am happy to auto approve. You decide for me." Stormhold Warrior Armor (Nexus 96559) is the Toh-Reel-Ka's rank armour; six more asset-only reward mods were chosen and added as rows and credits without asking (each row also needs the dated reading of its page for an AI-use term, 2026-11-29); the table is story/design/quests/reward-gear.md.
+- 2026-11-16, tests: "Are there any tests that aren't necessary? Either unnecessary for this work specifically (in which case skip them for this work), or unnecessary in general and leftover from some legacy thing, in which case we can delete them?" and "can you make it so future work only runs the tests it needs, automatically, without me having to remember to ask". `make land` (also `make check`) is the lane check, under two minutes, and runs only the checks a change reaches; `make check-all WHY=deploy|phase-close` runs everything, once before a deploy and at a phase's close, never for a landing (2026-12-04, 2026-12-05). No test was found guarding dead code, so none was deleted.
+- 2026-11-16 (in session, on #73 and #71): "I'm happy with all 11 ceiling things on that issue", and "Let the quest
+  authoring thing use all these blocks though if they want to": the eleven blocks beyond the ceiling that the main
+  plot and the faction plots use are approved and open to any quest, each proven once before its first use
+  (docs/design/blocks.md, "Blocks approved, all built", quest-system and owner-bar). "Yes open those too": the six
+  blocks of #71 are open to any quest as well, each proven once before its first use, except the staged ending scene:
+  "Oh but actually not the one about cut scenes. They will be a pain to make I think. So whichever one that is, only
+  narrow for that (the end of the main quest)". "I don't think those are different things. The 'film' you're referring
+  to *is* the staged scene. That was my intention anyway": there is no film block; one added block is narrow (the
+  staged ending scene, for the main quest's ending visions only) and the rest are open to any quest.
+- 2026-11-16 (in session): "I don't like the [old] name for the pirates (now Bramman's Brethren). All factions should
+  have well researched lore-grounded names appropriate for their region and culture and role in society and goals.
+  Change that one". The pirates are renamed Bramman's Brethren, after Red Bramman, the canon pirate-king of Topal Bay
+  whose heirs they are; faction names are otherwise final unless he says, and a new name is researched and grounded in
+  the lore. The rule is in the owner's bar under "The factions".
+- 2026-11-17 (story explorer notes on the plot pages): four writing rules. "Hold" is overused for a group occupying a place ("unbound scouts hold the cave"): hold and keep are used only literally (2026-12-06, below). "You also overuse the passive voice": the actor is the subject, "the player fights them or passes them by stealth". "You cannot fight a yard or a hall, you fight people or creatures in them." Agents are too concise about buying and selling ("sell that" for "sell this information"; "sold the course of the best ship" meant telling other privateers where it would sail, for gold): say in full who gave what to whom for what. Added to story/design/text/style-core.md and style-guide.md, the dialogue linter (B14 to B17) and the owner's bar under "People and talk".
 - 2026-11-17 (story explorer note): "We have no Alten Corimont in our world. I think we should. Find a candidate in
-  the atlas somewhere town sized and in approximately the right place per lore and where we have relatively little
-  or no canon info about, so we can easily swap it out ... Maybe Yulca?" The map's Yulca (place id `yulca`, kept;
-  alias Yulca) is now Alten Corimont, the freebooters' free port on the great lake's east shore, built from BM&V's
-  Murkmire (docks, Dunmer outbuildings, a ship: canon's look); Jarecai takes Yulca's old source, Nyhus, in a
-  one-for-one swap. The Agaceph keep their hamlets and lose only their town.
+  the atlas somewhere town sized and in approximately the right place per lore and where we have relatively little or
+  no canon info about, so we can easily swap it out ... Maybe Yulca?" The map's Yulca (place id `yulca`, kept; alias
+  Yulca) is now Alten Corimont, the freebooters' free port on the great lake's east shore. The Agaceph keep their
+  hamlets and lose only their town.
 - 2026-11-17 (story explorer note): "Need to reconcile many things (in main quest and probably all factions) against
   story/lore/extrapolation/argonia-4e201-state.md. E.g. what happened to the An-Xileel successor state? ... Give me
   some options before changing anything. ... Actually I have decided we should overrule the earlier thing about a
-  successor state called 'An-Xileel' still being in charge. I just don't think they'd survive Umbriel. I like the
-  idea of it being a new party/faction who gained power largely by being *not* the An-Xileel, but who are now
-  becoming increasingly like them, ironically, by the means they use to try to prevent the atrocity that is the
-  reason everybody wanted rid of them (Umbriel). Let's call this party Xeech-Leel — People of the New Beginning.
-  And the [main quest's order] becomes the Toh-Reel-Ka — Secret Warriors. ... The Toh-Reel-Ka would be the Xeech-Leel's
-  elite intelligence and security organisation." And on a faction page: "Stuff like this ['The Archwardens'] (here
-  and for all factions) will need to be reconciled with whatever we rewrite for the main quest regarding the ruling
-  party/faction that succeeded the An-Xileel, and the titles and roles they use". Owner decision Q1 of 2026-08-24
-  is superseded: the An-Xileel fell after Umbriel; the Xeech-Leel rule from Helstrom and keep the Archwardens as
-  their office of fort, road and toll wardens; the Toh-Reel-Ka keep the dreamers. Written into the lore
-  (argonia-4e201-state.md §1, §2.5, §10, §11.2), the rename map and owner-bar; every other mismatch goes to him as
-  a call (issue #75).
+  successor state called 'An-Xileel' still being in charge. I just don't think they'd survive Umbriel. I like the idea
+  of it being a new party/faction who gained power largely by being *not* the An-Xileel, but who are now becoming
+  increasingly like them, ironically, by the means they use to try to prevent the atrocity that is the reason
+  everybody wanted rid of them (Umbriel). Let's call this party Xeech-Leel — People of the New Beginning. And the
+  [main quest's order] becomes the Toh-Reel-Ka — Secret Warriors. ... The Toh-Reel-Ka would be the Xeech-Leel's elite
+  intelligence and security organisation." And on a faction page: "Stuff like this ['The Archwardens'] (here and for
+  all factions) will need to be reconciled with whatever we rewrite for the main quest regarding the ruling
+  party/faction that succeeded the An-Xileel, and the titles and roles they use". In 4E 201 the An-Xileel fell after
+  Umbriel; the Xeech-Leel rule from Helstrom and keep the Archwardens as their office of fort, road and toll wardens;
+  the Toh-Reel-Ka keep the dreamers. Written into the lore (argonia-4e201-state.md §1, §2.5, §10, §11.2), the rename
+  map and owner-bar.
 - 2026-11-17 (story explorer notes on the main plot): what quests and stories should be like. Every major thing
   asked of a place, every item and every creature is checked against its source and says how it is made ("every
   time you refer to something that requires something major of a source place, check that the source place has
@@ -965,39 +904,37 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   Fal. Change whatever rule says we can't, I am very happy to make music and we should for this final boss fight. It
   should be in the same style as our existing music." The rule against making art no longer covers music; the
   guardian's boss track is ours, made with Fal in the style of our existing music (CLAUDE.md "Never").
-- 2026-11-17 (the reconciliation call, issue #75): "I don't think the faction names call *is* still open - I
-  answered it conclusively here [#74]. 1 your recommendation; 2a; 3c Shadowscales are irrelevant to the main quest
-  and the To-Reel-Ka; 5a; 6 recommendation; 7 I ruled on this in the submitted comments from the story explorer
-  artifact; 8a, "face for the gate" is Cuts the Old Knot, you know this already; 9a; 10 yes to all, rewrite for lore
-  consistency; 11 ignore; we are replacing anyway with the new world; 12a; 13 I've already answered on the name
-  issue." So: every sale of a person in 4E 201 is a sale of an Owing (no Telvanni buyers now); the Toh-Reel-Ka do
-  not know the Shadowscales survive and offered them no charter; no tree-minder knows of the dreamers. Applied to
-  the ten plot pages, the lore and owner-bar.
+- 2026-11-17 (the reconciliation call, issue #75): "I don't think the faction names call *is* still open - I answered
+  it conclusively here [#74]." Every sale of a person in 4E 201 is a sale of an Owing (no Telvanni buyers now); the
+  Toh-Reel-Ka do not know the Shadowscales survive and offered them no charter; no tree-minder knows of the dreamers.
+  Applied to the ten plot pages, the lore and owner-bar.
 - 2026-11-17 (#76): "It sounds like you've put Alten Corimont in which is good but I can't see it in the Atlas
   artifact. Same for Bramman's watch and other stuff." The Atlas is republished whenever the place records change:
-  `make check` now fails while the published Atlas is behind them (`tools/newworld/atlas_state.py`).
-- 2026-11-17 (in session, the main quest's records): "Write the detailed quest records for the main quest only."
-  The paper player loop changes: "get rid of the different personas, and all the judgment about how good it is and
-  any value or opinion or vibe checks. I've done that myself now." Its one focus is "providing the player with the
-  right information they need in order to understand what's going on and what they're expected to do next". While
-  writing every quest record the writer "explicitly needs to reason through precisely what needs to be provided to
-  the player (map/in-world quest markers, information and explanations in dialogue, dialogue options for the player
-  to ask about what Jel terms mean and about faction history or backstory, journal entries and the journal update
-  toast lines, names on doors/items/containers etc) and at what point". The loop runs between the writer and a
-  play-on-paper agent (Sonnet 5.5, medium) that tests "whether the quest gives the player what they need, at every
-  milestone and point within the quest", back to the writer "until the play on paper agent gets it right (i.e.
-  correctly knows what's going on at every milestone within the quest and knows what options it has for what to do
-  next)". "The key outcome for me is just that any player playing through our main quest always understands what's
-  going on and has the information they need to make their own decisions about what to do next, at every milestone
-  and stage throughout." Then Helstrom's draft is edited to give the main quest's quests there what they need.
-  In quest-write §3a, quest-record (`information`, `terms`), quest-playtest, quest-system and the owner's bar.
+  only the lead publishes it, and the deploy check fails while a republish is owed.
+- 2026-11-17 (in session, the main quest's records): "Write the detailed quest records for the main quest only." The
+  paper player loop changes: "get rid of the different personas, and all the judgment about how good it is and any
+  value or opinion or vibe checks. I've done that myself now." Its one focus is "providing the player with the right
+  information they need in order to understand what's going on and what they're expected to do next". While writing
+  every quest record the writer "explicitly needs to reason through precisely what needs to be provided to the player
+  (map/in-world quest markers, information and explanations in dialogue, dialogue options for the player to ask about
+  what Jel terms mean and about faction history or backstory, journal entries and the journal update toast lines,
+  names on doors/items/containers etc) and at what point". The loop runs between the writer and a play-on-paper agent
+  (Sonnet 5.5, medium) that tests "whether the quest gives the player what they need, at every milestone and point
+  within the quest", back to the writer "until the play on paper agent gets it right (i.e. correctly knows what's
+  going on at every milestone within the quest and knows what options it has for what to do next)". "The key outcome
+  for me is just that any player playing through our main quest always understands what's going on and has the
+  information they need to make their own decisions about what to do next, at every milestone and stage throughout."
+  The paper playtest runs on the designed record and on the built plugin; a reader who is not the writer checks
+  written lines against their intents (2026-12-05). In quest-write §3a, quest-record (`information`, `terms`),
+  quest-playtest, quest-system and the owner's bar.
 
 - 2026-11-18 (#77): "Add a toggle-able layer to the atlas for the fast travel network. Make it so it will be
-  automatically always up to date if we make changes to the network". The Atlas has a "Fast travel" layer drawn
-  from the travel network at each build, and `make check` fails while the published Atlas is behind the network.
-- 2026-11-18 (in session): "change default model type to opus 5.5 medium effort for planner sessions (I'm out of
-  fable usage for this week)". The lead session started by the build VM's wake (infra/build-vm/resume.sh) and a
-  queued next session (tooling/next_session.sh) run on Opus 5.5 at medium effort.
+  automatically always up to date if we make changes to the network". The Atlas has a "Fast travel" layer drawn from
+  the travel network at each build, and the deploy check fails while the published Atlas is behind the network.
+- 2026-11-18 (in session): "change default model type to opus 5.5 medium effort for planner sessions (I'm out of fable
+  usage for this week)". The lead session runs Fable 5.2 at medium effort by default (2026-11-24); sessions started by
+  the build VM's wake (infra/build-vm/resume.sh) and the queued next session (tooling/next_session.sh) run on Opus 5.5
+  at medium effort only when Fable usage is out.
 
 - 2026-11-18 (#78): "Currently the place edit studio is served from the build machine. I would like to be able to use
   it on my tablet offline, make a bunch of edits and leave notes etc (including saving locally and going away and
@@ -1008,15 +945,14 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   offline"); offline, every edit, save and note is kept on the tablet; back online nothing is sent until he chooses
   "Send my offline work" or "Send it, then save and finalise", and a save that moved on meanwhile is never
   overwritten (docs/design/place-studio.md, Offline).
-- 2026-11-18 (story explorer notes 1, 3 to 6, 9, 11, 14 to 17): writing and quest rules. "Keep" for garrisoning
-  or holding a place is capped like "hold" (B14). Journal calls to action vary, "I'm to" at most once a record (B19).
-  The journal only records what the player learnt in the world, with a call to action; nothing is learnt from it.
-  Each quest says what happens out of sequence or too soon (skip ahead cleanly, or refused and sent back) and opens
-  to one place at a time. Every sneak way says what happens when caught and what is locked; every quest has a
-  no-stealth way. Markers show the obvious route; the sneaky way is mentioned. Reminders are an optional topic, never
-  repeated entries. Odd beats invented in paper playtests are dropped; findings get the plainest fix. Landed in
-  quest-write §3a, principles/general.md 25, quest-review 5, 7 and 13, quest-playtest §5, the style guide and core,
-  owner-bar.
+- 2026-11-18 (story explorer notes 1, 3 to 6, 9, 11, 14 to 17): writing and quest rules. "Keep" is used only
+  literally, as "hold" is (2026-12-06). Journal calls to action vary, "I'm to" at most once a record (B19). The
+  journal only records what the player learnt in the world, with a call to action; nothing is learnt from it. Each
+  quest says what happens out of sequence or too soon (skip ahead cleanly, or refused and sent back) and opens to one
+  place at a time. Every sneak way says what happens when caught and what is locked; every quest has a no-stealth way.
+  Markers show the obvious route; the sneaky way is mentioned. Reminders are an optional topic, never repeated
+  entries. Odd beats invented in paper playtests are dropped; findings get the plainest fix. Landed in quest-write
+  §3a, principles/general.md 25, quest-review 5, 7 and 13, quest-playtest §5, the style guide and core, owner-bar.
 
 - 2026-11-19 (#80, Act I drafts): a place draft is handed over only when nothing that's plainly wrong is left in it. Every building stands on ground. Every door's arrival is on ground. No street runs through a building, and streets go round buildings. Walking paths reach every door and entrance, and no part of the place that people use is an island. Every person the place and its quests need is created, named and given paths and routines, with any missing base taken from another source. The source is the starting point, adapted to the record: nothing from the source the record has no use for (no mine in a camp whose record names none), and only what is logical to keep (a town's trader). Fine as a first draft: NPCs not walking from a barge onto its gangway (only the player must), bedrolls overlapping inside tents, a person with no bed. Every Hist stands over a pool of Hist sap, not water (lore: hatching pools), made from existing assets recoloured or retextured and checked by eye in a loop, and listed in the studio's asset search. Quest-placed things (a cage, a captive) are shown and movable in the studio, linked to their quest in the story explorer. The rootworm (story note) travels through Hist root tunnels, not open water; lore is checked before any claim.
 - 2026-11-19 (story explorer notes on the main plot, Acts I and II): joining a faction the story needs is the
@@ -1029,13 +965,13 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   ("off the market") is checked against the drafted place and its source before it is written.
 
 - **2026-11-26, magic (decided by the lead, for the owner to confirm; owner call #105).** The proposal
-  [docs/research/magic/PROPOSAL.md](research/magic/PROPOSAL.md) answers #104 and awaits his choice of option and his
-  ruling on five schools or six; nothing is built before it. It was rewritten whole the same day from what the plan
-  already holds, after he found the first version had ignored the planned spell sellers. Calls made in it: Mark and
-  Recall are not sold; Levitate stays as ruled; no seller of fire is added; new names are plain English and spells
-  the quests already name keep their names; a player of any race may be given a tree's communion as they may its
-  blessing. Withdrawn: "necromancy and soul trap are foreign only" (an Argonian teaches them in House Cardruhn's line).
-  Lesson for proposals: start from the plan's own records and story lines, then the built game.
+  [docs/research/magic/PROPOSAL.md](research/magic/PROPOSAL.md) answers #104; he accepted it on 2026-11-30 (below). It
+  was rewritten whole the same day from what the plan already holds, after he found the first version had ignored the
+  planned spell sellers. Calls made in it: Mark and Recall are re-tiered and sold by Dunmer and Imperial mages
+  (2026-11-29); Levitate stays as ruled; no seller of fire is added; new names are plain English and spells the quests
+  already name keep their names; a player of any race may be given a tree's communion as they may its blessing.
+  Withdrawn: "necromancy and soul trap are foreign only" (an Argonian teaches them in House Cardruhn's line). Lesson
+  for proposals: start from the plan's own records and story lines, then the built game.
 
 - **2026-11-26 (in session), magic.** His earlier rulings on magic may be overridden: "my thinking is evolving as we
   go" (this lifts "reuse Magic Expanded rather than build magic" of 2026-10-30 as a limit on the magic proposal).
@@ -1044,21 +980,17 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   Mysticism leaves the list of quest skills (owner-bar, quest-write and the lore page changed the same day).
 
 - **2026-11-26 (in session), the project.** "It is time to retire the BM&V experiment/version of the project, and
-  promote the 'new world' version to be 'the' project we are delivering." The repo is to read as focused on
-  delivering that project, with a short note of the history, not a patchwork; redundant things are archived; the
-  new world's phase plans keep their names and his words, and may be added to
-  ([0042](decisions/0042-the-new-world-is-the-project.md)). Calls made by the lead in doing it: the phase files
-  moved up to `docs/phases/`; the BM&V phase plans kept unedited in `docs/archive/`; BM&V stays a mod we depend on
-  for source places and pieces; the stack's owed walk checks carry over to the new world and the BM&V world's
-  walk checks are dropped; removing BM&V-only code is a later piece of work listed in PROGRESS.
+  promote the 'new world' version to be 'the' project we are delivering." The repo is to read as focused on delivering
+  that project, with a short note of the history, not a patchwork; redundant things are deleted; the new world's phase
+  plans keep their names and his words, and may be added to ([0042](decisions/0042-the-new-world-is-the-project.md)).
+  Calls made by the lead in doing it: the phase files moved up to `docs/phases/`; the BM&V phase plans kept unedited
+  in `docs/archive/`; BM&V stays a mod we depend on for source places and pieces; the stack's owed walk checks carry
+  over to the new world and the BM&V world's walk checks are dropped; removing BM&V-only code is a later piece of work
+  listed in PROGRESS.
 - **2026-11-29 (in session), writing.** Two sentence shapes are banned in all text and dialogue, both "annoying":
   "They farm what grows" and its variants, where "what" stands in for the thing; and "activate the door: it opens"
   and the like, where a colon hands a sentence to its own result. In the style guide (§1.6), the dialogue linter
   (B20, B21) and the [owner-bar](../story/design/owner-bar.md).
-- **2026-11-29 (in session), how the lead works.** The 20-minute tick is for speed and efficiency and improves only
-  where there is real waste ([tick](../tooling/tick.md)); beside it the lead guides its complicated lanes for
-  quality and to prevent bugs, at several points and without fixed counts of questions
-  ([lead-guidance](../tooling/lead-guidance.md)). Both are done by every lead without being asked.
 
 - **2026-11-29 (#108), magic: his feedback.** One proposal, not option levels. Make much better use of the mod scene
   and curate rather than author; include Magic Expanded, not all of it; Mark and Recall at Morrowind's level and
@@ -1068,15 +1000,15 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   magic considered properly; spells that make sense keep their names, only authored ones are named; pointless effects
   and invented names out; Call the Wind out (sailable boats are dropped). Gaps in what the plan holds are approved for
   filling. The proposal was rewritten whole to it ([PROPOSAL](research/magic/PROPOSAL.md)).
-- **2026-11-29 (#108), magic (decided by the lead, for the owner to confirm).** Calls made in the rewrite: minimum
-  set Magic Expanded, Odin, Apocalypse, EDM Redux, extended set Triumvirate, CACO, Fourth Era Spell-Crafting, each
-  line of spells from one mod only; Mark and Recall are Magic Expanded's records re-tiered to Apprentice Alteration at
-  40 magicka each, sold by the Dunmer and Imperial mages; 12 summons of held creature records, never levelled; three
-  sludge spells; 17 communion trees, none at Umpholo (its lukiul cannot hear a Hist) or at the Hist-shoot shrines;
-  the Greybeards' word-giving effect stands in for the word wall's streams, which are built into the Nordic wall mesh;
-  CACO's blood harvest from people is switched off; Resist Disease is kept to the three blessings and one tome, since
-  diseases are common but mild. Spell Crafting for Skyrim (19697), Natura, Druid Essentials, Mysticism and Spell
-  Research are not adopted, for the reasons on the page.
+- **2026-11-29 (#108), magic (decided by the lead, for the owner to confirm).** Calls made in the rewrite: minimum set
+  Magic Expanded, Odin, Apocalypse, EDM Redux, extended set Triumvirate and CACO, each line of spells from one mod
+  only; Mark and Recall are Magic Expanded's records re-tiered to Apprentice Alteration at 40 magicka each, sold by
+  the Dunmer and Imperial mages; 12 summons of held creature records, never levelled; three sludge spells; 17
+  communion trees, none at Umpholo (its lukiul cannot hear a Hist) or at the Hist-shoot shrines; the Greybeards'
+  word-giving effect stands in for the word wall's streams, which are built into the Nordic wall mesh; CACO's blood
+  harvest from people is switched off; Resist Disease is kept to the three blessings and one tome, since diseases are
+  common but mild. Spell Crafting for Skyrim (19697), Natura, Druid Essentials, Mysticism and Spell Research are not
+  adopted, for the reasons on the page.
 
 ## 2026-11-29: homes and shops lock as Skyrim's do (decided by the lead, for the owner to confirm (#108))
 
@@ -1086,8 +1018,6 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   An inn, a tree-minder's or healer's hall and the guards' quarters are public and never locked. This holds in
   native villages and camps too, as Skyrim locks its Orc longhouses. Measured from Skyrim in
   docs/research/skyrim/routines-and-locks.md.
-- About half a place's grown-ups spend the late evening at its inn, as in Riverwood and Whiterun. (Replaced on
-  2026-11-30 by the ruling "the late evening goes by the kind of place", below.)
 
 ## 2026-11-29: rooms by Project Tamriel's interior guides (decided by the lead, for the owner to confirm (#108))
 
@@ -1102,9 +1032,10 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 ## 2026-11-29: people's looks (decided by the lead, for the owner to confirm (#108))
 
 - People's looks are resolved from a hierarchy of profiles (province, race, culture or people, household, person) by
-  where a person comes from, never where they live; each takes one of eight look templates of their culture and sex,
-  no face shared within a household; story people and leaders get faces of their own. The plan is
-  docs/design/appearances.md, with the three calls for the owner at its end.
+  where a person comes from, never where they live; faces and bodies are generated to vary and match, not only picked
+  from existing NPCs (2026-12-02): no two people of a place look alike and no face is shared within a household; story
+  people and leaders get faces of their own. The plan is docs/design/appearances.md, with the three calls for the
+  owner at its end.
 - **2026-11-29, modding toolkits (decided by the lead, for the owner to confirm; #108).** From the Claude Code
   modding toolkits studied (docs/research/modding-skills/README.md) we take three things into our own tools: a crash
   log reader that names the likely cause of a game crash, a sound-file checker and converter, and a measuring tool
@@ -1124,36 +1055,32 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - **2026-11-29, the opening's spells (#108), decided by the lead, for the owner to confirm.** A new character now
   starts with one novice spell for each school of magic among the five skills their trade raises, and no other: the
   game's usual Flames and Healing are taken off the player's starting record and given back only through the trade.
-  The spells are Flames (Destruction), Oakflesh (Alteration), Conjure Familiar (Conjuration), Clairvoyance (Illusion)
-  and Healing (Restoration). Flames rather than Sparks because Sparks is already the spell tome Dralin offers on the
-  landing, which would be wasted on a player who already knew it; Conjure Familiar rather than Bound Sword because
-  marsh magic is folk practice, not a Daedric art. The choices, with their reasons, are one small table
-  (`newworld/story/data/opening-school-spells.yaml`), so the magic proposal can swap them later in one place. Each is the game's own spell, so finding its tome later
-  teaches nothing new, as in Skyrim.
+  The spells are Sludge (Destruction), Lesser Swift Swim (Alteration), Conjure Mudcrab (Conjuration), Clairvoyance
+  (Illusion) and Healing (Restoration), as the ruling of 2026-12-06 below says; Sparks stays the spell tome Dralin
+  offers on the landing. The choices, with their reasons, are one small table
+  (`newworld/story/data/opening-school-spells.yaml`), so the magic proposal can swap them later in one place.
 - **2026-11-29, decided by the lead, for the owner to confirm (#108).** The two banned sentence shapes (the vague
-  "what" clause and the colon that hands a sentence to its own result) were rewritten out of the new world's text:
-  the place, region, culture and people records, the main quest's records and the line pages. The old Black Marsh &
-  Valenwood talk and quest text still inside the plugin was left as it is, because that version is retired and gets
-  no more work. Where a place record did not say what was traded or found there, the rewrite uses the goods its
-  region's data gives.
+  "what" clause and the colon that hands a sentence to its own result) were rewritten out of the new world's text: the
+  place, region, culture and people records, the main quest's records and the line pages. Where a place record did not
+  say what was traded or found there, the rewrite uses the goods its region's data gives.
 - **2026-11-29 (#108), the block test (decided by the lead, for the owner to confirm).** The block test is kept and
-  moved to the new world as the proving ground: a clearing with one domed mud hut in the Valley of Storms, about 585 m north of
-  Stormhold, reached by the Argonia Travel power's new "Proving ground" button. It tests block shapes, not one
-  sequence: 14 small stations, each a tiny quest built like any other, cover every shape and pairing our quests use or
-  plan, in about 30 minutes, and none depends on another. A recorder of ours shows PASS or FAIL for each station and
-  logs every step, and the log comes to us with the saves. A quest is built only from shapes a walk has proven, and a
-  change to the builder or a generic script sends its shapes back to their station (narrowed 2026-12-05, below). The check only reports until
-  the owner's first walk is recorded, and refuses from then on. The fifteen blocks not yet built have their stations
-  written and are added the day each block is. The old test on Lilmoth's dock is removed.
-- **2026-11-29, place drafting: swaps and interiors (decided by the lead, for the owner to confirm; #108).** The
-  first step after a source place is carried is a like-for-like swap pass done by the drafter by hand (place-adapt):
-  pieces plainly of another culture are found with the piece index and swapped after looking at them in place and at
-  the candidates side by side. The easy-swap table still seeds a new place's swaps, but each seeded swap is looked
-  at in place and kept or reverted. In a carried interior the drafter keeps the shell, its doors, its floor and every
-  thing a person, quest or promise names, and freely moves, swaps, removes and adds furniture and clutter for the
-  household that lives there; where more than three buildings of a place share one source interior (Helstrom's
-  eighteen houses are one interior today), the others get a different carried interior that fits the building, and
-  every house's rooms are used differently by who lives there. No two rooms may be near copies.
+  moved to the new world as the proving ground: a clearing with one domed mud hut in the Valley of Storms, about 585 m
+  north of Stormhold, reached by the Argonia Travel power's new "Proving ground" button. It tests block shapes, not
+  one sequence: 14 small stations, each a tiny quest built like any other, cover every shape and pairing our quests
+  use or plan, in about 30 minutes, and none depends on another. A recorder of ours shows PASS or FAIL for each
+  station and logs every step, and the log comes to us with the saves. A shape counts as proven when a station or a
+  quest walk has passed using it; nothing refuses a quest for a shape no station has walked, and a station is made
+  only to narrow down a fault a quest walk found and could not explain (2026-12-07). The fifteen blocks not yet built
+  have their stations written and are added the day each block is. The old test on Lilmoth's dock is removed.
+- **2026-11-29, place drafting: swaps and interiors (decided by the lead, for the owner to confirm; #108).** The first
+  step after a source place is carried is a like-for-like swap pass done by the drafter by hand (place-adapt): pieces
+  plainly of another culture are found with the piece index and swapped after looking at them in place and at the
+  candidates side by side. The easy-swap table still seeds a new place's swaps, but each seeded swap is looked at in
+  place and kept or reverted. In a carried interior the drafter keeps the shell, its doors, its floor and every thing
+  a person, quest or promise names, and freely moves, swaps, removes and adds furniture and clutter for the household
+  that lives there; where more than three buildings of a place share one source interior, the others get a different
+  carried interior that fits the building, and every house's rooms are used differently by who lives there. No two
+  rooms may be near copies.
 - **2026-11-29 (in session), journals.** A journal entry does not list the ways to do a thing ("fight them, shoot
   them from the bank, or sneak up and take the note" is "too much hand holding"): it says what must be got, where
   from, and that it is guarded; "players will know for their build what their preferred approach will be". Not too
@@ -1173,27 +1100,12 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
     blind script. That goes for the street network/town planning too. Previous attempts at place building by script
     were a disaster ... The by hand approach has been way way better so far; not perfect but better, and I am hoping
     to get to perfect by us gradually improving the skills and recipes over time."
-  - Helstrom: "you can move them, I'm not wedded to any of the specific house placements in Helstrom currently";
-    his one placement edit there is a boat at the landing that clipped another (his note).
   - Nothing of #108 is left "written up as next steps": "just get it all done (unless something is really massively
     out of scope)"; a room made new from a kit is to be built.
-  - The modding skills: he is "not totally convinced" by the rejections; the sources are to be gone through in
-    detail, item by item, against our own skills, tools and approaches, for what they know about implementing
-    quests, scripts and the rest correctly (row D3).
   - The lead's guidance of lanes for quality and the tick for speed: the lead decides how best to combine them;
     decided by the lead: one conversation at each tick that asks about both, beside the design notes at the
     milestones ([tick](../tooling/tick.md), [lead-guidance](../tooling/lead-guidance.md)).
 
-- **2026-11-29 (#108), the proving ground as built (decided by the lead, for the owner to confirm).** It was first
-  put a little further north, but that ground lies in the band outside the province's edge where the world has no
-  walking mesh for people, so it moved one map square south. Its one building is a domed mud hut taken from Keeba
-  Hollow in King of the Murkmire (the hut of Teiba there), whose one room is the "Proving Hall" where the indoor
-  stations stand. Ten posts run along a dirt walk from where the travel power drops you, just west of post 1, each a
-  wooden pole with a banner of its own colour and sign, so you can tell the stations apart at a glance; each post's
-  keeper stands on the south side of the walk and that station's things lie on the north side. A young Hist stands
-  by post 9, with its dead twin ready on the same switch for the station that kills it. Three hostile wanderers of
-  the wild (two bandits and a nix-hound) that roamed within about 170 metres are removed, so nothing attacks you
-  there but the stations' own bandit and mudcrab.
 - 2026-11-29, decided by the lead, for the owner to confirm (#108, D3): from the item-by-item audit of the modding
   toolkits (docs/research/modding-skills/AUDIT.md):
   - Every person's slot in a quest accepts a dead person, so a quest whose person died before it began still starts
@@ -1202,31 +1114,22 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   - Every carried room takes the location of the ground it opens onto.
   - Text the player reads is plain ASCII: no curly quotes, long dashes or one-character ellipsis.
   - A quest may not teach a vanilla spell whose effects are tied to that spell's own quest.
-  - The world's origin is the owner's call, after a short in-game test
-    (docs/research/modding-skills/WORLD-ORIGIN.md).
+  - The world's origin is at map cell (8, -166), on the owner's word (2026-11-30).
 - 2026-11-29, decided by the lead, for the owner to confirm (#108, D3): a fight that ends in a yield is built as
   Skyrim builds its brawl. The fight's own quest makes the opponent and the player Essential, but only while the fight
   runs, so the beaten opponent yields (drops to bleedout) instead of dying. The flag clears when the fight ends. This
   is not a breach of "nobody is essential", which is about the people the story lets the player kill; outside the
   fight the person can die (docs/design/blocks.md, "A fight that ends in a yield").
 
-## 2026-11-29: moving the world's origin, if you choose it (decided by the lead, for the owner to confirm (#108, W1))
+## 2026-11-29: moving the world's origin (decided by the lead, for the owner to confirm (#108, W1))
 
 - The world's origin can be moved only by an even number of cells on each axis. The map counts its own cells two of
-  ours a side, and the scope, the regions and the database count map cells. So the note's 6 east and 143 north is
-  offered as 6 east and 142 north. The tool takes any even offset you choose.
-- Measured on our ground and places, 75% of our land lies within 64 cells after the best move by land area (6, 142).
-  The note's 86% was wrong. Our places sit mostly in the north, and placing by where the places are gives a better
-  offset: 10 cells west and 164 north. Every city, every town and all six drafted places then lie inside, with 18 of
-  the main quest's 19 places; only 9 of our 258 places stay outside (Aphon Isle's three, the Grey Tooth, Rainbreaker
-  Keep, Marque Landing and three wrecks). 68% of our land lies inside, the unpeopled southern halves of four regions
-  outside. That is the recommendation, for you to choose with the in-game test of call #111.
+  ours a side, and the scope, the regions and the database count map cells. The tool takes any even offset you choose.
 - The move is a relabel of the world as built, never a regeneration. Every plant, creature and walking mesh keeps its
   place and its form id under its new number, and the rebuild after the move writes the world file alone. Rebuilding
   the stages after a move would scatter about a third of the cells' plants differently (computers round positions
   differently far from zero), and would move plants under the drafted places and your clearances. So the tool
   relabels what the stages wrote and proves every file is the old one moved before it marks a stage current.
-- Saves made before the move cannot be carried over; a new game is needed, as it is after this rebuild anyway.
 - After a move of the origin, the world's walking mesh (navmesh) is made again at the new origin, and everything else
   is moved exactly and proven. The navmesh tool computes in a precision that depends on how far from the origin it
   works, so the remade mesh matches the old one moved in 12,328 of 12,375 cells and differs by a few triangles or
@@ -1251,10 +1154,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   anyway, we're using these mods as dependencies for ours, which is standard modding practice."
 - The studio falling behind because of unlanded agent files is the agents' matter: the owner is posted no issue for
   it (owner, #112).
-- The world's origin (owner, #111, 2026-11-30, provisional until he has looked on the Atlas): he leans to the
-  mainland in one worldspace with the two outer isles (Aphon, Skeith) as worldspaces of their own. He chooses the
-  square's position himself with the Atlas's Worldspace limit layer and confirms on the issue; nothing is built
-  before that. A move is always described to him as where the origin goes on the map, never as a shift of the
+- A move of the origin is always described to him as where the origin goes on the map, never as a shift of the
   province's numbers.
 
 ## 2026-11-30: the world's origin chosen, the isles as worldspaces of their own (owner, #111)
@@ -1266,12 +1166,8 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   isle the mainland is seen in the distance (distant land), and an invisible wall keeps the player from walking or
   swimming to it. Both isles are on the Argonia travel power.
 - The mainland has an invisible wall at the limit.
-- His note on two wrecks: the Brindle Gull (east) comes slightly closer to the coast; the Grey Heron (west, near
-  Aphon Isle) moves into Topal Bay inside the mainland's worldspace if the player reaches it from the mainland, and
-  stays with Aphon's worldspace if from the isle.
-- The story, quests, places and everything else the move or a place's move touches are reconciled in the same piece
-  of work, and the rebuild owed from #108 runs with it.
-- The Atlas's place maps are mended (they showed grey with a few icons).
+- The story, quests, places and everything else the move or a place's move touches are reconciled in the same piece of
+  work.
 - 2026-11-30 (story explorer note, MN03 "The quest, beat by beat"): A thing "meaning", "showing", "saying", "telling", "suggesting" or "proving" something is the same fault as
   personification, and it is also the trap of trying to be too concise. The owner's note on MN03: "'Jars by a hide
   mean' is a sort of pseudo-personification. AI seems to be obsessed with nouns performing verbs. It is also falling
@@ -1294,11 +1190,12 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 
 ## 2026-11-30: the new-art proposal is approved, with changes (owner, #94)
 
-- Approved: faction emblems; shop and trade signs; the Eye of Argonia; the tribes' signature weapons (claw, rapier,
-  halberd), with a record of each stand-in kept so we can switch back, and each measured against Skyrim's weapon
-  models so that it fits the hand and is held correctly (the glaive's pole read too thick to hold); the Argonian room
-  kit, to be used from now ("Sharing 13 interiors amongst 500 buildings is not going to feel very interesting for
-  the player"), merged with Project Tamriel's interior guides into how place drafting does interiors.
+- Approved: faction emblems; shop and trade signs (cell by cell held, sourced or made; a made mark comes from Fal
+  edited from the held piece, 2026-12-01); the Eye of Argonia; the tribes' signature weapons (claw, rapier, halberd),
+  with a record of each stand-in kept so we can switch back, and each measured against Skyrim's weapon models so that
+  it fits the hand and is held correctly (the glaive's pole read too thick to hold); the Argonian room kit, to be used
+  from now ("Sharing 13 interiors amongst 500 buildings is not going to feel very interesting for the player"), merged
+  with Project Tamriel's interior guides into how place drafting does interiors.
 - Approved for the point we need them, with the owner reminded by the work itself and never by his memory: the
   tailfall carvings (written into the "build everywhere else" phase); the root-overgrown Xanmeer pieces and the
   Root's chamber (tried when the first place that needs them is drafted, his judgement asked then).
@@ -1311,17 +1208,19 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 
 ## 2026-11-30: text, music, issues and place drafts (owner, #108, second reply)
 
-- Banned in all writing: a clause of who-says-what squeezed inside a noun phrase, as in "a town built around a Hist
-  its people say is asleep". It is awkward, it packs in too much, and it is overused. Say it in a variety of ways:
-  "According to the people who live there, the Hist around which the town is built has been asleep for [x years]",
-  or "The town is built around a sleeping Hist". It is "another example of agents trying to be too concise".
+- Banned in all writing: two nouns butting up against each other with the joining word left out, with any verb ("the
+  cow buffalo avoid", "the tree cats climb", "the temple people pray at"), including a clause of who-says-what
+  squeezed inside a noun phrase, as in "a town built around a Hist its people say is asleep" ("its people" being the
+  second noun). It is awkward, it packs in too much, and it is overused: "another example of agents trying to be too
+  concise". Say it in a variety of ways: "According to the people who live there, the Hist around which the town is
+  built has been asleep for [x years]", or "The town is built around a sleeping Hist". One rule covers both and
+  directs the writer to **varied** other constructions, shapes and ways of phrasing: "varied is important".
 - The text-writing rules apply to every text a person reads, not only in-game text: artefacts, plans, research
-  documents, issue posts. The lead and every sub-agent follow them while writing; no tokens are spent on a full
-  check and review of documents.
-- The owner is happy with the new music in the explorer.
+  documents, issue posts. The lead and every sub-agent follow them while writing; documents (plans, research, posts)
+  get no separate review pass, while place, region, culture and dialogue prose is reviewed by cheap reader agents,
+  never by the writer (2026-12-07).
+- The owner is happy with the new music in the explorer; every new piece avoids the high floaty reed flute and varies its lead (2026-12-07).
 - "Allow the compile check": a script compile check may be installed on the build machine (build packages there).
-- When work on an issue the owner opened is finished, the reply goes on that issue, section by section of his
-  request; a new issue is never opened for it (#115 should have been a reply on #108).
 - A place must give the player reasons to go into its buildings ("otherwise what's the point of having them?"):
   the balance of indoor and outdoor services, and of where people work, is measured in Skyrim and King of the
   Murkmire by kind of place and followed.
@@ -1334,21 +1233,15 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   on Ashgate Landing's dock; the weir and the crocodiles at Reed-Sill Weir).
 - A thing the story needs hidden is placed where the people of the place could not plainly see it and go to it: "if
   they could see it they would obviously just go and check it out and find the notes, not to mention get into a
-  fight". It is "further away and unseen from the main place".
+  fight". It is "further away and unseen from the main place": the minimum distance holds for every hostile or hidden
+  thing, and being out of sight is required only where the place's people, seeing the thing, would act on it (below).
 - This is a rule of place drafting from now on: "Drafters need to be intentionally thinking about this stuff and
   about spacing and the local semantic logic of it all."
 - Nothing of a place stands far under the ground (an evidence chest about 100 m underground at Teel-Fen Weir):
   checked at every place.
 - In the studio the owner must be able to see and move every quest person and quest thing of a place (the Unbound
   sap-takers, the note).
-- Helstrom's boat that clips another: dropped, or moved to the other side of the pier. Teel-Fen Weir's hide: beside
-  the other area of water to the west.
 - Work of his lost with the closed tablet tab is not chased further: he will check the places again.
-- 2026-11-30 (owner, in session, on the squeezed-clause rule): it is not only about "says". The fault is two nouns
-  butting up against each other with the joining word left out, with any verb: "the cow buffalo avoid", "the tree
-  cats climb", "the temple people pray at"; "a Hist its people say is asleep" is an extension of it, "its people"
-  being the second noun. One rule covers both, and it directs the writer to **varied** other constructions, shapes
-  and ways of phrasing: "varied is important".
 - 2026-11-30 (owner, in session, on hidden chests): "you decide what's best to do for us". Decided by the lead, for
   the owner to see: a merchant's stock chest is hidden under the floor or ground at the depth Skyrim uses (its own
   stand a median of about 2 m down outdoors, 9 m at most), never tens of metres; a chest of goods taken from the
@@ -1407,9 +1300,10 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   same and had the lane post itself; nothing recorded the separate points of an owner comment, so nothing showed which
   had been confirmed, and the inbox hook nagged only about unread words and missing acknowledgements.
 - The rule now: work from something he wrote on an issue is acknowledged, reported and confirmed on that issue, item
-  by item, in the ledger `docs/owner-items.jsonl` (`--item-add`, `--ack`, `--confirm`, `--items`; no status comments, 2026-12-08); an item
-  landed on main is confirmed there the same hour, unasked; a new issue only for a topic no open issue covers
-  (`--post` needs `--on N` or `--new-topic`); only the lead posts, a sub-agent returns the text and the issue number;
+  by item, in the ledger `docs/owner-items.jsonl` (`--item-add`, `--ack`, `--confirm`, `--items`; no status comments,
+  2026-12-08); an item landed on main is confirmed there the same hour, unasked; a new issue only for a topic no open
+  issue covers (`--post` needs `--on N` or `--new-topic`); only the lead posts, a sub-agent returns a few words
+  (verdict, item, sha or path) and puts the text and the issue number in a file or ledger for the lead (2026-12-07);
   the hook and `agent_stop.sh` refuse to let a done item go unconfirmed.
 
 ## 2026-12-01: painted art is judged beside Skyrim's own, by eye, on every round (#94)
@@ -1445,31 +1339,17 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   modern icon's style; the lead agreed a bar on wear and tone without asking whose hand and whose things they were.
 - The rule now: before any design is made the lead writes its brief himself: what the thing means to the people who
   make it, from the lore; how those people paint or carve, from the pieces we hold; each item's content checked for
-  sense in the marsh. The trade marks' brief is `docs/research/new-art/sign-design-brief.md`: glyphs in the held
-  disc's own hand, drawn as strokes, not generated pictures.
+  sense in the marsh. The trade marks' brief is `docs/research/new-art/sign-design-brief.md`: made marks come from Fal
+  edited from the held piece, then finished by hand (2026-12-01, below).
 
-## 2026-12-01: no trade sign is made; held signs only (in session)
+## 2026-12-01: trade signs are made by Fal with the held piece as the style reference (in session)
 
-- His words, on the stroke-drawn trade glyphs: "These are rubbish". Earlier the same day, of the generated pictures:
-  "something from flaticon for going in a PowerPoint presentation"; and before that: "Do we really need to generate
-  new signs for all of these anyway rather than use ones available from vanilla/tropical Skyrim/mods".
-- What was wrong: two opposite attempts (generated pictures, then hand-stroke glyphs) both fell well short of a game
-  artist's sign, and the lead kept iterating where the evidence said our making does not reach this bar.
-- The lead's decision, his to overturn: we make no trade sign. A place hangs a sign only where the table has a held
-  one that fits (the game's boards on the timber and Imperial places, Raven Rock's two trade banners at Archon, the
-  two held mod signs). Every other cell hangs nothing: a shop there is known by its goods, its keeper and its door's
-  name, as in Skyrim's strongholds and camps. A native Argonian marker returns only as a held or sourced piece made by
-  an artist. The faction banners continue (he called them improving), fitted to the cloth.
-
-## 2026-12-01: trade signs are made after all, by Fal with the held piece as the style reference (in session)
-
-- His words, overruling the lead's decision to make none: "No don't do that. Make the table that I asked you to make,
-  going through it cell by cell to get us to a list of what we actually need to make vs use held vs source. For those
-  we need to make, generate them with fal but use the held spiral design as the reference style image".
+- His words: "No don't do that. Make the table that I asked you to make, going through it cell by cell to get us to a
+  list of what we actually need to make vs use held vs source. For those we need to make, generate them with fal but
+  use the held spiral design as the reference style image".
 - The rule now: the table's cells decide held, sourced or made, cell by cell, as a list he can read; a made mark is
   generated with Fal from a reference style image of the held piece it joins (the woven disc's painted spiral for the
-  Argonian marks), never from a bare description and never drawn by a stroke script. The entry above this one is
-  withdrawn.
+  Argonian marks), never from a bare description and never drawn by a stroke script.
 
 ## 2026-12-01: signs and banners, the owner's choices (in session)
 
@@ -1483,12 +1363,15 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   decide case by case", and tried on the same model in Argonian materials ("crocodile skin, snakeskin, some sort of
   dried marsh plant weave, leather, or similar"); the lead picks the best one or more and how many kinds we keep.
 - **The hung sign's cross beam must meet the stilt** it hangs from.
-- **The nine faction banners are accepted**: "finalise and use them, get them in the asset index, make it so place
-  drafters will be aware of them (for swaps and as pieces etc)".
-- **The held inn board** (tankard, loaf and wheat) "is fine for imperial and timber inns if culturally appropriate
-  for the place, let place drafters decide case by case".
+- **The nine faction banners are final**: "finalise and use them, get them in the asset index, make it so place
+  drafters will be aware of them (for swaps and as pieces etc)", and then "I approve that final set of faction
+  banners!" (on tattered linen, with the Brethren's boat hook and the Lampbearers' lantern without rays); a change to
+  one is made only on his word.
+- **The held inn board** (tankard, loaf and wheat) "is fine for imperial and timber inns if culturally appropriate for
+  the place, let place drafters decide case by case"; a banner or board carried from a mod is in general replaced by
+  our own version on the held model (2026-12-07).
 - **The Company factor's sign** goes on the blank Imperial and timber board sign model, not a plank.
-- **The Morrowind-style Dunmer shop banners** are accepted "for where they are appropriate".
+- **The Morrowind-style Dunmer shop banners** are accepted "for where they are appropriate"; a banner carried from a mod is in general replaced by our own version on the held model (2026-12-07).
 
 ## 2026-12-01: drafters know the signs and banners, and use them by judgement (in session)
 
@@ -1500,8 +1383,9 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   how to use them)".
 - The rule: every sign and banner we hold or make (faction banners, Argonian disc marks, trade banners in leather,
   reed, crocodile and snakeskin, the Morrowind shop banners, the held inn and trade boards, the Company's board) is in
-  the piece index under plain words, and the place skills present them as a palette with what each is for; where,
-  when and how is the drafter's judgement, place by place. The skills give no list of permitted spots.
+  the piece index under plain words, and the place skills present them as a palette with what each is for; where, when
+  and how is the drafter's judgement, place by place. The skills give no list of permitted spots, except that a
+  faction banner hangs only for its own faction (2026-12-07).
 - Also ruled the same day: the smith's disc mark shows a knapped stone blade and its tool, not a leaf and flames;
   crocodile and snakeskin trade banners are kept, with a pale emblem painted over the pattern; the Brethren's second
   weapon is a plain-shafted boat hook; the Lampbearers' lantern has no rays; the Company's board keeps its dark ship,
@@ -1518,11 +1402,6 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - The rule: the skills set no default number and lean neither way. The drafter thinks about the place as a whole and
   at every scale and decides what it needs. A Skyrim comparator may be measured as a reference, never a quota, and no
   check counts signs.
-
-## 2026-12-01: the nine faction banners approved (in session)
-
-- His words, on the set with the Brethren's boat hook and the Lampbearers' lantern without rays, on tattered linen:
-  "I approve that final set of faction banners!" The nine are final; a change to one is made only on his word.
 
 ## 2026-12-01: writing: "but", no "nobody", nothing left open without its reason (#108)
 
@@ -1549,23 +1428,19 @@ hand.
 ## 2026-12-02: rulings from his walk of the six places (owner, #118)
 
 - Guards are not named: "It's actually surprisingly confusing having them have names rather than being called just
-  'guard'." They are called "Guard" (the names rule of 2026-12-07 says who else goes unnamed).
+  'guard'." They are called "Guard" (a town or city's guard shows "<Place> Guard" and a camp's shows who they are; the
+  names rule of 2026-12-07 says who else goes unnamed).
 - A new game starts at Ashgate Landing.
 - The Bosmer follower is dropped: "never heard of this before. Have no plans for this. Don't need it."
 - Ashgate's hold: the old Nordic banners stay down, and "something of ours" goes "in their place, for whoever owns
   the ship/the place", hung with fastenings that fit.
-- Signs and banners say what they are under the crosshair, as road signs do: "sap-seller", "Banner of The
-  Chainbreakers".
 - The main menu plays our Black Marsh Overture, not Skyrim's theme.
 
 ## 2026-12-02: the guards' outfit (lead's call on his #118 walk, corrected after his question)
 
-- The 24 November guard kit was chosen on purpose and stands: the Saxhleel bone-and-leather robe, boots, hood and
-  helmet, and the Saxhleel and bog-iron arms. Only the Saxhleel gloves are withdrawn, because the worn audit
-  proves them faulty (an env-mapped shape, and human-hand shapes tinted with skin) and flags nothing else in the
-  kit. The guards of the Saxhleel issue wear Karsh-Naal's Saxhleel Tribal Bracers in their place; Karsh-Naal's own
-  hide kit stays Karsh-Naal's. The audit cannot say which piece throws the grey planes, so nothing else is taken
-  away on a guess.
+The 24 November guard kit was chosen on purpose and stands: the Saxhleel bone-and-leather robe, boots, hood and
+  helmet, and the Saxhleel and bog-iron arms. Only a piece proven to throw the grey planes is put right or replaced;
+  the audit cannot say which piece does, so nothing is taken away on a guess.
 
 ## 2026-12-02: one world rebuild and redeploy at the end of the #118 work (owner, in session)
 
@@ -1589,11 +1464,9 @@ hand.
 
 - Ashgate Landing holds 8 people (gang-master, cook, six cutters), not 15, unless a quest needs one of the others:
   Skyrim's camps hold 6 to 11 and its villages at most 13. Helstrom's 110 stays, inside Skyrim's range for a city.
-- Unnamed: guards alone, shown by the place's guard name; everyone else is named (corrected by the owner on
-  2026-12-07: the unnamed list is the short one, guards among them).
+- Unnamed: guards, shown by the place's guard name, except one who leads the watch and anyone a quest names; everyone
+  else is named (owner, 2026-12-07).
 - Teel-Fen Weir's bedroll by the Hist moves to a hut's side; the Hist's ring is left to the minder.
-- The guards' outfit of 24 November (the An-Wamasu robe set and Saxhleel gloves) is withdrawn: only the guards who
-  wear it throw the charcoal-grey planes.
 - The market stall trader at Jal-Veesa gets a sign, as every trader and service does.
 - The lighting does NOT go back to Tropical Skyrim's sky and colour grade: the owner corrected this the same night
   (in session): he had later overruled Tropical Skyrim's look because it was not what he wanted, the attempts since
@@ -1611,10 +1484,6 @@ hand.
 - A change is done with everything it drags in: "do the cut, action anything that needs actioning as a result. Same
   for everything else in this session (sort the database, place record, anything else)". Ashgate Landing's cut to
   eight people is done whole, with the story database, the place record and his open studio sessions handled.
-- The guards' kit of 24 November was chosen deliberately and is not withdrawn: only a piece proven to throw the grey
-  planes is put right or replaced. This overrules the lead's call above.
-- One voice for every Argonian man and one for every Argonian woman "is still going to sound pretty bad": the lane
-  finds every fitting voice the load order and Nexus offer and spreads people over them.
 - The ways into Helstrom "really didn't feel intentionally designed... nothing like the quality of Bethesda's": a
   thorough designer's study of how Bethesda designs approaches, thresholds and main streets, then a design and
   implementation method of very high quality for Helstrom and every town and city after it. No agent walks in game
@@ -1665,8 +1534,9 @@ way in may be marked by a ceremonial or symbolic arch, if the piece fits the peo
 
 Later the same morning, on the still of the South Gate from 20 m: "Don't overcorrect on the arch for Helstrom btw,
 this image does look quite cool with the stockade if we can get a better arch." So Helstrom's South Gate keeps its
-stockade, banners and braziers; only the arch changes, for one that is not Nordic stone. The stockade's ends meet
-something (water, a bank, roots, a building), so that it is a barrier and the gate is a way through it.
+stockade and braziers; only the arch changes, for one that is not Nordic stone, and its banners are the ruler's (the
+Xeech-Leel's), never repurposed faction banners (2026-12-07). The stockade's ends meet something (water, a bank,
+roots, a building), so that it is a barrier and the gate is a way through it.
 
 ## 2026-12-03: the studio draws the game's grass and ground cover (owner, in session, #118)
 
@@ -1717,16 +1587,14 @@ include 'feel' and vibe checks)". "Do it as efficiently as possible, e.g. one 'w
 On the tick: "keep that up during that loop as well, as I can imagine it could very easily become inefficient or
 low quality by accident so you'll need to be really on it."
 
-On how the walks check: "don't drift into any blind script stuff as part of the checks, we want it to be
-hand-driven by agents throughout, the blind script checks have almost always been useless. Even the things ruling
-about what's visible in a capture, agents can do a lot of that themselves by judging the image."
-
 The rule, for this session's work on #118:
-- An item counts as delivered when an agent has walked to it in the deployed game and judged it by eye, with a
-  capture, on a walk sheet; feel is judged too and marked as the walker's impression.
+- An item counts as delivered when an agent has judged it by eye in the deployed game, from beside the thing (the
+  console moves the walker there; only the last few steps and the act are by play), with a capture, on a walk sheet;
+  feel is judged too and marked as the walker's impression.
 - A walk is a route that checks many items in one loaded game; the walker moves and sets the hour by console.
-- No scripted route, no automatic verdict on a capture, no pass computed from state where an eye can look. The
-  console reads only what the eye cannot see (a lock, an owner).
+- No scripted route, no automatic verdict on a capture, no pass computed from state where an eye can look. The console
+  also passes blocks, written on the row, and reads what the eye cannot see (a lock, an owner); dialogue and
+  directions are proven off the game.
 - Build-time records checks stay a gate on the build and are never evidence of delivery in the game.
 - The play machine is used only when the owner is not streaming.
 
@@ -1826,7 +1694,8 @@ would otherwise be my in game walks, as much as possible, and as efficiently as 
 play machine is updated and walked is the loop (Working with the owner, "The loop", 2026-12-07 and 2026-12-08).
 
 - **A fault is a row, and a re-check is one still.** Each fault is kept with the spot and heading it was seen from,
-  so its cure is checked by standing there again, never by walking the place again.
+  where the walker starts to re-check its cure with one still: it moves until the thing is framed, records the still
+  it judged by, and never walks the place again.
 - **Each fault class is caught earlier next time.** Whatever the game showed that a record or the studio could have
   shown gets a check there (a test, a place check, the studio drawing what the game draws), so the machine is kept
   for what only the game can show.
@@ -1891,19 +1760,17 @@ The owner, in session.
 
 - **Agent walks judge in 3D** (owner, in session, 2026-12-04): "are they looking at things from multiple angles and positions? … may be ruling things as faults when actually they're fine and just look wrong from one angle, and conversely some things may be fine from one angle but bad from another. They should use their judgment to decide how many stills (1 or more) from how many angles they need to judge properly in 3D." A flat sign needs one still; anything with depth is judged from at least two directions about 90 degrees apart, and once from low or above where height matters; a fault opens only when a second angle agrees; a cure is seen only when no angle shows it; a ledger row lists all its stills.
 - **Arriving on a ship's deck facing its mast is expected** (owner, in session, 2026-12-04): of Ashgate Landing's barge, where the player comes out of the hold facing the mainmast at arm's length with the hatch rail across the view: "This one is fine btw for coming out of the barge hold, it's what I'd expect to see". Such an arrival is not a fault (Ashgate F008 marked not-a-fault). The hold's own first view, a wall corner, stays open until seen fine from two angles.
-- **The clawed hide banner is the elders' house's sign, and only that** (owner, in session, 2026-12-04): of the hide banner with a clawed foot crest that hangs on the elders' hut in Jal-Veesa: "we should write down what it is for then and use it for that consistently". Written as one meaning in the sign table of the place-dressing skill: the sign of a tribe's elders' house (where the naheesh gather), on that building alone, in every native place. Uses elsewhere (the wardens' banners at the two outposts, the way-in and weir-head banners at outpost m11, the proving ground's test rig) are faults to re-hang with another piece. Grounded in story/lore/topics/material-culture.md (naheesh, the Root Talk); lore says naheesh are respected but not in power, so the house is where they gather, not a seat of rule. Rulings row `clawed-hide-banner-is-the-elders-house`; no machine rule (the rulings audit has ban and require rules on materials and words, not on a base).
 - **Walks and re-checks are hand-driven by an agent, never a blind script** (owner, in session, 2026-12-04): "don't drift into any blind script stuff as part of the checks, we want it to be hand-driven by agents throughout"; "walks must be agent hand-driven! And not done by blind script". The rule: no bulk or scripted still-taking in any check, re-checks included; a row's recorded stands are where the walking agent starts, and it moves and looks by hand between every still. The batch still-taker (tools/ingame/batch.py) was removed.
 - **A wall's texture is judged from where a walker sees the wall whole** (owner, #118, 2026-12-04): of Helstrom's Causeway Watch outside wall, which a walk row (F031) called a flat olive field printed with log-end discs: "this looks fine to me? The capture is just close up". A surface is never called flat or wrong from a close-up at a door; step back and look again before opening a row. Recorded in `newworld/places/helstrom/rulings.jsonl` (close-up-texture); F031 is not a fault.
 - **A place's story is not boring and is deep in its own lore** (owner, #119, 2026-12-04): of Helstrom's first city design: "in terms of the 'story' of Helstrom and its conflicts, it is boring and doesn't feel very lore consistent. Do a deeper dive into the lore and vibe of Helstrom as a place. Read our quest and story writing rules and skills. Read our main quest story overall ... Don't copy it for Helstrom's story, obviously, but it should be complementary." The rule: before a place's conflicts are written, its lore page, its region's and the topic pages are read whole, with the quest rules and the main plot; the story grows out of what the lore says of that place and no other, complements the main quest without copying it, and fits the buildings and people already planned so that changes are cheap. Helstrom's replanned story was withdrawn by the owner the next day and is a parked draft (the ruling of 2026-12-05 below).
 - **A place's most notable building is described inside** (owner, #119, 2026-12-04): of the same design: "It also says nothing about what's actually in the Xanmeer despite the fact that it will be the city's most notable building." The rule: a place's design says what is inside its most notable building, room by room, as a player meets it. Helstrom's Xanmeer is described as built in the city's design table (newworld/places/helstrom/design.md, row 45).
 - **Helstrom's central story and side quests are withdrawn for now** (owner, in session, 2026-12-05): "Helstrom: ditch the central tension and story for now. We will come back to it later, as well as side quests. Keep everything else that makes it feel alive but we will properly author its stories and quests further down the line". The rule: a place is built as a living place (its quarters, trades, hours, hearths, housing and things to find) without a central story or side quests of its own until the owner authors them; a drafted story is a parked draft, never the world's truth, a promise or a brief. Helstrom's parked draft is `story/design/quests/lines/helstrom.md`; its place notes, design table and promise list state none of it.
 - **The LOD is built once, at the very end** (owner, in session, 2026-12-05): "I also think there is little point in doing LOD until genuinely right at the end, i.e. once that done line is pretty much at the finish, because it is super slow and you will just have to keep redoing it every time something that has a distant model changes". The rule: no LOD build until the walks are done and place changes have stopped; one LOD at the very end; a stale LOD never holds a deploy or a walk. In the skill `world-lod` and docs/PLAN.md.
-- **Helstrom's Xanmeer is the city's seat, planned with the whole city** (owner, in session, 2026-12-05): "It feels like it should be an important seat of power building, or something other major thing like one of Vivec's cantons, and/or play some general important role in the lore of the city and in the player's journey/experience of the game (like the Jarl's seats in Skyrim). We will add side quests later but I want it integrated in the city properly from now"; "consider as part of the overall holistic city design ... perhaps the Toh-Reel Ka themselves should be based there rather than in some random mud huts". The rule: a city's great building is its seat, with people, hours and services, planned as part of the whole city's design (what moves to it and what that leaves); the plan is in newworld/places/helstrom/design.md, "The Xanmeer: the city's seat". The suggestion on the Toh-Reel-Ka is taken for the handler's work under her cover (the Tally Room) and not for anything that names the order; the main quest's meetings move there by the quest lane.
+- **Helstrom's Xanmeer is the city's seat, planned with the whole city** (owner, in session, 2026-12-05): "It feels like it should be an important seat of power building, or something other major thing like one of Vivec's cantons, and/or play some general important role in the lore of the city and in the player's journey/experience of the game (like the Jarl's seats in Skyrim). We will add side quests later but I want it integrated in the city properly from now"; "consider as part of the overall holistic city design ... perhaps the Toh-Reel Ka themselves should be based there rather than in some random mud huts". The rule: a city's great building is its seat, with people, hours and services, planned as part of the whole city's design (what moves to it and what that leaves); the plan is in newworld/places/helstrom/design.md, "The Xanmeer: the city's seat". The suggestion on the Toh-Reel-Ka is taken for the handler's work under her cover (the Runners' Room) and not for anything that names the order; the main quest's meetings move there by the quest lane.
 - **A village's sick Hist named in talk is sick in that village in the game** (owner, in session, 2026-12-05): of the planned later hearings in Helstrom's Xanmeer changing as the main quest's Hist sickness worsens: "the actual trees in the actual villages they say they are from will need to fall sick in game as well as the main quest progresses to fit with this. Bake this into the plan somewhere so it will get picked up without me remembering." The rule: any hearing, talk, rumour or journal line that names a village's sick Hist is true of the built game: that village's own tree is built as a sick state of that place, falls sick at the main-quest stage the line speaks from, and no line speaks before it. The schedule is `story/data/sick-hist-schedule.jsonl`; each such line is a row in `story/data/sick-hist-lines.jsonl`; `tools/places/sick_hist.py` (tested by `tools/tests/test_sick_hist.py`) fails on a break. In docs/phases/nw-10-implement-major-quests.md, the skills place-story, talk-write, dialogue-write and quest-write, and the parked Helstrom draft.
-- **This session's walks burn down known faults and record no new ones, bar the really broken** (owner, in session, 2026-12-05; scoped to this session's walks for #118, made standing by the 2026-12-07 amendment of "Burn down the known work"): "new decision for this session - stop recording new faults from the walks (unless something is *really* broken, like on the level of the huge charcoal grey planes issue from earlier, or the un-enterable houses or doors being off their doorways etc - keep recording those and adding to the pile). Focus on burning down and confirming the ones we know about. This will help with the time to completion". The rule: until this session ends, a walk records a new fault only when something is really broken (the huge charcoal grey planes, un-enterable houses, doors off their doorways); those are still recorded and added to the pile. All other walk effort goes to burning down and confirming the faults already known.
 - **Fog, mist and haze stay as they are, everywhere** (owner, in session, 2026-12-05): of Teel-Fen Weir's walk row F003, whose text called "white fog at midday" a fault: "The fog here is fine, it looks nicely like steamy jungle mist/humidity to me. I like the fog/mist/haze everywhere as it currently is". The rule: fog, mist and haze are never a fault in any place; none is recorded, cured or shown under a still to fix. The fog clause of F003 (the rest of the row, the flat green slab, the two people overlapping and the bare sand, stays open) is dropped from the progress page captions by `plain()` in `tools/newworld/stills.py`, which drops any clause naming fog, mist or haze.
-- **The proving ground's walk is the block proof, never its looks** (owner, in session, 2026-12-05): "don't worry about fixing the visuals for the proving ground as it is only a temporary place anyway. The walks at the proving ground I think should be about doing the proving itself right? I.e. running the in game test things to test out the quest blocks and connections? This should be hand driven by agents, with log outputs and in-game visuals inspected for results, looped until all the blocks work as you want them to so we can be confident that we can build quests out of them". The rule: The proving ground's looks are never fixed or walked (a temporary place); its walk is the block proof: an agent hand-drives each block's station in game, reads the logs and the screen for each result, and loops cure-and-retry until every block and connection passes. This supersedes any rule that makes hand checks never a gate, for this walk alone. Rows about how it looks (road paint, LOD, door names, dressing) are closed not-a-fault; rows about a block, a quest thing or a connection not working stay. In docs/design/blocks.md, block-test.md and agent-walks.md.
-- **Discs are for trades, banners for factions; no town has a mark of its own** (owner, in session, 2026-12-05): "I can confirm they *are* the spiral. We don't have specific markers or banners per town. Discs are for trade signs, banners are for factions (and some banners for trade signs too)." Of the two spiral discs on Jal-Veesa's north gate, placed as the town's mark. The rule: a woven disc is a trade's sign, hung at that trade's door or stall; a banner is a faction's, hung where that faction holds the ground (some banners are trade signs too); no disc or banner is placed as a town's or place's own mark; the held spiral disc (`ArgonianLakeHouse.esl:000010`) stands for no trade and is not hung. Place-dressing "Banners and signs" and town-approaches say so.
+- **The proving ground's looks are never fixed or walked** (owner, in session, 2026-12-05): "don't worry about fixing the visuals for the proving ground as it is only a temporary place anyway. The walks at the proving ground I think should be about doing the proving itself right? I.e. running the in game test things to test out the quest blocks and connections? This should be hand driven by agents, with log outputs and in-game visuals inspected for results, looped until all the blocks work as you want them to so we can be confident that we can build quests out of them". The rule: The proving ground's looks are never fixed or walked (a temporary place); a station is made only to narrow down a fault a quest walk found and could not explain (2026-12-07), and an agent hand-drives that station in game, reads the logs and the screen for each result, and loops cure-and-retry until it passes. A hand check is never a gate. Rows about how it looks (road paint, LOD, door names, dressing) are closed not-a-fault; rows about a block, a quest thing or a connection not working stay. In docs/design/blocks.md, block-test.md and agent-walks.md.
+- **Discs are for trades, banners for factions; no town has a mark of its own** (owner, in session, 2026-12-05): "I can confirm they *are* the spiral. We don't have specific markers or banners per town. Discs are for trade signs, banners are for factions (and some banners for trade signs too)." Of the two spiral discs on Jal-Veesa's north gate, placed as the town's mark. The rule: a woven disc is a trade's sign, hung at that trade's door or stall; a banner is a faction's, hung where that faction runs the place (some banners are trade signs too); no disc or banner is placed as a town's or place's own mark; the held spiral disc (`ArgonianLakeHouse.esl:000010`) stands for no trade and is not hung. Place-dressing "Banners and signs" and town-approaches say so.
 - **A walkway end over a sand heap takes a short plank steps piece; the ground stays** (owner, in session, 2026-12-05): of Jal-Veesa's walk row F022: "on jal veesa and the sand heap issue - it is actually fine as it is basically. And the bench next to it. Just add a short plank steps piece leading up onto the walkway (sunk in the ground so it's top edge snaps cleanly onto the deck). Do the same for this sort of thing in future too". Where ground meets a walkway or deck end, a short plank steps piece of the place's own kit is sunk so its top edge meets the deck; the ground is not regraded for it.
 - **A small banner or cloth sign hanging flat on a wall is fine** (owner, in session, 2026-12-05): of a walk-film frame captioned "The town's gate marks are easy to find now, but the elders' banner on the upper walk is still a small dark cloth flat on a wall that you only see face on. That part of the banner fault is still open." (a hut wall with a small cloth sign hanging flat beside a door): "Re this, this kind of thing is fine". The lead's reading: a small banner or cloth sign hanging flat on a wall is fine and is not a fault; no row, caption or cure names its size, darkness or flatness. Jal-Veesa F026 is not-a-fault; the elders' banner rehung on a rod today stays. Indexed as S-small-flat-banner-is-fine; every place in `newworld/places/rulings.jsonl`.
 - **No second paper playtest after dialogue; written lines are checked against their intents** (owner, session, 2026-12-05): of the paper playtest after a quest's dialogue is written: "It's not necessary. The playtest has already been done with the gist of the dialogue in, so as long as the written dialogue delivers what the gist intended, then this will be fine". The rule: the paper playtest runs on the designed record, whose topics' intents stand for their lines (moment 1), and on the built plugin (moment 3); there is no playtest of the written dialogue. In its place a reader who is not the writer checks every topic's written lines against the topic's intent and the facts the stage's information plan needs the player to learn there, one row per topic (topic, intent, delivered yes or no, what is missing); a "no" goes back to the writer. In the skills quest-system, quest-playtest and dialogue-write, and in story/design/owner-bar.md.
@@ -1917,29 +1784,10 @@ The owner, in session.
 - **Lanes land themselves; landing rebuilds nothing; main is checked after** (owner, #117, 2026-12-05): "'Landing' has been the bottleneck before as well … It's always just to do with bad process. You really need to sort this out. You have my clearance to do absolutely whatever is necessary, including overturning earlier rules or rulings related to process, to clear this bottleneck." A lane lands with `tooling/land.sh` once its lane check is green; no queue; `tooling/main_check.sh` checks main after. Overrules the earlier rules that the lead lands lanes one at a time through a queue and that a landing builds or checks places.
 - **At each projection tick the lead finds and removes whatever holds the done line flat** (owner, in session, 2026-12-05): "on each of the 2 hourly time measurement and estimation ticks, after the calculations have been done, look at the data behind the 'done' line. If it is not going up as it should be (e.g. it's been flat or very slowly rising), figure out why, identify the bottleneck and fix it. I was doing this job before (e.g. when I asked you to overhaul the 'landing' bottleneck). I want you to do it for me now. Do not guess. You have complete authority to totally overhaul or rewrite any test suites, gates, deploy process, landing processes or any other process equivalents to those things. You know the outcomes I want, those remain the same". The rule: at every two-hourly projection tick the lead, after recomputing, reads the done counts and hours per category in `docs/projection-history.jsonl` against the rows two and four hours back; where done is flat or rising slowly it finds the cause by measurement (never a guess), names the one bottleneck with its numbers, and replaces the process at its root in that tick, with full authority over test suites, gates, the deploy process and landing; it also checks that finished work is being counted. The cron and its prompt are in `tooling/projection-tick.md`. Indexed as F-projection-tick-fixes-flat-done.
 
-- **2026-12-05, a proof is keyed by what the game runs (decided by the lead for the owner under his order of
-  2026-12-05, his to overrule).** His order: "complete authority to totally overhaul or rewrite any test suites,
-  gates... or any other process equivalents... the outcomes I want remain the same", and, unattended, "make decisions
-  for me". The ruling that a quest is built only from proven shapes stands whole: a shape is proven only by a hand
-  walk of exactly the records and scripts the game runs. What changes is how "changed" is found: a builder or generic-script change returns to its station only the shapes whose built records or attached scripts it changed. A proof keeps
-  the hash of its station's built records in the walked plugin and of each generic script they attach, and the walked
-  plugin's sha; a proof made before is re-keyed only from the very plugin file that was walked, while it is kept.
-- **2026-12-06, a proof holds across a uniform change a walk has exercised (decided by the lead for the owner under
-  the same order of 2026-12-05, his to overrule).** A station's proof holds across a builder change when its built
-  records differ from the records it was walked on only in fields that a station hand-walked on the new build has
-  exercised, and it attaches the same generic scripts, unchanged. `python3 -m tools.questform proven --rekey-by-diff
-  <plugin>` diffs each station's records field by field (record type and field, as `NPC_.SNAM`, a person's factions)
-  between the kept plugin it was walked on and the new one, and carries the proof over only then; any other change
-  sends the station to be walked. A hand walk names the fields it exercised (`proven --hand <station> --fields
-  NPC_.SNAM,NPC_.ACBS.template ...`). First use: the builder's law cure (every new person's factions written on its
-  own record) was walked at pg01, pg02, pg08 and pg13 and carried to the other stations by the diff. The rulings it
-  leans against, named for the owner: a shape proven only by a hand walk of exactly the records the game runs (above),
-  and no pass computed from state in a check.
-- **Nesh-Deeka keeps the city's runners, in the Runners' Room** (owner, in session, 2026-12-05): of her cover as the assembly's tally-keeper in the Tally Room, "AI agents seem to be obsessed with bureaucracy and tallies and roles… It is not at all black marsh in vibe"; to the lead's proposal that she keep the city's runners, "Yes to the Runner Room thing. She'll need some dialogue topics you can ask about as well, for her to either uphold the cover story (if you haven't gotten to her in the main quest yet) or explain the 'Runner Room' name and cover story to you if you have joined the toh-reel-kah." The rule: her cover is keeper of the city's runners (who carry word and small loads between Helstrom and the towns) in the Runners' Room behind the Xanmeer's throne, said so everywhere; her topics, shown by gate on Toh-Reel-Ka membership, uphold the cover before the player joins and explain the name and the cover after. In story/design/owner-bar.md (Writing: not bureaucratic), Helstrom's rulings.jsonl and MN05.
-- **The opening offers one topic at a time** (owner, session, 2026-12-05): "Okeeh initial new game topics first needs to just be the one about your name, then your trade, then unlock the others". The rule: at a new game Okeeh offers only the name topic, which opens the character menu; then only the trade topic and its answers; once the trade is picked, her other topics (Where am I, Who are you, the Owing, a Hist, Jal-Veesa) open, by the quest form's gates on MN01's stages. The lead's reading, labelled as his: a first conversation that sets the character up offers one topic at a time. In story/design/owner-bar.md (People and talk) and MN01. Superseded in part (owner, chat, 2026-12-07): "it should just come up with the race picker and face and body creation screen first, like normal, but then not ask you for your name, and then you only get named when you speak to Okeeh": the race, face and body screen comes at the new game with no name asked, and Okeeh's name topic opens the name entry alone.
+- **Nesh-Deeka is in charge of the city's runners, in the Runners' Room** (owner, in session, 2026-12-05): of her cover as the assembly's tally-keeper in the Tally Room, "AI agents seem to be obsessed with bureaucracy and tallies and roles… It is not at all black marsh in vibe"; to the lead's proposal that she be in charge of the city's runners, "Yes to the Runner Room thing. She'll need some dialogue topics you can ask about as well, for her to either uphold the cover story (if you haven't gotten to her in the main quest yet) or explain the 'Runner Room' name and cover story to you if you have joined the toh-reel-kah." The rule: her cover is being in charge of the city's runners (who carry word and small loads between Helstrom and the towns) in the Runners' Room behind the Xanmeer's throne, said so everywhere; her topics, shown by gate on Toh-Reel-Ka membership, uphold the cover before the player joins and explain the name and the cover after. In story/design/owner-bar.md (Writing: not bureaucratic), Helstrom's rulings.jsonl and MN05.
+- **The opening offers one topic at a time** (owner, session, 2026-12-05): "Okeeh initial new game topics first needs to just be the one about your name, then your trade, then unlock the others". The rule: at a new game the race, face and body screen comes first with no name asked, and Okeeh then offers only the name topic, which opens the name entry alone; then only the trade topic and its answers; once the trade is picked, her other topics (Where am I, Who are you, the Owing, a Hist, Jal-Veesa) open, by the quest form's gates on MN01's stages. The lead's reading, labelled as his: a first conversation that sets the character up offers one topic at a time. In story/design/owner-bar.md (People and talk) and MN01. His words (chat, 2026-12-07): "it should just come up with the race picker and face and body creation screen first, like normal, but then not ask you for your name, and then you only get named when you speak to Okeeh".
 - **The world's plants are a fixed base beside the ground** (the lead, for the owner under his order of 2026-12-05 to make decisions for him, his to overrule; 2026-12-06): his words on plant edits, "it would be madness to re-place everything else", and his rule for the ground, "a fixed base, never regenerated unless the owner asks, every change a local patch". A change to the road verges re-placed every plant of the province on 2026-12-06 and moved 756 of the 1,436 world plants round Helstrom. The rule: the placement as it stood at 00:22 that night is pinned with the ground (`newworld/sources/ground_base.json`); the `place` stage never runs again unless he asks; a changed placement rule reaches the world only in the cells a row of `newworld/sources/flora_patches.jsonl` names, by the `flora-patch` stage, which prints each cell's things kept, added and removed before it writes. In the world-build skill.
 - **A creature's borrowed race is a fault only where it is really jarring** (owner, in session, 2026-12-06): of the Black Marsh crocodiles, "they are basically reskins of wolves - they run around and move like wolves and even bark and howl like them"; then "They're only a problem if the behaviour and sounds will be really jarring like with the crocodiles. If the behaviour and sounds look and sound enough like the animal then it's fine", and "Don't bring me nexus candidates just sort it all out yourself." The rule: a mod's creature that wears a vanilla race is judged by whether that race's gait and voice are really jarring for the animal; a jarring one is replaced by a proper version in a mod we hold, else by our own record change (a fitting vanilla race, or its sounds swapped or silenced), a new mod only by the normal sourcing rules; the fine ones go on the ecology check's allow list (`BORROWED_RACE_ALLOWED`, tools/newworld/ecology/anim_audit.py) with a one-line reason; no candidate lists for him. Done 2026-12-06: crocodile and wamasu (wolf race), marsh turtle and haj mota (mammoth race), tree viper (chaurus race) moved to Here There Be Monsters' own-race creatures; lizards (skeever), big cats (sabre cat), forest spiders (frostbite spider) and forest guardians (flame atronach) kept.
-- **The opening's spells come from our magic plan** (owner, in session, 2026-12-06): "The spells you get for naming magic skills or choosing a profession for magic skills in the opening: these should ideally be low level spells from our magic plan - I.e. not just generic 'flames' and healing or whatever, but from the list of more Argonian relevant magics that we've authored. Part of immersing you in the world immediately". The rule: Each school's opening spell (MN01, a trade or a named magic skill; newworld/story/data/opening-school-spells.yaml) is the magic plan's native Novice spell of that school where the plan authors or adopts one (Sludge for Destruction, Conjure Mudcrab for Conjuration), never a generic Skyrim spell when a plan spell fits; where the plan has no native Novice spell of a school, Skyrim's novice spell on the plan's native list stands, with the reason in the table. Alteration (Oakflesh), Illusion (Clairvoyance) and Restoration (Healing) keep Skyrim's, as the plan has no native Novice spell of its own there (Swift Swim and Water Walking are Apprentice and Adept); Sparks stays Dralin's tome.
 - **Out of the barge hold at Ashgate the first person met is Dralin** (owner, in session via the lead, 2026-12-06): "Ashgate - looks like the first thing you see when you come out of the hold is hara jeel. That makes it seem like they should be part of the opening, but they're not, they're a random side character, so they should be somewhere else. The first person you should encounter after leaving the hold should be Dralin." Done: Dralin Uveran's day stop from 9 to 15 is on the landing at the jetty's land end, where MN01 already sets his speaks-first spot, and his afternoon from 15 to 19 is by his hut, where the road scene with Naa-wulm plays. Hara-Jeel's day stop stays aboard (she sleeps in the hold, and a ship's people keep to their side of the gangway) but moves from the deck between the hold door and the gangway to the bow, behind a player who steps out facing the gangway.
 - **No quest creatures by Ashgate's landing** (owner, in session, 2026-12-06): of main quest 1's two mudcrabs on the river bank below the landing and its young crocodile, "Yeah just edit this out and leave the mudcrabs and crocodile further away (which I think was already done) so you don't get attacked in the camp or by the landing". The rule: MN01 places no creature of its own at Ashgate Landing (outpost-m13-m65); its cast, placements, the place's promise and its record's dangers note no longer name them; the world's wild creatures are the only ones about, and none stands where it can reach the camp, the landing or anyone on them. In Ashgate's rulings.jsonl and MN01.
 - **The opening's spells come from our magic plan** (owner, in session, 2026-12-06): "The spells you get for naming magic skills or choosing a profession for magic skills in the opening: these should ideally be low level spells from our magic plan - I.e. not just generic 'flames' and healing or whatever, but from the list of more Argonian relevant magics that we've authored. Part of immersing you in the world immediately". The rule: Each school's opening spell (MN01, a trade or a named magic skill; newworld/story/data/opening-school-spells.yaml) is the magic plan's native Novice spell of that school where the plan authors or adopts one (Sludge for Destruction, Conjure Mudcrab for Conjuration), never a generic Skyrim spell when a plan spell fits; where the plan has no native Novice spell of a school, Skyrim's novice spell on the plan's native list stands, with the reason in the table. Alteration takes Lesser Swift Swim, the Novice step authored of the plan's native water line (Swift Swim is Apprentice); Illusion (Clairvoyance) and Restoration (Healing) keep Skyrim's, which are on the plan's native lists at Novice; Sparks stays Dralin's tome.
@@ -1947,21 +1795,21 @@ The owner, in session.
 - **Whoever would take the initiative leads** (owner, session, 2026-12-06): "Dralin's 'talk first' greeting seems to just say 'yes, Sera' then give you a topic for 'I came off the barge'. This feels odd. If someone is talking first to you then they should be leading the conversation. He should recognise you and be talking to you, not waiting for you to prompt him and tell him you came from the barge. generally, people who you would expect to be taking the initiative in the conversation (through quests or sometimes for other reasons I guess) should do so". The rule: Whoever the player expects to take the initiative leads: a person who speaks first says their own opening line (they know the player and say what they came to say) as the start topic of a Blocking branch, never copied as a topic the player starts or under a greeting (speaks-first-leads); anyone else who leads (one who sent for the player, one the player is brought before, a guard who stops them, one reacting to what the player did) opens with a greeting gated to that stage, which the player's first prompt answers. In story/design/owner-bar.md (People and talk), quest-form.md, blocks.md, quest-write and MN01, MN02, MN04.
 - **Quest topics head the menu** (from the owner's walk of MN02, reported by the lead, 2026-12-06): (walk of MN02, reported by the lead) quest topics listed after the four place topics, so the menu must be scrolled to find them. The rule: A quest's topics head the dialogue menu: quest topics at topic priority 60, place talk and rumours at 40, as Skyrim's quest-line topics (50 to 99) sit above its town talk (30 to 40). In quest-form.md.
 - **Hostile guards attack on sight** (owner, session, 2026-12-06, of MN04 at Karsh-Naal Camp): "They should attack on sight. If they 'see you at the pouch' it means you were sneaking and then have been seen. I.e. they attack on sight: they couldn't see you, then they do, then they attack you." Nothing changes in the camp or the quest; MN04's record and walk plan say it so.
-- **Guards never speak of a Jarl** (owner, chat, 2026-12-06): "I noticed guards saying 'by order of the Jarl, stop right there'". The rule: Our guards never speak Skyrim's guard talk: no Jarl, hold, Thane or Skyrim. Their arrest exchange and shouts are our own (ArgoniaNWPlaces CrimeTalk, as Dragonborn gives Solstheim's guards their own quest and dialogue faction), worded by the place's law: native places the Owing under the elders, foreign places the Archwardens' cells; guards are never in GuardDialogueFaction nor of a GuardVoiceTypes voice; the place check (guard_talk_problems) and tools/tests/test_arrest_talk.py fail otherwise.
-- **Quests can be finished by directions alone** (owner, chat, 2026-12-06): "Throughout, it must be theoretically possible to complete all quests by following people's directions (which should get recorded in the journal), plus standard wayfinding things like road signs and in-game fast travel network, rather than just blindly following the quest markers. [...] when you're sent somewhere the quest giver just needs to tell you how to get there (if it's far away this should include fast travel option - like boat from X to y then to z then follow the road north etc - and an on-foot option), and for that to be recorded in your journal, and to be correct against the actual game/world. [...] the location you're going to could be a dialogue topic with other relevant people who you might expect to know about the place, so you can get supplementary directions from them too. [...] some initial quest-giver directions could be like 'ask around in stormhold for rumours of a cave nearby. You may need to grease some palms' [...] Earlier rulings about Morrowind style directions still stand." The rule: every stage that sends the player to another place carries `sends`, told by the giver and written in the journal (a way on foot; for a far place the travel network's way too), measured true against the world by `tools/questform/directions.py`; a compass word along a named road is fine anywhere; markers stay ([quest-form](design/quest-form.md), "Directions").
+- **Guards never speak of a Jarl** (owner, chat, 2026-12-06): "I noticed guards saying 'by order of the Jarl, stop right there'". The rule: Our guards never speak Skyrim's guard talk: no Jarl, hold, Thane or Skyrim. Their arrest exchange and shouts are our own (ArgoniaNWPlaces CrimeTalk, as Dragonborn gives Solstheim's guards their own quest and dialogue faction), worded by the place's law (the guards belong to whoever rules the place, and their lines and whom they answer to follow from it, 2026-12-07): native places the Owing under the elders, foreign places the Archwardens' cells; guards are never in GuardDialogueFaction nor of a GuardVoiceTypes voice; the place check (guard_talk_problems) and tools/tests/test_arrest_talk.py fail otherwise.
+- **Quests can be finished by directions alone** (owner, chat, 2026-12-06): "Throughout, it must be theoretically possible to complete all quests by following people's directions (which should get recorded in the journal), plus standard wayfinding things like road signs and in-game fast travel network, rather than just blindly following the quest markers. [...] when you're sent somewhere the quest giver just needs to tell you how to get there (if it's far away this should include fast travel option - like boat from X to y then to z then follow the road north etc - and an on-foot option), and for that to be recorded in your journal, and to be correct against the actual game/world. [...] the location you're going to could be a dialogue topic with other relevant people who you might expect to know about the place, so you can get supplementary directions from them too. [...] some initial quest-giver directions could be like 'ask around in stormhold for rumours of a cave nearby. You may need to grease some palms' [...] Earlier rulings about Morrowind style directions still stand." The rule: every stage that sends the player to another place carries `sends`, told by the giver and written in the journal (a way on foot unless the line says why the player takes only the travel route; for a far place the travel network's way too), checked on paper by agents against the world's data, never walked in the game and never judged by a tool; a compass point is a broad brushstroke, alone only for something close; markers stay ([quest-form](design/quest-form.md), "Directions").
 - **Ask around for a place** (owner, chat, 2026-12-06, same message): people who would know a quest's destination hold a topic about it with their own directions; a giver may name a town to ask in, where several people hint and tell on a Speech check or a bribe, the telling written in the journal ([blocks](design/blocks.md), "Ask around").
-- **Player settings for markers, fast travel and cities** (owner, chat, 2026-12-06, #118): "Find out if there is some inbuilt setting for toggling quest markers on/off. Same for map-based fast travel. If not, implement one for each so I can try it out. ... The 8 major cities should be marked on the map from the start so you've got something to aim for, but also give me a setting to turn that off as well (I guess these should be 'MCM' settings or something? I'm not sure, you decide". The rule: the MCM page "Argonia" (MCM Helper, quest ARG_Settings) has three switches: quest markers (compass, map and floating; the compass itself stays), map fast travel (paid passages such as boats work either way) and the eight major cities on the map (Archon, Blackrose, Gideon, Helstrom, Lilmoth, Soulrest, Stormhold, Thorn: shown from the start, fast travel only once found, as Skyrim shows its hold capitals). Defaults: all on. A quest still gives a marker for every stage; the switch is the player's choice to hide them.
+- **Player settings for markers, fast travel and cities** (owner, chat, 2026-12-06, #118): "Find out if there is some inbuilt setting for toggling quest markers on/off. Same for map-based fast travel. If not, implement one for each so I can try it out. ... The 8 major cities should be marked on the map from the start so you've got something to aim for, but also give me a setting to turn that off as well (I guess these should be 'MCM' settings or something? I'm not sure, you decide". The rule: the MCM page "Argonia" (MCM Helper, quest ARG_Settings) has four switches, the compass bar (off by default, below) being the fourth: quest markers (compass, map and floating; the compass itself stays), map fast travel (paid passages such as boats work either way) and the eight major cities on the map (Archon, Blackrose, Gideon, Helstrom, Lilmoth, Soulrest, Stormhold, Thorn: shown from the start, fast travel only once found, as Skyrim shows its hold capitals). Defaults: all on except the compass bar. A quest still gives a marker for every stage; the switch is the player's choice to hide them.
 - **The compass bar starts off; a small dial shows the facing** (owner, chat, 2026-12-06, #118; the later ruling over "the compass is back on" of the walk of 2026-11-07): "I am planning for us to turn the top-of-screen compass bar off entirely in the HUD settings btw so make the game start for me with that as default. Are there any mods or anything in settings for base game or one of our existing mods for just a minimal compass type thing just to show what direction you're facing (in terms of compass directions)? That would be useful". The rule: the game starts with the compass bar off (the prefs stack.ps1 lays, and the Argonia page's fourth switch "Compass bar", default off). Neither the base game nor a mod we held had a heading-only readout, so Simple Compass Hud Widget (Dylbill, Nexus 66178, with Dylbills Papyrus Functions) shows a small dial whose needle gives the facing. Quest markers still show on the map and over the target.
 - **One command puts the work on the play machine; plain words for it** (owner, chat, 2026-12-06): "the language is annoying. 'A seal that lays whole' sounds like a seal laying an egg! Use plainer English." `tooling/update_play_machine.sh` builds what changed on main, checks it and copies it onto the machine in order, or changes nothing and names the faults; when it is run is the loop (2026-12-07, below). People read "the checked game files", "update the play machine" and "the game files check", never coined nouns ([process-history](design/process-history.md)).
-- **Work is delivered and walked by agents; the path is designed once, in plain English** (owner, chat, 2026-12-06): "I don't care how you do it, what I care is that you deliver work and get it walked by agents on the play machine. I don't want that held up by any bad patterns or processes. Sort it out. It still looks like a weird patchwork to me. Don't be afraid to design again from the ground up." And: "I never know what build, land, lay, stage, deploy etc any of that I don't know what it means, use plain English for everything." The path from a finished change to an agent walking it is one design ([process-history](design/process-history.md), at its top), with nothing a person must start or wait on by hand, and every word a person reads is plain English with no coined process nouns.
+- **Work is delivered and walked by agents; the path is designed once, in plain English** (owner, chat, 2026-12-06): "I don't care how you do it, what I care is that you deliver work and get it walked by agents on the play machine. I don't want that held up by any bad patterns or processes. Sort it out. It still looks like a weird patchwork to me. Don't be afraid to design again from the ground up." The path from a finished change to an agent walking it is one design ([process-history](design/process-history.md), at its top), with nothing a person must start or wait on by hand, and every word a person reads is plain English with no coined process nouns.
 - **Never "names" as a verb of saying** (owner, chat, 2026-12-06): "ai agents overuse 'names', as in 'names the fault' or 'names the antagonist' or 'the villain is named' or using name in various other ways like this. Should use a variety of different constructions to express these sentiments instead." Never use "names", "named" or "naming" as the verb for saying, listing or pointing to something ("names the fault", "names the antagonist", "the villain is named", "named in the record"). Use a variety of other constructions, and vary them from one sentence to the next: says which, tells you who, points to, lists, shows, gives, calls it, introduces, mentions. A character having a name ("her name is Tsaxi-Rei", "a boatman named Aweeta") is fine; the tic is the verb. Prose linter B27 warns. Recorded in [owner-bar](../story/design/owner-bar.md), "Writing"; lint B27.
 - **Plain English for everything the owner reads; no process words** (owner, chat, 2026-12-06): "I never know what build, land, lay, stage, deploy etc any of that I don't know what it means, use plain English for everything." In anything the owner reads (issue posts, plans, reports, documents, in-game text), use plain English for everything: the process words build, land, lay, stage, deploy, seal, gate, lane and preflight are replaced by what happens, in plain words ("put onto the play machine" for deploy; "checked and added to the main copy" for land; "the part of the world that was changed" for lane). He does not know what these words mean. Prose linter B28 warns, run with --owner-facing, and owner_inbox.py runs it on every post and comment. Recorded in [owner-bar](../story/design/owner-bar.md), "Writing"; lint B28.
-- **Say "the game files", never "the build"** (owner, chat, 2026-12-06): "I don't know what 'the build' is either." In everything a person reads, "the build", "the checked build" and "the build check" become "the game files", "the checked game files" and "the game files check" ("the game files were made and checked", "making the game files stopped on a fault", "update the play machine"). Script names, flags and state paths keep their names. This replaces the wording of the 2026-12-06 ruling that said "the checked build" and "the build check". Prose linter B28 now says so; recorded in [owner-bar](../story/design/owner-bar.md), "Writing".
+- **Say "the game files", never "the build"** (owner, chat, 2026-12-06): "I don't know what 'the build' is either." In everything a person reads, "the build", "the checked build" and "the build check" become "the game files", "the checked game files" and "the game files check" ("the game files were made and checked", "making the game files stopped on a fault", "update the play machine"). Script names, flags and state paths keep their names. Prose linter B28 now says so; recorded in [owner-bar](../story/design/owner-bar.md), "Writing".
 - **Quest walks carry the places' owed checks** (owner, chat, 2026-12-06): "Quest walks can do incidental place checks as well btw if there are any owed - they are walking in the places after all, and taking stills, so they might as well be checked for anything else they usefully can be at the same time. Just more efficient." Before a quest walk, each place on its route has its `STATE.md` in-game list and open fault rows read; those stills are taken on the way and recorded against the place's rows, and the walk queue entry lists the places (docs/design/agent-walks.md, "A quest's walk").
 - **Agents know up front what their change is tested on** (owner, chat, 2026-12-06): "No set of game files has passed its test since 09:19?? ... That would be a crazy long time for nothing to pass. How do we give agents what they need to know up front so they can design their work to work first time rather than failing tests later and then finding out?" Agents are told before they start what their change will be tested on, by kind of change, in one plain sentence each with its one command (docs/design/what-your-change-is-tested-on.md); every red found only after a change reaches main becomes, the same day, a sentence on that page and a check an agent can run on its own change first.
 - **Every red fixed teaches a skill** (owner, chat, 2026-12-08): "every time we have a test red and fix it, a skill should be updated to tell future agents how to prevent that red from happening in the first place so we avoid them in future." The rule: whoever fixes a test red also writes, in the skill that owns that kind of work, the clean-recipe line that would have kept the red from happening; a red found only after the change reached main is also a sentence on docs/design/what-your-change-is-tested-on.md with a check an agent can run first (2026-12-06, above).
 - **Directions said in many shapes** (owner, chat, 2026-12-06, reading the directions of MN03 to MN05): "I can see a writing issue straight away - overuse of the 'a good walk'/'a fair walk' format. This is like the problem we had with 'I'm to' earlier. We need to have a wider variety of different ways of expressing this, not just one or two all of the same shape (and don't just swap for one other thing because then that will be overused instead). Check Morrowind and Skyrim for inspiration and phrases." The rule: Directions are said in many shapes, as Bethesda's givers say them: mostly by landmark and leg, distance words the exception; no one shape of saying distance or route is overused across a quest line or a place's people (a lint cap measured from Morrowind's own spread), and a replaced phrase is not swapped for one other.
-- **Directions follow the journey as walked** (owner, chat, 2026-12-06, reading the directions of MN03 to MN05): "Agreed that these clearly need more landmarks. I am pretty sure I would miss it if I were just told 'a good walk east'. We need to be referencing specific landmarks and thinking through the journey step by step as the player will make it." The rule: Directions are written from the journey as walked, step by step: the leaving point, each turn or decision, what the walker crosses and passes in order (bridges, fords, streams and which way they run, forks and signposts, travel stops, built places in sight and the side of the road or water they stand on), and the arriving landmark; only drafted places and what the world itself shows are named.
+- **Directions follow the journey as walked** (owner, chat, 2026-12-06, reading the directions of MN03 to MN05): "Agreed that these clearly need more landmarks. I am pretty sure I would miss it if I were just told 'a good walk east'. We need to be referencing specific landmarks and thinking through the journey step by step as the player will make it." The rule: Directions are written from the journey as walked, step by step: the leaving point, each turn or decision, what the walker crosses and passes in order (bridges, fords, streams and which way they run, forks and signposts, travel stops, built places in sight and the side of the road or water they stand on), and the arriving landmark; an undrafted place may be named as a landmark where it will be a good one (the entry on undrafted places).
 - **The first trip to Helstrom is by rootworm only** (owner, chat, 2026-12-06, reading the directions of MN03 to MN05): "For the first Helstrom visit in the main quest, they shouldn't tell you the on foot directions, they should just tell you to take the rootworm because the overland route is too dangerous for you right now." The rule: The first trip to Helstrom in the main quest is told as the rootworm only, with the reason that the overland way is too dangerous for the player yet; a send may have a travel route only when its line says why (this replaces the rule that every send also tells a way on foot, where the two differ).
 - **A named person is a topic of the place's people** (owner, chat, 2026-12-06, reading the directions of MN03 to MN05): "When you've been given a specific person's name in a quest and told they're in a place (e.g. Helstrom), we should make it so that most people in that place have that person's name as one of their general topics and will tell you what they know about them and give you directions to them (or something could also say they don't know, if we would expect that [person] not to know, but generally most should, to help you find them)." The rule: When a stage sends the player to a named person at a place, most of that place's talkers have that person's name as a topic while the stage holds, each telling what they would know of them and the way to them inside the place, in their own words; a few, where it fits who they are, say they do not know; unnamed crowd people give the shortest pointing answer in the place's voice; checked by count per place and the building and way told existing.
 - **Routes pieced together; a minor place by its major place** (owner, chat, 2026-12-06, reading the directions of MN03 to MN05): "'No road and no boat or rootworm link the whole way' - that rings alarm bells for me. It shouldn't only have options for 'fast travel whole way', 'road whole way', or off road walk. It should be able to piece together directions from a combination of things. E.g. road south to x, then from there a boat to y, then a boat to z, then ask around (or then walk east until you hit a river, then follow the river south, etc) that sort of thing, whatever combination makes most sense. When going to minor places near more major places (e.g. a cave near a city, a ruin near a town) I'd expect generally they'd direct you to the more major place and tell you to ask around (and we'd then need to make it so people in that place can give you directions). [...] we want variety with this remember, like sometimes you should have to speech/bribe people to get local directions, etc. I guess that's part of quest authoring." The rule: Routes are pieced together from whatever makes most sense: roads, boats, rootworms, rivers or coasts to follow, and walks between; a minor place near a major one is reached by sending the player to the major place and asking around there, where its people give the last stretch; some local directions need Speech or a bribe, varied across a quest line by the author.
@@ -1971,28 +1819,26 @@ The owner, in session.
 - **The next places in main-quest order** (owner, chat, 2026-12-06): "For the next slice of places, record in the plan that we want them to be done in the order you would get to them through the main quest following the directions (walking or fast travel or a combination), including if you were just passing through." The rule: The next slice of places is drafted in the order a player reaches or passes them through the main quest following its directions, on foot, by travel or both.
 - **A way out is told so it can be picked out** (owner, chat, 2026-12-06, on Heem-Jasa's line): "Should say which road the Ushaan Camp road is as well - is it north, east, south, west? How will I know which one it is? Is there a sign? Consider this for all such directions." The rule: a road, gate, path or street is told with the side of the place it leaves from or the landmark beside it, and its signpost; a road relied on with no sign there is a signpost owed.
 - **One way out per route** (owner, chat, 2026-12-06): "That sentence doesn't make sense to me. Do we have others like it too? Need rules about this. (on "Leave by the walks off the north road and follow the road south")" The rule: A route leaves by one way out, told so the player can pick it out; never a second road named by compass as a waypoint in the same leg. Each leg is one road, walk or path, from what he sees to what he reaches.
-- **Signs and roads do not act** (owner, chat, 2026-12-06): "'the signpost's arm for Teel-Fen Weir shows the way' breaks the personification rule." The rule: A sign, signpost, arm, banner, road, street, lane or walk never acts (shows, points, leads, brings, takes you): the player takes the arm marked Teel-Fen Weir, walks the lane to the square. Lint B01.
+- **Signs and roads do not act** (owner, chat, 2026-12-06): "'the signpost's arm for Teel-Fen Weir shows the way' breaks the personification rule." The rule: A sign, signpost, arm, banner, road, street, lane or walk never acts (shows, points, leads, brings, takes you), nor does a hall, building, town or place do a person's act, though a body of people (the elders, a council, the Legion) may (2026-12-07): the player takes the arm marked Teel-Fen Weir, walks the lane to the square. Lint B01.
 - **No tag by negation** (owner, chat, 2026-12-06): "'You will go by the rootworm and no other way' - 'and no other way' is sort of annoying here for some reason, and I think I would find that shape of followup annoying everywhere so figure out a rule against it in the writing rules." The rule: No emphatic tag by negation after a statement ("and no other way", "and nothing else", "and no one else", "and not before"): say the thing once. Lint B29.
 - **A street is pointed out, not named** (owner, chat, 2026-12-06): "Directions in Helstrom - how would the player know which one market street is, or which way is 'up'? Same for 'climb the main street to its very head'. Same for asking about keel-ra, player wouldn't know which one market street is or hist road." The rule: A street's name is never the instruction: say what the player sees where he stands (what stands at its mouth, whether it climbs, what it runs toward, left or right at a junction he is walking through); the name may follow once it is pointed out; up, head or top only with uphill or downhill said where the slope is plain.
-- **Keep stays capped in directions too** (owner, chat, 2026-12-06): "'Nesh-Deeka keeps the city's runners' - breaks the 'overuse of keeps' rule, check the rules." The rule: The cap on keep for running or occupying a place holds in directions and find-person lines too: say what the person does there (sends the runners, runs the lodge, works the stall); Nesh-Deeka's title, keeper of the city's runners, is used sparingly.
 - **Left or right when the way climbs** (owner, chat, 2026-12-06): "'and follow it uphill' wouldn't hurt to say if you're turning right or left to do this." The rule: Where a line turns the player onto a way uphill or downhill, it says whether he turns left or right to do it, from the way he is walking.
-- **A response is a line or two on screen** (owner, chat, 2026-12-06): "Remember with all of these in the dialogue display they should be split so there's only ever a couple of lines on screen at once, like Skyrim does." The rule: Every response shows as a line or two on screen: no sentence over 150 characters, and sentences packed into responses no longer than Skyrim's usual (median 64, nine in ten under 120); a long sentence is split by the writer, since the builder cuts only at sentence ends.
+- **A response is a line or two on screen** (owner, chat, 2026-12-06): "Remember with all of these in the dialogue display they should be split so there's only ever a couple of lines on screen at once, like Skyrim does." The rule: Every response shows as a line or two on screen, within the limits of the next entry but one.
 - **What a giver mentions can be asked about** (owner, chat, 2026-12-06): "she should then have a dialogue topic added for you to ask about what the rootworm is, and she should tell you (and she gives 25 gold for the fare at that point)" The rule: A giver who mentions a thing the player cannot yet know (the rootworm) gets a topic to ask what it is, answered by her; a giver who sends the player by a paid travel gives its fare. MN04: Vosh-Leera's How do I get to Helstrom? becomes What is the rootworm?, and she gives 25 gold for the fare (the hundred for the work stays).
 - **Street name signs case by case** (owner, chat, 2026-12-06): "Actually no to street signs in helstrom ... I don't think it fits the vibe of Helstrom, which is more organic and mysterious. We could have them in the more 'organised' cities like Gideon and Archon; place drafters should decide case by case based on what their place is supposed to feel like." The rule: Street name signs inside a place are the drafter's call by what the place should feel like: none in Helstrom (organic, mysterious); they may stand in ordered cities such as Gideon and Archon. Junction signposts on the world's roads are not affected.
 - **Helstrom's local map shows door names** (owner, chat, 2026-12-06): "Yes to checking that the game's local map works in Helstrom as Skyrim's does (door markers show each trader's and hall's name). No written guide to the city: that's corny." The rule: Helstrom's in-game list carries a check that the local map shows each trader's and hall's door marker by name, as Skyrim's cities do; no written guide to a city is made.
-- **Keeps for a charge, in the lint** (owner, chat, 2026-12-06): "'Keeps' overuse should have already been in the rules, check it." The rule: Keeps, keeper and minds for a person's charge or trade are capped as keep for a place: say what the person does; keeper of the city's runners stands as Nesh-Deeka's cover, used sparingly. Lint B31.
 - **A term is explained the first time** (owner, chat, 2026-12-06): "Nesh-Deeka is in charge of the city's runners, who carry the elders' word out to the towns. (approved rewrite)" The rule: The first telling of a term the player cannot know (the city's runners, the Owing, root-herald, Sedge-Wardens) explains it in a clause.
-- **Responses packed to Skyrim's measure** (owner, chat, 2026-12-06): "count how Skyrim does it. Yours looks a little shorter than necessary. Presumably we will have some automated tool for this when doing it properly." The rule: The builder packs whole sentences into responses within 120 characters (Skyrim's 90th percentile of 44,470 responses), never cuts a sentence; one sentence may run to 150 (its 99th percentile); the writer writes plain sentences, never breaks by hand.
+- **Responses packed to Skyrim's measure** (owner, chat, 2026-12-06): "count how Skyrim does it. Yours looks a little shorter than necessary. Presumably we will have some automated tool for this when doing it properly." The rule: The builder packs whole sentences into responses within 120 characters (Skyrim's 90th percentile of 44,470 responses), never cuts a sentence; one sentence may run to 150 (its 99th percentile); the writer writes plain sentences, rewrites an over-long sentence as two sentences, and never breaks one by hand.
 - **MN04's rootworm text approved** (owner, chat, 2026-12-06): "With the above sorted, approve, and update all relevant skills accordingly" The rule: MN04: Vosh-Leera's Helstrom report and her What is the rootworm? answer are the owner's approved text, applied as written; she gives the hundred and twenty-five more for the fare.
-- **Keep only literally** (owner, chat, 2026-12-06): "That 'keeps' rule is too narrow then. It should ban any figurative use of 'keeps' like that. For me, I'd only really ever use it for things like 'he keeps his wine in the cellar', like that quite literal use of it. Or 'she keeps her dagger close by'. That meaning. No others." The rule: Keep, keeps, kept, keeping and keeper only for literally storing or holding a thing somewhere; every other use is out (a charge or trade, keeper of, keeps watch, keeps to, keep on past, keep east). Nesh-Deeka is in charge of the city's runners. Lint B31 flags every use; the writer or reader passes the literal ones. Our documents' prose too.
-- **Hold only literally** (owner, chat, 2026-12-06): "Same for the 'holds'/'hold' rule, as a verb only use 'hold' in literal contexts. Perhaps very occasionally things like 'hold the line' are ok, or established idioms like 'hold your tongue' or 'hold yourself back' or whatever, but never as a general purpose figurative use like 'a crocodile holds the eastern shore' or any of that nonsense." The rule: Hold, holds, held, holding as a verb only for literally holding a thing (hand, container) or a set idiom used rarely; never occupying, ruling, believing, containing in the abstract or lasting. Lint B32 flags every use; the writer or reader passes the literal ones and the idioms. Our documents' prose too.
+- **Keep only literally** (owner, chat, 2026-12-06): "That 'keeps' rule is too narrow then. It should ban any figurative use of 'keeps' like that. For me, I'd only really ever use it for things like 'he keeps his wine in the cellar', like that quite literal use of it. Or 'she keeps her dagger close by'. That meaning. No others." The rule: Keep, keeps, kept, keeping and keeper only for literally storing or holding a thing somewhere; every other use is out (a charge or trade, keeper of, keeps watch, keeps to, keep on past, keep east). Nesh-Deeka is in charge of the city's runners. Lint B31 flags every use as a pointer, and a reader agent judges the literal ones from the figurative. Our documents' prose too.
+- **Hold only literally** (owner, chat, 2026-12-06): "Same for the 'holds'/'hold' rule, as a verb only use 'hold' in literal contexts. Perhaps very occasionally things like 'hold the line' are ok, or established idioms like 'hold your tongue' or 'hold yourself back' or whatever, but never as a general purpose figurative use like 'a crocodile holds the eastern shore' or any of that nonsense." The rule: Hold, holds, held, holding as a verb only for literally holding a thing (hand, container) or a set idiom used rarely; never occupying, ruling, believing, containing in the abstract or lasting. Lint B32 flags every use as a pointer, and a reader agent judges the literal ones and the idioms from the figurative. Our documents' prose too.
 - **Burn down the known work; a failed cure is the same work** (owner, chat, 2026-12-06 and 2026-12-07): "Like 50 or 60 items of new work turned up in the last few hours, according to the graph. Let's stop finding new faults and focus on burning down the known ones. If a 'fix'/cure is delivered but then it hasn't worked in game, that's not new work, it's the same work as before."
 
 "Add no *new* work unless it is something that stops a player going on or looks very visually broken (on the same level of 'broken' as e.g. doors not attached to buildings, things substantially sunk in the ground or hovering in the air when they're not supposed to, people clipping through each other or walking through walls, obvious visual artefacts/bugs like the earlier 'screen blocking charcoal grey planes' issue). A fix that fails in the game is not new work, it reopens its own item - this includes if a fix has technically been delivered but the goal of the original item still has not been met (e.g. for an item like 'can't get into building', if you added a door but the door was found to be in the wrong place or badly seated then that should reopen the item not be new work, as the intent of the original item was to have a correctly implemented entrance to the building). Feed each walk's lessons into the skills, obeying the rules about updating skills per Claude.md. When doing so, decide whether it will be most sensible/efficient to add to an existing skill or to break a skill into >1 sub-skills, per our skills network/system approach." (owner, /goal, chat, 2026-12-07) Work burns down the known pile: walks prove owed items and do not hunt for new faults; a cure that fails in game reopens its own pile item (`work_status.py reopen <id> --evidence <why>`, with --redo when the cure must be made again; `faults add` reopens the ledger's own row), never a new item; an ask that is the same work as an earlier one is merged into it (`work_status.py merge`). A walk adds a new item only for something that stops a player going on or is plainly visually broken (a door not attached to its building, a thing sunk in the ground or hovering, people clipping through each other or walking through walls, an obvious artefact such as the grey planes that blocked the screen). A cure that fails in game, or was delivered but leaves the original item's intent unmet (a door added but in the wrong place or badly seated, for an item about getting into a building), reopens its own item and is never new work: the item is judged by its intent. Each walk's lessons go into the skill that owns the step; when a skill has grown past one job it is split into sub-skills the map routes to, instead of appended to.
 - **Directions are never walked in the game** (owner, chat, 2026-12-07): "I'm not sure about getting an agent to walk the directions that people give you in-game. I just think that harness will be too buggy in itself. I'm happy with the on-paper checks we've already done ... checking the directions against the world data. That is the case for everything to do with directions going forward. Don't make an agent walk them." The check of directions is the paper one: the author follows each way against the world's data and a fresh quest-reviewer follows it leg by leg. Written into quest-write, quest-review, quest-build, dialogue-write, talk-write and quests-on-a-world.
-- **The quest walk is the block proof; a station only narrows down a fault** (owner, chat, 2026-12-07, asked; the lead's decision on his lean): "if we're walking quests in the game anyway, then do we really need the proving ground at all? Aren't we kind of duplicating if we're testing something in the proving ground and then testing it on the actual quest as well? Why not just test it on the quest?" A proving-ground station is made only to narrow down a fault a quest walk found and could not explain. A shape counts as proven when a station or a quest walk has passed using it (`proven --quest-walk`); nothing refuses a quest for a shape no station has walked. The open station items left the work pile (`work_status.py drop`); station pg24 folds into quest MN04's walk. This ends the 2026-12-05 rule that the proving-ground walk is the block proof, for every station but one made to narrow down a fault.
+- **The quest walk is the block proof; a station only narrows down a fault** (owner, chat, 2026-12-07, asked; the lead's decision on his lean): "if we're walking quests in the game anyway, then do we really need the proving ground at all? Aren't we kind of duplicating if we're testing something in the proving ground and then testing it on the actual quest as well? Why not just test it on the quest?" A proving-ground station is made only to narrow down a fault a quest walk found and could not explain. A shape counts as proven when a station or a quest walk has passed using it (`proven --quest-walk`); nothing refuses a quest for a shape no station has walked. The open station items left the work pile (`work_status.py drop`); station pg24 folds into quest MN04's walk.
 - **Messages are a few words** (owner, chat, 2026-12-07): "Literally just put one or two tokens as a placeholder. I'm not reading these. Apply this rule to all subagents as well. It should override all other rules about message styles." The lead's and every subagent's return is a few words: verdict, item, sha or path; a shortfall is the word SHORT and its item; details live in ledgers and files. Text the owner does read (issue posts, owner checks) stays full plain English.
-- **Whether a way exists on foot is never judged in the game** (owner, chat, 2026-12-07): "Beware of this shape of thing going forward (walk agents claiming something is unreachable on foot just because they can't find a way to it), they are not reliable sources of evidence for that kind of check and other tools should be used instead. That's why I want them to mostly move around by console. Make this hold going forward." Also: "I explicitly do not want these 'walk' agents to actually do more than a few steps of walking around as they are notoriously bad at route finding." The rule: an agent in the game moves by console to beside the thing and does only the last few steps and the act itself (E, talk, pick, fight) by play; whether a way exists on foot is settled by the place's walking mesh and the collision floor under it (`python -m tools.places reach`, probe --mesh, playwalk); a fault of the kind "cannot reach / blocked / no way to" is recorded, and a place changed for it, only with that measurement (`faults add --route-evidence`). Stands in CLAUDE.md, the agent definitions, place-walk and its pointers, tick.md and lead-guidance.md.
+- **Whether a way exists on foot is never judged in the game** (owner, chat, 2026-12-07): "Beware of this shape of thing going forward (walk agents claiming something is unreachable on foot just because they can't find a way to it), they are not reliable sources of evidence for that kind of check and other tools should be used instead. That's why I want them to mostly move around by console. Make this hold going forward." Also: "I explicitly do not want these 'walk' agents to actually do more than a few steps of walking around as they are notoriously bad at route finding." The rule: an agent in the game moves by console to beside the thing and does only the last few steps and the act itself (E, talk, pick, fight) by play; whether a way exists on foot is settled by the place's walking mesh and the collision floor under it (`python -m tools.places reach`, probe --mesh, playwalk); a fault of the kind "cannot reach / blocked / no way to" is recorded, and a place changed for it, only with that measurement (`faults add --route-evidence`); a blocker is also recorded as a fault row passed by console with the command written (`faults add --forced`), and the walker goes on to check what is behind it. Stands in CLAUDE.md, the agent definitions, place-walk and its pointers, tick.md and lead-guidance.md.
 - **A quest walk goes through the whole quest, forcing past blocks** (owner, chat, 2026-12-07): "I think they should be trying to go through the whole quest, and if they come to a non-blocking fault, record it on a list. If they come to a blocking fault, then unblock it by doing set stage or something with the console else or whatever, so that they can move past the block and get the quest to the state that it needs to be for the next bit, and then continue from there, so that they can go through the whole thing or as much of it as possible and write down all the faults, blocking and non-blocking, that they find, then get those fixed, then rewalk, then repeat." Every quest walk runs start to end: a fault that does not block is listed and the walk goes on; a block is listed, passed by console (setstage, startquest, additem, moveto) with each forcing written down and the state it set (walkfilm forced), and the walk goes on from that state; the hand-back is one list of every fault, blocking or not, and of what was forced; the faults are fixed and the quest walked again, until a walk reaches its end with nothing forced (walkfilm result). A forced walk proves nothing it forced past.
 - **Each quest is walked alone, with its seam** (owner, chat, 2026-12-07): "We should be testing each quest one at a time, including that there's seams between them, i.e. that it starts the next one. We don't need something to walk through all of them sequentially, because ... when we're then testing the final quest, it's going to have to run through the whole 50-hour game." A quest is walked alone: a new game, the console sets the state it starts from (tools.questform.startstate: the earlier quests' stages that start it, the things it expects held), the walk runs from its first stage to its end and stops once the next quest is seen started; a walk after a cure goes by console straight to the cured stage; never one walk through several quests.
 - **Only owed quests are walked** (owner, chat, 2026-12-07): "don't order walks that aren't owed. So if 3 and 4 are owed, fine, run 3 and 4 back-to-back, but don't run 1, 2, 3, and 4. Or if just 4 is owed, just run 4." Only owed quests are walked; owed quests that follow one another may be walked back to back by one walker in one game; an earlier quest is never walked to reach a later one: the console sets the start state.
@@ -2000,23 +1846,20 @@ The owner, in session.
 - **Each place's people are cast to a race mix worked out from the lore** (owner, chat, 2026-12-07): "In our place records, data, place drafting skills (and any other relevant skills), do we have anything about logically deriving/estimating local demographics (from lore, lore extrapolation, and any other sensible sources) and using that to plan who the NPCs should be and their races? ... I want this to be intentionally designed and delivered place by place when we get to each of them. Current places are fine so far. Across our province in total we should have all 10 races represented, in sensible proportions for each region and each place." And, on the province tally: "This is ok as a safety net but I'd prefer for us to focus more on getting the bottom-up approach right so that we get the diversity in naturally, then the tally is just a count afterwards for reporting." And: "how are their source characters chosen, surely that's relevant?" Who lives in a place, by race, is designed bottom-up and place by place: each region's shares of the ten races are reasoned from the lore and its places (newworld/sources/demographics/regions.json); each place's record carries its demographics, written when it is researched (counts summing to its population, a reason for every race but the Argonians, from its region's shares scaled by its kind and then its own facts); its people are cast to them when it is drafted, race and sex first, and each person's source actor is found for the race and sex cast (draft.people_from; demographics actors); the draft check fails a race more than a whole person off its count without a recorded stray. The province tally is a count for reporting; no check fails on it and no race is put into a place to fill a count. The places drafted before 2026-12-07 stand as built, counted (basis as-built). The method is story/design/world/92-demographics.md; the recipes are place-research (write it), place-plan (a source whose people can serve it) and place-people (cast to it).
 - **A place walk forces past its blocks** (owner, chat, 2026-12-07): "With the place checks, a bit like with the quest check walks... if an agent hits a blocker, then it stops checking the things behind the blocker there and moves on... I would expect it to use the console to get in and complete its checks of that place, rather than wait until the door is fixed to then go do them. That way we will gather more of the things that need fixing at once, and then be able to fix them as a batch... This is not restricted narrowly to just this door situation. It's anything of this shape where checking a bunch of stuff about an area or a building or a location or people or whatever inside a place has an in-game blocker at some point. It shouldn't stop there. It should use the console to overcome the blocker if it can, and then test the rest of things about that specific location and continue with its checks. Basically doing as much of what is owed as is possible, using the console to overcome blockers where necessary, if it can." A place walk's blocker is a fault row, passed by console with the command written on the row (faults add --forced); everything owed behind it is checked in the same turn; a forced look is never a row's seen; the rows are cured as one batch (place-walk, "A block on the way").
 - **The time-left chart counts only what agents do and check; a made fix counts as fixed, ready to check** (owner, chat, 2026-12-07): "We're only testing things that we've shipped/fixed right? So either they don't need to be looked at, in which case you can take them out of the pile, or they are checks of something we've built/fixed, in which case they should be counted in the 'fixed, ready to check' pile." and "this chart should only be for things agents are doing and checking for me." The rule: an open piece of work whose every step before the look in the game is done (an ask finished in the shared copy, a place's dialogue made into game files, a quest made with every fault of its walk cured, a cured fault row, an owner item whose fault rows are all cured or whose fix is recorded) counts as fixed, ready to check; one with a fix still owed is the gap, listed by name under the chart ("No fix started yet", `tooling/projection.py --gap`); the owner's own confirmations are not counted anywhere on the page. All derived from the ledgers (tooling/projection.py, tooling/work_pile.json `check` and `faults`).
-- **Nothing known sits with nobody on it; parallel work is as much as the machine sensibly bears, measured** (owner, chat, 2026-12-07): "'About 20 were real fixes nobody was working on' - don't allow this going forward, actively manage what we're doing in parallel and do as much as you *sensibly* can at once, managing memory and CPU actively as relevant, considering any sequencing/dependency issues, and anything else you think you should manage as the delivery lead. Do not use arbitrary caps (e.g. for how many things happen at once for memory reasons)." The rule: at every tick the lead runs `python3 tooling/projection.py --gap` and starts an agent on every item with no fix started and no agent, unless a stated dependency or a resource limit measured then (`free -g`, `uptime`, `python3 -m tools.places.heavy_lock status`) stops it; no fixed count of agents or jobs anywhere: heavy steps and the look daemon are admitted by measured memory (tools/places/heavy_lock.py, tooling/heavy), test runs and headless renders by measured processor room (tools/cpu_room.py).
+- **Nothing known sits with nobody on it; parallel work is as much as the machine sensibly bears, measured** (owner, chat, 2026-12-07): "'About 20 were real fixes nobody was working on' - don't allow this going forward, actively manage what we're doing in parallel and do as much as you *sensibly* can at once, managing memory and CPU actively as relevant, considering any sequencing/dependency issues, and anything else you think you should manage as the delivery lead. Do not use arbitrary caps (e.g. for how many things happen at once for memory reasons)." Then (owner, chat, 2026-12-08): "instead of having like one agent per task or whatever, I want you to have one agent per set of tasks that are in some way sensible to do together. So we can have bigger batches being done all at once without having to have more agent sessions in parallel. The Opus 5.5 agents are more than capable of having lots of tasks given to them and deciding their own sensible sequencing and everything." The rule: nothing known sits with nobody on it, and work is grouped: one agent per set of tasks sensible to do together (a place, the quests, the talk, the process), given the whole set at once to sequence for itself; a new card of its kind goes to that agent, not a new one. At every tick the lead runs `python3 tooling/projection.py --gap` and gives each card nobody has to the agent whose set it belongs to, or starts an agent for a new set, unless a stated dependency or a resource limit measured then (`free -g`, `uptime`, `python3 -m tools.places.heavy_lock status`) stops it; no fixed count of agents or jobs anywhere: heavy steps and the look daemon are admitted by measured memory (tools/places/heavy_lock.py, tooling/heavy), test runs and headless renders by measured processor room (tools/cpu_room.py).
 - **One play machine, for good** (owner, chat, 2026-12-07): "We will only ever have one play machine, close that." The rule: there is one play machine; a second one is never proposed, planned or costed, and the question is closed.
 - **Every travel route goes both ways for the same fare** (owner, chat, 2026-12-07): "all fast travel routes (including but not only rootworms) should be two-way, so there needs to be a person in Helstrom who can send you back again for the same fare. Like with morrowind's silt striders." The rule: every boat, coach and rootworm route is a pair, with an operator at each end who sends the player back for the same fare, as Morrowind's silt striders do; a ride comes up at the destination's stop beside its operator (its `<place>.ARRIVAL<MODE>` heading marker), as Skyrim's carriages land beside the stables. The network fails a route with no return (tools/newworld/travel.py) and the place build a stop with nobody serving it.
 - **Agent walks in first person** (owner, chat, 2026-12-07): "agent walks should largely be in first person though just to make the camera clearer, but they can switch to third and back for judging certain things if they want to." Agent walks are taken in first person (walk_ready.sh sets it once the game is loaded, whatever the game's default view); third person only to judge something that needs it (the player's body or gear, a door, a tight room), then back (place-walk, "The camera").
 - **One session checks everything** (owner, chat, 2026-12-07): "can't a single walk generally check pretty much everything on the 'waiting to be checked' list all in one walk? I don't really see why not, unless there are any things in it that require a fresh new game, but that could still be done by the single agent as part of its hand-driving work rather than having to keep starting new sessions/walks?" One session on the play machine checks every card whose fix is in its game files, from one list (python3 -m tools.ingame.walklist): cards needing a fresh new game first, together, in one new game; then place by place; then each quest whole, start to end, from its own start state. No separate walks or starts per place or quest; each card is marked seen or reopened as judged.
 - **The walker judges its stands and its order; one film cut by place** (owner, chat, 2026-12-07): "Agent hand-driven walks - the agent should also reason about their 'stands' as they go, and adjust/move/change coordinates etc if the initial stand doesn't quite capture/frame what they need it to, then take the stills from where they judge to be the best position(s). Don't restrict them too much, give them guidance but also freedom to make judgements for themselves about how to drive. Also, make sensible decisions about the order to check the cards in on the walks, to maximise efficiency. Film the whole thing and cut it by place for the purposes of the video files on the artifact." A recorded or planned stand is a starting suggestion, never a constraint: the walker moves, turns, steps back or goes round until the thing is framed and takes the still where it judges best; the still it judges by is what the row records, and no check ties a still to a stand's coordinates. The list's order is a suggestion the walker changes as it goes. The session is filmed whole and cut by place and by quest (a chapter at each walklist begin or walkfilm mark); each place's and quest's film on the pages is made from its chapters.
 - **The loop** (owner, chat, 2026-12-07, restated 2026-12-08): "Focus on getting everything fixed, then all of it on the play machine correctly (you must root cause and deal with any test issues slowing or preventing that step), then all of it walked and tickets either kept open or marked done; then repeat. That's the loop from here, with the play machine off when it's not needed to save money. Then when everything is confirmed done, then you do the final closing tickets (Lod etc)". On 2026-12-08: "the loop from here is that you fix everything, THEN AFTER THAT put everything on the play machine, then walk everything", and of a tool that refused an update while closing cards stood open: "Don't do this. This will make you do the end-of-chain stuff before the next update as well, which I still don't want. Just get rid of this refusal." The rule: fix every known item; only then one update of the play machine (`tooling/update_play_machine.sh`; any test or tool fault slowing or stopping it found at its root and cured); then one session walks all of it and each card is kept open or marked done; repeat. The play machine is off between; nothing starts it for part of a batch. Never an early or partial update, never a freeze of fixes to get one. No tool refuses an update, and the closing steps (LOD and the other final tickets) never stand in front of one: they come once, when everything is confirmed done.
-- **People always hostile need no dialogue and no talk check** (owner, chat, 2026-12-07): "people designed to always be hostile … don't need dialogue and don't need it checked." A person built to be hostile always (people.jsonl aggression aggressive, with no way to turn friendly) needs no dialogue, and the walk's talk cards and talk checks leave them out by the records; one hostile by default who turns friendly on joining a faction (a person row's friendly_on_join) has dialogue for the friendly state and is checked in that state only.
 - **The build machine stays its size** (owner, chat, 2026-12-07): "I will not increase the size of the build machine" The build VM stays the size it is; never propose resizing it again; throughput is won by ordering work, measured admission and removing waste.
 - **A place feels like it belongs to whoever runs it** (owner, chat, 2026-12-07): "All relevant skills need to be updated to make it so that each place will 'feel' like it belongs to the faction that runs/owns it (if there is a faction that runs/owns it, that is, there isn't always, and sometimes there are multiple, who each have more or less influence in different areas of a city) - in terms of banners, dialogue, what guards say, how faction members treat you (depending on your faction membership and facitonal rivalries and friendships), possibly *some* of (or a selection of) the local quest hooks (for when we come back later to build minor quests) and in any other major ways that skyrim does the same thing. I think we already have some stuff covered like regional and local gear tables and so on." Added the same day: (a) "'talk about the ruler' should be logically derived from/linked to who the speaker is. In any given place, there will be a range of people with different feelings about the rulers, just like in Morrowind and Skyrim, which should fit with each individual person's faction (if they have one), backstory, trade, personality, and lot in life. Get this in the relevant skill(s) too." (b) "ways in which the place feels owned by the faction - this must include who the NPCs are too. Does Helstrom actually *have* members/officials of the Xeech-Leel there? It is their main seat after all, so do we have their leaders and senior to mid-ranking officials there? I'm pretty sure our story and possible place records already roughly records where each faction is represented and how strongly; place drafters and NPC implementation should use this (through relevant skills) to author, design and implement appropriate faction members in the place they are building." (c) "only rework Helstrom and Jal-Veesa, the other places are small enough for it to not really be required (I don't think skyrim has much in the way of place ownership and banners etc for small places does it?). Rework them in whatever the lightest touch way is that will achieve the outcome I want." (d), of who owns and may enter what, and service by membership: "those should be fairly minor faction-based perks, rather than a city-wide thing, otherwise that will be very frustrating (and several factions like the Xeech-Leel can't be joined anyway). Pretty sure we already discussed that somewhere when designing the factions." The rule: A place feels like it belongs to whoever runs it, sized to its kind: a city or a town shows its runner (none, one, or several bodies each stronger in its own quarter or hall) by its banners, its guards and what they say, its people (the runner's members and officials in the rank and number its strength there calls for), how members greet the player by the player's membership and the factions' friendships and rivalries, what people say of the runner (a spread of stances, each from the speaker's own faction, backstory, trade, wealth and lot, never one line dealt to all), a selection of its quest hooks, and Skyrim's other ways; a camp or an outpost needs little or none. Membership brings small perks at a faction's own hall (a bed, a chest, a trainer, a members' door), never a city's services or streets barred by faction. The runner is recorded once, as the place's influences (place_influence); place-design owns how a player can tell.
 - **Who runs a place is decided case by case** (owner, chat, 2026-12-07, adding to the ruling above): "for the skills, many places are not actually owned by a faction so we shouldn't force ownership *everywhere*, it should be decided sensibly case by case. Naga camps are independent, as one small example (place drafters already dressed Karsh Naal nicely for a Naga feel, for example). Place drafters should check records case by case and decide for themselves if anyone owns it, who owns it, what level of ownership dressing is appropriate for the place, and what that means for all the other types of 'feels owned' implications we've discussed here." The rule: Who runs a place, and how much it shows, is the drafter's call made case by case from the records and written in the place's design with its reason (nobody; a tribe or people whose feel is cultural, not a faction's marks; one faction; several by area; and how strongly); everything else follows from that written call. The check tests only that the call is recorded and that what the drafter said follows from it is there; it never demands a banner, a member or a line where the drafter recorded none or light. No quotas.
 - **A city's guard belongs to whoever rules it** (owner, chat, 2026-12-07, of Helstrom's levy): "they should belong to whoever rules the city". The rule: A place's guards belong to whoever rules it, by the drafter's written call: their faction and crime faction, their banner, their lines and whom they answer to follow from it; a guard body other than the ruler's only where the records give the reason (hired guards at a camp).
 - **Banners and signs only for what they were made for; the ruler's banner at the ways in, the seat and the civic buildings** (owner, chat, 2026-12-07): "Helstrom also has loads of these banners everywhere. Weren't these for a specific faction (maybe our argonian magic faction)? Does Helstrom (or the locations within it where these banners hang) 'belong' to this faction? Place building and editing agents must not quietly repurpose faction-specific banners! Banners must only be used for what they were authored for, same for signs. If we need new banners for our places - e.g. if we need one for the Xeech-Leel who, I think (?) rule from Helstrom in our lore-extrapolation, then fine, make them, in the same way we made these ones (have an agent find the transcript for it, it wasn't long ago, we did it with Fal, and turn the final approach into a Skill recipe to follow)." Then, on the verdicts (chat, 2026-12-07): "I think they should [carry the state's banner at the city's ways in]. I quite like the look of having banners around, they should just be the right ones. Agree with sense checking against skyrim for where within a place the banners should be hung too (there may be too many within helstrom's boundaries, I guess I'd expect to see state banners on the ways in/flanking the gates, and at the major seat of power (the Xanmeer I think?, the councile house) and other important civic buildings)." And: "I'm not saying that a place's owners have to be the *only* banners there - sometimes others will be appropriate to be there too, e.g. for another faction/guild's building/location (like the Sise-Xul place in Helstrom) and also sometimes for trades - we have some banners that are used like trade signs in some types of places." On the Chainbreakers banner inside the safe house: "yes that is good". The rule: Banners are used only for what they were made for, never repurposed. The faction that runs a place (its record's holder) flies its banner on the ways in, flanking the gates, at its seat of power and at the place's important civic buildings, in about the numbers and spots Skyrim uses for a hold capital, a town and a fort (measured, not a cap); another faction's banner hangs on that faction's own building or locale; a trade banner or sign on a building or stall of that trade. Where several factions share a place, each area flies whoever runs it. A state's banner is a faction's banner; no town has a banner of its own. Every banner and sign in faction-banners.json, sign-palette.json and trade-marks.json says what it was made for, shown in the piece index; the draft check fails a hung one tied to none of these (tools/places/owners.py). Within that, where and how many stay the drafter's judgement (narrows 2026-12-01). A banner the records need is made by the skill banner-make. Skyrim's measure (Skyrim.esm): the ruler's banner hangs on the ruler's hall outside and in, its barracks, jail and guard house, flanking the gate and along the approach road; shops, homes and inns carry none; a guild or temple flies its own on its own hall only.
-- **Banners and signs only for what they were made for; the ruler's banner at the ways in, the seat and the civic buildings** (owner, chat, 2026-12-07): "Helstrom also has loads of these banners everywhere. Weren't these for a specific faction (maybe our argonian magic faction)? Does Helstrom (or the locations within it where these banners hang) 'belong' to this faction? Place building and editing agents must not quietly repurpose faction-specific banners! Banners must only be used for what they were authored for, same for signs. If we need new banners for our places - e.g. if we need one for the Xeech-Leel who, I think (?) rule from Helstrom in our lore-extrapolation, then fine, make them, in the same way we made these ones (have an agent find the transcript for it, it wasn't long ago, we did it with Fal, and turn the final approach into a Skill recipe to follow)." Then, on the verdicts (chat, 2026-12-07): "I think they should [carry the state's banner at the city's ways in]. I quite like the look of having banners around, they should just be the right ones. Agree with sense checking against skyrim for where within a place the banners should be hung too (there may be too many within helstrom's boundaries, I guess I'd expect to see state banners on the ways in/flanking the gates, and at the major seat of power (the Xanmeer I think?, the councile house) and other important civic buildings)." And: "I'm not saying that a place's owners have to be the *only* banners there - sometimes others will be appropriate to be there too, e.g. for another faction/guild's building/location (like the Sise-Xul place in Helstrom) and also sometimes for trades - we have some banners that are used like trade signs in some types of places." On the Chainbreakers banner inside the safe house: "yes that is good". The rule: Banners are used only for what they were made for, never repurposed. The faction that runs a place (its record's holder) flies its banner on the ways in, flanking the gates, at its seat of power and at the place's important civic buildings, in about the numbers and spots Skyrim uses for a hold capital, a town and a fort (measured, not a cap); another faction's banner hangs on that faction's own building or locale; a trade banner or sign on a building or stall of that trade. Where several factions share a place, each area flies whoever runs it. A state's banner is a faction's banner; no town has a banner of its own. Every banner and sign in faction-banners.json, sign-palette.json and trade-marks.json says what it was made for, shown in the piece index; the draft check fails a hung one tied to none of these (tools/places/owners.py). Within that, where and how many stay the drafter's judgement (narrows 2026-12-01). A banner the records need is made by the skill banner-make. Skyrim's measure (Skyrim.esm): the ruler's banner hangs on the ruler's hall outside and in, its barracks, jail and guard house, flanking the gate and along the approach road; shops, homes and inns carry none; a guild or temple flies its own on its own hall only.- **Every banner and sign names itself under the crosshair** (owner, chat, 2026-12-07): "always, when you point the crosshair at a banner, it should say what it is (e.g. 'The Xeech-Leel' for a Xeech-Leel banner, or 'General trader' for one of those trader banners), without the 'Activate' bit of the popup. Check we've got this in the skill(s)." Then: "'Banner of the Xeech-Leel' is better actually". The rule: Every banner and sign hung in a place shows its name alone under the crosshair, never 'Activate': a faction's banner 'Banner of <the faction>' ('Banner of the Xeech-Leel'), a trade's banner or sign its trade ('General trader'), any other palette banner or sign its row's shown_name ('Elders' house'). Held pieces are placed as named activators of ours over their own model; ArgoniaSignNames lists every such model; the owners check fails a hung one the crosshair would not name.
-- **Banners and signs only for what they were made for; the ruler's banner at the ways in, the seat and the civic buildings** (owner, chat, 2026-12-07): "Helstrom also has loads of these banners everywhere. Weren't these for a specific faction (maybe our argonian magic faction)? Does Helstrom (or the locations within it where these banners hang) 'belong' to this faction? Place building and editing agents must not quietly repurpose faction-specific banners! Banners must only be used for what they were authored for, same for signs. If we need new banners for our places - e.g. if we need one for the Xeech-Leel who, I think (?) rule from Helstrom in our lore-extrapolation, then fine, make them, in the same way we made these ones (have an agent find the transcript for it, it wasn't long ago, we did it with Fal, and turn the final approach into a Skill recipe to follow)." Then, on the verdicts (chat, 2026-12-07): "I think they should [carry the state's banner at the city's ways in]. I quite like the look of having banners around, they should just be the right ones. Agree with sense checking against skyrim for where within a place the banners should be hung too (there may be too many within helstrom's boundaries, I guess I'd expect to see state banners on the ways in/flanking the gates, and at the major seat of power (the Xanmeer I think?, the councile house) and other important civic buildings)." And: "I'm not saying that a place's owners have to be the *only* banners there - sometimes others will be appropriate to be there too, e.g. for another faction/guild's building/location (like the Sise-Xul place in Helstrom) and also sometimes for trades - we have some banners that are used like trade signs in some types of places." On the Chainbreakers banner inside the safe house: "yes that is good". The rule: Banners are used only for what they were made for, never repurposed. The faction that runs a place (its record's holder) flies its banner on the ways in, flanking the gates, at its seat of power and at the place's important civic buildings, in about the numbers and spots Skyrim uses for a hold capital, a town and a fort (measured, not a cap); another faction's banner hangs on that faction's own building or locale; a trade banner or sign on a building or stall of that trade. Where several factions share a place, each area flies whoever runs it. A state's banner is a faction's banner; no town has a banner of its own. Every banner and sign in faction-banners.json, sign-palette.json and trade-marks.json says what it was made for, shown in the piece index; the draft check fails a hung one tied to none of these (tools/places/owners.py). Within that, where and how many stay the drafter's judgement (narrows 2026-12-01). A banner the records need is made by the skill banner-make. Skyrim's measure (Skyrim.esm): the ruler's banner hangs on the ruler's hall outside and in, its barracks, jail and guard house, flanking the gate and along the approach road; shops, homes and inns carry none; a guild or temple flies its own on its own hall only.
 - **Every banner and sign names itself under the crosshair** (owner, chat, 2026-12-07): "always, when you point the crosshair at a banner, it should say what it is (e.g. 'The Xeech-Leel' for a Xeech-Leel banner, or 'General trader' for one of those trader banners), without the 'Activate' bit of the popup. Check we've got this in the skill(s)." Then: "'Banner of the Xeech-Leel' is better actually". The rule: Every banner and sign hung in a place shows its name alone under the crosshair, never 'Activate': a faction's banner 'Banner of <the faction>' ('Banner of the Xeech-Leel'), a trade's banner or sign its trade ('General trader'), any other palette banner or sign its row's shown_name ('Elders' house'). Held pieces are placed as named activators of ours over their own model; ArgoniaSignNames lists every such model; the owners check fails a hung one the crosshair would not name.
-- **A mod's banner becomes our own; a city's guard flies its ruler's banner; the clawed hide banner is the hunters'** (owner, chat, 2026-12-07): "'the Stew Pot's inn board' we are dropping anyway aren't we, and replacing with our own inn sign? Banners taken from mods should generally be replaced with our own versions of them - e.g. the Xanmeer banners in Helstrom should be edited to carry our Xeech-Leel design. Clawed hide banner can be repurposed for something we need. Tapestries at the outposts - I'm not sure what these are, they're probably fine, they should have an appropriate label written for them though and put on when you point the crosshair at them (decide what they should be based on their context)." And, on giving the clawed hide banner to a city's levy: "'city levy' - no - they should belong to whoever rules the city". The rule: A banner carried from a mod is in general replaced by our own version: the held model kept, our cloth carrying the mark of whoever it hangs for (made by banner-make; Helstrom's Xanmeer banners carry the Xeech-Leel's mark). A city's levy or guard belongs to whoever rules the city and flies that ruler's banner; it has no banner of its own. The clawed hide banner is no longer the elders' house sign: it is the hunters' and trappers' trade banner ('Hunter and trapper'). The black-and-gold Saxhleel tapestry at the weir-wardens' outposts is the Veesa-Teeleel's weaving, their banner where they run the place ('Weaving of the Veesa-Teeleel'). This ends the 2026-12-01 use of the clawed hide banner as the elders' house sign.
+- **A mod's banner becomes our own; a city's guard flies its ruler's banner; the clawed hide banner is the hunters'** (owner, chat, 2026-12-07): "'the Stew Pot's inn board' we are dropping anyway aren't we, and replacing with our own inn sign? Banners taken from mods should generally be replaced with our own versions of them - e.g. the Xanmeer banners in Helstrom should be edited to carry our Xeech-Leel design. Clawed hide banner can be repurposed for something we need. Tapestries at the outposts - I'm not sure what these are, they're probably fine, they should have an appropriate label written for them though and put on when you point the crosshair at them (decide what they should be based on their context)." And, on giving the clawed hide banner to a city's levy: "'city levy' - no - they should belong to whoever rules the city". The rule: A banner carried from a mod is in general replaced by our own version: the held model kept, our cloth carrying the mark of whoever it hangs for (made by banner-make; Helstrom's Xanmeer banners carry the Xeech-Leel's mark). The clawed hide banner is no longer the elders' house sign: it is the hunters' and trappers' trade banner ('Hunter and trapper'). The black-and-gold Saxhleel tapestry at the weir-wardens' outposts is the Veesa-Teeleel's weaving, their banner where they run the place ('Weaving of the Veesa-Teeleel').
 - **The Xeech-Leel's mark approved; a ruling power's banner may carry gold trim** (owner, chat, 2026-12-07): "Happy with your choice on the xeech-leel mark. If easy to do and looks good, as they're the ruling party perhaps their banner could have some additional gold embroidery type decoration on it? Not on the mar[k] itself. Think the mod Xanmeer banners had a bit like that." The rule: The Xeech-Leel's mark is the planted nut and shoot (candidate c2). A ruling power's banner may carry a gold-thread trim, never on the mark: worked into the cloth as stitching (emblem.py trim: the held Xanmeer cloth's own zigzag re-threaded in gold; a zigzag border down both long sides of a plain cloth), kept only if it reads as embroidery at walking distance and not as a flat line.
 - **A banner on a mod's cloth is judged full size beside the original** (owner, chat, 2026-12-07): "Xeech-Leel banner looks great. The Xanmeer banner less so. You'll need to render it full size not just the snippet of it, and do a loop with visual checks in each iteration, the original Xanmeer banner side by side as the quality bar and general stylistic bar." The rule: The Xeech-Leel's pole banner is approved as made (trim included). A banner made over a mod's cloth is judged whole, at full size on its mesh, beside the mod's original at the same size and light, in a loop: render the pair, write what falls short of the original (weave, wear, dye depth, how mark and trim sit in the cloth, edges, scale, resolution), change, render again, until it stands as the same hand; a reader with no brief picks the original on the last round (tools/newart/flatview.py; banner-make, Look).
 - **Hall music and tavern music, and the reed flute rested** (owner, chat, 2026-12-07): "Skyrim's hall music is to its local area/city's music as *what* is to helstrom's music? Then use Fal to create the 'what' and implement it in the Xanmeer." Then: "Sounds like we should have tavern music too! Analyse skyrim's (the actual file) and design our own equivalent. Think about what an Argonian culture would have for it's tavern-equivalent music. We've got overuse of the high floaty reed flute across ours so far - it's fine but avoid it going forward, for variety." The rule: a seat of rule gets hall music and a lodge or inn tavern music, each made from Skyrim's measured relationship to its town's music when the place is drafted (docs/design/music.md); every new piece of music avoids the high floaty reed flute and varies its lead instrument.
@@ -2026,11 +1869,12 @@ The owner, in session.
 
 - **A building keeps the doors that ship with it; one door skill, one door check** (owner, chat, 2026-12-07): "I'm also seeing a lot of doors that have a shape that doesn't match their arches/frames in the building. Why so much door trouble??? Surely buildings should be using whatever doors ship with them? This really shouldn't be this hard. Do we have a door specific skill? sort of feels like we should have one, and something should review all the door work we've done and bring it up to scratch (obeying the skill editing rules)" A building keeps the doors that ship with it: the source's own leaf in its own frame, at the source's offset, turn and scale ratio; a door given a new room is re-pointed, never replaced; a frame and its leaf move, sink and scale only together, with their unit; a building's own leaf is never swapped for its culture (the Nordic rule, 2026-12-08); a leaf that is not the building's own is swapped only for one made for the same frame shape (or frame and leaf together); an added door is fitted to its opening from both meshes' triangles. One skill owns every door rule (place-doors) and one check enforces it in the draft check (tools/places/draft/doors.py, step 14d): a leaf crossing its frame, smaller than or of another shape from its opening, in thin air, proud, floating or sunk, ground in its doorway, no standing room, a frame its sources fill standing empty, both ends of every pair, outside and in.
 - **Doors are set by hand; the measuring verbs are instruments** (owner, chat, 2026-12-07): "For doors, I do want agents to keep hand building places, but they can decide as they go to use measurement tools, which feels like they will be important for doors (for seating - gaps around edges, whether they're sunk or too high or too far forward or back or the wrong size or shape for the frame/arch, etc)." A door is set by hand in the studio scene, door by door, and judged by eye from the street and from inside; the measuring verbs (`look <place> doors <door>`: the gap at each edge, the sill against the floor or ground, forward or back of the wall's plane, the leaf's size and shape against its opening) are the agent's instruments, reached for as it works; `seatdoor` and `restoredoor` are hand tools used on one door with a look after each, never a pass over a place; the door check is the net behind the hand work.
-- **Comma and "and"; a stock line said differently by each** (owner, chat, 2026-12-07): "'That is 25 gold, and you do not have it' breaks the 'overuse of comma + and' rule (that should be in the writing rules). Fix it. Different rootworm operators should have slight variants on something like 'it's 25 gold for the ride. Come back when you've got it', or 'The fare is 25 drakes. Come back when you can afford it', or 'You have 25 gold for the fare? No? Then you'd better have a good pair of boots for the walk'. Don't reuse any specifically, and the more idiomatic ones must only be used once (e.g. the pair of boots one). The point is, have a variety, and avoid the comma + and construction." The rule: two clauses joined by a comma and "and" are split or recast (owner-bar Writing, style guide 2.6b, lint_prose's comma-and). A stock line of a service, such as a fare the player cannot pay, is written per person in that person's voice; no two say it alike, none copies his examples word for word, and an idiomatic turn is used by one person only (a check fails two operators sharing a fare-short line).
+- **Comma and "and"; a stock line said differently by each** (owner, chat, 2026-12-07): "'That is 25 gold, and you do not have it' breaks the 'overuse of comma + and' rule (that should be in the writing rules). Fix it. Different rootworm operators should have slight variants on something like 'it's 25 gold for the ride. Come back when you've got it', or 'The fare is 25 drakes. Come back when you can afford it', or 'You have 25 gold for the fare? No? Then you'd better have a good pair of boots for the walk'. Don't reuse any specifically, and the more idiomatic ones must only be used once (e.g. the pair of boots one). The point is, have a variety, and avoid the comma + and construction." The rule: two clauses joined by a comma and "and" are split or recast (owner-bar Writing, style guide 2.6b, lint_prose's comma-and). A stock line of a service, such as a fare the player cannot pay, is written per person in that person's voice; no two say it alike, each of his three fare-short examples may be used once, word for word, by one operator (2026-12-07), and an idiomatic turn is used by one person only (a check fails two operators sharing a fare-short line).
 - **His fare examples may be used; the comma rule is one rule** (owner, chat, 2026-12-07): "You can use my fare short examples word for word once each where appropriate." and "Check the writing rules, it may be down as ', and' as well." The rule: each of his three fare-short examples may be used once, word for word, where it fits an operator; the comma rule is the style guide's long-standing ", and" rule (1.2), now findable under both wordings and enforced by lint_prose's comma-and, never a second rule.
 - **Everyone is named but a short list, guards among them** (owner, chat, 2026-12-07): "I thought I had ruled before to overrule an earlier ruling and say that guards can just be called generic things like "guard" or "City levy guard" or whatever, like how Skyrim does (doesn't it)? If they're not a guard then fine but check this generally." Then: "'only captains, services and people a quest names keep their names' - err no! Also lots of other types of people keep their names. There was a small list that shouldn't, guards among them, not a small list that should. This may be more named people than Skyrim, that's fine. Also find any earlier rulings about names, be thorough, and leave us in a place where rulings and skills are not contradictory with each other." The rule: Everyone is named, but for a short list the owner leaves unnamed: guards, shown as "<Place> Guard" in a town or city (as Skyrim's "Whiterun Guard") and by who they are at a camp, outpost or smaller ("Unbound Guard", "Weir-Watcher"); a guard who leads the watch and anyone a quest names keep their names (owner, 2026-12-02 and 2026-12-07). No other kind is on the list until his words put it there. It overrules every earlier rule sentence of ours that named only captains, trades, services or quest people.
 - **A number is said as people say it** (owner, chat, 2026-12-07): "'No 25 gold, no raft' sounds kind of dumb, no one would say 'no 25 gold' like that. It would be more like 'no gold, no raft' then specify the 25 as part of the next sentence." The rule: a figure goes where a speaker would put it; a set phrase keeps its plain words ("No gold, no raft.") and the figure follows in its own sentence ("The fare is 25 gold.").
 - **A place's name on its guards only in towns and above** (owner, chat, 2026-12-07): "I don't think camp sized places get place name guards, like 'Karsh-Naal Camp Guard'. Doesn't do it in Skyrim, shouldn't in ours. Think only for towns and above. Smaller places should have different names based on who they are, like Naga bandit or Naga guard (or Unbound Guard if they are Unbound)." The rule: "<Place> Guard" only in towns and cities; at camps, outposts and smaller a guard is shown by who they are ("Unbound Guard", "Naga guard"), as Skyrim shows "Bandit" or "Forsworn".
 - **Dialogue is reviewed off the game; the game proves each shape once** (owner, chat, 2026-12-07): "Re: hearing dialogue in game… I am pretty sure you shouldn't need to do an in-game walk to test this, you can have something review lines against their speaker, location, context etc off-game. In-game we only really need to prove each dialogue 'shape' once (which we have now done), then get that in the skills and use them to deliver the dialogue for everyone, then I guess do any fast checks we can (e.g. code checks of the built files or plugins or whatever) and no need to test through walks." The rule: Dialogue is proven in the game once per shape; every person's lines are then reviewed off the game: what the built plugin deals each person (our lines by their conditions and any vanilla line whose conditions they meet) is read against who they are, where they stand and what the player knows, by reader agents and by code checks (talk_check --place, the vanilla-talk check in questcheck); no walk hears a person's talk.
-- **Always-hostile people get no dialogue** (owner, chat, 2026-12-07): "people designed to always be hostile (I.e. we have no plans for them ever to be friendly, some are hostile by default but friendly when you've joined a faction I think) don't need dialogue and don't need it checked." The rule: People the records make always hostile (a place whose danger row's disposition is hostile, with no faction that turns them friendly) get no talkers row, no lines and no talk check or talk card; people hostile by default but friendly once the player joins a faction keep dialogue for the friendly state.
+- **Always-hostile people get no dialogue** (owner, chat, 2026-12-07): "people designed to always be hostile (I.e. we have no plans for them ever to be friendly, some are hostile by default but friendly when you've joined a faction I think) don't need dialogue and don't need it checked." The rule: People the records make always hostile (a person built hostile always, people.jsonl aggression aggressive with no way to turn friendly, or a place whose danger row's disposition is hostile, with no faction that turns them friendly) get no talkers row, no lines and no talk check or talk card; people hostile by default but friendly once the player joins a faction (a person row's friendly_on_join) keep dialogue for the friendly state.
 - **No status comments on his issues** (owner, chat, 2026-12-08): "Don't do these. Didn't ask for them, don't want them, not reading them." The rule: only confirmations of his items, checks and calls are posted on his issues; the four-hourly status and the reminder that asked for it are removed from `owner_inbox.py`, the tick and CLAUDE.md.
+- **Black Marsh & Valenwood is the last source for how a piece is used** (owner, chat, 2026-12-08): "the Black Marsh and Varlenwood mod isn't actually very good, so if any of these pieces that we're talking about have been used elsewhere in a different mod, then use those as the primary source first, and only look at BM and V if the piece isn't used somewhere in a different mod." The rule: where a piece (a building, a frame, a door leaf, a fixture, a piece of furniture) is used in more than one mod, how and where it is used (its leaf, offset, scale, setting, what stands with it) is read from a mod other than Black Marsh & Valenwood first; Black Marsh & Valenwood's own use of it is followed only when no other mod uses that piece. With the Nordic rule (The game): a carried building keeps the doors and pieces it ships with or is designed for, in the place they belong, and another mod's use of the same pieces is what shows that place. In place-plan, place-adapt, place-rooms, place-dressing and place-doors, and `newworld/places/rulings.jsonl` (bmv-last-source).

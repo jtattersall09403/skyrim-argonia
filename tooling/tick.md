@@ -66,8 +66,10 @@ twice for any reason that is not a fault in the work, is a process fault: remove
 tick (delete the check, make the tool cure it, change the order), never retry and wait.
 
 Work nobody is on, at every tick: run `python3 tooling/projection.py --gap`: the board's cards nobody has started,
-reopened ones first, then those being worked on with who has them. Each card not started gets an agent in that
-tick, briefed, started and marked (`python3 tooling/work_status.py start <card> --by "<the agent>"`),
+reopened ones first, then those being worked on with who has them. Each card not started goes in that tick to the
+agent whose set of tasks it belongs to (one agent per set sensible to do together: a place, the quests, the talk,
+the process, given the whole set to sequence for itself; owner, 2026-12-08), or to a new agent for a new set, briefed,
+started and marked (`python3 tooling/work_status.py start <card> --by "<the agent>"`),
 unless a stated dependency stops it (it needs another item's result first: say which) or a resource limit read at
 that moment does: free memory (`free -g`), processor load (`uptime`) and what the machine's admission is running
 and holding back (`python3 -m tools.places.heavy_lock status`). Start as much at once as those measurements
