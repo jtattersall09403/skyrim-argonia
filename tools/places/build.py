@@ -191,8 +191,17 @@ def _build_tool() -> None:
         raise SystemExit("build: the C# tool did not build\n" + "\n".join(errs[-40:] or [(r.stdout + r.stderr)[-3000:]]))
 
 
+def tool_kind(args: tuple) -> str:
+    """The admission kind of one run of the C# tool: its verb and the places its arguments name, so each place's step
+    is charged its own measured peak (a plan of Helstrom is not a plan of a camp)."""
+    places = {p.name for p in PLACES.glob("*") if p.is_dir()} if PLACES.is_dir() else set()
+    named = [] if args and args[0] == "write" else \
+        sorted({part for a in args for part in Path(str(a)).parts if part in places})   # a write is of the whole plugin
+    return " ".join(["place build", str(args[0]) if args else "", *named[:2]]).strip()
+
+
 def tool(*args: str) -> None:
-    with heavy_lock():   # admitted machine-wide when the memory free covers a place build's measured peak
+    with heavy_lock(tool_kind(args)):   # admitted when the memory free covers this step's measured peak
         t0 = time.time()
         r = subprocess.run(["dotnet", str(TOOL), *args], env=DOTNET_ENV, capture_output=True, text=True)
         from tools.places import timelog

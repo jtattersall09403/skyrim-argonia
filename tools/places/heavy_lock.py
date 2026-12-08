@@ -150,8 +150,9 @@ def _estimate(d: Path, kind: str) -> float | None:
         # kind has held lets the machine into swap (2026-12-07 23:12: Helstrom's draft charged 0.8 GB, holding 2.5)
         return max(max(runs), (raw.get("_max") or {}).get(kind, 0.0)) * GB
     top = {k: max(max(v), (raw.get("_max") or {}).get(k, 0.0)) for k, v in e.items()}
-    family = [m for k, m in top.items() if k.split()[:2] == kind.split()[:2]] or \
-        [m for k, m in top.items() if k.split()[0] == kind.split()[0]]
+    # a kind not yet measured: the same step of other places first, then its verb, then any kind of its family
+    family = next(([m for k, m in top.items() if k.split()[:n] == kind.split()[:n]] for n in (3, 2, 1)
+                   if any(k.split()[:n] == kind.split()[:n] for k in top)), [])
     if family or top:
         return max(family or top.values()) * GB
     return None

@@ -2751,7 +2751,9 @@ def run(ctx: dict) -> dict[str, list[str]]:
 def main(argv: list[str]) -> int:
     """Run once admitted by memory (a check reads the whole plugin: about 1 GB a place set)."""
     from tools.places.heavy_lock import heavy_lock
-    with heavy_lock("place check"):
+    # each place's check is its own kind, charged its own measured peak (Helstrom's is not an outpost's)
+    named = [a for a in argv if not a.startswith("-")][:2]
+    with heavy_lock(" ".join(["place check", *named])):
         return _main(argv)
 
 

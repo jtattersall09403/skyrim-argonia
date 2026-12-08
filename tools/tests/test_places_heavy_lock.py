@@ -263,3 +263,17 @@ def test_a_waiter_follows_the_rule_as_it_stands_on_disk(tmp_path):
     from tools.places import heavy_lock as HL
     m = HL._rules()
     assert hasattr(m, "_fits") and hasattr(m, "may_run") and HL._rules() is m   # reloaded only when the file changes
+
+
+def test_each_place_and_step_is_charged_its_own_peak(tmp_path):
+    """2026-12-08 00:09: one generic "place check" charged 8.9 GB (its largest ever) for every place, so everything
+    ran one at a time; a place's own step is charged that place's own peak."""
+    from tools.places import heavy_lock as HL
+    from tools.places import build as B
+    HL.record(tmp_path, "place build plan helstrom", 6.0 * HL.GB)
+    HL.record(tmp_path, "place build plan outpost-m6-m66", 0.9 * HL.GB)
+    HL.record(tmp_path, "place check helstrom", 8.9 * HL.GB)
+    assert abs(HL.estimate(tmp_path, "place build plan outpost-m6-m66") / HL.GB - 0.9) < 0.01
+    assert abs(HL.estimate(tmp_path, "place build plan jal-veesa") / HL.GB - 6.0) < 0.01   # unmeasured: the step's largest
+    assert B.tool_kind(("plan", "helstrom", "--fast")) == "place build plan helstrom"
+    assert B.tool_kind(("write", "out/places/shards/helstrom/plan.json")) == "place build write"
