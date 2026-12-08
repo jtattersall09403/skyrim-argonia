@@ -1,0 +1,133 @@
+{
+ "save_id": "agent-20261208T155023",
+ "place_id": "helstrom",
+ "name": "Helstrom: three more raised entrance feet met by the ground, a jamb eased",
+ "at": "2026-12-08T15:50:23Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    15
+   ],
+   "verts": [
+    [
+     31,
+     12,
+     0.0,
+     28.7
+    ],
+    [
+     31,
+     13,
+     0.0,
+     15.1
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the foot of a raised entrance (footing: 83)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T15:50:23Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    20
+   ],
+   "verts": [
+    [
+     7,
+     5,
+     5.4,
+     28.5
+    ],
+    [
+     8,
+     5,
+     -23.9,
+     -6.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the foot of a raised entrance (footing: 73)",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T15:50:23Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    14
+   ],
+   "verts": [
+    [
+     6,
+     31,
+     134.6,
+     138.9
+    ],
+    [
+     6,
+     32,
+     142.2,
+     173.8
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the foot of a raised entrance (footing: 64)",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T15:50:23Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -20,
+    14
+   ],
+   "verts": [
+    [
+     6,
+     0,
+     142.2,
+     173.8
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the foot of a raised entrance (footing: 64)",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-12-08T15:50:23Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -18,
+    12
+   ],
+   "verts": [
+    [
+     29,
+     2,
+     -82.4,
+     -97.3
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground at a door jamb eased to its sill (footing: 13)",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 4,
+   "at": "2026-12-08T15:50:23Z"
+  }
+ ]
+}

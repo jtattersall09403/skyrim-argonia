@@ -1,0 +1,64 @@
+{
+ "save_id": "agent-20261208T152527",
+ "place_id": "helstrom",
+ "name": "Helstrom: two mounds eased by their doors",
+ "at": "2026-12-08T15:25:27Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    13
+   ],
+   "verts": [
+    [
+     16,
+     17,
+     22.6,
+     19.7
+    ],
+    [
+     17,
+     17,
+     31.4,
+     22.4
+    ]
+   ],
+   "call": "fault",
+   "note": "a mound eased by the door beside it (footing)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T15:25:27Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    13
+   ],
+   "verts": [
+    [
+     26,
+     16,
+     23.6,
+     13.2
+    ],
+    [
+     27,
+     16,
+     3.7,
+     2.9
+    ]
+   ],
+   "call": "fault",
+   "note": "a mound eased by the door beside it (footing)",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T15:25:27Z"
+  }
+ ]
+}

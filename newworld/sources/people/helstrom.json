@@ -122,6 +122,11 @@
    "id": "helstrom.household.HR20ZeexaNumHut",
    "home_space": "HR20ZeexaNumHut",
    "name": null
+  },
+  {
+   "id": "helstrom.household.SGE1MatKeepers",
+   "home_space": "SGE1MatKeepers",
+   "name": null
   }
  ],
  "people": [
@@ -3847,7 +3852,7 @@
    "race": "ArgonianRace",
    "culture_id": "forest-green",
    "household": {
-    "id": "helstrom.household.01ArgonianHouseinside.13",
+    "id": "helstrom.household.SGE1MatKeepers",
     "role": "grown child"
    },
    "role": "resident",
@@ -3913,7 +3918,7 @@
    "race": "ArgonianRace",
    "culture_id": "forest-green",
    "household": {
-    "id": "helstrom.household.01ArgonianHouseinside.13",
+    "id": "helstrom.household.SGE1MatKeepers",
     "role": "grown child"
    },
    "role": "resident",

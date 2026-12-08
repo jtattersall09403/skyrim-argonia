@@ -1,0 +1,358 @@
+{
+ "save_id": "agent-20261208T151016",
+ "place_id": "helstrom",
+ "name": "Helstrom: ground brought up to three raised entrances walls",
+ "at": "2026-12-08T15:10:16Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    13
+   ],
+   "verts": [
+    [
+     19,
+     16,
+     0.0,
+     0.5
+    ],
+    [
+     19,
+     17,
+     0.0,
+     32.5
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to a raised entrance wall (draft check: its foot 52 over the ground)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T15:10:16Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    13
+   ],
+   "verts": [
+    [
+     16,
+     19,
+     0.0,
+     3.3
+    ],
+    [
+     17,
+     19,
+     0.0,
+     28.3
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to a raised entrance wall (draft check: its foot 52 over the ground)",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T15:10:16Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    13
+   ],
+   "verts": [
+    [
+     19,
+     18,
+     0.0,
+     0.4
+    ],
+    [
+     19,
+     19,
+     0.0,
+     25.4
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to a raised entrance wall (draft check: its foot 46 over the ground)",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T15:10:16Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    13
+   ],
+   "verts": [
+    [
+     16,
+     17,
+     19.1,
+     22.6
+    ],
+    [
+     17,
+     17,
+     20.3,
+     31.4
+    ],
+    [
+     17,
+     18,
+     0.0,
+     0.1
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to a raised entrance wall (draft check: its foot 39 over the ground)",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T15:10:16Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    13
+   ],
+   "verts": [
+    [
+     24,
+     16,
+     -0.8,
+     11.8
+    ],
+    [
+     24,
+     17,
+     -0.2,
+     16.8
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to a raised entrance wall (draft check: its foot 53 over the ground)",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T15:10:16Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    13
+   ],
+   "verts": [
+    [
+     26,
+     16,
+     -0.8,
+     23.6
+    ],
+    [
+     26,
+     17,
+     -1.4,
+     -1.3
+    ],
+    [
+     27,
+     16,
+     1.7,
+     3.7
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to a raised entrance wall (draft check: its foot 52 over the ground)",
+   "space": "exterior",
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-08T15:10:16Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    13
+   ],
+   "verts": [
+    [
+     24,
+     18,
+     0.0,
+     23.8
+    ],
+    [
+     24,
+     19,
+     0.0,
+     5.5
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to a raised entrance wall (draft check: its foot 52 over the ground)",
+   "space": "exterior",
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-08T15:10:16Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    13
+   ],
+   "verts": [
+    [
+     26,
+     18,
+     9.1,
+     12.8
+    ],
+    [
+     27,
+     18,
+     20.7,
+     32.5
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to a raised entrance wall (draft check: its foot 37 over the ground)",
+   "space": "exterior",
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-08T15:10:16Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -17,
+    16
+   ],
+   "verts": [
+    [
+     18,
+     8,
+     -114.7,
+     -113.7
+    ],
+    [
+     19,
+     8,
+     -96.0,
+     -45.0
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to a raised entrance wall (draft check: its foot 76 over the ground)",
+   "space": "exterior",
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-08T15:10:16Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -17,
+    16
+   ],
+   "verts": [
+    [
+     20,
+     5,
+     -109.4,
+     -92.6
+    ],
+    [
+     20,
+     6,
+     -83.5,
+     -82.3
+    ],
+    [
+     21,
+     5,
+     -77.8,
+     -73.1
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to a raised entrance wall (draft check: its foot 62 over the ground)",
+   "space": "exterior",
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-08T15:10:16Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -17,
+    16
+   ],
+   "verts": [
+    [
+     18,
+     5,
+     -95.1,
+     -94.9
+    ],
+    [
+     19,
+     5,
+     -74.4,
+     -52.0
+    ],
+    [
+     19,
+     6,
+     -94.5,
+     -89.8
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to a raised entrance wall (draft check: its foot 61 over the ground)",
+   "space": "exterior",
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-08T15:10:16Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -17,
+    16
+   ],
+   "verts": [
+    [
+     21,
+     7,
+     -78.0,
+     -74.0
+    ],
+    [
+     21,
+     8,
+     -70.6,
+     -53.0
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to a raised entrance wall (draft check: its foot 47 over the ground)",
+   "space": "exterior",
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-08T15:10:16Z"
+  }
+ ]
+}
