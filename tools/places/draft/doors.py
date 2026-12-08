@@ -1086,8 +1086,9 @@ def owed_split(found: list[str], pdir: Path) -> tuple[list[str], list[str]]:
 
 
 def door_of(finding: str) -> str | None:
-    """The door (or frame) id a finding is about: `door <id> (...)` or `frame <id> (...)` (an id may hold spaces)."""
-    m = re.match(r"^(?:door|frame) (.+?) \(", finding)
+    """The door (or frame) id a finding is about: `door <id> (...)`, `door <id>: ...` or `frame <id> (...)` (an id
+    may hold spaces): every finding about a door that doors_owed.jsonl holds is owed, whichever check made it."""
+    m = re.match(r"^(?:door|frame) (.+?)(?: \(|: )", finding)
     return m.group(1) if m else None
 
 

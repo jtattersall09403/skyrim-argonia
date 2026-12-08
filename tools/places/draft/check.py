@@ -343,7 +343,7 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     # against how it sat in the source
     norm = place.get("fit", {}).get("relief_norm", 64.0)
     for r in refs:
-        f = r["seat"].get("foot")
+        f = (r.get("seat") or {}).get("foot")
         s_ = src_by.get(r.get("src"))
         if not f or not s_ or r["seat"].get("mode") not in ("ground", "clear") or r.get("base") != s_.get("base") \
                 or r.get("kind") not in SOLID:
@@ -405,7 +405,11 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     # 13b. one stepping through a door faces away from it: out of a house down its lane, into a room with the door
     # behind (tools/places/draft/arrivals.py)
     from tools.places.draft import arrivals
-    bad += arrivals.faults(arrivals.rows_of(pdir))
+    from tools.places.draft import doors as doors_owe
+    arr_bad, arr_owed = doors_owe.owed_split(arrivals.faults(arrivals.rows_of(pdir)), pdir)
+    bad += arr_bad
+    if arr_owed:
+        print(f"  arrivals (13b): {len(arr_owed)} finding(s) owed to open fault rows ({doors_owe.OWED})")
 
     # 7. nothing Nordic among what we add from elsewhere (the source place's own pieces are accepted as they come:
     # io.place_bases), and no levelled base placed

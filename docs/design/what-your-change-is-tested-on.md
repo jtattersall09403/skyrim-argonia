@@ -69,6 +69,10 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
   frame or smaller than its opening, none in thin air, proud, floating or sunk, no ground in a doorway, no frame its
   sources fill standing empty (the draft check, in `make land` for a changed place; the skill place-doors):
   `python3 -m tools.places.draft.doors <place>`.
+- A change to a door check's rule (`tools/places/draft/doors.py`, `arrivals.py`) is judged on every place, not only
+  the changed ones: `python3 -m tools.places.draft.doors` (no place: all of them) is green before it lands, each
+  new finding cured or given its owed row in `doors_owed.jsonl` with its cure in the same change. Every finding about
+  a door that row holds is owed, whichever check made it.
 - Every sign and banner hangs on what its owner runs, by the records (**owners**), and every row of the place's
   `owners_owed.jsonl` names one that still fails: a cure that takes a sign down or moves it makes its owed row stale,
   and the stale row fails until it is deleted in the same change. The draft check, in `make land`, runs it;

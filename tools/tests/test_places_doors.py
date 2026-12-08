@@ -514,3 +514,14 @@ def test_a_black_plane_behind_an_opening_is_drawn_not_hidden_as_a_helper():
     from tools.places.look import capture
     assert capture.helper_kind({"model": "markers/blackplane01.nif", "edid": "BlackPlane01", "kind": "static"}) is None
     assert capture.helper_kind({"model": "markers/xmarker.nif", "edid": "XMarker", "kind": "static"}) == "x-marker"
+
+
+def test_every_finding_about_an_owed_door_is_held_whichever_check_made_it():
+    assert doors.door_of("door helstrom.RPOUTSTEWPOT: one stepping into StewPot at x faces 111 degrees off") \
+        == "helstrom.RPOUTSTEWPOT"
+    assert doors.door_of("door King of the Murkmire.esp:00AF7B: one stepping") == "King of the Murkmire.esp:00AF7B"
+    assert doors.door_of("door King of the Murkmire.esp:00AF7B (in StewPot): x") == "King of the Murkmire.esp:00AF7B"
+    import inspect
+
+    from tools.places.draft import check
+    assert "owed_split(arrivals.faults" in inspect.getsource(check)
