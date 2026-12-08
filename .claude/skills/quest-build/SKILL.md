@@ -89,7 +89,7 @@ a shape no walk has proven is reported, never refused.
 
 The scripts in `papyrus/` (`ARG_QuestStages`, `ARG_Effects`, `ARG_LineEffects`, `ARG_AliasEffects`) serve every
 quest; a quest's results are rows in their properties, so a new or changed quest needs no recompile. Recompile only
-when a `.psc` changed (a new operation, a fix). First `python3 tooling/papyrus_compile.py check` on the build VM: it
+when a `.psc` changed (a new operation, a fix), and compile it in the same change that edits it: `make land` refuses a changed script that is not compiled. The compile step (`infra/gpu-box/records_jobs.sh papyrus`) starts the play machine when it is off and is refused while the owner streams. First `python3 tooling/papyrus_compile.py check` on the build VM: it
 compiles every script under `papyrus/` against the game's script sources in seconds and fails with the file, line
 and error, so a mistake is found before the play machine is used (the gate runs it as `tooling/tests/test_papyrus_compile.py`
 whenever `papyrus/` changes). Then `tooling/job_guard.sh run papyrus -- bash
