@@ -148,9 +148,9 @@ SIGN_RE = re.compile(r"banner|sign", re.I)
 
 def hung_sign(r: dict, b: dict) -> bool:
     """A sign or banner, with its rod and ties, that says whose a building is (place-dressing): its rows are laid as one
-    set (ids SIGN...), or its base is a banner or a sign."""
+    set (ids SIGN..., a banner's own pole POLE...), or its base is a banner or a sign."""
     rid = str(r.get("id") or "").rsplit(".", 1)[-1]
-    return rid.startswith("SIGN") or bool(SIGN_RE.search(f"{b.get('edid') or ''} {b.get('model') or ''}"))
+    return rid.startswith(("SIGN", "POLE")) or bool(SIGN_RE.search(f"{b.get('edid') or ''} {b.get('model') or ''}"))
 
 
 def measure(door: dict, refs: list[dict], bases: dict, ground=None, out: float | None = None) -> dict | None:
@@ -916,7 +916,7 @@ def own_leaf(d: dict, bundles: Path | None = None) -> dict | None:
             "src_pos": list(sd["pos"]), "src_rot": list(sd.get("rot") or [0, 0, 0]),
             "why": "the door's own source leaf"}
 
-def as_source(finding: str, m: dict, ol: dict | None, sm: dict | None, sol: dict | None) -> bool:
+def as_source(finding: str, m: dict, ol: dict | None, sm: dict | None, sol: dict | None, size: float = 1.0) -> bool:
     """A finding the source's own leaf shows the same where the source stands it (its reading within AS_SOURCE of
     ours): the building's door as it ships, never ours to cure."""
     if sm is None:
@@ -933,7 +933,8 @@ def as_source(finding: str, m: dict, ol: dict | None, sm: dict | None, sol: dict
         return False
     if k == "in":
         return bool((sol or {}).get("thin_air"))
-    return f(m, ol) - f(sm, sol) <= AS_SOURCE
+    # the source's reading at our size: a maker's leaf set at another scale than its source's keeps its proportions
+    return float(f(m, ol)) - size * float(f(sm, sol)) <= AS_SOURCE
 
 
 def entered_from(d: dict, refs: list[dict], bases: dict, ground=None, space: str = "exterior") -> float | None:
@@ -980,7 +981,8 @@ def read(d: dict, refs: list[dict], bases: dict, ground=None, bundles: Path | No
     sm, sol = source_reading(dict(d, src=ms), bundles, m["_pose"]["out"]) if ms else (None, None)
     got = findings(m, ol)
     pair = paired_with(d, refs, bases)
-    kept = [f for f in got if not as_source(f, m, ol, sm, sol) and not (pair and f.split()[0] in OUTLINE_KINDS)]
+    k = m["height"] / sm["height"] if sm and sm.get("height") else 1.0
+    kept = [f for f in got if not as_source(f, m, ol, sm, sol, k) and not (pair and f.split()[0] in OUTLINE_KINDS)]
     return {"m": m, "ol": ol, "findings": kept, "as_source": [f for f in got if f not in kept], "pair": pair}
 
 

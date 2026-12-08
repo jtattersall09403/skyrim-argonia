@@ -655,3 +655,10 @@ def test_a_kept_door_reading_is_the_fresh_one_and_a_changed_neighbour_or_ground_
             for col in range(0, 2):
                 bank.cells[c][row_ * 33 + col] = 80.0
     assert "ground in its opening" in both([door(), piece("h1", "house", "building")], bank)
+def test_a_makers_door_at_another_size_than_its_source_is_read_against_it_in_proportion():
+    """Helstrom's tower doors are Black Marsh's at 0.785 of their source's size: the source's reading is scaled."""
+    ours = {"height": 292.0, "headroom": 96.0}
+    src = {"height": 372.0, "headroom": 114.4}
+    f = "headroom 96 on the way in, under a person's 128 (limit 101)"
+    assert doors.as_source(f, ours, None, src, None, ours["height"] / src["height"])
+    assert not doors.as_source(f, dict(ours, headroom=60.0), None, src, None, ours["height"] / src["height"])
