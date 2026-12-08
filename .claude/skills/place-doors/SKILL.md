@@ -49,6 +49,14 @@ The one rule: every door of a carried building is the leaf its maker set in it (
 building, or the leaf the building is designed for), in the place its maker put it, at the maker's turn and scale,
 whatever its culture. No swap pass, no Nordic review and no taste removes a door a building's maker gave it.
 
+Which maker: where a piece is used by a held mod other than Black Marsh & Valenwood (found in the asset catalogue by
+its model path as well as its form, since mods copy pieces under their own ids), that mod's door, seat and porch are
+the model; Black Marsh & Valenwood's own use is the model only where no other held mod uses the piece. Helstrom's
+mud pieces (the dwelling, its entrance, the dome and the dome tower entrance: `architecture/phitt/...`) are used by
+no other held mod, so Black Marsh's own use stands for them (its dwelling entrance, 34 uses: 19 with its Nordic ruin
+door, 9 with Solitude's house door, 6 empty; its tower entrance, 16 uses: 14 empty, 2 with Solitude's house door);
+King of the Murkmire's mud hut doorways are King of the Murkmire's.
+
 1. **Carry the maker's leaf in its own frame**, at the maker's offset, turn and scale ratio. It is the door that fits
    the opening, because the maker made them together: in Black Marsh's mud dwelling entrance that is the leaf on the
    vestibule's back wall, about 220 behind the timber doorway, not in the doorway.
