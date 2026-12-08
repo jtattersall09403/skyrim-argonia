@@ -30,6 +30,9 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
 - Every person's schedule stop (**people**) must stand on the walking mesh, in a room that exists, at an hour the
   person is not elsewhere. The command above shows it.
 - The number of people (**population**) stays within the place's kind, at most four to a room.
+- A person works in a public room or one whose lock list holds them: a home's or a shop's household, or a public
+  hall, inn, temple or barracks; anyone else sent to work there makes a player who follows them trespass. The draft
+  check in `make land` runs it.
 - Every person has a face and clothes the player's files hold, and no two people of a place share one (**faces**).
 - A trader, smith or innkeeper has their service, stock and hours (**services**, **stock**).
 - A place's people are cast by race to its record's `demographics`: a place whose people are cast has the entry in its
@@ -126,3 +129,4 @@ Each became a sentence above the same day.
 | 15:35 | the game files' own form-id commit not pushed | (a tool fault, fixed) | no |
 | 16:17 | proving-ground **promises** (2): a station placement with no name | A quest or station | yes, now in `make land` |
 | 17:xx | quests: 4 of 5 quests read back, from a quest change that passed `make land` | A quest change | yes, `tooling/check_my_quests.sh` |
+| 2026-12-08 | Helstrom's plan: three people working in a private room not on its lock list | A person or work stop | yes, now in `make land` |

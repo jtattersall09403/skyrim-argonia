@@ -44,8 +44,8 @@ The city's power, law and learning are divided between four doors, and each door
 
 | Door | Whose | What a player does there |
 |---|---|---|
-| The Xanmeer (45) | the assembly of elders and tree-minders, the Xeech-Leel's open sittings and the city's runners | is vouched for, learns how the city runs, hears the province's news, trains Speech, buys offerings and reports to the main quest's handler |
-| The Council House (24) | the Xeech-Leel's closed business, where two elders of its council, Epeela and Soorka, and its envoy to the tribes, Dru-Kaleel, sit by day, with its wardens and its strongroom | the thieves' line of quests |
+| The Xanmeer (45) | the assembly of elders and tree-minders, the Xeech-Leel's open sittings (two elders of its council, Epeela and Soorka, and its envoy to the tribes, Dru-Kaleel, by day) and the city's runners | is vouched for, learns how the city runs, hears the province's news, trains Speech, buys offerings and reports to the main quest's handler |
+| The Council House (24) | the Xeech-Leel's closed business, with its wardens and its strongroom | the thieves' line of quests |
 | The Levy's Post (16) | the levy, the city's guard | sees the law at work, and finds the Owing chest for stolen goods here |
 | The Tree-Minders' Hall (13) | the tree-minders | learns spells, is healed, trains Restoration and takes the Hist's communion |
 

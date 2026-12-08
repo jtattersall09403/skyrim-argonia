@@ -611,10 +611,28 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
     if places == io.PLACES:
         from tools.places import runner, state    # who runs it, as the design's call says; the state and the order here
         bad += runner.faults(place_id)[0] + state.faults(place_id)
+        bad += stranger_faults(place_id, folk)
     from tools.places.draft import fires
     bad += fires.stand_faults(refs, bases, fires.stands_of(refs, bases, io.read_jsonl(pdir / "people.jsonl"),
                                                             io.read_jsonl(pdir / "quests.jsonl")))
     return bad
+
+
+def stranger_faults(place_id: str, folk: list[dict]) -> list[str]:
+    """The game files' stock plan refuses a person who works in a private room whose lock list leaves them out (a
+    player sent to them there trespasses, stock/doors.py): the same rule, read here from the people files, so a lane
+    meets it before the game files are made."""
+    from tools.places.stock import doors
+    src = io.ROOT / "newworld" / "sources" / "people" / f"{place_id}.json"
+    if not src.exists():
+        return []
+    doc = json.loads(src.read_text())
+    households = {h["id"]: {"home_space": h.get("home_space")} for h in doc.get("households") or []}
+    persons = {p["id"]: {"household_id": (p.get("household") or {}).get("id"), "wealth": p.get("wealth")}
+               for p in doc.get("people") or []}
+    return [f"{who} works in {space}, a private room not on its lock list: a player sent to them there trespasses "
+            f"(work them in a public room or their own, by the skill place-routines)"
+            for who, space in doors.strangers(folk, doors.kinds(folk, households, persons))]
 
 
 def station_faults(added: list[dict], folk: list[dict], ref_by: dict) -> list[str]:

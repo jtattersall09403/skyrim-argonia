@@ -262,6 +262,9 @@ changed, minutes after it lands, and names the lane. Earlier reds in the 48 hour
 bridge and a tree (twice, the quests' placement check, which needs the built places); a quest record that did not
 parse (once: the lane check's parse of changed data catches it); a world file built without its border regions
 (the world rebuild stopped before that stage).
+On 2026-12-08 Helstrom's plan failed on three people sent to work in a private room whose lock list left them
+out (the stock plan's trespass rule), after a green lane check: the draft check now reads the same rule from the
+people files in seconds (`stranger_faults`), so a lane meets it first.
 
 | Update | Command run by hand before | Now |
 |---|---|---|
