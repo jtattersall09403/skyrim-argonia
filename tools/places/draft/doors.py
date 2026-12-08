@@ -666,6 +666,25 @@ def own_door_of_frame(frame: dict, bundles: Path | None = None) -> dict | None:
     return {"leaf": d["base"], **one, "n": 1, "srcs": {sf["id"]: d["id"]}, "each": {sf["id"]: one}, "nordic": False}
 
 
+def maker_src(d: dict, refs: list[dict], bases: dict, bundles: Path | None = None) -> str | None:
+    """The source door a leaf put back by its maker stands as: the door its frame's own source sets along the frame's
+    way through, where this leaf is that door at its pose (within PAIR_POSE); its findings are then read against that
+    source door's own, as a carried door's are."""
+    for f in refs:
+        if not f.get("src") or not f.get("pos") or f.get("kind") not in BUILT \
+                or float(np.linalg.norm(np.subtract(f["pos"][:2], d["pos"][:2]))) > DEEP_NEAR:
+            continue
+        b = bases.get(f.get("base")) or {}
+        if not FRAME_RE.search(f"{b.get('edid') or ''} {b.get('model') or ''}"):
+            continue
+        own = own_door_of_frame(f, bundles)
+        if not own or own["leaf"] != d.get("base"):
+            continue
+        sl = source_leaf(f)
+        if sl and float(np.linalg.norm(np.subtract(sl["pos"], d["pos"]))) <= PAIR_POSE:
+            return next(iter(own["srcs"].values()))
+    return None
+
 # A frame we added (no source leaf of its own) takes the leaf its maker sets in that kind of frame where the maker set
 # more than one: Black Marsh's mud dwelling entrance holds its Nordic ruin door ten times and Solitude's house door
 # seven; the owner chose Solitude's (2026-12-08).
@@ -957,7 +976,8 @@ def read(d: dict, refs: list[dict], bases: dict, ground=None, bundles: Path | No
     m["own_source_size"] = bool(own and own["base"] == d.get("base")
                                 and abs(own["scale"] - float(d.get("scale") or 1.0)) <= 0.02)
     ol = outline(d, refs, bases, ground, m["_pose"]["out"])
-    sm, sol = source_reading(d, bundles, m["_pose"]["out"]) if d.get("src") else (None, None)
+    ms = d.get("src") or maker_src(d, refs, bases, bundles)
+    sm, sol = source_reading(dict(d, src=ms), bundles, m["_pose"]["out"]) if ms else (None, None)
     got = findings(m, ol)
     pair = paired_with(d, refs, bases)
     kept = [f for f in got if not as_source(f, m, ol, sm, sol) and not (pair and f.split()[0] in OUTLINE_KINDS)]
