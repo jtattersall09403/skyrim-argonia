@@ -613,3 +613,17 @@ def test_tree_rss_walks_only_the_tree_and_counts_the_children():
         assert got >= own + kids - 2 ** 20
     finally:
         kid.kill()
+
+
+def test_the_installed_copy_knows_the_places_of_the_checkout_asking(tmp_path, monkeypatch):
+    """2026-12-08: the machine's copy of the admission, installed outside any checkout, found no places, and an
+    outpost's place check was charged the family's largest run, 9.1 GB."""
+    import importlib.util
+    lib = tmp_path / "lib" / "heavy_lock.py"
+    lib.parent.mkdir()
+    lib.write_text((ROOT / "tools/places/heavy_lock.py").read_text())
+    spec = importlib.util.spec_from_file_location("hl_installed_copy", lib)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    import tools.places  # noqa: F401  the asking checkout's package
+    assert "helstrom" in m.known_places()

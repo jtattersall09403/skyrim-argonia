@@ -185,8 +185,19 @@ def current_runs(raw: dict, strict: bool = False) -> dict[str, list[float]]:
 
 
 def known_places() -> set[str]:
-    root = Path(__file__).resolve().parents[2] / "newworld" / "places"
-    return {p.name for p in root.iterdir() if p.is_dir() and (p / "place.json").exists()} if root.is_dir() else set()
+    """The places a kind's words can name: from the asking checkout (its tools.places), else this file's, else the
+    main tree's. The machine's installed copy lives outside any checkout: read from its own folder it found no place,
+    so every place step took its family's largest run (an outpost's check charged 9.1 GB, 2026-12-08)."""
+    roots = []
+    m = sys.modules.get("tools.places")
+    if m is not None and getattr(m, "__file__", None):
+        roots.append(Path(m.__file__).resolve().parents[2])
+    roots += [Path(__file__).resolve().parents[2], Path(os.environ.get("ARGONIA_MAIN") or Path.home() / "skyrim-argonia")]
+    for r in roots:
+        d = r / "newworld" / "places"
+        if d.is_dir():
+            return {p.name for p in d.iterdir() if p.is_dir() and (p / "place.json").exists()}
+    return set()
 
 
 def _estimate(d: Path, kind: str) -> float | None:
