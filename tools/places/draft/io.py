@@ -4,6 +4,7 @@ from __future__ import annotations
 import functools
 import hashlib
 import json
+import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -56,17 +57,61 @@ def load(bundle_id: str, root: Path = BUNDLES) -> Bundle:
     bdir = root / bundle_id
     if not (bdir / "bundle.json").exists():
         raise FileNotFoundError(f"bundle {bundle_id} not found under {root}")
+    parsed = _parsed(bdir)
+    meta, bases, npcs, spaces = parsed
+    b = Bundle(bdir, meta, bases, npcs)
+    for sid, (smeta, refs, navs) in spaces.items():
+        b.spaces[sid] = Space(sid, smeta, refs, navs, bdir / "spaces" / sid)
+    return b
+
+
+def _parse(bdir: Path) -> tuple:
     meta = json.loads((bdir / "bundle.json").read_text())
     bases = {b["key"]: b for b in read_jsonl(bdir / "bases.jsonl")}
     npcs = {b["key"]: b for b in read_jsonl(bdir / "npcs.jsonl")}
-    b = Bundle(bdir, meta, bases, npcs)
+    spaces = {}
     sroot = bdir / "spaces"
     for sdir in sorted(p for p in sroot.iterdir() if p.is_dir()) if sroot.exists() else []:
         sj = sdir / "space.json"
         smeta = json.loads(sj.read_text()) if sj.exists() else {"space_id": sdir.name}
-        b.spaces[sdir.name] = Space(sdir.name, smeta, read_jsonl(sdir / "refs.jsonl"), read_jsonl(sdir / "navmesh.jsonl"),
-                                    sdir)
-    return b
+        spaces[sdir.name] = (smeta, read_jsonl(sdir / "refs.jsonl"), read_jsonl(sdir / "navmesh.jsonl"))
+    return meta, bases, npcs, spaces
+
+
+def _parsed(bdir: Path) -> tuple:
+    """A bundle's files parsed, kept beside a stamp of every file read (path, size, time): a Helstrom draft check spent
+    95 s parsing the same bundles each run (2026-12-08). Read fresh, the same objects, when any file moved."""
+    import pickle
+    files = [bdir / "bundle.json", bdir / "bases.jsonl", bdir / "npcs.jsonl"]
+    sroot = bdir / "spaces"
+    for sdir in sorted(p for p in sroot.iterdir() if p.is_dir()) if sroot.exists() else []:
+        files += [sdir / "space.json", sdir / "refs.jsonl", sdir / "navmesh.jsonl"]
+    stamp = []
+    for f in files:
+        try:
+            st = f.stat()
+            stamp.append((str(f), st.st_size, st.st_mtime_ns))
+        except OSError:
+            stamp.append((str(f), None, None))
+    keep = Path(os.environ.get("ARGONIA_BUNDLE_PARSED") or Path.home() / ".argonia" / "state" / "bundle-parsed")
+    kf = keep / f"{hashlib.sha256(str(bdir.resolve()).encode()).hexdigest()[:20]}.pkl"
+    try:
+        with open(kf, "rb") as h:
+            was, got = pickle.load(h)
+        if was == stamp:
+            return got
+    except (OSError, ValueError, EOFError, pickle.UnpicklingError, AttributeError):
+        pass
+    got = _parse(bdir)
+    try:
+        keep.mkdir(parents=True, exist_ok=True)
+        tmp = kf.with_suffix(f".{os.getpid()}.tmp")
+        with open(tmp, "wb") as h:
+            pickle.dump((stamp, got), h, protocol=pickle.HIGHEST_PROTOCOL)
+        os.replace(tmp, kf)
+    except OSError:
+        pass
+    return got
 
 
 def copied_space(copy_of: str, src: Bundle, root: Path = BUNDLES) -> "Space | None":

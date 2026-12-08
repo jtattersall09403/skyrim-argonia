@@ -1035,17 +1035,27 @@ def faults(refs: list[dict], bases: dict, ground=None, bundles: Path | None = No
     opening, and each frame its sources fill standing empty."""
     bases = with_catalogue(refs, bases)
     out = []
+    from tools.places.look import piecekeep   # in the draft check, each door's lines kept by exactly what it read
     for d in doors_of(refs):
-        got = read(d, refs, bases, ground if space == "exterior" else None, bundles, space)
-        if got is None:
+        k = piecekeep.door_key(d, refs, bases, ground if space == "exterior" else None, bundles, space) \
+            if piecekeep.ON[0] else None
+        kept = piecekeep.door_get(k) if k else None
+        if kept is not None:
+            out += kept
             continue
-        name = (bases.get(d.get("base")) or {}).get("edid") or d.get("base")
-        to = (d.get("door") or {}).get("to_space") or "-"
-        for f in got["findings"]:
-            out.append(f"door {d['id']} ({name} in {space} to {to}): {f}")
-        mk = maker_fault(d, refs, bases, bundles)
-        if mk:
-            out.append(f"door {d['id']} ({name} in {space} to {to}): {mk}")
+        mine = []
+        got = read(d, refs, bases, ground if space == "exterior" else None, bundles, space)
+        if got is not None:
+            name = (bases.get(d.get("base")) or {}).get("edid") or d.get("base")
+            to = (d.get("door") or {}).get("to_space") or "-"
+            for f in got["findings"]:
+                mine.append(f"door {d['id']} ({name} in {space} to {to}): {f}")
+            mk = maker_fault(d, refs, bases, bundles)
+            if mk:
+                mine.append(f"door {d['id']} ({name} in {space} to {to}): {mk}")
+        if k:
+            piecekeep.door_put(k, mine)
+        out += mine
     if frames:
         out += empty_frames(refs, bases, space)
     return out

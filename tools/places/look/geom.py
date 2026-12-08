@@ -427,6 +427,34 @@ def hung_from(S, B: "Boxes") -> list[str]:
     return out
 
 
+def _kept_key(p: dict, B: "Boxes", by_id: dict, near: dict, ground, tol: float) -> str | None:
+    """The key of a piece's own grounding (look/piecekeep.py): its pose's box, feet and hang point, and every
+    candidate the same box queries as below return for them, each by row and mesh; the ground under it."""
+    from tools.places.look import piecekeep
+    ps = piecekeep.pose(p)
+    if ps is None:
+        return None
+    lo, hi, low = np.array(ps["lo"]), np.array(ps["hi"]), ps["low"]
+    cands = {B.ids[i] for i in B.under_box(lo, hi, low, tol)}
+    for f in ps["legs"]:   # as feet_held asks
+        if ps["body"] is None or f["z"] > ps["body"] - shape.STEP:
+            continue
+        (x, y), z = f["at"], f["z"]
+        cands |= {B.ids[i] for i in np.nonzero(B._over(x, y) & (B.hi[:, 2] >= z - shape.STEP)
+                                                & (B.lo[:, 2] <= z + shape.STEP) & ~B.tree)[0]}
+    if hangs(p) and ps["hang"]:   # as hung_from asks
+        x, y, z = ps["hang"]
+        cands |= {B.ids[i] for i in B.near_top(x, y, z, HANG_REACH, HANG_BELOW, max(HANG_ABOVE, HANG_UNDER_CROWN))}
+    if wall_fixed(p) or p.get("kind") == "door":
+        cands |= {B.ids[i] for i in B.touching(lo, hi)}
+    car = (p.get("seat") or {}).get("carrier")
+    if car and car in by_id:
+        cands.add(car)
+    cands.discard(p["id"])
+    return piecekeep.key(p, ps, sorted(cands), near, ground,
+                         (tol, REACH, FIRE_CONTACT, vessel(p), hangs(p), wall_fixed(p), car))
+
+
 def grounding(pieces: list[dict], ground, boxes: dict | None = None, tol: float = FLOAT_TOL, world=()) -> dict:
     """For each drawn piece: its lowest point's height over the ground under it, what it rests on, and whether a
     chain of resting reaches the ground (a deck on posts on the ground is grounded; a deck on a deck in the air is not).
@@ -437,9 +465,18 @@ def grounding(pieces: list[dict], ground, boxes: dict | None = None, tol: float 
     B = Boxes(list(pieces) + list(world), boxes)
     by_id = {q["id"]: q for q in pieces}
     info = {}
+    from tools.places.look import piecekeep
+    near = {**B.by, **by_id}
     for p in pieces:
         if not p.get("model") or p.get("missing") or not p.get("resolved") or p.get("kind") in ("light", "marker") or effect(p):
             continue
+        k = None
+        if piecekeep.ON[0]:   # the draft check: a piece whose every input is unchanged is read back, never posed
+            k = _kept_key(p, B, by_id, near, ground, tol)
+            got = piecekeep.get(k) if k else None
+            if got is not None:
+                info[p["id"]] = got
+                continue
         S = shape.posed(p)
         lo, hi = S.lo, S.hi
         low = S.low()
@@ -475,6 +512,8 @@ def grounding(pieces: list[dict], ground, boxes: dict | None = None, tol: float 
         info[p["id"]] = {"over": over, "low": round(low, 1), "on": sorted(on),
                          "grounded": over is None or over <= tol or afloat,
                          "gmin": cl["gmin"] if cl else None, "top": round(float(hi[2]), 1)}
+        if k:
+            piecekeep.put(k, dict(info[p["id"]]))   # before the chain below: kept is the piece's own part
     changed = True
     while changed:
         changed = False

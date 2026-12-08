@@ -73,3 +73,38 @@ def test_a_lantern_on_the_worlds_own_tree_is_held_as_probe_holds_it():
     assert obvious.faults([lamp], bases, flat(), [tree]) == []
     beside = ref("t2", 400, 0, 0, "tree", kind="tree", layer="world")   # a tree 400 across: nothing over its top
     assert any(obvious.FLOATS in b for b in obvious.faults([lamp], bases, flat(), [beside]))
+
+
+def test_kept_groundings_give_the_whole_checks_findings_and_re_test_what_a_change_touched(tmp_path, monkeypatch):
+    """A piece's grounding is kept by exactly what it read (look/piecekeep.py): the same findings as the whole check,
+    warm or cold; a moved neighbour, a grown piece or a land patch under unchanged pieces re-tests them."""
+    from tools.places.look import piecekeep
+    monkeypatch.setenv("ARGONIA_DRAFT_PIECES", str(tmp_path))
+    monkeypatch.delenv("ARGONIA_DRAFT_NOCACHE", raising=False)
+    from tools.places import shape
+    monkeypatch.setattr(shape, "_index_key", lambda mk: "k-" + mk.replace("/", "_"))   # a converted mesh's key
+    monkeypatch.setattr(piecekeep, "_MK", {})
+    lamp, house, deck, post = (ref("l", 500, 500, 300, "lamp"), ref("h", 400, 500, 0, "house"),
+                               ref("d", -2000, 0, 0, "house"), ref("p", -1900, 0, 300, "lamp"))
+
+    def both(pieces, G):
+        whole = obvious.faults(pieces, BASES, G)
+        with piecekeep.kept():
+            cold = obvious.faults(pieces, BASES, G)
+            warm = obvious.faults(pieces, BASES, G)
+        assert whole == cold == warm
+        return whole
+
+    assert both([lamp, house, deck, post], flat()) == []
+    kept = len(list(tmp_path.rglob("ground/*/*.json")))
+    assert kept >= 3
+    # the house moved away: the lamp's candidates changed, it is tested again and floats
+    far = dict(house, pos=[3000, 3000, 0])
+    assert any(b.startswith("l ") and obvious.FLOATS in b for b in both([lamp, far, deck, post], flat()))
+    # the ground raised under the far house and its lamp (a land patch), nothing moved: re-tested, buried
+    high = flat()
+    for c in high.cells:
+        if c[0] < 0:
+            high.cells[c] = [800.0] * 33 * 33
+    assert both([lamp, house, deck, post], high) == obvious.faults([lamp, house, deck, post], BASES, high)
+    assert obvious.faults([lamp, house, deck, post], BASES, high) != []

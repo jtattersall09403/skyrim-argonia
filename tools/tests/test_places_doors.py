@@ -609,3 +609,35 @@ def test_a_tower_entrances_own_door_on_its_back_wall_is_its_makers_leaf(monkeypa
     assert got["leaf"] == "house" and got["off"] == [0.0, -220.0, -200.0] and abs(got["ratio"] - 2.04 / 1.3) < 1e-6
     src_door["pos"] = [0, -600, 0]      # no door along its way through: an arch its maker left open
     assert doors.own_door_of_frame({"id": "f", "base": "arch", "src": "S:F", "pos": [0, 0, 0], "rot": [0, 0, 0]}) is None
+
+
+def test_a_kept_door_reading_is_the_fresh_one_and_a_changed_neighbour_or_ground_reads_it_again(tmp_path, monkeypatch):
+    """A door's lines are kept by exactly what its reading can read (look/piecekeep.door_key): the same lines warm and
+    cold; a rock set before it, or ground raised across its doorway, reads it again."""
+    from tools.places import shape
+    from tools.places.look import piecekeep
+    from tools.places.seat import Ground
+    monkeypatch.setenv("ARGONIA_DRAFT_PIECES", str(tmp_path))
+    monkeypatch.delenv("ARGONIA_DRAFT_NOCACHE", raising=False)
+    monkeypatch.setattr(piecekeep, "_MK", {})
+    monkeypatch.setattr(piecekeep, "_BUNDLES", {})
+    monkeypatch.setattr(shape, "_index_key", lambda mk: "k-" + mk.replace("/", "_"))
+    flat = Ground({c: [0.0] * (33 * 33) for c in ((0, 0), (-1, 0), (0, -1), (-1, -1))}, {})
+    refs = [door(), piece("h1", "house", "building"), piece("f1", "floor")]
+
+    def both(rs, G):
+        whole = found(rs, G)
+        with piecekeep.kept():
+            cold, warm = found(rs, G), found(rs, G)
+        assert whole == cold == warm
+        return whole
+
+    assert both(refs, flat) == ""
+    assert list(tmp_path.rglob("door/*/*.json"))
+    assert "no standing room" in both(refs + [piece("r1", "rock")], flat)
+    bank = Ground({c: [0.0] * (33 * 33) for c in ((0, 0), (-1, 0), (0, -1), (-1, -1))}, {})
+    for c in ((0, 0), (0, -1)):
+        for row_ in range(33):
+            for col in range(0, 2):
+                bank.cells[c][row_ * 33 + col] = 80.0
+    assert "ground in its opening" in both([door(), piece("h1", "house", "building")], bank)

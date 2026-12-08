@@ -182,8 +182,10 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     bad += torchbugs.faults(refs, bases, pdir)
     from tools.places.draft import obvious                 # no stand-in box, nothing floating, no bridge on one leg
     wrefs = grd.exterior.refs if grd.exterior else []
-    bad += obvious.faults(refs, {**io.catalogue_bases({r["base"] for r in refs + wrefs} - set(bases)), **bases}, G, wrefs,
-                          (place.get("draft") or {}).get("accepted_faults") or [])
+    from tools.places.look import piecekeep               # each piece's grounding kept by exactly what it read
+    with piecekeep.kept():
+        bad += obvious.faults(refs, {**io.catalogue_bases({r["base"] for r in refs + wrefs} - set(bases)), **bases}, G, wrefs,
+                              (place.get("draft") or {}).get("accepted_faults") or [])
     from tools.places.draft import falls                   # nothing set to stay put drops at cell load
     for spf in sorted((pdir / "spaces").glob("*/refs.jsonl")):
         sp_refs, sup = io.read_jsonl(spf), falls.carried(pdir, spf.parent.name)
@@ -440,7 +442,9 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     # each leaf against a person, its building and its opening, read from the meshes and the ground as built; a frame
     # its sources fill standing empty. A finding a walk's open fault row holds is owed to that row (doors_owed.jsonl).
     from tools.places.draft import doors as doors_mod
-    door_found, door_problems = doors_mod.accepted_split(doors_mod.place_faults(place_id, places, bundles), pdir)
+    from tools.places.look import piecekeep
+    with piecekeep.kept():   # each door's reading kept by exactly what it read (look/piecekeep.py)
+        door_found, door_problems = doors_mod.accepted_split(doors_mod.place_faults(place_id, places, bundles), pdir)
     door_bad, door_owed = doors_mod.owed_split(door_found, pdir)
     bad += door_bad + door_problems
     if door_owed:
