@@ -270,6 +270,36 @@ def always_hostile(place_id: str, root: Path | None = None) -> bool:
     return False
 
 
+def hostile_faults(place_id: str, root: Path | None = None) -> list[str]:
+    """In a place the records make always hostile, nobody is spoken to and everyone fights, as in Skyrim's bandit and
+    Forsworn camps (a captive is a quest person, not of the place's people): no person of its people serves, greets or
+    stands out of a fight (`fights` false), and no talk is checked there (no talk-seen.jsonl, no walk row of talk)."""
+    import json as _json
+    root = root or Path(__file__).resolve().parents[2]
+    pdir = root / "newworld/places" / place_id
+    out = []
+    pf = pdir / "people.jsonl"
+    for line in (pf.read_text().splitlines() if pf.exists() else []):
+        if not line.strip():
+            continue
+        p = _json.loads(line)
+        if p.get("services"):
+            out.append(f"{p.get('name')} serves the player ({len(p['services'])} services): nobody here is traded with")
+        if p.get("greets") or p.get("speaks_first") or p.get("greeting"):
+            out.append(f"{p.get('name')} greets the player: nobody here is spoken to")
+        if p.get("fights") is False:
+            out.append(f"{p.get('name')} does not fight: every member of a hostile camp attacks on sight")
+    if (pdir / "talk-seen.jsonl").exists():
+        out.append("talk-seen.jsonl records a talk check: nobody here is spoken to, so no talk is checked")
+    wf = pdir / "walk-faults.jsonl"
+    for line in (wf.read_text().splitlines() if wf.exists() else []):
+        if line.strip():
+            r = _json.loads(line)
+            if r.get("state") in ("open", "reopened", "new") and re.search(r"\b(talk|greet|greeting|speaks?|answers?)\b", r.get("what") or "", re.I):
+                out.append(f"walk row {r['id']} checks talk: nobody here is spoken to")
+    return out
+
+
 def check_place_store(place_id: str, root: Path | None = None) -> int:
     """The place's talk store (talk-write loop step 7) against its people: each file is a person of the people source
     with a placed ref (`actor:<id>` in formids.json), each topic is in topics.json, a person who holds news tells it
@@ -282,8 +312,11 @@ def check_place_store(place_id: str, root: Path | None = None) -> int:
         lines = sorted(f.name for f in store.glob("*.tsv")) if store.is_dir() else []
         for name in lines:
             print(f"STORE {place_id} {name}: talk for people the records make always hostile (give them none)")
-        print(f"talk_check store {place_id}: its people are always hostile: no talk, {len(lines)} problems")
-        return len(lines)
+        rest = hostile_faults(place_id, root)
+        for p in rest:
+            print(f"HOSTILE {place_id}: {p}")
+        print(f"talk_check store {place_id}: its people are always hostile: no talk, {len(lines) + len(rest)} problems")
+        return len(lines) + len(rest)
     if not store.is_dir():
         print(f"talk_check store {place_id}: no talk yet")
         return 0

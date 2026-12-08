@@ -3884,8 +3884,8 @@
    "gives": [
     {
      "kind": "combat-foes",
-     "detail": "two hired Naga guards, one at the fire by day and one asleep in the longhouse; one more at the fire with the quest",
-     "count": 3,
+     "detail": "two hired Naga guards, one at the fire by day and one asleep in the longhouse; Hesseth, who counts the jars, and old Vuxalt of the bone shrine, who fight beside them with their knives; one more at the fire with the quest",
+     "count": 5,
      "reward": "treasure"
     },
     {

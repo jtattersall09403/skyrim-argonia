@@ -21,7 +21,7 @@
  ],
  "traders": [],
  "deliveries": [
-  {"give_seq": 0, "by": "record", "status": "delivered", "why": "combat-foes 'two hired Naga guards, one at the fire by day and one asleep in the longhouse; one more at the fire with the quest': the place's two hired guards, Jeeta-Sakka by day and Mazh-Teel by night, built hostile as a bandit band that challenges at Skyrim's aggro radius; and the quest's own placement at a fixed level (main quest 4: a hostile Naga guard at the fire by the longhouse), standing at its spot in the studio's Quests layer: quest.main.mn04/npc.mn04.guard-1"},
+  {"give_seq": 0, "by": "record", "status": "delivered", "why": "combat-foes 'two hired Naga guards, one at the fire by day and one asleep in the longhouse; Hesseth, who counts the jars, and old Vuxalt of the bone shrine, who fight beside them with their knives; one more at the fire with the quest': the place's two hired guards, Jeeta-Sakka by day and Mazh-Teel by night, built hostile as a bandit band that challenges at Skyrim's aggro radius; and the quest's own placement at a fixed level (main quest 4: a hostile Naga guard at the fire by the longhouse), standing at its spot in the studio's Quests layer: quest.main.mn04/npc.mn04.guard-1"},
   {"give_seq": 1, "by": "container", "ref": "Skyrim.esm:097E36", "status": "delivered", "why": "the longhouse's store chest holds the guards' pay and stolen goods, T3 behind an Adept lock"}
  ],
  "taken_out": [

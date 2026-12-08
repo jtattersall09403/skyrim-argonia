@@ -58,10 +58,10 @@ guard for the law); then one person per household. Who goes first: people of no 
 guards, a second person of the same trade, then household members with the fewest mentions. Nobody is added to
 reach a number. A person who goes takes their row, bed, routine, talk file, stock rows and promise rows with them.
 
-In a camp whose people attack on sight, build it as Skyrim builds a bandit camp: the guards are Very Aggressive with
-Skyrim's aggro radius (warn at 2048, warn and attack at 1024, attack at 512) so they challenge a stranger at range;
-anyone there who does not fight (a caged prisoner, a paid hand) is Unaggressive and Cowardly, helps nobody, reports
-no crime and flees when a fight starts, and lives in the camp's building.
+In a camp whose people attack on sight, build it as Skyrim builds a bandit camp: every member is Very Aggressive with
+Skyrim's aggro radius (warn at 2048, warn and attack at 1024, attack at 512) so they challenge a stranger at range, the
+weaker ones (a tally-keeper, an old shrine-keeper) armed at the lowest tier with what the camp's stock gives them; only
+a caged prisoner, a quest person, is Unaggressive and Cowardly, helps nobody and reports no crime.
 
 ## The story's people come first
 

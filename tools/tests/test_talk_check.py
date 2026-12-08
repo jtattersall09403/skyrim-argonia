@@ -51,3 +51,19 @@ def test_an_always_hostile_place_has_no_talk(tmp_path):
     store.mkdir(parents=True)
     (store / "camp.p1.tsv").write_text("talk.self\tI am a raider.\n")
     assert check_place_store("camp", tmp_path) == 1
+
+
+def test_in_a_hostile_place_everyone_fights_and_nobody_is_spoken_to(tmp_path):
+    import json
+    from tools.argonia_world.talk_check import check_place_store
+    db = tmp_path / "newworld/story/data/db"
+    db.mkdir(parents=True)
+    (db / "place_danger.jsonl").write_text(json.dumps({"place_id": "camp", "disposition_id": "hostile"}) + "\n")
+    pdir = tmp_path / "newworld/places/camp"
+    pdir.mkdir(parents=True)
+    (pdir / "people.jsonl").write_text(json.dumps({"name": "Guard", "aggression": "aggressive", "services": []}) + "\n")
+    assert check_place_store("camp", tmp_path) == 0
+    (pdir / "people.jsonl").write_text(json.dumps({"name": "Keeper", "fights": False, "services": [{"kind": "trade"}]}) + "\n")
+    (pdir / "talk-seen.jsonl").write_text("{}\n")
+    (pdir / "walk-faults.jsonl").write_text(json.dumps({"id": "F1", "state": "open", "what": "walk up and talk: each answers"}) + "\n")
+    assert check_place_store("camp", tmp_path) == 4

@@ -1,5 +1,8 @@
 # Karsh-Naal Camp (tribal-camp-m2-m68): state
 
+**Hostile camp.** Every guard attacks the player on sight; nobody here is spoken to, traded with or walked up to.
+Its people get no talk and no talk check (always hostile).
+
 **What it is.** A camp of tribeless Naga in the Valley of Storms, held for the Unbound, who pay the Naga to guard the
 sap their crews draw. Its record's disposition is **hostile** ("a camp whose own people attack"). MN04 (The Sap Camp)
 is set here: Sesk is caged at the west edge, and the key is on Jeeta-Sakka at the longhouse fire. Its source is
@@ -9,9 +12,9 @@ native law.
 **Owner.** Notes n1 and n2 answered 2026-11-29. Populations ruling 2026-12-04 applied and landed (0e09bc140): six.
 - Jeeta-Sakka (day, 9-21) and Mazh-Teel (night, 21-9, sleeps in the longhouse by day; shown as "Guard") patrol the
   fire's south side, built as bandits that challenge at range (aggro radius 2048/1024/512). MN04 has guard-1 only.
-- Hesseth and Vuxalt are paid Naga who do not fight (`fights` false: Unaggressive, Cowardly, HelpsNobody, no crime).
-- Sesk stays caged. Druuz, Ozhi-Rak, Nakhoo and Sileeth went with beds, stock, talk and p10/12/14/16; story DB refreshed.
-- Every stand by a fire keeps 0.8 m clear of its stones (`fires.stand_faults`, in draft check).
+- Hesseth (counts the jars) and Vuxalt (bone shrine) fight too, as every member of a Skyrim bandit camp does, with their
+  flint and bone knives: with the two guards and guard-1, five fight. None of them is spoken to.
+- Sesk stays caged. Druuz, Ozhi-Rak, Nakhoo and Sileeth went with beds, stock and p10/12/14/16; story DB refreshed.
 
 **Quest lane.** Jeeta-Sakka is MN04's hostile Jeeta-Sakka; hostiles are built as Skyrim's bandits.
 
@@ -38,12 +41,10 @@ the owner dropped the arrival scene (2026-12-08); F020 cured by the quest lane (
 - Tools: consistency counts quest people; navmesh seam check needs both ends to meet; start check lists Scenes.
 - Boat: the one boat (LOOK007PLACE, ALPABoat02) lies flat on the water; no upright boat here.
 - Dress: Mazh-Teel (the Guard) carries a Naga Chimalli (hide shield) with his one-handed macana, so the two guards no longer wear one set (deploy faces check same_dress, 2026-12-05).
-## Audit 2026-12-06
-scenes 0 never; people, services, jail (lock list, arrest talk), stock, doors, rooms, population green; everyone has talk; traders' lists built.
+Audit 2026-12-06: scenes 0 never; people, services, jail (lock list, arrest talk), stock, doors, rooms, population green; no talk (hostile camp); no traders.
 ## In-game list (next lay)
-- Guards attack on sight (hostile camp: no law, so no arrest talk; the jail check holds them out of every guard talk
-  faction): Jeeta-Sakka by day 9-21, Mazh-Teel by night 20-9.
-- Walk-up and E (Hesseth, Vuxalt do not fight): each answers; the longhouse door with its bone chime; the cellar
-  door locked (key 06566A).
+- All five attack on sight (hostile camp, no law): Jeeta-Sakka by day 9-21, Mazh-Teel by night 20-9, guard-1 at the
+  fire, Hesseth and Vuxalt from the longhouse; stand at the fire's edge and count five fighting.
+- The longhouse door with its bone chime; the cellar door locked (key 06566A). No talk check: nobody is spoken to.
 - Stands: cage -45150,127636 W and -45518,127250 N; north rock -45900,129100 E; bank -46700,128900 E; south
   bank -44750,123500 NE; boat -46868,127456 from above.
