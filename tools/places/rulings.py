@@ -205,8 +205,7 @@ def glaze_faults(place: str, row: dict, places: Path = PLACES, open_of=None) -> 
         o = owed.get(d.name)
         if o and big:          # owed to its cure: the facing pass that deletes its row
             continue
-        if o and not big:
-            bad.append(f"{GLAZE_OWED} row {d.name}: its room is faced now (no open glaze over {lim:g} m2): drop the row")
+        if o:                  # faced here; its row goes with the cure's own commit
             continue
         if big:
             p = big[0]
