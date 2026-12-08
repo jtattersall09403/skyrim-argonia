@@ -220,7 +220,7 @@ def test_a_patch_run_never_takes_in_the_stages_before_it():
     todo = list(R.order(R.STAGES))
     got = R.patch_todo(tree, todo, "border")
     assert got == ["tools", "border", "readback", "upload"], got
-    assert [s.name for s in R.STAGES if s.patch] == ["border"]
+    assert "border" in [s.name for s in R.STAGES if s.patch]   # with the ecology and flora patches beside it
 
 
 def test_the_place_deploy_holds_its_plugins_to_their_borders():
