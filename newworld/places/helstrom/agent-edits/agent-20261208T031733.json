@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261208T031733",
+ "place_id": "helstrom",
+ "name": "Helstrom F055: a sawhorse with its log at the Carvers' Hall, a drum at the Singing House",
+ "at": "2026-12-08T03:17:33Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK115PLACE",
+    "base": "Skyrim.esm:06D613",
+    "kind": "clutter",
+    "pos": [
+     -71322.6,
+     68377.1,
+     143.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.12217
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Carvers' Hall's trade at its door: a sawhorse with a log on it, the carvers' wood being cut, beside the doorway opposite their totem (F055: the totem alone read as a bone totem, no tool)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T03:17:33Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK116PLACE",
+    "base": "King of the Murkmire.esp:01ACD5",
+    "kind": "clutter",
+    "pos": [
+     -81938.7,
+     62339.1,
+     161.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.72271
+    ],
+    "scale": 1.79,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "the Singing House at its door: a drum of the house of song and rite, opposite its totem (F055: the totem alone read as a bone totem)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T03:17:33Z"
+  }
+ ]
+}
