@@ -1,0 +1,49 @@
+{
+ "save_id": "agent-20261208T215916",
+ "place_id": "helstrom",
+ "name": "the safe house's hatch and ladder, step 1",
+ "at": "2026-12-08T21:59:16Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.PHEG7T4ZAZ16JDM4HT9AJRSFYM",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -330.0,
+     1500.0,
+     -1044.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.7124
+    ],
+    "scale": 1.0,
+    "why": "the Chainbreakers' safe house, a quiet room off the market (chainbreakers-newworld.md:619): a door of the city's own Argonian houses in the Market Cave's west wall, into a further copy of the city's one-room Argonian house"
+   },
+   "after": {
+    "base": "Skyrim.esm:02834E",
+    "pos": [
+     -130.0,
+     760.0,
+     -1018.0
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     3.1416
+    ],
+    "scale": 1.0,
+    "why": "the Chainbreakers' safe house is reached by a hatch in the Market Cave's floor behind the stalls, as Skyrim enters a room below (blocks.md, A room below a hatch: ShipTrapdoor01 laid flat in the floor above, TrapdoorLadder01 inside; chainbreakers-newworld.md:619)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T21:59:16Z"
+  }
+ ]
+}

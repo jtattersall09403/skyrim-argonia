@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261208T220224",
+ "place_id": "helstrom",
+ "name": "the safe house hatch lying flat in the cave floor",
+ "at": "2026-12-08T22:02:24Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.PHEG7T4ZAZ16JDM4HT9AJRSFYM",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -130.0,
+     760.0,
+     -1018.0
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     3.1416
+    ]
+   },
+   "after": {
+    "pos": [
+     -130.0,
+     760.0,
+     -1020.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.1416
+    ]
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T22:02:24Z"
+  }
+ ]
+}

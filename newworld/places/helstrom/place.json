@@ -406,11 +406,11 @@
     "kind": "door",
     "space": "01cellDUPLICATE002",
     "pos": [
-     -330.0,
-     1500.0,
-     -1044.0
+     -130.0,
+     760.0,
+     -1020.0
     ],
-    "rot_z": 4.7124,
+    "rot_z": 3.1416,
     "need": 12,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -428,7 +428,8 @@
      }
     },
     "why": "the Chainbreakers' safe house, a quiet room off the market (chainbreakers-newworld.md:619): a door of the city's own Argonian houses in the Market Cave's west wall, into a further copy of the city's one-room Argonian house",
-    "key": "14"
+    "key": "14",
+    "scale": 1.0
    },
    {
     "base": "King of the Murkmire.esp:B7F081",
@@ -459,7 +460,8 @@
     "need": 12,
     "tier": "AGENT_INVENTED",
     "why": "the first of the two lanterns on the sill by the door that tell a Chainbreaker the house is safe (chainbreakers-newworld.md:619)",
-    "key": "16"
+    "key": "16",
+    "dropped": true
    },
    {
     "base": "Skyrim.esm:0318EC",
@@ -474,7 +476,8 @@
     "need": 12,
     "tier": "AGENT_INVENTED",
     "why": "the second of the two lanterns on the sill by the door that tell a Chainbreaker the house is safe (chainbreakers-newworld.md:619)",
-    "key": "17"
+    "key": "17",
+    "dropped": true
    },
    {
     "base": "Black Marsh North.esp:07308C",
@@ -4670,7 +4673,17 @@
   "agent-20261208T210748",
   "agent-20261208T211351",
   "agent-20261208T211742",
-  "agent-20261208T211921"
+  "agent-20261208T211921",
+  "agent-20261208T215916",
+  "agent-20261208T215932",
+  "agent-20261208T215939",
+  "agent-20261208T215945",
+  "agent-20261208T220005",
+  "agent-20261208T220224",
+  "agent-20261208T221416",
+  "agent-20261208T221434",
+  "agent-20261208T221834",
+  "agent-20261208T221918"
  ],
  "wholesale": {
   "offset": 180.0,

@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261208T220005",
+ "place_id": "helstrom",
+ "name": "the safe house: the mud door frame out of the room's wall; the room is left by the ladder to its hatch",
+ "at": "2026-12-08T22:00:05Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E4371",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E4371",
+    "edid": null,
+    "base": "Black Marsh.esm:1D90E4",
+    "kind": "building",
+    "pos": [
+     -5192.5293,
+     19665.584,
+     14925.627
+    ],
+    "rot": [
+     0,
+     0,
+     2.8461216e-06
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E4371",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T22:00:05Z"
+  }
+ ]
+}

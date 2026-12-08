@@ -1,0 +1,134 @@
+{
+ "save_id": "agent-20261208T221434",
+ "place_id": "helstrom",
+ "name": "the two lanterns set by the safe house's hatch in the Market Cave",
+ "at": "2026-12-08T22:14:34Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK159PLACE",
+    "base": "Skyrim.esm:0318EC",
+    "kind": "clutter",
+    "pos": [
+     -205.0,
+     725.0,
+     -1008.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "one of the two lanterns set by the hatch: the Twin Lamps' sign that the room below is free (chainbreakers-newworld.md:619)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T22:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK159PLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     -168.3,
+     689.0,
+     -1011.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0318EC carries where the game places it"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T22:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK160PLACE",
+    "base": "Skyrim.esm:0318EC",
+    "kind": "clutter",
+    "pos": [
+     -205.0,
+     795.0,
+     -1023.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "one of the two lanterns set by the hatch: the Twin Lamps' sign that the room below is free (chainbreakers-newworld.md:619)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-08T22:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK160PLACEL",
+    "base": "Skyrim.esm:088241",
+    "kind": "light",
+    "pos": [
+     -168.3,
+     759.0,
+     -1026.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the light Skyrim.esm:0318EC carries where the game places it"
+   },
+   "n": 4,
+   "stroke": 2,
+   "at": "2026-12-08T22:14:34Z"
+  }
+ ]
+}

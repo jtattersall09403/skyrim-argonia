@@ -1,0 +1,182 @@
+{
+ "save_id": "agent-20261208T221918",
+ "place_id": "helstrom",
+ "name": "the safe house's new things seated on the floor and the table",
+ "at": "2026-12-08T22:19:18Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK124PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -6860.0,
+     19280.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -6860.0,
+     19280.0,
+     14778.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 14778.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T22:19:18Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK128PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -6830.0,
+     19950.0,
+     0.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -6830.0,
+     19950.0,
+     14778.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 14778.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T22:19:18Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK155PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -6000.0,
+     20225.0,
+     14822.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -6000.0,
+     20225.0,
+     14849.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T22:19:18Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK126PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -6760.0,
+     20000.0,
+     14789.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -6820.0,
+     20000.0,
+     14789.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T22:19:18Z"
+  }
+ ]
+}

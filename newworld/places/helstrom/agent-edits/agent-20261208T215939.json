@@ -1,0 +1,68 @@
+{
+ "save_id": "agent-20261208T215939",
+ "place_id": "helstrom",
+ "name": "the safe house's hatch and ladder, step 3",
+ "at": "2026-12-08T21:59:39Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "unit.move",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "unit": "helstrom.PHEG7T4ZAZ16JDM4HT9AJRSFYM",
+   "refs": [
+    {
+     "id": "helstrom.PHEG7T4ZAZ16JDM4HT9AJRSFYM",
+     "before": {
+      "door": {
+       "to_space": "ChainbreakersSafeHouse",
+       "to_ref": "helstrom.M6G7T9DNF2CVA8YP6W9N8TGT4Q",
+       "to_pos": [
+        -5616.3457,
+        19701.752,
+        14774.801
+       ],
+       "to_rot": [
+        0,
+        0,
+        4.74769
+       ],
+       "flags": "0",
+       "arrival": [
+        -30.0,
+        760.0,
+        -1044.0
+       ]
+      }
+     },
+     "after": {
+      "door": {
+       "to_space": "ChainbreakersSafeHouse",
+       "to_ref": "helstrom.M6G7T9DNF2CVA8YP6W9N8TGT4Q",
+       "to_pos": [
+        -5408.51,
+        19309.34,
+        14771.4
+       ],
+       "to_rot": [
+        0,
+        0,
+        5.02885
+       ],
+       "flags": "0",
+       "arrival": [
+        -86.0,
+        760.0,
+        -1010.0
+       ]
+      }
+     }
+    }
+   ],
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T21:59:39Z"
+  }
+ ]
+}

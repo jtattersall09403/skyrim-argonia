@@ -1,0 +1,810 @@
+{
+ "save_id": "agent-20261208T221834",
+ "place_id": "helstrom",
+ "name": "the safe house: the copied household's trophies, fishing gear, skulls, gems and spell scrolls out",
+ "at": "2026-12-08T22:18:34Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E4326",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E4326",
+    "edid": null,
+    "base": "Skyrim.esm:073CD8",
+    "kind": "clutter",
+    "pos": [
+     -6342.6934,
+     19729.86,
+     14761.915
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E4326",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E434A",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E434A",
+    "edid": null,
+    "base": "Skyrim.esm:0A56FD",
+    "kind": "clutter",
+    "pos": [
+     -6441.8047,
+     20401.635,
+     14758.385
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E434A",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E435A",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E435A",
+    "edid": null,
+    "base": "Skyrim.esm:073CC2",
+    "kind": "clutter",
+    "pos": [
+     -6399.959,
+     19648.242,
+     14759.363
+    ],
+    "rot": [
+     0,
+     0,
+     2.2
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E435A",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E435B",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E435B",
+    "edid": null,
+    "base": "HearthFires.esm:0009C8",
+    "kind": "building",
+    "pos": [
+     -6818.076,
+     20243,
+     14765.907
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E435B",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E435E",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E435E",
+    "edid": null,
+    "base": "HearthFires.esm:0008CC",
+    "kind": "building",
+    "pos": [
+     -6741.508,
+     20411.154,
+     14766.192
+    ],
+    "rot": [
+     0.6000004,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E435E",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E435F",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E435F",
+    "edid": null,
+    "base": "HearthFires.esm:0009C8",
+    "kind": "building",
+    "pos": [
+     -6845.3477,
+     20249.816,
+     14765.175
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E435F",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E4367",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E4367",
+    "edid": null,
+    "base": "Skyrim.esm:073CC2",
+    "kind": "clutter",
+    "pos": [
+     -6387.3613,
+     19621.86,
+     14759.363
+    ],
+    "rot": [
+     0,
+     0,
+     2.2
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E4367",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E436A",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E436A",
+    "edid": null,
+    "base": "Skyrim.esm:073CC2",
+    "kind": "clutter",
+    "pos": [
+     -6259.8457,
+     19772.668,
+     14829.12
+    ],
+    "rot": [
+     0,
+     0.8,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E436A",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E436B",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E436B",
+    "edid": null,
+    "base": "Skyrim.esm:0D9289",
+    "kind": "clutter",
+    "pos": [
+     -5802.537,
+     19091.36,
+     14932.387
+    ],
+    "rot": [
+     0,
+     0,
+     0.79999995
+    ],
+    "scale": 1.4,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E436B",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E4379",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E4379",
+    "edid": null,
+    "base": "Dragonborn.esm:01D4D6",
+    "kind": "clutter",
+    "pos": [
+     -6550.1504,
+     19195.148,
+     14925.255
+    ],
+    "rot": [
+     0,
+     0,
+     2.2000024
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E4379",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E439C",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E439C",
+    "edid": null,
+    "base": "Skyrim.esm:073CD8",
+    "kind": "clutter",
+    "pos": [
+     -6275.8906,
+     19761.902,
+     14799.705
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E439C",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E43B3",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E43B3",
+    "edid": null,
+    "base": "Skyrim.esm:04E4E8",
+    "kind": "clutter",
+    "pos": [
+     -6986.3613,
+     20025.088,
+     14777.111
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E43B3",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E43BE",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E43BE",
+    "edid": null,
+    "base": "HearthFires.esm:015BE0",
+    "kind": "building",
+    "pos": [
+     -6948.754,
+     20067.418,
+     14900.992
+    ],
+    "rot": [
+     0,
+     0,
+     3.6831918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E43BE",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E43C1",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E43C1",
+    "edid": null,
+    "base": "Skyrim.esm:096598",
+    "kind": "clutter",
+    "pos": [
+     -6502.0293,
+     19227.863,
+     14831.295
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E43C1",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E43C7",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E43C7",
+    "edid": null,
+    "base": "Dragonborn.esm:01D4D7",
+    "kind": "clutter",
+    "pos": [
+     -5967.1953,
+     19168.285,
+     14838.303
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E43C7",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E43CF",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E43CF",
+    "edid": null,
+    "base": "Skyrim.esm:03FA65",
+    "kind": "clutter",
+    "pos": [
+     -6000.967,
+     20331.701,
+     15232.818
+    ],
+    "rot": [
+     -0.37909636,
+     0.13082555,
+     3.4580572
+    ],
+    "scale": 1.4,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E43CF",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E43D0",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E43D0",
+    "edid": null,
+    "base": "HearthFires.esm:0009C8",
+    "kind": "building",
+    "pos": [
+     -6798.576,
+     20248.633,
+     14765.907
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E43D0",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E43D3",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E43D3",
+    "edid": null,
+    "base": "Skyrim.esm:0319E4",
+    "kind": "clutter",
+    "pos": [
+     -5706.58,
+     18688.88,
+     14852.959
+    ],
+    "rot": [
+     0,
+     0,
+     5.4831867
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E43D3",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E43E9",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E43E9",
+    "edid": null,
+    "base": "Skyrim.esm:04E4E8",
+    "kind": "clutter",
+    "pos": [
+     -6994.8555,
+     20035.707,
+     14777.111
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E43E9",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E4404",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E4404",
+    "edid": null,
+    "base": "Skyrim.esm:10D181",
+    "kind": "clutter",
+    "pos": [
+     -6493.58,
+     19227.637,
+     14789.904
+    ],
+    "rot": [
+     0,
+     0,
+     2.4
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E4404",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E4430",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E4430",
+    "edid": null,
+    "base": "Skyrim.esm:0D9276",
+    "kind": "clutter",
+    "pos": [
+     -6298.6836,
+     18686.79,
+     15001.508
+    ],
+    "rot": [
+     0.6782655,
+     -0.08920611,
+     3.2517042
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E4430",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E443C",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E443C",
+    "edid": null,
+    "base": "Skyrim.esm:0A44B6",
+    "kind": "clutter",
+    "pos": [
+     -6529.0684,
+     19216.043,
+     14874.481
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E443C",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 22,
+   "stroke": 22,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E444D",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E444D",
+    "edid": null,
+    "base": "Skyrim.esm:03858F",
+    "kind": "clutter",
+    "pos": [
+     -6647.334,
+     19144.34,
+     14923.171
+    ],
+    "rot": [
+     0,
+     0,
+     5.4831867
+    ],
+    "scale": 2,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E444D",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 23,
+   "stroke": 23,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E4452",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E4452",
+    "edid": null,
+    "base": "Dawnguard.esm:002993",
+    "kind": "clutter",
+    "pos": [
+     -6041.6914,
+     19220.96,
+     14836.832
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E4452",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 24,
+   "stroke": 24,
+   "at": "2026-12-08T22:18:34Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "Black Marsh.esm:1E449A",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:1E449A",
+    "edid": null,
+    "base": "HearthFires.esm:0009C8",
+    "kind": "building",
+    "pos": [
+     -6770.711,
+     20246.945,
+     14765.907
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1E449A",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 25,
+   "stroke": 25,
+   "at": "2026-12-08T22:18:34Z"
+  }
+ ]
+}

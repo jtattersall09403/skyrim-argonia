@@ -168,7 +168,7 @@ Discs mark trades and banners mark factions, and Helstrom has no town mark of it
 - **The hunters' clawed hide banner** hangs on a pole beside the Hide House's door and the Trappers' Hut's.
 - **Lodging marks** hang only at a door where a host lets a bed or a mat: the lodge's woven disc at the Boatmen's Lodge's door on the dock and at the Pilgrims' Rest's door.
 - **The spell seller's banner** stands beside the mouth of the Tree-Minders' Hall.
-- **Inside,** a clothier's reed-mat banner hangs on the far wall of the Weavers' Hall; in the Trappers' Hut a bundle of feathers hangs behind the table. The Chainbreakers' scratched mark hangs inside their safe house, Ruusa-Wan's House behind the Market Cave, where it cannot be seen from the open.
+- **Inside,** a clothier's reed-mat banner hangs on the far wall of the Weavers' Hall; in the Trappers' Hut a bundle of feathers hangs behind the table. The Chainbreakers' scratched mark hangs inside their safe house, Ruusa-Wan's House, a room under the Market Cave's floor reached by a hatch behind the stalls, where it cannot be seen from the open; two lanterns stand by the hatch.
 
 ## Designed and not yet built
 

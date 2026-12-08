@@ -212,7 +212,7 @@ in all of them from the rank of Breaker (quest 9). Each is a small addition to i
 | Ayiin | a stone house of the Stone-Sleepers (the elder's hut interior of Seekhat Yol, set in a house with added squared stone walls) |
 | Truowa | a room of a merchant's house on the lake shore (a merchant manor interior of Lilmoth) |
 | Alten Corimont | a room of the lodging house by the docks, where the raft-masters winter (the Lodging House interior of Alten Meerhleel) |
-| Helstrom | a room behind the market's stalls (one of the Argonian house interiors of Black Marsh & Valenwood's Helstrom, the town's own source) |
+| Helstrom | a room dug under the Market Cave's floor, reached by a hatch behind the market's stalls and a ladder down (one of the Argonian house interiors of Black Marsh & Valenwood's Helstrom, the town's own source) |
 | Gideon | a room of Haelga's Bunkhouse (a Riften interior), set aside for people the Brethren have not yet carried out |
 | Soulrest | a room of a house of Solitude (Erikur's house), set aside in the same way |
 | Archon | a room of a dockhouse of Baan Malur, set aside in the same way |
@@ -616,7 +616,7 @@ player chooses, the journal says what each gives and costs.
 | Calvian Waystation | Ah-Kesh by a fire with hired scavengers, his strongbox in the plinth's hollow (Expert lock) with the cellar key | 12. The Catch-Captain | The player takes the key. | Ah-Kesh speaks first; a marker on the ruin |
 | Fort Willowmoth | the Dunmer trader's flat barge at the jetty (added), a cage on its deck (added, Master lock), Dres shackles and three held workers | 13. The Vicecanon's Price | The player opens the cage. | the barge master speaks first; markers |
 | Julo | House Ulvarys' hall with Aldyne, the cellar under it behind a Master-locked door holding the great roll (the source's Basement interior), twelve held workers in the paddies | 14. The Great Roll | The player takes the great roll. | Aldyne speaks first; markers on the hall and the paddies |
-| Helstrom | the band's safe house, a room behind the market's stalls: one of the Argonian house interiors of Black Marsh & Valenwood's Helstrom (the drafted place already holds nine of that interior), with a bed, a chest, a keeper and two lanterns, all added | The safe-house chain (section 7): the player may sleep there from the rank of Breaker, quest 9 | The player rests and stores things there, and the keeper gives the band's word. | two lanterns in the window; the keeper answers the password |
+| Helstrom | the band's safe house, a room dug under the Market Cave's floor, reached by a hatch behind the market's stalls and a ladder down: one of the Argonian house interiors of Black Marsh & Valenwood's Helstrom (the drafted place already holds nine of that interior), with a bed, a chest, a keeper and two lanterns, all added | The safe-house chain (section 7): the player may sleep there from the rank of Breaker, quest 9 | The player rests and stores things there, and the keeper gives the band's word. | two lanterns by the hatch; the keeper answers the password |
 
 ### What it asks of the ceiling
 
