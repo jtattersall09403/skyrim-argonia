@@ -1,0 +1,1002 @@
+{
+ "save_id": "agent-20261208T230818",
+ "place_id": "helstrom",
+ "name": "Helstrom: 01ArgonianHouseinside.4 boarded over its flat plaster",
+ "at": "2026-12-08T23:08:18Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4001",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4273.12,
+     -6955.23,
+     5997.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4002",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4438.96,
+     -6953.73,
+     6259.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4003",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4273.12,
+     -6955.23,
+     6259.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4004",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     4645.0,
+     -6967.73,
+     6128.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.085,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4005",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     4315.08,
+     -6967.73,
+     6128.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.085,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4006",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4789.96,
+     -6975.73,
+     6134.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4007",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4170.12,
+     -6975.73,
+     6134.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4008",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4129.6,
+     -7349.3,
+     5995.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4009",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4131.1,
+     -7682.63,
+     5995.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4010",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4129.6,
+     -7349.3,
+     6104.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4011",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4131.1,
+     -7682.63,
+     6104.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4012",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     4143.6,
+     -7185.14,
+     5973.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.361,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4013",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     4143.6,
+     -7598.8,
+     5973.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.361,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4014",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4151.6,
+     -6998.3,
+     6133.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4015",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4151.6,
+     -7785.63,
+     6133.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4016",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4830.4,
+     -7434.63,
+     5995.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4017",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4828.9,
+     -7101.3,
+     5995.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4018",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4830.4,
+     -7434.63,
+     6104.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4019",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4828.9,
+     -7101.3,
+     6104.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4020",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     4816.4,
+     -7598.8,
+     5973.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.361,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4021",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     4816.4,
+     -7185.14,
+     5973.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.361,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4022",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4808.4,
+     -7785.63,
+     6133.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4023",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4808.4,
+     -6998.3,
+     6133.06
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4024",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4521.12,
+     -7830.27,
+     5997.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4025",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4686.96,
+     -7828.77,
+     5997.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4026",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4521.12,
+     -7830.27,
+     6259.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4027",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4686.96,
+     -7828.77,
+     6259.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4028",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     4315.08,
+     -7816.27,
+     6128.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.085,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4029",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     4645.0,
+     -7816.27,
+     6128.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.085,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4030",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4170.12,
+     -7808.27,
+     6134.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.4",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW04SIDE4031",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4789.96,
+     -7808.27,
+     6134.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-08T23:08:18Z"
+  }
+ ]
+}

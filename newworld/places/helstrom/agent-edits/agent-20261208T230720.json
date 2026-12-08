@@ -1,0 +1,170 @@
+{
+ "save_id": "agent-20261208T230720",
+ "place_id": "helstrom",
+ "name": "Helstrom: 01ArgonianHouseinside.16 its last plaster filled",
+ "at": "2026-12-08T23:07:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.16",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW16FIDE16001",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4704.27,
+     -7422.0,
+     6107.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "posts side by side over a strip of plaster"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T23:07:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.16",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW16FIDE16002",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4704.27,
+     -7374.0,
+     6107.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "posts side by side over a strip of plaster"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T23:07:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.16",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW16FIDE16003",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4704.27,
+     -7326.0,
+     6107.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "posts side by side over a strip of plaster"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T23:07:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.16",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW16FIDE16004",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4704.27,
+     -7012.0,
+     6107.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "posts side by side over a strip of plaster"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T23:07:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.16",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW16FIDE16005",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4704.27,
+     -6964.0,
+     6107.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "posts side by side over a strip of plaster"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-08T23:07:20Z"
+  }
+ ]
+}

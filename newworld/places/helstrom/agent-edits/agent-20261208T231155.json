@@ -1,0 +1,140 @@
+{
+ "save_id": "agent-20261208T231155",
+ "place_id": "helstrom",
+ "name": "Helstrom: last boards in .12 and .7; two boards off a shelf in .4",
+ "at": "2026-12-08T23:11:55Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.12",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW12X001",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     6718.0,
+     -5232.0,
+     5813.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the last open plaster of the south wall"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T23:11:55Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.7",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW07X001",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     6718.0,
+     -5232.0,
+     5813.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the last open plaster of the south wall"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T23:11:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.4",
+   "id": "helstrom.FACEW04SIDE4013",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEW04SIDE4013",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     4143.6,
+     -7598.8,
+     5973.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.361,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T23:11:55Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.4",
+   "id": "helstrom.FACEW04SIDE4020",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEW04SIDE4020",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     4816.4,
+     -7598.8,
+     5973.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.361,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T23:11:55Z"
+  }
+ ]
+}
