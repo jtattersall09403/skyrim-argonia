@@ -30,3 +30,25 @@ def test_ready_tree_refuses_another_commit(tmp_path, monkeypatch):
     monkeypatch.setenv("ARGONIA_STATE", str(tmp_path))
     with pytest.raises(SystemExit):
         stack.ready_tree(args(True))
+
+
+def test_the_shared_tests_own_stage_never_refuses_because_main_moved(tmp_path, monkeypatch):
+    """2026-12-08: the shared test at d2cebeaca passed every place check, then went red at its stage because a
+    landing touched skse_build.sh during its hour."""
+    calls = []
+    monkeypatch.setattr(stack, "behind_main", lambda: calls.append(1) or ["infra/gpu-box/skse_build.sh"])
+    monkeypatch.setattr(stack, "manifest", lambda: {"mods": []})
+    monkeypatch.setattr(stack, "chosen", lambda m, dev: [])
+    monkeypatch.setattr(stack, "stack_dirs", lambda a: (tmp_path / "stack", tmp_path / "mo2"))
+    a = type("A", (), {"ready": False, "dev": False, "into": None, "only": None, "group": None, "reserve_gb": None})()
+    with pytest.raises(SystemExit, match="behind origin/main"):
+        stack.cmd_stage(a)
+    monkeypatch.setenv("READY_IN_TREE", "1")
+    calls.clear()
+    try:
+        stack.cmd_stage(a)
+    except SystemExit as e:
+        assert "behind origin/main" not in str(e)
+    except Exception:
+        pass   # the stage's own work past the guard needs a real stack; the guard is what is tested
+    assert not calls

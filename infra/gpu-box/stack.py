@@ -924,7 +924,10 @@ def cmd_stage(a):
         RESERVE = max(int(a.reserve_gb) << 30, FLOOR)
     rows = chosen(manifest(), a.dev)
     STACK, MO2 = stack_dirs(a)  # noqa: N806 (a scratch stage for a dry run, else the build VM's stack)
-    if not getattr(a, "into", None) and not ready_tree(a):
+    # the shared test's own tree (tooling/ready_build.sh, READY_IN_TREE) stands at the very commit it judges, and the
+    # stack it stages is laid only by that commit's own update: main moving on during its hour is no fault of it
+    # (2026-12-08: an hour of green place checks thrown away at this step because a landing touched skse_build.sh)
+    if not getattr(a, "into", None) and not ready_tree(a) and not os.environ.get("READY_IN_TREE"):
         stale = behind_main()
         if stale:
             raise SystemExit(f"stage: this tree is behind origin/main on {', '.join(stale)}; merge main first (the "
