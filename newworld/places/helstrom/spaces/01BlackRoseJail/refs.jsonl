@@ -1,7 +1,7 @@
 {"id":"Black Marsh.esm:1F5AF2","src":"Black Marsh.esm:1F5AF2","removed":true}
 {"id":"Dawnguard.esm:0009C4","src":"Dawnguard.esm:0009C4","removed":true}
 {"id":"Dawnguard.esm:0009DD","src":"Dawnguard.esm:0009DD","removed":true}
-{"id":"Dawnguard.esm:005EB3","edid":null,"base":"Skyrim.esm:04E2C2","kind":"door","pos":[2790.5679,-6967.1387,6970.39],"rot":[0,0,3.129206],"scale":1.0,"layer":"place","flags":[],"src":"Dawnguard.esm:005EB3","seat":{"mode":"free"},"why":"its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the door's own source leaf)","swapped_from":null}
+{"id":"Dawnguard.esm:005EB3","edid":null,"base":"Skyrim.esm:04E300","kind":"door","pos":[2790.5679,-6967.1387,6970.39],"rot":[0,0,3.129206],"scale":1.0,"layer":"place","flags":[],"src":"Dawnguard.esm:005EB3","seat":{"mode":"free"},"why":"the shut hole door its maker made beside this load door: the room beyond was not carried, so it is a shut door that is not a load door (place-rooms, a cut)","swapped_from":"Skyrim.esm:04E2C2"}
 {"id":"Dawnguard.esm:00F559","src":"Dawnguard.esm:00F559","removed":true}
 {"id":"Dawnguard.esm:00F55A","src":"Dawnguard.esm:00F55A","removed":true}
 {"id":"helstrom.1QWG2Z5MMQFW8XENZXZNASQ0BF","src":"Dawnguard.esm:00088D","removed":true}

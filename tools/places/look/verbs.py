@@ -1913,6 +1913,9 @@ def restoredoor_ops(sc, pos: list[str], o: dict) -> list[dict]:
         if own is None:
             raise ValueError(f"{d['id']}: no maker's leaf: no frame its maker fills, and no source row of its own")
         leaf = own
+    if not d.get("door") and _is_load_leaf(leaf["base"], sc.bases):
+        raise ValueError(f"{d['id']}: a shut door in a doorway whose room was not carried; its maker's leaf "
+                         f"{leaf['base']} is a load door and would open nowhere (place-rooms, a cut): it stays shut")
     files = getattr(sc, "files", None)    # the row as the place's files hold it: the studio checks `before` against them
     if isinstance(files, dict):
         raw = {r["id"]: r for r in (files.get("spaces", {}).get(sc.space, {}).get("refs") or [])}
@@ -1938,6 +1941,16 @@ def restoredoor_ops(sc, pos: list[str], o: dict) -> list[dict]:
     if keeps_arrival(d, leaf["pos"]):
         op["keep_arrival"] = True
     return [op]
+
+
+def _is_load_leaf(base: str, bases: dict) -> bool:
+    """Whether a door base is a load door (a leaf one uses to go elsewhere), by Bethesda's names, as the plugin parity
+    check reads it."""
+    b = (bases or {}).get(base)
+    if b is None:
+        from tools.places.draft import io
+        b = io.catalogue_bases({base}).get(base) or {}
+    return "load" in str(b.get("model") or "").lower().rsplit("/", 1)[-1] or "load" in str(b.get("edid") or "").lower()
 
 
 ARRIVAL_AHEAD = 48.0   # an arrival kept for a restored leaf stands at least this far out in front of it

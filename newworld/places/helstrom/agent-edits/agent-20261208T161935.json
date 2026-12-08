@@ -1,0 +1,45 @@
+{
+ "save_id": "agent-20261208T161935",
+ "place_id": "helstrom",
+ "name": "the jail: door 005EB3 a shut door again, the maker's own non-load hole door, as the room beyond is not carried",
+ "at": "2026-12-08T16:19:35Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "Dawnguard.esm:005EB3",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:04E2C2",
+    "pos": [
+     2790.5679,
+     -6967.1387,
+     6970.39
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:04E300",
+    "pos": [
+     2790.5679,
+     -6967.1387,
+     6970.39
+    ],
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the shut hole door its maker made beside this load door: the room beyond was not carried, so it is a shut door that is not a load door (place-rooms, a cut)",
+    "swapped_from": "Skyrim.esm:04E2C2"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T16:19:35Z"
+  }
+ ]
+}

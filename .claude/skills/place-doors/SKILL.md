@@ -63,7 +63,10 @@ King of the Murkmire's mud hut doorways are King of the Murkmire's.
    vestibule's back wall, about 220 behind the timber doorway, not in the doorway.
 2. **Putting back the maker's leaf changes the door's look only.** `restoredoor` sets the leaf's base, place, turn and
    scale; the door keeps its pair both ways (it leads to our room, and our room's door leads back out to it), its room,
-   lock, owner, name and marker as our place files have them, and it still stands on its building. Its arrival stays
+   lock, owner, name and marker as our place files have them, and it still stands on its building. A shut door in a
+   doorway whose room was not carried stays shut: where its maker's leaf is a load door, it keeps the maker's non-load
+   leaf of the same look (a load door with nowhere to go fails the plugin's parity check), and `restoredoor` refuses
+   it. Its arrival stays
    where it was while that still stands out in front of the leaf (a leaf put back deeper in its arch, as a ruin door
    on a vestibule's back wall), so one stepping out lands on the street, never inside the arch; a leaf brought out past
    its arrival takes it along the floor. The draft check fails a step-out point within a body's radius of its frame's

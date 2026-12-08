@@ -234,6 +234,20 @@ def test_restoredoor_puts_the_frames_own_leaf_back_keeping_the_row(monkeypatch):
     assert found(refs) == ""
 
 
+def test_restoredoor_leaves_a_shut_door_shut_where_its_makers_leaf_is_a_load_door(monkeypatch):
+    from types import SimpleNamespace
+
+    from tools.places.look import verbs
+    ps = {"arch": [{"leaf": "holeload", "off": [0.0, 0.0, 0.0], "dyaw": 0.0, "ratio": 1.0, "n": 9, "srcs": {}}]}
+    monkeypatch.setattr(doors, "pairs", lambda bundles=None: ps)
+    shut = {k: v for k, v in door().items() if k != "door"}     # the room beyond was not carried: no teleport
+    refs = [shut, piece("a1", "arch", "building"), piece("f1", "floor")]
+    bases = dict(BASES, holeload={"model": "t/holedoorload.nif", "edid": "ImpDoorExtHoleDoorLoad01"})
+    sc = SimpleNamespace(refs={r["id"]: r for r in refs}, bases=bases, ground=None, space="exterior")
+    with pytest.raises(ValueError, match="would open nowhere"):
+        verbs.restoredoor_ops(sc, ["d1"], {"why": "its maker's door"})
+
+
 def test_the_look_ops_read_a_door_and_seat_it_with_its_frame():
     from types import SimpleNamespace
 
