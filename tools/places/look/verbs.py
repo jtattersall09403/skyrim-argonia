@@ -1912,12 +1912,14 @@ def restoredoor_ops(sc, pos: list[str], o: dict) -> list[dict]:
         own = doors_mod.own_leaf(d)
         if own is None:
             raise ValueError(f"{d['id']}: no maker's leaf: no frame its maker fills, and no source row of its own")
-        leaf = dict(own, pos=list(d["pos"]), rot=list(d.get("rot") or [0, 0, 0]))
+        leaf = own
     files = getattr(sc, "files", None)    # the row as the place's files hold it: the studio checks `before` against them
     if isinstance(files, dict):
         raw = {r["id"]: r for r in (files.get("spaces", {}).get(sc.space, {}).get("refs") or [])}
         d = raw.get(d["id"], d)
-    if leaf.get("keeps_pose"):
+    if leaf.get("keeps_pose") and sc.space != "exterior":    # a carried room is its source cell: the maker's spot
+        leaf = dict(leaf, pos=leaf["src_pos"], rot=leaf["src_rot"])
+    elif leaf.get("keeps_pose"):
         leaf = dict(leaf, pos=list(d["pos"]), rot=list(d.get("rot") or [0, 0, 0]))
     keys = ("base", "pos", "rot", "scale", "seat", "why", "swapped_from")
     after = dict(copy.deepcopy(d), base=leaf["base"], pos=leaf["pos"], rot=leaf["rot"], scale=leaf["scale"],

@@ -461,3 +461,10 @@ def test_restoredoor_reads_its_frame_flag():
     assert pos == ["d1"] and o["frame"] == "a1"
     import inspect
     assert '"frame": True' in inspect.getsource(verbs._hand)
+
+
+def test_a_door_mesh_with_its_own_porch_is_its_own_eave():
+    m = {"height": 506.0, "width": 200.0, "eave": 253.0, "at_source_size": True, "headroom": 300.0}
+    assert not any("above the eave" in f for f in doors.findings(m))
+    m["at_source_size"] = False
+    assert any("above the eave" in f for f in doors.findings(m))

@@ -688,7 +688,9 @@ def findings(m: dict, ol: dict | None = None) -> list[str]:
     leaf against its opening (outline)."""
     out = []
     head = max(m["height"], m.get("frame_head") or 0.0)
-    if "eave" in m and head - m["eave"] > HEAD_OVER:
+    # a door mesh that carries its own porch or mouth (taller than any leaf, at its maker's size) is its own eave
+    own_porch = m["height"] > HEIGHT_MAX and m.get("at_source_size")
+    if "eave" in m and head - m["eave"] > HEAD_OVER and not own_porch:
         out.append(f"head {head:.0f} above the eave {m['eave']:.0f} by {head - m['eave']:.0f} (limit {HEAD_OVER:.0f})")
     if (m.get("sill") or 0) > SILL_MAX:
         out.append(f"sill {m['sill']:.0f} above the floor (limit {SILL_MAX:.0f})")
@@ -816,6 +818,7 @@ def own_leaf(d: dict, bundles: Path | None = None) -> dict | None:
     if sd is None:
         return None
     return {"base": sd["base"], "scale": float(sd.get("scale") or 1.0), "keeps_pose": True,
+            "src_pos": list(sd["pos"]), "src_rot": list(sd.get("rot") or [0, 0, 0]),
             "why": "the door's own source leaf"}
 
 def as_source(finding: str, m: dict, ol: dict | None, sm: dict | None, sol: dict | None) -> bool:
