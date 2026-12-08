@@ -1,0 +1,50 @@
+{
+ "save_id": "agent-20261208T040032",
+ "place_id": "helstrom",
+ "name": "the Boatmen's Lodge's ship door seated flush on the cabin wall under the quarterdeck, its head clear of the deck over it (seatdoor's move: 8 back onto the wall's face, 0.8 up onto the deck; F057, the MN05 walk's block)",
+ "at": "2026-12-08T04:00:32Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PQWZQVN6QW2ZV1GSDP19XSGMEE",
+   "before": {
+    "pos": [
+     -62226.6,
+     46627.13,
+     72.559
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -62233.53,
+     46631.13,
+     73.36
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T04:00:32Z"
+  }
+ ]
+}
