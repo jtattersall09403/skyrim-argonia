@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261208T174017",
+ "place_id": "helstrom",
+ "name": "Helstrom: a mud rock off a doorstep",
+ "at": "2026-12-08T17:40:17Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK114PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK114PLACE",
+    "base": "Black Marsh.esm:1D911E",
+    "kind": "rock",
+    "pos": [
+     -82939.2,
+     70263.5,
+     369.412
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 4.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -60.0
+    },
+    "why": "the Market Cave's mouth set into rock so the cave behind it reads as a cave from the street",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T17:40:17Z"
+  }
+ ]
+}
