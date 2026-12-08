@@ -1179,12 +1179,15 @@ def others_running() -> list[str]:
     if WORLD_HELD[0]:
         return []
     mine, hits = os.getpgid(0), []
+    # a place build, check or finalise reads the world only under the world lock (tools/places/heavy_lock.py): the run
+    # waits for it there, never by process, so a stream of place checks never keeps it from its turn
     for d in Path("/proc").iterdir():
         if not d.name.isdigit():
             continue
         try:
             cmd = (d / "cmdline").read_bytes().replace(b"\0", b" ").decode(errors="replace").strip()
-            if cmd and BUSY.search(cmd) and os.getpgid(int(d.name)) != mine and "job_guard.sh" not in cmd:
+            if cmd and BUSY.search(cmd) and os.getpgid(int(d.name)) != mine and "job_guard.sh" not in cmd \
+                    and not re.search(r"tools[./]places", cmd):
                 hits.append(f"pid {d.name}: {cmd[:110]}")
         except (OSError, ValueError):
             continue
@@ -1808,7 +1811,7 @@ def wait_turn(tree: Tree, poll: float = TURN_POLL_S, level=None, todo: list | No
         time.sleep(poll)
 
 
-WORLD_TRY_S = 120.0     # the world lock is taken only when its readers end within this; else given back, turn again
+WORLD_TRY_S = None      # the world lock waits for its readers to end: they hold it only while admitted and running
 
 
 def held_world(tree: Tree, timeout: float | None = None):

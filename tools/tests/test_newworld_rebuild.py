@@ -1319,8 +1319,8 @@ def test_the_small_worlds_cut_reads_what_no_stage_of_it_makes_as_absent(tmp_path
 
 
 def test_a_run_waits_its_turn_rather_than_refusing(monkeypatch, tmp_path):
-    """A place job running, then a file the run reads not origin's: the run waits, levels the tree, and goes on."""
-    seen = iter([["123: python -m tools.places build x"], [], []])
+    """A stage tool running, then a file the run reads not origin's: the run waits, levels the tree, and goes on."""
+    seen = iter([["123: python -m tools.newworld.esm write"], [], []])
     monkeypatch.setattr(R, "others_running", lambda: next(seen))
     monkeypatch.setattr(R, "_git", lambda repo, *a: type("G", (), {"returncode": 0, "stdout": ""})())
     stale = iter([["tools/newworld/esm.py"], []])

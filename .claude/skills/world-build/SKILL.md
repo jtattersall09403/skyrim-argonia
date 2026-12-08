@@ -295,13 +295,13 @@ Then the full run:
 - Before a run that reaches a long stage (`navmesh`, `esm`), clear what can be cleared first: `make check`, and
   the navmesh's fast test for a change to the placement or the navmesh ([checks.md](checks.md)).
 - The run waits its turn and never refuses for it, and never waits while it holds the world. First, holding
-  nothing: it waits while a place build, finalise or check runs, and while a file its stale stages read is not
+  nothing: it waits while a stage tool or another rebuild runs, and while a file its stale stages read is not
   `origin/main`'s (the main tree levelled by `tooling/level_main.sh`; the rest of the tree, a ledger line or another
   lane's work, is no concern of it); then its preflight; then the heavy lock admits it when its largest stale stage's
-  measured peak fits. Only then does it take the world lock (`tools/newworld/worldlock.py`), and only if the world's
-  readers end within two minutes, else it gives the lock back and takes its turn again; held, it checks once more that
-  its files are `origin/main`'s and gives it back if not. The shared test's pass and every place build or check read
-  the world under that lock shared, so the world's outputs change only between their runs and switch in together. The
+  measured peak fits. Only then does it take the world lock (`tools/newworld/worldlock.py`), waiting for the readers
+  reading the world to end; held, it checks once more that its files are `origin/main`'s and gives it back if not. The
+  shared test's pass and every place build or check read the world under that lock shared, each only once the heavy
+  lock has admitted it (never while queued for memory), so the world's outputs change only between their runs and switch in together. The
   places stood on the old world are then brought level (section 7, step 5) before anything else reads them.
 - The run starts each stale stage as soon as the stages it reads from are done, side by side where the machine's
   memory allows. Every cheap check (the needs, the relief rows, the teleports' landings, the placement check, the
