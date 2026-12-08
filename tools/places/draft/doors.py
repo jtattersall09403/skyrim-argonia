@@ -616,6 +616,8 @@ def source_leaf(frame: dict, bases_pairs: dict | None = None) -> dict | None:
     if not ps:
         return None
     own = next((p for p in ps if frame.get("src") in p["srcs"]), None)
+    if own is None and frame.get("src") and bases_pairs is None:
+        own = own_door_of_frame(frame)    # its source's door further back along its way through (a tower's back wall)
     chosen = next((p for p in ps if p["leaf"] == MAKER_CHOICE.get(frame_key(frame.get("base")))), None)
     p = own or chosen or ps[0]
     if own and (own.get("each") or {}).get(frame["src"]):    # its own source's leaf at its own source's pose exactly
@@ -627,6 +629,41 @@ def source_leaf(frame: dict, bases_pairs: dict | None = None) -> dict | None:
     return {"base": p["leaf"], "pos": pos, "rot": rot, "scale": round(fs * p["ratio"], 4),
             "why": ("the frame's own source leaf" if own else "its maker's choice for this frame" if chosen
                     else f"the leaf its sources set in this frame ({p['n']} times)")}
+
+
+DEEP_NEAR = 360.0     # a door its frame's source sets this far behind the frame's origin, along its way through
+
+
+def own_door_of_frame(frame: dict, bundles: Path | None = None) -> dict | None:
+    """The door the frame's own source sets along the frame's way through, however far back (Black Marsh's tower
+    entrance stands its Solitude house door on the dome's wall about 220 behind the arch; the pairing of leaves and
+    frames reads only leaves within PAIR_NEAR): a pair row {leaf, off, dyaw, ratio, n, srcs, each}, or None where the
+    source sets none (an arch its maker left open)."""
+    from tools.places import xform
+    hit = _built_index(bundles).get(frame.get("src") or "")
+    if not hit:
+        return None
+    refs, _, _ = _source_space(*hit, bundles)
+    sf = next((r for r in refs if r.get("id") == frame["src"]), None)
+    if sf is None or frame_key(sf.get("base")) != frame_key(frame.get("base")):
+        return None
+    R = np.asarray(xform.rotation(sf.get("rot") or [0, 0, 0]), float)
+    fs = float(sf.get("scale") or 1.0)
+    best = None
+    for d in refs:
+        if d.get("kind") != "door" or not d.get("pos"):
+            continue
+        off = (np.asarray(d["pos"], float) - np.asarray(sf["pos"], float)) @ R / fs
+        if float(np.linalg.norm(off)) > DEEP_NEAR or abs(off[0]) > 96:
+            continue
+        if best is None or np.linalg.norm(off) < np.linalg.norm(best[1]):
+            best = (d, off)
+    if best is None:
+        return None
+    d, off = best
+    one = {"off": off.round(1).tolist(), "dyaw": (float(d["rot"][2]) - float(sf["rot"][2])) % (2 * np.pi),
+           "ratio": float(d.get("scale") or 1.0) / fs}
+    return {"leaf": d["base"], **one, "n": 1, "srcs": {sf["id"]: d["id"]}, "each": {sf["id"]: one}, "nordic": False}
 
 
 # A frame we added (no source leaf of its own) takes the leaf its maker sets in that kind of frame where the maker set
@@ -796,6 +833,23 @@ def _src_index(bundles: Path | None = None) -> dict:
 
 
 _SRC: dict = {}
+
+
+def _built_index(bundles: Path | None = None) -> dict:
+    """Every source bundle's built pieces (a frame, a wall) by id: (bundle, space)."""
+    from tools.places.draft import io
+    if "bx" not in _SRC:
+        ix = {}
+        root = bundles or io.BUNDLES
+        for bdir in sorted(root.iterdir()) if root.exists() else []:
+            if not bdir.name.startswith("src."):
+                continue
+            for f in sorted((bdir / "spaces").glob("*/refs.jsonl")):
+                for r in io.read_jsonl(f):
+                    if r.get("kind") in BUILT and r.get("id"):
+                        ix.setdefault(r["id"], (bdir.name, f.parent.name))
+        _SRC["bx"] = ix
+    return _SRC["bx"]
 
 
 def _source_space(bid: str, space: str, bundles: Path | None):

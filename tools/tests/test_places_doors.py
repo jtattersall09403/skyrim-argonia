@@ -596,3 +596,16 @@ def test_the_tree_minders_cave_door_and_its_sisei_xul_banners_beside_its_mouth_r
     if got is None:
         pytest.skip("the game's meshes are not readable here")
     assert got["findings"] == [], got["findings"]
+
+
+def test_a_tower_entrances_own_door_on_its_back_wall_is_its_makers_leaf(monkeypatch):
+    """Black Marsh's tower entrance stands its Solitude house door on the dome's wall about 220 behind its arch, past
+    the leaf-to-frame pairing's reach: the frame's own source still names it, at its own offset."""
+    src_frame = {"id": "S:F", "base": "arch", "kind": "building", "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1.3}
+    src_door = {"id": "S:D", "base": "house", "kind": "door", "pos": [0, -286, -260], "rot": [0, 0, 0], "scale": 2.04}
+    monkeypatch.setattr(doors, "_built_index", lambda b=None: {"S:F": ("src.x", "exterior")})
+    monkeypatch.setattr(doors, "_source_space", lambda *a: ([src_frame, src_door], {}, None))
+    got = doors.own_door_of_frame({"id": "f", "base": "arch", "src": "S:F", "pos": [0, 0, 0], "rot": [0, 0, 0]})
+    assert got["leaf"] == "house" and got["off"] == [0.0, -220.0, -200.0] and abs(got["ratio"] - 2.04 / 1.3) < 1e-6
+    src_door["pos"] = [0, -600, 0]      # no door along its way through: an arch its maker left open
+    assert doors.own_door_of_frame({"id": "f", "base": "arch", "src": "S:F", "pos": [0, 0, 0], "rot": [0, 0, 0]}) is None
