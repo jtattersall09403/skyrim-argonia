@@ -170,9 +170,12 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
     for k in ("law", "law_why"):
         if crime_row.get(k):
             out["crime_faction"][k] = crime_row[k]
-    for r in S["refs"]:  # a ref the place owns by the crime faction (the jail's evidence chests)
+    persons = {p["id"] for p in P.get("people") or []}
+    for r in S["refs"]:  # a ref the place owns by the crime faction (the jail's evidence chests), or one of its people
         if r.get("owner") == f"{pid}.crime":
             r["owner"] = out["crime_faction"]["fk"]
+        elif r.get("owner") in persons:   # a person's own chest (a hearing's award goes into it)
+            r["owner"] = ids(f"npc:{r['owner']}")
 
     steps: dict = {}  # cell -> its built heights in steps: the world's, with the place's land patches over them
 
