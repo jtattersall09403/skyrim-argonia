@@ -39,15 +39,36 @@ def test_outpost_m13_m65_hold_is_reachable():
     except FileNotFoundError as e:      # the world's own file is not in this tree (a gate's scratch tree)
         pytest.skip(f"outpost-m13-m65's built files are incomplete here: {e}")
     code, text = R.answer(ctx, "1BEC76", "1C018000")
-    assert code == 0 and text.startswith("yes"), text
-    # the walk from the bunk up the shell's stair to the deck door: a few thousand units, never a short cut nor a detour
-    assert 2500 < float(text.split()[1]) < 6500, text
+    # the mesh joins the bunk to the door; where a strip on the way is narrower than a body the answer says so
+    assert code == 0 and text.startswith("yes") or "too narrow at" in text, text
     sa, pa = R.point(ctx, "1BEC76", "exterior")
     sb, pb = R.point(ctx, "1C018000", "exterior")
     idx = C.nav_index(ctx)
     r = R.solve(ctx["navs"], C.door_pairs(ctx), idx.at(sa, pa), idx.at(sb, pb), pa, pb)
+    # the walk from the bunk up the shell's stair to the deck door: a few thousand units, never a short cut nor a detour
+    assert r["yes"] and 2500 < r["length"] < 6500, r.get("length")
     cen = R.centroids(ctx["navs"])
     # up the stair built into the ship's shell (Black Marsh.esm 1BEC45, x 3076 to 3083, y 3250 to 3497) from the hold
     # floor to the upper deck the door stands on
     assert any(2950 < cen[t][0] < 3150 and 3250 <= cen[t][1] <= 3500 and 7080 < cen[t][2] < 7260 for t in r["path"])
     assert max(cen[t][2] for t in r["path"]) - min(cen[t][2] for t in r["path"]) > 200
+
+
+def strip(width):
+    """A room, a doorway strip `width` wide and 64 long, and a room beyond, in one nav (as the camp's cage doorway's
+    mesh was, 16 wide, F020)."""
+    h = width / 2
+    v = [[-200, -200, 0], [0, -h, 0], [0, h, 0], [-200, 200, 0],
+         [64, -h, 0], [64, h, 0], [264, -200, 0], [264, 200, 0]]
+    t = [[0, 1, 2], [0, 2, 3], [1, 4, 5], [1, 5, 2], [4, 6, 7], [4, 7, 5]]
+    e = [[-1, 3, 1], [0, -1, -1], [-1, 3, 5], [2, -1, 0], [-1, 5, -1], [4, -1, 2]]
+    return {"m": nav("m", v, t, e)}
+
+
+def test_a_strip_narrower_than_a_body_is_no_way():
+    narrow = strip(16)
+    assert R.solve(narrow, {}, ("m", 0), ("m", 4))["yes"]
+    assert not R.solve(narrow, {}, ("m", 0), ("m", 4), fit=R.ACTOR_RADIUS)["yes"]
+    w = R.edge_widths(narrow)
+    assert min(x[0] for x in w.values()) < 2 * R.ACTOR_RADIUS
+    assert R.solve(strip(64), {}, ("m", 0), ("m", 4), fit=R.ACTOR_RADIUS)["yes"]

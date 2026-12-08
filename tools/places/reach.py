@@ -4,6 +4,7 @@ triangles joined by shared edges, edge links and paired doors.
 
   yes  <length> units over <n> triangles, steepest step <rise> up in <run> units
   no   A is on island <n> triangles; the nearest it comes to B is <d> units off at <x,y,z> (where the mesh ends)
+  no   too narrow at <x,y>: <w> wide (a person needs 41): the mesh joins, but a strip on the way is narrower than a body
 
 A point is a ref of the place (its id or key) or `x,y,z` (in `--space`, default exterior; a ref uses its own space).
 Whether a way exists on foot is settled here and by the studio's probe --mesh and playwalk, never by a walk in the
@@ -20,6 +21,10 @@ from pathlib import Path
 import numpy as np
 
 STEP_RUN = 64.0   # the rise of a step is read over this much plan distance
+# a way counts only where a person fits: the walking collision of Skyrim's human skeleton is a capsule of radius 20.0
+# (skeleton.nif, Skyrim - Meshes0.bsa, its last bhkCapsuleShape: 0.28575 Havok units / 0.0142875), scaled by
+# NordRace's height 1.03: 20.6, so a strip of walking mesh narrower than 41.2 lets no one through
+ACTOR_RADIUS = 20.6
 
 
 def centroids(navs: dict) -> dict:
@@ -63,11 +68,53 @@ def neighbours(navs: dict, pairs: dict) -> dict:
     return adj
 
 
-def solve(navs: dict, pairs: dict, a: tuple, b: tuple, pa=None, pb=None) -> dict:
+def _boundary(n) -> np.ndarray:
+    """The plan segments [[x0, y0, x1, y1], ...] where a nav's walking mesh ends: edges with no neighbour and no link."""
+    v = np.asarray(n.verts, float).reshape(-1, 3)
+    segs = []
+    for i in range(len(n.tri)):
+        for k in range(3):
+            if int(n.edge[i][k]) < 0 and not (n.flags[i] & (1 << k)):
+                a, b = v[n.tri[i][k]], v[n.tri[i][(k + 1) % 3]]
+                segs.append([a[0], a[1], b[0], b[1]])
+    return np.asarray(segs, float).reshape(-1, 4)
+
+
+def _clear(segs: np.ndarray, p: np.ndarray) -> float:
+    """The plan distance from p to the nearest place the mesh ends."""
+    if not len(segs):
+        return math.inf
+    a, b = segs[:, :2], segs[:, 2:]
+    d = b - a
+    t = np.clip(((p[:2] - a) * d).sum(1) / np.maximum((d * d).sum(1), 1e-9), 0, 1)
+    return float(np.sqrt((((a + d * t[:, None]) - p[:2]) ** 2).sum(1)).min())
+
+
+def edge_widths(navs: dict) -> dict:
+    """{(triangle, triangle): (width, where)} for each shared edge inside a nav: twice the most clearance any point of
+    the edge has from where the mesh ends (the widest a person can pass there), and that point."""
+    out = {}
+    for n in navs.values():
+        segs = _boundary(n)
+        v = np.asarray(n.verts, float).reshape(-1, 3)
+        for i in range(len(n.tri)):
+            for k in range(3):
+                e = int(n.edge[i][k])
+                if e < 0 or (n.flags[i] & (1 << k)) or ((n.fk, e), (n.fk, i)) in out:
+                    continue
+                a, b = v[n.tri[i][k]], v[n.tri[i][(k + 1) % 3]]
+                best = max(((_clear(segs, a + (b - a) * f), a + (b - a) * f) for f in np.linspace(0, 1, 9)),
+                           key=lambda x: x[0])
+                out[((n.fk, i), (n.fk, e))] = out[((n.fk, e), (n.fk, i))] = (2 * best[0], best[1])
+    return out
+
+
+def solve(navs: dict, pairs: dict, a: tuple, b: tuple, pa=None, pb=None, fit: float | None = None) -> dict:
     """The shortest walk from triangle a (at point pa) to triangle b (at pb), straight across each triangle between the
-    middles of the edges it crosses. {"yes": True, "length", "tris", "path", "steep": (rise, run)} or
-    {"yes": False, "island": [triangles], "centres"}."""
+    middles of the edges it crosses; with `fit`, only across edges a body of that radius passes (edge_widths).
+    {"yes": True, "length", "tris", "path", "steep": (rise, run)} or {"yes": False, "island": [triangles], "centres"}."""
     adj, cen = neighbours(navs, pairs), centroids(navs)
+    wide = edge_widths(navs) if fit else {}
     pa = cen[a] if pa is None else np.asarray(pa, float)
     pb = cen[b] if pb is None else np.asarray(pb, float)
     # a state is (triangle entered, the edge crossed to enter it); the start stands at pa
@@ -86,6 +133,8 @@ def solve(navs: dict, pairs: dict, a: tuple, b: tuple, pa=None, pb=None) -> dict
             if best[0] <= d:
                 break
         for u, m in adj.get(s[0], {}).items():
+            if fit and wide.get((s[0], u), (math.inf,))[0] < 2 * fit:
+                continue
             ns = (u, s[0])
             nd = d + float(np.linalg.norm(m - at(s)))
             if nd < dist.get(ns, math.inf):
@@ -163,10 +212,18 @@ def answer(ctx: dict, frm: str, to: str, space: str = "exterior") -> tuple[int, 
             return 2, f"no walking mesh: the room {s_} has none, so its people cannot move and followers cannot enter"
         if t is None:
             return 2, f"off the mesh: the {what} point {[round(x) for x in p]} stands on no walking mesh"
-    r = solve(ctx["navs"], C.door_pairs(ctx), ta, tb, pa, pb)
+    pairs = C.door_pairs(ctx)
+    r = solve(ctx["navs"], pairs, ta, tb, pa, pb, fit=ACTOR_RADIUS)
     if r["yes"]:
         rise, run = r["steep"]
         return 0, f"yes {r['length']:.0f} units over {r['tris']} triangles, steepest step {rise:.0f} up in {run:.0f} units"
+    loose = solve(ctx["navs"], pairs, ta, tb, pa, pb)
+    if loose["yes"]:    # a way the mesh joins, but somewhere along it no one fits
+        wide = edge_widths(ctx["navs"])
+        w, at = min((wide[(p, q)] for p, q in zip(loose["path"], loose["path"][1:]) if (p, q) in wide),
+                    key=lambda x: x[0], default=(0.0, pa))
+        return 1, (f"no: too narrow at {round(float(at[0]))},{round(float(at[1]))}: {w:.0f} wide "
+                   f"(a person needs {2 * ACTOR_RADIUS:.0f})")
     cen = r["centres"]
     best = min(r["island"], key=lambda t: float(np.linalg.norm(cen[t] - np.asarray(pb))))
     d = float(np.linalg.norm(cen[best] - np.asarray(pb)))
