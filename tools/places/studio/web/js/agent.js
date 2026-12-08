@@ -46,8 +46,10 @@ export function canopyCut(view, c, o, subject = null) {
 const HELPER = /(^|[\\/])(x?marker|editormarker|idlemarker|furnituremarker|patrolmarker|collision|trigger|occlusion|roommarker|portal)[^\\/]*$|markers?[\\/]/i;
 // a base named like a marker whose model loaded with shapes the game draws (its editor-marker shapes are left out
 // on load) is drawn: a mod's oven or smelter called ...Marker is a thing, never a helper
-export const isHelper = (g) => !/crafting/i.test(g.base?.edid || '') && (g.kind === 'marker' || HELPER.test(g.base?.model || '')
-  || (/marker$|^xmarker|trigger|collision|occlusion/i.test(g.base?.edid || '') && !(g.fullParts?.length && !g.fullParts.placeholder)));
+// (a model under markers\ that loads with shapes the game draws, Skyrim's BlackPlane01 behind an opening, is drawn)
+export const isHelper = (g) => !/crafting/i.test(g.base?.edid || '') && (g.kind === 'marker'
+  || ((HELPER.test(g.base?.model || '') || /marker$|^xmarker|trigger|collision|occlusion/i.test(g.base?.edid || ''))
+      && !(g.fullParts?.length && !g.fullParts.placeholder)));
 
 // The id pass: every drawn piece in a colour that names it (instance k of a group: id base + k), the land 1, the
 // water 2, anything else 3, a helper 4; nothing 0. Cut-out leaves are cut as they are drawn; clipping kept.

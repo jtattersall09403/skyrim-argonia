@@ -497,3 +497,9 @@ def test_a_frames_own_source_leaf_comes_back_at_its_own_pose_not_the_kinds_media
                     "srcs": {"S:1": "S:2"}, "each": {"S:1": {"off": [0.0, 5.0, -10.0], "dyaw": 0.0, "ratio": 1.0}}}]}
     got = doors.source_leaf({"base": "arch", "src": "S:1", "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1.4}, ps)
     assert got["rot"][2] == 0.0 and got["scale"] == 1.4 and got["pos"] == [0.0, 7.0, -14.0]
+
+
+def test_a_black_plane_behind_an_opening_is_drawn_not_hidden_as_a_helper():
+    from tools.places.look import capture
+    assert capture.helper_kind({"model": "markers/blackplane01.nif", "edid": "BlackPlane01", "kind": "static"}) is None
+    assert capture.helper_kind({"model": "markers/xmarker.nif", "edid": "XMarker", "kind": "static"}) == "x-marker"

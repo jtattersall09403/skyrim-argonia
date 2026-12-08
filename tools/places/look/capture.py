@@ -45,7 +45,7 @@ def helper_kind(p: dict) -> str | None:
     model, edid = str(p.get("model") or ""), str(p.get("edid") or "")
     if CRAFT.search(edid) or not (p.get("kind") == "marker" or HELPER_RE.search(model) or HELPER_EDID.search(edid)):
         return None
-    if p.get("kind") != "marker" and model and not HELPER_RE.search(model):   # named a marker, its model drawn
+    if p.get("kind") != "marker" and model:   # named or filed as a marker, its model drawn (Skyrim's BlackPlane01)
         from tools.places.look import undrawn   # a model with shapes besides editor markers is drawn by the game
         if undrawn.model_facts(model)["real"]:
             return None
