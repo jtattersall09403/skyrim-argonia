@@ -54,6 +54,9 @@ a shape no walk has proven is reported, never refused.
   arrival scenes into `out/ArgoniaScenes.esp` over the new world's load order (their speakers are
   `ArgoniaNWPlaces.esp`'s people, which loads after `Argonia.esp`), reads them back, compares them with their forms to
   zero and checks them; their form ids stay in `newworld/story/scenes/formids.json`.
+  Two lanes can be given the same new id. After a rebase, a seed that stops on "form ids: X is held by both" is cured
+  by taking main's file as it stands (`git show origin/main:<file>`). The lane's new ids are given again past main's
+  by the next seed, which is then committed.
 - **The seed builds the whole tree**, so a lane seeds in its own worktree (main's quests and its own) and a lead
   seeds once more on the merged tree before deploy. Quests the lead has marked as being rewritten whole (`rewriting`
   in `plugin.sh`) are left out when refused; every other quest's refusal fails the seed.

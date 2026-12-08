@@ -86,7 +86,7 @@ sealed class FormIds
         if (!In(kind, id) && !(seeded is { } s && id >= s.First && id <= s.Last))
             throw new InvalidDataException($"form ids: {name} holds {id:X6}, outside the block of '{kind}'");
         if (byName.ContainsKey(name)) throw new InvalidDataException($"form ids: {name} is registered twice");
-        if (byId.TryGetValue(id, out var other)) throw new InvalidDataException($"form ids: {id:X6} is held by both {other} and {name}");
+        if (byId.TryGetValue(id, out var other)) throw new InvalidDataException($"form ids: {id:X6} is held by both {other} and {name} (two lanes given one id: take main's file as it stands and seed again, quest-build)");
         if (name.Any(c => c < ' ')) throw new InvalidDataException($"form ids: a name with a control character ({kind})");
         byName[name] = id; byId[id] = name;
         if (!ids.TryGetValue(kind, out var m)) ids[kind] = m = new(StringComparer.Ordinal);
