@@ -117,9 +117,20 @@ def load(place_id: str, plan: dict, dump: dict, esp: Path) -> dict | None:
                               "outfit_items": [src(k) for k in n.get("outfit_items") or []],
                               "death_item": n.get("death_item") or "", "faction_keys": n.get("faction_keys") or []}
     chest_who = {c["fk"]: c.get("who") for c in ppl.get("containers", [])}
+    # a hearing's list in a merchant chest (hearing_stock): its item as the chest holds it before any hearing, which is
+    # the trader row's (a list whose global starts at 0 is in stock; one at 100 is not yet)
+    gated = {g["fk"]: g for c in ppl.get("containers", []) for g in c.get("gated") or []}
+
+    def stocked(pairs):
+        for a, n in pairs:
+            g = gated.get(a)
+            if g is None:
+                yield (src(a), n)
+            elif g["global"]["value"] == 0:
+                yield (g["item"], g["count"] * n)
     for d in dump["refs"]:
         if d.get("base") in chest_who and d["fk"] in {m["fk"] for m in ppl.get("markers", [])}:
-            built["chests"][chest_who[d["base"]]] = {"contents": [(src(a), n) for a, n in d.get("contents") or []],
+            built["chests"][chest_who[d["base"]]] = {"contents": list(stocked(d.get("contents") or [])),
                                                      "respawns": d.get("respawns", False)}
     # keys of ours: where each is built (a person's inventory, a container's contents, a ref of it lying loose)
     key_fks = {k["fk"] for k in (plan.get("stock") or {}).get("keys", [])}
