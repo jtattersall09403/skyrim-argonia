@@ -1,0 +1,115 @@
+{
+ "save_id": "agent-20261208T180957",
+ "place_id": "helstrom",
+ "name": "Helstrom: two jambs eased",
+ "at": "2026-12-08T18:09:57Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    14
+   ],
+   "verts": [
+    [
+     6,
+     32,
+     173.8,
+     172.2
+    ],
+    [
+     7,
+     32,
+     183.9,
+     170.6
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground at a door jamb eased to its sill (footing: 16)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T18:09:57Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -20,
+    14
+   ],
+   "verts": [
+    [
+     6,
+     0,
+     173.8,
+     172.2
+    ],
+    [
+     6,
+     1,
+     146.8,
+     146.0
+    ],
+    [
+     7,
+     0,
+     183.9,
+     170.6
+    ],
+    [
+     7,
+     1,
+     148.0,
+     137.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground at a door jamb eased to its sill (footing: 16)",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T18:09:57Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -17,
+    14
+   ],
+   "verts": [
+    [
+     8,
+     5,
+     0.0,
+     -3.3
+    ],
+    [
+     8,
+     6,
+     10.4,
+     7.5
+    ],
+    [
+     9,
+     5,
+     -11.1,
+     -16.5
+    ],
+    [
+     9,
+     6,
+     -28.8,
+     -33.6
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground at a door jamb eased to its sill (footing: 9)",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-08T18:09:57Z"
+  }
+ ]
+}
