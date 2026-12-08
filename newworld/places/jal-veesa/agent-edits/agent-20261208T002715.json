@@ -1,0 +1,248 @@
+{
+ "save_id": "agent-20261208T002715",
+ "place_id": "jal-veesa",
+ "name": "F029/F039: arrival dragonflies (critterSpawnDragonflies24x7_Many) at the road's west edge and bees at the lupins on its east verge, both in view of the arrival; the great swamp tree moved 0.6 m east and 1.1 m north so its hanging growth clears the Smithy's door",
+ "at": "2026-12-08T00:27:15Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.QVQ1JD5XFQ6MNW3FS66799FPJG",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -87224.68,
+     172231.68,
+     455.08
+    ],
+    "rot": [
+     0,
+     0,
+     2.2
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -87184.68,
+     172311.68,
+     455.08
+    ],
+    "rot": [
+     0,
+     0,
+     2.2
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T00:27:15Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK173PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK173PLACE",
+    "base": "Skyrim.esm:0C9AF7",
+    "kind": "activator",
+    "pos": [
+     -86100.0,
+     175800.0,
+     576.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "F029 (owner #118 item 8: no animals near the arrival): dragonflies by day and torchbugs at night over the lupins and reeds west of the arrival, as the ecology gives every marsh (reed-borer); off the road",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T00:27:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK180PLACE",
+    "base": "Skyrim.esm:0DBB2B",
+    "kind": "activator",
+    "pos": [
+     -85950.0,
+     175760.0,
+     575.25
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "F029/F039: dragonflies by day (Skyrim's critterSpawnDragonflies24x7_Many, five, 5 to 20 h) at the road's west edge in view of the arrival",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T00:27:15Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK171PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK171PLACE",
+    "base": "Skyrim.esm:0A914E",
+    "kind": "activator",
+    "pos": [
+     -85260.0,
+     176120.0,
+     571.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "F029 (owner #118 item 8): bees over the lupin patch north-east of the arrival by day (the ecology's cicada-chorus kind); off the road",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T00:27:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK181PLACE",
+    "base": "Skyrim.esm:0A914E",
+    "kind": "activator",
+    "pos": [
+     -85420.0,
+     175740.0,
+     573.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "F029/F039: bees on the road's east verge by the arrival, beside the lupins, in a walker's view",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T00:27:15Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK181PLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK181PLACE",
+    "base": "Skyrim.esm:0A914E",
+    "kind": "activator",
+    "pos": [
+     -85420.0,
+     175740.0,
+     573.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "F029/F039: bees on the road's east verge by the arrival, beside the lupins, in a walker's view",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-08T00:27:15Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK182PLACE",
+    "base": "Skyrim.esm:0A914E",
+    "kind": "activator",
+    "pos": [
+     -85500.0,
+     175880.0,
+     556.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "F029/F039: bees on the road's east verge by the arrival, at the lupins' edge, in a walker's view",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-08T00:27:15Z"
+  }
+ ]
+}
