@@ -19,7 +19,7 @@ from tools.places.look.scene import LOOK_OUT
 VIEWS = ("at", "orbit", "walk", "section", "overview", "along", "strip")
 PACE = 160.0   # a walk in a room ends this far short of its end, so its last frame shows where it arrived
 HANDS = ("move", "turn", "tilt", "roll", "sink", "scale", "delete", "duplicate", "swap", "steps", "place", "flush", "op", "land", "paint",
-         "seatdoor", "restoredoor")
+         "seatdoor", "restoredoor", "fitleaf")
 
 
 def _opts(args: list[str], flags: dict) -> tuple[list[str], dict]:
@@ -1625,6 +1625,8 @@ def _hand(sc, verb, args, sess) -> list[dict]:
         return seatdoor_ops(sc, pos, o)
     if verb == "restoredoor":
         return restoredoor_ops(sc, pos, o)
+    if verb == "fitleaf":
+        return fitleaf_ops(sc, pos, o)
     if verb == "op":
         return _raw_ops(pos)
     if verb == "land":
@@ -1906,6 +1908,38 @@ def restoredoor_ops(sc, pos: list[str], o: dict) -> list[dict]:
     after.pop("swapped_from", None)
     return [{"op": "ref.move", "space": sc.space, "id": d["id"], "call": "fault",
              "before": {k: copy.deepcopy(d.get(k)) for k in keys}, "after": {k: copy.deepcopy(after.get(k)) for k in keys}}]
+
+
+def fitleaf_ops(sc, pos: list[str], o: dict) -> list[dict]:
+    """`fitleaf <door id> <leaf base> --scale s --why "<why>"`: a held leaf put in a door's opening at the scale the
+    place-doors table gives for that opening's kind, then seated as `seatdoor` seats one (its foot on the floor, its face
+    on the wall, its middle on the opening's middle), as one ref.move: the row keeps its id, its pair, its room and its
+    arrival. Used on one door with a look after it."""
+    from tools.places.draft import doors as doors_mod
+    why = str(o.get("why") or "").strip()
+    if len(pos) < 2 or not why or o.get("scale") is None:
+        raise ValueError('fitleaf <door id> <leaf base> --scale s --why "<why>"')
+    rows = _door_rows(sc)
+    d = next((r for r in doors_mod.doors_of(rows) if r["id"] == pos[0] or r["id"].endswith(pos[0])), None)
+    if d is None:
+        raise ValueError(f"{pos[0]} is no door")
+    files = getattr(sc, "files", None)
+    raw = d
+    if isinstance(files, dict):
+        raw = {r["id"]: r for r in (files.get("spaces", {}).get(sc.space, {}).get("refs") or [])}.get(d["id"], d)
+    cand = dict(copy.deepcopy(d), base=pos[1], scale=float(o["scale"]))
+    if sc.piece({"id": "_", "base": pos[1], "pos": [0, 0, 0]}).get("missing"):
+        raise ValueError(f"{pos[1]} is not in the catalogue")
+    m = doors_mod.measure(cand, [cand if r is d else r for r in rows], sc.bases, sc.ground)
+    mv = doors_mod.seat_shift(m) if m else None
+    if mv is None:
+        raise ValueError(f"{d['id']}: no building found beside the door to seat the leaf in")
+    keys = ("base", "pos", "rot", "scale", "seat", "why", "swapped_from")
+    after = dict(copy.deepcopy(raw), base=pos[1], scale=float(o["scale"]), why=why, seat={"mode": "free"},
+                 swapped_from=raw.get("swapped_from") or raw.get("base"),
+                 pos=[round(d["pos"][i] + mv[i], 3) for i in range(3)])
+    return [{"op": "ref.move", "space": sc.space, "id": d["id"], "call": "fault",
+             "before": {k: copy.deepcopy(raw.get(k)) for k in keys}, "after": {k: copy.deepcopy(after.get(k)) for k in keys}}]
 
 
 def _source_scale(base: str) -> float:

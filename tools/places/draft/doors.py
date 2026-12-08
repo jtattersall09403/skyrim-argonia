@@ -454,7 +454,7 @@ def outline(door: dict, refs: list[dict], bases: dict, ground=None, out: float |
         if len(f):
             m["proud"] = round(front - float(np.median(f)), 1)
     if DEBUG:
-        m["_grid"] = (leaf, walled, gap, crossed)
+        m["_grid"] = (leaf, walled, gap, crossed, u_lo - (u0 + u1) / 2, z_lo)
     return m
 
 

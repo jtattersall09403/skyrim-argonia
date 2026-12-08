@@ -73,6 +73,28 @@ frame, swap the frame and leaf together for a held pair the sources use (`pairs(
 leaf of another shape is never forced into a frame: a square leaf in a round arch shows its corners through the
 arch, and a round leaf in a square opening leaves its corners open.
 
+A held leaf goes into an opening its sources leave without a native one by `look <place> fitleaf <door> <leaf base>
+--scale s --why "<why>"` (the leaf at the table's scale, seated on the floor, the wall face and the opening's
+middle, one door at a time, looked at from its arrival after). The held leaves that fit each opening kind, measured
+as the door check reads them (the opening's outline, square on, against each of the 85 held non-Nordic leaves 120 to
+330 units tall, at its best uniform scale; a leaf fits when nothing of the frame crosses it more than 10 units in and
+no gap round it reaches 10 units out, and it stands 160 or more tall):
+
+| Opening kind | Its opening | Leaf, scale, seat | Fit (outline overlap; crossing; gap) |
+|---|---|---|---|
+| Black Marsh's dome tower entrance (ArgoniaMudDomeTowerEntrance, round arch) | 144 by 186 at 1.02 | King of the Murkmire's round-topped double door OldImpDoorL01 at 0.96, by `fitleaf` | 0.95; 6; 8 to 12 |
+| King of the Murkmire's mud hut doorway (MudHutDoorway02B) | its pair | MudHutLDoor02 at the pair's offset and ratio, by `restoredoor` | a shipped pair |
+| A Cipactli mud hut room's own doorway (120 by 168) | 120 by 168 | Curse of Cipactli's village hut door CIPHTBMVillageHutDoorLoad at 0.90, by `fitleaf` | 0.98; 0; 6 |
+| Black Marsh's dwelling entrance (ArgoniaMudDwellingEntrance: a square timber doorway at the front of a mud vestibule) | 108 by 144 at 0.83; 130 by 174 at 1.0 | none held at a person's size at 0.83; at 1.0 the house unit whole (`place-site`) | see below |
+| An opening the sources fill with their own leaf (a cave mouth, a ship's hatch, a Xanmeer's door) | its own | the source's own leaf, as its source carries it | as shipped |
+
+The dwelling entrance's front doorway is 144 tall at 0.83, under every person-sized leaf (Skyrim's house doors stand
+176 in openings of about 180); at the house's scale 1.0 it is 130 by 174, the size of Skyrim's own. There no
+Argonian leaf held fits its square outline within the limits: Curse of Cipactli's hut door at 0.94 leaves its
+corners 16 open (a round leaf in a square opening), King of the Murkmire's square OldImpDoorInt01 at 0.92 leaves 14;
+the one held leaf that fits (Hearthfire's HHDoor02 at 0.87: overlap 0.99, crossing 6, gap 6) is a homestead plank
+door of Skyrim's. Which of these, or a new leaf, is the owner's call.
+
 ## An added door
 
 A door added where no source leaf can serve (a building from a second source, a kit room's way in, a back door, an

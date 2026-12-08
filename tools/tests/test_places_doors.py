@@ -324,3 +324,16 @@ def test_a_leaf_shipped_at_its_frames_origin_fits_by_construction():
     assert doors.faults(refs, bases, frames=False) == []
     refs[0]["pos"] = [5, 0, 0]          # moved off its cage's origin: read as any leaf in an opening
     assert doors.paired_with(refs[0], refs, bases) is None
+
+
+def test_fitleaf_puts_a_held_leaf_in_the_opening_at_the_tables_scale():
+    from types import SimpleNamespace
+
+    from tools.places.look import verbs
+    refs = [door("narrow"), piece("h1", "house", "building"), piece("f1", "floor")]
+    sc = SimpleNamespace(refs={r["id"]: r for r in refs}, bases=BASES, ground=None, space="exterior",
+                         piece=lambda p: {"missing": p["base"] not in BASES})
+    ops = verbs.fitleaf_ops(sc, ["d1", "door"], {"scale": 1.0, "why": "the leaf made for this opening"})
+    assert ops[0]["after"]["base"] == "door" and ops[0]["after"]["scale"] == 1.0
+    refs[0].update({k: ops[0]["after"][k] for k in ("base", "pos", "scale", "seat")})
+    assert found(refs) == ""
