@@ -169,6 +169,26 @@ def lane_places(every: list[str]) -> list[str]:
           "test's (name places to refresh them here)", flush=True)
     return mine
 
+def check_all(todo: list[str], out: Path, pdir: Path) -> int:
+    """Every named place's check: each its own process, admitted by the machine's memory as that place's check, so
+    as many run at once as memory allows (the outposts beside Helstrom, not after it); each one's lines printed whole,
+    in the order named. Inside a job already admitted for its children's memory (ARGONIA_HEAVY_HELD) they run one
+    after another in this process, as before."""
+    from tools.places import check as C
+    if len(todo) < 2 or os.environ.get("ARGONIA_HEAVY_HELD") == "1" or os.environ.get("ARGONIA_PLACES_NO_LOCK") == "1":
+        return C.main([*todo, "--keep-going", "--out", str(out), "--places-dir", str(pdir)])
+    import subprocess
+    procs = [(pid, subprocess.Popen([sys.executable, "-m", "tools.places", "check", pid, "--out", str(out),
+                                     "--places-dir", str(pdir)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                    text=True)) for pid in todo]
+    rc = 0
+    for pid, pr in procs:
+        text, _ = pr.communicate()
+        print(text, end="", flush=True)
+        rc = rc or pr.returncode
+    return rc
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places refresh")
     ap.add_argument("places", nargs="*", metavar="place_id")
@@ -212,7 +232,7 @@ def main(argv: list[str]) -> int:
                 todo.remove(pid)
     if todo:
         print(f"refresh: checking {len(todo)} of {len(ids)}: {' '.join(todo)}", flush=True)
-        rc = C.main([*todo, "--keep-going", "--out", str(out), "--places-dir", str(pdir)]) or rc
+        rc = check_all(todo, out, pdir) or rc
     else:
         print(f"refresh: every check of {len(ids)} reads this plugin and stands", flush=True)
     behind = [pid for pid in every if pid not in ids and not exact(out, pid, sha)]

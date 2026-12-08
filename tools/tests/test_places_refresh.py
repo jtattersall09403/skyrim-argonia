@@ -261,3 +261,30 @@ def test_an_unchanged_places_green_stands_whatever_another_place_did(tmp_path, m
     stale = {"a", "b"}     # the world file changed: every place's own inputs moved
     monkeypatch.setattr(handover, "current_check", lambda root, o, pid: ({}, pid not in stale, "by content"))
     assert not R.stands(out, "b")
+
+
+def test_several_places_are_checked_at_once_each_admitted_as_its_own_check(monkeypatch, capsys, tmp_path):
+    """2026-12-08: a refresh of every place checked them one after another in one process; each is now its own process,
+    admitted by memory as that place's check, its lines printed whole in the order named."""
+    import subprocess
+    from tools.places import refresh as R, check as C
+    started = []
+
+    class P:
+        def __init__(self, cmd, **kw):
+            started.append(cmd[cmd.index("check") + 1])
+            self.pid, self.returncode = cmd[cmd.index("check") + 1], (1 if "helstrom" in cmd else 0)
+
+        def communicate(self):
+            return f"check {self.pid}: done\n", None
+    monkeypatch.setattr(subprocess, "Popen", P)
+    monkeypatch.delenv("ARGONIA_HEAVY_HELD", raising=False)
+    monkeypatch.delenv("ARGONIA_PLACES_NO_LOCK", raising=False)
+    assert R.check_all(["helstrom", "outpost-m6-m66"], tmp_path, tmp_path) == 1
+    assert started == ["helstrom", "outpost-m6-m66"]
+    assert capsys.readouterr().out == "check helstrom: done\ncheck outpost-m6-m66: done\n"
+    # inside a job admitted for its children's memory: one process, one after another, as before
+    monkeypatch.setenv("ARGONIA_HEAVY_HELD", "1")
+    seen = []
+    monkeypatch.setattr(C, "main", lambda argv: seen.append(argv) or 0)
+    assert R.check_all(["helstrom", "outpost-m6-m66"], tmp_path, tmp_path) == 0 and seen[0][:2] == ["helstrom", "outpost-m6-m66"]
