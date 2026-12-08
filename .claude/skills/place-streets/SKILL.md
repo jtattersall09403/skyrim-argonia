@@ -228,6 +228,10 @@ What a hand must keep true for it:
   every stair and ramp, through every inner door (each door on the mesh's edge with its door triangle).
 - Round the furniture, never under it: a table or a bed moved after the mesh was made is meshed again by the build;
   a gap between two pieces narrower than a person (about 60 units) is closed or opened, never left as a trap.
+- A Walk here zone through a doorway (a cage's, a gate's) runs from cut to cut of the blocks either side, never
+  narrower than the opening, and meets the mesh beyond it along its whole width with a broad apron zone outside: a
+  strip just a person wide is triangulated into edges narrower than a person where it joins. Measure the built mesh's
+  narrowest edge on the way (`reach` names one under a body; the quest builder refuses a freed walk under 60).
 - Over water in a flooded room, along its walks and not across its deep water unless the creatures there swim.
 - Walked, not only built: `playwalk --rooms` and `in <room> walk door <thing>` from the way in to each end.
 
