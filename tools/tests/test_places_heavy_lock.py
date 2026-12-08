@@ -526,7 +526,7 @@ def test_a_look_daemon_never_passes_a_waiting_first_class_head(tmp_path, monkeyp
     for s in ("queue", "running"):
         (tmp_path / s).mkdir()
     monkeypatch.setattr(HL, "_alive", lambda pid: True)
-    head = _q(tmp_path, "0", 60, "place check helstrom jal-veesa", 11)
+    _q(tmp_path, "0", 60, "place check helstrom jal-veesa", 11)
     daemon = _q(tmp_path, "1", 30, "look daemon", 12)
     monkeypatch.setattr(HL, "_admissible", lambda d, f, e, q: False)
     monkeypatch.setattr(HL, "world_free", lambda d, t, e, q: (True, ""))
