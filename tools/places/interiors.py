@@ -749,6 +749,22 @@ FAULTS = ("floaters", "bleeders", "lone", "rows", "scaled", "thrown", "straddles
           "outside")
 
 
+def room_open_glaze(place: str, space: str) -> list[dict]:
+    """A room's open glaze patches as the scene draws it (surfaces.open_glaze), or none when no structural piece of its
+    shell is drawn in the glaze at all (read from the models' materials, without their triangles)."""
+    from tools.places import assets, surfaces
+    from tools.places.look.scene import Scene
+    sc = Scene(place, None, space=space)
+    for p in sc.pieces:
+        if not p.get("model") or not surfaces._structural(p):
+            continue
+        b = sc.bases.get(p.get("base") or "") or {}
+        meta = assets.mesh_info(p["model"], 0, b.get("bounds"), b.get("key") or p.get("base")) or {}
+        if any(surfaces.GLAZE.search(m.get("diffuse") or "") for m in meta.get("materials") or []):
+            return surfaces.open_glaze(sc.pieces, sc.bases)
+    return []
+
+
 def room_glaze(sc) -> dict:
     """One room's open glaze: its open patches and their sum in m2 (surfaces.open_glaze on the room's own pieces)."""
     from tools.places import surfaces

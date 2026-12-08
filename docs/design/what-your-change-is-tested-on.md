@@ -126,6 +126,9 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   `<place>/glaze_owed.jsonl`, every room it fails on main and in each open place lane's tree that day listed in the
   same commit as the rule; an owed room passes whatever it measures until the commit that cures it deletes its row,
   and only a room not listed fails. Before landing such a rule, run `rulings.check_place` fresh on every drafted place.
+- A module of tools/places with a `main` that opens a `Scene(` or runs dotnet takes the heavy lock
+  (tools/tests/test_places_heavy_lock.py): put scene work in a module that already does (`interiors`), and give a light
+  sub-command of a heavy verb its measured charge (`heavy_main(verb, expect={sub: GB})`).
 
 - A change to tools/places can change every place. Run `python -m tools.places refresh` (it makes and checks every
   place whose files it touches) before the change joins main.

@@ -154,22 +154,6 @@ def check_place(place: str, places: Path = PLACES, pieces: list[dict] | None = N
 GLAZE_OWED = "glaze_owed.jsonl"
 
 
-def room_open_glaze(place: str, space: str) -> list[dict]:
-    """A room's open glaze patches as the scene draws it (surfaces.open_glaze), or none when no structural piece of its
-    shell is drawn in the glaze at all (read from the models' materials, without their triangles)."""
-    from tools.places import assets, surfaces
-    from tools.places.look.scene import Scene
-    sc = Scene(place, None, space=space)
-    for p in sc.pieces:
-        if not p.get("model") or not surfaces._structural(p):
-            continue
-        b = sc.bases.get(p.get("base") or "") or {}
-        meta = assets.mesh_info(p["model"], 0, b.get("bounds"), b.get("key") or p.get("base")) or {}
-        if any(surfaces.GLAZE.search(m.get("diffuse") or "") for m in meta.get("materials") or []):
-            return surfaces.open_glaze(sc.pieces, sc.bases)
-    return []
-
-
 def _glaze_cached(place: str, space: str, places: Path, open_of) -> list[dict]:
     """room_open_glaze, kept per room against the room's own files and the measuring code (out/, never committed)."""
     import hashlib
@@ -183,7 +167,9 @@ def _glaze_cached(place: str, space: str, places: Path, open_of) -> list[dict]:
         got = json.loads(cache.read_text())
         if got.get("key") == key:
             return got["open"]
-    op = (open_of or room_open_glaze)(place, space)
+    if open_of is None:
+        from tools.places.interiors import room_open_glaze as open_of_room
+    op = (open_of or open_of_room)(place, space)
     if open_of is None:
         cache.parent.mkdir(parents=True, exist_ok=True)
         cache.write_text(json.dumps({"key": key, "open": op}))
