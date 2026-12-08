@@ -135,8 +135,12 @@ and walkway end against what it meets.
   the ground under it: Black Marsh stands its mud dwelling's entrance 150 to 170 over its ground, so its own leaf's
   sill meets the ground) and seat ours the same. A house sunk below it shows when its maker's leaf goes in: the
   footing check reads ground over the sill. Raise the house whole by that much, its body, entrance, door, chimney,
-  windows and signs in one stroke, then bring the ground up to any skirt now standing clear with the land brush.
-  Never dig the porch down to the door.
+  windows and signs in one stroke (its plants, trees and loose furniture stay on the ground), then bring the ground up
+  to every foot now standing clear with the land brush: a mound at the foot's own low point, its radius no wider than
+  keeps it off the door's jambs, so the mound never climbs the sill. The footing check of the built land
+  (`tooling/check_my_place.sh`), not of the place files alone, says when every foot and sill is in; it reads a few
+  units differently, so it is run after the last mound and before landing. Never dig the porch down to the door, and
+  never cut the ground round a door that stands on its own entrance's raised plinth: a walker steps up onto the plinth.
 - After each change read `units --joints` again: every end that met before still meets.
 - A flag that faithfully copies the source's own arrangement and reads as built is accepted with what was seen, in
   `place.json` `draft.accepted` `[{unit, flag, why}]` (a probe fault in `draft.accepted_faults`, `place-look`).

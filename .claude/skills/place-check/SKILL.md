@@ -148,7 +148,10 @@ are no work; whether a doorway is blocked is judged by the walk, and only a badl
 finding is accepted after looking, as below.
 
 A finding that is right as built after looking is accepted with what was seen (a reason of at least a sentence),
-shown apart and never failing; an entry that no longer matches a finding fails as stale and is deleted:
+shown apart and never failing. An accepted entry or an owed row (`footing_owed.jsonl`, `doors_owed.jsonl`,
+`glaze_owed.jsonl`) lives only as long as its finding: a change that moves, raises, seats or removes what one names
+deletes that entry or row in the same commit, and `tooling/check_my_place.sh <place>` is run on the change before it
+lands so every entry it calls stale is deleted then (`python -m tools.places.owedlist drop …` for an owed row):
 
 - a game files check's (`overlap`, `doors`, `clear`, `nordic`): `place.json` `draft.accepted_checks` `[{check, ids, why}]`;
 - a unit's flag: `draft.accepted` `[{unit, flag, why}]` (`place-site`);

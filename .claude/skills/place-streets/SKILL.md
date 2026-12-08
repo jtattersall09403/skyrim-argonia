@@ -16,7 +16,9 @@ wood stacks, rigging, trees, a creature's quest spot, a person's fixed stop) sta
 walking width and a shoulder, from a step's height to a head's (`tools/places/ways.py`). A thing stands in a way
 only when it is meant to stop traffic, and then it says so: `blocks_way` on the ref ("a toll gate that stops the
 road"), or the path's `blocked_by` {id: reason} ("a barricade the quest clears", "the jetty's mooring posts either
-side of its deck").
+side of its deck"). A thing placed by hand near a door (an apron's crates, a lamp, a sign) goes beside the door, off
+the line from the door to its lane and off the lane itself: `python -m tools.places ways <place>` lists anything in
+a way in seconds, so it is run after placing and before landing.
 
 - A thing stands in a way where the built walking mesh runs under it: a fence, rail or post the mesh goes round is
   the walk's edge, a surface the mesh runs on is walked on, a tree blocks with its trunk and roots only, and
@@ -248,7 +250,9 @@ What a hand must keep true for it:
   keeps, so grass stands beyond the verge and none leans over the walk (`tools/newworld/world/groundtex.py`,
   `build.plan_paths`; the studio previews the walk's paint, `path_paint.js`). `trodden` paints nothing and is for a walk on a deck or a floor only.
 - Patrols are the source's own marker chains, kept where they still run on our place; a chain across water or a
-  pruned part is redrawn by hand along the walks (`people.jsonl` `patrol`, at least two points).
+  pruned part is redrawn by hand along the walks (`people.jsonl` `patrol`, at least two points). A change of ground or
+  of a building near a patrol (a cut, a mound, a raised house) can leave a point on a bank the mesh no longer covers:
+  the built check names it and how far and which way the walkable mesh lies, and the point is moved onto it there.
 - People's ways between their stops follow the walks: the paths and walks are preferred-path triangles on the built
   mesh; a house or tent the mesh runs through is closed by `houses_cut --fix` (walking zones); a way drawn by hand
   on a stop (`route`) is walked as a marker chain (`place-routines`).
