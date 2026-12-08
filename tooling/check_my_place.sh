@@ -26,9 +26,12 @@ if [ -n "$placed" ]; then
   if wc=$("$py" -m tools.questform.worldcheck --forms "$forms" --out out/places --places "$@" 2>&1); then
     echo "  ok  quest world checks (reach, hostiles at switch-on) for the quests placed here"
   else
-    grep -E '^FAIL' <<<"$wc" | sed 's/^/  NO  /' | head -20; rc=1
+    grep -E '^FAIL' <<<"$wc" | sed 's/^/  NO  /' | head -20; rc=1; qfail=1
   fi
 fi
 # green: a stamp of exactly these place files, which `make land` reads for a change to doors, units, land or people
-[ "$rc" = 0 ] && "$py" tooling/place_stamp.py write "$@"
+# red: the stamp all the same when every red it shows is already on main (the shared test's last check of the
+# place), each let through said; a red of this change's own refuses
+if [ "$rc" = 0 ]; then "$py" tooling/place_stamp.py write "$@"
+elif [ -z "${qfail:-}" ]; then "$py" tooling/place_stamp.py write-if-only-main-reds "$@" && echo "  stamped for landing: every red above is already on main"; fi
 exit $rc

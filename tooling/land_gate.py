@@ -145,6 +145,21 @@ def parse_faults(paths: list[str]) -> list[str]:
 
 
 STAMP = "land-gate.json"   # in the lane's git dir: what the last green gate passed
+# files the lane check's own runs write (a place built for its check gives form ids, a run adds time-log rows): they
+# are committed by the check itself, so a green check is never followed by "the worktree has uncommitted changes"
+# (2026-12-08: a Helstrom landing's green gate thrown away twice in an hour, 668 s lost, for its form ids)
+TOOL_WRITTEN = re.compile(r"^newworld/places/(formid_blocks\.json|[^/]+/(formids(\.\d+)?\.json|timelog\.jsonl))$"
+                          r"|^newworld/story/(quests|scenes)/formids\.json$")
+
+
+def commit_tool_written() -> list[str]:
+    """Commit, by path, the tracked files the check's own runs changed, when they are the only changes; returns them."""
+    dirty = [ln[3:] for ln in _git("status", "--porcelain", "--untracked-files=no").splitlines() if ln.strip()]
+    if not dirty or not all(TOOL_WRITTEN.match(f) for f in dirty):
+        return []
+    subprocess.run(["git", "-C", str(REPO), "commit", "-q", "-m", "The files the lane check's own runs wrote (form ids, "
+                    "time log)\n\nCards: none - written by the check, no card of the board", "--", *dirty])
+    return dirty
 
 
 def _git(*a: str) -> str:
@@ -496,6 +511,10 @@ def main(argv=None) -> int:
         print("land gate: data files do not parse:\n  " + "\n  ".join(bad[:20]))
         ok = False
     print("LAND GATE " + ("GREEN" if ok else "RED") + f" ({len(paths)} changed files)")
+    if ok and a.base and not a.paths:
+        wrote = commit_tool_written()
+        if wrote:
+            print(f"land gate: committed what its own runs wrote: {' '.join(wrote)}")
     if ok and a.base and not a.paths and not _git("status", "--porcelain", "--untracked-files=no"):
         stamp_path().write_text(json.dumps({"tree": _git("rev-parse", "HEAD^{tree}"), "patch": patch_id(a.base), "main": _git("rev-parse", a.base),
                                             "inputs": inputs_of(paths, tests), "at": time.strftime("%H:%M:%S")}))

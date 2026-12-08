@@ -19,10 +19,26 @@ wt="$(cd "$1" 2>/dev/null && pwd)" || die "no worktree $1"
 branch=$(git -C "$wt" rev-parse --abbrev-ref HEAD)
 main="$(dirname "$(git -C "$wt" rev-parse --path-format=absolute --git-common-dir)")"
 [ "$wt" != "$main" ] || die "the main tree never lands itself: land from a lane's worktree"
+# what a check's own runs wrote (form ids, time-log rows) is committed here, never a reason to refuse a green landing
+tool_re='^newworld/places/(formid_blocks\.json|[^/]+/(formids(\.[0-9]+)?\.json|timelog\.jsonl))$|^newworld/story/(quests|scenes)/formids\.json$'
+dirty=$(git -C "$wt" status --porcelain --untracked-files=no | cut -c4-)
+if [ -n "$dirty" ] && ! grep -qvE "$tool_re" <<<"$dirty"; then
+  # shellcheck disable=SC2086
+  git -C "$wt" commit -q -m "The files the lane check's own runs wrote (form ids, time log)
+
+Cards: none - written by the check, no card of the board" -- $dirty || die "the files the check wrote could not be committed"
+  echo "land: committed what the check's own runs wrote: $(tr '\n' ' ' <<<"$dirty")"
+fi
 [ -z "$(git -C "$wt" status --porcelain --untracked-files=no)" ] || die "the worktree has uncommitted changes: commit them by path, run make land, land again"
 stamp="$(git -C "$wt" rev-parse --absolute-git-dir)/land-gate.json"
 tree=$(git -C "$wt" rev-parse 'HEAD^{tree}')
-[ "$("$PY" -c 'import json,sys;print(json.load(open(sys.argv[1])).get("tree",""))' "$stamp" 2>/dev/null)" = "$tree" ] \
+judged=$("$PY" -c 'import json,sys;print(json.load(open(sys.argv[1])).get("tree",""))' "$stamp" 2>/dev/null)
+# a tree that differs from the one the gate judged only by what the check's runs wrote is the tree it judged
+if [ "$judged" != "$tree" ] && [ -n "$judged" ]; then
+  moved=$(git -C "$wt" diff --name-only "$judged" "$tree" 2>/dev/null)
+  [ -n "$moved" ] && ! grep -qvE "$tool_re" <<<"$moved" && judged=$tree
+fi
+[ "$judged" = "$tree" ] \
   || die "no green lane check for this commit: (cd $wt && make land GATE_BASE=origin/main), then land again"
 t0=$(date +%s)
 merge=(-c merge.atlas-record.driver="python3 $here/atlas_merge.py %O %A %B" -c merge.jsonl-id.driver="python3 $here/jsonl_id_merge.py %O %A %B")

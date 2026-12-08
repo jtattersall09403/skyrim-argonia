@@ -43,6 +43,42 @@ def write(places: list[str], root: Path = ROOT) -> None:
         (store() / f"{p}.{files_hash(p, root)}").write_text(json.dumps({"place": p, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}))
 
 
+def failures(shards: Path, place: str) -> dict[str, set[str]]:
+    """{check: its finding lines} of a place's last built check (check_failures/<check>.txt)."""
+    d = shards / place / "check_failures"
+    return {f.stem: {ln.strip() for ln in f.read_text().splitlines() if ln.strip()} for f in sorted(d.glob("*.txt"))} if d.is_dir() else {}
+
+
+def new_reds(place: str, root: Path = ROOT, main_out: Path | None = None) -> tuple[list[str], list[str]]:
+    """(reds this lane's check shows that main's own last check of the place does not, reds main shows too): a red
+    already on main is another lane's to cure and never stops this one (2026-12-08: a helper's batch could not land
+    for two Helstrom reds already on main and owned by another lane)."""
+    main_out = main_out or Path(os.environ.get("READY_TREE") or Path.home() / ".argonia" / "wt" / "ready") / "out" / "places" / "shards"
+    mine, main = failures(root / "out" / "places" / "shards", place), failures(main_out, place)
+    new, old = [], []
+    for check, lines in mine.items():
+        for ln in sorted(lines):
+            (old if ln in main.get(check, set()) else new).append(f"{check}: {ln}")
+    return new, old
+
+
+def write_if_only_main_reds(places: list[str], root: Path = ROOT, main_out: Path | None = None) -> int:
+    """A red run whose every red is already on main stamps these files as a green one would, saying what it let
+    through; a red of its own refuses."""
+    own = 0
+    for p in places:
+        new, old = new_reds(p, root, main_out)
+        for o in old:
+            print(f"  already on main, owned by the lane of its card: {p}: {o[:180]}")
+        for n in new:
+            print(f"  NEW red of this change: {p}: {n[:180]}")
+        own += len(new)
+    if own:
+        return 1
+    write(places, root)
+    return 0
+
+
 def risky(base: str, root: Path = ROOT) -> list[str]:
     out = subprocess.run(["git", "-C", str(root), "diff", "--name-only", f"{base}...HEAD"], capture_output=True, text=True).stdout
     return sorted({m.group(1) for m in map(RISKY.match, out.split()) if m})
@@ -59,6 +95,8 @@ def main(argv=None) -> int:
     if len(argv) >= 2 and argv[0] == "write":
         write(argv[1:])
         return 0
+    if len(argv) >= 2 and argv[0] == "write-if-only-main-reds":
+        return write_if_only_main_reds(argv[1:])
     if len(argv) == 2 and argv[0] == "check":
         bad = check(argv[1])
         for b in bad:

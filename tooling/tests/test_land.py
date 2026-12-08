@@ -166,3 +166,20 @@ def test_two_lanes_appending_work_status_both_land(tmp_path, monkeypatch):
     for f in logs:
         t = (main / f).read_text()
         assert '"la"' in t and '"lb"' in t and t.count("\n") == 3, f
+
+
+def test_what_the_checks_own_runs_wrote_is_committed_and_never_refuses_a_green_landing(tmp_path):
+    """2026-12-08: a Helstrom landing's green gate was thrown away twice in an hour (668 s lost): the place's build
+    for its check had written its form ids, and land.sh refused the "uncommitted changes"."""
+    main, lane = setup(tmp_path)
+    (main / "newworld/places/fen/formids.json").write_text("{}\n")
+    git(main, "add", "-A"); git(main, "commit", "-qm", "ids"); git(main, "push", "-q", "origin", "main")
+    git(lane, "pull", "-q", "origin", "main")
+    (lane / "a.txt").write_text("b\n\n\n\nz\n"); git(lane, "commit", "-qam", "lane")
+    stamp(lane)
+    (lane / "newworld/places/fen/formids.json").write_text('{"fen.A": 1}\n')   # the check's build gave an id
+    r = land(main, lane)
+    assert r.returncode == 0 and "committed what the check's own runs wrote" in r.stdout, r.stdout + r.stderr
+    (lane / "a.txt").write_text("c\n\n\n\nz\n")                                  # anything else still refuses
+    r = land(main, lane)
+    assert r.returncode == 1 and "uncommitted changes" in r.stderr

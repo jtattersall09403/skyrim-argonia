@@ -34,4 +34,24 @@ def test_a_risky_change_asks_for_its_places_check_until_its_stamp_is_of_these_fi
 
 def test_check_my_place_stamps_on_green():
     s = (Path(__file__).resolve().parents[1] / "check_my_place.sh").read_text()
-    assert '[ "$rc" = 0 ] && "$py" tooling/place_stamp.py write "$@"' in s
+    assert 'if [ "$rc" = 0 ]; then "$py" tooling/place_stamp.py write "$@"' in s and "write-if-only-main-reds" in s
+
+
+def test_a_red_already_on_main_never_stops_another_lane_and_its_own_red_does(tmp_path, monkeypatch, capsys):
+    """2026-12-08: a helper's Helstrom batch could not land for crates LOOK121/122 in walk 7H4P and the Phitt
+    entrances 6EZ5AP3A/4SFCW5B5 floating, red on main and owned by another lane."""
+    monkeypatch.setenv("ARGONIA_STATE", str(tmp_path / "state"))
+    monkeypatch.setattr(S, "files_hash", lambda p, root=S.ROOT: "h1")
+    lane, main = tmp_path / "lane", tmp_path / "main"
+    for root, lines in ((lane / "out/places/shards", ["helstrom.LOOK121 stands in walk 7H4P", "helstrom.6EZ5AP3A floats 40 over"]),
+                        (main, ["helstrom.LOOK121 stands in walk 7H4P", "helstrom.6EZ5AP3A floats 40 over"])):
+        (root / "helstrom/check_failures").mkdir(parents=True)
+        (root / "helstrom/check_failures/footing.txt").write_text("\n".join(lines) + "\n")
+    assert S.write_if_only_main_reds(["helstrom"], lane, main) == 0
+    out = capsys.readouterr().out
+    assert out.count("already on main") == 2 and (tmp_path / "state/place-checked/helstrom.h1").exists()
+    (lane / "out/places/shards/helstrom/check_failures/doors.txt").write_text("door helstrom.SAFE1: sunk 30\n")
+    (tmp_path / "state/place-checked/helstrom.h1").unlink()
+    assert S.write_if_only_main_reds(["helstrom"], lane, main) == 1
+    assert "NEW red of this change: helstrom: doors: door helstrom.SAFE1" in capsys.readouterr().out
+    assert not (tmp_path / "state/place-checked/helstrom.h1").exists()
