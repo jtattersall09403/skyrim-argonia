@@ -849,7 +849,7 @@ placements:
   anchor:
     place: helstrom
     rule: navmesh
-    need: in the Runners' Room of the Xanmeer (HelstromXanmeer), standing at its table, 8 to 19 by her place routine, at her house (01ArgonianHouseinside.8) at night; from the player's arrival to the jar's hand-in she waits at her table at any hour, so the quest does not rest on the hours
+    need: in the Runners' Room of the Xanmeer (HelstromXanmeer), standing at its table, 9 to 18 by her place routine (she walks four hours each way from her house), at her house (01ArgonianHouseinside.8) at night; from the player's arrival to the jar's hand-in she waits at her table at any hour, so the quest does not rest on the hours
     room: Runners' Room
   waits:
     from: 10
