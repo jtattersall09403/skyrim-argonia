@@ -28,6 +28,10 @@ and method.
 5. **A resumed chain never repeats finished work**: a pre-batch is keyed by its inputs and skipped whole when they
    hold, a deploy is keyed by the build the machine already holds and skipped whole when it matches, and a batch
    resumes at its next open step.
+6. **A walk in the game is resumable.** Every judgement of a walk is saved as it is made and a live record says
+   where the walk is up to, so a crash, error or timeout costs only the gap; the walk is picked up from that point,
+   nothing already judged is redone, and no whole pass in one run is ever required (owner, 2026-12-08: "Plan
+   assuming crashes of some kind will happen, with work being saved along the way so it's not lost").
 
 ## Why
 

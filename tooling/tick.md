@@ -53,7 +53,7 @@ cures make its faults, or that opens as many rows as it closes, is not progressi
 well today: break the pattern at once, by replacement: the cure seen in the game before its row closes, the fault's
 class turned into a check that runs before the game, a smaller batch, a different agent or method for the row that
 came back twice. Say in the tick's reply which place was churning and what was changed.
-Only owed quests are walked, each a start-to-end part of the session: owed quests that follow one another back to back in one game, an earlier quest never walked to reach a later one (`tools.questform.startstate` sets the start). A quest walk goes start to end, listing every fault and forcing past blocks by console with each forcing written
+Only owed quests are walked, each checked in its stage order as part of the session (the session stops and resumes from its live record any number of times; nothing judged is redone, no whole pass in one run is needed: decision 0037): owed quests that follow one another back to back in one game, an earlier quest never walked to reach a later one (`tools.questform.startstate` sets the start). A quest walk goes through its stages in order, listing every fault and forcing past blocks by console with each forcing written
 down; ask each walker for its `walkfilm result`, and treat a walk that stopped at a block as a fault of the walk.
 A quest fault is closed only when its cure is seen in the game and its class is taught: a line in the skill that
 owns the step where it could first have been prevented, and a check or a proven block where one can exist. Read

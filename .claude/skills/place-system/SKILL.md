@@ -25,8 +25,8 @@ record or asset content into a place file.
 Doors, at every step: a carried building keeps its maker's door leaves in their frames, where the maker set them,
 Nordic or not, and only their links are ours (each re-pointed to our room, its pair leading in and back out to the
 right place). A building we add or compose takes the door its maker uses for that piece, read from another mod's use
-first and Black Marsh & Valenwood's last; where a building is customised, its door's seat is chosen by looking in the
-studio. No swap, prune or Nordic pass touches a carried door. The detail is [place-doors](../place-doors/SKILL.md).
+first and Black Marsh & Valenwood's last; where a building is customised, the source's seat for its door wins and looking
+in the studio decides only where the source is silent. No swap, prune or Nordic pass touches a carried door. The detail is [place-doors](../place-doors/SKILL.md).
 
 ## Who decides what
 
