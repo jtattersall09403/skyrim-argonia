@@ -1,0 +1,166 @@
+"""A walk session survives a crash at any moment: the live record (tools/ingame/walkrecord.py) is rewritten whole
+after every step, a step is done only once its verdict is in its ledger, and judging again after a crash writes
+nothing twice. The tool is killed (as a crash would) between any two of its writes, then resumed."""
+import json
+
+import pytest
+
+from tools.ingame import walklist as L
+from tools.ingame import walkrecord as R
+
+
+class Crash(BaseException):
+    pass
+
+
+@pytest.fixture
+def world(tmp_path, monkeypatch):
+    """A session of three cards and a two-stage quest, its fault ledger a file, its stills on the build VM."""
+    monkeypatch.setattr(R, "HOME", tmp_path / "session")
+    monkeypatch.setattr(L, "JUDGED", tmp_path / "judged.jsonl")
+    led = tmp_path / "ledger.json"
+    led.write_text(json.dumps({"F001": [], "F002": []}))
+
+    class FakeFaults:
+        STILLS = tmp_path / "stills"
+
+        @staticmethod
+        def read(place):
+            return [{"id": k, "state": "cured", "log": [{"state": "cured"}] + v} for k, v in json.loads(led.read_text()).items()]
+
+        @staticmethod
+        def move(place, fid, to, note, still, what, also=None):
+            d = json.loads(led.read_text())
+            d[fid].append({"state": "seen" if to == "seen" else "reopened", "still": int(still)})
+            led.write_text(json.dumps(d))
+            return {"state": d[fid][-1]["state"]}
+
+        @staticmethod
+        def still(n):
+            return f"{int(n):03d}-x", {}
+    FakeFaults.STILLS.mkdir()
+    for n in range(1, 10):
+        (FakeFaults.STILLS / f"{n:03d}-x.json").write_text(json.dumps({"state": {"cell": "ANP_Room 1", "pos": [0, 0, 0]}}))
+    import tools.ingame.faults as F
+    for k in ("read", "move", "still"):
+        monkeypatch.setattr(F, k, getattr(FakeFaults, k))
+    monkeypatch.setattr(F, "STILLS", FakeFaults.STILLS)
+    ws = []
+    monkeypatch.setattr(L, "ledger_run", None, raising=False)
+    monkeypatch.setattr(L, "film_event", lambda ev: None)
+    cards = [{"card": "fault:town:F001", "kind": "fault", "place": "town", "title": "a", "stand": ["coc x"]},
+             {"card": "fault:town:F002", "kind": "fault", "place": "town", "title": "b", "stand": []},
+             {"card": "item:118.9", "kind": "item", "place": None, "title": "c", "stand": []},
+             {"card": "quest:MN09", "kind": "quest", "place": "town", "quest": "mn09", "title": "the quest", "stand": []}]
+    forms = tmp_path / "forms"
+    forms.mkdir()
+    (forms / "quest.main.mn09.json").write_text(json.dumps({"quest": {"editor_id": "ARG_MN09"},
+                                                            "stages": [{"number": 20, "journal": "two"},
+                                                                       {"number": 10, "journal": "one"}]}))
+    rec = R.new("s1", cards, forms, "abc")
+
+    def crash_at(point):
+        def crash(p):
+            if p == point:
+                raise Crash(p)
+        monkeypatch.setattr(R, "crash", crash)
+
+    status = tmp_path / "work-status.jsonl"
+    monkeypatch.setattr(L, "STATUS", status)
+    monkeypatch.setattr(L, "pile_check_step", lambda card, P=None: f"{card}:walked")
+
+    def run_ok(args, **kw):                      # work_status: one mark a call, as the real one writes it
+        ws.append(args)
+        with status.open("a") as h:
+            h.write(json.dumps({"item": args[3], "state": "done" if args[2] == "done" else "open",
+                                "evidence": args[5]}) + "\n")
+        class Done:
+            returncode, stdout, stderr = 0, "", ""
+        return Done()
+    return {"led": led, "rec": rec, "crash_at": crash_at, "run": run_ok, "ws": ws}
+
+
+def ledger(w):
+    return json.loads(w["led"].read_text())
+
+
+def test_the_steps_are_the_cards_and_each_quest_s_stages_in_order(world):
+    rec = R.read()
+    assert [(s["card"], s["stage"]) for s in rec["steps"]] == [
+        ("fault:town:F001", None), ("fault:town:F002", None), ("item:118.9", None), ("quest:MN09", 10), ("quest:MN09", 20)]
+    assert rec["steps"][4]["reach"][1] == "setstage ARG_MN09 10   # the stage before this one, then play on"
+    with pytest.raises(SystemExit, match="still open"):
+        R.new("s2", [], world["rec"] and R.HOME, None)            # one open session at a time
+
+
+def test_a_crash_between_the_ledger_and_the_record_is_judged_again_and_written_once(world):
+    world["crash_at"]("after-ledger")
+    with pytest.raises(Crash):
+        L.judge("fault:town:F001", "seen", "1")
+    assert ledger(world)["F001"] == [{"state": "seen", "still": 1}]
+    assert R.first_open(R.read())["card"] == "fault:town:F001"          # the record did not move: it is next again
+    assert "step 1, fault:town:F001" in R.next_text(R.read())
+    world["crash_at"](None)
+    L.judge("fault:town:F001", "seen", "1")                               # the walker judges it again on resume
+    assert ledger(world)["F001"] == [{"state": "seen", "still": 1}]      # nothing doubled
+    assert R.read()["steps"][0]["state"] == "seen" and R.first_open(R.read())["card"] == "fault:town:F002"
+
+
+def test_a_crash_while_the_record_is_written_leaves_the_last_whole_record(world):
+    world["crash_at"]("after-tmp")
+    with pytest.raises(Crash):
+        L.judge("item:118.9", "seen", "2")
+    assert R.read()["steps"][2]["state"] == "todo"                       # the old record, whole
+    world["crash_at"](None)
+    L.judge("item:118.9", "seen", "2")
+    L.judge("item:118.9", "seen", "2")                                    # judged twice by a confused walker
+    assert len(world["led"].parent.joinpath("judged.jsonl").read_text().splitlines()) == 1
+
+
+@pytest.mark.parametrize("point", ["after-ledger", "after-tmp"])
+def test_killed_between_any_two_steps_the_session_ends_with_every_verdict_once(world, point):
+    plan = [("fault:town:F001", "seen", "1", None), ("fault:town:F002", "reopen", "3", None),
+            ("item:118.9", "seen", "4", None), ("quest:MN09", "seen", "5", 10), ("quest:MN09", "seen", "6", 20)]
+    for card, verdict, still, stage in plan:
+        world["crash_at"](point)
+        try:
+            L.judge(card, verdict, still, "the leaf stands proud" if verdict == "reopen" else "", stage=stage,
+                    run=world["run"])
+        except Crash:
+            pass
+        world["crash_at"](None)                                           # resumed: the next open step is this one
+        s = R.first_open(R.read())
+        if s is not None and s["card"] == card and s.get("stage") == stage:
+            L.judge(card, verdict, still, "the leaf stands proud" if verdict == "reopen" else "", stage=stage,
+                    run=world["run"])
+    rec = R.read()
+    assert [s["state"] for s in rec["steps"]] == ["seen", "reopened", "seen", "seen", "seen"]
+    assert ledger(world) == {"F001": [{"state": "seen", "still": 1}], "F002": [{"state": "reopened", "still": 3}]}
+    assert [a[2:4] for a in world["ws"]] == [["done", "quest:MN09:walked"]]   # the quest's verdict once, at its last stage
+    assert R.next_text(rec).endswith("hand back.")
+
+
+def test_a_quest_is_judged_in_its_stage_order_and_nothing_judged_is_done_again(world):
+    with pytest.raises(SystemExit, match="stage order"):
+        L.judge("quest:MN09", "seen", "5", stage=20)
+    L.judge("fault:town:F001", "seen", "1")
+    assert "already judged" in L.judge("fault:town:F001", "seen", "1")
+
+
+def test_resume_starts_what_is_down_and_says_the_next_step(world):
+    acts = []
+    out = L.resume(probe=lambda: {"machine": "down", "game": False, "recording": False}, act=acts.append)
+    assert [a[-1] for a in acts] == ["up", "--keep", "--continue"]
+    assert "Next: step 1, fault:town:F001" in out[-1] and "coc x" in out[-1]
+    acts.clear()
+    L.resume(probe=lambda: {"machine": "up", "game": True, "recording": True}, act=acts.append)
+    assert acts == []
+
+
+def test_a_quest_with_a_stage_reopened_is_reopened_once_at_its_last_stage(world):
+    L.judge("quest:MN09", "reopen", "5", "Sesk stays in her open cage", stage=10, run=world["run"])
+    assert world["ws"] == []                                            # a stage alone writes no ledger
+    L.judge("quest:MN09", "seen", "6", stage=20, run=world["run"])
+    L.judge("quest:MN09", "seen", "6", stage=20, run=world["run"])      # again: already judged
+    assert [a[2:4] for a in world["ws"]] == [["open", "quest:MN09:walked"]]
+    assert world["ws"][0][5].startswith("reopened: in the game, still 6: stage 10: Sesk stays in her open cage")

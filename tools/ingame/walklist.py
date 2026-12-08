@@ -1,27 +1,37 @@
-"""The one list of a session on the play machine: every card whose fix is in the game files the play machine holds and
-which waits for its check, in one session, judged one by one.
+"""The one list of a session on the play machine, and the session's live record: every card whose fix is in the game
+files the play machine holds and which waits for its check, judged one by one, resumable after any crash.
 
     python3 -m tools.ingame.walklist                  the list: per card, where to stand and what to look for
-    python3 -m tools.ingame.walklist begin <card>     the walker starts a card: a chapter of the film (and a mark of the
-                                                      card's place or quest when it changes)
-    python3 -m tools.ingame.walklist seen <card> --still N [--also M ...]
-    python3 -m tools.ingame.walklist reopen <card> --still N --what "what the still shows"
-                                                      the card judged: a fault row by the fault ledger, a pile card by
-                                                      its check step (tooling/work_status.py), an owner item recorded
-                                                      for the lead to confirm on its issue
+    python3 -m tools.ingame.walklist session          the session begins: the list frozen into its live record
+                                                      (~/.argonia/state/walk-session/record.json), each quest as its
+                                                      stages in order; prints the first step
+    python3 -m tools.ingame.walklist next             what to do next, from the record alone, in plain words
+    python3 -m tools.ingame.walklist resume           after any crash: whatever is down is started (the play machine,
+                                                      the game, the film's next part), then the next step
+    python3 -m tools.ingame.walklist begin <card> [--stage N]      a step in hand (a chapter of the film)
+    python3 -m tools.ingame.walklist seen <card> --still N [--also M ...] [--stage N]
+    python3 -m tools.ingame.walklist reopen <card> --still N --what "what the still shows" [--stage N]
+    python3 -m tools.ingame.walklist skip <card> --what "why it cannot be judged in this session" [--stage N]
+                                                      a step judged: its stills on the build VM, its verdict in its own
+                                                      ledger (written once, even when judged again after a crash),
+                                                      then the record
+    python3 -m tools.ingame.walklist save <name>      a named game save by the console, listed in the record
     python3 -m tools.ingame.walklist wake-check       (the shared test, at its end) the lead is woken once, when nothing
                                                       is being fixed and main is ready: "a full update is ready: N cards"
 
+The record is rewritten whole after every step (tools/ingame/walkrecord.py), so a crash of the game, the play machine,
+the walker or the build VM loses at most the step in hand: `resume` (or `next`) gives the first step not judged, and
+how to reach it by console from a new game; nothing judged is done again, and no run has to go through the whole list
+at once. A quest is checked in its stage order: a stage is judged only after the stages before it.
+
 The cards are the board's (tooling/projection.py): work pile cards, the owner's items and fault ledger rows. A card is
 on the list when its fix is made and the play machine's game files hold it (its `deployed` step, its cure's commit);
-the rest wait for the next full update, which the lead starts only when nothing is being fixed (the owner, chat
-2026-12-07: fix everything, put all of it on the play machine, walk all of it, then repeat, the machine off between).
+the rest wait for the next full update, which the lead starts only when nothing is being fixed.
 
 The order is a suggestion the walker may change as it goes: first every card that needs a fresh new game, together, in
 one new game; then place by place (each place's stands in walking order, its rooms after, its people's talk last);
-then each quest whole, start to end, from its own console start state. A stand is where to start looking, never a
-constraint: the walker frames each thing as it judges best (place-walk, "The stills"). The film is one recording of
-the whole session (`walkfilm start --session`), cut by place and quest afterwards; `begin` marks each card's chapter.
+then each quest whole, from its own console start state. A stand is where to start looking, never a constraint. The
+film is the whole session's (`walkfilm start --session`), cut by place and quest afterwards; `begin` marks each step.
 People who are always hostile are left out of the talk cards; one hostile by default who turns friendly on joining a
 faction (a person row's `friendly_on_join`) is talked to in the friendly state only.
 """
@@ -42,7 +52,8 @@ TALK = REPO / "newworld" / "story" / "talk"
 PLACE_DB = REPO / "newworld" / "story" / "data" / "db" / "place.jsonl"
 STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state"))
 WAKE = STATE / "walklist-wake.json"          # the ready commit the lead was last woken for
-JUDGED = STATE / "walklist-judged.jsonl"      # owner items judged in a session, for the lead to confirm
+JUDGED = STATE / "walklist-judged.jsonl"         # owner items judged in a session, for the lead to confirm
+STATUS = REPO / "docs" / "work-status.jsonl"     # work_status's marks, read to write a verdict once
 FRESH = re.compile(r"\bnew game\b|race menu|name box|character creat|face and body screen|the opening\b", re.I)
 
 
@@ -226,25 +237,63 @@ def film_event(ev: dict) -> None:
         W.append(w, ev)
 
 
-def begin(card: str, g: dict | None = None) -> dict:
-    """A card's chapter in the session's film, and a mark of its place or quest when that changes."""
+def record():
+    from tools.ingame import walkrecord as R
+    rec = R.read()
+    if rec is None:
+        raise SystemExit("walklist: no session record: start the session with `python3 -m tools.ingame.walklist session`")
+    return R, rec
+
+
+def forms_dir() -> Path:
+    for root in (REPO, Path(os.environ.get("ARGONIA_MAIN", "/home/ubuntu/skyrim-argonia"))):
+        if (root / "out" / "questform-nw").is_dir():
+            return root / "out" / "questform-nw"
+    return REPO / "out" / "questform-nw"
+
+
+def session(name: str | None = None, g: dict | None = None) -> dict:
+    """The session's record, frozen from the one list now: every card, each quest as its stages."""
+    from tools.ingame import walkrecord as R
     g = g or gather()
-    c = next((x for x in g["cards"] if x["card"] == card), None)
-    if c is None:
-        raise SystemExit(f"walklist: {card} is not on the list (its fix is not on the play machine, or it is judged)")
+    P = projection()
+    m = P.play_machine()
+    return R.new(name or time.strftime("session-%Y%m%d-%H%M", time.gmtime()), g["cards"], forms_dir(),
+                 m and m["commit"])
+
+
+def begin(card: str, stage: int | None = None) -> dict:
+    """A step in hand: recorded, and a chapter of the session's film (a mark of its place or quest when it changes)."""
+    R, rec = record()
+    s = R.step_of(rec, card, stage)
+    if s["state"] in R.DONE:
+        raise SystemExit(f"walklist: {card}{'' if stage is None else ' stage ' + str(stage)} is judged already "
+                         f"({s['state']}); nothing judged is done again")
+    why = R.quest_order_ok(rec, s)
+    if why:
+        raise SystemExit(f"walklist: {why}")
     from tools.ingame import walkfilm as W
     w = W.running()
     if not w:
-        raise SystemExit("walklist: no session is recording: start it with `python3 -m tools.ingame.walkfilm start --session`")
+        raise SystemExit("walklist: the film is not recording: run `python3 -m tools.ingame.walklist resume`")
     evs = [json.loads(x) for x in W.log_path(w).read_text().splitlines() if x.strip()]
     chs = W.chapters(evs)
-    now_subject = chs[-1]["subject"] if chs else None
-    want = f"quest-{c['quest']}" if c["quest"] else c["place"]
-    if want and want != now_subject:
-        W.append(w, {"kind": "mark", **({"quest": c["quest"]} if c["quest"] else {"place": c["place"]})})
-    W.append(w, {"kind": "card", "card": card, "title": c["title"]})
-    W.append(w, {"kind": "note", "text": f"Now checking: {c['title']}"})
-    return c
+    want = f"quest-{s['quest']}" if s.get("quest") else s.get("place")
+    if want and want != (chs[-1]["subject"] if chs else None):
+        W.append(w, {"kind": "mark", **({"quest": s["quest"]} if s.get("quest") else {"place": s["place"]})})
+    if s["state"] == "todo" and (s.get("stage") is None or s["stage"] == min(
+            x["stage"] for x in rec["steps"] if x["card"] == card)):
+        W.append(w, {"kind": "card", "card": card, "title": s["title"]})
+        W.append(w, {"kind": "note", "text": f"Now checking: {s['title']}"})
+    R.mark(rec, s, "in hand")
+    return s
+
+
+def still_here(still: str) -> Path:
+    """The still's state file on the build VM (hand.sh brings each still back as it is taken)."""
+    from tools.ingame import faults as F
+    name, _ = F.still(still)
+    return F.STILLS / f"{name}.json"
 
 
 def pile_check_step(card: str, P=None) -> str | None:
@@ -254,38 +303,149 @@ def pile_check_step(card: str, P=None) -> str | None:
     return s["id"] if s else None
 
 
-def judge(card: str, verdict: str, still: str, what: str = "", also: list | None = None, run=subprocess.run) -> str:
-    """One card judged in the game, by its own ledger; the film gets the verdict as a caption."""
-    if verdict not in ("seen", "reopen"):
-        raise SystemExit("walklist: a card is judged seen or reopen")
-    if verdict == "reopen" and not what:
-        raise SystemExit("walklist: reopen needs --what (what the still shows)")
+def marked(item: str, state: str, evidence: str, status: Path | None = None) -> bool:
+    """Whether work_status already holds this very mark (a step cut off after its ledger, judged again on resume)."""
+    f = status or STATUS
+    for ln in f.read_text().splitlines() if f.exists() else []:
+        try:
+            r = json.loads(ln)
+        except ValueError:
+            continue
+        if r.get("item") == item and r.get("state") == state and r.get("evidence") == evidence:
+            return True
+    return False
+
+
+def ledger(card: str, verdict: str, still: str, what: str, also, run=subprocess.run, status: Path | None = None) -> str:
+    """The verdict in the card's own ledger, once: a verdict already there (the same still) is not written again."""
     evidence = f"still {still}" + (f", also {', '.join(map(str, also))}" if also else "")
     if card.startswith("fault:"):
         from tools.ingame import faults as F
         _, place, fid = card.split(":", 2)
+        row = next((r for r in F.read(place) if r["id"] == fid), None)
+        last = (row or {}).get("log", [{}])[-1]
+        if row and last.get("state") == ("seen" if verdict == "seen" else "reopened") and \
+                str(last.get("still")) == str(still).split("-")[0].lstrip("0"):
+            return f"{card} {row['state']} (already in its ledger)"
         r = F.move(place, fid, verdict, None, still, what or None, also=also)
-        said = f"{card} {r['state']}"
-    elif card.startswith("item:"):
-        JUDGED.parent.mkdir(parents=True, exist_ok=True)
-        with JUDGED.open("a") as h:
-            h.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "card": card,
-                                "verdict": verdict, "evidence": evidence, "what": what}) + "\n")
-        said = f"{card} {verdict}: recorded for the lead to confirm on issue {card.split(':')[1].split('.')[0]} ({JUDGED})"
-    else:
-        step = pile_check_step(card) if verdict == "seen" else card
-        if not step:
-            raise SystemExit(f"walklist: {card} has no check step in the pile")
-        args = ([sys.executable, str(REPO / "tooling" / "work_status.py"), "done", step, "--evidence",
-                 f"seen right in the game, {evidence}"] if verdict == "seen" else
-                [sys.executable, str(REPO / "tooling" / "work_status.py"), "reopen", card, "--evidence",
-                 f"reopened in the game, {evidence}: {what}"])
-        r = run(args, capture_output=True, text=True)
-        if r.returncode:
-            raise SystemExit(f"walklist: work_status refused: {(r.stderr or r.stdout).strip()[-300:]}")
-        said = f"{card} {verdict}"
-    film_event({"kind": "judged", "card": card, "verdict": verdict, "still": still})
+        return f"{card} {r['state']}"
+    if card.startswith("item:"):
+        rows = [json.loads(x) for x in JUDGED.read_text().splitlines() if x.strip()] if JUDGED.exists() else []
+        if not any(r["card"] == card and r["verdict"] == verdict and r["evidence"] == evidence for r in rows):
+            JUDGED.parent.mkdir(parents=True, exist_ok=True)
+            with JUDGED.open("a") as h:
+                h.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "card": card,
+                                    "verdict": verdict, "evidence": evidence, "what": what}) + "\n")
+                h.flush()
+                os.fsync(h.fileno())
+        return f"{card} {verdict}: recorded for the lead to confirm on issue {card.split(':')[1].split('.')[0]}"
+    item = pile_check_step(card)
+    if not item:
+        raise SystemExit(f"walklist: {card} has no check step in the pile")
+    # a reopening opens the card's check step again, its evidence starting "reopened" (the board reads it so)
+    state, ev = (("done", f"seen right in the game, {evidence}") if verdict == "seen" else
+                 ("open", f"reopened: in the game, {evidence}: {what}"))
+    if marked(item, state, ev, status):
+        return f"{card} {verdict} (already in work status)"
+    r = run([sys.executable, str(REPO / "tooling" / "work_status.py"), "done" if state == "done" else "open", item,
+             "--evidence", ev], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"walklist: work_status refused: {(r.stderr or r.stdout).strip()[-300:]}")
+    return f"{card} {verdict}"
+
+
+def judge(card: str, verdict: str, still: str, what: str = "", also: list | None = None, stage: int | None = None,
+          run=subprocess.run) -> str:
+    """One step judged: its still on the build VM, its verdict in its ledger, then the record. A quest is judged stage
+    by stage in order; its card's verdict goes to its ledger with its last stage."""
+    from tools.ingame import walkrecord as R
+    if verdict not in ("seen", "reopen", "skip"):
+        raise SystemExit("walklist: a step is judged seen, reopen or skip (not judgeable here, with --what why)")
+    if verdict != "seen" and not what:
+        raise SystemExit(f"walklist: {verdict} needs --what (what the still shows, or why it cannot be judged)")
+    R_, rec = record()
+    s = R.step_of(rec, card, stage)
+    if s["state"] in R.DONE:
+        return f"{card} already judged ({s['state']}): nothing judged is done again"
+    why = R.quest_order_ok(rec, s)
+    if why:
+        raise SystemExit(f"walklist: {why}")
+    stills = [still, *(also or [])] if still else []
+    sides = [still_here(x) for x in stills]          # refused here when a still is not on the build VM
+    said = f"{card} not judgeable here: {what}"
+    if verdict != "skip":
+        if s.get("stage") is None:
+            said = ledger(card, verdict, still, what, also, run)
+        elif s.get("last_stage"):
+            stages = [x for x in rec["steps"] if x["card"] == card and x is not s]
+            bad = [x for x in stages if x["state"] != "seen"] + ([s] if verdict == "reopen" else [])
+            said = (ledger(card, "seen", still, "", also, run) if not bad else
+                    ledger(card, "reopen", still, "; ".join(f"stage {x['stage']}: {x.get('words') or what}"
+                                                             for x in bad), also, run))
+        else:
+            said = f"{card} stage {s['stage']} {verdict}"
+    R.crash("after-ledger")
+    where = {}
+    if sides:
+        st = (json.loads(sides[0].read_text()).get("state") or {})
+        from tools.ingame import walkfilm as W
+        where = {"place": W.place_at(st, W.place_spots(), W.place_rooms()) or s.get("place"), "cell": st.get("cell"),
+                 "pos": st.get("pos"), "still": sides[0].stem}
+    rec["where"] = {**where, "at": R.now()} if where else rec.get("where", {})
+    R.mark(rec, s, {"seen": "seen", "reopen": "reopened", "skip": "not judgeable"}[verdict],
+           stills=[p.stem for p in sides], words=what)
+    film_event({"kind": "judged", "card": card, "stage": stage, "verdict": verdict, "still": still})
     return said
+
+
+def save(name: str, run=subprocess.run) -> str:
+    """A named game save by the console, its still showing the console's answer, listed in the record."""
+    from tools.ingame import walkrecord as R
+    R_, rec = record()
+    if not name.replace("_", "").isalnum():
+        raise SystemExit("walklist: a save's name is letters, digits and _")
+    r = run(["bash", str(REPO / "tools" / "ingame" / "hand.sh"), f"save-{name}", "-Console", f"save {name}",
+             "-KeepConsole"], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"walklist: the save was not made: {(r.stderr or r.stdout).strip()[-300:]}")
+    run(["bash", str(REPO / "tools" / "ingame" / "hand.sh"), f"save-{name}-closed", "-Keys", "TILDE"],
+        capture_output=True, text=True)
+    last = max((x for x in rec["steps"] if x["state"] in R.DONE), key=lambda x: x["at"] or "", default=None)
+    R.saved(rec, name, last)
+    return f"save {name} listed (its still: {r.stdout.strip().splitlines()[-1] if r.stdout.strip() else 'none'}); read the console's answer in it"
+
+
+def resume(probe=None, act=None) -> list[str]:
+    """Whatever is down is started (the play machine, the game, the film), then the record says what is next."""
+    R_, rec = record()
+    probe = probe or machine_probe
+    act = act or (lambda cmd: subprocess.run(cmd, cwd=REPO).returncode)
+    done = []
+    state = probe()
+    if state["machine"] != "up":
+        done.append("the play machine started")
+        act([str(REPO / "infra" / "gpu-box" / "run.sh"), "up"])
+    if not state["game"]:
+        done.append("the game started (a game on this build is kept; else a new game)")
+        act(["bash", str(REPO / "tools" / "ingame" / "walk_ready.sh"), "--keep"])
+    if not state["recording"]:
+        done.append("the film's next part started")
+        act([sys.executable, "-m", "tools.ingame.walkfilm", "start", "--session", "--continue"])
+    rec = R_.read()
+    return done + [R_.next_text(rec)]
+
+
+def machine_probe() -> dict:
+    from tools.ingame import walkfilm as W
+    run = str(REPO / "infra" / "gpu-box" / "run.sh")
+    st = subprocess.run([run, "streaming"], capture_output=True, text=True).stdout.strip()
+    if st in ("stopped", "unknown", ""):
+        return {"machine": "down", "game": False, "recording": False}
+    game = "yes" in subprocess.run([run, "ps", 'if (Get-Process SkyrimSE -EA SilentlyContinue) { "yes" }'],
+                                   capture_output=True, text=True).stdout
+    w = W.running()
+    rec = bool(w) and "recorder running" in W.remote_status(w)
+    return {"machine": "up", "game": game, "recording": rec}
 
 
 # --- the wake -------------------------------------------------------------------------------------------------------
@@ -338,23 +498,42 @@ def wake_check(g: dict | None = None, state: Path = STATE) -> str | None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m tools.ingame.walklist", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", nargs="?", default="list", choices=("list", "json", "begin", "seen", "reopen", "wake-check"))
+    ap.add_argument("verb", nargs="?", default="list",
+                    choices=("list", "json", "session", "next", "resume", "begin", "seen", "reopen", "skip", "save",
+                             "wake-check"))
     ap.add_argument("card", nargs="?")
     ap.add_argument("--still"); ap.add_argument("--what", default=""); ap.add_argument("--also", action="append")
+    ap.add_argument("--stage", type=int, help="a quest's stage (its steps are its stages, in order)")
     a = ap.parse_args(argv)
     if a.verb == "list":
         print(text(gather()))
     elif a.verb == "json":
         print(json.dumps(gather(), indent=1))
+    elif a.verb == "session":
+        rec = session(a.card)
+        print(f"session {rec['session']}: {len(rec['steps'])} steps recorded in {Path(os.environ.get('WALK_SESSION_DIR', STATE / 'walk-session')) / 'record.json'}")
+        from tools.ingame import walkrecord as R
+        print(R.next_text(rec))
+    elif a.verb == "next":
+        R, rec = record()
+        print(R.next_text(rec))
+    elif a.verb == "resume":
+        print("\n".join(resume()))
     elif a.verb == "begin":
         if not a.card:
-            ap.error("begin <card>")
-        c = begin(a.card)
-        print(f"begun: {c['card']} ({c['title']})")
-    elif a.verb in ("seen", "reopen"):
-        if not a.card or not a.still:
-            ap.error(f"{a.verb} <card> --still N")
-        print(judge(a.card, a.verb, a.still, a.what, a.also))
+            ap.error("begin <card> [--stage N]")
+        s = begin(a.card, a.stage)
+        print(f"in hand: step {s['n']} {s['card']}" + (f" stage {s['stage']}" if s.get("stage") is not None else ""))
+    elif a.verb in ("seen", "reopen", "skip"):
+        if not a.card or (a.verb != "skip" and not a.still):
+            ap.error(f"{a.verb} <card> --still N [--stage N]")
+        print(judge(a.card, a.verb, a.still, a.what, a.also, a.stage))
+        R, rec = record()
+        print(R.next_text(rec))
+    elif a.verb == "save":
+        if not a.card:
+            ap.error("save <name>")
+        print(save(a.card))
     else:
         line = wake_check()
         print(line or "no wake: something is still being fixed, main is not ready, nothing waits, or already woken")
