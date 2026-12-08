@@ -26,6 +26,11 @@ levelled treasure, a king's guards, traps), `room.strip` `{base editor id: why}`
 pieces judged as outside (`place-site`). Part of a large cell is copied by a cut, `room.cut` `{"box": [x1, y1, x2,
 y2]}`; close every opening the cut leaves with the kit's own door or wall piece.
 
+Every load door carried into a room leads somewhere: it is paired with a room of ours, or, where the room beyond it is
+not carried, it is its maker's own non-load twin of the same look (the shut leaf the maker ships beside the load one,
+`ImpDoorExtHoleDoor01` for `ImpDoorExtHoleDoorLoad01`), so the room shows a shut door. A load door with no pair
+fails the plugin's parity check, and `restoredoor` refuses to put a load leaf back on a door with no room beyond.
+
 ## A building's rooms from one other source
 
 A building's rooms and its door pairs come from a mod other than Black Marsh & Valenwood first where that mod uses
