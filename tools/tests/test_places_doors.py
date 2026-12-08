@@ -409,3 +409,47 @@ def test_a_frames_maker_is_another_mod_before_black_marsh(monkeypatch):
     for v in ps.values():
         v.sort(key=lambda p: (all(doors.is_bmv(k) for k in p["srcs"]), -p["n"]))
     assert doors.source_leaf(piece("a", "arch"), ps)["base"] == "other"
+
+
+def test_restoredoor_changes_the_leafs_look_only_never_its_pair_room_lock_or_arrival(monkeypatch):
+    """Owner, 2026-12-08: putting back the maker's door changes the door's look; it still leads to our room and our
+    room's door comes back out to it, with its lock, owner, name and marker as our files hold them."""
+    from types import SimpleNamespace
+
+    from tools.places.edits import apply
+    from tools.places.look import verbs
+    ps = {"arch": [{"leaf": "round", "off": [0.0, 0.0, 0.0], "dyaw": 0.0, "ratio": 1.0, "n": 9, "srcs": {}}]}
+    monkeypatch.setattr(doors, "pairs", lambda bundles=None: ps)
+    d = dict(door(), lock={"level": 25, "key": "k"}, owner="o", map_marker={"name": "Ours"},
+             door={"to_space": "OurRoom", "to_ref": "in1", "arrival": [50.0, -100.0, 0.0]})
+    refs = [d, piece("a1", "arch", "building"), piece("f1", "floor")]
+    sc = SimpleNamespace(refs={r["id"]: r for r in refs}, bases=BASES, ground=None, space="exterior")
+    op = verbs.restoredoor_ops(sc, ["d1"], {"why": "its maker's door"})[0]
+    assert set(op["after"]) <= {"base", "pos", "rot", "scale", "seat", "why", "swapped_from"}
+    files = {"place": {}, "clear": [], "land": [], "paths": [], "people": [],
+             "spaces": {"exterior": {"space": None, "refs": [copy_of(d)]},
+                        "OurRoom": {"space": None, "refs": [{"id": "in1", "kind": "door", "pos": [0, 0, 0], "rot": [0, 0, 0],
+                                                             "door": {"to_space": "exterior", "to_ref": "d1",
+                                                                      "to_pos": [50.0, -100.0, 0.0]}}]}}}
+    out = apply(files, [dict(op, n=1)])
+    got = out["spaces"]["exterior"]["refs"][0]
+    assert got["door"]["to_space"] == "OurRoom" and got["door"]["to_ref"] == "in1"
+    assert got["lock"] == d["lock"] and got["owner"] == "o" and got["map_marker"] == d["map_marker"]
+    back = out["spaces"]["OurRoom"]["refs"][0]["door"]
+    assert back["to_ref"] == "d1" and back["to_pos"] == got["door"]["arrival"]
+
+
+def copy_of(r):
+    return json.loads(json.dumps(r))
+
+
+def test_a_door_must_lead_to_our_room_and_back(tmp_path):
+    pdir = tmp_path / "p"
+    (pdir / "spaces" / "exterior").mkdir(parents=True)
+    (pdir / "spaces" / "Room").mkdir(parents=True)
+    out = {"id": "d", "kind": "door", "door": {"to_space": "Room", "to_ref": "in"}}
+    (pdir / "spaces" / "exterior" / "refs.jsonl").write_text(json.dumps(out) + "\n")
+    (pdir / "spaces" / "Room" / "refs.jsonl").write_text(json.dumps({"id": "in", "kind": "door", "door": {"to_ref": "d"}}) + "\n")
+    assert doors.pair_faults("p", tmp_path, tmp_path) == []
+    (pdir / "spaces" / "Room" / "refs.jsonl").write_text(json.dumps({"id": "in", "kind": "door", "door": {"to_ref": "SOURCE:1"}}) + "\n")
+    assert doors.pair_faults("p", tmp_path, tmp_path)

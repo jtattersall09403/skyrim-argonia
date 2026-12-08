@@ -60,11 +60,12 @@ King of the Murkmire's mud hut doorways are King of the Murkmire's.
 1. **Carry the maker's leaf in its own frame**, at the maker's offset, turn and scale ratio. It is the door that fits
    the opening, because the maker made them together: in Black Marsh's mud dwelling entrance that is the leaf on the
    vestibule's back wall, about 220 behind the timber doorway, not in the doorway.
-2. **A door to a new room is re-pointed, never replaced.** When a building is given a room (its own copy of a shared
-   cell, a household's room from another plan, a kit room: `place-rooms`), the maker's leaf stays where it is and only
-   its pair changes: the door row that carries `room` takes the maker's leaf, pose and scale (`look <place>
-   restoredoor <door> --why "<why>"` sets them from the frame, then look at it from the street and from inside). A
-   leaf that "leads nowhere" is a leaf waiting for its room, never a leaf to delete.
+2. **Putting back the maker's leaf changes the door's look only.** `restoredoor` sets the leaf's base, place, turn and
+   scale; the door keeps its pair both ways (it leads to our room, and our room's door leads back out to it), its room,
+   lock, owner, name and marker as our place files have them, and its arrival moves along the floor with it. Nothing
+   points at the source's interior. A door with no frame its maker fills takes its own source row's leaf at its
+   source's scale where it stands (a room's inner door, a ship's hatch, a Xanmeer's great door, a cave mouth). The
+   draft check fails a door whose room's door does not lead back to it.
 3. **A frame we added** (a building of the maker's kind laid by us, whose frame was carried with no leaf) takes the
    leaf its maker sets in that kind of frame; where the maker set more than one, the one chosen for the kind
    (`MAKER_CHOICE` in `tools/places/draft/doors.py`: Black Marsh's dwelling entrance takes Solitude's house door).

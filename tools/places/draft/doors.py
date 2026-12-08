@@ -805,6 +805,19 @@ def source_reading(door: dict, bundles: Path | None = None) -> tuple[dict | None
     return sm, (outline(sd, refs, bases, g, sm["_pose"]["out"]) if sm else None)
 
 
+def own_leaf(d: dict, bundles: Path | None = None) -> dict | None:
+    """The leaf the door's own source row carries (a room's inner door, a ship's hatch, a Xanmeer's door): {base,
+    scale, why, keeps_pose}; None for a door with no source row, or one already its source's."""
+    hit = _src_index(bundles).get(d.get("src") or d.get("id") or "")
+    if not hit:
+        return None
+    refs, _, _ = _source_space(*hit, bundles)
+    sd = next((r for r in refs if r.get("id") == (d.get("src") or d.get("id"))), None)
+    if sd is None:
+        return None
+    return {"base": sd["base"], "scale": float(sd.get("scale") or 1.0), "keeps_pose": True,
+            "why": "the door's own source leaf"}
+
 def as_source(finding: str, m: dict, ol: dict | None, sm: dict | None, sol: dict | None) -> bool:
     """A finding the source's own leaf shows the same where the source stands it (its reading within AS_SOURCE of
     ours): the building's door as it ships, never ours to cure."""
@@ -1211,7 +1224,8 @@ def place_faults(place_id: str, places: Path | None = None, bundles: Path | None
             refs, bases, ground = place_inputs(place_id, places, bundles, sp)
             out += faults(refs, bases, ground, bundles, space=sp)
             _POSED.clear()             # each space's clouds held only while it is read
-    return out + name_faults(place_id, places) + arrival_faults(place_id, places, bundles)
+    return out + name_faults(place_id, places) + arrival_faults(place_id, places, bundles) \
+        + pair_faults(place_id, places, bundles)
 
 
 def name_faults(place_id: str, places: Path | None = None, locations: Path | None = None) -> list[str]:
@@ -1323,6 +1337,30 @@ def floor_z(V: list, T: list, isl: list[int], homes: set, pos) -> float | None:
         if dd <= 2 * STAND_PLAN and (best is None or dd + abs(cz - pos[2]) < best[0]):
             best = (dd + abs(cz - pos[2]), cz)    # the nearest floor: a room's upper storey is its own floor
     return best[1] if best else None
+
+def pair_faults(place_id: str, places: Path | None = None, bundles: Path | None = None) -> list[str]:
+    """Every load door outside leads to our room and our room's door leads back to it: a door whose leaf was put back
+    from its maker keeps the pair our place files give it, never the source's interior."""
+    from tools.places.draft import io
+    places, bundles = places or io.PLACES, bundles or io.BUNDLES
+    pdir = places / place_id
+    rooms = {sp: None for sp in spaces_of(place_id, places) if sp != "exterior"}
+    out = []
+    for r in io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl"):
+        d = r.get("door") or {}
+        sp = d.get("to_space")
+        if r.get("kind") != "door" or r.get("removed") or sp in (None, "exterior"):
+            continue
+        if sp not in rooms:
+            out.append(f"door {r['id']} (in exterior to {sp}): leads to {sp}, no room of ours")
+            continue
+        if rooms[sp] is None:     # the room's own rows hold its pairing (draft add writes it there)
+            rooms[sp] = [q for q in io.read_jsonl(pdir / "spaces" / sp / "refs.jsonl") if not q.get("removed")]
+        back = next((q for q in rooms[sp] if q.get("id") == d.get("to_ref") or
+                     (q.get("door") or {}).get("to_ref") == r["id"]), None)
+        if back is None or (back.get("door") or {}).get("to_ref") != r["id"]:
+            out.append(f"door {r['id']} (in exterior to {sp}): our room's door does not lead back to it")
+    return out
 
 def arrival_faults(place_id: str, places: Path | None = None, bundles: Path | None = None) -> list[str]:
     """Every way into a room lands on the island of its carried walking mesh that holds the room's beds: the in-room

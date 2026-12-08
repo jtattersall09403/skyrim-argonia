@@ -1888,11 +1888,11 @@ def seatdoor_ops(sc, pos: list[str], o: dict) -> list[dict]:
 
 
 def restoredoor_ops(sc, pos: list[str], o: dict) -> list[dict]:
-    """`restoredoor <door id> [--frame <frame id>] --why "<why>"`: the leaf its frame's sources set in it, at their
-    offset, turn and scale ratio from the frame (draft/doors.py `source_leaf`: the frame's own source leaf where it
-    was carried with one, else the leaf its sources set most). One ref.move: the row keeps its id, its pair, its room
-    and its arrival; only its base, pose and scale change. The frame is the one the door stands in (the nearest frame
-    piece), or the one named."""
+    """`restoredoor <door id> [--frame <frame id>] --why "<why>"`: the door's maker's leaf, the look only. In a frame
+    its maker fills: the frame's own source leaf, at the maker's offset, turn and scale ratio from the frame (draft/
+    doors.py `source_leaf`; a frame we added takes the maker's choice). With no such frame: the door's own source row's
+    leaf at its source's scale, where the door stands (`own_leaf`). One ref.move of base, pose and scale: the row keeps
+    its id, its pair both ways, its room, lock, owner, name and marker; its arrival moves along the floor with it."""
     from tools.places.draft import doors as doors_mod
     why = str(o.get("why") or "").strip()
     if not pos or not why:
@@ -1906,18 +1906,23 @@ def restoredoor_ops(sc, pos: list[str], o: dict) -> list[dict]:
         fr = next((r for r in rows if r["id"] == fid or r["id"].endswith(str(fid))), None)
     else:
         fr = doors_mod.frame_of(d, rows, sc.bases)
-    if fr is None:
-        raise ValueError(f"{d['id']}: no frame piece stands round it (name one with --frame)")
-    leaf = doors_mod.source_leaf(fr)
-    if leaf is None:
-        raise ValueError(f"{fr['id']}: its sources set no leaf in a frame of its base")
+    leaf = doors_mod.source_leaf(fr) if fr is not None else None
+    if leaf is None:            # no frame of the maker's: the door's own source leaf, at its source's scale, where it stands
+        own = doors_mod.own_leaf(d)
+        if own is None:
+            raise ValueError(f"{d['id']}: no maker's leaf: no frame its maker fills, and no source row of its own")
+        leaf = dict(own, pos=list(d["pos"]), rot=list(d.get("rot") or [0, 0, 0]))
     files = getattr(sc, "files", None)    # the row as the place's files hold it: the studio checks `before` against them
     if isinstance(files, dict):
         raw = {r["id"]: r for r in (files.get("spaces", {}).get(sc.space, {}).get("refs") or [])}
         d = raw.get(d["id"], d)
+    if leaf.get("keeps_pose"):
+        leaf = dict(leaf, pos=list(d["pos"]), rot=list(d.get("rot") or [0, 0, 0]))
     keys = ("base", "pos", "rot", "scale", "seat", "why", "swapped_from")
     after = dict(copy.deepcopy(d), base=leaf["base"], pos=leaf["pos"], rot=leaf["rot"], scale=leaf["scale"],
-                 why=f"{why} ({leaf['why']})", seat={"mode": "free"})
+                 why=f"{why} ({leaf['why']})", seat=d.get("seat") if leaf.get("keeps_pose") else {"mode": "free"})
+    # the leaf's look and pose only: its pair, room, lock, owner, name and marker stay ours (the edit carries its
+    # arrival along the floor with it)
     after.pop("swapped_from", None)
     return [{"op": "ref.move", "space": sc.space, "id": d["id"], "call": "fault",
              "before": {k: copy.deepcopy(d.get(k)) for k in keys}, "after": {k: copy.deepcopy(after.get(k)) for k in keys}}]
