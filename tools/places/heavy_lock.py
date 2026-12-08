@@ -303,6 +303,8 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
     if q[0][0] == ticket:
         return True
     hp, ht = q[0][0].name.split("-")[:2]
+    if hp == "0" and kind.split()[0:2] == ["look", "daemon"]:
+        return False   # a daemon holds its memory for hours: it never passes what the play machine waits on (07:14)
     if _admissible(d, q[0][0], q[0][1], q):
         return False   # the head can run: it goes first
     # memory freed is kept for a head short of memory once it has been passed long enough; a head that waits for the
@@ -610,7 +612,7 @@ def main(argv=None) -> int:
             state = "runs at its next poll" if may_run(d, f, e["kind"], q, ok, now) else (
                 why if not ok else wwhy if not wok else f"fits, but waits its turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}")
             print(f"queue: {e['kind']} pid {e['pid']} (class {f.name[0]}, waited {waited:.0f} s): {state.split('; running:')[0]}")
-        for k in sorted(set(estimates(d)) - {"_code"}):
+        for k in sorted(k for k in estimates(d) if not k.startswith("_")):
             print(f"estimate {k}: {(estimate(d, k) or 0) / GB:.1f} GB (measured runs {estimates(d).get(k, [])})")
         return 0
     if a.cmd == "install":

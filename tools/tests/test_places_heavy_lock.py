@@ -517,3 +517,17 @@ def test_an_unmeasured_small_place_is_never_charged_the_largest_towns_step(tmp_p
     assert abs(HL.estimate(tmp_path, "place check outpost-m13-m65") / HL.GB - 1.2) < 0.01        # its class
     assert abs(HL.estimate(tmp_path, "place check tribal-camp-m2-m68") / HL.GB - 1.7) < 0.01     # the middle place
     assert abs(HL.estimate(tmp_path, "place check outpost-m13-m65 tribal-camp-m2-m68") / HL.GB - 2.9) < 0.01
+
+
+def test_a_look_daemon_never_passes_a_waiting_first_class_head(tmp_path, monkeypatch):
+    """2026-12-08 07:14: a door lane's daemon passed the shared test's waiting Helstrom check, and started after the
+    check's ask for memory, so it held its 4.3 GB charge while the check waited."""
+    from tools.places import heavy_lock as HL
+    for s in ("queue", "running"):
+        (tmp_path / s).mkdir()
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    head = _q(tmp_path, "0", 60, "place check helstrom jal-veesa", 11)
+    daemon = _q(tmp_path, "1", 30, "look daemon", 12)
+    monkeypatch.setattr(HL, "_admissible", lambda d, f, e, q: False)
+    monkeypatch.setattr(HL, "world_free", lambda d, t, e, q: (True, ""))
+    assert not HL.may_run(tmp_path, daemon, "look daemon", HL._entries(tmp_path, "queue"), True, time.time())
