@@ -25,6 +25,9 @@ A door or a way is moved for reachability only with `python -m tools.places reac
   raised whole as its unit, one `unit.move` that carries its doors' arrivals, its people's spots and its quest spots
   (`docs/design/place-studio.md`, Units). A piece the unit rule leaves out or takes in wrongly is put right with the
   piece's `unit` (Add to this unit, Take out of this unit), never by moving the pieces one by one.
+- A carried building's doors stay its maker's leaves at the maker's pose through every change: a move, turn, sink or
+  scale takes them with the unit, a new room only re-points the pair (both ways), and no swap or prune removes one;
+  what each change does to doors is [place-doors](../place-doors/SKILL.md), What a place change does to doors.
 - A person's spot is moved by dragging the person in the studio (or the stop's Put on map): a stop naming a bed or a
   station moves that thing and every routine naming it follows; a routine is never edited to chase a moved bed. A
   person dropped on a raised platform, deck or stair stands at its height on the walking mesh there, not on the

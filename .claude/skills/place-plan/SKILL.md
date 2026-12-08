@@ -156,7 +156,8 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
   else promised lives in the promise list, whose rows name a give as their evidence where one shows them.
 - `structures`: a row for each major source structure (`python -m tools.places draft structures <place_id>`) and each
   source group with a standing building: `kept` (as built, relabelled or moved: the `why` says which and to what) or
-  `dropped` (pruned). What is added is a `draft.add` row or a hand placement; `look` names it.
+  `dropped` (pruned). A `kept` building keeps its maker's door leaves in their frames where the maker set them,
+  Nordic or not ([place-doors](../place-doors/SKILL.md)). What is added is a `draft.add` row or a hand placement; `look` names it.
 - `indoors`: the place's kind and its indoor targets (`place-routines`, Indoors by kind of place): which buildings
   hold which services, how much of the day its people spend indoors, and what gives each enterable building a reason
   to go in, carried from the settlement's design (`place-design`, made once the baseline stands). Choose the source

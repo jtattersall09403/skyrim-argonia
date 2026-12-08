@@ -22,6 +22,12 @@ The draft is the place files under `newworld/places/<place_id>/`; the drafter's 
 block, hand changes through `look commit`. The file contract is `docs/design/place-studio.md`; never write mod
 record or asset content into a place file.
 
+Doors, at every step: a carried building keeps its maker's door leaves in their frames, where the maker set them,
+Nordic or not, and only their links are ours (each re-pointed to our room, its pair leading in and back out to the
+right place). A building we add or compose takes the door its maker uses for that piece, read from another mod's use
+first and Black Marsh & Valenwood's last; where a building is customised, its door's seat is chosen by looking in the
+studio. No swap, prune or Nordic pass touches a carried door. The detail is [place-doors](../place-doors/SKILL.md).
+
 ## Who decides what
 
 - **The place record is the brief.** `python3 -m tools.newworld.place_card <place_id>`: summary, `look`, people,

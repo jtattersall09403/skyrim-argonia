@@ -65,6 +65,8 @@ walk looks at each:
   windows against the building's outside, wall by wall, and daylight with no window to cause it;
 - the music that plays and whether it changes at a threshold;
 - the text a door, a sign or a person shows under the crosshair, and a door's lock and owner;
+- each door: the maker's leaf where the maker set it, and its pair taking the player into the right room and back
+  out to the right place ([place-doors](../place-doors/SKILL.md));
 - night critters (torchbugs and moths at a Hist or a sap pool): each spawner makes its three insects once per load,
   only while the player is within 4,000 units, between 20:00 and 23:00, with no rain or snow; arriving later by
   console, or changing the hour or the weather after arrival, can find none. So the walker arrives beside the Hist

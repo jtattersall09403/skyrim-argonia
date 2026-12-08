@@ -59,7 +59,8 @@ memory (`tools/places/heavy_lock.py`):
    place only.
 5. `python3 -m tools.places check <place_id> [<place_id> ...] [--keep-going]` (several places share one read of the plugin; exit 1 if any fails): the build's checks green (`plugin`, `seat`, `footing`, `overlap`,
    `doors`, `people`, `navmesh`, `streets`, `land`, `clear`, `services`, `nordic`, `rooms`, `levelled`, `jail`,
-   `primitives`, `stock`, `promises`, `parity`). `footing` measures every structure leg by leg and every outside
+   `primitives`, `stock`, `promises`, `parity`). `doors` holds each carried building's leaf to its maker's leaf at the
+   maker's pose in its own frame, and our pair both ways, in and back out ([place-doors](../place-doors/SKILL.md)). `footing` measures every structure leg by leg and every outside
    door's sill against the game's own land, by the one seating measure `place-site` owns. `parity` holds the game to the studio: every row the studio shows at the start
    is built and shown at the game's start, its model and every texture the model names are copied into the NewWorld
    profile, a load door has its teleport, a scale suits its kind (a door, seat or chest 0.75 to 1.35), a `free` row's

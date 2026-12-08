@@ -80,6 +80,8 @@ def test_patches_shift_vertices(tmp_path):
 
 def test_draft_passes_its_checks(fx):
     root, counts = fx
+    from tools.places.draft import edges
+    edges.baseline("fx", root / "places")   # the fixture's bare door aprons are owed, as a real place's are (14c ratchet)
     assert check.check("fx", root / "bundles", root / "places", gives=F.GIVES) == []
     place = json.loads((root / "places/fx/place.json").read_text())
     assert check.plan_checks({}, []) and check.plan_checks(place, []) == []

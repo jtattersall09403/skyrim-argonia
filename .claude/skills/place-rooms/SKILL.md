@@ -13,7 +13,8 @@ its leaf, frame, pair and arrival, is [place-doors](../place-doors/SKILL.md)'s.
 `draft wholesale <place_id> --offset <u> --rooms` (`place-site`) gives every laid source door its room: the copy of
 the source cell, the pair of doors, the way out landing where the source landed it. A cell several houses share is
 the one room behind its way out, and a house given a room of its own keeps its source leaf, re-pointed to the new
-room (place-doors); a cell whose ways out all serve one building is copied whole
+room (place-doors); a room's inner doors are the source room's own leaves in their own frames, Nordic or not, never
+swapped or stripped, and only the pairs and arrivals are ours; a cell whose ways out all serve one building is copied whole
 (`--whole <room,...>`). A copied room keeps the source's lights and its source navmesh when that is one island
 reaching every arrival and every piece of furniture; else the build meshes it again and says why. Every room takes
 the location of the ground its way out opens onto (a room reached only from another room, that room's), as Skyrim's

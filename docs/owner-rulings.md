@@ -265,7 +265,11 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   allow for things like this." The rule:
   1. A carried building, room or source place keeps the doors, frames and pieces its maker gave it (or the ones it is
      designed for), in the place its maker put them, Nordic or not. Nothing of it is removed, refused or swapped for
-     being Nordic. A borrowed interior may look Nordic; Skyrim's Nordic towns may serve as layout sources.
+     being Nordic. This holds for every building, not only the mud houses (owner, 2026-12-08: "I'm pretty sure this
+     will apply to all buildings pretty much, not just these mud houses, going forward"); putting the maker's door
+     back changes only its look, and our links stay: "we still need these doors properly linked to our interiors
+     that they are supposed to go to. Both going in and then going back out to the right place." A borrowed
+     interior may look Nordic; Skyrim's Nordic towns may serve as layout sources.
   2. What we ourselves add or author carries nothing Nordic: no Nord names, places, gods, idioms or music in our
      records, lines, journal entries or items; no Nordic piece, model or kit chosen from elsewhere for a place, a room
      or a quest. Skyrim's own story signs (a Doomstone, a word wall, a shrine of Talos) never stand.
