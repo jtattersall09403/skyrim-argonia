@@ -22,6 +22,11 @@ state=${ARGONIA_STATE:-$HOME/.argonia/state}
 py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
 ready=$state/seals/$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["build"])' "$state/ready.json" 2>/dev/null)
 git fetch -q origin 2>/dev/null || true
+# Argonia.esp made from this tree's plugin/ when it has none or an older one: without it the load order falls back to the
+# main tree's out/Argonia.esp, which may predate plugin/ (four vanilla quests read as starting with the game, 2026-12-08)
+if [ ! -f out/Argonia.esp ] || [ -n "$(find plugin/Argonia -newer out/Argonia.esp -print -quit 2>/dev/null)" ]; then
+  bash tools/ArgoniaPlugin/plugin.sh build >/dev/null || { echo "check_my_quests: Argonia.esp could not be made from plugin/ (plugin.sh build)"; exit 1; }
+fi
 mine=$( { git diff --name-only origin/main...HEAD; git status --porcelain | cut -c4-; } 2>/dev/null | sort -u)
 changed=$(grep -oE '^newworld/places/[^/]+/' <<<"$mine" | cut -d/ -f3 | sort -u | tr '\n' ' ')
 if [ -n "${changed// }" ]; then
