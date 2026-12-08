@@ -193,6 +193,32 @@ def lane_job(cmd: str, lanes: list[Path]) -> bool:
     return any(str(w) in cmd or re.search(rf"(?<![\w.-]){re.escape(w.name)}(?![\w.-])", cmd) for w in lanes)
 
 
+
+def is_ledger(tree: Path, p: str) -> bool:
+    """An append-only ledger: a file .gitattributes merges by its lines (merge=union) or rows (merge=jsonl-id)."""
+    import fnmatch
+    attrs = []
+    try:
+        attrs = (tree / ".gitattributes").read_text().splitlines()
+    except OSError:
+        pass
+    attrs += git(tree, "show", "origin/main:.gitattributes", check=False).stdout.splitlines()
+    return any(fnmatch.fnmatch(p, ln.split()[0]) for ln in attrs
+               if len(ln.split()) > 1 and ln.split()[1] in ("merge=union", "merge=jsonl-id"))
+
+
+def lines_held(tree: Path, p: str, refs: list[str]) -> bool:
+    """Every line of the tree's copy is in a committed copy (HEAD or what lands): the same rows in another order (a
+    mark pushed through a scratch worktree after others' rows) are a stale copy, not work."""
+    have: set[str] = set()
+    for ref in refs:
+        have |= set(git(tree, "show", f"{ref}:{p}", check=False).stdout.splitlines())
+    try:
+        mine = [ln for ln in (tree / p).read_text().splitlines() if ln.strip()]
+    except OSError:
+        return False
+    return all(ln in have for ln in mine)
+
 def classify(tree: Path, target: str) -> tuple[list[dict], list[dict]]:
     """(stale, real): each dirty path judged against the committed versions."""
     stale, real = [], []
@@ -214,7 +240,8 @@ def classify(tree: Path, target: str) -> tuple[list[dict], list[dict]]:
             ok = False
         else:
             blob = out(tree, "hash-object", "--", p)
-            ok = blob in {head, landing} - {None} or blob in history_blobs(tree, p, refs)
+            ok = blob in {head, landing} - {None} or blob in history_blobs(tree, p, refs) \
+                or (is_ledger(tree, p) and lines_held(tree, p, refs))
             row["fix"] = "head" if head else "unstage"
         (stale if ok else real).append(row)
     return stale, real

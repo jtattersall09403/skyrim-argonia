@@ -278,3 +278,16 @@ def test_form_ids_a_failed_check_gave_never_block_what_landed(scene):
     r = level(env, main)
     assert r.returncode in (0, 3), r.stdout + r.stderr
     assert (main / f).read_text() == "{\"a\": \"0x1\", \"b\": \"0x2\"}\n"
+
+
+def test_a_ledger_copy_whose_lines_are_all_on_origin_is_stale_in_any_order(scene):
+    """2026-12-08: docs/work-status.jsonl staged with nine rows origin already held in another order held the tree."""
+    env, main, other, tmp = scene
+    commit_in(env, other, {".gitattributes": "led.jsonl merge=union\n", "led.jsonl": "r1\nr2\nmine\n"}, "rows")
+    (main / "led.jsonl").write_text("mine\nr1\n")
+    g(env, main, "add", "led.jsonl")
+    r = level(env, main)
+    assert r.returncode in (0, 3), r.stdout + r.stderr
+    assert g(env, main, "rev-parse", "HEAD") == g(env, other, "rev-parse", "HEAD")
+    (main / "led.jsonl").write_text("r1\nr2\nmine\nnot on origin\n")
+    assert "led.jsonl" in level(env, main).stdout + g(env, main, "status", "--porcelain")
