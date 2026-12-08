@@ -56,6 +56,11 @@ def current(root: Path, out: Path, pid: str, sha: str | None) -> tuple[bool, str
     stranded a different set of unchanged places as "checked against other game files", and no run reached green)."""
     if not check_of(out, pid):
         return False, "it was never checked"
+    # a verdict stands only for the game files it was judged on: a check reads the whole plugin (its navmesh, the
+    # records round the place), so a red of one plugin is never reused for another (2026-12-08: check_my_place
+    # showed Jal-Veesa's streets red 5 for 76fa666a from a run on ca107a5e; the place's own check on 76fa666a was green)
+    if sha and not exact(out, pid, sha):
+        return False, f"its check read other game files ({(check_of(out, pid).get('esp_sha256') or '')[:8]})"
     from tools.places import handover
     rep, ok, line = handover.current_check(root, out.parent, pid)
     # a check kept by content stands for these files, but the plugin is written from the plan on disk: when that plan
@@ -109,11 +114,9 @@ def bring_level(ids: list[str]) -> tuple[int, list[str]]:
 
 
 def stands(out: Path, pid: str) -> bool:
-    """A place's check stands for the game files: it read this very plugin, or it stands for the place's own inputs."""
+    """A place's check stands for the game files only when it read this very plugin and its own inputs are as checked."""
     b = json.loads((out / "plugin" / "build.json").read_text())
-    if check_of(out, pid).get("esp_sha256") == b.get("esp_sha256"):
-        return True
-    return current(B.ROOT, out, pid, None)[0]
+    return exact(out, pid, b.get("esp_sha256")) and current(B.ROOT, out, pid, b.get("esp_sha256"))[0]
 
 
 def deploy_faults(out: Path) -> list[str]:

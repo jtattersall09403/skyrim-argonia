@@ -93,7 +93,9 @@ def test_named_places_list_the_others_left_on_an_earlier_plugin(tmp_path, monkey
     assert "refresh b" in capsys.readouterr().out
 
 
-def test_deploy_refuses_any_check_not_of_this_exact_plugin(tmp_path):
+def test_deploy_refuses_any_check_not_of_this_exact_plugin(tmp_path, monkeypatch):
+    from tools.places import handover
+    monkeypatch.setattr(handover, "current_check", lambda root, o, pid: ({}, True, "by content"))
     out = tmp_path / "out/places"
     (out / "plugin").mkdir(parents=True)
     (out / "plugin/build.json").write_text(json.dumps({"esp_sha256": "NEW", "places": {"a": {}, "b": {}}}))
@@ -243,24 +245,21 @@ def test_a_landing_tried_again_on_unchanged_places_reuses_the_draft_check(tmp_pa
     assert runs == ["p", "p"]
 
 
-def test_an_unchanged_places_green_stands_whatever_another_place_did(tmp_path, monkeypatch):
-    """2026-12-08 (runs at 4bd3d54ec and e904865a6): every landing rewrote the one plugin, and the run stranded the
-    places it did not recheck as "checked against other game files"; green could never be reached. A place's check
-    stands by its own inputs: B unchanged stays green when A changed; a change to what B reads (the world records,
-    its files, the check code) makes B stale."""
+def test_a_verdict_stands_only_for_the_game_files_it_was_judged_on(tmp_path, monkeypatch):
+    """2026-12-08: check_my_place showed Jal-Veesa's streets red 5 for game files 76fa666a, reused from a run on
+    ca107a5e because the place's own inputs were unchanged; its own check on 76fa666a was 24/24 green. A check reads
+    the whole plugin: its verdict stands only for that plugin's hash, and its own inputs as checked."""
     from tools.places import handover
     out = tmp_path / "out/places"
     (out / "plugin").mkdir(parents=True)
-    (out / "plugin/build.json").write_text(json.dumps({"esp_sha256": "AFTER-A-CHANGED", "all_places": ["a", "b"]}))
-    for p in "ab":
-        (out / "shards" / p).mkdir(parents=True)
-        (out / "shards" / p / "check.json").write_text(json.dumps({"esp_sha256": "BEFORE"}))
-    stale = {"a"}
-    monkeypatch.setattr(handover, "current_check", lambda root, o, pid: ({}, pid not in stale, "by content"))
-    assert R.stands(out, "b") and not R.stands(out, "a")
-    stale = {"a", "b"}     # the world file changed: every place's own inputs moved
-    monkeypatch.setattr(handover, "current_check", lambda root, o, pid: ({}, pid not in stale, "by content"))
-    assert not R.stands(out, "b")
+    (out / "plugin/build.json").write_text(json.dumps({"esp_sha256": "76fa666a", "all_places": ["jal-veesa"]}))
+    (out / "shards/jal-veesa").mkdir(parents=True)
+    (out / "shards/jal-veesa/check.json").write_text(json.dumps({"esp_sha256": "ca107a5e"}))
+    monkeypatch.setattr(handover, "current_check", lambda root, o, pid: ({}, True, "by content"))
+    assert not R.stands(out, "jal-veesa")
+    assert not R.current(tmp_path, out, "jal-veesa", "76fa666a")[0]
+    (out / "shards/jal-veesa/check.json").write_text(json.dumps({"esp_sha256": "76fa666a"}))
+    assert R.stands(out, "jal-veesa") and R.current(tmp_path, out, "jal-veesa", "76fa666a")[0]
 
 
 def test_several_places_are_checked_at_once_each_admitted_as_its_own_check(monkeypatch, capsys, tmp_path):

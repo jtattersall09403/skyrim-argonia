@@ -382,6 +382,7 @@ the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and pr
 - The machine's installed copy of the admission reads the places from the asking checkout (its tools.places), else the main tree: read from its own folder outside any checkout it found none, so every place step took its family's largest run (outpost-m11-m63's and the proving ground's checks charged 9.12 GB at 12:40, the shared test's place checks waiting 726 s with 5.7 GB available) (2026-12-08).
 - A look daemon's charge is never under what it measurably holds: loaded, its largest resident size of the last ten minutes and the margin; loading, the larger of its estimate and that. Before, the charge took the smaller of its estimate and its holding: at 13:29 jal-veesa's daemon was charged 1.1 GB holding 2.8 and Helstrom's 3.5 holding 4.1, free read -0.7 GB and the shared test went 1.9 GB into swap (2026-12-08).
 - A background step of the shared test (class 3) waits at most ten minutes (BG_AGE_S, about the mean wait of the fixing jobs that day: 1,422 minutes over 144 waits) and then waits as work: a run beside the work still ends in a known time, within about ten minutes a heavy step beyond its own work. A run of 412b2ff30 begun at 12:10 had not ended after 140 minutes, a step 1,678 s waiting (2026-12-08).
+- A place's check stands only for the game files it was judged on: the plugin's hash recorded with its verdict, and its own inputs as checked (`refresh.current` with the plugin's hash, `refresh.stands`). A check reads the whole plugin (its walking mesh, the records round the place); standing by the place's own inputs alone, check_my_place showed Jal-Veesa's streets red 5 for game files 76fa666a, reused from a run on ca107a5e, while its own check on 76fa666a was 24/24 green (2026-12-08).
 
 ## Tried and found slow: do not go back to
 
@@ -395,6 +396,7 @@ the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and pr
 - Copying onto the play machine from the live build folder at copy time.
 - Making a new checked game files after every landing.
 - Running the shared test in the main tree, and any hold, refusal or guard to keep that tree still under it.
+- A place's verdict standing for other game files because its own inputs did not change: a check reads the whole plugin, and a red of one plugin was shown for another.
 - A second check of main after landing beside the shared test (the main check, `tooling/main_check.sh`): two judges of main, one of them looping on every landing.
 - The play machine update refusing while the board has cards not started or being worked on (an `--owner-said` flag the only way past): it forces the end-of-chain work before the next update. Removed the same day: "Don't do this. This will make you do the end-of-chain stuff before the next update as well, which I still don't want. Just get rid of this refusal." (owner, chat, 2026-12-08).
 - Gating heavy-job admission on a swap rate (it read recovery as pressure): admission is memory, charged.
