@@ -371,6 +371,31 @@ def court_form(doc: dict, root: Path = REPO) -> dict | None:
             "stages": stages, "objectives": [], "refs": refs, "lines": [], "triggers": triggers, "must_live": []}
 
 
+STOCK_NAMES = {"item.gold": "Gold", "item.lockpick": "Lockpick"}   # the stock words' items, as the game names them
+_container_names: dict | None = None
+
+
+def container_name(form_key: str) -> str | None:
+    """The name the game shows for a container ref of the places' plugin (its base's FULL), read from the built plugin."""
+    global _container_names
+    if _container_names is None:
+        import os
+        import struct
+        from tools.navmesh.esm import records, subrecords
+        places = Path(os.environ.get("ARGONIA_PLACES_DIR") or Path(os.environ.get("ARGONIA_MAIN", "/home/ubuntu/skyrim-argonia")) / "out/places/plugin")
+        esp = places / PLACES_ESP if places.is_dir() else places
+        bases, refs = {}, {}
+        if esp.exists():
+            for r in records(esp, {b"CONT", b"REFR"}, None):
+                d = dict(subrecords(r.data))
+                if r.sig == b"CONT" and b"FULL" in d:
+                    bases[r.fid & 0xFFFFFF] = d[b"FULL"].rstrip(b"\0").decode("cp1252", "replace")
+                elif r.sig == b"REFR" and b"NAME" in d:
+                    refs[r.fid & 0xFFFFFF] = struct.unpack("<I", d[b"NAME"][:4])[0] & 0xFFFFFF
+        _container_names = {f"{rid:06X}:{PLACES_ESP}": bases[b] for rid, b in refs.items() if b in bases}
+    return _container_names.get(form_key)
+
+
 def outcome_rows(s: dict, key, place: str) -> tuple[list, list]:
     """A hearing's outcome as the form's refs (each container it changes) and its stage 20 results."""
     refs, res, seen = [], [], set()
@@ -380,7 +405,10 @@ def outcome_rows(s: dict, key, place: str) -> tuple[list, list]:
             rid = f"box.scene.{place}.{re.sub(r'[^A-Za-z0-9]+', '-', box.split(':', 1)[-1]).strip('-').lower()}"
             if rid not in seen:
                 seen.add(rid)
-                refs.append({"id": rid, "kind": "thing", "placement": {"existing": key(box)}, "enabled": True})
+                ref = {"id": rid, "kind": "thing", "placement": {"existing": key(box)}, "enabled": True}
+                if n := container_name(key(box)):
+                    ref["name"] = n
+                refs.append(ref)
             res.append({"do": "put_item", "item": e["put"], "count": e["count"], "into": rid} if "put" in e
                        else {"do": "take_from", "item": e["take"], "count": e["count"], "from": rid})
         elif "grudge" in e:
@@ -439,7 +467,8 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
         refs.append({"id": box, "kind": "marker", "enabled": True,
                      "placement": {"base": {"kind": "existing_base", "id": ZONE_BASE},
                                    "anchor": {"near": key(s["enter"]), "rule": "surface"}}})
-        return {"version": 1,
+        names = {x["item"]: STOCK_NAMES[x["item"]] for x in res_o if x.get("item") in STOCK_NAMES}
+        return {"version": 1, **({"names": names} if names else {}),
                 "quest": {"id": qid, "editor_id": edid, "name": f"{place} {sid}", "kind": "minor",
                           "start": {"by": "game", "stage": 0}},
                 "stages": [{"number": 0, "shown": False, "ending": "none", "results": [], "journal": None},
@@ -462,7 +491,8 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
                                                                      ref_positions(place, s["space"], root)) for p in sitting])) if sitting else [0, 24]
         refs_o, res_o = outcome_rows(s, key, place)
         refs += refs_o
-        return {"version": 1,
+        names = {x["item"]: STOCK_NAMES[x["item"]] for x in res_o if x.get("item") in STOCK_NAMES}
+        return {"version": 1, **({"names": names} if names else {}),
                 "quest": {"id": qid, "editor_id": edid, "name": f"{place} {sid}", "kind": "minor",
                           "start": {"by": "actor_dialogue", "stage": 0, "speakers": [alias[p] for p in pair],
                                     "spot": spot, "reach": REACH, "hours": hrs or [0, 24], "reset_hours": HEARING_RESET_HOURS,
