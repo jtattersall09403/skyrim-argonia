@@ -682,3 +682,11 @@ def test_a_great_door_at_its_sources_size_raises_no_size_eave_or_portal_finding(
     ol = {"thin_air": True, "gap": 2046, "proud": 77.0}
     assert doors.findings(m, ol) == []
     assert doors.findings(dict(m, great_at_source_size=False), ol)
+
+
+def test_a_door_restored_at_its_frames_makers_scale_is_in_scale(monkeypatch):
+    from tools.places.draft import scales
+    monkeypatch.setattr(doors, "place_inputs", lambda *a, **k: ([{"id": "p.d", "kind": "door"}], {}, None))
+    monkeypatch.setattr(doors, "makers_scale", lambda d, r, b: True)
+    assert scales._makers_door("p", "piece p.d (b): scale 1.075, its source ref s stands at 1",
+                               [{"id": "p.d", "kind": "door"}], {"p.d": "Room"}, None, None)

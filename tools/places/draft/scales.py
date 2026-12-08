@@ -145,10 +145,25 @@ def ratchet(found: list[str], pdir: Path) -> list[str]:
 def place_faults(place_id: str, places: Path | None = None, bundles: Path | None = None) -> list[str]:
     from tools.places.draft import io
     pdir = (places or io.PLACES) / place_id
-    refs = []
+    refs, space_of = [], {}
     for f in sorted((pdir / "spaces").glob("*/refs.jsonl")):
-        refs += io.read_jsonl(f)
-    return faults(refs, bundles)
+        rows = io.read_jsonl(f)
+        refs += rows
+        space_of.update({r.get("id"): f.parent.name for r in rows})
+    return [f for f in faults(refs, bundles) if not _makers_door(place_id, f, refs, space_of, places, bundles)]
+
+
+def _makers_door(place_id: str, fault: str, refs: list[dict], space_of: dict, places, bundles) -> bool:
+    """A door `restoredoor` set at its maker's scale in the frame it now stands in (King of the Murkmire's plank door
+    at 1.075 in its mud hut doorway, round a door whose own source set it at 1.0): in scale (place-doors)."""
+    rid = re.match(r"^piece (.+?) \(", fault)
+    r = next((x for x in refs if x.get("id") == (rid.group(1) if rid else None)), None)
+    if r is None or r.get("kind") != "door":
+        return False
+    from tools.places.draft import doors
+    prefs, bases, _ = doors.place_inputs(place_id, places, bundles, space=space_of.get(r["id"], "exterior"))
+    d = next((x for x in prefs if x.get("id") in (r["id"], r.get("src"))), None)
+    return bool(d and doors.makers_scale(d, prefs, bases))
 
 
 def baseline(place_id: str, places: Path | None = None) -> int:
