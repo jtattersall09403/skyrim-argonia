@@ -136,6 +136,7 @@ RESULT_ARGS = {
     "bring_to_player": {"ref": CONTACT}, "play_scene": {"scene": "scene.x"},
     "take_made_potion": {"effect": "03EB15:Skyrim.esm", "stage": 20},
     "give_ally": {"ref": CONTACT, "call": "Call Her", "dismiss": "Send Her Home"},
+    "put_item": {"item": "item.x", "count": 2, "into": DOOR}, "take_from": {"item": "item.x", "count": 1, "from": DOOR},
 }
 
 
@@ -172,7 +173,8 @@ def test_each_result_is_said_from_a_line(word):
     if word in EXPECT:
         assert EXPECT[word] in out
     st = g.s
-    assert {"give_gold": st["gold"] == 5, "take_gold": st["gold"] == 0, "set_number": st["numbers"].get("n") == 3,
+    assert {"put_item": st["contents"].get(DOOR, {}).get("item.x") == 2, "take_from": "item.x" not in st["contents"].get(DOOR, {}),
+            "give_gold": st["gold"] == 5, "take_gold": st["gold"] == 0, "set_number": st["numbers"].get("n") == 3,
             "add_number": st["numbers"].get("n") == 1, "join_faction": "f" in st["factions"],
             "set_rank": st["factions"].get("f") == 2, "change_regard": st["regard"].get(CONTACT) == 3,
             "switch_on": st["switched"].get(CONTACT) is True, "switch_off": st["switched"].get(CONTACT) is False,

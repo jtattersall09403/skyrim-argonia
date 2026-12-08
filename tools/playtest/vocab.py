@@ -164,6 +164,18 @@ def _r_perk(add):
     return f
 
 
+def _r_into(sign):
+    """A thing put into a container of the world, or taken from it (a hearing's award in the winner's chest): the
+    engine says nothing; the player finds it by opening the container."""
+    def f(g, q, r, _):
+        box = g.s["contents"].setdefault(r["into"] if sign > 0 else r["from"], {})
+        item = g.item_of(r["item"])
+        box[item] = max(0, box.get(item, 0) + sign * r["count"])
+        if not box[item]:
+            del box[item]
+        return []
+    return f
+
 def _r_map(g, q, r, _):
     """A marker put on the map: its place is a known place on `map` (fast travel waits until it is visited)."""
     p = g._pos(r["ref"])
@@ -216,6 +228,8 @@ RESULTS = {
     else g._set_stage(q, r["stage"], sp),
     "give_item": _r_item(1),
     "take_item": _r_item(-1),
+    "put_item": _r_into(1),
+    "take_from": _r_into(-1),
     "give_gold": _r_gold(1),
     "take_gold": _r_gold(-1),
     "set_number": _r_number(False),

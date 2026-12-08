@@ -55,3 +55,8 @@ def test_a_changed_script_picks_the_tests_that_run_it():
     assert "tooling/tests/test_land.py" in g.tests_for(["tooling/land.sh"])
     assert "tooling/tests/test_ready_build.py" in g.tests_for(["tooling/ready_build.sh"])
     assert "tooling/tests/test_land.py" in g.tests_for(["tooling/land_gate.py"])   # a module a test runs as a file
+
+
+def test_a_changed_tool_data_file_picks_the_tests_that_read_it():
+    """The quest form's schema gained result words; the paper playtest's test reads it and holds its handling level."""
+    assert "tools/tests/test_playtest.py" in g.tests_for(["tools/questform/schema.json"])

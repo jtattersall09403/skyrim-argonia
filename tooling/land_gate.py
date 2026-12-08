@@ -86,6 +86,10 @@ def tests_for(paths: list[str]) -> list[str]:
         name, stem = Path(sc).name, Path(sc).stem
         picked += [t for t in pool if Path(t).stem == f"test_{stem}"
                    or re.search(rf"(?<![\w.-]){re.escape(name)}\b", (REPO / t).read_text(errors="ignore"))]
+    # a data file of a tool (a schema, a table) is tested by the tests that name its path (2026-12-08: the quest form's
+    # schema gained two result words and test_playtest.py, which reads the schema, was never picked)
+    for df in sorted(p for p in paths if p.endswith(".json") and p.startswith("tools/")):
+        picked += [t for t in pool if df in (REPO / t).read_text(errors="ignore")]
     return list(dict.fromkeys(picked))[:MAX_TESTS]
 
 

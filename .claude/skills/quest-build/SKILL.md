@@ -105,6 +105,10 @@ code and property values. A changed script drops out of the proven set the shape
 attach it, and a builder change those whose built records it changed; `plugin.sh pg-test` rekeys the stations on the
 new game files, and the stations it lists are walked again (below). A new operation gets its station in
 `tools/questform/provingground/stations.py` (`stations write`, `stations check`, `plugin.sh pg-test`), and the quest that uses it is walked in the game.
+A new result or condition word of the form's schema (`tools/questform/schema.json`) lands in the same change as its
+paper-playtest handling: its entry in `RESULTS` or `CONDITIONS` of `tools/playtest/vocab.py`, saying what the
+player sees (nothing, where the engine says nothing), and its sample arguments and effect in
+`tools/tests/test_playtest.py` (`RESULT_ARGS` or `COND_ARGS`); `test_every_schema_word_is_handled` holds the three level.
 
 ### Proving a block
 
