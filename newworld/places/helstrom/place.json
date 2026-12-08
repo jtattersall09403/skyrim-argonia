@@ -737,11 +737,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -83019.35,
-     73533.41
+     -83015.12,
+     73535.72
     ],
-    "rot_z": 2.65282,
-    "scale": 0.7712,
+    "rot_z": 5.836,
+    "scale": 0.7708,
     "dz": -101.27,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -793,11 +793,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -86824.03,
-     73085.77
+     -86834.15,
+     73094.79
     ],
-    "rot_z": 5.65281,
-    "scale": 0.7712,
+    "rot_z": 2.55281,
+    "scale": 0.7708,
     "dz": -101.27,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -1243,13 +1243,13 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -77196.7,
-     58096.12
+     -77211.85,
+     58086.25
     ],
     "rot_z": 4.536,
     "on": "helstrom.YQ4VQ8QDT8V377ETEAPJ6P39G9",
     "dz": -101.27,
-    "scale": 1.1862,
+    "scale": 1.1859,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothBakeryInt",
@@ -1312,13 +1312,13 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -83925.58,
-     58535.05
+     -83939.11,
+     58534.29
     ],
     "rot_z": 4.536,
     "on": "helstrom.RGHRRBKJKQ0WKF0M4Z8FM9W11D",
     "dz": -101.27,
-    "scale": 1.1862,
+    "scale": 1.1859,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothCarpenters",
@@ -1513,11 +1513,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -85552.0,
-     63661.37
+     -85552.1,
+     63662.36
     ],
     "rot_z": 4.536,
-    "scale": 1.1862,
+    "scale": 1.1859,
     "on": "helstrom.74HBCHK593YJEXTHC8W0RM2RFR",
     "dz": -101.27,
     "name": "The Pottery",
@@ -1537,11 +1537,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -83255.67,
-     63431.28
+     -83246.97,
+     63435.88
     ],
     "rot_z": 4.536,
-    "scale": 1.1862,
+    "scale": 1.1859,
     "on": "helstrom.7SMEQZM4CHWFQFKY2V8KQFA3DK",
     "dz": -101.27,
     "name": "The Net Loft",
@@ -1561,11 +1561,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -75987.94,
-     76832.95
+     -75983.3,
+     76825.39
     ],
-    "rot_z": 4.39441,
-    "scale": 1.1859,
+    "rot_z": 1.19441,
+    "scale": 1.1065,
     "on": "helstrom.EG6DAVGQNSVG5MV8C1MVHD9DPA",
     "dz": -101.25,
     "name": "The Egg House",
@@ -1707,11 +1707,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -87110.6,
-     78383.85
+     -87109.29,
+     78384.35
     ],
-    "rot_z": 1.65281,
-    "scale": 0.7712,
+    "rot_z": 4.836,
+    "scale": 0.7708,
     "on": "helstrom.E8B99MX1CJD8QZ0TCWV8SW3WV4",
     "dz": -101.27,
     "name": "Ajum-Teel's House",
@@ -4619,6 +4619,7 @@
   "agent-20261208T110026",
   "agent-20261208T111250",
   "agent-20261208T111743",
+  "agent-20261208T111829",
   "agent-20261208T113722",
   "agent-20261208T113906",
   "agent-20261208T114348",

@@ -131,6 +131,12 @@ and walkway end against what it meets.
   a house the eye reads as buried). Raise it whole until its body and door read clear of the bank, with a yard
   before the door, or remove it where the design does not need it (`place-design`). The door check fails ground in a
   doorway and a door with no standing room before it (`place-doors`).
+- **A house seated as its maker seats it**: measure the maker's seating from its own uses (each use's height over
+  the ground under it: Black Marsh stands its mud dwelling's entrance 150 to 170 over its ground, so its own leaf's
+  sill meets the ground) and seat ours the same. A house sunk below it shows when its maker's leaf goes in: the
+  footing check reads ground over the sill. Raise the house whole by that much, its body, entrance, door, chimney,
+  windows and signs in one stroke, then bring the ground up to any skirt now standing clear with the land brush.
+  Never dig the porch down to the door.
 - After each change read `units --joints` again: every end that met before still meets.
 - A flag that faithfully copies the source's own arrangement and reads as built is accepted with what was seen, in
   `place.json` `draft.accepted` `[{unit, flag, why}]` (a probe fault in `draft.accepted_faults`, `place-look`).
