@@ -386,6 +386,9 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
 - No even rows: plants, stakes and stacks set in a grid read as planted; scatter them as they would fall or grow.
 - A boat lies at water, afloat or drawn up on the bank's edge, never on dry grass.
 - A trough, a rack or a stack stands against a wall, never through it.
+- A porch or vestibule before a door is dressed as its maker dresses that entrance, read from the maker's own uses of
+  it (every source bundle that places the piece): Black Marsh leaves its mud dwelling's entrance bare but for its
+  door and, in some, a light. Nothing stands on the way from the porch's mouth to the door.
 
 ## Furnishing a room
 

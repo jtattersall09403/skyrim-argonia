@@ -21,19 +21,25 @@
 - F055: a sawhorse with its log at the Carvers' Hall, a drum at the Singing House, each opposite its totem.
 - F033: not a fault. Both stills were taken inside the mud dome LOOK757PLACE, whose collision closes it all round;
   the mat-keepers' stall gets a street stand at -75500,56050.
-## Next: doors (doors_owed.jsonl, rows 43 to 83 are this lane's; the signs helper has 1 to 42)
-- Dome-tower entrances: King of the Murkmire's OldImpDoorL01 at 0.96 by fitleaf. Mud-hut doorways: MudHutLDoor02
-  back by restoredoor. Source leaves stay. Building-at-source-scale and seatdoor rows as listed.
-- Dwelling-entrance doors wait for the lead's new leaf choice (HHDoor02 withdrawn: Nordic knotwork; 01loaddoorArg
-  is ruled Nordic). One door at a time, a look after each; land every ten.
+## Doors and porches (owner, 2026-12-08: the maker's doors, where the maker put them; porches)
+- Rows 43 to 83 of doors_owed.jsonl are this lane's (the helper has 1 to 42, the Lodge, the Market Cave, signs):
+  20 by restoredoor, 2 tower doors by restoredoor --frame, 6 room frames take MudHutLDoor02; PQWZ (ship) and TP78
+  (Xanmeer) stay; the 11 empty tower frames stay open as Black Marsh leaves 14 of its 16.
+- The Mat-Keepers' room door stays on the floor (owed, F044): raised to the threshold, its frame cut the room's
+  generated mesh and the beds' bench was an island; with the frame at 104 or 110 the bench joins.
+- Porches (39 mud dwelling entrances): plants standing inside 0 (the clearing takes anything rooted in a placed
+  thing); grass: 38 of 39 floors on a grass-bearing world texture with no paint or walk over them. The doorstep
+  rule (walkclear: door to its step-out line is a walk) bares them once each door stands at its porch's back.
+- Dressing, the maker's: Black Marsh's 21 uses of the entrance hold their door (19 its own leaf, 1 Solitude's,
+  1 none) and, in 4, a light; nothing else. Helstrom carries those 4 lights; nothing added.
 ## Open, reported to the lead
 - Timed hearings never start (chance-based starts): the builder's agent owes an hour window.
 - Training answers "nothing more I can teach": USSEP's catch-all lines and Teaches written as the skill index.
 - Arrest uses the Orc "Code of Malacath" line (ask:guards-no-jarl).
 ## Owed at the next walk
 - XSGMEE and 11GR3E from inside, 8G52S8, the Xanmeer hearing at its hour, three Tally chests, the trainers' and a
-  trader's menus by E, the balm hearing at 13, a night still at the Hist for its torchbugs, the mat-keepers' stall.
-- Nesh-Deeka's topics told two ways; Ah-Meesei's own kit at the Boatmen's Lodge.
+  trader's menus by E, the balm hearing at 13, a night still at the Hist for its torchbugs, the mat-keepers' stall,
+  porch floors for grass; Nesh-Deeka's topics told two ways; Ah-Meesei's own kit at the Boatmen's Lodge.
 ## Decisions
 - Sunk houses: the bank in front was the fault, so the ground is cut. Raising the arch front alone bared the
   dome's foot (the arch and the dome are separate structures).
@@ -41,6 +47,5 @@
   yard 8 to 14 under the sill, not to it.
 - Before landing exterior changes, run tooling/check_my_place.sh helstrom; end the time log pass first.
 - Look calls with negative coordinates: options first, positionals after `--`; `look stop` has no place argument.
-- Record walk faults from a worktree at the machine's build commit (prove_build refuses a still otherwise).
 ## Judged in game (owner)
 - Local map: every trader's door and every hall shows its name on its marker; no street name signs.

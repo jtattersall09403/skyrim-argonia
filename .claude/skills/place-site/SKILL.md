@@ -177,7 +177,10 @@ move it off by hand, then look at the door from where a player steps up to it. R
 move, then look. Grass is no plant to clear: it grows from the ground's
 texture at full density wherever a grass-bearing texture weighs anything above 0, so a walk's or a yard's grass is
 cured by its paint, every grass-bearing texture exactly 0 on the triangles it touches (`place-streets`, the zero
-set), and the build check names any walk or trodden area whose triangles still grow it.
+set), and the build check names any walk or trodden area whose triangles still grow it. Every outside load door's
+doorstep, from the door to where one steps out of it, is such a walk by itself: the floor of a porch or vestibule
+whose door stands at its back is bare of grass once the door stands where its maker set it, with nothing painted by
+hand. A plant rooted inside a porch is inside a placed thing and cleared with it.
 
 ## 6. Pieces kept as they come
 
