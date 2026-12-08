@@ -1,0 +1,75 @@
+{
+ "save_id": "agent-20261208T230307",
+ "place_id": "helstrom",
+ "name": "Helstrom: .17 a last board, a rail off a basket",
+ "at": "2026-12-08T23:03:07Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.17",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW17X17001",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     6718.0,
+     -5232.0,
+     5813.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the last open plaster of the south wall"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T23:03:07Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.17",
+   "id": "helstrom.FACEW17IDE17003",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEW17IDE17003",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7699.7,
+     -5387.93,
+     6264.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.399,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T23:03:07Z"
+  }
+ ]
+}
