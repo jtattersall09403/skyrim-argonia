@@ -766,6 +766,8 @@ def nordic_in_copies(pdir: Path, src, bases: dict, bundles: Path = io.BUNDLES) -
             row = rows.get(r["id"], r)
             if not outside and row.get("base") == r.get("base"):
                 continue   # the place's own source room keeps its pieces as they come; only a swapped-in base is judged
+            if row.get("base") == r.get("base") and io.is_door(r, bases.get(r.get("base"))):
+                continue   # a room's own door leaf, as its maker set it, Nordic or not (decision 0006)
             if not row.get("removed") and io.is_nordic(row.get("base"), bases.get(row.get("base")) or {}, review):
                 bad.append(f"{sp['space_id']}/{r['id']} keeps a Nordic base {row['base']}")
         own = set() if outside else {r.get("base") for r in (src_sp.refs if src_sp else [])}

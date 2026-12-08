@@ -281,6 +281,8 @@ def room(place_id: str, door: dict, spec: dict, src, replace: dict, nordic: set,
         if ((r.get("door") or {}).get("to_space") is not None or r["id"] in (spec.get("drop") or {})
                 or (src.bases.get(r.get("base")) or {}).get("edid") in (spec.get("strip") or {})):
             out.append({"id": rid, "src": r["id"], "removed": True})       # one way in: this door's; or the agent's drop
+        elif io.is_door(r, src.bases.get(r.get("base"))):
+            continue   # the room's own door leaf stays as its maker set it, Nordic or not (decision 0006)
         elif r.get("base") in replace:
             out.append({**r, **interiors.swap(r, {}, replace[r["base"]]), "id": rid, "src": r["id"], "seat": {"mode": "free"}})
         elif r.get("base") in nordic:

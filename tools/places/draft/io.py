@@ -153,6 +153,15 @@ def is_nordic_sign(base: dict) -> bool:
     return bool(NORDIC_SIGN.search(f"{base.get('edid') or ''} {base.get('model') or ''}"))
 
 
+def is_door(ref: dict | None, base: dict | None = None) -> bool:
+    """A door leaf: a ref with a door record or of kind door, or a base of the game's DOOR type. A carried building's
+    or room's door is kept as its maker set it, Nordic or not, and only re-pointed to our room (decision 0006): no
+    swap, prune or Nordic pass touches it."""
+    ref, base = ref or {}, base or {}
+    return bool(ref.get("door")) or ref.get("kind") == "door" or base.get("kind") == "door" \
+        or str(base.get("type") or "").upper() == "DOOR"
+
+
 def is_nordic(key: str, base: dict, review: dict[str, dict]) -> bool:
     """For a base we add from elsewhere: Nordic by the review where it was looked at, else by the extractor's folder
     rule (the cautious default)."""
@@ -306,7 +315,8 @@ SWAPS = ROOT / "newworld" / "sources" / "dressing" / "swaps.json"
 def seed_swaps(src_bases, have: dict | None = None, path: Path | None = None) -> dict[str, str]:
     """The easy swaps (newworld/sources/dressing/swaps.json) a NEW place's draft.replace starts from: {source base:
     native base} for each swap whose old base the source holds, whose new base the catalogue holds and is not
-    Nordic, and which keeps the original's function (`keeps_function`). A row the place already has is kept."""
+    Nordic, and which keeps the original's function (`keeps_function`); never a door, which a carried building keeps
+    as its maker set it. A row the place already has is kept."""
     path = path or SWAPS
     if not path.exists():
         return {}
@@ -316,6 +326,8 @@ def seed_swaps(src_bases, have: dict | None = None, path: Path | None = None) ->
     out = {}
     for r in rows:
         b = new.get(r["new"])
+        if r.get("kind") == "door" or is_door(None, src_bases[r["old"]]):
+            continue   # a carried building keeps its maker's door (decision 0006): never seeded as a swap
         if b and not is_nordic(r["new"], b, review) and keeps_function(src_bases[r["old"]], b):
             out[r["old"]] = r["new"]
     return out

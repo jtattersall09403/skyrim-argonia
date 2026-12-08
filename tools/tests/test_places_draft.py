@@ -348,3 +348,35 @@ def test_fill_to_record_takes_guards_out_and_fills_the_open_beds():
     cast = added[0]
     gone, _, _ = P.fill_to_record("fx", folk, ext, bases, 2, keep_free={"b4"}, keep={cast})
     assert len(folk) == 2 and cast in {p["id"] for p in folk} and "m" not in gone
+
+
+def test_a_copied_rooms_own_door_survives_the_nordic_and_swap_passes(tmp_path, monkeypatch):
+    """A room carried from another source keeps its maker's door leaves, Nordic or not (decision 0006): the copy
+    neither swaps nor removes them, and the check does not flag them."""
+    from types import SimpleNamespace as NS
+    from tools.places.draft import adds, check, io as dio
+
+    class G:
+        def height(self, x, y):
+            return 0.0
+
+    back = {"id": "S:1", "base": "D:1", "kind": "door", "pos": [0, 0, 0], "rot": [0, 0, 0],
+            "door": {"to_space": "exterior", "to_ref": "X:1"}}
+    inner = {"id": "S:2", "base": "D:2", "kind": "door", "pos": [50, 0, 0], "rot": [0, 0, 0]}
+    rug = {"id": "S:3", "base": "J:3", "kind": "static", "pos": [20, 0, 0], "rot": [0, 0, 0]}
+    sp = NS(refs=[back, inner, rug], meta={"name": "Hut"})
+    src = NS(spaces={"Hut": sp}, bases={"D:2": {"type": "DOOR", "nordic": True}, "J:3": {"nordic": True}})
+    door = {"id": "p.door", "pos": [0, 0, 0], "rot": [0, 0, 0]}
+    _, _, refs = adds.room("p", door, {"copy_of": "other/Hut", "arrival": [10.0, 0.0]}, src,
+                           {"D:2": {"base": "N:9"}}, {"D:2", "J:3"}, G())
+    assert not any(r.get("src") == "S:2" for r in refs)                       # the inner leaf: untouched
+    assert any(r.get("src") == "S:3" and r.get("removed") for r in refs)      # a loose Nordic piece still goes
+
+    room = tmp_path / "spaces" / "Hut"
+    room.mkdir(parents=True)
+    (room / "space.json").write_text('{"space_id": "Hut", "copy_of": "other/Hut", "added": true}')
+    (room / "refs.jsonl").write_text("")
+    monkeypatch.setattr(dio, "copied_space", lambda *a, **k: NS(refs=[inner]))
+    monkeypatch.setattr(dio, "catalogue_bases", lambda keys, *a: {"D:2": {"type": "DOOR", "nordic": True}})
+    monkeypatch.setattr(dio, "nordic_review", lambda *a: {})
+    assert check.nordic_in_copies(tmp_path, NS(meta={"source_id": "mine"}), {}) == []
