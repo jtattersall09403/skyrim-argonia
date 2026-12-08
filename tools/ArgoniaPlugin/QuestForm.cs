@@ -697,8 +697,11 @@ static class QuestForm
 
     static FormKey QuestKey(Ctx c, string qid) =>
         c.Quests.TryGetValue(qid, out var o) ? o.Q.FormKey : throw c.No("quest", $"{qid} is not built from a form");
+    /// One of our numbers by its story id, made the first time it is named; or a global of the load order by its form key
+    /// (a hearing's chance-none global in a trader's chest list, made by the places' build).
     static FormKey Number0(Ctx c, string id)
     {
+        if (id.Contains(':')) return Exists<IGlobalGetter>(c, id, "number");
         var k = c.Key("glob:" + id);
         if (!c.Mod.Globals.Any(g => g.FormKey == k)) c.Mod.Globals.Add(new GlobalFloat(k, SkyrimRelease.SkyrimSE) { EditorID = "ARG_N_" + Slug(id), Data = 0 });
         return k;

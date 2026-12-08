@@ -234,7 +234,15 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   Understone Keep's court (`DialogueMarkarthKeepIntroCourtScene`): an `arrive` box at the room's way in sets its stage
   10, whose `play_scene` plays it. Its last line sets stage 20, whose results are its outcome: things put into a
   container of the world (`put_item`, `take_from`: a valuable in the winner's locked chest at home; generic ops 68 to
-  70) and a grudge (`set_number grudge.<loser>.<winner> 1`). The place's talk tells it after (the hall guard on a topic
+  70) and a grudge (`set_number grudge.<loser>.<winner> 1`). A container a put or take changes never respawns, since a
+  restock would undo it (`scenes build` proves it on the built places plugin). A trader's stock or gold changes as
+  Skyrim gates a merchant's stock: a `stock` effect (`{stock: <trader>, item, count, now: on|off}`) is a one-entry
+  levelled list in the trader's merchant chest base whose chance of none is a global, set by the hearing to 0 (`on`)
+  or 100 (`off`), so the change outlasts every restock. Skyrim.esm does this for Eorlund's Skyforge steel
+  (`VendorEorlundSkyforgeSteelSet` 0x10FDEB under `CompanionsGearChanceNone` 0x10FDEA) and for the fences' gold
+  (`VendorGoldFenceStage00` to `04`, 0xD54BF to 0xD54C3, under `TGFenceStage00` to `04`). The place build reads the
+  place's `stock` effects (tools/places/stock/hearing_stock.py) and writes the lists and globals into the places
+  plugin; a chest no hearing touches builds as before. The place's talk tells it after (the hall guard on a topic
   named for the thing, each party their own way, the town in its answers about each party), each gated on
   GetStageDone of the hearing at 20 and the answer before it on the opposite; `talk_names hearings` writes those rows
   from the scene's `outcome` row.

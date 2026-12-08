@@ -156,7 +156,8 @@ case "${1:-}" in
     tool seq out/ArgoniaScenes.esp out/SEQ/ArgoniaScenes.seq   # ARG_PlaceTalk and the scenes are Start Game Enabled: no SEQ, no talk on a new game
     tool talkreach out/ArgoniaScenes.esp --seq out/SEQ/ArgoniaScenes.seq | grep -E "^(FAIL|talkreach)"
     [ "${PIPESTATUS[0]}" = 0 ] || { echo "scenes: talk the engine would not offer (above)"; exit 1; }
-    tool questform-read out/ArgoniaScenes.esp "$tmp/read" "${lo[@]}" | tail -1
+    tool questform-read out/ArgoniaScenes.esp "$tmp/read" "${lo[@]}" | grep -E "^(FAIL|questform-read)"
+    [ "${PIPESTATUS[0]}" = 0 ] || { echo "scenes: a built scene did not read back (FAIL above)"; exit 1; }
     for f in "$tmp"/forms/*.json; do "$py" -m tools.questform diff "$f" "$tmp/read/$("$py" -c "import json,sys; print(json.load(open(sys.argv[1]))[\"quest\"][\"id\"])" "$f").json" | grep -v " 0 difference" || true
       "$py" -m tools.questform diff "$f" "$tmp/read/$("$py" -c "import json,sys; print(json.load(open(sys.argv[1]))[\"quest\"][\"id\"])" "$f").json" >/dev/null || diffs=1; done
     [ -z "${diffs:-}" ] || { echo "scenes: the designed and built forms differ (above)"; exit 1; }

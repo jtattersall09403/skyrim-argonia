@@ -33,7 +33,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from tools.places.stock import doors, split
+from tools.places.stock import doors, hearing_stock, split
 from tools.places.stock.records import GOLD, ITEM_SIGS, Records
 
 REPO = Path(__file__).resolve().parents[3]
@@ -394,6 +394,8 @@ def plan(P: dict, S: dict, people: dict, ids, problem, notes: list[str], st: "St
             continue
         c["items"] = [{"item": i.item_id, "count": i.count} for i in st.trader_items.get(who, [])] + \
                      ([{"item": GOLD, "count": row.gold}] if row.gold else [])
+    # the stock a hearing changes for good: a levelled list in the chest under a global the hearing sets
+    hearing_stock.apply(pid, (people or {}).get("containers", []), ids, problem, REPO)
     for who in st.traders:
         if not any(c.get("who") == who for c in (people or {}).get("containers", [])):
             problem(f"stock: trader row of {who}, who has no merchant chest (no trader-* service in people.jsonl)")

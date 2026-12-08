@@ -149,8 +149,10 @@ general.md's table of dramatic jobs, not scripted.
    the hall is brought for their own hearing alone, so nobody waits about in court. The listener can see both sides,
    and some judgements are doubtful (a rule that goes against the one in the right, a winner helped by whom they
    know). Its `outcome` changes something a player can touch at its end: a valuable put into a locked, owned chest in
-   the winner's house (a container that does not respawn: a trader's merchant chest restocks, so nothing put there
-   stays), and a grudge (`[loser, winner]`, a number a later quest reads) shown in the loser's own telling; it has a
+   the winner's house (a container that does not respawn: a merchant chest restocks, so nothing put there stays), a
+   trader's stock or gold turned on or off for good (`{stock: <trader>, item, count, now: on|off}`, a levelled list in
+   the trader's chest under a global the hearing sets; an `off` count is at most what the trader's stock row holds),
+   and a grudge (`[loser, winner]`, a number a later quest reads) shown in the loser's own telling; it has a
    `topic` named for the thing, what was `decided` (the hall guard tells it), and each party's `won`, `told` (the
    town's telling) and `own` (their own). Its items are the game's or ours: the scenes load after no other mod. A hostile place, where nobody can be spoken to, may
    still be heard: an overheard scene (`kind: overheard`, `while`, `within`) holds two of its people at a spot while

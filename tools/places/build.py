@@ -433,6 +433,10 @@ def built_files(pdir: Path, legacy: bool = False) -> dict[str, str]:
         rel = str(p.relative_to(pdir))
         if p.is_file() and (built_name(rel) or (legacy and (p.name.endswith(CHECK_ONLY_SUFFIX) or rel in ONCE_BUILT))):
             out[rel] = hashlib.sha256(p.read_bytes()).hexdigest()
+    # the stock a hearing changes, read from the place's scenes (tools/places/stock/hearing_stock.py): only where there is any
+    from tools.places.stock import hearing_stock
+    if pdir.parent.name == "places" and (h := hearing_stock.digest(pdir.name, pdir.parents[2])):
+        out[hearing_stock.BUILT_NAME] = h
     return out
 
 

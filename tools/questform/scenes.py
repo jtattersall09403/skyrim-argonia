@@ -286,12 +286,20 @@ def outcome_faults(s: dict, ids: dict) -> list[str]:
     if not str(o.get("topic") or "").strip() or not str(o.get("decided") or "").strip():
         out.append("its outcome names the thing it was about (topic) and says what was decided (decided)")
     fx = o.get("effects") or []
-    touch = [e for e in fx if isinstance(e, dict) and ("put" in e or "take" in e)]
+    touch = [e for e in fx if isinstance(e, dict) and ("put" in e or "take" in e or "stock" in e)]
     if not touch:
-        out.append("its outcome changes something a player can touch (a put or a take): never a number alone")
+        out.append("its outcome changes something a player can touch (a put, a take or a trader's stock): never a number alone")
     for e in fx:
         if not isinstance(e, dict):
-            out.append(f"effect {e!r} is a put, a take or a grudge")
+            out.append(f"effect {e!r} is a put, a take, a stock change or a grudge")
+        elif "stock" in e:
+            if not any(k.startswith(f"cont:{e['stock']}:") for k in ids):
+                out.append(f"effect {e!r}: {e['stock']} has no merchant chest (a trader-* service of the place)")
+            if e.get("now") not in ("on", "off") or not (isinstance(e.get("count"), int) and e["count"] >= 1):
+                out.append(f"effect {e!r}: a stock change is `now: on` or `now: off` with a count of one or more")
+            item = str(e.get("item") or "")
+            if not (item == "item.gold" or item.split(":", 1)[-1] in SCENE_ITEM_PLUGINS):
+                out.append(f"effect {e!r}: the item is of a plugin the scenes load after ({', '.join(SCENE_ITEM_PLUGINS)}), or item.gold")
         elif "put" in e or "take" in e:
             box = e.get("into") if "put" in e else e.get("from")
             if box not in ids:
@@ -305,7 +313,7 @@ def outcome_faults(s: dict, ids: dict) -> list[str]:
             if not (isinstance(e["grudge"], list) and len(e["grudge"]) == 2):
                 out.append(f"effect {e!r}: a grudge is [loser, winner]")
         else:
-            out.append(f"effect {e!r} is a put, a take or a grudge")
+            out.append(f"effect {e!r} is a put, a take, a stock change or a grudge")
     parties = o.get("parties") or []
     if len(parties) != 2 or sum(bool(p.get("won")) for p in parties) != 1:
         out.append("its outcome has two parties, one of whom won")
@@ -372,28 +380,79 @@ def court_form(doc: dict, root: Path = REPO) -> dict | None:
 
 
 STOCK_NAMES = {"item.gold": "Gold", "item.lockpick": "Lockpick"}   # the stock words' items, as the game names them
-_container_names: dict | None = None
+_built: dict | None = None
 
 
-def container_name(form_key: str) -> str | None:
-    """The name the game shows for a container ref of the places' plugin (its base's FULL), read from the built plugin."""
-    global _container_names
-    if _container_names is None:
+def built_places() -> dict:
+    """What the scenes read of the built places' plugin (ARGONIA_PLACES_DIR, else the main tree's): its own containers
+    (name, respawn flag, the forms they hold), refs (their base), globals and levelled lists (their chance-none global),
+    each by its form id in the plugin; `esp` None when there is no built plugin."""
+    global _built
+    if _built is None:
         import os
         import struct
         from tools.navmesh.esm import records, subrecords
         places = Path(os.environ.get("ARGONIA_PLACES_DIR") or Path(os.environ.get("ARGONIA_MAIN", "/home/ubuntu/skyrim-argonia")) / "out/places/plugin")
         esp = places / PLACES_ESP if places.is_dir() else places
-        bases, refs = {}, {}
+        _built = {"esp": esp if esp.exists() else None, "cont": {}, "refs": {}, "glob": set(), "lvli": {}}
         if esp.exists():
-            for r in records(esp, {b"CONT", b"REFR"}, None):
-                d = dict(subrecords(r.data))
-                if r.sig == b"CONT" and b"FULL" in d:
-                    bases[r.fid & 0xFFFFFF] = d[b"FULL"].rstrip(b"\0").decode("cp1252", "replace")
-                elif r.sig == b"REFR" and b"NAME" in d:
-                    refs[r.fid & 0xFFFFFF] = struct.unpack("<I", d[b"NAME"][:4])[0] & 0xFFFFFF
-        _container_names = {f"{rid:06X}:{PLACES_ESP}": bases[b] for rid, b in refs.items() if b in bases}
-    return _container_names.get(form_key)
+            data = esp.read_bytes()[:1 << 20]
+            own = sum(1 for sig, _ in subrecords(data[24:24 + struct.unpack_from("<I", data, 4)[0]]) if sig == b"MAST")
+            mine = lambda fid: fid & 0xFFFFFF if fid >> 24 == own else None   # noqa: E731
+            for r in records(esp, {b"CONT", b"REFR", b"GLOB", b"LVLI"}, None):
+                if (fid := mine(r.fid)) is None:
+                    continue
+                d = list(subrecords(r.data))
+                one = {s: p for s, p in d}
+                if r.sig == b"CONT":
+                    _built["cont"][fid] = {
+                        "name": one[b"FULL"].rstrip(b"\0").decode("cp1252", "replace") if b"FULL" in one else None,
+                        "respawns": bool(one.get(b"DATA", b"\0")[0] & 0x02),
+                        "holds": {mine(struct.unpack_from("<I", p)[0]) for s, p in d if s == b"CNTO"} - {None}}
+                elif r.sig == b"REFR" and b"NAME" in one:
+                    _built["refs"][fid] = mine(struct.unpack_from("<I", one[b"NAME"])[0])
+                elif r.sig == b"GLOB":
+                    _built["glob"].add(fid)
+                elif r.sig == b"LVLI":
+                    _built["lvli"][fid] = mine(struct.unpack_from("<I", one[b"LVLG"])[0]) if b"LVLG" in one else None
+    return _built
+
+
+def container_name(form_key: str) -> str | None:
+    """The name the game shows for a container ref of the places' plugin (its base's FULL), read from the built plugin."""
+    b = built_places()
+    rid = int(form_key.split(":")[0], 16) if form_key.endswith(f":{PLACES_ESP}") else None
+    return (b["cont"].get(b["refs"].get(rid)) or {}).get("name")
+
+
+def built_faults(doc: dict, root: Path = REPO) -> list[str]:
+    """A hearing's lasting outcome proven on the built places' plugin: each put or take is on a container that never
+    respawns (a restock would undo it), and each stock change is a levelled list in its trader's merchant chest under
+    the chance-none global the hearing sets, so it outlasts every restock."""
+    from tools.places.stock import hearing_stock
+    b, place = built_places(), doc["place"]
+    if b["esp"] is None:
+        return [f"{place}: no built places plugin to prove the hearings' outcomes on (build the places first)"]
+    ids, out = formids(place, root), []
+    for s in doc["scenes"]:
+        for e in (s.get("outcome") or {}).get("effects") or []:
+            where = f"{place}/{s['id']}: effect {e!r}"
+            if "put" in e or "take" in e:
+                base = b["refs"].get(ids.get(e.get("into") if "put" in e else e.get("from")))
+                if base not in b["cont"]:
+                    out.append(f"{where}: its container's base is no container of the built places plugin, so it cannot be "
+                               "shown never to respawn")
+                elif b["cont"][base]["respawns"]:
+                    out.append(f"{where}: its container respawns, so the next restock undoes it: change the trader's stock "
+                               "by a `stock` effect instead")
+            elif "stock" in e:
+                lk, gk = hearing_stock.keys(e["stock"], e["item"])
+                chests = [v for k, v in ids.items() if k.startswith(f"cont:{e['stock']}:")]
+                if ids.get(gk) not in b["glob"] or b["lvli"].get(ids.get(lk), -1) != ids.get(gk):
+                    out.append(f"{where}: no levelled list under its chance-none global in the built places plugin (build the place)")
+                elif not any(ids[lk] in (b["cont"].get(c) or {}).get("holds", ()) for c in chests):
+                    out.append(f"{where}: the trader's merchant chest does not hold its levelled list (build the place)")
+    return out
 
 
 def outcome_rows(s: dict, key, place: str) -> tuple[list, list]:
@@ -411,6 +470,10 @@ def outcome_rows(s: dict, key, place: str) -> tuple[list, list]:
                 refs.append(ref)
             res.append({"do": "put_item", "item": e["put"], "count": e["count"], "into": rid} if "put" in e
                        else {"do": "take_from", "item": e["take"], "count": e["count"], "from": rid})
+        elif "stock" in e:
+            from tools.places.stock import hearing_stock
+            res.append({"do": "set_number", "number": key(hearing_stock.keys(e["stock"], e["item"])[1]),
+                        "value": hearing_stock.AFTER[e["now"]]})
         elif "grudge" in e:
             loser, winner = e["grudge"]
             res.append({"do": "set_number", "number": GRUDGE.format(loser=short(loser).lower(), winner=short(winner).lower()), "value": 1})
@@ -581,7 +644,7 @@ def main(argv: list[str]) -> int:
             print(f"{p}: {sum(s['kind'] == 'arrival' for s in ss)} arrival, {sum(s['kind'] == 'town' for s in ss)} town, "
                   f"{sum(s['kind'] == 'hearing' for s in ss)} hearing")
         return 0
-    bad = 0
+    bad = hard = 0
     for p in pl:
         doc = load(p)
         f = faults(doc)
@@ -603,10 +666,14 @@ def main(argv: list[str]) -> int:
             if court:
                 (out_dir / f"{court['quest']['id']}.json").write_text(json.dumps(court, indent=1, ensure_ascii=False) + "\n")
             print(f"scenes {p}: {len(built)} forms in {out_dir}; {len(doc['scenes']) - len(built)} left out")
+            if any(s.get("outcome") for s in built):
+                for x in built_faults(doc):
+                    print(f"SCENE {x}")
+                    hard += 1
         elif cmd == "check":
             bad += len(nv)
             print(f"scenes {p}: {len(doc['scenes'])} scenes, {len(f)} faults, {len(nv)} never")
-    return 1 if bad and cmd == "check" else 0
+    return 1 if (bad and cmd == "check") or hard else 0
 
 
 if __name__ == "__main__":

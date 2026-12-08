@@ -196,7 +196,10 @@ key) is a new row with its reason, named for the place.
 
 **Traders' lists** are fixed: a trader's merchant chest restocks to its own list and nothing else. The gold is the scale's vanilla figure times the place's
 band. The list runs from T1 to the place's ceiling, fewer of each tier upward, within the band's list value. Things
-made here come first and in number; carried-in things are rarer, by road distance.
+made here come first and in number; carried-in things are rarer, by road distance. A line a hall's hearing turns on
+or off (a `stock` effect in the place's scenes file) is not written into the row by hand: the build takes an `off`
+line's count out of the row and puts it, like an `on` line, in a one-entry list at level 1 under a global the hearing
+sets, so the trader's row is written as the stall stands before any hearing.
 
 Price every choice by its **provenance**. Something made here is common. Something carried in counts against the budget at its value times the scale's `cost`, and is stocked at the made-here number times the scale's `count`. The derive's reason gives the distance.
 
@@ -243,7 +246,7 @@ A person's service `detail` copies the place record's promise word for word. Rew
 - Ownership is set wherever people live, so stealing is stealing.
 - A lock is a fixed level, never one that follows the player.
 - An authored container never respawns. Only a trader's merchant chest restocks, and only to its fixed list.
-- No levelled list anywhere, and no never material (decision 0006), judged on our material.
+- No levelled list anywhere but a hearing's one-entry lists at level 1, and no never material (decision 0006), judged on our material.
 
 ## 8. Load, check and iterate
 

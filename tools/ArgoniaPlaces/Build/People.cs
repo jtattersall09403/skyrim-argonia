@@ -169,6 +169,21 @@ static class People
             if (c.TryGetProperty("items", out var list) && list.ValueKind == JsonValueKind.Array)  // a stocked place: its trader row
                 o.Items = new ExtendedList<ContainerEntry>(list.EnumerateArray().Select(e => Stock.Entry(ctx, e)));
             else Flatten(o.Items);
+            // stock a hearing changes for good: a one-entry list at level 1 whose chance of none is a global the hearing
+            // sets, as Skyrim gates Eorlund's Skyforge steel (VendorEorlundSkyforgeSteelSet, CompanionsGearChanceNone)
+            if (c.TryGetProperty("gated", out var gated))
+                foreach (var g in gated.EnumerateArray())
+                {
+                    var gl = g.GetProperty("global");
+                    var glob = new GlobalShort(C.Fk(gl.GetProperty("fk").GetString()!), C.Rel) { EditorID = gl.GetProperty("edid").GetString(), Data = (short)gl.GetProperty("value").GetDouble() };
+                    mod.Globals.Add(glob);
+                    var li = new LeveledItem(C.Fk(g.GetProperty("fk").GetString()!), C.Rel) { EditorID = g.GetProperty("edid").GetString(), Entries = new() };
+                    li.Global.SetTo(glob.FormKey);
+                    li.Entries.Add(new LeveledItemEntry { Data = new LeveledItemEntryData { Level = 1, Count = (short)g.GetProperty("count").GetInt32(), Reference = new FormLink<IItemGetter>(ctx.Link(g.GetProperty("item").GetString()!)) } });
+                    mod.LeveledItems.Add(li);
+                    o.Items ??= new ExtendedList<ContainerEntry>();
+                    o.Items.Add(new ContainerEntry { Item = new ContainerItem { Item = new FormLink<IItemGetter>(li.FormKey), Count = 1 } });
+                }
             ctx.Localize(o);
             mod.Containers.Add(o);
         }
