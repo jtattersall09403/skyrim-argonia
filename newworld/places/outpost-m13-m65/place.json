@@ -510,7 +510,10 @@
   "agent-20261205T221930",
   "agent-20261207T215811",
   "agent-20261207T221024",
-  "agent-20261208T041008"
+  "agent-20261208T041008",
+  "agent-20261208T103212",
+  "agent-20261208T105338",
+  "agent-20261208T110209"
  ],
  "draft": {
   "add": [
@@ -804,6 +807,23 @@
      "outpost-m13-m65.LOOK025PLACE"
     ],
     "why": "the reed bundles lean into one another in the stack the owner laid at the landing, as bundled reed is stacked; seen at eye level from the east, every bundle stands on the ground"
+   },
+   {
+    "check": "scales",
+    "ids": [
+     "Black Marsh.esm:1BEB4D",
+     "Black Marsh.esm:1BECAE"
+    ],
+    "why": "the two hold sacks stand at 0.75 because the owner set them to that size himself (#118 item 13); seen from above beside the barrel, a sack's size",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/outpost-m13-m65/bd0f3e90d86697a1.png"
+   },
+   {
+    "check": "scales",
+    "ids": [
+     "outpost-m13-m65.LOOK001PLACE"
+    ],
+    "why": "the Baan Malur dock piling is used whole as the cook's tall sign post (#108 item 37), so it stands at 1 to carry the mark 3.3 m up; at its docks' 0.41 it would be a knee-high bollard; seen from the jetty it reads as a mooring post",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/outpost-m13-m65/22a82dd413c59801.png"
    }
   ],
   "accepted": [

@@ -15,6 +15,7 @@ A ratchet as edges.py: findings owed when the row came in are listed in scales_o
 from __future__ import annotations
 
 import json
+import re
 import sys
 from collections import Counter
 import hashlib
@@ -95,7 +96,8 @@ def faults(refs: list[dict], bundles: Path | None = None) -> list[str]:
 
 
 def key_of(fault: str) -> str:
-    return f"scale {fault.split()[1]}"
+    m = re.match(r"^piece (.+?) \(", fault)            # an id may hold spaces (Black Marsh.esm:1BEB4D)
+    return f"scale {m.group(1) if m else fault.split()[1]}"
 
 
 def owed(pdir: Path) -> set[str]:
@@ -103,11 +105,38 @@ def owed(pdir: Path) -> set[str]:
     return {json.loads(ln)["key"] for ln in f.read_text().splitlines() if ln.strip()} if f.exists() else set()
 
 
+def accepted_split(found: list[str], pdir: Path) -> tuple[list[str], list[str]]:
+    """(failing, problems): a scale the drafter chose and accepted after looking (place.json `draft.accepted_checks`
+    rows of check `scales`, each naming its piece and the still it was judged from: `python -m tools.places accept`), as
+    an owner's call on a thing's size or a piece used for another thing than its source's (a dock piling made a sign
+    post), no longer fails; a row that is invalid or names no finding now (stale) is a problem."""
+    from tools.places import accept
+    from tools.places.check import WHY_WORDS
+    try:
+        rows = [r for r in ((json.loads((pdir / "place.json").read_text()).get("draft") or {}).get("accepted_checks") or [])
+                if r.get("check") == "scales"]
+    except (OSError, ValueError):
+        rows = []
+    out, problems = list(found), []
+    for r in rows:
+        ids, why = [str(i) for i in (r.get("ids") or [])], str(r.get("why") or "").strip()
+        bad = accept.still_fault(r) or ("" if ids and len(why.split()) >= WHY_WORDS else "no ids or a reason under a sentence")
+        if bad:
+            problems.append(f"accepted entry scales {ids} is invalid: {bad}")
+            continue
+        hit = [f for f in out if key_of(f) in {f"scale {i}" for i in ids}]
+        if not hit:
+            problems.append(f"stale accepted entry scales {ids}: no scale finding names them now; delete it")
+        out = [f for f in out if f not in hit]
+    return out, problems
+
+
 def ratchet(found: list[str], pdir: Path) -> list[str]:
+    found, problems = accepted_split(found, pdir)
     o = owed(pdir)
     if o:
         print(f"  scales (14e): {sum(key_of(f) in o for f in found)} owed finding(s) left in {OWED}")
-    return [f for f in found if key_of(f) not in o]
+    return [f for f in found if key_of(f) not in o] + problems
 
 
 def place_faults(place_id: str, places: Path | None = None, bundles: Path | None = None) -> list[str]:

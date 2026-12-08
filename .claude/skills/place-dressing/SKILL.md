@@ -324,7 +324,8 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
   sign stands on a post of ours from the palette, sunk, beside the door. A blade sign out over the street keeps its
   lowest edge 1.9 m over the ground under it. `draft check` reads all of it from the meshes (`signhang.sign_faults`),
   outside and in every room that holds a sign or banner of ours (a room's walls and floor are its surfaces; the
-  source's own hangings in it are its maker's and are not judged):
+  source's own hangings in it are its maker's and are not judged; a wall-sized static its maker filed as clutter, as a
+  ship's partition wall, is a wall like any other):
   a set whose pieces do not meet, a set touching nothing ("not fixed" within 30 units, "in the air" beyond), a
   blade sign under a walker's head, and a cloth into the ground or through a solid each fail; a finding waiting on a
   call outside the place is owed in its `signs_owed.jsonl` with why.

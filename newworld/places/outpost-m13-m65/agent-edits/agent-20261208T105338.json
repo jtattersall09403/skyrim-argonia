@@ -1,0 +1,266 @@
+{
+ "save_id": "agent-20261208T105338",
+ "place_id": "outpost-m13-m65",
+ "name": "Ashgate: the road verges dressed with marshmerrow every 20 m, the stone hut door given its barrel and firewood (edge check)",
+ "at": "2026-12-08T10:53:38Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK072PLACE",
+    "base": "King of the Murkmire.esp:03A575",
+    "kind": "plant",
+    "pos": [
+     -128567.4,
+     149761.4,
+     703.74
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "marsh growth on the left verge of the road path, so its edge is not bare (edge check: Skyrim has a plant, rock or piece at least every 30 m)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T10:53:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK073PLACE",
+    "base": "King of the Murkmire.esp:03A575",
+    "kind": "plant",
+    "pos": [
+     -129735.6,
+     150233.4,
+     585.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "marsh growth on the left verge of the road path, so its edge is not bare (edge check: Skyrim has a plant, rock or piece at least every 30 m)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T10:53:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK074PLACE",
+    "base": "King of the Murkmire.esp:03A575",
+    "kind": "plant",
+    "pos": [
+     -131033.6,
+     150757.4,
+     445.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "marsh growth on the left verge of the road path, so its edge is not bare (edge check: Skyrim has a plant, rock or piece at least every 30 m)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T10:53:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK075PLACE",
+    "base": "King of the Murkmire.esp:03A575",
+    "kind": "plant",
+    "pos": [
+     -128342.4,
+     150317.6,
+     618.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "marsh growth on the right verge of the road path, so its edge is not bare (edge check: Skyrim has a plant, rock or piece at least every 30 m)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T10:53:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK076PLACE",
+    "base": "King of the Murkmire.esp:03A575",
+    "kind": "plant",
+    "pos": [
+     -129511.0,
+     150789.8,
+     536.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "marsh growth on the right verge of the road path, so its edge is not bare (edge check: Skyrim has a plant, rock or piece at least every 30 m)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T10:53:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK077PLACE",
+    "base": "King of the Murkmire.esp:03A575",
+    "kind": "plant",
+    "pos": [
+     -130809.0,
+     151313.8,
+     414.89
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "marsh growth on the right verge of the road path, so its edge is not bare (edge check: Skyrim has a plant, rock or piece at least every 30 m)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-08T10:53:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK078PLACE",
+    "base": "Skyrim.esm:10C0E3",
+    "kind": "clutter",
+    "pos": [
+     -132014.8,
+     150706.5,
+     389.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "beside the stone hut door, the gang-master keeps his water barrel and firewood by his door (edge check: an apron of 2 to 4 pieces)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-08T10:53:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "outpost-m13-m65.LOOK079PLACE",
+    "base": "Skyrim.esm:0185B5",
+    "kind": "clutter",
+    "pos": [
+     -132254.8,
+     150706.5,
+     377.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "beside the stone hut door, the gang-master keeps his water barrel and firewood by his door (edge check: an apron of 2 to 4 pieces)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-08T10:53:38Z"
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "save_id": "agent-20261208T103226",
+ "place_id": "outpost-m11-m63",
+ "name": "Reed-Sill weir head: the wardens banner rehung flat on its rod let into the pole front (sign check: set apart and off the pole)",
+ "at": "2026-12-08T10:32:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWEIRHEADROD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -106950.03,
+     165977.03,
+     242.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -106950.97,
+     165977.97,
+     242.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "outpost-m11-m63.LOOK076PLACE"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T10:32:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWEIRHEADBANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -106955.3,
+     165982.3,
+     238.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -106953.66,
+     165980.66,
+     241.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T10:32:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWEIRHEADTIEA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -106974.63,
+     165962.22,
+     247.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -106977.04,
+     165964.63,
+     249.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.271,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T10:32:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m11-m63.SIGNWEIRHEADTIEB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -106935.22,
+     166001.63,
+     247.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.213,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -106937.63,
+     166004.04,
+     249.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.7854
+    ],
+    "scale": 0.271,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T10:32:26Z"
+  }
+ ]
+}

@@ -164,3 +164,11 @@ def test_in_a_room_only_our_rows_are_judged_against_every_wall():
     ours[0]["pos"][0] += 12
     got = sh.sign_faults([wall, theirs] + ours, BASES, None, {r["id"] for r in ours})
     assert len(got) == 1 and "not fixed" in got[0] and "src.BANNER" not in got[0]
+
+
+def test_a_wall_sized_static_filed_as_clutter_holds_a_sign_and_a_small_one_does_not(monkeypatch):
+    bases = {**BASES, "pwall": dict(BASES["wall"], type="Static"), "cup": {"edid": "Cup", "model": "cup.nif", "type": "Static"}}
+    assert sh.sign_faults([row("p.WALL", "pwall", [0, 0, 0], "clutter")] + disc_set(), bases, Flat()) == []
+    monkeypatch.setitem(MODELS, "cup.nif", box(-2, 2, -5, 5, 280, 310))
+    got = sh.sign_faults([row("p.CUP", "cup", [0, 0, 0], "clutter")] + disc_set(), bases, Flat())
+    assert len(got) == 1 and "p.CUP" not in got[0]

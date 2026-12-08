@@ -398,6 +398,8 @@ def faults(refs: list[dict], bases: dict) -> list[str]:
 
 
 TOUCH = 3.0          # two meshes meet when their surfaces (sampled 2 apart) come this near: a fixing let into a post
+WALL_SPAN = 128.0     # a static filed as clutter by its folder (a ship's partition wall) spanning this in two of its
+                     # mesh's extents is a wall a sign hangs from, as a building piece is
 FLOAT = 30.0         # a sign farther than this from every surface hangs in the air
 HEAD = 135.0         # a blade sign's lowest edge over the ground under it: a walker (128 tall) and a hand
 GROUND_CLEAR = 4.0   # a banner's sweep kept this far over the ground
@@ -484,12 +486,16 @@ def sign_faults(refs: list[dict], bases: dict, ground, only: set[str] | None = N
     hi_all = np.max([W[r["id"]].reshape(-1, 3).max(0) for r in part], axis=0) + 400
     solids = []
     for r in live:
-        if r["id"] in ids or r.get("kind") not in WALL_KINDS:
+        b = bases.get(r.get("base")) or {}
+        static_clutter = r.get("kind") == "clutter" and b.get("type") in ("Static", "STAT")
+        if r["id"] in ids or (r.get("kind") not in WALL_KINDS and not static_clutter):
             continue
         if not ((lo_all[:2] - 4000 <= r["pos"][:2]) & (r["pos"][:2] <= hi_all[:2] + 4000)).all():
             continue                                   # a wall piece's origin may lie far from its faces
         if (w := _mesh(r, bases)) is not None:
             wl, wh = w.reshape(-1, 3).min(0), w.reshape(-1, 3).max(0)
+            if static_clutter and np.sort(wh - wl)[-2] < WALL_SPAN:
+                continue                               # a small static of a clutter folder: not a wall to hang from
             if (wl <= hi_all).all() and (wh >= lo_all).all():      # its real reach meets the signs'
                 solids.append((r, w, wl, wh))
 

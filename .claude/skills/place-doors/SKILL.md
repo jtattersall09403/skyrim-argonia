@@ -151,7 +151,7 @@ triangles, square on to the door:
 | `sill` / `sunk` | its threshold above or below the floor it is entered from | `seatdoor`; ground crossing the opening is cured by the land brush or by seating the building |
 | `no standing room` | ground or a piece fills the space a person stands in before the door | clear it, or seat the building |
 | `frame empty` | a frame its sources fill with a leaf stands without one, on a building with a room | `restoredoor` |
-| `scale` (draft check 14e, every piece at its source's scale) | a leaf or frame off its source's scale | scale the unit whole, frame and leaf together, never the leaf alone |
+| `scale` (draft check 14e, every piece at its source's scale) | a leaf or frame off its source's scale | scale the unit whole, frame and leaf together, never the leaf alone; a scale chosen on purpose (the owner's, or a piece put to another use than its source's, as a dock piling made a tall sign post) is accepted after looking: `accept <place> --check scales --ids <piece> --why ... --still <png>` |
 | the built `doors` check | a partner that does not lead back, a load door not persistent, no navmesh door link, an arrival off the walking mesh or inside a body | `draft add`, `place-rooms`; the arrival by `place-streets` |
 
 A leaf at the one scale its sources set it at (a Xanmeer's or a keep's great door) is held to its sources' size,

@@ -2454,10 +2454,10 @@ OWED_LISTS = {"footing": "footing_owed.jsonl", "owners": "owners_owed.jsonl"}
 CHECKS_BEFORE_OWED = ("plugin", "seat", "overlap", "doors", "people", "population", "navmesh", "streets", "land", "clear",
                       "services", "nordic", "rulings", "rooms", "levelled", "jail", "primitives", "stock", "promises",
                       "parity", "faces", "wildlife")
-ACCEPTABLE = ("overlap", "doors", "clear", "nordic", "parity", "streets", "footing", "doorfit")   # the checks a drafter may accept a finding of, after looking (doorfit: the draft check's door findings, 14d)
+ACCEPTABLE = ("overlap", "doors", "clear", "nordic", "parity", "streets", "footing", "doorfit", "scales")   # the checks a drafter may accept a finding of, after looking (doorfit: the draft check's door findings, 14d)
 ACCEPT_ONLY = {"streets": re.compile(r"A\d ")}   # of these checks, only the findings this matches: the approach rows (approach.py)
-WITH_STILL = ("footing", "doorfit")   # of these checks, an accepted row names the still it was judged from (`still`: a file)
-OWN_READER = ("spacing", "life", "doorfit")   # accepted rows another tool reads itself (spacing.py, life.py, draft/doors.py): not this check's
+WITH_STILL = ("footing", "doorfit", "scales")   # of these checks, an accepted row names the still it was judged from (`still`: a file)
+OWN_READER = ("spacing", "life", "doorfit", "scales")   # accepted rows another tool reads itself (spacing.py, life.py, draft/doors.py, draft/scales.py): not this check's
 WHY_WORDS = 6                                           # an accepted finding's reason is at least a sentence
 
 

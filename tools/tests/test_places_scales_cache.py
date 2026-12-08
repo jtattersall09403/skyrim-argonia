@@ -16,3 +16,21 @@ def test_the_index_cache_follows_the_refs_files(tmp_path, monkeypatch):
         S._BY_BASE.clear()
         assert S.source_scale("B", tmp_path / "b") == want
     assert len(list((tmp_path / "cache").glob("scales-*.json"))) == 1
+
+
+def test_a_scale_accepted_after_looking_no_longer_fails_and_a_stale_row_does(tmp_path, monkeypatch):
+    from tools.places import accept
+    monkeypatch.setattr(accept, "STILLS", tmp_path / "stills")
+    still = tmp_path / "stills" / "p" / "a.png"
+    still.parent.mkdir(parents=True)
+    still.write_bytes(b"png")
+    found = ["piece Black Marsh.esm:1BEB4D (Skyrim.esm:097F54): scale 0.75, its source ref Black Marsh.esm:1BEB4D stands at 0.69",
+             "piece p.POST (K:1): added building at scale 1, the sources place its base at 0.41 x2"]
+    assert S.key_of(found[0]) == "scale Black Marsh.esm:1BEB4D"
+    row = {"check": "scales", "ids": ["Black Marsh.esm:1BEB4D"], "still": str(still),
+           "why": "the owner set the two sacks to this size himself, so it stays"}
+    (tmp_path / "place.json").write_text(json.dumps({"draft": {"accepted_checks": [row]}}))
+    assert S.ratchet(found, tmp_path) == found[1:]
+    (tmp_path / "place.json").write_text(json.dumps({"draft": {"accepted_checks": [dict(row, ids=["p.GONE"])]}}))
+    got = S.ratchet(found, tmp_path)
+    assert found[0] in got and any("stale accepted entry scales" in f for f in got)

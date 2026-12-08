@@ -36,6 +36,12 @@ summary: dict = {}       # the last check's measures (patches, streets, aligned 
 DOOR_REACH = 160.0
 
 
+
+def door_end(d: dict, ends: dict):
+    """Where a path ends at a door: paths name a carried door by its source id and an added one by its own, and a door
+    added by hand keeps its own name there when its row is later given the source ref it was carried from."""
+    return ends.get(d.get("src")) if d.get("src") in ends else ends.get(d["id"])
+
 def trainer_faults(folk: list[dict]) -> list[str]:
     """Each trainer give read as the build reads it (tools.places.people.trainer_of): a skill it cannot read stops the
     place's plan in the deploy, so the draft check names it first."""
@@ -254,7 +260,7 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
         ends.setdefault(p.get("to"), p["points"][-1])
     reached = set()
     for d in doors:
-        p = ends.get(d.get("src") or d["id"])
+        p = door_end(d, ends)
         if p is None or dist_to_paths(p, paths) > DOOR_REACH:
             bad.append(f"door {d['id']} reached by no path")
         else:

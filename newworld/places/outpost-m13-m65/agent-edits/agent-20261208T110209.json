@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261208T110209",
+ "place_id": "outpost-m13-m65",
+ "name": "Ashgate: the stone hut door gets its barrel and firewood either side, off the lane end (edge check: apron)",
+ "at": "2026-12-08T11:02:09Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK078PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -132014.8,
+     150706.5,
+     389.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -131899.8,
+     150660.5,
+     389.13
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T11:02:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.LOOK079PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -132254.8,
+     150706.5,
+     377.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -132369.8,
+     150660.5,
+     377.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T11:02:09Z"
+  }
+ ]
+}

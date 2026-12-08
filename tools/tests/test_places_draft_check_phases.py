@@ -17,3 +17,11 @@ def test_no_build_stops_after_the_fast_phase():
     built = []
     bad, phase = dc.phases("p", no_build=True, fast=lambda p: [], built=lambda p: built.append(p) or [])
     assert phase == "fast" and bad == [] and built == []
+
+
+def test_a_path_reaches_a_door_by_its_source_id_or_its_own():
+    ends = {"S:1": [0, 0], "p.ADDED": [5, 5]}
+    assert dc.door_end({"id": "p.X", "src": "S:1"}, ends) == [0, 0]
+    assert dc.door_end({"id": "p.ADDED", "src": "S:9"}, ends) == [5, 5]
+    assert dc.door_end({"id": "p.ADDED"}, ends) == [5, 5]
+    assert dc.door_end({"id": "p.NONE", "src": "S:9"}, ends) is None
