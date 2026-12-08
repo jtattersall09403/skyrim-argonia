@@ -2218,6 +2218,28 @@ def asset_resolver(shared: dict):
     return shared["assets"]
 
 
+def _makers_door(ctx, rid: str) -> bool:
+    """Whether the place's door `rid` is its maker's leaf at its maker's scale (draft/doors.py makers_scale)."""
+    from tools.places.draft import doors as D
+    pid = ctx.get("place_id")
+    if not pid:
+        return False
+    memo = ctx.setdefault("_makers_doors", {})
+    if rid not in memo:
+        for sp in D.spaces_of(pid):
+            key = ("space", sp)
+            if key not in memo:
+                memo[key] = D.place_inputs(pid, space=sp)
+            refs, bases, _ = memo[key]
+            d = next((r for r in refs if r.get("id") == rid), None)
+            if d is not None:
+                memo[rid] = D.makers_scale(d, refs, bases)
+                break
+        else:
+            memo[rid] = False
+    return memo[rid]
+
+
 def check_parity(ctx) -> list[str]:
     """What the studio shows is what the game shows. Every row the studio draws has a built reference, shown at the
     game's start exactly when the studio's start state shows it (a parent no state of ours names hides nothing); its
@@ -2271,6 +2293,8 @@ def check_parity(ctx) -> list[str]:
             bad.append(f"{rid}: a load door ({got.get('base_edid')}) with no teleport: it opens nowhere")
         lo, hi = SCALE_USED.get(got.get("base_type"), SCALE_ANY)
         sc = float(got.get("scale") or 1.0)
+        if not lo <= sc <= hi and got.get("base_type") == "DOOR" and _makers_door(ctx, rid):
+            continue    # a door at its maker's scale (place-doors): in scale by definition
         if not lo <= sc <= hi:
             bad.append(f"{rid}: scale {sc:g} is outside {lo:g} to {hi:g} for a {got.get('base_type')}")
     bad += _parity_footing(ctx, built, rows)

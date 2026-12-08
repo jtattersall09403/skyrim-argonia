@@ -70,7 +70,10 @@ King of the Murkmire's mud hut doorways are King of the Murkmire's.
    where it was while that still stands out in front of the leaf (a leaf put back deeper in its arch, as a ruin door
    on a vestibule's back wall), so one stepping out lands on the street, never inside the arch; a leaf brought out past
    its arrival takes it along the floor. The draft check fails a step-out point within a body's radius of its frame's
-   front. Nothing
+   front, and an owed row never holds that finding: the walking mesh in an arch is an island, and the rooms behind
+   the door are cut off with it. Set the step-out point out on the street, a body clear of the frame's front, and its
+   room's door's landing with it. A door its maker sets at its own scale is in scale, however far from a town door's
+   (the plugin's parity check reads it so). Nothing
    points at the source's interior. A door with no frame its maker fills takes its own source row's leaf at its
    source's scale where it stands (a room's inner door, a ship's hatch, a Xanmeer's great door, a cave mouth). The
    draft check fails a door whose room's door does not lead back to it.
@@ -151,7 +154,9 @@ inner door, a strongroom):
 `draft check` (and so `make land` and `tooling/check_my_place.sh`) runs the one door check,
 `python3 -m tools.places.draft.doors <place>`, and the built check reads its other half from the game files
 (`check <place> --only doors`); `look <place> doors [<door>]` reads one door with every number and
-the move that cures it. Every door of every space is read, outside and in, from the leaf's and the surround's
+the move that cures it. A change that moves, swaps or restores a door runs the built check on its place before it
+lands (`tooling/job_guard.sh run <name> -- tooling/check_my_place.sh <place>`): where a door links to the walking
+mesh, and whether its rooms' people can reach it, show only there. Every door of every space is read, outside and in, from the leaf's and the surround's
 triangles, square on to the door. A door mesh that carries its own porch or cave mouth (taller than any leaf, more
 than 160 deep front to back, at its maker's scale, as Black Marsh's mossy cave door) is its own frame, eave and
 opening: its size, outline and head are never findings. A building owner's sign or banner, with its rod and ties,

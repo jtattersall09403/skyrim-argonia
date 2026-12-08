@@ -685,6 +685,21 @@ def maker_src(d: dict, refs: list[dict], bases: dict, bundles: Path | None = Non
             return next(iter(own["srcs"].values()))
     return None
 
+def makers_scale(d: dict, refs: list[dict], bases: dict) -> bool:
+    """Whether a leaf stands at its maker's scale: its own source row's (a carried door, a cave mouth), the source door
+    its maker sets on its frame's way through (a tower's back wall), or the leaf its frame's maker sets in it. Such a
+    door is in scale by definition, however far its maker's size is from a town door's."""
+    def near(a, b, tol=0.03):
+        return abs(float(a) - float(b)) <= tol
+    own = own_leaf(d) if d.get("src") else None
+    if own and own["base"] == d.get("base") and near(own["scale"], d.get("scale") or 1.0):
+        return True
+    if maker_src(d, refs, bases):
+        return True
+    fr = frame_of(d, refs, bases)
+    sl = source_leaf(fr) if fr else None
+    return bool(sl and sl["base"] == d.get("base") and near(sl["scale"], d.get("scale") or 1.0))
+
 # A frame we added (no source leaf of its own) takes the leaf its maker sets in that kind of frame where the maker set
 # more than one: Black Marsh's mud dwelling entrance holds its Nordic ruin door ten times and Solitude's house door
 # seven; the owner chose Solitude's (2026-12-08).
@@ -1192,9 +1207,12 @@ def owed_split(found: list[str], pdir: Path) -> tuple[list[str], list[str]]:
     """(failing, owed): a finding of a door a fault row holds open is owed to that row."""
     o = owed(pdir)
     bad, held = [], []
-    for f in found:
-        (held if door_of(f) in o else bad).append(f)
+    for f in found:     # a step-out point in its arch strands the rooms behind it: never held, whatever is owed
+        (held if door_of(f) in o and not any(w in f for w in NEVER_OWED) else bad).append(f)
     return bad, held
+
+
+NEVER_OWED = ("step-out point", "lands on an island", "does not lead back")
 
 
 def door_of(finding: str) -> str | None:

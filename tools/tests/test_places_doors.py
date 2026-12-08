@@ -662,3 +662,16 @@ def test_a_makers_door_at_another_size_than_its_source_is_read_against_it_in_pro
     f = "headroom 96 on the way in, under a person's 128 (limit 101)"
     assert doors.as_source(f, ours, None, src, None, ours["height"] / src["height"])
     assert not doors.as_source(f, dict(ours, headroom=60.0), None, src, None, ours["height"] / src["height"])
+
+
+def test_a_step_out_point_in_its_arch_is_never_held_as_owed(tmp_path, monkeypatch):
+    monkeypatch.setattr(doors, "owed", lambda pdir: {"helstrom.D": {"fault": "F057"}})
+    f = "door helstrom.D (in exterior): its step-out point [0, 0, 0] stands 3 short of clear of its frame"
+    g = "door helstrom.D (in exterior): proud of its wall: its face 40 out"
+    bad, held = doors.owed_split([f, g], tmp_path)
+    assert bad == [f] and held == [g]
+
+
+def test_a_door_at_its_makers_scale_is_in_scale(monkeypatch):
+    monkeypatch.setattr(doors, "own_leaf", lambda d, b=None: {"base": "cave", "scale": 1.7})
+    assert doors.makers_scale({"id": "d", "src": "S:1", "base": "cave", "scale": 1.7, "pos": [0, 0, 0]}, [], {})

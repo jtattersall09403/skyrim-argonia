@@ -2589,20 +2589,6 @@
    {
     "check": "parity",
     "ids": [
-     "helstrom.MT324MXKNWQTPDSJGTX1NYA46B"
-    ],
-    "why": "the tree-minders' hall is a cave mouth: this door is the source's cave-mouth door, scaled to fill the cave's mouth as the source set it; it reads as the hall's mouth, not as a house door"
-   },
-   {
-    "check": "parity",
-    "ids": [
-     "helstrom.BEYD4B38BPBT4FQSB7KS4W1SW4"
-    ],
-    "why": "the tree-minders' hall is a cave mouth: this door is the source's cave-mouth door, scaled to fill the cave's mouth as the source set it; it reads as the hall's mouth, not as a house door"
-   },
-   {
-    "check": "parity",
-    "ids": [
      "helstrom.TP78Z1NVDQ8JRJP893FR8G52S8"
     ],
     "why": "the Xanmeer's stone door stands against the pyramid's face, where the check's box test of a building misses the pyramid's sloping steps; looked at from the south-east (at, 2026-12-02)"
