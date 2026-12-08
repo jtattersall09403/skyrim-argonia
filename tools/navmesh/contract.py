@@ -143,11 +143,15 @@ def _clip(poly, a, b):
 
 
 def _z_at(tri, x, y):
+    """The triangle's plane height at (x, y), by Cramer's rule in plain floats: a numpy solve a call took 18 s of the
+    1.3 million a Helstrom check makes (2026-12-08)."""
     a, b, c = tri
-    m = np.array([[b[0] - a[0], c[0] - a[0]], [b[1] - a[1], c[1] - a[1]]], float)
-    if abs(np.linalg.det(m)) < 1e-9:
+    m00, m01, m10, m11 = float(b[0] - a[0]), float(c[0] - a[0]), float(b[1] - a[1]), float(c[1] - a[1])
+    det = m00 * m11 - m01 * m10
+    if abs(det) < 1e-9:
         return float((a[2] + b[2] + c[2]) / 3)
-    u, v = np.linalg.solve(m, [x - a[0], y - a[1]])
+    rx, ry = float(x - a[0]), float(y - a[1])
+    u, v = (rx * m11 - m01 * ry) / det, (m00 * ry - m10 * rx) / det
     return float(a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2]))
 
 
@@ -185,8 +189,9 @@ def stacked(navs: dict) -> list[str]:
         for a in range(len(dry) - 1):
             hit = np.flatnonzero((lo[a + 1:, 0] < hi[a, 0]) & (hi[a + 1:, 0] > lo[a, 0])
                                  & (lo[a + 1:, 1] < hi[a, 1]) & (hi[a + 1:, 1] > lo[a, 1])) + a + 1
+            ta = tuple(tuple(map(float, p)) for p in c[a])   # plain floats: numpy scalars cost the loop its time
             for b in hit:
-                g = _overlap_gap(tuple(c[a]), tuple(c[b]))
+                g = _overlap_gap(ta, tuple(tuple(map(float, p)) for p in c[b]))
                 if g is not None and g < STACK_GAP:
                     bad.append(f"{n.fk}: tris {int(dry[a])} and {int(dry[b])} overlap in plan with only {g:.0f} units "
                                f"between them (an actor cannot stand between; limit {STACK_GAP:.0f})")

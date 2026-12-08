@@ -75,3 +75,18 @@ def test_unreachable_ground_fails_only_where_the_place_stands_something_on_it():
     assert len(bad) == 1 and "a placement on unreachable ground" in bad[0] and len(notes) == 1
     bad, _ = K.split_and_stack("w", two_pieces("w"), {2: "stop p.cook at [550, 30]"})
     assert "stop p.cook at [550, 30]" in bad[0]   # the finding names what stands there, and where
+
+
+def test_a_planes_height_by_cramers_rule_is_numpys_solve():
+    """2026-12-08: a numpy solve a point took 18 s of Helstrom's navmesh check; the plain-float rule gives the same."""
+    import numpy as np
+    from tools.navmesh import contract as K
+    rng = np.random.default_rng(3)
+    for _ in range(200):
+        tri = rng.uniform(-5000, 5000, (3, 3))
+        x, y = rng.uniform(-5000, 5000, 2)
+        a, b, c = tri
+        m = np.array([[b[0] - a[0], c[0] - a[0]], [b[1] - a[1], c[1] - a[1]]])
+        u, v = np.linalg.solve(m, [x - a[0], y - a[1]])
+        want = a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2])
+        assert abs(K._z_at(tuple(map(tuple, tri)), x, y) - want) <= 1e-6 * max(1.0, abs(want))
