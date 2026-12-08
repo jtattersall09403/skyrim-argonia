@@ -130,7 +130,9 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
     owed in a road or walk without its reason (`place-streets`), and no note the owner submitted still open past its
     answer time (`place-change`). A check stands for the files it was built from, by content: one another tree
     built from identical files counts. Make the place and check it in your own worktree with `tooling/check_my_place.sh <place_id>`
-    (under job_guard): it prints the table the game files are judged on, and every row must be ok.
+    (under job_guard): it prints the table the game files are judged on, and every row must be ok. When the game
+    files cannot be made from your files (a failed write, as when two rows share one form id), it says so, checks
+    nothing and stamps nothing: cure the build first, then run it again.
     The place goes to `place-people`.
 14. The walk in the game (`place-walk`), the place's tree laid by the bench: its faults come back here and are
     mended by the table below, each re-checked by a still from each stand it was judged from, until a walk is clean; after the deploy, one whole walk.

@@ -235,6 +235,7 @@ def main(argv: list[str]) -> int:
         return 0
     rc, levelled = bring_level(ids)
     if rc:
+        print(f"refresh: the build failed (rc {rc}, bringing level with the world); nothing checked", file=sys.stderr)
         return rc
     if levelled:
         print(f"refresh: brought level with the world: {' '.join(levelled)}; commit the place files the clearance "

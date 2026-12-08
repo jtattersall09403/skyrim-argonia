@@ -1732,7 +1732,7 @@ def _hand(sc, verb, args, sess) -> list[dict]:
             raise ValueError('duplicate needs --why "<why this copy is here>": a copy never carries the original\'s reason')
         dx, dy = (float(pos[1]), float(pos[2])) if len(pos) > 2 else (256.0, 0.0)
         n = next_n(sc, sess, "")
-        new = hands.duplicate_rows(sc, rows, dx, dy, why, lambda i: f"{sc.place_id}.LOOK{n:03d}{i:04d}")
+        new = hands.duplicate_rows(sc, rows, dx, dy, why, lambda i: f"{look_stem(sc, n)}{i:04d}")
         ops = [{"op": "ref.add", "space": "exterior", "call": "fault", "ref": nr} for nr in new]
         if ops:
             ops[0]["_seats"] = [nr["seat"] for nr in new][:8]
@@ -1827,6 +1827,32 @@ def relit(sc, kept: list[dict], lit: dict) -> list[dict]:
     return []
 
 
+_TAG: list = []
+
+
+def lane_tag() -> str:
+    """Two letters of the branch the look runs on (ARGONIA_LANE overrides), so two lanes' new pieces never share an id:
+    each numbers its own from 1, and two had both minted helstrom.LOOK123PLACE, one form id for two records
+    (2026-12-08). The main tree and the studio (no lane) mint without one."""
+    if not _TAG:
+        import hashlib
+        import subprocess
+        br = os.environ.get("ARGONIA_LANE") or subprocess.run(
+            ["git", "-C", str(Path(__file__).resolve().parents[3]), "rev-parse", "--abbrev-ref", "HEAD"],
+            capture_output=True, text=True).stdout.strip()
+        if br in ("", "HEAD", "main"):
+            _TAG.append("")
+        else:
+            h = int(hashlib.sha1(br.encode()).hexdigest(), 16)
+            _TAG.append("".join("ABCDEFGHJKMNPQRSTVWXYZ"[(h >> (5 * i)) % 22] for i in range(2)))
+    return _TAG[0]
+
+
+def look_stem(sc, n: int) -> str:
+    """A hand-made piece's id stem: the place, LOOK, the session's number and the lane's tag."""
+    return f"{sc.place_id}.LOOK{n:03d}{lane_tag()}"
+
+
 def next_n(sc, sess, suffix: str) -> int:
     """The session's next hand number whose LOOK id is free in the place. The counter restarts with each session
     while the rows an earlier session committed keep their ids, so a number already taken is skipped, in any space
@@ -1844,7 +1870,7 @@ def next_n(sc, sess, suffix: str) -> int:
         taken |= set(re.findall(r'"id":\s*"([^"]+)"', f.read_text(encoding="utf-8")))
     while True:
         sess["n"] = sess.get("n", 0) + 1
-        stem = f"{sc.place_id}.LOOK{sess['n']:03d}"
+        stem = look_stem(sc, sess["n"])
         if not any(t == stem + suffix or (not suffix and t.startswith(stem)) for t in taken):
             return sess["n"]
 
@@ -2105,7 +2131,7 @@ def _place(sc, pos, o, sess) -> list[dict]:
     # an effect (smoke, a fire's flames) is `other` as the extractor files it (Extractor.KindOfBase), never a solid
     own = "other" if model.startswith("effects/") or model.rsplit("/", 1)[-1].startswith("fx") else b.get("kind")
     next_n(sc, sess, "PLACE")
-    row = {"id": f"{sc.place_id}.LOOK{sess['n']:03d}PLACE", "base": pos[0], "kind": o.get("kind") or own or "static",
+    row = {"id": f"{look_stem(sc, sess['n'])}PLACE", "base": pos[0], "kind": o.get("kind") or own or "static",
            "pos": [round(xyz[0], 2), round(xyz[1], 2), round(z, 2)],
            "rot": [0.0, 0.0, round(math.radians(float(o.get("rot") or 0.0)), 5)], "scale": float(o.get("scale") or _source_scale(pos[0])), "layer": "place",
            "flags": [], "seat": seat, "why": why, "tier": "AGENT_INVENTED"}
@@ -2326,7 +2352,7 @@ def _flush(sc, pos, o, sess) -> list[dict]:
     model = str(b.get("model") or "").replace("\\", "/").lower()
     own = "other" if model.startswith("effects/") or model.rsplit("/", 1)[-1].startswith("fx") else b.get("kind")
     next_n(sc, sess, "FLUSH")
-    row = {"id": f"{sc.place_id}.LOOK{sess['n']:03d}FLUSH", "base": base, "kind": own or "static",
+    row = {"id": f"{look_stem(sc, sess['n'])}FLUSH", "base": base, "kind": own or "static",
            "pos": got["pos"], "rot": got["rot"], "scale": got["scale"], "layer": "place", "flags": [],
            "seat": {"mode": "free", "dz": 0.0}, "why": why, "tier": "AGENT_INVENTED"}
     from tools.places.light_pairs import light_row
@@ -2345,7 +2371,7 @@ def _steps(sc, pos, o, sess) -> list[dict]:
     deck = hands.deck_of(sc, frm, at)
     next_n(sc, sess, "STEPS")
     why = str(o.get("why") or f"steps from {frm['name']} down to {to['name']}")
-    got = hands.lay_steps(sc, deck, at, f"{sc.place_id}.LOOK{sess['n']:03d}STEPS", why)
+    got = hands.lay_steps(sc, deck, at, f"{look_stem(sc, sess['n'])}STEPS", why)
     return [{"op": "ref.add", "space": "exterior", "call": "fault", "ref": got["row"],
              "_flight": {k: got[k] for k in ("edid", "top", "foot", "base")} | {"from_deck": deck["id"]}}]
 

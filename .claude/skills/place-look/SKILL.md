@@ -144,7 +144,9 @@ how to tell the viewer from a real fault in one step; a question marked for the 
    `restore` it; `undo` takes back a stroke.
 5. `look commit -m "<why>"` writes the session into the place files as the agent's draft edits
    (`agent-edits/<save_id>.json`), never over a row of an owner's finalised save (those strokes are listed in
-   `left_for_owner`). Commit the place files by path.
+   `left_for_owner`). A new piece's id carries the lane's two-letter tag after its number (`helstrom.LOOK123KQPLACE`),
+   so two lanes working one place never mint the same form id; never write a LOOK id by hand. Commit the place files
+   by path.
 
 A door is read, seated and restored by its own verbs, each a hand of [place-doors](../place-doors/SKILL.md):
 `doors [<door> ...]` reads each door of the space (outside or in a room) as the door check does, with every number,

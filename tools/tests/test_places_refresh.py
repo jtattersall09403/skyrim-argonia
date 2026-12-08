@@ -172,6 +172,17 @@ def test_the_agents_command_takes_the_shared_tests_refresh():
     assert "tools.places refresh" in s and "tools.places build" not in s
 
 
+def test_the_agents_check_refuses_when_its_build_failed():
+    """A failed plugin write left the shards of an older build; check_my_place read them and judged the wrong files."""
+    from pathlib import Path
+    s = (Path(__file__).resolve().parents[2] / "tooling/check_my_place.sh").read_text()
+    build = s.index('grep -q "refresh: the build failed"')
+    assert build < s.index("tools.places.verdicts") and build < s.index("place_stamp.py write")
+    assert "exit 1" in s[build:s.index("tools.places.verdicts")]
+    r = (Path(__file__).resolve().parents[2] / "tools/places/refresh.py").read_text()
+    assert r.count("refresh: the build failed") == 2      # the plugin write and the bringing level both say it
+
+
 def test_a_kept_red_check_of_old_code_does_not_stand_either(tmp_path, monkeypatch):
     """The refresh found Reed-Sill's red current through a check kept by content (checks/<key>.json)."""
     import json
