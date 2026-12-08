@@ -123,19 +123,21 @@ choir carrying the call slowly, a deep conch answering; low bowed strings and th
 grows a little; the rainforest kept only in a soft seed rattle; about 1 min 40 s, ending on the call's last note over
 the drone.
 
-**Made.** Six takes (Lyria 3.5, $0.60): four of the choir-led brief and two of a second brief led by the conch and
-bowed strings, which came out brighter and failed six and seven of the measures, so both tracks use the choir-led
-brief. Kept by `hall.py fit` against Helstrom's piece (factor off target, 1 on it):
+**Made.** Fourteen takes over three rounds (Lyria 3.5, $1.40): the choir-led brief; a brief led by the conch and
+bowed strings, which came out brighter and failed six and seven of the measures; and the choir-led brief with
+Helstrom's key stated outright (the notes of B flat major centred on G) and an even level asked for. Each track's
+take is kept by `hall.py fit` against Helstrom's piece (factor off target, 1 on it):
 
-| Piece | Take | Length | Loudness range | Brightness | Onsets | Percussive | High register | Bass share | Mode | Tonal distance | Fails |
+| Piece | Take (round) | Length | Loudness range | Brightness | Onsets | Percussive | High register | Bass share | Mode | Tonal distance | Misses |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| hall-helstrom-1 | t1 | 1.09 | 1.67 | 1.16 | 0.88 | 0.99 | 0.95 | 0.66 | minor | 0.485 | loudness range, tonal distance |
-| hall-helstrom-2 | t1 | 1.01 | 1.29 | 1.19 | 0.96 | 0.83 | 1.27 | 0.68 | minor | 0.563 | tonal distance |
+| hall-helstrom-1 | t6 (3) | 1.11 | 0.70 | 1.06 | 0.75 | 0.51 | 0.94 | 0.73 | minor | 0.417 | percussive: 0.51 of the target (about 0.16 against 0.32) |
+| hall-helstrom-2 | t1 (1) | 1.01 | 1.29 | 1.19 | 0.96 | 0.83 | 1.27 | 0.68 | minor | 0.563 | tonal distance: 0.563 against at most 0.45 |
 
-Both sit on the hall relationship in length, register, density, drums and mode. Neither is as close to Helstrom's
-piece in key as Skyrim's halls are to their town's minor tracks (0.29 to 0.34): they are further off it (0.49, 0.56),
-which a fresh round could chase; the first also swings a little more than the target (6.5 LU against 3.9). The two
-lie 0.14 apart, against 0.26 between Skyrim's two hall tracks.
+Both sit on the hall relationship in length, register and mode. The first track's key now matches (0.42), but its
+drums are half as present as the halls'; every take that came nearer in key lost drums (round 3: 0.49 and 0.58 of the
+target). The second track stopped after three rounds on tonal distance: its takes measured 0.563, 0.549 and 0.605
+from Helstrom's piece, against Skyrim's halls' 0.29 to 0.34 from their town's minor tracks; stating the key in the
+brief did not bring it nearer.
 
 ## 4. Tavern music
 
@@ -200,14 +202,17 @@ late-night song); each close and dry, near mono, steady, about 2 min 5 s, built 
 the gap). A city's lodges take pieces made from the city's piece; a town's or village's lodges share their region's
 pieces made from the region's town piece, as the town pieces are shared.
 
-**Made.** Six takes (Lyria 3.5, $0.60), two a piece, kept by `hall.py fit --kind tavern` against Helstrom's piece (factor off target, 1 on it):
+**Made.** Seventeen takes over three rounds (Lyria 3.5; one declined by the model's content checker), kept by
+`hall.py fit --kind tavern` against Helstrom's piece (factor off target, 1 on it):
 
-| Piece | Lead | Take | Length | Loudness range | Brightness | Onsets | Percussive | Width | Tonal distance | Fails |
+| Piece | Lead | Take (round) | Length | Loudness range | Brightness | Onsets | Percussive | Width | Tonal distance | Misses |
 |---|---|---|---|---|---|---|---|---|---|---|
-| tavern-helstrom-1 | bow-harp | t2 | 0.99 | 0.93 | 1.10 | 1.20 | 0.71 | 0.71 | 0.389 | none |
-| tavern-helstrom-2 | frog pipes | t2 | 1.03 | 0.97 | 1.40 | 1.30 | 0.24 | 1.84 | 0.302 | percussive, width |
-| tavern-helstrom-3 | voices | t1 | 1.00 | 2.44 | 0.61 | 1.09 | 0.79 | 0.91 | 0.403 | loudness range, brightness |
+| tavern-helstrom-1 | bow-harp | t2 (1) | 0.99 | 0.93 | 1.10 | 1.20 | 0.71 | 0.71 | 0.389 | none |
+| tavern-helstrom-2 | frog pipes | t3 (2) | 1.02 | 1.36 | 1.27 | 1.26 | 0.71 | 0.59 | 0.508 | width: 0.59 of the target (0.047 against 0.08, narrower than the least 0.053); tonal distance 0.508 against at most 0.45 |
+| tavern-helstrom-3 | voices | t4 (2) | 0.96 | 1.47 | 0.84 | 0.90 | 1.00 | 0.74 | 0.480 | tonal distance: 0.480 against at most 0.45 |
 
-The bow-harp dance passes every measure. The frog-pipe piece has a quarter of the target's percussion and nearly
-twice its width (its other take failed three measures); the late-night song swings more than the target and is
-darker. Each is the nearer of its two takes.
+The bow-harp dance passes every measure. The frog-pipe piece, briefed for more hand percussion and a narrow band,
+came out with its percussion on target but a little narrower than Skyrim's taverns, and its key further from
+Helstrom's than theirs from their town's; the third round, in Helstrom's key, swung more and lost percussion. The
+late-night song misses only the key; its third-round take in Helstrom's key swung more and lost
+percussion (the other take of that round was declined by the content checker). Each track stopped after three rounds.

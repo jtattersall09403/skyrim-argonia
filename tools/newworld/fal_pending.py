@@ -163,6 +163,8 @@ def hall_pick(p, ms, tks, t):
     fits = {}
     for tk in tks:
         f = t / f"{p['id']}-{tk}.mp3"
+        if not f.exists() and s3("cp", ROUND + f.name, str(f)).returncode:   # measured before: the cache skipped the fetch
+            sys.exit(f"{p['id']} {tk}: not in the bucket")
         r = subprocess.run([str(py), "-m", "tools.newworld.music.hall", "fit", "--kind", p["role"].split()[0], str(f), str(town)], cwd=REPO,
                            capture_output=True, text=True)
         fits[tk] = json.loads(r.stdout)

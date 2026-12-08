@@ -1,5 +1,5 @@
 {
-  "about": "Generation manifest: piece -> take -> fal request id (google/lyria-3.5, $0.10 per generation, 2026-11-12). A restart reads results by request id and never resubmits. Audio is never committed; kept files live at s3://argonia-private-050977237313/nw/music/. sting-levelup's generated takes were rejected (owner, 2026-11-12); the 8 s Overture excerpts were rejected too; round 4 (8 takes, $0.80, nw/music/round4/) was briefed as one swell into an arrival and measured against two tests (phrase start, rise): t5 and t6 passed, t5 is kept; the kept take t9 is in the bucket at nw/music/round3/sting-levelup-t9-rejected.mp3. sting-levelup r4-t5 is approved (owner, 2026-11-12). music-levelup: the Overture excerpt (1:59.6-2:18.6) was rejected (owner, 2026-11-12: too loud and dramatic); round 5 (12 takes, $1.20, one declined by the content checker) was briefed from Skyrim's measured level-up traits; t8, t10, t11 passed; t8 is kept (ours/music-levelup.mp3, a 19 s cut); the passing cuts are at nw/music/round5/. Round 6 (2026-11-29, #108): the city and town pieces, takes in nw/music/round6/; made and picked by tools/newworld/fal_pending.py. Hall music (2026-12-07): hall-helstrom-1 and -2 t1, t2 from one prompt (the choir-led brief); hall-helstrom-2 t3, t4 from a conch-led prompt, which came out brighter and failed six or seven of the hall measures, so the brief was kept.",
+  "about": "Generation manifest: piece -> take -> fal request id (google/lyria-3.5, $0.10 per generation, 2026-11-12). A restart reads results by request id and never resubmits. Audio is never committed; kept files live at s3://argonia-private-050977237313/nw/music/. sting-levelup's generated takes were rejected (owner, 2026-11-12); the 8 s Overture excerpts were rejected too; round 4 (8 takes, $0.80, nw/music/round4/) was briefed as one swell into an arrival and measured against two tests (phrase start, rise): t5 and t6 passed, t5 is kept; the kept take t9 is in the bucket at nw/music/round3/sting-levelup-t9-rejected.mp3. sting-levelup r4-t5 is approved (owner, 2026-11-12). music-levelup: the Overture excerpt (1:59.6-2:18.6) was rejected (owner, 2026-11-12: too loud and dramatic); round 5 (12 takes, $1.20, one declined by the content checker) was briefed from Skyrim's measured level-up traits; t8, t10, t11 passed; t8 is kept (ours/music-levelup.mp3, a 19 s cut); the passing cuts are at nw/music/round5/. Round 6 (2026-11-29, #108): the city and town pieces, takes in nw/music/round6/; made and picked by tools/newworld/fal_pending.py. Hall music (2026-12-07): hall-helstrom-1 and -2 t1, t2 from one prompt (the choir-led brief); hall-helstrom-2 t3, t4 from a conch-led prompt, which came out brighter and failed six or seven of the hall measures, so the brief was kept. tavern-helstrom-3 t6 (01a2532b-bf3d-7f02-bf39-b3f36b79f6b1) was declined by the model's content checker: no file.",
   "model": "google/lyria-3.5 via fal.ai",
   "takes": {
     "theme": {
@@ -236,13 +236,19 @@
     },
     "hall-helstrom-1": {
       "t1": "01a2525c-02a2-7162-b16a-d1896ff1c1cd",
-      "t2": "01a2525c-026b-7832-b74f-143e503aa498"
+      "t2": "01a2525c-026b-7832-b74f-143e503aa498",
+      "t3": "01a2531e-93c4-70e1-885c-3233315ec6ec",
+      "t4": "01a2531e-9387-7702-a44b-15fcd535971f",
+      "t5": "01a2532b-bf41-7fc0-b39e-2d190161cfb1",
+      "t6": "01a2532b-bf03-70a2-badc-993d4c71b627"
     },
     "hall-helstrom-2": {
       "t1": "01a2525c-02a9-76c0-89ee-e1d06d070686",
       "t2": "01a2525c-02a9-76c0-89ee-e1e6c665157c",
       "t3": "01a2525f-0384-74d1-91d2-83ef5b9f995a",
-      "t4": "01a2525f-03b9-79a0-889d-89cd6fa418eb"
+      "t4": "01a2525f-03b9-79a0-889d-89cd6fa418eb",
+      "t5": "01a2531e-9387-7902-8372-38b1770ff5b7",
+      "t6": "01a2531e-9386-7e90-a553-7e171d024c91"
     },
     "tavern-helstrom-1": {
       "t1": "01a25290-4f02-7383-8a45-a89e22e9ff32",
@@ -250,11 +256,18 @@
     },
     "tavern-helstrom-2": {
       "t1": "01a25290-4f00-7ba0-89a3-600c4cc88093",
-      "t2": "01a25290-4eff-7f92-ac3c-1ace64725cdd"
+      "t2": "01a25290-4eff-7f92-ac3c-1ace64725cdd",
+      "t3": "01a2531e-93c1-73b1-8da7-8bbfad12a612",
+      "t4": "01a2531e-93be-7662-a4fa-e56af930ed1f",
+      "t5": "01a2532b-bf03-76c3-9974-7f9aec6d4571",
+      "t6": "01a2532b-bf3c-77c3-ba1c-19a6058faa8e"
     },
     "tavern-helstrom-3": {
       "t1": "01a25290-4f57-76d0-a696-d9fbb7dfebdc",
-      "t2": "01a25290-4f59-7b83-9bc0-b136ca2d77af"
+      "t2": "01a25290-4f59-7b83-9bc0-b136ca2d77af",
+      "t3": "01a2531e-93c3-7a42-a4a0-5f3cdca76a0b",
+      "t4": "01a2531e-93c0-7bf1-ab00-ea533c11feba",
+      "t5": "01a2532b-bf43-7283-98e5-ad3653377f28"
     }
   },
   "files": {

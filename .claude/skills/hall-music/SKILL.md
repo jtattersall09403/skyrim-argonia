@@ -50,7 +50,9 @@ place's `spaces/`.
    - a hall: the length; the town piece's tempo; the relative minor of its key; "dark and low throughout: nearly
      everything sits below middle C"; a steady, dense low drum pattern; the low choir carrying the four-note call;
      low strings and the drone; "the level stays steady and only grows a little, with no quiet passage"; the room's
-     mood from its design row. A choir-led brief measures nearest; Lyria brightens what a conch or bowed strings lead.
+     mood from its design row; the key stated as the town piece's notes ("only the notes of B flat major,
+     centred on G") and "the massed low drums stay as loud as the choir from the first bar to the last". A
+     choir-led brief measures nearest; Lyria brightens what a conch or bowed strings lead.
    - a tavern: a few musicians playing in the room for people eating and drinking; the length; one steady level; a
      key, tempo and dance or song form of its own; the lead from what the lore gives Argonians (the Kothringi sinew
      bow-harp, log drums and chimes; the vossa-satl, frog pipes; songs carried by voices; the thumb piano and

@@ -1364,7 +1364,7 @@
       "place": "helstrom",
       "town_piece": "city-helstrom",
       "minutes": 1.67,
-      "axes": "Hall music for the old stone hall at the head of a great ancient capital in a sacred tree forest, where the assembly of elders sits below an empty stone throne among braziers and carved posts, about 1 minute 40 seconds, 64 BPM, G minor, a slow, heavy processional pulse with busy low drumming inside it. Dark and low throughout: nearly everything sits below middle C, no high flute, no bright plucked tones, no airy choir. [0:00-0:12] Deep drone and low bowed strings, a muffled log drum enters. [0:12-1:28] Massed low hollow log drums and dry bone clackers in a steady, dense processional pattern; the low throat-singing choir carries the four-note call slowly and gravely, a deep conch horn answers it; low bowed strings hold beneath; the level stays steady and only grows a little, with no quiet passage. [1:28-1:40] The drums thin, the choir holds the call's last note over the drone and fades out. Mood: ancient, weighty, ceremonial, watchful; stone and firelight. Regional colour of the rainforest kept only in a soft seed rattle under the drums.",
+      "axes": "Hall music for the old stone hall at the head of a great ancient capital in a sacred tree forest, where the assembly of elders sits below an empty stone throne among braziers and carved posts, about 1 minute 40 seconds, 64 BPM, G minor, a slow, heavy processional pulse with busy low drumming inside it. Dark and low throughout: nearly everything sits below middle C, no high flute, no bright plucked tones, no airy choir. [0:00-0:12] Deep drone and low bowed strings, a muffled log drum enters. [0:12-1:28] Massed low hollow log drums and dry bone clackers in a steady, dense processional pattern; the low throat-singing choir carries the four-note call slowly and gravely, a deep conch horn answers it; low bowed strings hold beneath; the level stays steady and only grows a little, with no quiet passage. [1:28-1:40] The drums thin, the choir holds the call's last note over the drone and fades out. Mood: ancient, weighty, ceremonial, watchful; stone and firelight. Regional colour of the rainforest kept only in a soft seed rattle under the drums. The tune and chords use only the notes of B flat major, centred on G: B flat major and G minor chords alternate, nothing chromatic. The massed low drums stay as loud as the choir from the first bar to the last, with the deep drone under everything; one even level, no swell, no quiet opening.",
       "brief": "The Xanmeer, Helstrom's seat: the old stone hall of the priest-kings where the elders sit below the empty throne. Helstrom's own piece as Skyrim's halls stand to their towns' (newworld/sources/music/hall_relation.json): half the length, half the loudness range, about an octave darker, two fifths more note onsets, nearly twice the percussive share, a quarter of the high register, in the relative minor, 2.5 LU louder.",
       "hierarchy": {
         "game": "the shared palette and the four-note call (style)",
@@ -1372,44 +1372,43 @@
         "own": "Helstrom's piece moved to its hall by Skyrim's measured hall-to-town relationship"
       },
       "target_lufs": -19.3,
-      "kept": "t1",
+      "kept": "t6",
       "measured": {
-        "seconds": 103.8,
-        "lufs": -12.9,
-        "true_peak": 0.1,
-        "pulse_bpm": 86,
+        "seconds": 106.0,
+        "lufs": -12.8,
+        "true_peak": 0.0,
+        "pulse_bpm": 65,
         "key": "D minor",
-        "key_fit": 0.8,
-        "centroid_hz": 198,
-        "onsets_per_s": 2.28,
+        "key_fit": 0.88,
+        "centroid_hz": 182,
+        "onsets_per_s": 1.95,
         "loudness_by_tenth_db": [
-          -17.0,
+          -13.0,
           -12.0,
           -11.0,
           -11.0,
-          -11.0,
-          -11.0,
-          -11.0,
-          -10.0,
           -12.0,
-          -21.0
+          -12.0,
+          -12.0,
+          -12.0,
+          -12.0,
+          -14.0
         ],
         "hall_fit": {
           "off": {
-            "seconds": 1.09,
-            "lra_lu": 1.67,
-            "centroid_hz": 1.16,
-            "onsets_per_s": 0.88,
-            "percussive": 0.99,
-            "high_share": 0.95
+            "seconds": 1.11,
+            "lra_lu": 0.7,
+            "centroid_hz": 1.06,
+            "onsets_per_s": 0.75,
+            "percussive": 0.51,
+            "high_share": 0.94
           },
-          "bass_share": 0.664,
+          "bass_share": 0.731,
           "mode": "minor",
-          "tonal_distance": 0.485,
-          "score": 0.937,
+          "tonal_distance": 0.417,
+          "score": 1.542,
           "fails": [
-            "lra_lu",
-            "tonal_distance"
+            "percussive"
           ]
         }
       }
@@ -1532,7 +1531,7 @@
       "place": "helstrom",
       "town_piece": "city-helstrom",
       "minutes": 2.08,
-      "axes": "Lodge music for the eating house and lodgings of a great ancient capital in a sacred tree forest, played by a few musicians in the room for people eating stew and drinking in the evening, about 2 minutes 5 seconds; one steady level throughout, no swells, no quiet passage; no flute of any kind. A minor, 84 BPM, a slow sway in 4. Lead: frog pipes, a polished wooden shell organ whose valved chambers give a buzzing, croaking, reedy chord like a small pipe organ, holding a low drone and sounding the four-note call; a thumb piano plays a quick figure over it; soft gourd rattles and a muffled log drum. Mood: easy, humorous, unhurried.",
+      "axes": "Lodge music for the eating house and lodgings of a great ancient capital in a sacred tree forest, played by a few musicians in the room for people eating stew and drinking in the evening, about 2 minutes 5 seconds; one steady level throughout, no swells, no quiet passage; no flute of any kind. A minor, 84 BPM, a slow sway in 4. Lead: frog pipes, a polished wooden shell organ whose valved chambers give a buzzing, croaking, reedy chord like a small pipe organ, holding a low drone and sounding the four-note call; a thumb piano plays a quick figure over it; soft gourd rattles and a muffled log drum. Mood: easy, humorous, unhurried. A steady hand drum and dry wooden clackers play on every beat with a gourd rattle between, as loud as the frog pipes; every instrument sits in the centre, recorded on one microphone, mono.",
       "production": "Production: close and dry, three or four players in the corner of a small timber room, nearly mono, little reverb; the tune starts straight in and ends on its last chord.",
       "brief": "The lodges of Helstrom (the Boatmen's Lodge, the Stew Pot, the Pilgrims' Rest): what a few Argonian musicians play in the room, led by frog pipes, as Skyrim's tavern tracks stand to their town's (newworld/sources/music/tavern_relation.json): two thirds of the length, a third of the loudness range, two thirds the brightness, as many notes, 1.7 times as percussive, nearly mono, 2.6 LU quieter. Grounded in the vossa-satl, frog pipes, a valved wooden clam-shell from jaw-harp to pipe-organ size, a luxury of the well-off (story/lore/topics/material-culture.md:176-182).",
       "hierarchy": {
@@ -1541,44 +1540,44 @@
         "own": "Helstrom's lodges, led by frog pipes"
       },
       "target_lufs": -24.3,
-      "kept": "t2",
+      "kept": "t3",
       "measured": {
-        "seconds": 128.4,
-        "lufs": -11.7,
-        "true_peak": -0.1,
-        "pulse_bpm": 86,
-        "key": "D minor",
-        "key_fit": 0.9,
-        "centroid_hz": 421,
-        "onsets_per_s": 2.48,
+        "seconds": 127.8,
+        "lufs": -12.2,
+        "true_peak": 0.5,
+        "pulse_bpm": 83,
+        "key": "C major",
+        "key_fit": 0.76,
+        "centroid_hz": 380,
+        "onsets_per_s": 2.41,
         "loudness_by_tenth_db": [
-          -12.0,
+          -15.0,
           -11.0,
-          -12.0,
-          -12.0,
           -11.0,
-          -12.0,
           -12.0,
           -11.0,
           -11.0,
-          -14.0
+          -11.0,
+          -10.0,
+          -11.0,
+          -12.0
         ],
         "hall_fit": {
           "off": {
-            "seconds": 1.03,
-            "lra_lu": 0.97,
-            "centroid_hz": 1.4,
-            "onsets_per_s": 1.3,
-            "percussive": 0.24,
-            "side_mid": 1.84
+            "seconds": 1.02,
+            "lra_lu": 1.36,
+            "centroid_hz": 1.27,
+            "onsets_per_s": 1.26,
+            "percussive": 0.71,
+            "side_mid": 0.59
           },
-          "bass_share": 0.032,
-          "mode": "minor",
-          "tonal_distance": 0.302,
-          "score": 2.696,
+          "bass_share": 0.455,
+          "mode": "major",
+          "tonal_distance": 0.508,
+          "score": 1.668,
           "fails": [
-            "percussive",
-            "side_mid"
+            "side_mid",
+            "tonal_distance"
           ]
         }
       }
@@ -1590,7 +1589,7 @@
       "place": "helstrom",
       "town_piece": "city-helstrom",
       "minutes": 2.08,
-      "axes": "Lodge music for the eating house and lodgings of a great ancient capital in a sacred tree forest, played by a few musicians in the room for people eating stew and drinking in the evening, about 2 minutes 5 seconds; one steady level throughout, no swells, no quiet passage; no flute of any kind. E minor, 72 BPM, a late-night song in 4. Lead: two or three low wordless voices humming in call and answer, one voice sings the four-note call and the others answer it; a soft log drum, a plucked bow-harp under them, a few chimes. Mood: tired, close, companionable, near midnight.",
+      "axes": "Lodge music for the eating house and lodgings of a great ancient capital in a sacred tree forest, played by a few musicians in the room for people eating stew and drinking in the evening, about 2 minutes 5 seconds; one steady level throughout, no swells, no quiet passage; no flute of any kind. E minor, 72 BPM, a late-night song in 4. Lead: two or three low wordless voices humming in call and answer, one voice sings the four-note call and the others answer it; a soft log drum, a plucked bow-harp under them, a few chimes. Mood: tired, close, companionable, near midnight. The voices sing in their middle register, not low; the bow-harp is plucked bright and near, chimes ring clearly; one even level from the first note to the last, no swell, no fade.",
       "production": "Production: close and dry, three or four players in the corner of a small timber room, nearly mono, little reverb; the tune starts straight in and ends on its last chord.",
       "brief": "The lodges of Helstrom (the Boatmen's Lodge, the Stew Pot, the Pilgrims' Rest): what a few Argonian musicians play in the room, led by voices, as Skyrim's tavern tracks stand to their town's (newworld/sources/music/tavern_relation.json): two thirds of the length, a third of the loudness range, two thirds the brightness, as many notes, 1.7 times as percussive, nearly mono, 2.6 LU quieter. Grounded in songs carried by elders, the grave-singer's final song and the egg-tender's lullaby (story/lore/topics/material-culture.md:232; story/lore/topics/loading-facts.md:146, 645).",
       "hierarchy": {
@@ -1599,44 +1598,43 @@
         "own": "Helstrom's lodges, led by voices"
       },
       "target_lufs": -24.3,
-      "kept": "t1",
+      "kept": "t4",
       "measured": {
-        "seconds": 125.4,
-        "lufs": -13.2,
-        "true_peak": -0.0,
+        "seconds": 120.2,
+        "lufs": -12.8,
+        "true_peak": -0.1,
         "pulse_bpm": 74,
         "key": "D minor",
-        "key_fit": 0.96,
-        "centroid_hz": 183,
-        "onsets_per_s": 2.07,
+        "key_fit": 0.7,
+        "centroid_hz": 251,
+        "onsets_per_s": 1.71,
         "loudness_by_tenth_db": [
-          -16.0,
+          -12.0,
+          -12.0,
+          -11.0,
+          -10.0,
+          -11.0,
+          -12.0,
           -12.0,
           -11.0,
           -11.0,
-          -11.0,
-          -11.0,
-          -11.0,
-          -10.0,
-          -10.0,
-          -17.0
+          -14.0
         ],
         "hall_fit": {
           "off": {
-            "seconds": 1.0,
-            "lra_lu": 2.44,
-            "centroid_hz": 0.61,
-            "onsets_per_s": 1.09,
-            "percussive": 0.79,
-            "side_mid": 0.91
+            "seconds": 0.96,
+            "lra_lu": 1.47,
+            "centroid_hz": 0.84,
+            "onsets_per_s": 0.9,
+            "percussive": 1.0,
+            "side_mid": 0.74
           },
-          "bass_share": 0.654,
+          "bass_share": 0.472,
           "mode": "minor",
-          "tonal_distance": 0.403,
-          "score": 1.803,
+          "tonal_distance": 0.48,
+          "score": 1.007,
           "fails": [
-            "lra_lu",
-            "centroid_hz"
+            "tonal_distance"
           ]
         }
       }
