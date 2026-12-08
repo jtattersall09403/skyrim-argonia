@@ -280,6 +280,7 @@ people files in seconds (`stranger_faults`), so a lane meets it first.
 | 2026-12-06 | the game files check, its key, then the copy, each by hand | `tooling/update_play_machine.sh`, once, when the machine is free and a walk is next |
 | 2026-12-06 | (the update refused its own first run: the world file send asked for the places plugin to be on the machine already, and the update lays the places after it) | the same command; the send leaves the places check to the places step that follows it (PLACES_NEXT) |
 | 2026-12-06 | (the mod fetch wrote a mod's hash into mods/dependencies.json and left it uncommitted in the main tree, which stopped the test job) | the update commits what its fetch writes in the same step |
+| 2026-12-08, stands | **The update of the play machine refuses while the board shows a card not started or being worked on** (`tooling/board_gate.py`, run first by `tooling/update_play_machine.sh`): it lists those cards and the owner's loop (fix everything, then put everything on the play machine, then walk everything); only `--owner-said "<his words>"` goes past it, logged with the date. | An update went ahead while fixes were still open, against the owner's loop (2026-12-07). | an update whenever main was ready |
 
 ## Measured: the 48 hours to 2026-12-06 13:00
 
