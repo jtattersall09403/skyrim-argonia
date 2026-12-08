@@ -294,16 +294,17 @@ Then the full run:
   and the memory, and that every stale stage's tool starts; `run` runs it first and starts nothing if it is red.
 - Before a run that reaches a long stage (`navmesh`, `esm`), clear what can be cleared first: `make check`, and
   the navmesh's fast test for a change to the placement or the navmesh ([checks.md](checks.md)).
-- The run waits its turn and never refuses for it, and never waits while it holds the world. First, holding
-  nothing: it waits while a stage tool or another rebuild runs, and while a file its stale stages read is not
-  `origin/main`'s (the main tree levelled by `tooling/level_main.sh`; the rest of the tree, a ledger line or another
-  lane's work, is no concern of it); then its preflight; then it waits until the heavy lock would admit its largest stale
-  stage's measured peak. Only then does it take the world lock (`tools/newworld/worldlock.py`), waiting for the
-  readers reading the world to end; held, it asks the heavy lock once, without waiting, and checks once more that its
-  files are `origin/main`'s, and gives the world back for another turn if either fails. The
-  shared test's pass and every place build or check read the world under that lock shared, each only once the heavy
-  lock has admitted it (never while queued for memory), so the world's outputs change only between their runs and switch in together. The
-  places stood on the old world are then brought level (section 7, step 5) before anything else reads them.
+- The run waits its turn and never refuses for it, and holds nothing while it waits. It waits while a stage tool or
+  another rebuild works in the main tree, and while a file its stale stages read is not `origin/main`'s (the main
+  tree levelled by `tooling/level_main.sh`; the rest of the tree, a ledger line or another lane's work, is no concern
+  of it); then its preflight; then one admission (`tools/places/heavy_lock.py`) grants it its largest stale stage's
+  measured memory and the world alone, together, in turn by age. Memory and the world are one decision for every heavy
+  job: a place build or check, a database build and the shared test's pass declare that they read the world, a studio's
+  look daemon that it reads none, and none of them is admitted while a rebuild writes; a rebuild is not admitted while
+  any reads, and no reader is admitted after an older rebuild that waits and fits for memory. The shared test's pass is
+  admitted once for the world and its place builds and checks then queue for memory alone under its grant. Admitted,
+  the run checks once more that its files are `origin/main`'s and gives both back for another turn if not. The places
+  stood on the old world are then brought level (section 7, step 5) before anything else reads them.
 - The run starts each stale stage as soon as the stages it reads from are done, side by side where the machine's
   memory allows. Every cheap check (the needs, the relief rows, the teleports' landings, the placement check, the
   edits' check, the patches' check) is green before the navmesh starts, and the read-back of the written file is

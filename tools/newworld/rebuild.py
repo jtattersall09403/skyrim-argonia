@@ -1152,7 +1152,7 @@ ID_PARTS = {"grid": "land", "refs/flora": "edits", "refs/mist": "mist", "refs/sh
 
 # ---- preflight ----------------------------------------------------------------------------------------------------
 
-BUSY = re.compile(r"python\S*\s+(-\S+\s+)*-m\s+tools\.(newworld\.(?!rebuild\s+(plan|preflight)|verify|map_page|worldlock)|navmesh\s+build|places\s+(build|finalise|draft|seat|extract))"
+BUSY = re.compile(r"python\S*\s+(-\S+\s+)*-m\s+tools\.(newworld\.(?!rebuild\s+(plan|preflight)|verify|map_page)|navmesh\s+build|places\s+(build|finalise|draft|seat|extract))"
                   r"|tools[./]places[./]finalise|(^|[\s/])(world|rebuild)\.sh(\s|$)")
 
 
@@ -1167,7 +1167,7 @@ def mem_available_gb() -> float:
     return 0.0
 
 
-WORLD_HELD = [False]     # this run holds the world lock alone (held_world)
+WORLD_HELD = [False]     # this run is admitted with the world alone (admitted)
 
 
 def in_main_tree(proc: Path) -> bool:
@@ -1734,9 +1734,8 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
     done = None
     try:
         for _ in range(TURN_TRIES):
-            # every wait comes before the world lock: the turn (other jobs, the files the run reads at origin's), the
-            # preflight, the memory; the lock is taken only when it frees within WORLD_TRY_S, and given back if a
-            # precondition no longer holds once it is held. Nothing waits while the world is held.
+            # every wait comes first, holding nothing: the turn (stage tools in the main tree, the files the run reads
+            # at origin's), the preflight, then the one admission. Nothing waits while the world is held.
             if check_first:
                 if tree.stages is STAGES:
                     wait_turn(tree, todo=todo)
@@ -1748,31 +1747,16 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
                         print("preflight red: nothing was run")
                         return 2
                     continue
-            if tree.stages is STAGES:
-                wait_memory(need)                       # holding nothing
-            world = held_world(tree, timeout=WORLD_TRY_S)
-            try:
-                world.__enter__()                       # waits for the world's readers, holding only the gate
-            except TimeoutError:
-                continue
-            try:
+            # one admission (tools/places/heavy_lock.py) grants the run its memory and the world alone together, in
+            # turn by age with every reader; it holds nothing while it waits. Held, a file of its own that moved meanwhile
+            # gives both back for another turn.
+            with admitted(tree, need):
                 if check_first and tree.stages is STAGES and differ(tree, todo):
-                    print("turn: main moved under the run's files as it took the world: the world given back, its turn again")
+                    print("turn: main moved under the run's files as it was admitted: given back, its turn again")
                     continue
-                try:
-                    adm = admitted(tree, need, wait=False)
-                    adm.__enter__()
-                except BlockingIOError:
-                    print("turn: the memory went to another job as the run took the world: the world given back, its turn again")
-                    continue
-                try:
-                    budget = budget_gb if budget_gb is not None else max(mem_available_gb() - RESERVE_GB, need, 1.0)
-                    print(f"run: {len(todo)} stages ({', '.join(n for n in names if n in todo)}); side by side within {budget:.1f} GB")
-                    done = Run(tree, todo, budget).go(force)
-                finally:
-                    adm.__exit__(None, None, None)
-            finally:
-                world.__exit__(None, None, None)
+                budget = budget_gb if budget_gb is not None else max(mem_available_gb() - RESERVE_GB, need, 1.0)
+                print(f"run: {len(todo)} stages ({', '.join(n for n in names if n in todo)}); side by side within {budget:.1f} GB")
+                done = Run(tree, todo, budget).go(force)
             break
         else:
             print("preflight red: nothing was run (no turn came)")
@@ -1831,68 +1815,29 @@ def wait_turn(tree: Tree, poll: float = TURN_POLL_S, level=None, todo: list | No
         time.sleep(poll)
 
 
-WORLD_TRY_S = None      # the world lock waits for its readers to end: they hold it only while admitted and running
-
-
-def held_world(tree: Tree, timeout: float | None = None):
-    """The world lock held alone (tools/newworld/worldlock.py) from before the run waits its turn to its end: the world's
-    outputs switch in together, never under a reader (the shared test, a place build or check), and no new reader starts
-    while the run waits. The small world and tests take none."""
-    if tree.stages is not STAGES or os.environ.get("ARGONIA_REBUILD_NO_LOCK") == "1":
-        return contextlib.nullcontext()
-    from tools.newworld import worldlock
-
-    @contextlib.contextmanager
-    def held():
-        with worldlock.write(timeout=timeout):
-            WORLD_HELD[0] = True
-            try:
-                yield
-            finally:
-                WORLD_HELD[0] = False
-    return held()
-
-
-def wait_memory(need_gb: float, poll: float = TURN_POLL_S) -> None:
-    """Wait, holding nothing, until the heavy lock would admit the run's largest stale stage's measured peak."""
-    assert not WORLD_HELD[0], "a world rebuild never waits while it holds the world"
-    import time
-    from tools.places import heavy_lock as H
-    H.EXPECT["world rebuild"] = need_gb
-    os.environ.setdefault("ARGONIA_HEAVY_PRIORITY", "1")   # what the play machine's update waits on: the queue's front
-    said = None
-    while True:
-        ok, why = H.fits_now("world rebuild")
-        if ok:
-            return
-        if why != said:
-            print(f"turn: waiting for memory: {why[:160]}", flush=True)
-            said = why
-        time.sleep(poll)
-
-
 @contextlib.contextmanager
-def admitted(tree: Tree, need_gb: float, wait: bool = True):
-    """The run on the main tree's out/ waits on the machine-wide heavy lock (tools/places/heavy_lock.py) for its largest
-    stale stage's measured peak, in turn with the place builds and checks, and holds it to the end; the jobs it starts
-    are the run and never queue behind it. The small world and tests run unadmitted."""
+def admitted(tree: Tree, need_gb: float):
+    """The run on the main tree's out/ admitted once (tools/places/heavy_lock.py): its largest stale stage's measured
+    peak and the world alone, granted together, in turn by age with the place builds and checks that read the world,
+    held to the end; the jobs it starts are the run and never queue behind it. The small world and tests run
+    unadmitted."""
     if tree.stages is not STAGES or os.environ.get("ARGONIA_REBUILD_NO_LOCK") == "1":
         yield
         return
-    from tools.newworld import worldlock
     from tools.places.heavy_lock import heavy_lock
-    with heavy_lock("world rebuild", expect_gb=need_gb, wait=wait):
-        old = {k: os.environ.get(k) for k in ("ARGONIA_HEAVY_HELD", worldlock.MARK)}
+    os.environ.setdefault("ARGONIA_HEAVY_PRIORITY", "1")   # what the play machine's update waits on: the queue's front
+    with heavy_lock("world rebuild", world="write", fixed_gb=need_gb):
+        old = os.environ.get("ARGONIA_HEAVY_HELD")
         os.environ["ARGONIA_HEAVY_HELD"] = "1"
-        os.environ[worldlock.MARK] = "1"     # the run's own stages read what it writes
+        WORLD_HELD[0] = True
         try:
             yield
         finally:
-            for k, v in old.items():
-                if v is None:
-                    os.environ.pop(k, None)
-                else:
-                    os.environ[k] = v
+            WORLD_HELD[0] = False
+            if old is None:
+                os.environ.pop("ARGONIA_HEAVY_HELD", None)
+            else:
+                os.environ["ARGONIA_HEAVY_HELD"] = old
 
 
 def refusal(what: str) -> str:

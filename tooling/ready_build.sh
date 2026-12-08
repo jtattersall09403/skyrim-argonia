@@ -84,8 +84,10 @@ while :; do
     logs=$HOME/.argonia/jobs/ready-build-runs; mkdir -p "$logs"; log=$logs/ready-build-${head:0:9}.log; t0=$SECONDS
     ls -1t "$logs"/ready-build-*.log 2>/dev/null | tail -n +8 | xargs -r rm -f
     echo "ready-build: making main at ${head:0:9} ready (only what changed since ${last:0:9})"
-    # the pass reads the world's outputs whole: a world rebuild waits for it, and it waits for a rebuild (worldlock.py)
-    python3 -m tools.newworld.worldlock read -- bash infra/gpu-box/places_deploy.sh --preflight 2>&1 | tee "$log"; rc=$?
+    # the pass reads the world whole: admitted once for the world (read, no memory of its own), its place builds and
+    # checks then queue for memory alone under its grant; a world rebuild and it never run at once (heavy_lock.py)
+    python3 -m tools.places.heavy_lock run --kind "shared test" --world read --gb 0 --children -- \
+      bash infra/gpu-box/places_deploy.sh --preflight 2>&1 | tee "$log"; rc=$?
     if [ $rc = 0 ]; then
       built=$(grep -oE "built from main [0-9a-f]+" "$log" | tail -1 | awk '{print $4}')
       key=$(grep -oE "build [0-9a-f]{16} checked at" "$log" | tail -1 | awk '{print $2}')

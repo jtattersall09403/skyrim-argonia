@@ -55,8 +55,7 @@ def run(tmp_path, ok, helstrom="green"):
         (repo / "tools/places" / f).write_text((ROOT / "tools/places" / f).read_text())
     (repo / "tools/questform").mkdir(parents=True); (repo / "tools/questform/__init__.py").write_text("")
     (repo / "tools/questform/quest_table.py").write_text((ROOT / "tools/questform/quest_table.py").read_text())
-    (repo / "tools/newworld").mkdir(parents=True); (repo / "tools/newworld/__init__.py").write_text("")
-    (repo / "tools/newworld/worldlock.py").write_text((ROOT / "tools/newworld/worldlock.py").read_text())
+    (repo / "tools/places/heavy_lock.py").write_text((ROOT / "tools/places/heavy_lock.py").read_text())
     env = ENV(tmp_path, state, repo)
     git(repo, env, "git init -q -b main && git add -A && git -c user.email=a@b -c user.name=a commit -qm one && "
                    "git init -q --bare ../origin.git && git remote add origin ../origin.git && git push -q origin main "

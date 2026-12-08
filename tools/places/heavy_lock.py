@@ -9,6 +9,14 @@ PASS_HEAD_S (two minutes for what the play machine waits on), after which freed 
 job that waits asks every look daemon to finish its call and quit (tools/places/look/daemon.py). Each run's peak
 resident memory (its whole process tree, sampled every two seconds) is written to the kind's record when it ends.
 
+The world (out/newworld: the world file and what is built on it) is granted in the same decision as memory. A job
+declares what it does to the world: `read` (a place build or check, the shared test's pass: the default), `write` (a
+world rebuild) or `none` (a studio's look daemon); it is admitted only when its memory fits and its world is free for
+it, both at once, and never holds one while it waits for the other. A writer runs alone among readers and writers; a
+reader is not admitted while a writer runs, nor after an older writer that waits and fits for memory (a writer short
+of memory bars no reader). A job started inside a world grant (`ARGONIA_WORLD_GRANT`, set for the holder's children)
+declares no world of its own: its parent's covers it, and it waits for memory alone.
+
 RESERVE (1.0 GB) is the growth of what runs outside the lock: a studio scene load doubles its server (0.8 GB,
 measured 2026-12-05); MemAvailable already leaves out what every process holds now, so the reserve is that growth
 alone, not the 2.4 GB those processes hold.
@@ -182,32 +190,80 @@ def _need(d: Path, kind: str) -> float:
     return estimate(d, kind) or UNMEASURED_GB * GB
 
 
+WORLD_MODES = ("none", "read", "write")
+
+
+def world_mode(e: dict) -> str:
+    """What a waiting or running job does to the world: as it declared, else by its kind (an entry written before the
+    world was granted here: a rebuild writes, a look daemon touches none, every other heavy job reads)."""
+    m = e.get("world")
+    if m in WORLD_MODES:
+        return m
+    return "write" if e.get("kind") == "world rebuild" else "none" if e.get("kind") in LONG_LIVED else "read"
+
+
+def _fits_entry(d: Path, e: dict) -> tuple[bool, str]:
+    """_fits for a waiter, by the peak it declared when it gave one (a world rebuild's largest stale stage, a parent
+    that holds only the world), else by its kind's measure."""
+    if e.get("fixed") is None:
+        return _fits(d, e["kind"])
+    return _fits(d, e["kind"], float(e["fixed"]))
+
+
+def world_free(d: Path, ticket: Path, e: dict, q: list) -> tuple[bool, str]:
+    """Whether the world is free for this waiter now: a writer when no reader or writer runs; a reader when no writer
+    runs and no older writer waits that fits for memory."""
+    mode = world_mode(e)
+    if mode == "none":
+        return True, ""
+    running = [(world_mode(r), r) for f, r in _entries(d, "running")]
+    if mode == "write":
+        busy = [r for m, r in running if m in ("read", "write")]
+        return (not busy, "" if not busy else f"the world is read by {busy[0]['kind']} pid {busy[0]['pid']}")
+    w = next((r for m, r in running if m == "write"), None)
+    if w:
+        return False, f"the world is being written by {w['kind']} pid {w['pid']}"
+    for f2, e2 in q:
+        if f2 == ticket:
+            break
+        if world_mode(e2) == "write" and _fits_entry(d, e2)[0]:
+            return False, f"an older writer of the world waits and fits: {e2['kind']} pid {e2['pid']}"
+    return True, ""
+
+
+def _admissible(d: Path, f: Path, e: dict, q: list) -> bool:
+    return _fits_entry(d, e)[0] and world_free(d, f, e, q)[0]
+
+
 def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -> bool:
     """Whether this waiter runs now: the head of the queue when it fits; one behind it when it fits and the head may
     still be passed, and no smaller waiter ahead of it fits too."""
     if not fits or not q:
         return False
+    me = next((e for f, e in q if f == ticket), {"kind": kind})
+    if not world_free(d, ticket, me, q)[0]:
+        return False   # the world is not free for it: memory and the world are granted together or not at all
     if ticket.name.startswith("2-") and any(f.name.startswith("0-") for f, _ in q + _entries(d, "running")):
         return False   # the lowest class never runs beside, or ahead of, what the play machine waits on
     if q[0][0] == ticket:
         return True
     hp, ht = q[0][0].name.split("-")[:2]
-    if _fits(d, q[0][1]["kind"])[0]:
-        return False   # the head fits: it goes first
+    if _admissible(d, q[0][0], q[0][1], q):
+        return False   # the head can run: it goes first
     if now - int(ht) / 1e9 > PASS_HEAD_S.get(hp, 600.0):
         return False   # the head has been passed long enough: memory freed now waits for it
     mine = _need(d, kind)
     for f, e in q[1:]:
         if f == ticket:
             return True
-        if _need(d, e["kind"]) <= mine and _fits(d, e["kind"])[0]:
+        if _need(d, e["kind"]) <= mine and _admissible(d, f, e, q):
             return False   # a smaller (or as small) waiter ahead runs first
     return True
 
-def _fits(d: Path, kind: str) -> tuple[bool, str]:
+def _fits(d: Path, kind: str, fixed: float | None = None) -> tuple[bool, str]:
     running = _entries(d, "running")
     names = "; ".join(f"{e['kind']} pid {e['pid']} in {e['cwd']}" for _, e in running) or "none"
-    est = estimate(d, kind)
+    est = estimate(d, kind) if fixed is None else fixed
     if est is None:
         est = UNMEASURED_GB * GB   # no measured run yet: admitted as the largest kind measured, never alone
     if not running:   # alone on the machine it runs, whatever its estimate: waiting could never make more room
@@ -269,9 +325,9 @@ def _rules():
             return _RULES.get("mod") or sys.modules[__name__]
     return _RULES["mod"]
 
-def acquire(kind: str, wait: bool = True) -> Path:
-    """Wait to be admitted; return the running entry (the job counts as running while it exists). With wait False,
-    admitted now or BlockingIOError (a caller holding another lock never waits here)."""
+def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | None = None) -> Path:
+    """Wait to be admitted, memory and the world together; return the running entry (the job counts as running while it
+    exists). With wait False, admitted now or BlockingIOError."""
     global WAITED
     d = lock_dir()
     for sub in ("queue", "running"):
@@ -279,7 +335,7 @@ def acquire(kind: str, wait: bool = True) -> Path:
     # 0: what the play machine or the landing waits on; 1: work; 2: a measurement, which never goes ahead of work
     prio = {"1": "0", "2": "2"}.get(os.environ.get("ARGONIA_HEAVY_PRIORITY", ""), "1")
     name = f"{prio}-{time.time_ns():020d}-{os.getpid()}"
-    me = {"kind": kind, "pid": os.getpid(), "cwd": os.getcwd()}
+    me = {"kind": kind, "pid": os.getpid(), "cwd": os.getcwd(), "world": world, **({"fixed": fixed} if fixed is not None else {})}
     ticket = d / "queue" / name
     ticket.write_text(json.dumps(me))
     t0, said = time.time(), ""
@@ -295,9 +351,10 @@ def acquire(kind: str, wait: bool = True) -> Path:
                 q = [(f, e) for f, e in _entries(d, "queue") if f == ticket or now - f.stat().st_mtime < STUCK_S]
                 first = bool(q) and q[0][0] == ticket
                 rules = _rules()   # the rule as it stands on disk now: a waiter started under an older one follows it
-                ok, why = rules._fits(d, kind)
+                ok, why = rules._fits(d, kind) if fixed is None else rules._fits(d, kind, fixed)
+                why = (rules.world_free(d, ticket, me, q)[1] if hasattr(rules, "world_free") else "") or why
                 if rules.may_run(d, ticket, kind, q, ok, now):
-                    est = estimate(d, kind) or UNMEASURED_GB * GB
+                    est = (estimate(d, kind) or UNMEASURED_GB * GB) if fixed is None else fixed
                     run = d / "running" / name
                     run.write_text(json.dumps({**me, "est": est, "t0": time.time(),
                                                "since": time.strftime("%H:%M:%S")}))
@@ -336,31 +393,31 @@ def record(d: Path, kind: str, peak: float) -> None:
         tmp.replace(d / "estimates.json")
 
 
-def _world(kind: str):
-    """A heavy job other than the world rebuild reads the world: it holds the world lock shared, so no world stage
-    changes the world under it (tools/newworld/worldlock.py)."""
-    if kind == "world rebuild" or kind in LONG_LIVED or _depth:   # a studio's look daemon builds and reads no world
-        from contextlib import nullcontext
-        return nullcontext()
-    from tools.newworld import worldlock
-    return worldlock.read(kind)
+GRANT = "ARGONIA_WORLD_GRANT"   # set for the children of a job holding the world: their parent's grant covers them
 
 
 @contextmanager
-def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: bool = True):
+def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: bool = True, world: str | None = None,
+               fixed_gb: float | None = None):
+    """Admitted for memory and the world together. `world`: what the job does to the world (none, read, write; by default
+    by its kind, world_mode); `fixed_gb`: the peak it declares instead of its kind's measure (never recorded)."""
     global _depth, _held
     if expect_gb is not None:
         EXPECT[kind] = expect_gb
     if os.environ.get("ARGONIA_PLACES_NO_LOCK") == "1" or os.environ.get("ARGONIA_HEAVY_HELD") == "1":
         yield      # a job started inside an admitted job is that job: it never queues behind its own parent
         return
+    mode = world or world_mode({"kind": kind})
+    if os.environ.get(GRANT) in ("read", "write"):
+        mode = "none"     # inside a job that holds the world: its grant covers this one
     with _mutex:
-        # the world is read under its lock only once admitted: a job queued for memory never holds the world, so a
-        # world rebuild that holds memory and waits for the world's readers never waits on a reader waiting on it
-        world = _world(kind)
         peak, stop = [0.0], threading.Event()
+        granted = False
         if _depth == 0:
-            _held = acquire(kind, wait)
+            _held = acquire(kind, wait, mode, None if fixed_gb is None else fixed_gb * GB)
+            if mode in ("read", "write"):
+                os.environ[GRANT] = mode
+                granted = True
             t_run = time.time()
 
             def sample():
@@ -381,10 +438,11 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
             threading.Thread(target=sample, daemon=True).start()
         _depth += 1
         try:
-            with world:
-                yield
+            yield
         finally:
             _depth -= 1
+            if granted:
+                os.environ.pop(GRANT, None)
             if _depth == 0:
                 stop.set()
                 peak[0] = max(peak[0], tree_rss(os.getpid()))
@@ -392,7 +450,7 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
                 _held = None
                 print(f"heavy: done {kind} at {time.strftime('%H:%M:%S')} in {time.time() - t_run:.0f} s, peak "
                       f"{peak[0] / GB:.1f} GB", file=sys.stderr, flush=True)   # each heavy step's seconds in the log
-                if peak[0] > 0.2 * GB:      # a run that stopped at once measures nothing
+                if peak[0] > 0.2 * GB and fixed_gb is None:      # a run that stopped at once measures nothing
                     record(lock_dir(), kind, peak[0])
 
 
@@ -416,6 +474,11 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="run a command once admitted")
     r.add_argument("--kind", default="heavy")
+    r.add_argument("--world", choices=WORLD_MODES, help="what the command does to the world (by its kind if not given)")
+    r.add_argument("--gb", type=float, help="the peak it declares, instead of its kind's measure (never recorded)")
+    r.add_argument("--children", action="store_true",
+                   help="its children queue for memory themselves, covered by its world grant (a parent that only "
+                        "holds the world: the shared test's pass); else they are the command and never queue")
     r.add_argument("command", nargs=argparse.REMAINDER)
     sub.add_parser("status", help="running and waiting jobs, and each kind's estimate")
     b = sub.add_parser("bound", help="the kind's heap bound in hex bytes (its measured estimate and a quarter), or nothing")
@@ -443,8 +506,9 @@ def main(argv=None) -> int:
         print(hex(int(e * HEAP_HEADROOM)) if e else "")
         return 0
     cmd = a.command[1:] if a.command[:1] == ["--"] else a.command
-    with heavy_lock(a.kind):
-        return subprocess.run(cmd, env={**os.environ, "ARGONIA_HEAVY_HELD": "1"}).returncode
+    with heavy_lock(a.kind, world=a.world, fixed_gb=a.gb):
+        env = dict(os.environ) if a.children else {**os.environ, "ARGONIA_HEAVY_HELD": "1"}
+        return subprocess.run(cmd, env=env).returncode
 
 
 # One program for the machine: a lane's worktree runs the main tree's copy of this file, so a rule change reaches every

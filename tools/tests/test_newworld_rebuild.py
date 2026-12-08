@@ -115,7 +115,7 @@ NOT_READ = {("place", "tools/newworld/verify.py"): "place calls verify.assets() 
             **{(n, f): "importing tools.places links a lane's out/ to the main tree's and admits heavy jobs: where files "
                        "are found and when a job runs, never what the database holds"
                for n in ("db", "db-water") for f in ("tools/places/__init__.py", "tools/places/heavy_lock.py",
-                                                    "tools/places/outlink.py", "tools/newworld/worldlock.py")},
+                                                    "tools/places/outlink.py")},
             ("ecology", "tools/newworld/place/place.py"): "the base stage runs patch.py's adopt alone; the ground reader is the ecology-patch stage's landing",
             ("terrain", "tools/newworld/rebuild.py"): "the terrain takes from it the list of what its stage reads, each digested itself",
             **{("readback", f): "the read-back's places group alone calls it, and the stage's read-back leaves that group out"
@@ -1335,21 +1335,6 @@ def test_a_run_never_waits_while_it_holds_the_world(monkeypatch, tmp_path):
     monkeypatch.setattr(R, "WORLD_HELD", [True])
     with pytest.raises(AssertionError):
         R.wait_turn(type("T", (), {"repo": tmp_path})(), poll=0.0)
-
-
-def test_the_world_lock_is_given_back_when_its_readers_do_not_end(tmp_path, monkeypatch):
-    from tools.newworld import worldlock
-    monkeypatch.setenv("ARGONIA_WORLD_LOCK_DIR", str(tmp_path))
-    monkeypatch.delenv(worldlock.MARK, raising=False)
-    import fcntl
-    reader = open(tmp_path / "world.lock", "a+")
-    fcntl.flock(reader, fcntl.LOCK_SH)
-    with pytest.raises(TimeoutError):
-        with worldlock.write(timeout=1.0):
-            pass
-    fcntl.flock(reader, fcntl.LOCK_UN)
-    with worldlock.write(timeout=1.0):     # the gate was given back with it
-        pass
 
 
 def test_only_the_files_the_run_reads_must_be_origins(monkeypatch):

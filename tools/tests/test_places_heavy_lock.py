@@ -292,3 +292,107 @@ def test_a_job_that_must_not_wait_is_refused_at_once(tmp_path, monkeypatch):
     with pytest.raises(BlockingIOError):
         HL.acquire("world rebuild", wait=False)
     assert time.time() - t < 5
+
+
+# ---- one admission for memory and the world: tonight's five cycles (2026-12-07/08) cannot form -----------------------
+
+def _pool(tmp_path, monkeypatch, mem_gb=16.0):
+    from tools.places import heavy_lock as HL
+    monkeypatch.setenv("ARGONIA_PLACES_LOCK_FILE", str(tmp_path / "h.lock"))
+    monkeypatch.delenv("ARGONIA_PLACES_NO_LOCK", raising=False)
+    monkeypatch.setattr(HL, "mem_available", lambda: mem_gb * HL.GB)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.0)
+    d = HL.lock_dir()
+    for sub in ("queue", "running"):
+        (d / sub).mkdir(parents=True, exist_ok=True)
+    return HL, d
+
+
+def _running(d, name, kind, world, gb):
+    from tools.places import heavy_lock as HL
+    (d / "running" / name).write_text(json.dumps({"kind": kind, "pid": os.getpid(), "cwd": ".", "world": world, "est": gb * HL.GB}))
+
+
+def _waiting(d, name, kind, world, gb=None):
+    e = {"kind": kind, "pid": os.getpid(), "cwd": ".", "world": world}
+    if gb is not None:
+        from tools.places import heavy_lock as HL
+        e["fixed"] = gb * HL.GB
+    (d / "queue" / name).write_text(json.dumps(e))
+    return d / "queue" / name, e
+
+
+def _queue(HL, d):
+    return HL._entries(d, "queue")
+
+
+def test_cycle_1_a_writer_waits_for_running_readers_holding_nothing(tmp_path, monkeypatch):
+    """20:58: the rebuild held the world and waited for place checks that waited on the world. Now the rebuild waits
+    in the queue holding nothing, and the readers running finish."""
+    HL, d = _pool(tmp_path, monkeypatch)
+    _running(d, "1-0001-1", "places draft check helstrom", "read", 1.0)
+    t, e = _waiting(d, "0-0002-2", "world rebuild", "write", 6.5)
+    assert not HL.world_free(d, t, e, _queue(HL, d))[0]
+    assert not HL.may_run(d, t, "world rebuild", _queue(HL, d), True, time.time())
+    assert not list((d / "running").glob("0-0002-2"))          # it holds nothing while it waits
+
+
+def test_cycle_2_a_reader_after_an_older_writer_waits_and_holds_nothing(tmp_path, monkeypatch):
+    """21:51: a database build waited on the world the rebuild held. Now a reader queued behind an older writer that
+    fits waits in the queue, holding no memory; once the writer runs alone, it follows."""
+    HL, d = _pool(tmp_path, monkeypatch)
+    w, we = _waiting(d, "1-0001-1", "world rebuild", "write", 6.5)
+    r, re_ = _waiting(d, "1-0002-2", "build_db", "read")
+    assert HL.world_free(d, w, we, _queue(HL, d))[0]                # nothing reads: the writer's world is free
+    assert not HL.world_free(d, r, re_, _queue(HL, d))[0]           # the reader waits for the older writer
+    (d / "queue" / "1-0001-1").unlink()
+    _running(d, "1-0001-1", "world rebuild", "write", 6.5)
+    assert not HL.world_free(d, r, re_, _queue(HL, d))[0]           # and while it writes
+
+
+def test_cycle_3_the_rebuild_never_waits_for_its_turn_while_it_holds_the_world():
+    """23:29: the rebuild held the world and waited for the main tree. Its turn is taken before its admission."""
+    from tools.newworld import rebuild as R
+    R.WORLD_HELD[0] = True
+    try:
+        with __import__("pytest").raises(AssertionError):
+            R.wait_turn(type("T", (), {"repo": Path(".")})(), poll=0.0)
+    finally:
+        R.WORLD_HELD[0] = False
+
+
+def test_cycle_4_memory_and_the_world_are_granted_together(tmp_path, monkeypatch):
+    """00:52: the rebuild held memory and waited for the world; readers held the world and waited for memory. Now a
+    waiter is granted both at once or neither: a writer whose world is busy takes no memory, a reader whose memory
+    does not fit takes no world."""
+    HL, d = _pool(tmp_path, monkeypatch, mem_gb=9.0)
+    _running(d, "1-0001-1", "place check helstrom", "read", 0.5)
+    w, we = _waiting(d, "0-0002-2", "world rebuild", "write", 6.5)
+    assert HL._fits_entry(d, we)[0] and not HL._admissible(d, w, we, _queue(HL, d))
+    big, be = _waiting(d, "0-0003-3", "place check jal-veesa", "read", 8.9)
+    assert not HL._fits_entry(d, be)[0] and not HL._admissible(d, big, be, _queue(HL, d))
+    assert sorted(p.name for p in (d / "running").iterdir()) == ["1-0001-1"]   # neither took anything
+
+
+def test_cycle_5_a_parents_children_wait_for_memory_alone_and_no_writer_bars_them(tmp_path, monkeypatch):
+    """01:50: the shared test held the world and its child waited for memory charged to jobs asleep on the world. Now
+    the parent is admitted once for the world, its children declare none (its grant covers them) and wait for memory
+    alone; every running job already holds what it needs, so none sleeps on the world."""
+    HL, d = _pool(tmp_path, monkeypatch, mem_gb=12.0)
+    _running(d, "0-0001-1", "shared test", "read", 0.0)
+    w, we = _waiting(d, "0-0002-2", "world rebuild", "write", 6.5)
+    c, ce = _waiting(d, "0-0003-3", "place check helstrom", "none", 3.0)
+    assert HL.world_free(d, c, ce, _queue(HL, d))[0]                 # an older writer waits, yet the child is not barred
+    assert not HL.world_free(d, w, we, _queue(HL, d))[0]             # the writer waits for the parent, holding nothing
+    monkeypatch.setenv(HL.GRANT, "read")
+    with HL.heavy_lock("place check helstrom", fixed_gb=0.1):     # a child inside the grant declares no world
+        mine = [json.loads(p.read_text()) for p in (d / "running").iterdir() if p.name.endswith(f"-{os.getpid()}")]
+        assert any(e.get("world") == "none" for e in mine)
+
+
+def test_a_writer_short_of_memory_bars_no_reader(tmp_path, monkeypatch):
+    HL, d = _pool(tmp_path, monkeypatch, mem_gb=4.0)
+    _running(d, "1-0001-1", "look daemon", "none", 1.0)
+    _waiting(d, "0-0002-2", "world rebuild", "write", 6.5)
+    r, re_ = _waiting(d, "1-0003-3", "place build", "read")
+    assert HL.world_free(d, r, re_, _queue(HL, d))[0]
