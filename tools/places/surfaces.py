@@ -12,6 +12,7 @@ Structure is every static piece whose box is wall-sized; each of its shapes coun
 by the piece's own matrix (scale and every rotation)."""
 from __future__ import annotations
 
+import math
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -192,9 +193,7 @@ def open_glaze(pieces: list[dict], cat: dict) -> list[dict]:
                     grid[(x, y, z)].append(i)
     groups = defaultdict(list)
     for o, n, w in _samples(np.concatenate(glazed)):
-        cells = {tuple(np.floor((o + n * s) / CELL).astype(int)) for s in range(0, REACH + 1, CELL // 2)}
-        idx = sorted({i for c in cells for i in grid.get(c, ())})
-        if idx and _hits(o, n, C[idx], REACH):
+        if _hidden(o, n, C, grid):
             continue
         a = int(np.argmax(np.abs(n)))
         groups[(a, 1 if n[a] > 0 else -1, int(round(o[a] / 16)))].append([*o, w])
@@ -209,6 +208,31 @@ def open_glaze(pieces: list[dict], cat: dict) -> list[dict]:
                         "xyz"[v]: [round(float(P[:, v].min())), round(float(P[:, v].max()))],
                         "m2": round(float(P[:, 3].sum()) / 1e4, 2)})
     return sorted(out, key=lambda r: -r["m2"])
+
+
+SLANT = math.radians(35)      # a player sees a wall from the side as well as straight on
+
+
+def _views(n: np.ndarray) -> list[np.ndarray]:
+    """The ways a player looks at a point of wall: straight on, and slanted left, right, up and down."""
+    up = np.array([0.0, 0.0, 1.0]) if abs(n[2]) < 0.9 else np.array([1.0, 0.0, 0.0])
+    side = np.cross(n, up)
+    side /= np.linalg.norm(side)
+    top = np.cross(side, n)
+    c, s_ = math.cos(SLANT), math.sin(SLANT)
+    return [n] + [c * n + s_ * t for t in (side, -side, top, -top)]
+
+
+def _hidden(o: np.ndarray, n: np.ndarray, C: np.ndarray, grid: dict) -> bool:
+    """Whether a point of wall is hidden from every way a player looks at it: something within REACH of the wall lies
+    in front of it straight on and from each slant (plaster seen between rails laid across it is seen)."""
+    for d in _views(n):
+        reach = REACH / max(float(d @ n), 0.3)
+        cells = {tuple(np.floor((o + d * s) / CELL).astype(int)) for s in np.arange(0, reach + 1, CELL // 2)}
+        idx = sorted({i for c in cells for i in grid.get(c, ())})
+        if not idx or not _hits(o, d, C[idx], reach):
+            return False
+    return True
 
 
 def _patches(P: np.ndarray, u: int, v: int) -> list[np.ndarray]:

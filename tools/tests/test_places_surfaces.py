@@ -40,14 +40,14 @@ def test_open_glaze_is_what_nothing_stands_in_front_of(monkeypatch):
     # a glazed wall at x = 0 looking east, 400 long and 300 tall; boards 10 in front of its south half only, and a
     # board 200 behind its north half (behind a wall covers nothing)
     shapes = {"shell": [("ceramic01teal_d.dds", _wall(0, 0, 400, 0, 300))],
-              "boards": [("plank.dds", _wall(10, 0, 200, 0, 300))],
+              "boards": [("plank.dds", _wall(10, -100, 200, -100, 400))],
               "behind": [("plank.dds", _wall(-200, 200, 400, 0, 300))]}
     monkeypatch.setattr(surfaces, "_shapes", lambda p, cat: iter(shapes[p["id"]]))
     pieces = [{"id": k, "model": "m", "lo": [0, 0, 0], "hi": [10, 400, 300]} for k in shapes]
     op = surfaces.open_glaze(pieces, {})
     assert len(op) == 1 and op[0]["faces"] == "+x" and op[0]["at"] == 0
-    assert op[0]["y"][0] >= 200 and op[0]["y"][1] <= 400
-    assert 5.5 <= op[0]["m2"] <= 6.5                       # the north half, 200 by 300
+    assert op[0]["y"][0] >= 185 and op[0]["y"][1] <= 400  # the board's edge seen past from a slant
+    assert 5.5 <= op[0]["m2"] <= 6.8                       # the north half, 200 by 300
 
 
 def test_a_facing_turned_to_the_wall_hides_nothing(monkeypatch):
@@ -88,3 +88,16 @@ def test_a_shape_is_read_with_its_base_s_own_texture_swap(monkeypatch):
     monkeypatch.setattr(assets, "mesh_info", info)
     list(surfaces._shapes({"model": "wall01.nif", "base": "K:122212", "m": [[1, 0, 0, 0]] * 4}, {"K:122212": {"key": "K:122212"}}))
     assert seen["alt"] == "K:122212"
+
+
+def test_plaster_seen_between_rails_laid_across_it_is_open(monkeypatch):
+    # rails 16 in front of a glazed wall, each 10 tall with 12 of plaster between: straight on a rail is nearly
+    # touching the next, but from a slant the plaster shows, so most of the wall is open; boards hide it from every slant
+    rails = [t for z in range(0, 300, 22) for t in _wall(16, 0, 400, z, z + 10)]
+    shapes = {"shell": [("ceramic01teal_d.dds", _wall(0, 0, 400, 0, 300))], "rails": [("log.dds", np.array(rails))],
+              "boards": [("plank.dds", _wall(10, -200, 600, -200, 500))]}
+    monkeypatch.setattr(surfaces, "_shapes", lambda p, cat: iter(shapes[p["id"]]))
+    piece = {"model": "m", "lo": [0, 0, 0], "hi": [10, 400, 300]}
+    railed = surfaces.open_glaze([dict(piece, id="shell"), dict(piece, id="rails")], {})
+    boarded = surfaces.open_glaze([dict(piece, id="shell"), dict(piece, id="boards")], {})
+    assert sum(p["m2"] for p in railed) > 6 and sum(p["m2"] for p in boarded) < 1
