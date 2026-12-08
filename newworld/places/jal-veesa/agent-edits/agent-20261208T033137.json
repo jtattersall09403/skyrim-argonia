@@ -1,0 +1,59 @@
+{
+ "save_id": "agent-20261208T033137",
+ "place_id": "jal-veesa",
+ "name": "#118.22: the dockmaster's house door: MudHutLDoor02 back in its frame at the frame's ratio (restoredoor), door check passes",
+ "at": "2026-12-08T03:31:37Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.QQ1RHE1BDVM3N6G97XP7DFY90J",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -84313.6,
+     168847.9,
+     400.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.1854
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
+     "dz": 94.4
+    },
+    "why": "the jetty market's door, where Alten Meerhleel sets it on its market house, into a copy of Meerhleel Market",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -84312.427,
+     168849.077,
+     400.595
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18543
+    ],
+    "scale": 1.0326,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "#118.22: the leaf its sources set in this frame (MudHutLDoor02 at the frame's ratio), back in the dockmaster's frame (the leaf its sources set in this frame (43 times))",
+    "swapped_from": null
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T03:31:37Z"
+  }
+ ]
+}
