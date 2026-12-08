@@ -266,8 +266,11 @@ def _entries(d: Path, sub: str) -> list[tuple[Path, dict]]:
 def charge(e: dict) -> float:
     """What a running job is charged: its expected peak; a settled long-lived job, its recent resident size and the
     margin (heavy_lock's sampler writes "recent", the largest resident size of the last ten minutes)."""
-    if long_lived(e.get("kind")) and e.get("recent") and (e.get("settled") or time.time() - e.get("t0", time.time()) >= SETTLE_S):
-        return min(e["est"], e["recent"] * MARGIN)
+    if long_lived(e.get("kind")) and e.get("recent"):
+        held = e["recent"] * MARGIN   # never under what it measurably holds: a charge below it lets the machine swap
+        if e.get("settled") or time.time() - e.get("t0", time.time()) >= SETTLE_S:
+            return held               # loaded: what it holds, whatever its estimate said
+        return max(e["est"], held)    # loading: its estimate, or more once it holds more (13:29: 1.1 charged, 2.8 held)
     return e["est"]
 
 

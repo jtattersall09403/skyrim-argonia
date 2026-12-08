@@ -627,3 +627,16 @@ def test_the_installed_copy_knows_the_places_of_the_checkout_asking(tmp_path, mo
     spec.loader.exec_module(m)
     import tools.places  # noqa: F401  the asking checkout's package
     assert "helstrom" in m.known_places()
+
+
+def test_a_daemons_charge_is_never_under_what_it_holds():
+    """2026-12-08 13:29: jal-veesa's daemon charged 1.1 GB held 2.8, Helstrom's charged 3.5 held 4.1 (the charge took
+    the smaller of its estimate and its holding); the machine went into swap."""
+    from tools.places import heavy_lock as HL
+    g = HL.GB
+    e = {"kind": "look daemon jal-veesa", "est": 1.1 * g, "recent": 2.8 * g, "t0": time.time()}
+    assert HL.charge(e) >= 2.8 * g                      # loading, and holding more than its estimate
+    e["settled"] = True
+    assert abs(HL.charge(e) - 2.8 * g * HL.MARGIN) < 1  # loaded: what it holds and the margin
+    e2 = {"kind": "look daemon helstrom", "est": 3.5 * g, "recent": 4.1 * g, "t0": time.time() - 9999}
+    assert HL.charge(e2) >= 4.1 * g
