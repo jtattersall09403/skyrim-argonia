@@ -1,0 +1,52 @@
+{
+ "save_id": "agent-20261208T163732",
+ "place_id": "helstrom",
+ "name": "Helstrom: two jambs eased",
+ "at": "2026-12-08T16:37:32Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    14
+   ],
+   "verts": [
+    [
+     7,
+     32,
+     186.5,
+     185.2
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground at a door jamb eased to its sill (footing: 18)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T16:37:32Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -20,
+    14
+   ],
+   "verts": [
+    [
+     7,
+     0,
+     186.5,
+     185.2
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground at a door jamb eased to its sill (footing: 18)",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T16:37:32Z"
+  }
+ ]
+}
