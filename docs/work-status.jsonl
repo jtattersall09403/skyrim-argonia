@@ -206,3 +206,4 @@
 {"item": "ask:xanmeer-hall-music:landed", "state": "done", "evidence": "bae694f59 (hall-music lane)", "at": "2026-12-08T00:45:42Z"}
 {"item": "ask:tavern-music:landed", "state": "done", "evidence": "bae694f59 (hall-music lane)", "at": "2026-12-08T00:45:43Z"}
 {"item": "ask:helstrom-jal-veesa-feel-owned:landed", "state": "done", "evidence": "73ad429db: Helstrom's four council members, the_state entries, runner.json for both; talk and Jal-Veesa's guard lines owed to the dialogue lane", "at": "2026-12-08T00:55:46Z"}
+{"item": "ask:place-prose-to-writing-rules:landed", "state": "done", "evidence": "611237ba9: 1,400 faulty sections found by cheap reader agents, 1,317 record fields rewritten whole (Jal-Veesa economy and faith in); Helstrom and Jal-Veesa's other fields and the drafted places' own files listed in docs/research/writing/place-prose-review-2026-12-07", "at": "2026-12-08T01:16:05Z"}
