@@ -230,3 +230,4 @@
 {"item": "ask:helstrom-flat-colour-walls", "state": "start", "by": "Helstrom helper", "evidence": "Helstrom helper", "at": "2026-12-08T20:24:47Z"}
 {"item": "ask:helstrom-door-depth-width", "state": "start", "by": "door agent", "evidence": "door agent", "at": "2026-12-08T20:25:06Z"}
 {"item": "ask:xanmeer-hearings-variety:landed", "state": "done", "evidence": "d2f5d1c4f: Helstrom's six new hearings told in the talk, read: the town's and each party's tellings made plain and true to the hear", "at": "2026-12-08T21:36:37Z"}
+{"item": "ask:helstrom-door-depth-width:landed", "state": "done", "evidence": "691f66f47: Helstrom: the tower door JMJN accepted as its maker sets it, looked at; its walk row F076 with its stand", "at": "2026-12-08T21:41:29Z"}
