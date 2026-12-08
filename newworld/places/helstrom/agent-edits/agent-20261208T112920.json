@@ -1,0 +1,37 @@
+{
+ "save_id": "agent-20261208T112920",
+ "place_id": "helstrom",
+ "name": "Helstrom: one more foot met by the ground",
+ "at": "2026-12-08T11:29:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -18,
+    12
+   ],
+   "verts": [
+    [
+     1,
+     26,
+     -72.5,
+     -49.2
+    ],
+    [
+     1,
+     27,
+     -47.0,
+     -42.8
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the far foot of a raised mud dwelling (footing: 56 over the ground)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T11:29:20Z"
+  }
+ ]
+}

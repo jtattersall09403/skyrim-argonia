@@ -1,0 +1,532 @@
+{
+ "save_id": "agent-20261208T112105",
+ "place_id": "helstrom",
+ "name": "Helstrom: the three hall entrances raised to their maker seating, a street lamp lifted with a house set back on the ground",
+ "at": "2026-12-08T11:21:05Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.QR40HQST9AW64BAAYKSDAQM10C",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70884.3,
+     49259.72,
+     162.02
+    ],
+    "rot": [
+     0,
+     0,
+     6.43599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70884.3,
+     49259.72,
+     98.82
+    ],
+    "rot": [
+     0,
+     0,
+     6.43599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T11:21:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SAE5ZDB9ET7WFMB0BNYE6P78RX",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70872.27,
+     49339.47,
+     436.36
+    ],
+    "rot": [
+     0,
+     0,
+     6.43599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70872.27,
+     49339.47,
+     373.16
+    ],
+    "rot": [
+     0,
+     0,
+     6.43599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T11:21:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.A13KP7CH0GY9TQ4A3T740MR2F2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70854.96,
+     49350.39,
+     367.78
+    ],
+    "rot": [
+     3.16329,
+     6.14325,
+     2.98727
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70854.96,
+     49350.39,
+     304.58
+    ],
+    "rot": [
+     3.16329,
+     6.14325,
+     2.98727
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T11:21:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.VE03RAVKW4J54PQPFH4YHB5KVW",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -65643.763,
+     54680.086,
+     179.657
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88571
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -65643.763,
+     54680.086,
+     241.057
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88571
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T11:21:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WARDENSENTRANCE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -65728.58,
+     54700.1,
+     224.97
+    ],
+    "rot": [
+     0,
+     0,
+     3.3857
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -65728.58,
+     54700.1,
+     286.37
+    ],
+    "rot": [
+     0,
+     0,
+     3.3857
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-08T11:21:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.RPOUTBALMHOUSE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85273.665,
+     70255.818,
+     525.277
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.05343
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -85273.665,
+     70255.818,
+     585.477
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.05343
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-08T11:21:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK791PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85345.58,
+     70206.56,
+     570.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.55342
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85345.58,
+     70206.56,
+     630.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.55342
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-08T11:21:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.R1AVNGCFCTCG3J1BQ8SKK6715S",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -65579.063,
+     56778.086,
+     114.027
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88571
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -65579.063,
+     56778.086,
+     165.627
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88571
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-08T11:21:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SMITHYENTRANCE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -65663.88,
+     56798.1,
+     159.34
+    ],
+    "rot": [
+     0,
+     0,
+     3.3857
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -65663.88,
+     56798.1,
+     210.94
+    ],
+    "rot": [
+     0,
+     0,
+     3.3857
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-08T11:21:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.VE03RAVKW4J54PQPFH4YHB5KVW",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -65643.763,
+     54680.086,
+     241.057
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88571
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door in its maker's own pose (restoredoor fixed) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -65643.763,
+     54680.086,
+     241.057
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88571
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker door on the raised entrance (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 10,
+   "stroke": 2,
+   "at": "2026-12-08T11:21:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.R1AVNGCFCTCG3J1BQ8SKK6715S",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -65579.063,
+     56778.086,
+     165.627
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88571
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door in its maker's own pose (restoredoor fixed) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -65579.063,
+     56778.086,
+     165.627
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88571
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker door on the raised entrance (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 11,
+   "stroke": 3,
+   "at": "2026-12-08T11:21:05Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.RPOUTBALMHOUSE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -85273.665,
+     70255.818,
+     585.477
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.05343
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door in its maker's own pose (restoredoor fixed) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -85273.665,
+     70255.818,
+     585.477
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.05343
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker door on the raised entrance (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 12,
+   "stroke": 4,
+   "at": "2026-12-08T11:21:05Z"
+  }
+ ]
+}
