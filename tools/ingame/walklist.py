@@ -194,9 +194,11 @@ def gather(now: float | None = None, P=None) -> dict:
     pile = P.load_pile(P.ROOT)
     steps = P.cards_of(P.pile_items(P.ROOT, pile, now))
     names = place_names()
-    on = [c for c in d["board"] if c["state"] == "checking"]
+    om = getattr(P, "ON_MACHINE", None)
+    held = lambda c: c["state"] == "checking" or (c["state"] == "queued" and om and c.get("line") == om)   # noqa: E731
+    on = [c for c in d["board"] if held(c)]
     return {"cards": order([describe(c, steps.get(c["id"], []), names) for c in on]),
-            "waiting": [c["id"] for c in d["board"] if c["state"] == "queued"],
+            "waiting": [c["id"] for c in d["board"] if c["state"] == "queued" and not held(c)],
             "fixing": [c["id"] for c in d["board"] if c["state"] in ("not started", "doing")
                        and not c["id"].startswith("last:")],
             "recording": d["checking"].get("walk")}

@@ -82,7 +82,7 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 <section class="band">
 <h2 id="bhead">Every piece of work</h2>
 <p class="now" id="bnow"></p>
-<p class="lede">Each card is one piece of work. It moves from not started to being worked on when an agent takes it, to waiting for its check once its fix is made, to being checked while an agent on the play machine looks at it, and to done when the agent has seen it right in the game. A fix that did not hold goes back, marked reopened.</p>
+<p class="lede">Each card is one piece of work. It moves from not started to being worked on when an agent takes it, to waiting for its walk once its fix is made (on the play machine already, or for its next update), to being checked only while an agent on the play machine looks at it, and to done when the agent has seen it right in the game. A fix that did not hold goes back, marked reopened.</p>
 <div class="board" id="board"></div>
 </section>
 <section class="band">
@@ -223,15 +223,15 @@ function pileTable(){
  const un=P.filter(i=>!i.done&&IH[i.id]&&IH[i.id][0]==null);
  $('pile').innerHTML=smp+(un.length?`<p class="lede">Not yet estimated, because no like work has been measured: ${un.map(i=>esc(i.what)).join('; ')}.</p>`:'')+(P.length?`<h2 style="margin-top:18px">Each piece of work</h2><table><thead><tr><th>Work</th><th>State</th><th style="text-align:right">Hours</th></tr></thead><tbody>${P.map(i=>{const h=IH[i.id];return `<tr><td>${esc(i.what)}${h&&h[1]?`<br><small style="color:var(--mute)">${esc(h[1])}</small>`:''}</td><td>${i.done?'done '+esc(fmtS(T(i.done))):'open'}</td><td class="n">${h&&h[0]!=null?h[0].toFixed(1):'&ndash;'}</td></tr>`}).join('')}</tbody></table>`:'');
 }
-const COLS=[['not started','Not started','ns',8],['doing','Doing','dg',8],['queued','Queued for its check in the game','qd',8],['checking','Being checked in the game now','ck',8],['done','Done','dn',4]],OPEN={};
+const COLS=[['not started','Not started','ns',8],['doing','Doing','dg',8],['queued','Waiting for its walk in the game','qd',8],['checking','Being checked in the game now','ck',8],['done','Done','dn',4]],OPEN={};
 // the board's own data: board.json beside the page, made again whenever a card or the play machine moves; read at
 // load and every minute, the newest wins over the copy inside the page
 let LB={as_of:D.now,board:D.board||[],checking:D.checking||{}};
 async function live(){try{const r=await fetch('board.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.as_of&&T(j.as_of)>=T(LB.as_of)){LB=j;boardView()}}catch(e){}}
 const hm=t=>{const d=new Date(t);return p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())+' UTC'};
 function boardView(){
- const B=(LB.board||[]).filter(c=>cat==='all'||c.category===cat),soon=c=>c.state==='checking'&&/^about/.test(c.line),n=k=>B.filter(c=>c.state===k&&!soon(c)).length;
- $('bhead').textContent=`${n('not started')} not started, ${n('doing')} being worked on, ${n('queued')} fixed and waiting for the play machine's next update, ${B.filter(soon).length} on the play machine waiting for their check, ${n('checking')} being checked in the game now`;
+ const B=(LB.board||[]).filter(c=>cat==='all'||c.category===cat),soon=c=>c.state==='queued'&&/^on the play machine/.test(c.line),n=k=>B.filter(c=>c.state===k&&!soon(c)).length;
+ $('bhead').textContent=`${n('not started')} not started, ${n('doing')} being worked on, ${n('queued')} fixed and waiting for the play machine's next update, ${B.filter(soon).length} already on the play machine and waiting for their walk, ${n('checking')} being checked in the game now`;
  const CK=LB.checking||{};
  $('bnow').textContent=`As of ${hm(T(LB.as_of))}: `+(CK.walk?`one session on the play machine is checking every card whose fix is on it${CK.since?', since '+hm(T(CK.since)):''}; now at ${CK.subject||CK.walk}.`:CK.updating_since?`the play machine is being updated with the newest checked game files, since ${hm(T(CK.updating_since))}. Next: ${CK.next||'no card waits on the play machine'}.`:`nobody is on the play machine. Next: ${CK.next||'no card waits on the play machine'}.`);
  const ckNone=CK.walk?'The session on the play machine has checked every card on it.':'No card waits on the play machine: their fixes come with its next full update.';

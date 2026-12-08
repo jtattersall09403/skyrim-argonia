@@ -382,17 +382,18 @@ def test_a_done_card_says_where_it_was_seen():
     assert P.seen_line("plugin.sh rc 0") == "done"
 
 
-def test_cards_whose_fix_is_on_the_play_machine_are_about_to_be_checked_and_checked_while_the_session_records():
-    """A cured row whose cure is in the play machine's game files is on the one list: about to be checked, then being
-    checked while the session's film records; a cure not on the machine waits for the next full update."""
+def test_cards_whose_fix_is_on_the_play_machine_wait_for_their_walk_and_are_checked_only_while_a_session_is_live():
+    """2026-12-08: 23 cards read "being checked" with the play machine off. A cure on the play machine waits for its
+    walk like the rest (said on the card); it is being checked only while a walk session is live."""
     rows = [{"place": "pl", "id": f, "what": "w", "log": [], "events": [(NOW - 50, s)]}
             for f, s in (("F001", "cured"), ("F002", "seen"), ("F003", "cured"))]
     on = lambda kind, x, t=None: kind == "fault" and x["id"] == "F001"   # noqa: E731
     cards = {c["id"]: c for c in P.board(NOW, rows, [], [], [], machine=on)}
-    assert cards["fault:pl:F001"]["state"] == "checking" and cards["fault:pl:F001"]["line"].startswith("about to be checked")
+    assert cards["fault:pl:F001"]["state"] == "queued" and cards["fault:pl:F001"]["line"] == P.ON_MACHINE
     assert cards["fault:pl:F002"]["state"] == "done" and cards["fault:pl:F003"]["state"] == "queued"
-    assert "1 fixed and waiting for the play machine's next update, 1 on the play machine waiting for their check, 0 " \
-        "being checked" in P.headline(list(cards.values()))
+    assert sum(c["state"] == "checking" for c in cards.values()) == 0          # the machine off, no session: none
+    assert "2 waiting for their walk (1 for the play machine's next update, 1 already on it), 0 being checked" \
+        in P.headline(list(cards.values()))
     cards = {c["id"]: c for c in P.board(NOW, rows, [], [], [], machine=on, recording=True)}
     assert cards["fault:pl:F001"]["line"] == "being looked at in the game now"
     assert "1 being checked in the game now" in P.headline(list(cards.values()))
@@ -442,7 +443,7 @@ def test_a_card_judged_not_right_is_being_worked_on_until_a_new_fix_and_on_the_m
     assert c["state"] == "queued"                                # not yet on the machine: its update came before
     steps[1] = {**steps[1], "done": NOW - 200}                  # the next full update
     c = next(x for x in P.board(NOW, [], [], steps, marks, machine=on) if x["id"] == "ask:c")
-    assert c["state"] == "checking" and c["line"].startswith("about to be checked")
+    assert c["state"] == "queued" and c["line"] == P.ON_MACHINE     # on the machine, no session live: waits for its walk
 
 
 def test_the_board_says_what_the_session_is_on_and_how_many_cards_wait(tmp_path):
@@ -500,7 +501,7 @@ def test_line_report_reads_both_lines_now_and_two_and_four_hours_back():
 
 def test_board_counts_split_by_state_with_the_chain_apart_and_fixed_the_sum():
     cards = [{"category": "place", "state": s, "line": ln} for s, ln in
-             [("not started", ""), ("doing", ""), ("queued", ""), ("checking", "about to be checked"),
+             [("not started", ""), ("doing", ""), ("queued", ""), ("queued", P.ON_MACHINE),
               ("checking", "being looked at"), ("done", ""), ("done", "")]]
     cards += [{"category": "chain", "state": "not started", "line": ""}]
     b = P.board_counts(cards)

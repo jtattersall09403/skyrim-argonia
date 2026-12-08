@@ -59,7 +59,12 @@ def test_the_landing_marks_only_the_cards_named_cured(tmp_path, monkeypatch):
     assert rows["F039"]["state"] == "cured" and rows["F039"]["log"][-1]["cure"]
     assert rows["F040"]["state"] == "open"                  # not named: never marked
     st = [json.loads(x) for x in (r / "docs/work-status.jsonl").read_text().splitlines() if x.strip()]
-    assert [x["item"] for x in st] == ["ask:helstrom-local-map:landed"] and st[0]["evidence"].endswith("the local map")
+    done = [x for x in st if x["state"] == "done"]
+    assert [x["item"] for x in done] == ["ask:helstrom-local-map:landed"] and done[0]["evidence"].endswith("the local map")
+    # started too, with the branch as its lane: a card first named here was never left under "not started"
+    assert sorted(x["item"] for x in st if x["state"] == "start") == ["ask:helstrom-local-map", "fault:helstrom:F039",
+                                                                     "item:118.31"]
+    assert {x["lane"] for x in st if x["state"] == "start"} == {"lane/x"}
     item = json.loads((r / "docs/owner-items.jsonl").read_text())
     assert item["commit"] and item["state"] == "doing"
     assert CM.mark("origin/main", r) == ["ask:helstrom-local-map"]   # a fault already cured, an item with its commit: once
@@ -70,3 +75,12 @@ def test_land_marks_in_the_same_push_and_the_lane_check_holds_the_rule():
     assert "card_marks.py mark origin/main" in land and land.index("card_marks.py mark") < land.index("push -q origin HEAD:main")
     gate = (Path(__file__).resolve().parents[1] / "land_gate.py").read_text()
     assert '"tooling/card_marks.py", "check", a.base' in gate
+
+
+def test_a_change_that_names_no_card_says_so_in_one_line(tmp_path):
+    r = repo(tmp_path)
+    sh(r, f"{G} commit -q --allow-empty -m 'a tool change'")
+    bad = CM.check("origin/main", r)
+    assert len(bad) == 1 and bad[0].startswith("no card named")
+    sh(r, f"{G} commit -q --allow-empty -m 'more' -m 'Cards: none - the admission code, no card of the board'")
+    assert CM.check("origin/main", r) == []

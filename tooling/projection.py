@@ -886,6 +886,8 @@ def taken(keys: set[str], marks: list[dict], since: float) -> dict | None:
 
 
 BOARD = ("not started", "doing", "queued", "checking", "done")
+ON_MACHINE = "on the play machine; waits for its walk"
+LIVE_S = 1800   # a walk session is live while its stills keep coming: its latest still this recent
 PLAY_UPDATING = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state")) / "play-machine-updating"
 DEPLOYS = Path(os.environ.get("ARGONIA_PLACES_DEPLOYS", Path.home() / ".argonia" / "state" / "places-deploys.jsonl"))
 
@@ -1026,8 +1028,7 @@ def board_data(now: float, repo: Path = ROOT, stills_dir: Path = STILLS) -> dict
     broken = set(pile.get("owner_items", {}).get("broken_down", {}))
     items = [{**i, "category": item_category(pile, i["k"])} for i in load_items(repo) if str(i["k"]) not in broken]
     pits = pile_items(repo, pile, now)
-    cur = stills_dir / "walkfilm" / "current"
-    recording = cur.exists() and bool(cur.read_text().strip())
+    recording = session_live(stills_dir, now)
     cards = board(now, faults + closed_rows(repo), items, pits, load_marks(repo),
                   machine=machine_holds(play_machine(), repo), recording=recording)
     chk = checking_now(stills_dir, [c["id"] for c in cards if c["state"] == "checking"])
@@ -1057,7 +1058,8 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
           recording: bool = False) -> list[dict]:
     """Every piece of work as one card on the board, in one of five columns: done (seen right in the game, or done
     where there is nothing to see), checking (its fix is in the game files the play machine holds: being looked at in
-    the game now while the session's film records, else about to be checked), queued (fix made, waiting for the play
+    the game now, only while a walk session is live and its stills keep coming), queued (fix made, waiting for its walk:
+    on the play machine already, said on the card, or waiting for the play
     machine's next update), doing (an agent has it now, by its start mark) and not started. `machine(kind, x, t)`
     says whether a fix is on the play machine (machine_holds); `checking` and `upcoming` name cards outright. Counted
     as the chart counts them."""
@@ -1072,10 +1074,12 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
     def card(cid, title, where, cat, state, line, at=None, reopened=False, who=None, keys=(), on=False):
         if state == "not started" and who:
             state, line = "doing", f"with {who}"
-        if state == "queued" and (cid in checking or (on and recording)):
+        # being checked only while a walk session is live and looking at it; a fix already on the play machine waits
+        # for its walk like the rest, said on the card (2026-12-08: 23 cards read "being checked" with the machine off)
+        if state == "queued" and recording and (cid in checking or on):
             state, line = "checking", "being looked at in the game now"
         elif state == "queued" and (cid in upcoming or on):
-            state, line = "checking", "about to be checked: on the play machine, in the next session"
+            line = ON_MACHINE
         out.append({"id": cid, "title": short(title), "full": title, "where": where, "category": cat, "state": state, "line": line,
                     "at": iso(at) if at else None, "reopened": reopened})
 
@@ -1175,12 +1179,22 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
     return out
 
 
+def session_live(stills_dir: Path, now: float) -> bool:
+    """A walk session is being recorded now: its record names it (walkfilm/current) and its stills are still coming
+    (the newest within LIVE_S). A record left behind by a session that ended, with the machine off, is no session."""
+    cur = stills_dir / "walkfilm" / "current"
+    if not (cur.exists() and cur.read_text().strip()):
+        return False
+    newest = max((f.stat().st_mtime for f in stills_dir.rglob("*.png")), default=cur.stat().st_mtime)
+    return now - max(newest, cur.stat().st_mtime) <= LIVE_S
+
+
 def headline(cards: list[dict]) -> str:
-    soon = sum(c["state"] == "checking" and c["line"].startswith("about") for c in cards)   # on the machine, not yet
+    on = sum(c["state"] == "queued" and c["line"] == ON_MACHINE for c in cards)   # on the machine, not yet walked
     n = {k: sum(c["state"] == k for c in cards) for k in BOARD}
-    return (f"{n['not started']} not started, {n['doing']} being worked on, {n['queued']} fixed and waiting for the "
-            f"play machine's next update, {soon} on the play machine waiting for their check, "
-            f"{n['checking'] - soon} being checked in the game now")
+    return (f"{n['not started']} not started, {n['doing']} being worked on, {n['queued']} waiting for their walk "
+            f"({n['queued'] - on} for the play machine's next update, {on} already on it), "
+            f"{n['checking']} being checked in the game now")
 
 
 def board_counts(cards: list[dict], split: bool = True) -> dict:
@@ -1190,7 +1204,7 @@ def board_counts(cards: list[dict], split: bool = True) -> dict:
     split=False (a past time, when what the play machine held then is not known) the three waiting states are one
     figure, `waiting`, and the split keys are left out."""
     work = [c for c in cards if c["category"] != "chain"]
-    soon = sum(c["state"] == "checking" and c["line"].startswith("about") for c in work)
+    soon = sum(c["state"] == "queued" and c["line"] == ON_MACHINE for c in work)
     n = {k: sum(c["state"] == k for c in work) for k in BOARD}
     waiting = n["queued"] + n["checking"]
     out = {"not_started": n["not started"], "doing": n["doing"], "waiting": waiting, "done": n["done"],
@@ -1198,7 +1212,7 @@ def board_counts(cards: list[dict], split: bool = True) -> dict:
            "chain": {"open": sum(c["state"] != "done" for c in cards if c["category"] == "chain"),
                      "done": sum(c["state"] == "done" for c in cards if c["category"] == "chain")}}
     if split:
-        out |= {"waiting_update": n["queued"], "on_machine": soon, "checking_now": n["checking"] - soon}
+        out |= {"waiting_update": n["queued"] - soon, "on_machine": soon, "checking_now": n["checking"]}
     return out
 
 

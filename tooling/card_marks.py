@@ -114,9 +114,21 @@ def check(base: str, cwd: Path = ROOT) -> list[str]:
     branch = _git("rev-parse", "--abbrev-ref", "HEAD", cwd=cwd).strip()
     cures, opens = trailers(base, cwd)
     named = set(cures) | {c for c, why in opens.items() if why}   # open only with a reason
-    left = sorted(c for c in started(branch, base, cwd) if c not in named and not settled(c, cwd))
-    return [f"{c}: started on this branch and not named: add to a commit message `Cures: {c}` (its fix is in this "
-            f"change) or `Open: {c} - <why it stays open>`" for c in left]
+    mine = started(branch, base, cwd)
+    left = sorted(c for c in mine if c not in named and not settled(c, cwd))
+    bad = [f"{c}: started on this branch and not named: add to a commit message `Cures: {c}` (its fix is in this "
+           f"change) or `Open: {c} - <why it stays open>`" for c in left]
+    # a change that names no card at all says so in one line, so no work runs for hours under "not started"
+    if not mine and not cures and not opens and not none_said(base, cwd):
+        bad.append("no card named: add to a commit message the card this change works on, `Cures: <card>` or "
+                   "`Open: <card> - <why>`, or `Cards: none - <why>` when it works on no card of the board")
+    return bad
+
+
+def none_said(base: str, cwd: Path = ROOT) -> bool:
+    """A commit of base..HEAD says, with a reason, that the change works on no card (`Cards: none - why`)."""
+    body = _git("log", "--format=%B", f"{base}..HEAD", cwd=cwd)
+    return bool(re.search(r"^\s*Cards:\s*none\s+[-\u2013\u2014]\s+\S", body, re.M))
 
 
 def _fix_steps(card: str, cwd: Path) -> list[str]:
@@ -128,8 +140,18 @@ def _fix_steps(card: str, cwd: Path) -> list[str]:
 
 def mark(base: str, cwd: Path = ROOT) -> list[str]:
     """Write the marks of every card a `Cures:` line names; return what was marked."""
-    cures, _ = trailers(base, cwd)
+    cures, opens = trailers(base, cwd)
     done = []
+    # started too: a card first named by this change (Cures or Open) has its start row, with the branch as its lane
+    branch = _git("rev-parse", "--abbrev-ref", "HEAD", cwd=cwd).strip()
+    have = {r["item"] for r in _status(cwd) if r.get("state") == "start"}
+    at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with (cwd / "docs" / "work-status.jsonl").open("a") as h:
+        for card in [*opens, *cures]:
+            if card not in have and (card in cures or opens.get(card)):
+                h.write(json.dumps({"item": card, "state": "start", "by": branch, "lane": branch,
+                                    "evidence": f"named in a commit of {branch}", "at": at}) + "\n")
+                have.add(card)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for card, sha in cures.items():
         subject = _git("show", "-s", "--format=%s", sha, cwd=cwd).strip()[:120]
