@@ -38,11 +38,26 @@ def plants() -> set[int]:
     return {struct.unpack("<I", x)[0] for x in fl.all("LNAM")}
 
 
+def _edid(r) -> str:
+    return (r.sub("EDID") or b"").split(b"\0")[0].decode("latin1")
+
+
+def insect_edids() -> set[str]:
+    """The editor ids of Skyrim.esm's insect spawners (SPAWNERS)."""
+    from tools.argonia_world.esm import Plugin
+    sky = Plugin.read(_game() / "Skyrim.esm", {"ACTI"})
+    return {_edid(r) for r in sky.records("ACTI") if (r.formid & 0xFFFFFF) in SPAWNERS and r.formid >> 24 == 0}
+
+
 def points(path: Path, plant: set[int]) -> tuple[list, list]:
     """(spawners, plants) in our worldspace (local id 0x800 of the world file): x, y of each reference."""
     from tools.argonia_world.esm import Plugin
     p = Plugin.read(path, {"REFR", "CELL", "WRLD", "ACTI"})
-    own = {r.formid for r in p.records("ACTI") if OWN_SPAWNER_SCRIPT in (r.sub("VMAD") or b"").lower()}
+    # our own insect spawners: the Flesh Flies' (ANW_CritterSpawn_), and the copies that spawn in rain of Skyrim's insect
+    # spawners alone (ANW_CritterRain_<its editor id>; a fish or dragonfly spawner's copy flies to no plant)
+    insects = insect_edids()
+    own = {r.formid for r in p.records("ACTI") if OWN_SPAWNER_SCRIPT in (r.sub("VMAD") or b"").lower()
+           and (_edid(r).startswith("ANW_CritterSpawn_") or _edid(r).removeprefix("ANW_CritterRain_") in insects)}
     sp, pl = [], []
     for r in p.records("REFR"):
         wr = [lab for t, lab in r.parents if t == 1]
