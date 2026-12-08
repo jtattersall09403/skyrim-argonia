@@ -612,6 +612,8 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
         from tools.places import runner, state    # who runs it, as the design's call says; the state and the order here
         bad += runner.faults(place_id)[0] + state.faults(place_id)
         bad += stranger_faults(place_id, folk)
+        from tools.places import owners       # each sign on what its owner runs; an owed row a cure made stale fails here
+        bad += owners.apply_owed(owners.faults(place_id, places), owners.owed_rows(pdir))[0]
     from tools.places.draft import fires
     bad += fires.stand_faults(refs, bases, fires.stands_of(refs, bases, io.read_jsonl(pdir / "people.jsonl"),
                                                             io.read_jsonl(pdir / "quests.jsonl")))

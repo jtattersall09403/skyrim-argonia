@@ -66,6 +66,10 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
   frame or smaller than its opening, none in thin air, proud, floating or sunk, no ground in a doorway, no frame its
   sources fill standing empty (the draft check, in `make land` for a changed place; the skill place-doors):
   `python3 -m tools.places.draft.doors <place>`.
+- Every sign and banner hangs on what its owner runs, by the records (**owners**), and every row of the place's
+  `owners_owed.jsonl` names one that still fails: a cure that takes a sign down or moves it makes its owed row stale,
+  and the stale row fails until it is deleted in the same change. The draft check, in `make land`, runs it;
+  `python3 -m tools.places.owners <place>` shows it.
 - Each carried room is built whole (**rooms**), with its collision boxes (**primitives**); nothing Nordic is added
   (**nordic**); no piece breaks the place's standing rulings (**rulings**).
 - What the studio shows is what the game shows (**parity**); every link in the place's records resolves (**plugin**).
@@ -130,3 +134,4 @@ Each became a sentence above the same day.
 | 16:17 | proving-ground **promises** (2): a station placement with no name | A quest or station | yes, now in `make land` |
 | 17:xx | quests: 4 of 5 quests read back, from a quest change that passed `make land` | A quest change | yes, `tooling/check_my_quests.sh` |
 | 2026-12-08 | Helstrom's plan: three people working in a private room not on its lock list | A person or work stop | yes, now in `make land` |
+| 2026-12-08 | Helstrom **owners** (28): owed rows a sign cure had made stale | A room, a source piece or a sign | yes, now in `make land` |

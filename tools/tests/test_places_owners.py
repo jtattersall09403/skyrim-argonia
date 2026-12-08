@@ -135,3 +135,12 @@ def test_owed_rows_hold_their_findings_and_stale_rows_fail():
     fails, owed = owners.apply_owed(found, [{"id": "town.B1"}, {"id": "town.B9"}])
     assert owed == found[:1]
     assert found[1] in fails and any("town.B9" in f and "no longer fails" in f for f in fails)
+
+
+def test_the_lanes_draft_check_runs_the_owners_check_with_its_owed_list():
+    """A cure that makes an owed row stale fails in the lane's own draft check (make land), not only in the built
+    check after the change reaches main."""
+    import inspect
+    from tools.places.draft import check
+    src = inspect.getsource(check)
+    assert "owners.apply_owed(owners.faults(place_id, places), owners.owed_rows(pdir))" in src
