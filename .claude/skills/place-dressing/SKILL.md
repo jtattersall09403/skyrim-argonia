@@ -219,7 +219,7 @@ the Temple of Mara, the Thieves Guild's cistern).
 
 `python -m tools.places owners <place>` prints every hung piece not tied to its owner, and `--list` what each one is
 tied to; the place's built check `owners` fails an untied one (a finding owed since the check landed is a row of
-the place's `owners_owed.jsonl`; cure it and delete the row). A new owner the records need a banner for (a state, an order, a
+the place's `owners_owed.jsonl`; cure it and delete the row in the same commit as the cure). A new owner the records need a banner for (a state, an order, a
 company) gets one made by the skill `banner-make`; a piece is never taken over for another owner.
 
 Street name signs are a choice the design makes from what the place should feel like: an ordered city (Gideon,
