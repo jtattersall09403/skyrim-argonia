@@ -186,7 +186,7 @@ Copy `role` from `people.jsonl` unchanged. The `trade` is what the person does, 
 - A trade is worked where its building is: the smith in the smithy, the apothecary at her own counter, the healer in
   the hall. Give a building's trade to the household that lives in it or beside it, so every enterable building has
   someone in it by day; where the trade and the building part, the work stop moves (`place-routines`, Indoors by
-  kind of place, holds the shares by kind of place).
+  kind of place, holds the shares by kind of place). A work stop is never in a private room unless that person is on the room's Lock List: check the room's owner and its Lock List when a stop is placed, or a player sent to the person there trespasses.
 
 ## 3. Set each wealth band
 

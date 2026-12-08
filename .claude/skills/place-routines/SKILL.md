@@ -181,6 +181,7 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
 - Traders work where the source's own trader of that trade worked. A spell seller works indoors in a hall open to
   the public (a healer's hall, a mage's room), as Skyrim's court wizards do; a trainer of a school teaches where they
   work.
+- A person's work stop is never in a private room unless that person is on the room's Lock List; check the room's owner and Lock List when placing the stop, or a player sent there trespasses.
 
 ## Who runs it: officers, guards and members' doors
 
