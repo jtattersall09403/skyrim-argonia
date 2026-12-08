@@ -18,7 +18,7 @@ def is_verb(m) -> bool:
 
 # verbs that load a whole place and ran outside the heavy lock (2026-12-07: `draft check helstrom` at 3.4 GB while the
 # machine swapped): they take it themselves; build, check and refresh take it for their own heavy steps
-HEAVY_VERBS = ("draft",)
+HEAVY_VERBS = ("draft", "rulings")
 
 
 def main(argv: list[str]) -> int:

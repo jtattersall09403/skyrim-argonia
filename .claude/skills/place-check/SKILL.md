@@ -18,6 +18,10 @@ memory (`tools/places/heavy_lock.py`):
    <name>`.
 3. Touch nothing of the place until it ends.
 
+A verb of `tools.places` that opens a place's scene (`Scene(`) or runs our dotnet tools takes the same admission: its
+module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__.py), as
+`test_every_heavy_entry_point_takes_the_lock` asks.
+
 ## The steps, in order
 
 1. `python3 -m tools.places draft check <place_id> --no-build` after every group of edits: every rule that needs no
