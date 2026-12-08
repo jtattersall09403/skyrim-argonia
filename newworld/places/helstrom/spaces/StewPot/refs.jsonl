@@ -68,7 +68,7 @@
 {"id":"helstrom.6SGNYKA2FJ9SQX5NN8R0XM31AG","src":"King of the Murkmire.esp:01AC9C","removed":true}
 {"id":"helstrom.6W4JE61YP3HJXH1PXCJP3XH5TQ","src":"King of the Murkmire.esp:01ACCD","removed":true}
 {"id":"helstrom.AWH5DWTH5WYF8KGRW54EMZYWXW","src":"King of the Murkmire.esp:14F089","removed":true}
-{"id":"helstrom.D3T2XK08A1YBXS93SHW26VPMC3","edid":null,"base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[7674.989,-3606.8884,5835.0566],"rot":[0,0,0],"scale":1.0,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:00AF7B","door":{"to_space":"exterior","to_ref":"helstrom.RPOUTSTEWPOT","to_pos":[-82264.34,68115.48,488.84],"to_rot":[0.0,0.0,1.481],"flags":"0"},"seat":{"mode":"free"},"why":"its maker's door, where its maker set it (owner 2026-12-08) (the door's own source leaf)","swapped_from":null}
+{"id":"helstrom.D3T2XK08A1YBXS93SHW26VPMC3","edid":null,"base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[7674.989,-3606.8884,5835.0566],"rot":[0,0,0],"scale":1.0,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:00AF7B","door":{"to_space":"exterior","to_ref":"helstrom.RPOUTSTEWPOT","to_pos":[-82264.34,68115.48,488.84],"to_rot":[0.0,0.0,1.481],"flags":"0"},"seat":{"mode":"free"},"why":"its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the door's own source leaf)","swapped_from":null}
 {"id":"helstrom.EMGBGDWQWW5JGR43GMDGHC5WPQ","src":"King of the Murkmire.esp:01ACCE","removed":true}
 {"id":"helstrom.F3HFKNB3PJZ2QDVKVXJQCXQ08C","src":"King of the Murkmire.esp:01ACD2","removed":true}
 {"id":"helstrom.HNX1KZHQTZEQS600QY3EE9R0QX","src":"King of the Murkmire.esp:036065","removed":true}

@@ -624,11 +624,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -73959.64,
-     64177.11
+     -73953.56,
+     64177.64
     ],
-    "rot_z": 3.65281,
-    "scale": 0.7712,
+    "rot_z": 0.5528,
+    "scale": 0.7708,
     "dz": -135.07,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -652,11 +652,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -74479.1,
-     62848.07
+     -74477.13,
+     62859.13
     ],
-    "rot_z": 3.336,
-    "scale": 0.7712,
+    "rot_z": 0.15281,
+    "scale": 0.7708,
     "dz": -130.77,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -764,11 +764,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -85510.24,
-     72281.02
+     -85510.69,
+     72291.88
     ],
-    "rot_z": 5.45281,
-    "scale": 0.771,
+    "rot_z": 2.35281,
+    "scale": 0.7192,
     "dz": -101.25,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -820,11 +820,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -85540.73,
-     76890.63
+     -85542.29,
+     76892.04
     ],
-    "rot_z": 2.85281,
-    "scale": 0.771,
+    "rot_z": 6.036,
+    "scale": 0.7192,
     "dz": -101.25,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -1213,13 +1213,13 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -77334.2,
-     56337.38
+     -77331.43,
+     56339.23
     ],
-    "rot_z": 4.05281,
+    "rot_z": 4.136,
     "on": "helstrom.C5WWYN4F2Z79097WNBZABE3EVP",
     "dz": -101.25,
-    "scale": 1.1859,
+    "scale": 1.1065,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothLodgingHouse",
@@ -1680,11 +1680,11 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -90015.46,
-     74649.26
+     -90001.91,
+     74649.24
     ],
-    "rot_z": 5.136,
-    "scale": 0.771,
+    "rot_z": 1.95281,
+    "scale": 0.7192,
     "on": "helstrom.4SCDT2PHR2XAN65B5BHQSJ296K",
     "dz": -101.25,
     "name": "The Weavers' Hall",
@@ -4612,7 +4612,8 @@
   "agent-20261208T082638",
   "agent-20261208T111743",
   "agent-20261208T095711",
-  "agent-20261208T102741"
+  "agent-20261208T102741",
+  "agent-20261208T110026"
  ],
  "wholesale": {
   "offset": 180.0,

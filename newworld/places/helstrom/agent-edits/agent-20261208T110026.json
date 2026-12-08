@@ -1,0 +1,1032 @@
+{
+ "save_id": "agent-20261208T110026",
+ "place_id": "helstrom",
+ "name": "doors: each restored door in its maker's own pose and scale (restoredoor after its fix)",
+ "at": "2026-12-08T11:00:26Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.2KSGTS01ARA3FSRPQ9GASVGDVE",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -74479.103,
+     62848.075,
+     195.737
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.336
+    ],
+    "scale": 0.7712,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -74477.128,
+     62859.126,
+     192.001
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.15281
+    ],
+    "scale": 0.7708,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.8EZ5SNQWGX7N0ECPQB2ED2H9G6",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -73959.644,
+     64177.107,
+     191.549
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.65281
+    ],
+    "scale": 0.7712,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -73953.558,
+     64177.644,
+     196.28
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5528
+    ],
+    "scale": 0.7708,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.2SF3W82D9VQGKQN0WTNN1F1EQK",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -64992.157,
+     54208.856,
+     158.782
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.433
+    ],
+    "scale": 1.1087,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the leaf its sources set in this frame (43 times))",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -64992.157,
+     54208.856,
+     158.782
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.433
+    ],
+    "scale": 1.1087,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the leaf its sources set in this frame (43 times))",
+    "swapped_from": null
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.9TYZ8CS88C0JHGPEF4SJDRJJCS",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -79046.143,
+     73781.31,
+     126.721
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.6068
+    ],
+    "scale": 1.1087,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the leaf its sources set in this frame (43 times))",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -79046.143,
+     73781.31,
+     126.721
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.6068
+    ],
+    "scale": 1.1087,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the leaf its sources set in this frame (43 times))",
+    "swapped_from": null
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.KRFMGHRBE44WZEW2AACHM18WXD",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -75039.313,
+     68943.691,
+     215.835
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.72361
+    ],
+    "scale": 1.1087,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the leaf its sources set in this frame (43 times))",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -75039.313,
+     68943.691,
+     215.835
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.72361
+    ],
+    "scale": 1.1087,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the leaf its sources set in this frame (43 times))",
+    "swapped_from": null
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.72YEQTBMVHZ08SMRWYTEEE6VWW",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -85242.614,
+     82814.708,
+     225.307
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -85242.614,
+     82814.708,
+     225.307
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.BV38VWG4CT14SYRVG42CHRYFP2",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -85540.732,
+     76890.632,
+     196.279
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.85281
+    ],
+    "scale": 0.771,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -85542.285,
+     76892.037,
+     192.047
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.036
+    ],
+    "scale": 0.7192,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.CSQRG2ANC6DDW2S7SPG3EKJ4ZN",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -90015.457,
+     74649.261,
+     181.183
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.136
+    ],
+    "scale": 0.771,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -90001.91,
+     74649.24,
+     191.972
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.95281
+    ],
+    "scale": 0.7192,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.JWD2FXF2XBHP13DNV5D2CT1DE1",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -73416.607,
+     52837.94,
+     160.496
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.13601
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -73416.607,
+     52837.94,
+     160.496
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.13601
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.58A9FSWFKT7PG833QGNKH9A6AF",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -85510.239,
+     72281.024,
+     158.644
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.45281
+    ],
+    "scale": 0.771,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -85510.687,
+     72291.879,
+     192.006
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.35281
+    ],
+    "scale": 0.7192,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.5JTQ5FPWGNNAYJ2TJ5XZNT5H26",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -81792.679,
+     58178.15,
+     412.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.05281
+    ],
+    "scale": 1.429,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -81792.679,
+     58178.15,
+     412.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.05281
+    ],
+    "scale": 1.429,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.C5ERQGNG5JT9XZYQATVVRZ2QEY",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -88670.703,
+     65125.62,
+     220.776
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.05263
+    ],
+    "scale": 1.429,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -88670.703,
+     65125.62,
+     220.776
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.05263
+    ],
+    "scale": 1.429,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.CXXX1XT5NDP6E76T932ZDN93N1",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -77334.196,
+     56337.383,
+     328.846
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.05281
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -77331.435,
+     56339.227,
+     337.477
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.136
+    ],
+    "scale": 1.1065,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.HQZ4KBZM0F9QCV0GW8Q4PKS7PW",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -68875.063,
+     58486.086,
+     177.157
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88571
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -68875.063,
+     58486.086,
+     177.157
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88571
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "Dawnguard.esm:005EB3",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:04E2C2",
+    "pos": [
+     2790.5679,
+     -6967.1387,
+     6970.39
+    ],
+    "rot": [
+     0,
+     0,
+     3.129206
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:04E2C2",
+    "pos": [
+     2790.5679,
+     -6967.1387,
+     6970.39
+    ],
+    "rot": [
+     0,
+     0,
+     3.129206
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "helstrom.KHG860SYZ99MHHDHAWGKSZCTZT",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03C308",
+    "pos": [
+     -1264,
+     -1952,
+     6656
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:03C308",
+    "pos": [
+     -1264,
+     -1952,
+     6656
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01BlackRoseJail",
+   "id": "helstrom.6RMDVXGB0T5EQGXQZE3CRYA5EN",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:03C308",
+    "pos": [
+     1401.5596,
+     -6013.7275,
+     7166.883
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:03C308",
+    "pos": [
+     1401.5596,
+     -6013.7275,
+     7166.883
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ECN2Trappers",
+   "id": "helstrom.H7S0NFH0AFV4BRDJVR3ZJ1RYCV",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -172,
+     100,
+     4
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 1.0,
+    "seat": null,
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -172,
+     100,
+     4
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 1.0,
+    "seat": null,
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SGE1MatKeepers",
+   "id": "helstrom.AC1J3HXQJRZNB5E8ED8YZHHZQM",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -172,
+     100,
+     4
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -172,
+     100,
+     4
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SGE2Hut",
+   "id": "helstrom.0P5QEN5GNJS78MEJJP7FDZBSHV",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -172,
+     100,
+     4
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 1.0,
+    "seat": null,
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -172,
+     100,
+     4
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 1.0,
+    "seat": null,
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "SGW1NetMender",
+   "id": "helstrom.YVG6VSVD1N3800ZEZ7KRZ8Z5HR",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -172,
+     100,
+     4
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 1.0,
+    "seat": null,
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -172,
+     100,
+     4
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 1.0,
+    "seat": null,
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-12-08T11:00:26Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "StewPot",
+   "id": "helstrom.D3T2XK08A1YBXS93SHW26VPMC3",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     7674.989,
+     -3606.8884,
+     5835.0566
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     7674.989,
+     -3606.8884,
+     5835.0566
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, in its maker's own pose and scale (owner 2026-12-08) (the door's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 22,
+   "stroke": 22,
+   "at": "2026-12-08T11:00:26Z"
+  }
+ ]
+}
