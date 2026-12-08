@@ -170,6 +170,11 @@ opening: its size, outline and head are never findings. A building owner's sign 
 hung on the front beside the opening is never part of the doorway: the door is not read against it, and it is never
 moved for a door.
 
+Before the walk, door work is a leaf not as wide as its opening, a leaf sunk too deep in its wall or standing proud
+of it, and a leaf overlapping its frame. Headroom and a Xanmeer's or keep's larger door are no work; a doorway
+blocked by something is judged by the walk, and only a badly blocked one is work. A door or hatch, carried or added,
+may be Nordic: never a Nordic finding.
+
 | Finding | What it is | Cure |
 |---|---|---|
 | `not its maker's leaf` | a frame whose maker set a leaf in it holds another, or the maker's leaf elsewhere | `restoredoor` |
@@ -178,7 +183,7 @@ moved for a door.
 | `in thin air` | no frame or wall round the leaf at all | seat it in its building's opening with its frame (`seatdoor`), or move it with its unit |
 | `proud of its wall` | the leaf's face stands out from the wall round its opening more than Skyrim's do | `seatdoor` |
 | `sill` / `sunk` | its threshold above or below the floor it is entered from | `seatdoor`; ground crossing the opening is cured by the land brush or by seating the building |
-| `no standing room` | ground or a piece fills the space a person stands in before the door | clear it, or seat the building |
+| `no standing room` | ground or a piece fills the space a person stands in before the door | judged by the walk: work only when the doorway is badly blocked |
 | `frame empty` | a frame its sources fill with a leaf stands without one, on a building with a room | `restoredoor` |
 | `scale` (draft check 14e, every piece at its source's scale) | a leaf or frame off its source's scale | scale the unit whole, frame and leaf together, never the leaf alone; a scale chosen on purpose (the owner's, or a piece put to another use than its source's, as a dock piling made a tall sign post) is accepted after looking: `accept <place> --check scales --ids <piece> --why ... --still <png>` |
 | the built `doors` check | a partner that does not lead back, a load door not persistent, no navmesh door link, an arrival off the walking mesh or inside a body | `draft add`, `place-rooms`; the arrival by `place-streets` |
