@@ -77,7 +77,8 @@
                 "spot": {"$ref": "#/$defs/id"},
                 "reach": {"type": "integer", "minimum": 128, "maximum": 4096},
                 "hours": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 24}, "minItems": 2},
-                "reset_hours": {"type": "integer", "minimum": 1, "maximum": 720}
+                "reset_hours": {"type": "integer", "minimum": 1, "maximum": 720},
+                "when": {"type": "array", "items": {"$ref": "#/$defs/c_quest_stage"}, "minItems": 1}
               }
             }
           ]
@@ -251,7 +252,8 @@
           "answers": {"type": "array", "items": {"$ref": "#/$defs/id"}},
           "core": {"const": true},
           "leads": {"const": true},
-          "passing": {"const": true}
+          "passing": {"const": true},
+          "player_within": {"type": "integer", "minimum": 256, "maximum": 4096}
         }
       }
     },

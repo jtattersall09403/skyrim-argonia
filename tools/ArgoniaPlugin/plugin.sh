@@ -180,6 +180,9 @@ case "${1:-}" in
     mark() { printf '{"quest": "%s", "check": "%s", "ok": %s}\n' "$1" "$2" "$3" >> "$qv"; }
     if [ $# -gt 1 ]; then "$py" -m tools.questform compile "${@:2}" --out out/questform-nw || { echo "quests: a named quest does not fit (above)"; exit 1; }
     else "$py" -m tools.questform compile --world --out out/questform-nw | grep -v "^  " || true; fi
+    # the places' scenes that follow a quest (an overheard scene, a hearing of the main quest), built with the quests
+    # since their plugin loads after the scenes' (tools/questform/scenes.py build --gated)
+    "$py" -m tools.questform.scenes build --gated --out out/questform-nw | grep -E "[1-9][0-9]* forms|^SCENE" || true
     ls out/questform-nw/*.json >/dev/null 2>&1 || { echo "quests: no quest fits the form"; exit 1; }
     "$py" -m tools.questform check --set out/questform-nw | grep -v ": passes$" || true
     # every quest's refusal named in one pass before anything is written, then the seed in the same load (SEED_DRY:

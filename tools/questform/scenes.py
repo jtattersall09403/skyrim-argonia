@@ -39,12 +39,24 @@ scene with a phase that has completion conditions (a phase with them waits until
 journal entry. Its speakers are the place's own placed people (`actor:<id>`); the spot is a marker of the quest at
 `near`.
 
+A scene can follow the main quest (`while: {quest: <quest id>, from: <stage>, to: <stage>}`): a hall's hearing heard
+only while that quest stands within those stages (its Story Manager node holds that quest's stage, as Windhelm's palace
+scenes hold DialogueWindhelm's), or an overheard scene (`kind: overheard`): two people of a hostile place who talk at a
+spot while the quest stands there, heard by a player who comes near unseen. As Skyrim's camp scenes are made
+(dunHaltedStreamCampQST 0A409D, dunPinewatchQST 0786B9: the speakers in place, the first line waiting for the player
+within `within` units, the scene ending when they fight), its quest starts at the `from` stage, holds both speakers
+within a few steps of the spot from then until the `to` stage passes (the `waits` block), plays its scene when the
+player comes within `within`, and leaves them to their routines when the scene has played or the quest has moved past
+`to`; a fight ends the scene, so a camp that sees the player is never heard. A scene that follows a quest is built
+with the quests (`build --gated`, run by `plugin.sh quests`), since the quests' plugin loads after the scenes'.
+
 A scene whose speakers' routines never have them both awake within `REACH` of its spot (outdoors, or in a hearing's
 room) at one hour could never play: `check` names it (`never`). `build` builds every scene that keeps its rules and could play, and names the rest; `check` fails on
 any.
 
     python3 -m tools.questform.scenes check [place ...]     # every scene's rules; 0 when all pass
-    python3 -m tools.questform.scenes build [--out out/questform] [place ...]   # one form per scene
+    python3 -m tools.questform.scenes build [--out out/questform] [place ...]   # one form per scene that follows no quest
+    python3 -m tools.questform.scenes build --gated --out out/questform-nw         # one per scene that follows a quest
     python3 -m tools.questform.scenes count                 # scenes per place, by kind
     python3 -m tools.questform.scenes held out/ArgoniaScenes.esp   # built scenes a phase could hold; 0 when none
 """
@@ -96,8 +108,19 @@ def faults(doc: dict, root: Path = REPO) -> list[str]:
         if not sid or sid in seen:
             out.append(f"{where}: no id, or an id used twice")
         seen.add(sid)
-        if s.get("kind") not in ("arrival", "town", "hearing"):
-            out.append(f"{where}: kind is arrival, town or hearing")
+        if s.get("kind") not in ("arrival", "town", "hearing", "overheard"):
+            out.append(f"{where}: kind is arrival, town, hearing or overheard")
+        w = s.get("while")
+        if w is not None and not (isinstance(w, dict) and str(w.get("quest", "")).startswith("quest.")
+                                  and isinstance(w.get("from"), int) and isinstance(w.get("to"), int) and w["from"] <= w["to"]):
+            out.append(f"{where}: while is {{quest: <quest id>, from: <stage>, to: <stage>}}")
+        if s.get("kind") == "overheard":
+            if w is None:
+                out.append(f"{where}: an overheard scene follows a quest (while)")
+            if not (isinstance(s.get("within"), int) and 256 <= s["within"] <= 4096):
+                out.append(f"{where}: an overheard scene's within is the player's distance in units, 256 to 4096")
+        elif w is not None and s.get("kind") != "hearing":
+            out.append(f"{where}: only a hearing or an overheard scene follows a quest")
         if s.get("kind") == "hearing":
             if not s.get("space"):
                 out.append(f"{where}: a hearing names its room (space)")
@@ -127,7 +150,7 @@ def faults(doc: dict, root: Path = REPO) -> list[str]:
                 out.append(f"{where}: {pid} has no placed ref (formids.json)")
         if any(len(ln) != 2 or not str(ln[1]).strip() for ln in lines):
             out.append(f"{where}: every line is [person id, text]")
-    arrivals = [s for s in doc.get("scenes") or [] if s.get("kind") == "arrival"]
+    arrivals = [s for s in doc.get("scenes") or [] if s.get("kind") in ("arrival", "overheard")]
     if not arrivals:
         out.append(f"{place}: no arrival scene")
     return out
@@ -208,6 +231,8 @@ def never(doc: dict, root: Path = REPO) -> list[str]:
     """Every scene of the place that could never play: its speakers are never both awake near its spot at one hour."""
     out = []
     for s in doc.get("scenes") or []:
+        if s.get("kind") == "overheard":   # its quest holds its speakers at the spot: no routine need bring them
+            continue
         h = shared_hours(doc, s, root)
         if h is None:
             out.append(f"{doc['place']}/{s['id']}: a speaker has no routine (people.jsonl)")
@@ -243,6 +268,24 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
               "first_stage": played, "last_stage": played, "answers": [], "scene": scene}
              for i, (pid, text) in enumerate(s["lines"])]
     edid = f"ARG_SC_{slug(place)}_{slug(sid)}"[:60]
+    w = s.get("while")
+    if s.get("kind") == "overheard":
+        # started at the quest's `from` stage; both speakers wait at the spot until `to` passes; the first line waits
+        # for the player within `within`; the last line, or the quest moving past `to`, ends it (stage 20)
+        for r in refs:
+            if r["kind"] == "person":
+                r["waits"] = {"from": 0, "to": 0, "at": spot}
+        lines[0]["player_within"] = s["within"]
+        return {"version": 1,
+                "quest": {"id": qid, "editor_id": edid, "name": f"{place} {sid}", "kind": "minor",
+                          "start": {"by": "quest_stage", "quest": w["quest"], "quest_stage": w["from"], "stage": 0}},
+                "stages": [{"number": 0, "shown": False, "ending": "none",
+                            "results": [{"do": "play_scene", "scene": scene}], "journal": None},
+                           {"number": 20, "shown": False, "ending": "none", "results": [], "journal": None}],
+                "objectives": [], "refs": refs, "lines": lines,
+                "triggers": [{"id": f"quest_stage.{qid}.past", "kind": "quest_stage", "quest": w["quest"],
+                              "quest_stage": w["to"] + 1, "prerequisite": 0, "sets": 20}],
+                "must_live": []}
     if first:
         # heard once, the first time the player comes in (Understone Keep's court): hidden from the game's start, the
         # box at `enter` sets 10, which plays the scene; its last line completes the quest
@@ -266,7 +309,10 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
                       "name": f"{place} {sid}", "kind": "minor",
                       "start": {"by": "actor_dialogue", "stage": 0, "speakers": [alias[p] for p in speakers],
                                 "spot": spot, "reach": REACH, "hours": window(shared_hours(doc, s, root) or set()),
-                                "reset_hours": HEARING_RESET_HOURS if s.get("kind") == "hearing" else RESET_HOURS}},
+                                "reset_hours": HEARING_RESET_HOURS if s.get("kind") == "hearing" else RESET_HOURS,
+                                **({"when": [{"is": "stage_at_least", "quest": w["quest"], "stage": w["from"]},
+                                             {"is": "stage_at_least", "quest": w["quest"], "stage": w["to"] + 1, "not": True}]}
+                                   if w else {})}},
             "stages": [{"number": 0, "shown": False, "ending": "none",
                         "results": [{"do": "play_scene", "scene": scene}], "journal": None},
                        {"number": 20, "shown": False, "ending": "none", "results": [], "journal": None}],
@@ -318,6 +364,9 @@ def places(root: Path = REPO) -> list[str]:
 def main(argv: list[str]) -> int:
     cmd, rest = (argv[0], argv[1:]) if argv else ("check", [])
     out_dir = Path("out/questform")
+    # --gated: the scenes that follow a quest, built with the quests (their plugin loads after the scenes')
+    gated = "--gated" in rest
+    rest = [a for a in rest if a != "--gated"]
     if "--out" in rest:
         i = rest.index("--out")
         out_dir, rest = Path(rest[i + 1]), rest[:i] + rest[i + 2:]
@@ -348,7 +397,7 @@ def main(argv: list[str]) -> int:
             # each scene that keeps its rules is built; a faulty one is named above and left out with the never ones
             out_dir.mkdir(parents=True, exist_ok=True)
             built = [s for s in doc["scenes"] if not any(x.startswith(f"{p}/{s.get('id')}:") for x in f)
-                     and shared_hours(doc, s)]
+                     and bool(s.get("while")) == gated and (s.get("kind") == "overheard" or shared_hours(doc, s))]
             for s in built:
                 form = form_of(doc, s)
                 (out_dir / f"{form['quest']['id']}.json").write_text(json.dumps(form, indent=1, ensure_ascii=False) + "\n")

@@ -179,3 +179,28 @@ def test_speakers_both_outdoors_but_far_apart_never_meet_at_the_spot(tmp_path):
     (root / "newworld/places/p/people.jsonl").write_text("".join(json.dumps({"id": k, "routine": v}) + "\n"
                                                                  for k, v in rows.items()))
     assert scenes.shared_hours(doc, doc["scenes"][0], root) == {19}
+
+
+def test_an_overheard_scene_follows_its_quest_and_waits_for_the_player(tmp_path):
+    """Karsh-Naal's fire: as Skyrim's camp scenes (dunHaltedStreamCampQST), the speakers held at the spot from the
+    quest's stage, the first line waiting for the player near, the quest moving past its window ending it."""
+    root, doc = _root(tmp_path, GOOD)
+    doc["scenes"][0].update(kind="overheard", within=1200, **{"while": {"quest": "quest.main.mn04", "from": 10, "to": 14}})
+    assert scenes.faults(doc, root) == [] and scenes.never(doc, root) == []
+    form = scenes.form_of(doc, doc["scenes"][0], root)
+    assert rules.check(form) == []
+    assert form["quest"]["start"] == {"by": "quest_stage", "quest": "quest.main.mn04", "quest_stage": 10, "stage": 0}
+    assert form["lines"][0]["player_within"] == 1200 and not any("player_within" in ln for ln in form["lines"][1:])
+    assert all(r["waits"] == {"from": 0, "to": 0, "at": next(x["id"] for x in form["refs"] if x["kind"] == "marker")}
+               for r in form["refs"] if r["kind"] == "person")
+    assert form["triggers"][0]["quest_stage"] == 15 and form["triggers"][0]["sets"] == 20
+    del doc["scenes"][0]["while"]
+    assert any("follows a quest" in f for f in scenes.faults(doc, root))
+
+
+def test_a_hearing_that_follows_the_main_quest_is_offered_only_in_its_stages(tmp_path):
+    root, doc = _hall(tmp_path, **{"while": {"quest": "quest.main.mn05", "from": 0, "to": 19}})
+    assert scenes.faults(doc, root) == []
+    form = scenes.form_of(doc, doc["scenes"][1], root)
+    assert form["quest"]["start"]["when"] == [{"is": "stage_at_least", "quest": "quest.main.mn05", "stage": 0},
+                                              {"is": "stage_at_least", "quest": "quest.main.mn05", "stage": 20, "not": True}]

@@ -889,8 +889,10 @@ def _actor_dialogue(fm: Form):
 def _graph(fm: Form):
     out = []
     by_scene = fm.f["quest"]["start"]["by"] == "actor_dialogue"     # its scene stops the quest as it ends
+    # an overheard scene's quest (every stage hidden, no objective) rests at its last stage once heard: never a journal
+    rests = not fm.f.get("objectives") and not any(s["shown"] for s in fm.f["stages"])
     for n in fm.numbers:
-        if fm.stages[n]["ending"] == "none" and not fm.edges(n) and not by_scene:
+        if fm.stages[n]["ending"] == "none" and not fm.edges(n) and not by_scene and not (rests and n == max(fm.numbers)):
             out.append(("way-out", f"stage {n} is not an ending and nothing moves the quest on from it"))
     start = fm.f["quest"]["start"]["stage"]
     seen, todo = {start}, [start]

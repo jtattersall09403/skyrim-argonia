@@ -811,11 +811,11 @@ rumours:
   person: jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF
   text: The buyers from Stormhold ask me about something they call the Eye of Argonia, at the Root. I sell fish, so I
     tell them to ask a tree-minder.
-- place: tribal-camp-m2-m68
-  person: tribal-camp-m2-m68.ADMKVT2ATB97NEDGY5P0H8WSDR
-  text: The Unbound speak of the Root when they think we are not listening. They call something there the Eye. I do not
-    ask them about it. I take their coin.
-- place: tribal-camp-m2-m68
-  person: tribal-camp-m2-m68.WHQGHMGVDP17ZTPTTZZ24E01A1
-  text: On the night watch the Unbound's people talk about the Root, and about an eye of stone that lies there. They stop
-    talking when I come near.
+- place: helstrom
+  person: helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F
+  text: The Unbound who lodged here spoke of the Root when they thought nobody was listening. They called something there
+    the Eye. I keep a lodge. I do not ask my guests their business.
+- place: helstrom
+  person: helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA
+  text: Strangers off the rafts ask us porters the way south to the Root. They talk about an eye of stone that lies there,
+    and they stop talking when I come near.

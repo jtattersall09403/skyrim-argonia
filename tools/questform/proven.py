@@ -224,6 +224,10 @@ def form_shapes(form: dict) -> set[str]:
     st = form["quest"]["start"]
     out.add({"game": "start.game", "quest_stage": "start.quest_stage", "start_quest": "start.game",
              "actor_dialogue": "start.actor_dialogue"}.get(st["by"], "start.game"))
+    if st.get("when"):
+        out.add("start.actor_dialogue.when")
+    if any(ln.get("player_within") for ln in form.get("lines") or []):
+        out.add("scene.overheard")
     for r in form.get("refs") or []:
         if r.get("parent"):
             out.add("ref.enable_set")

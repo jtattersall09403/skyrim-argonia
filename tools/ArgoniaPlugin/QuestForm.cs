@@ -2059,7 +2059,12 @@ static class QuestForm
         // holds until they are true, so each phase ends when its one line is said and the scene lasts its lines' time
         var town = b.Begins == sid;
         if (town) sc.Flags = Mutagen.Bethesda.Skyrim.Scene.Flag.BeginOnQuestStart | Mutagen.Bethesda.Skyrim.Scene.Flag.StopQuestOnEnd;
-        var behave = town ? SceneActor.BehaviorFlag.DeathEnd | SceneActor.BehaviorFlag.CombatEnd | SceneActor.BehaviorFlag.DialoguePause
+        // an overheard scene (its first line waits for the player within `player_within`, as Skyrim's camp scenes wait,
+        // dunHaltedStreamCampQST 0A409D: GetDistance to the player on the speaker) ends when the speakers see him and
+        // fight: a hostile camp is heard only while it has not seen the player
+        var within = sl.Count > 0 && sl[0].l.TryGetProperty("player_within", out var pw) ? pw.GetInt32() : 0;
+        if (sl.Skip(1).Any(x => x.l.TryGetProperty("player_within", out _))) throw c.No("scene", $"{sid}: only a scene's first line waits for the player");
+        var behave = town || within > 0 ? SceneActor.BehaviorFlag.DeathEnd | SceneActor.BehaviorFlag.CombatEnd | SceneActor.BehaviorFlag.DialoguePause
                           : SceneActor.BehaviorFlag.DeathEnd | SceneActor.BehaviorFlag.CombatPause | SceneActor.BehaviorFlag.DialoguePause;
         for (var i = 0; i < sl.Count; i++)
         {
@@ -2067,6 +2072,12 @@ static class QuestForm
             var who = b.Refs[S(l, "speaker")];
             if (!sc.Actors.Any(x => x.ID == who.Alias)) sc.Actors.Add(new SceneActor { ID = who.Alias, Flags = 0, BehaviorFlags = behave });
             var ph = new ScenePhase { Name = $"line {i + 1}" };
+            if (i == 0 && within > 0)
+            {
+                var near = new GetDistanceConditionData { RunOnType = Mutagen.Bethesda.Skyrim.Condition.RunOnType.QuestAlias, RunOnTypeIndex = (int)who.Alias };
+                near.Target.Link.SetTo(Player);
+                ph.StartConditions.Add(Cond(near, CompareOperator.LessThanOrEqualTo, within));
+            }
             sc.Phases.Add(ph);
             var act = new SceneAction { Type = SceneAction.TypeEnum.Dialog, Name = S(l, "id"), ActorID = (int)who.Alias, Index = (uint)(i + 1), StartPhase = (uint)i, EndPhase = (uint)i };
             act.Topic.SetTo(t.FormKey);
@@ -2141,6 +2152,14 @@ static class QuestForm
                 if (h[0] > h[1]) from.Flags = Mutagen.Bethesda.Skyrim.Condition.Flag.OR;   // round midnight: from or before to
                 n.Conditions.AddRange([from, to]);
             }
+            // a scene that follows another quest's stage (a hall's hearing of the main quest): its node holds that quest's
+            // stage too, as Windhelm's palace scenes hold GetStage(DialogueWindhelm)
+            if (start.TryGetProperty("when", out var when))
+                foreach (var cd in when.EnumerateArray())
+                {
+                    if (S(cd, "is") is not ("stage_is" or "stage_at_least")) throw c.No("actor-dialogue", $"{b.Qid}: a town scene follows a quest's stage, not {S(cd, "is")}");
+                    n.Conditions.Add(Condition(c, b, cd));
+                }
             var e = new StoryManagerQuest { HoursUntilReset = I(start, "reset_hours") };
             e.Quest.SetTo(b.Q.FormKey);
             n.Quests.Add(e);

@@ -491,7 +491,7 @@ static class QuestFormRead
         }
         if (byGame) startJ = new JsonObject { ["by"] = "game", ["stage"] = start };
 
-        else if (byEvent) startJ = ActorDialogueStart(c, q, eventAliases, start, RefName, No);
+        else if (byEvent) startJ = ActorDialogueStart(c, q, eventAliases, start, RefName, QuestName, No);
         else
         {
             var by = c.Rows.SelectMany(kv => kv.Value.stages.SelectMany(st => kv.Value.rows.GetRange(st.Value.from, st.Value.to - st.Value.from)
@@ -813,6 +813,18 @@ static class QuestFormRead
             var first = lines.IndexOf(mine[0]);
             foreach (var l in mine) lines.Remove(l);
             foreach (var (a, k) in acts.Select((a, k) => (a, k))) lines.Insert(Math.Min(first + k, lines.Count), mine.Single(l => (string?)l!["id"] == a.Name).DeepClone());
+            // an overheard scene: its first phase waits for the player near the speaker (QuestForm.Scene)
+            if (sc.Phases.Skip(1).Any(ph => ph.StartConditions.Count > 0)) throw No($"scene {sid}: a phase after the first waits on a condition");
+            if (sc.Phases.Count > 0 && sc.Phases[0].StartConditions is { Count: > 0 } sw)
+            {
+                if (sw.Count != 1 || sw[0].Data is not IGetDistanceConditionDataGetter gd || gd.Target.Link.FormKey != QuestForm.Player
+                    || sw[0].CompareOperator != CompareOperator.LessThanOrEqualTo || town)
+                    throw No($"scene {sid}: its first phase waits on something other than the player near its speaker");
+                if (sc.Actors.Any(x => x.BehaviorFlags != (SceneActor.BehaviorFlag.DeathEnd | SceneActor.BehaviorFlag.CombatEnd | SceneActor.BehaviorFlag.DialoguePause)))
+                    throw No($"scene {sid}: an overheard scene's actor does not end on a death or a fight");
+                var fl = (JsonObject)lines.Single(l => (string?)l!["id"] == acts[0].Name)!;
+                fl["player_within"] = (int)((IConditionFloatGetter)sw[0]).ComparisonValue;
+            }
         }
         // a greeting under a speaks-first line's id is a copy of it, which the form no longer makes
         foreach (var g in lines.Where(l => (string?)l!["kind"] == "greeting" && speaksFirst.ContainsKey((string)l!["id"]!)).ToList())
@@ -1096,7 +1108,7 @@ static class QuestFormRead
 
     /// A town scene's start (QuestForm.EventAliases, ActorDialogueNodes): the speakers, spot and reach from its two event
     /// aliases, the hours and reset hours from its Story Manager quest node.
-    static JsonObject ActorDialogueStart(Ctx c, IQuestGetter q, List<IQuestAliasGetter> ev, int start, Func<FormKey, string, string> refName, Func<string, Bad> no)
+    static JsonObject ActorDialogueStart(Ctx c, IQuestGetter q, List<IQuestAliasGetter> ev, int start, Func<FormKey, string, string> refName, Func<FormKey, string> questName, Func<string, Bad> no)
     {
         if (ev.Count != 2) throw no($"an Actor Dialogue quest with {ev.Count} event aliases");
         string Sig(IQuestAliasGetter a) => string.Join(";", a.Conditions.Select(x => $"{x.Data.GetType().Name}|{x.CompareOperator}|{((IConditionFloatGetter)x).ComparisonValue}|{x.Flags}|{x.Data.RunOnType}|{(x.Data as IGetIsReferenceConditionDataGetter)?.Target.Link.FormKey}{(x.Data as IGetDistanceConditionDataGetter)?.Target.Link.FormKey}"));
@@ -1119,10 +1131,26 @@ static class QuestFormRead
         if (node.Quests.Count != 1) throw no($"its node {node.EditorID} holds {node.Quests.Count} quests");
         var hours = new JsonArray(0, 24);
         var times = node.Conditions.Where(x => x.Data is IGetCurrentTimeConditionDataGetter).Select(x => (int)((IConditionFloatGetter)x).ComparisonValue).ToList();
-        if (node.Conditions.Count != times.Count || times.Count is not (0 or 2)) throw no($"its node {node.EditorID}'s conditions are not a scene's hours");
+        var stages = node.Conditions.Where(x => x.Data is IGetStageConditionDataGetter).ToList();
+        if (node.Conditions.Count != times.Count + stages.Count || times.Count is not (0 or 2)) throw no($"its node {node.EditorID}'s conditions are not a scene's hours and another quest's stage");
         if (times.Count == 2) hours = new JsonArray(times[0], times[1]);
-        return new JsonObject { ["by"] = "actor_dialogue", ["stage"] = start, ["speakers"] = speakers, ["spot"] = spot, ["reach"] = reach,
+        var j = new JsonObject { ["by"] = "actor_dialogue", ["stage"] = start, ["speakers"] = speakers, ["spot"] = spot, ["reach"] = reach,
             ["hours"] = hours, ["reset_hours"] = (int)(node.Quests[0].HoursUntilReset ?? 0) };
+        if (stages.Count > 0)
+            j["when"] = new JsonArray([.. stages.Select(x =>
+            {
+                var g = (IGetStageConditionDataGetter)x.Data; var v = (int)((IConditionFloatGetter)x).ComparisonValue;
+                var (isw, not) = x.CompareOperator switch
+                {
+                    CompareOperator.EqualTo => ("stage_is", false), CompareOperator.NotEqualTo => ("stage_is", true),
+                    CompareOperator.GreaterThanOrEqualTo => ("stage_at_least", false), CompareOperator.LessThan => ("stage_at_least", true),
+                    var o => throw no($"its node {node.EditorID}: GetStage {o}"),
+                };
+                var w = new JsonObject { ["is"] = isw, ["quest"] = questName(g.Quest.Link.FormKey), ["stage"] = v };
+                if (not) w["not"] = true;
+                return (JsonNode)w;
+            })]);
+        return j;
     }
 
     static JsonObject Condition(Ctx c, IConditionGetter cd, Func<string, Bad> no, Func<string, FormKey, string> name, Func<FormKey, string> quest, Func<FormKey, string, string> refName, string where)
