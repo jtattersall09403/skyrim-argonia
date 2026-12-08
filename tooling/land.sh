@@ -9,7 +9,7 @@
 #   3. when the rebase brought in a change to something the lane check read, the lane check again (only then);
 #   4. the pages main now owes recorded (tooling/pages.py owe), the main tree levelled (level_main.sh), the worktree
 #      and its branch removed (LANE_KEEP=1 keeps them).
-# Nothing is built, checked or published here: main is checked after, by tooling/main_check.sh (docs/design/gate.md).
+# Nothing is built, checked or published here: main is judged after, by the shared test's table (tooling/ready_build.sh; docs/design/gate.md).
 set -uo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PY="${PY:-$HOME/.argonia/venv/bin/python}"; [ -x "$PY" ] || PY=python3
@@ -51,4 +51,4 @@ st="${ARGONIA_STATE:-$HOME/.argonia/state}"; mkdir -p "$st" && "$PY" -c 'import 
 if [ "${LANE_KEEP:-0}" != 1 ]; then
   "$PY" "$here/tidy.py" remove "$wt" >/dev/null 2>&1 || echo "land: the worktree $wt is kept for now (tidy removes it once nothing uses it)"
 fi
-[ -n "${LAND_NO_MAIN_CHECK:-}" ] || "$here/main_check.sh" --start >/dev/null 2>&1 || true
+[ -n "${LAND_NO_MAIN_CHECK:-}" ] || "$here/ready_build.sh" --start >/dev/null 2>&1 || true   # main's one judge

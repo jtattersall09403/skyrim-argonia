@@ -19,7 +19,7 @@ folder).
 | The tests beside the changed code | A broken tool. For a changed module `y.py` under `tools/` or `tooling/`, it runs the test files named after `y`, plus any changed test file. It runs at most 12 files, never the studio's browser suites, never a test marked `deploy`, and never the whole suite. | 5 to 40 s |
 | Our SKSE plugin's C++ tests, when `skse/` changed | A broken plugin. | 5 s |
 | A changed place's files in canonical order | A place whose files the draft check's round trip refuses. The tool reorders them, and the lane commits them. | under 1 s |
-| Each changed place's draft check (`--no-build`) | A place whose own files break its rules: only faults the lane made block; a fault the same check finds on origin/main prints as "already red on main" (main_check owns it). Its place rows (pieces, ground, rooms, paths, beds, lights, plan) are kept by what they read (below), so they rerun only when the lane changed something they read; the people rows (people, promises, stations, life, voices, worn gear) run every time, each worn-gear verdict kept per person. | seconds when the place rows are kept (see the measures below); a red check runs once more on main |
+| Each changed place's draft check (`--no-build`) | A place whose own files break its rules: only faults the lane made block; a fault the same check finds on origin/main prints as "already red on main" (the shared test's table carries it). Its place rows (pieces, ground, rooms, paths, beds, lights, plan) are kept by what they read (below), so they rerun only when the lane changed something they read; the people rows (people, promises, stations, life, voices, worn gear) run every time, each worn-gear verdict kept per person. | seconds when the place rows are kept (see the measures below); a red check runs once more on main |
 | The world tables (`newworld/story/data/db`), when the lane changed one of their sources | A reader (a quest brief, a talk brief, the promises check, the explorer) reading tables older than their sources. The tool remakes them and the lane commits them. | 1 s for people or stock sources alone; 104 s for any other source |
 | The block-shape tally, when the lane changed a main-quest record, `planned.json` or the tally | A stale `tally.json`. The tool remakes it and the lane commits it. | 2 s |
 | Every changed JSON, JSONL and YAML file parses | A data file that every reader would choke on. | under 1 s |
@@ -34,8 +34,8 @@ A draft check's place rows are kept on disk (`tools/places/draft/rowcache.py`, u
 `~/.argonia/state/draft-rows/`) beside the stamp of every file they opened, every directory they listed and every
 module they ran: a repository file by its content, any other (the bundles, the player's files) by its size and time.
 The people files are read only where a place row asks for them, so a people, promise, stock or talk change never
-reruns the place rows. Every lane, every worktree and the main check share the one store; the main check runs each
-place's draft check on main's head after it checks, so the rows a lane meets are current. The caches the place tools
+reruns the place rows. Every lane and every worktree share the one store: the first draft check of a changed place
+makes its rows for every lane after it. The caches the place tools
 keep by their own content keys (meshes, shapes, footprints) are not inputs.
 
 Nothing in the lane check builds a place or a plugin. A place lane builds and checks its own place as its
@@ -59,19 +59,22 @@ The lane's own agent lands it, in seconds. There is no queue and no runner.
    nothing.
 4. It records the pages main now owes (`tooling/pages.py owe`), levels the main tree the studio serves
    (`tooling/level_main.sh`: a fast-forward, so the studio never sees a half-landed state), removes the worktree and
-   branch, and starts the main check if none runs.
+   branch, and starts the shared test (`tooling/ready_build.sh --start`) if none runs.
 
 Nothing of the lane's `out/` is copied into the main tree's. Main's built outputs are made where they are needed: by
 the deploy's game files check, which builds only stale places and keeps the green build as the checked game files that the
 update of the play machine copies over unchanged (`infra/gpu-box/places_deploy.sh`), and by the studio. The one
 command that puts work on the play machine is `tooling/update_play_machine.sh`.
 
-## The main check: `tooling/main_check.sh`
+## After landing: the shared test is main's one judge
 
-One background job at a time (`main-check`). It runs the lane check on main's head over every commit since main's
-last green check. When the check is red, it checks each commit of the range alone, by that commit's own changed files.
-It then writes a notice (`state/notices.jsonl`, read by the tick) naming the commit, its lane and the failing check.
-It never blocks a landing. The fix goes forward as a new small lane.
+Main has one verdict after landing: the shared test's table (`tooling/ready_build.sh`, started by `land.sh`; one
+background job at a time, coalesced). It makes the game files for what changed and runs every step whatever an earlier
+step found: every place's checks, the scenes, the quests and the made files, each red in one table
+(`infra/gpu-box/places_deploy.sh --preflight`). Green on every row, main is marked ready for the play machine; red,
+one notice and one wake name the red rows and the commits since the last ready version. It also writes main's own
+promise faults (`state/main-promise-faults.json`), so a lane's check holds back only the faults the lane brings, and
+it records every red in `docs/red-lessons.jsonl`. It never blocks a landing; the fix goes forward as a new small lane.
 
 ## The deploy check: `make check-all WHY=deploy|phase-close`
 

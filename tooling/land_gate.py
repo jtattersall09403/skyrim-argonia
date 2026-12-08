@@ -169,7 +169,7 @@ def inputs_of(paths: list[str], tests: list[str]) -> list[str]:
     """What the gate's verdict read (paths or folder prefixes): the changed files, the tests run, the guard and the
     gate, and for a changed place the place tools its draft check runs."""
     # a changed place's own files are inputs; the place tools are not: another lane's change to them is judged on main
-    # after it lands (main_check), never by voiding this lane's green check
+    # after it lands (the shared test, tooling/ready_build.sh), never by voiding this lane's green check
     return sorted({*paths, *tests, "tooling/guards/", "tooling/land_gate.py", "Makefile",
                    *(["skse/"] if any(p.startswith("skse/") for p in paths) else [])})
 
@@ -285,7 +285,7 @@ def _draft_run(pid: str, cwd: Path):
 
 def draft_check(pid: str, base: str | None) -> bool:
     """The place's draft check judges the lane's change: a fault the same check finds on `base` (origin/main) is
-    reported as already red on main and does not block (main_check owns it); only a fault the lane's diff made blocks."""
+    reported as already red on main and does not block (the shared test's table carries it); only a fault the lane's diff made blocks."""
     t = time.time()
     base = base or "origin/main"     # a main-tree commit (lane_commit) is judged as a lane is: by its own faults
     code, mine, out = _faults(pid, REPO)

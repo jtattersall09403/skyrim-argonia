@@ -1,7 +1,7 @@
 """Every drafted place's promise faults at once (about 3 s): `python -m tools.places.promises_all [--new-against F]`.
 
 Prints {place: [fault, ...]} as JSON. With --new-against, a file of the same shape (main's faults, written by
-tooling/main_check.py), prints only faults not in it and exits 1 if there are any: a landing is held for the faults
+tooling/ready_build.sh), prints only faults not in it and exits 1 if there are any: a landing is held for the faults
 it brings, never for those already on main.
 """
 from __future__ import annotations

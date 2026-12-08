@@ -203,7 +203,7 @@ with builds and checks run beside his editing:
 - **Land with two commands**: `make land GATE_BASE=origin/main` in the worktree (the lane check: the guard, ruff, the
   tests beside changed code, the changed place's draft check, data parses; it stamps the tree green), then
   `tooling/land.sh <worktree>` (seconds: rebase on `origin/main`, push, the studio's tree levelled, the worktree
-  removed). A conflict is the only refusal; it names the files. Main is checked after, by `tooling/main_check.sh`.
+  removed). A conflict is the only refusal; it names the files. Main is judged after, by the shared test's table (`tooling/ready_build.sh`).
   A built check is judged by content against the tree that asks: one built from identical files by another tree
   counts, and a build from a tree with other files never makes yours stale. A check stale only because code or
   shared records changed is owed, not failed: the consistency stage lists it with its command.

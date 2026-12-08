@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Keeps main ready to go onto the play machine. Started after every change reaches main (tooling/main_check.sh
+# Keeps main ready to go onto the play machine. Started after every change reaches main (tooling/ready_build.sh
 # --start, called by land.sh); nobody starts it or waits on it by hand.
 #
 #   tooling/ready_build.sh --start   run as the background job `ready-build`, or, when one is running, ask it to run
@@ -89,6 +89,10 @@ while :; do
     python3 -m tools.places.heavy_lock run --kind "shared test" --world read --gb 0 --children -- \
       bash infra/gpu-box/places_deploy.sh --preflight 2>&1 | tee "$log"; rc=$?
     # every red of the run is a lesson owed to a skill (tooling/red_lesson.py): recorded, and a red gone green marked
+    # main's own promise faults, so a lane's check holds back only the faults the lane brings (land_gate.py)
+    "${HOME}/.argonia/venv/bin/python" -c 'import json; from tools.places import promises_all; print(json.dumps(promises_all.all_faults()))' \
+      > "$state/main-promise-faults.json.new" 2>/dev/null && mv "$state/main-promise-faults.json.new" "$state/main-promise-faults.json" \
+      || rm -f "$state/main-promise-faults.json.new"
     lessons=""
     if [ -f tooling/red_lesson.py ]; then
       rpy=$HOME/.argonia/venv/bin/python; [ -x "$rpy" ] || rpy=python3
