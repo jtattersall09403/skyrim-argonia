@@ -319,11 +319,40 @@ static class Extractor
     };
 
     static readonly Dictionary<FormKey, (IMajorRecordGetter? rec, string from)> BaseCache = new();
+    // The record types a place's rows resolve (bases, their textures, sounds and leveled lists, the world's climate and
+    // weathers), each indexed in the link cache by type alone: the untyped lookup indexes every record of every plugin
+    // (placed refs, navmeshes and cells included) and held 5 GB of an outpost's 6.4 GB extract, on its first call
+    // (2026-12-08, measured by phase). A form key has one type, so the first type that holds it is its record, the
+    // load order's winner as the untyped lookup gives it. Never a type that holds cells (worldspaces, cells).
+    static readonly Type[] ResolveTypes =
+    {
+        typeof(IStaticGetter), typeof(IMoveableStaticGetter), typeof(IActivatorGetter), typeof(IContainerGetter),
+        typeof(IDoorGetter), typeof(IFurnitureGetter), typeof(ILightGetter), typeof(IFloraGetter), typeof(ITreeGetter),
+        typeof(IMiscItemGetter), typeof(INpcGetter), typeof(IIdleMarkerGetter), typeof(ISoundMarkerGetter),
+        typeof(IAddonNodeGetter), typeof(ITextureSetGetter), typeof(ILandscapeTextureGetter), typeof(IGrassGetter),
+        typeof(IClimateGetter), typeof(IWeatherGetter), typeof(ILightingTemplateGetter), typeof(IImageSpaceGetter),
+        typeof(IWaterGetter), typeof(IArmorGetter), typeof(IWeaponGetter), typeof(IAmmunitionGetter), typeof(IBookGetter),
+        typeof(IIngredientGetter), typeof(IIngestibleGetter), typeof(IKeyGetter), typeof(ISoulGemGetter),
+        typeof(IScrollGetter), typeof(IAlchemicalApparatusGetter), typeof(ILeveledItemGetter), typeof(ILeveledNpcGetter),
+        typeof(IHazardGetter), typeof(IArtObjectGetter), typeof(IExplosionGetter), typeof(IProjectileGetter),
+        typeof(ISoundDescriptorGetter), typeof(IAcousticSpaceGetter), typeof(IMusicTypeGetter), typeof(IEncounterZoneGetter),
+        typeof(IFactionGetter), typeof(IKeywordGetter), typeof(IMaterialObjectGetter), typeof(IEffectShaderGetter),
+        typeof(ISpellGetter), typeof(IOutfitGetter), typeof(IClassGetter), typeof(IFormListGetter), typeof(IPackageGetter),
+        typeof(IRaceGetter), typeof(IVoiceTypeGetter), typeof(ICombatStyleGetter), typeof(IHeadPartGetter),
+        typeof(IGlobalGetter), typeof(ILocationGetter), typeof(ILocationReferenceTypeGetter), typeof(ITalkingActivatorGetter),
+        typeof(IPerkGetter), typeof(IObjectEffectGetter), typeof(IMagicEffectGetter), typeof(IIdleAnimationGetter),
+        typeof(IAssociationTypeGetter), typeof(IConstructibleObjectGetter), typeof(ISoundCategoryGetter),
+        typeof(IEquipTypeGetter), typeof(IBodyPartDataGetter), typeof(IColorRecordGetter), typeof(ILeveledSpellGetter),
+    };
     static (IMajorRecordGetter? rec, string from) Resolve(Loaded L, FormKey fk)
     {
         if (fk.IsNull) return (null, "");
         if (BaseCache.TryGetValue(fk, out var v)) return v;
+        foreach (var t in ResolveTypes)
+            if (L.Cache.TryResolveSimpleContext(fk, t, out var tctx))
+                return BaseCache[fk] = (tctx.Record, tctx.ModKey.FileName.String);
         v = L.Cache.TryResolveSimpleContext(fk, out var ctx) ? (ctx.Record, ctx.ModKey.FileName.String) : (null, "");
+        Console.Error.WriteLine($"resolve: {fk} by every record (no listed type holds it): {v.rec?.GetType().Name}");
         return BaseCache[fk] = v;
     }
 
