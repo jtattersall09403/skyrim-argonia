@@ -464,3 +464,4 @@
 {"t": "pass", "at": 1796680152.77, "edge": "start", "what": "state banners to the Xeech-Leel bases (00D019, 00D01A)", "id": "p1796680152", "tree": "/home/ubuntu/.argonia/wt/helstrom-signs", "branch": "lane/helstrom-signs"}
 {"t": "pass", "at": 1796680189.3, "edge": "end", "what": "state banners to the Xeech-Leel bases (00D019, 00D01A)", "pass": "p1796680152"}
 {"t": "pass", "at": 1796691932.11, "edge": "start", "what": "signs owed: Xanmeer hall rods and interior check, five wrong-trade discs, sap seller sign, city-main-street rule", "id": "p1796691932", "tree": "/home/ubuntu/.argonia/wt/helstrom-signs2", "branch": "lane/helstrom-signs2"}
+{"t": "cmd", "place": "helstrom", "verb": "look", "sub": "at", "kind": "looking", "start": 1796692777.76, "end": 1796695480.45, "secs": 2702.7, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796691932", "args": "helstrom at helstrom.SIGNSAPSELLERDISCA --street 12 --noon", "counts": {}}
