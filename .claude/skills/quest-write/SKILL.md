@@ -143,7 +143,11 @@ general.md's table of dramatic jobs, not scripted.
 7b. **Scenes.** A place's arrival moment and its town scenes are the place's scene data
    (`newworld/story/scenes/<place>.yaml`), each built as its own small quest by `tools.questform.scenes`
    (`docs/design/town-character.md`); they are not quest records. A quest that needs a scene of its own writes it
-   here, as `scene` lines.
+   here, as `scene` lines. A hall's hearings have no hour: each plays whenever its speakers are in the room and then
+   rests 24 game days, so a hall the player passes through often has enough of them that he seldom hears one twice
+   (count his passes through it over the quests that send him there; at about one hearing a pass, write at least
+   that many); each is a matter someone must go and act on, cites its record row, and the few that follow the main
+   quest carry that quest's stage as their gate.
 8. **Whoever the player expects to take the initiative leads.** One who sent for the player, one the player is
    brought before, a guard who stops them, one reacting to what the player carries or did: their line opens the
    exchange and the player's first prompt answers it. Go through the stages
