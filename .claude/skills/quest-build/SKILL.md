@@ -92,7 +92,9 @@ quest; a quest's results are rows in their properties, so a new or changed quest
 when a `.psc` changed (a new operation, a fix), and compile it in the same change that edits it: `make land` refuses a changed script that is not compiled. The compile step (`infra/gpu-box/records_jobs.sh papyrus`) starts the play machine when it is off and is refused while the owner streams. First `python3 tooling/papyrus_compile.py check` on the build VM: it
 compiles every script under `papyrus/` against the game's script sources in seconds and fails with the file, line
 and error, so a mistake is found before the play machine is used (the gate runs it as `tooling/tests/test_papyrus_compile.py`
-whenever `papyrus/` changes). Then `tooling/job_guard.sh run papyrus -- bash
+whenever `papyrus/` changes). A script that only declares our SKSE plugin's functions (`Function X() global native`,
+in a script marked `Hidden` as SKSE's own are) is read there as an import, and its fixture is copied beside any
+script a test compiles that calls it. Then `tooling/job_guard.sh run papyrus -- bash
 infra/gpu-box/records_jobs.sh papyrus`, which compiles on the play machine with the Creation Kit's compiler and skips
 an unchanged set; the compiler can exit 0 having written nothing, so the step fails unless every `.psc` has its own
 non-empty `.pex`. A changed script reaches the game only in a new game: an instance already in a save runs its old

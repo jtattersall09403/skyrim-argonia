@@ -21,6 +21,14 @@ def test_a_broken_script_fails_with_its_line(tmp_path):
     (tmp_path / "ARG_LineEffects.psc").write_text(src)
     (tmp_path / "ARG_Effects.psc").write_text((REPO / "papyrus" / "ARG_Effects.psc").read_text())
     (tmp_path / "ARG_AliasEffects.psc").write_text((REPO / "papyrus" / "ARG_AliasEffects.psc").read_text())   # a timer's Arm
+    (tmp_path / "ArgoniaNaming.psc").write_text((REPO / "papyrus" / "ArgoniaNaming.psc").read_text())   # the name entry
     rc, msg = pc.compile_dirs([tmp_path])
     assert rc == 1
     assert "ARG_LineEffects.psc (17," in msg
+
+
+def test_an_skse_plugins_native_api_is_read_never_compiled(tmp_path):
+    api = tmp_path / "ArgoniaNaming.psc"
+    api.write_text("Scriptname ArgoniaNaming Hidden\n{our SKSE plugin}\n\n; a note\nFunction Shape() global native\n")
+    assert pc.is_native_api(api)
+    assert not pc.is_native_api(REPO / "papyrus" / "ARG_Effects.psc")

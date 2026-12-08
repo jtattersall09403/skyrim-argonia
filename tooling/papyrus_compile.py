@@ -80,7 +80,10 @@ def compile_dirs(dirs: list[Path]) -> tuple[int, str]:
     why = ready()
     if why:
         return 2, why
-    scripts = sorted(p for d in dirs for p in d.rglob("*.psc"))
+    # a script of our SKSE plugin's functions (global native, as SKSE's own) is read as an import, never compiled here:
+    # Caprica requires a Native flag the Skyrim compiler does not have; the Creation Kit compiles it on the play machine
+    natives = {p for d in dirs for p in d.rglob("*.psc") if is_native_api(p)}
+    scripts = sorted(p for d in dirs for p in d.rglob("*.psc") if p not in natives)
     if not scripts:
         return 0, "no scripts"
     out = Path(tempfile.mkdtemp(prefix="papyrus-check-"))
@@ -88,7 +91,7 @@ def compile_dirs(dirs: list[Path]) -> tuple[int, str]:
         imports = ";".join([*map(str, dirs), *([str(SKSE)] if SKSE.is_dir() else []), *([str(MCM)] if MCM.is_dir() else []),
                             str(SOURCES)])
         r = subprocess.run([str(EXE), "-g", "skyrim", "-f", str(FLAGS), "-i", imports, "-o", str(out), "-q",
-                            "--ignorecwd", *map(str, dirs)], capture_output=True, text=True, cwd=out)
+                            "--ignorecwd", *map(str, scripts)], capture_output=True, text=True, cwd=out)
         text = (r.stdout + r.stderr).strip()
         missing = [p.stem for p in scripts if not (out / f"{p.stem}.pex").exists()]
         errors = [ln for ln in text.splitlines() if "Error" in ln]
@@ -100,6 +103,13 @@ def compile_dirs(dirs: list[Path]) -> tuple[int, str]:
         return 0, f"{len(scripts)} scripts compiled"
     finally:
         shutil.rmtree(out, ignore_errors=True)
+
+
+def is_native_api(p: Path) -> bool:
+    """A script that only declares an SKSE plugin's global native functions (ArgoniaNaming.psc)."""
+    code = [ln.split(";")[0].strip() for ln in p.read_text(encoding="utf-8", errors="replace").splitlines()]
+    funcs = [ln for ln in code if ln.lower().startswith("function ") or " function " in f" {ln.lower()} "]
+    return bool(funcs) and all(ln.lower().endswith("global native") for ln in funcs)
 
 
 def main(argv: list[str]) -> int:

@@ -40,7 +40,9 @@ all the while, a guard's, is a patrol (at least two points). A patrol stop walks
 whatever its own place names, so a post in a room (a door warden in a hall) is a `work` stop at its marker, never a
 patrol; a patroller never stands still to speak a scene, and `scenes` names a scene whose speaker patrols as never
 played. A stop is reached by walking at about 240 units a game minute, so a day whose stops lie far apart starts
-each stop early enough to arrive before what it is for (a hearing, a stall's hours).
+each stop early enough to arrive before what it is for (a hearing, a stall's hours): the walk is measured, `python -m
+tools.places reach <place> --from <home door> --to <work ref>`, its length over 240 the minutes it takes. A day moved
+for a long walk keeps the hours its town scenes need outdoors (`tools.questform.scenes check <place>`: none never).
 
 ## How complete people are
 

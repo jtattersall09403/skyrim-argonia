@@ -217,3 +217,4 @@
 {"item": "fault:outpost-m13-m65:F019", "state": "start", "by": "pg-proof3 (outposts and Karsh-Naal set)", "evidence": "pg-proof3 (outposts and Karsh-Naal set)", "at": "2026-12-08T07:57:05Z"}
 {"item": "fault:outpost-m13-m65:F017", "state": "start", "by": "pg-proof3 (outposts and Karsh-Naal set)", "evidence": "pg-proof3 (outposts and Karsh-Naal set)", "at": "2026-12-08T07:57:36Z"}
 {"item": "ask:core-exchange-first:landed", "state": "done", "evidence": "fbd8107d7 (with 8a34f8ca5): Vosh-Leera's MN04 report follow-ups core, so her place talk waits; core holds check 0", "at": "2026-12-08T07:56:08Z"}
+{"item": "ask:new-game-face-then-name:landed", "state": "done", "evidence": "84b0d6c87 (ArgoniaNaming: R key's message box closed in Shape mode; race text hidden at Okeeh's name); DLL built by the next update_play_machine.sh", "at": "2026-12-08T07:56:16Z"}
