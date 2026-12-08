@@ -265,6 +265,10 @@ with their own flag instead), so `reach` answers yes along any joined mesh and n
 when every way crosses one narrower than a body (41: the human walking capsule, radius 20.6 at Nord height). On
 hand-laid mesh, which runs to the walls, look there: Bethesda's own doorway meshes are that wide at 99 doors in 100.
 Generated mesh stands a body's 32 back from every wall, so a narrow strip of it is a wider way on the ground.
+Where two pieces of mesh meet at a point on one deck (a walkway's end on a platform), a walk-here zone (`walk.jsonl`,
+kind `walk`, its outline at the deck's height) laid on the deck across the join, kept off any wall, house or bridge,
+joins them a body wide; widen nothing else. A pinch that moves on along a walk as each zone is laid is the walk's own
+width between its rails, and stays; a zone over a bridge's end or into a house sends the streets along or through it.
 
 The build's `streets`, `doors`, `navmesh` and `people` checks list a walk or patrol point off the network, a door off
 a path, an island. Full lists: `out/places/shards/<place_id>/check_failures/<check>.txt`; `python3 -m tools.places
