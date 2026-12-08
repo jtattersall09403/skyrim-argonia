@@ -1,0 +1,672 @@
+{
+ "save_id": "agent-20261208T180611",
+ "place_id": "helstrom",
+ "name": "the Council House side door on the floor, framed on the north wall; the kitchen table with its snail meat, salt, dagger and book moved from in front of it to the south partition wall",
+ "at": "2026-12-08T18:06:11Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "King of the Murkmire.esp:864B8B",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8269.486,
+     -5773.454,
+     5648
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8319.996,
+     -6165.004,
+     5648.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T18:06:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "King of the Murkmire.esp:864B8B",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8319.996,
+     -6165.004,
+     5648.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8319.996,
+     -6165.004,
+     5648.0
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T18:06:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "King of the Murkmire.esp:864B8C",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8250.868,
+     -5773.5713,
+     5715.529
+    ],
+    "rot": [
+     0.08529922,
+     -0.018049296,
+     5.1409817
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8338.618,
+     -6164.881,
+     5715.529
+    ],
+    "rot": [
+     0.08529922,
+     -0.018049296,
+     5.1409817
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T18:06:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "King of the Murkmire.esp:864B8C",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8338.618,
+     -6164.881,
+     5715.529
+    ],
+    "rot": [
+     0.08529922,
+     -0.018049296,
+     5.1409817
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8338.618,
+     -6164.881,
+     5715.529
+    ],
+    "rot": [
+     6.19789,
+     0.01805,
+     1.99939
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T18:06:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "King of the Murkmire.esp:864B8D",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8277.124,
+     -5764.4937,
+     5714.834
+    ],
+    "rot": [
+     -0.0015455259,
+     -0.0008915339,
+     5.658989
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8312.364,
+     -6173.964,
+     5714.834
+    ],
+    "rot": [
+     -0.0015455259,
+     -0.0008915339,
+     5.658989
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T18:06:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "King of the Murkmire.esp:864B8D",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8312.364,
+     -6173.964,
+     5714.834
+    ],
+    "rot": [
+     -0.0015455259,
+     -0.0008915339,
+     5.658989
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8312.364,
+     -6173.964,
+     5714.834
+    ],
+    "rot": [
+     0.00155,
+     0.00089,
+     2.5174
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-08T18:06:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "King of the Murkmire.esp:864B8E",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8287.579,
+     -5780.07,
+     5713.2
+    ],
+    "rot": [
+     -3.115661,
+     -0.049754784,
+     4.1528025
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8301.909,
+     -6158.38,
+     5713.2
+    ],
+    "rot": [
+     -3.115661,
+     -0.049754784,
+     4.1528025
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-08T18:06:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "King of the Murkmire.esp:864B8E",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8301.909,
+     -6158.38,
+     5713.2
+    ],
+    "rot": [
+     -3.115661,
+     -0.049754784,
+     4.1528025
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8301.909,
+     -6158.38,
+     5713.2
+    ],
+    "rot": [
+     3.11566,
+     0.04975,
+     1.01121
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-08T18:06:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "King of the Murkmire.esp:989BAE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8314.912,
+     -5774.97,
+     5713.787
+    ],
+    "rot": [
+     0,
+     0,
+     3.000002
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8274.572,
+     -6163.48,
+     5713.787
+    ],
+    "rot": [
+     0,
+     0,
+     3.000002
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-08T18:06:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "King of the Murkmire.esp:989BAE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8274.572,
+     -6163.48,
+     5713.787
+    ],
+    "rot": [
+     0,
+     0,
+     3.000002
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8274.572,
+     -6163.48,
+     5713.787
+    ],
+    "rot": [
+     0,
+     0,
+     6.14159
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-08T18:06:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "helstrom.EB2QYX38HZMAZ8YJJ19YG4ETDG",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8270.0,
+     -5762.45,
+     5707.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8270.0,
+     -5762.45,
+     5648.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-08T18:06:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "helstrom.EB2QDOORFRAME",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8258.6,
+     -5800.25,
+     5788.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.96,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8258.6,
+     -5800.25,
+     5729.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.96,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-08T18:06:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "helstrom.8YF723PHB7C82MEN1F9TPGV1ZJ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8426.99,
+     -5762.45,
+     5707.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8426.99,
+     -5762.45,
+     5648.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-08T18:06:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "helstrom.STRONGROOMDOORFRAME",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8415.59,
+     -5800.25,
+     5788.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.96,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8415.59,
+     -5800.25,
+     5729.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.96,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-08T18:06:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "helstrom.8YF723PHB7C82MEN1F9TPGV1ZJ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8426.99,
+     -5762.45,
+     5648.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8426.99,
+     -5762.45,
+     5707.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-08T18:06:11Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "helstrom.STRONGROOMDOORFRAME",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8415.59,
+     -5800.25,
+     5729.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.96,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8415.59,
+     -5800.25,
+     5788.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.96,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-08T18:06:11Z"
+  }
+ ]
+}

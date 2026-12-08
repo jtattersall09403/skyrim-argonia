@@ -749,6 +749,40 @@ FAULTS = ("floaters", "bleeders", "lone", "rows", "scaled", "thrown", "straddles
           "outside")
 
 
+def room_glaze(sc) -> dict:
+    """One room's open glaze: its open patches and their sum in m2 (surfaces.open_glaze on the room's own pieces)."""
+    from tools.places import surfaces
+    op = surfaces.open_glaze(sc.pieces, getattr(sc, "bases", {}) or {})
+    return {"space": sc.space, "open": op, "open_m2": round(sum(p["m2"] for p in op), 2)}
+
+
+def surfaces_main(a) -> int:
+    """`interiors <place> surfaces`: each room's (or one room's) shell share in stone and plain glaze, with --planes its
+    glazed wall planes, with --open the glaze still seen; or a plan not yet carried (--plan)."""
+    from tools.places import surfaces
+    from tools.places.look.scene import Scene
+    if a.plan:
+        from tools.places.draft import io
+        for p in a.plan:
+            sid, cell = p.split("/", 1)
+            cat = io.catalogue_bases({r["base"] for r in io.load(f"src.{sid}").spaces[cell].refs if r.get("base")})
+            print(json.dumps({"plan": p, **surfaces.room(surfaces.source_pieces(p, cat), cat, a.planes)}))
+        return 0
+    ops = None
+    if a.session:
+        from tools.places.look.daemon import flat, load_session
+        ops = flat(load_session(a.place)["strokes"])
+    sc0 = Scene(a.place, ops)
+    spaces = [a.space] if a.space else [s for s in sc0.files["spaces"] if s != "exterior"]
+    for s in spaces:
+        sc = Scene(a.place, ops, space=s)
+        r = {"space": s, **surfaces.room(sc.pieces, sc.bases, a.planes)}
+        if a.open:
+            r.update({k: v for k, v in room_glaze(sc).items() if k != "space"})
+        print(json.dumps(r), flush=True)
+    return 0
+
+
 @__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("interiors")
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places interiors")
@@ -766,7 +800,15 @@ def main(argv: list[str]) -> int:
     al = sub.add_parser("alike")
     al.add_argument("--session", action="store_true")
     al.add_argument("--with", dest="others", nargs="*", default=[])
+    su = sub.add_parser("surfaces", help="each room's shell in stone and plain glaze; its glazed planes; its open glaze")
+    su.add_argument("--space")
+    su.add_argument("--planes", action="store_true")
+    su.add_argument("--open", action="store_true")
+    su.add_argument("--session", action="store_true")
+    su.add_argument("--plan", nargs="*", default=[], help="<source id>/<cell> of a plan not yet carried")
     a = ap.parse_args(argv)
+    if a.cmd == "surfaces":
+        return surfaces_main(a)
     from tools.places.look.scene import Scene as _Scene
     ops, touched = [], set()
     if a.cmd == "settle":

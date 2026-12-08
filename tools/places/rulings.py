@@ -139,11 +139,83 @@ def place_pieces(place: str, places: Path = PLACES) -> list[dict]:
             for p in out]
 
 
-def check_place(place: str, places: Path = PLACES, pieces: list[dict] | None = None, tex=diffuse) -> list[str]:
+def check_place(place: str, places: Path = PLACES, pieces: list[dict] | None = None, tex=diffuse,
+                open_of=None) -> list[str]:
     rows = load(place, places)
     if not any((r.get("rule") or {}) for r in rows):
         return []
-    return faults(rows, place_pieces(place, places) if pieces is None else pieces, tex)
+    bad = faults(rows, place_pieces(place, places) if pieces is None else pieces, tex)
+    for r in rows:
+        if (r.get("rule") or {}).get("open_glaze"):
+            bad += glaze_faults(place, r, places, open_of)
+    return bad
+
+
+GLAZE_OWED = "glaze_owed.jsonl"
+
+
+def room_open_glaze(place: str, space: str) -> list[dict]:
+    """A room's open glaze patches as the scene draws it (surfaces.open_glaze), or none when no structural piece of its
+    shell is drawn in the glaze at all (read from the models' materials, without their triangles)."""
+    from tools.places import assets, surfaces
+    from tools.places.look.scene import Scene
+    sc = Scene(place, None, space=space)
+    for p in sc.pieces:
+        if not p.get("model") or not surfaces._structural(p):
+            continue
+        b = sc.bases.get(p.get("base") or "") or {}
+        meta = assets.mesh_info(p["model"], 0, b.get("bounds"), b["key"] if b.get("alt_tex") else None) or {}
+        if any(surfaces.GLAZE.search(m.get("diffuse") or "") for m in meta.get("materials") or []):
+            return surfaces.open_glaze(sc.pieces, sc.bases)
+    return []
+
+
+def _glaze_cached(place: str, space: str, places: Path, open_of) -> list[dict]:
+    """room_open_glaze, kept per room against the room's own files and the measuring code (out/, never committed)."""
+    import hashlib
+    sdir = places / place / "spaces" / space
+    h = hashlib.sha256()
+    for f in (sdir / "refs.jsonl", sdir / "space.json", Path(__file__).with_name("surfaces.py")):
+        h.update(f.read_bytes() if f.exists() else b"-")
+    key = h.hexdigest()[:20]
+    cache = ROOT / "out" / "places" / "glaze" / place / f"{space}.json"
+    if open_of is None and cache.exists():
+        got = json.loads(cache.read_text())
+        if got.get("key") == key:
+            return got["open"]
+    op = (open_of or room_open_glaze)(place, space)
+    if open_of is None:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps({"key": key, "open": op}))
+    return op
+
+
+def glaze_faults(place: str, row: dict, places: Path = PLACES, open_of=None) -> list[str]:
+    """Every room of a place with a patch of plain glaze a player can see wider than the rule's limit (what a faced
+    wall leaves at its edges stays under it). A room in the place's glaze_owed.jsonl is held to its owed area instead,
+    never worse, until it is faced and its row goes."""
+    lim = float(row["rule"]["open_glaze"].get("max_patch_m2", 1.5))
+    owed = {r["space"]: r for r in read(places / place / GLAZE_OWED)}
+    sdir = places / place / "spaces"
+    bad = []
+    for d in sorted(p for p in sdir.iterdir() if p.is_dir() and p.name != "exterior") if sdir.exists() else []:
+        op = _glaze_cached(place, d.name, places, open_of)
+        big = [p for p in op if p["m2"] > lim]
+        tot = round(sum(p["m2"] for p in op), 2)
+        o = owed.get(d.name)
+        if o and big and tot <= float(o["open_m2"]) + 0.5:
+            continue
+        if o and not big:
+            bad.append(f"{GLAZE_OWED} row {d.name}: its room is faced now (no open glaze over {lim:g} m2): drop the row")
+            continue
+        if big:
+            p = big[0]
+            where = ", ".join(f"{k} {v[0]} to {v[1]}" for k, v in p.items() if k in "xyz" and isinstance(v, list))
+            bad.append(f"room {d.name}: breaks ruling {row['id']} ({row.get('source')}): {len(big)} patch(es) of plain "
+                       f"glaze a player sees, {tot} m2 open; the largest {p['m2']} m2 facing {p['faces']} at {p['at']} "
+                       f"({where}); face it (place-dressing, Walls of one colour)"
+                       + (f"; owed {o['open_m2']} m2 and now worse" if o else ""))
+    return bad
 
 
 def for_bases(place: str, bases: list[str], why_ids: list[str] | None = None) -> list[str]:

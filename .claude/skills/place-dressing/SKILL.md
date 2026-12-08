@@ -524,6 +524,10 @@ under a ceiling with a beam, a field over an opening with boards.
 Each facing piece stands upright a hand off the wall on its glazed side, clear of every door and doorway, then is
 looked at from the door and the room's far corners.
 
+The draft check holds every room of ours to this: a patch of open glaze over 1.5 m2 fails it (a faced wall leaves
+only edge patches under that). A glazed room carried before it is faced is listed in the place's `glaze_owed.jsonl`
+with its open area, held there and never worse, and its row goes the day it is faced.
+
 ## Point sounds
 
 The place record (`look`, `economy`) and its people's stations say where the place is heard. Lay Skyrim's own sound markers there

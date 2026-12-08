@@ -103,3 +103,32 @@ def test_a_built_copy_of_ours_is_judged_by_our_key_and_its_swaps():
     k = own_bases.key_of_copy("ArgoniaMudDwelling_Helstrom")
     assert k == own_bases.MUD_DWELLING
     assert own_bases.key_of_copy("01arghousebig") is None
+
+
+def _glaze_place(tmp_path, owed=None):
+    (tmp_path / "p" / "spaces" / "Hall").mkdir(parents=True)
+    (tmp_path / "p" / "spaces" / "Hall" / "refs.jsonl").write_text("")
+    (tmp_path / "p" / "spaces" / "exterior").mkdir()
+    rule = {"id": "no-plain", "words": "w", "source": "s", "touches": [], "rule": {"open_glaze": {"max_patch_m2": 1.5}}}
+    (tmp_path / "rulings.jsonl").write_text(json.dumps(rule) + "\n")
+    if owed is not None:
+        (tmp_path / "p" / rulings.GLAZE_OWED).write_text(json.dumps({"space": "Hall", "open_m2": owed}) + "\n")
+    return tmp_path
+
+
+def test_a_room_with_an_unfaced_glazed_wall_fails_and_a_faced_one_passes(tmp_path):
+    places = _glaze_place(tmp_path)
+    wall = [{"faces": "-y", "at": 0, "x": [0, 500], "z": [0, 300], "m2": 15.0}]
+    edges = [{"faces": "-y", "at": 0, "x": [0, 50], "z": [0, 30], "m2": 1.1}] * 5
+    bad = rulings.check_place("p", places, pieces=[], open_of=lambda p, s: wall)
+    assert len(bad) == 1 and "room Hall" in bad[0] and "15.0 m2" in bad[0]
+    assert rulings.check_place("p", places, pieces=[], open_of=lambda p, s: edges) == []
+
+
+def test_an_owed_room_holds_to_its_area_and_its_row_goes_once_faced(tmp_path):
+    places = _glaze_place(tmp_path, owed=15.0)
+    wall = [{"faces": "-y", "at": 0, "x": [0, 500], "z": [0, 300], "m2": 15.0}]
+    worse = wall + [{"faces": "+x", "at": 0, "y": [0, 500], "z": [0, 300], "m2": 9.0}]
+    assert rulings.check_place("p", places, pieces=[], open_of=lambda p, s: wall) == []
+    assert "now worse" in rulings.check_place("p", places, pieces=[], open_of=lambda p, s: worse)[0]
+    assert "drop the row" in rulings.check_place("p", places, pieces=[], open_of=lambda p, s: [])[0]

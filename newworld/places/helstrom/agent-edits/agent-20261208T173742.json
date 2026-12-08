@@ -1,0 +1,123 @@
+{
+ "save_id": "agent-20261208T173742",
+ "place_id": "helstrom",
+ "name": "the Council House side door to the street: the plank leaf on the north wall beside the strongroom door, in the manor's own doorway frame as that door is, its arrival in front of it on the floor",
+ "at": "2026-12-08T17:37:42Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.EB2QDOORFRAME",
+    "base": "King of the Murkmire.esp:00AF44",
+    "kind": "static",
+    "pos": [
+     8258.6,
+     -5800.25,
+     5788.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.96,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the manor's own doorway (MudHutDoorway02) round the Council House's side door, flat on the north wall as the strongroom door's is, so the leaf stands in a frame on a wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T17:37:42Z"
+  },
+  {
+   "op": "unit.move",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "unit": "helstrom.EB2QDOORFRAME",
+   "refs": [
+    {
+     "id": "helstrom.EB2QYX38HZMAZ8YJJ19YG4ETDG",
+     "before": {
+      "pos": [
+       8220.0,
+       -5790.0,
+       5648.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "scale": 1.0,
+      "seat": {
+       "mode": "free"
+      },
+      "door": {
+       "to_space": "exterior",
+       "to_ref": "helstrom.2SF3W82D9VQGKQN0WTNN1F1EQK",
+       "to_pos": [
+        -65230.89,
+        54221.51,
+        202.92
+       ],
+       "to_rot": [
+        0.0,
+        0.0,
+        4.76537
+       ],
+       "flags": "0"
+      }
+     },
+     "after": {
+      "pos": [
+       8270.0,
+       -5762.45,
+       5707.0
+      ],
+      "rot": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "scale": 1.0,
+      "seat": {
+       "mode": "free"
+      },
+      "door": {
+       "to_space": "exterior",
+       "to_ref": "helstrom.2SF3W82D9VQGKQN0WTNN1F1EQK",
+       "to_pos": [
+        -65230.89,
+        54221.51,
+        202.92
+       ],
+       "to_rot": [
+        0.0,
+        0.0,
+        4.76537
+       ],
+       "flags": "0",
+       "arrival": [
+        8270.0,
+        -5842.45,
+        5694.8
+       ]
+      }
+     }
+    }
+   ],
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T17:37:42Z"
+  }
+ ]
+}
