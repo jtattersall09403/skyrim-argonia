@@ -1,0 +1,223 @@
+{
+ "save_id": "agent-20261208T105420",
+ "place_id": "helstrom",
+ "name": "Helstrom: the Mat-Keepers' house raised whole 59.5 to its source's seating (arch 150 to 170 over its ground)",
+ "at": "2026-12-08T10:54:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK757PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75260.0,
+     55550.0,
+     271.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75260.0,
+     55550.0,
+     330.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T10:54:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK758PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75524.0,
+     55538.0,
+     275.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.22384
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75524.0,
+     55538.0,
+     334.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.22384
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T10:54:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.KFCV3N0M262X54MC8ATTT3QNTJ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75610.943,
+     55531.753,
+     229.677
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44066
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -75610.943,
+     55531.753,
+     289.177
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44066
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T10:54:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.CHIMNEYLOOK757",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75429.2,
+     55713.2,
+     458.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.4
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75429.2,
+     55713.2,
+     517.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.4
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T10:54:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WINDOWLOOK757090",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75052.79,
+     55549.69,
+     337.09
+    ],
+    "rot": [
+     0.07872,
+     5.1636,
+     4.62495
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75052.79,
+     55549.69,
+     396.59
+    ],
+    "rot": [
+     0.07872,
+     5.1636,
+     4.62495
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T10:54:20Z"
+  }
+ ]
+}

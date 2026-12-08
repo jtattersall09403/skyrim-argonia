@@ -1,0 +1,7925 @@
+{
+ "save_id": "agent-20261208T111250",
+ "place_id": "helstrom",
+ "name": "Helstrom: 20 sunk mud dwellings raised whole to their source seating, each by the ground over its maker sill (owner 2026-12-08)",
+ "at": "2026-12-08T11:12:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.CHIMNEYLOOK780",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66293.4,
+     74625.2,
+     484.1
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.4
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66293.4,
+     74625.2,
+     548.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.4
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK780PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66350.0,
+     74660.0,
+     247.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66350.0,
+     74660.0,
+     311.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK781PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66338.0,
+     74396.0,
+     251.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65305
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66338.0,
+     74396.0,
+     315.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65305
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WINDOWLOOK780090",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66142.73,
+     74660.1,
+     313.09
+    ],
+    "rot": [
+     6.25818,
+     5.1625,
+     4.74016
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66142.73,
+     74660.1,
+     377.79
+    ],
+    "rot": [
+     6.25818,
+     5.1625,
+     4.74016
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.ZT4SFG9CY8Z8RHT7Q5WHN4VTXM",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66331.754,
+     74309.057,
+     205.677
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.15306
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -66331.754,
+     74309.057,
+     270.377
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.15306
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.0APZB0VVZ7G8AF9C63ZJVRWB5Z",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70033.649,
+     48927.998,
+     366.608
+    ],
+    "rot": [
+     5.80942,
+     0.38315,
+     5.34241
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70033.649,
+     48927.998,
+     429.808
+    ],
+    "rot": [
+     5.80942,
+     0.38315,
+     5.34241
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.2ZE9BXJJ9BWGZ09JSQWSZKM8Z9",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70461.184,
+     49176.596,
+     218.147
+    ],
+    "rot": [
+     0,
+     0,
+     7.636
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70461.184,
+     49176.596,
+     281.347
+    ],
+    "rot": [
+     0,
+     0,
+     7.636
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.4WVA0WFQVRQJBYKM2RE238M7JZ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70533.32,
+     49125.3,
+     245.47
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70533.32,
+     49125.3,
+     308.67
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.95AFSXGHD6HZAR6H98AHC943BZ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70816.441,
+     48808.381,
+     374.327
+    ],
+    "rot": [
+     6.03177,
+     5.87392,
+     3.54846
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70816.441,
+     48808.381,
+     437.527
+    ],
+    "rot": [
+     6.03177,
+     5.87392,
+     3.54846
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.A13KP7CH0GY9TQ4A3T740MR2F2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70854.96,
+     49350.39,
+     304.58
+    ],
+    "rot": [
+     3.16329,
+     6.14325,
+     2.98727
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70854.96,
+     49350.39,
+     367.78
+    ],
+    "rot": [
+     3.16329,
+     6.14325,
+     2.98727
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.C9KJC9MNXATB4EYGRRW711GR3E",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70481.082,
+     49261.44,
+     172.834
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.85282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -70481.082,
+     49261.44,
+     236.034
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.85282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.GQD1A6RXYZP0ZEERXWA7X88FAQ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70353.412,
+     48633.2,
+     -57.187
+    ],
+    "rot": [
+     3.1191,
+     6.1493,
+     1.05886
+    ],
+    "scale": 0.5533,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70353.412,
+     48633.2,
+     6.013
+    ],
+    "rot": [
+     3.1191,
+     6.1493,
+     1.05886
+    ],
+    "scale": 0.5533,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.P882FY8G0D4C8Q4PNH1H168RTH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70126.01,
+     49430.43,
+     307.34
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70126.01,
+     49430.43,
+     370.54
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.QR40HQST9AW64BAAYKSDAQM10C",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70884.3,
+     49259.72,
+     98.82
+    ],
+    "rot": [
+     0,
+     0,
+     6.43599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70884.3,
+     49259.72,
+     162.02
+    ],
+    "rot": [
+     0,
+     0,
+     6.43599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SAE5ZDB9ET7WFMB0BNYE6P78RX",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70872.27,
+     49339.47,
+     373.16
+    ],
+    "rot": [
+     0,
+     0,
+     6.43599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70872.27,
+     49339.47,
+     436.36
+    ],
+    "rot": [
+     0,
+     0,
+     6.43599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.TPEFQJJ7YP2W66DEJ7Z8AC1X8H",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70129.91,
+     49450.51,
+     238.77
+    ],
+    "rot": [
+     3.01876,
+     6.21256,
+     4.19313
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70129.91,
+     49450.51,
+     301.97
+    ],
+    "rot": [
+     3.01876,
+     6.21256,
+     4.19313
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.TSCXWNW2SV3MYP79NQCDKPENE1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70024.93,
+     48927.41,
+     408.19
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70024.93,
+     48927.41,
+     471.39
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WQFD82WZCKM2FW95Z6M120XWBP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70056.04,
+     49390.32,
+     33.01
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70056.04,
+     49390.32,
+     96.21
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.2CNS8JHW7H6426B57Z6H0Q5R1V",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68417.499,
+     67721.928,
+     134.728
+    ],
+    "rot": [
+     5.89195,
+     0.46728,
+     5.54175
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68417.499,
+     67721.928,
+     195.728
+    ],
+    "rot": [
+     5.89195,
+     0.46728,
+     5.54175
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PY4EM61BR0D9XX9VDFPCKFQXJ9",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68789.455,
+     67496.525,
+     -289.067
+    ],
+    "rot": [
+     3.14631,
+     6.14752,
+     0.85703
+    ],
+    "scale": 0.5533,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68789.455,
+     67496.525,
+     -228.067
+    ],
+    "rot": [
+     3.14631,
+     6.14752,
+     0.85703
+    ],
+    "scale": 0.5533,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.RPOUTSITHISHUT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68789.766,
+     68137.606,
+     125.861
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.05282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -68789.766,
+     68137.606,
+     186.861
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.05282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.ZHQC0GM9R182NGG535M4HWPY90",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -68787.12,
+     68050.5,
+     171.174
+    ],
+    "rot": [
+     0,
+     0,
+     7.836
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -68787.12,
+     68050.5,
+     232.174
+    ],
+    "rot": [
+     0,
+     0,
+     7.836
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 22,
+   "stroke": 22,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.CHIMNEYLOOK783",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66933.0,
+     74503.5,
+     455.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.4
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66933.0,
+     74503.5,
+     515.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.4
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 23,
+   "stroke": 23,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.JNQXAEFXMG6MGDTVYRGSH3JPJ3",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -67031.754,
+     74309.057,
+     212.677
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.15306
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -67031.754,
+     74309.057,
+     273.177
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.15306
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 24,
+   "stroke": 24,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK783PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -67050.0,
+     74660.0,
+     254.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -67050.0,
+     74660.0,
+     314.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 25,
+   "stroke": 25,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK784PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -67038.0,
+     74396.0,
+     258.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65305
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -67038.0,
+     74396.0,
+     318.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65305
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 26,
+   "stroke": 26,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WINDOWLOOK783270",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -67257.2,
+     74659.9,
+     320.09
+    ],
+    "rot": [
+     0.02498,
+     1.12068,
+     1.59854
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -67257.2,
+     74659.9,
+     380.59
+    ],
+    "rot": [
+     0.02498,
+     1.12068,
+     1.59854
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 27,
+   "stroke": 27,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.189E6CXGQV635NGF3KRTGFJ7BY",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82781.83,
+     77333.628,
+     -164.166
+    ],
+    "rot": [
+     3.0462,
+     0.09673,
+     3.25273
+    ],
+    "scale": 0.5533,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82781.83,
+     77333.628,
+     -103.966
+    ],
+    "rot": [
+     3.0462,
+     0.09673,
+     3.25273
+    ],
+    "scale": 0.5533,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 28,
+   "stroke": 28,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.6PEWEQ9VSVRTT1TD2KN66N6JFT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82650.969,
+     76856.169,
+     267.347
+    ],
+    "rot": [
+     0.47418,
+     0.04968,
+     1.30802
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82650.969,
+     76856.169,
+     327.547
+    ],
+    "rot": [
+     0.47418,
+     0.04968,
+     1.30802
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 29,
+   "stroke": 29,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.HXDKQP4WRQDJTY3HFYH8NH7Y04",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83208.358,
+     77418.66,
+     259.628
+    ],
+    "rot": [
+     6.21879,
+     5.68623,
+     3.25581
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83208.358,
+     77418.66,
+     319.828
+    ],
+    "rot": [
+     6.21879,
+     5.68623,
+     3.25581
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 30,
+   "stroke": 30,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.N9AK5ZAASET2KN5P4CAFECF1NH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83157.742,
+     76926.704,
+     182.814
+    ],
+    "rot": [
+     0,
+     0,
+     5.436
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83157.742,
+     76926.704,
+     243.014
+    ],
+    "rot": [
+     0,
+     0,
+     5.436
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 31,
+   "stroke": 31,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PGD7Z5K8MH88AG3F491RZW76WX",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83214.628,
+     76860.686,
+     137.501
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -83214.628,
+     76860.686,
+     197.701
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 32,
+   "stroke": 32,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERDISCA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83105.56,
+     76651.49,
+     250.78
+    ],
+    "rot": [
+     1.5708,
+     0.92499,
+     3.14159
+    ],
+    "scale": 1.69,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83105.56,
+     76651.49,
+     310.98
+    ],
+    "rot": [
+     1.5708,
+     0.92499,
+     3.14159
+    ],
+    "scale": 1.69,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 33,
+   "stroke": 33,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERDISCB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83178.98,
+     76706.82,
+     250.78
+    ],
+    "rot": [
+     4.71239,
+     5.3582,
+     0.0
+    ],
+    "scale": 1.69,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83178.98,
+     76706.82,
+     310.98
+    ],
+    "rot": [
+     4.71239,
+     5.3582,
+     0.0
+    ],
+    "scale": 1.69,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 34,
+   "stroke": 34,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.W712VNX2N0GDCCCHX63TD2C0NS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83246.26,
+     77395.13,
+     284.65
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83246.26,
+     77395.13,
+     344.85
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 35,
+   "stroke": 35,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.YJZ7PMTBVRTF5CNKCFY9Y3V9EM",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82646.05,
+     76834.39,
+     285.07
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82646.05,
+     76834.39,
+     345.27
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 36,
+   "stroke": 36,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.104963WQ55JWN4EZ2GK5W3VGXH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77334.51,
+     77359.27,
+     66.99
+    ],
+    "rot": [
+     0,
+     0,
+     5.93599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77334.51,
+     77359.27,
+     126.49
+    ],
+    "rot": [
+     0,
+     0,
+     5.93599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 37,
+   "stroke": 37,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.1CEEJSPGSD930KZZNPAWHQ7R3Z",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77786.89,
+     77474.21,
+     104.24
+    ],
+    "rot": [
+     0,
+     0,
+     5.93599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77786.89,
+     77474.21,
+     163.74
+    ],
+    "rot": [
+     0,
+     0,
+     5.93599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 38,
+   "stroke": 38,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.77YSRVQRNDEZ2RBWYP1QTGMNXZ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77102.08,
+     77267.22,
+     -58.88
+    ],
+    "rot": [
+     0,
+     0,
+     5.73599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77102.08,
+     77267.22,
+     0.62
+    ],
+    "rot": [
+     0,
+     0,
+     5.73599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 39,
+   "stroke": 39,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.7B83AKHE1Y4A8FMCA5TYPKZNFR",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75388.84,
+     76357.66,
+     231.65
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75388.84,
+     76357.66,
+     291.15
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 40,
+   "stroke": 40,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.8YE676B031RS3BVZ46CX1R5KKK",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77806.72,
+     77231.16,
+     -134.93
+    ],
+    "rot": [
+     0,
+     0,
+     5.73599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77806.72,
+     77231.16,
+     -75.43
+    ],
+    "rot": [
+     0,
+     0,
+     5.73599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 41,
+   "stroke": 41,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.B14BK0XKB9NPNH344M9QEMHJK1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77521.34,
+     77700.97,
+     170.44
+    ],
+    "rot": [
+     0,
+     0,
+     5.93599
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77521.34,
+     77700.97,
+     229.94
+    ],
+    "rot": [
+     0,
+     0,
+     5.93599
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 42,
+   "stroke": 42,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.CSC3NFXP3HAVHZ2ZA16D2RS0XT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76496.678,
+     76695.289,
+     325.622
+    ],
+    "rot": [
+     0,
+     0,
+     2.0944
+    ],
+    "scale": 0.7746,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76496.678,
+     76695.289,
+     385.122
+    ],
+    "rot": [
+     0,
+     0,
+     2.0944
+    ],
+    "scale": 0.7746,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 43,
+   "stroke": 43,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.EG6DAVGQNSVG5MV8C1MVHD9DPA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76072.17,
+     76810.58,
+     236.834
+    ],
+    "rot": [
+     0,
+     0,
+     2.8944
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76072.17,
+     76810.58,
+     296.334
+    ],
+    "rot": [
+     0,
+     0,
+     2.8944
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 44,
+   "stroke": 44,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.MZ890V9G94CDPRJ24T90BJGZTE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75467.41,
+     76414.47,
+     274.52
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75467.41,
+     76414.47,
+     334.02
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 45,
+   "stroke": 45,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.R36VK67HMZENW4F6Q521P0QDQN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75256.42,
+     76660.11,
+     246.31
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75256.42,
+     76660.11,
+     305.81
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 46,
+   "stroke": 46,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.TRS2QSXC4X2WRNM35JDNAS6126",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -78039.17,
+     77323.21,
+     -9.06
+    ],
+    "rot": [
+     0,
+     0,
+     5.93599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -78039.17,
+     77323.21,
+     50.44
+    ],
+    "rot": [
+     0,
+     0,
+     5.93599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 47,
+   "stroke": 47,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.VA0ZEQQS81TSYA76QTNAGK87DQ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75841.64,
+     76242.06,
+     158.58
+    ],
+    "rot": [
+     0,
+     0,
+     11.21917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75841.64,
+     76242.06,
+     218.08
+    ],
+    "rot": [
+     0,
+     0,
+     11.21917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 48,
+   "stroke": 48,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WWK4GDJY7NYS7DR716CP2GD2S4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75987.943,
+     76832.948,
+     191.521
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.39441
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -75987.943,
+     76832.948,
+     251.021
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.39441
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 49,
+   "stroke": 49,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.XW27XH7RQN5BQ5PDEPH36XXWDX",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77344.91,
+     77639.24,
+     86.8
+    ],
+    "rot": [
+     0,
+     0,
+     5.73599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77344.91,
+     77639.24,
+     146.3
+    ],
+    "rot": [
+     0,
+     0,
+     5.73599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 50,
+   "stroke": 50,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.2Y3A1513ZBFAMFSHW1R6HDKB45",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84052.1,
+     57709.04,
+     95.12
+    ],
+    "rot": [
+     0,
+     0,
+     11.21917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84052.1,
+     57709.04,
+     153.62
+    ],
+    "rot": [
+     0,
+     0,
+     11.21917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 51,
+   "stroke": 51,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.6CSMW6WYF6PKMM2CKXH0J1Y3X2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84201.51,
+     57549.62,
+     178.13
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84201.51,
+     57549.62,
+     236.63
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 52,
+   "stroke": 52,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.6E9QBZBCGYN01A06VZSAKR0YVY",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84095.28,
+     58414.9,
+     335.7
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84095.28,
+     58414.9,
+     394.2
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 53,
+   "stroke": 53,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.BXZ6YV64TCTEYTEPYPSFFQV81Q",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84069.09,
+     57852.07,
+     192.78
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84069.09,
+     57852.07,
+     251.28
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 54,
+   "stroke": 54,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.EHMJKWB0RA41TSPY0D8YXWD4G8",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85169.41,
+     59121.97,
+     103.84
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85169.41,
+     59121.97,
+     162.34
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 55,
+   "stroke": 55,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.EJ1A82C84J7EXYF2C7M12WFCSW",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84307.22,
+     57723.87,
+     164.8
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84307.22,
+     57723.87,
+     223.3
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 56,
+   "stroke": 56,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.F2GZMSC92S2C72Y6FYSEF2XFAQ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84958.42,
+     59367.61,
+     75.63
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84958.42,
+     59367.61,
+     134.13
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 57,
+   "stroke": 57,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.H78DSSNCWFSNKMPYNFQCDY3GN9",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83651.68,
+     58853.21,
+     404.02
+    ],
+    "rot": [
+     0,
+     0,
+     7.83599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83651.68,
+     58853.21,
+     462.52
+    ],
+    "rot": [
+     0,
+     0,
+     7.83599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 58,
+   "stroke": 58,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.JNFZ9K52JHFSKGSX7SDNBPTWFD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83637.98,
+     58838.02,
+     335.45
+    ],
+    "rot": [
+     3.28317,
+     6.28065,
+     1.58861
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83637.98,
+     58838.02,
+     393.95
+    ],
+    "rot": [
+     3.28317,
+     6.28065,
+     1.58861
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 59,
+   "stroke": 59,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.M27T87S1ES91VECGW2H0V4YMWW",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84445.67,
+     57612.68,
+     160.94
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84445.67,
+     57612.68,
+     219.44
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 60,
+   "stroke": 60,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.M3RF38N5MXH1KCYKNKQRH6MZ1S",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85108.96,
+     59252.0,
+     15.08
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85108.96,
+     59252.0,
+     73.58
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 61,
+   "stroke": 61,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.M5Z4A01FB2NX358B14XAJR4ZEB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83925.581,
+     58535.053,
+     210.161
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.536
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -83925.581,
+     58535.053,
+     268.661
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.536
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 62,
+   "stroke": 62,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.MDTX57YPSZFMFCPVTT65ZN2G9X",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83993.35,
+     59004.44,
+     179.52
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83993.35,
+     59004.44,
+     238.02
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 63,
+   "stroke": 63,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PCXY35VNYH23T0PYX6S2RZQ02R",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84219.63,
+     57736.46,
+     132.24
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84219.63,
+     57736.46,
+     190.74
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 64,
+   "stroke": 64,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.Q8Z6B1AV4KPBTPHNWBMA3JJYT1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84280.08,
+     57606.43,
+     220.99
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84280.08,
+     57606.43,
+     279.49
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 65,
+   "stroke": 65,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.QMR3HSS0YDF04V56B8AXDTHDRJ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85390.89,
+     58845.51,
+     15.08
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85390.89,
+     58845.51,
+     73.58
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 66,
+   "stroke": 66,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.R2J0Z3QTAHNV462GKNFJNNEPYX",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85335.0,
+     59128.21,
+     43.78
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85335.0,
+     59128.21,
+     102.28
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 67,
+   "stroke": 67,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.RGHRRBKJKQ0WKF0M4Z8FM9W11D",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84012.142,
+     58524.793,
+     255.484
+    ],
+    "rot": [
+     0,
+     0,
+     9.31918
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84012.142,
+     58524.793,
+     313.984
+    ],
+    "rot": [
+     0,
+     0,
+     9.31918
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 68,
+   "stroke": 68,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SYFF9VYBSNSGV3WEEC7B1NVTVY",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84941.43,
+     59224.58,
+     -22.04
+    ],
+    "rot": [
+     0,
+     0,
+     11.21917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84941.43,
+     59224.58,
+     36.46
+    ],
+    "rot": [
+     0,
+     0,
+     11.21917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 69,
+   "stroke": 69,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.T2QVH85X3AEKA9Q7YNARXHW7VS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83732.31,
+     58851.51,
+     129.69
+    ],
+    "rot": [
+     0,
+     0,
+     7.83599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83732.31,
+     58851.51,
+     188.19
+    ],
+    "rot": [
+     0,
+     0,
+     7.83599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 70,
+   "stroke": 70,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.T85MBMHD572B5EAVECT952E6JJ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85196.56,
+     59239.41,
+     47.65
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85196.56,
+     59239.41,
+     106.15
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 71,
+   "stroke": 71,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.VJ6D4MX3A5K7PP69JR9Y7SRR5E",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84275.763,
+     58501.202,
+     251.126
+    ],
+    "rot": [
+     0,
+     0,
+     6.23599
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84275.763,
+     58501.202,
+     309.626
+    ],
+    "rot": [
+     0,
+     0,
+     6.23599
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 72,
+   "stroke": 72,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.ZJAY3QQG286AB8374WZ5TH9R7D",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85090.84,
+     59065.15,
+     60.97
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85090.84,
+     59065.15,
+     119.47
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 73,
+   "stroke": 73,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.CHIMNEYLOOK760",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76859.8,
+     55692.7,
+     472.9
+    ],
+    "rot": [
+     0,
+     0,
+     0.4
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76859.8,
+     55692.7,
+     529.6
+    ],
+    "rot": [
+     0,
+     0,
+     0.4
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 74,
+   "stroke": 74,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK760PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76720.0,
+     55700.0,
+     260.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76720.0,
+     55700.0,
+     316.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 75,
+   "stroke": 75,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK761PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76456.0,
+     55712.0,
+     264.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.08225
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76456.0,
+     55712.0,
+     320.7
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.08225
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 76,
+   "stroke": 76,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PHTF1EGF6EXCCZBWPS706G3HR4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76369.057,
+     55718.247,
+     218.677
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.58226
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -76369.057,
+     55718.247,
+     275.377
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.58226
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 77,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WINDOWLOOK760270",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -76927.21,
+     55700.31,
+     326.09
+    ],
+    "rot": [
+     6.20447,
+     1.11959,
+     1.48337
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -76927.21,
+     55700.31,
+     382.79
+    ],
+    "rot": [
+     6.20447,
+     1.11959,
+     1.48337
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 78,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.7839W7HWBHC2N1E0DEPW4ZFXZ4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82187.83,
+     62901.84,
+     407.31
+    ],
+    "rot": [
+     0,
+     0,
+     7.43599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82187.83,
+     62901.84,
+     462.51
+    ],
+    "rot": [
+     0,
+     0,
+     7.43599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 79,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.7SMEQZM4CHWFQFKY2V8KQFA3DK",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83342.23,
+     63421.02,
+     149.875
+    ],
+    "rot": [
+     0,
+     0,
+     9.31918
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83342.23,
+     63421.02,
+     205.075
+    ],
+    "rot": [
+     0,
+     0,
+     9.31918
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 80,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.9BWCBRAHYGJGMAHY0MVKZ95AKW",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83645.22,
+     63220.23,
+     -0.17
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83645.22,
+     63220.23,
+     55.03
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 81,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.G3M4VR4G0Q8VHNYDCRSQ7R4K0W",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83596.05,
+     63898.51,
+     -24.08
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83596.05,
+     63898.51,
+     31.12
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 82,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.GJKF9RX3CTAX02P5JE751AVT83",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83344.18,
+     63382.58,
+     120.228
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83344.18,
+     63382.58,
+     175.428
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 83,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.J9NA4TCSVNN726FAZQ1YXBDNAD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83605.851,
+     63397.434,
+     145.511
+    ],
+    "rot": [
+     0,
+     0,
+     6.23599
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83605.851,
+     63397.434,
+     200.711
+    ],
+    "rot": [
+     0,
+     0,
+     6.23599
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 84,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.KSF244483Z5EZY1FF16WJ4AS8T",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82169.31,
+     62893.18,
+     338.74
+    ],
+    "rot": [
+     3.27114,
+     6.22587,
+     1.98507
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82169.31,
+     62893.18,
+     393.94
+    ],
+    "rot": [
+     3.27114,
+     6.22587,
+     1.98507
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 85,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.V5KWV2X7EAXHGH9ETVJ9HT6TY3",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83255.669,
+     63431.28,
+     104.552
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.536
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -83255.669,
+     63431.28,
+     159.752
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.536
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 86,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.XDA7KZA3S1AAEJZDB0F6S85SRH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82261.45,
+     62868.87,
+     132.98
+    ],
+    "rot": [
+     0,
+     0,
+     7.43599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82261.45,
+     62868.87,
+     188.18
+    ],
+    "rot": [
+     0,
+     0,
+     7.43599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 87,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.Y80YK1KSJ1KVGY4GRTT78DFWG4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -82141.52,
+     62902.43,
+     401.49
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82141.52,
+     62902.43,
+     456.69
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 88,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.CHIMNEYLOOK763",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75186.2,
+     56368.6,
+     518.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.4
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75186.2,
+     56368.6,
+     573.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.4
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 89,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK763PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75300.0,
+     56500.0,
+     275.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75300.0,
+     56500.0,
+     329.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 90,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK764PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75597.0,
+     56488.0,
+     279.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.22384
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75597.0,
+     56488.0,
+     333.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.22384
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 91,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WINDOWLOOK763000",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75299.69,
+     56738.22,
+     341.09
+    ],
+    "rot": [
+     1.12081,
+     0.03434,
+     3.12501
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75299.69,
+     56738.22,
+     395.99
+    ],
+    "rot": [
+     1.12081,
+     0.03434,
+     3.12501
+    ],
+    "scale": 0.6,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 92,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.XKHJ93YW8ZB365DSNR4X49RCY5",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75683.943,
+     56481.753,
+     233.677
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44066
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -75683.943,
+     56481.753,
+     288.577
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44066
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 93,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.1Z5V73MWGV0Y3KDG5R2WM6QV5S",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77196.701,
+     58096.12,
+     283.582
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.536
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -77196.701,
+     58096.12,
+     336.182
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.536
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 94,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.EPA534PDQ746FHV8GMGZTVM6Y2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77546.884,
+     58062.274,
+     324.547
+    ],
+    "rot": [
+     0,
+     0,
+     6.23599
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77546.884,
+     58062.274,
+     377.147
+    ],
+    "rot": [
+     0,
+     0,
+     6.23599
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 95,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.JC3K73THTCXHNA56ZDCY9987GP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77447.87,
+     57313.01,
+     295.2
+    ],
+    "rot": [
+     0,
+     0,
+     9.31918
+    ],
+    "scale": 1.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77447.87,
+     57313.01,
+     347.8
+    ],
+    "rot": [
+     0,
+     0,
+     9.31918
+    ],
+    "scale": 1.7,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 96,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.KFQ626BQHMQP1PG14DYRZ29KW2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -78300.05,
+     58294.7,
+     418.96
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -78300.05,
+     58294.7,
+     471.56
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 97,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNOFFERINGDISC",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77191.65,
+     58219.91,
+     387.6
+    ],
+    "rot": [
+     1.5708,
+     4.81711,
+     3.14159
+    ],
+    "scale": 1.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77191.65,
+     58219.91,
+     440.2
+    ],
+    "rot": [
+     1.5708,
+     4.81711,
+     3.14159
+    ],
+    "scale": 1.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 98,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.YQ4VQ8QDT8V377ETEAPJ6P39G9",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77283.262,
+     58085.86,
+     328.905
+    ],
+    "rot": [
+     0,
+     0,
+     9.31918
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77283.262,
+     58085.86,
+     381.505
+    ],
+    "rot": [
+     0,
+     0,
+     9.31918
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 99,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.15E9XZYZ2KDZE4WZ6312NKH3K8",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70235.23,
+     55120.7,
+     363.68
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70235.23,
+     55120.7,
+     415.88
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 100,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.379Y3AN2G3QZSNW067WQBXNG9E",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70732.489,
+     55235.086,
+     220.118
+    ],
+    "rot": [
+     0,
+     0,
+     5.436
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70732.489,
+     55235.086,
+     272.318
+    ],
+    "rot": [
+     0,
+     0,
+     5.436
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 101,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.9MEZD5RXHEC5D45GBHNTMW5AJF",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70355.044,
+     55644.572,
+     -83.445
+    ],
+    "rot": [
+     3.0462,
+     0.09673,
+     3.25273
+    ],
+    "scale": 0.5533,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70355.044,
+     55644.572,
+     -31.245
+    ],
+    "rot": [
+     3.0462,
+     0.09673,
+     3.25273
+    ],
+    "scale": 0.5533,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 102,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.BZV0KYKZ13DRAR26KW2YMYKTNJ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70431.17,
+     54974.69,
+     78.22
+    ],
+    "rot": [
+     0,
+     0,
+     10.11918
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70431.17,
+     54974.69,
+     130.42
+    ],
+    "rot": [
+     0,
+     0,
+     10.11918
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 103,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.G4QEW21VFCJN62YTGAXPS3GVQ0",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71490.5,
+     55614.42,
+     -112.53
+    ],
+    "rot": [
+     0,
+     0,
+     11.31917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -71490.5,
+     55614.42,
+     -60.33
+    ],
+    "rot": [
+     0,
+     0,
+     11.31917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 104,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.N7DJWJ5F0NCRG1WJVVXC8VABYS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70781.45,
+     55934.42,
+     91.21
+    ],
+    "rot": [
+     0,
+     0,
+     9.71918
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70781.45,
+     55934.42,
+     143.41
+    ],
+    "rot": [
+     0,
+     0,
+     9.71918
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 105,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.QWJSAAB1YCQC9AXDX4FN9080A5",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70482.59,
+     54912.54,
+     352.55
+    ],
+    "rot": [
+     0,
+     0,
+     10.11918
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70482.59,
+     54912.54,
+     404.75
+    ],
+    "rot": [
+     0,
+     0,
+     10.11918
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 106,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.VKQXGZSPNV9S1YQ1YWJE0WP0KB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71073.99,
+     55779.08,
+     80.17
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -71073.99,
+     55779.08,
+     132.37
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 107,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.VWPE5RFA0P8HTK1QXVT9P0Q7KP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70805.35,
+     55695.96,
+     359.84
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70805.35,
+     55695.96,
+     412.04
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 108,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WE70CCQDKMX08WGEB3VTV01566",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70789.375,
+     55169.068,
+     174.805
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -70789.375,
+     55169.068,
+     227.005
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 109,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.XX6YD6JHPFZDZ36CHZ2GAA0Q1M",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70791.43,
+     55376.73,
+     165.6
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70791.43,
+     55376.73,
+     217.8
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 110,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.Y5YQZN6DBSZA86GAYXWSNSFWTQ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70224.183,
+     55167.113,
+     348.063
+    ],
+    "rot": [
+     0.47418,
+     0.04968,
+     1.30802
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70224.183,
+     55167.113,
+     400.263
+    ],
+    "rot": [
+     0.47418,
+     0.04968,
+     1.30802
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 111,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.Z3HD7SN8JE4W5B9MHW03H5NXN6",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70733.35,
+     55257.48,
+     242.86
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70733.35,
+     55257.48,
+     295.06
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 112,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.ZE5G973ZBVBZBE7ZDHAZ7CPNWR",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70503.04,
+     54912.11,
+     283.98
+    ],
+    "rot": [
+     3.05062,
+     0.10866,
+     5.58384
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70503.04,
+     54912.11,
+     336.18
+    ],
+    "rot": [
+     3.05062,
+     0.10866,
+     5.58384
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 113,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.ZM1HTASP7Q0C0SX7BF6YPMMGCE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -70781.572,
+     55729.598,
+     340.344
+    ],
+    "rot": [
+     6.21879,
+     5.68623,
+     3.25581
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -70781.572,
+     55729.598,
+     392.544
+    ],
+    "rot": [
+     6.21879,
+     5.68623,
+     3.25581
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 114,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.1HQFMB18XA6W6A6YF9AT8ABJBZ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74538.03,
+     76132.4,
+     50.26
+    ],
+    "rot": [
+     0,
+     0,
+     11.21917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -74538.03,
+     76132.4,
+     102.36
+    ],
+    "rot": [
+     0,
+     0,
+     11.21917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 115,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.1S0MPNHKF9D8Z6079E75ED22E5",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74667.051,
+     75174.273,
+     216.162
+    ],
+    "rot": [
+     0,
+     0,
+     5.436
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -74667.051,
+     75174.273,
+     268.262
+    ],
+    "rot": [
+     0,
+     0,
+     5.436
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 116,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.B0BVN4XCH21DJD3CTRGGG9E874",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74291.145,
+     75581.203,
+     -225.597
+    ],
+    "rot": [
+     3.0462,
+     0.09673,
+     3.25273
+    ],
+    "scale": 0.5533,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -74291.145,
+     75581.203,
+     -173.497
+    ],
+    "rot": [
+     3.0462,
+     0.09673,
+     3.25273
+    ],
+    "scale": 0.5533,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 117,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.G9GGMPP5SCVXR9QZP08TT0F3V0",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74766.01,
+     76029.79,
+     176.13
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -74766.01,
+     76029.79,
+     228.23
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 118,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.N1X3QZGZD9FMG8TAPZXVBBEKDZ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74723.937,
+     75108.255,
+     170.849
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -74723.937,
+     75108.255,
+     222.949
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 119,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.VYYJ5VZ2C4PZSSAV8PNRJT4R4G",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74160.284,
+     75103.744,
+     205.916
+    ],
+    "rot": [
+     0.47418,
+     0.04968,
+     1.30802
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -74160.284,
+     75103.744,
+     258.016
+    ],
+    "rot": [
+     0.47418,
+     0.04968,
+     1.30802
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 120,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.26WBJ5E3CCS0619K6MDHMRYMAS",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85688.61,
+     63067.67,
+     40.33
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85688.61,
+     63067.67,
+     89.83
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 121,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.38D4HKS44JSYMSNM5S648HJ03V",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85346.26,
+     63426.99,
+     360.75
+    ],
+    "rot": [
+     0,
+     0,
+     7.63599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85346.26,
+     63426.99,
+     410.25
+    ],
+    "rot": [
+     0,
+     0,
+     7.63599
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 122,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.52F3HQK8J1TJZV60GGYMSVK036",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85320.28,
+     63433.12,
+     356.12
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85320.28,
+     63433.12,
+     405.62
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 123,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.713XQEVVA8M154AWXMWBQNKBC4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85902.182,
+     63627.524,
+     229.059
+    ],
+    "rot": [
+     0,
+     0,
+     6.23599
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85902.182,
+     63627.524,
+     278.559
+    ],
+    "rot": [
+     0,
+     0,
+     6.23599
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 124,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.74HBCHK593YJEXTHC8W0RM2RFR",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85638.56,
+     63651.11,
+     233.422
+    ],
+    "rot": [
+     0,
+     0,
+     9.31918
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85638.56,
+     63651.11,
+     282.922
+    ],
+    "rot": [
+     0,
+     0,
+     9.31918
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 125,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.9BXBRRTP76A38FDH8AMHE5MJC2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85551.999,
+     63661.37,
+     188.099
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.536
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -85551.999,
+     63661.37,
+     237.599
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.536
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 126,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.9G3PMQSMNJ0CEZNZGTNR1X90SC",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85339.88,
+     62861.9,
+     -120.36
+    ],
+    "rot": [
+     0,
+     0,
+     11.31917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85339.88,
+     62861.9,
+     -70.86
+    ],
+    "rot": [
+     0,
+     0,
+     11.31917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 127,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.AWRVH6RHT9SGQ6X0MBP5C55GM9",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85329.82,
+     63414.83,
+     292.17
+    ],
+    "rot": [
+     3.27988,
+     6.25266,
+     1.78668
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85329.82,
+     63414.83,
+     341.67
+    ],
+    "rot": [
+     3.27988,
+     6.25266,
+     1.78668
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 128,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.B43DGGPYX0ZHQK0QJZXHRT3R03",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85860.91,
+     64213.38,
+     207.81
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85860.91,
+     64213.38,
+     257.31
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 129,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.JJBPBC57KYG99CXKQMMS6X2P84",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85730.86,
+     63668.48,
+     279.21
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85730.86,
+     63668.48,
+     328.71
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 130,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.K4JDFGYDS6DE8P2P80BTWEYAAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85424.96,
+     63409.31,
+     86.41
+    ],
+    "rot": [
+     0,
+     0,
+     7.63599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85424.96,
+     63409.31,
+     135.91
+    ],
+    "rot": [
+     0,
+     0,
+     7.63599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 131,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.P4B3EZSGTK6VXCC1FE4N3A8HRP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85909.95,
+     62714.06,
+     148.74
+    ],
+    "rot": [
+     0,
+     0,
+     9.31917
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85909.95,
+     62714.06,
+     198.24
+    ],
+    "rot": [
+     0,
+     0,
+     9.31917
+    ],
+    "scale": 2,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 132,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PM8R6213BFTH3M5VSHGNF2FTRK",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86472.99,
+     62643.98,
+     -125.42
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86472.99,
+     62643.98,
+     -75.92
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 133,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.R158N47GKSHV7KRD8G660X5PGP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86245.01,
+     62746.58,
+     -251.29
+    ],
+    "rot": [
+     0,
+     0,
+     11.21917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86245.01,
+     62746.58,
+     -201.79
+    ],
+    "rot": [
+     0,
+     0,
+     11.21917
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 134,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.Z4G7NZ8HZ8F60BP6S2NPX490XW",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86638.59,
+     62650.22,
+     -36.07
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86638.59,
+     62650.22,
+     13.43
+    ],
+    "rot": [
+     0,
+     0,
+     11.41917
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 135,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.19P2E3MZWDVJZ0TD4Z3808B2CR",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71430.305,
+     69085.7,
+     323.941
+    ],
+    "rot": [
+     0,
+     0,
+     10.31918
+    ],
+    "scale": 0.7746,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -71430.305,
+     69085.7,
+     368.541
+    ],
+    "rot": [
+     0,
+     0,
+     10.31918
+    ],
+    "scale": 0.7746,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 136,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.2HG2P0FBZ3AB19345JA61VM1MC",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -72424.46,
+     70432.07,
+     315.51
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -72424.46,
+     70432.07,
+     360.11
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 137,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.BPDSKK40KRRENTZREXBSG6K0X3",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71116.29,
+     68460.9,
+     79.61
+    ],
+    "rot": [
+     0,
+     0,
+     9.71918
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -71116.29,
+     68460.9,
+     124.21
+    ],
+    "rot": [
+     0,
+     0,
+     9.71918
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 138,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.CN100P8W6QPDP63H7JXAS0SP0T",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71136.57,
+     68372.03,
+     362.65
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -71136.57,
+     68372.03,
+     407.25
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 139,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.GAHGA55A8A818SRSA8G351BX69",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71476.666,
+     68648.266,
+     235.153
+    ],
+    "rot": [
+     0,
+     0,
+     11.11918
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -71476.666,
+     68648.266,
+     279.753
+    ],
+    "rot": [
+     0,
+     0,
+     11.11918
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 140,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.RPOUTCARVERSHALL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71486.339,
+     68561.658,
+     189.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.05282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -71486.339,
+     68561.658,
+     234.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.05282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 141,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNCARVERSDISC",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71366.98,
+     68528.57,
+     293.9
+    ],
+    "rot": [
+     4.71239,
+     0.12217,
+     0.0
+    ],
+    "scale": 1.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -71366.98,
+     68528.57,
+     338.5
+    ],
+    "rot": [
+     4.71239,
+     0.12217,
+     0.0
+    ],
+    "scale": 1.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 142,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SRGT7DYMGKF67R5FVW3C8J7EYZ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71139.46,
+     68383.64,
+     353.95
+    ],
+    "rot": [
+     0,
+     0,
+     9.71918
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -71139.46,
+     68383.64,
+     398.55
+    ],
+    "rot": [
+     0,
+     0,
+     9.71918
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 143,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.VKWX3HF2KPD7QE64BWKV577RQV",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71158.12,
+     68375.28,
+     285.37
+    ],
+    "rot": [
+     3.10025,
+     0.13547,
+     5.98598
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -71158.12,
+     68375.28,
+     329.97
+    ],
+    "rot": [
+     3.10025,
+     0.13547,
+     5.98598
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 144,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.1XF7E1WR1CS2HYGZJC7Z66YGY4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -92310.642,
+     80382.795,
+     578.475
+    ],
+    "rot": [
+     0.47418,
+     0.04968,
+     1.30802
+    ],
+    "scale": 1.5324,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -92310.642,
+     80382.795,
+     620.575
+    ],
+    "rot": [
+     0.47418,
+     0.04968,
+     1.30802
+    ],
+    "scale": 1.5324,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 145,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.61BPS95BZW9Q2MM24RT0XCD2YH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -92895.444,
+     80464.191,
+     439.761
+    ],
+    "rot": [
+     0,
+     0,
+     5.436
+    ],
+    "scale": 0.83,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -92895.444,
+     80464.191,
+     481.861
+    ],
+    "rot": [
+     0,
+     0,
+     5.436
+    ],
+    "scale": 0.83,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 146,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.71VVE96KRP9KEH4YETVCRJB56T",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -92461.653,
+     80933.776,
+     80.522
+    ],
+    "rot": [
+     3.0462,
+     0.09673,
+     3.25273
+    ],
+    "scale": 0.6385,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -92461.653,
+     80933.776,
+     122.622
+    ],
+    "rot": [
+     3.0462,
+     0.09673,
+     3.25273
+    ],
+    "scale": 0.6385,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 147,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.82D8KB7P3HT6XHBGSQN3CC1HGK",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -92952.337,
+     80398.165,
+     394.443
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1861,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -92952.337,
+     80398.165,
+     436.543
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1861,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 148,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.CFPZRBP8D0EWTRR7M34ERFK9VP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -92953.854,
+     81031.895,
+     569.575
+    ],
+    "rot": [
+     6.21879,
+     5.68623,
+     3.25581
+    ],
+    "scale": 1.5324,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -92953.854,
+     81031.895,
+     611.675
+    ],
+    "rot": [
+     6.21879,
+     5.68623,
+     3.25581
+    ],
+    "scale": 1.5324,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 149,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.KKDXFD9G6WVF7KHCR08CSVW9N2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -92327.77,
+     80312.72,
+     560.67
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -92327.77,
+     80312.72,
+     602.77
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 150,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.XT8BP8RVYBNCPCKWG93W6WVNHZ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -92992.3,
+     81073.23,
+     578.44
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -92992.3,
+     81073.23,
+     620.54
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 151,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.3XMH39W73BGZYB091WA22DD6VF",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -94682.03,
+     87025.67,
+     590.81
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -94682.03,
+     87025.67,
+     630.51
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 152,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.3XV2F6MD1B7PKBSFVGK00RNE9Y",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -94648.054,
+     86385.521,
+     415.716
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1861,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -94648.054,
+     86385.521,
+     455.416
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1861,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 153,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.4PTSFHYPR2NA0DV0P4EMD6Z3WB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -94649.571,
+     87019.251,
+     581.883
+    ],
+    "rot": [
+     6.21879,
+     5.68623,
+     3.15581
+    ],
+    "scale": 1.5324,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -94649.571,
+     87019.251,
+     621.583
+    ],
+    "rot": [
+     6.21879,
+     5.68623,
+     3.15581
+    ],
+    "scale": 1.5324,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 154,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.5VYK3N61S06SE65R27DWC9HFQB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -94006.359,
+     86370.145,
+     590.784
+    ],
+    "rot": [
+     0.47418,
+     0.04968,
+     1.30802
+    ],
+    "scale": 1.5324,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -94006.359,
+     86370.145,
+     630.484
+    ],
+    "rot": [
+     0.47418,
+     0.04968,
+     1.30802
+    ],
+    "scale": 1.5324,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 155,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.8KBKG7SJPG01XTRCN0E18B3SMN",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -93993.38,
+     86350.16,
+     616.68
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -93993.38,
+     86350.16,
+     656.38
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 156,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.AH2RNX0DXQER3GJM3FX6R8ZHAZ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -94591.161,
+     86451.547,
+     461.034
+    ],
+    "rot": [
+     0,
+     0,
+     5.436
+    ],
+    "scale": 0.83,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -94591.161,
+     86451.547,
+     500.734
+    ],
+    "rot": [
+     0,
+     0,
+     5.436
+    ],
+    "scale": 0.83,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 157,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.R4K71BQN47VSFPBWPMJEQC43WG",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -94157.371,
+     86921.132,
+     92.83
+    ],
+    "rot": [
+     3.0462,
+     0.09673,
+     3.25273
+    ],
+    "scale": 0.6385,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -94157.371,
+     86921.132,
+     132.53
+    ],
+    "rot": [
+     3.0462,
+     0.09673,
+     3.25273
+    ],
+    "scale": 0.6385,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 158,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.7EMCWHE28VZ8ZDQ4FX7QP984A1",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85013.86,
+     60598.49,
+     181.3
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85013.86,
+     60598.49,
+     218.2
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 159,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.925JEW6YPFZD80MAYWMV4TBPDE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85839.348,
+     60593.458,
+     125.754
+    ],
+    "rot": [
+     0,
+     0,
+     9.43599
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85839.348,
+     60593.458,
+     162.654
+    ],
+    "rot": [
+     0,
+     0,
+     9.43599
+    ],
+    "scale": 0.8893,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 160,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.99QZN4EEVST75HMD6JRZ3X8B4T",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86190.913,
+     60580.11,
+     84.795
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.45281
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -86190.913,
+     60580.11,
+     121.695
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.45281
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 161,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.FYBWE5666G7NAJDCAN5B2X7K1R",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86103.9,
+     60585.3,
+     130.118
+    ],
+    "rot": [
+     0,
+     0,
+     6.23599
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86103.9,
+     60585.3,
+     167.018
+    ],
+    "rot": [
+     0,
+     0,
+     6.23599
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 162,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.KKMTEQKREWX5B74T07DS49PJD2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86153.59,
+     60211.23,
+     -41.08
+    ],
+    "rot": [
+     0,
+     0,
+     10.11918
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86153.59,
+     60211.23,
+     -4.18
+    ],
+    "rot": [
+     0,
+     0,
+     10.11918
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 163,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK001FLUSH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85839.35,
+     60593.46,
+     404.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85839.35,
+     60593.46,
+     441.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 164,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.MYQHZT9TJTP2TM1KPXYBX0ZC5B",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86205.01,
+     60149.09,
+     233.26
+    ],
+    "rot": [
+     0,
+     0,
+     10.11918
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86205.01,
+     60149.09,
+     270.16
+    ],
+    "rot": [
+     0,
+     0,
+     10.11918
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 165,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PEPEH2V9T95Q7Y199K10VNZE6Q",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84870.44,
+     61159.7,
+     120.67
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -84870.44,
+     61159.7,
+     157.57
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 166,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PT1BYWGQS0DM43MH3VE245K6EZ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85532.85,
+     61324.75,
+     150.93
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -85532.85,
+     61324.75,
+     187.83
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 167,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.S10N3EF3FDVF1W01F759KSWNBA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86225.46,
+     60148.67,
+     164.68
+    ],
+    "rot": [
+     3.05062,
+     0.10866,
+     5.58384
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86225.46,
+     60148.67,
+     201.58
+    ],
+    "rot": [
+     3.05062,
+     0.10866,
+     5.58384
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 168,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNSMOKEDISC",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86203.41,
+     60457.25,
+     188.0
+    ],
+    "rot": [
+     4.71239,
+     1.51844,
+     0.0
+    ],
+    "scale": 1.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86203.41,
+     60457.25,
+     224.9
+    ],
+    "rot": [
+     4.71239,
+     1.51844,
+     0.0
+    ],
+    "scale": 1.5,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 169,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.0X1PGJ61Y1T09C4KGRS1KPEKVQ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -73935.691,
+     65725.418,
+     286.011
+    ],
+    "rot": [
+     0,
+     0,
+     6.236
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -73935.691,
+     65725.418,
+     318.411
+    ],
+    "rot": [
+     0,
+     0,
+     6.236
+    ],
+    "scale": 0.8299,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 170,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.3C39TMHY56VJ7ZWQZZBDTAJ3YP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -73629.98,
+     65299.63,
+     412.68
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -73629.98,
+     65299.63,
+     445.08
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 171,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.3MQW0VW2H713R7CKNR3RHM0KST",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -73381.877,
+     65739.262,
+     -60.969
+    ],
+    "rot": [
+     3.00585,
+     6.28246,
+     2.4574
+    ],
+    "scale": 0.5533,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -73381.877,
+     65739.262,
+     -28.569
+    ],
+    "rot": [
+     3.00585,
+     6.28246,
+     2.4574
+    ],
+    "scale": 0.5533,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 172,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.4K4BRKHP36S396F6C60C113SNZ",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -73863.08,
+     65775.18,
+     308.2
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -73863.08,
+     65775.18,
+     340.6
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 173,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.7J7SDJ9AHGSPKRBFFV216D0BQF",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74034.3,
+     66463.02,
+     129.06
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -74034.3,
+     66463.02,
+     161.46
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 2.1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 174,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.CRTB9Q0H1SQ3MQFJVMH9F542B0",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -73633.219,
+     65312.745,
+     370.544
+    ],
+    "rot": [
+     0.3785,
+     5.98629,
+     2.03874
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -73633.219,
+     65312.745,
+     402.944
+    ],
+    "rot": [
+     0.3785,
+     5.98629,
+     2.03874
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 175,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.HNZ57ZW8PJPXDEZKGPCPN37D2S",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -72999.94,
+     64954.74,
+     424.52
+    ],
+    "rot": [
+     0,
+     0,
+     6.03599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -72999.94,
+     64954.74,
+     456.92
+    ],
+    "rot": [
+     0,
+     0,
+     6.03599
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 176,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.NZMSYQXZFA8SSEAFFF42TRZJXT",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -73626.27,
+     66117.95,
+     389.32
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -73626.27,
+     66117.95,
+     421.72
+    ],
+    "rot": [
+     3.12463,
+     0.05589,
+     5.98831
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 177,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SPXR35NGE7XF7BGVQ6BPPM306H",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74022.683,
+     65720.23,
+     240.698
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.45282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -74022.683,
+     65720.23,
+     273.098
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.45282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 178,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.ZRDZ6TS4FP4Y9A2CVQEW77HD9Z",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -73618.047,
+     66104.479,
+     362.826
+    ],
+    "rot": [
+     5.79309,
+     5.92192,
+     4.12727
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -73618.047,
+     66104.479,
+     395.226
+    ],
+    "rot": [
+     5.79309,
+     5.92192,
+     4.12727
+    ],
+    "scale": 1.3279,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 179,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.9G97K75RF0DTW6V4C2Q3V4826H",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -93851.889,
+     76099.882,
+     382.605
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.65281
+    ],
+    "scale": 1.1861,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -93851.889,
+     76099.882,
+     412.505
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.65281
+    ],
+    "scale": 1.1861,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 180,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.EXKSRE38SZTXQ4APXGVCD2V6NF",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -93229.967,
+     75822.279,
+     523.952
+    ],
+    "rot": [
+     5.74831,
+     0.28621,
+     5.15707
+    ],
+    "scale": 1.6601,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -93229.967,
+     75822.279,
+     553.852
+    ],
+    "rot": [
+     5.74831,
+     0.28621,
+     5.15707
+    ],
+    "scale": 1.6601,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 181,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.F2Q2QGKNHM281ZHG2T9Z8T29A2",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -94145.135,
+     75597.733,
+     533.601
+    ],
+    "rot": [
+     6.12184,
+     5.83276,
+     3.33305
+    ],
+    "scale": 1.6601,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -94145.135,
+     75597.733,
+     563.501
+    ],
+    "rot": [
+     6.12184,
+     5.83276,
+     3.33305
+    ],
+    "scale": 1.6601,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 182,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK217SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -93481.16,
+     76132.05,
+     299.843
+    ],
+    "rot": [
+     0,
+     0,
+     9.51918
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -93481.16,
+     76132.05,
+     329.743
+    ],
+    "rot": [
+     0,
+     0,
+     9.51918
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 183,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PMAKGSGHSVK8XQGKD4013GQGY4",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -93815.526,
+     76020.673,
+     427.923
+    ],
+    "rot": [
+     0,
+     0,
+     7.43599
+    ],
+    "scale": 0.83,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -93815.526,
+     76020.673,
+     457.823
+    ],
+    "rot": [
+     0,
+     0,
+     7.43599
+    ],
+    "scale": 0.83,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 184,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SRZK08GA0W7FQR6AHX2T8TR1EF",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -93548.523,
+     75381.653,
+     -5.849
+    ],
+    "rot": [
+     3.09282,
+     6.15645,
+     1.26045
+    ],
+    "scale": 0.6917,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -93548.523,
+     75381.653,
+     24.051
+    ],
+    "rot": [
+     3.09282,
+     6.15645,
+     1.26045
+    ],
+    "scale": 0.6917,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 185,
+   "stroke": 77,
+   "at": "2026-12-08T11:12:50Z"
+  }
+ ]
+}
