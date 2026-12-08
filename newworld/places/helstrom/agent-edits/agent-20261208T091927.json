@@ -1,0 +1,1033 @@
+{
+ "save_id": "agent-20261208T091927",
+ "place_id": "helstrom",
+ "name": "Helstrom doors: their maker's leaf where the maker set it (owner, 2026-12-08)",
+ "at": "2026-12-08T09:19:27Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.N1X3QZGZD9FMG8TAPZXVBBEKDZ",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -74740.28,
+     75093.9,
+     114.912
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.724
+    ],
+    "scale": 0.9998,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.1S0MPNHKF9D8Z6079E75ED22E5",
+     "dz": -101.25
+    },
+    "why": "the door of The Trappers' Hut, building 39 of the city design (the hunters' shop of snares, feathers and small game), in its building's own doorway, into its own room (#118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -74723.937,
+     75108.255,
+     170.849
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PGD7Z5K8MH88AG3F491RZW76WX",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -83230.97,
+     76846.33,
+     81.564
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.724
+    ],
+    "scale": 0.9998,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.N9AK5ZAASET2KN5P4CAFECF1NH",
+     "dz": -101.25
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -83214.628,
+     76860.686,
+     137.501
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PGD7Z5K8MH88AG3F491RZW76WX",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -83214.628,
+     76860.686,
+     137.501
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -83214.628,
+     76860.686,
+     137.501
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PHTF1EGF6EXCCZBWPS706G3HR4",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -76347.35,
+     55716.79,
+     162.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65344
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK761PLACE",
+     "dz": -101.27
+    },
+    "why": "the door of Mulaxi-Re's House on the South Gate's street (the fish-smoker's, with the fenced yard and the fish rack), on its building's own doorway, into its own room (#118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -76369.057,
+     55718.247,
+     218.677
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.58226
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PJAB81V6GANARBBQNZ6H23Y39G",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -63015.96,
+     54293.796,
+     162.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65085
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the council house's front door (MudHutLDoor02, where Lilmoth sets it on the house, without Lilmoth's door frame, which the door would stand inside), into a copy of Dragonthorn Manor's interior (King of the Murkmire's Lilmoth: a Murkmire house with its hall, writing desks, stair to an upper room and partition doors), the hall open by day",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -63020.163,
+     54293.948,
+     158.782
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.65085
+    ],
+    "scale": 1.1087,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (the leaf its sources set in this frame (43 times))",
+    "swapped_from": null
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.R1AVNGCFCTCG3J1BQ8SKK6715S",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -65558.79,
+     56770.21,
+     58.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.95689
+    ],
+    "scale": 0.9998,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.SMITHYENTRANCE",
+     "dz": -101.25
+    },
+    "why": "the market smithy's door (MudHutLDoor02, as Lilmoth sets it), into a copy of King of the Murkmire's Lilmoth Ironworks, the source note's ironworks set here as the market smithy; its other ways out removed",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -65579.063,
+     56778.086,
+     114.027
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88571
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.RPOUTBALMHOUSE",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -85254.19,
+     70265.51,
+     469.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.12461
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the door of the Balm House, Ajum-Teel's balm shop (room 25), on its building's own doorway (the interiors lane's room, #118) (the Balm House shrunk whole to the city's house size, #118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -85273.665,
+     70255.818,
+     525.277
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.05343
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.RPOUTCARVERSHALL",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -71491.72,
+     68540.58,
+     133.903
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.12399
+    ],
+    "scale": 0.9998,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.GAHGA55A8A818SRSA8G351BX69",
+     "dz": -101.25
+    },
+    "why": "the door of the Carvers' Hall (room 23), on its building's own doorway (the interiors lane's room, #118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -71486.339,
+     68561.658,
+     189.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.05282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.RPOUTCAUSEWAYWATCH",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -66626.378,
+     74087.458,
+     146.092
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.08882
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the door of the Causeway Watch tower at the East Causeway (room 42), on its building's own doorway (the interiors lane's room, #118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -66626.569,
+     74083.263,
+     142.114
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.08882
+    ],
+    "scale": 1.1087,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (the leaf its sources set in this frame (43 times))",
+    "swapped_from": null
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.RPOUTSITHISHUT",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -68787.42,
+     68159.23,
+     69.924
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.124
+    ],
+    "scale": 0.9998,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.ZHQC0GM9R182NGG535M4HWPY90",
+     "dz": -101.25
+    },
+    "why": "the door of the Sithis hut, a public shrine (room 30), on its building's own doorway (the interiors lane's room, #118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -68789.766,
+     68137.606,
+     125.861
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.05282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SPXR35NGE7XF7BGVQ6BPPM306H",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -74052.28,
+     65719.88,
+     159.961
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.524
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.0X1PGJ61Y1T09C4KGRS1KPEKVQ",
+     "dz": -126.05
+    },
+    "why": "a square-topped plank door that fills the arch's square opening: the arched leaf left its top corners open onto the dome behind (walk helstrom-6, F057)",
+    "swapped_from": "Here There Be Monsters - Curse of Cipactli.esp:029DC6"
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -74022.683,
+     65720.23,
+     240.698
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.45282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.TCX0KT533TTYPRVFM7WA3QN5CB",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -87122.38,
+     78289.03,
+     9.512
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.12399
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.E8B99MX1CJD8QZ0TCWV8SW3WV4",
+     "dz": -101.27
+    },
+    "why": "the door of Ajum-Teel's House, building 38 of the city design (the home of Wujeel's son), in its building's own doorway, into its own room (#118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -87110.603,
+     78383.848,
+     7.767
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.65281
+    ],
+    "scale": 0.7712,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.TJD70AZ04VHV29TM3BQ4MV1QST",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -79831.901,
+     70147.036,
+     196.382
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.3236
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -79830.183,
+     70150.875,
+     192.404
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.3236
+    ],
+    "scale": 1.1087,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (the leaf its sources set in this frame (43 times))",
+    "swapped_from": null
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.V5KWV2X7EAXHGH9ETVJ9HT6TY3",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -83233.92,
+     63430.83,
+     48.605
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.60718
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.7SMEQZM4CHWFQFKY2V8KQFA3DK",
+     "dz": -101.27
+    },
+    "why": "the door of The Net Loft, building 8 of the city design (where nets are made and mended), in its building's own doorway, into its own room (#118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -83255.669,
+     63431.28,
+     104.552
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.536
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.VE03RAVKW4J54PQPFH4YHB5KVW",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -65623.49,
+     54672.21,
+     123.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.95689
+    ],
+    "scale": 0.9998,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.WARDENSENTRANCE",
+     "dz": -101.25
+    },
+    "why": "the wardens' quarters' door, where Lilmoth sets the barracks' ground door, into a copy of Dragonthorn Manor Barracks (its beds for the council's wardens)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -65643.763,
+     54680.086,
+     179.657
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88571
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WAEXC2DP3KNA8GWK9GFVDBGD07",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -83105.5,
+     73492.1,
+     182.787
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.124
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.W2F6APG3NXX4P82FV76190HCYA",
+     "dz": -101.27
+    },
+    "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -83019.351,
+     73533.411,
+     181.042
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.65282
+    ],
+    "scale": 0.7712,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WE70CCQDKMX08WGEB3VTV01566",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -70805.71,
+     55154.71,
+     118.868
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.724
+    ],
+    "scale": 0.9998,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.379Y3AN2G3QZSNW067WQBXNG9E",
+     "dz": -101.25
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -70789.375,
+     55169.068,
+     174.805
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.65282
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.WWK4GDJY7NYS7DR716CP2GD2S4",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -75966.35,
+     76835.57,
+     135.584
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.46559
+    ],
+    "scale": 0.9998,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.EG6DAVGQNSVG5MV8C1MVHD9DPA",
+     "dz": -101.25
+    },
+    "why": "the door of The Egg House, building 40 of the city design (where gathered eggs are kept warm; the one door shut to a stranger, behind an Expert lock), in its building's own doorway, into its own room (#118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -75987.943,
+     76832.948,
+     191.521
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.39441
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.XKHJ93YW8ZB365DSNR4X49RCY5",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -75705.65,
+     56483.21,
+     177.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.51184
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK764PLACE",
+     "dz": -101.27
+    },
+    "why": "the door of Vexaa's and Gojeel-Mur's house, the largest on the South Gate's street, on its building's own doorway, into its own room (#118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -75683.943,
+     56481.753,
+     233.677
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.44066
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.ZQSM5RAZ89BNVPM4V8W447AY13",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -86744.58,
+     73138.84,
+     200.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.12399
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.1DS24VHR6937KRA5D95E3XFHTB",
+     "dz": -101.27
+    },
+    "why": "the door of one of the source's Argonian houses, whose own load door led nowhere, into a further copy of the city's one-room Argonian house: a home for the families the record's 110 people need",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -86824.034,
+     73085.775,
+     198.415
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.65281
+    ],
+    "scale": 0.7712,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-08T09:19:27Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.ZT4SFG9CY8Z8RHT7Q5WHN4VTXM",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -66333.21,
+     74287.35,
+     149.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.22424
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.LOOK781PLACE",
+     "dz": -101.27
+    },
+    "why": "the door of the Raftwrights' House on the East Causeway's street (Rilsa-Wen and Aweeta), on its building's own doorway, into its own room (#118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -66331.754,
+     74309.057,
+     205.677
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.15306
+    ],
+    "scale": 1.1862,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door, where its maker set it (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-12-08T09:19:27Z"
+  }
+ ]
+}
