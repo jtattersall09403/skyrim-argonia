@@ -17,11 +17,11 @@
   "drop": {},
   "replace": {},
   "plan": {
-   "source": "Ree-An-Wo (King of the Murkmire): a Naga camp in the marsh, its hide tents on two stilt watch towers and round a ground fire, bedrolls, cook stand, a Naga chest, a Xanmeer floor with busts, laid wholesale at one transform (turn 90, +290) with its marsh relief; the owner's ruling (2026-11-21) that main quest places get their closest match. The timber longhouse and its cellar the story needs are added whole from Dushnikh Yal, the one source holding them.",
+   "source": "Ree-An-Wo (King of the Murkmire), a Naga camp in the marsh, with hide tents on two stilt watch towers and round a ground fire, bedrolls, a cook stand, a Naga chest and a Xanmeer floor with busts. All of it is carried whole at one transform (turn 90, +290) with its marsh relief, following the owner's ruling (2026-11-21) that main quest places get their closest match. The timber longhouse and the cellar that the story needs are added whole from Dushnikh Yal, the single source that has them.",
    "look": [
     {
      "line": "hide tents on stilt watch towers and round a cook fire, with bone totems beside them",
-     "by": "Ree-An-Wo's six hide tents (four on the watch towers, two by the fire camp), a bone totem beside each ground tent. One stands south of the fire camp and one on the open mud by the fire camp's ramp; the totems are the camp's shrine of bones to Sithis"
+     "by": "Ree-An-Wo's six hide tents (four on the watch towers, two by the fire camp), with a bone totem beside each ground tent. One totem stands south of the fire camp and one on the open mud by the fire camp's ramp; together they are the camp's shrine of bones to Sithis"
     },
     {
      "line": "a timber longhouse on a knoll",
@@ -29,7 +29,7 @@
     },
     {
      "line": "around a fire pit",
-     "by": "the source's fire camp kept; a second fire of the source's own fire set before the longhouse door, where the guards keep"
+     "by": "the source's fire camp, unchanged; a second fire from the source's own fire set, placed before the longhouse door, where the guards stand watch"
     },
     {
      "line": "jars of sap stacked by the longhouse wall",
@@ -92,7 +92,7 @@
      "why": "a plank walk off the low platform; nothing of a mine stands"
     }
    ],
-   "hostiles": "A hostile-held camp, not a friendly place: its record's disposition is hostile (\"a camp whose own people attack: the Unbound's hired Naga guards at the fire\"), held by tribeless Naga the Unbound pay to guard the sap (main-plot section 5, quest 4: \"The camp is the Unbound's\"). Six occupants, three outdoors by day, as Skyrim builds a bandit camp (owner, 2026-12-04; docs/research/skyrim/populations-cuts.md, Karsh-Naal): Jeeta-Sakka, the hired guard who took the Unbound's coin first, keeps the day watch at the longhouse fire with the cage key beside MN04's guard-1; Mazh-Teel keeps the night watch there and sleeps in the longhouse by day. Both are built as bandits (VeryAggressive, no crime faction) and challenge a stranger at Skyrim's aggro radius (warn 2048, warn and attack 1024, attack 512), as Mistwatch's outdoor guards. Sesk sits in her cage at the camp's west edge, the quest's captive. Hesseth, who counts the jars and the coin and speaks for the camp, and Vuxalt, who keeps the bone shrine, are paid Naga of the camp who do not fight: Unaggressive, Cowardly, helping nobody and reporting nothing, they flee a fight; they keep to the longhouse. The cage stands about 25 m west of the guards' fire across the open mud, so a quiet player can reach it, as the plot asks.",
+   "hostiles": "A camp of hostiles, not a friendly place: its record's disposition is hostile (\"a camp whose own people attack: the Unbound's hired Naga guards at the fire\"). Tribeless Naga live in it, paid by the Unbound to guard the sap (main-plot section 5, quest 4: \"The camp is the Unbound's\"). Six people live there, three of them outdoors by day, as in a Skyrim bandit camp (owner, 2026-12-04; docs/research/skyrim/populations-cuts.md, Karsh-Naal). Jeeta-Sakka, the hired guard who took the Unbound's coin first, stands the day watch at the longhouse fire with the cage key, beside MN04's guard-1. Mazh-Teel stands the night watch there and sleeps in the longhouse by day. Both are made as bandits (VeryAggressive, no crime faction) and challenge a stranger at Skyrim's aggro radius (warn 2048, warn and attack 1024, attack 512), as Mistwatch's outdoor guards do. Sesk sits in her cage at the camp's west edge; she is the quest's captive. Hesseth counts the jars and the coin and speaks for the camp. Vuxalt tends the bone shrine. These two are paid Naga of the camp who do not fight. They are Unaggressive and Cowardly; they do not help others in a fight, they report nothing, and they flee a fight and stay in the longhouse. The cage stands about 25 m west of the guards' fire, across the open mud, so that a quiet player can reach it, as the plot is written.",
    "indoors": "A hut camp: Hesseth and Vuxalt spend their day in the longhouse (Hesseth counts the pay in the cellar after noon); Mazh-Teel sleeps there by day; outdoors by day are only Jeeta-Sakka and MN04's guard-1 at the fire, and Sesk in her cage. No service, so no share of services; no law, so no law chest."
   },
   "accepted": [
