@@ -190,7 +190,7 @@ def test_a_source_leaf_as_it_ships_is_never_ours_to_cure(monkeypatch):
     refs[0]["src"] = "S:1"
     m = doors.measure(refs[0], refs, BASES)
     ol = doors.outline(refs[0], refs, BASES, None, m["_pose"]["out"])
-    monkeypatch.setattr(doors, "source_reading", lambda d, b=None: (m, ol))
+    monkeypatch.setattr(doors, "source_reading", lambda d, b=None, out=None: (m, ol))
     assert found(refs) == ""
 
 
@@ -474,3 +474,8 @@ def test_the_cli_reads_an_owed_door_whose_id_has_spaces():
     import inspect
     assert "o[door_of(f)]" in inspect.getsource(doors.main)
     assert doors.door_of("door King of the Murkmire.esp:00AF7B (in StewPot): x") == "King of the Murkmire.esp:00AF7B"
+
+
+def test_the_source_is_read_from_the_same_side_as_ours():
+    import inspect
+    assert 'source_reading(d, bundles, m["_pose"]["out"])' in inspect.getsource(doors.read)

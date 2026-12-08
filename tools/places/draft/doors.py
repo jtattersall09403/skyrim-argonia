@@ -793,9 +793,10 @@ def _source_space(bid: str, space: str, bundles: Path | None):
     return _SRC[key]
 
 
-def source_reading(door: dict, bundles: Path | None = None) -> tuple[dict | None, dict | None]:
-    """The same leaf read where its source place stands it, among the source's own pieces: (measure, outline), or
-    (None, None) when it was not carried from a source or its source sets another leaf there."""
+def source_reading(door: dict, bundles: Path | None = None, out: float | None = None) -> tuple[dict | None, dict | None]:
+    """The same leaf read where its source place stands it, among the source's own pieces, from the same side of the
+    leaf as ours is read (`out`): (measure, outline), or (None, None) when it was not carried from a source or its
+    source sets another leaf there."""
     hit = _src_index(bundles).get(door.get("src") or "")
     if not hit:
         return None, None
@@ -803,7 +804,7 @@ def source_reading(door: dict, bundles: Path | None = None) -> tuple[dict | None
     sd = next((r for r in refs if r.get("id") == door["src"]), None)
     if sd is None or sd.get("base") != door.get("base"):
         return None, None
-    sm = measure(sd, refs, bases, g, entered_from(sd, refs, bases, g, hit[1]))
+    sm = measure(sd, refs, bases, g, out if out is not None else entered_from(sd, refs, bases, g, hit[1]))
     return sm, (outline(sd, refs, bases, g, sm["_pose"]["out"]) if sm else None)
 
 
@@ -878,7 +879,7 @@ def read(d: dict, refs: list[dict], bases: dict, ground=None, bundles: Path | No
         return None
     m["at_source_size"] = at_source_size(d)
     ol = outline(d, refs, bases, ground, m["_pose"]["out"])
-    sm, sol = source_reading(d, bundles) if d.get("src") else (None, None)
+    sm, sol = source_reading(d, bundles, m["_pose"]["out"]) if d.get("src") else (None, None)
     got = findings(m, ol)
     pair = paired_with(d, refs, bases)
     kept = [f for f in got if not as_source(f, m, ol, sm, sol) and not (pair and f.split()[0] in OUTLINE_KINDS)]
