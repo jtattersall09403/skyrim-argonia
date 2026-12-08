@@ -1052,3 +1052,4 @@
 {"t": "cmd", "place": "helstrom", "verb": "look", "sub": "commit", "kind": "editing", "start": 1796729359.8, "end": 1796729363.01, "secs": 3.2, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796724213", "args": "helstrom commit -m Helstrom: one more foot met by the ground", "counts": {}}
 {"t": "cmd", "place": "helstrom", "verb": "footing", "sub": "", "kind": "other", "start": 1796729363.27, "end": 1796729578.32, "secs": 215.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796724213", "args": "helstrom", "counts": {}}
 {"t": "cmd", "place": "helstrom", "verb": "seat", "sub": "", "kind": "editing", "start": 1796729592.28, "end": 1796729592.73, "secs": 0.4, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796724213", "args": "helstrom", "counts": {}}
+{"t": "pass", "at": 1796729593.53, "edge": "end", "what": "raise the 24 sunk mud dwellings to their source's seating; proof house the Mat-Keepers'", "pass": "p1796724213"}
