@@ -28,10 +28,8 @@
 {"id":"Here There Be Monsters - Curse of Cipactli.esp:04AA2D","src":"Here There Be Monsters - Curse of Cipactli.esp:04AA2D","removed":true}
 {"id":"Here There Be Monsters - Curse of Cipactli.esp:04AA2E","src":"Here There Be Monsters - Curse of Cipactli.esp:04AA2E","removed":true}
 {"id":"helstrom.AC1J3HXQJRZNB5E8ED8YZHHZQM","edid":null,"base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[-172,100,4],"rot":[0,0,5.2359877],"scale":1,"layer":"place","flags":["persistent"],"src":"Here There Be Monsters - Curse of Cipactli.esp:029F19","door":{"to_space":"exterior","to_ref":"helstrom.KFCV3N0M262X54MC8ATTT3QNTJ","to_pos":[-75766.6,55526.9,234.98],"to_rot":[0.0,0.0,4.66532],"flags":"0"},"seat":{"mode":"free"}}
-
 {"id":"helstrom.RPSGE1001","base":"King of the Murkmire.esp:0105DC","kind":"building","pos":[46.8,-22.0,2.5],"rot":[0.0,0.0,2.0944],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the room: a mud hut inside, of the mud house outside","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RPSGE1002","base":"King of the Murkmire.esp:00AF44","kind":"static","pos":[-138.5,68.0,88],"rot":[0.0,0.0,5.23599],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the timber frame of the doorway","tier":"AGENT_INVENTED"}
-
 {"id":"helstrom.RPSGE1003","base":"King of the Murkmire.esp:0158D7","kind":"static","pos":[-177.6,103.2,124],"rot":[1.5708,4.18879,0.0],"scale":1.1,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"planks closing the doorway behind the door","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RPSGE1004","base":"Skyrim.esm:035F49","kind":"static","pos":[64.4,158.4,4],"rot":[0.0,0.0,2.0944],"scale":0.6,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a small cooking fire to the left of the door","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RPSGE1004L","base":"King of the Murkmire.esp:025D3D","kind":"light","pos":[54.6,145.5,34],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the light Skyrim.esm:035F49 gives"}
