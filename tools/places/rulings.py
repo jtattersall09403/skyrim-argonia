@@ -282,7 +282,43 @@ def audit(places: Path = PLACES, items: Path = ROOT / "docs" / "owner-items.json
     return sorted(set(bad))
 
 
+def new_rule_faults(base: str, places: Path = PLACES) -> list[str]:
+    """A machine rule a ruling row gains (new, or its rule changed since `base`) holds at once in every place it
+    reaches, or the place's findings are owed in the same change: each place failing it is listed. 2026-12-08: a rule
+    landed with places that broke it and nothing owing them."""
+    import subprocess
+    def at_base(rel: str) -> list[dict]:
+        out = subprocess.run(["git", "-C", str(ROOT), "show", f"{base}:{rel}"], capture_output=True, text=True).stdout
+        return [json.loads(x) for x in out.splitlines() if x.strip()]
+    from tools.places import variant
+    every = variant.game_places(places)
+    bad = []
+    for f in [places / "rulings.jsonl", *sorted(places.glob("*/rulings.jsonl"))]:
+        rel = str(f.relative_to(ROOT))
+        was = {r.get("id"): r.get("rule") for r in at_base(rel)}
+        new = [r for r in read(f) if r.get("rule") and r.get("rule") != was.get(r.get("id"))]
+        if not new:
+            continue
+        reach = every if f.parent == places else [f.parent.name]
+        for pid in reach:
+            rows = [dict(r, place=pid if f.parent != places else "*") for r in new]
+            got = faults(rows, place_pieces(pid, places))
+            for r in rows:
+                if (r.get("rule") or {}).get("open_glaze"):
+                    got += glaze_faults(pid, r, places)
+            bad += [f"{pid}: {g}" for g in got]
+    return bad
+
+
 def main(argv: list[str]) -> int:
+    if argv[:1] == ["--new-rules"] and len(argv) == 2:
+        bad = new_rule_faults(argv[1])
+        for b in bad:
+            print("FAIL", b)
+        if bad:
+            print("rulings: a new machine rule lands with its places cured or their findings owed in this change "
+                  "(a room rule: its glaze_owed.jsonl row), never with places that break it")
+        return 1 if bad else 0
     if argv[:1] == ["--audit"]:
         bad = audit()
         sys.path.insert(0, str(ROOT / "tooling"))

@@ -152,6 +152,11 @@ the table it was judged on:
 ${table}" "main at ${head:0:9} red: ${red:-$(head -1 <<<"$faults" | cut -c1-120)}; log $log"
       echo "ready-build: main at ${head:0:9} failed its checks (notice sent)"
     fi
+    # one line a run, never rotated: what the projection tick measures from (the logs keep the newest eight)
+    now_ready=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$state/ready.json" 2>/dev/null || true)
+    if [ "$now_ready" = "$head" ] || [ "${now_ready:0:9}" = "${built:0:9}" -a -n "${built:-}" ]; then verdict=ready
+    elif [ $rc = 0 ]; then verdict="checks green, not ready"; else verdict=red; fi
+    python3 "$tree/tooling/run_summary.py" "$log" "$head" "$(( $(date +%s) - SECONDS + t0 ))" "${verdict:-unknown}" 2>/dev/null || true
   fi
   [ -f "$again" ] || break
   # changes arrived during the pass: the next pass judges the newest commit

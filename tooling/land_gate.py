@@ -393,6 +393,11 @@ def main(argv=None) -> int:
         # a change to a place's doors, units, land or people lands when its built check passed on these very files
         ok = step("place's own check run", [_py(), "tooling/place_stamp.py", "check", a.base],
                   "run tooling/check_my_place.sh <place> in this worktree (it stamps the files it passed on), then make land")
+    if ok and a.base and any(p == "newworld/places/rulings.jsonl" or p.endswith("/rulings.jsonl") and p.startswith("newworld/places/")
+                             for p in paths):
+        # a ruling row gaining a machine rule lands with every place it reaches holding it, or owing its findings
+        ok = step("new machine rules hold", [_py(), "-m", "tools.places", "rulings", "--new-rules", a.base],
+                  "cure each place the rule names in this change, or owe its findings in the place's owed list")
     if ok and scripts_changed(paths):
         # a changed script lands compiled: the compile is the lane's, never left for the shared test to find
         ok = step("papyrus compiled", ["env", "PAPYRUS_CHECK_ONLY=1", "bash", "infra/gpu-box/records_jobs.sh", "papyrus"],
