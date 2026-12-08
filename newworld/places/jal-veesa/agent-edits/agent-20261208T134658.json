@@ -1,0 +1,185 @@
+{
+ "save_id": "agent-20261208T134658",
+ "place_id": "jal-veesa",
+ "name": "walk-here zones across five narrow joins of the hut walkways to the main walking mesh (the door sweep's narrow list)",
+ "at": "2026-12-08T13:46:58Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "walk.add",
+   "walk": {
+    "id": "jal-veesa.walk.elders-join",
+    "kind": "walk",
+    "space": "exterior",
+    "outline": [
+     [
+      -83719,
+      174162,
+      1195
+     ],
+     [
+      -83609,
+      174162,
+      1195
+     ],
+     [
+      -83609,
+      174272,
+      1195
+     ],
+     [
+      -83719,
+      174272,
+      1195
+     ]
+    ],
+    "note": "walk here: the walkway's join with the deck by the Elders' hut and Vosh-Leera's house, which the built mesh met at a point; laid across it a body's width and more so people and the player pass (place-streets)",
+    "by": "agent"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T13:46:58Z"
+  },
+  {
+   "op": "walk.add",
+   "walk": {
+    "id": "jal-veesa.walk.eggtenders-join",
+    "kind": "walk",
+    "space": "exterior",
+    "outline": [
+     [
+      -88994,
+      173071,
+      1189
+     ],
+     [
+      -88884,
+      173071,
+      1189
+     ],
+     [
+      -88884,
+      173181,
+      1189
+     ],
+     [
+      -88994,
+      173181,
+      1189
+     ]
+    ],
+    "note": "walk here: the egg-tenders' deck's join with its walkway, 7 wide in the built mesh; laid across it a body's width and more so people and the player pass (place-streets)",
+    "by": "agent"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T13:46:58Z"
+  },
+  {
+   "op": "walk.add",
+   "walk": {
+    "id": "jal-veesa.walk.eggtenders-south-join",
+    "kind": "walk",
+    "space": "exterior",
+    "outline": [
+     [
+      -91159,
+      172140,
+      973
+     ],
+     [
+      -91049,
+      172140,
+      973
+     ],
+     [
+      -91049,
+      172250,
+      973
+     ],
+     [
+      -91159,
+      172250,
+      973
+     ]
+    ],
+    "note": "walk here: the walkway's join by the egg-tenders' south door, 11 wide in the built mesh; laid across it a body's width and more so people and the player pass (place-streets)",
+    "by": "agent"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T13:46:58Z"
+  },
+  {
+   "op": "walk.add",
+   "walk": {
+    "id": "jal-veesa.walk.treeminder-join",
+    "kind": "walk",
+    "space": "exterior",
+    "outline": [
+     [
+      -87367,
+      174089,
+      874
+     ],
+     [
+      -87257,
+      174089,
+      874
+     ],
+     [
+      -87257,
+      174199,
+      874
+     ],
+     [
+      -87367,
+      174199,
+      874
+     ]
+    ],
+    "note": "walk here: the walkway's join by the tree-minder's hut, 10 wide in the built mesh; laid across it a body's width and more so people and the player pass (place-streets)",
+    "by": "agent"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T13:46:58Z"
+  },
+  {
+   "op": "walk.add",
+   "walk": {
+    "id": "jal-veesa.walk.fishers-join",
+    "kind": "walk",
+    "space": "exterior",
+    "outline": [
+     [
+      -85059,
+      172865,
+      1043
+     ],
+     [
+      -84949,
+      172865,
+      1043
+     ],
+     [
+      -84949,
+      172975,
+      1043
+     ],
+     [
+      -85059,
+      172975,
+      1043
+     ]
+    ],
+    "note": "walk here: the fishers' hut platform's join with its stair top, 16 wide in the built mesh; laid across it a body's width and more so people and the player pass (place-streets)",
+    "by": "agent"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T13:46:58Z"
+  }
+ ]
+}
