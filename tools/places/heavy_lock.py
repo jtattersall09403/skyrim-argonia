@@ -339,6 +339,7 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
     prio = {"1": "0", "2": "2"}.get(os.environ.get("ARGONIA_HEAVY_PRIORITY", ""), "1")
     name = f"{prio}-{time.time_ns():020d}-{os.getpid()}"
     me = {"kind": kind, "pid": os.getpid(), "cwd": os.getcwd(), "world": world, "admission": VERSION,
+          "admission_at": VERSION_AT,
           **({"fixed": fixed} if fixed is not None else {})}
     if world == "write":
         _wait_one_version(d, kind)   # a writer joins only a queue whose every job runs this admission's code
@@ -382,10 +383,10 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
 
 
 def older_admissions(d: Path) -> list[dict]:
-    """The waiting jobs that run another admission's code than this one (started before it landed): a waiter keeps the
+    """The waiting jobs that run an older admission's code than this one (loaded before it landed): a waiter keeps the
     code it loaded, so a rule changed since does not reach it. A job already admitted decides nothing more, so a
     running one (a studio's look daemon lives for hours) is no concern."""
-    return [e for _, e in _entries(d, "queue") if e.get("admission") != VERSION]
+    return [e for _, e in _entries(d, "queue") if e.get("admission") != VERSION and e.get("admission_at", 0.0) < VERSION_AT]
 
 
 def _wait_one_version(d: Path, kind: str) -> None:
@@ -542,6 +543,7 @@ def main(argv=None) -> int:
 # One program for the machine: a lane's worktree runs the main tree's copy of this file, so a rule change reaches every
 # lane at once, without a rebase (ARGONIA_HEAVY_OWN=1 runs this copy: tests, and the main tree itself)
 VERSION = __import__("hashlib").sha256(Path(__file__).read_bytes()).hexdigest()[:12]
+VERSION_AT = Path(__file__).stat().st_mtime   # when this admission's code reached the tree: a newer waiter is no concern
 
 
 def _machine_copy() -> Path | None:

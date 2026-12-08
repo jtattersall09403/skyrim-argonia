@@ -419,5 +419,8 @@ def test_cycle_7_a_writer_never_joins_a_queue_of_older_admission_code(tmp_path, 
     _waiting(d, "0-0001-1", "places extract outpost-m13-m65", "none", 6.0)      # no admission stamp: older code
     assert HL.older_admissions(d)
     for f in (d / "queue").iterdir():
-        e = json.loads(f.read_text()); e["admission"] = HL.VERSION; f.write_text(json.dumps(e))
+        e = json.loads(f.read_text()); e["admission"] = "newer"; e["admission_at"] = HL.VERSION_AT + 60; f.write_text(json.dumps(e))
+    assert not HL.older_admissions(d)                     # a waiter of a newer admission is no concern
+    for f in (d / "queue").iterdir():
+        e = json.loads(f.read_text()); e["admission"] = HL.VERSION; e["admission_at"] = HL.VERSION_AT; f.write_text(json.dumps(e))
     assert not HL.older_admissions(d)
