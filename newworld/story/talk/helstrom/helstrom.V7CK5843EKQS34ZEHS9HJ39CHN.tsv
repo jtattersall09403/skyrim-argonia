@@ -14,9 +14,13 @@ talk.name:helstrom.2XC26VFV49CVC6MMG24SW81Z5N	Jeenaxi shares my house. She spend
 talk.name:helstrom.2XC26VFV49CVC6MMG24SW81Z5N	She comes back to my house to eat in the evening. She is with us all night.
 talk.name:helstrom.C72K61PGJ6NNZ53Z8RWKR1SMY7	Xilsa-Jee lives in my house and is learning my craft.
 talk.name:helstrom.C72K61PGJ6NNZ53Z8RWKR1SMY7	Each morning at nine she goes to work at the Xanmeer. She comes home at eleven.
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Meeja-Tsoi is my sister. She guides the pilgrims who come to the city for the Root Talk, our great gathering of the tribes.
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	In the morning try the Lamp Walk in the Xanmeer, where she has a stand. Later she is at the Offering House.
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Around dusk she stands by the big cypress at the South Gate. From there she goes on to the Boatmen's Lodge. She comes back to my house at midnight.
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Meeja-Tsoi is my sister. She guides the pilgrims who come to the city for the Root Talk, our great gathering of the tribes.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	In the morning try the Lamp Walk in the Xanmeer, where she has a stand. Later she is at the Offering House.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Around dusk she stands by the big cypress at the South Gate. From there she goes on to the Boatmen's Lodge. She comes back to my house at midnight.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Meeja-Tsoi lost the offerings to Kuxeesh. The elder who judged it lodges in his house.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Meeja-Tsoi is my sister. She guides the pilgrims who come to the city for the Root Talk, our great gathering of the tribes.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	In the morning try the Lamp Walk in the Xanmeer, where she has a stand. Later she is at the Offering House.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Around dusk she stands by the big cypress at the South Gate. From there she goes on to the Boatmen's Lodge. She comes back to my house at midnight.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.QX0K55RYNW76K37N2DWEGSDHEP	Heetaxi lives with us. He works resin into leaking roofs and the seams of rafts.
 talk.name:helstrom.QX0K55RYNW76K37N2DWEGSDHEP	He rarely goes past our door. Come to the house at whatever time suits you.
 talk.name:helstrom.V7CK5843EKQS34ZEHS9HJ39CHN	Then you are looking for me. I tend the Hist and heal the hurt in the Tree-Minders' Hall.

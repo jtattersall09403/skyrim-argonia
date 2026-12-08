@@ -7,7 +7,13 @@ talk.work	I go out into the swamp alone at first light. I come back with what th
 talk.work	Most of what I gather has to dry before it goes to the stall, so I set it out on my racks.
 talk.news	Ruzeel-Ai scrapes hides, and she wants my drying racks moved away from them. She has told the whole market so.
 talk.news	She can tell them again. My racks stay where they are.
-talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Yes. Most of the day I am at my brother's house, Wujeel's House, where I dry the herbs and roots from the swamp.
-talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	I go out for an hour in the middle of the morning. At night I go out again after we eat and come back after midnight.
-talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Ruzeel-Ai, the hide-scraper, wants my herb racks set further from her hides. She has said so to half the traders in the market.
-talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	She lives at Gojeel-Mur's House and is mostly there. When she is out in the streets, I expect she is complaining about me to somebody.
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Yes. Most of the day I am at my brother's house, Wujeel's House, where I dry the herbs and roots from the swamp.	!stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	I go out for an hour in the middle of the morning. At night I go out again after we eat and come back after midnight.	!stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Half of what I gather rots on the bank before it dries. Ruzeel-Ai has her clean hides. Wujeel's shelves are going bare.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Yes. Most of the day I am at my brother's house, Wujeel's House, where I dry the herbs and roots from the swamp.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	I go out for an hour in the middle of the morning. At night I go out again after we eat and come back after midnight.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Ruzeel-Ai, the hide-scraper, wants my herb racks set further from her hides. She has said so to half the traders in the market.	!stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	She lives at Gojeel-Mur's House and is mostly there. When she is out in the streets, I expect she is complaining about me to somebody.	!stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Half of what I gather rots on the bank before it dries. Ruzeel-Ai has her clean hides. Wujeel's shelves are going bare.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Ruzeel-Ai, the hide-scraper, wants my herb racks set further from her hides. She has said so to half the traders in the market.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	She lives at Gojeel-Mur's House and is mostly there. When she is out in the streets, I expect she is complaining about me to somebody.	stage:ARG_SC_Helstrom_HearingRacks:20

@@ -827,6 +827,102 @@ scenes:
       won: false
       told: Shuxeeta lost her quarrel with Deetsa-Hul over a load of feathers, at the elders' sitting in the Xanmeer. Shuxeeta did the carrying, but Deetsa-Hul got the fee.
       own: I carried every bundle up from that raft. The elder gave the fee to the one who sat at the lodge. Deetsa-Hul and I are done.
+- id: hearing-racks
+  kind: hearing
+  space: HelstromXanmeer
+  near: ref:helstrom.XANSPEAKERSPOT
+  cites: person_note:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H/relationships
+  lines:
+  - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
+    - Elder, Lieshu dries her herbs on racks beside my hides. The smell gets into every hide I scrape. The traders pay less for a hide that smells of moss.
+  - - helstrom.2XGAS6151RPSP9V039WAPCAVWE
+    - The racks stand where the sun reaches. The herbs dry in two days there. On the bank they take four, and half of them rot.
+  - - helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
+    - A hide earns for many seasons. A pod of herbs earns for a week. Lieshu, move your racks to the bank.
+  - - helstrom.2XGAS6151RPSP9V039WAPCAVWE
+    - Then Wujeel's stall will have less to sell, Elder.
+  - - helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
+    - Then it will sell less. The hides come first.
+  outcome:
+    topic: the drying racks
+    decided: Hixee-Ra ruled that Lieshu must move her drying racks away from the hides, down to the river bank. Wujeel's stall now has fewer swamp herbs to sell.
+    effects:
+    - {stock: helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY, item: "07E8B7:Skyrim.esm", count: 4, now: "off"}
+    - {stock: helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY, item: "057F91:Skyrim.esm", count: 4, now: "off"}
+    - {grudge: [helstrom.2XGAS6151RPSP9V039WAPCAVWE, helstrom.D7F5JD4W07GZEZDYM8XD4CW34H]}
+    parties:
+    - person: helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
+      won: true
+      told: Ruzeel-Ai won the drying racks at the elders' sitting. Lieshu dries her herbs on the bank now, away from the hides.
+      own: My hides smell of hide again, not of moss. Hixee-Ra saw it at once.
+    - person: helstrom.2XGAS6151RPSP9V039WAPCAVWE
+      won: false
+      told: Lieshu lost the drying racks at the elders' sitting. Her herbs dry slowly on the bank, so her household's stall has fewer to sell.
+      own: Half of what I gather rots on the bank before it dries. Ruzeel-Ai has her clean hides. Wujeel's shelves are going bare.
+- id: hearing-balm
+  kind: hearing
+  space: HelstromXanmeer
+  near: ref:helstrom.XANSPEAKERSPOT
+  cites: person_note:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY/relationships
+  lines:
+  - - helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
+    - Elder, Ajum-Teel sells his scale balm at half the price of my salve. It does half the good. The raft crews buy it and come back to me worse.
+  - - helstrom.P47W625FPEBNNT468NCZNW8Q41
+    - The raft crews come back to me as well. They come for the price. Wujeel has sold salve at his own price for twenty years. I could sell my fever cure beside the balm, too.
+  - - helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
+    - My salve is made with sap. His balm is made with fleshfly fat.
+  - - helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
+    - A buyer can judge a balm for himself. The elders set no price on salve. Ajum-Teel may sell at his own price. He may also sell his fever cure beside the balm.
+  - - helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
+    - Then let the buyers learn what half the good is worth.
+  outcome:
+    topic: the balm
+    decided: Hixee-Ra ruled that the elders set no price on salve. Ajum-Teel still sells at his own price. He now sells a fever cure as well. Wujeel makes less salve, since fewer crews buy it.
+    effects:
+    - {stock: helstrom.P47W625FPEBNNT468NCZNW8Q41, item: "0AE723:Skyrim.esm", count: 3, now: "on"}
+    - {stock: helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY, item: "03EADD:Skyrim.esm", count: 3, now: "off"}
+    - {grudge: [helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY, helstrom.P47W625FPEBNNT468NCZNW8Q41]}
+    parties:
+    - person: helstrom.P47W625FPEBNNT468NCZNW8Q41
+      won: true
+      told: Ajum-Teel won the balm hearing. He still sells at his own price. He sells a cure for the swamp's fevers now as well.
+      own: The elder let the buyers judge. They judged. You will find my fever cure on the stall, at a fair price.
+    - person: helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
+      won: false
+      told: Wujeel lost the balm hearing to Ajum-Teel. The raft crews buy the cheaper balm, so Wujeel makes less of his salve.
+      own: The elder says a buyer can judge. A raft crew judges by the coin in its purse. I make less salve now, because few will pay for good work.
+- id: hearing-offerings
+  kind: hearing
+  space: HelstromXanmeer
+  near: ref:helstrom.XANSPEAKERSPOT
+  cites: person_note:helstrom.JTM30R0H4G18Z3F47P0AS01C6B/relationships
+  lines:
+  - - helstrom.JTM30R0H4G18Z3F47P0AS01C6B
+    - Elder, Kuxeesh charges the pilgrims I bring him too much for a mat by the water. They reach my stand with empty purses and cannot buy a feather to offer.
+  - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
+    - She tells my lodgers that I cheat them. Then she sells them feathers at her stand. My house is full of pilgrims. Let them buy their feathers at my door.
+  - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
+    - A pilgrim buys his offering where he sleeps. Kuxeesh, sell the feathers to those you lodge. Meeja-Tsoi, your stand will sell none.
+  - - helstrom.JTM30R0H4G18Z3F47P0AS01C6B
+    - Elder, you sleep under his roof.
+  - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
+    - I sleep under it. I judge in this hall. The matter is closed.
+  outcome:
+    topic: the offerings
+    decided: Ooxa-Leet ruled that pilgrims buy their offerings where they sleep. Kuxeesh now sells the offering feathers at his door. Meeja-Tsoi's stand sells none.
+    effects:
+    - {stock: helstrom.JTM30R0H4G18Z3F47P0AS01C6B, item: "0E7ED0:Skyrim.esm", count: 6, now: "off"}
+    - {stock: helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN, item: "0E7ED0:Skyrim.esm", count: 6, now: "on"}
+    - {grudge: [helstrom.JTM30R0H4G18Z3F47P0AS01C6B, helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN]}
+    parties:
+    - person: helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
+      won: true
+      told: Kuxeesh won the offerings hearing. He sells the pilgrims their feathers at his door now. Some say it helps that the elder who judged it lodges with him.
+      own: My lodgers buy their feathers from me now, as is right. Meeja-Tsoi still guides them to the city tree.
+    - person: helstrom.JTM30R0H4G18Z3F47P0AS01C6B
+      won: false
+      told: Meeja-Tsoi lost the offerings to Kuxeesh. The elder who judged it lodges in his house.
+      own: Ooxa-Leet eats at Kuxeesh's fire. She judged his quarrel. My stand has no feathers now. Buy them from him and count your change.
 - id: hearing-river-bend
   kind: hearing
   space: HelstromXanmeer

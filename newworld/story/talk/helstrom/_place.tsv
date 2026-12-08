@@ -20,9 +20,13 @@ talk.name:helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC	Her home is Kuxeesh's House, where
 talk.name:helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC	Late on she goes for a walk before she turns in at Kuxeesh's House.
 talk.name:helstrom.2XC26VFV49CVC6MMG24SW81Z5N	Jeenaxi tends the eggs at the Egg House. She is there from early in the day until the evening.
 talk.name:helstrom.2XC26VFV49CVC6MMG24SW81Z5N	Before work and after dark, try Taleeka-Ma's House.
-talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu gathers herbs and roots in the swamp for Wujeel's stall.
-talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	She is mostly at Wujeel's House, though she is out for an hour in the middle of the morning.
-talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	In the late evening she leaves again and stays away past midnight.
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu gathers herbs and roots in the swamp for Wujeel's stall.	!stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	She is mostly at Wujeel's House, though she is out for an hour in the middle of the morning.	!stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	In the late evening she leaves again and stays away past midnight.	!stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu lost the drying racks at the elders' sitting. Her herbs dry slowly on the bank, so her household's stall has fewer to sell.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu gathers herbs and roots in the swamp for Wujeel's stall.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	She is mostly at Wujeel's House, though she is out for an hour in the middle of the morning.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	In the late evening she leaves again and stays away past midnight.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.4C6FP1MGNZFSXNH3GMZVXDJNGT	Beelum-Sah traps the birds called fellrunners, for their feathers.
 talk.name:helstrom.4C6FP1MGNZFSXNH3GMZVXDJNGT	After the morning meal he leaves Beelum-Sah's House and is out and around the city until evening.
 talk.name:helstrom.4C6FP1MGNZFSXNH3GMZVXDJNGT	His evenings are spent at home. Deep in the night he takes a couple of hours out before he sleeps.
@@ -87,9 +91,13 @@ talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	After that she is at Poles-Upriver
 talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta lost her quarrel with Deetsa-Hul over a load of feathers, at the elders' sitting in the Xanmeer. Shuxeeta did the carrying, but Deetsa-Hul got the fee.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta unloads the rafts at the landing and carries the goods to the households. Her hours down there run from seven to three.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	After that she is at Poles-Upriver's House, where her kin are.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
-talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Wujeel, the sap-seller, lives at Wujeel's House. He sells sap and herbs there and teaches alchemy.
-talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	His shop opens at eight. At noon he shuts it for the Xanmeer, then trades again from two to eight in the evening.
-talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Before eight, and for an hour after closing, he works at his alchemy table outdoors, south-east of the South Gate. Ten till midnight he spends at the Boatmen's Lodge.
+talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Wujeel, the sap-seller, lives at Wujeel's House. He sells sap and herbs there and teaches alchemy.	!stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	His shop opens at eight. At noon he shuts it for the Xanmeer, then trades again from two to eight in the evening.	!stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Before eight, and for an hour after closing, he works at his alchemy table outdoors, south-east of the South Gate. Ten till midnight he spends at the Boatmen's Lodge.	!stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Wujeel lost the balm hearing to Ajum-Teel. The raft crews buy the cheaper balm, so Wujeel makes less of his salve.	stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Wujeel, the sap-seller, lives at Wujeel's House. He sells sap and herbs there and teaches alchemy.	stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	His shop opens at eight. At noon he shuts it for the Xanmeer, then trades again from two to eight in the evening.	stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Before eight, and for an hour after closing, he works at his alchemy table outdoors, south-east of the South Gate. Ten till midnight he spends at the Boatmen's Lodge.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BHNM413RZTQSZ9GQEBBHED0W6G	Wahzeel is a young snare-maker. At the Trappers' Hut she sells snares, feathers and small game, between eight and three in the afternoon.
 talk.name:helstrom.BHNM413RZTQSZ9GQEBBHED0W6G	She lives with her family at the Trappers' House and is home from six in the evening. For a few hours after the hut closes, she walks in the town.
 talk.name:helstrom.BW3NCY7HAY3B814SESJG6NG0ZW	Huzeel-Tan is the young man who carves the grave-stakes set over the dead. He carves at the Singing House, two to six.
@@ -104,8 +112,11 @@ talk.name:helstrom.C96468PJHSE2DMV1HV8BR6P8D1	Opaxi is a young weaver of reed ba
 talk.name:helstrom.C96468PJHSE2DMV1HV8BR6P8D1	His mornings he spends walking about the city. He is back at the Mat-Keepers' House by seven in the evening and sleeps there.
 talk.name:helstrom.CWA9CJ68VPK5676GCNK6NK109T	Haj-Teesh is head warden to the council. Each night at nine he starts his rounds about the Council House.
 talk.name:helstrom.CWA9CJ68VPK5676GCNK6NK109T	His watch ends at nine in the morning. He eats in the Council Wardens' Quarters and sleeps there until the night comes round again.
-talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Ruzeel-Ai is a young hide-scraper who works with her family. Most hours of the day she is indoors at home, which is Gojeel-Mur's House.
-talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	She steps out into the city for an hour at ten, again from noon until three, and once more after supper until midnight.
+talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Ruzeel-Ai is a young hide-scraper who works with her family. Most hours of the day she is indoors at home, which is Gojeel-Mur's House.	!stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	She steps out into the city for an hour at ten, again from noon until three, and once more after supper until midnight.	!stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Ruzeel-Ai won the drying racks at the elders' sitting. Lieshu dries her herbs on the bank now, away from the hides.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Ruzeel-Ai is a young hide-scraper who works with her family. Most hours of the day she is indoors at home, which is Gojeel-Mur's House.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	She steps out into the city for an hour at ten, again from noon until three, and once more after supper until midnight.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K	Kuzuul-Se, a daughter of Dasheel-Ko the mat weaver, cuts reed. From about nine until eight she is out in the open.
 talk.name:helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K	In the evening, from eight, she is back at Dasheel-Ko's House. She sleeps there and stays in until nine the next morning.
 talk.name:helstrom.E4G7P7W1SB055JJNA9BMYTA5FC	Ekaneesh, an old woman, sings over the graves. She goes to the Singing House at eleven in the morning and leaves it at seven.
@@ -139,9 +150,13 @@ talk.name:helstrom.JBHQ2KBMH5X4HR0WQWJY5TMH1K	Heeshu gathers sap and belongs to 
 talk.name:helstrom.JBHQ2KBMH5X4HR0WQWJY5TMH1K	In the mornings, and at night, she is in Wujeel's House.
 talk.name:helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0	Ohanga-Tsei is an old net-mender, one of the elders of Cheeval-Xu's household. In daylight she mends nets in the Net Loft.
 talk.name:helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0	She leaves the Loft late in the afternoon to eat in Cheeval-Xu's House. She spends the evening in Poles-Upriver's House, then goes back to bed.
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Meeja-Tsoi guides the pilgrims to the Root Talk, the great gathering of the tribes where the elders recite our history.
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Each morning she sells from her stand up on the Xanmeer, along the Lamp Walk. Before midday she moves to the Offering House to work until evening.
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	At dusk she waits on the walk by the great cypress near the South Gate, then goes to the Boatmen's Lodge. Her bed is in Taleeka-Ma's House.
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Meeja-Tsoi guides the pilgrims to the Root Talk, the great gathering of the tribes where the elders recite our history.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Each morning she sells from her stand up on the Xanmeer, along the Lamp Walk. Before midday she moves to the Offering House to work until evening.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	At dusk she waits on the walk by the great cypress near the South Gate, then goes to the Boatmen's Lodge. Her bed is in Taleeka-Ma's House.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Meeja-Tsoi lost the offerings to Kuxeesh. The elder who judged it lodges in his house.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Meeja-Tsoi guides the pilgrims to the Root Talk, the great gathering of the tribes where the elders recite our history.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Each morning she sells from her stand up on the Xanmeer, along the Lamp Walk. Before midday she moves to the Offering House to work until evening.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	At dusk she waits on the walk by the great cypress near the South Gate, then goes to the Boatmen's Lodge. Her bed is in Taleeka-Ma's House.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JVCV7101QV5QE2000KQ5RJ8WRY	Never-Writes-Twice is an old raft-pilot from the rivers to the north. While she is in the city, she lodges with Nesh-Deeka.
 talk.name:helstrom.JVCV7101QV5QE2000KQ5RJ8WRY	She goes to the Xanmeer before dawn and spends the whole day there. In the evening she returns to Nesh-Deeka's House.
 talk.name:helstrom.K4PGMQRCH4TMQD9YTKRX4889CV	Uxal-Dee is one of the city levy, the city's own guard. He walks the night watch.
@@ -164,9 +179,13 @@ talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Tsiraxi fishes the fork of the riv
 talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Before noon, and again from supper until morning, she is in that house. Afternoons she is out, though she does not say where.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD	Rilsa-Wen is a raft-hand, a daughter of Hameel-Jo. She sleeps at the Raftwrights' House and comes back there to eat, morning and evening.
 talk.name:helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD	For the rest of the day she is outside, working or wandering. Mealtimes at the house are your best chance.
-talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	Ajum-Teel is the apothecary at the Balm House. He boils scale balm and fleshfly emollient and sells both in his shop.
-talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	He shuts the shop around midday to go to the Xanmeer, then opens it again until evening.
-talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	After the shop is shut he stops an hour in the sap-seller's yard. He sleeps in Ajum-Teel's House.
+talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	Ajum-Teel is the apothecary at the Balm House. He boils scale balm and fleshfly emollient and sells both in his shop.	!stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	He shuts the shop around midday to go to the Xanmeer, then opens it again until evening.	!stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	After the shop is shut he stops an hour in the sap-seller's yard. He sleeps in Ajum-Teel's House.	!stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	Ajum-Teel won the balm hearing. He still sells at his own price. He sells a cure for the swamp's fevers now as well.	stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	Ajum-Teel is the apothecary at the Balm House. He boils scale balm and fleshfly emollient and sells both in his shop.	stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	He shuts the shop around midday to go to the Xanmeer, then opens it again until evening.	stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	After the shop is shut he stops an hour in the sap-seller's yard. He sleeps in Ajum-Teel's House.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.P6H0C0W4XJXXW7DSNE4GWYNMYE	Eleexa-Bur digs the black Heart-Mud. She lives at Kuxeesh's House and is mostly found there.
 talk.name:helstrom.P6H0C0W4XJXXW7DSNE4GWYNMYE	She works at the Pottery in the afternoon. Late in the evening she calls on Wujeel for an hour, at Wujeel's House.
 talk.name:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51	Ooxa-Leet is a naheesh. The naheesh are the elders who govern Helstrom together in assembly.
@@ -202,8 +221,11 @@ talk.name:helstrom.V7CK5843EKQS34ZEHS9HJ39CHN	Taleeka-Ma is a healer and a tree-
 talk.name:helstrom.V7CK5843EKQS34ZEHS9HJ39CHN	She works in the Tree-Minders' Hall from morning until eight in the evening.
 talk.name:helstrom.V7CK5843EKQS34ZEHS9HJ39CHN	Nine to ten in the evening she sits at the Boatmen's Lodge. Early in the morning and late at night she is at Taleeka-Ma's House.
 talk.name:helstrom.V8XSN0ZJXPXDQZ7YC5R2EQYRBK	Gathe-Ru cooks for the council of the Xeech-Leel. She lives and works in the Council House, so look for her there.
-talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	Kuxeesh is a river fisher. He also lets sleeping mats to pilgrims at the Pilgrims' Rest, where he is from eleven until four.
-talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	Mornings and early evenings he is often out by the great cypress, on the walk. From eight in the evening until early morning he is at Kuxeesh's House.
+talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	Kuxeesh is a river fisher. He also lets sleeping mats to pilgrims at the Pilgrims' Rest, where he is from eleven until four.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	Mornings and early evenings he is often out by the great cypress, on the walk. From eight in the evening until early morning he is at Kuxeesh's House.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	Kuxeesh won the offerings hearing. He sells the pilgrims their feathers at his door now. Some say it helps that the elder who judged it lodges with him.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	Kuxeesh is a river fisher. He also lets sleeping mats to pilgrims at the Pilgrims' Rest, where he is from eleven until four.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	Mornings and early evenings he is often out by the great cypress, on the walk. From eight in the evening until early morning he is at Kuxeesh's House.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.VPMG44DPGP6JWZDYSAW9DBG459	Neeta-Pho is a little girl who helps with the snares. She lives at Beelum-Sah's House and is nearly always to be found there.
 talk.name:helstrom.VT71KAR18C85YJV38BTMS9WE2X	Xeeko-Dul is a son of Gaxeel-Oru. He guts the family's fish and is learning to work the nets.
 talk.name:helstrom.VT71KAR18C85YJV38BTMS9WE2X	In the day he is somewhere outside in the city. He is at Gaxeel-Oru's House until nine in the morning, and from seven in the evening on.

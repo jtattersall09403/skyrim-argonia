@@ -18,14 +18,21 @@ talk.name:helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02	Raxeela-Hut lodges with me. She go
 talk.name:helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02	She takes her supper outside, then comes back to my house to sleep, around nine.
 talk.name:helstrom.HD30TDCTDY5CBQWW164SXD9DA4	Bakheel-Ne owes me for a season's lodging. He pays me back in fruit, a little at a time.
 talk.name:helstrom.HD30TDCTDY5CBQWW164SXD9DA4	In the day I have seen him at his picking by the Market Smithy. Later he works at the Stew Pot. At night he is in Zhasa-Lok's House.
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	That is the pilgrims' guide. She sends pilgrims to me, then tells them my prices are too high.
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	If you want her, she is at the Lamp Walk in the morning and the Offering House after. At night she sits in the Boatmen's Lodge.
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	I think she takes a share from the pilgrims on the way, so count your coin when you deal with her.
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	That is the pilgrims' guide. She sends pilgrims to me, then tells them my prices are too high.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	If you want her, she is at the Lamp Walk in the morning and the Offering House after. At night she sits in the Boatmen's Lodge.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	I think she takes a share from the pilgrims on the way, so count your coin when you deal with her.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	My lodgers buy their feathers from me now, as is right. Meeja-Tsoi still guides them to the city tree.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	That is the pilgrims' guide. She sends pilgrims to me, then tells them my prices are too high.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	If you want her, she is at the Lamp Walk in the morning and the Offering House after. At night she sits in the Boatmen's Lodge.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	I think she takes a share from the pilgrims on the way, so count your coin when you deal with her.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.P6H0C0W4XJXXW7DSNE4GWYNMYE	Eleexa-Bur lives under my roof. She digs Heart-Mud for her living.
 talk.name:helstrom.P6H0C0W4XJXXW7DSNE4GWYNMYE	Afternoons she goes off to the Pottery. Late each night she spends an hour at Wujeel's.
 talk.name:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51	Ooxa-Leet is an elder of my household and sits in the assembly as a naheesh.
 talk.name:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51	She spends her days at the Xanmeer and the Levy's Post. She eats with us, then visits Zhasa-Lok's House before she sleeps.
-talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	So you want me. If you need a mat for the night, I am at the Pilgrims' Rest from eleven until four.
-talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	In the morning and again after six, I am often by the great cypress. At night I am at home.
+talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	So you want me. If you need a mat for the night, I am at the Pilgrims' Rest from eleven until four.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	In the morning and again after six, I am often by the great cypress. At night I am at home.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	My lodgers buy their feathers from me now, as is right. Meeja-Tsoi still guides them to the city tree.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	So you want me. If you need a mat for the night, I am at the Pilgrims' Rest from eleven until four.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	In the morning and again after six, I am often by the great cypress. At night I am at home.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.services	I let sleeping mats at the Pilgrims' Rest and sell the cook's stew, between eleven and four. My mats cost less than a bed at the Boatmen's Lodge.
 talk.services	After four I take no one in. Go to Sleeps-Last at the lodge, who never closes.

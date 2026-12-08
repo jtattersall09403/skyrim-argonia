@@ -154,7 +154,8 @@ general.md's table of dramatic jobs, not scripted.
    the trader's chest under a global the hearing sets; an `off` count is at most what the trader's stock row holds),
    and a grudge (`[loser, winner]`, a number a later quest reads) shown in the loser's own telling; it has a
    `topic` named for the thing, what was `decided` (the hall guard tells it), and each party's `won`, `told` (the
-   town's telling) and `own` (their own). Its items are the game's or ours: the scenes load after no other mod. A hostile place, where nobody can be spoken to, may
+   town's telling, said by everyone in the place, so it calls no one but the two parties by name: "the elder who
+   judged it", "her household's stall") and `own` (their own). Its items are the game's or ours: the scenes load after no other mod. A hostile place, where nobody can be spoken to, may
    still be heard: an overheard scene (`kind: overheard`, `while`, `within`) holds two of its people at a spot while
    the quest sends the player there and plays when he comes near unseen; a fight ends it. Nothing in such a place is a
    teller, a quest-giver or a rumour.

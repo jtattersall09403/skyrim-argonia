@@ -12,9 +12,14 @@ talk.directions	For healing, go to my sister. From the South Gate, head east pas
 talk.directions	For a bed, start at the South Gate, under the root of the Hist raised over the gateway. Walk east along the road from there, past Cheeval-Xu's House on your right, until you come out in the square.
 talk.directions	Turn right there before you reach the great tree, and follow the walk to the pier. The Boatmen's Lodge is in the hold of the ship moored at its end, and Sleeps-Last lets the beds.
 talk.news	Kuxeesh charges pilgrims too much for a mat by the water. If you need a place to sleep, ask the price before you lie down.
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	The pilgrims' guide, that is me. I meet the pilgrims who come to the Root Talk, when the tribal elders gather here and recite our history.
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Early in the day I am at my stand on the Xanmeer's Lamp Walk. Then I go to the Offering House until evening.
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	At dusk I meet new arrivals by the great cypress at the South Gate. Later I am at the Boatmen's Lodge. At night I go home to my sister Taleeka-Ma's house.
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	The pilgrims' guide, that is me. I meet the pilgrims who come to the Root Talk, when the tribal elders gather here and recite our history.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Early in the day I am at my stand on the Xanmeer's Lamp Walk. Then I go to the Offering House until evening.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	At dusk I meet new arrivals by the great cypress at the South Gate. Later I am at the Boatmen's Lodge. At night I go home to my sister Taleeka-Ma's house.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Ooxa-Leet eats at Kuxeesh's fire. She judged his quarrel. My stand has no feathers now. Buy them from him and count your change.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	The pilgrims' guide, that is me. I meet the pilgrims who come to the Root Talk, when the tribal elders gather here and recite our history.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Early in the day I am at my stand on the Xanmeer's Lamp Walk. Then I go to the Offering House until evening.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	At dusk I meet new arrivals by the great cypress at the South Gate. Later I am at the Boatmen's Lodge. At night I go home to my sister Taleeka-Ma's house.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.services	I have a stand in the Lamp Walk of the Xanmeer. It is open from eight until seven in the evening.
 talk.services	There I sell the lore book of the Root Talk and offerings for the Hist, which are our sacred trees.
 talk.services	A pilgrim who needs a mat for the night should see Kuxeesh at the Pilgrims' Rest between eleven and four.
+talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	Ooxa-Leet eats at Kuxeesh's fire. She judged his quarrel. My stand has no feathers now. Buy them from him and count your change.	stage:ARG_SC_Helstrom_HearingOfferings:20
