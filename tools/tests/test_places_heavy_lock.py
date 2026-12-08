@@ -598,3 +598,18 @@ def test_a_step_lowered_by_a_new_memory_program_is_charged_from_its_new_runs(tmp
     assert abs(HL.estimate(tmp_path, "place check outpost-m6-m66") / HL.GB - 1.2) < 0.01
     # a place with no new run of its class keeps its own older runs, never a smaller place's new one
     assert abs(HL.estimate(tmp_path, "place check helstrom") / HL.GB - 6.0) < 0.01
+
+
+def test_tree_rss_walks_only_the_tree_and_counts_the_children():
+    """2026-12-08: the sampler read every process's stat on the machine every two seconds (26 to 42 s of a check)."""
+    import subprocess as sp
+    from tools.places import heavy_lock as HL
+    kid = sp.Popen(["cat"], stdin=sp.PIPE)
+    try:
+        page = os.sysconf("SC_PAGE_SIZE")
+        own = int(open(f"/proc/{os.getpid()}/statm").read().split()[1]) * page
+        kids = int(open(f"/proc/{kid.pid}/statm").read().split()[1]) * page
+        got = HL.tree_rss(os.getpid())
+        assert got >= own + kids - 2 ** 20
+    finally:
+        kid.kill()

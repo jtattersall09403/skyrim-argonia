@@ -2207,8 +2207,13 @@ def asset_resolver(shared: dict):
         allowed = json.loads(AA.ALLOWED.read_text())["allowed"] if AA.ALLOWED.exists() else {}
         audit = AA.Audit(Resolver(), AA.active_plugins(STACK / "MO2/profiles/NewWorld"), aliases=aliases, allowed=allowed)
 
-        def laid(key: str) -> bool:
-            return key in audit.aliases or key in audit.allowed or audit.R.where(key) is not None
+        seen: dict = {}
+
+        def laid(key: str) -> bool:   # one lookup a path: Helstrom's rows name the same textures 53,914 times
+            got = seen.get(key)
+            if got is None:
+                got = seen[key] = key in audit.aliases or key in audit.allowed or audit.R.where(key) is not None
+            return got
         shared["assets"] = (laid, audit.nif, AA.norm_asset)
     return shared["assets"]
 

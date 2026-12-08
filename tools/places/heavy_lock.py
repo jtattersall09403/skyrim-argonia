@@ -97,24 +97,28 @@ def tree_swap(pid: int) -> float:
 
 
 def tree_rss(pid: int) -> float:
-    """Resident bytes of a process and all its descendants."""
-    kids: dict[int, list[int]] = {}
-    rss: dict[int, int] = {}
+    """Resident bytes of a process and all its descendants: the tree walked by each thread's children list, never every
+    process on the machine (the sampler read /proc whole every two seconds: 26 to 42 s of a Helstrom check's time,
+    2026-12-08)."""
     page = os.sysconf("SC_PAGE_SIZE")
-    for d in Path("/proc").iterdir():
-        if not d.name.isdigit():
-            continue
-        try:
-            ppid = int((d / "stat").read_text().rsplit(")", 1)[1].split()[1])
-            rss[int(d.name)] = int((d / "statm").read_text().split()[1]) * page
-        except (OSError, ValueError, IndexError):
-            continue
-        kids.setdefault(ppid, []).append(int(d.name))
-    total, todo = 0, [pid]
+    total, todo, seen = 0, [pid], set()
     while todo:
         p = todo.pop()
-        total += rss.get(p, 0)
-        todo += kids.get(p, [])
+        if p in seen:
+            continue
+        seen.add(p)
+        try:
+            with open(f"/proc/{p}/statm") as f:
+                total += int(f.read().split()[1]) * page
+            tasks = os.listdir(f"/proc/{p}/task")
+        except (OSError, ValueError, IndexError):
+            continue
+        for t in tasks:
+            try:
+                with open(f"/proc/{p}/task/{t}/children") as f:
+                    todo += [int(x) for x in f.read().split()]
+            except (OSError, ValueError):
+                continue
     return float(total)
 
 

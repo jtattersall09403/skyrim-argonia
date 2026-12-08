@@ -504,10 +504,17 @@ class Posed:
         m = np.isfinite(V) & (V <= mn + 2.0)
         lab = _label(m)
         out = []
-        for k in range(1, int(lab.max()) + 1 if lab.size else 1):
-            ii, jj = np.nonzero(lab == k)
-            if not len(ii):
-                continue
+        # each foot's cells in one pass over the labels (row-major within a foot, as np.nonzero gives them), never one
+        # full scan per foot: a Helstrom check spent 94 s in those scans (2026-12-08)
+        ia, ja = np.nonzero(lab)
+        groups = []
+        if len(ia):
+            labs = lab[ia, ja]
+            o = np.argsort(labs, kind="stable")
+            ia, ja, labs = ia[o], ja[o], labs[o]
+            cut = np.flatnonzero(np.diff(labs)) + 1
+            groups = zip(np.split(ia, cut), np.split(ja, cut))
+        for ii, jj in groups:
             x, y = self.cell_xy(ii, jj)
             z = V[ii, jj]
             out.append({"at": [round(float(x.mean()), 1), round(float(y.mean()), 1)], "z": round(float(z.min()), 1),
