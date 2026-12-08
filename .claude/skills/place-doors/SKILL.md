@@ -149,7 +149,11 @@ inner door, a strongroom):
 `python3 -m tools.places.draft.doors <place>`, and the built check reads its other half from the game files
 (`check <place> --only doors`); `look <place> doors [<door>]` reads one door with every number and
 the move that cures it. Every door of every space is read, outside and in, from the leaf's and the surround's
-triangles, square on to the door:
+triangles, square on to the door. A door mesh that carries its own porch or cave mouth (taller than any leaf, more
+than 160 deep front to back, at its maker's scale, as Black Marsh's mossy cave door) is its own frame, eave and
+opening: its size, outline and head are never findings. A building owner's sign or banner, with its rod and ties,
+hung on the front beside the opening is never part of the doorway: the door is not read against it, and it is never
+moved for a door.
 
 | Finding | What it is | Cure |
 |---|---|---|

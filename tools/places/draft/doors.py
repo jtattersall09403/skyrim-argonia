@@ -143,6 +143,16 @@ def _local(P: np.ndarray, o: np.ndarray, yaw: float) -> np.ndarray:
     return np.stack([d[:, 0] * c + d[:, 1] * s, -d[:, 0] * s + d[:, 1] * c, d[:, 2]], 1)
 
 
+SIGN_RE = re.compile(r"banner|sign", re.I)
+
+
+def hung_sign(r: dict, b: dict) -> bool:
+    """A sign or banner, with its rod and ties, that says whose a building is (place-dressing): its rows are laid as one
+    set (ids SIGN...), or its base is a banner or a sign."""
+    rid = str(r.get("id") or "").rsplit(".", 1)[-1]
+    return rid.startswith("SIGN") or bool(SIGN_RE.search(f"{b.get('edid') or ''} {b.get('model') or ''}"))
+
+
 def measure(door: dict, refs: list[dict], bases: dict, ground=None, out: float | None = None) -> dict | None:
     """The door's fit to its building, in units: None when the door's model cannot be read."""
     dbase = bases.get(door.get("base")) or {}
@@ -163,6 +173,8 @@ def measure(door: dict, refs: list[dict], bases: dict, ground=None, out: float |
         if dist > NEAR or (r.get("kind") not in BUILT and dist > STEP_NEAR):
             continue
         b = bases.get(r.get("base")) or {}
+        if hung_sign(r, b):     # the owner's sign or banner on the front beside the opening: never the doorway
+            continue
         if dist > _reach(r, b) + W + WALL_SEEK + APPROACH:      # its surface never comes near the door
             continue
         g = _pose_pts(r, b)
@@ -199,7 +211,8 @@ def measure(door: dict, refs: list[dict], bases: dict, ground=None, out: float |
         out_sign = -1.0 if np.median(bld[2][:, 1]) > nd else 1.0
     m = {"door": door["id"], "door_model": dbase.get("edid") or dbase.get("model"), "frame": fname,
          "building": (bld[1].get("edid") or bld[1].get("model")) if bld else None,
-         "width": round(W, 1), "height": round(H, 1)}
+         "width": round(W, 1), "height": round(H, 1),
+         "depth": round(float(np.subtract(*np.percentile(D[:, 1], [99, 1]))), 1)}
     uc = (u0 + u1) / 2
     if bld is not None:
         L, N = bld[2].copy(), bld[3]
@@ -692,8 +705,10 @@ def findings(m: dict, ol: dict | None = None) -> list[str]:
     leaf against its opening (outline)."""
     out = []
     head = max(m["height"], m.get("frame_head") or 0.0)
-    # a door mesh that carries its own porch or mouth (taller than any leaf, at its maker's size) is its own eave
-    own_porch = m["height"] > HEIGHT_MAX and m.get("at_source_size")
+    # a door mesh that carries its own porch or mouth (taller than any leaf, at its maker's size) is its own eave, its
+    # own frame and its own opening: nothing round it is read against its whole outline (OWN_PORCH_KINDS)
+    own_porch = m["height"] > HEIGHT_MAX and (m.get("depth") or 0) > PORCH_DEPTH \
+        and (m.get("at_source_size") or m.get("own_source_size"))
     if "eave" in m and head - m["eave"] > HEAD_OVER and not own_porch:
         out.append(f"head {head:.0f} above the eave {m['eave']:.0f} by {head - m['eave']:.0f} (limit {HEAD_OVER:.0f})")
     if (m.get("sill") or 0) > SILL_MAX:
@@ -732,6 +747,8 @@ def findings(m: dict, ol: dict | None = None) -> list[str]:
         out.append(f"ground in its opening: the ground rises {ol['ground_in']:.0f} up the leaf ({ol.get('ground_at')})")
     if ol.get("no_room"):
         out.append(f"no standing room before it: {ol['no_room']}")
+    if own_porch:
+        out = [f for f in out if f.split()[0] not in OWN_PORCH_KINDS]
     return out
 
 
@@ -882,12 +899,21 @@ def read(d: dict, refs: list[dict], bases: dict, ground=None, bundles: Path | No
     if m is None:
         return None
     m["at_source_size"] = at_source_size(d)
+    own = own_leaf(d, bundles) if d.get("src") else None
+    m["own_source_size"] = bool(own and own["base"] == d.get("base")
+                                and abs(own["scale"] - float(d.get("scale") or 1.0)) <= 0.02)
     ol = outline(d, refs, bases, ground, m["_pose"]["out"])
     sm, sol = source_reading(d, bundles, m["_pose"]["out"]) if d.get("src") else (None, None)
     got = findings(m, ol)
     pair = paired_with(d, refs, bases)
     kept = [f for f in got if not as_source(f, m, ol, sm, sol) and not (pair and f.split()[0] in OUTLINE_KINDS)]
     return {"m": m, "ol": ol, "findings": kept, "as_source": [f for f in got if f not in kept], "pair": pair}
+
+
+# a door mesh that is its own porch or cave mouth: its size, its outline against what stands round it and its head
+# against an eave are its maker's, never a doorway's
+PORCH_DEPTH = 160.0    # a leaf, however great, is a slab (a Xanmeer great door 75); a mesh this deep front to back carries its porch or mouth
+OWN_PORCH_KINDS = {"crosses", "smaller", "in", "proud", "head", "door"}
 
 
 # a leaf against its own frame (its outline, its face, its foot on the frame's sill, its size): a shipped pair fits by

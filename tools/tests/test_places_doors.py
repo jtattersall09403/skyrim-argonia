@@ -475,7 +475,7 @@ def test_restoredoor_reads_its_frame_flag():
 
 
 def test_a_door_mesh_with_its_own_porch_is_its_own_eave():
-    m = {"height": 506.0, "width": 200.0, "eave": 253.0, "at_source_size": True, "headroom": 300.0}
+    m = {"height": 506.0, "width": 200.0, "depth": 269.0, "eave": 253.0, "at_source_size": True, "headroom": 300.0}
     assert not any("above the eave" in f for f in doors.findings(m))
     m["at_source_size"] = False
     assert any("above the eave" in f for f in doors.findings(m))
@@ -565,3 +565,34 @@ def test_a_step_out_point_inside_its_frames_arch_fails_the_fast_check():
         assert D.arch_arrivals([d, frame], {}) == []
     finally:
         D.frame_of, D._pose_pts = orig
+
+
+SISEI_XUL_BEFORE = {"SIGNHALLLBANNER": [[-70941.88, 53736.33, 437.08], 3.66344],
+                    "SIGNHALLLROD": [[-70948.03, 53739.86, 439.0], 3.66345],
+                    "SIGNHALLLTIEA": [[-70930.49, 53756.76, 444.6], 3.66345],
+                    "SIGNHALLLTIEB": [[-70953.81, 53716.21, 444.6], 3.66345],
+                    "SIGNHALLRBANNER": [[-70980.53, 53412.41, 445.08], 3.66344],
+                    "SIGNHALLRROD": [[-70986.68, 53415.94, 447.0], 3.66345],
+                    "SIGNHALLRTIEA": [[-70969.14, 53432.83, 452.6], 3.66345],
+                    "SIGNHALLRTIEB": [[-70992.46, 53392.29, 452.6], 3.66345]}
+
+
+def test_the_tree_minders_cave_door_and_its_sisei_xul_banners_beside_its_mouth_raise_no_door_finding():
+    """Owner, 2026-12-08: the Tree-Minders' Hall has the Sisei-Xul banners beside its mouth. The cave door mesh
+    (01CAVELOADMOSS at its source's 1.7) is its own porch and mouth; the banners, at their poses before they were
+    moved, are the owner's signs on the front, never the doorway."""
+    import pytest
+    try:
+        refs, bases, g = doors.place_inputs("helstrom")
+    except (FileNotFoundError, OSError) as e:
+        pytest.skip(f"Helstrom's sources are not here: {e}")
+    refs = [dict(r, pos=SISEI_XUL_BEFORE[r["id"].split(".")[-1]][0],
+                 rot=[0.0, 0.0, SISEI_XUL_BEFORE[r["id"].split(".")[-1]][1]])
+            if r["id"].split(".")[-1] in SISEI_XUL_BEFORE else r for r in refs]
+    d = next((r for r in refs if r["id"] == "helstrom.BEYD4B38BPBT4FQSB7KS4W1SW4"), None)
+    if d is None:
+        pytest.skip("the Tree-Minders' Hall door is not in this tree")
+    got = doors.read(d, refs, bases, g)
+    if got is None:
+        pytest.skip("the game's meshes are not readable here")
+    assert got["findings"] == [], got["findings"]
