@@ -81,8 +81,10 @@ static class Shrine
 
             var ac = s.GetProperty("activator");
             var from = C.Fk(ac.GetProperty("model_from").GetString()!);
-            var src = Cache.TryResolve<IMajorRecordGetter>(from, out var r) ? r
-                : ctx.Fc.InFile(from.ModKey.FileName, from) ?? throw new InvalidOperationException($"{from} is not in {from.ModKey.FileName}");
+            // a master's record by its type; any other plugin's through its own light index (a cache lookup of a key no master holds
+            // falls to every record of every master)
+            var src = (Write.Masters.Any(m => string.Equals(m, from.ModKey.FileName, StringComparison.OrdinalIgnoreCase)) ? C.Typed(Cache, from) : null)
+                ?? ctx.Fc.InFile(from.ModKey.FileName, from) ?? throw new InvalidOperationException($"{from} is not in {from.ModKey.FileName}");
             var a = new Mutagen.Bethesda.Skyrim.Activator(C.Fk(ac.GetProperty("fk").GetString()!), C.Rel)
             {
                 EditorID = ac.GetProperty("edid").GetString(), Name = T(ac.GetProperty("name").GetString()!),

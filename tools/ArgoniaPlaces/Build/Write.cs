@@ -132,7 +132,7 @@ static class Write
     {
         var sw = Stopwatch.StartNew();
         var lap = 0.0;
-        void Phase(string what) { var t = sw.Elapsed.TotalSeconds; Console.WriteLine($"write: phase {what} {t - lap:F1} s"); lap = t; }
+        void Phase(string what) { var t = sw.Elapsed.TotalSeconds; Console.WriteLine($"write: phase {what} {t - lap:F1} s, working set {Process.GetCurrentProcess().WorkingSet64 / 1048576} MB, peak {Process.GetCurrentProcess().PeakWorkingSet64 / 1048576} MB"); lap = t; }
         var world = C.Open(worldEsm);
         var ws = C.World(world, worldEsm);
         People.WorldEdid = ws.EditorID ?? "";

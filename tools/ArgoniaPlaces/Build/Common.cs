@@ -182,6 +182,26 @@ static class C
         return d;
     }
 
+    /// The record types a place's rows resolve a base from, each looked up by its type: the untyped lookup indexes every
+    /// record of every master (placed refs, navmeshes and cells included) on its first call and held 1.6 GB of a write
+    /// (2026-12-08, measured by phase). A form key has one type, so the first type that holds it is its record, the load
+    /// order's winner as the untyped lookup gives it. Never a type that holds cells.
+    static readonly Type[] BaseTypes =
+    {
+        typeof(IStaticGetter), typeof(IMoveableStaticGetter), typeof(IActivatorGetter), typeof(IContainerGetter),
+        typeof(IDoorGetter), typeof(IFurnitureGetter), typeof(ILightGetter), typeof(IFloraGetter), typeof(ITreeGetter),
+        typeof(IMiscItemGetter), typeof(IIdleMarkerGetter), typeof(ISoundMarkerGetter), typeof(ITalkingActivatorGetter),
+        typeof(IArmorGetter), typeof(IWeaponGetter), typeof(IAmmunitionGetter), typeof(IBookGetter), typeof(IIngredientGetter),
+        typeof(IIngestibleGetter), typeof(IKeyGetter), typeof(ISoulGemGetter), typeof(IScrollGetter), typeof(IGrassGetter),
+        typeof(IAddonNodeGetter), typeof(IHazardGetter), typeof(IArtObjectGetter), typeof(INpcGetter),
+    };
+    public static IMajorRecordGetter? Typed(ILinkCache cache, FormKey k)
+    {
+        foreach (var t in BaseTypes)
+            if (cache.TryResolveSimpleContext(k, t, out var c)) return c.Record;
+        return cache.TryResolve<IMajorRecordGetter>(k, out var b) ? b : null;   // a type not listed: the untyped lookup
+    }
+
     /// The record of a key whatever its type, as an untyped link-cache lookup finds it: from the world's tables when given.
     public static IMajorRecordGetter? Any(FormKey k, ILinkCache? cache, PlacedTable? placed, RecordTable? recs)
     {
