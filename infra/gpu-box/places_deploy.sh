@@ -233,8 +233,7 @@ if ! key_fresh proven "$proven_key"; then
   key_mark proven "$proven_key"
 fi
 step "quests held to the proven set"
-VERDICTS_OUT="$stg/verdicts.json" VERDICTS_COMMIT="${built_from:-}" python3 - "$esm" "$esp" > "$checks" <<'PY' || { cat "$checks"; [ -n "${PLACES_FORCE:-}" ] && echo "PLACES_FORCE: deployed past the faults above" >> "$checks"; } \
-  || red "places: the plugin's places are not all green (the lines above)"
+VERDICTS_OUT="$stg/verdicts.json" VERDICTS_COMMIT="${built_from:-}" python3 - "$esm" "$esp" > "$checks" <<'PY' || { cat "$checks"; [ -n "${PLACES_FORCE:-}" ] && echo "PLACES_FORCE: deployed past the faults above" >> "$checks"; } || red "places: the plugin's places are not all green (the lines above)"
 import json, os, sys
 sys.path.insert(0, "")
 from pathlib import Path
