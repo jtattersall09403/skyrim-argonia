@@ -1,5 +1,6 @@
 """The projection's calibration on synthetic estimate sequences, and its ledger readers on small fixtures."""
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -305,7 +306,7 @@ def test_a_look_at_work_made_counts_fixed_and_the_owners_act_is_no_item(tmp_path
     # fixed: MN04 walked, ask a deployed and seen, item 7 (its row cured), row F002 cured
     assert c["by"]["quest"]["fixed"] == 1 and c["by"]["ask"]["fixed"] == 2 and c["by"]["place"]["fixed"] == 2
     owed = sorted(g["id"] for g in P.gap(t, faults, items, pits) if g["category"] != "chain")
-    assert owed == ["ask:b:landed", "ask:b:seen", "fault:pl:F001", "item:118.8", "quest:MN05"]
+    assert owed == ["ask:b:landed", "ask:b:seen", "fault:pl:F001", "item:118.8"]   # MN05: its walk's fault open, being worked on
     cards = P.board(t, faults, items, pits, [])
     assert len(cards) == c["scope"] and sum(x["state"] == "queued" for x in cards) == c["fixed"]
     assert sum(x["state"] == "done" for x in cards) == c["done"]
@@ -394,17 +395,50 @@ def test_cards_whose_fix_is_on_the_play_machine_are_about_to_be_checked_and_chec
 
 
 def test_the_play_machine_holds_a_fix_by_its_commit_or_its_deployed_step(tmp_path):
-    deploys = tmp_path / "deploys.jsonl"
-    assert P.play_machine(deploys) is None
+    deploys, rec, stills, seals = (tmp_path / n for n in ("deploys.jsonl", "play-machine.json", "stills", "seals"))
+    where = dict(record=rec, stills=stills, seals=seals)
+    assert P.play_machine(deploys, **where) is None
     deploys.write_text(json.dumps({"at": P.iso(NOW - 100), "commit": "abc"}) + "\n")
-    m = P.play_machine(deploys)
+    m = P.play_machine(deploys, **where)
     assert m == {"commit": "abc", "at": NOW - 100}
+    # the game files the latest still was taken on win over an older places copy: its stamp matched to a checked set
+    (seals / "k1").mkdir(parents=True)
+    (seals / "k1" / "verdicts.json").write_text(json.dumps({"commit": "def", "game_files": "93b8bf488893da63"}))
+    stills.mkdir()
+    (stills / "11000-q.json").write_text(json.dumps({"stamp": {"plugin": "93b8bf488893da63" + "0" * 48}}))
+    os.utime(stills / "11000-q.json", (NOW - 50, NOW - 50))
+    assert P.play_machine(deploys, **where)["commit"] == "def"
+    rec.write_text(json.dumps({"commit": "ghi", "at": P.iso(NOW + 10 ** 9)}))   # the update's own record, newest
+    assert P.play_machine(deploys, **where)["commit"] == "ghi"
     test = P.machine_holds(m)
     steps = [{"id": "ask:x:landed", "done": NOW - 500}, {"id": "ask:x:deployed", "done": NOW - 150}]
-    assert test("pile", steps) and not test("pile", [{**steps[0]}, {"id": "ask:x:deployed", "done": None}])
+    assert test("pile", steps, NOW - 500) and not test("pile", [{**steps[0]}, {"id": "ask:x:deployed", "done": None}])
+    assert not test("pile", steps, NOW - 120)          # a fix made after the update that marked it
     assert test("pile", [{"id": "talk:p:built", "done": NOW - 500}], NOW - 500)   # no deployed step: by its time
     assert not test("pile", [{"id": "talk:p:built", "done": NOW}], NOW)
     assert not P.machine_holds(None)("fault", {})
+
+
+def test_a_card_judged_not_right_is_being_worked_on_until_a_new_fix_and_on_the_machine_only_with_it():
+    """A card whose walk reopened it (or whose walk's fault row is open) is being worked on until a fix made after that
+    verdict is in the shared copy; it is on the play machine only once an update made after that fix marked it."""
+    steps = [{"id": "ask:c:landed", "card": "ask:c", "done": NOW - 900, "added": NOW - 1000, "category": "ask"},
+             {"id": "ask:c:deployed", "card": "ask:c", "done": NOW - 800, "check": True, "added": NOW - 1000,
+              "needs": ["ask:c:landed"], "category": "ask"},
+             {"id": "ask:c:seen", "card": "ask:c", "done": None, "check": True, "added": NOW - 1000,
+              "needs": ["ask:c:landed"], "category": "ask"}]
+    marks = [{"item": "ask:c:seen", "state": "done", "evidence": "session", "at": P.iso(NOW - 600)},
+             {"item": "ask:c:seen", "state": "open", "evidence": "reopened: still 11069: gaps beside the door",
+              "at": P.iso(NOW - 590)}]
+    on = P.machine_holds({"commit": "x", "at": NOW})
+    c = next(x for x in P.board(NOW, [], [], steps, marks, machine=on) if x["id"] == "ask:c")
+    assert c["state"] == "doing" and "gaps beside the door" in c["line"]
+    steps[0] = {**steps[0], "done": NOW - 300}                  # the fix made again after the verdict
+    c = next(x for x in P.board(NOW, [], [], steps, marks, machine=on) if x["id"] == "ask:c")
+    assert c["state"] == "queued"                                # not yet on the machine: its update came before
+    steps[1] = {**steps[1], "done": NOW - 200}                  # the next full update
+    c = next(x for x in P.board(NOW, [], [], steps, marks, machine=on) if x["id"] == "ask:c")
+    assert c["state"] == "checking" and c["line"].startswith("about to be checked")
 
 
 def test_the_board_says_what_the_session_is_on_and_how_many_cards_wait(tmp_path):
@@ -437,3 +471,12 @@ def test_a_board_refresh_writes_the_board_alone_and_no_history_row(tmp_path, mon
     files = json.loads((tmp_path / "out" / "pp-board.json").read_text())
     assert [f["as"] for f in files] == ["board.json"]
     assert all(p["as"] != "pp-board.json" for b in P.batches(tmp_path / "out") for p in b)
+
+
+def test_an_owner_item_whose_fault_rows_are_all_seen_waits_for_no_look():
+    rows = [{"place": "o", "id": "F015", "what": "w", "owner_item": "118.61", "log": [],
+             "events": [(NOW - 90, "cured"), (NOW - 50, "seen")]}]
+    items = [{"k": 61, "item": "paths dressed", "added": NOW - 100, "done": None, "state": "doing", "commit": "abc",
+              "category": "place"}]
+    c = next(x for x in P.board(NOW, rows, items, [], [], machine=lambda *a: True) if x["id"] == "item:118.61")
+    assert c["state"] == "done" and "confirmed on its issue by the lead" in c["line"]

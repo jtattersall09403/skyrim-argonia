@@ -32,9 +32,11 @@ walk) are its progress. The board under the chart puts every card in one column,
 - Doing: an agent has it now: a `start` mark (`python3 tooling/work_status.py start <card> --by "<who>"`, for an ask,
   quest, owner item `item:118.31`, fault row `fault:<place>:<Fid>` or step) newer than the card's last change. A fix
   recorded or a reopening after the mark spends it.
+- Being worked on also holds a card the walk judged not right (a reopening, or an open fault row of its walk) until a fix made after that verdict is in the shared copy.
 - Being checked in the game: a queued card whose fix is in the game files the play machine holds (a fault row by its
   cure's commit, an owner item by its fix's commit, a pile card by its `deployed` step; the machine's commit is the
-  last update's record, ~/.argonia/state/places-deploys.jsonl). These are the session's one list
+  update's own record ~/.argonia/state/play-machine.json, else the game files its latest still was stamped with, else
+  places-deploys.jsonl; a pile card only by an update after its newest fix). These are the session's one list
   (`python3 -m tools.ingame.walklist`): "being looked at in the game now" while the session's film records, else
   "about to be checked". A card leaves when marked seen or reopened. A queued card whose fix is not on the machine
   waits for the next full update.

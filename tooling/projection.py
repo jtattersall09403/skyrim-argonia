@@ -806,9 +806,36 @@ def pile_fixed(i: dict, t: float, done_at: dict, faults) -> bool:
         return False
     if any(n in done_at and not (done_at[n] and done_at[n] <= t) for n in i.get("needs", ())):
         return False
-    want = i.get("faults") or {}
-    return not (want and any(all(r.get(k) == v for k, v in want.items()) and state_at(r["events"], t) in OWED
-                             for r in faults))
+    return not any(state_at(r["events"], t) in OWED for r in linked_rows([i], faults))
+
+
+def linked_rows(steps: list[dict], faults) -> list[dict]:
+    """The fault rows a pile card's steps name (a quest's walk faults by its code, in any case: rows say mn05)."""
+    norm = lambda v: str(v or "").lower()   # noqa: E731
+    out = []
+    for i in steps:
+        want = i.get("faults") or {}
+        if want:
+            out += [r for r in faults if all(norm(r.get(k)) == norm(v) for k, v in want.items()) and r not in out]
+    return out
+
+
+def last_verdict(steps: list[dict], marks: list[dict], faults, t: float) -> tuple[float | None, str]:
+    """When a pile card was last judged not right in the game, and why: a reopening of one of its check steps (a walk's
+    verdict), or a fault row of its walks opened or reopened and still open; (None, "") when it has none."""
+    checks = {i["id"] for i in steps if i.get("check") and not i["id"].endswith(":deployed")}
+    best, why = None, ""
+    for r in marks:
+        if (r.get("item") in checks or r.get("item") == (steps[0].get("card") if steps else None)) \
+                and r.get("state") == "open" and str(r.get("evidence", "")).startswith("reopened") and ts(r["at"]) <= t:
+            if best is None or ts(r["at"]) > best:
+                best, why = ts(r["at"]), r["evidence"]
+    for r in linked_rows(steps, faults):
+        if state_at(r["events"], t) in OWED:
+            at = max(e[0] for e in r["events"] if e[0] <= t)
+            if best is None or at > best:
+                best, why = at, f"its walk found: {r.get('what', '')}"
+    return best, why
 
 
 def item_fixed(i: dict, t: float, rows: dict) -> bool:
@@ -863,13 +890,67 @@ PLAY_UPDATING = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / 
 DEPLOYS = Path(os.environ.get("ARGONIA_PLACES_DEPLOYS", Path.home() / ".argonia" / "state" / "places-deploys.jsonl"))
 
 
-def play_machine(deploys: Path | None = None) -> dict | None:
-    """What the play machine holds: the last update's record ({commit, at}), written by the copy itself
-    (places_deploy.sh runs `faults deployed`); None before any."""
+MACHINE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state")) / "play-machine.json"
+SEALS = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state")) / "seals"
+
+
+def _commit_time(commit: str, repo: Path = ROOT) -> float | None:
+    out = subprocess.run(["git", "-C", str(repo), "log", "-1", "--format=%ct", commit], capture_output=True,
+                         text=True).stdout.strip()
+    return float(out) if out else None
+
+
+def stamped_build(stills: Path = STILLS, seals: Path = SEALS) -> dict | None:
+    """The game files the play machine's game held at its latest still: the still's stamped places plugin, matched to
+    the checked game files (seals/*/verdicts.json `game_files`) that hold it. {commit, at: the still's time}."""
+    best = None
+    for e in os.scandir(stills) if stills.is_dir() else ():
+        if e.name.endswith(".json") and e.name[:1].isdigit():
+            m = e.stat().st_mtime
+            if best is None or m > best[0]:
+                best = (m, e.path)
+    if not best:
+        return None
+    try:
+        plugin = (json.loads(Path(best[1]).read_text()).get("stamp") or {}).get("plugin") or ""
+    except (OSError, ValueError):
+        return None
+    for v in seals.glob("*/verdicts.json") if plugin and seals.is_dir() else ():
+        try:
+            d = json.loads(v.read_text())
+        except (OSError, ValueError):
+            continue
+        if d.get("game_files") and plugin.startswith(d["game_files"]) and d.get("commit"):
+            return {"commit": d["commit"], "at": best[0]}
+    return None
+
+
+def play_machine(deploys: Path | None = None, record: Path | None = None, stills: Path = STILLS,
+                 seals: Path = SEALS) -> dict | None:
+    """What the play machine holds, newest evidence first, each written by a tool: the update's own record
+    (play-machine.json, written by tooling/update_play_machine.sh once its copy is done), the game files its latest
+    still was taken on (that still's stamp matched to the checked game files), else the places copy's record
+    (places-deploys.jsonl). {commit, at: the commit's time}; None before any."""
+    found = []
+    rec = record or MACHINE
+    if rec.exists():
+        try:
+            d = json.loads(rec.read_text())
+            found.append((ts(d["at"]), d["commit"]))
+        except (OSError, ValueError, KeyError):
+            pass
+    st = stamped_build(stills, seals)
+    if st:
+        found.append((st["at"], st["commit"]))
     f = deploys or DEPLOYS
     rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
     last = next((r for r in reversed(rows) if r.get("commit")), None)
-    return {"commit": last["commit"], "at": ts(last["at"])} if last else None
+    if last:
+        found.append((ts(last["at"]), last["commit"]))
+    if not found:
+        return None
+    commit = max(found)[1]
+    return {"commit": commit, "at": _commit_time(commit) or max(found)[0]}
 
 
 def machine_holds(machine: dict | None, repo: Path = ROOT):
@@ -898,8 +979,8 @@ def machine_holds(machine: dict | None, repo: Path = ROOT):
             got = has(x.get("commit"))
         else:   # a pile card's steps
             dep = [i for i in x if i["id"].endswith(":deployed")]
-            if dep:
-                return all(i["done"] and i["done"] <= machine["at"] for i in dep)
+            if dep:   # marked by an update (the machine holds the latest) made after the newest fix
+                return all(i["done"] and (t is None or i["done"] >= t) for i in dep)
             got = None
         return got if got is not None else bool(t and t <= machine["at"])
     return test
@@ -1010,12 +1091,18 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
                                       for r in mine[-len(steps):]) and not done
         s0 = steps[0]
         title, where = s0.get("title") or s0.get("what", cid), s0.get("where", "")
+        verdict, vwhy = last_verdict(steps, mine, faults, t)
+        fixes = [i["done"] for i in steps if i["done"] and i["done"] <= t and not i.get("check")]
         if done:
             ev = next((r.get("evidence", "") for r in reversed(mine) if r.get("state") == "done"), "")
             card(cid, title, where, s0["category"], "done", seen_line(ev),
                  max((i["done"] for i in steps if i["done"]), default=None))
+        elif verdict is not None and not any(f > verdict for f in fixes):
+            # judged not right in the game, and no fix made since: being worked on until a new fix is in the shared copy
+            card(cid, title, where, s0["category"], "doing",
+                 f"reopened in the game, being fixed: {vwhy}"[:160], reopened=True)
         elif ready:
-            fixed = max((i["done"] for i in steps if i["done"] and not i.get("check")), default=None)
+            fixed = max(fixes, default=None)
             card(cid, title, where, s0["category"], "queued", "fix made; waits for the play machine's next update",
                  on=machine("pile", steps, fixed))
         else:
@@ -1032,6 +1119,11 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
         title = i["item"]
         if i["done"] and i["done"] <= t:
             card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "done", "done", i["done"])
+        elif linked and all(state_at(r["events"], t) in ("seen", "not-a-fault", "void") for r in linked):
+            # every fault row of it judged in the game: nothing left to look at; the lead confirms it on its issue
+            card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "done",
+                 "seen right in the game (its fault rows); confirmed on its issue by the lead",
+                 max(e[0] for r in linked for e in r["events"] if e[0] <= t))
         elif item_fixed(i, t, rows):
             linked_on = [machine("fault", r) for r in linked if state_at(r["events"], t) == "cured"]
             card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "queued",
