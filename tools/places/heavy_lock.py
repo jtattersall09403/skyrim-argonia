@@ -48,6 +48,9 @@ SETTLE_S = 300.0
 # when the head of the queue cannot fit, a job behind it that fits now runs, the smallest first; the head is passed
 # only this long (a first-class head: what the play machine waits on) before memory freed is kept for it alone
 AGE_S = float(os.environ.get("ARGONIA_HEAVY_AGE_S", "1200"))   # a measurement waiting this long is served as work
+# a background step waiting this long waits as work: ten minutes, about the mean wait of the fixing jobs measured on
+# 2026-12-08 (1,422 minutes over 144 waits), so a background step never waits much longer than work does
+BG_AGE_S = float(os.environ.get("ARGONIA_HEAVY_BG_AGE_S", "600"))
 PASS_HEAD_S = {"0": 120.0, "1": 600.0, "2": 600.0}
 UNMEASURED_GB = 5.5   # only when nothing at all has been measured on this machine yet
 MARGIN = 1.15         # over the median of a kind's last three measured peaks
@@ -479,6 +482,13 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                 ticket.touch()   # this waiter is alive and runs this code: its ticket is fresh
                 # a measurement waiting longer than AGE_S is served as work, in its arrival order (main's own check
                 # after a landing waited 2.8 hours behind lanes' work, 2026-12-08)
+                # the background (the shared test while cards are being fixed) waits at most BG_AGE_S a step, then
+                # waits as work: a run beside the work still ends in a known time and finds its reds while the lanes
+                # are on them (2026-12-08: a run of 412b2ff30 had not ended after 140 minutes, a step 1,678 s waiting)
+                if ticket.name.startswith("3-") and time.time() - t0 > BG_AGE_S:
+                    aged = ticket.with_name("1-" + ticket.name[2:])
+                    ticket.rename(aged)
+                    ticket, name = aged, aged.name
                 if ticket.name.startswith("2-") and time.time() - t0 > AGE_S:
                     aged = ticket.with_name("1-" + ticket.name[2:])
                     ticket.rename(aged)

@@ -656,3 +656,21 @@ def test_a_daemons_charge_is_never_under_what_it_holds():
     assert abs(HL.charge(e) - 2.8 * g * HL.MARGIN) < 1  # loaded: what it holds and the margin
     e2 = {"kind": "look daemon helstrom", "est": 3.5 * g, "recent": 4.1 * g, "t0": time.time() - 9999}
     assert HL.charge(e2) >= 4.1 * g
+
+
+def test_a_background_step_waits_as_work_after_its_bound(tmp_path):
+    """2026-12-08: a background run of the shared test had not ended after 140 minutes (a step 1,678 s waiting)."""
+    lock = tmp_path / "locks" / "a.lock"
+    d = lock.parent / "a.pool"
+    d.mkdir(parents=True)
+    (d / "estimates.json").write_text(json.dumps({"big": [6.0], "small": [1.0]}))
+    env = {**_env(lock, 7), "ARGONIA_HEAVY_PRIORITY": "3", "ARGONIA_HEAVY_BG_AGE_S": "1"}
+    holder = subprocess.Popen([sys.executable, "-c", "from tools.places.heavy_lock import heavy_lock\nimport time\n"
+                               "with heavy_lock('big'):\n    time.sleep(6)"], cwd=ROOT, env=_env(lock, 7))
+    time.sleep(1.5)
+    bg = subprocess.Popen([sys.executable, "-c", "from tools.places.heavy_lock import heavy_lock\n"
+                           "with heavy_lock('small'):\n    pass"], cwd=ROOT, env=env)
+    time.sleep(4)
+    names = [p.name for p in (d / "queue").glob("*")] + [p.name for p in (d / "running").glob("*")]
+    holder.wait(30); bg.wait(30)
+    assert bg.returncode == 0 and not any(n.startswith("3-") for n in names), names
