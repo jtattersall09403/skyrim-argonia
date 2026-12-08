@@ -70,6 +70,10 @@ The operation numbers are QuestForm.cs's (tools/ArgoniaPlugin); a number not lis
 ; 65 PlayScene                  What: the scene; started (it waits for its actors if they are in another scene)
 ; 66 IfAlive                    What: the person; Num: 1 alive, 0 dead; guards the next row: it runs only if that holds
 ; 67 EvaluatePackage            What: the person; chooses her package again now (a stage that frees or posts her)
+; 68 Into                       What: a container of the world (a merchant chest, a house's chest); the next row puts in
+;                               or takes from it
+; 69 PutItem                    What: the item; Num: how many; put into the container the row before named
+; 70 TakeFromIt                 What: the item; Num: how many; taken from the container the row before named
 ;                       (Fade and ShowChoice wait for the screen or the player: the only rows that do)
 
 Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, ObjectReference speaker = None) Global
@@ -79,6 +83,7 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 	Int r
 	Int choice = -1
 	Bool black = False
+	ObjectReference into
 	Int i = from
 	While i < to
 		Int o = op[i]
@@ -280,6 +285,12 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 			EndIf
 		ElseIf o == 67
 			(w as Actor).EvaluatePackage()
+		ElseIf o == 68
+			into = w as ObjectReference
+		ElseIf o == 69
+			into.AddItem(w, n, True)
+		ElseIf o == 70
+			into.RemoveItem(w, n, True)
 		ElseIf o == 34
 			a = speaker as Actor
 			If a && !a.IsDead()

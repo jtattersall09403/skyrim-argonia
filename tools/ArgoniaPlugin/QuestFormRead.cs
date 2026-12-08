@@ -440,6 +440,12 @@ static class QuestFormRead
                     case QuestForm.Op.ShowObjective: Obj(shownAt, (int)r.Num, n); break;
                     case QuestForm.Op.CompleteObjective: Obj(doneAt, (int)r.Num, n); break;
                     case QuestForm.Op.SetActive: break;
+                    case QuestForm.Op.Into:                                                 // put_item / take_from: the container, then the item
+                        if (i + 1 >= mine.Count || mine[i + 1].Op is not (QuestForm.Op.PutItem or QuestForm.Op.TakeFromIt)) throw No($"stage {n}: a container named for no item");
+                        var put = mine[i + 1].Op == QuestForm.Op.PutItem;
+                        results.Add(new JsonObject { ["do"] = put ? "put_item" : "take_from", ["item"] = ItemWord(Name, mine[i + 1].What),
+                            ["count"] = (int)mine[i + 1].Num, [put ? "into" : "from"] = RefName(r.What, $"stage {n}'s container") });
+                        i++; break;
                     case QuestForm.Op.EvaluatePackage: break;                               // a freed or waiting person's: read with that placement
                     case QuestForm.Op.StartOnStage: break;                                  // another quest's start: read there
                     case QuestForm.Op.IfStageDone: i++; break;                              // another quest's trigger: read there

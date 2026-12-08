@@ -114,7 +114,12 @@ def _hall(tmp_path, **start):
     (root / "newworld/places/p/people.jsonl").write_text("".join(json.dumps({"id": k, "routine": v}) + "\n"
                                                                  for k, v in rows.items()))
     doc["scenes"].append({"id": "hearing", "kind": "hearing", "space": "hall", "near": "ref:p.post",
-                          "cites": "place_note:p/present", "lines": GOOD, **start})
+                          "cites": "place_note:p/present", "lines": GOOD, **start,
+                          "outcome": {"topic": "the racks", "decided": "The racks go to the bank.",
+                                      "effects": [{"put": "item.gold", "count": 10, "into": "ref:p.post"},
+                                                  {"grudge": ["p.b", "p.a"]}],
+                                      "parties": [{"person": "p.a", "won": True, "told": "She won.", "own": "I won."},
+                                                  {"person": "p.b", "won": False, "told": "He lost.", "own": "I lost."}]}})
     return root, doc
 
 
@@ -220,3 +225,15 @@ def test_a_hall_court_makes_one_hearing_due_at_a_time_each_once(tmp_path):
     form = scenes.form_of(doc, second, root)
     assert form["quest"]["start"]["once"] is True
     assert form["quest"]["start"]["when"] == [{"is": "stage_is", "quest": "quest.scene.p.court", "stage": 20}]
+
+
+def test_a_hearing_changes_something_a_player_can_touch(tmp_path):
+    root, doc = _hall(tmp_path)
+    form = scenes.form_of(doc, doc["scenes"][1], root)
+    box = next(r for r in form["refs"] if r["id"].startswith("box."))
+    assert form["stages"][1]["results"] == [{"do": "put_item", "item": "item.gold", "count": 10, "into": box["id"]},
+                                            {"do": "set_number", "number": "grudge.b.a", "value": 1}]
+    doc["scenes"][1]["outcome"]["effects"] = [{"grudge": ["p.b", "p.a"]}]
+    assert any("can touch" in f for f in scenes.faults(doc, root))
+    del doc["scenes"][1]["outcome"]
+    assert any("has an outcome" in f for f in scenes.faults(doc, root))

@@ -46,7 +46,7 @@ static class QuestForm
             LeaveFaction = 41, AddPerk = 42, RemovePerk = 43, MarkOnMap = 44, SetBounty = 45, OwnRoom = 46, RaiseSkill = 47, OpenRecipe = 48,
             LearnIngredient = 49, Kill = 50, Fade = 51, CharacterMenu = 52, ShowChoice = 53, IfChoice = 54,
             StartFight = 55, EndFight = 56, PlayShader = 57, PlaySound = 58, StopOther = 59,
-            BringToPlayer = 60, SendHome = 61, StartOther = 62, StartTimer = 63, IfMadePotion = 64, PlayScene = 65, IfAlive = 66, EvaluatePackage = 67;
+            BringToPlayer = 60, SendHome = 61, StartOther = 62, StartTimer = 63, IfMadePotion = 64, PlayScene = 65, IfAlive = 66, EvaluatePackage = 67, Into = 68, PutItem = 69, TakeFromIt = 70;
         public static readonly Dictionary<string, int> OfResult = new()
         {
             ["set_stage"] = SetStage, ["give_item"] = GiveItem, ["take_item"] = TakeItem, ["give_gold"] = GiveGold, ["take_gold"] = TakeGold,
@@ -59,6 +59,7 @@ static class QuestForm
             ["open_recipe"] = OpenRecipe, ["learn_ingredient"] = LearnIngredient, ["kill"] = Kill, ["fade"] = Fade,
             ["character_menu"] = CharacterMenu, ["choice"] = ShowChoice, ["fight_to_yield"] = StartFight,
             ["bring_to_player"] = BringToPlayer, ["play_scene"] = PlayScene, ["take_made_potion"] = IfMadePotion,
+            ["put_item"] = PutItem, ["take_from"] = TakeFromIt,
         };
     }
     public sealed record Row(int Op, FormKey What, float Num);
@@ -398,6 +399,11 @@ static class QuestForm
             "switch_on" or "switch_off" => [new Row(op, PlacedRef(c, b, S(res, "ref"), w), 0)],
             "lock_door" or "unlock_door" => [new Row(op, DoorRef(c, b, S(res, "ref"), w == "unlock_door"), 0)],
             "give_ownership" => [new Row(op, OwnedRef(c, b, S(res, "ref")), 0)],
+            // a thing put into, or taken from, a container of the world (a trader's merchant chest, a chest in a house):
+            // the container first, then the item (a hearing's outcome: what a stall sells, the gold it has, a valuable
+            // in the winner's chest)
+            "put_item" => [new Row(Op.Into, PlacedRef(c, b, S(res, "into"), w), 0), new Row(op, Item(c, b, S(res, "item")), I(res, "count"))],
+            "take_from" => [new Row(Op.Into, PlacedRef(c, b, S(res, "from"), w), 0), new Row(op, Item(c, b, S(res, "item")), I(res, "count"))],
             "show_message" => [new Row(op, Message(c, b, S(res, "text")), 0)],
             "speaker_hostile" => [new Row(op, FormKey.Null, 0)],
             "start_quest" => [new Row(op, QuestKey(c, S(res, "quest")), I(res, "stage"))],

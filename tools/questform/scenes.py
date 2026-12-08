@@ -114,6 +114,8 @@ def faults(doc: dict, root: Path = REPO) -> list[str]:
         if w is not None and not (isinstance(w, dict) and str(w.get("quest", "")).startswith("quest.")
                                   and isinstance(w.get("from"), int) and isinstance(w.get("to"), int) and w["from"] <= w["to"]):
             out.append(f"{where}: while is {{quest: <quest id>, from: <stage>, to: <stage>}}")
+        if s.get("kind") == "hearing" and not w:
+            out += [f"{where}: {x}" for x in outcome_faults(s, ids)]
         if s.get("kind") == "overheard":
             if w is None:
                 out.append(f"{where}: an overheard scene follows a quest (while)")
@@ -265,6 +267,51 @@ def hearings(doc: dict) -> list[dict]:
     return sorted(hs, key=lambda s: s.get("start") != "first_entry")
 
 
+GRUDGE = "grudge.{loser}.{winner}"   # a number a later quest reads: 1 once the loser holds the hearing against the winner
+
+
+def short(pid: str) -> str:
+    return pid.split(".")[-1]
+
+
+def outcome_faults(s: dict, ids: dict) -> list[str]:
+    """A hearing's outcome as the owner asked: something a player can touch, told by the hall's guard and each party."""
+    o = s.get("outcome")
+    if not isinstance(o, dict):
+        return ["a hearing has an outcome (topic, decided, effects, parties)"]
+    out = []
+    if not str(o.get("topic") or "").strip() or not str(o.get("decided") or "").strip():
+        out.append("its outcome names the thing it was about (topic) and says what was decided (decided)")
+    fx = o.get("effects") or []
+    touch = [e for e in fx if isinstance(e, dict) and ("put" in e or "take" in e)]
+    if not touch:
+        out.append("its outcome changes something a player can touch (a put or a take): never a number alone")
+    for e in fx:
+        if not isinstance(e, dict):
+            out.append(f"effect {e!r} is a put, a take or a grudge")
+        elif "put" in e or "take" in e:
+            box = e.get("into") if "put" in e else e.get("from")
+            if box not in ids:
+                out.append(f"effect {e!r}: its container {box!r} is no placed ref of the place (formids.json)")
+            if not (isinstance(e.get("count"), int) and e["count"] >= 1):
+                out.append(f"effect {e!r}: a count of one or more")
+        elif "grudge" in e:
+            if not (isinstance(e["grudge"], list) and len(e["grudge"]) == 2):
+                out.append(f"effect {e!r}: a grudge is [loser, winner]")
+        else:
+            out.append(f"effect {e!r} is a put, a take or a grudge")
+    parties = o.get("parties") or []
+    if len(parties) != 2 or sum(bool(p.get("won")) for p in parties) != 1:
+        out.append("its outcome has two parties, one of whom won")
+    said = {ln[0] for ln in s.get("lines") or []}
+    for p in parties:
+        if p.get("person") not in said:
+            out.append(f"party {p.get('person')} says no line of the hearing")
+        if not str(p.get("told") or "").strip() or not str(p.get("own") or "").strip():
+            out.append(f"party {p.get('person')} has how the town tells it (told) and their own telling (own)")
+    return out
+
+
 def people_rows(place: str, root: Path = REPO) -> dict:
     f = root / "newworld/places" / place / "people.jsonl"
     return {p["id"]: p for p in (json.loads(x) for x in (f.read_text(encoding="utf-8").splitlines() if f.exists() else []) if x.strip())}
@@ -318,6 +365,24 @@ def court_form(doc: dict, root: Path = REPO) -> dict | None:
             "stages": stages, "objectives": [], "refs": refs, "lines": [], "triggers": triggers, "must_live": []}
 
 
+def outcome_rows(s: dict, key, place: str) -> tuple[list, list]:
+    """A hearing's outcome as the form's refs (each container it changes) and its stage 20 results."""
+    refs, res, seen = [], [], set()
+    for e in (s.get("outcome") or {}).get("effects") or []:
+        if "put" in e or "take" in e:
+            box = e.get("into") if "put" in e else e.get("from")
+            rid = f"box.scene.{place}.{re.sub(r'[^A-Za-z0-9]+', '-', box.split(':', 1)[-1]).strip('-').lower()}"
+            if rid not in seen:
+                seen.add(rid)
+                refs.append({"id": rid, "kind": "thing", "placement": {"existing": key(box)}, "enabled": True})
+            res.append({"do": "put_item", "item": e["put"], "count": e["count"], "into": rid} if "put" in e
+                       else {"do": "take_from", "item": e["take"], "count": e["count"], "from": rid})
+        elif "grudge" in e:
+            loser, winner = e["grudge"]
+            res.append({"do": "set_number", "number": GRUDGE.format(loser=short(loser).lower(), winner=short(winner).lower()), "value": 1})
+    return refs, res
+
+
 def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
     place, sid = doc["place"], s["id"]
     ids = formids(place, root)
@@ -363,6 +428,8 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
         # box at `enter` sets 10, which plays the scene; its last line completes the quest
         box = f"zone.scene.{place}.{sid}"
         refs = [r for r in refs if r["id"] != spot]
+        refs_o, res_o = outcome_rows(s, key, place)
+        refs += refs_o
         refs.append({"id": box, "kind": "marker", "enabled": True,
                      "placement": {"base": {"kind": "existing_base", "id": ZONE_BASE},
                                    "anchor": {"near": key(s["enter"]), "rule": "surface"}}})
@@ -372,7 +439,7 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
                 "stages": [{"number": 0, "shown": False, "ending": "none", "results": [], "journal": None},
                            {"number": 10, "shown": False, "ending": "none",
                             "results": [{"do": "play_scene", "scene": scene}], "journal": None},
-                           {"number": 20, "shown": False, "ending": "none", "results": [], "journal": None}],
+                           {"number": 20, "shown": False, "ending": "none", "results": res_o, "journal": None}],
                 "objectives": [], "refs": refs, "lines": lines,
                 "triggers": [{"id": f"arrive.{box}.0-10", "kind": "arrive", "ref": box, "prerequisite": 0, "sets": 10}],
                 "must_live": []}
@@ -387,6 +454,8 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
         hrs = window(set.intersection(*[routine_hours(people_rows(place, root).get(p) or {}, s["space"],
                                                                      ref_positions(place, s["space"], root).get(str(s["near"]).removeprefix("ref:")),
                                                                      ref_positions(place, s["space"], root)) for p in sitting])) if sitting else [0, 24]
+        refs_o, res_o = outcome_rows(s, key, place)
+        refs += refs_o
         return {"version": 1,
                 "quest": {"id": qid, "editor_id": edid, "name": f"{place} {sid}", "kind": "minor",
                           "start": {"by": "actor_dialogue", "stage": 0, "speakers": [alias[p] for p in pair],
@@ -395,7 +464,7 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
                                     "when": [{"is": "stage_is", "quest": court_qid(place), "stage": due}]}},
                 "stages": [{"number": 0, "shown": False, "ending": "none",
                             "results": [{"do": "play_scene", "scene": scene}], "journal": None},
-                           {"number": 20, "shown": False, "ending": "none", "results": [], "journal": None}],
+                           {"number": 20, "shown": False, "ending": "none", "results": res_o, "journal": None}],
                 "objectives": [], "refs": refs, "lines": lines, "triggers": [], "must_live": []}
     return {"version": 1,
             "quest": {"id": qid, "editor_id": edid,

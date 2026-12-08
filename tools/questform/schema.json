@@ -438,6 +438,8 @@
       "oneOf": [
         {"$ref": "#/$defs/r_stage"},
         {"$ref": "#/$defs/r_item"},
+        {"$ref": "#/$defs/r_put"},
+        {"$ref": "#/$defs/r_take_from"},
         {"$ref": "#/$defs/r_gold"},
         {"$ref": "#/$defs/r_number"},
         {"$ref": "#/$defs/r_join"},
@@ -467,6 +469,16 @@
         {"$ref": "#/$defs/r_potion"},
         {"$ref": "#/$defs/r_ally"}
       ]
+    },
+    "r_put": {
+      "type": "object", "additionalProperties": false, "required": ["do", "item", "count", "into"],
+      "properties": {"do": {"const": "put_item"}, "item": {"$ref": "#/$defs/id"}, "count": {"type": "integer", "minimum": 1},
+                     "into": {"$ref": "#/$defs/id"}}
+    },
+    "r_take_from": {
+      "type": "object", "additionalProperties": false, "required": ["do", "item", "count", "from"],
+      "properties": {"do": {"const": "take_from"}, "item": {"$ref": "#/$defs/id"}, "count": {"type": "integer", "minimum": 1},
+                     "from": {"$ref": "#/$defs/id"}}
     },
     "r_bring": {
       "type": "object", "additionalProperties": false, "required": ["do", "ref"],
