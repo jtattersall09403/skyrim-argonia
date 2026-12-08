@@ -235,7 +235,9 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   10, whose `play_scene` plays it. Its last line sets stage 20, whose results are its outcome: things put into a
   container of the world (`put_item`, `take_from`: a valuable in the winner's locked chest at home; generic ops 68 to
   70) and a grudge (`set_number grudge.<loser>.<winner> 1`). The place's talk tells it after (the hall guard on a topic
-  named for the thing, each party their own way, the town as rumour), each gated on GetStageDone of the hearing at 20.
+  named for the thing, each party their own way, the town in its answers about each party), each gated on
+  GetStageDone of the hearing at 20 and the answer before it on the opposite; `talk_names hearings` writes those rows
+  from the scene's `outcome` row.
 - **An overheard scene** (a place's scene of kind `overheard`, with `while` and `within`). Two people of a place,
   often a hostile one, talk at a spot while a quest stands at the stages that send the player there, and a player who
   comes near unseen hears them, as Skyrim's camp scenes are made (`dunHaltedStreamCampQST` 0A409D, `dunPinewatchQST`

@@ -356,7 +356,8 @@ def check_place_store(place_id: str, root: Path | None = None) -> int:
         if why:
             bad += 1
             print(f"STORE {place_id} {pid} ({(p or {}).get('name')}): {'; '.join(why)}")
-    for m in says_self(store, people) + standing_topics(place_id, store, root):
+    from tools.argonia_world.talk_names import hearing_faults
+    for m in says_self(store, people) + standing_topics(place_id, store, root) + hearing_faults(place_id, root):
         bad += 1
         print(f"STORE {place_id} {m}")
     print(f"talk_check store {place_id}: {bad} problems")

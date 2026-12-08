@@ -85,9 +85,14 @@ person who is also in a quest's cast says nothing in their own talk that the que
    on it, so nothing is written for that but the answers. The answers are the place's shared one in `_place.tsv`, the
    person's own ("that is me", and where they are found) and an own answer for each teller with a tie to them (kin, a
    partner, a friend, a rival, the head of their house). Each says who the person is in a clause and where they are
-   through the day, by the names the doors show, true at every hour of their routine. Where the person was a party to
-   a hearing that has played, a second response gated on the hearing's quest at its rested stage tells its outcome
-   (the scene's `outcome` row: `decided`, each party's `told`, and `own` for the party's own answer).
+   through the day, by the names the doors show, true at every hour of their routine. A hearing's outcome is never
+   written by hand: once the scene's `outcome` row stands (or changes), `python3 -m tools.argonia_world.talk_names
+   hearings --place P` writes it into the store. Every answer about a party is then told two ways, gated on the
+   hearing's quest at stage 20 and its opposite; after the hearing it opens with the party's `told`, and in either
+   party's own file with that party's `own`. The hall's guards (role guard, at work in the hearing's room) tell
+   `decided` on a topic named for the thing (`talk.<place>-<scene id>`, its prompt the outcome's `topic`). Write the
+   person's answers before running it, so the tool splits them; the store check fails while the store and the
+   outcomes disagree.
    `talk.services` ("Services") tells each service of the place: what it is, who gives it, the building, its hours and
    travel fares, from `people.jsonl` services and the giver's work hours. It is the place's shared answer, and each
    giver has their own (their service first, then where the others are). Services take the traders, beds, food,

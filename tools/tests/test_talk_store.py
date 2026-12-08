@@ -41,3 +41,32 @@ def test_a_pool_needs_its_faction(tmp_path):
     assert check_place_store("p", root) == 1
     (root / "newworld/places/p/formids.json").write_text(json.dumps({"actor:p.a": 1, "actor:p.b": 2, "fact:guard": 3}))
     assert check_place_store("p", root) == 0
+
+
+def test_a_hearing_outcome_is_told_two_ways_and_by_the_halls_guard(tmp_path, monkeypatch):
+    import yaml
+
+    from tools.argonia_world import talk_names as TN
+    root = _root(tmp_path, "talk.self\tI am Ana. Bo cheats.\ntalk.news\tThe weir is low.\n"
+                           "talk.name:p.b\tBo carries at the landing.\n")
+    (root / "newworld/story/talk/p/p.b.tsv").write_text("talk.name:p.b\tI carry at the landing.\n")
+    (root / "newworld/places/p/people.jsonl").write_text(json.dumps({"id": "p.g", "role": "guard", "work": {"space": "Hall"}}) + "\n")
+    (root / "newworld/story/scenes").mkdir(parents=True)
+    oc = {"topic": "the load", "decided": "The elder gave Bo the fee.", "parties": [
+        {"person": "p.b", "won": True, "told": "Bo won the quarrel.", "own": "The elder saw it my way."},
+        {"person": "p.a", "won": False, "told": "Ana lost the quarrel.", "own": "Bo sat at the lodge."}]}
+    (root / "newworld/story/scenes/p.yaml").write_text(yaml.safe_dump({"scenes": [{"id": "hearing-load", "space": "Hall", "outcome": oc}]}))
+    files, topics = TN.hearing_store("p", root / "newworld/story/talk/p", root / "newworld/places/p/people.jsonl", root / "newworld/story/scenes")
+    gate = "stage:ARG_SC_P_HearingLoad:20"
+    assert files["p.a"][2:] == [f"talk.name:p.b\tBo carries at the landing.\t!{gate}", f"talk.name:p.b\tBo sat at the lodge.\t{gate}",
+                                f"talk.name:p.b\tBo carries at the landing.\t{gate}", f"talk.name:p.a\tBo sat at the lodge.\t{gate}"]
+    assert files["p.b"] == [f"talk.name:p.b\tI carry at the landing.\t!{gate}", f"talk.name:p.b\tThe elder saw it my way.\t{gate}",
+                            f"talk.name:p.b\tI carry at the landing.\t{gate}", f"talk.name:p.a\tThe elder saw it my way.\t{gate}"]
+    assert files["p.g"] == [f"talk.p-hearing-load\tThe elder gave Bo the fee.\t{gate}"] and topics == {"talk.p-hearing-load": "The load"}
+    assert any("not as the hearings' outcomes make it" in m for m in TN.hearing_faults("p", root))
+    monkeypatch.setattr(TN, "TALK", root / "newworld/story/talk")
+    monkeypatch.setattr(TN, "SCENES", root / "newworld/story/scenes")
+    monkeypatch.setattr(TN, "PLACES", root / "newworld/places")
+    TN.write_hearings("p")
+    assert TN.hearing_faults("p", root) == []
+    assert TN.hearing_store("p")[0] == files   # written again, nothing changes

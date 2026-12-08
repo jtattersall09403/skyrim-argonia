@@ -55,8 +55,11 @@ talk.name:helstrom.8MD2K0ANCPP0G310Z34MEHHEBM	Her home is Jaxuul-Em's House. She
 talk.name:helstrom.8MD2K0ANCPP0G310Z34MEHHEBM	From eight till midnight she visits Weighs-Every-Coin's House.
 talk.name:helstrom.94S90JY82158FHN5AY5YP5ZZDD	Ishaxa fletches arrows. At the Feather Exchange she sells arrows and bows and teaches archery.
 talk.name:helstrom.94S90JY82158FHN5AY5YP5ZZDD	She starts at eight in the morning and stays till eight in the evening. After that she is at Beelum-Sah's House.
-talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Deetsa-Hul is a young porter. She carries cargo up from the rafts at the landing, seven in the morning to three.
-talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	The rest of the time she is home at Nolu-Jeel's House.
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Deetsa-Hul is a young porter. She carries cargo up from the rafts at the landing, seven in the morning to three.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	The rest of the time she is home at Nolu-Jeel's House.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Deetsa-Hul won her quarrel with Shuxeeta over a load of feathers. The elder made Shuxeeta hand over the carrying fee.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Deetsa-Hul is a young porter. She carries cargo up from the rafts at the landing, seven in the morning to three.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	The rest of the time she is home at Nolu-Jeel's House.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.9KTJXVEC98AQMA102H36RAZ4NC	Old Leeshaa runs the Stew Pot, where people buy stew and drink. Her hours there are midday to midnight.
 talk.name:helstrom.9KTJXVEC98AQMA102H36RAZ4NC	Mornings she is at Zhasa-Lok's House. She returns there when the pot shuts.
 talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra is a naheesh, one of the old elders who sit in the assembly that runs Helstrom.
@@ -65,8 +68,11 @@ talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	From two she is in the Root Talk H
 talk.name:helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF	Oleeka-Tsun, the old carver of depth sticks, works in the Carvers' Hall from one in the afternoon till seven.
 talk.name:helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF	She lives at Nolu-Jeel's House and does not stir from it before eleven. Around noon she walks the streets, and again after supper.
 talk.name:helstrom.AADTD3DNC5VXN4R7TWAZXV034D	Saxeena is a young woman who mends the plank walks between the districts. Look for her where she lives, at Meshu-Ka's House.
-talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta unloads the rafts at the landing and carries the goods to the households. Her hours down there run from seven to three.
-talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	After that she is at Poles-Upriver's House, where her kin are.
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta unloads the rafts at the landing and carries the goods to the households. Her hours down there run from seven to three.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	After that she is at Poles-Upriver's House, where her kin are.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta lost her quarrel with Deetsa-Hul over a load of feathers, at the elders' sitting in the Xanmeer. Shuxeeta did the carrying, but Deetsa-Hul got the fee.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta unloads the rafts at the landing and carries the goods to the households. Her hours down there run from seven to three.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	After that she is at Poles-Upriver's House, where her kin are.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Wujeel, the sap-seller, lives at Wujeel's House. He sells sap and herbs there and teaches alchemy.
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	His shop opens at eight. At noon he shuts it for the Xanmeer, then trades again from two to eight in the evening.
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Before eight, and for an hour after closing, he works at his alchemy table outdoors, south-east of the South Gate. Ten till midnight he spends at the Boatmen's Lodge.

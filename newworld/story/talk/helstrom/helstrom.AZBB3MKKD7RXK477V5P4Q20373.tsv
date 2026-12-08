@@ -4,7 +4,13 @@ talk.greet-friend	Set your arms down and rest, friend, then talk with us.
 talk.greet-friend	Another raft is in, but I can stop for you.
 talk.self	I am Shuxeeta. I unload the rafts at the landing and carry the goods to the households.
 talk.self	Poles-Upriver, the raft-master, is of my household.
-talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Deetsa-Hul is another porter at the landing. She says I take more than my share of the loads.
-talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Her work there ends at three, the same as mine. Then she walks home to Nolu-Jeel's House.
-talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Yes. Until three in the afternoon I am at the landing, unloading the rafts.
-talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	After three I go back to Poles-Upriver's House. I live there with my kin.
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Deetsa-Hul is another porter at the landing. She says I take more than my share of the loads.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Her work there ends at three, the same as mine. Then she walks home to Nolu-Jeel's House.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	I carried every bundle up from that raft. The elder gave the fee to the one who sat at the lodge. Deetsa-Hul and I are done.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Deetsa-Hul is another porter at the landing. She says I take more than my share of the loads.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Her work there ends at three, the same as mine. Then she walks home to Nolu-Jeel's House.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Yes. Until three in the afternoon I am at the landing, unloading the rafts.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	After three I go back to Poles-Upriver's House. I live there with my kin.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	I carried every bundle up from that raft. The elder gave the fee to the one who sat at the lodge. Deetsa-Hul and I are done.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Yes. Until three in the afternoon I am at the landing, unloading the rafts.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	After three I go back to Poles-Upriver's House. I live there with my kin.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20

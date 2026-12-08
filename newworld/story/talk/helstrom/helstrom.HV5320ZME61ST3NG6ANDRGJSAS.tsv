@@ -7,8 +7,11 @@ talk.self	I also train living wood into posts for the walks. It is slow work, an
 talk.work	I head this house, and I build the walks that join the districts.
 talk.name:helstrom.6TM1KF73XG3CFP2A0MCDVDHH8E	Paxu-Lei shares my house. By day she is at the Scale-Groomer's Hut, grooming people and selling her balms.
 talk.name:helstrom.6TM1KF73XG3CFP2A0MCDVDHH8E	She goes over at nine and comes home at six. If the hut is shut, knock at my door.
-talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Deetsa-Hul is young, one of my household. She works as a porter down at the landing.
-talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	She hauls at the rafts until three. Later than that, look for her at my house.
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Deetsa-Hul is young, one of my household. She works as a porter down at the landing.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	She hauls at the rafts until three. Later than that, look for her at my house.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Deetsa-Hul won her quarrel with Shuxeeta over a load of feathers. The elder made Shuxeeta hand over the carrying fee.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Deetsa-Hul is young, one of my household. She works as a porter down at the landing.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	She hauls at the rafts until three. Later than that, look for her at my house.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra, the naheesh? She comes to my house every evening after her supper and stays until midnight.
 talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Earlier, try the Xanmeer before two, or the Root Talk House until six. She sleeps at Weighs-Every-Coin's House.
 talk.name:helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF	Oleeka-Tsun is the eldest of my household. In the afternoon she carves depth sticks at the Carvers' Hall.

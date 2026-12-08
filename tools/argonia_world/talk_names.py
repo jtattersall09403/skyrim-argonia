@@ -3,6 +3,7 @@
     python3 -m tools.argonia_world.talk_names heard --place P            the people of P whose names some line says
     python3 -m tools.argonia_world.talk_names briefs --place P --out DIR  one brief per heard person, and the services
                                                                          brief, for dialogue-write
+    python3 -m tools.argonia_world.talk_names hearings --place P         P's talk store as its hearings' outcomes make it
 
 A person's topic (`talk.name:<person id>`, its prompt their name) opens once a line has said their name to the player
 (Talk.cs and QuestForm set ARG_Heard_<person>; owner, 2026-12-08). Its answer is the place's shared answer in
@@ -12,6 +13,10 @@ brief gives the facts the answer is written from: who the person is, their trade
 through the day by their routine, by the names the doors show; a hearing's outcome for them, where one was decided
 (scenes' `outcome` rows). The services brief gives each service of the place (people.jsonl `services`): who gives it,
 the building, the hours of the giver's work, and the fares of the place's travel.
+
+A hearing's outcome (scenes' `outcome` rows) is written into the store by `hearings`, never by hand: once the hearing
+has decided (its quest's stage 20 done), each answer about a party opens with how the town tells it (`told`), the
+party's own with their own telling (`own`), and the hall's guards tell what was decided on a topic named for the thing.
 """
 from __future__ import annotations
 
@@ -148,12 +153,104 @@ def services_brief(place: str) -> str:
     return "\n".join(out) + "\n"
 
 
+def hearing_gate(place: str, sid: str) -> str:
+    """The gate of what a hearing decided: its quest's stage 20 done (scenes.py builds ARG_SC_<place>_<scene>)."""
+    from tools.questform.scenes import slug
+    return f"stage:{f'ARG_SC_{slug(place)}_{slug(sid)}'[:60]}:20"
+
+
+def hearing_topic(place: str, sid: str) -> str:
+    return f"talk.{place}-{sid}"
+
+
+def hearing_store(place: str, store: Path | None = None, people_rows: Path | None = None,
+                  scenes: Path | None = None) -> tuple[dict[str, list[str]], dict[str, str]]:
+    """The place's talk files as its hearings' outcomes make them, and the topics they add (key: prompt).
+
+    Once a hearing has decided (its quest's stage 20 done), each answer of a party's name topic is told two ways: as
+    before, gated on the hearing not decided, and after it with the outcome first: how the town tells it (`told`), or,
+    in either party's own file, that party's own telling (`own`). The hall's guards (role guard, at work in the hearing's room)
+    tell what was decided on a topic named for the thing (`topic`), from then on."""
+    store = store or TALK / place
+    files = {f.stem: [ln for ln in f.read_text().splitlines() if ln.strip()] for f in sorted(store.glob("*.tsv"))}
+    sf = (scenes or SCENES) / f"{place}.yaml"
+    docs = (yaml.safe_load(sf.read_text()) or {}).get("scenes") or [] if sf.exists() else []
+    pr = people_rows or PLACES / place / "people.jsonl"
+    rows = [json.loads(ln) for ln in pr.read_text().splitlines() if ln.strip()] if pr.exists() else []
+    topics: dict[str, str] = {}
+    for sc in docs:
+        oc = sc.get("outcome")
+        if not isinstance(oc, dict) or not oc.get("parties"):
+            continue
+        gate, sid = hearing_gate(place, sc["id"]), sc["id"]
+        own = {q["person"]: q["own"] for q in oc["parties"]}
+        for party in oc["parties"]:
+            pid, topic = party["person"], NAME_TOPIC + party["person"]
+            if pid not in files:
+                files[pid] = []
+            for who, lines in files.items():
+                cut = [ln.split("\t") for ln in lines]
+                mine = [i for i, c in enumerate(cut) if c[0] == topic]
+                other = [cut[i][2] for i in mine if len(cut[i]) > 2 and cut[i][2].lstrip("!") not in ("", gate)]
+                if other:
+                    raise ValueError(f"{place}/{who}.tsv {topic}: gated on {other[0]} as well as on {gate}: a topic is "
+                                     "told two ways at most (one hearing per party)")
+                base = [cut[i][1] for i in mine if len(cut[i]) < 3 or cut[i][2] in ("", "!" + gate)]
+                lead = own.get(who, party["told"])   # a party tells it their own way, of either party
+                if not base and who not in own:
+                    continue
+                new = [f"{topic}\t{t}\t!{gate}" for t in base] + [f"{topic}\t{t}\t{gate}" for t in [lead, *base]]
+                at = mine[0] if mine else len(lines)
+                keep = [ln for i, ln in enumerate(lines) if i not in mine]
+                files[who] = keep[:at] + new + keep[at:]
+        t = hearing_topic(place, sid)
+        topics[t] = str(oc["topic"])[:1].upper() + str(oc["topic"])[1:]
+        for g in (r for r in rows if r.get("role") == "guard" and (r.get("work") or {}).get("space") == sc.get("space")):
+            lines = [ln for ln in files.get(g["id"], []) if ln.split("\t")[0] != t]
+            files[g["id"]] = lines + [f"{t}\t{oc['decided']}\t{gate}"]
+    return {k: v for k, v in files.items() if v}, topics
+
+
+def hearing_faults(place: str, root: Path | None = None) -> list[str]:
+    """Where the place's talk store differs from what its hearings' outcomes make of it (`talk_names hearings`)."""
+    base = root or ROOT
+    store = base / "newworld/story/talk" / place
+    if not store.is_dir():
+        return []
+    want, topics = hearing_store(place, store, base / "newworld/places" / place / "people.jsonl", base / "newworld/story/scenes")
+    have = {f.stem: [ln for ln in f.read_text().splitlines() if ln.strip()] for f in store.glob("*.tsv")}
+    known = json.loads((base / "newworld/story/talk/topics.json").read_text())
+    out = [f"{who}.tsv: not as the hearings' outcomes make it (python3 -m tools.argonia_world.talk_names hearings --place {place})"
+           for who in sorted(set(want) | set(have)) if want.get(who, []) != have.get(who, [])]
+    out += [f"topic {t!r} not in topics.json as {p!r} (talk_names hearings)" for t, p in topics.items() if known.get(t) != p]
+    return out
+
+
+def write_hearings(place: str) -> int:
+    files, topics = hearing_store(place)
+    for who, lines in files.items():
+        f = TALK / place / f"{who}.tsv"
+        text = "\n".join(lines) + "\n"
+        if not f.exists() or f.read_text() != text:
+            f.write_text(text)
+            print(f"hearings: {place}/{who}.tsv")
+    tf = TALK / "topics.json"
+    known = json.loads(tf.read_text())
+    if any(known.get(t) != p for t, p in topics.items()):
+        known.update(topics)
+        tf.write_text(json.dumps(known, ensure_ascii=False) + "\n")
+        print(f"hearings: topics.json ({', '.join(topics)})")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["heard", "briefs"])
+    ap.add_argument("cmd", choices=["heard", "briefs", "hearings"])
     ap.add_argument("--place", required=True)
     ap.add_argument("--out")
     a = ap.parse_args(argv)
+    if a.cmd == "hearings":
+        return write_hearings(a.place)
     h = heard(a.place)
     if a.cmd == "heard":
         for pid in h:

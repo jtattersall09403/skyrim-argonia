@@ -16,8 +16,11 @@ talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Jeelixus is a grown child of my ho
 talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Until mid-morning he is in my house. He comes back to eat at evening, then goes out again until late.
 talk.name:helstrom.82Z8NX6PFJJAFJTXPT9AFW5F4G	Xuhal-Teeus is my partner. He builds the rafts for my trade, up in the Raftwrights' Tower, from nine until six.
 talk.name:helstrom.82Z8NX6PFJJAFJTXPT9AFW5F4G	He comes home to my house at six and stays until he goes back to work next morning.
-talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta lives in my house with her kin. She unloads the rafts at the landing, where I work.
-talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	She starts at seven and carries cargo until three in the afternoon. Then she comes home.
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta lives in my house with her kin. She unloads the rafts at the landing, where I work.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	She starts at seven and carries cargo until three in the afternoon. Then she comes home.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta lost her quarrel with Deetsa-Hul over a load of feathers, at the elders' sitting in the Xanmeer. Shuxeeta did the carrying, but Deetsa-Hul got the fee.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta lives in my house with her kin. She unloads the rafts at the landing, where I work.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	She starts at seven and carries cargo until three in the afternoon. Then she comes home.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0	Ohanga-Tsei mends nets in the Net Loft. She is an elder in Cheeval-Xu's household.
 talk.name:helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0	She sits with us at my house in the evenings. When it is time for bed, she walks home to Cheeval-Xu's House.
 talk.name:helstrom.YFMTJK20VGQ52AK51GM46YJQYR	That is me. You will find me down by my rafts all day, until eight at night.

@@ -9,5 +9,9 @@ talk.directions	Weighs-Every-Coin buys most of what I carry. From the South Gate
 talk.directions	You pass the Pilgrims' Rest and then the Offering House. Beyond the hut past them is the Market Cave, and she trades inside.
 talk.news	Some raftsmen give a tip when I carry for them. Others give nothing.
 talk.news	And Shuxeeta steals my loads at the landing. I am sick of it.
-talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Yes. I haul loads at the landing from seven o'clock until three in the afternoon.
-talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	I live in Nolu-Jeel's House. Look for me there before work, after it and at night.
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Yes. I haul loads at the landing from seven o'clock until three in the afternoon.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	I live in Nolu-Jeel's House. Look for me there before work, after it and at night.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	The elder saw it my way. The fee and the plumes are locked away at home, where Shuxeeta cannot get at them.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Yes. I haul loads at the landing from seven o'clock until three in the afternoon.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	I live in Nolu-Jeel's House. Look for me there before work, after it and at night.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	The elder saw it my way. The fee and the plumes are locked away at home, where Shuxeeta cannot get at them.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
