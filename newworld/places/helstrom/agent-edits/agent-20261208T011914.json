@@ -1,0 +1,235 @@
+{
+ "save_id": "agent-20261208T011914",
+ "place_id": "helstrom",
+ "name": "the sap seller's disc on its own post by the walk to Wujeel's door, its beam over the walk's edge, seen from the street (F051)",
+ "at": "2026-12-08T01:19:14Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSAPSELLERPOST",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "static",
+    "pos": [
+     -83105.88,
+     76727.44,
+     72.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark for Wujeel's healer's hut on its own post by the walk to its door, so a walker coming up from the street sees it: she sells sap, herbs and potions and teaches alchemy inside (F051)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T01:19:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSAPSELLERBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83134.36,
+     76689.66,
+     292.63
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.7874
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.SIGNSAPSELLERPOST"
+    },
+    "why": "the sap seller's mark for Wujeel's healer's hut on its own post by the walk to its door, so a walker coming up from the street sees it: she sells sap, herbs and potions and teaches alchemy inside (F051)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T01:19:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSAPSELLERDISCA",
+    "base": "ArgoniaOwn.esp:00D210",
+    "kind": "clutter",
+    "pos": [
+     -83105.56,
+     76651.49,
+     250.78
+    ],
+    "rot": [
+     1.5708,
+     0.92499,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark for Wujeel's healer's hut on its own post by the walk to its door, so a walker coming up from the street sees it: she sells sap, herbs and potions and teaches alchemy inside (F051)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T01:19:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSAPSELLERDISCB",
+    "base": "ArgoniaOwn.esp:00D210",
+    "kind": "clutter",
+    "pos": [
+     -83178.98,
+     76706.82,
+     250.78
+    ],
+    "rot": [
+     4.71239,
+     5.3582,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark for Wujeel's healer's hut on its own post by the walk to its door, so a walker coming up from the street sees it: she sells sap, herbs and potions and teaches alchemy inside (F051)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T01:19:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSAPSELLERTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83133.0,
+     76691.46,
+     288.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.7874
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark for Wujeel's healer's hut on its own post by the walk to its door, so a walker coming up from the street sees it: she sells sap, herbs and potions and teaches alchemy inside (F051)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-08T01:19:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSAPSELLERTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83151.54,
+     76666.86,
+     288.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.7874
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark for Wujeel's healer's hut on its own post by the walk to its door, so a walker coming up from the street sees it: she sells sap, herbs and potions and teaches alchemy inside (F051)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-08T01:19:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSAPSELLERCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -83118.44,
+     76712.15,
+     275.38
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.2166
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark for Wujeel's healer's hut on its own post by the walk to its door, so a walker coming up from the street sees it: she sells sap, herbs and potions and teaches alchemy inside (F051)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-08T01:19:14Z"
+  }
+ ]
+}

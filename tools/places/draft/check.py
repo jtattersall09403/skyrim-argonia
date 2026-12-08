@@ -468,6 +468,13 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
         own = [r for r in io.read_jsonl(sdir / "refs.jsonl") if not r.get("src") and not r.get("removed")] \
             if (sdir / "refs.jsonl").exists() else []
         known = {**io.catalogue_bases({r["base"] for r in own} - set(known)), **known}
+        if P and any(".SIGN" in r["id"] or signhang.is_banner(known.get(r.get("base")) or {}) for r in own):
+            # 15a in a room: its hung signs and banners fixed by their real triangles against the room's own walls
+            over = {r.get("src") or r["id"]: r for r in io.read_jsonl(sdir / "refs.jsonl")}   # as stages.room_refs
+            room = [{**r, **over.pop(r["id"], {})} for r in (copied.refs if copied else [])] + list(over.values())
+            room = [r for r in room if not r.get("removed") and r.get("pos")]
+            known = {**io.catalogue_bases({r["base"] for r in room if r.get("base")} - set(known)), **known}
+            bad += signhang.ratchet([f"{f} (in {sdir.name})" for f in signhang.sign_faults(room, known, None, {r["id"] for r in own})], pdir)
         for r in own:   # a bed added in the room by hand (a bedroll in a ship's hold)
             if r.get("kind") == "furniture" and interiors.is_bed(known.get(r.get("base")) or {}):
                 n_ = interiors.sleeps(known.get(r["base"]) or {})

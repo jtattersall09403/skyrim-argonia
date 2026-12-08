@@ -457,8 +457,9 @@ def _mesh(r: dict, bases: dict) -> np.ndarray | None:
     return None if T is None or not len(T) else _world(r, T).reshape(-1, 3, 3)
 
 
-def sign_faults(refs: list[dict], bases: dict, ground) -> list[str]:
-    """Every sign and banner fixed to something, read from the real triangles (never a box):
+def sign_faults(refs: list[dict], bases: dict, ground, only: set[str] | None = None) -> list[str]:
+    """Every sign and banner fixed to something, read from the real triangles (never a box), outside (`ground` the
+    place's ground as built) or in a room (`ground` None: its floor is one of its solids):
     - each sign set (the sign or banner and the beam, rod, post, ties and chime that carry it, joined where their meshes
       meet) touches a solid that is not itself a hanging: a wall, post, beam, roof, or for a post or a board sign's own
       upright the ground; one that touches nothing is "not fixed" (within FLOAT of a surface) or "in the air";
@@ -466,9 +467,14 @@ def sign_faults(refs: list[dict], bases: dict, ground) -> list[str]:
     - a blade sign (one carried by a beam out over the street) has its lowest edge HEAD over the ground under it;
     - a banner's cloth, swung to its full length in any direction from its top, stays GROUND_CLEAR over the ground, and
       swung SWING_DEG either way about its top edge and across it, meets no wall, roof or other solid but the one it
-      hangs by (which `faults` reads at rest and at its sway)."""
+      hangs by (which `faults` reads at rest and at its sway).
+    `only`: the rows whose sets are judged (a room's rows of ours; the source's own hangings in it are its maker's),
+    every row still a surface they may hang from."""
     live = [r for r in refs if not r.get("removed") and r.get("pos")]
     part = [r for r in live if _is_part(r, bases.get(r.get("base")) or {})]
+    if only is not None:
+        mine = [r["pos"] for r in part if r["id"] in only]
+        part = [r for r in part if any(math.dist(r["pos"], q) < 800 for q in mine)]
     W = {r["id"]: w for r in part if (w := _mesh(r, bases)) is not None}
     part = [r for r in part if r["id"] in W]
     if not part:
@@ -480,16 +486,20 @@ def sign_faults(refs: list[dict], bases: dict, ground) -> list[str]:
     for r in live:
         if r["id"] in ids or r.get("kind") not in WALL_KINDS:
             continue
-        if not ((lo_all[:2] <= r["pos"][:2]) & (r["pos"][:2] <= hi_all[:2])).all():
-            continue
+        if not ((lo_all[:2] - 4000 <= r["pos"][:2]) & (r["pos"][:2] <= hi_all[:2] + 4000)).all():
+            continue                                   # a wall piece's origin may lie far from its faces
         if (w := _mesh(r, bases)) is not None:
-            solids.append((r, w, w.reshape(-1, 3).min(0), w.reshape(-1, 3).max(0)))
+            wl, wh = w.reshape(-1, 3).min(0), w.reshape(-1, 3).max(0)
+            if (wl <= hi_all).all() and (wh >= lo_all).all():      # its real reach meets the signs'
+                solids.append((r, w, wl, wh))
 
     def near_solids(w: np.ndarray, reach: float):
         a, b = w.reshape(-1, 3).min(0) - reach, w.reshape(-1, 3).max(0) + reach
         return [s for s in solids if (s[2] <= b).all() and (s[3] >= a).all()]
 
     def ground_low(w: np.ndarray) -> float:
+        if ground is None:                             # a room: its floor is one of its solids
+            return math.inf
         P = w.reshape(-1, 3)
         k = np.argsort(P[:, 2])[:64]
         return min(float(p[2] - ground.height(p[0], p[1])) for p in P[k])
@@ -517,6 +527,8 @@ def sign_faults(refs: list[dict], bases: dict, ground) -> list[str]:
     out = []
     for members in sets.values():
         if not any(_is_sign(r, bases.get(r.get("base")) or {}) for r in members):
+            continue
+        if only is not None and not any(r["id"] in only for r in members):
             continue                                   # a rope or chime of a lantern or a household's: not ours here
         names = ", ".join(sorted(r["id"] for r in members)[:4]) + (" ..." if len(members) > 4 else "")
         best, by = math.inf, None
@@ -550,7 +562,7 @@ def sign_faults(refs: list[dict], bases: dict, ground) -> list[str]:
                        f"({'; '.join(groups)}): a piece hangs apart from the rest of its set")
     for r in part:
         b = bases.get(r.get("base")) or {}
-        if not is_banner(b):
+        if not is_banner(b) or (only is not None and r["id"] not in only):
             continue
         w = W[r["id"]]
         deg = swing_of(b)
@@ -562,7 +574,7 @@ def sign_faults(refs: list[dict], bases: dict, ground) -> list[str]:
             swept = np.concatenate(_swings(w, deg))
             how = f"through its sway ({deg:.0f} degrees, read from its animation)" if deg else "at rest (it does not sway)"
         probe = np.concatenate([swept[np.argsort(swept[:, 2])[:200]], swept[::7]])   # its lowest points, and the rest
-        under = min(float(p[2] - ground.height(p[0], p[1])) for p in probe)
+        under = math.inf if ground is None else min(float(p[2] - ground.height(p[0], p[1])) for p in probe)
         if under < GROUND_CLEAR:
             out.append(f"banner {r['id']}: its cloth, {L:.0f} long, {how}, reaches {under:.0f} over the ground "
                        f"(it needs {GROUND_CLEAR:.0f}): hang it higher or take a shorter cloth")

@@ -149,3 +149,18 @@ def test_a_bellied_cloth_hangs_by_its_head_on_the_rod():
     cl = sh._world(rows["BANNER"], cloth).reshape(-1, 3, 3)
     rod = sh._world(rows["ROD"], MODELS["beam2.nif"]).reshape(-1, 3, 3)
     assert sh._gap(cl, rod) <= sh.TOUCH
+
+
+def test_in_a_room_only_our_rows_are_judged_against_every_wall():
+    """A room has no ground: its floor and walls are its solids. Our hanging is judged; the source's own hanging,
+    its maker's work, is not, though it may be a surface ours hangs from; a wall piece whose origin lies far from its
+    faces is still found by its real reach."""
+    MODELS["bigwall.nif"] = box(2950, 3000, -200, 200, 0, 400)        # its face at x 0, its origin 3000 away
+    BASES["bigwall"] = {"edid": "RoomWall", "model": "bigwall.nif"}
+    wall = row("src.WALL", "bigwall", [-3000, 0, 0], "static")
+    theirs = row("src.BANNER", "ban", [200, 0, 300], "clutter")        # the source's own, hanging free
+    ours = disc_set()
+    assert sh.sign_faults([wall, theirs] + ours, BASES, None, {r["id"] for r in ours}) == []
+    ours[0]["pos"][0] += 12
+    got = sh.sign_faults([wall, theirs] + ours, BASES, None, {r["id"] for r in ours})
+    assert len(got) == 1 and "not fixed" in got[0] and "src.BANNER" not in got[0]

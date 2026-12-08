@@ -1,0 +1,50 @@
+{
+ "save_id": "agent-20261208T011456",
+ "place_id": "helstrom",
+ "name": "the Weavers' Hall's clothier banner moved along its wall off the food cupboard it hung through (F051)",
+ "at": "2026-12-08T01:14:56Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HR37WeaversHall",
+   "id": "helstrom.RPHR37008",
+   "before": {
+    "pos": [
+     7371.7,
+     -5377.7,
+     5897
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7402.48,
+     -5462.27,
+     5897
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T01:14:56Z"
+  }
+ ]
+}

@@ -1,0 +1,542 @@
+{
+ "save_id": "agent-20261208T011535",
+ "place_id": "helstrom",
+ "name": "HelstromXanmeer: banners taken off their short rods, to be hung again whole (F051)",
+ "at": "2026-12-08T01:15:35Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANN1",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANBANN1",
+    "base": "ArgoniaOwn.esp:00D01A",
+    "kind": "clutter",
+    "pos": [
+     16600,
+     2702,
+     296.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xeech-Leel's mark on the Xanmeer's cloth (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:4B5B24"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T01:15:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANN1ROD",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANBANN1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     16608.9,
+     2702,
+     300.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T01:15:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANN1TIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANBANN1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     16601.2,
+     2651.7,
+     306.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T01:15:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANN1TIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANBANN1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     16601.2,
+     2752.3,
+     306.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T01:15:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANN2",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANBANN2",
+    "base": "ArgoniaOwn.esp:00D01A",
+    "kind": "clutter",
+    "pos": [
+     16720,
+     2742,
+     296.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xeech-Leel's mark on the Xanmeer's cloth (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:4B5B24"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-08T01:15:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANN2ROD",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANBANN2ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     16728.9,
+     2742,
+     300.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-08T01:15:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANN2TIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANBANN2TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     16721.2,
+     2691.7,
+     306.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-08T01:15:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANN2TIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANBANN2TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     16721.2,
+     2792.3,
+     306.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-08T01:15:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANS1",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANBANS1",
+    "base": "ArgoniaOwn.esp:00D01A",
+    "kind": "clutter",
+    "pos": [
+     16600,
+     2290,
+     296.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xeech-Leel's mark on the Xanmeer's cloth (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:4B5B24"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-08T01:15:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANS1ROD",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANBANS1ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     16608.9,
+     2290,
+     300.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-08T01:15:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANS1TIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANBANS1TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     16601.2,
+     2239.7,
+     306.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-08T01:15:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANS1TIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANBANS1TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     16601.2,
+     2340.3,
+     306.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-08T01:15:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANS2",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANBANS2",
+    "base": "ArgoniaOwn.esp:00D01A",
+    "kind": "clutter",
+    "pos": [
+     16720,
+     2250,
+     296.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.2,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Xeech-Leel's mark on the Xanmeer's cloth (owner 2026-12-07, verdicts banners-owner/helstrom-verdicts.md); one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "King of the Murkmire.esp:4B5B24"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-08T01:15:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANS2ROD",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANBANS2ROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     16728.9,
+     2250,
+     300.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-08T01:15:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANS2TIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANBANS2TIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     16721.2,
+     2199.7,
+     306.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-08T01:15:35Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.XANBANS2TIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.XANBANS2TIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     16721.2,
+     2300.3,
+     306.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.213,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "one of four Xanmeer banners on cypress poles, two each side of the throne on its raised floor, the banner that marks the city's ways in (Xanmeer plan)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-08T01:15:35Z"
+  }
+ ]
+}

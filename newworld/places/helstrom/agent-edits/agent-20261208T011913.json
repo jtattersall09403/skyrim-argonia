@@ -1,0 +1,209 @@
+{
+ "save_id": "agent-20261208T011913",
+ "place_id": "helstrom",
+ "name": "the sap seller's disc taken down from under the porch's crown, where the street did not see it (F051)",
+ "at": "2026-12-08T01:19:13Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERBEAM",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSAPSELLERBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -83130.16,
+     76769.34,
+     294.94
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.28005
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.N9AK5ZAASET2KN5P4CAFECF1NH"
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T01:19:13Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERCHIME",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSAPSELLERCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -83151.6,
+     76786.65,
+     277.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.70925
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T01:19:13Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERDISCA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSAPSELLERDISCA",
+    "base": "ArgoniaOwn.esp:00D210",
+    "kind": "clutter",
+    "pos": [
+     -83090.24,
+     76795.66,
+     253.09
+    ],
+    "rot": [
+     4.71239,
+     0.70925,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T01:19:13Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERDISCB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSAPSELLERDISCB",
+    "base": "ArgoniaOwn.esp:00D210",
+    "kind": "clutter",
+    "pos": [
+     -83150.12,
+     76725.89,
+     253.09
+    ],
+    "rot": [
+     1.5708,
+     5.57393,
+     3.14159
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T01:19:13Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERTIEA",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSAPSELLERTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83131.87,
+     76770.81,
+     290.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.28005
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-08T01:19:13Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNSAPSELLERTIEB",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNSAPSELLERTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -83108.5,
+     76750.75,
+     290.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.28005
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sap seller's mark at the mouth of Wujeel's healer's hut: she sells sap, herbs and potions and teaches alchemy inside",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-08T01:19:13Z"
+  }
+ ]
+}

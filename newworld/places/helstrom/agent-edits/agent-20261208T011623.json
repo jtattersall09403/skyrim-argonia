@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261208T011623",
+ "place_id": "helstrom",
+ "name": "the Chainbreakers' scratched mark laid flat on the safe house's wall, plumb, its back on the wall's real face (signhang flat; F051)",
+ "at": "2026-12-08T01:16:23Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "ChainbreakersSafeHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNSAFEHOUSEBANNER",
+    "base": "ArgoniaOwn.esp:00D018",
+    "kind": "clutter",
+    "pos": [
+     -7132.49,
+     19646.99,
+     15013.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.26258
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Chainbreakers' scratched mark hung inside their safe house (Ruusa-Wan's), behind the Market Cave: their banner is never shown in the open",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T01:16:23Z"
+  }
+ ]
+}

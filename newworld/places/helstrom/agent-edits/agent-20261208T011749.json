@@ -1,0 +1,204 @@
+{
+ "save_id": "agent-20261208T011749",
+ "place_id": "helstrom",
+ "name": "the Trappers' Hut's general trader's disc down; the hunters' and trappers' clawed hide banner on a pole by its door (owner 2026-12-07)",
+ "at": "2026-12-08T01:17:49Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.SIGNTRAPPERSDISC",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.SIGNTRAPPERSDISC",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "clutter",
+    "pos": [
+     -74644.59,
+     75013.96,
+     274.9
+    ],
+    "rot": [
+     4.71239,
+     0.71558,
+     0.0
+    ],
+    "scale": 1.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the sign of the Trappers' Hut, snares, feathers, small game: the trade's mark painted on the woven disc, laid on the door's frame beside the door under the low eave, facing the way in",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T01:17:49Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNTRAPPERSPOLE",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -74702.72647025184,
+     74954.91117343467,
+     241.97
+    ],
+    "rot": [
+     1.5708,
+     0.0,
+     0.0
+    ],
+    "scale": 2.4,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Trappers' Hut's sign: the hunters' and trappers' clawed hide banner on a cypress pole by its door (snares, feathers and small game), in place of the general trader's disc (owner 2026-12-07: a sign only for what it was made for)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T01:17:49Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNTRAPPERSROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -74715.45,
+     74943.7,
+     331.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.56089
+    ],
+    "scale": 0.726,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.SIGNTRAPPERSPOLE"
+    },
+    "why": "the Trappers' Hut's sign: the hunters' and trappers' clawed hide banner on a cypress pole by its door (snares, feathers and small game), in place of the general trader's disc (owner 2026-12-07: a sign only for what it was made for)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T01:17:49Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNTRAPPERSBANNER",
+    "base": "ArgonianLakeHouse.esl:00003F",
+    "kind": "clutter",
+    "pos": [
+     -74722.5,
+     74937.49,
+     331.03
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.56089
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Trappers' Hut's sign: the hunters' and trappers' clawed hide banner on a cypress pole by its door (snares, feathers and small game), in place of the general trader's disc (owner 2026-12-07: a sign only for what it was made for)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T01:17:49Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNTRAPPERSTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -74699.18,
+     74908.95,
+     340.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.56089
+    ],
+    "scale": 0.307,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Trappers' Hut's sign: the hunters' and trappers' clawed hide banner on a cypress pole by its door (snares, feathers and small game), in place of the general trader's disc (owner 2026-12-07: a sign only for what it was made for)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-08T01:17:49Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNTRAPPERSTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -74747.88,
+     74964.21,
+     340.44
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.56089
+    ],
+    "scale": 0.307,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Trappers' Hut's sign: the hunters' and trappers' clawed hide banner on a cypress pole by its door (snares, feathers and small game), in place of the general trader's disc (owner 2026-12-07: a sign only for what it was made for)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-08T01:17:49Z"
+  }
+ ]
+}
