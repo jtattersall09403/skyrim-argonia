@@ -267,6 +267,9 @@ def hearings(doc: dict) -> list[dict]:
     return sorted(hs, key=lambda s: s.get("start") != "first_entry")
 
 
+# the plugins every scene's items may come from: the game's and ours that the scenes plugin loads after
+SCENE_ITEM_PLUGINS = ("Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm",
+                      "ArgoniaNewWorld.esm", "ArgoniaNWPlaces.esp")
 GRUDGE = "grudge.{loser}.{winner}"   # a number a later quest reads: 1 once the loser holds the hearing against the winner
 
 
@@ -295,6 +298,9 @@ def outcome_faults(s: dict, ids: dict) -> list[str]:
                 out.append(f"effect {e!r}: its container {box!r} is no placed ref of the place (formids.json)")
             if not (isinstance(e.get("count"), int) and e["count"] >= 1):
                 out.append(f"effect {e!r}: a count of one or more")
+            item = str(e.get("put") or e.get("take") or "")
+            if not (item.startswith("item.") or item.split(":", 1)[-1] in SCENE_ITEM_PLUGINS):
+                out.append(f"effect {e!r}: the item is of a plugin the scenes load after ({', '.join(SCENE_ITEM_PLUGINS)}), or a stock word (item.gold)")
         elif "grudge" in e:
             if not (isinstance(e["grudge"], list) and len(e["grudge"]) == 2):
                 out.append(f"effect {e!r}: a grudge is [loser, winner]")

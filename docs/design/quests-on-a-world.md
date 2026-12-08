@@ -183,9 +183,9 @@ meet near the scene's spot, awake, in no other scene and in the hours both their
 place's own people is read as subtitles, ends when its last line is said (each line a phase that ends when it is said), and can play again a day later. A
 scene whose speakers' routines never have them both outdoors and awake at one hour is named by `scenes check` and
 not built: its pair or its people's routines change. A hall's hearings are scenes of the same data (kind `hearing`,
-blocks.md "A hearing in a hall"): each is a town scene of that room, offered whenever its speakers are in it, resting
-24 game days after it plays, as Skyrim's courts; one heard on the player's first coming in is played once by an
-`arrive` box at the room's way in. A scene that follows a quest (a hostile place's overheard scene, a hearing of
+blocks.md "A hearing in a hall"): a quarrel heard once in a game, one due at a time by the place's court, its parties
+brought to the hall only for it; its outcome changes a chest the player can open and leaves a grudge, and the place's
+talk tells it after. A scene that follows a quest (a hostile place's overheard scene, a hearing of
 the main quest) is data of the same file with `while`, and is built with the quests, whose plugin can read that quest.
 
 ## 7. Write the quest dialogue

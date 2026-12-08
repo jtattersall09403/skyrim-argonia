@@ -143,11 +143,16 @@ general.md's table of dramatic jobs, not scripted.
 7b. **Scenes.** A place's arrival moment and its town scenes are the place's scene data
    (`newworld/story/scenes/<place>.yaml`), each built as its own small quest by `tools.questform.scenes`
    (`docs/design/town-character.md`); they are not quest records. A quest that needs a scene of its own writes it
-   here, as `scene` lines. A hall's hearings have no hour: each plays whenever its speakers are in the room and then
-   rests 24 game days, so a hall the player passes through often has enough of them that he seldom hears one twice
-   (count his passes through it over the quests that send him there; at about one hearing a pass, write at least
-   that many); each is a matter someone must go and act on, cites its record row, and the few that follow the main
-   quest carry that quest's stages (`while: {quest, from, to}`). A hostile place, where nobody can be spoken to, may
+   here, as `scene` lines. A hall's hearings are a quarrel between two named people of the place over a thing, a
+   debt, a stall or a right, put to an elder who decides it (two or three speakers). Each is heard once in a game,
+   one due at a time in the file's order, two days apart (the hall's court); a party whose day never brings them to
+   the hall is brought for their own hearing alone, so nobody waits about in court. The listener can see both sides,
+   and some judgements are doubtful (a rule that goes against the one in the right, a winner helped by whom they
+   know). Its `outcome` changes something a player can touch at its end: a valuable put into a locked, owned chest in
+   the winner's house (a container that does not respawn: a trader's merchant chest restocks, so nothing put there
+   stays), and a grudge (`[loser, winner]`, a number a later quest reads) shown in the loser's own telling; it has a
+   `topic` named for the thing, what was `decided` (the hall guard tells it), and each party's `won`, `told` (the
+   town's telling) and `own` (their own). Its items are the game's or ours: the scenes load after no other mod. A hostile place, where nobody can be spoken to, may
    still be heard: an overheard scene (`kind: overheard`, `while`, `within`) holds two of its people at a spot while
    the quest sends the player there and plays when he comes near unseen; a fight ends it. Nothing in such a place is a
    teller, a quest-giver or a rumour.

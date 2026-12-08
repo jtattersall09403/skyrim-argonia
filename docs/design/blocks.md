@@ -223,18 +223,19 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   only a phase without them ends when its line is said and the scene holds no one past its lines' time; `scenes held
   <plugin>` names any built scene that breaks this. The reader reads the start
   back from the event aliases and the node, and the start stage's `play_scene` from the scene's flags.
-- **A hearing in a hall** (a place's scene of kind `hearing`; stations 36 and 37). A matter put to an elder,
-  spoken where the two speakers' routines put them in one room. It is a town scene of that room, offered at any hour
-  both speakers are there, and after it plays its quest rests 576 hours (24 game days) before it may play again, as
-  Skyrim's courts are made: every court scene an Actor Dialogue quest gated only on its speakers, never on the time,
-  the speakers in the hall by their routines (Dragonsreach `DialogueWhiterunDragonsreachScene1` 019FD9 and its eight
-  others, Understone Keep's fifteen, the Palace of the Kings' `DialogueWindhelmPalaceScene1` to `9`, each with a reset
-  of 576 hours; the Blue Palace's `DialogueSolitudePalaceScene1` to `10`, with none; station 36). Heard the first time the player comes in
-  (`start: first_entry`), it is Understone Keep's court (Skyrim.esm `DialogueMarkarthKeepIntroCourtScene`: not running
-  until its set-stage box `MarkarthCourtSceneTrigger` on the way in sets stage 10, its scene begins with that stage, five
-  phases with no conditions, and the scene's end ends it): ours runs hidden from the game's start, an `arrive` box of
-  the quest at the room's way in sets stage 10, whose `play_scene` plays the scene once, and its last line sets stage
-  20, where the quest rests (station 37).
+- **A hearing in a hall** (a place's scene of kind `hearing`; stations 36 and 37). A quarrel between two people of the
+  place put to an elder, two or three speakers, heard once in a game. The place's court (`quest.scene.<place>.court`,
+  started with the game) makes one hearing due at a time, in the file's order: at its stage 10(i+1) hearing i is due,
+  and each party whose own day never brings them to the hall waits at the hearing's spot (the `waits` block) until it
+  has played; then the court rests 48 game hours (a timer) and the next is due, as MS12 waits its days before MS12b.
+  Each hearing is an Actor Dialogue quest whose node holds the court's stage (GetStage = its due stage) and the hours
+  its sitting speakers are there, and whose quest is Run Once, as Whiterun's market quarrel
+  `DialogueWhiterunArgueScene` 037CC2 is: it never plays twice. The first, heard on the player's first coming in, is
+  Understone Keep's court (`DialogueMarkarthKeepIntroCourtScene`): an `arrive` box at the room's way in sets its stage
+  10, whose `play_scene` plays it. Its last line sets stage 20, whose results are its outcome: things put into a
+  container of the world (`put_item`, `take_from`: a valuable in the winner's locked chest at home; generic ops 68 to
+  70) and a grudge (`set_number grudge.<loser>.<winner> 1`). The place's talk tells it after (the hall guard on a topic
+  named for the thing, each party their own way, the town as rumour), each gated on GetStageDone of the hearing at 20.
 - **An overheard scene** (a place's scene of kind `overheard`, with `while` and `within`). Two people of a place,
   often a hostile one, talk at a spot while a quest stands at the stages that send the player there, and a player who
   comes near unseen hears them, as Skyrim's camp scenes are made (`dunHaltedStreamCampQST` 0A409D, `dunPinewatchQST`
