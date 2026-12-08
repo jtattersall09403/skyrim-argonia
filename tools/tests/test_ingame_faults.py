@@ -621,3 +621,12 @@ def test_a_planned_stand_in_a_room_keeps_its_cell_and_the_walkers_stand_is_what_
     row = F.move("town", "F002", "reopen", None, 3, "still on its rim", places=places, stills=stills)   # judged from 3
     assert row["spot"]["pos"] == [0.0, 0.0, 10.0] and row["log"][-1]["spot"]["pos"] == [100.0, 0.0, 10.0]
     assert "pos=100.0,0.0,170.0" in [ln for ln in F.retakes("town", places) if "F002" in ln][0]   # starts there next
+
+
+def test_a_row_marked_a_look_only_says_why_and_keeps_its_state(env):
+    places, stills = env
+    F.add("town", 1, "read whether the banner's mark shows", places=places, stills=stills, **O)
+    r = F.look_only("town", "F001", "stand before the banner and read its mark", places=places)
+    assert r["look"] is True and r["state"] == "open" and "a look in the game only" in r["note"]
+    with pytest.raises(SystemExit):
+        F.look_only("town", "F001", " ", places=places)

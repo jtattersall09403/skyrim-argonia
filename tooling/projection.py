@@ -1156,6 +1156,11 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
         elif st == "cured":
             card(cid, title, where, "place", "queued", "fix made; waits for the play machine's next update",
                  on=machine("fault", r, when))
+        elif st == "open" and r.get("look") and not taken({cid}, [m for m in marks if ts(m["at"]) <= t], when):
+            # a row whose one step is the walk's look (faults look): nothing to fix, waits for its walk; still to fix
+            # never counts it, or the walk's condition (nothing left but the last steps) could never be met
+            card(cid, title, where, "place", "queued", "a look in the game: nothing to fix; waits for its walk",
+                 on=machine("fault", r, when))
         else:
             who = taken({cid}, [m for m in marks if ts(m["at"]) <= t], when)
             card(cid, title, where, "place", "not started",

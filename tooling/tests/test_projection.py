@@ -556,3 +556,17 @@ def test_a_card_reopened_by_a_walk_and_cured_again_is_fixed_and_waiting():
     assert card()["state"] == "doing"
     marks.append({"item": "ask:g:landed", "state": "done", "evidence": "5fe25bd47", "at": _iso(t - 10)})
     assert card()["state"] == "queued"
+
+
+def test_a_walk_row_that_is_only_a_look_waits_for_its_walk_and_is_never_still_to_fix():
+    """2026-12-08: fault:helstrom:F065 and fault:jal-veesa:F049, rows whose one step is the game session's look, showed
+    as not started, so the walk's condition (nothing left to fix but the last steps) could never be met."""
+    look = {"place": "pl", "id": "F065", "what": "read whether the mark shows", "look": True, "log": [],
+            "events": [(NOW - 50, "open")]}
+    fix = {"place": "pl", "id": "F066", "what": "a door sunk", "log": [], "events": [(NOW - 50, "open")]}
+    cards = {c["id"]: c for c in P.board(NOW, [look, fix], [], [], [])}
+    assert cards["fault:pl:F065"]["state"] == "queued" and "waits for its walk" in cards["fault:pl:F065"]["line"]
+    assert cards["fault:pl:F066"]["state"] == "not started"
+    # an agent who takes it after all (something to fix was found): being worked on
+    marks = [{"item": "fault:pl:F065", "state": "start", "by": "a", "at": _iso(NOW - 10)}]
+    assert {c["id"]: c for c in P.board(NOW, [look], [], [], marks)}["fault:pl:F065"]["state"] == "doing"

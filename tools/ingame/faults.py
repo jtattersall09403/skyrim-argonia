@@ -639,6 +639,22 @@ def note(place: str, fid: str, text: str, places: Path = PLACES) -> dict:
     return row
 
 
+def look_only(place: str, fid: str, why: str, places: Path = PLACES) -> dict:
+    """An open row whose one step is the walk's look (a check that something shows in the game, nothing to fix before
+    the walk): marked `look`, with why. The board counts it as waiting for its walk, never as still to fix."""
+    if not why.strip():
+        raise SystemExit("faults: look needs --why")
+    rows = read(place, places)
+    row = next((r for r in rows if r["id"] == fid), None)
+    if row is None:
+        raise SystemExit(f"faults: no row {fid} in {place}")
+    row["look"] = True
+    line = f"{today()[:10]}: a look in the game only: {why.strip()}"
+    row["note"] = f"{row['note']}\n{line}" if row.get("note") else line
+    write(place, rows, places)
+    return row
+
+
 def reopen_by_ruling(place: str, fid: str, ruling: str, places: Path = PLACES) -> dict:
     """Open a row again on a ruling (the owner's or the lead's words), with no still: its origin is kept; a later
     `seen` still needs a build-stamped still as ever."""
@@ -1024,6 +1040,8 @@ def main(argv: list[str]) -> int:
     s.add_argument("--also", action="append", help="another still from another stand (repeat for each)")
     nt = sub.add_parser("note", help="a free note on a row, kept in its note (never in its log)")
     nt.add_argument("place"); nt.add_argument("id"); nt.add_argument("--text", required=True)
+    lk = sub.add_parser("look", help="an open row whose one step is the walk's look: waits for its walk, nothing to fix")
+    lk.add_argument("place"); lk.add_argument("id"); lk.add_argument("--why", required=True)
     ro = sub.add_parser("reopen", help="open a row again on a ruling, with no still")
     ro.add_argument("place"); ro.add_argument("id"); ro.add_argument("--ruling", required=True)
     mo = sub.add_parser("more", help="further planned stands for a row already in the ledger")
@@ -1086,6 +1104,9 @@ def main(argv: list[str]) -> int:
     elif o.verb == "state":
         row = move(o.place, o.id, o.to, o.note or o.why, o.still, o.what, also=o.also, cure=o.cure, forced=o.forced)
         print(f"{row['id']} {row['state']}")
+    elif o.verb == "look":
+        r = look_only(o.place, o.id, o.why)
+        print(f"{r['id']}: a look in the game only; waits for its walk")
     elif o.verb == "note":
         row = note(o.place, o.id, o.text)
         print(f"{row['id']} noted")
