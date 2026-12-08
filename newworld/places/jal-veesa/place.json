@@ -51,7 +51,7 @@
     ],
     "rot_z": 1.18543,
     "on": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
-    "dz": 94.4,
+    "dz": 94.6,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.altenmeerhleellocation/AltenGeneralStore",
@@ -238,7 +238,7 @@
     ],
     "rot_z": 3.86852,
     "on": "jal-veesa.6Y8NWDPFXDQ2G07V31KEXXTZHN",
-    "dz": 72.3,
+    "dz": 94.3,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.altenmeerhleellocation/AltenDockmasterHouse",
@@ -2302,7 +2302,8 @@
   "agent-20261208T061910",
   "agent-20261208T082708",
   "agent-20261208T093045",
-  "agent-20261208T094849"
+  "agent-20261208T094849",
+  "agent-20261208T100409"
  ],
  "wholesale": {
   "offset": 470.0,

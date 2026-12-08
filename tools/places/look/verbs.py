@@ -1922,8 +1922,14 @@ def restoredoor_ops(sc, pos: list[str], o: dict) -> list[dict]:
     elif leaf.get("keeps_pose"):
         leaf = dict(leaf, pos=list(d["pos"]), rot=list(d.get("rot") or [0, 0, 0]))
     keys = ("base", "pos", "rot", "scale", "seat", "why", "swapped_from")
+    # the door keeps standing on its building (the doors check reads `seat.on` as the thing holding the door, never its
+    # arrival's obstacle); its height on it is the new leaf's
+    on = (d.get("seat") or {}).get("on")
+    carrier = next((r for r in rows if r.get("id") == on), None) if on else None
+    seat = ({"mode": "on", "on": on, "dz": round(float(leaf["pos"][2]) - float(carrier["pos"][2]), 2)}
+            if carrier and carrier.get("pos") else {"mode": "free"})
     after = dict(copy.deepcopy(d), base=leaf["base"], pos=leaf["pos"], rot=leaf["rot"], scale=leaf["scale"],
-                 why=f"{why} ({leaf['why']})", seat=d.get("seat") if leaf.get("keeps_pose") else {"mode": "free"})
+                 why=f"{why} ({leaf['why']})", seat=d.get("seat") if leaf.get("keeps_pose") else seat)
     # the leaf's look and pose only: its pair, room, lock, owner, name and marker stay ours (the edit carries its
     # arrival along the floor with it)
     after.pop("swapped_from", None)

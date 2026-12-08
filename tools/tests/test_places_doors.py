@@ -479,3 +479,14 @@ def test_the_cli_reads_an_owed_door_whose_id_has_spaces():
 def test_the_source_is_read_from_the_same_side_as_ours():
     import inspect
     assert 'source_reading(d, bundles, m["_pose"]["out"])' in inspect.getsource(doors.read)
+def test_restoredoor_keeps_the_door_standing_on_its_building(monkeypatch):
+    from types import SimpleNamespace
+
+    from tools.places.look import verbs
+    ps = {"arch": [{"leaf": "round", "off": [0.0, 0.0, 0.0], "dyaw": 0.0, "ratio": 1.0, "n": 9, "srcs": {}}]}
+    monkeypatch.setattr(doors, "pairs", lambda bundles=None: ps)
+    house = dict(piece("h1", "floor", "building"), pos=[0.0, 0.0, -100.0])
+    refs = [dict(door(), seat={"mode": "on", "on": "h1", "dz": 100.0}), piece("a1", "arch", "building"), house]
+    sc = SimpleNamespace(refs={r["id"]: r for r in refs}, bases=BASES, ground=None, space="exterior")
+    seat = verbs.restoredoor_ops(sc, ["d1"], {"why": "the arch's own leaf"})[0]["after"]["seat"]
+    assert seat["mode"] == "on" and seat["on"] == "h1"

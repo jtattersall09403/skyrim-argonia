@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261208T100409",
+ "place_id": "jal-veesa",
+ "name": "the two Alten house doors stand on their houses again, as before their leaves were put back (restoredoor had cut them loose)",
+ "at": "2026-12-08T10:04:09Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.MFSTZXD2ETFP05RGHR25KX19F5",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -85326.188,
+     169079.257,
+     432.195
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.86852
+    ],
+    "scale": 1.0326,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -85326.188,
+     169079.257,
+     432.195
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.86852
+    ],
+    "scale": 1.0326,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.6Y8NWDPFXDQ2G07V31KEXXTZHN",
+     "dz": 94.3
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T10:04:09Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.QQ1RHE1BDVM3N6G97XP7DFY90J",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -84312.427,
+     168849.077,
+     400.595
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18543
+    ],
+    "scale": 1.0326,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     -84312.427,
+     168849.077,
+     400.595
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.18543
+    ],
+    "scale": 1.0326,
+    "seat": {
+     "mode": "on",
+     "on": "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69",
+     "dz": 94.6
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T10:04:09Z"
+  }
+ ]
+}
