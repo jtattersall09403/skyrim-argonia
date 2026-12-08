@@ -163,9 +163,10 @@ def place_class(pid: str) -> str:
     return re.sub(r"-m\d+-m\d+$", "", pid)
 
 
-def current_runs(raw: dict) -> dict[str, list[float]]:
+def current_runs(raw: dict, strict: bool = False) -> dict[str, list[float]]:
     """Each kind's measured peaks of the program running now: a run of an earlier memory program never counts (its
-    program held what this one no longer does); a kind with none of this program keeps its older runs."""
+    program held what this one no longer does); a kind with none of this program keeps its older runs (strict: is
+    left out)."""
     ver, now = raw.get("_ver") or {}, memory_version()
     out = {}
     for k, v in raw.items():
@@ -174,7 +175,8 @@ def current_runs(raw: dict) -> dict[str, list[float]]:
         vs = ver.get(k) or []
         vs = [1] * (len(v) - len(vs)) + vs
         mine = [x for x, n in zip(v, vs) if n == now]
-        out[k] = mine or v
+        if mine or not strict:
+            out[k] = mine or v
     return out
 
 
@@ -194,11 +196,16 @@ def _estimate(d: Path, kind: str) -> float | None:
             return sum(parts)
     raw = estimates(d)
     e = current_runs(raw)
-    runs = e.get(kind)
+    cur = current_runs(raw, strict=True)
+    runs = cur.get(kind)
     if runs:
         # the largest peak measured for the kind by the program running now (its process tree, children included): a
         # charge below what the kind holds lets the machine into swap (2026-12-07 23:12)
         return max(runs) * GB
+    # measured only by an earlier memory program: the same step at a place of its class measured now goes first (a
+    # change that lowered a step's memory is charged from its own measurement at once: 2026-12-08, an outpost's check
+    # still charged 9.1 GB from runs before the cut), then its own older runs, never a smaller place's for a larger one
+    stale = e.get(kind) if kind not in cur else None
     top = {k: max(v) for k, v in e.items()}
     words = kind.split()
     # a kind not yet measured: the same step at a place of the same class first (outposts by outposts), then the same
@@ -207,13 +214,21 @@ def _estimate(d: Path, kind: str) -> float | None:
     if words and words[-1] in places:
         step = words[:-1]
         # the same step at single places (never a step over several, nor one named with an option's path)
-        single = {k.split()[-1]: m for k, m in top.items() if k.split()[:-1] == step and k.split()[-1] in places}
+        single = {k.split()[-1]: max(v) for k, v in cur.items() if k.split()[:-1] == step and k.split()[-1] in places}
         same_class = [m for pid, m in single.items() if place_class(pid) == place_class(words[-1])]
         if same_class:
+            return max(same_class) * GB
+        if stale:
+            return max(stale) * GB
+        single = {k.split()[-1]: m for k, m in top.items() if k.split()[:-1] == step and k.split()[-1] in places}
+        same_class = [m for pid, m in single.items() if place_class(pid) == place_class(words[-1])]
+        if same_class:   # its class measured only by an earlier program
             return max(same_class) * GB
         if single:   # no place of its class measured yet: the step's middle place, never the largest town's
             vals = sorted(single.values())
             return vals[len(vals) // 2] * GB
+    if stale:
+        return max(stale) * GB
     family = next(([m for k, m in top.items() if k.split()[:n] == words[:n]] for n in (3, 2, 1)
                    if any(k.split()[:n] == words[:n] for k in top)), [])
     if family or top:

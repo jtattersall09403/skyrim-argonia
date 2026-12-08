@@ -582,3 +582,19 @@ def test_the_shared_test_takes_the_background_class_while_cards_are_being_fixed(
     assert "export ARGONIA_HEAVY_PRIORITY=${ARGONIA_HEAVY_PRIORITY:-1}" in (ROOT / "infra/gpu-box/places_deploy.sh").read_text()
     u = (ROOT / "tooling/update_play_machine.sh").read_text()
     assert 'READY_FINAL=1 "$repo/tooling/ready_build.sh"' in u and '[ "$ready" != "$tip" ]' in u
+
+
+def test_a_step_lowered_by_a_new_memory_program_is_charged_from_its_new_runs(tmp_path, monkeypatch):
+    """2026-12-08 09:49: an outpost's place check was still charged 9.1 GB from runs before its memory was cut."""
+    from tools.places import heavy_lock as HL
+    monkeypatch.setattr(HL, "known_places", lambda: {"outpost-m6-m66", "outpost-m11-m63", "helstrom", "jal-veesa"})
+    monkeypatch.setattr(HL, "memory_version", lambda: 3)
+    (tmp_path / "estimates.json").write_text(json.dumps({
+        "_ver": {"place check outpost-m6-m66": [2, 2], "place check outpost-m11-m63": [3], "place check helstrom": [2],
+                 "place check jal-veesa": [2]},
+        "place check outpost-m6-m66": [9.1, 8.9], "place check outpost-m11-m63": [1.2], "place check helstrom": [6.0],
+        "place check jal-veesa": [2.0]}))
+    # an outpost measured only by the old program: its class's new run
+    assert abs(HL.estimate(tmp_path, "place check outpost-m6-m66") / HL.GB - 1.2) < 0.01
+    # a place with no new run of its class keeps its own older runs, never a smaller place's new one
+    assert abs(HL.estimate(tmp_path, "place check helstrom") / HL.GB - 6.0) < 0.01
