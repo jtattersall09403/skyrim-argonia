@@ -289,6 +289,37 @@ def comment(number, body, op="comment"):
     return url
 
 
+def _cure_rows(card):
+    f = ledger_path().parent / "red-lessons.jsonl"   # beside the owner items: docs/
+    rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
+    return f, rows, [r for r in rows if r.get("kind") == "cure" and r.get("card") == card]
+
+
+def guard_gaps(issue, ks):
+    """Each item whose cure in the ledger names no guard (none, or no cure row at all), one line each."""
+    out = []
+    for k in ks:
+        _, _, cures = _cure_rows(f"item:{issue}.{k}")
+        guarded = [r for r in cures if r.get("guard") and not str(r["guard"]).lower().startswith("none")]
+        if not guarded and not any(r.get("guard_ok") for r in cures):
+            why = "no cure row" if not cures else f"its cure {cures[-1].get('cure')} says Guard: {cures[-1].get('guard')}"
+            out.append(f"item:{issue}.{k}: nothing stops a repeat ({why})")
+    return out
+
+
+def accept_gaps(issue, ks, why):
+    """The lead's word on an unguarded cure, written into the ledger beside it."""
+    for k in ks:
+        f, rows, cures = _cure_rows(f"item:{issue}.{k}")
+        if cures:
+            cures[-1]["guard_ok"] = why
+        else:
+            rows.append({"id": f"cure-item:{issue}.{k}-accepted", "kind": "cure", "state": "cure",
+                         "key": f"cure: item:{issue}.{k} accepted", "card": f"item:{issue}.{k}", "guard": "none",
+                         "guard_ok": why, "at": now()})
+        f.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+
+
 def confirm(issue, ks, sha, body, url=""):
     """Confirm one item, or several that finished together in one comment (K,K,...). With `url`, the confirming
     comment is already on the issue (one comment written for several items) and nothing is posted."""
@@ -414,6 +445,8 @@ def main():
     p.add_argument("--body-file")
     p.add_argument("--part", default="0", choices=PARTS)
     p.add_argument("--commit")
+    p.add_argument("--guard-ok", default="", help="--confirm of an item whose cure names no guard: why that is accepted "
+                   "(written into the ledger of cures, docs/red-lessons.jsonl)")
     p.add_argument("--on", type=int, help="with --post: comment on this open issue instead of opening one")
     p.add_argument("--new-topic", help="with --post: why no open issue covers this topic")
     p.add_argument("--item", help="with --item-add: the item in the owner's words; else its number K")
@@ -472,6 +505,13 @@ def main():
             p.error("--confirm N needs --item K[,K...] and either --commit SHA (landed on main) with --body-file F "
                     "(what was done, where he can see it, what is still open), or --confirm-url U of the comment "
                     "already on the issue that confirms them")
+        gaps = guard_gaps(a.confirm, [int(k) for k in a.item.split(",")])
+        if gaps and not a.guard_ok.strip():
+            print("\n".join(gaps))
+            p.error("an item is told fixed only on its cure's row: name what stops a repeat (the cure's `Guard:`), or "
+                    "accept the gap with --guard-ok \"<why>\"")
+        if gaps:
+            accept_gaps(a.confirm, [int(k) for k in a.item.split(",")], a.guard_ok.strip())
         confirm(a.confirm, [int(k) for k in a.item.split(",")], a.commit or "", body, a.confirm_url)
     elif a.stop_check:
         sys.exit(stop_check())

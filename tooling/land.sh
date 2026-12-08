@@ -42,9 +42,9 @@ for try in 1 2 3 4 5; do
   # the asks' fix steps done, the owner items given their commit (tooling/card_marks.py); never a card not named
   if [ -f "$wt/tooling/card_marks.py" ] && ! git -C "$wt" log --format=%s origin/main..HEAD | grep -q '^Cards marked: '; then
     got=$(cd "$wt" && "$PY" tooling/card_marks.py mark origin/main 2>&1)
-    if [ -n "$(git -C "$wt" status --porcelain -- docs/work-status.jsonl docs/owner-items.jsonl 'newworld/places/*/walk-faults.jsonl')" ]; then
+    if [ -n "$(git -C "$wt" status --porcelain -- docs/work-status.jsonl docs/owner-items.jsonl docs/red-lessons.jsonl 'newworld/places/*/walk-faults.jsonl')" ]; then
       git -C "$wt" commit -q -m "Cards marked: ${got#card marks: marked }" -- docs/work-status.jsonl docs/owner-items.jsonl \
-        'newworld/places/*/walk-faults.jsonl' || die "the cards' marks could not be committed in the worktree"
+        docs/red-lessons.jsonl 'newworld/places/*/walk-faults.jsonl' || die "the cards' marks could not be committed in the worktree"
       echo "land: $got"
     fi
   fi

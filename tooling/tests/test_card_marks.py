@@ -43,7 +43,8 @@ def test_a_branch_that_started_cards_must_name_each_cured_or_open_with_a_reason(
     sh(r, f"git add -A && {G} commit -qm 'the door' ")
     bad = CM.check("origin/main", r)
     assert [b.split(":")[0:3] for b in bad] == [["fault", "helstrom", "F039"], ["fault", "helstrom", "F040"]]
-    sh(r, f"{G} commit -q --allow-empty -m 'the frame' -m 'Cures: fault:helstrom:F039' -m 'Open: fault:helstrom:F040'")
+    sh(r, f"{G} commit -q --allow-empty -m 'the frame' -m 'Cures: fault:helstrom:F039' -m 'Open: fault:helstrom:F040' "
+          "-m 'Guard: none - test' -m 'Skill: none - test'")
     assert len(CM.check("origin/main", r)) == 1          # open with no reason is not named
     sh(r, f"{G} commit -q --allow-empty -m 'more' -m 'Open: fault:helstrom:F040 - the frame still cuts the room'")
     assert CM.check("origin/main", r) == []
@@ -52,7 +53,8 @@ def test_a_branch_that_started_cards_must_name_each_cured_or_open_with_a_reason(
 def test_the_landing_marks_only_the_cards_named_cured(tmp_path, monkeypatch):
     r = repo(tmp_path)
     monkeypatch.setattr(CM, "_fix_steps", lambda card, cwd: [f"{card}:landed"] if card.startswith("ask:") else [])
-    sh(r, f"{G} commit -q --allow-empty -m 'the local map' -m 'Cures: fault:helstrom:F039, ask:helstrom-local-map, item:118.31'")
+    sh(r, f"{G} commit -q --allow-empty -m 'the local map' -m 'Cures: fault:helstrom:F039, ask:helstrom-local-map, item:118.31' "
+          "-m 'Guard: none - test' -m 'Skill: none - test'")
     got = CM.mark("origin/main", r)
     assert sorted(got) == ["ask:helstrom-local-map", "fault:helstrom:F039", "item:118.31"]
     rows = {x["id"]: x for x in map(json.loads, (r / "newworld/places/helstrom/walk-faults.jsonl").read_text().splitlines())}
@@ -84,3 +86,36 @@ def test_a_change_that_names_no_card_says_so_in_one_line(tmp_path):
     assert len(bad) == 1 and bad[0].startswith("no card named")
     sh(r, f"{G} commit -q --allow-empty -m 'more' -m 'Cards: none - the admission code, no card of the board'")
     assert CM.check("origin/main", r) == []
+
+
+def test_a_cure_names_its_guard_and_its_skill_and_a_red_always_a_skill_changed_with_it(tmp_path):
+    """Owner, chat, 2026-12-08: "Put something in place that somehow enforces you not to do the 'Cured once, with
+    nothing stopping a repeat' thing again"."""
+    r = repo(tmp_path)
+    sh(r, f"{G} commit -q --allow-empty -m 'the frame' -m 'Cures: fault:helstrom:F039'")
+    bad = CM.check("origin/main", r)
+    assert any("Guard:" in b for b in bad) and any("Skill:" in b for b in bad)
+    sh(r, f"{G} commit -q --amend --allow-empty -m 'the frame' -m 'Cures: fault:helstrom:F039' "
+          "-m 'Guard: none - a one-off typo in one row' -m 'Skill: none - nothing a recipe would teach'")
+    assert CM.check("origin/main", r) == []
+    # a red of the shared test: Skill: none is refused; a skill file named and changed in that commit passes
+    sh(r, f"{G} commit -q --allow-empty -m 'red' -m 'Cures: red-abc123' -m 'Guard: tools/x.py x, test_x' -m 'Skill: none - no'")
+    assert any("not accepted for a red" in b for b in CM.check("origin/main", r))
+    (r / ".claude/skills/place-doors").mkdir(parents=True)
+    (r / ".claude/skills/place-doors/SKILL.md").write_text("a line\n")
+    sh(r, f"git add -A && {G} commit -q --amend -m 'red' -m 'Cures: red-abc123' -m 'Guard: tools/x.py x, test_x' "
+          "-m 'Skill: .claude/skills/place-doors/SKILL.md: a raised door takes its mesh link'")
+    assert CM.check("origin/main", r) == []
+
+
+def test_the_landing_writes_each_cure_into_the_one_ledger(tmp_path, monkeypatch):
+    r = repo(tmp_path)
+    (r / "docs/red-lessons.jsonl").write_text(json.dumps({"id": "red-abc123", "key": "k", "state": "owed"}) + "\n")
+    monkeypatch.setattr(CM, "_fix_steps", lambda card, cwd: [])
+    sh(r, f"{G} commit -q --allow-empty -m 'fix' -m 'Cures: fault:helstrom:F039, red-abc123' -m 'Guard: g, test_g' "
+          "-m 'Skill: .claude/skills/s/SKILL.md: line' -m 'Came-from: 5fe25bd47 moved the frame'")
+    CM.mark("origin/main", r)
+    rows = {x["id"]: x for x in map(json.loads, (r / "docs/red-lessons.jsonl").read_text().splitlines())}
+    cure = next(x for x in rows.values() if x.get("kind") == "cure")
+    assert cure["card"] == "fault:helstrom:F039" and cure["guard"] == "g, test_g" and cure["came_from"].startswith("5fe25bd47")
+    assert rows["red-abc123"]["state"] == "closed" and rows["red-abc123"]["lesson"]["skill"].startswith(".claude/skills")

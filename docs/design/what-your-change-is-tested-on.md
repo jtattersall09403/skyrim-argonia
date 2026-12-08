@@ -153,6 +153,8 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 
 - A change to a place's doors, units, land or people rows lands only after `tooling/check_my_place.sh <place>` has passed on exactly those files (it stamps them; `make land` reads the stamp).
 
+- A commit that cures a card (`Cures: <card>`) carries `Guard: ...` and `Skill: ...` lines (or `none - <why>`; never `Skill: none` for a red of the shared test, whose `Skill:` file is changed in the same commit); `make land` refuses one without.
+
 ## Reds found only after a change reached main, 2026-12-06
 
 Each became a sentence above the same day.

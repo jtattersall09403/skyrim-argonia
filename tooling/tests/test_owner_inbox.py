@@ -132,7 +132,7 @@ def test_ack_ignores_comments_before_the_last_ack(hub, monkeypatch, tmp_path):
 
 def test_confirm_posts_on_the_issue_and_marks_done(hub, monkeypatch, tmp_path):
     add(monkeypatch)
-    run(monkeypatch, "--confirm", "108", "--item", "1", "--commit", "abc123", "--body-file", body(tmp_path))
+    run(monkeypatch, "--confirm", "108", "--item", "1", "--commit", "abc123", "--body-file", body(tmp_path), "--guard-ok", "a test")
     kind, number, text = hub.posted[0]
     assert (kind, number) == ("comment", 108) and "the boat" in text and "abc123" in text
     r = oi.load()[0]
@@ -142,7 +142,7 @@ def test_confirm_posts_on_the_issue_and_marks_done(hub, monkeypatch, tmp_path):
 def test_confirm_refuses_unlanded_commit(hub, monkeypatch, tmp_path):
     add(monkeypatch)
     with pytest.raises(SystemExit, match="not on origin/main"):
-        run(monkeypatch, "--confirm", "108", "--item", "1", "--commit", "nothere", "--body-file", body(tmp_path))
+        run(monkeypatch, "--confirm", "108", "--item", "1", "--commit", "nothere", "--body-file", body(tmp_path), "--guard-ok", "a test")
     assert hub.posted == [] and oi.load()[0]["state"] == "open"
 
 

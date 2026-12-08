@@ -249,6 +249,9 @@ def main(argv=None) -> int:
     p.add_argument("--first-sha", required=True)
     p.add_argument("--green-sha")
     p.add_argument("--family", default="place")
+    p = sub.add_parser("accept", help="the lead's word on a cure row's `none` (the tick's repeats duty)")
+    p.add_argument("what")
+    p.add_argument("--why", required=True)
     p = sub.add_parser("branch")
     p.add_argument("base")
     a = ap.parse_args(argv)
@@ -280,6 +283,13 @@ def main(argv=None) -> int:
                      "at": time.strftime("%Y-%m-%d %H:%M")})
         save(rows)
         print(rid(a.key))
+        return 0
+    if a.cmd == "accept":
+        rows = load()
+        r = find(rows, a.what)
+        r["accepted"] = a.why.strip()
+        save(rows)
+        print(f"{r['id']}: accepted ({a.why.strip()})")
         return 0
     return branch(a.base)
 

@@ -26,7 +26,49 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CARD = re.compile(r"(?:fault:[a-z0-9-]+:F\d+|ask:[a-z0-9-]+|item:\d+\.\d+|quest:[A-Za-z0-9-]+|station:[a-z0-9-]+|talk:[a-z0-9-]+)")
+CARD = re.compile(r"(?:fault:[a-z0-9-]+:F\d+|ask:[a-z0-9-]+|item:\d+\.\d+|quest:[A-Za-z0-9-]+|station:[a-z0-9-]+|talk:[a-z0-9-]+|red-[0-9a-f]{6})")
+LEDGER = "docs/red-lessons.jsonl"   # the one ledger of cures and their guards and lessons (tooling/red_lesson.py's)
+
+
+def cure_commits(base: str, cwd: Path) -> list[dict]:
+    """Each commit of base..HEAD that names a cure: its sha, the cards, and its Guard:, Skill: and Came-from: lines."""
+    out = _git("log", "--reverse", "--format=%H%x00%B%x01", f"{base}..HEAD", cwd=cwd)
+    rows = []
+    for chunk in out.split("\x01"):
+        if "\x00" not in chunk:
+            continue
+        sha, body = chunk.strip().split("\x00", 1)
+        get = lambda k: next((m.group(1).strip() for m in re.finditer(rf"^\s*{k}:\s*(.+)$", body, re.M)), None)   # noqa: E731
+        cards = [c for m in re.finditer(r"^\s*Cures:\s*(.+)$", body, re.M) for c in CARD.findall(m.group(1))]
+        if cards:
+            rows.append({"sha": sha, "cards": cards, "guard": get("Guard"), "skill": get("Skill"), "came_from": get("Came-from")})
+    return rows
+
+
+def guard_faults(base: str, cwd: Path) -> list[str]:
+    """A commit that cures a card says what stops a repeat and what recipe line teaches it, or why not (owner, chat,
+    2026-12-08: "Put something in place that somehow enforces you not to do the 'Cured once, with nothing stopping a
+    repeat' thing again"); a red of the shared test always teaches a skill."""
+    bad = []
+    for r in cure_commits(base, cwd):
+        short = r["sha"][:9]
+        if not r["guard"] or (r["guard"].lower().startswith("none") and not re.match(r"none\s+[-\u2013\u2014]\s+\S", r["guard"], re.I)):
+            bad.append(f"{short} cures {', '.join(r['cards'])}: add `Guard: <what in a tool now stops or catches a "
+                       "repeat, and its test's name>` or `Guard: none - <why>`")
+        sk = r["skill"] or ""
+        reds = [c for c in r["cards"] if c.startswith("red-")]
+        if not sk or (sk.lower().startswith("none") and not re.match(r"none\s+[-\u2013\u2014]\s+\S", sk, re.I)):
+            bad.append(f"{short} cures {', '.join(r['cards'])}: add `Skill: <skill file: the recipe line added>` or "
+                       "`Skill: none - <why>`")
+        elif reds and sk.lower().startswith("none"):
+            bad.append(f"{short} cures the shared test's red {', '.join(reds)}: `Skill: none` is not accepted for a red; "
+                       "write the recipe line into the skill that owns the work and name it: `Skill: .claude/skills/<s>/SKILL.md`")
+        elif reds:
+            path = sk.split(":")[0].split()[0]
+            files = _git("show", "--name-only", "--format=", r["sha"], cwd=cwd).split()
+            if path not in files:
+                bad.append(f"{short} cures the red {', '.join(reds)}: its Skill: {path} is not changed in that commit")
+    return bad
 
 
 def _git(*a: str, cwd: Path = ROOT) -> str:
@@ -122,7 +164,7 @@ def check(base: str, cwd: Path = ROOT) -> list[str]:
     if not mine and not cures and not opens and not none_said(base, cwd):
         bad.append("no card named: add to a commit message the card this change works on, `Cures: <card>` or "
                    "`Open: <card> - <why>`, or `Cards: none - <why>` when it works on no card of the board")
-    return bad
+    return bad + guard_faults(base, cwd)
 
 
 def none_said(base: str, cwd: Path = ROOT) -> bool:
@@ -138,6 +180,35 @@ def _fix_steps(card: str, cwd: Path) -> list[str]:
     return [i["id"] for i in pile["items"] if i.get("card") == card and not i.get("check")]
 
 
+def ledger_rows(base: str, cwd: Path = ROOT) -> list[str]:
+    """Each cure of base..HEAD into the one ledger (docs/red-lessons.jsonl, never rotated): card, cure sha, guard,
+    skill, came from; a red of the shared test is closed there by its skill line (as red_lesson.py close)."""
+    f = cwd / LEDGER
+    rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
+    seen = {(r.get("card"), r.get("cure")) for r in rows if r.get("kind") == "cure"}
+    at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
+    done = []
+    for c in cure_commits(base, cwd):
+        for card in c["cards"]:
+            if card.startswith("red-"):
+                red = next((r for r in rows if r.get("id") == card), None)
+                if red is not None and red.get("state") != "closed":
+                    red.update(state="closed", lesson={"commit": c["sha"][:9], "at": at, "skill": c["skill"],
+                                                       "guard": c["guard"]})
+                    done.append(card)
+                continue
+            if (card, c["sha"][:9]) in seen:
+                continue
+            rows.append({"id": f"cure-{card}-{c['sha'][:9]}", "kind": "cure", "state": "cure",
+                         "key": f"cure: {card} {c['sha'][:9]}", "card": card, "cure": c["sha"][:9],
+                         "guard": c["guard"], "skill": c["skill"], "came_from": c["came_from"], "at": at})
+            done.append(card)
+    if done:
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    return done
+
+
 def mark(base: str, cwd: Path = ROOT) -> list[str]:
     """Write the marks of every card a `Cures:` line names; return what was marked."""
     cures, opens = trailers(base, cwd)
@@ -148,6 +219,8 @@ def mark(base: str, cwd: Path = ROOT) -> list[str]:
     at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with (cwd / "docs" / "work-status.jsonl").open("a") as h:
         for card in [*opens, *cures]:
+            if card.startswith("red-"):
+                continue
             if card not in have and (card in cures or opens.get(card)):
                 h.write(json.dumps({"item": card, "state": "start", "by": branch, "lane": branch,
                                     "evidence": f"named in a commit of {branch}", "at": at}) + "\n")
@@ -188,6 +261,7 @@ def mark(base: str, cwd: Path = ROOT) -> list[str]:
                 for s in steps:
                     h.write(json.dumps({"item": s, "state": "done", "evidence": ev, "at": now}) + "\n")
             done.append(card)
+    done += [c for c in ledger_rows(base, cwd) if c not in done]
     return done
 
 

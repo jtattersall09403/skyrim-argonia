@@ -35,6 +35,12 @@ being fixed and main is ready, and only then starts the machine, updates it and 
 list. Nothing starts the machine for part of a batch; the machine is stopped when the session ends. When every card
 is confirmed done, the closing steps follow (the far landscape last). Before changing a process, read
 docs/design/process-history.md.
+Cures and what stops a repeat (owner, 2026-12-08: "Put something in place that somehow enforces you not to do the
+'Cured once, with nothing stopping a repeat' thing again"): read the ledger's cure rows since the last tick
+(docs/red-lessons.jsonl, kind "cure": card, cure, Guard:, Skill:, came from). Ask each lane about its own: for
+every `Guard: none` or `Skill: none`, either accept it (`tooling/red_lesson.py accept <row id> --why "<why>"`), or send it back
+to the lane with the guard or recipe line you expect. List the rows whose fault came from an earlier cure together,
+and put them to their lanes as one question: why did the earlier cure make it, and what now catches that.
 `python3 tooling/tick_jobs.py` gives the machine's side (results, run times, waits, kernel memory kills): read it
 as a list of symptoms to ask the lanes about, never as the check. Do not put the same questions to a lane again
 within the hour unless something changed: follow up on what you advised and whether it helped. Where a lane is
