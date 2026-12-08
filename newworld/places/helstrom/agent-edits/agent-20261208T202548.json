@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261208T202548",
+ "place_id": "helstrom",
+ "name": "the Council House: a board out of the strongroom door's approach",
+ "at": "2026-12-08T20:25:48Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "XeechLeelCouncilHouse",
+   "id": "helstrom.FACEBLHOUSE008",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEBLHOUSE008",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8450.0,
+     -6113.59,
+     5909.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T20:25:48Z"
+  }
+ ]
+}

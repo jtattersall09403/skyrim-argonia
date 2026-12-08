@@ -1,0 +1,778 @@
+{
+ "save_id": "agent-20261208T202408",
+ "place_id": "helstrom",
+ "name": "the Council House: the last strips of plaster covered with rails, posts and boards",
+ "at": "2026-12-08T20:24:08Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE001",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8112.98,
+     -5859.05,
+     5915.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "posts side by side over a strip of plaster"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE002",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8112.98,
+     -5811.05,
+     5915.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "posts side by side over a strip of plaster"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE003",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8345.2,
+     -6168.0,
+     5667.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.192,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "rails laid one over another across a band of plaster"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE004",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8368.0,
+     -6216.0,
+     5667.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.342,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "rails laid one over another across a band of plaster"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE005",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8115.07,
+     -6025.6,
+     5761.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE006",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8115.07,
+     -5963.13,
+     5761.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE007",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8115.07,
+     -6025.6,
+     5779.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE008",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8115.07,
+     -5963.13,
+     5779.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE009",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8076.93,
+     -5874.53,
+     5761.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE010",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8076.93,
+     -5764.73,
+     5761.69
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE011",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8076.93,
+     -5874.53,
+     5779.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE012",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8076.93,
+     -5764.73,
+     5779.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE013",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7909.56,
+     -6536.0,
+     5955.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.933,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "rails laid one over another across a band of plaster"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE014",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7909.56,
+     -6536.0,
+     5977.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.933,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "rails laid one over another across a band of plaster"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE015",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7909.56,
+     -6536.0,
+     5999.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.933,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "rails laid one over another across a band of plaster"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE016",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8012.2,
+     -6552.0,
+     6427.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.367,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "rails laid one over another across a band of plaster"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE017",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8310.4,
+     -6751.67,
+     6203.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "posts side by side over a strip of plaster"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE018",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8358.4,
+     -6751.67,
+     6203.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "posts side by side over a strip of plaster"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE019",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8128.0,
+     -6808.0,
+     5955.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.342,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "rails laid one over another across a band of plaster"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE020",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7891.47,
+     -5897.27,
+     6049.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE021",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7891.47,
+     -5897.27,
+     6049.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE022",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8420.1,
+     -5880.0,
+     5955.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.105,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "rails laid one over another across a band of plaster"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE023",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8395.4,
+     -5928.0,
+     5955.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.267,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "rails laid one over another across a band of plaster"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEFLHOUSE024",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8258.8,
+     -5884.87,
+     6132.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-08T20:24:08Z"
+  }
+ ]
+}

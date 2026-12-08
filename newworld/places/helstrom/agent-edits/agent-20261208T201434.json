@@ -1,0 +1,6026 @@
+{
+ "save_id": "agent-20261208T201434",
+ "place_id": "helstrom",
+ "name": "the Council House's partitions and remaining glazed walls faced",
+ "at": "2026-12-08T20:14:34Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE001",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8243.8,
+     -6494.0,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE002",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8550.28,
+     -6492.5,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE003",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7892.8,
+     -6472.0,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE004",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8653.28,
+     -6472.0,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE005",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8492.33,
+     -6175.93,
+     5789.49
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE006",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8141.33,
+     -6153.93,
+     5927.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE007",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8601.67,
+     -6153.93,
+     5927.26
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE008",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8450.0,
+     -6113.59,
+     5909.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE009",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8450.0,
+     -6113.59,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE010",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8464.0,
+     -5877.13,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.885,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE011",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8315.44,
+     -6050.0,
+     5909.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE012",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8315.44,
+     -6050.0,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE013",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8570.02,
+     -6064.0,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.766,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE014",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8514.67,
+     -5886.23,
+     6171.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE015",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8282.33,
+     -5887.73,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE016",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8514.67,
+     -5886.23,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE017",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8092.92,
+     -5873.73,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.195,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE018",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8456.08,
+     -5873.73,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.195,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE019",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8617.67,
+     -5865.73,
+     6047.48
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE020",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8489.22,
+     -6174.0,
+     5787.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE021",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8138.22,
+     -6152.0,
+     5925.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE022",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8602.44,
+     -6152.0,
+     5925.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE023",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8251.44,
+     -6210.0,
+     5787.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE024",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8602.44,
+     -6232.0,
+     5925.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE025",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8138.22,
+     -6232.0,
+     5925.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE026",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8250.67,
+     -6208.07,
+     5859.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE027",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8601.67,
+     -6230.07,
+     5997.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE028",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8141.33,
+     -6230.07,
+     5997.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE029",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8270.0,
+     -6651.44,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE030",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8270.0,
+     -6651.44,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE031",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8256.0,
+     -6900.23,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.804,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE032",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8256.0,
+     -6655.81,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.804,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE033",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8248.0,
+     -7002.44,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE034",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8248.0,
+     -6553.6,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE035",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8271.83,
+     -6651.44,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE036",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8271.83,
+     -6651.44,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE037",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8257.83,
+     -6900.23,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.804,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE038",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8257.83,
+     -6655.81,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.804,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE039",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8249.83,
+     -7002.44,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE040",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8249.83,
+     -6553.6,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 40,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE041",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8306.0,
+     -6904.6,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 41,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE042",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8306.0,
+     -6904.6,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 42,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE043",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8320.0,
+     -6655.81,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.804,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 43,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE044",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8320.0,
+     -6900.23,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.804,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 44,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE045",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8328.0,
+     -6553.6,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 45,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE046",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8328.0,
+     -7002.44,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 46,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE047",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8304.27,
+     -6904.6,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 47,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE048",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8304.27,
+     -6904.6,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 48,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE049",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8318.27,
+     -6655.81,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.804,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 49,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE050",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8318.27,
+     -6900.23,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.804,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 50,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE051",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8326.27,
+     -6553.6,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 51,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE052",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8326.27,
+     -7002.44,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 52,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE053",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7899.44,
+     -6544.17,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 53,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE054",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7899.44,
+     -6544.17,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 54,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE055",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8143.22,
+     -6558.17,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.837,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 55,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE056",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7888.78,
+     -6558.17,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.837,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 56,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE057",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8250.44,
+     -6566.17,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 57,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE058",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7781.56,
+     -6566.17,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 58,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE059",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7891.67,
+     -6528.07,
+     6147.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 59,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE060",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8242.67,
+     -6550.07,
+     6285.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 60,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE061",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7782.33,
+     -6550.07,
+     6285.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 61,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE062",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8132.56,
+     -6496.0,
+     6147.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 62,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE063",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8132.56,
+     -6496.0,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 63,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE064",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7888.0,
+     -6482.0,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.832,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 64,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE065",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8140.89,
+     -6482.0,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.832,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 65,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE066",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7781.56,
+     -6474.0,
+     6285.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 66,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE067",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8247.33,
+     -6474.0,
+     6285.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 67,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE068",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8133.33,
+     -6511.93,
+     6326.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 68,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE069",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7782.33,
+     -6489.93,
+     6464.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 69,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE070",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8242.67,
+     -6489.93,
+     6464.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 70,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE071",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8244.56,
+     -6767.73,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 71,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE072",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8244.56,
+     -6767.73,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 72,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE073",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8000.78,
+     -6753.73,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.837,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 73,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE074",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8255.22,
+     -6753.73,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.837,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 74,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE075",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7893.56,
+     -6745.73,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 75,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE076",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8011.44,
+     -6800.93,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 76,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE077",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8011.44,
+     -6800.93,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 77,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE078",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8255.22,
+     -6814.93,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.837,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 78,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE079",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8000.78,
+     -6814.93,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.837,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 79,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE080",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7893.56,
+     -6822.93,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 80,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE081",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7854.0,
+     -6651.44,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 81,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE082",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7854.0,
+     -5884.56,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 82,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE083",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7854.0,
+     -6651.44,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 83,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE084",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7854.0,
+     -5884.56,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 84,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE085",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7840.0,
+     -6812.3,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.383,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 85,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE086",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7840.0,
+     -6392.0,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.383,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 86,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE087",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7840.0,
+     -5971.7,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.383,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 87,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE088",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7832.0,
+     -7002.44,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 88,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE089",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7832.0,
+     -5781.56,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 89,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE090",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7855.83,
+     -6651.44,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 90,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE091",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7854.33,
+     -6157.44,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 91,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE092",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7855.83,
+     -5884.56,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 92,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE093",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7855.83,
+     -6651.44,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 93,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE094",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7854.33,
+     -6157.44,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 94,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE095",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7855.83,
+     -5884.56,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 95,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE096",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7841.83,
+     -6812.3,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.383,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 96,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE097",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7841.83,
+     -6392.0,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.383,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 97,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE098",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7841.83,
+     -5971.7,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.383,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 98,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE099",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7833.83,
+     -7002.44,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 99,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE100",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7833.83,
+     -5781.56,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 100,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE101",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7891.5,
+     -6626.56,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 101,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE102",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7890.0,
+     -6899.44,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 102,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE103",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7890.0,
+     -6132.56,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 103,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE104",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7891.5,
+     -6626.56,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 104,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE105",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7890.0,
+     -6899.44,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 105,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE106",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7904.0,
+     -5971.7,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.383,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 106,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE107",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7904.0,
+     -6392.0,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.383,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 107,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE108",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7904.0,
+     -6812.3,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.383,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 108,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE109",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7912.0,
+     -5781.56,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 109,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE110",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7912.0,
+     -7002.44,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 110,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE111",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7889.67,
+     -6626.56,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 111,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE112",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7888.17,
+     -6899.44,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 112,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE113",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7888.17,
+     -6132.56,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 113,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE114",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7889.67,
+     -6626.56,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 114,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE115",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7888.17,
+     -6899.44,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 115,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE116",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7902.17,
+     -5971.7,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.383,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 116,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE117",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7902.17,
+     -6392.0,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.383,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 117,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE118",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7902.17,
+     -6812.3,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.383,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 118,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE119",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7910.17,
+     -5781.56,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 119,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE120",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7910.17,
+     -7002.44,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 120,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE121",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7988.56,
+     -5999.93,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 121,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE122",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8482.56,
+     -5998.43,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 122,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE123",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8563.44,
+     -5999.93,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 123,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE124",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7988.56,
+     -5999.93,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 124,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE125",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8563.44,
+     -5999.93,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 125,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE126",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7795.7,
+     -5985.93,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.172,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 126,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE127",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8152.0,
+     -5985.93,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.172,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 127,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE128",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8508.3,
+     -5985.93,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.172,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 128,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE129",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7637.56,
+     -5977.93,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 129,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE130",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8666.44,
+     -5977.93,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 130,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE131",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7479.4,
+     -6032.07,
+     6165.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 131,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE132",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7479.4,
+     -6032.07,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 132,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE133",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7734.37,
+     -6046.07,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.763,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 133,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE134",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8515.44,
+     -5884.5,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 134,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE135",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8244.56,
+     -5886.0,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 135,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE136",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8515.44,
+     -5884.5,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 136,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE137",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8064.78,
+     -5872.0,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.258,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 137,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE138",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8447.22,
+     -5872.0,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.258,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 138,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE139",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7893.56,
+     -5864.0,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 139,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE140",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8618.44,
+     -5864.0,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 140,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE141",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8267.44,
+     -5922.0,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 141,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE142",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8267.44,
+     -5922.0,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 142,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE143",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7996.56,
+     -5923.5,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 143,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE144",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8447.22,
+     -5936.0,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.258,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 144,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE145",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8064.78,
+     -5936.0,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.258,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 145,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE146",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8618.44,
+     -5944.0,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 146,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE147",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7893.56,
+     -5944.0,
+     6213.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 147,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE148",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8267.44,
+     -5920.07,
+     6147.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 148,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE149",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8267.44,
+     -5920.07,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 149,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE150",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7997.33,
+     -5921.57,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 150,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE151",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8447.42,
+     -5934.07,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.257,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 151,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE152",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8065.36,
+     -5934.07,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.257,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 152,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE153",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8618.44,
+     -5942.07,
+     6285.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 153,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE154",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7894.33,
+     -5942.07,
+     6285.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 154,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE155",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8414.0,
+     -5640.67,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 155,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE156",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8414.0,
+     -5640.67,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 156,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE157",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8400.0,
+     -5894.61,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.77,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 157,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE158",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8415.83,
+     -5640.67,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 158,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE159",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8415.83,
+     -5640.67,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 159,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE160",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8401.83,
+     -5894.61,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.77,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 160,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE161",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8448.17,
+     -6148.56,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 161,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE162",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8448.17,
+     -6148.56,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 162,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE163",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8462.17,
+     -5894.61,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.77,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 163,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE164",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8315.44,
+     -6048.07,
+     6148.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 164,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE165",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8315.44,
+     -6048.07,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 165,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE166",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7821.44,
+     -6049.57,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 166,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE167",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7740.56,
+     -6048.07,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 167,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE168",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8508.3,
+     -6062.07,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.172,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 168,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE169",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8152.0,
+     -6062.07,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.172,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 169,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE170",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     7795.7,
+     -6062.07,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.172,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 170,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE171",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8666.44,
+     -6070.07,
+     6285.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 171,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE172",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7637.56,
+     -6070.07,
+     6285.77
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 172,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE173",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8824.6,
+     -6015.93,
+     6147.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 173,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE174",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8824.6,
+     -6015.93,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 174,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE175",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8569.63,
+     -6001.93,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.763,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 175,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE176",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8145.4,
+     -5998.0,
+     6491.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 176,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE177",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8817.4,
+     -6638.0,
+     6491.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 177,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE178",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8660.56,
+     -6639.73,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 178,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE179",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8660.56,
+     -6639.73,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 179,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE180",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8416.0,
+     -6625.73,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.832,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 180,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE181",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8105.8,
+     -6674.0,
+     6491.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 181,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE182",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8171.44,
+     -6672.27,
+     6075.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 182,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE183",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8171.44,
+     -6672.27,
+     6292.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 183,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE184",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     8416.0,
+     -6686.27,
+     6161.47
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.832,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 184,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE185",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8401.4,
+     -6766.0,
+     6491.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 185,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE186",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8050.4,
+     -6744.0,
+     6629.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 186,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE187",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7945.8,
+     -6802.0,
+     6491.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 187,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEBLHOUSE188",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     7893.56,
+     -6824.0,
+     6629.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 188,
+   "stroke": 1,
+   "at": "2026-12-08T20:14:34Z"
+  }
+ ]
+}
