@@ -1,0 +1,138 @@
+{
+ "save_id": "agent-20261208T210731",
+ "place_id": "helstrom",
+ "name": "Helstrom: two crates off a lane, the ground under two raised entrance feet",
+ "at": "2026-12-08T21:07:31Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK121PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83230.0,
+     73470.0,
+     173.727
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83147.0,
+     73345.0,
+     173.727
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T21:07:31Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK122PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83082.7,
+     73288.1,
+     192.736
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -82999.7,
+     73163.1,
+     192.736
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.309
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T21:07:31Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    15
+   ],
+   "verts": [
+    [
+     29,
+     12,
+     -6.1,
+     45.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up under a raised entrance foot (shared test footing: 80 over)",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T21:07:31Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -18,
+    12
+   ],
+   "verts": [
+    [
+     30,
+     2,
+     -101.2,
+     -61.1
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up under a raised entrance foot (shared test footing: 58 over)",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T21:07:31Z"
+  }
+ ]
+}
