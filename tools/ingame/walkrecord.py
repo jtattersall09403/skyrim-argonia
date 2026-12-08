@@ -179,10 +179,11 @@ def next_text(rec: dict) -> str:
     if s.get("reach"):
         lines.append("Get there by console (then walk the last steps):")
         lines += [f"  {r}" for r in s["reach"]]
-    sv = [x for x in rec.get("saves") or [] if (x.get("quest") and x["quest"] == s.get("quest")) or
-          (x.get("place") and x["place"] == s.get("place"))]
+    sv = [x for x in rec.get("saves") or [] if (x.get("after_step") or 0) <= s["n"] and
+          ((x.get("quest") and x["quest"] == s.get("quest")) or (not s.get("quest") and x.get("place") == s.get("place")))]
     if sv:
-        lines.append(f"Or load the save {sv[-1]['name']} (made after step {sv[-1]['after_step']}), where loading works.")
+        lines.append(f"Or, faster, load the save {sv[-1]['name']} (console: load {sv[-1]['name']}), made on arriving at "
+                     f"step {sv[-1]['after_step']}; a save loaded may refuse later saves, so the console way is the sure one.")
     lines.append(f"Then: walklist begin {s['card']}" + (f" --stage {s['stage']}" if s.get("stage") is not None else "")
                  + ", look, and judge it (walklist seen|reopen ... --still N).")
     return "\n".join(lines)

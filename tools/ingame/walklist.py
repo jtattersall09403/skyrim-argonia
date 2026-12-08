@@ -213,7 +213,9 @@ def text(g: dict) -> str:
              "it is cut afterwards into one film per place and per quest, so begin every card (its caption) and stay in "
              "true first person (`hand.sh first`).",
              "Never close the game inside the session (a fresh new game from the game's own menu); if `walkfilm "
-             "status` says the recorder stopped, run `walkfilm start --session --continue` at once."]
+             "status` says the recorder stopped, run `walkfilm start --session --continue` at once.",
+             "Start with `walklist session` and the crash drill (agent-walks, \"The crash drill\"); after any crash, "
+             "`walklist resume`: the record says what is next, and nothing judged is done again."]
     head = None
     for n, c in enumerate(cards, 1):
         group = "on a fresh new game, together" if c["fresh"] else (f"quest {c['quest'].upper()}, start to end" if c["kind"] == "quest"
@@ -285,7 +287,17 @@ def begin(card: str, stage: int | None = None) -> dict:
             x["stage"] for x in rec["steps"] if x["card"] == card)):
         W.append(w, {"kind": "card", "card": card, "title": s["title"]})
         W.append(w, {"kind": "note", "text": f"Now checking: {s['title']}"})
+    first_here = not any(x["state"] in R.DONE + ("in hand",) and x is not s and
+                         (x.get("place"), x.get("quest")) == (s.get("place"), s.get("quest")) for x in rec["steps"])
     R.mark(rec, s, "in hand")
+    if first_here or s.get("stage") is not None:   # a save at each place arrival and each quest stage boundary
+        name = f"{rec['session']}_{s['n']:03d}".replace("-", "_")
+        try:
+            save(name, step=s)
+        except SystemExit as e:
+            rec = R.read()
+            rec.setdefault("save_failures", []).append({"name": name, "why": str(e)[:200], "at": R.now()})
+            R.write(rec)
     return s
 
 
@@ -417,8 +429,9 @@ def film_sync() -> None:
         R.write(rec)
 
 
-def save(name: str, run=subprocess.run) -> str:
+def save(name: str, run=None, step: dict | None = None) -> str:
     """A named game save by the console, its still showing the console's answer, listed in the record."""
+    run = run or subprocess.run
     from tools.ingame import walkrecord as R
     R_, rec = record()
     if not name.replace("_", "").isalnum():
@@ -429,7 +442,8 @@ def save(name: str, run=subprocess.run) -> str:
         raise SystemExit(f"walklist: the save was not made: {(r.stderr or r.stdout).strip()[-300:]}")
     run(["bash", str(REPO / "tools" / "ingame" / "hand.sh"), f"save-{name}-closed", "-Keys", "TILDE"],
         capture_output=True, text=True)
-    last = max((x for x in rec["steps"] if x["state"] in R.DONE), key=lambda x: x["at"] or "", default=None)
+    last = step or max((x for x in rec["steps"] if x["state"] in R.DONE + ("in hand",)), key=lambda x: x["at"] or "",
+                       default=None)
     R.saved(rec, name, last)
     return f"save {name} listed (its still: {r.stdout.strip().splitlines()[-1] if r.stdout.strip() else 'none'}); read the console's answer in it"
 

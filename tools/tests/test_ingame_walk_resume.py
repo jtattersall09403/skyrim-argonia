@@ -184,3 +184,27 @@ def test_the_film_s_closed_pieces_are_copied_off_as_they_close_and_joined_by_the
                     str(seg / "s1_%04d.mkv")], check=True)
     raw = W.assemble(tmp_path / "s1")
     assert len(list(seg.glob("*.mkv"))) == 3 and abs(W.probe_secs(raw) - 6.0) < 0.5
+
+
+def test_a_save_is_made_at_each_place_arrival_and_quest_stage_and_offered_on_resume(world, monkeypatch):
+    import tools.ingame.walkfilm as W
+    made = []
+    monkeypatch.setattr(W, "running", lambda: "s1")
+    monkeypatch.setattr(W, "log_path", lambda w: world["led"].parent / "film-log.jsonl")
+    monkeypatch.setattr(W, "append", lambda w, ev: None)
+    (world["led"].parent / "film-log.jsonl").write_text("")
+
+    def hand(args, **kw):
+        made.append(args)
+        class Done:
+            returncode, stdout, stderr = 0, "009-save.jpg\n", ""
+        return Done()
+    monkeypatch.setattr(L.subprocess, "run", hand)
+    L.begin("fault:town:F001")                         # arriving at town: a save
+    L.judge("fault:town:F001", "seen", "1")
+    L.begin("fault:town:F002")                         # still in town: none
+    saves = [a[-2] for a in made if "-Console" in a]
+    assert saves == ["save s1_001"]
+    rec = R.read()
+    assert rec["saves"][0]["after_step"] == 1 and rec["steps"][1]["state"] == "in hand"
+    assert "load s1_001" in R.next_text(rec)

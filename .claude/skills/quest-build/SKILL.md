@@ -172,9 +172,12 @@ The walk is taken in first person (place-walk, "The camera"), and goes through t
    `additem`, `moveto`), each forcing written down with the state it set (`walkfilm forced "<line>" --why "<the
    block>" --state "<the state>"`), and the walk goes on from that state.
 3. At the quest's last stage the walker records `walkfilm end`.
-4. The hand-back is `walkfilm result <walk id>`: every fault, blocking or not, and every forcing. The faults are
-   fixed and the quest walked again, until a walk reaches its end with nothing forced; `result` refuses any other
-   walk, and a forced walk proves nothing it forced past. The verdict on what was seen is the walker's, by eye.
+4. Each stage is judged in the session's record in its order (`walklist seen|reopen quest:<CODE> --stage N`); the
+   quest's verdict goes to its card with its last stage, and a forced stage proves nothing it forced past. The
+   faults are fixed and the stages not seen are walked again in a later session, each from its own start state by
+   console, until every stage is seen with nothing forced. A crash or a stop mid-quest is resumed at the first stage
+   not judged (`walklist resume`); no stage judged is walked again for it. The verdict on what was seen is the
+   walker's, by eye.
 
 The walk checks whether the quest was built as intended. Every fault of it, blocking or not, is written down and reopens the card it came from, never a new one; so does a cure that fails in the game or leaves its card's intent unmet. A new row only for something very clearly broken (it stops a player going on, or is plainly visually broken: a door off its doorway, a thing sunk or hovering, people clipping through each other or walls, an artefact such as grey planes on screen) that belongs to no older work; where it belongs to older work, that work is reopened.
 

@@ -696,7 +696,11 @@ def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None, conca
     for w in session_parts(walk):
         evs = [json.loads(x) for x in log_path(w).read_text().splitlines() if x.strip()] if log_path(w).exists() else []
         t0 = next((e["t_video"] for e in reversed(evs) if e.get("kind") == "start" and "t_video" in e), None)
+        if t0 is None and (FILMS / w / "t0").exists():   # a part cut off by a crash before its stop: its start time
+            t0 = float((FILMS / w / "t0").read_text().strip().lstrip("\ufeff"))
         raw = FILMS / w / "raw.mkv"
+        if not raw.exists() and (FILMS / w / "seg").is_dir():   # its pieces copied off as they closed, joined now
+            raw = assemble(FILMS / w)
         if t0 is None or not raw.exists():
             continue
         secs = probe_secs(raw)

@@ -100,6 +100,26 @@ goes wherever another order saves a new game or a journey, and judges each card 
 the look, then `walklist seen <card> --still N` (with `--also M` for its other angles) or `walklist reopen <card>
 --still N --what "..."`. A card that cannot be judged this session stays on the list.
 
+## A session survives a crash
+
+A session is planned for crashes: of the game, the play machine, the stream, the walker's own session or context, the
+build VM, a timeout. Its work is saved as it goes and never held only in memory or only on the play machine:
+
+- `python3 -m tools.ingame.walklist session` freezes the list into the session's live record on the build VM
+  (~/.argonia/state/walk-session/record.json), each quest as its stages in order. The record is rewritten whole after
+  every step: each step's state, its stills and words, where the walker last stood, the saves made, the film's part.
+- Each still comes back to the build VM as it is taken (`hand.sh`); a step is judged (`walklist seen`, `reopen`, or
+  `skip` with why it cannot be judged here) only once its still is here, and its verdict goes to its own ledger first,
+  then the record. Judging a step again writes nothing twice.
+- `walklist begin` makes a named game save at each place arrival and each quest stage, listed in the record.
+- The film is recorded in three-minute pieces, each copied off after every judged step.
+- After any crash, `python3 -m tools.ingame.walklist resume` starts whatever is down (the play machine, the game, the
+  film's next part) and prints the first step not judged and how to reach it: the save to load, or the console way
+  from a new game (a place's stand by coc and position, a quest by its start state and the stage before). A new
+  walker, or the same one after a compaction, carries on from `walklist next` alone. Nothing judged is done again,
+  and nothing requires a whole pass in one run; a quest is still judged in its stage order.
+- The session's first minutes are the crash drill (agent-walks, "The crash drill"), before any real work.
+
 The session is filmed whole: `python3 -m tools.ingame.walkfilm start --session` once the game is loaded, before the
 first move, and `walkfilm stop` at the end. The game is never closed inside a session: a fresh new game is taken from
 the game's own menu, so the recording runs on; if `walkfilm status` says the recorder stopped, `walkfilm start
@@ -175,7 +195,7 @@ apart and, where height matters, once from low or from above. A thing can look w
 look fine and be wrong from another, so one still never decides it. The first stand is one a player would use; the others
 are added with `--also`.
 
-A place is walked whole once, and whole again only before the owner sees it; between, a re-check is a still from each stand the row was judged from.
+No place or quest is ever walked whole for its own sake: each card is judged once, from the session's record, and a re-check is a still from each stand the row was judged from.
 
 A still counts only once settled and only if it shows its subject; a refused or failed capture is never evidence of
 anything and is retaken.
@@ -224,7 +244,7 @@ starts; a stand in a room carries the coc into its cell in the same line, so eac
 anywhere. It makes each move itself
 with `hand.sh`, looks at each still as it comes, and moves again (another side, nearer, lower, another hour) until it
 can judge the thing in 3D. A planned stand from files is only a starting point and proves nothing by itself; no step
-takes stills in bulk without an agent looking between them. The place is not walked whole again; a cure is seen only
+takes stills in bulk without an agent looking between them. A cure is seen only
 when no angle shows the fault. A row with one stand on a thing with depth gets more before the round
 (`faults more <place> <id> --at ...`). A
 fault the owner saw that has no walk still gets its row when its cure lands, with planned stands

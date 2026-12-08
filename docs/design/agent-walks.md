@@ -12,8 +12,9 @@ down what it found. This page is the recipe. The owner's ruling behind it is in
   capture and judges the item.
 - The game state is read only for what the eye cannot see: a door's lock, who owns a thing or a room, the music
   that is playing, the hour and the place.
-- One loaded game serves a whole walk. The walker never quits the game, never loads a save and never switches the
-  stack in the middle of a walk. It moves by the console's `coc` and by the plugin's move command.
+- The walker keeps one game running through a session where it can and moves by the console's `coc` and the
+  plugin's move command; it never switches the stack in a session. After any crash it resumes from the session's
+  live record (`walklist resume`): a save loaded, or the state reached by console; nothing judged is done again.
 - The play machine is used only when the owner is not streaming on it.
 - Build-time checks of the records are a gate on the build. They are never evidence that something was delivered
   in the game.
@@ -50,6 +51,26 @@ station in game, reads the recorder's log and the screen for each result, and lo
 block and connection passes; a builder or generic-script change sends its shapes back to their station. The
 place is temporary, so its looks are not walked and no look fault is recorded for it. The rules of a walk above
 still hold: no scripted route, and no pass without the walker's eye on the screen as well as the log.
+
+## The crash drill
+
+The session's first minutes, on the real play machine, before any real work. It proves on this build that a session
+can be cut off and carried on with nothing lost. Each step's output goes in the walk's notes.
+
+1. `python3 -m tools.ingame.walklist session`, then `python3 -m tools.ingame.walkfilm start --session`.
+2. `walklist begin <the first card>`. It makes the save `<session>_001`: open its still and read the console's
+   answer. A refused save is written in the notes.
+3. Take one still of the card and judge it (`walklist seen|reopen|skip`). `walklist next` must name the second step.
+4. Wait until `walkfilm status` shows the recording past three minutes, then judge one more step. The record's `film`
+   must list a piece, and `ls ~/.argonia/state/ingame-check/walkfilm/<session>/seg` must show it on the build VM.
+5. Kill the game: `infra/gpu-box/run.sh ps "Stop-Process -Name SkyrimSE -Force"`.
+6. `python3 -m tools.ingame.walklist resume`. It starts the game. If `walkfilm status` says the recorder stopped, it
+   starts the film's next part. It then prints the next step.
+7. Load the save by console (`load <session>_001`): the still must show the place it was made at. Then
+   `walklist save drill_after_load`, and read the console's answer. That answer settles whether a loaded game still
+   saves. If it does not, every resume after this one reaches its step by the console way.
+8. `walklist next` must name the step after the two judged ones, and the fault ledgers must hold each verdict once.
+   Only then does the real work begin.
 
 ## A quest's walk
 
