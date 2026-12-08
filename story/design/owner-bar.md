@@ -392,9 +392,11 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   tell you to take the rootworm because the overland route is too dangerous for you right now". Where a send gives a
   travel route alone, the line says why (OR 2026-12-06). It is the one exception to a send giving both the travel
   route and an on-foot way.
-- A named person the player is sent to in a place: "most people in that place have that person's name as one of
-  their general topics and will tell you what they know about them and give you directions to them (or something
-  could also say they don't know [...] but generally most should, to help you find them)" (OR 2026-12-06).
+- A name the player hears: "Throughout, in cities and towns, if you ever hear someone's name in dialogue with someone, most other 'normal' people in the same place should gain a dialogue topic where you can ask them about who they are and where to find them. If they are linked to a hearing that has happened, the person could also tell you what they've heard about the outcome for that person, as a rumour." (OR 2026-12-08). This holds for a named person a quest sends him to as well
+  (OR 2026-12-06): most of the place's people can tell who they are and give directions to them; a few say they do
+  not know.
+- Services: "Also, add a services topic to standing standard town topics, so people can give you directions to them." (OR 2026-12-08).
+- Hearings: "Key thing for the player will be that they never witness any repetition, and can see a selection of hearings across their playthrough if they want, and that any witnessed hearings have outcomes that change the game in some small way and that they can ask the participants about afterwards (including the participants telling them what the in-game consequences were)." and "Hearing outcomes need to be simpler to implement than all of those, and more real for a player. E.g. who runs a shop, what they have for sale, how much gold they have; could be quest hooks for later (like after a hearing somebody now has a grudge against someone); could be someone gains a valuable item in a locked chest in their house that you could then steal. Those things plus others of that level of 'real for the player'. Must be able to ask someone in the Xanmeer about the outcomes so you can find out if you didn't follow it properly, and also be able to ask the people involved about it, who should tell you but with their own flavour on it based on how they came out of it." (OR 2026-12-08).
 - Routes are "a combination of things [...] road south to x, then from there a boat to y [...] then walk east
   until you hit a river, then follow the river south"; a minor place near a major one: "direct you to the more
   major place and tell you to ask around"; "sometimes you should have to speech/bribe people to get local
