@@ -1,6 +1,8 @@
-talk.greet-stranger	Sit if you must, but not on my leavings.
-talk.greet-stranger	These scraps will be a basket by evening.
+talk.greet-stranger	You find an old woman between sittings of the council. Speak.
+talk.greet-stranger	I have a basket to finish before the council sits again. What is it?
 talk.greet-friend	I have been hoping that you would return.
 talk.greet-friend	Your talk pleases an old mother. Stay a while.
-talk.self	I am Epeela, Dasheel-Ko's mother and the elder of our house.
-talk.self	I weave small baskets from the leavings of his mats, as I have always done.
+talk.self	I am Epeela, Dasheel-Ko's mother. The reed-weaving families of the interior sent me to sit on the council of the Xeech-Leel.
+talk.self	I still weave a basket while the council talks. My hands were never made to sit idle.
+talk.work	By day I sit with the council in the Council House. We hear what the tribes of the interior send us, and we answer them before the Root Talk.
+talk.place	The Xeech-Leel have their seat in this city because the Root Talk is held here. I am on their council because the tribes sent me, and I say so to anyone who asks.

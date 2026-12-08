@@ -1,6 +1,8 @@
-talk.greet-stranger	Mind the wax, stranger. It is hot.
-talk.greet-stranger	Another jar to close. Speak as I work.
-talk.greet-friend	It pleases us to see you, friend. Talk, and I will listen as I work.
-talk.greet-friend	Sit by the jars and talk. My hands will go on working.
-talk.self	I am Soorka, a jar-sealer. I am the mother of Jaxuul-Em, and an elder in our household.
-talk.self	My task is light, and I will not stop working. Do not tell me to rest.
+talk.greet-stranger	Speak quickly, stranger. The council sits again soon.
+talk.greet-stranger	You have caught me on my way to the Council House. What do you want?
+talk.greet-friend	It pleases us to see you, friend. Talk, and I will listen.
+talk.greet-friend	Sit with me a while before the council calls me back.
+talk.self	I am Soorka, the mother of Jaxuul-Em. I sealed jars for the sap trade for most of my life.
+talk.self	The families who gather sap sent me to the council of the Xeech-Leel, so that one of their own would speak for the sap.
+talk.work	I sit with the council in the Council House by day. When the council wants something from the trees, I ask how much sap a tree can spare.
+talk.place	The council has my loyalty. All the same, I argue in it against asking too much of the trees, and I will go on arguing.

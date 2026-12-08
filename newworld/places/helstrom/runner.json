@@ -28,6 +28,11 @@
   {
    "way": "hooks",
    "faction": "The Xeech-Leel"
+  },
+  {
+   "way": "talk",
+   "faction": "The Xeech-Leel",
+   "speakers": 13
   }
  ]
 }
