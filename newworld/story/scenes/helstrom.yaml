@@ -827,3 +827,100 @@ scenes:
       won: false
       told: Shuxeeta lost her quarrel with Deetsa-Hul over a load of feathers, at the elders' sitting in the Xanmeer. Shuxeeta did the carrying, but Deetsa-Hul got the fee.
       own: I carried every bundle up from that raft. The elder gave the fee to the one who sat at the lodge. Deetsa-Hul and I are done.
+- id: hearing-river-bend
+  kind: hearing
+  space: HelstromXanmeer
+  near: ref:helstrom.XANSPEAKERSPOT
+  cites: person_note:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B/relationships
+  lines:
+  - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
+    - Elder, Tsiraxi set her raft at the river bend before dawn again. That bend has been my net's place since my father's time.
+  - - helstrom.NJMSPRDE0S07463DPEQBAYTKY4
+    - Kassa-Weel of my household is working off an Owing, days of work that she owes to a household that she wronged. She brings home nothing until it ends. The dawn catch at the bend is what we eat.
+  - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
+    - An Owing is paid by the one who owes it. It is no reason for her household to take another's water.
+  - - helstrom.NJMSPRDE0S07463DPEQBAYTKY4
+    - Then my children eat what Jeelixus leaves.
+  - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
+    - The bend is Jeelixus's at dawn. Tsiraxi, you took his catch for three mornings. Pay him thirty gold for them.
+  - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
+    - I will take it, Elder. She may fish the bend after I lift my net.
+  outcome:
+    topic: the river bend
+    decided: Ooxa-Leet ruled that the river bend is Jeelixus's at dawn, whatever Tsiraxi's household owes. Tsiraxi had to pay him thirty gold for the mornings she fished there.
+    effects:
+    - {put: item.gold, count: 30, into: "ref:01ArgonianHouseinside/King of the Murkmire.esp:1C1C95"}
+    - {grudge: [helstrom.NJMSPRDE0S07463DPEQBAYTKY4, helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B]}
+    parties:
+    - person: helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
+      won: true
+      told: Jeelixus won the river bend at the elders' sitting. The elder made Tsiraxi pay him thirty gold for the mornings she fished it.
+      own: The bend is mine at dawn, as it was my father's. Tsiraxi paid what she owed me. She can fish there once my net is up.
+    - person: helstrom.NJMSPRDE0S07463DPEQBAYTKY4
+      won: false
+      told: Tsiraxi lost the river bend to Jeelixus at the elders' sitting. Her household is working off an Owing, but the elder still made her pay him.
+      own: The elder said that our Owing is not his business. It is my business, because my children eat from that bend. Jeelixus has his gold.
+- id: hearing-bones
+  kind: hearing
+  space: HelstromXanmeer
+  near: ref:helstrom.XANSPEAKERSPOT
+  cites: person_note:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT/relationships
+  lines:
+  - - helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04
+    - Elder, Neeshal sells the bones from his hides to the snare-minders, who set the city's traps. I carve my needles from those bones. Now I must buy the bones at the market for twice the price.
+  - - helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
+    - The snare-minders pay me on the day. Fuleeka pays me when her needles sell.
+  - - helstrom.74BRDR7G71970VP71SNFA60T7F
+    - Bones from a city hide go to the city's carvers first, so the city's needles stay good. Neeshal, Fuleeka has the first pick of your bones.
+  - - helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
+    - Then she pays for them when she takes them, the same as the snare-minders.
+  - - helstrom.74BRDR7G71970VP71SNFA60T7F
+    - She does. Fuleeka, you pay on the day, at his price.
+  - - helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04
+    - At his price. So he has won after all.
+  outcome:
+    topic: the bones
+    decided: Soorka ruled that Fuleeka has the first pick of the bones from Neeshal's hides, before the snare-minders. She pays him on the day, at his price.
+    effects:
+    - {put: item.gold, count: 25, into: "ref:01ArgonianHouseinside.3/King of the Murkmire.esp:1CC12A"}
+    - {grudge: [helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT, helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04]}
+    parties:
+    - person: helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04
+      won: true
+      told: Fuleeka gets the first pick of Neeshal's bones now, before the snare-minders. The elder made her pay for them on the day.
+      own: The first pick of his bones is mine now, so my needles are good again. I pay his price. I pay it on the day.
+    - person: helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
+      won: false
+      told: Neeshal has to sell his bones to Fuleeka first now. The snare-minders get the rest.
+      own: The snare-minders were good buyers. Now Fuleeka picks over my bones first and pays me what she must. Ask her where she was when she owed me last season.
+- id: hearing-favour
+  kind: hearing
+  space: HelstromXanmeer
+  near: ref:helstrom.XANSPEAKERSPOT
+  cites: person_note:helstrom.FSF6529VRX65YHFS9SDR8JD794/relationships
+  lines:
+  - - helstrom.FSF6529VRX65YHFS9SDR8JD794
+    - Elder, Hixee-Ra spoke for me when the stalls were given out. I owe her a favour. I would rather pay it in coin, but she will not say a sum.
+  - - helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
+    - A favour is paid in kind. Weighs-Every-Coin has the best feathers in the market. I will take ten of her best plumes.
+  - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
+    - Hixee-Ra and I seldom agree. On this we do. A favour owed to an elder is paid as the elder asks.
+  - - helstrom.FSF6529VRX65YHFS9SDR8JD794
+    - Ten plumes are worth more than the favour, Elder.
+  - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
+    - Then you will remember the favour the next time an elder speaks for you. Take her the plumes today.
+  outcome:
+    topic: the favour
+    decided: Ooxa-Leet ruled that Weighs-Every-Coin must pay her favour to Hixee-Ra in kind. She had to take Hixee-Ra ten of her best feathers.
+    effects:
+    - {put: "0E7ED0:Skyrim.esm", count: 10, into: "ref:01ArgonianHouseinside.2/King of the Murkmire.esp:0F26DF"}
+    - {grudge: [helstrom.FSF6529VRX65YHFS9SDR8JD794, helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK]}
+    parties:
+    - person: helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
+      won: true
+      told: Hixee-Ra was paid her favour in feathers. Weighs-Every-Coin had to give her ten of her best.
+      own: A favour is paid in kind. The elder agreed with me. The feathers are locked away at home.
+    - person: helstrom.FSF6529VRX65YHFS9SDR8JD794
+      won: false
+      told: Weighs-Every-Coin owed Hixee-Ra a favour and wanted to pay it in coin. The elder made her pay ten of her best feathers instead.
+      own: Ten of my best feathers for one word at the stall-giving. The elders look after each other. I will not ask an elder for anything again.
