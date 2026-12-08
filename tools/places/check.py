@@ -2218,7 +2218,7 @@ def asset_resolver(shared: dict):
     return shared["assets"]
 
 
-def _makers_door(ctx, rid: str) -> bool:
+def _makers_door(ctx, rid: str, src: str | None = None) -> bool:
     """Whether the place's door `rid` is its maker's leaf at its maker's scale (draft/doors.py makers_scale)."""
     from tools.places.draft import doors as D
     pid = ctx.get("place_id")
@@ -2231,7 +2231,8 @@ def _makers_door(ctx, rid: str) -> bool:
             if key not in memo:
                 memo[key] = D.place_inputs(pid, space=sp)
             refs, bases, _ = memo[key]
-            d = next((r for r in refs if r.get("id") == rid), None)
+            # a carried room's rows are composed under their source ids
+            d = next((r for r in refs if r.get("id") == rid or (src and r.get("id") == src)), None)
             if d is not None:
                 memo[rid] = D.makers_scale(d, refs, bases)
                 break
@@ -2293,7 +2294,7 @@ def check_parity(ctx) -> list[str]:
             bad.append(f"{rid}: a load door ({got.get('base_edid')}) with no teleport: it opens nowhere")
         lo, hi = SCALE_USED.get(got.get("base_type"), SCALE_ANY)
         sc = float(got.get("scale") or 1.0)
-        if not lo <= sc <= hi and got.get("base_type") == "DOOR" and _makers_door(ctx, rid):
+        if not lo <= sc <= hi and got.get("base_type") == "DOOR" and _makers_door(ctx, rid, (place.get(rid) or {}).get("src")):
             continue    # a door at its maker's scale (place-doors): in scale by definition
         if not lo <= sc <= hi:
             bad.append(f"{rid}: scale {sc:g} is outside {lo:g} to {hi:g} for a {got.get('base_type')}")
