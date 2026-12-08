@@ -1240,6 +1240,12 @@ def owed_split(found: list[str], pdir: Path) -> tuple[list[str], list[str]]:
     bad, held = [], []
     for f in found:     # a step-out point in its arch strands the rooms behind it: never held, whatever is owed
         (held if door_of(f) in o and not any(w in f for w in NEVER_OWED) else bad).append(f)
+    # a row whose door no finding names, the draft's or the last built check's doors, is stale: its cure deletes it
+    built = pdir.parents[2] / "out" / "places" / "shards" / pdir.name / "check_failures" / "doors.txt"
+    if built.exists():
+        named = {door_of(f) for f in found} | {door_of(ln) for ln in built.read_text().splitlines()}
+        from tools.places import owedlist
+        bad += owedlist.stale(pdir.name, OWED, sorted(d for d in o if d not in named))
     return bad, held
 
 

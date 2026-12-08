@@ -169,7 +169,8 @@ def ratchet(found: list[str], pdir: Path) -> list[str]:
     new = [f for f in found if key_of(f) not in o]
     if o:
         print(f"  edges (14c): {sum(key_of(f) in o for f in found)} owed finding(s) left in {OWED}")
-    return new
+    from tools.places import owedlist   # a row no finding names fails: its cure deletes it
+    return new + owedlist.stale(pdir.name, OWED, sorted(o - {key_of(f) for f in found}))
 
 
 def baseline(place_id: str, places: Path | None = None) -> int:

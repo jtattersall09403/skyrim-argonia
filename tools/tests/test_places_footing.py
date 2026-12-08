@@ -125,7 +125,8 @@ def test_an_owed_finding_passes_a_moved_or_shrunk_one_passes_a_worse_or_new_one_
     fails, owed, _ = footing.apply_owed([dict(f, by=80.0)], rows)
     assert len(fails) == 1 and "worse than owed" in fails[0] and not owed
     fails, _, notes = footing.apply_owed([dict(f, id="p.b")], rows)
-    assert [x for x in fails if "p.b" in x] and any("p.a" in n and "cured" in n for n in notes)
+    # the cured row is stale: it fails, with the one command that deletes it
+    assert [x for x in fails if "p.b" in x] and any("p.a" in x and "owedlist drop" in x for x in fails)
     fails, _, _ = footing.apply_owed([], [{"fault": "floats", "by": 3}])
     assert fails and "without its ref" in fails[0]
 

@@ -140,7 +140,8 @@ def ratchet(found_: list[str], pdir: Path) -> list[str]:
     """A place's findings owed when this check came in are listed in doorplants_owed.jsonl (its agent prunes the plant
     and deletes the row); only a new one fails."""
     o = owed(pdir)
-    return [f for f in found_ if key_of(f) not in o]
+    from tools.places import owedlist   # a row no finding names fails: its cure deletes it
+    return [f for f in found_ if key_of(f) not in o] + owedlist.stale(pdir.name, OWED, sorted(o - {key_of(f) for f in found_}))
 
 
 def place_rows(place_id: str, places: Path | None = None, bundles: Path | None = None) -> list[dict]:

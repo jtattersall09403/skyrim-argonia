@@ -2408,7 +2408,7 @@ def check_footing(ctx) -> list[str]:
     from tools.places import footing
     found = footing_found(ctx)
     pdir = Path(ctx.get("place_dir") or B.PLACES / ctx["place_id"])
-    fails, owed, notes = footing.apply_owed(found, footing.owed_rows(pdir))
+    fails, owed, notes = footing.apply_owed(found, footing.owed_rows(pdir), pdir.name)
     NOTES.extend(f"footing owed ({footing.OWED}): {o}" for o in owed)
     NOTES.extend(notes)
     if owed:

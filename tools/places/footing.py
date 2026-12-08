@@ -309,7 +309,7 @@ def owed_rows(place_dir: Path) -> list[dict]:
     return [json.loads(x) for x in p.read_text().splitlines() if x.strip()] if p.is_file() else []
 
 
-def apply_owed(found: list[dict], rows: list[dict]) -> tuple[list[str], list[str], list[str]]:
+def apply_owed(found: list[dict], rows: list[dict], place: str = "<place>") -> tuple[list[str], list[str], list[str]]:
     """(failures, owed, notes): a finding is owed when the place's owed list has a row for its piece and fault and it
     reads no more than WORSE over that row (it may have moved or shrunk: a land stroke or a door cut beside it); any
     other finding fails, a listed one grown worse fails, and a row with its ref, fault or measure missing fails. A row
@@ -333,7 +333,8 @@ def apply_owed(found: list[dict], rows: list[dict]) -> tuple[list[str], list[str
         if not k[0] or not k[1] or r.get("by") is None:
             fails.append(f"{OWED}: a row without its ref, fault and measure is not an owed finding: {json.dumps(r)}")
         elif k not in seen:
-            notes.append(f"footing: owed row {k[0]} ({k[1]}) is cured: delete it from {OWED}")
+            fails.append(f"footing: owed row {k[0]} ({k[1]}) names no finding now: delete it "
+                         f"(python -m tools.places.owedlist drop {place} {OWED} '{k[0]}|{k[1]}')")
     return fails, owed, notes
 
 

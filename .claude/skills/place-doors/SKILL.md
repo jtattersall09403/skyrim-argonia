@@ -193,7 +193,7 @@ names it (a second source's own leaf in its own frame, at that source's offsets)
 the still it was judged from: `python -m tools.places accept <place> --check doorfit --ids <door> --why "<what was
 seen>" --still <png>`; the draft check reads those rows itself and fails one that names no finding. A door that an open fault row of the place's walk, or an open
 item of the owner's (`#118.22`), holds is listed as owed to it in `doors_owed.jsonl` with its cure, and cured by
-it; nothing else is owed, and a closed row owes nothing. A change that cures an owed door deletes its row in the same commit as the cure. The limits are Skyrim's own towns' doors read
+it; nothing else is owed, and a closed row owes nothing. A change that cures an owed door deletes its row in the same commit as the cure (`python -m tools.places.owedlist drop <place> doors_owed.jsonl <door id>`; a row no finding names fails the check with that command). The limits are Skyrim's own towns' doors read
 the same way (`python3 -m tools.places.draft.doors --norm`).
 
 ## Looked at in the studio
