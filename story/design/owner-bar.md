@@ -14,8 +14,9 @@ reads this first; a new ruling is added here the day it is made, as well as to o
 - The story is not "patched or shoehorned" into its world but "really naturally and deeply integrated with it",
   retaining the factions and the spirit of the original; there is creative licence to rewrite and re-author
   (OR 2026-11-12).
-- The old main quest, factions and quest designs are the foundation, improved not replaced (OR 2026-10-28). Keep
-  the treasure hunt, the spies and the main quest's spirit; make it "more Black Marsh, more exciting, less
+- The old main quest, factions and quest designs are the foundation, improved not replaced (OR 2026-10-28), with the
+  creative licence above to rewrite and re-author where the world needs it. Keep the treasure hunt, the spies and the
+  main quest's spirit; make it "more Black Marsh, more exciting, less
   bureaucratic" (OR 2026-11-06, the quest review loop).
 - The main quest's treasure hunt is the main theme of its plot, "like the film National Treasure! But with a better
   reason for doing the hunt": many quests, some leading one to the next, across most regions and every kind of place
@@ -39,6 +40,7 @@ reads this first; a new ruling is added here the day it is made, as well as to o
   did not "feel very lore consistent". A place's story comes from "a deeper dive into the lore and vibe" of that
   place, read with the quest rules and the main plot; it does not copy the main quest "but it should be
   complementary", and it fits the buildings and people already planned so that changes are cheap (#119, 2026-12-04).
+  Helstrom's own story is parked (below).
 - A place's design says what is inside its most notable building. Helstrom's said "nothing about what's actually in
   the Xanmeer despite the fact that it will be the city's most notable building" (#119, 2026-12-04).
 - A place's stories wait for the owner where he says so. Of Helstrom: "ditch the central tension and story for
@@ -84,12 +86,14 @@ reads this first; a new ruling is added here the day it is made, as well as to o
 - A choice of ways is real only when no way is free: "if the Reed gives you the ring freely/automatically then
   this is a pointless 'choice', you are just always going to use the ring" (OR 2026-11-16, story explorer notes).
 - A skill way in an early quest can be done by a level-one character who chose that skill: the lock is easy, the
-  pocket is easy, and the player starts with a lockpick or two (OR 2026-11-16, story explorer notes).
+  pocket is easy. The player starts with no kit: MN01 gives no starter kit, and the one item the player picks from
+  Dralin is the only starting item (a lockpick, if that is the pick) (OR 2026-11-16, story explorer notes; 2026-11-22).
 - A sneak way is truly possible: guards few enough and far enough from what the player must reach; markers show
   the key and the cage (OR 2026-11-16, story explorer notes). The journal does not list the ways (OR 2026-11-29,
   below).
 - Every faction's line climbs "an objective hardness ladder in terms of what they *require*, regardless of the
-  player's level": skill levels asked, danger bands of the places visited. Nothing is levelled to the player.
+  player's level": skill levels asked, danger bands of the places visited. Nothing is levelled against the player
+  (decision 0035).
   Rewards get "progressively better in proportion (and be hand authored, not random)" (OR 2026-11-16, story explorer notes).
 - A quest's place has the danger band its point in the line calls for, the way to it included. A first quest does
   not send a new character to a D4 ruin (OR 2026-11-16, story explorer notes).
@@ -130,7 +134,8 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - A detective's case: the player names the suspect, then motive, means and opportunity, each line open only with
   its evidence found. Every suspect has a motive and a means; all but the culprit have an alibi to find. A
   magistrate confirms the case or shows what was missed. A wrong answer costs a penalty and another case at that
-  rank; three wrong at one rank and the player is put out (OR 2026-11-16).
+  rank; three wrong at one rank and the player is put out; later cases break the pattern (decision 0025, OR
+  2026-11-16, story explorer notes).
 - The thieves' line builds to one great heist (first repo, decision 0026: a first heist, preparations chosen from
   several, then the great heist with more than one way in). The assassins' contracts reward doing them a named
   clever way, and give a unique enchanted thing nearly every quest (the same decision, from Oblivion).
@@ -184,8 +189,9 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   cleanly send them to the tree minder first") (OR 2026-11-18, story explorer notes).
 - Every sneak way says what happens if the player is caught and whether its doors and hatches are locked (level,
   key); every quest has a way for a player with no stealth (OR 2026-11-18, story explorer notes).
-- "The marker should always be for the more 'obvious' main route"; a sneakier way in is mentioned in the journal or
-  by a person, "and let the player find it for themselves" (OR 2026-11-18, story explorer notes).
+- "The marker should always be for the more 'obvious' main route"; a sneakier way in is mentioned by a person, "and let
+  the player find it for themselves"; the journal says another way exists only once the player has been told it,
+  found it or seen it, and never lists the approaches (OR 2026-11-18, story explorer notes; 2026-11-29).
 - A reminder of a central fact is "an optional topic you can always ask if you forget", never forced "repetitively";
   a quest's first entry does not say again what was told before ("If I want to know again what they are I'll look
   back at the earlier journal entry") (OR 2026-11-18, story explorer notes).
@@ -196,12 +202,8 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - Beats invented in paper playtests ("she talks once the player hands her the sack", "says 'we listen' before the
   player asks") are dropped: "This feels pointless". A playtest finding is fixed by the plainest change; a new beat
   only when a player was lost without it (OR 2026-11-18, story explorer notes).
-- "Keep" for garrisoning or holding a place gets the same cap as "hold" ("Agents overuse 'keep' in this context, just
-  like they by default overuse 'hold'"): "whose garrisons keep the old Imperial forts" becomes "whose garrisons man
-  the old Imperial forts" or another structure (lint B14) (OR 2026-11-18, story explorer notes).
 - Nothing more complicated than Morrowind-level scripting, and much less world editing per quest (walk 6,
-  OR 2026-11-12; the ceiling: [quest-form](../../docs/design/quest-form.md)). Before that ruling the bar was
-  "nothing harder to script than an average Skyrim quest" (OR 2026-11-06); the lower ceiling replaces it.
+  OR 2026-11-12; the ceiling: [quest-form](../../docs/design/quest-form.md)).
 - Six additions to the ceiling, which any quest may use ("Yes open those too", OR 2026-11-16), each proven once
   before its first use: one staged ending scene (fade, music, the trees
   shown changing: this one only for the main quest's ending visions); a final choice on a message box; a named ally called by a power as an ending's reward; a stage
@@ -220,7 +222,8 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - Every stage makes plain what to do (#50). The opening needs a quest stage and a journal entry for each thing to
   do next (walk 4, OR 2026-11-08). Quest markers on the map and in the game for objectives and for things to pick
   up or use; directions in dialogue are not relied on alone (walk 6). The player may hide the markers (the settings
-  page "Argonia", chat 2026-12-06, #118), so every stage still carries its marker and its directions.
+  page "Argonia", chat 2026-12-06, #118), so every stage still carries its marker and its directions. The one
+  exception is a main-road riddle side quest, which has no marker until the place is found.
 - The opening must not be slow (#50), and happens where the player already is, so a new player cannot wander off
   before it completes (OR 2026-11-10). It is now small and Morrowind-like: the man outside the barge's door speaks
   first, the player is not on his list, and is sent to a named person who inducts them into the main quest's
@@ -236,10 +239,6 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   refers to the known deliverable set (the world's places as the data gives them, the meshes, creatures and items
   our mods contain, and the quest ceiling) and chooses only from it, so no burnt huts without a burnt hut to show, no
   knotted cords without a cord to hold, no diving sphere without a sphere (OR 2026-11-13, story explorer notes).
-- Nothing is levelled against the player; rewards are fixed (decision 0035).
-- A detectives' faction, rival to the assassins and the thieves (decision 0025). Its cases are solved by evidence the
-  player must have found (who, means, motive, opportunity), judged right or wrong; later cases break the pattern
-  (OR 2026-11-16, story explorer notes).
 - A story is written from the source place: the writer first looks at what the place's source contains (rough layout,
   each building, interiors, caves and mines, rooms, containers, where new things could go) and writes from that,
   "using what is already available where possible and only requiring minimal changes/additions". A cellar, a
@@ -252,8 +251,10 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   pain"): they say where to go, and markers show it (OR 2026-11-16, story explorer notes).
 - A line's plot is read by the owner as a short page in the main plot's form (what the faction is at the top, acts,
   one numbered paragraph per quest) before any quest record is written (OR 2026-11-16, story explorer notes).
-- Endings' visions are the staged ending scene ("They will be a pain to make", so it is for the end of the main
-  quest only), made later; messages are the fallback and carry what the scene cannot show (OR 2026-11-16, story explorer notes).
+- A vision is a black screen with the scene described in text, and the player then tells it in dialogue: "Visions
+  are hard for us to create" (OR 2026-11-17, story explorer notes). The staged ending scene ("They will be a pain to
+  make") is for the end of the main quest only, made later; messages are the fallback and carry what the scene cannot
+  show (OR 2026-11-16, story explorer notes).
 - The factions the owner wants, their skills, how each is joined, their rivalries and their endings are in
   [the factions overhaul](../../docs/phases/nw-05c-factions-overhaul.md), in his words
   (OR 2026-11-16, story explorer notes). Each faction is heard of through rumours, which start a small quest to find it; a late point in a rival's
@@ -270,14 +271,11 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   links between places that make sense as stops, with hard travel only where a quest means it, such as the long
   dive; "that doesn't mean every single place should be linked directly". The player is given gold early to use it,
   at joining and as quest rewards, in fixed sums (OR 2026-11-17, story explorer notes).
-- A player who is inside a place unseen and is then detected is attacked: that state turns hostile (OR 2026-11-17,
-  story explorer notes).
-- A hostile camp's guards attack on sight: a sneaking player is unseen until a guard sees them, wherever that is, and
+- A player who is inside a place unseen and is then detected is attacked (OR 2026-11-17, story explorer notes). A
+  hostile camp's guards attack on sight: a sneaking player is unseen until a guard sees them, wherever that is, and
   then they attack; "caught at the pouch" is only one place of being seen (OR 2026-12-06, of MN04's Karsh-Naal).
 - An optional act (robbing, killing) has a point in play and a cost, or the option is cut: "What would be the
   point of doing either of these?" (OR 2026-11-17, story explorer notes).
-- A vision is a black screen with the scene described in text, and the player then tells it in dialogue: "Visions
-  are hard for us to create" (OR 2026-11-17, story explorer notes).
 - Joining a faction the story needs is the player's choice, offered and never assumed; a refusal leaves the offer
   open to take up later (OR 2026-11-19, story explorer notes).
 - What the player plainly sees on reaching a place is learnt: the journal records it ("someone is in the cage") and
@@ -313,7 +311,9 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   - a person's stated work is work they are seen to do (no "lifting crates" from someone who never does).
 - That consistency is "not just ... a check but somehow built into how quests are created in the first place"
   (OR 2026-11-13): a story lists what it needs of each place; the place is built to those needs; a quest's record
-  and words are written only on the built place, from what is measured there.
+  and words are written only on the built place, from what is measured there. Where the built place meets the quest's
+  core needs, the record and the story give way, changed everywhere they are said; the built place changes only when a
+  quest's core need cannot be met (2026-12-05).
 - What a place or thing is, is judged from the player's side: "to the player there's no way to know it's supposed
   to be a hatching shed, it just looks like a house" (OR 2026-11-13). The player knows only its look, the names the
   game shows, what stands there and what they have been told; every promised place and thing says which of those
@@ -340,11 +340,11 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - Guards never speak of a Jarl: "I noticed guards saying 'by order of the Jarl, stop right there'" (owner, chat, 2026-12-06). No line of ours or of Skyrim's that a guard of ours can say names a Jarl, a hold, a Thane or Skyrim; a guard's challenge, shouts and arrest answers speak the place's own law (the Owing under the elders at a native place, the Archwardens' cells at a foreign one).
 - Core exchange first: "Like with Okeeh, some of dralin's topics should be in sequence, with the general ones only unlocked when you've been through the core sequence first. What other dialogue should be like that during quests too? Key shape to get right across currently authored quests and going forward. Am sure Skyrim does it" (owner, session, 2026-12-06). while a person's core exchange of a quest is open (a first meeting the quest stages, the naming, the offer, the choice, the report back), that person offers only its topics, each step opening the next; their general topics, other quests' topics, place talk and rumours return when the stage moves on.
 - Whoever would take the initiative leads: "Dralin's 'talk first' greeting seems to just say 'yes, Sera' then give you a topic for 'I came off the barge'. This feels odd. If someone is talking first to you then they should be leading the conversation. He should recognise you and be talking to you, not waiting for you to prompt him and tell him you came from the barge. generally, people who you would expect to be taking the initiative in the conversation (through quests or sometimes for other reasons I guess) should do so" (owner, session, 2026-12-06). Whoever the player expects to take the initiative leads: a person who speaks first says their own opening line (they know the player and say what they came to say) as the start topic of a Blocking branch, never copied as a topic the player starts or under a greeting (speaks-first-leads); anyone else who leads (one who sent for the player, one the player is brought before, a guard who stops them, one reacting to what the player did) opens with a greeting gated to that stage, which the player's first prompt answers.
-- Quest topics come first in the menu (walk of MN02, 2026-12-06): with a quest topic and place talk showing together, the quest's are listed first.
+- Quest topics come first in the menu (walk of MN02, 2026-12-06): with a quest topic and place talk showing together, the quest's are listed first; while a person's core exchange is open, only its topics show (above).
 - The opening offers one topic at a time: "Okeeh initial new game topics first needs to just be the one about your name, then your trade, then unlock the others" (owner, session, 2026-12-05). At a new game
   Okeeh offers the name topic alone, then the trade topic alone, and her other topics only once the trade is picked.
   The lead's reading, labelled as his: a first conversation that sets the character up offers one topic at a time.
-  Superseded in part (owner, chat, 2026-12-07): "it should just come up with the race picker and face and body creation screen first, like normal, but then not ask you for your name, and then you only get named when you speak to Okeeh": the race, face and body screen comes at the new game with no name asked, and Okeeh's name topic opens the name entry alone.
+  Then (owner, chat, 2026-12-07): "it should just come up with the race picker and face and body creation screen first, like normal, but then not ask you for your name, and then you only get named when you speak to Okeeh": the race, face and body screen comes at the new game with no name asked, and Okeeh's name topic opens the name entry alone.
 - Who lives in a place, by race, is worked out from the lore, place by place: "I want this to be intentionally
   designed and delivered place by place when we get to each of them ... Across our province in total we should have
   all 10 races represented, in sensible proportions for each region and each place"; "focus more on getting the
@@ -352,21 +352,17 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   reporting" (OR 2026-12-07). A person of another people in a place has the place's reason to live there, in their
   backstory and their talk; no race is put into a place to fill a count (story/design/world/92-demographics.md).
 - People built to be hostile always need no dialogue: "people designed to always be hostile … don't need dialogue and don't need it checked." (owner, chat, 2026-12-07). One hostile by default who turns friendly on joining a faction has dialogue for the friendly state, and is checked in it only.
-- Guards are not named: "It's actually surprisingly confusing having them have names rather than being called
-  just 'guard'" (#118, 2026-12-02). A guard is "Guard"; who else is left unnamed follows Skyrim's own practice,
-  measured.
 - Everyone is named but a short list, guards among them: "It's actually surprisingly confusing having them have names
   rather than being called just 'guard'" (#118, 2026-12-02); "There was a small list that shouldn't, guards among them,
   not a small list that should. This may be more named people than Skyrim, that's fine" (OR 2026-12-07). A guard is
   shown as "<Place> Guard" in a town or city, as Skyrim's "Whiterun Guard", and by who they are at a camp or
   outpost ("Unbound Guard", OR 2026-12-07); a guard who
   leads the watch and anyone a quest names keep their names.
-- People the records make always hostile have no dialogue: "people designed to always be hostile (I.e. we have no plans for them ever to be friendly, some are hostile by default but friendly when you've joined a faction I think) don't need dialogue and don't need it checked." (owner, chat, 2026-12-07). One hostile by default but friendly once the player joins a faction keeps talk for the friendly state.
 - Dialogue is reviewed off the game: "In-game we only really need to prove each dialogue 'shape' once (which we have now done), then get that in the skills and use them to deliver the dialogue for everyone, then I guess do any fast checks we can (e.g. code checks of the built files or plugins or whatever) and no need to test through walks" (owner, chat, 2026-12-07). Each person's dealt lines are read against who they are, where they stand and what the player knows, by readers and code checks.
 - Dialogue is unvoiced text, Morrowind-like in structure and style; lines read as if they were Morrowind's,
   adapted to Black Marsh (OR, "The game" and "Writing").
 - Everyone the player can walk up to talks, with a light backstory grounded in their place, trade and spot, their
-  own personality and their own knowledge, and their own true topics; people who all say the same things are
+  own situation, attitude and knowledge (never traits or catchphrases, below), and their own true topics; people who all say the same things are
   "pretty boring" (walks 2 and 3, OR 2026-11-07, 2026-11-08).
 - People differ as Morrowind's do, by their situation, their attitude to the player, what they know and care about,
   and their register; most are civil and plain, a few extreme; never by traits, habits of speech, pet subjects or
@@ -389,13 +385,13 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   format. This is like the problem we had with 'I'm to' earlier [...] don't just swap for one other thing because
   then that will be overused instead". Bethesda's givers place a thing by landmark and leg, not by length; a
   distance word is the exception (OR 2026-12-06).
-- Directions are checked on paper only: "I'm happy with the on-paper checks we've already done ... checking the directions against the world data. That is the case for everything to do with directions going forward. Don't make an agent walk them." The author follows each way against the world's data and a fresh reviewer follows it leg by leg; nobody walks directions in the game (OR 2026-12-07).
+- Directions are checked on paper only: "I'm happy with the on-paper checks we've already done ... checking the directions against the world data. That is the case for everything to do with directions going forward. Don't make an agent walk them." The author follows each way against the world's data and a fresh reviewer follows it leg by leg; nobody walks directions in the game, and no tool judges the prose ("it won't be able to get the nuance, just have agents check against the world themselves") (OR 2026-12-06, 2026-12-07).
 - Directions follow the journey "step by step as the player will make it", with "specific landmarks": "I am pretty
   sure I would miss it if I were just told 'a good walk east'" (OR 2026-12-06).
 - The first trip to Helstrom in the main quest: "they shouldn't tell you the on foot directions, they should just
   tell you to take the rootworm because the overland route is too dangerous for you right now". Where a send gives a
-  travel route alone, the line says why (OR 2026-12-06; this replaces the earlier rule that every send also gives
-  an on-foot way, where they differ).
+  travel route alone, the line says why (OR 2026-12-06). It is the one exception to a send giving both the travel
+  route and an on-foot way.
 - A named person the player is sent to in a place: "most people in that place have that person's name as one of
   their general topics and will tell you what they know about them and give you directions to them (or something
   could also say they don't know [...] but generally most should, to help you find them)" (OR 2026-12-06).
@@ -406,8 +402,6 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - No paces: "we don't actually want paces anywhere [...] Compass directions are ok as broad brushstroke but rarely the
   whole set of directions (can be if close, like the hide west of the Weir for that quest, and broadly if far, e.g.
   'it lies far to the north west of here' as long as there are then proper directions too)" (OR 2026-12-06).
-- Directions are checked by agents walking the world's data, never by a tool judging the prose: "it won't be able
-  to get the nuance, just have agents check against the world themselves" (OR 2026-12-06).
 - A place not yet built may be named as a landmark "if they will be genuinely good landmarks/way points, as we will
   come on to build them later" (OR 2026-12-06).
 - A way out is never a name alone: "Should say which road the Ushaan Camp road is as well - is it north, east,
@@ -436,8 +430,8 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   closing question that does not follow from the line. The player does not know a speaker's trade until told. No
   two people share a sentence word for word. Talk of trade or of danger is true of what the player will then meet
   (first repo, the owner's notes of 2026-10-17 to 2026-10-19).
-- Four writing rules from the story explorer notes (OR 2026-11-17): "hold" is overused for occupying a place, so
-  vary the words and structures; the actor is the subject, "the player fights them or passes them by stealth", not
+- Four writing rules from the story explorer notes (OR 2026-11-17): "hold" and "keep" are used only literally (below),
+  so a place is occupied, ruled or garrisoned in other words and structures; the actor is the subject, "the player fights them or passes them by stealth", not
   "they are fought, or passed"; "you cannot fight a yard or a hall, you fight people or creatures in them"; and
   agents are too concise about buying and selling, so say in full who gave what to whom for what ("sold the course
   of the best ship" meant telling other privateers where it would sail, for gold). Lint B14 to B17; rules in

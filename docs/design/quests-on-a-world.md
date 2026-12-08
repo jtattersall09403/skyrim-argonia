@@ -137,16 +137,12 @@ Every quest is one form built by one generic builder into the same shape of reco
 ([quest-form](quest-form.md) "How a form becomes records"; the vocabulary and its engine shapes:
 [blocks](blocks.md)). A handful of generic scripts carry out every result.
 
-- **Each block shape is proved in the engine at the proving ground** ([block-test](block-test.md)): one small
-  station per shape or per pair of shapes that meet in real quests, walked by the owner on a new game, with a
-  recorder that writes each step's wanted and actual state to a log that reaches us with the saves. A passed
-  station's shapes enter the proven set keyed by the station's built records and scripts in the walked plugin.
-- **A quest is built only from proven shapes:** `python3 -m tools.questform proven`, run by questcheck and the seed,
-  names the station to walk for every shape a quest uses that is not proven at its current key: the hash of its
-  station's built records and of the generic scripts they attach; a builder or script change that changes them drops
-  that station's shapes until it is walked again, and one that leaves them as they were drops nothing.
-- **A new block** changes the form, the builder, the reader and the paper game together, gets its station in
-  `tools/questform/provingground/stations.py`, and is used by a quest only once the owner has walked that station.
+- **A block shape is proved by the quest walk that uses it:** the quest's own walk in the game is the proof of its
+  blocks, and a proving-ground station ([block-test](block-test.md)) is made only to narrow down a fault a quest walk
+  found and could not explain. `python3 -m tools.questform proven`, run by questcheck and the seed, reports each shape a
+  quest uses that no station or quest walk has passed yet; it never refuses the quest, whose walk proves them.
+- **A new block** changes the form, the builder, the reader and the paper game together, and is proven by the first
+  quest walk that uses it.
 - **An arrival is a box at the place:** a record's `placeEntered` compiles to the quest's own trigger box
   (defaultSetStageTRIG with vanilla's set-stage trigger script), a ref anchored at the place, so the place's quest
   spots give it its spot like any quest thing; the box is made by the form, never by the place.
