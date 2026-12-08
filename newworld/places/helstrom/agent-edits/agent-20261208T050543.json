@@ -1,0 +1,57 @@
+{
+ "save_id": "agent-20261208T050543",
+ "place_id": "helstrom",
+ "name": "doors: the Cipactli hut door in the hut room's own doorway at 0.90, by the place-doors table (fitleaf)",
+ "at": "2026-12-08T05:05:43Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "SithisHut",
+   "id": "helstrom.4FTGZN9CNQQD20VD0YVSB597XZ",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -172,
+     100,
+     4
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 1.2,
+    "seat": {
+     "mode": "free"
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -144.94,
+     82.87,
+     4.0
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "doors: the Cipactli hut door in the hut room's own doorway at 0.90, by the place-doors table (fitleaf)",
+    "swapped_from": "King of the Murkmire.esp:093D0D"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T05:05:43Z"
+  }
+ ]
+}

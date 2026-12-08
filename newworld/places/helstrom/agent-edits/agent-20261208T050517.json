@@ -1,0 +1,58 @@
+{
+ "save_id": "agent-20261208T050517",
+ "place_id": "helstrom",
+ "name": "doors: King of the Murkmire's round-topped double door in the dome tower's round arch, at the tower's own 1.02 (the table's 0.96 left 12 open at the sides; 1.02 fills it), seated on the floor, the wall's face and the opening's middle (fitleaf)",
+ "at": "2026-12-08T05:05:17Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.7GVCZB56TBJC683HT92Z03T7RT",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -84016.763,
+     56322.817,
+     176.103
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.32342
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the door of building 10 (it stood shut), into the Feather Exchange, the feather trade's tower and the fletcher: King of the Murkmire's Genoag plantation storehouse (the city design, #118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259D3",
+    "pos": [
+     -84016.953,
+     56323.277,
+     176.503
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.32342
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "doors: King of the Murkmire's round-topped double door in the dome tower's round arch, at the tower's own 1.02 (the table's 0.96 left 12 open at the sides; 1.02 fills it), seated on the floor, the wall's face and the opening's middle (fitleaf)",
+    "swapped_from": "King of the Murkmire.esp:093D0D"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T05:05:17Z"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "save_id": "agent-20261208T050525",
+ "place_id": "helstrom",
+ "name": "doors: King of the Murkmire's round-topped double door in the dome tower's round arch, at the tower's own 1.02 (the table's 0.96 left 12 open at the sides; 1.02 fills it), seated on the floor, the wall's face and the opening's middle (fitleaf)",
+ "at": "2026-12-08T05:05:25Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.JMJN4SBHFB65J8HBCVPK9P5PC2",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -81800.046,
+     62318.427,
+     177.685
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.72361
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the door of The Singing House, building 11 of the city design (the house of the dead, never locked), in its building's own doorway, into its own room (#118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259D3",
+    "pos": [
+     -81800.416,
+     62318.267,
+     177.685
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.72361
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "doors: King of the Murkmire's round-topped double door in the dome tower's round arch, at the tower's own 1.02 (the table's 0.96 left 12 open at the sides; 1.02 fills it), seated on the floor, the wall's face and the opening's middle (fitleaf)",
+    "swapped_from": "King of the Murkmire.esp:093D0D"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T05:05:25Z"
+  }
+ ]
+}

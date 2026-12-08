@@ -1,0 +1,58 @@
+{
+ "save_id": "agent-20261208T050533",
+ "place_id": "helstrom",
+ "name": "doors: King of the Murkmire's round-topped double door in the dome tower's round arch, at the tower's own 1.02 (the table's 0.96 left 12 open at the sides; 1.02 fills it), seated on the floor, the wall's face and the opening's middle (fitleaf)",
+ "at": "2026-12-08T05:05:33Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.MVK3WWE2X046Y8B82GA7986EWG",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -70618.875,
+     66908.351,
+     263.037
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.89441
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the door of The Root Talk House, building 29 of the city design (the tribes' hall), in its building's own doorway, into its own room (#118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:0259D3",
+    "pos": [
+     -70619.265,
+     66908.251,
+     263.037
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.89441
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "doors: King of the Murkmire's round-topped double door in the dome tower's round arch, at the tower's own 1.02 (the table's 0.96 left 12 open at the sides; 1.02 fills it), seated on the floor, the wall's face and the opening's middle (fitleaf)",
+    "swapped_from": "King of the Murkmire.esp:093D0D"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T05:05:33Z"
+  }
+ ]
+}

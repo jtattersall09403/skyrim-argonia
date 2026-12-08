@@ -1356,8 +1356,8 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -84016.76,
-     56322.82
+     -84016.95,
+     56323.28
     ],
     "rot_z": 4.32342,
     "on": "helstrom.AMQA0G6QNRE38ZA62770J1CK24",
@@ -1607,8 +1607,8 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -81800.05,
-     62318.43
+     -81800.42,
+     62318.27
     ],
     "rot_z": 2.72361,
     "scale": 1.02,
@@ -1631,8 +1631,8 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -70618.88,
-     66908.35
+     -70619.26,
+     66908.25
     ],
     "rot_z": 2.89441,
     "scale": 1.02,
@@ -4596,7 +4596,12 @@
   "agent-20261208T041930",
   "agent-20261208T041938",
   "agent-20261208T041947",
-  "agent-20261208T050333"
+  "agent-20261208T050333",
+  "agent-20261208T050517",
+  "agent-20261208T050525",
+  "agent-20261208T050533",
+  "agent-20261208T050543",
+  "agent-20261208T052534"
  ],
  "wholesale": {
   "offset": 180.0,
