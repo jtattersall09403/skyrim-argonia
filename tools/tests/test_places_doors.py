@@ -489,7 +489,7 @@ def test_the_cli_reads_an_owed_door_whose_id_has_spaces():
 
 def test_the_source_is_read_from_the_same_side_as_ours():
     import inspect
-    assert 'source_reading(d, bundles, m["_pose"]["out"])' in inspect.getsource(doors.read)
+    assert 'source_reading(dict(d, src=ms), bundles, m["_pose"]["out"])' in inspect.getsource(doors.read)
 def test_restoredoor_keeps_the_door_standing_on_its_building(monkeypatch):
     from types import SimpleNamespace
 
