@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261208T223640",
+ "place_id": "helstrom",
+ "name": "Helstrom: two crates by a Market Street door, off its lane",
+ "at": "2026-12-08T22:36:40Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK123PLACE",
+    "base": "Skyrim.esm:0C2C1B",
+    "kind": "clutter",
+    "pos": [
+     -82930.0,
+     73610.0,
+     203.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "crates by a house door on Market Street, set beside the door and off its lane",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T22:36:40Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK124PLACE",
+    "base": "Skyrim.esm:0C2C1C",
+    "kind": "clutter",
+    "pos": [
+     -82895.0,
+     73545.0,
+     207.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.74533
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "a second crate by the same door, off its lane",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T22:36:40Z"
+  }
+ ]
+}
