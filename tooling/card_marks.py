@@ -45,8 +45,34 @@ def cure_commits(base: str, cwd: Path) -> list[dict]:
     return rows
 
 
+HISTORY = [(re.compile(p, re.I), why) for p, why in (
+    (r"\b20\d\d-\d\d-\d\d\b", "a date"), (r"(?<![\w&])#\d{2,}\b", "an issue number"),
+    (r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{9,40}\b", "a commit"), (r"\bF0\d\d\b", "a fault id"),
+    (r"\b(?:was|were|been|now|got)\s+fixed\b|\bfixed\s+(?:in|on|by|since|after)\b", "'fixed' (as history)"), (r"\bpreviously\b", "'previously'"), (r"\bno longer\b", "'no longer'"),
+    (r"\bas of\b", "'as of'"), (r"\bthe owner (said|asked|ruled)\b", "'the owner said'"))]
+
+
+def skill_lint(lines: list[str]) -> list[str]:
+    """History words in a skill's changed lines: a skill reads as a clean recipe, never a patchwork or a history."""
+    out = []
+    for ln in lines:
+        for rx, why in HISTORY:
+            m = rx.search(ln)
+            if m:
+                out.append(f"{why} ({m.group(0)!r} in: {ln.strip()[:90]})")
+    return out
+
+
+def skill_lines(sha: str, path: str, cwd: Path) -> list[int]:
+    """The skill's length in lines before and after the commit: growth shows in the ledger."""
+    before = _git("show", f"{sha}^:{path}", cwd=cwd)
+    after = _git("show", f"{sha}:{path}", cwd=cwd)
+    return [len(before.splitlines()), len(after.splitlines())]
+
+
 def guard_faults(base: str, cwd: Path) -> list[str]:
-    """A commit that cures a card says what stops a repeat and what recipe line teaches it, or why not (owner, chat,
+    """A commit that cures a card says what stops a repeat and how the skill was read whole and its recipe rewritten
+    so a follower cannot make the fault, or why not (owner, chat,
     2026-12-08: "Put something in place that somehow enforces you not to do the 'Cured once, with nothing stopping a
     repeat' thing again"); a red of the shared test always teaches a skill."""
     bad = []
@@ -58,16 +84,21 @@ def guard_faults(base: str, cwd: Path) -> list[str]:
         sk = r["skill"] or ""
         reds = [c for c in r["cards"] if c.startswith("red-")]
         if not sk or (sk.lower().startswith("none") and not re.match(r"none\s+[-\u2013\u2014]\s+\S", sk, re.I)):
-            bad.append(f"{short} cures {', '.join(r['cards'])}: add `Skill: <skill file: the recipe line added>` or "
-                       "`Skill: none - <why>`")
+            bad.append(f"{short} cures {', '.join(r['cards'])}: add `Skill: <skill file> - read whole and rewritten so "
+                       "the recipe prevents this: <what a follower now does differently>` or `Skill: none - <why>`")
         elif reds and sk.lower().startswith("none"):
             bad.append(f"{short} cures the shared test's red {', '.join(reds)}: `Skill: none` is not accepted for a red; "
-                       "write the recipe line into the skill that owns the work and name it: `Skill: .claude/skills/<s>/SKILL.md`")
-        elif reds:
-            path = sk.split(":")[0].split()[0]
+                       "read the skill that owns the work whole and rewrite its recipe so a follower cannot make this fault, and "
+                       "name it: `Skill: .claude/skills/<s>/SKILL.md - read whole and rewritten so the recipe prevents this: ...`")
+        elif not sk.lower().startswith("none"):
+            path = sk.split()[0].rstrip(":,")
             files = _git("show", "--name-only", "--format=", r["sha"], cwd=cwd).split()
             if path not in files:
-                bad.append(f"{short} cures the red {', '.join(reds)}: its Skill: {path} is not changed in that commit")
+                bad.append(f"{short}: its Skill: {path} is not changed in that commit (read it whole and rewrite its recipe)")
+            else:
+                added = [ln[1:] for ln in _git("show", "--format=", "-U0", r["sha"], "--", path, cwd=cwd).splitlines()
+                         if ln.startswith("+") and not ln.startswith("+++")]
+                bad += [f"{short}: {path} reads as history, not a clean recipe: {h}" for h in skill_lint(added)]
     return bad
 
 
@@ -199,7 +230,9 @@ def ledger_rows(base: str, cwd: Path = ROOT) -> list[str]:
                 continue
             if (card, c["sha"][:9]) in seen:
                 continue
-            rows.append({"id": f"cure-{card}-{c['sha'][:9]}", "kind": "cure", "state": "cure",
+            sk = c["skill"] or ""
+            lines = skill_lines(c["sha"], sk.split()[0].rstrip(":,"), cwd) if sk and not sk.lower().startswith("none") else None
+            rows.append({"id": f"cure-{card}-{c['sha'][:9]}", "kind": "cure", "state": "cure", "skill_lines": lines,
                          "key": f"cure: {card} {c['sha'][:9]}", "card": card, "cure": c["sha"][:9],
                          "guard": c["guard"], "skill": c["skill"], "came_from": c["came_from"], "at": at})
             done.append(card)

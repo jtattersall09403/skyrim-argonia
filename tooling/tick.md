@@ -39,7 +39,7 @@ Cures and what stops a repeat (owner, 2026-12-08: "Put something in place that s
 'Cured once, with nothing stopping a repeat' thing again"): read the ledger's cure rows since the last tick
 (docs/red-lessons.jsonl, kind "cure": card, cure, Guard:, Skill:, came from). Ask each lane about its own: for
 every `Guard: none` or `Skill: none`, either accept it (`tooling/red_lesson.py accept <row id> --why "<why>"`), or send it back
-to the lane with the guard or recipe line you expect. List the rows whose fault came from an earlier cure together,
+to the lane with the guard you expect, or with the skill to be read whole and its recipe rewritten so a follower cannot make the fault. A skill the rows show only ever growing goes back to its lane for a whole rewrite. List the rows whose fault came from an earlier cure together,
 and put them to their lanes as one question: why did the earlier cure make it, and what now catches that.
 `python3 tooling/tick_jobs.py` gives the machine's side (results, run times, waits, kernel memory kills): read it
 as a list of symptoms to ask the lanes about, never as the check. Do not put the same questions to a lane again

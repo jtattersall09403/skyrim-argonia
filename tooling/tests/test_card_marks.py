@@ -119,3 +119,25 @@ def test_the_landing_writes_each_cure_into_the_one_ledger(tmp_path, monkeypatch)
     cure = next(x for x in rows.values() if x.get("kind") == "cure")
     assert cure["card"] == "fault:helstrom:F039" and cure["guard"] == "g, test_g" and cure["came_from"].startswith("5fe25bd47")
     assert rows["red-abc123"]["state"] == "closed" and rows["red-abc123"]["lesson"]["skill"].startswith(".claude/skills")
+
+
+def test_a_named_skill_is_changed_in_the_commit_its_changed_lines_read_as_recipe_and_its_length_is_kept(tmp_path, monkeypatch):
+    """Owner, chat, 2026-12-08: a skill is read whole and rewritten so the recipe prevents the fault, never a line
+    added as a patchwork or a history."""
+    r = repo(tmp_path)
+    (r / ".claude/skills/s").mkdir(parents=True)
+    (r / ".claude/skills/s/SKILL.md").write_text("# S\n\nA door stands in its frame.\n")
+    sh(r, f"git add -A && {G} commit -qm skill")
+    sh(r, "git push -q origin lane/x:main && git fetch -q origin")
+    (r / ".claude/skills/s/SKILL.md").write_text("# S\n\nA door stands in its frame. Fixed 2026-12-08 for F039 (#118).\n")
+    sh(r, f"git add -A && {G} commit -qm 'door' -m 'Cures: fault:helstrom:F039' -m 'Guard: none - x' "
+          "-m 'Skill: .claude/skills/s/SKILL.md - read whole and rewritten so the recipe prevents this: a raised door keeps its frame'")
+    bad = CM.check("origin/main", r)
+    assert any("a date" in b for b in bad) and any("a fault id" in b for b in bad) and any("issue number" in b for b in bad)
+    (r / ".claude/skills/s/SKILL.md").write_text("# S\n\nA door stands in its frame; a raised door takes its frame with it.\n")
+    sh(r, f"git add -A && {G} commit -q --amend --no-edit")
+    assert CM.check("origin/main", r) == []
+    monkeypatch.setattr(CM, "_fix_steps", lambda card, cwd: [])
+    CM.mark("origin/main", r)
+    cure = next(json.loads(x) for x in (r / "docs/red-lessons.jsonl").read_text().splitlines() if '"cure"' in x)
+    assert cure["skill_lines"] == [3, 3]

@@ -7,8 +7,8 @@ agents how to prevent that red from happening in the first place so we avoid the
 One row a red class in docs/red-lessons.jsonl: its id, its key (the check and the fault's class: the finding with its
 places, people, refs and numbers taken out), the commit it was first seen at, the line it was seen as, `owed` until a
 lesson closes it. The shared test records every run's reds (`record`) and marks a red that has gone green again; it
-does not mark main ready while a red gone green has no lesson (`gate`). A lesson is a change to a skill under
-.claude/skills/ that teaches how to do the thing right first time, written as clean recipe; a red that truly has no
+does not mark main ready while a red gone green has no lesson (`gate`). A lesson is the skill under
+.claude/skills/ that owns the work, read whole and its recipe rewritten so a follower cannot make the fault, a clean recipe; a red that truly has no
 skill (a tool's own fault) closes with a test that fails on the fault, in the cure's commit.
 
   red_lesson.py record --sha SHA [--out out/places] [--log LOG]   the shared test's reds into the ledger
@@ -169,7 +169,8 @@ def gate() -> int:
         lane = cured_by(r)
         print(f"cured without its lesson: {r['id']} {r['key']} → {lane[0][:100] if lane else 'the commits ' + str(r['last_red_sha'])[:9] + '..' + str(r['green_sha'])[:9]}")
     if bad:
-        print("  the lane that cured it writes the lesson into the skill it belongs to, as clean recipe, and closes it: "
+        print("  the lane that cured it reads the skill it belongs to whole and rewrites its recipe so a follower cannot make "
+              "this fault, then closes it: "
               "tooling/red_lesson.py close <id> --skill .claude/skills/<skill>/SKILL.md --commit <sha>")
     return 1 if bad else 0
 
@@ -220,8 +221,8 @@ def branch(base: str) -> int:
     if any(f.startswith(SKILLS) for f in files) or any("/tests/" in f and f.endswith(".py") for f in files):
         return 0
     for r in named:
-        print(f"red lesson: this branch cures {r['id']} ({r['key']}) and brings no lesson: write how to prevent it "
-              f"into the skill it belongs to under {SKILLS}, as clean recipe, in this branch (a tool's own fault: the "
+        print(f"red lesson: this branch cures {r['id']} ({r['key']}) and brings no lesson: read the skill it belongs to "
+              f"under {SKILLS} whole and rewrite its recipe so a follower cannot make this fault, in this branch (a tool's own fault: the "
               "test that fails on it)")
     return 1
 
