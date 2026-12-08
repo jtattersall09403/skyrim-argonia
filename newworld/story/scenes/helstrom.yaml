@@ -816,7 +816,7 @@ scenes:
     decided: Ooxa-Leet ruled that the feathers belonged to Weighs-Every-Coin's stall, not to the houses. So the carrying fee was Deetsa-Hul's. Shuxeeta had to hand her the fee and the best plumes that Shuxeeta had set aside.
     effects:
     - {put: item.gold, count: 40, into: "ref:01ArgonianHouseinside.7/King of the Murkmire.esp:874479"}
-    - {put: "0BDBA4:Here There Be Monsters - Curse of Cipactli.esp", count: 5, into: "ref:01ArgonianHouseinside.7/King of the Murkmire.esp:874479"}
+    - {put: "0E7ED0:Skyrim.esm", count: 5, into: "ref:01ArgonianHouseinside.7/King of the Murkmire.esp:874479"}
     - {grudge: [helstrom.AZBB3MKKD7RXK477V5P4Q20373, helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA]}
     parties:
     - person: helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA
