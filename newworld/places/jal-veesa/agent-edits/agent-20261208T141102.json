@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261208T141102",
+ "place_id": "jal-veesa",
+ "name": "the Elders' join zone kept on the deck, clear of the thatch house",
+ "at": "2026-12-08T14:11:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "walk.edit",
+   "walk": {
+    "id": "jal-veesa.walk.elders-join",
+    "kind": "walk",
+    "space": "exterior",
+    "outline": [
+     [
+      -83775,
+      174165,
+      1195
+     ],
+     [
+      -83655,
+      174165,
+      1195
+     ],
+     [
+      -83655,
+      174262,
+      1195
+     ],
+     [
+      -83775,
+      174262,
+      1195
+     ]
+    ],
+    "note": "walk here: the walkway's join with the platform's deck by the Elders' hut and Vosh-Leera's house, which the built mesh met at a point; laid on the deck across it, wider than a body, clear of the thatch house's walls (place-streets)",
+    "by": "agent"
+   },
+   "before": {
+    "id": "jal-veesa.walk.elders-join",
+    "kind": "walk",
+    "space": "exterior",
+    "outline": [
+     [
+      -83774,
+      174162,
+      1195
+     ],
+     [
+      -83609,
+      174162,
+      1195
+     ],
+     [
+      -83609,
+      174280,
+      1195
+     ],
+     [
+      -83774,
+      174280,
+      1195
+     ]
+    ],
+    "note": "walk here: the walkway's join with the deck by the Elders' hut and Vosh-Leera's house, which the built mesh met at a point; laid across it a body's width and more so people and the player pass (place-streets); carried on over the next pinch along the walk",
+    "by": "agent"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T14:11:02Z"
+  }
+ ]
+}

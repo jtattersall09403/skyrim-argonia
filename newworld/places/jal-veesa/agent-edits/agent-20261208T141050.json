@@ -1,0 +1,150 @@
+{
+ "save_id": "agent-20261208T141050",
+ "place_id": "jal-veesa",
+ "name": "four of the walk-here zones taken out again: their walks are narrow plank walkways between rails along their whole length (the pinch moved on along each), so the strip is the walk's own width",
+ "at": "2026-12-08T14:10:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "walk.remove",
+   "walk": {
+    "id": "jal-veesa.walk.eggtenders-join",
+    "kind": "walk",
+    "space": "exterior",
+    "outline": [
+     [
+      -88994,
+      173071,
+      1189
+     ],
+     [
+      -88865,
+      173071,
+      1189
+     ],
+     [
+      -88865,
+      173399,
+      1185
+     ],
+     [
+      -88994,
+      173399,
+      1185
+     ]
+    ],
+    "note": "walk here: the egg-tenders' deck's join with its walkway, 7 wide in the built mesh; laid across it a body's width and more so people and the player pass (place-streets); carried on over the next pinch along the walk",
+    "by": "agent"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T14:10:50Z"
+  },
+  {
+   "op": "walk.remove",
+   "walk": {
+    "id": "jal-veesa.walk.eggtenders-south-join",
+    "kind": "walk",
+    "space": "exterior",
+    "outline": [
+     [
+      -91159,
+      172140,
+      973
+     ],
+     [
+      -90994,
+      172140,
+      972.0
+     ],
+     [
+      -90994,
+      172305,
+      971
+     ],
+     [
+      -91159,
+      172305,
+      972.0
+     ]
+    ],
+    "note": "walk here: the walkway's join by the egg-tenders' south door, 11 wide in the built mesh; laid across it a body's width and more so people and the player pass (place-streets); carried on over the next pinch along the walk",
+    "by": "agent"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T14:10:50Z"
+  },
+  {
+   "op": "walk.remove",
+   "walk": {
+    "id": "jal-veesa.walk.treeminder-join",
+    "kind": "walk",
+    "space": "exterior",
+    "outline": [
+     [
+      -87494,
+      174089,
+      898.4
+     ],
+     [
+      -87257,
+      174089,
+      874
+     ],
+     [
+      -87257,
+      174366,
+      926.6
+     ],
+     [
+      -87494,
+      174366,
+      951
+     ]
+    ],
+    "note": "walk here: the walkway's join by the tree-minder's hut, 10 wide in the built mesh; laid across it a body's width and more so people and the player pass (place-streets); carried on over the next pinch along the walk",
+    "by": "agent"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T14:10:50Z"
+  },
+  {
+   "op": "walk.remove",
+   "walk": {
+    "id": "jal-veesa.walk.fishers-join",
+    "kind": "walk",
+    "space": "exterior",
+    "outline": [
+     [
+      -85059,
+      172791,
+      1024
+     ],
+     [
+      -84943,
+      172791,
+      1024
+     ],
+     [
+      -84943,
+      172975,
+      1043
+     ],
+     [
+      -85059,
+      172975,
+      1043
+     ]
+    ],
+    "note": "walk here: the fishers' hut platform's join with its stair top, 16 wide in the built mesh; laid across it a body's width and more so people and the player pass (place-streets); carried on over the next pinch along the walk",
+    "by": "agent"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T14:10:50Z"
+  }
+ ]
+}
