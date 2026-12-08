@@ -372,7 +372,7 @@
 {"place_id":"helstrom","seq":16,"give_kind_id":"cooking-pot","detail":"the boatmen's lodge","count":1}
 {"place_id":"helstrom","seq":17,"give_kind_id":"trainer","detail":"Expert Restoration (a tree-minder)","count":1}
 {"place_id":"helstrom","seq":18,"give_kind_id":"trainer","detail":"Journeyman Alchemy (the sap-seller)","count":1}
-{"place_id":"helstrom","seq":19,"give_kind_id":"shrine-blessing","detail":"the Helstrom Hist: a blessing of the Hist (Resist Disease for eight hours)","count":1}
+{"place_id":"helstrom","seq":19,"give_kind_id":"shrine-blessing","detail":"a blessing of the Hist (Resist Disease for eight hours), given at the Helstrom Hist","count":1}
 {"place_id":"helstrom","seq":20,"give_kind_id":"communion","detail":"the Hist's communion: Breath of Spores (every foe within 15 feet held still for 5 seconds), given once by Taleeka-Ma for a deed: Veeskhleel took a clutch from the egg-pool; take it back from their forest camp, by force or unseen, and lay it in the pool","count":1}
 {"place_id":"helstrom","seq":21,"give_kind_id":"trainer","detail":"Journeyman Speech (an elder of the assembly, on her bench in the Xanmeer's hall)","count":1}
 {"place_id":"helstrom","seq":22,"give_kind_id":"trader-general","detail":"offerings for the Hist and the Root Talk's lore book (the pilgrim guide's stand in the Xanmeer's Lamp Walk)","count":1}
@@ -487,9 +487,9 @@
 {"place_id":"jal-veesa","seq":5,"give_kind_id":"fishing","detail":"the weir channels: eels and gar","count":1}
 {"place_id":"jal-veesa","seq":6,"give_kind_id":"cooking-pot","detail":"at the fish racks","count":1}
 {"place_id":"jal-veesa","seq":7,"give_kind_id":"tanning-rack","detail":"on the deck by Kuxan-Deel's house, south of the Hist","count":1}
-{"place_id":"jal-veesa","seq":8,"give_kind_id":"shrine-blessing","detail":"the Hist's sap pool: a blessing of waterbreathing from the tree-minder, and for an Argonian, who already breathes water, a blessing of resist poison","count":1}
+{"place_id":"jal-veesa","seq":8,"give_kind_id":"shrine-blessing","detail":"the tree-minder's blessing of waterbreathing at the Hist's sap pool, or for an Argonian, who already breathes water, a blessing of resist poison","count":1}
 {"place_id":"jal-veesa","seq":9,"give_kind_id":"trader-spells","detail":"the weir-warden: Water and Cure spells to Apprentice","count":1}
-{"place_id":"jal-veesa","seq":10,"give_kind_id":"communion","detail":"the Hist's communion: Cleanse (for 60 seconds no poison or disease takes hold, and the magic on you is dispelled), given once by Weeltul for a deed: once the main quest has healed the tree, take Sithis' beard from Reed-Sill Weir over the crocodile's shallows, from under its nose or by killing it","count":1}
+{"place_id":"jal-veesa","seq":10,"give_kind_id":"communion","detail":"the Hist's communion of Cleanse (for 60 seconds poison and disease have no effect, and the magic on the bearer is dispelled), given once by Weeltul for a deed. Once the tree is healed in the main quest, the deed is to take Sithis' beard from Reed-Sill Weir over the crocodile's shallows, from under its nose or by killing it","count":1}
 {"place_id":"jarecai","seq":0,"give_kind_id":"boat-stop","detail":"a raft-master at the river landing","count":1}
 {"place_id":"jarecai","seq":1,"give_kind_id":"trader-blacksmith","detail":"a Mine-Burner smith selling salvaged mine iron, steel and hide armour","count":1}
 {"place_id":"jarecai","seq":2,"give_kind_id":"forge","detail":"the smith's forge and anvil","count":1}
