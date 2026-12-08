@@ -1365,3 +1365,13 @@ def test_a_place_job_is_not_waited_for_while_the_run_holds_the_world(monkeypatch
     """Place jobs read the world under its lock: while the run holds it alone, one still running waits on the lock."""
     monkeypatch.setattr(R, "WORLD_HELD", [True])
     assert R.others_running() == []          # a place check or the database's build waiting on the lock is not waited for
+
+
+def test_a_lanes_tool_in_its_own_tree_is_not_waited_for(tmp_path):
+    proc = tmp_path / "123"
+    proc.mkdir()
+    (proc / "cwd").symlink_to(tmp_path)
+    assert not R.in_main_tree(proc)
+    (proc / "cwd").unlink()
+    (proc / "cwd").symlink_to(R.REPO)
+    assert R.in_main_tree(proc)

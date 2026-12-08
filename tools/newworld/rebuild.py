@@ -1170,6 +1170,16 @@ def mem_available_gb() -> float:
 WORLD_HELD = [False]     # this run holds the world lock alone (held_world)
 
 
+def in_main_tree(proc: Path) -> bool:
+    """Whether a process works in this main tree: a lane's tool in its own worktree writes that tree's out/, never the
+    main tree's (a database build in a lane is no writer of the world)."""
+    try:
+        cwd = Path(os.readlink(proc / "cwd")).resolve()
+    except OSError:
+        return True
+    return cwd == REPO.resolve() or REPO.resolve() in cwd.parents
+
+
 def others_running() -> list[str]:
     """Other writers of out/: a place build, a studio finalise, a stage tool or another rebuild, outside this
     process's own group. While this run holds the world lock alone there are none to wait for: every heavy job (a
@@ -1187,7 +1197,7 @@ def others_running() -> list[str]:
         try:
             cmd = (d / "cmdline").read_bytes().replace(b"\0", b" ").decode(errors="replace").strip()
             if cmd and BUSY.search(cmd) and os.getpgid(int(d.name)) != mine and "job_guard.sh" not in cmd \
-                    and not re.search(r"tools[./]places", cmd):
+                    and not re.search(r"tools[./]places", cmd) and in_main_tree(d):
                 hits.append(f"pid {d.name}: {cmd[:110]}")
         except (OSError, ValueError):
             continue
