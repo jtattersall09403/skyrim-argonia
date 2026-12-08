@@ -44,7 +44,7 @@ The owner's rulings: at every tick, and before any brief or order that changes h
 `rulings-reader` agent with the order's text and read what it returns before sending.
 
 The owner's issues: run `python3 tooling/owner_inbox.py --items`; confirm on its issue each item that landed since
-the last tick (`--confirm`), and post `--status N` on an issue whose items are long in work.
+the last tick (`--confirm`). No status comments: he does not read them (owner, 2026-12-08).
 
 The big picture, at every tick, beside each lane's current work: is the whole job moving forward or going in slow
 circles? Run `python3 -m tools.ingame.faults churn`: per place and round, how many cures held, how many reopened,

@@ -75,7 +75,6 @@ PARTS = {
 }
 READ_MARK = pathlib.Path.home() / ".argonia" / "state" / "inbox-read"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-STATUS_HOURS = 4   # an issue with items in work gets a status comment at least this often
 STATES = ("open", "doing", "done", "merged", "dropped")
 SETTLED = ("done", "merged", "dropped")   # no longer work: never listed as left, never holding an issue open
 MARK_RE = re.compile(r"^\s*([-*•#]|\d+[.)])\s")
@@ -366,15 +365,10 @@ def pending():
 
 
 def ledger_faults(rows, at=None):
-    """Done items with no confirming comment, and issues with items in work and no status for STATUS_HOURS."""
+    """Done items with no confirming comment. No status comment is ever asked for (owner, 2026-12-08)."""
     at = at or now()
-    cut = (datetime.datetime.strptime(at, "%Y-%m-%dT%H:%M:%SZ") - datetime.timedelta(hours=STATUS_HOURS)) \
-        .strftime("%Y-%m-%dT%H:%M:%SZ")
     out = [f"#{r['issue']} item {r['k']} is done ({r.get('commit') or 'no commit'}) but not confirmed on the issue: "
            f"--confirm {r['issue']} --item {r['k']}" for r in items_of(rows) if r["state"] == "done" and not r.get("confirm")]
-    for issue in sorted({r["issue"] for r in items_of(rows) if r["state"] == "doing"}):
-        if last_touch(rows, issue) < cut:
-            out.append(f"#{issue} has items in work and no status comment for {STATUS_HOURS} hours: --status {issue}")
     return out
 
 

@@ -185,10 +185,7 @@ def test_ledger_faults_unconfirmed_and_stale_status(hub, monkeypatch):
     add(monkeypatch, issue=94, cid=9401, text="emblems", state="doing")
     faults = oi.ledger_faults(oi.load())
     assert any("#108 item 1 is done" in f for f in faults)
-    assert any("#94 has items in work" in f for f in faults)
-    rows = oi.load()
-    oi.touch(rows, 94, "status")
-    assert not any("#94" in f for f in oi.ledger_faults(rows))
+    assert not any("#94" in f for f in faults)   # no status comment is ever asked for
 
 
 def test_hook_reports_ledger_faults(hub, monkeypatch, tmp_path, capsys):
