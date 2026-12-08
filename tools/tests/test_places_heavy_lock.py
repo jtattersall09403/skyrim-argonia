@@ -503,3 +503,17 @@ def test_the_status_of_05_30_clears(tmp_path, monkeypatch):
     assert not HL._fits(tmp_path, "place check helstrom")[0]      # 9.7 - 3.0 - 1.0 = 5.7 free
     monkeypatch.setattr(HL, "tree_rss", lambda pid: 4.0 * HL.GB if pid == 77 else 0.0)
     assert HL._fits(tmp_path, "place check helstrom", pid=77)[0]   # it holds 4.0 already: 5.1 more fits
+
+
+def test_an_unmeasured_small_place_is_never_charged_the_largest_towns_step(tmp_path, monkeypatch):
+    """2026-12-08 05:40: a place check of an outpost and a camp was still charged 9.1 GB: the class fallback ran only
+    for kinds of more than three words, and a camp with no camp measured took Helstrom's."""
+    from tools.places import heavy_lock as HL
+    monkeypatch.setattr(HL, "known_places", lambda: {"helstrom", "jal-veesa", "outpost-m6-m66", "outpost-m13-m65",
+                                                     "tribal-camp-m2-m68"})
+    HL.record(tmp_path, "place check helstrom", 7.5 * HL.GB)
+    HL.record(tmp_path, "place check jal-veesa", 1.7 * HL.GB)
+    HL.record(tmp_path, "place check outpost-m6-m66", 1.2 * HL.GB)
+    assert abs(HL.estimate(tmp_path, "place check outpost-m13-m65") / HL.GB - 1.2) < 0.01        # its class
+    assert abs(HL.estimate(tmp_path, "place check tribal-camp-m2-m68") / HL.GB - 1.7) < 0.01     # the middle place
+    assert abs(HL.estimate(tmp_path, "place check outpost-m13-m65 tribal-camp-m2-m68") / HL.GB - 2.9) < 0.01

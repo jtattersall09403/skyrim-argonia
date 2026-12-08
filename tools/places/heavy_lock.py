@@ -203,10 +203,17 @@ def _estimate(d: Path, kind: str) -> float | None:
     words = kind.split()
     # a kind not yet measured: the same step at a place of the same class first (outposts by outposts), then the same
     # step anywhere, then its verb, then its family
-    same_class = [m for k, m in top.items() if k.split()[:-1] == words[:-1] and len(words) > 3
-                  and place_class(k.split()[-1]) == place_class(words[-1])]
-    if same_class:
-        return max(same_class) * GB
+    places = known_places()
+    if words and words[-1] in places:
+        step = words[:-1]
+        # the same step at single places (never a step over several, nor one named with an option's path)
+        single = {k.split()[-1]: m for k, m in top.items() if k.split()[:-1] == step and k.split()[-1] in places}
+        same_class = [m for pid, m in single.items() if place_class(pid) == place_class(words[-1])]
+        if same_class:
+            return max(same_class) * GB
+        if single:   # no place of its class measured yet: the step's middle place, never the largest town's
+            vals = sorted(single.values())
+            return vals[len(vals) // 2] * GB
     family = next(([m for k, m in top.items() if k.split()[:n] == words[:n]] for n in (3, 2, 1)
                    if any(k.split()[:n] == words[:n] for k in top)), [])
     if family or top:
