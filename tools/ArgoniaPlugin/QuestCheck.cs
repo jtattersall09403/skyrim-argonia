@@ -578,6 +578,7 @@ static partial class QuestCheck
         var fails = All(m);
         Survey.Lap("checks");
         fails.AddRange(FormLoadAndRun(mods, out var forms));
+        Survey.Lap("form load and run");
         fails.AddRange(HostileRings(mods[^1]));
         fails.AddRange(ForeignLaw(mods));
         Survey.Lap("form checks");
@@ -595,11 +596,14 @@ static partial class QuestCheck
         {
             // each failure printed as found (the lines above were printed before these were added)
             var late = new List<string>(Shutdown(mods, plan));
+            Survey.Lap("shutdown");
             late.AddRange(MagicPatch(mods));
+            Survey.Lap("magic patch");
             foreach (var f in late) Console.WriteLine(f);
             fails.AddRange(late);
             // no Skyrim line reaches one of our people by who they are or where they stand: read once, with the quests
             if (Path.GetFileName(esp).Equals("ArgoniaQuests.esp", StringComparison.OrdinalIgnoreCase)) fails.AddRange(VanillaTalk.Faults(mods));
+            Survey.Lap("vanilla talk");
         }
         if (forms == 0 && n == 0)
         {

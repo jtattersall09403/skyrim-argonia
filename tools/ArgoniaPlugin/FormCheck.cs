@@ -181,11 +181,12 @@ static partial class QuestCheck
     static List<string> FormLoadAndRun(List<ISkyrimModGetter> mods, out int quests)
     {
         var mine = mods[^1];
-        var placed = Survey.Winners<IPlacedGetter>(mods);
+        var placed = Survey.Placed(mods);   // the winners' table: a ref is read from its cell when asked for, never all held
         var packs = Survey.Winners<IPackageGetter>(mods);
         var npcs = Survey.Winners<INpcGetter>(mods);
         var spells = Survey.Winners<ISpellGetter>(mods);
         var mgefs = Survey.Winners<IMagicEffectGetter>(mods);
+        Survey.Lap("form: winners");
         var fails = new List<string>(); quests = 0; var fqs = new List<FQ>();
         foreach (var q in mine.Quests.Where(q => IsFormBuilt(q, mine.ModKey)))
         {
@@ -246,6 +247,7 @@ static partial class QuestCheck
                         .Select(c => c.Data.GetType().Name.Replace("BinaryOverlay", "").Replace("ConditionData", "")).Where(QuestStateFns.Contains).Distinct().ToList();
             fqs.Add(fq);
         }
+        Survey.Lap("form: quests");
         SetStartOn(fqs);
         foreach (var fq in fqs) fails.AddRange(FormRules(fq));
         // mortal, over the whole plugin

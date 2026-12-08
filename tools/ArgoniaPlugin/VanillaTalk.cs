@@ -75,18 +75,35 @@ static class VanillaTalk
     {
         var cache = mods.ToImmutableLinkCache();
         bool Ours(ModKey k) => k.FileName.String.StartsWith("Argonia", StringComparison.OrdinalIgnoreCase);
-        string Ed(FormKey k) => cache.TryResolve<IMajorRecordGetter>(k, out var r) ? (r.EditorID ?? k.ToString()) : k.ToString();
+        // an editor id is read by the record table, one table per type asked for: the link cache's untyped lookup indexes every record of the load order
+        var table = Survey.Records(mods.ToList());
+        string Ed(FormKey k) => table.GetValueOrDefault(k) is { } r ? (r.EditorID ?? k.ToString()) : k.ToString();
 
         // our people: each NPC base of ours with a placed ref in one of our plugins, where that ref stands
         people = [];
         var seen = new HashSet<FormKey>();
+        // the winning copy of each cell of ours, and its worldspace, from our plugins' own groups: the link cache would index every
+        // cell of the load order to answer (our plugins come last, so our last copy of a cell wins)
+        var ourCell = new Dictionary<FormKey, (ICellGetter rec, FormKey world)>();
+        foreach (var m in mods.Where(m => Ours(m.ModKey)))
+        {
+            foreach (var b in m.Cells.Records) foreach (var sb in b.SubBlocks) foreach (var c in sb.Cells) ourCell[c.FormKey] = (c, FormKey.Null);
+            foreach (var w in m.Worldspaces)
+            {
+                if (w.TopCell is { } tc) ourCell[tc.FormKey] = (tc, w.FormKey);
+                foreach (var b in w.SubCells) foreach (var sb in b.Items) foreach (var c in sb.Items) ourCell[c.FormKey] = (c, w.FormKey);
+            }
+        }
+        var cn = 0;
         foreach (var m in mods.Where(m => Ours(m.ModKey)))
             foreach (var cell in m.EnumerateMajorRecords<ICellGetter>())
             {
-                if (!cache.TryResolve<ICellGetter>(cell.FormKey, out var wc)) continue;
+                if (++cn % 3000 == 1) Survey.Lap($"vt: cell {cn} of {m.ModKey}");
+                // a cell with no person of ours still to describe is never resolved: each resolve reads the winning cell with its refs
+                if (!cell.Temporary.Concat(cell.Persistent).OfType<IPlacedNpcGetter>().Any(r => Ours(r.FormKey.ModKey) && !seen.Contains(r.Base.FormKey))) continue;
+                if (!ourCell.TryGetValue(cell.FormKey, out var won)) continue;
+                var wc = won.rec; var world = won.world;
                 var interior = wc.Flags.HasFlag(Cell.Flag.IsInteriorCell);
-                FormKey world = FormKey.Null;
-                foreach (var ctx in cache.ResolveAllSimpleContexts<ICellGetter>(cell.FormKey)) { if (ctx.Parent?.Record is IWorldspaceGetter ws) { world = ws.FormKey; break; } }
                 var loc = wc.Location.FormKey;
                 if (loc.IsNull && !world.IsNull && cache.TryResolve<IWorldspaceGetter>(world, out var w0)) loc = w0.Location.FormKey;
                 var locs = new List<FormKey>(); var kws = new HashSet<FormKey>();
@@ -102,11 +119,13 @@ static class VanillaTalk
                 }
             }
 
+        Survey.Lap("vt: people");
         // the quests that still run: a master's or a mod's quest whose winning record starts with the game
         var running = new Dictionary<FormKey, IQuestGetter>();
         foreach (var q in mods.SelectMany(m => m.Quests).Select(q => q.FormKey).Distinct())
             if (!Ours(q.ModKey) && cache.TryResolve<IQuestGetter>(q, out var w) && w.Flags.HasFlag(Quest.Flag.StartGameEnabled)) running[q] = w;
 
+        Survey.Lap("vt: running quests");
         if (Environment.GetEnvironmentVariable("VT_WHO") is { } who)
         {
             foreach (var p in people.Where(p => p.Name.Contains(who)))
@@ -114,25 +133,38 @@ static class VanillaTalk
             foreach (var q in mods.SelectMany(m => m.Quests).Where(q => (q.EditorID ?? "").Contains(Environment.GetEnvironmentVariable("VT_QUEST") ?? "Orc")).Select(q => q.FormKey).Distinct())
                 if (cache.TryResolve<IQuestGetter>(q, out var w)) Console.Error.WriteLine($"quest {w.EditorID} sge={w.Flags.HasFlag(Quest.Flag.StartGameEnabled)} running={running.ContainsKey(q)} dialogconds={w.DialogConditions.Count}: {string.Join(" ", w.DialogConditions.Select(c => c.Data.Function + "(" + Ed(Link(c.Data)) + ")" + c.CompareOperator + (c is IConditionFloatGetter f ? f.ComparisonValue : 0) + (c.Flags.HasFlag(Condition.Flag.OR) ? " OR" : "")))}");
         }
-        var leaks = new List<Leak>(); var barks = new List<Leak>();
-        foreach (var topicKey in mods.Where(m => !Ours(m.ModKey)).SelectMany(m => m.DialogTopics).Select(t => t.FormKey).Distinct())
-        {
-            if (!cache.TryResolve<IDialogTopicGetter>(topicKey, out var t) || !running.TryGetValue(t.Quest.FormKey, out var quest)) continue;
-            foreach (var info in t.Responses)
+        // each topic's winner is read from the plugin that holds it (the last plugin of the load order to carry its key) and
+        // judged there, never resolved through the link cache, which would hold every topic of the load order at once;
+        // the rows come out in the order the topics first appear, as they always have
+        var order = mods.Where(m => !Ours(m.ModKey)).SelectMany(m => m.DialogTopics).Select(t => t.FormKey).Distinct().ToList();
+        Survey.Lap("vt: topic keys");
+        var wanted = order.ToHashSet();
+        var done = new Dictionary<FormKey, (List<Leak> leaks, List<Leak> barks)>();
+        foreach (var m in mods.Reverse())
+            foreach (var t in m.DialogTopics)
             {
-                var text = Str(() => string.Join(" ", info.Responses.Select(r => r.Text?.String ?? "")).Trim());
-                var prompt = Str(() => info.Prompt?.String ?? "");
-                var conds = quest.DialogConditions.Concat(info.Conditions).ToList();
-                foreach (var p in people)
+                if (!wanted.Remove(t.FormKey)) continue;   // another plugin's copy won, or no plugin of the game's holds it
+                if (done.Count % 4000 == 0) Survey.Lap($"vt: topics {done.Count}");
+                var tl = new List<Leak>(); var tb = new List<Leak>();
+                done[t.FormKey] = (tl, tb);
+                if (!running.TryGetValue(t.Quest.FormKey, out var quest)) continue;
+                foreach (var info in t.Responses)
                 {
-                    var why = new List<string>();
-                    if (Eval(conds, p, cache, Ed, why, quest) == Tri.F) continue;
-                    var row = new Leak(quest.EditorID ?? quest.FormKey.ToString(), t.EditorID ?? (t.Name?.String ?? t.FormKey.ToString()), info.FormKey.ToString(),
-                        (prompt.Length > 0 ? $"[{prompt}] " : "") + text, p.Name, string.Join("; ", why));
-                    if (why.Count > 0) leaks.Add(row); else if (keepBarks) barks.Add(row);
+                    var text = Str(() => string.Join(" ", info.Responses.Select(r => r.Text?.String ?? "")).Trim());
+                    var prompt = Str(() => info.Prompt?.String ?? "");
+                    var conds = quest.DialogConditions.Concat(info.Conditions).ToList();
+                    foreach (var p in people)
+                    {
+                        var why = new List<string>();
+                        if (Eval(conds, p, cache, Ed, why, quest) == Tri.F) continue;
+                        var row = new Leak(quest.EditorID ?? quest.FormKey.ToString(), t.EditorID ?? (t.Name?.String ?? t.FormKey.ToString()), info.FormKey.ToString(),
+                            (prompt.Length > 0 ? $"[{prompt}] " : "") + text, p.Name, string.Join("; ", why));
+                        if (why.Count > 0) tl.Add(row); else if (keepBarks) tb.Add(row);
+                    }
                 }
             }
-        }
+        var leaks = new List<Leak>(); var barks = new List<Leak>();
+        foreach (var k in order) if (done.TryGetValue(k, out var d)) { leaks.AddRange(d.leaks); barks.AddRange(d.barks); }
         return (leaks, barks);
     }
 
