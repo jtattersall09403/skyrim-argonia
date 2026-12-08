@@ -1578,8 +1578,19 @@ def scale_allowed(sc, r: dict, s: float) -> None:
         raise ValueError(f"{r['id']} ({p.get('edid')}) at scale {s}: {bad[0]['rule']}")
 
 
+def _filed(r):
+    """The row as the place files hold it: its filed position, no scene-only keys."""
+    out = {k: copy.deepcopy(v) for k, v in r.items() if k != "_filed_pos"}
+    if r.get("_filed_pos"):
+        out["pos"] = list(r["_filed_pos"])
+    return out
+
+
 def _pose(r):
-    return copy.deepcopy({"pos": r["pos"], "rot": r.get("rot") or [0, 0, 0], "scale": r.get("scale", 1), "seat": r.get("seat")})
+    """A row's pose as the place files hold it (an op's `before` must match them): its filed position, not the
+    position the scene seated it at."""
+    return copy.deepcopy({"pos": r.get("_filed_pos") or r["pos"], "rot": r.get("rot") or [0, 0, 0],
+                          "scale": r.get("scale", 1), "seat": r.get("seat")})
 
 
 def _move_op(r, after):
@@ -1692,7 +1703,7 @@ def _hand(sc, verb, args, sess) -> list[dict]:
     if verb == "swap":
         return _swap(sc, rows, pos, o, sess)
     if verb == "delete":
-        return [{"op": "ref.remove", "space": "exterior", "id": r["id"], "call": "fault", "before": copy.deepcopy(r)} for r in rows]
+        return [{"op": "ref.remove", "space": "exterior", "id": r["id"], "call": "fault", "before": _filed(r)} for r in rows]
     if verb == "duplicate":   # each copy its own seat where it stands and its own reason
         why = str(o.get("why") or "").strip()
         if not why:
@@ -1749,7 +1760,9 @@ def _swap(sc, rows, pos, o, sess) -> list[dict]:
     for r in rows:
         nr = dict(copy.deepcopy(r), base=new_base, why=why, swapped_from=r.get("swapped_from") or r["base"])
         dz, fp = hands.reseat_dz(sc, r, nr)
-        nr["pos"] = [r["pos"][0], r["pos"][1], round(r["pos"][2] + dz, 3)]
+        filed = r.get("_filed_pos") or r["pos"]     # the op names the position the place files hold
+        r = dict(r, pos=filed)
+        nr["pos"] = [filed[0], filed[1], round(filed[2] + dz, 3)]
         if (nr.get("seat") or {}).get("mode", "free") != "free":
             nr["seat"] = dict(nr["seat"], dz=round(float(nr["seat"].get("dz", 0.0)) + dz, 3))
         keys = ("base", "pos", "seat", "why", "swapped_from")
@@ -1912,8 +1925,8 @@ def restoredoor_ops(sc, pos: list[str], o: dict) -> list[dict]:
 
 def fitleaf_ops(sc, pos: list[str], o: dict) -> list[dict]:
     """`fitleaf <door id> <leaf base> --scale s --why "<why>"`: a held leaf put in a door's opening at the scale the
-    place-doors table gives for that opening's kind, then seated as `seatdoor` seats one (its foot on the floor, its face
-    on the wall, its middle on the opening's middle), as one ref.move: the row keeps its id, its pair, its room and its
+    place-doors table gives for that opening's kind, in the plane the door stood in (its frame's), moved along the wall
+    to the opening's middle and onto the floor, as one ref.move: the row keeps its id, its pair, its room and its
     arrival. Used on one door with a look after it."""
     from tools.places.draft import doors as doors_mod
     why = str(o.get("why") or "").strip()
@@ -1931,9 +1944,12 @@ def fitleaf_ops(sc, pos: list[str], o: dict) -> list[dict]:
     if sc.piece({"id": "_", "base": pos[1], "pos": [0, 0, 0]}).get("missing"):
         raise ValueError(f"{pos[1]} is not in the catalogue")
     m = doors_mod.measure(cand, [cand if r is d else r for r in rows], sc.bases, sc.ground)
-    mv = doors_mod.seat_shift(m) if m else None
-    if mv is None:
-        raise ValueError(f"{d['id']}: no building found beside the door to seat the leaf in")
+    if m is None or "_pose" not in m:
+        raise ValueError(f"{d['id']}: the leaf {pos[1]} has no mesh to fit")
+    # in the plane the door stood in (its frame's): along the wall to the opening's middle, and onto the floor
+    yaw = m["_pose"]["yaw"]
+    du, dz = float(m.get("open_mid") or 0.0), -float(m.get("sill") or 0.0)
+    mv = [round(du * math.cos(yaw), 2), round(du * math.sin(yaw), 2), round(dz, 2)]
     keys = ("base", "pos", "rot", "scale", "seat", "why", "swapped_from")
     after = dict(copy.deepcopy(raw), base=pos[1], scale=float(o["scale"]), why=why, seat={"mode": "free"},
                  swapped_from=raw.get("swapped_from") or raw.get("base"),

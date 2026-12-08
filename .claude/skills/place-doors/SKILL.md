@@ -95,6 +95,11 @@ corners 16 open (a round leaf in a square opening), King of the Murkmire's squar
 the one held leaf that fits (Hearthfire's HHDoor02 at 0.87: overlap 0.99, crossing 6, gap 6) is a homestead plank
 door of Skyrim's. Which of these, or a new leaf, is the owner's call.
 
+A leaf that fills the frame its house ships is held to that frame, not to the town door's height: it stands at least a
+person's height and 8 (136); a leaf in no frame of its own is held to Skyrim's own range (its smallest upright load
+leaf is Windhelm's, 168 tall). `fitleaf` keeps the leaf in the plane its door stood in (the frame's), and moves it
+only along the wall to the opening's middle and down or up to the floor.
+
 ## An added door
 
 A door added where no source leaf can serve (a building from a second source, a kit room's way in, a back door, an

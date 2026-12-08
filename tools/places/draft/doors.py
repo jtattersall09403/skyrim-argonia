@@ -51,6 +51,8 @@ PERSON_W = 48.0       # the player's body across the shoulders
 APPROACH = 128.0      # the way to the door: this far out past the wall face
 HEIGHT_MIN, HEIGHT_MAX = 160.0, 232.0   # a door's leaf: the norm's 5th percentile to its tallest, less and plus 8
 WIDTH_MIN, WIDTH_MAX = 88.0, 208.0
+FILLED_MIN = PERSON_H + 8.0   # a leaf filling its own frame: taller than the player standing (Skyrim's smallest upright
+#                               load leaf is 168, Windhelm's WHDoor01; a smaller house's frame holds a smaller leaf)
 HEADROOM_MIN = 101.0  # the lowest built thing over the way in, above the floor: the norm's 5th percentile (109) less 8
 
 STEP_NEAR = 400.0     # a loose piece this near may be the step a door is entered from
@@ -649,7 +651,10 @@ def findings(m: dict, ol: dict | None = None) -> list[str]:
         out.append(f"sill {m['sill']:.0f} above the floor (limit {SILL_MAX:.0f})")
     if (m.get("sill") or 0) < -SUNK_MAX:
         out.append(f"sunk: its foot {-m['sill']:.0f} under the floor it is entered from (limit {SUNK_MAX:.0f})")
-    if m["height"] < HEIGHT_MIN or m["height"] > HEIGHT_MAX:
+    fills = ol is not None and not ol.get("thin_air") and (ol.get("gap_in") or 0) <= GAP_IN \
+        and (ol.get("cross_in") or 0) <= CROSS_IN and ol.get("gap") is not None
+    low = FILLED_MIN if fills else HEIGHT_MIN     # a leaf that fills the frame its house ships is held to the frame
+    if m["height"] < low or m["height"] > HEIGHT_MAX:
         out.append(f"door {m['height']:.0f} tall for a person {PERSON_H:.0f} tall (Skyrim's doors: {HEIGHT_MIN:.0f} to "
                    f"{HEIGHT_MAX:.0f})")
     if m["width"] < WIDTH_MIN or m["width"] > WIDTH_MAX:

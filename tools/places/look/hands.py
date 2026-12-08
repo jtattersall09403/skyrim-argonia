@@ -142,7 +142,8 @@ def duplicate_rows(sc, rows: list[dict], dx: float, dy: float, why: str, new_id)
     ids = {r["id"]: new_id(i) for i, r in enumerate(rows)}
     out = []
     for r in rows:
-        nr = {k: v for k, v in copy.deepcopy(r).items() if k not in ("src", "why", "why_tier", "tier", "need", "door")}
+        nr = {k: v for k, v in copy.deepcopy(r).items()
+              if k not in ("src", "why", "why_tier", "tier", "need", "door", "_filed_pos")}
         nr["id"] = ids[r["id"]]
         nr["pos"] = [round(r["pos"][0] + dx, 3), round(r["pos"][1] + dy, 3), r["pos"][2]]
         on = (r.get("seat") or {}).get("on")

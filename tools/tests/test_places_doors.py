@@ -337,3 +337,18 @@ def test_fitleaf_puts_a_held_leaf_in_the_opening_at_the_tables_scale():
     assert ops[0]["after"]["base"] == "door" and ops[0]["after"]["scale"] == 1.0
     refs[0].update({k: ops[0]["after"][k] for k in ("base", "pos", "scale", "seat")})
     assert found(refs) == ""
+
+
+def test_a_seated_doors_ops_name_the_position_the_place_files_hold():
+    """seatdoor, swap, scale and delete on a door seated `on` another piece: the scene seats it (its pos moves), but the
+    studio checks an op's `before` against the place files; the ops name the filed position (EditConflict before)."""
+    from types import SimpleNamespace
+
+    from tools.places.look import verbs
+    refs = place(dz=40)
+    refs[0]["_filed_pos"] = [0.0, 0.0, 33.0]      # the files hold 33; the scene seated it at 40
+    refs[0]["seat"] = {"mode": "on", "on": "f1", "dz": 33.0}
+    sc = SimpleNamespace(refs={r["id"]: r for r in refs}, bases=BASES, ground=None, space="exterior")
+    op = verbs.seatdoor_ops(sc, ["d1"], {"why": "on its floor"})[0]
+    assert op["before"]["pos"] == [0.0, 0.0, 33.0]
+    assert verbs._filed(refs[0])["pos"] == [0.0, 0.0, 33.0] and "_filed_pos" not in verbs._filed(refs[0])

@@ -221,6 +221,8 @@ class Scene:
         if self.ring:   # a source view shows the source as an ordinary game starts it (look/srcview.py)
             refs = starts_enabled(refs)
         fill_from_catalogue(self.bases, {r["base"] for r in refs})
+        for r in refs:          # the position the place files hold: an op's `before` names it, the studio checks it
+            r["_filed_pos"] = list(r.get("pos") or [])
         seat_all(refs, self.ground)
         self.refs = {r["id"]: r for r in refs}
         self.pieces = [p for p in (self.piece(r) for r in refs) if p]
