@@ -223,4 +223,7 @@ The rest rests on the read-back, the comparison and the paper runs.
 A change to a quest, a quest form, a line, a proving-ground station or the quest builder is finished only when `tooling/job_guard.sh run <name> -- tooling/check_my_quests.sh`, run in your own worktree, shows every row ok: each quest read back and matching its design, and every check of the set green. The run gives any new form ids in `newworld/story/quests/formids.json`:
 commit them with the change; main's test gives none. It reads Argonia.esp made from your tree's `plugin/` (it makes it
 when your tree has none or an older one): an Argonia.esp from before a change to `plugin/` would show quests it holds off
-as still starting with the game. The tests by kind of change are in docs/design/what-your-change-is-tested-on.md.
+as still starting with the game. Past the seed every check runs and marks its row, a red one included, so one run
+lists every red; read the whole table, never only its first red. A topic added to a person the quests also use (a
+name topic, a place's talk) leaves their openings and their links to the answers untouched: give it no fragment on
+an opening, or the speaks-first check goes red. The tests by kind of change are in docs/design/what-your-change-is-tested-on.md.

@@ -198,18 +198,20 @@ case "${1:-}" in
     [ "$seedrc" = 0 ] || { mark "" seed false; echo "quests: the seed failed or refused forms (above): fix each in its record"; exit 1; }
     mark "" seed true
     tool seq out/ArgoniaQuests.esp out/SEQ/ArgoniaQuests.seq
+    # from here every check runs and marks its row, a red one included, so one run lists every red (the shared test's
+    # table): only the seed above stops the run, since nothing after it has a plugin to read without it
+    set +e
+    ok=0
     tool talkreach out/ArgoniaQuests.esp --seq out/SEQ/ArgoniaQuests.seq | grep -E "^(FAIL|talkreach)"
-    [ "${PIPESTATUS[0]}" = 0 ] || { mark "" talk false; echo "quests: talk the engine would not offer (above)"; exit 1; }
-    mark "" talk true
+    [ "${PIPESTATUS[0]}" = 0 ] && mark "" talk true || { mark "" talk false; ok=1; echo "quests: talk the engine would not offer (above)"; }
     tool questform-read out/ArgoniaQuests.esp out/questform-nw-read "${lo[@]}" | grep -E "^FAIL|read back"
     for f in out/questform-nw/*.json; do
       q=$(basename -s .json "$f"); r="out/questform-nw-read/$q.json"
       if [ -f "$r" ]; then mark "$q" "read back" true; else mark "$q" "read back" false; fi
       if "$py" -m tools.questform diff "$f" "$r"; then mark "$q" "matches its design" true; else mark "$q" "matches its design" false; diffs=1; fi
     done
-    [ -z "${diffs:-}" ] || { echo "quests: the designed and built forms differ (above)"; exit 1; }
+    [ -z "${diffs:-}" ] || { echo "quests: the designed and built forms differ (above)"; ok=1; }
     "$py" -m tools.questform check out/questform-nw-read/*.json | grep -v ": passes$" || true
-    ok=0
     o=$ok; tool questcheck out/ArgoniaQuests.esp papyrus "${lo[@]}" | grep -E "^(FAIL|questcheck|mortal)" || ok=1
     [ "$ok" = "$o" ] && mark "" "quest records" true || mark "" "quest records" false
     o=$ok; tool placecheck out/ArgoniaQuests.esp "${lo[@]}" | grep -E "^ *(FAIL|placecheck)" || ok=1
@@ -231,7 +233,8 @@ case "${1:-}" in
     # every price a quest asks is within the gold the quests before it and its own stages give (tools/questform/startstate.py)
     "$py" -m tools.questform.startstate --check --forms out/questform-nw | grep -E "^ *(NO|start states)"
     [ "${PIPESTATUS[0]}" = 0 ] && mark "" "start states" true || { mark "" "start states" false; ok=1; }
-    [ "$ok" = 0 ] || { echo "quests: questcheck, placecheck, core holds, speaks-first, hostiles at switch-on, reach or start states failed (above)" >&2; exit 1; }
+    set -e
+    [ "$ok" = 0 ] || { echo "quests: talk, read-back, questcheck, placecheck, core holds, speaks-first, hostiles at switch-on, reach or start states failed (above)" >&2; exit 1; }
     # a clean seed and read-back: each quest built marks its step on the work dashboard
     "$py" tooling/work_status.py quests built $(basename -s .json -a out/questform-nw/*.json) \
       --evidence "plugin.sh quests: seeded, read back to zero, checked" || true ;;
