@@ -532,7 +532,8 @@ def _apply_one(files, op):
         rows[i].update(copy.deepcopy(op["after"]))
         if "unit" in op["after"] and op["after"]["unit"] is None:
             rows[i].pop("unit")   # null: the unit rule decides again (tools/places/studio/web/js/units.js)
-        _carry_arrival(files, rows[i], was, op["after"])
+        if not op.get("keep_arrival"):   # a leaf put back in its frame keeps the arrival it had (look restoredoor)
+            _carry_arrival(files, rows[i], was, op["after"])
         if _matches_source(files, op, rows[i]):
             rows.pop(i)   # back to its source pose: the override goes
     elif kind == "veg.clear":

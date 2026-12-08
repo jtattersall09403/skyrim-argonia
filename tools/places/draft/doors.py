@@ -1433,6 +1433,42 @@ def arrival_faults(place_id: str, places: Path | None = None, bundles: Path | No
             if i is not None and i not in homes:
                 out.append(f"door {did} (into {sp}): its arrival {[round(v) for v in at]} lands on an island of the room's "
                            f"walking mesh that holds none of its beds (a step or a ledge): set it on the room's floor")
+    return out + (arch_arrivals(*place_inputs(place_id, places, bundles)[:2]) if ext else [])
+
+
+def arch_arrivals(refs: list[dict], bases: dict) -> list[str]:
+    """A door's step-out point stands out in front of its frame, on the street, never inside the arch round it: the
+    walking mesh inside a vestibule's arch is cut off from the street's, so one stepping out there is stranded, and the
+    rooms the door leads to are cut off with it (a ruin door put back on a vestibule's back wall took its arrival into
+    the arch)."""
+    out = []
+    for d in refs:
+        arr = (d.get("door") or {}).get("arrival")
+        if d.get("kind") != "door" or d.get("removed") or not arr or not d.get("pos"):
+            continue
+        fr = frame_of(d, refs, bases)
+        got = _pose_pts(fr, bases.get(fr.get("base")) or {}) if fr else None
+        if got is None:
+            continue
+        n = np.subtract(arr[:2], d["pos"][:2])
+        if float(np.linalg.norm(n)) < 1:
+            continue
+        n = n / np.linalg.norm(n)
+        P = got[0]
+        # the frame's front, along the way out, over the opening's width only (its own walls either side)
+        z0 = float(arr[2])     # the arch's walls at a body's height, never a porch roof or eave over the step
+        side = (np.abs((P[:, 0] - d["pos"][0]) * -n[1] + (P[:, 1] - d["pos"][1]) * n[0]) < PERSON_W + 24) \
+            & (P[:, 2] > z0 + 16) & (P[:, 2] < z0 + PERSON_H)
+        if not side.any():
+            continue
+        front = float(((P[side, :2] - np.asarray(d["pos"][:2])) @ n).max())
+        ahead = float(np.dot(np.subtract(arr[:2], d["pos"][:2]), n))
+        from tools.places.reach import ACTOR_RADIUS   # a body standing there clears the frame
+        if ahead < front + ACTOR_RADIUS:
+            out.append(f"door {d['id']} (in exterior): its step-out point {[round(v) for v in arr]} stands "
+                       f"{front + ACTOR_RADIUS - ahead:.0f} short of clear of its frame (a body's radius out from its "
+                       f"front), in the arch whose walking mesh is apart from the street's: set it out on the street in "
+                       f"front of the frame (restoredoor keeps the arrival the door had)")
     return out
 
 def norm(bundle_ids: list[str]) -> list[dict]:

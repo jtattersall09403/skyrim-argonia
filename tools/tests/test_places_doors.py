@@ -525,3 +525,43 @@ def test_every_finding_about_an_owed_door_is_held_whichever_check_made_it():
 
     from tools.places.draft import check
     assert "owed_split(arrivals.faults" in inspect.getsource(check)
+
+
+def test_a_ruin_door_put_back_on_its_vestibules_back_wall_keeps_its_street_arrival():
+    """Helstrom's WAEX and ZQSM (2026-12-08): their maker's ruin door stands about 100 behind the doorway; carried
+    along, their arrival landed inside the arch, an island of the walking mesh, and their houses' rooms were cut off."""
+    from tools.places.edits import apply
+    from tools.places.look import verbs
+    for pos, arr, leaf in (([-83105.5, 73492.1, 182.787], [-83204.7, 73444.5, 192.79], [-83015.117, 73535.718, 191.169]),
+                           ([-86744.58, 73138.84, 200.16], [-86653.1, 73199.9, 210.16], [-86834.148, 73094.792, 192.023])):
+        d = {"id": "d", "kind": "door", "base": "a", "pos": pos, "rot": [0, 0, 1.0], "scale": 1.0, "seat": {"mode": "free"},
+             "door": {"to_space": "Room", "to_ref": "in", "arrival": arr}}
+        assert verbs.keeps_arrival(d, leaf)
+        files = {"place": {}, "clear": [], "land": [], "paths": [], "people": [],
+                 "spaces": {"exterior": {"space": None, "refs": [json.loads(json.dumps(d))]}}}
+        op = {"op": "ref.move", "n": 1, "space": "exterior", "id": "d", "call": "fault", "keep_arrival": True,
+              "before": {"pos": pos}, "after": {"pos": leaf}}
+        got = apply(files, [op])["spaces"]["exterior"]["refs"][0]
+        assert got["door"]["arrival"] == arr and got["pos"] == leaf
+    # a leaf brought out past its old arrival takes the arrival along
+    d = {"pos": [0, 0, 0], "door": {"arrival": [100, 0, 0]}}
+    assert not verbs.keeps_arrival(d, [80, 0, 0])
+
+
+def test_a_step_out_point_inside_its_frames_arch_fails_the_fast_check():
+    """A frame 100 deep round its leaf: an arrival 110 out from the leaf stands within a body of the frame's front."""
+    import numpy as np
+    frame = {"id": "f", "base": "arch", "kind": "building", "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1.0}
+    d = {"id": "d", "kind": "door", "base": "leaf", "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1.0,
+         "door": {"to_space": "Room", "arrival": [0, -110, 0]}}
+    pts = np.array([[x, y, z] for x in (-60, 60) for y in range(-98, 1, 7) for z in (20, 60, 100)], float)
+    import tools.places.draft.doors as D
+    orig = (D.frame_of, D._pose_pts)
+    try:
+        D.frame_of = lambda door, refs, bases: frame
+        D._pose_pts = lambda r, b: (pts, None)
+        assert D.arch_arrivals([d, frame], {}) and "short of clear" in D.arch_arrivals([d, frame], {})[0]
+        d["door"]["arrival"] = [0, -210, 0]
+        assert D.arch_arrivals([d, frame], {}) == []
+    finally:
+        D.frame_of, D._pose_pts = orig

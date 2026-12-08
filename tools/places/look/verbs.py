@@ -1933,8 +1933,30 @@ def restoredoor_ops(sc, pos: list[str], o: dict) -> list[dict]:
     # the leaf's look and pose only: its pair, room, lock, owner, name and marker stay ours (the edit carries its
     # arrival along the floor with it)
     after.pop("swapped_from", None)
-    return [{"op": "ref.move", "space": sc.space, "id": d["id"], "call": "fault",
-             "before": {k: copy.deepcopy(d.get(k)) for k in keys}, "after": {k: copy.deepcopy(after.get(k)) for k in keys}}]
+    op = {"op": "ref.move", "space": sc.space, "id": d["id"], "call": "fault",
+          "before": {k: copy.deepcopy(d.get(k)) for k in keys}, "after": {k: copy.deepcopy(after.get(k)) for k in keys}}
+    if keeps_arrival(d, leaf["pos"]):
+        op["keep_arrival"] = True
+    return [op]
+
+
+ARRIVAL_AHEAD = 48.0   # an arrival kept for a restored leaf stands at least this far out in front of it
+
+
+def keeps_arrival(d: dict, new_pos) -> bool:
+    """Whether a leaf put back in its frame keeps the arrival it had: when that arrival still stands out in front of
+    the leaf where it now stands (the leaf went back into its arch, as a ruin door on a vestibule's back wall), so the
+    one stepping out lands on the street's walking mesh as before, never inside the arch; a leaf brought out past its
+    old arrival takes it along instead."""
+    arr = (d.get("door") or {}).get("arrival")
+    if not arr or not d.get("pos"):
+        return False
+    out = [a - p for a, p in zip(arr[:2], d["pos"][:2])]
+    n = math.hypot(*out)
+    if n < 1:
+        return False
+    ahead = ((arr[0] - new_pos[0]) * out[0] + (arr[1] - new_pos[1]) * out[1]) / n
+    return ahead >= ARRIVAL_AHEAD
 
 
 def fitleaf_ops(sc, pos: list[str], o: dict) -> list[dict]:

@@ -307,7 +307,7 @@ export function applyOp(m, op) {
       const next = { ...r }, was = [...(r.pos || [])];
       for (const [k, v] of Object.entries(op.after)) next[k] = clone(v);
       if (next.unit === null) delete next.unit;   // null: the unit rule decides again (units.js)
-      carryArrival(m, next, was, op.after);
+      if (!op.keep_arrival) carryArrival(m, next, was, op.after);   // a leaf put back in its frame keeps its arrival
       if (matchesSource(m, sp, next)) s.refs.delete(op.id); else s.refs.set(op.id, next);
       break;
     }
