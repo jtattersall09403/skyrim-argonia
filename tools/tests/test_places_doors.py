@@ -468,3 +468,9 @@ def test_a_door_mesh_with_its_own_porch_is_its_own_eave():
     assert not any("above the eave" in f for f in doors.findings(m))
     m["at_source_size"] = False
     assert any("above the eave" in f for f in doors.findings(m))
+
+
+def test_the_cli_reads_an_owed_door_whose_id_has_spaces():
+    import inspect
+    assert "o[door_of(f)]" in inspect.getsource(doors.main)
+    assert doors.door_of("door King of the Murkmire.esp:00AF7B (in StewPot): x") == "King of the Murkmire.esp:00AF7B"

@@ -1457,7 +1457,7 @@ def main(argv=None) -> int:
         for f in fail:
             print(json.dumps({"place": pid, "finding": f, "owed": None}) if as_json else f"{pid} FAIL {f}")
         for f in held:
-            row = o[f.split()[1]]
+            row = o[door_of(f)]
             print(json.dumps({"place": pid, "finding": f, "owed": row}) if as_json
                   else f"{pid} owed to {row['fault']} ({row.get('cure')}): {f}")
         bad += len(fail)
