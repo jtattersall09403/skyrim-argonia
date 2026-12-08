@@ -41,17 +41,21 @@ static class PlaceCheck
         foreach (var r in results)
             Console.WriteLine($"  {(r.Fail != null ? "FAIL" : r.Warn ? "WARN" : "PASS")} {r.Where} {r.EditorId} ({r.Ref.IDString()}) at {r.At.X:F0},{r.At.Y:F0},{r.At.Z:F0}: {r.Fail ?? r.Detail}");
         var failed = results.Count(r => r.Fail != null);
+        Survey.Lap("placecheck: refs");
         Console.WriteLine($"placecheck: {results.Count} checked, {failed} failed, {results.Count(r => r.Warn)} warned (for the walk)");
         var models = Models(mods.Append(ours).ToList(), ours.ModKey, new Surface.Assets(paths));
         foreach (var r in models.Where(r => r.Fail != null)) Console.WriteLine($"  FAIL model {r.Where} {r.EditorId} ({r.Ref.IDString()}:{r.Ref.ModKey}): {r.Fail}");
+        Survey.Lap("placecheck: models");
         var mfailed = models.Count(r => r.Fail != null);
         Console.WriteLine($"placecheck models: {models.Count} checked ({models.Count(r => r.Ref.ModKey == ours.ModKey)} ours, {models.Count(r => r.Ref.ModKey != ours.ModKey)} hosts), {mfailed} failed");
         var inside = Inside(mods.Append(ours).ToList(), ours.ModKey, new Surface.Assets(paths));
         foreach (var r in inside.Where(r => r.Fail != null)) Console.WriteLine($"  FAIL inside {r.Where} {r.EditorId} ({r.Ref.IDString()}): {r.Fail}");
+        Survey.Lap("placecheck: inside");
         var ifailed = inside.Count(r => r.Fail != null);
         Console.WriteLine($"placecheck inside: {inside.Count} checked, {ifailed} failed");
         var nordic = NordicCheck(mods.Append(ours).ToList(), ours.ModKey);
         foreach (var r in nordic.Where(r => r.Fail != null)) Console.WriteLine($"  FAIL nordic {r.EditorId} ({r.Ref.IDString()}): {r.Fail}");
+        Survey.Lap("placecheck: nordic");
         var nfailed = nordic.Count(r => r.Fail != null);
         Console.WriteLine($"placecheck nordic: {nordic.Count} checked, {nfailed} failed");
         return failed + mfailed + ifailed + nfailed == 0 ? 0 : 1;
@@ -104,14 +108,14 @@ static class PlaceCheck
         Surface.Bases(all);
         var (types, bounds, containerModels) = BaseTypes(all);
         Surface.AddBases(containerModels);
-        var (refsIn, mine) = Winners(all, ours);
+        var (refsIn, mine, ourRec) = Snapshots(all, ours);
         var merchant = all.SelectMany(m => m.Factions).Select(f => f.MerchantContainer.FormKey).Where(k => !k.IsNull).ToHashSet();
         static P3Float[] Corners(IObjectBoundsGetter ob, float[] rot, P3Float at, float s) =>
             [.. new[] { ob.First.X, ob.Second.X }.SelectMany(x => new[] { ob.First.Y, ob.Second.Y }.SelectMany(y => new[] { ob.First.Z, ob.Second.Z }.Select(z => Surface.Add(at, Surface.Mul(rot, new P3Float(x, y, z), s)))))];
         var results = new List<Result>();
-        foreach (var (key, (space, where)) in mine.Where(e => e.Key.ModKey == ours).OrderBy(e => e.Value.where).ThenBy(e => refsIn[e.Value.space][e.Key].EditorID))
+        foreach (var (key, (space, where)) in mine.Where(e => e.Key.ModKey == ours).OrderBy(e => e.Value.where).ThenBy(e => ourRec[e.Key].EditorID))
         {
-            if (refsIn[space][key] is not IPlacedObjectGetter o || o.Placement is not { } pl) continue;
+            if (ourRec[key] is not IPlacedObjectGetter o || o.Placement is not { } pl) continue;
             if (merchant.Contains(key) || o.Primitive != null || SkipBase(types, o.Base.FormKey) || bounds.GetValueOrDefault(o.Base.FormKey) is not { } ob) continue;
             var s = o.Scale ?? 1; var rot = Surface.RefRot(pl.Rotation);
             var inv = new[] { rot[0], rot[3], rot[6], rot[1], rot[4], rot[7], rot[2], rot[5], rot[8] };
@@ -123,12 +127,13 @@ static class PlaceCheck
             float[] half = [(ob.Second.X - ob.First.X) / 2 - m, (ob.Second.Y - ob.First.Y) / 2 - m, (ob.Second.Z - ob.First.Z) / 2 - m];
             if (half.Any(h => h <= 0)) continue;
             (float depth, string name, FormKey id)? worst = null;
-            foreach (var other in refsIn[space].Values.OfType<IPlacedObjectGetter>())
+            foreach (var other in refsIn[space].Values.Where(v => v.Obj))
             {
-                if (other.FormKey == key || other.Placement is not { } op || (other.MajorRecordFlagsRaw & 0x800) != 0) continue;
-                if (types.GetValueOrDefault(other.Base.FormKey) is not ("STAT" or "MSTT" or "FURN" or "ACTI") || SkipBase(types, other.Base.FormKey)) continue;
-                if (Surface.Base(other.Base.FormKey) is not { } bs || bs.Model is not { } model || bs.ObjectBounds is not { } obo) continue;
-                var os = other.Scale ?? 1; var orot = Surface.RefRot(op.Rotation);
+                if (other.Key == key || !other.HasPl || (other.Flags & 0x800) != 0) continue;
+                var op = (Position: other.Pos, Rotation: other.Rot);
+                if (types.GetValueOrDefault(other.Base) is not ("STAT" or "MSTT" or "FURN" or "ACTI") || SkipBase(types, other.Base)) continue;
+                if (Surface.Base(other.Base) is not { } bs || bs.Model is not { } model || bs.ObjectBounds is not { } obo) continue;
+                var os = other.Scale; var orot = Surface.RefRot(op.Rotation);
                 var oc = Corners(obo, orot, op.Position, os);
                 if (oc.Max(c => c.X) < x0 || oc.Min(c => c.X) > x1 || oc.Max(c => c.Y) < y0 || oc.Min(c => c.Y) > y1 || oc.Max(c => c.Z) < z0 || oc.Min(c => c.Z) > z1) continue;
                 if (Surface.Mesh(assets, model) is not { } tris) continue;
@@ -143,7 +148,7 @@ static class PlaceCheck
                     var depth = MathF.Min(Ov(v => v.X, half[0] + m), MathF.Min(Ov(v => v.Y, half[1] + m), Ov(v => v.Z, half[2] + m))) * s;
                     best = MathF.Max(best, depth);
                 }
-                if (best > 0 && (worst == null || best > worst.Value.depth)) worst = (best, bs.EditorID ?? model, other.FormKey);
+                if (best > 0 && (worst == null || best > worst.Value.depth)) worst = (best, bs.EditorID ?? model, other.Key);
             }
             // bedded, not inside: a thing a little into the surface it rests or leans on (moss on a log, a scar on bark)
             // is as the seat keeps a hand-set spot (QuestForm.Seat, sunk up to SettleDrop); a thing swallowed reaches
@@ -203,11 +208,33 @@ static class PlaceCheck
         return (types, bounds, containerModels);
     }
 
-    // The winning refs of every world and interior cell (the last plugin's copy wins), and ours to check.
-    static (Dictionary<FormKey, Dictionary<FormKey, IPlacedGetter>> refsIn, Dictionary<FormKey, (FormKey space, string where)> mine) Winners(List<ISkyrimModGetter> all, ModKey ours)
+    /// What the inside and model checks read of a placed ref, as plain values: its base, where it stands and how it is turned and
+    /// scaled, its flags and editor id. A record of the load order is never held for them: its cell's bytes would be held with it.
+    sealed record Snap(FormKey Key, FormKey Base, bool Obj, bool HasPl, P3Float Pos, P3Float Rot, float Scale, int Flags, string? EdId, string Where)
     {
-        var refsIn = new Dictionary<FormKey, Dictionary<FormKey, IPlacedGetter>>();
+        public static Snap Of(IPlacedGetter r, string where)
+        {
+            var o = r as IPlacedObjectGetter; var pl = r.Placement;
+            return new Snap(r.FormKey, o?.Base.FormKey ?? FormKey.Null, o != null, pl != null, pl?.Position ?? new P3Float(), pl?.Rotation ?? new P3Float(), o?.Scale ?? 1, r.MajorRecordFlagsRaw, r.EditorID, where);
+        }
+    }
+
+    /// The winning refs of every world and interior cell our plugin places refs in (the last plugin's copy wins), as Snaps in the
+    /// order the winners were laid down, and ours to check (the records of ours, read from our own plugin). Another world or
+    /// cell holds none of ours, and no check here reads it.
+    static (Dictionary<FormKey, Dictionary<FormKey, Snap>> refsIn, Dictionary<FormKey, (FormKey space, string where)> mine, Dictionary<FormKey, IPlacedGetter> ourRec) Snapshots(List<ISkyrimModGetter> all, ModKey ours)
+    {
+        var spaces = new HashSet<FormKey>();
+        var mod = all.First(m => m.ModKey == ours);
+        foreach (var w in mod.Worldspaces)
+            if ((w.TopCell?.Persistent.Concat(w.TopCell.Temporary).Any(r => r.Placement != null && r.FormKey.ModKey == ours) ?? false)
+                || w.SubCells.SelectMany(b => b.Items).SelectMany(x => x.Items).Any(c => c.Persistent.Concat(c.Temporary).Any(r => r.Placement != null && r.FormKey.ModKey == ours)))
+                spaces.Add(w.FormKey);
+        foreach (var c in mod.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(x => x.Cells))
+            if (c.Persistent.Concat(c.Temporary).Any(r => r.Placement != null && r.FormKey.ModKey == ours)) spaces.Add(c.FormKey);
+        var refsIn = new Dictionary<FormKey, Dictionary<FormKey, Snap>>();
         var mine = new Dictionary<FormKey, (FormKey space, string where)>();
+        var ourRec = new Dictionary<FormKey, IPlacedGetter>();
         foreach (var m in all)
         {
             void Add(FormKey space, string where, IEnumerable<IPlacedGetter> rs)
@@ -216,18 +243,20 @@ static class PlaceCheck
                 foreach (var r in rs)
                 {
                     if ((r.MajorRecordFlagsRaw & 0x20) != 0) { d.Remove(r.FormKey); continue; } // deleted
-                    d[r.FormKey] = r;
-                    if (m.ModKey == ours && r.FormKey.ModKey == ours) mine[r.FormKey] = (space, where);
+                    d[r.FormKey] = Snap.Of(r, where);
+                    if (m.ModKey == ours && r.FormKey.ModKey == ours) { mine[r.FormKey] = (space, where); ourRec[r.FormKey] = r; }
                 }
             }
             foreach (var w in m.Worldspaces)
             {
+                if (!spaces.Contains(w.FormKey)) continue;
                 if (w.TopCell != null) Add(w.FormKey, w.EditorID ?? "", w.TopCell.Persistent.Concat(w.TopCell.Temporary));
                 foreach (var c in w.SubCells.SelectMany(b => b.Items).SelectMany(s => s.Items)) Add(w.FormKey, w.EditorID ?? "", c.Persistent.Concat(c.Temporary));
             }
-            foreach (var c in m.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(s => s.Cells)) Add(c.FormKey, c.EditorID ?? c.FormKey.ToString(), c.Persistent.Concat(c.Temporary));
+            foreach (var c in m.Cells.Records.SelectMany(b => b.SubBlocks).SelectMany(s => s.Cells))
+                if (spaces.Contains(c.FormKey)) Add(c.FormKey, c.EditorID ?? c.FormKey.ToString(), c.Persistent.Concat(c.Temporary));
         }
-        return (refsIn, mine);
+        return (refsIn, mine, ourRec);
     }
 
     // Seed's last step: every object of ours that fails rests on the surface the check measured (same x, y; z only).
@@ -555,7 +584,7 @@ static class PlaceCheck
             foreach (var r in m.EnumerateMajorRecords())
                 if (r is IModeledGetter md && r is not IPlacedGetter)
                     baseOf[r.FormKey] = (r.EditorID, md.Model?.File.DataRelativePath.Path, (r as IObjectBoundedGetter)?.ObjectBounds);
-        var spaces = new Dictionary<FormKey, (Dictionary<FormKey, (IPlacedObjectGetter r, string where)> objs, List<P3Float> ourAt)>();
+        var spaces = new Dictionary<FormKey, (Dictionary<FormKey, (Snap r, string where)> objs, List<P3Float> ourAt)>();
         foreach (var m in all)
         {
             void Add(FormKey space, string where, IEnumerable<IPlacedGetter> rs)
@@ -564,8 +593,8 @@ static class PlaceCheck
                 foreach (var r in rs)
                 {
                     if (r.FormKey.ModKey == ours && m.ModKey == ours && r.Placement != null) d.ourAt.Add(r.Placement.Position);
-                    if (r is not IPlacedObjectGetter o) continue;
-                    if ((r.MajorRecordFlagsRaw & 0x20) != 0) d.objs.Remove(r.FormKey); else d.objs[r.FormKey] = (o, where);
+                    if (r is not IPlacedObjectGetter) continue;
+                    if ((r.MajorRecordFlagsRaw & 0x20) != 0) d.objs.Remove(r.FormKey); else d.objs[r.FormKey] = (Snap.Of(r, where), where);
                 }
             }
             foreach (var w in m.Worldspaces)
@@ -588,11 +617,12 @@ static class PlaceCheck
             if (at.Count == 0) continue;
             foreach (var (r, where) in objs.Values)
             {
-                if (r.Placement is not { } pl || !baseOf.TryGetValue(r.Base.FormKey, out var b) || string.IsNullOrEmpty(b.Model)) continue;
-                if (r.FormKey.ModKey != ours)
+                if (!r.HasPl || !baseOf.TryGetValue(r.Base, out var b) || string.IsNullOrEmpty(b.Model)) continue;
+                var pl = (Position: r.Pos, Rotation: r.Rot);
+                if (r.Key.ModKey != ours)
                 {
-                    if ((r.MajorRecordFlagsRaw & 0x800) != 0 || b.Bounds is not { } ob) continue;
-                    var s = r.Scale ?? 1; var rot = Surface.RefRot(pl.Rotation);
+                    if ((r.Flags & 0x800) != 0 || b.Bounds is not { } ob) continue;
+                    var s = r.Scale; var rot = Surface.RefRot(pl.Rotation);
                     var inv = new[] { rot[0], rot[3], rot[6], rot[1], rot[4], rot[7], rot[2], rot[5], rot[8] };
                     bool Holds(P3Float p)
                     {
@@ -603,7 +633,7 @@ static class PlaceCheck
                     if (!at.Any(Holds)) continue;
                 }
                 var ok = Resolves(b.Model!);
-                results.Add(new Result(r.FormKey, where, b.EditorID ?? r.EditorID, pl.Position, ok ? null : $"model {b.Model} is in no archive or loose folder of the load order", b.Model!, null, false));
+                results.Add(new Result(r.Key, where, b.EditorID ?? r.EdId, pl.Position, ok ? null : $"model {b.Model} is in no archive or loose folder of the load order", b.Model!, null, false));
             }
         }
         return results;
