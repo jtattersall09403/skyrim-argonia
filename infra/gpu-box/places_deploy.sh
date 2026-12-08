@@ -79,6 +79,9 @@ if [ $preflight = 1 ]; then
   foreign=$(tree_foreign)
   [ -z "$foreign" ] || { echo "places game-files check refused: the tree is not its commit; commit or clear these first:" >&2; echo "$foreign" >&2; exit 1; }
   built_from=$(git rev-parse HEAD)   # the commit the build reads; the seal names it, whatever lands meanwhile
+  # the quests' verdicts are this run's: a run that stops before its quest step shows every quest check not reached,
+  # never an earlier run's verdicts as if this commit's (put back only when the quest step finds its inputs unchanged)
+  [ -f out/questform-nw-verdicts.jsonl ] && mv out/questform-nw-verdicts.jsonl out/questform-nw-verdicts.prev
 fi
 if [ $from_seal = 0 ]; then
 stale=$("$hs_py" -m tools.places refresh --dry-run | awk -F: '/: to refresh/{print $1}')
@@ -175,7 +178,9 @@ step "SKSE stage, papyrus, scenes"
 quests=out/ArgoniaQuests.esp; quests_seq=out/SEQ/ArgoniaQuests.seq; scenes_seq=out/SEQ/ArgoniaScenes.seq
 [ -f "$scenes_seq" ] || { echo "no $scenes_seq: plugin.sh scenes writes it (ARG_PlaceTalk is Start Game Enabled: no SEQ, no place talk)" >&2; exit 1; }
 quests_key=$(input_key "$esp" "$esm" "$argonia" "$scenes" "$quests" tools/questform/provingground/loadorder.py -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")
-if key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests kept"; else
+if key_fresh quests "$quests_key"; then echo "quests: inputs unchanged, $quests kept"
+  [ -f out/questform-nw-verdicts.prev ] && mv out/questform-nw-verdicts.prev out/questform-nw-verdicts.jsonl
+else
   FORMIDS_FROZEN=1 ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" ARGONIA_SCENES="$scenes" bash tools/ArgoniaPlugin/plugin.sh quests ${DEPLOY_QUESTS:-} \
     || { echo "places deploy refused: plugin.sh quests (above)" >&2; exit 1; }
   key_mark quests "$(input_key "$esp" "$esm" "$argonia" "$scenes" "$quests" tools/questform/provingground/loadorder.py -- newworld/story newworld/places tools/questform tools/ArgoniaPlugin papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")"

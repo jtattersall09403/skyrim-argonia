@@ -189,6 +189,7 @@ whatever is necessary, including overturning earlier rules."
 | 2026-12-05, stands (5648f779e, a877b2d0c) | **The game files check**: every build step on the game files machine, nothing sent; resumable, keyed by its inputs. | | |
 | 2026-12-06, stands (9fc421eae) | **The checked game files**: a green game files check's files kept with fingerprints; the update checks fingerprints only (0.9 s on 401 MB) and never rebuilds. | | |
 | 2026-12-06, the same day | Fixes as each failed: a set of checked game files is only of a commit (a lane's half-edited files had blocked it, 9b8915c9b); it carries Argonia.esp (0ade7dced); it holds every face (one held none for 132 people, and its copy failed half-way, 98f1e3fd4). | Six checked game files were made that day and none was copied onto the play machine whole: a new checked game files followed each landing. | checking and saving a build when a walk needs it (below) |
+| 2026-12-08, stands | **The game files check shows only its own quest verdicts**: a check that stops before its quest step shows every quest check not reached; an earlier run's verdicts come back only when the quest step finds its inputs unchanged. | The shared test at 4bd3d54ec and e904865a6 stopped on Helstrom's people and showed the quests of an earlier run as green, with the new start states row "not reached" beside them: a table that judged an older build. | |
 
 ### Copying onto the play machine on the play machine
 
