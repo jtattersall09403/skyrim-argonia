@@ -1,0 +1,217 @@
+{
+ "save_id": "agent-20261208T123738",
+ "place_id": "helstrom",
+ "name": "Helstrom: the Trappers chimney raised with its house, the drum and a pot off the walks, two feet met by the ground",
+ "at": "2026-12-08T12:37:38Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK003FLUSH",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -74335.83,
+     75536.92,
+     617.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -74335.83,
+     75536.92,
+     669.93
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.9,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T12:37:38Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK116PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -81938.7,
+     62339.1,
+     161.645
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.72271
+    ],
+    "scale": 1.79,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -81898.7,
+     62259.1,
+     161.645
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.72271
+    ],
+    "scale": 1.79,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T12:37:38Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK799PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -66210.0,
+     74250.0,
+     160.919
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -66180.0,
+     74356.0,
+     160.919
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.69813
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T12:37:38Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    14
+   ],
+   "verts": [
+    [
+     6,
+     4,
+     35.6,
+     36.1
+    ],
+    [
+     6,
+     5,
+     35.6,
+     64.7
+    ],
+    [
+     6,
+     6,
+     27.6,
+     28.1
+    ],
+    [
+     7,
+     5,
+     27.6,
+     49.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to a raised dwelling foot (footing: 59)",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T12:37:38Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    18
+   ],
+   "verts": [
+    [
+     9,
+     25,
+     -17.9,
+     -17.6
+    ],
+    [
+     10,
+     24,
+     -21.1,
+     -6.6
+    ],
+    [
+     10,
+     25,
+     -13.1,
+     20.0
+    ],
+    [
+     11,
+     25,
+     -13.1,
+     -10.7
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to a raised dwelling foot (footing: 58)",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T12:37:38Z"
+  }
+ ]
+}

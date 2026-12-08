@@ -1,0 +1,31 @@
+{
+ "save_id": "agent-20261208T125345",
+ "place_id": "helstrom",
+ "name": "Helstrom: one jamb eased",
+ "at": "2026-12-08T12:53:45Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    14
+   ],
+   "verts": [
+    [
+     6,
+     5,
+     46.0,
+     36.7
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground at a door jamb eased to its sill (footing: 9 over)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T12:53:45Z"
+  }
+ ]
+}
