@@ -55,3 +55,23 @@ def test_a_trodden_yard_painted_grassless_is_in_the_zero_set():
     Z = wc.zero_vertices([], rows, lambda k: k == "W:1")
     assert (10, 10) in Z and (8, 9) in Z           # inside, and a ring vertex beyond its edge
     assert not wc.zero_vertices([], rows, lambda k: False)
+
+
+def test_a_doorstep_runs_from_each_outside_load_door_to_where_one_steps_out(tmp_path):
+    p = tmp_path / "p"
+    (p / "spaces" / "exterior").mkdir(parents=True)
+    (p / "spaces" / "Hut").mkdir()
+    ext = [{"id": "p.D1", "kind": "door", "pos": [1000.0, 1000.0, 0.0], "door": {"to_space": "Hut", "to_ref": "p.R1"}},
+           {"id": "p.D2", "kind": "door", "pos": [3000.0, 1000.0, 0.0],
+            "door": {"to_space": "Hut", "to_ref": "p.R2", "arrival": [3000.0, 1300.0, 0.0]}},
+           {"id": "p.POST", "kind": "static", "pos": [0.0, 0.0, 0.0]}]
+    hut = [{"id": "p.R1", "kind": "door", "pos": [0, 0, 0],
+            "door": {"to_space": "exterior", "to_ref": "p.D1", "to_pos": [1000.0, 1250.0, 0.0]}}]
+    (p / "spaces" / "exterior" / "refs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in ext))
+    (p / "spaces" / "Hut" / "refs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in hut))
+    got = {w["id"]: w for w in wc.doorsteps(p)}
+    assert set(got) == {"doorstep p.D1", "doorstep p.D2"}
+    assert got["doorstep p.D1"]["points"] == [[1000.0, 1000.0], [1000.0, 1250.0]]   # the room door's way out
+    assert got["doorstep p.D2"]["points"][1] == [3000.0, 1300.0]                    # the door's own arrival wins
+    Z = wc.zero_vertices([got["doorstep p.D1"]])
+    assert (8, 9) in Z and (8, 8) in Z    # the porch floor between the door and its step out is bare

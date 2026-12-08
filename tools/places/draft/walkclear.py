@@ -9,6 +9,8 @@ on the zero set (zero_vertices), which the places build (build.py plan_paths) pa
 - a walk: each painted path of the place (paths.jsonl, any style but `trodden`) and each way in from a road
   (approaches.json, kind road: its whole route to its threshold): its land vertices within its half width (a path's
   width / 2; a way's world road class, roadpaint.HALF_M) plus a grass blade's reach (roadpatch.GRASS_REACH_M);
+- a doorstep: each outside load door's line from the door to where one steps out of it (doorsteps), so the floor of a
+  porch or vestibule the door stands at the back of is bare;
 - a trodden area: each vertex the place's paint (paint.jsonl) gives a grassless texture at half or more (a yard, a
   square, a beaten floor);
 - then every vertex sharing a land triangle with one of those (roadpatch.tri_ring: the SE-NW split).
@@ -57,6 +59,28 @@ def walks(place_id: str, places: Path = PLACES, db: Path = DB) -> list[dict]:
             mine = R == str(w.get("road"))
             half = float(H[mine].max()) if mine.any() else rp.HALF_M["minor"] * UPM
             out.append({"id": f"way {w.get('id')}", "points": route, "half": half, "road": True})
+    return out + doorsteps(pdir)
+
+
+DOORSTEP_HALF = 64.0   # a doorstep's half width: a person passing through a door
+
+
+def doorsteps(pdir: Path) -> list[dict]:
+    """[{id, points, half}] one walk for each outside load door: from the door to where one steps out of it (the
+    door's own `arrival`, else the `to_pos` its room's door gives into the world). A door set at the back of a porch or
+    vestibule has the porch's floor on this line, so that floor is bare as a street is."""
+    rooms = [r for f in sorted((pdir / "spaces").glob("*/refs.jsonl")) if f.parent.name != "exterior"
+             for r in _jsonl(f)]
+    out_to = {(r.get("door") or {}).get("to_ref"): (r.get("door") or {}).get("to_pos") for r in rooms
+              if (r.get("door") or {}).get("to_space") == "exterior"}
+    out = []
+    for r in _jsonl(pdir / "spaces" / "exterior" / "refs.jsonl"):
+        d = r.get("door") or {}
+        if r.get("kind") != "door" or not d.get("to_space") or d["to_space"] == "exterior" or not r.get("pos"):
+            continue
+        step = d.get("arrival") or out_to.get(r["id"])
+        if step and ((step[0] - r["pos"][0]) ** 2 + (step[1] - r["pos"][1]) ** 2) ** 0.5 > 1:
+            out.append({"id": f"doorstep {r['id']}", "points": [r["pos"][:2], list(step[:2])], "half": DOORSTEP_HALF})
     return out
 
 
