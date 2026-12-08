@@ -85,6 +85,24 @@ def feet_of(S) -> tuple[list[dict], list[dict]]:
     return legs, [f for f in feet if f not in legs]
 
 
+def _slung(p: dict, ground, pieces: list[dict], gr: dict, boxes: dict) -> bool:
+    """A span slung between two held ends (a rope bridge sagging between two decks): each end line rests on a
+    standing piece or on the land (the probe's end rule, look/geom.end_report), whatever its name."""
+    from tools.places.classify import kind_of
+    from tools.places.look import geom
+    if kind_of(p) != "span":
+        return False
+    ends = geom.end_lines(p)
+    if len(ends) < 2:
+        return False
+    for e in ends:
+        r = geom.end_report(e, ground, pieces, p["id"], boxes)
+        held = r["held_by"] and gr.get(r["held_by"], {"grounded": True})["grounded"]
+        if not (held or (r["over_ground"] is not None and r["over_ground"] <= geom.END_TOL)):
+            return False
+    return True
+
+
 def _feet_met(S, ground, others, skip: str, tol: float) -> bool:
     """Every foot of a legless piece's underside within tol of the land under it or meeting another mesh (_held)."""
     from tools.places.look import geom
@@ -185,7 +203,8 @@ def measure(pieces: list[dict], ground, world: list[dict] = (), tol: dict | None
                 if raw:
                     out.append(dict(row, sample="float" if g["over"] > 0 else "foot",
                                     held_by=None if not g["grounded"] else "grounded"))
-                elif not g["grounded"] and not _feet_met(S, ground, others, p["id"], tol["float"]):
+                elif not g["grounded"] and not _feet_met(S, ground, others, p["id"], tol["float"]) \
+                        and not _slung(p, ground, solids, gr, boxes):
                     out.append(dict(row, fault="floats", by=round(g["over"], 1)))
                 continue
             for f in legs:
