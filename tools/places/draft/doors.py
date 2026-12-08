@@ -564,17 +564,19 @@ def pairs(bundles: Path | None = None) -> dict:
             off = (np.asarray(d["pos"], float) - np.asarray(s["pos"], float)) @ R / fs
             dyaw = (float(d["rot"][2]) - float(s["rot"][2])) % (2 * np.pi)
             k = (s["base"], d["base"])
-            a = acc.setdefault(k, {"leaf": d["base"], "offs": [], "dyaw": [], "ratio": [], "srcs": {},
+            a = acc.setdefault(k, {"leaf": d["base"], "offs": [], "dyaw": [], "ratio": [], "srcs": {}, "each": {},
                                    "nordic": bool((bases.get(d["base"]) or {}).get("nordic"))})
             a["offs"].append(off)
             a["dyaw"].append(dyaw)
             a["ratio"].append(float(d.get("scale") or 1.0) / fs)
             a["srcs"][s["id"]] = d["id"]
+            a["each"][s["id"]] = {"off": off.round(1).tolist(), "dyaw": dyaw, "ratio": float(d.get("scale") or 1.0) / fs}
     out: dict = {}
     for (fb, _), a in acc.items():
         out.setdefault(fb, []).append({"leaf": a["leaf"], "off": np.median(np.array(a["offs"]), 0).round(1).tolist(),
                                        "dyaw": float(np.median(a["dyaw"])), "ratio": round(float(np.median(a["ratio"])), 3),
-                                       "n": len(a["offs"]), "srcs": a["srcs"], "nordic": a["nordic"]})
+                                       "n": len(a["offs"]), "srcs": a["srcs"], "each": a["each"],
+                                       "nordic": a["nordic"]})
     for v in out.values():   # a mod other than Black Marsh & Valenwood first, where one uses the piece (owner, 2026-12-08)
         v.sort(key=lambda p: (all(is_bmv(k) for k in p["srcs"]), -p["n"]))
     _PAIRS[key] = out
@@ -603,6 +605,8 @@ def source_leaf(frame: dict, bases_pairs: dict | None = None) -> dict | None:
     own = next((p for p in ps if frame.get("src") in p["srcs"]), None)
     chosen = next((p for p in ps if p["leaf"] == MAKER_CHOICE.get(frame_key(frame.get("base")))), None)
     p = own or chosen or ps[0]
+    if own and (own.get("each") or {}).get(frame["src"]):    # its own source's leaf at its own source's pose exactly
+        p = dict(own, **own["each"][frame["src"]])
     R = np.asarray(xform.rotation(frame.get("rot") or [0, 0, 0]), float)
     fs = float(frame.get("scale") or 1.0)
     pos = (np.asarray(frame["pos"], float) + R @ (np.asarray(p["off"], float) * fs)).round(3).tolist()

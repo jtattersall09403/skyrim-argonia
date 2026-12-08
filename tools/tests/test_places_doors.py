@@ -490,3 +490,10 @@ def test_restoredoor_keeps_the_door_standing_on_its_building(monkeypatch):
     sc = SimpleNamespace(refs={r["id"]: r for r in refs}, bases=BASES, ground=None, space="exterior")
     seat = verbs.restoredoor_ops(sc, ["d1"], {"why": "the arch's own leaf"})[0]["after"]["seat"]
     assert seat["mode"] == "on" and seat["on"] == "h1"
+
+
+def test_a_frames_own_source_leaf_comes_back_at_its_own_pose_not_the_kinds_median():
+    ps = {"arch": [{"leaf": "round", "off": [0.0, 0.0, 0.0], "dyaw": 3.14159, "ratio": 0.9, "n": 9,
+                    "srcs": {"S:1": "S:2"}, "each": {"S:1": {"off": [0.0, 5.0, -10.0], "dyaw": 0.0, "ratio": 1.0}}}]}
+    got = doors.source_leaf({"base": "arch", "src": "S:1", "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1.4}, ps)
+    assert got["rot"][2] == 0.0 and got["scale"] == 1.4 and got["pos"] == [0.0, 7.0, -14.0]
