@@ -61,6 +61,11 @@ King of the Murkmire's mud hut doorways are King of the Murkmire's.
    source, that very source's offset, turn and scale, never the kind's usual one. It is the door that fits
    the opening, because the maker made them together: in Black Marsh's mud dwelling entrance that is the leaf on the
    vestibule's back wall, about 220 behind the timber doorway, not in the doorway.
+   A door is its maker's in the surround it stands in now: where a room's shell or doorway was swapped or added round
+   a carried door (a mud hut doorway of King of the Murkmire's round a Cipactli door), its maker is that frame's
+   maker, and `restoredoor` sets that frame's leaf where its maker sets it (the sources' rooms are read for it too);
+   the door's own source leaf at its source pose is right only while its source surround is still carried round it.
+   A hand raise or swap of a building moves its doors with it and never writes back an older door row.
 2. **Putting back the maker's leaf changes the door's look only.** `restoredoor` sets the leaf's base, place, turn and
    scale; the door keeps its pair both ways (it leads to our room, and our room's door leads back out to it), its room,
    lock, owner, name and marker as our place files have them, and it still stands on its building. A shut door in a
