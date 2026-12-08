@@ -63,10 +63,8 @@ def test_the_landing_marks_only_the_cards_named_cured(tmp_path, monkeypatch):
     st = [json.loads(x) for x in (r / "docs/work-status.jsonl").read_text().splitlines() if x.strip()]
     done = [x for x in st if x["state"] == "done"]
     assert [x["item"] for x in done] == ["ask:helstrom-local-map:landed"] and done[0]["evidence"].endswith("the local map")
-    # started too, with the branch as its lane: a card first named here was never left under "not started"
-    assert sorted(x["item"] for x in st if x["state"] == "start") == ["ask:helstrom-local-map", "fault:helstrom:F039",
-                                                                     "item:118.31"]
-    assert {x["lane"] for x in st if x["state"] == "start"} == {"lane/x"}
+    # a card cured here is fixed, never started: a start row would show it "being worked on" after its fix
+    assert [x for x in st if x["state"] == "start"] == []
     item = json.loads((r / "docs/owner-items.jsonl").read_text())
     assert item["commit"] and item["state"] == "doing"
     assert CM.mark("origin/main", r) == ["ask:helstrom-local-map"]   # a fault already cured, an item with its commit: once

@@ -559,6 +559,8 @@ def add(place: str, n: int, what: str, tile: str | None = None, item: str | None
                "spot": None, "also": [], "unseen": True, "owner_item": item, "check": check,
                "origin": {"kind": origin, "evidence": evidence, "by": "add", "at": today()},
                "log": [{"at": today(), "state": "open", "unseen": True}]}
+        if origin == "new-scope":   # new work for the walk to judge, no fault seen and no cure owed: born a look,
+            row["look"] = True      # waiting for its walk (as `faults look` marks one), never "not started"
         if forced:
             row["forced"] = forced
         write(place, rows + [row], places)

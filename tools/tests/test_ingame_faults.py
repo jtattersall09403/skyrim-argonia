@@ -630,3 +630,15 @@ def test_a_row_marked_a_look_only_says_why_and_keeps_its_state(env):
     assert r["look"] is True and r["state"] == "open" and "a look in the game only" in r["note"]
     with pytest.raises(SystemExit):
         F.look_only("town", "F001", " ", places=places)
+
+
+def test_a_new_scope_row_is_born_waiting_for_its_walk(env):
+    """2026-12-08: fault:helstrom:F076, a row written for the walk to judge (new scope, nothing to fix), read
+    "not started"; a new-scope row is born a look."""
+    places, stills = env
+    r = F.add("town", None, "the tower door fills its arch: read it in the game", places=places, stills=stills,
+              origin="new-scope", evidence="the door agent's restore of the tower door")
+    assert r["look"] is True and r["state"] == "open"
+    r2 = F.add("town", None, "a door sunk 30", places=places, stills=stills, origin="missed",
+               evidence="the door check")
+    assert not r2.get("look")

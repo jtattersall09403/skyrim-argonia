@@ -251,10 +251,10 @@ def mark(base: str, cwd: Path = ROOT) -> list[str]:
     have = {r["item"] for r in _status(cwd) if r.get("state") == "start"}
     at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with (cwd / "docs" / "work-status.jsonl").open("a") as h:
-        for card in [*opens, *cures]:
+        for card in opens:   # a card cured here is fixed, never "being worked on": only an open one is started
             if card.startswith("red-"):
                 continue
-            if card not in have and (card in cures or opens.get(card)):
+            if card not in have and opens.get(card):
                 h.write(json.dumps({"item": card, "state": "start", "by": branch, "lane": branch,
                                     "evidence": f"named in a commit of {branch}", "at": at}) + "\n")
                 have.add(card)

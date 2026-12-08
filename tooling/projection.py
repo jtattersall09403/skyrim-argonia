@@ -838,13 +838,33 @@ def last_verdict(steps: list[dict], marks: list[dict], faults, t: float) -> tupl
     return best, why
 
 
+_CT: dict = {}
+
+
+def commit_time(sha: str | None) -> float | None:
+    """When a commit was made (its committer time), or None when the repository does not hold it."""
+    if not sha:
+        return None
+    if sha not in _CT:
+        out = subprocess.run(["git", "-C", str(ROOT), "show", "-s", "--format=%ct", sha], capture_output=True,
+                             text=True).stdout.strip()
+        _CT[sha] = float(out) if out.isdigit() else None
+    return _CT[sha]
+
+
 def item_fixed(i: dict, t: float, rows: dict) -> bool:
     """An open owner item is fixed and ready to check at t when its fault rows are all cured or seen (none open or
     reopened); one with no fault rows, when a fix of it is recorded (its commit) and it was not withdrawn."""
-    linked = [s for s in (state_at(r["events"], t) for r in rows.get(f"{ISSUE}.{i.get('k')}", [])) if s]
-    if linked:
-        return not any(s in OWED for s in linked) and any(s in ("cured", "seen") for s in linked)
-    return bool(i.get("commit")) and i.get("state") == "doing"
+    rs = rows.get(f"{ISSUE}.{i.get('k')}", [])
+    linked = [s for s in (state_at(r["events"], t) for r in rs) if s]
+    if linked and not any(s in OWED for s in linked):
+        return any(s in ("cured", "seen") for s in linked)
+    fixed_at = commit_time(i.get("commit")) if i.get("commit") and i.get("state") == "doing" else None
+    if not linked:
+        return bool(fixed_at is not None or (i.get("commit") and i.get("state") == "doing"))
+    # a fix of the item recorded (its commit, marked when its `Cures:` landed) after its rows were last opened is its fix
+    last_open = max((e[0] for r in rs for e in r["events"] if e[0] <= t and e[1] in OWED), default=0.0)
+    return fixed_at is not None and last_open <= fixed_at <= t
 
 
 def place_label(p: str) -> str:

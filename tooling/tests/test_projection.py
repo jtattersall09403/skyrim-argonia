@@ -571,3 +571,16 @@ def test_a_walk_row_that_is_only_a_look_waits_for_its_walk_and_is_never_still_to
     # an agent who takes it after all (something to fix was found): being worked on
     marks = [{"item": "fault:pl:F065", "state": "start", "by": "a", "at": _iso(NOW - 10)}]
     assert {c["id"]: c for c in P.board(NOW, [look], [], [], marks)}["fault:pl:F065"]["state"] == "doing"
+
+
+def test_an_items_fix_marked_after_its_rows_were_opened_moves_it_to_waiting(monkeypatch):
+    """2026-12-08 at cd334b5a6: item:118.31's `Cures:` landing gave it its commit, yet it read "being worked on": with
+    fault rows of its own, only the rows were read and the item's recorded fix never."""
+    rows = [{"place": "pl", "id": "F001", "what": "w", "owner_item": "118.31", "log": [], "events": [(NOW - 500, "open")]}]
+    items = [{"k": 31, "item": "studio and game differ", "added": NOW - 900, "done": None, "state": "doing",
+              "commit": "abc1234", "category": "place"}]
+    monkeypatch.setattr(P, "commit_time", lambda sha: NOW - 100)
+    cards = {c["id"]: c for c in P.board(NOW, rows, items, [], [])}
+    assert cards["item:118.31"]["state"] == "queued"
+    monkeypatch.setattr(P, "commit_time", lambda sha: NOW - 900)   # a fix before its rows were opened is no fix of them
+    assert {c["id"]: c for c in P.board(NOW, rows, items, [], [])}["item:118.31"]["state"] != "queued"
