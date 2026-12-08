@@ -1,0 +1,45 @@
+{
+ "save_id": "agent-20261208T144047",
+ "place_id": "jal-veesa",
+ "name": "a walk-here zone across the walkway's point join on the way from the jetty to the Elders' hut",
+ "at": "2026-12-08T14:40:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "walk.add",
+   "walk": {
+    "id": "jal-veesa.walk.accommodation-join",
+    "kind": "walk",
+    "space": "exterior",
+    "outline": [
+     [
+      -84740,
+      173320,
+      1040
+     ],
+     [
+      -84640,
+      173320,
+      1040
+     ],
+     [
+      -84640,
+      173420,
+      1040
+     ],
+     [
+      -84740,
+      173420,
+      1040
+     ]
+    ],
+    "note": "walk here: the walkway's join on the way from the jetty to the Elders' hut, which the built mesh met at a point; laid across it wider than a body (place-streets)",
+    "by": "agent"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T14:40:47Z"
+  }
+ ]
+}
