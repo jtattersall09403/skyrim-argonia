@@ -1,0 +1,288 @@
+#!/usr/bin/env python3
+"""Every red the shared test reports is a lesson owed to a skill, so the next agent never makes that red.
+
+The owner, chat, 2026-12-08: "every time we have a test red and fix it, a skill should be updated to tell future
+agents how to prevent that red from happening in the first place so we avoid them in future."
+
+One row a red class in docs/red-lessons.jsonl: its id, its key (the check and the fault's class: the finding with its
+places, people, refs and numbers taken out), the commit it was first seen at, the line it was seen as, `owed` until a
+lesson closes it. The shared test records every run's reds (`record`) and marks a red that has gone green again; it
+does not mark main ready while a red gone green has no lesson (`gate`). A lesson is a change to a skill under
+.claude/skills/ that teaches how to do the thing right first time, written as clean recipe; a red that truly has no
+skill (a tool's own fault) closes with a test that fails on the fault, in the cure's commit.
+
+  red_lesson.py record --sha SHA [--out out/places] [--log LOG]   the shared test's reds into the ledger
+  red_lesson.py owed                                               the lessons owed, one a line
+  red_lesson.py count                                              how many are owed
+  red_lesson.py gate                                               exit 1 while a red cured has no lesson
+  red_lesson.py close ID|KEY --commit SHA (--skill PATH [--section S] | --tool-test PATH)
+  red_lesson.py add KEY --line L --first-sha SHA [--green-sha SHA]  a row by hand (a red from before the ledger)
+  red_lesson.py branch BASE                                         the lane check: a branch naming a red brings its lesson
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+LEDGER = Path(os.environ.get("RED_LESSONS", REPO / "docs" / "red-lessons.jsonl"))
+SKILLS = ".claude/skills/"
+# the deploy steps' own reds (places_deploy.sh `red`) that only repeat a place's or a quest's finding
+REPEATS = ("refresh: ", "places: ", "quests: plugin.sh quests failed")
+
+
+def norm(text: str) -> str:
+    """The fault's class: a finding with its places, people, refs, quoted names and numbers taken out."""
+    t = text.strip()
+    t = re.sub(r"\b[a-z][a-z0-9]*(?:-[a-z0-9]+)*\.[A-Z0-9][A-Za-z0-9_]*\b", "<id>", t)    # helstrom.P1, a place's row ids
+    t = re.sub(r"\b(?:ANP|ARG|ANW)_[\w-]+", "<ref>", t)
+    t = re.sub(r"\b\w*[A-Z0-9]{6,}\w*\b", "<id>", t)
+    t = re.sub(r"'[^']*'|\"[^\"]*\"", "'…'", t)
+    t = re.sub(r"\([^)]*\)", "", t)   # asides: (2.7 m), (above)
+    t = re.sub(r"-?\d+(?:\.\d+)?", "N", t)
+    t = re.sub(r"(<id>)(?:[ ,]+<id>)+", r"\1", t)
+    return re.sub(r"\s+", " ", t).strip(" :;,")
+
+
+def rid(key: str) -> str:
+    return "red-" + hashlib.sha1(key.encode()).hexdigest()[:6]
+
+
+def load(path: Path = None) -> list[dict]:
+    p = path or LEDGER
+    return [json.loads(ln) for ln in p.read_text().splitlines() if ln.strip()] if p.exists() else []
+
+
+def save(rows: list[dict], path: Path = None) -> None:
+    p = path or LEDGER
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+
+
+def find(rows: list[dict], what: str) -> dict:
+    hit = [r for r in rows if what in (r["id"], r["key"])]
+    if not hit:
+        raise SystemExit(f"red_lesson: no row {what!r} (red_lesson.py owed lists them)")
+    return hit[0]
+
+
+def _git(*a: str) -> str:
+    return subprocess.run(["git", "-C", str(REPO), *a], capture_output=True, text=True).stdout.strip()
+
+
+# ---- what a run found ------------------------------------------------------------------------------------------
+
+def reds_of_places(out: Path) -> dict[str, str]:
+    """{key: a line it was seen as} for every red check of every place the plugin holds."""
+    got: dict[str, str] = {}
+    b = out / "plugin" / "build.json"
+    if not b.exists():
+        return got
+    from tools.places.plugin_places import all_places
+    for pid in all_places(json.loads(b.read_text())):
+        c = out / "shards" / pid / "check.json"
+        if not c.exists():
+            continue
+        for check, v in sorted(json.loads(c.read_text()).get("results", {}).items()):
+            if v.get("ok"):
+                continue
+            for line in v.get("failures") or [f"{check} red"]:
+                got.setdefault(f"{check}: {norm(line.split(': ', 1)[1] if line.startswith(check + ': ') else line)}",
+                               f"{pid}: {line}"[:300])
+    return got
+
+
+def reds_of_quests(root: Path) -> tuple[dict[str, str], bool]:
+    """({key: line} of the quests' red checks, whether the quest step was reached)."""
+    vf = root / "out/questform-nw-verdicts.jsonl"
+    got, reached = {}, False
+    for ln in (vf.read_text().splitlines() if vf.exists() else []):
+        if not ln.strip():
+            continue
+        v = json.loads(ln)
+        reached = True
+        if not v.get("ok"):
+            why = v.get("why") or v.get("detail") or ""
+            got.setdefault(f"quest {v['check']}" + (f": {norm(str(why))}" if why else ""),
+                           f"{v.get('quest') or 'all quests'}: {v['check']} {why}"[:300])
+    return got, reached
+
+
+def reds_of_log(log: Path) -> dict[str, str]:
+    """{key: line} of the game files check's own step reds (places_deploy.sh: `  RED <step>: <what>`)."""
+    got = {}
+    for ln in (log.read_text(errors="replace").splitlines() if log.exists() else []):
+        if ln.startswith("  RED ") and not ln[6:].startswith(REPEATS):
+            got.setdefault(norm(ln[6:]), ln[6:][:300])
+    return got
+
+
+def record(sha: str, out: Path, log: Path | None, root: Path = Path(".")) -> list[dict]:
+    """Every red of this run in the ledger; a row owed whose check ran and found it no more is marked green."""
+    rows = load()
+    by = {r["key"]: r for r in rows}
+    places = reds_of_places(out)
+    quests, q_reached = reds_of_quests(root)
+    steps = reds_of_log(log) if log else {}
+    now = {**{k: ("place", v) for k, v in places.items()}, **{k: ("quest", v) for k, v in quests.items()},
+           **{k: ("step", v) for k, v in steps.items()}}
+    reached = {"place": (out / "plugin" / "build.json").exists(), "quest": q_reached, "step": log is not None}
+    for k, (fam, line) in now.items():
+        r = by.get(k)
+        if r is None:
+            r = {"id": rid(k), "key": k, "family": fam, "first_sha": sha, "line": line, "state": "owed",
+                 "last_red_sha": sha, "green_sha": None, "at": time.strftime("%Y-%m-%d %H:%M")}
+            rows.append(r)
+            by[k] = r
+        elif r["state"] == "closed":   # its lesson did not prevent it: owed again
+            r.update(state="owed", last_red_sha=sha, green_sha=None, again=r.get("again", 0) + 1)
+        elif r.get("green_sha"):   # green, and red again before its lesson: the ledger moves only when a row does
+            r.update(last_red_sha=sha, green_sha=None)
+    for r in rows:
+        if r["state"] == "owed" and r["key"] not in now and reached.get(r.get("family", "place")) and not r.get("green_sha"):
+            r["green_sha"] = sha
+    save(rows)
+    return rows
+
+
+# ---- the rule ------------------------------------------------------------------------------------------------
+
+def cured_by(r: dict) -> list[str]:
+    """The commits between its last red and its green: the lane that cured it."""
+    if not r.get("green_sha") or not r.get("last_red_sha"):
+        return []
+    where = {"place": ["newworld/places", "tools/places"], "quest": ["newworld/story", "tools/questform", "papyrus"]}
+    return _git("log", "--format=%h %s", "-5", f"{r['last_red_sha']}..{r['green_sha']}", "--",
+                *where.get(r.get("family"), [])).splitlines()
+
+
+def gate() -> int:
+    bad = [r for r in load() if r["state"] == "owed" and r.get("green_sha")]
+    for r in bad:
+        lane = cured_by(r)
+        print(f"cured without its lesson: {r['id']} {r['key']} → {lane[0][:100] if lane else 'the commits ' + str(r['last_red_sha'])[:9] + '..' + str(r['green_sha'])[:9]}")
+    if bad:
+        print("  the lane that cured it writes the lesson into the skill it belongs to, as clean recipe, and closes it: "
+              "tooling/red_lesson.py close <id> --skill .claude/skills/<skill>/SKILL.md --commit <sha>")
+    return 1 if bad else 0
+
+
+def section_of(sha: str, path: str) -> str:
+    """The heading over the first line the commit added to the skill."""
+    m = re.search(r"^@@ -\S+ \+(\d+)", _git("diff", "-U0", f"{sha}^", sha, "--", path), re.M)
+    if not m:
+        return ""
+    lines = _git("show", f"{sha}:{path}").splitlines()[: int(m.group(1))]
+    return next((ln.lstrip("# ").strip() for ln in reversed(lines) if ln.startswith("#")), "")
+
+
+def close(what: str, commit: str, skill: str | None, section: str | None, tool_test: str | None) -> int:
+    rows = load()
+    r = find(rows, what)
+    if r["state"] == "closed":
+        print(f"{r['id']}: closed already ({r.get('lesson', {}).get('skill') or r.get('lesson', {}).get('tool_test')})")
+        return 0
+    if not _git("rev-parse", "--verify", "-q", f"{commit}^{{commit}}"):
+        raise SystemExit(f"red_lesson: no commit {commit}")
+    files = _git("show", "--name-only", "--format=", commit).splitlines()
+    path = skill or tool_test
+    if not path or path not in files:
+        raise SystemExit(f"red_lesson: {commit[:9]} does not change {path}: the lesson is a change to the skill "
+                         "(or, for a tool's own fault, the test that fails on it) in that commit")
+    if skill and not skill.startswith(SKILLS):
+        raise SystemExit(f"red_lesson: {skill} is not a skill (under {SKILLS})")
+    if not r.get("green_sha"):
+        raise SystemExit(f"red_lesson: {r['id']} is still reported red (last at {str(r.get('last_red_sha'))[:9]}): "
+                         "cure it first; it closes once the shared test finds it green")
+    r["state"] = "closed"
+    r["lesson"] = {"commit": commit, "at": time.strftime("%Y-%m-%d %H:%M"),
+                   **({"skill": skill, "section": section or section_of(commit, skill)} if skill else {"tool_test": tool_test})}
+    save(rows)
+    print(f"{r['id']}: closed by {path}" + (f" ({r['lesson'].get('section')})" if skill else ""))
+    return 0
+
+
+def branch(base: str) -> int:
+    """A lane whose branch or commits name a red brings a skill change (or a test) in the same branch."""
+    rows = load()
+    said = _git("rev-parse", "--abbrev-ref", "HEAD") + "\n" + _git("log", "--format=%B", f"{base}..HEAD")
+    named = [r for r in rows if r["id"] in said or r["key"] in said]
+    if not named:
+        return 0
+    files = _git("diff", "--name-only", f"{base}...HEAD").splitlines()
+    if any(f.startswith(SKILLS) for f in files) or any("/tests/" in f and f.endswith(".py") for f in files):
+        return 0
+    for r in named:
+        print(f"red lesson: this branch cures {r['id']} ({r['key']}) and brings no lesson: write how to prevent it "
+              f"into the skill it belongs to under {SKILLS}, as clean recipe, in this branch (a tool's own fault: the "
+              "test that fails on it)")
+    return 1
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("record")
+    p.add_argument("--sha", required=True)
+    p.add_argument("--out", default="out/places")
+    p.add_argument("--log")
+    sub.add_parser("owed")
+    sub.add_parser("count")
+    sub.add_parser("gate")
+    p = sub.add_parser("close")
+    p.add_argument("what")
+    p.add_argument("--commit", required=True)
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--skill")
+    g.add_argument("--tool-test")
+    p.add_argument("--section")
+    p = sub.add_parser("add")
+    p.add_argument("key")
+    p.add_argument("--line", required=True)
+    p.add_argument("--first-sha", required=True)
+    p.add_argument("--green-sha")
+    p.add_argument("--family", default="place")
+    p = sub.add_parser("branch")
+    p.add_argument("base")
+    a = ap.parse_args(argv)
+    if a.cmd == "record":
+        sys.path.insert(0, str(Path.cwd()))
+        rows = record(a.sha, Path(a.out), Path(a.log) if a.log else None)
+        owed = [r for r in rows if r["state"] == "owed"]
+        print(f"red lessons: {len(owed)} owed ({sum(1 for r in owed if r.get('green_sha'))} cured without their lesson)")
+        return 0
+    if a.cmd in ("owed", "count"):
+        owed = [r for r in load() if r["state"] == "owed"]
+        if a.cmd == "count":
+            print(len(owed))
+            return 0
+        for r in owed:
+            print(f"{r['id']}  {'cured, lesson owed' if r.get('green_sha') else 'red':<18}  {r['key'][:110]}  (first {str(r['first_sha'])[:9]})")
+        return 0
+    if a.cmd == "gate":
+        return gate()
+    if a.cmd == "close":
+        return close(a.what, a.commit, a.skill, a.section, a.tool_test)
+    if a.cmd == "add":
+        rows = load()
+        if any(r["key"] == a.key for r in rows):
+            print(f"{rid(a.key)}: there already")
+            return 0
+        rows.append({"id": rid(a.key), "key": a.key, "family": a.family, "first_sha": a.first_sha, "line": a.line,
+                     "state": "owed", "last_red_sha": a.first_sha, "green_sha": a.green_sha,
+                     "at": time.strftime("%Y-%m-%d %H:%M")})
+        save(rows)
+        print(rid(a.key))
+        return 0
+    return branch(a.base)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

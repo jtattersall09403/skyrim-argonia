@@ -88,11 +88,28 @@ while :; do
     # checks then queue for memory alone under its grant; a world rebuild and it never run at once (heavy_lock.py)
     python3 -m tools.places.heavy_lock run --kind "shared test" --world read --gb 0 --children -- \
       bash infra/gpu-box/places_deploy.sh --preflight 2>&1 | tee "$log"; rc=$?
+    # every red of the run is a lesson owed to a skill (tooling/red_lesson.py): recorded, and a red gone green marked
+    lessons=""
+    if [ -f tooling/red_lesson.py ]; then
+      rpy=$HOME/.argonia/venv/bin/python; [ -x "$rpy" ] || rpy=python3
+      "$rpy" tooling/red_lesson.py record --sha "$head" --log "$log" 2>&1 | tee -a "$log" || true
+      if [ -n "$(git status --porcelain -- docs/red-lessons.jsonl)" ]; then
+        tooling/lane_commit.sh -m "red lessons: the shared test's reds at ${head:0:9}" -- docs/red-lessons.jsonl >/dev/null 2>&1 \
+          || echo "ready-build: the red lessons ledger could not be committed (docs/red-lessons.jsonl)" | tee -a "$log"
+      fi
+      lessons=$("$rpy" tooling/red_lesson.py gate 2>&1) && lessons=""
+    fi
     if [ $rc = 0 ]; then
       built=$(grep -oE "built from main [0-9a-f]+" "$log" | tail -1 | awk '{print $4}')
       key=$(grep -oE "build [0-9a-f]{16} checked at" "$log" | tail -1 | awk '{print $2}')
       # "ready" only when the table inside those game files is green on every row, judged against them
-      if [ -z "$key" ] || ! python3 "$tree/tooling/ready_table.py" "$state/seals/$key" | tee -a "$log"; then
+      if [ -n "$lessons" ]; then
+        # a red cured without its lesson holds "ready" back: the lane that cured it writes the lesson into its skill
+        echo "$lessons" | tee -a "$log"
+        note "lessons:$lessons" "main at ${head:0:9} is green, but reds were cured without their lesson in a skill (owner, chat, 2026-12-08: every red fixed updates a skill so it never happens again):
+${lessons}" "main at ${head:0:9} green, not ready: $(head -1 <<<"$lessons" | cut -c1-140)"
+        echo "ready-build: main at ${head:0:9} NOT ready: reds cured without their lesson (log $log)"
+      elif [ -z "$key" ] || ! python3 "$tree/tooling/ready_table.py" "$state/seals/$key" | tee -a "$log"; then
         note "table:$key" "main at ${head:0:9} passed its checks but the table it was judged from is not all green (game files ${key:-none}): not ready; log $log" "main at ${head:0:9} red: its table is not all green; log $log"
         echo "ready-build: main at ${head:0:9} NOT ready: its table is not all green (log $log)"
       else

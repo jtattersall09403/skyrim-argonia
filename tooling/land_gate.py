@@ -374,6 +374,11 @@ def main(argv=None) -> int:
                   f"{_py()} -m pytest -q {' '.join(tests)}", budget=TEST_BUDGET)
     if ok and any(p.startswith("skse/") for p in paths):
         ok = step("skse", ["bash", "skse/check.sh"], "bash skse/check.sh, and fix the C++ test it names")
+    if ok and a.base and (REPO / "tooling/red_lesson.py").exists():
+        # a lane that cures a red the shared test reported brings the skill that prevents it (tooling/red_lesson.py)
+        ok = step("red lesson", [_py(), "tooling/red_lesson.py", "branch", a.base],
+                  "write how to prevent that red into the skill it belongs to (.claude/skills/), as clean recipe, in "
+                  "this branch; then make land again")
     if ok and scripts_changed(paths):
         # a changed script lands compiled: the compile is the lane's, never left for the shared test to find
         ok = step("papyrus compiled", ["env", "PAPYRUS_CHECK_ONLY=1", "bash", "infra/gpu-box/records_jobs.sh", "papyrus"],

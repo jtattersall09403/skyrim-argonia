@@ -1,0 +1,133 @@
+"""Every red the shared test reports is a lesson owed to a skill until a skill change closes it (tooling/red_lesson.py)."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+import red_lesson as R  # noqa: E402
+
+
+def git(repo, *a):
+    return subprocess.run(["git", "-C", str(repo), "-c", "user.email=a@b", "-c", "user.name=a", *a],
+                          capture_output=True, text=True, check=True).stdout.strip()
+
+
+@pytest.fixture
+def repo(tmp_path, monkeypatch):
+    r = tmp_path / "r"
+    r.mkdir()
+    git(r, "init", "-q", "-b", "main")
+    (r / "a.txt").write_text("a")
+    git(r, "add", "-A")
+    git(r, "commit", "-qm", "start")
+    monkeypatch.setattr(R, "REPO", r)
+    monkeypatch.setattr(R, "LEDGER", r / "docs/red-lessons.jsonl")
+    return r
+
+
+def places(out: Path, fails: dict):
+    (out / "plugin").mkdir(parents=True, exist_ok=True)
+    (out / "plugin/build.json").write_text(json.dumps({"all_places": ["helstrom"]}))
+    (out / "shards/helstrom").mkdir(parents=True, exist_ok=True)
+    res = {k: {"ok": not v, "n": len(v), "failures": v} for k, v in fails.items()}
+    (out / "shards/helstrom/check.json").write_text(json.dumps({"results": res}))
+
+
+def test_the_key_is_the_check_and_the_faults_class_not_the_place_or_its_ids():
+    a = R.norm("helstrom.C96468PJHSE2DMV1HV8BR6P8D1: ANP_helstrom_C96468PJHSE2DMV1HV8BR6P8D1_eat1 is not reachable from the stop before")
+    b = R.norm("jal-veesa.P7: ANP_jal-veesa_P7_home is not reachable from the stop before")
+    assert a == b == "<id>: <ref> is not reachable from the stop before"
+    assert R.norm("a foot 192 units (2.7 m) over the ground") == "a foot N units over the ground"
+    assert "owners_owed.jsonl" in R.norm("owed row helstrom.SIGNA in owners_owed.jsonl no longer fails: delete the row")
+
+
+def test_a_red_is_owed_then_cured_without_its_lesson_holds_ready_then_a_skill_change_closes_it(repo, tmp_path, capsys):
+    out = tmp_path / "out"
+    places(out, {"people": ["helstrom.P1: ANP_helstrom_P1_home is not reachable from the stop before"], "doors": []})
+    rows = R.record("aaa1", out, None, root=tmp_path)
+    assert [(r["key"], r["state"], r["green_sha"]) for r in rows] == [
+        ("people: <id>: <ref> is not reachable from the stop before", "owed", None)]
+    rid = rows[0]["id"]
+    assert R.gate() == 0   # red still: nothing cured yet
+    before = R.LEDGER.read_text()
+    R.record("aaa2", out, None, root=tmp_path)
+    assert R.LEDGER.read_text() == before   # the same red again moves nothing (no commit a run)
+    # closing while still red is refused
+    sk = repo / ".claude/skills/place-doors/SKILL.md"
+    sk.parent.mkdir(parents=True)
+    sk.write_text("# Place doors\n\n## A raised door\n\nIts frame.\n")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "the skill")
+    sk.write_text("# Place doors\n\n## A raised door\n\nIts frame.\nA door raised onto a deck gets its walking mesh joined.\n")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", f"lesson {rid}")
+    sha = git(repo, "rev-parse", "HEAD")
+    with pytest.raises(SystemExit, match="still reported red"):
+        R.close(rid, sha, ".claude/skills/place-doors/SKILL.md", None, None)
+    # cured: green, and with no lesson "ready" is held back with the lane named
+    places(out, {"people": [], "doors": []})
+    R.record("bbb1", out, None, root=tmp_path)
+    capsys.readouterr()
+    assert R.gate() == 1 and "cured without its lesson: " + rid in capsys.readouterr().out
+    # a commit that does not change the skill named is refused; the skill's commit closes it, with its section
+    with pytest.raises(SystemExit, match="does not change"):
+        R.close(rid, sha, ".claude/skills/place-streets/SKILL.md", None, None)
+    assert R.close(rid, sha, ".claude/skills/place-doors/SKILL.md", None, None) == 0
+    row = R.load()[0]
+    assert row["state"] == "closed" and row["lesson"]["section"] == "A raised door"
+    assert R.gate() == 0
+    # it comes back: owed again
+    places(out, {"people": ["helstrom.P2: ANP_helstrom_P2_eat1 is not reachable from the stop before"]})
+    R.record("ccc1", out, None, root=tmp_path)
+    assert R.load()[0]["state"] == "owed" and R.load()[0]["again"] == 1
+
+
+def test_a_skill_path_must_be_a_skill_and_a_tool_fault_closes_by_its_test(repo):
+    R.save([{"id": "red-000001", "key": "borders: x", "family": "step", "first_sha": "a", "line": "x",
+             "state": "owed", "last_red_sha": "a", "green_sha": "b"}])
+    t = repo / "tooling/tests/test_x.py"
+    t.parent.mkdir(parents=True)
+    t.write_text("def test_x(): pass\n")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "test")
+    sha = git(repo, "rev-parse", "HEAD")
+    with pytest.raises(SystemExit, match="is not a skill"):
+        R.close("red-000001", sha, "tooling/tests/test_x.py", None, None)
+    assert R.close("red-000001", sha, None, None, "tooling/tests/test_x.py") == 0
+
+
+def test_a_step_red_from_the_log_is_its_own_class_and_a_place_red_is_not_counted_twice(tmp_path):
+    log = tmp_path / "log"
+    log.write_text("  RED papyrus: not compiled (above)\n  RED refresh: helstrom its checks failed: people (4)\nother\n")
+    assert R.reds_of_log(log) == {"papyrus: not compiled": "papyrus: not compiled (above)"}
+
+
+def test_a_branch_that_names_a_red_must_bring_a_skill(repo):
+    R.save([{"id": "red-abc123", "key": "stock: k", "family": "place", "first_sha": "a", "line": "x",
+             "state": "owed", "last_red_sha": "a", "green_sha": None}])
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "ledger")
+    base = git(repo, "rev-parse", "HEAD")
+    git(repo, "checkout", "-qb", "lane/cure")
+    (repo / "b.txt").write_text("b")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "cure red-abc123: the stock row")
+    assert R.branch(base) == 1
+    sk = repo / ".claude/skills/place-stock/SKILL.md"
+    sk.parent.mkdir(parents=True)
+    sk.write_text("x\n")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "the lesson")
+    assert R.branch(base) == 0
+
+
+def test_the_shared_test_records_its_reds_and_holds_ready_while_a_cured_red_has_no_lesson():
+    s = (Path(__file__).resolve().parents[1] / "ready_build.sh").read_text()
+    rec, gate, ready = s.index("red_lesson.py record"), s.index("red_lesson.py gate"), s.index("is ready to copy onto")
+    assert rec < gate < s.index('if [ -n "$lessons" ]; then') < ready
+    lg = (Path(__file__).resolve().parents[1] / "land_gate.py").read_text()
+    assert '"tooling/red_lesson.py", "branch", a.base' in lg
