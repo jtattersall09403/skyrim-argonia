@@ -124,7 +124,7 @@ inner door, a strongroom):
 
 | Change | What it does to the doors | What to do |
 |---|---|---|
-| A unit moved, turned, sunk or raised | its frames and leaves go with it; arrivals move with it | move the unit whole (`unit.move`, `sink`), never a building without its door |
+| A unit moved, turned, sunk or raised | its frames and leaves go with it; arrivals and the room's walking mesh link move with it, and `python -m tools.places reach` proves each stop is still reachable (never judged by eye) | move the unit whole (`unit.move`, `sink`), never a building without its door |
 | A building scaled | the frame and leaf must take the same factor | scale the unit whole; read `doors` after |
 | A room given or changed (a copy, a rehouse, a kit room) | the leaf's pair changes | re-point the source leaf (`restoredoor` on the row with `room`); never a new leaf |
 | A leaf swapped (not the building's own, or a ruling asks) | a door its maker set is never swapped | the maker's leaf stays (`restoredoor` puts it back) |

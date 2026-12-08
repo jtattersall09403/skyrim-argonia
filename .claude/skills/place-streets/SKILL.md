@@ -43,7 +43,7 @@ side of its deck").
   fails one that faces back at its door (`python -m tools.places.draft.arrivals [<place>]` lists them).
 - A load door is linked to the walking mesh on its own side: the triangle holding its partner's arrival is the
   mesh's door triangle and the door's own navmesh door link, both written by the build; people path through a door
-  only by that link. The `doors` check fails a door without it.
+  only by that link. The `doors` check fails a door without it. A door raised or moved takes its room's walking mesh link and its arrival marker with it; `python -m tools.places reach` proves each stop is still reachable from the one before, never the eye.
 - Ground on the walking mesh that nothing links to (no edge link, no door) is left as it is: nobody paths there,
   as nobody does on Skyrim's own unlinked ground. Nothing of the place stands on such ground: the `navmesh` check
   fails a stop, patrol point, marker, furniture or door arrival on it, and the fix is to move that thing onto the
