@@ -1,0 +1,193 @@
+{
+ "save_id": "agent-20261208T033549",
+ "place_id": "jal-veesa",
+ "name": "footing: mud mounds under the posts that stood short of the ground: the platform C4HE49's west row over a hollow of the slope, the dock ends 540606 and KCS7WC (place-site)",
+ "at": "2026-12-08T03:35:49Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    42
+   ],
+   "verts": [
+    [
+     29,
+     5,
+     9.3,
+     25.2
+    ],
+    [
+     30,
+     4,
+     -19.9,
+     -18.2
+    ],
+    [
+     30,
+     5,
+     -18.6,
+     176.9
+    ],
+    [
+     30,
+     6,
+     -17.7,
+     7.8
+    ],
+    [
+     31,
+     5,
+     -25.3,
+     -20.2
+    ]
+   ],
+   "call": "fault",
+   "note": "footing: a mud mound under the platform C4HE49's west posts, which stood over a hollow of the slope (place-site, posts short of our ground)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T03:35:49Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    42
+   ],
+   "verts": [
+    [
+     28,
+     5,
+     100.0,
+     110.7
+    ],
+    [
+     29,
+     4,
+     9.0,
+     9.4
+    ],
+    [
+     29,
+     5,
+     25.2,
+     141.0
+    ],
+    [
+     29,
+     6,
+     6.5,
+     24.3
+    ],
+    [
+     30,
+     5,
+     176.9,
+     179.1
+    ]
+   ],
+   "call": "fault",
+   "note": "footing: the mud mound under the platform C4HE49's west posts, continued",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T03:35:49Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    42
+   ],
+   "verts": [
+    [
+     28,
+     5,
+     110.7,
+     158.4
+    ],
+    [
+     28,
+     6,
+     111.2,
+     111.4
+    ]
+   ],
+   "call": "fault",
+   "note": "footing: the mud mound under the platform C4HE49's west posts, continued",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T03:35:49Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    42
+   ],
+   "verts": [
+    [
+     19,
+     13,
+     202.9,
+     204.6
+    ],
+    [
+     19,
+     14,
+     71.8,
+     183.1
+    ],
+    [
+     19,
+     15,
+     35.3,
+     37.0
+    ],
+    [
+     20,
+     14,
+     76.4,
+     87.4
+    ]
+   ],
+   "call": "fault",
+   "note": "footing: a mud mound under the dock end 540606's post, which stood over the bank",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T03:35:49Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    42
+   ],
+   "verts": [
+    [
+     19,
+     8,
+     123.5,
+     160.7
+    ],
+    [
+     20,
+     8,
+     99.0,
+     99.8
+    ]
+   ],
+   "call": "fault",
+   "note": "footing: a mud mound under the dock end KCS7WC's post",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T03:35:49Z"
+  }
+ ]
+}
