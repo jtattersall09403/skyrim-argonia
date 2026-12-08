@@ -1357,13 +1357,13 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -84016.95,
-     56323.28
+     -84172.91,
+     56274.65
     ],
-    "rot_z": 4.32342,
+    "rot_z": 4.536,
     "on": "helstrom.AMQA0G6QNRE38ZA62770J1CK24",
     "dz": 0.0,
-    "scale": 1.02,
+    "scale": 1.5692,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothPlantationStorehouse",
@@ -1608,11 +1608,11 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -81800.42,
-     62318.27
+     -81770.74,
+     62250.24
     ],
-    "rot_z": 2.72361,
-    "scale": 1.02,
+    "rot_z": 5.736,
+    "scale": 1.5692,
     "on": "helstrom.WF93Y0XV5YST3AFDJZB1TY8EMQ",
     "dz": 0.0,
     "name": "The Singing House",
@@ -1632,11 +1632,11 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -70619.26,
-     66908.25
+     -70600.56,
+     66840.49
     ],
-    "rot_z": 2.89441,
-    "scale": 1.02,
+    "rot_z": 6.10679,
+    "scale": 1.5692,
     "on": "helstrom.QA2WNJT0E0W20EB0W8SHYYE6ND",
     "dz": 0.0,
     "name": "The Root Talk House",
@@ -1754,11 +1754,11 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -84902.78,
-     64764.41
+     -84931.12,
+     64824.91
     ],
-    "rot_z": 5.8068,
-    "scale": 1.02,
+    "rot_z": 5.936,
+    "scale": 1.5692,
     "on": "helstrom.V8C5N1RP6KG3RDKK2AV344DS1X",
     "dz": 0.0,
     "name": "The Sap House",
@@ -4626,7 +4626,8 @@
   "agent-20261208T124250",
   "agent-20261208T131257",
   "agent-20261208T131306",
-  "agent-20261208T141338"
+  "agent-20261208T141338",
+  "agent-20261208T151708"
  ],
  "wholesale": {
   "offset": 180.0,

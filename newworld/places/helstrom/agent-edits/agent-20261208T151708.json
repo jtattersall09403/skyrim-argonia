@@ -1,0 +1,300 @@
+{
+ "save_id": "agent-20261208T151708",
+ "place_id": "helstrom",
+ "name": "Helstrom's tower doors (7GVC, JMJN, MVK3, Y9TQ, the Stew Pot) put back as their maker sets them, each tower's own source door on its dome's back wall or in its arch; the Boatmen's Lodge ship door fitted at 0.92 so its head clears the hull",
+ "at": "2026-12-08T15:17:08Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.7GVCZB56TBJC683HT92Z03T7RT",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259D3",
+    "pos": [
+     -84016.953,
+     56323.277,
+     176.503
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.32342
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "doors: King of the Murkmire's round-topped double door in the dome tower's round arch, at the tower's own 1.02 (the table's 0.96 left 12 open at the sides; 1.02 fills it), seated on the floor, the wall's face and the opening's middle (fitleaf)",
+    "swapped_from": "King of the Murkmire.esp:093D0D"
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -84172.906,
+     56274.654,
+     265.967
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.536
+    ],
+    "scale": 1.5692,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door where its maker set it (owner, 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "keep_arrival": true,
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T15:17:08Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.JMJN4SBHFB65J8HBCVPK9P5PC2",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259D3",
+    "pos": [
+     -81800.416,
+     62318.267,
+     177.685
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.72361
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "doors: King of the Murkmire's round-topped double door in the dome tower's round arch, at the tower's own 1.02 (the table's 0.96 left 12 open at the sides; 1.02 fills it), seated on the floor, the wall's face and the opening's middle (fitleaf)",
+    "swapped_from": "King of the Murkmire.esp:093D0D"
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -81770.742,
+     62250.244,
+     232.212
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.736
+    ],
+    "scale": 1.5692,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door where its maker set it (owner, 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "keep_arrival": true,
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T15:17:08Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.MVK3WWE2X046Y8B82GA7986EWG",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:0259D3",
+    "pos": [
+     -70619.265,
+     66908.251,
+     263.037
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.89441
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "doors: King of the Murkmire's round-topped double door in the dome tower's round arch, at the tower's own 1.02 (the table's 0.96 left 12 open at the sides; 1.02 fills it), seated on the floor, the wall's face and the opening's middle (fitleaf)",
+    "swapped_from": "King of the Murkmire.esp:093D0D"
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -70600.556,
+     66840.488,
+     311.036
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     6.10679
+    ],
+    "scale": 1.5692,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door where its maker set it (owner, 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "keep_arrival": true,
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T15:17:08Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.Y9TQ5C9ZZBRRM3HH0Z1PQ2A36D",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -84902.78,
+     64764.41,
+     474.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.8068
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the door of The Sap House, building 14 of the city design (where the city's sap is boiled and stored), in its building's own doorway, into its own room (#118)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -84931.12,
+     64824.914,
+     525.928
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.936
+    ],
+    "scale": 1.5692,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door where its maker set it (owner, 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "keep_arrival": true,
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T15:17:08Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.RPOUTSTEWPOT",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -82483.973,
+     68097.238,
+     489.784
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.60661
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the door of the Stew Pot, the city's cook-house (room 18), on its building's own doorway (the interiors lane's room, #118) (a plank door, Cipactli's village door, in place of the mud hut's grille, so it reads as a door that opens)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -82719.377,
+     68075.957,
+     489.774
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.95281
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's door where its maker set it (owner, 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "keep_arrival": true,
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T15:17:08Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.PQWZQVN6QW2ZV1GSDP19XSGMEE",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0C227B",
+    "pos": [
+     -62233.53,
+     46631.13,
+     73.36
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the ship's own load door (ShipDoor01Load, as the lodge's inside door), so the player sees a door and its prompt; the invisible auto-load door gave neither",
+    "swapped_from": "Skyrim.esm:031897"
+   },
+   "after": {
+    "base": "Skyrim.esm:0C227B",
+    "pos": [
+     -62233.53,
+     46631.13,
+     74.66
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 0.92,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the ship door at 0.92 clears the Breton hull at its head corners",
+    "swapped_from": "Skyrim.esm:031897"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-08T15:17:08Z"
+  }
+ ]
+}
