@@ -625,8 +625,8 @@ def place_lanes() -> int:
         from tools.places import heavy_lock as hl
         total = next(int(r.split()[1]) * 1024 for r in Path("/proc/meminfo").read_text().splitlines()
                      if r.startswith("MemTotal:"))
-        need = hl.estimate(hl.lock_dir(), "place build") or hl.UNMEASURED_GB * hl.GB
-        return max(1, int((total - hl.RESERVE) // need))
+        need = hl.estimate(hl.lock_dir(), "place build")   # a measured peak, or none yet: one at a time
+        return max(1, int((total - hl.RESERVE) // need)) if need else 1
     except (ImportError, OSError, StopIteration, ValueError):
         return 1
 

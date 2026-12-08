@@ -52,7 +52,6 @@ AGE_S = float(os.environ.get("ARGONIA_HEAVY_AGE_S", "1200"))   # a measurement w
 # 2026-12-08 (1,422 minutes over 144 waits), so a background step never waits much longer than work does
 BG_AGE_S = float(os.environ.get("ARGONIA_HEAVY_BG_AGE_S", "600"))
 PASS_HEAD_S = {"0": 120.0, "1": 600.0, "2": 600.0}
-UNMEASURED_GB = 5.5   # only when nothing at all has been measured on this machine yet
 MARGIN = 1.15         # over the median of a kind's last three measured peaks
 HEAP_HEADROOM = 1.25   # a seed's GC heap bound is its kind's measured floor (else its measured peak) and a quarter (plugin.sh), never a round number
 HEAP_FLOORS = Path(os.environ.get("ARGONIA_HEAP_FLOORS", "tools/ArgoniaPlugin/heap_floor.json"))   # (read from the tree plugin.sh runs in) kind -> the smallest GC heap (MB) its run completes under, measured by trying it
@@ -145,19 +144,11 @@ def estimates(d: Path) -> dict:
     return _read(d / "estimates.json") or {}
 
 
-EXPECT: dict = {}   # kind -> the peak its caller expects of this run (GB), from the caller's own measures
-UNMEASURED: dict = {}   # kind -> a light sub-command's measured peak (GB), charged until the kind measures its own
 
 
 def estimate(d: Path, kind: str) -> float | None:
-    """The kind's expected peak in bytes: the median of its last three measured runs and 15 %, never above the largest of the last five; else today's seed, else None.
-    A caller that knows this run's own measured peak (a world rebuild: its largest stale stage's) gives it, and the larger
-    of the two stands."""
-    if kind in UNMEASURED and not current_runs(estimates(d), strict=True).get(kind):
-        return UNMEASURED[kind] * GB
-    if kind in EXPECT:
-        own = _estimate(d, kind)
-        return max(own or 0.0, EXPECT[kind] * GB)
+    """The kind's charge in bytes: the largest peak measured for this very kind (by the memory program running now,
+    else its own older runs); None when the kind was never measured. Never a guess from another kind."""
     return _estimate(d, kind)
 
 
@@ -222,54 +213,12 @@ def known_places() -> set[str]:
 
 
 def _estimate(d: Path, kind: str) -> float | None:
-    words = kind.split()
-    places = known_places()
-    named = [w for w in words if w in places]
-    if len(named) > 1:   # a step over several places: the sum of each place's own charge (never another place's)
-        prefix = [w for w in words if w not in places]
-        parts = [_estimate(d, " ".join(prefix + [pid])) for pid in named]
-        if all(x is not None for x in parts):
-            return sum(parts)
+    """Only this kind's own measured runs (2026-12-08: 243 of 1,390 jobs in a week were charged over twice their peak,
+    most from another kind's runs: an outpost's check at Helstrom's 9.1 GB, `places footing` 7.6 for 0.3, `reach` 8.3
+    for 0.7). A kind never measured runs its first time as a measuring run (acquire)."""
     raw = estimates(d)
-    e = current_runs(raw)
-    cur = current_runs(raw, strict=True)
-    runs = cur.get(kind)
-    if runs:
-        # the largest peak measured for the kind by the program running now (its process tree, children included): a
-        # charge below what the kind holds lets the machine into swap (2026-12-07 23:12)
-        return max(runs) * GB
-    # measured only by an earlier memory program: the same step at a place of its class measured now goes first (a
-    # change that lowered a step's memory is charged from its own measurement at once: 2026-12-08, an outpost's check
-    # still charged 9.1 GB from runs before the cut), then its own older runs, never a smaller place's for a larger one
-    stale = e.get(kind) if kind not in cur else None
-    top = {k: max(v) for k, v in e.items()}
-    words = kind.split()
-    # a kind not yet measured: the same step at a place of the same class first (outposts by outposts), then the same
-    # step anywhere, then its verb, then its family
-    places = known_places()
-    if words and words[-1] in places:
-        step = words[:-1]
-        # the same step at single places (never a step over several, nor one named with an option's path)
-        single = {k.split()[-1]: max(v) for k, v in cur.items() if k.split()[:-1] == step and k.split()[-1] in places}
-        same_class = [m for pid, m in single.items() if place_class(pid) == place_class(words[-1])]
-        if same_class:
-            return max(same_class) * GB
-        if stale:
-            return max(stale) * GB
-        single = {k.split()[-1]: m for k, m in top.items() if k.split()[:-1] == step and k.split()[-1] in places}
-        same_class = [m for pid, m in single.items() if place_class(pid) == place_class(words[-1])]
-        if same_class:   # its class measured only by an earlier program
-            return max(same_class) * GB
-        if single:   # no place of its class measured yet: the step's middle place, never the largest town's
-            vals = sorted(single.values())
-            return vals[len(vals) // 2] * GB
-    if stale:
-        return max(stale) * GB
-    family = next(([m for k, m in top.items() if k.split()[:n] == words[:n]] for n in (3, 2, 1)
-                   if any(k.split()[:n] == words[:n] for k in top)), [])
-    if family or top:
-        return max(family or top.values()) * GB
-    return None
+    runs = current_runs(raw, strict=True).get(kind) or current_runs(raw).get(kind)
+    return max(runs) * GB if runs else None
 
 
 def _entries(d: Path, sub: str) -> list[tuple[Path, dict]]:
@@ -301,7 +250,9 @@ def long_lived(kind) -> bool:
 
 
 def _need(d: Path, kind: str) -> float:
-    return estimate(d, kind) or UNMEASURED_GB * GB
+    """A waiter's need for the queue's order: a kind never measured sorts as needing the whole machine."""
+    est = estimate(d, kind)
+    return est if est is not None else float("inf")
 
 
 WORLD_MODES = ("none", "read", "write")
@@ -385,8 +336,14 @@ def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None
     running = _entries(d, "running")
     names = "; ".join(f"{e['kind']} pid {e['pid']} in {e['cwd']}" for _, e in running) or "none"
     est = estimate(d, kind) if fixed is None else fixed
-    if est is None:
-        est = UNMEASURED_GB * GB   # no measured run yet: admitted as the largest kind measured, never alone
+    measuring = [e for _, e in running if e.get("measuring")]
+    if measuring:   # a kind's first run is measured with the machine to itself: nothing else is admitted beside it
+        return False, (f"{kind} waits: {measuring[0]['kind']} pid {measuring[0]['pid']} is measuring its first run "
+                       f"with the machine to itself; running: {names}")
+    if est is None:   # never measured: its first run, alone, measures it; no guess is ever its charge
+        alone = not [e for _, e in running if float(e.get("est") or 0.0) > 0.2 * GB]
+        return alone, (f"{kind} was never measured: it runs its first time alone, as its measuring run"
+                       + ("" if alone else f"; running: {names}"))
     # what the waiter already holds (a refresh loads its place before it asks) is part of its need, not memory missing
     if pid:
         est = max(0.0, est - tree_rss(int(pid)))
@@ -478,6 +435,15 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
     ticket = d / "queue" / name
     ticket.write_text(json.dumps(me))
     t0, said = time.time(), ""
+    need = estimate(d, kind) if fixed is None else fixed
+    if need is not None:
+        # what the machine could give with every admitted job ended: a need above it would wait for ever
+        held = sum(tree_rss(e["pid"]) for _, e in _entries(d, "running"))
+        ceiling = mem_available() + held - RESERVE
+        if need > ceiling:
+            ticket.unlink(missing_ok=True)
+            raise SystemExit(f"heavy: {kind} needs {need / GB:.1f} GB, more than this machine can ever give it "
+                             f"({ceiling / GB:.1f} GB with every admitted job ended): nothing queued")
     try:
         while True:
             with open(d / "admit.lock", "w") as m:
@@ -506,10 +472,10 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                 ok, why = rules._fits(d, kind, pid=os.getpid()) if fixed is None else rules._fits(d, kind, fixed, pid=os.getpid())
                 why = (rules.world_free(d, ticket, me, q)[1] if hasattr(rules, "world_free") else "") or why
                 if rules.may_run(d, ticket, kind, q, ok, now):
-                    est = (estimate(d, kind) or UNMEASURED_GB * GB) if fixed is None else fixed
+                    est = estimate(d, kind) if fixed is None else fixed
                     run = d / "running" / name
-                    run.write_text(json.dumps({**me, "est": est, "t0": time.time(),
-                                               "since": time.strftime("%H:%M:%S")}))
+                    run.write_text(json.dumps({**me, "est": est or 0.0, "t0": time.time(),
+                                               "since": time.strftime("%H:%M:%S"), **({"measuring": True} if est is None else {})}))
                     WAITED += time.time() - t0
                     print(f"heavy: admitted {kind} at {time.strftime('%H:%M:%S')} after {time.time() - t0:.0f} s waiting (admission {VERSION}, expects {(est or 0) / GB:.1f} GB)", file=sys.stderr, flush=True)
                     return run
@@ -597,8 +563,6 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
     """Admitted for memory and the world together. `world`: what the job does to the world (none, read, write; by default
     by its kind, world_mode); `fixed_gb`: the peak it declares instead of its kind's measure (never recorded)."""
     global _depth, _held
-    if expect_gb is not None:
-        EXPECT[kind] = expect_gb
     if os.environ.get("ARGONIA_PLACES_NO_LOCK") == "1" or os.environ.get("ARGONIA_HEAVY_HELD") == "1":
         yield      # a job started inside an admitted job is that job: it never queues behind its own parent
         return
@@ -665,18 +629,15 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
 
 
 
-def heavy_main(verb: str, expect: dict | None = None):
+def heavy_main(verb: str):
     """A heavy `python -m tools.places <verb>` entry point runs inside the admission whoever calls it (its command line,
     or another tool calling its main in process): its kind is the verb and the places it names, so each place keeps
-    its own measured peak (Helstrom's draft is not a camp's). `expect`: a sub-command's measured peak in GB, charged
-    until the kind has its own measures (a light sub-command of a heavy verb is never charged the verb's peak)."""
+    its own measured peak (Helstrom's draft is not a camp's); a kind with no runs of its own is measured by its first
+    run, alone: a charge is only ever a measured peak of the kind."""
     def deco(f):
         def main(argv=None, *a, **k):
             args = [x for x in (sys.argv[1:] if argv is None else argv) if not str(x).startswith("-") and "/" not in str(x)]
             kind = " ".join(["places", verb, *map(str, args[:2])])
-            sub = args[1] if len(args) > 1 else None
-            if expect and sub in expect:
-                UNMEASURED[kind] = expect[sub]
             with heavy_lock(kind):
                 return f(argv, *a, **k)
         main.__wrapped__ = f

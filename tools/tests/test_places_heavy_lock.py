@@ -80,13 +80,16 @@ def test_reentrant(tmp_path, monkeypatch):
             pass
 
 
-def test_a_job_larger_than_the_free_memory_runs_when_it_is_alone(tmp_path):
+def test_a_job_larger_than_the_machine_can_ever_give_fails_at_once(tmp_path):
     lock = tmp_path / "locks" / "z.lock"
     d = lock.parent / "z.pool"
     d.mkdir(parents=True)
     (d / "estimates.json").write_text(json.dumps({"huge": [50.0]}))
-    out = _run(lock, 0, "huge", 4).communicate(timeout=120)[0]
-    assert out.startswith("got huge")
+    pr = subprocess.Popen([sys.executable, "-c", CODE, "0", "huge"], cwd=ROOT, env=_env(lock, 4),
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    out, err = pr.communicate(timeout=120)
+    # more than this machine can ever give: it fails at once with that sentence, never queues
+    assert not out.startswith("got huge") and "more than this machine can ever give it" in (out + (err or ""))
 
 
 def test_a_stuck_job_ahead_never_holds_up_the_machine(tmp_path):
@@ -130,9 +133,9 @@ def test_an_estimate_is_always_measured_never_a_hand_figure(tmp_path):
     assert HL.estimate(tmp_path, "questform-read ArgoniaQuests") is None          # nothing measured on the machine
     HL.record(tmp_path, "questform-read ArgoniaScenes", 2.1 * HL.GB)
     HL.record(tmp_path, "seed-forms ArgoniaQuests", 4.6 * HL.GB)
-    # a kind with no run takes the largest measured of its family, else of any kind
-    assert abs(HL.estimate(tmp_path, "questform-read ArgoniaQuests") / HL.GB - 2.1) < 0.01
-    assert abs(HL.estimate(tmp_path, "placecheck ArgoniaQuests") / HL.GB - 4.6) < 0.01
+    # a kind with no run of its own is never charged another kind's: it runs its first time as a measuring run
+    assert HL.estimate(tmp_path, "questform-read ArgoniaQuests") is None
+    assert HL.estimate(tmp_path, "placecheck ArgoniaQuests") is None
     HL.record(tmp_path, "questform-read ArgoniaQuests", 2.0 * HL.GB)
     assert abs(HL.estimate(tmp_path, "questform-read ArgoniaQuests") / HL.GB - 2.0) < 0.01   # never above its largest run
 
@@ -168,18 +171,6 @@ def test_a_kinds_measured_floor_beats_its_peak_for_the_heap_bound(tmp_path):
     assert out("seed-forms Other") == ""
     real = json.loads((ROOT / "tools/ArgoniaPlugin/heap_floor.json").read_text())
     assert real and all(isinstance(v, int) and v >= 1024 for v in real.values())
-
-
-def test_a_caller_that_knows_its_runs_peak_is_admitted_for_the_larger(tmp_path, monkeypatch):
-    """A world rebuild gives its largest stale stage's measured peak; a smaller earlier run's peak never under-admits it."""
-    from tools.places import heavy_lock as HL
-    monkeypatch.setattr(HL, "EXPECT", {})
-    (tmp_path / "estimates.json").write_text(json.dumps({"world rebuild": [1.0, 1.0, 1.0]}))
-    assert abs(HL.estimate(tmp_path, "world rebuild") / HL.GB - 1.0) < 0.01
-    HL.EXPECT["world rebuild"] = 6.5
-    assert abs(HL.estimate(tmp_path, "world rebuild") / HL.GB - 6.5) < 0.01
-    HL.EXPECT["world rebuild"] = 0.5
-    assert abs(HL.estimate(tmp_path, "world rebuild") / HL.GB - 1.0) < 0.01
 
 
 def test_a_first_class_job_short_of_memory_asks_idle_look_daemons_to_quit(tmp_path):
@@ -288,7 +279,7 @@ def test_each_place_and_step_is_charged_its_own_peak(tmp_path):
     HL.record(tmp_path, "place build plan outpost-m6-m66", 0.9 * HL.GB)
     HL.record(tmp_path, "place check helstrom", 8.9 * HL.GB)
     assert abs(HL.estimate(tmp_path, "place build plan outpost-m6-m66") / HL.GB - 0.9) < 0.01
-    assert abs(HL.estimate(tmp_path, "place build plan jal-veesa") / HL.GB - 6.0) < 0.01   # unmeasured: the step's largest
+    assert HL.estimate(tmp_path, "place build plan jal-veesa") is None   # unmeasured: measured by its first run
     assert B.tool_kind(("plan", "helstrom", "--fast")) == "place build plan helstrom"
     assert B.tool_kind(("write", "out/places/shards/helstrom/plan.json")) == "place build write"
 
@@ -460,7 +451,7 @@ def test_runs_of_an_earlier_memory_program_never_count_and_a_place_takes_its_own
     assert abs(HL.estimate(tmp_path, "places draft check helstrom") / HL.GB - 6.0) < 0.01   # nothing newer yet
     HL.record(tmp_path, "places draft check helstrom", 3.0 * HL.GB)
     assert abs(HL.estimate(tmp_path, "places draft check helstrom") / HL.GB - 3.0) < 0.01   # the old 6.0 no longer counts
-    assert abs(HL.estimate(tmp_path, "places draft check outpost-m11-m63") / HL.GB - 0.9) < 0.01  # an outpost, by outposts
+    assert HL.estimate(tmp_path, "places draft check outpost-m11-m63") is None  # never measured: its own first run
     assert HL.place_class("tribal-camp-m2-m68") == "tribal-camp" and HL.place_class("helstrom") == "helstrom"
 
 
@@ -511,7 +502,7 @@ def test_the_status_of_05_30_clears(tmp_path, monkeypatch):
     HL.record(tmp_path, "place check outpost-m13-m65", 0.9 * HL.GB)
     HL.record(tmp_path, "place check tribal-camp-m2-m68", 0.8 * HL.GB)
     # the charge of a check of two places is theirs, not Helstrom's
-    assert abs(HL.estimate(tmp_path, "place check outpost-m13-m65 tribal-camp-m2-m68") / HL.GB - 1.7) < 0.01
+    assert HL.estimate(tmp_path, "place check outpost-m13-m65 tribal-camp-m2-m68") is None   # its own runs only
     (tmp_path / "running" / "0-1-9").write_text(json.dumps({"kind": "shared test", "pid": 9, "cwd": "/r", "est": 0.0}))
     monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.0)
     assert HL._fits(tmp_path, "place check helstrom")[0]          # nothing charged is running: the head runs
@@ -530,9 +521,9 @@ def test_an_unmeasured_small_place_is_never_charged_the_largest_towns_step(tmp_p
     HL.record(tmp_path, "place check helstrom", 7.5 * HL.GB)
     HL.record(tmp_path, "place check jal-veesa", 1.7 * HL.GB)
     HL.record(tmp_path, "place check outpost-m6-m66", 1.2 * HL.GB)
-    assert abs(HL.estimate(tmp_path, "place check outpost-m13-m65") / HL.GB - 1.2) < 0.01        # its class
-    assert abs(HL.estimate(tmp_path, "place check tribal-camp-m2-m68") / HL.GB - 1.7) < 0.01     # the middle place
-    assert abs(HL.estimate(tmp_path, "place check outpost-m13-m65 tribal-camp-m2-m68") / HL.GB - 2.9) < 0.01
+    assert HL.estimate(tmp_path, "place check outpost-m13-m65") is None        # never another place's charge
+    assert HL.estimate(tmp_path, "place check tribal-camp-m2-m68") is None
+    assert abs(HL.estimate(tmp_path, "place check outpost-m6-m66") / HL.GB - 1.2) < 0.01
 
 
 def test_a_look_daemon_never_passes_a_waiting_first_class_head(tmp_path, monkeypatch):
@@ -610,8 +601,8 @@ def test_a_step_lowered_by_a_new_memory_program_is_charged_from_its_new_runs(tmp
                  "place check jal-veesa": [2]},
         "place check outpost-m6-m66": [9.1, 8.9], "place check outpost-m11-m63": [1.2], "place check helstrom": [6.0],
         "place check jal-veesa": [2.0]}))
-    # an outpost measured only by the old program: its class's new run
-    assert abs(HL.estimate(tmp_path, "place check outpost-m6-m66") / HL.GB - 1.2) < 0.01
+    # an outpost measured only by the old program: its own older runs, never its class's
+    assert abs(HL.estimate(tmp_path, "place check outpost-m6-m66") / HL.GB - 9.1) < 0.01
     # a place with no new run of its class keeps its own older runs, never a smaller place's new one
     assert abs(HL.estimate(tmp_path, "place check helstrom") / HL.GB - 6.0) < 0.01
 
@@ -676,13 +667,25 @@ def test_a_background_step_waits_as_work_after_its_bound(tmp_path):
     assert bg.returncode == 0 and not any(n.startswith("3-") for n in names), names
 
 
-def test_a_light_sub_command_is_charged_its_measure_until_its_kind_has_runs(tmp_path, monkeypatch):
-    """2026-12-08: `interiors <place> surfaces` (0.8 GB measured) queued at the interiors verb's 7.3 GB, more than the
-    machine can ever give."""
+
+def test_a_kind_never_measured_runs_alone_as_its_measuring_run_and_nothing_runs_beside_it(tmp_path, monkeypatch):
+    """2026-12-08: `places interiors <place> surfaces` was charged 7.3 GB, a guess from other kinds, against its
+    measured 0.8 GB, and queued where it could never be admitted. A kind never measured is charged no guess: it runs
+    its first time with nothing charged beside it, and nothing else is admitted while it measures."""
     from tools.places import heavy_lock as HL
-    HL.record(tmp_path, "places interiors helstrom", 7.3 * HL.GB)
-    kind = "places interiors helstrom surfaces"
-    monkeypatch.setitem(HL.UNMEASURED, kind, 1.0)
-    assert abs(HL.estimate(tmp_path, kind) / HL.GB - 1.0) < 0.01
-    HL.record(tmp_path, kind, 0.6 * HL.GB)
-    assert abs(HL.estimate(tmp_path, kind) / HL.GB - 0.6) < 0.01       # its own runs once it has them
+    for sub in ("queue", "running"):
+        (tmp_path / sub).mkdir()
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "mem_available", lambda: 12 * HL.GB)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.0)
+    HL.record(tmp_path, "place check helstrom", 3.0 * HL.GB)
+    run = tmp_path / "running" / "1-0-9"
+    run.write_text(json.dumps({"kind": "place check helstrom", "pid": 9, "cwd": "/x", "est": 3.0 * HL.GB}))
+    ok, why = HL._fits(tmp_path, "places interiors helstrom surfaces")
+    assert not ok and "never measured" in why                  # something charged runs: it waits to run alone
+    run.unlink()
+    assert HL._fits(tmp_path, "places interiors helstrom surfaces")[0]
+    (tmp_path / "running" / "1-1-8").write_text(json.dumps({"kind": "places interiors helstrom surfaces", "pid": 8,
+                                                             "cwd": "/x", "est": 0.0, "measuring": True}))
+    ok, why = HL._fits(tmp_path, "place check helstrom")
+    assert not ok and "measuring its first run" in why

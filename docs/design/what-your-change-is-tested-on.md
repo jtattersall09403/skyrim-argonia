@@ -149,6 +149,8 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 
 - A change from a branch that started cards names each in a commit message: `Cures: <card>` when this change fixes it (the landing marks it), `Open: <card> - <why>` when it does not; `make land` refuses one that names neither (`python3 tooling/card_marks.py check origin/main` before it).
 
+- A new heavy step (a new kind of the machine's memory admission) runs its first time alone, as its measuring run: nothing charged runs beside it and nothing else is admitted until it ends; its peak is its charge from then on. Never give a step a charge by hand.
+
 ## Reds found only after a change reached main, 2026-12-06
 
 Each became a sentence above the same day.
