@@ -1914,7 +1914,10 @@ static class QuestForm
             info.Conditions.Add(Cond(StageData(b.Q.FormKey), CompareOperator.LessThanOrEqualTo, I(l, "last_stage")));
             foreach (var cd in A(l, "conditions")) info.Conditions.Add(Condition(c, b, cd));
             var rows = A(l, "results").SelectMany(res => Result(c, b, res, b.Q.FormKey)).ToList();
-            rows.AddRange(HeardRows(c, S(l, "text")));   // a name said to the player opens that person's topic
+            // a name said to the player opens that person's topic; an opening that links on to its answers runs no
+            // fragment (speaks-first-leads), so the name is recorded by the answers it leads to
+            if (!(A(l, "answers").Any() && l.TryGetProperty("kind", out var lk) && lk.GetString() == "speaks_first"))
+                rows.AddRange(HeardRows(c, S(l, "text")));
             if (rows.Count > MaxRows) throw c.No("result-limits", $"line {id} holds {rows.Count} rows, over {MaxRows}");
             var script = new ScriptEntry { Name = LineScript };
             script.Properties.AddRange(Arrays(rows));
