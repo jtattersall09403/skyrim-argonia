@@ -1896,6 +1896,10 @@ def restoredoor_ops(sc, pos: list[str], o: dict) -> list[dict]:
     leaf = doors_mod.source_leaf(fr)
     if leaf is None:
         raise ValueError(f"{fr['id']}: its sources set no leaf in a frame of its base")
+    files = getattr(sc, "files", None)    # the row as the place's files hold it: the studio checks `before` against them
+    if isinstance(files, dict):
+        raw = {r["id"]: r for r in (files.get("spaces", {}).get(sc.space, {}).get("refs") or [])}
+        d = raw.get(d["id"], d)
     keys = ("base", "pos", "rot", "scale", "seat", "why", "swapped_from")
     after = dict(copy.deepcopy(d), base=leaf["base"], pos=leaf["pos"], rot=leaf["rot"], scale=leaf["scale"],
                  why=f"{why} ({leaf['why']})", seat={"mode": "free"})

@@ -1,0 +1,59 @@
+{
+ "save_id": "agent-20261208T041008",
+ "place_id": "outpost-m13-m65",
+ "name": "the stone hut's Raven Rock leaf put back in its SOMR frame at the offset and scale ratio its source sets (door check F019; looked at from its arrival: it fills its frame)",
+ "at": "2026-12-08T04:10:08Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "outpost-m13-m65.9EFSHMFNB5T35WZ544NAVKJ395",
+   "call": "fault",
+   "before": {
+    "base": "Dragonborn.esm:03ABD2",
+    "pos": [
+     -132134.84,
+     150636.47,
+     382.687
+    ],
+    "rot": [
+     0,
+     0,
+     2.52863
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "on",
+     "on": "outpost-m13-m65.LOOK012PLACE",
+     "dz": 90.1
+    },
+    "why": "the stone hut's door, a Raven Rock door in the frame Baan Malur gives it, into a copy of that house's own room (its stone house part only, by a cut): where the gang-master sleeps, keeps his strongbox and lets a guest sleep on the bench (record: free-bed, treasure)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Dragonborn.esm:03ABD2",
+    "pos": [
+     -132140.391,
+     150639.289,
+     381.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.52867
+    ],
+    "scale": 1.01,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the stone hut takes the Raven Rock leaf its SOMR frame is made for, at the offset and scale ratio its source sets (the leaf its sources set in this frame (1 times))",
+    "swapped_from": null
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T04:10:08Z"
+  }
+ ]
+}
