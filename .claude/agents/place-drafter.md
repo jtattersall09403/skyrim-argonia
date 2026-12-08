@@ -13,6 +13,8 @@ the skill for each step.
 - Work through the place iteratively: do, look, judge, do more. A passing check is not a look.
 - Right after the baseline is carried, before any other adaptation, do the like-for-like swap pass by hand
   (`place-adapt`, First: the swap pass); furnish every room for its own household (`place-rooms`, `place-dressing`).
+- Every door, outside and in, by `place-doors`: a building keeps the leaves that ship with it in their own frames; a
+  door given a room is re-pointed, never replaced; frames and leaves move and scale only with their unit.
 - Signs and banners are yours to use: the faction banners, the Argonian trade marks and trade banners, the Dunmer
   shop banners, the boards and the Argonian hangings (`python -m tools.places search palette`). Think about the place
   as a whole and at every scale (the place, its locales, its single things) and decide what it needs, as swaps of the

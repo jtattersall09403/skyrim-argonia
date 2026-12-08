@@ -156,8 +156,7 @@ and again in the game:
   slab or a shell sunk to its eaves.
 - **No two neighbouring fronts the same.** Two houses in one view with the same front (frame, door, trough, jar) are
   varied by a swap, a turn, a porch or their dressing.
-- **A door fills its doorway** at a person's height, with no backing showing round it (`place-rooms`, Fitting the
-  building outside).
+- **A door fills its doorway**: the leaf in its frame, judged as [place-doors](../place-doors/SKILL.md) says.
 - **The way up shows.** A watch tower shows its stair or ladder and a platform to watch from; a dock its steps to
   the water; a deck its flight. A tower with no way up is not a tower: change it or call it what it is. A road that
   arrives under a raised deck or walk climbs onto it by a flight where the road meets the walk

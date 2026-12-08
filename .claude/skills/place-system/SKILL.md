@@ -57,6 +57,7 @@ once, never handed back. The draft check and the build's `rulings` check fail on
 | 3a | The settlement's design, sized to its kind and the source's grade: quarters, a building for every trade, a room behind every door, functions where a walker needs them, the first view inside each way in, signs and locks, the table of every building | `place-design` |
 | 4 | Adapt to the record and the design: first the like-for-like swap pass by hand (pieces of another culture swapped for held ones that fit, from the piece index, judged by eye), then relabel, prune, move, add (an added building placed where it can be walked to) | `place-adapt` |
 | 5 | Rooms: carried, added from one other source, inner doors, names; a room made new from a kit (an empty copy, its door added) or a copied room grown by one; each household its own room (no two rooms near copies) | `place-rooms`; `place-kit-rooms` |
+| 5a | Doors, outside and in: each building keeps the leaves that ship with it in their own frames, re-pointed to its rooms, moved and scaled only with its unit; a swapped leaf made for its frame's shape; an added door fitted to its opening; pairs, arrivals, the name each shows; the door check green | `place-doors` |
 | 6 | A town's ways in (each road, landing, travel stop and the arrival designed as a sequence of views to the heart, by town-approaches.md), its streets, lanes and squares; the walking mesh carried from the source; what a hand change does to it; spurs to what is added; patrols | `place-streets` |
 | 7 | People on the source's furniture: beds, work spots, sleep, guards, services, the law | `place-routines` |
 | 8 | Quest things and persons placed where a player finds and recognises them, hostiles and hidden things far from the place's people and out of their sight; the sight test; each quest state built and checkable | `place-story` |
@@ -87,6 +88,7 @@ Which skill for a common job:
 | A source thing that makes no sense for our place | `place-adapt` |
 | A building or room the story needs | `place-adapt`, then `place-rooms` |
 | A ruin, cave run, hall or chamber no source cell holds as it is (made new from a kit, or a carried room grown) | `place-rooms` (when to make one), then `place-kit-rooms` |
+| A door: its leaf against its frame, a gap or a crossing, a door in thin air, a door given a room, swapped, moved or scaled; its pair, arrival or the name it shows | `place-doors` |
 | A room's fit to its building, its light, water or private flag | `place-rooms` (Fitting the building outside, Cell settings) |
 | Furnishing a room, its tableware, soft goods, books and hangings | `place-dressing` (Furnishing a room); what it holds, `place-stock` |
 | A sign or banner: a faction's, a trade's, a household's; swapped for a source's or placed fresh | `place-dressing` (Banners and signs) |

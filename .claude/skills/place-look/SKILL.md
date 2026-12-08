@@ -144,13 +144,10 @@ how to tell the viewer from a real fault in one step; a question marked for the 
    (`agent-edits/<save_id>.json`), never over a row of an owner's finalised save (those strokes are listed in
    `left_for_owner`). Commit the place files by path.
 
-An outside door is measured and seated by its own pair: `doorfit [<door> ...]` prints each load door's sill over
-the floor it is entered from, its head against the eave and lintel, its width and height against its building's
-own opening, its plane against the wall face, its frame's proudness, the headroom over the way in, the same as
-multiples of a person (128 tall, 48 across) and the door's, frame's and building's scales against their sources',
-each with pass or fail by the draft check's limits and the move that seats it; `seatdoor <door> --why "<why>"`
-makes that move, door and frame together. A building off its source's scale is rescaled to the source's first,
-then the door seated.
+A door is read, seated and restored by its own verbs, each a hand of [place-doors](../place-doors/SKILL.md):
+`doors [<door> ...]` reads each door of the space (outside or in a room) as the door check does, with every number,
+the findings and the move that seats it; `seatdoor <door> --why "<why>"` makes that move, leaf and frame together;
+`restoredoor <door> [--frame <frame>] --why "<why>"` puts back the leaf its frame's sources set in it.
 
 Faults with a known cause:
 

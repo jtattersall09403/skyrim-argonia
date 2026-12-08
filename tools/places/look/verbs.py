@@ -19,7 +19,7 @@ from tools.places.look.scene import LOOK_OUT
 VIEWS = ("at", "orbit", "walk", "section", "overview", "along", "strip")
 PACE = 160.0   # a walk in a room ends this far short of its end, so its last frame shows where it arrived
 HANDS = ("move", "turn", "tilt", "roll", "sink", "scale", "delete", "duplicate", "swap", "steps", "place", "flush", "op", "land", "paint",
-         "seatdoor")
+         "seatdoor", "restoredoor")
 
 
 def _opts(args: list[str], flags: dict) -> tuple[list[str], dict]:
@@ -152,8 +152,8 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
         return playwalk.run(d, place, sess["strokes"], args, space)
     if verb == "stand":
         return stand(d.scene(place, sess["strokes"], space), args, space != "exterior")
-    if verb == "doorfit":
-        return doorfit_read(d.scene(place, sess["strokes"], space), args)
+    if verb == "doors":
+        return doors_read(d.scene(place, sess["strokes"], space), args)
     if verb == "measure":
         from tools.places.look import measure
         return measure.run(d.scene(place, sess["strokes"], space), place)
@@ -1623,6 +1623,8 @@ def _hand(sc, verb, args, sess) -> list[dict]:
         return _place(sc, pos, o, sess)
     if verb == "seatdoor":
         return seatdoor_ops(sc, pos, o)
+    if verb == "restoredoor":
+        return restoredoor_ops(sc, pos, o)
     if verb == "op":
         return _raw_ops(pos)
     if verb == "land":
@@ -1817,38 +1819,43 @@ def _door_rows(sc) -> list[dict]:
     return [r for r in (sc.refs.values() if isinstance(sc.refs, dict) else sc.refs) if not r.get("removed")]
 
 
-def doorfit_read(sc, args: list[str]) -> dict:
-    """`doorfit [door id ...]`: each outside load door (all of them when none is named) against its building and a
-    person: sill, head, width, height, wall-plane offset, frame proudness, opening, eave, headroom, the person-relative
-    numbers, the scales against the sources', and pass or fail by the draft check's limits (draft/doorfit.py)."""
-    from tools.places.draft import doorfit, scales
+def doors_read(sc, args: list[str]) -> dict:
+    """`doors [door id ...]`: each door of the space (all when none is named), read whole as the door check reads it
+    (draft/doors.py, the skill place-doors): its fit to a person and its building (sill, head, eave, headroom), its
+    leaf against its opening (crossing, gap, thin air, proud, ground, standing room), the scales against the sources',
+    the source's own reading of the same leaf, the findings with pass or fail, the move that seats it, and the leaf
+    its sources set in its frame."""
+    from tools.places.draft import doors as doors_mod, scales
     rows = _door_rows(sc)
-    doors = doorfit.load_doors(rows)
+    ds = doors_mod.doors_of(rows)
     if args:
-        doors = [r for r in doors if r["id"] in args or any(r["id"].endswith(a) for a in args)]
-    if not doors:
-        raise ValueError("doorfit [door id ...]: no outside load door by that id")
+        ds = [r for r in ds if r["id"] in args or any(r["id"].endswith(a) for a in args)]
+    if not ds:
+        raise ValueError("doors [door id ...]: no door by that id")
     out = []
     by_id = {r["id"]: r for r in rows}
-    for d in doors:
-        m = doorfit.measure(d, rows, sc.bases, sc.ground)
-        if m is None:
+    ground = sc.ground if getattr(sc, "space", "exterior") == "exterior" else None
+    for d in ds:
+        got = doors_mod.read(d, rows, sc.bases, ground)
+        if got is None:
             out.append({"door": d["id"], "unread": True})
             continue
+        m = dict(got["m"])
         pose = m.pop("_pose")
         sc_f = scales.faults([by_id[i] for i in (d["id"], pose["frame"], pose["building"]) if i in by_id])
-        f = doorfit.findings(m)
-        out.append(m | {"scales": sc_f, "findings": f, "pass": not f and not sc_f,
-                        "seat_move": doorfit.seat_shift(dict(m, _pose=pose))})
-    return {"doors": out, "limits": doorfit.limits()}
+        fr = by_id.get(pose["frame"]) if pose["frame"] else None
+        out.append(m | {"outline": got["ol"], "scales": sc_f, "findings": got["findings"], "as_source": got["as_source"],
+                        "pass": not got["findings"] and not sc_f, "seat_move": doors_mod.seat_shift(dict(m, _pose=pose)),
+                        "source_leaf": doors_mod.source_leaf(fr) if fr else None})
+    return {"doors": out, "limits": doors_mod.limits()}
 
 
 def seatdoor_ops(sc, pos: list[str], o: dict) -> list[dict]:
     """`seatdoor <door id> --why "<why>"`: the door and its frame moved together so the door's foot is on the floor
     it is entered from, its plane on its building's wall face and its middle on the opening's middle, read from the
-    meshes (draft/doorfit.py). It never scales: a door too big for its house is a house off its source's scale
-    (`doorfit` names it) or a smaller door."""
-    from tools.places.draft import doorfit
+    meshes (draft/doors.py). It never scales: a door too big for its house is a house off its source's scale
+    (`doors` names it) or the leaf its frame takes (`restoredoor`)."""
+    from tools.places.draft import doors as doorfit
     why = str(o.get("why") or "").strip()
     if not pos or not why:
         raise ValueError('seatdoor <door id> --why "<why>"')
@@ -1863,6 +1870,38 @@ def seatdoor_ops(sc, pos: list[str], o: dict) -> list[dict]:
     ids = [d["id"]] + ([m["_pose"]["frame"]] if m["_pose"]["frame"] else [])
     by_id = {r["id"]: r for r in rows}
     return [_move_op(by_id[i], _shift(by_id[i], *mv, moved=set(ids))) for i in ids]
+
+
+def restoredoor_ops(sc, pos: list[str], o: dict) -> list[dict]:
+    """`restoredoor <door id> [--frame <frame id>] --why "<why>"`: the leaf its frame's sources set in it, at their
+    offset, turn and scale ratio from the frame (draft/doors.py `source_leaf`: the frame's own source leaf where it
+    was carried with one, else the leaf its sources set most). One ref.move: the row keeps its id, its pair, its room
+    and its arrival; only its base, pose and scale change. The frame is the one the door stands in (the nearest frame
+    piece), or the one named."""
+    from tools.places.draft import doors as doors_mod
+    why = str(o.get("why") or "").strip()
+    if not pos or not why:
+        raise ValueError('restoredoor <door id> [--frame <frame id>] --why "<why>"')
+    rows = _door_rows(sc)
+    d = next((r for r in doors_mod.doors_of(rows) if r["id"] == pos[0] or r["id"].endswith(pos[0])), None)
+    if d is None:
+        raise ValueError(f"{pos[0]} is no door")
+    fid = o.get("frame")
+    if fid:
+        fr = next((r for r in rows if r["id"] == fid or r["id"].endswith(str(fid))), None)
+    else:
+        fr = doors_mod.frame_of(d, rows, sc.bases)
+    if fr is None:
+        raise ValueError(f"{d['id']}: no frame piece stands round it (name one with --frame)")
+    leaf = doors_mod.source_leaf(fr)
+    if leaf is None:
+        raise ValueError(f"{fr['id']}: its sources set no leaf in a frame of its base")
+    keys = ("base", "pos", "rot", "scale", "seat", "why", "swapped_from")
+    after = dict(copy.deepcopy(d), base=leaf["base"], pos=leaf["pos"], rot=leaf["rot"], scale=leaf["scale"],
+                 why=f"{why} ({leaf['why']})", seat={"mode": "free"})
+    after.pop("swapped_from", None)
+    return [{"op": "ref.move", "space": sc.space, "id": d["id"], "call": "fault",
+             "before": {k: copy.deepcopy(d.get(k)) for k in keys}, "after": {k: copy.deepcopy(after.get(k)) for k in keys}}]
 
 
 def _source_scale(base: str) -> float:

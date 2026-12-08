@@ -426,9 +426,14 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     # 14c. each street's edges dressed and each door's apron dressed as Skyrim's are (tools/places/draft/edges.py)
     from tools.places.draft import edges
     bad += edges.ratchet(edges.faults(refs, paths, world, cleared), pdir)
-    # 14d. each outside load door fits its building and a person, read from the meshes (tools/places/draft/doorfit.py)
-    from tools.places.draft import doorfit
-    bad += doorfit.ratchet(doorfit.faults(refs, bases, G), pdir)   # the ground as built: land.jsonl applied
+    # 14d. every door of every space, outside and in, by the recipe (the skill place-doors, tools/places/draft/doors.py):
+    # each leaf against a person, its building and its opening, read from the meshes and the ground as built; a frame
+    # its sources fill standing empty. A finding a walk's open fault row holds is owed to that row (doors_owed.jsonl).
+    from tools.places.draft import doors as doors_mod
+    door_bad, door_owed = doors_mod.owed_split(doors_mod.place_faults(place_id, places, bundles), pdir)
+    bad += door_bad
+    if door_owed:
+        print(f"  doors (14d): {len(door_owed)} finding(s) owed to open fault rows ({doors_mod.OWED})")
     # 14f. no plant, the place's or the world's, with its leaves in a doorway or its approach, read from its whole drawn
     # mesh (tools/places/draft/doorplants.py)
     from tools.places.draft import doorplants

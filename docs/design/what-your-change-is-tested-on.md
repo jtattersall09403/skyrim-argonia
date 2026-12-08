@@ -49,6 +49,10 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
 
 ## A room, a source piece or a sign
 
+- Every door, outside and in, keeps the leaf its building ships with, fitted to its frame: no leaf crossing its
+  frame or smaller than its opening, none in thin air, proud, floating or sunk, no ground in a doorway, no frame its
+  sources fill standing empty (the draft check, in `make land` for a changed place; the skill place-doors):
+  `python3 -m tools.places.draft.doors <place>`.
 - Each carried room is built whole (**rooms**), with its collision boxes (**primitives**); nothing Nordic is added
   (**nordic**); no piece breaks the place's standing rulings (**rulings**).
 - What the studio shows is what the game shows (**parity**); every link in the place's records resolves (**plugin**).

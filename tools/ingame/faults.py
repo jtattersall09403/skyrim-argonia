@@ -310,7 +310,7 @@ def deploy_of(plugin: str, place: str, deploys: Path | None = None, files: list[
 # files of a place folder no build reads: a change to them never sets a still aside
 NOT_BUILT = ("STATE", "timelog", "walk-faults.jsonl", "walks.jsonl", "rulings.jsonl", "ledger.jsonl", "promises.jsonl",
              "edits/")
-OWED = re.compile(r"[a-z]+_owed\.jsonl?")   # a draft check's ratchet of owed findings (doorfit, scales, torchbugs): no build reads it
+OWED = re.compile(r"[a-z]+_owed\.jsonl?")   # a draft check's list of owed findings (doors, scales, torchbugs): no build reads it
 NEAR =4096.0   # one cell: a change this near a still's spot may show in it
 
 

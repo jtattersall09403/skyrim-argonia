@@ -1,0 +1,310 @@
+"""tools/places/draft/doors.py (the skill place-doors) and scales.py: a door read against a person, its building and
+its opening from the meshes' triangles; each of the owner's door faults as a fixture that fails the check and passes
+once cured; the sources' pairing of leaves and frames; a finding owed only to an open fault row; every piece at its
+source's scale."""
+import json
+import math
+
+import numpy as np
+import pytest
+
+from tools.places import shape
+from tools.places.draft import doors, scales
+
+
+def _reg(name, *boxes):
+    T = np.concatenate([shape.box_tris(lo, hi) for lo, hi in boxes])
+    shape.register(name, T.reshape(-1, 3), np.arange(len(T) * 3).reshape(-1, 3))
+
+
+def _arch_wall(name, w=100.0, spring=140.0, y0=0.0, y1=16.0):
+    """A wall with a round-topped opening w wide, its arch springing at `spring`, as stepped boxes."""
+    r = w / 2
+    boxes = [((-300, y0, 0), (0, y1, 300)), ((w, y0, 0), (w + 300, y1, 300)), ((0, y0, spring + r), (w, y1, 300))]
+    for z in np.arange(spring, spring + r, 4.0):
+        half = math.sqrt(max(r * r - (z + 2 - spring) ** 2, 0.0))
+        boxes += [((0, y0, z), (r - half, y1, z + 4)), ((r + half, y0, z), (w, y1, z + 4))]
+    _reg(name, *boxes)
+
+
+def _round_leaf(name, w=100.0, spring=140.0, y0=-4.0, y1=4.0):
+    """A round-topped leaf w wide, as stepped boxes."""
+    r = w / 2
+    boxes = [((0, y0, 0), (w, y1, spring))]
+    for z in np.arange(spring, spring + r, 4.0):
+        half = math.sqrt(max(r * r - (z + 2 - spring) ** 2, 0.0))
+        boxes.append(((r - half, y0, z), (r + half, y1, z + 4)))
+    _reg(name, *boxes)
+
+
+@pytest.fixture(autouse=True)
+def meshes(monkeypatch):
+    monkeypatch.setattr(shape, "REAL", False)
+    monkeypatch.setattr(doors, "_POSED", {})
+    monkeypatch.setattr(doors, "_REACH", {})
+    _reg("t/door.nif", ((0, -4, 0), (100, 4, 180)))
+    _reg("t/wide.nif", ((-20, -4, 0), (120, 4, 180)))
+    _reg("t/narrow.nif", ((20, -4, 0), (80, 4, 170)))
+    _round_leaf("t/round.nif")
+    # a house: its wall from y 0 to 16 with a doorway 100 wide and 190 high, a roof overhanging to y -80 at 300
+    _reg("t/house.nif", ((-300, 0, 0), (0, 16, 300)), ((100, 0, 0), (400, 16, 300)), ((0, 0, 190), (100, 16, 300)),
+         ((-300, -80, 300), (400, 300, 310)), ((-300, 16, 0), (400, 300, 20)))
+    # a square doorway 112 wide and 200 high (a mud house's square recess, F029)
+    _reg("t/square.nif", ((-300, 0, 0), (-6, 16, 300)), ((106, 0, 0), (400, 16, 300)), ((-6, 0, 200), (106, 16, 300)))
+    _arch_wall("t/arch.nif")
+    _arch_wall("t/bigarch.nif", w=160.0, spring=170.0)
+    _reg("t/floor.nif", ((-400, -300, -10), (500, 0, 0)))
+    _reg("t/rock.nif", ((20, -60, 0), (80, -20, 120)))
+    yield
+
+
+BASES = {"door": {"model": "t/door.nif", "edid": "Door"}, "house": {"model": "t/house.nif", "edid": "House"},
+         "floor": {"model": "t/floor.nif", "edid": "Porch"}, "arch": {"model": "t/arch.nif", "edid": "MudArchEntrance"},
+         "bigarch": {"model": "t/bigarch.nif", "edid": "TowerEntrance"}, "round": {"model": "t/round.nif", "edid": "RoundDoor"},
+         "wide": {"model": "t/wide.nif", "edid": "WideDoor"}, "narrow": {"model": "t/narrow.nif", "edid": "NarrowDoor"},
+         "rock": {"model": "t/rock.nif", "edid": "Rock"}, "square": {"model": "t/square.nif", "edid": "MudHouseFront"}}
+
+
+def door(base="door", pos=(0, 0, 0), scale=1.0):
+    return {"id": "d1", "base": base, "kind": "door", "pos": list(pos), "rot": [0, 0, 0], "scale": scale,
+            "door": {"to_space": "Inside", "arrival": [pos[0] + 50, -100, 0]}}
+
+
+def piece(i, base, kind="static", pos=(0, 0, 0)):
+    return {"id": i, "base": base, "kind": kind, "pos": list(pos), "rot": [0, 0, 0], "scale": 1}
+
+
+def place(dz=0.0, house_scale=1.0):
+    return [dict(door(pos=(0, 0, dz)), door={"to_space": "Inside"}),
+            dict(piece("h1", "house", "building"), scale=house_scale), piece("f1", "floor")]
+
+
+def found(refs, ground=None, space="exterior"):
+    return " | ".join(doors.faults(refs, BASES, ground, space=space, frames=False))
+
+
+# ---------- a person and the building (measure) ----------
+
+def test_a_door_in_its_doorway_fits_and_a_person_walks_in():
+    refs = place()
+    m = doors.measure(refs[0], refs, BASES)
+    assert m["building"] == "House" and abs(m["sill"]) <= 8 and abs(m["plane_off"]) <= 8
+    assert m["headroom"] >= 180
+    assert found(refs) == ""
+
+
+def test_a_raised_door_is_a_step_up_and_the_seat_move_brings_it_down():
+    refs = place(dz=40)
+    m = doors.measure(refs[0], refs, BASES)
+    assert any(f.startswith("sill 40") for f in doors.findings(m))
+    mv = doors.seat_shift(m)
+    assert abs(mv[2] + 40) <= 8 and abs(mv[0]) <= 16 and abs(mv[1]) <= 16
+
+
+def test_a_low_porch_roof_on_the_way_in_is_under_a_person():
+    _reg("t/porch.nif", ((-100, -150, 90), (200, -10, 100)))
+    refs = place() + [piece("p1", "porch")]
+    m = doors.measure(refs[0], refs, dict(BASES, porch={"model": "t/porch.nif", "edid": "PorchRoof"}))
+    assert abs(m["headroom"] - 90) <= 8 and m["person"]["headroom_x"] < 1
+    assert any(f.startswith("headroom 9") for f in doors.findings(m))
+
+
+def test_a_door_hidden_at_a_fifth_of_its_size_is_no_door_for_a_person():
+    """A door left at scale 0.2 (Helstrom): 36 units tall."""
+    refs = place()
+    refs[0]["scale"] = 0.2
+    assert "tall for a person" in found(refs)
+
+
+# ---------- the leaf against its opening (outline): the owner's cases ----------
+
+def test_a_square_leaf_in_a_round_arch_crosses_it_at_its_head_corners():
+    """(A) Helstrom film 0:44: a square-cornered plank leaf in a round timber arch, its top corners through the arch."""
+    refs = [door(), piece("a1", "arch", "building"), piece("f1", "floor")]
+    got = found(refs)
+    assert "crosses its frame" in got and "head corner" in got, got
+    refs[0]["base"] = "round"                          # cured: the leaf made for a round arch
+    assert found(refs) == ""
+
+
+def test_a_round_leaf_in_a_square_opening_leaves_its_corners_open():
+    """(B) Helstrom film 0:43, F029: a round-topped leaf in a square recess, the recess showing above and beside."""
+    refs = [door("round"), piece("h1", "square", "building"), piece("f1", "floor")]
+    got = found(refs)
+    assert "smaller than its opening" in got and "head corner" in got, got
+
+
+def test_a_leaf_standing_forward_of_its_wall_is_proud():
+    """(B) the leaf's foot forward of the wall with a dark strip under it; a door forward of its wall."""
+    refs = [door(pos=(0, -44, 0)), piece("h1", "house", "building"), piece("f1", "floor")]
+    assert "proud of its wall" in found(refs)
+
+
+def test_a_leaf_far_smaller_than_its_arch_shows_open_air_round_it():
+    """(C) Helstrom film 1:15: a round-topped leaf in a much larger arch, open round its sides and top."""
+    refs = [door("round", pos=(30, 0, 0)), piece("a1", "bigarch", "building"), piece("f1", "floor")]
+    got = found(refs)
+    assert "smaller than its opening" in got, got
+
+
+def test_a_leaf_narrower_than_its_frame_shows_gaps_at_its_sides():
+    """A door narrower than its frame (MudHutLDoor02 98 wide in a 135 doorway)."""
+    refs = [door("narrow"), piece("h1", "house", "building"), piece("f1", "floor")]
+    got = found(refs)
+    assert "smaller than its opening" in got and "side" in got, got
+
+
+def test_an_inner_door_wider_than_its_lintel_crosses_it_and_is_read_inside_a_room():
+    """(D) inside the Stew Pot: a leaf wider than its opening under a lintel; the inside end of a pair is read the same."""
+    refs = [door("wide"), piece("h1", "house", "building"), piece("f1", "floor")]
+    got = found(refs, space="StewPot")
+    assert "crosses its frame" in got and "in StewPot" in got, got
+
+
+def test_a_door_in_thin_air_has_no_wall_round_it():
+    """Jal-Veesa, the owner in his game (F025): doors standing in thin air, in no wall or frame."""
+    refs = [door(), piece("f1", "floor")]
+    assert "in thin air" in found(refs)
+
+
+def test_ground_across_a_doorway_and_a_rock_before_it_are_faults():
+    """(E) Helstrom film 1:01: a doorway half buried sideways in a hillock; a door with no standing room before it."""
+    from tools.places.seat import Ground
+    cells = {c: [0.0] * (33 * 33) for c in ((0, 0), (-1, 0), (0, -1), (-1, -1))}
+    for c in ((0, 0), (0, -1)):        # a bank over the cells' west columns, x 0 to 32: across the leaf's left third
+        for row in range(33):
+            for col in range(0, 2):
+                cells[c][row * 33 + col] = 80.0
+    refs = [door(), piece("h1", "house", "building")]
+    got = found(refs, Ground(cells, {}))
+    assert "ground in its opening" in got, got
+    refs = [door(), piece("h1", "house", "building"), piece("f1", "floor"), piece("r1", "rock")]
+    assert "no standing room" in found(refs)
+
+
+def test_a_source_leaf_as_it_ships_is_never_ours_to_cure(monkeypatch):
+    refs = [door("round"), piece("h1", "house", "building"), piece("f1", "floor")]
+    refs[0]["src"] = "S:1"
+    m = doors.measure(refs[0], refs, BASES)
+    ol = doors.outline(refs[0], refs, BASES, None, m["_pose"]["out"])
+    monkeypatch.setattr(doors, "source_reading", lambda d, b=None: (m, ol))
+    assert found(refs) == ""
+
+
+# ---------- the sources' pairing, the empty frame, restoring the frame's own leaf ----------
+
+def test_a_frame_its_sources_fill_takes_their_leaf_at_their_offset_and_ratio(monkeypatch):
+    ps = {"arch": [{"leaf": "door", "off": [0.0, 0.0, 0.0], "dyaw": 0.0, "ratio": 1.0, "n": 9, "srcs": {"S:arch": "S:door"}}]}
+    monkeypatch.setattr(doors, "pairs", lambda bundles=None: ps)
+    fr = dict(piece("a1", "arch", "building"), scale=0.83, src="S:arch", rot=[0, 0, 1.0])
+    leaf = doors.source_leaf(fr, ps)
+    assert leaf["base"] == "door" and leaf["scale"] == pytest.approx(0.83) and leaf["rot"][2] == pytest.approx(1.0)
+    assert "own source leaf" in leaf["why"]
+    refs = [fr, piece("f1", "floor")]
+    assert any("stands empty" in f for f in doors.empty_frames(refs, BASES))
+    refs.append(dict(door(), pos=leaf["pos"]))
+    assert doors.empty_frames(refs, BASES) == []
+
+
+def test_restoredoor_puts_the_frames_own_leaf_back_keeping_the_row(monkeypatch):
+    from types import SimpleNamespace
+
+    from tools.places.look import verbs
+    ps = {"arch": [{"leaf": "round", "off": [0.0, 0.0, 0.0], "dyaw": 0.0, "ratio": 1.0, "n": 9, "srcs": {}}]}
+    monkeypatch.setattr(doors, "pairs", lambda bundles=None: ps)
+    refs = [door(), piece("a1", "arch", "building"), piece("f1", "floor")]
+    sc = SimpleNamespace(refs={r["id"]: r for r in refs}, bases=BASES, ground=None, space="exterior")
+    ops = verbs.restoredoor_ops(sc, ["d1"], {"why": "the arch's own leaf"})
+    assert [o["id"] for o in ops] == ["d1"] and ops[0]["after"]["base"] == "round"
+    refs[0].update({k: ops[0]["after"][k] for k in ("base", "pos", "rot", "scale")})
+    assert found(refs) == ""
+
+
+def test_the_look_ops_read_a_door_and_seat_it_with_its_frame():
+    from types import SimpleNamespace
+
+    from tools.places.look import verbs
+    refs = place(dz=40)
+    sc = SimpleNamespace(refs={r["id"]: r for r in refs}, bases=BASES, ground=None, space="exterior")
+    got = verbs.doors_read(sc, ["d1"])["doors"][0]
+    assert not got["pass"] and got["sill"] == pytest.approx(40, abs=8) and got["person"]["height_x"] > 1
+    ops = verbs.seatdoor_ops(sc, ["d1"], {"why": "on its floor"})
+    assert [o["id"] for o in ops] == ["d1"] and ops[0]["after"]["pos"][2] == pytest.approx(0, abs=8)
+
+
+# ---------- owed only to an open fault row ----------
+
+def test_a_finding_is_owed_only_while_its_fault_row_is_open(tmp_path):
+    f = ["door p.D1 (Door in exterior to Inside): crosses its frame: 30 in from the leaf's edge"]
+    assert doors.owed_split(f, tmp_path) == (f, [])
+    (tmp_path / doors.OWED).write_text(json.dumps({"door": "p.D1", "fault": "F029", "cure": "restoredoor"}) + "\n")
+    (tmp_path / "walk-faults.jsonl").write_text(json.dumps({"id": "F029", "state": "seen"}) + "\n")
+    assert doors.owed_split(f, tmp_path) == ([], f)
+    (tmp_path / "walk-faults.jsonl").write_text(json.dumps({"id": "F029", "state": "cured"}) + "\n")
+    assert doors.owed_split(f, tmp_path) == (f, [])
+
+
+def test_a_door_on_a_mound_of_the_land_brush_is_read_on_the_mound(tmp_path):
+    from tools.places.seat import Ground
+    flat = {c: [0.0] * (33 * 33) for c in ((0, 0), (-1, 0), (0, -1), (-1, -1))}
+    refs = [r for r in place(dz=100) if r["id"] != "f1"]           # no porch: the door is entered from the ground
+    bare = Ground({k: list(v) for k, v in flat.items()}, {})
+    assert doors.measure(refs[0], refs, BASES, bare)["sill"] > 90  # the bundle's ground alone: a step of 100
+    (tmp_path / "land.jsonl").write_text(json.dumps(
+        {"cell": [0, -1], "verts": [[row, col, 100.0] for row in (30, 31, 32) for col in (0, 1, 2)]}) + "\n")
+    built = doors.with_land(Ground({k: list(v) for k, v in flat.items()}, {}), tmp_path)
+    assert abs(doors.measure(refs[0], refs, BASES, built)["sill"]) <= 8
+
+
+# ---------- scales ----------
+
+def test_every_piece_keeps_its_sources_scale(monkeypatch):
+    monkeypatch.setattr(scales, "_BY_ID", {"S:1": {"scale": 1.3, "base": "house", "bundle": "src.x"},
+                                           "S:2": {"scale": 1.3, "base": "other", "bundle": "src.x"}})
+    monkeypatch.setattr(scales, "_BY_BASE", {"house": {1.3: 4}})
+    refs = [{"id": "a", "base": "house", "kind": "building", "scale": 1.0, "src": "S:1"},
+            {"id": "b", "base": "house", "kind": "building", "scale": 1.3, "src": "S:1"},
+            {"id": "c", "base": "house", "kind": "building", "scale": 1.0},          # added by hand at 1
+            {"id": "d", "base": "house", "kind": "building", "scale": 1.3},
+            {"id": "e", "base": "swap", "kind": "building", "scale": 1.0, "src": "S:2"}]   # swapped: its own scale
+    got = scales.faults(refs)
+    assert [g.split()[1] for g in got] == ["a", "c"]
+    assert scales.source_scale("house") == 1.3 and scales.source_scale("none") is None
+
+
+def test_a_hand_placed_building_takes_the_sources_scale(monkeypatch):
+    from tools.places.draft import adds
+    from tools.places.look import verbs
+    monkeypatch.setattr(scales, "_BY_ID", {"x": {}})
+    monkeypatch.setattr(scales, "_BY_BASE", {"house": {1.3: 4}})
+    assert verbs._source_scale("house") == 1.3 and verbs._source_scale("unknown") == 1.0
+    assert adds._source_scale("house") == 1.3
+
+
+def test_a_finding_may_be_owed_to_an_open_owner_item(tmp_path):
+    pdir = tmp_path / "newworld" / "places" / "p"
+    pdir.mkdir(parents=True)
+    (tmp_path / "docs").mkdir()
+    f = ["door p.D1 (Door in exterior to Inside): crosses its frame: 30 in from the leaf's edge"]
+    (pdir / doors.OWED).write_text(json.dumps({"door": "p.D1", "fault": "#118.22"}) + "\n")
+    (tmp_path / "docs" / "owner-items.jsonl").write_text(json.dumps({"kind": "item", "issue": 118, "k": 22, "state": "doing"}) + "\n")
+    assert doors.owed_split(f, pdir) == ([], f)
+    (tmp_path / "docs" / "owner-items.jsonl").write_text(json.dumps({"kind": "item", "issue": 118, "k": 22, "state": "done"}) + "\n")
+    assert doors.owed_split(f, pdir) == (f, [])
+
+
+def test_a_door_out_of_a_room_names_its_city_only_when_it_lands_in_the_citys_location(tmp_path):
+    """F039: a door out of a room read the world's name, not the city's (the door-names plugin reads the city from
+    the destination's location)."""
+    pdir = tmp_path / "p"
+    (pdir / "spaces" / "exterior").mkdir(parents=True)
+    (pdir / "spaces" / "Room").mkdir(parents=True)
+    (pdir / "spaces" / "exterior" / "refs.jsonl").write_text(json.dumps({"id": "out1", "kind": "door", "flags": ["persistent"]}) + "\n")
+    room = {"id": "in1", "kind": "door", "door": {"to_space": "exterior", "to_ref": "out1", "to_pos": [100.0, 100.0, 0.0]}}
+    (pdir / "spaces" / "Room" / "refs.jsonl").write_text(json.dumps(room) + "\n")
+    loc = tmp_path / "locations.json"
+    loc.write_text(json.dumps({"locations": [{"place": "p", "name": "Helstrom", "cells": [[0, 0]]}]}))
+    assert doors.name_faults("p", tmp_path, loc) == []
+    room["door"]["to_pos"] = [5000.0, 100.0, 0.0]
+    (pdir / "spaces" / "Room" / "refs.jsonl").write_text(json.dumps(room) + "\n")
+    assert "outside Helstrom's location" in " ".join(doors.name_faults("p", tmp_path, loc))

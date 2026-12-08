@@ -127,8 +127,10 @@ kit's own rock or cap piece; `probe --all` is the check, not `unjoined`. Never h
 - **The way in** of a room made new is an added door standing in it: a `draft.add` door row in the room (`space`,
   `pos`, `rot_z`, `base` the kit's own door, `arrival` [x, y, z] on the floor in front of it) whose `key` the outer
   door's `room.door` names. `draft add` pairs the two both ways (persistent, each landing at the other's arrival).
-  Set the inner door where the kit's own cells set theirs (King of the Murkmire's Ayleid door `AYLDLDoor02` at the
-  top of `AYLDIntSmHallStairsEntrance01`, 208 units behind its origin and 268 up, turned to face down the stair).
+  Set the inner door where the kit's own cells set theirs, its leaf in the kit's own frame or entrance piece
+  (King of the Murkmire's Ayleid door `AYLDLDoor02` at the top of `AYLDIntSmHallStairsEntrance01`, 208 units behind
+  its origin and 268 up, turned to face down the stair), and fitted as [place-doors](../place-doors/SKILL.md) says
+  (An added door).
 - **Light**: the kit's own fixtures with their lights (`place-dressing`: welkynd clusters `AYLDIntWelkyndClusterFX01`
   with the blue light Skyrim pairs with them, candle plates), set by hand in each room where its people would have
   set them (at the walls, by the dead, before the altar); the `lights` stage gives each its paired light, and the

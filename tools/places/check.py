@@ -891,66 +891,9 @@ def lock_list_problems(cell: dict, refs: dict, npcs: dict) -> list[str]:
 
 
 def check_doors(ctx) -> list[str]:
-    m = mine(ctx)
-    refs = {**{r["fk"]: r for r in ctx["dump"]["refs"]}}
-    idx = nav_index(ctx)
-    solids: dict = defaultdict(list)  # per space: the bodies an arrival can stand in, each with its reach in plan
-    for o in ctx["dump"]["refs"]:
-        row = m["rows"].get(o["fk"])
-        # an interior's shell holds the room: its buildings and statics are not bodies to stand in
-        if row and o.get("bounds") and row.get("kind") in (SOLID if o["space"] == "exterior" else SOLID - {"building", "static"}):
-            bb = o["bounds"]
-            reach = math.sqrt(sum(max(abs(bb[i]), abs(bb[i + 3])) ** 2 for i in range(3))) * float(o.get("scale") or 1.0)
-            solids[o["space"]].append((o, row, reach))
-    bad = []
-    navm_of: dict = defaultdict(set)   # the navmeshes of each space
-    cells = ctx["dump"].get("cells") or []
-    linked = any("location" in c for c in cells)   # a dump that reads door links and room locations
-    rooms = {I.get("fk") for I in ctx["plan"].get("interiors") or []}   # this place's rooms, never another place's
-    for c in cells:
-        navm_of[c["space"]].update(c.get("navm") or [])
-        # a room is in the location of the ground it is entered from (Write.cs RoomLocations), as Skyrim's are
-        if linked and c["fk"] in rooms and not c.get("location"):
-            bad.append(f"room {c.get('edid') or c['fk']}: no location (no door from the ground leads to it)")
-        if c["fk"] in rooms and "public" in c:
-            bad += lock_list_problems(c, refs, m["npcs"])
-    for r in m["refs"].values():
-        d = r.get("door")
-        if not d:
-            continue
-        rid = m["rows"].get(r["fk"], {}).get("id", r["fk"])
-        p = refs.get(d["to_ref"])
-        if p is None or not p.get("door") or p["door"]["to_ref"] != r["fk"]:
-            bad.append(f"door {rid}: its partner {d['to_ref']} does not lead back")
-            continue
-        if not r.get("persistent"):
-            bad.append(f"door {rid}: a load door must be persistent")
-        # its navmesh door link, as every load door of Skyrim's has: a mesh of its own space (people path through it)
-        link = d.get("navlink")
-        if not linked or r.get("base_type") != "DOOR" or (r.get("base_edid") or "").endswith("Marker"):
-            pass   # a jail's or travel's teleport marker is no door: Skyrim's carry no link
-        elif not link:
-            bad.append(f"door {rid}: no navmesh door link (the navmesh names no door triangle for it)")
-        elif r["space"] != "exterior" and link[0] not in navm_of.get(r["space"], set()):
-            bad.append(f"door {rid}: its navmesh door link names {link[0]}, no navmesh of its own space")
-        # the marker by this door (where one lands using the partner): on navmesh, out of every wall
-        at = p["door"]["to_pos"]
-        space = r["space"]
-        on_id = (m["rows"].get(r["fk"], {}).get("seat") or {}).get("on")
-        on_row = next((x for x in m["rows"].values() if x.get("id") == on_id), None) if on_id else None
-        # the thing the door stands on, every building of it (a ship's hull and its masts are one cluster)
-        stands_on = {x["fk"] for x in m["rows"].values() if on_row is not None and (x is on_row or (
-            x.get("kind") == "building" and on_row.get("cluster") is not None
-            and x.get("cluster") == on_row.get("cluster")))}
-        if idx.at(space, at) is None:
-            bad.append(f"door {rid}: its arrival point {[round(v) for v in at]} is on no navmesh (facing a wall?)")
-        for o, row, reach in solids.get(space, ()):
-            if o["fk"] in stands_on or o["fk"] == r["fk"]:
-                continue  # the thing the door stands on (its own building) holds the door, not the arrival
-            if math.dist(at[:2], o["pos"][:2]) <= reach and stands_inside(
-                    {**o, "walk": row.get("walk"), "kind": row.get("kind"), "model": o.get("model")}, at):
-                bad.append(f"door {rid}: its arrival point is inside {row.get('id', o['fk'])}")
-    return bad
+    """The built game files' half of the one door check (tools/places/draft/doors.py, the skill place-doors)."""
+    from tools.places.draft import doors
+    return doors.built_faults(ctx)
 
 
 def unlock_problems(plan_packages: list[dict], built: dict, refs: dict) -> list[str]:

@@ -122,11 +122,12 @@ and walkway end against what it meets.
   land <x,y> <x,y> [...] --grade --width <w> --shoulder <s> [--ends <z0>,<z1>] --why "<why>"` (level across, an even
   grade end to end, shoulders blended back to the ground; `place-streets`), never a row of round brush dabs.
 - **A unit too high or too low**: sink or move it whole (`look sink <unit> [u | --until-feet-buried]`, `look move
-  <unit> dx dy dz`); a house's body never moves without its deck. Seat by sinking: nothing is stretched to reach the
-  ground.
+  <unit> dx dy dz`); a house's body never moves without its deck, nor its frames without their leaves
+  ([place-doors](../place-doors/SKILL.md)). Seat by sinking: nothing is stretched to reach the ground.
 - **A building half in a bank**: judged at eye height from the street, never from a section alone (a section passes
   a house the eye reads as buried). Raise it whole until its body and door read clear of the bank, with a yard
-  before the door, or remove it where the design does not need it (`place-design`).
+  before the door, or remove it where the design does not need it (`place-design`). The door check fails ground in a
+  doorway and a door with no standing room before it (`place-doors`).
 - After each change read `units --joints` again: every end that met before still meets.
 - A flag that faithfully copies the source's own arrangement and reads as built is accepted with what was seen, in
   `place.json` `draft.accepted` `[{unit, flag, why}]` (a probe fault in `draft.accepted_faults`, `place-look`).

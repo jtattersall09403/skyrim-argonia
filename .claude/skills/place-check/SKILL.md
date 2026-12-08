@@ -67,7 +67,7 @@ memory (`tools/places/heavy_lock.py`):
    other way round: every reference built in the place's cells and rooms is a row the studio draws, at the studio's
    position, rotation and scale, and no room marker, portal, occlusion plane or multibound stands in the open world.
    `draft check` reports overlaps by the game files' own overlap rule and the same `draft.accepted_checks` rows. Mend the row by the skill that owns
-   it (`place-site` footing, `place-rooms` doors, `place-dressing` textures and scale), or accept a finding after
+   it (`place-site` footing, `place-doors` doors, `place-dressing` textures and scale), or accept a finding after
    looking.
    Then `python3 -m tools.places spacing <place_id>` (from the place files, in seconds): `hostile` (a hostile or
    a hidden thing nearer a friendly stop than the rule, or in sight of one), `depth` (a thing, stop or marker more
@@ -150,12 +150,13 @@ Each failure's full list is in `out/places/shards/<place_id>/check_failures/<che
 |---|---|
 | `plan` faults | `place-plan` |
 | a building that holds nothing, a shut shell, a trade with no building, a door shut by day that should be open | `place-design` |
-| a front, a yard, a door's fit, grass on a street, a way in that reads shut | `place-streets` (Doors and fronts) |
+| a front, a yard, grass on a street, a way in that reads shut | `place-streets` (Doors and fronts) |
+| a door's leaf, frame, fit, pair, arrival or the name it shows; the draft check's door findings (14d); the `doors` check | `place-doors` |
 | a room unlike its outside, an arrival facing a wall, outside showing through | `place-rooms` |
 | a sign fallen or a thing on its rim, in the air, in a row or a mirrored pair | `place-dressing` (Things outdoors) |
 | `seat`, `footing`, `land`, `clear`, `nordic`, `levelled`, floating or buried pieces, unit flags | `place-site` (and `place-look`) |
 | `overlap` with something added, moved or pruned | `place-adapt` |
-| `streets`, `doors`, `navmesh`, reach | `place-streets` |
+| `streets`, `navmesh`, a door's navmesh link, reach | `place-streets` |
 | `rooms`, room names | `place-rooms` |
 | `people`, `services`, `jail`, `spacing` indoors | `place-routines` |
 | `spacing` hostile, depth of a quest thing | `place-story` |

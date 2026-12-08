@@ -31,20 +31,20 @@ REACH = 2048.0     # a plant rooted this near the door is measured
 
 def _frame(door: dict, bases: dict):
     """(origin at the sill's middle, yaw of the width axis, out sign, width, height) from the door's own mesh, or None."""
-    from tools.places.draft import doorfit
+    from tools.places.draft import doors as doors_mod
     b = bases.get(door.get("base")) or {}
-    got = doorfit._pose_pts(door, b)
+    got = doors_mod._pose_pts(door, b)
     if got is None:
         return None
     dP = got[0]
-    o, yaw, _ = doorfit._frame_of(door, b, dP)
-    D = doorfit._local(dP, o, yaw)
+    o, yaw, _ = doors_mod._frame_of(door, b, dP)
+    D = doors_mod._local(dP, o, yaw)
     u0, u1 = np.percentile(D[:, 0], [1, 99])
     H = float(np.percentile(D[:, 2], 99))
     nd = float(np.median(D[:, 1]))
     arr = (door.get("door") or {}).get("arrival")
     if arr and len(arr) >= 2:
-        a = doorfit._local(np.asarray([[arr[0], arr[1], o[2]]], float), o, yaw)[0]
+        a = doors_mod._local(np.asarray([[arr[0], arr[1], o[2]]], float), o, yaw)[0]
         out = 1.0 if a[1] > nd else -1.0
     else:
         out = 1.0
@@ -68,9 +68,9 @@ def cloud(r: dict, bases: dict) -> np.ndarray | None:
 
 
 def in_doorway(P: np.ndarray, fr) -> int:
-    from tools.places.draft import doorfit
+    from tools.places.draft import doors as doors_mod
     o, yaw, out, u0, u1, nd, H = fr
-    L = doorfit._local(P, o, yaw)
+    L = doors_mod._local(P, o, yaw)
     n = (L[:, 1] - nd) * out
     k = ((L[:, 0] > u0 - SIDE) & (L[:, 0] < u1 + SIDE) & (n > -BEHIND) & (n < APPROACH)
          & (L[:, 2] > LOW) & (L[:, 2] < H + HEAD))
@@ -79,7 +79,7 @@ def in_doorway(P: np.ndarray, fr) -> int:
 
 def found(refs: list[dict], world: list[dict], cleared: set, bases: dict) -> list[dict]:
     """Each plant in a doorway: {door, room, plant, base, layer, points, pos}."""
-    from tools.places.draft import doorfit
+    from tools.places.draft import doors as doors_mod
     plants = [(r, "place") for r in refs if r.get("kind") in KINDS and r.get("pos")]
     plants += [(r, "world") for r in world if r.get("kind") in KINDS and r.get("id") not in cleared and r.get("pos")]
     if not plants:
@@ -87,7 +87,7 @@ def found(refs: list[dict], world: list[dict], cleared: set, bases: dict) -> lis
     from scipy.spatial import cKDTree
     tree = cKDTree(np.array([p[0]["pos"][:2] for p in plants], float))
     out, clouds = [], {}
-    for d in doorfit.load_doors(refs):
+    for d in doors_mod.load_doors(refs):
         fr = _frame(d, bases)
         if fr is None:
             continue
@@ -144,10 +144,10 @@ def ratchet(found_: list[str], pdir: Path) -> list[str]:
 
 
 def place_rows(place_id: str, places: Path | None = None, bundles: Path | None = None) -> list[dict]:
-    from tools.places.draft import doorfit, io
+    from tools.places.draft import doors as doors_mod, io
     places, bundles = places or io.PLACES, bundles or io.BUNDLES
     pdir = places / place_id
-    refs, bases, _ = doorfit.place_inputs(place_id, places, bundles)
+    refs, bases, _ = doors_mod.place_inputs(place_id, places, bundles)
     grd = io.load(f"ground.{place_id}", bundles)
     world = [r for r in (grd.exterior.refs if grd.exterior else []) if r.get("layer", "world") == "world"]
     bases = {**io.catalogue_bases({r.get("base") for r in world} - set(bases)), **bases}

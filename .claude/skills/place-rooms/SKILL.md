@@ -5,13 +5,15 @@ description: A place's interiors - the source's rooms carried with their door pa
 
 # Rooms
 
-Step 5 of the place path ([place-system](../place-system/SKILL.md)). Stages: `add`, `names`.
+Step 5 of the place path ([place-system](../place-system/SKILL.md)). Stages: `add`, `names`. Every door of a room,
+its leaf, frame, pair and arrival, is [place-doors](../place-doors/SKILL.md)'s.
 
 ## Carried rooms
 
 `draft wholesale <place_id> --offset <u> --rooms` (`place-site`) gives every laid source door its room: the copy of
 the source cell, the pair of doors, the way out landing where the source landed it. A cell several houses share is
-the one room behind its way out; a cell whose ways out all serve one building is copied whole
+the one room behind its way out, and a house given a room of its own keeps its source leaf, re-pointed to the new
+room (place-doors); a cell whose ways out all serve one building is copied whole
 (`--whole <room,...>`). A copied room keeps the source's lights and its source navmesh when that is one island
 reaching every arrival and every piece of furniture; else the build meshes it again and says why. Every room takes
 the location of the ground its way out opens onto (a room reached only from another room, that room's), as Skyrim's
@@ -151,27 +153,8 @@ A room fits the building it is behind, judged early, once its shell is chosen an
   (`place-streets`, Doors and fronts). A room's north marker, where its source has one, turns its
   local map to match (the build carries it); a room added from another source or grown from a kit has one, turned
   so the map's north is the world's.
-- **Doors sit in their frames.** Each inner and outer door fills its doorway, of a person's height, resting in its
-  jamb with no gap at its edges, no backing showing round it and no cut into the frame; the leaf seen going in is
-  the leaf seen coming out. `look <place> in <room> at <door> --eye` from both sides. An outer door carried from a
-  source comes with the pieces the source sets round it (its doorway frame, its steps), at the source's offset and
-  turn from the door, measured in the source (`look --source <source> measure`); a mud-hut door without its frame
-  stands proud of the wall with its back showing as a dark strip. Judge it along the wall from both sides and
-  square on.
-- **Each outer door fits its house and a person.** The door and its frame stand below the eave and inside the
-  house's own doorway, the frame's posts no prouder of the wall than the source sets them, the leaf on the wall's
-  plane, its sill level with the floor or porch it is entered from, and a person (128 units tall, 48 across) walks
-  in under every lintel, porch roof and eave on the way. A house carried or added at a scale other than its
-  source's leaves its door, set at the source's offsets, too big, too high and off its wall: every piece stands at
-  its source's scale (a hand-placed building at the scale the sources place its base at, which `place` and
-  `draft add` give when no scale is named). `look <place> doorfit [<door>]` reads each door against its building
-  and a person from the meshes (sill, head against eave and lintel, opening, wall plane, frame proudness,
-  headroom, the scales against the sources'), with pass or fail by the draft check's limits; `look <place>
-  seatdoor <door> --why "<why>"` moves the door and its frame together onto the floor, the wall face and the
-  opening's middle; a door too big for its house is cured at the house's scale or by a smaller door, never by
-  scaling the door. Then judge it from the street, square on and at 45 degrees, the door against the eave and the
-  wall beside it: a door that reaches the eave, a frame wider than the wall is thick or a leaf standing off the
-  wall reads at once.
+- **Doors.** Both ends of every pair, the street's leaf and the room's, follow [place-doors](../place-doors/SKILL.md):
+  the room's own door in its own frame, re-pointed and never replaced, each leaf fitted to its opening.
 - **Nothing of outside shows.** No piece of the exterior, the void or another cell shows from inside: through a gap
   beside a door, between wall planks, past a cut edge. Each such gap is closed with the shell's own piece.
 
@@ -222,9 +205,8 @@ head ("Ixtul-Bei's House"), else the source's name unless it is a builder's left
 call in `draft.room_names` `{space: {name, why}}`, named for what a player finds inside. Run `draft names
 <place_id>` after any change to who lives or works where.
 
-A door out of a room shows the name of where it leads, as Skyrim's do: a city's own name for a city's rooms (as
-"Whiterun"), "Argonia" for every other place on the mainland, an isle's own name on an isle. The walk reads it under
-the crosshair (`place-walk`).
+The name a door out of a room shows is [place-doors](../place-doors/SKILL.md)'s (The pair, the arrival, the name,
+the lock).
 
 Enforced by the checks: every room named, no leftover name, no two alike (`draft check`); doors paired and rooms
 reached (the build's `doors` check); a copy holds to the source room it keeps (`rooms`).
