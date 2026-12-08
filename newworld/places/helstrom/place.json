@@ -991,8 +991,8 @@
     "kind": "door",
     "space": "HelstromXanmeer",
     "pos": [
-     15260.0,
-     2496.0,
+     15142.36,
+     2495.26,
      -144.0
     ],
     "rot_z": 4.71239,
@@ -1006,7 +1006,8 @@
     "work_for": [
      "Raxeela-Hut"
     ],
-    "key": "40"
+    "key": "40",
+    "scale": 1.125
    },
    {
     "base": "King of the Murkmire.esp:5DD304",
@@ -4628,7 +4629,8 @@
   "agent-20261208T131306",
   "agent-20261208T141338",
   "agent-20261208T151708",
-  "agent-20261208T154038"
+  "agent-20261208T154038",
+  "agent-20261208T155604"
  ],
  "wholesale": {
   "offset": 180.0,

@@ -1,0 +1,49 @@
+{
+ "save_id": "agent-20261208T155604",
+ "place_id": "helstrom",
+ "name": "the Xanmeer's closed west arch (H4CE) holds the gate King of the Murkmire sets on this side of its room entrance, the maker's leaf in the maker's place",
+ "at": "2026-12-08T15:56:04Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.H4CE4WKNWNHWG7Y1PGHQYE0EJ5",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:5E249F",
+    "pos": [
+     15260.0,
+     2496.0,
+     -144.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "why": "the cut closed: King of the Murkmire's own stone door (XanmeerDoor03, the wing's other inner doors) shut in the west arch where the throne wing met the rest of the Teeth of Sithis Halls, locked with no key, so no opening shows the void and nothing says there is more"
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:051BB5",
+    "pos": [
+     15142.36,
+     2495.26,
+     -144.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.125,
+    "why": "the cut closed by the gate King of the Murkmire sets in this kind of arch (its Xanmeer room entrance holds its Xanmeer gate on this side, the door on the far side), the maker's leaf in the maker's place (owner, 2026-12-08)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T15:56:04Z"
+  }
+ ]
+}
