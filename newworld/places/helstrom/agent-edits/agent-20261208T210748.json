@@ -1,0 +1,159 @@
+{
+ "save_id": "agent-20261208T210748",
+ "place_id": "helstrom",
+ "name": "the Council House door wall boarded behind both doors; the strongroom door and its frame down onto the floor",
+ "at": "2026-12-08T21:07:48Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACECOUNCILM05",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8214,
+     -5755.0,
+     5779
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over the whole door wall behind both door frames, floor to the head boards"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T21:07:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACECOUNCILM06",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8227,
+     -5756.2,
+     5779
+    ],
+    "rot": [
+     0,
+     0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over the whole door wall behind both door frames, floor to the head boards"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T21:07:48Z"
+  },
+  {
+   "op": "unit.move",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "unit": "helstrom.STRONGROOMDOORFRAME",
+   "refs": [
+    {
+     "id": "helstrom.8YF723PHB7C82MEN1F9TPGV1ZJ",
+     "before": {
+      "pos": [
+       8426.99,
+       -5762.45,
+       5707.0
+      ],
+      "door": {
+       "to_space": "XeechLeelStrongroom",
+       "to_ref": "helstrom.M28QYA9QZWBSHXBT3YG1K6RHVW",
+       "to_pos": [
+        701.2035,
+        -460.03473,
+        -34.01405
+       ],
+       "to_rot": [
+        0,
+        0,
+        -3.1415927
+       ],
+       "flags": "0",
+       "arrival": [
+        8426.99,
+        -5842.45,
+        5635.8
+       ]
+      }
+     },
+     "after": {
+      "pos": [
+       8426.99,
+       -5762.45,
+       5648.0
+      ],
+      "door": {
+       "to_space": "XeechLeelStrongroom",
+       "to_ref": "helstrom.M28QYA9QZWBSHXBT3YG1K6RHVW",
+       "to_pos": [
+        701.2035,
+        -460.03473,
+        -34.01405
+       ],
+       "to_rot": [
+        0,
+        0,
+        -3.1415927
+       ],
+       "flags": "0",
+       "arrival": [
+        8426.99,
+        -5842.45,
+        5648.0
+       ]
+      }
+     }
+    },
+    {
+     "id": "helstrom.STRONGROOMDOORFRAME",
+     "before": {
+      "pos": [
+       8415.59,
+       -5800.25,
+       5788.0
+      ]
+     },
+     "after": {
+      "pos": [
+       8415.59,
+       -5800.25,
+       5729.0
+      ]
+     }
+    }
+   ],
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T21:07:48Z"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "save_id": "agent-20261208T211921",
+ "place_id": "helstrom",
+ "name": "Kuxeesh's House: a facing board out of its door's headroom",
+ "at": "2026-12-08T21:19:21Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.9",
+   "id": "helstrom.FACEASIDE9076",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEASIDE9076",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     10356.77,
+     -6705.04,
+     5997.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T21:19:21Z"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "save_id": "agent-20261208T211742",
+ "place_id": "helstrom",
+ "name": "the Council House: two fill boards out of the display case's headroom",
+ "at": "2026-12-08T21:17:42Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "XeechLeelCouncilHouse",
+   "id": "helstrom.FACEGLHOUSE010",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEGLHOUSE010",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7957.2,
+     -5996.53,
+     6049.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T21:17:42Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "XeechLeelCouncilHouse",
+   "id": "helstrom.FACEGLHOUSE011",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEGLHOUSE011",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7957.2,
+     -5996.53,
+     6067.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T21:17:42Z"
+  }
+ ]
+}
