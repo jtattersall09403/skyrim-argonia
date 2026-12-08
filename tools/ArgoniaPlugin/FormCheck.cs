@@ -45,6 +45,7 @@ sealed class FQ
 static partial class QuestCheck
 {
     public const string ForceGreetKey = "03C1C4:Skyrim.esm";
+    public const string SandboxKey = "01C254:Skyrim.esm";   // a person waiting at her post (QuestForm.Waits)
     static readonly HashSet<string> AliasScriptsOk = new(StringComparer.OrdinalIgnoreCase)
         { "defaultSetStageOnPlayerAcquire", "defaultSetStageAliasScript", "defaultSetStageOnCloseBook", "defaultSetStageOnDeathRefAlias" };
     static string FFail(FQ q, string rule, string what) => $"FAIL {q.Edid} {rule}: {what}";
@@ -77,9 +78,13 @@ static partial class QuestCheck
 
     public static IEnumerable<string> FPackage(FQ q)
     {
+        // one force-greet a quest (its speaks-first line), and on any alias one wait at a post (a sandbox: QuestForm.Waits)
         var all = q.Aliases.SelectMany(a => a.Packs).ToList();
-        if (all.Count > 1) yield return FFail(q, "package", $"aliases carry {all.Count} packages, at most one is allowed");
-        foreach (var t in all.Where(t => t != ForceGreetKey)) yield return FFail(q, "package", $"a package has template {t ?? "none"}, not ForceGreet");
+        var greets = all.Count(t => t == ForceGreetKey);
+        if (greets > 1) yield return FFail(q, "package", $"aliases carry {greets} force-greets, at most one is allowed");
+        foreach (var a in q.Aliases.Where(a => a.Packs.Count(t => t == SandboxKey) > 1))
+            yield return FFail(q, "package", $"alias {a.Name} waits at two posts");
+        foreach (var t in all.Where(t => t != ForceGreetKey && t != SandboxKey)) yield return FFail(q, "package", $"a package has template {t ?? "none"}, not ForceGreet or Sandbox");
     }
 
     /// An arrival's box as QuestForm builds it: the forced reference of one of the quest's aliases, on defaultSetStageTRIG,
@@ -305,6 +310,8 @@ static partial class QuestCheck
         T("package pass: one ForceGreet", false, FPackage, q => q.Aliases[0].Packs.Add(ForceGreetKey));
         T("package fail: two", true, FPackage, q => q.Aliases[0].Packs.AddRange([ForceGreetKey, ForceGreetKey]));
         T("package fail: other template", true, FPackage, q => q.Aliases[0].Packs.Add("000001:Skyrim.esm"));
+        T("package pass: a force-greet and a wait", false, FPackage, q => q.Aliases[0].Packs.AddRange([ForceGreetKey, SandboxKey]));
+        T("package fail: two waits on one alias", true, FPackage, q => q.Aliases[0].Packs.AddRange([SandboxKey, SandboxKey]));
         T("aliases fail: not persistent", true, FAliases, q => q.Aliases[0].Persistent = false);
         T("aliases fail: neither forced nor created", true, FAliases, q => q.Aliases[0].Forced = null);
         T("runonce fail", true, FRunOnce, q => q.RunOnce = false);

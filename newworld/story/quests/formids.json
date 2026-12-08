@@ -854,6 +854,7 @@
    "pack:quest.main.mn03:topic.mn03-heem-scar@npc.mn.heem-jasa#40-40": "0x800A0B",
    "pack:quest.main.mn04:freed:npc.mn.sesk": "0x800A08",
    "pack:quest.main.mn04:topic.mn04-sesk-opens@npc.mn.sesk#15-15": "0x800971",
+   "pack:quest.main.mn05:waits:npc.mn.nesh-deeka": "0x800A15",
    "plant:thing.mn02.sithis-beard": "0x800A0E",
    "quest:quest.main.mn01": "0x800000",
    "quest:quest.main.mn02": "0x8000CD",
