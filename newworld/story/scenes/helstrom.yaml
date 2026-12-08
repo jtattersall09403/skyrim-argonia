@@ -815,7 +815,6 @@ scenes:
   kind: hearing
   space: HelstromXanmeer
   near: ref:helstrom.XANSPEAKERSPOT
-  at: 10
   cites: place_note:helstrom/present
   lines:
   - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02
@@ -834,7 +833,6 @@ scenes:
   kind: hearing
   space: HelstromXanmeer
   near: ref:helstrom.XANSPEAKERSPOT
-  at: 13
   cites: place_note:helstrom/present
   lines:
   - - helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
@@ -853,7 +851,6 @@ scenes:
   kind: hearing
   space: HelstromXanmeer
   near: ref:helstrom.XANSPEAKERSPOT
-  at: 16
   cites: place_note:helstrom/present
   lines:
   - - helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02

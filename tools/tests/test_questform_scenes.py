@@ -118,14 +118,17 @@ def _hall(tmp_path, **start):
     return root, doc
 
 
-def test_a_timed_hearing_is_a_town_scene_of_its_room_in_its_hour(tmp_path):
-    root, doc = _hall(tmp_path, at=10)
+def test_a_hearing_plays_whenever_its_speakers_are_in_the_room_and_rests_as_skyrims_courts(tmp_path):
+    """Skyrim's court scenes are Actor Dialogue quests gated only on their speakers, never on the hour, each resting
+    576 hours after it plays (Dragonsreach, Understone, the Palace of the Kings)."""
+    root, doc = _hall(tmp_path)
     assert scenes.faults(doc, root) == []
     form = scenes.form_of(doc, doc["scenes"][1], root)
     assert rules.check(form) == []
-    assert form["quest"]["start"]["by"] == "actor_dialogue" and form["quest"]["start"]["hours"] == [10, 11]
-    doc["scenes"][1]["at"] = 14                  # p.b has left the hall by then
-    assert scenes.never(doc, root)[-1:] == ["p/hearing: its speakers' routines never have them both in hall, awake and near its spot at 14"]
+    start = form["quest"]["start"]
+    assert start["by"] == "actor_dialogue" and start["hours"] == [10, 12] and start["reset_hours"] == 576
+    doc["scenes"][1]["at"] = 10                  # a fixed hour is the old way: refused
+    assert any("no hour" in f for f in scenes.faults(doc, root))
 
 
 def test_a_first_entry_hearing_is_played_once_by_a_box_at_the_way_in(tmp_path):
@@ -141,19 +144,19 @@ def test_a_first_entry_hearing_is_played_once_by_a_box_at_the_way_in(tmp_path):
     assert form["stages"][1]["results"] == [{"do": "play_scene", "scene": form["lines"][0]["scene"]}]
     assert all(ln["first_stage"] == 10 for ln in form["lines"])
     assert not any(s["shown"] or s["ending"] != "none" for s in form["stages"])
-    doc["scenes"][1]["at"] = 10
-    assert any("not both" in f for f in scenes.faults(doc, root))
+    doc["scenes"][1]["start"] = "at_noon"
+    assert any("first_entry or none" in f for f in scenes.faults(doc, root))
 
 
 def test_a_patroller_is_never_in_the_hall_its_patrol_stop_names(tmp_path):
     """Raxeela-Hut (Helstrom walk 5): her day's 8 to 8 stop was a patrol naming the Xanmeer's door post, but a patrol
     walks its chain of outdoor points, so she walked the city all day and neither hearing ever played."""
-    root, doc = _hall(tmp_path, at=10)
+    root, doc = _hall(tmp_path)
     rows = {"p.a": [{"start": 8, "hours": 12, "kind": "patrol", "at": {"space": "hall", "ref": "p.post"}}],
             "p.b": [{"start": 10, "hours": 2, "kind": "work", "at": {"space": "hall"}}]}
     (root / "newworld/places/p/people.jsonl").write_text("".join(json.dumps({"id": k, "routine": v}) + "\n"
                                                                  for k, v in rows.items()))
-    assert scenes.never(doc, root)[-1:] == ["p/hearing: its speakers' routines never have them both in hall, awake and near its spot at 10"]
+    assert scenes.never(doc, root)[-1:] == ["p/hearing: its speakers' routines never have them both in hall, awake and near its spot"]
 
 
 def test_speakers_both_outdoors_but_far_apart_never_meet_at_the_spot(tmp_path):

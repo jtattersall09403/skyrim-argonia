@@ -214,7 +214,8 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   and Actor2 (R1, R2), each asking that its actor is one of the speakers (GetIsReference), within `reach` of the spot
   (GetDistance), awake (GetSleeping 0), in no scene (IsInScene 0) and loaded (HasLoaded3D): if either does not fill,
   the quest does not start. Its quest node, one per scene in our branch `ARG_TownScenes` after the event node's last
-  child, holds the hours as GetCurrentTime conditions and the quest with `reset_hours` (Skyrim's: 24). The start stage's
+  child, holds the hours as GetCurrentTime conditions and the quest with `reset_hours` (ours 24 for a street scene and
+  576 for a hearing; of Skyrim.esm's 366 quest resets 250 are 576 and 52 are 24). The start stage's
   `play_scene` is the scene's Begin on Quest Start, with Stop Quest on End, so the quest stops as the scene ends and can
   start again after the reset. The scene's actors end it on a death or a fight (DeathEnd, CombatEnd, DialoguePause, as
   Skyrim's town scenes). Each line is one phase with one dialogue action and no completion conditions, as in every
@@ -223,9 +224,12 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   <plugin>` names any built scene that breaks this. The reader reads the start
   back from the event aliases and the node, and the start stage's `play_scene` from the scene's flags.
 - **A hearing in a hall** (a place's scene of kind `hearing`; stations 36 and 37). A matter put to an elder,
-  spoken where the two speakers' routines put them in one room. Heard daily at an hour (`at`), it is a town scene of
-  that room started in that hour, as the Blue Palace's court scenes are (Skyrim.esm `DialogueSolitudePalaceScene5` to
-  `10`: Actor Dialogue quests gated on the time; station 36). Heard the first time the player comes in
+  spoken where the two speakers' routines put them in one room. It is a town scene of that room, offered at any hour
+  both speakers are there, and after it plays its quest rests 576 hours (24 game days) before it may play again, as
+  Skyrim's courts are made: every court scene an Actor Dialogue quest gated only on its speakers, never on the time,
+  the speakers in the hall by their routines (Dragonsreach `DialogueWhiterunDragonsreachScene1` 019FD9 and its eight
+  others, Understone Keep's fifteen, the Palace of the Kings' `DialogueWindhelmPalaceScene1` to `9`, each with a reset
+  of 576 hours; the Blue Palace's `DialogueSolitudePalaceScene1` to `10`, with none; station 36). Heard the first time the player comes in
   (`start: first_entry`), it is Understone Keep's court (Skyrim.esm `DialogueMarkarthKeepIntroCourtScene`: not running
   until its set-stage box `MarkarthCourtSceneTrigger` on the way in sets stage 10, its scene begins with that stage, five
   phases with no conditions, and the scene's end ends it): ours runs hidden from the game's start, an `arrive` box of

@@ -7,17 +7,21 @@ A place's scenes are data, kept as `newworld/story/scenes/<place id>.yaml`:
     scenes:
     - id: arrival                 # unique in the place
       kind: arrival               # arrival (the moment at a way in), town (two people at their work outdoors) or
-                                  # hearing (a matter put to an elder inside a hall: `space`, and `at` or `start`)
+                                  # hearing (a matter put to an elder inside a hall: `space`, and `start` for the one
+                                  # heard on first coming in)
       near: <a key of the place's formids.json: a placed ref the trigger box stands at>
       cites: place_note:jal-veesa/arrival      # the record row the scene says: the arrival, the conflict, a news note
       lines:                      # four to six, two speakers taking turns, each a person of the place's people source
       - [<person id>, <text>]
 
 A hearing is spoken where its two speakers' routines put them in the room `space` (a space of the place's
-people.jsonl), and is started one of two ways. With `at: <hour>` it is a town scene of that room started in that one
-hour, as the Blue Palace's court scenes are (Skyrim.esm: DialogueSolitudePalaceScene5 to 10, Actor Dialogue quests
-gated on the time). With `start: first_entry` and `enter: <a key of the place's formids.json>` it is heard the first
-time the player comes in, as Understone Keep's court is (Skyrim.esm: DialogueMarkarthKeepIntroCourtScene, set to its
+people.jsonl), and is started one of two ways. Without `start` it is a town scene of that room, offered at any hour
+the routines have both speakers there and the player near, and after it plays it waits `HEARING_RESET_HOURS` (24 game
+days) before it may play again, as Skyrim's courts are made: every court scene an Actor Dialogue quest gated only on
+its speakers, never on the hour, the speakers in the hall by their own routines (Dragonsreach's nine, Understone's
+fifteen, the Palace of the Kings' nine, each with a reset of 576 hours; the Blue Palace's ten). A hall's hearings are
+many, so a player passing through it again hears another. With `start: first_entry` and `enter: <a key of the place's
+formids.json>` it is heard the first time the player comes in, as Understone Keep's court is (Skyrim.esm: DialogueMarkarthKeepIntroCourtScene, set to its
 stage 10 by the set-stage box MarkarthCourtSceneTrigger on the way in; the scene begins with that stage and its end
 ends the quest): the quest runs hidden from the game's start, an `arrive` box of the quest at `enter` sets stage 10,
 which plays the scene once, and the last line sets stage 20, after which nothing
@@ -27,7 +31,7 @@ Each other scene is built as one quest form started as Skyrim starts its town sc
 Story Manager quests on the Actor Dialogue event): the engine offers the event when two of its people who are loaded,
 awake, idle and not in a scene stand together and are about to chat; the quest starts only when those two are the
 scene's speakers, both within `REACH` of the scene's spot, inside the hours both speakers' routines put them outdoors
-and awake (`hours`), and not within a day of the last time it played. Its start stage plays the scene, which begins
+and awake (`hours`), and not within `RESET_HOURS` of the last time it played. Its start stage plays the scene, which begins
 with the quest and stops it as it ends (its last line sets stage 20). As in every town chat scene of Skyrim.esm, each
 line is one phase with one dialogue action and no completion conditions: a phase ends when its line is said, so the
 scene lasts its lines' time and holds no one; a death or a fight ends it. `held` reads a built plugin and names any
@@ -62,7 +66,8 @@ PEOPLE = REPO / "newworld/sources/people"
 PLACES_ESP = "ArgoniaNWPlaces.esp"
 SPOT_BASE = "00003B:Skyrim.esm"           # XMarker: the scene's spot
 REACH = 1024                              # units: how far from the spot, and from each other, the speakers may stand
-RESET_HOURS = 24                          # game hours before a scene may play again (Skyrim's town scenes: 24)
+RESET_HOURS = 24                          # game hours before a town scene may play again
+HEARING_RESET_HOURS = 576                 # and a hearing (Skyrim's courts: 576, 24 game days, after each plays)
 CITE = re.compile(r"^(place_note:[\w-]+/(arrival|conflict|idea|present)|person_note:[\w.-]+/(news|relationships))$")
 ZONE_BASE = "033F50:Skyrim.esm"          # defaultSetStageTRIG: a first-entry hearing's box (the arrive trigger)
 MIN_LINES, MAX_LINES = 4, 6
@@ -97,10 +102,10 @@ def faults(doc: dict, root: Path = REPO) -> list[str]:
             if not s.get("space"):
                 out.append(f"{where}: a hearing names its room (space)")
             first = s.get("start") == "first_entry"
-            if first == ("at" in s) or (not first and s.get("start") not in (None, "first_entry")):
-                out.append(f"{where}: a hearing has an hour (at) or start: first_entry, not both")
-            if "at" in s and not (isinstance(s["at"], int) and 0 <= s["at"] < 24):
-                out.append(f"{where}: at is a whole hour, 0 to 23")
+            if "at" in s:
+                out.append(f"{where}: a hearing has no hour (at): it plays whenever its speakers are in the room")
+            if s.get("start") not in (None, "first_entry"):
+                out.append(f"{where}: a hearing's start is first_entry or none")
             if first and s.get("enter") not in ids:
                 out.append(f"{where}: enter {s.get('enter')!r} is no placed ref of the place (formids.json)")
         if s.get("near") not in ids:
@@ -178,10 +183,7 @@ def shared_hours(doc: dict, s: dict, root: Path = REPO) -> set[int] | None:
         if not (people.get(pid) or {}).get("routine"):
             return None
         sets.append(routine_hours(people[pid], space, spot, refs))
-    hours = set.intersection(*sets)
-    if "at" in s:
-        return hours & {s["at"]}
-    return hours
+    return set.intersection(*sets)
 
 
 def window(hours: set[int]) -> list[int] | None:
@@ -211,8 +213,7 @@ def never(doc: dict, root: Path = REPO) -> list[str]:
             out.append(f"{doc['place']}/{s['id']}: a speaker has no routine (people.jsonl)")
         elif not h:
             where = f"in {s['space']}" if s.get("space") else "outdoors"
-            when = f" at {s['at']}" if "at" in s else ""
-            out.append(f"{doc['place']}/{s['id']}: its speakers' routines never have them both {where}, awake and near its spot{when}")
+            out.append(f"{doc['place']}/{s['id']}: its speakers' routines never have them both {where}, awake and near its spot")
     return out
 
 
@@ -265,7 +266,7 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
                       "name": f"{place} {sid}", "kind": "minor",
                       "start": {"by": "actor_dialogue", "stage": 0, "speakers": [alias[p] for p in speakers],
                                 "spot": spot, "reach": REACH, "hours": window(shared_hours(doc, s, root) or set()),
-                                "reset_hours": RESET_HOURS}},
+                                "reset_hours": HEARING_RESET_HOURS if s.get("kind") == "hearing" else RESET_HOURS}},
             "stages": [{"number": 0, "shown": False, "ending": "none",
                         "results": [{"do": "play_scene", "scene": scene}], "journal": None},
                        {"number": 20, "shown": False, "ending": "none", "results": [], "journal": None}],

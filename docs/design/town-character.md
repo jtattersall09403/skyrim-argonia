@@ -127,11 +127,13 @@ placed by eye.
 The lines are written by dialogue-writers from a brief of the pair, their notes and the cited row.
 
 A seat of power is seen deciding, so a hall where elders sit has **hearings** (kind `hearing`, its room as `space`):
-someone of the city puts a small matter to an elder and the elder answers, four to six lines, an ordinary quarrel of
-the city that is never a quest and never settled for good. A hearing is heard daily at an hour (`at`) and, in a hall
-the player meets early, once on the player's first coming in (`start: first_entry`, `enter` a ref at the room's way
-in), both by blocks.md "A hearing in a hall". Its two speakers are people whose routines put them in the room at that
-hour, within reach of its spot (the speaker's mat); it cites the place's `present` note.
+someone of the city brings a matter to an elder that someone must go and act on (a raft lost, a grove sickening,
+raiders on a road), never a count, a document or a procedure, and the elder answers, four to six lines; it is never a
+quest. A hearing plays whenever its two speakers' routines have them in the room and the player is near, and then
+rests 24 game days, as Skyrim's courts do; a hall the player passes through often has many, so he seldom hears one
+twice; in a hall the player meets early, one is heard once on his first coming in (`start: first_entry`, `enter` a
+ref at the room's way in); both by blocks.md "A hearing in a hall". It cites the record row it says (the place's
+`present` note, a person's news, or a main quest stage's fact, for the few that follow the main quest).
 
 ## Planned, with costs (not started: each needs a new block)
 
