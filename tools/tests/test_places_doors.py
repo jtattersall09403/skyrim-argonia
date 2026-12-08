@@ -538,7 +538,7 @@ def test_every_finding_about_an_owed_door_is_held_whichever_check_made_it():
     import inspect
 
     from tools.places.draft import check
-    assert "owed_split(arrivals.faults" in inspect.getsource(check)
+    assert "owed_split(arr_found, pdir)" in inspect.getsource(check)
 
 
 def test_a_ruin_door_put_back_on_its_vestibules_back_wall_keeps_its_street_arrival():
@@ -746,3 +746,19 @@ def test_a_changed_surround_has_its_doors_seated_again(monkeypatch):
     monkeypatch.setattr(doors, "source_leaf", lambda f: None)
     monkeypatch.setattr(doors, "own_leaf", lambda dd, b=None: None)
     assert doors.reseat_ops("p", {"p.F"})[1]                  # no maker's pair decides: named, never silent
+
+
+def test_a_call_over_one_checks_findings_never_judges_a_row_stale(tmp_path, monkeypatch):
+    """Helstrom's lane gate called the owed rows stale on the arrivals' findings alone, then failed them as live."""
+    pdir = tmp_path / "newworld" / "places" / "p"
+    pdir.mkdir(parents=True)
+    built = tmp_path / "out" / "places" / "shards" / "p" / "check_failures"
+    built.mkdir(parents=True)
+    (built / "doors.txt").write_text("")
+    monkeypatch.setattr(doors, "owed", lambda d: {"p.D": {"fault": "F057"}})
+    monkeypatch.setattr(doors, "changed_ids", lambda d, base="origin/main": set())
+    arrival = "door p.A: one stepping into R faces 111 degrees off"
+    frame = "frame p.D (MudHutDoorway02 in R): stands empty; its maker sets MudHutLDoor02 in it"
+    assert doors.owed_split([arrival], pdir) == ([arrival], [])                       # no stale judgement here
+    bad, held = doors.owed_split([frame], pdir, stale=True, also=[arrival])
+    assert held == [frame] and bad == []

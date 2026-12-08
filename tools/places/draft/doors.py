@@ -1234,8 +1234,10 @@ def accepted_split(found: list[str], pdir: Path) -> tuple[list[str], list[str]]:
 OWED = "doors_owed.jsonl"
 
 
-def owed_split(found: list[str], pdir: Path) -> tuple[list[str], list[str]]:
-    """(failing, owed): a finding of a door a fault row holds open is owed to that row."""
+def owed_split(found: list[str], pdir: Path, stale: bool = False, also: list[str] = ()) -> tuple[list[str], list[str]]:
+    """(failing, owed): a finding of a door a fault row holds open is owed to that row. With `stale` (once a check
+    run, over every door finding: `also` the other checks' findings on doors, the arrivals'), a row no finding names
+    fails as stale; a call over one check's findings alone never judges a row stale."""
     o = owed(pdir)
     bad, held = [], []
     moved = changed_ids(pdir) if any(MAKER_WORDS[0] in f or MAKER_WORDS[1] in f for f in found) else set()
@@ -1245,8 +1247,8 @@ def owed_split(found: list[str], pdir: Path) -> tuple[list[str], list[str]]:
         (held if door_of(f) in o and not fresh and not any(w in f for w in NEVER_OWED) else bad).append(f)
     # a row whose door no finding names, the draft's or the last built check's doors, is stale: its cure deletes it
     built = pdir.parents[2] / "out" / "places" / "shards" / pdir.name / "check_failures" / "doors.txt"
-    if built.exists():
-        named = {door_of(f) for f in found} | {door_of(ln) for ln in built.read_text().splitlines()}
+    if stale and built.exists():
+        named = {door_of(f) for f in [*found, *also]} | {door_of(ln) for ln in built.read_text().splitlines()}
         from tools.places import owedlist
         bad += owedlist.stale(pdir.name, OWED, sorted(d for d in o if d not in named))
     return bad, held
@@ -1704,7 +1706,8 @@ def main(argv=None) -> int:
     for pid in ids:
         pdir = io.PLACES / pid
         found = place_faults(pid)
-        fail, held = owed_split(found, pdir)
+        from tools.places.draft import arrivals
+        fail, held = owed_split(found, pdir, stale=True, also=arrivals.faults(arrivals.rows_of(pdir)))
         o = owed(pdir)
         for f in fail:
             print(json.dumps({"place": pid, "finding": f, "owed": None}) if as_json else f"{pid} FAIL {f}")

@@ -408,7 +408,8 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     # behind (tools/places/draft/arrivals.py)
     from tools.places.draft import arrivals
     from tools.places.draft import doors as doors_owe
-    arr_bad, arr_owed = doors_owe.owed_split(arrivals.faults(arrivals.rows_of(pdir)), pdir)
+    arr_found = arrivals.faults(arrivals.rows_of(pdir))
+    arr_bad, arr_owed = doors_owe.owed_split(arr_found, pdir)
     bad += arr_bad
     if arr_owed:
         print(f"  arrivals (13b): {len(arr_owed)} finding(s) owed to open fault rows ({doors_owe.OWED})")
@@ -445,7 +446,8 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     from tools.places.look import piecekeep
     with piecekeep.kept():   # each door's reading kept by exactly what it read (look/piecekeep.py)
         door_found, door_problems = doors_mod.accepted_split(doors_mod.place_faults(place_id, places, bundles), pdir)
-    door_bad, door_owed = doors_mod.owed_split(door_found, pdir)
+    # the stale owed rows judged once, over every door finding: the door check's and the arrivals' (13b)
+    door_bad, door_owed = doors_mod.owed_split(door_found, pdir, stale=True, also=arr_found)
     bad += door_bad + door_problems
     if door_owed:
         print(f"  doors (14d): {len(door_owed)} finding(s) owed to open fault rows ({doors_mod.OWED})")
