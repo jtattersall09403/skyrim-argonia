@@ -140,6 +140,8 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 
 - A tool the game files check runs imports only what the build VM's Python holds (`~/.argonia/venv`, its extra packages pinned in `infra/build-vm/studio-install.sh`): a new import adds its pin there in the same change, and is tried with `~/.argonia/venv/bin/python -m <tool>` before it joins main.
 
+- A change from a branch that started cards names each in a commit message: `Cures: <card>` when this change fixes it (the landing marks it), `Open: <card> - <why>` when it does not; `make land` refuses one that names neither (`python3 tooling/card_marks.py check origin/main` before it).
+
 ## Reds found only after a change reached main, 2026-12-06
 
 Each became a sentence above the same day.

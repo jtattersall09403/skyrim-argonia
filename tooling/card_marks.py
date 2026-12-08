@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""The cards a change cures are marked when it reaches main, named once in its commit message, never by a second
+command.
+
+The owner, chat, 2026-12-08: "Why do the cards keep not getting marked? Can we make it automatic?"
+
+A commit names what it does to the board's cards in trailer lines of its message:
+    Cures: fault:helstrom:F039, ask:helstrom-local-map, item:118.31
+    Open: fault:helstrom:F040 - the frame still cuts the room; next change
+`land.sh` reads them over the commits it is about to put on main and writes the marks into the same push (an ask's or
+quest's fix steps done, a fault row cured with the commit as its cure, an owner item given its commit), so a card is
+marked fixed the moment its fix is on main. Only the cards named are marked: never from the paths a change touches.
+`make land` refuses a change from a branch that has started cards (`work_status.py start` there, or with the branch
+as its lane) and names neither `Cures:` nor `Open:` for each that is still unfixed.
+
+    card_marks.py check BASE     the lane check's rule; exit 1 with one line a card to name
+    card_marks.py mark BASE      land.sh: write the marks of every `Cures:` line in BASE..HEAD; prints what it marked
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CARD = re.compile(r"(?:fault:[a-z0-9-]+:F\d+|ask:[a-z0-9-]+|item:\d+\.\d+|quest:[A-Za-z0-9-]+|station:[a-z0-9-]+|talk:[a-z0-9-]+)")
+
+
+def _git(*a: str, cwd: Path = ROOT) -> str:
+    return subprocess.run(["git", "-C", str(cwd), *a], capture_output=True, text=True).stdout
+
+
+def trailers(base: str, cwd: Path = ROOT) -> tuple[dict[str, str], dict[str, str]]:
+    """({card: the commit that cures it}, {card: why it stays open}) of every commit in base..HEAD."""
+    cures, opens = {}, {}
+    out = _git("log", "--reverse", "--format=%H%x00%B%x01", f"{base}..HEAD", cwd=cwd)
+    for chunk in out.split("\x01"):
+        if "\x00" not in chunk:
+            continue
+        sha, body = chunk.strip().split("\x00", 1)
+        for line in body.splitlines():
+            m = re.match(r"^\s*(Cures|Open):\s*(.+)$", line)
+            if not m:
+                continue
+            if m.group(1) == "Cures":
+                for c in CARD.findall(m.group(2)):
+                    cures[c] = sha
+                    opens.pop(c, None)
+            else:
+                ids = CARD.findall(m.group(2))
+                why = re.split(r"\s[-–—]\s", m.group(2), maxsplit=1)
+                for c in ids:
+                    if c not in cures:
+                        opens[c] = why[1].strip() if len(why) > 1 else ""
+    return cures, opens
+
+
+def _ts(s: str) -> float:
+    return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+
+
+def _status(cwd: Path) -> list[dict]:
+    f = cwd / "docs" / "work-status.jsonl"
+    return [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
+
+
+def _main_status(cwd: Path) -> list[dict]:
+    text = _git("show", "origin/main:docs/work-status.jsonl", cwd=cwd)
+    return [json.loads(x) for x in text.splitlines() if x.strip()]
+
+
+def started(branch: str, base: str, cwd: Path = ROOT) -> set[str]:
+    """The cards this branch started: start rows written in its own commits, or naming it as their lane."""
+    mine = {json.dumps(r, sort_keys=True) for r in _status(cwd)} - {json.dumps(r, sort_keys=True) for r in _main_status(cwd)}
+    out = set()
+    for r in _status(cwd):
+        if r.get("state") != "start":
+            continue
+        if json.dumps(r, sort_keys=True) in mine or (branch and r.get("lane") == branch):
+            out.add(r["item"])
+    return out
+
+
+def settled(card: str, cwd: Path = ROOT) -> bool:
+    """A card already fixed (its fix marked after its last start) or settled for good."""
+    rows = _status(cwd)
+    starts = [_ts(r["at"]) for r in rows if r.get("item") == card and r.get("state") == "start"]
+    since = max(starts, default=0.0)
+    if card.startswith("fault:"):
+        _, place, fid = card.split(":")
+        f = cwd / "newworld" / "places" / place / "walk-faults.jsonl"
+        for x in (f.read_text().splitlines() if f.exists() else []):
+            r = json.loads(x) if x.strip() else {}
+            if r.get("id") == fid:
+                return r.get("state") in ("cured", "seen", "not-a-fault", "void") or bool(r.get("look"))
+        return True   # no such row: nothing to name
+    if card.startswith("item:"):
+        issue, k = card[5:].split(".")
+        f = cwd / "docs" / "owner-items.jsonl"
+        for x in (f.read_text().splitlines() if f.exists() else []):
+            r = json.loads(x) if x.strip() else {}
+            if r.get("kind", "item") == "item" and str(r.get("issue")) == issue and str(r.get("k")) == k:
+                return bool(r.get("commit")) or r.get("state") in ("done", "merged", "dropped")
+        return True
+    return any(str(r.get("item", "")).startswith(card + ":") and r.get("state") == "done" and _ts(r["at"]) >= since
+               for r in rows)
+
+
+def check(base: str, cwd: Path = ROOT) -> list[str]:
+    """One line for each card this branch started that is still unfixed and that no commit names."""
+    branch = _git("rev-parse", "--abbrev-ref", "HEAD", cwd=cwd).strip()
+    cures, opens = trailers(base, cwd)
+    named = set(cures) | {c for c, why in opens.items() if why}   # open only with a reason
+    left = sorted(c for c in started(branch, base, cwd) if c not in named and not settled(c, cwd))
+    return [f"{c}: started on this branch and not named: add to a commit message `Cures: {c}` (its fix is in this "
+            f"change) or `Open: {c} - <why it stays open>`" for c in left]
+
+
+def _fix_steps(card: str, cwd: Path) -> list[str]:
+    sys.path.insert(0, str(cwd / "tooling"))
+    import projection as P
+    pile = P.load_pile(cwd)
+    return [i["id"] for i in pile["items"] if i.get("card") == card and not i.get("check")]
+
+
+def mark(base: str, cwd: Path = ROOT) -> list[str]:
+    """Write the marks of every card a `Cures:` line names; return what was marked."""
+    cures, _ = trailers(base, cwd)
+    done = []
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for card, sha in cures.items():
+        subject = _git("show", "-s", "--format=%s", sha, cwd=cwd).strip()[:120]
+        ev = f"{sha[:9]}: {subject}"
+        if card.startswith("fault:"):
+            _, place, fid = card.split(":")
+            f = cwd / "newworld" / "places" / place / "walk-faults.jsonl"
+            if not f.exists():
+                continue
+            rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
+            row = next((r for r in rows if r.get("id") == fid), None)
+            if row is None or row.get("state") in ("cured", "seen", "not-a-fault", "void"):
+                continue
+            row["state"] = "cured"
+            row.setdefault("log", []).append({"at": now, "state": "cured", "cure": sha[:9], "note": f"named cured by {ev}"})
+            f.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+            done.append(card)
+        elif card.startswith("item:"):
+            issue, k = card[5:].split(".")
+            f = cwd / "docs" / "owner-items.jsonl"
+            rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
+            row = next((r for r in rows if r.get("kind", "item") == "item" and str(r.get("issue")) == issue
+                        and str(r.get("k")) == k), None)
+            if row is None or row.get("commit") or row.get("state") in ("done", "merged", "dropped"):
+                continue
+            row.update(state="doing", commit=sha[:9])
+            f.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+            done.append(card)
+        else:
+            steps = _fix_steps(card, cwd)   # done again after a reopening: the newer fix is what moves the card on
+            if not steps:
+                continue
+            with (cwd / "docs" / "work-status.jsonl").open("a") as h:
+                for s in steps:
+                    h.write(json.dumps({"item": s, "state": "done", "evidence": ev, "at": now}) + "\n")
+            done.append(card)
+    return done
+
+
+def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if len(argv) != 2 or argv[0] not in ("check", "mark"):
+        print(__doc__)
+        return 2
+    if argv[0] == "check":
+        bad = check(argv[1])
+        for b in bad:
+            print(f"card marks: {b}")
+        return 1 if bad else 0
+    got = mark(argv[1])
+    print(f"card marks: marked {', '.join(got)}" if got else "card marks: nothing named cured")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

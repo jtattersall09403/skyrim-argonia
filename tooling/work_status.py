@@ -2,6 +2,9 @@
 """Mark a step of the work pile done (or open again) in docs/work-status.jsonl, which the time-left dashboard reads.
 
     python3 tooling/work_status.py start <card> --by "<the agent and what it is doing>"
+                                                    (its branch, or ARGONIA_LANE, is kept as the card's lane: the
+                                                    change that fixes it names it `Cures: <card>` in its commit
+                                                    message and the landing marks it; tooling/card_marks.py)
                                                     an agent takes a card of the board: an ask (ask:<slug>), a
                                                     quest (quest:MN04), an owner item (item:118.31 or 118.31), a fault
                                                     row (fault:<place>:<Fid>) or one step; the card shows in Doing
@@ -74,6 +77,13 @@ def mark(item: str, state: str, evidence: str, repo: Path = P.ROOT, at: str | No
         raise SystemExit("work_status: name the evidence (for start: --by \"<the agent and what it does>\")")
     row = {"item": item, "state": state, **({"by": by.strip()} if by.strip() else {}), "evidence": evidence,
            "at": at or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    if state == "start":   # the branch that has the card: its change must name it Cures or Open (tooling/card_marks.py)
+        import subprocess
+        br = subprocess.run(["git", "-C", str(repo), "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True,
+                            text=True).stdout.strip()
+        lane = (__import__("os").environ.get("ARGONIA_LANE") or (br if br not in ("", "HEAD", "main") else "")).strip()
+        if lane:
+            row["lane"] = lane
     with (repo / "docs" / "work-status.jsonl").open("a") as f:
         f.write(json.dumps(row) + "\n")
     import board_refresh                      # the dashboard's board moves with every mark

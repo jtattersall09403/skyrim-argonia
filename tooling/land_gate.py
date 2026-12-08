@@ -384,6 +384,11 @@ def main(argv=None) -> int:
         # a banner made or changed lands with its emblem shown on its cloth, as the shared test reads it
         ok = step("banners check", [_py(), "-m", "tools.newart.banners", "check"],
                   "python -m tools.newart.banners check, and cure what it names by the skill banner-make")
+    if ok and a.base and (REPO / "tooling/card_marks.py").exists():
+        # a branch that started cards names each: `Cures: <card>` (marked when it reaches main) or `Open: <card> - why`
+        ok = step("cards named", [_py(), "tooling/card_marks.py", "check", a.base],
+                  "add to a commit message `Cures: <card>` for each card this change fixes, or `Open: <card> - <why>`; "
+                  "then make land again")
     if ok and scripts_changed(paths):
         # a changed script lands compiled: the compile is the lane's, never left for the shared test to find
         ok = step("papyrus compiled", ["env", "PAPYRUS_CHECK_ONLY=1", "bash", "infra/gpu-box/records_jobs.sh", "papyrus"],

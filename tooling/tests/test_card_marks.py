@@ -1,0 +1,72 @@
+"""The cards a change cures are marked when it reaches main, named once in its commit message (tooling/card_marks.py)."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import card_marks as CM  # noqa: E402
+
+
+def sh(cwd, cmd):
+    return subprocess.run(["bash", "-c", cmd], cwd=cwd, capture_output=True, text=True, check=True).stdout
+
+
+G = "git -c user.email=a@b -c user.name=a"
+
+
+def repo(tmp_path):
+    r = tmp_path / "lane"
+    (r / "docs").mkdir(parents=True)
+    (r / "newworld/places/helstrom").mkdir(parents=True)
+    (r / "docs/work-status.jsonl").write_text("")
+    (r / "docs/owner-items.jsonl").write_text(json.dumps({"kind": "item", "issue": 118, "k": 31, "state": "doing", "commit": ""}) + "\n")
+    rows = [{"id": "F039", "state": "open", "log": []}, {"id": "F040", "state": "open", "log": []},
+            {"id": "F065", "state": "open", "look": True, "log": []}]
+    (r / "newworld/places/helstrom/walk-faults.jsonl").write_text("".join(json.dumps(x) + "\n" for x in rows))
+    sh(r, f"git init -q -b main && git add -A && {G} commit -qm base && git init -q --bare ../o.git && "
+          "git remote add origin ../o.git && git push -q origin main && git fetch -q origin && git checkout -qb lane/x")
+    return r
+
+
+def start(r, card, lane=None):
+    row = {"item": card, "state": "start", "by": "a", "evidence": "a", "at": "2026-12-08T10:00:00Z", **({"lane": lane} if lane else {})}
+    with (r / "docs/work-status.jsonl").open("a") as h:
+        h.write(json.dumps(row) + "\n")
+
+
+def test_a_branch_that_started_cards_must_name_each_cured_or_open_with_a_reason(tmp_path):
+    r = repo(tmp_path)
+    start(r, "fault:helstrom:F039")
+    start(r, "fault:helstrom:F040")
+    start(r, "fault:helstrom:F065")   # a look only: never to name
+    sh(r, f"git add -A && {G} commit -qm 'the door' ")
+    bad = CM.check("origin/main", r)
+    assert [b.split(":")[0:3] for b in bad] == [["fault", "helstrom", "F039"], ["fault", "helstrom", "F040"]]
+    sh(r, f"{G} commit -q --allow-empty -m 'the frame' -m 'Cures: fault:helstrom:F039' -m 'Open: fault:helstrom:F040'")
+    assert len(CM.check("origin/main", r)) == 1          # open with no reason is not named
+    sh(r, f"{G} commit -q --allow-empty -m 'more' -m 'Open: fault:helstrom:F040 - the frame still cuts the room'")
+    assert CM.check("origin/main", r) == []
+
+
+def test_the_landing_marks_only_the_cards_named_cured(tmp_path, monkeypatch):
+    r = repo(tmp_path)
+    monkeypatch.setattr(CM, "_fix_steps", lambda card, cwd: [f"{card}:landed"] if card.startswith("ask:") else [])
+    sh(r, f"{G} commit -q --allow-empty -m 'the local map' -m 'Cures: fault:helstrom:F039, ask:helstrom-local-map, item:118.31'")
+    got = CM.mark("origin/main", r)
+    assert sorted(got) == ["ask:helstrom-local-map", "fault:helstrom:F039", "item:118.31"]
+    rows = {x["id"]: x for x in map(json.loads, (r / "newworld/places/helstrom/walk-faults.jsonl").read_text().splitlines())}
+    assert rows["F039"]["state"] == "cured" and rows["F039"]["log"][-1]["cure"]
+    assert rows["F040"]["state"] == "open"                  # not named: never marked
+    st = [json.loads(x) for x in (r / "docs/work-status.jsonl").read_text().splitlines() if x.strip()]
+    assert [x["item"] for x in st] == ["ask:helstrom-local-map:landed"] and st[0]["evidence"].endswith("the local map")
+    item = json.loads((r / "docs/owner-items.jsonl").read_text())
+    assert item["commit"] and item["state"] == "doing"
+    assert CM.mark("origin/main", r) == ["ask:helstrom-local-map"]   # a fault already cured, an item with its commit: once
+
+
+def test_land_marks_in_the_same_push_and_the_lane_check_holds_the_rule():
+    land = (Path(__file__).resolve().parents[1] / "land.sh").read_text()
+    assert "card_marks.py mark origin/main" in land and land.index("card_marks.py mark") < land.index("push -q origin HEAD:main")
+    gate = (Path(__file__).resolve().parents[1] / "land_gate.py").read_text()
+    assert '"tooling/card_marks.py", "check", a.base' in gate

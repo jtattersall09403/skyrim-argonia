@@ -227,3 +227,5 @@ as still starting with the game. Past the seed every check runs and marks its ro
 lists every red; read the whole table, never only its first red. A topic added to a person the quests also use (a
 name topic, a place's talk) leaves their openings and their links to the answers untouched: give it no fragment on
 an opening, or the speaks-first check goes red. The tests by kind of change are in docs/design/what-your-change-is-tested-on.md.
+
+Every card your change fixes is named in its commit message, `Cures: <card>` (for example `Cures: fault:helstrom:F039, ask:helstrom-local-map`); the landing marks it fixed when it reaches main. A card you started that this change does not fix is named `Open: <card> - <why it stays open>`; `make land` refuses a change that names neither.
