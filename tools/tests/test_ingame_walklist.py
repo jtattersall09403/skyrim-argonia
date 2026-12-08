@@ -88,7 +88,8 @@ def test_cut_session_files_one_film_per_subject_with_its_card_chapters(tmp_path,
     monkeypatch.setattr(W, "freezes", lambda p: [])
     monkeypatch.setattr(W, "has_audio", lambda p: False)
     made = []
-    outs = W.cut_session("s1", render_fn=lambda raw, sh, kbps, out: (made.append(sh), out.write_bytes(b"film")))
+    outs = W.cut_session("s1", render_fn=lambda raw, sh, kbps, out: (made.append(sh), out.write_bytes(b"film")),
+                         stills=tmp_path / "no-stills", spots={})
     assert sorted(o.parent.name for o in outs) == ["s1--jal-veesa", "s1--quest-mn04"]
     idx = W.load_index(tmp_path / "index.json")
     assert idx["jal-veesa"]["file"] == "s1--jal-veesa/film.mp4" and idx["quest-mn04"]["quest"] == "mn04"
@@ -111,3 +112,57 @@ def test_the_wake_gather_counts_only_cards_still_to_fix_and_leaves_the_last_step
     P.board_data = staticmethod(lambda n: {"checking": {}, "board": [
         {"id": "fault:a:F2", "state": "doing"}, {"id": "fault:a:F1", "state": "queued"}]})
     assert L.wake_line(L.gather(1.0, P), "abc1234567", True, {}) is None
+
+
+
+def test_where_the_walker_was_is_read_from_the_session_s_own_stills():
+    spots = {"helstrom": (-76463.0, 52896.0), "jal-veesa": (-85560.0, 175700.0)}
+    rooms = {"stewpot": "helstrom", "01dock3to4": "outpost-m13-m65"}
+    out = {"worldspace": "ArgoniaBlackMarsh 0A000800"}
+    assert W.place_at({**out, "pos": [-65200.0, 56680.0, 0]}, spots, rooms) == "helstrom"     # in the city, off its gate
+    assert W.place_at({**out, "pos": [-20000.0, 100000.0, 0]}, spots, rooms) is None          # on the road between
+    assert W.place_at({"worldspace": "", "cell": "ANP_StewPot 1B0153FE", "pos": [1, 2, 3]}, spots, rooms) == "helstrom"
+    assert W._room_key("01dock3to4") == W._room_key("ANP_01dock3to4")
+    states = [(10.0, "a", {"worldspace": "", "cell": "ANP_01dock3to4 1C018089", "pos": [0, 0, 0]}),
+              (20.0, "b", {**out, "pos": [-85000.0, 175000.0, 0]}), (30.0, "c", {**out, "pos": [-85100.0, 175100.0, 0]}),
+              (40.0, "d", {**out, "pos": [-76000.0, 53000.0, 0]})]
+    assert [(m["t"], m["place"]) for m in W.auto_marks([], states, spots, rooms)] == [
+        (10.0, "outpost-m13-m65"), (20.0, "jal-veesa"), (40.0, "helstrom")]
+    # a quest is filmed whole wherever it goes: a place found from a still does not end its chapter; a mark does
+    ev = [{"t": 5, "kind": "mark", "quest": "mn04"}, {"t": 20, "kind": "mark", "place": "jal-veesa", "auto": True},
+          {"t": 50, "kind": "mark", "place": "helstrom"}]
+    assert [c["subject"] for c in W.chapters(ev)] == ["quest-mn04", "helstrom"]
+
+
+def test_a_session_in_two_parts_is_cut_into_one_film_a_subject_joined_in_order(tmp_path, monkeypatch):
+    monkeypatch.setattr(W, "FILMS", tmp_path)
+    for part, t0, evs in (("s2", 1000.0, [{"t": 1000.0, "kind": "start", "session": True},
+                                          {"t": 1010.0, "kind": "mark", "place": "helstrom"},
+                                          {"t": 1020.0, "kind": "note", "text": "One."}]),
+                          ("s2b", 2000.0, [{"t": 2000.0, "kind": "start", "session": True},
+                                           {"t": 2010.0, "kind": "note", "text": "Two."},
+                                           {"t": 2050.0, "kind": "mark", "quest": "mn05"},
+                                           {"t": 2060.0, "kind": "note", "text": "The quest."}])):
+        (tmp_path / part).mkdir()
+        (tmp_path / part / "raw.mkv").write_bytes(b"x")
+        (tmp_path / part / "log.jsonl").write_text("".join(json.dumps(e) + "\n" for e in
+                                                           evs + [{"t": t0 + 99, "kind": "start", "t_video": t0}]))
+    monkeypatch.setattr(W, "probe_secs", lambda p: 100.0)
+    monkeypatch.setattr(W, "freezes", lambda p: [])
+    monkeypatch.setattr(W, "has_audio", lambda p: False)
+    rendered, joined = [], []
+    outs = W.cut_session("s2", render_fn=lambda raw, sh, kbps, out: (rendered.append((raw.parent.name, out.name)),
+                                                                      out.write_bytes(b"f")),
+                         concat_fn=lambda parts, out: (joined.append([p.name for p in parts]), out.write_bytes(b"ff")),
+                         stills=tmp_path / "none", spots={})
+    assert sorted(o.parent.name for o in outs) == ["s2--helstrom", "s2--quest-mn05"]
+    assert ("s2", "part-0.mp4") in rendered and ("s2b", "part-1.mp4") in rendered and ["part-0.mp4", "part-1.mp4"] in joined
+    assert W.session_parts("s2") == ["s2", "s2b"] and W.next_part("s2") == "s2c"
+
+
+def test_a_session_is_refused_without_room_for_its_film(tmp_path, monkeypatch):
+    monkeypatch.setattr(W, "FILMS", tmp_path)
+    assert W.recording_rate(tmp_path) == W.RATE_FLOOR
+    assert "the play machine has 1.0 GB free" in W.disk_room(machine_free_mb=1000, here=tmp_path)
+    monkeypatch.setattr(W, "SESSION_HOURS", 0)
+    assert W.disk_room(machine_free_mb=1000, here=tmp_path) is None

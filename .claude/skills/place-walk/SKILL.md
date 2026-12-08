@@ -101,7 +101,9 @@ the look, then `walklist seen <card> --still N` (with `--also M` for its other a
 --still N --what "..."`. A card that cannot be judged this session stays on the list.
 
 The session is filmed whole: `python3 -m tools.ingame.walkfilm start --session` once the game is loaded, before the
-first move, and `walkfilm stop` at the end. Every `hand.sh` move is logged by itself, and each `walklist begin`
+first move, and `walkfilm stop` at the end. The game is never closed inside a session: a fresh new game is taken from
+the game's own menu, so the recording runs on; if `walkfilm status` says the recorder stopped, `walkfilm start
+--session --continue` starts its next part at once, and the cut joins the parts. Every `hand.sh` move is logged by itself, and each `walklist begin`
 marks the card's place or quest as a chapter; a place entered with no card begun is marked with `walkfilm mark
 <place>` (a quest with `--quest <code>`). At each stand and each verdict the walker runs `python3 -m
 tools.ingame.walkfilm note "<text>"`: one or two plain sentences for a viewer who knows nothing of the project,

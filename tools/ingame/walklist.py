@@ -197,7 +197,12 @@ def text(g: dict) -> str:
              f"for the next full update; {len(g['fixing'])} are still being fixed.",
              "The order below is a suggestion: change it as you go where another order saves a new game or a journey. "
              "A stand is where to start looking; frame each thing as you judge best.",
-             "Begin each card with `walklist begin <card>`, judge it with `walklist seen|reopen <card> --still N`."]
+             "Begin each card with `walklist begin <card>`, judge it with `walklist seen|reopen <card> --still N`.",
+             "Film the whole session: `walkfilm start --session` before the first move, `walkfilm stop` after the last; "
+             "it is cut afterwards into one film per place and per quest, so begin every card (its caption) and stay in "
+             "true first person (`hand.sh first`).",
+             "Never close the game inside the session (a fresh new game from the game's own menu); if `walkfilm "
+             "status` says the recorder stopped, run `walkfilm start --session --continue` at once."]
     head = None
     for n, c in enumerate(cards, 1):
         group = "on a fresh new game, together" if c["fresh"] else (f"quest {c['quest'].upper()}, start to end" if c["kind"] == "quest"
