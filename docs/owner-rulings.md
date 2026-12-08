@@ -38,10 +38,9 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   Within a questline, earlier choices and endings do not change later quests' stages (no multiplying branches);
   only planned finale choices carry forward. The whole main quest is reviewed against these rules: keep the
   treasure hunt, the spies and its spirit, make it more Black Marsh, more exciting, less bureaucratic.
-- Process as light as possible. Agents avoid in-game testing if at all possible; the owner tests. Test a small
-  number of building blocks once, then build everything from them.
-- Delete as much as possible; this was a throwaway repo. Keep the build machine and the Paris g6.xlarge play
-  machine; keep the rule that build-machine agents assume frequent interruption.
+- Process as light as possible. Each kind of change is proven once as a building block, by the quest walk that
+  uses it (2026-12-07), and everything is built from the blocks.
+- Delete as much as possible; this was a throwaway repo.
 
 ## Machines and money
 
@@ -60,38 +59,29 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   mattress and pillow, or the Ashlander cloth sleeping mat. Dunmer households get Solstheim's Dunmer beds. The
   Dunmer bedding and Skyrim's rugs were tried as covers and refused: the first looks plainly Dunmer, and the rugs look
   like hides.
-- 2026-11-29, decided by the lead, for the owner to confirm (#108): the quest blocks once owed are built as Skyrim's
-  own quests build them, each with a station at the proving ground. Some points are for you to confirm. The main
+- 2026-11-29, decided by the lead, for the owner to confirm (#108): the quest blocks are built as Skyrim's own
+  quests build them; a block is proven by the quest walk that uses it, and a proving-ground station is made only to
+  narrow down a fault a quest walk could not explain (2026-12-07). Some points are for you to confirm. The main
   quest's ending is a fade to black, the switches behind it, the vision's messages and the fade back, and is not a
   scene with speakers, because nobody speaks in it. MN14's duel is a real fight that ends when the gate-captain yields,
   not a tavern brawl with fists. The player's name is entered in the character menu opened at that stage, as
   Skyrim's opening does. The last seven blocks (the first theft, a visitor who wakes you, a called ally, a defence with an
   hour to prepare, a place that changes, a potion the player made and the ending scene with speakers) were built on
-  2026-11-30 at the owner's word (#108, "Leave nothing owed. Deliver."), each with its station (posts 28 to 33). A
+  2026-11-30 at the owner's word (#108, "Leave nothing owed. Deliver."). A
   made potion needs no plugin of ours: measured on SKSE's own Papyrus, a potion the player brews is a created form
   (form id FF......) whose effects SKSE's Potion functions read, so the generic script finds and takes it.
-- 2026-11-29, decided by the lead, for the owner to confirm (#108): the staged mod packs keep only the files
-  something names (a model, a plugin, a script, an archive or the engine's own folders); the rest is deleted on the
-  build machine by the tidy and laid whole again by a restage. The play machine keeps every file. The disk is not
-  grown: the cut and the tidy freed what was needed.
 - Tidy up: delete temporary files, captures and anything we will never need, on the VM and in the bucket; never
   archive rubbish "to be safe" (2026-11-02). Claude usage is reported as a percentage of the weekly allowance
   (about 1% per $19), never in dollars.
-- Stale machine images are deleted (2026-11-02, "explicit permission"); the owner deleted the last ones and the
-  play machine itself on 2026-11-05.
-  A g6.xlarge is comfortably strong enough; use whichever region is expected to interrupt less at a similar
-  price (2026-11-05); Paris has been the machine since 2026-10-31.
+- Stale machine images are deleted (2026-11-02, "explicit permission").
 - Changes to the owner's live services (the play-switch Worker, the play page, the stream config) get an owner
   call first (2026-10-30).
 
 ## Playing
 
-- The owner plays entirely in third person (2026-10-29).
 - **The game starts in third person** (owner, chat, 2026-12-07): "we want the game to start in third person and mostly be played in third person, so you need to have picked your race immediately." A new game opens the race, face and body screen at once and leaves it in third person (ANW_TravelGive).
 - Controls: keyboard and mouse on the Mac; on the phone the GameSir X2s or on-screen touch; the whole game must
   be playable by touch (2026-10-28). Moonlight's Android app is an option.
-- The gamepad follows DS1 Remastered on Switch by button position: roll on the right button, R1/R2 light and
-  heavy, L1 block, L2 parry (2026-10-29). The collection's own bindings are the starting point now.
 - Latency and stream health are logged automatically; the owner never records anything by hand (2026-10-28).
 - Cheats and shortcuts (god mode, item grants, teleports, setstage) are allowed whenever they make something
   easier to test (2026-10-28).
@@ -106,7 +96,6 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   (2026-10-30, 2026-11-03, 2026-11-04).
 - Work is finished when what was asked is done. An agent's return that lists things falling short of the ask is
   not finished and is not reported as finished: the agent is continued until each is done (2026-11-24, #96).
-- The lead (planner) session runs Fable 5.2 at medium effort by default (2026-11-24, #96).
 - When the owner reopens the studio after agents have answered his notes, he sees his last autosave, where he had
   got to, with the new actions on top (2026-11-24, #96). Studio asks of the same day: every thing that acts as a
   light source carries its light, not only torches; two fingers drag the scene, pinch moves towards what is looked
@@ -132,18 +121,19 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   perks kept through a power class per material; two mods added (New Armory Argonian Weapons, Beyond Skyrim
   Bonemold Weapon Pack).
 - All weapons and armour have smithing recipes (2026-11-22).
-- MN01: no starter kit in the barge. Dralin says the player will need to look after themselves on the road, has
-  not much to spare, and offers a pick of one: a low two-handed hammer, a one-handed sword, a bow with arrows
-  and a dagger, or an offensive spell tome (2026-11-22).
+- MN01: no starter kit in the barge. Dralin says the player will need to look after themselves on the road, has not
+  much to spare, and offers a pick of one through the trade topic only; the quest data sets the picks, and a spell
+  pick is the school's native Novice spell (2026-11-22).
 - Item types and frequency vary by region and locality as part of each region's identity, and make sense at
   every level from one fisherman's hut up through locality and region to the province (2026-11-22).
 - A place's ground is changed as little as possible: much went into generating the world, and editing the place
   is the expensive end of the ladder. Ground is repainted or reshaped only where a check, a walk fault or a plain
   visible fault needs it; where the words are only cosmetic, the record, quest or story prose is changed to fit
   what is there (2026-11-22).
-- The world rebuild is never run until the owner explicitly says so: it follows his edits and his save-and-finalise
-  of all the places. Even then it never redoes the province's ground: the ground is good and stays; ground changes
-  made by place building are local patches (2026-11-22).
+- The world rebuild is never run until the owner explicitly says so: it follows his edits and his save-and-finalise of
+  all the places, and it is then one rebuild, never several along the way (2026-12-02). Even then it never redoes the
+  province's ground or plants: they are good and stay; ground changes made by place building are local patches
+  (2026-11-22).
 - A place is built starting from what its record, people and quests promise, not audited for promises only at the
   end; what a quest needs of a place (a sick Hist, a dead-Hist ending) is built with the place, with a way for the
   owner to check it (2026-11-22).
@@ -154,9 +144,6 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   (2026-11-22; Jal-Veesa's stock stays as it is).
 - A piece is never hidden by pointing it at a missing texture: the game draws that as a lilac block. Hide it with a
   fully transparent texture or another proper way (2026-11-22, on the dead Hists' leaves).
-- A place's closing full walk-through is owed only when a fix since the last full walk could reach beyond its own
-  views (a structure or ground moved, walks re-routed, walk zones changed); otherwise each fix's recaptured views,
-  the mesh probe and the checks close the loop (2026-11-22, on Helstrom's 40-minute walks).
 - A wider gear ladder (more packs, relabelled where they fit the feel) is for places from here on: the six Act I
   places are not restocked for it (2026-11-22).
 - The gear ladder's priorities are breadth and fit to the feel and lore, across all our factions and cultures;
@@ -176,7 +163,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 
 - 2026-11-23 (#91): Marque Landing is kept. The Twin Lamps stay: the Chainbreakers are their more militant, interventionist successor and sister organisation. Names in general: keep what is lore and canon, drop what we invented that the owner has asked to be dropped; this is not put to him as a question again. Lead's decisions under it: the Hollow Tide crew is kept as one crew of Bramman's Brethren; the forms-of-address line keeps its canon groups only.
 
-- 2026-11-29, decided by the lead, for the owner to confirm (#108): the gaoler's Illusion test in the main quest's twelfth quest (The Cellar Door, at Fort Chalkmoth) takes a spell cast on him, such as Courage or Calm, and the opening's Illusion spell, Clairvoyance, is cast on yourself, so it does not pass. The priestess of the Temple of Dibella in Gideon, who already sells Restoration and Illusion spell tomes, now sells Courage and Calm among them: Gideon is where the sixth and ninth quests take the player, and in Skyrim the person who teaches a school sells its spells. The gaoler himself tells the player that words do not move him, and that his order tests its own by a calming or heartening spell laid on them, so the player learns the way from him. No new person was added. The opening's Illusion choice was checked: it teaches Clairvoyance; the Sparks tome is a separate gear pick, not tied to Illusion.
+- 2026-11-29, decided by the lead, for the owner to confirm (#108): the gaoler's Illusion test in the main quest's twelfth quest (The Cellar Door, at Fort Chalkmoth) takes a spell cast on him, such as Courage or Calm, and the opening's Illusion spell, whatever the opening-school-spells table gives, is cast on yourself, so it does not pass. The priestess of the Temple of Dibella in Gideon, who already sells Restoration and Illusion spell tomes, now sells Courage and Calm among them: Gideon is where the sixth and ninth quests take the player, and in Skyrim the person who teaches a school sells its spells. The gaoler himself tells the player that words do not move him, and that his order tests its own by a calming or heartening spell laid on them, so the player learns the way from him. No new person was added.
 - 2026-11-29, decided by the lead, for the owner to confirm (#108): the studio opens in dark mode; the Dark
   button on the view bar switches to the light look and the choice is kept in that browser. Hide plants (on the
   same bar) hides the trees, plants, ground cover and grass of the world and the place and makes them untappable;
@@ -192,10 +179,9 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   rather than the scolding that greets one on the ground, and any alarm makes the frogs and insects nearby fall quiet
   for about 45 seconds, fading out and back in. Making them fall quiet needs one small general script (it holds a
   setting up for as long as an effect lasts); everything else is records.
-- 2026-11-29 (#108), decided by the lead, for the owner to confirm: gear the studio marked "not allowed" at Teel-Fen Weir. The weir is a poor place whose ceiling is the lowest tier (Common), and six pieces stood above it. Four of them, and two more like them, are the bone-and-leather robe, boots and gloves that its two wardens of the levy, Hulzeeth and Vasha-Ree, wear: the levy issues that gear to its wardens, the weir does not buy it, so it is allowed, and the studio and the stock check now allow a guard's worn issue up to the guard's issue tier (Sound) above a poor place's ceiling, as Skyrim's hold guards wear the hold's armour in the poorest village. The fifth was the green sashed tunic of Heem-Jasa, the minder of the young Hist: the sashed tunics are fine cloth, above the weir's ceiling, so she now wears the short green tunic of plain cloth, keeping the Hist's green. The other five drafted places had nothing marked not allowed.
-- 2026-11-29 (#108), decided by the lead, for the owner to confirm: the Naga's own make is the Naga's alone, weapons and armour as well as clothes. The clothing picker had been fixed on 2026-11-25, but the pickers for weapons and armour still handed out Naga pieces, because the only flint knives and axes we hold are the Naga's. Twenty-six people of Helstrom, Jal-Veesa and Teel-Fen Weir had a Naga piece: twenty-three a Naga flint knife, axe or club, and three wardens of Jal-Veesa's levy Naga leathers. The knives are now bone knives (a fishing knife for the weir's cook), the axe a bone hatchet, the weir's night-watch club a plain Argonian wooden club, and Jal-Veesa's wardens wear the same bone-and-leather robe as the weir's wardens of the same levy. No trader outside a Naga camp sells Naga gear: the Naga are the marsh's brigands, not its trading partners.
-- 2026-11-29 (#108), decided by the lead, for the owner to confirm: a room made entirely new from a building kit (a ruin, a cave run or a chamber no mod's own cell holds) is now built the same way as a carried room. It takes the lighting, sound and flags of one cell of the same mod (for King of the Murkmire's Ayleid ruins, Loreisian) and none of that cell's contents; the way in is a door of ours set inside it, and every piece, light and thing is laid by hand. Its stairs are walked as ramps, as Bethesda lays its walking mesh over steep stairs; that applies only to rooms made new, because measured on Helstrom's rooms it would have changed the jail's walking mesh. The proof was a four-room sunken Ayleid ruin in a throwaway test place, checked and walked end to end; the test place was then deleted, so it shows nowhere in the studio, the Atlas or the game.
-- 2026-11-29 (#108), decided by the lead, for the owner to confirm: the proving ground (the place where you walk each quest building block's station) stands on dry, flat ground in the Valley of Storms about 590 metres north of Stormhold. It was first put a little further north, but that ground lies in the band outside the province's edge where the world has no walking mesh for people, so it moved one map square south. Its one building is a domed mud hut taken from Keeba Hollow in King of the Murkmire (the hut of Teiba there), whose one room is the "Proving Hall" where the indoor stations stand. Ten posts run along a dirt walk from where the travel power drops you, just west of post 1, each a wooden pole with a banner of its own colour and sign, so you can tell the stations apart at a glance; each post's keeper stands on the south side of the walk and that station's things lie on the north side. A young Hist stands by post 9, with its dead twin ready on the same switch for the station that kills it. Three hostile wanderers of the wild (two bandits and a nix-hound) that roamed within about 170 metres are removed, so nothing attacks you there but the stations' own bandit and mudcrab.
+- 2026-11-29 (#108), decided by the lead, for the owner to confirm: the studio and the stock check allow a guard's worn issue up to the guard's issue tier (Sound) above a poor place's ceiling, as Skyrim's hold guards wear the hold's armour in the poorest village; a person's own fine cloth above a poor place's ceiling is still not allowed.
+- 2026-11-29 (#108), decided by the lead, for the owner to confirm: the Naga's own make is the Naga's alone, weapons and armour as well as clothes. No trader outside a Naga camp sells Naga gear: the Naga are the marsh's brigands, not its trading partners.
+- 2026-11-29 (#108), decided by the lead, for the owner to confirm: a room made entirely new from a building kit (a ruin, a cave run or a chamber no mod's own cell holds) is now built the same way as a carried room. It takes the lighting, sound and flags of one cell of the same mod (for King of the Murkmire's Ayleid ruins, Loreisian) and none of that cell's contents; the way in is a door of ours set inside it, and every piece, light and thing is laid by hand. Its stairs are walked as ramps, as Bethesda lays its walking mesh over steep stairs; that applies only to rooms made new, because measured on Helstrom's rooms it would have changed the jail's walking mesh.
 - 2026-11-29, place maps in the studio (#108), decided by the lead, for the owner to confirm (#108): the map is a
   Map button on the studio's left-hand rail that opens the drawn map over the 3D views, with tabs beside it for what
   you tapped, Services, Ways in and Layers; a second rail button, Services, lists the services in the side panel.
@@ -207,21 +193,6 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   drawn by the same code from the same map files, copied in each time the Atlas is rebuilt (the published page cannot
   reach the studio's signed-in server). The panel says when that copy was drawn, and every row there opens the studio
   at that spot.
-- 2026-11-29 (#108), decided by the lead, for the owner to confirm: the main quest's records were put inside what the
-  quest builder can make, changing how steps move and never the story. At Karsh-Naal Camp (quest 4) the step that moves
-  when the player reaches the camp stays: it is the approved block "an objective with no marker until found", and your
-  ruling of 2026-11-19 asks for exactly that (the journal says someone is in the cage and the marker moves to it). The
-  barge hold's door (quest 1) and the Kings' Gate (quest 18) were written as "open"; both lead into another space, so
-  they are unlocked. In the opening, after naming five skills the player says "That is all five" to Okeeh and the bar
-  lifts. Each seal-stone quest (14, 15, 16) ends one way, when its stone is taken, saying where the other stones lie
-  and that all three go to Never-Writes-Twice; quest 17 shows "bring the stones to her" when the last stone quest ends.
-  Quests 12 and 13 each end one way instead of two. In quest 12 the cellar errand ends when the player, having seen the
-  jars, tries the inner door. In quest 13, if the steward dies the head diver names the tower; if he dies, the divers
-  left at the station do. In quest 14 Corvus's yield line opens once he yields. In quest 18 the stones go into the
-  gate's crystal sockets and the gate is then used to go through; whether Cuts-the-Old-Knot stands in the hall is set
-  when the player believes her in quest 17, out of sight behind the shut gate. In quest 19 the choice box shows Give,
-  and the Use that kills her, only while she lives. The order's ranks are numbers, Voh-Vastei 0 to Toh-Nassa 4; the
-  Unbound's Knot-Breaker is their rank 0, the one rank of theirs the main quest gives.
 
 ## The game
 
@@ -235,44 +206,41 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   attack, spell and creature clips are used. It brings Sink Or Swim, which also slows you in deep water and lets you
   walk the bottom in a full set of heavy armour; its 1.7.104 rebuild (Nexus 192032) supplies the game-version file.
 - Set in Argonia (Black Marsh), 4E 201 (2026-10-31, #22); what is Nordic and what is not is the Nordic rule below.
-- Dialogue is unvoiced text, Morrowind-like in structure and style; the writing rules live in the
-  `dialogue-write` skill and `story/design/text/` (2026-10-27, 0024).
+- Dialogue is unvoiced text, Morrowind-like in structure and style, adapted to Black Marsh; the writing rules live in
+  the `dialogue-write` skill and `story/design/text/` (2026-10-27, 0024).
 - Nothing is ever levelled against the player: creatures, enemies, loot, chests; danger bands are fixed and the
   player grows into them (2026-11-01, 0035).
-- Quests have "action" (the player's skills used, varied), no talk-to-X-then-Y quests; the old main quest,
-  factions and quest designs are the foundation, improved not replaced (2026-10-28).
+- Quests have "action" (the player's skills used, varied), no talk-to-X-then-Y quests; the factions and their spirit
+  are kept but the story is rewritten to grow from the new world, with creative licence to rewrite (2026-10-28,
+  2026-11-12); the old Black Marsh & Valenwood quests are not built (2026-11-26).
 - A detectives' faction, rival to the assassins and thieves (0025).
 - A creature from a mod is used as its mod designed it (2026-10-30).
-- Magic is mostly covered by Magic Expanded; reuse it rather than build magic (2026-10-30).
+- Magic is curated from mods rather than authored: Skyrim's five schools, with native Argonian spells where the plan authors them (2026-11-29).
 - A reward is an ordinary item unless the story needs a named one: the Ashgate strongbox's ring is a plain
   enchanted ring of about the strength and use of Fargoth's ring in Morrowind (Skyrim's Ring of Minor Health), not
   a ring of our own (2026-11-19).
 - A place is drafted to its record (the place card the Atlas shows: summary, look, promises, the `source` note's
-  replacements and additions); the source place is an asset pool and layout to draw from, and any source
+  replacements and additions); the source place is carried whole and adapted by hand (2026-11-20), and any source
   structure the record does not support is dropped (the Karsh-Naal mine; Jal-Veesa's stone terrace). Jal-Veesa's
   terrace goes and its houses stay (2026-11-19, #80).
 - A source place is there to make a place easier to build: the record's "built from" note is a first idea the
   drafter rethinks; places the main quest uses get their closest-match source; a place with no close match is
   built from the whole asset pool, taking only what a source gives cheaply. The allocation is not redone from
   scratch (2026-11-19, #80).
-- A Hist pool is always a pool of Hist sap (the sap stage's pool), never plain water; a rootworm stop at a Hist is
-  at its sap pool (2026-11-19, #80).
+- A Hist pool is always a pool of Hist sap (the sap stage's pool), never plain water (2026-11-19, #80).
 - No place is moved: where a record clashes with the ground, the record changes (Jal-Veesa). Fixes are made at
   the root cause, as one decision that keeps the Atlas, the records, the sources, the story and the quests
   consistent, never symptom by symptom (2026-11-19, #80).
 - The main quest is delivered as the owner authored it (main-plot.md and the MN records, Act I above all); places,
   records and sources are fitted to it, with only minor tweaks to the story where a place or the lore cannot carry
   it (2026-11-19, #80).
-- A source place may serve several places, each adapted differently so no two feel alike, judged case by case:
-  two stilt villages on one stilt-village source can be fine, many places on one source is not, and two mines on
-  one source is not when another good mine source fits with light re-authoring (2026-11-19, #80).
-- When things must change to fit, change the cheapest thing with the fewest knock-on effects (2026-11-19, #80).
-- The terrain and the water are not rebuilt or regenerated in this review (2026-11-19, #80).
+- A source place may serve several places, each adapted differently so no two feel alike, judged case by case: two
+  stilt villages on one stilt-village source can be fine, many places on one source is not, and two mines on one
+  source is not when another good mine source fits with light re-authoring; nothing may add a rule or tie-break
+  against sharing a source (2026-11-19, 2026-11-21, #80).
 - A draft never holds an obviously wrong thing: a piece floating in mid-air, a bridge without two supports, a
   stand-in box where a building's model did not resolve (Helstrom's Xanmeer pyramid); the drafting tools detect
   and refuse them (2026-11-19, #80).
-- Every data record ends 100% consistent with every other: the Atlas, each place record in all its parts, the
-  sources and their notes, the story overviews, the quests and the drafts (2026-11-19, #80).
 - A quest's people and things at a place get first positions in every place draft without being asked, drafted
   as their real records and models, shown in the studio's Quests layer for the owner to move and note
   (2026-11-19, #80).
@@ -307,20 +275,20 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   4. The soulslike collection xyf1u3 and every source mod come in whole, Nordic-themed parts included. Skyrim's own
      voiced barks stay, filtered of lines naming Skyrim places, people or events (2026-10-31, #22).
   5. Agents point out a Nordic tell; the owner judges look and feel (2026-10-30, #43).
-- Not everyone needs a bed and a routine: a place's people are as complete as King of the Murkmire's own places
-  are, by type of person and place, and no more (2026-11-20, #80).
-- A rootworm does not come up through a Hist's sap pool. Canon (The Argonian Account, book 3) has the traveller
-  leave the worm where bubbles rise through mud from an underground stream, red clay marking Gideon's stop. If a
-  stop needs a hole in the ground it is made as a local patch of the place, never by regenerating terrain. This
-  replaces "a rootworm stop at a Hist is at its sap pool" of 2026-11-19 (2026-11-20, #80).
+- Not everyone needs a bed and a routine, by type of person and place; a place's people count comes from the measured
+  counts of Skyrim's places of that kind, and its demographics from regions.json, not from the source's homes or beds
+  (2026-12-04).
+- A rootworm does not come up through a Hist's sap pool. Canon (The Argonian Account, book 3) has the traveller leave
+  the worm where bubbles rise through mud from an underground stream, red clay marking Gideon's stop. If a stop needs
+  a hole in the ground it is made as a local patch of the place, never by regenerating terrain (2026-11-20, #80).
 - Killing a person the main quest cannot go on without shows our version of Morrowind's "thread of prophecy is
   severed" message; the journal never tells the player where to go instead. Heem-Jasa in quest 3 is such a person
   until the player holds the note; after that her death is harmless and the quest goes on by the note, which needs a
-  new quest block (a person must live until a stage), proven once by the block test (2026-11-20, #80).
-- Helstrom has a Xanmeer at its heart with a hall: the pyramid its source's builders left switched off was not
-  meant to be absent. The hall is King of the Murkmire's throne room (the throne wing of Teeth of Sithis Halls),
-  stripped, lit and lived-in; Teku-Sul keeps the whole of that hall dark, hostile and gated. Helstrom's record
-  changes from "no stone" to "no new stone" (2026-11-20, #80).
+  new quest block (a person must live until a stage), proven by the quest walk (2026-11-20, #80).
+- Helstrom has a Xanmeer at its heart with a hall: the pyramid its source's builders left switched off was not meant
+  to be absent. The hall is King of the Murkmire's throne room (the throne wing of Teeth of Sithis Halls), stripped,
+  lit and lived-in; it is the city's seat, with people, hours and services, and no hostile hall story is told until
+  the owner authors one (2026-12-05). Helstrom's record changes from "no stone" to "no new stone" (2026-11-20, #80).
 - A loading-screen fact is changed to match our world where the two disagree (Blackrose Prison lies a short walk
   east of the city, not a day's march south) (2026-11-20, #80).
 - Drafters take many more captures from many more angles during the work, and of every capture ask whether it
@@ -330,17 +298,16 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - Lighting is not judged or changed from the studio viewer: the game's lighting is different. A place is not
   called too dark or too bright, and lights are not added or removed, on what the viewer shows; what looks wrong
   in light goes to the owner's in-game check (2026-11-20, #80).
-- The studio viewer draws no grass or ground cover, by design; the game does. Bare ground, flat ground paint and
-  slab-like bare terrain in a capture are not faults of a place (2026-11-20, #80).
+- The studio and its stills draw grass and ground cover as the game does; bare ground in a still is a fault to check
+  (2026-12-03).
 - Drafters and the lead also judge a place as the player meets it: walks along set routes at head height, a set
   of looks every few steps (ahead, a little down, a little up, left, right, back, diagonals), up the stairs and
   over the bridges, stitched into strips and read; the same inside every room; with capture failures and route
   planning watched for and mended as the work goes (2026-11-20, #80).
 - A place may carry its source's local ground shape with it: the ground inside the place's own footprint may be
-  reshaped to what the source stood on (Jal-Veesa: the mound under its Hist), as a local land patch blended into
-  our ground at the footprint's edge. Nothing outside the footprint changes, no water line moves, and the world's
-  terrain is not regenerated. This amends "terrain is not touched" of 2026-11-19 for place footprints
-  (2026-11-21, #80).
+  reshaped to what the source stood on (Jal-Veesa: the mound under its Hist), as a local land patch blended into our
+  ground at the footprint's edge. Nothing outside the footprint changes, no water line moves, and the world's terrain
+  is not regenerated (2026-11-21, #80).
 - A cliff or steep bank inside a place, for instance down to one of our channels, is not in itself a fault: it is
   allowed where it is made to look good, faced with cliff and rock pieces (Tropical Skyrim's among them); it is a
   fault only where it looks obviously broken, such as a bare wall of stretched ground (2026-11-21, #80).
@@ -352,31 +319,16 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   lines); a box is only ever a first reject (2026-11-21, #80).
 - The measuring and capture tools are audited against known answers and against each other, and made reliable,
   not fixed one accident at a time (2026-11-21, #80).
-- The owner has seen the comparison of the two drafting methods (issue #82) and taken the places over to edit in
-  the studio himself; the studio shows both drafts of Jal-Veesa side by side as two places (2026-11-21, #80).
 - One agent owns a place and works through it iteratively (do, look, do more); a place is not passed between
   many agents. An agent's context compacts itself and a resumed agent keeps its history, so a brief never offers
   running short of room as a reason to stop, and an agent that says its context is full is continued, not replaced
   (owner, 2026-11-21, #80).
-- The carried-whole method is the way places are built from here; stale skills, tools, instructions and CLAUDE.md
-  lines are tidied to it and what is not used is deleted, leaving a clean set of skills for drafters and planner
-  sessions (owner, 2026-11-21, #80).
 - The owner can see both drafts of a place in the studio, edit either and choose either: a place may hold named
   variant drafts. He can also see the walking mesh in the studio and change it himself (2026-11-21, #80).
-- The lane's source recommendations are applied: Reed-Sill Weir and Karsh-Naal Camp from Ree-An-Wo, Teel-Fen Weir
-  from Huluxinoag, Ashgate Landing from the Hjaalmarch military camp with the Imperial barge's ship. Sharing a
-  source is governed only by the ruling of 2026-11-19 above (a source may serve several places, each adapted
-  differently, judged case by case); nothing may add a rule or tie-break against it (owner, 2026-11-21, #80).
 - Where two places share a source, part of each one's hand adaptation is making it its own: different parts of
   the source, a different layout or centre, different added buildings, dressing and people's spots, so that no
   two places feel like clones; the drafter looks at the two side by side before handing over (owner, 2026-11-21,
   #80).
-- The build machine stays awake only while it is genuinely busy (a real job or lane working) or while the owner
-  has a studio tab open (the studio's own heartbeat); no timer job is run just to hold it awake (owner,
-  2026-11-21, #80).
-- Place work runs at medium effort (the `place-drafter` agent). The remaining Act I places are drafted by the new
-  method in quest order, Ashgate Landing first, then Reed-Sill Weir and on, while the owner edits Jal-Veesa and
-  Karsh-Naal Camp in the studio (owner, 2026-11-21, #80).
 - Complete consistency is the standing goal and every agent works by it from the start, never finding out at the
   end: place records (every table), lore (canon and extrapolated; a slight deviation where forced), quests, story,
   people and drafted places all agree. What gives way when two disagree, from kept to changed: the main quest's
@@ -384,22 +336,15 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   well with the source place and easy, reliable hand work; then cosmetic detail, which is re-authored to fit what
   is built (a record's "light hide tents" over dark source tents becomes "dark hide tents"). Place-record prose is
   the cheapest to change. The rule is docs/design/consistency.md, named in CLAUDE.md (owner, 2026-11-21, #80).
-- Decided by the lane, for the owner to see (2026-11-21, #80, "one home"): every checker rule is sorted in
-  docs/design/consistency-rules.md. Few facts were really stored twice: a place's region and on_water are already
-  derived from the map at build, and its region, culture and symbol are database keys, so the rules re-checking
-  those keys and the map page's copy of the records were removed (the Atlas freshness check covers the page).
-  Population stays the record's estimate that drafts deliver (0040), not a count of drafted people; prose restating
-  a fact keeps its check. Names stay plain text in quests: only 3 places and 4 people were ever renamed.
-- The owner will look at and edit all six Act I places in the studio on 2026-11-22; Jal-Veesa and Karsh-Naal Camp
-  are finished by agents first, with the other four (owner, 2026-11-21, #80).
-- A place is not done until it has been walked: a full walk-through with every issue recorded; the issues fixed;
-  only the views that showed them recaptured, and again, until none is left; then one more full walk to see that
-  no fix broke something else; and so on until a full walk is clean, or until an issue has stopped moving after
-  several rounds, when it goes to the owner. Read lean: faults, strips and map first; full size only where doubtful
-  and at doors, stairs, bridge ends and quest spots (owner, 2026-11-21, #80).
+- A place is not done until it has been walked: a full walk-through with every issue recorded; the issues fixed; only
+  the views that showed them recaptured, and again, until none is left; then, only when a fix since the last full walk
+  could reach beyond its own views (a structure or ground moved, walks re-routed, walk zones changed), one more full
+  walk to see that no fix broke something else, and so on until a full walk is clean, or until an issue has stopped
+  moving after several rounds, when it goes to the owner; otherwise each fix's recaptured views, the mesh probe and
+  the checks close the loop. Read lean: faults, strips and map first; full size only where doubtful and at doors,
+  stairs, bridge ends and quest spots (owner, 2026-11-21, #80).
 - Every fact has one home and everything else refers to it or is derived from it: where the checker compares two
-  copies of a fact, the better fix is to stop storing one. An audit of the checker's rules on this follows the
-  Act I places; no schema changes before the owner sees it (owner's question and the lead's answer, 2026-11-21).
+  copies of a fact, the better fix is to stop storing one (owner, 2026-11-21).
 - A fault passed to the owner is explained in plain English (what is wrong, as a player would see it, and what
   was tried) and says precisely where to look: the place, the thing by its name, where it stands (which house or
   landmark it is beside and on which side), and the capture that shows it, so he can go straight to it in the
@@ -409,24 +354,20 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   record: what of it is useful; how much of its ground to bring over, if any (the whole relief, only a
   structure's own platform, or none); and, where too little of it is useful, takes a better source. These are the
   drafter's judgement calls (2026-11-21, #80).
-- A source place is adapted to our place's kind: what does not make sense for ours (mines, docks, landings and
-  the like, by the place record) is taken out, relabelled to a use that fits, or moved to where it does make
-  sense; adapt, relabel, prune, add (2026-11-21, #80; restating 2026-11-20). So Jal-Veesa, which its record puts
-  on dry mud banks beside a Hist pool with its boats at the creek, gets no lagoon: the lead's call to restore the
-  source's lagoon as placed water was withdrawn the same hour.
-- Decided by the lead, for the owner to confirm (2026-11-21, #80): on carried ground a source piece is dropped
-  for water only if it would stand in our water with no ground of ours for it; a piece whose own carried ground
-  lies under it is kept (the old rule had dropped 22 landing pieces at Jal-Veesa, the Smithy's porch posts among
-  them). The hatchery gland at Jal-Veesa gets no sap pool: the hatchery's steam pool is at its foot and there is
-  no open level ground. Helstrom's place work runs alone, after the tool lanes, because its viewer is too slow
-  beside them.
-- Decided by the lead while the owner was away, for him to confirm (2026-11-21, #80): we do not bring a source's
-  pond with its ground (a dock that leads somewhere is seated on our ground; what only made sense in water is
-  dropped or moved to our real water); a unit's flag that faithfully copies the source's own arrangement is
-  accepted with its reason where it reads as built; Jal-Veesa's Hist stands on a rocky rise where no spot at the
-  trunk is open and level, so its sap pool is placed by hand at the foot of the rise where the town looks onto it,
-  the tree's lowest roots reaching down to it, and does not surround the trunk; a player's-walk tour is filmed at
-  960 by 720.
+- A source place is adapted to our place's kind: what does not make sense for ours (mines, docks, landings and the
+  like, by the place record) is taken out, relabelled to a use that fits, or moved to where it does make sense; adapt,
+  relabel, prune, add (2026-11-21, #80; restating 2026-11-20).
+- Decided by the lead, for the owner to confirm (2026-11-21, #80): on carried ground a source piece is dropped for
+  water only if it would stand in our water with no ground of ours for it; a piece whose own carried ground lies under
+  it is kept (the old rule had dropped 22 landing pieces at Jal-Veesa, the Smithy's porch posts among them). The
+  hatchery gland at Jal-Veesa gets no sap pool: the hatchery's steam pool is at its foot and there is no open level
+  ground.
+- Decided by the lead while the owner was away, for him to confirm (2026-11-21, #80): we do not bring a source's pond
+  with its ground (a dock that leads somewhere is seated on our ground; what only made sense in water is dropped or
+  moved to our real water); a unit's flag that faithfully copies the source's own arrangement is accepted with its
+  reason where it reads as built; Jal-Veesa's Hist stands on a rocky rise where no spot at the trunk is open and
+  level, so its sap pool is placed by hand at the foot of the rise where the town looks onto it, the tree's lowest
+  roots reaching down to it, and does not surround the trunk.
 - The lead reflects periodically on the approach to place drafting, whether it is making progress and whether
   another approach would do better, and may change method on his own judgement (2026-11-20, #80).
 - A place's layout is planned properly: every structure is seated and sunk by the amount it needs for the place to
@@ -435,67 +376,16 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - Whenever a fault in a draft is fixed, the tools and skills are changed so that kind of fault cannot be handed
   over again (2026-11-20, #80).
 - Climb anything big enough, Breath of the Wild style, through FreeClimb (2026-11-01).
-- Parry, riposte and backstab are what the owner called souls-like (2026-10-29); the collection is used out of
-  the box first, and that ruling is revisited only if the owner misses them.
-- 2026-11-24 (#93, new art, in session; binding only if the "no art" rule is relaxed, #94): the simplest models to make
-  are ones that reuse existing animations and behaviour: a new model held the same way as an existing sword, mace or
-  hammer that "acts like" it. Where a weapon type (pike, halberd, spear and the like) exists in Animated Armoury or
-  another of our sources, its animations are taken as good, and our own version of that type copies that record and
-  swaps the model. Anything we make must look like part of the same game while being its own thing, by a hierarchy:
-  the whole game first; then each culture, region or faction distinct from the others and consistent within; then
-  levels below that ([the proposal](research/new-art/PROPOSAL.md), sections 4 and 5). A search for mods covers both
-  Skyrim games on Nexus and description text, never names of the Special Edition alone (GKB Green Trees was missed).
-- 2026-11-24 (#93/#94, new art, in session, later the same day; binding only if the "no art" rule is relaxed): plan 3D
-  work for agents working BY HAND with eyes (placing, editing, moving, inspecting from several angles with the camera
-  tied to coordinates, distance and framing), never shrunk to what a blind script can do; be ambitious on buildings:
-  generated exteriors finished by hand, matching interior shells textured and hand-dressed, hand-designed
-  snap-together kits, or both; multi-floor interiors need stair kits agents can use reliably. Skyrim does not cut door
-  and window openings: they are added meshes and paint, and most interiors are reached by activating a door, window or
-  other entrance that teleports. All gear must be usable by all ten playable races and the body and head shapes of
-  character creation. The province is not only Argonian: Imperial remnants and their infrastructure, ruins of
-  different eras, Dunmer culture and architecture and more, each looking tropicalised, overgrown or kept according to
-  its place, age and upkeep ([the proposal](research/new-art/PROPOSAL.md)).
-- 2026-11-24 (#93/#94, new art, in session, evening; the making rules bind only if the "no art" rule is relaxed): never
-  rebuild what exists: before anything is called missing, be properly sure what we already hold, have composed from
-  held pieces, or can get, by searching record names as well as files and by looking (grave-stakes, cattails, weirs
-  and native boats were all wrongly called missing). Every model is both measured and visually inspected at every
-  stage (generation, with a throw-away and a new prompt where needed; editing; clean-up; interior planning;
-  placement), and the skills for those stages are built up and refined as the place skills are. Clean-up removes stray
-  vertices and messy mesh and cuts the triangle count without losing the look. Bigger things are generated from a
-  reference and their textures redone by hand, not hand-crafted whole. Placing, snapping and any use of a model is
-  from its actual precise geometry, never bounding boxes. A new building's door is part of its mesh as generated, with
-  an invisible plate over it carrying the prompt; the door need not animate. In a new place draft the source is brought
-  in whole and our own buildings are swapped in at the adapting stage. Sources that contradict the lore are corrected
-  to better matches (shared sources allowed). Agents hand-dressing rooms must not scatter things about the floor:
-  follow a written method ([the proposal](research/new-art/PROPOSAL.md)).
-- 2026-11-24 (#93/#94, in session): the owner asked for one quick test piece under the standing "no art" rule: the
-  simplest thing we could make, put in a new asset explorer page for him to inspect in 3D, the page to grow into a
-  general explorer of our asset work with feedback notes for agents on specific spots. A dugout canoe was agreed. This
-  permits that one piece and the page; it is not the ruling on #94.
-- 2026-11-24 (#93/#94, in session, after the first three examples): the shafts of halberds and similar long weapons are
-  custom too, not a plain made-by-script pole. The loose things scattered about at Ashgate Landing's exterior (reed
-  bundles and others, which he moved by hand) are the "floor scatter" fault; it is a row in skill-fixes.
-- 2026-11-24 (#94, the owner's reply on the new-art plan): the three examples cost $7.07, too much; work out the
-  cheapest route to the full amount at the quality needed, within about $90 (a month of Tripo's Max plan, $90 of Fal
-  credits, or something else), with a few-dollar experiment that compares options and extrapolates to scale. The door
-  is marked by the agent by hand, not found by a tool. Long-weapon shafts are generated, or made, so the head seats
-  cleanly in a socket: two pieces are fine if they read as made to fit. The rule for references is "no moving parts":
-  nothing the player would expect to move on its own (a dangling rope or string, a tassel); a coiled or taut rope is
-  fine. King of the Murkmire is used as planned, no message to its author; reconfirm only if we ever publish. Swapping
-  one plant for another across the province is allowed and is not a terrain rebuild; the terrain is never redone;
-  never place BM&V's bamboo (it came out an artificial turquoise); be cautious, keep the regions' distinctive ground
+- Parry, riposte and backstab are what the owner called souls-like (2026-10-29); the collection is the base, and the
+  owner's later changes to it (Rim Parry And Execution, Elden Parry, Precision, the attack queue, the backstep, the
+  backstab) stand.
+- 2026-11-24 (#94): the rule for references is "no moving parts": nothing the player would expect to move on its own
+  (a dangling rope or string, a tassel); a coiled or taut rope is fine. King of the Murkmire is used as planned, no
+  message to its author; reconfirm only if we ever publish. Swapping one plant for another across the province is
+  allowed and is not a terrain rebuild; the terrain is never redone; be cautious, keep the regions' distinctive ground
   cover, no big overhauls. Obsidian: the Xanmeer weapons for everything they cover, the glass recolours only for gaps.
   The studio's agent actions (grid snap, piece palette, stairs, placing by relation) are for the owner to use in the
   studio as well. Blender work is batched: an agent keeps one session open and works many things in it.
-- 2026-11-24 (#94, new art, in session, afternoon): from his look at the cost experiment, Tripo H3.1 is clearly the
-  best on all three test models (canoe, hut, glaive) and gives the best textures; the shared repeating materials do
-  not look as good, so the generator's texture is kept and consistency is got another way. The proposal's "things
-  genuinely missing" track goes after the plants and the Black Marsh treatment tracks, so the no-new-art tracks run
-  first as a minimal option. The order of work: use the full breadth of what we hold (the looked-at index), source
-  the extras, then review the genuine gaps, then rewrite the proposal whole from that state, restructured round what
-  he needs to know and the decision he is taking, with costs and the quickest, best-value wins first. Ask about
-  Meshy as well as Tripo. The asset explorer is tidied: less on the page, the missing versions made (the hut with
-  its door marked by hand, the glaive with grip, wear and end caps), a Meshy example, the person at true scale.
 - 2026-11-29 (#108, decided by the lead, for the owner to confirm): a mod whose author forbids its use in mods made
   with AI is never used, since this project is written by AI agents and ships AI-made music. Phitt's Morrowind
   Resources Remapped (the Velothi Resources file, Nexus 107571, by pancake) says at the top of its page "NOT TO BE
@@ -509,158 +399,122 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   with its author only before publishing (no permission from its author is recorded; corrected 2026-11-29, #108).
 - 2026-11-29 (#108, city and town music and the soundscape; decided by the lead, for the owner to confirm (#108)):
   there is a town piece only for the 7 regions that have towns, not all 24, because a piece no town plays would never
-  be heard. A city or town's music plays in every cell its footprint circle touches, so it can begin up to one cell
-  (about 58 metres) before the edge of the town. The soundscape uses the sound records of Skyrim and the mods we
+  be heard. A seat of rule plays hall music and a lodge or inn tavern music, none with the high floaty reed flute
+  (2026-12-07). A city or town's music plays in every cell its footprint circle touches, so it can begin up to one
+  cell (about 58 metres) before the edge of the town. The soundscape uses the sound records of Skyrim and the mods we
   already load wherever they fit, and new sounds made with Fal only for what they lack: far creature calls and the
   alarm calls. Alarm calls are built from records alone. The animals' call plays from the predator's side, and each
   predator gives it at most once every 40 seconds. If the owner hears no alarm call in game, one setting
   (ANW_AlarmCallScript to 1) switches to a small script that plays the same calls, with no rebuild. Regions whose
   animals include no birds (Aunike Ridge, for example) have no bird layer.
 
-- **2026-11-29, new art (decided by the lead, for the owner to confirm, #108).** Generated buildings are cut no lower
-  than 30,000 triangles where they are looked at closely (the hut's 14,000 cut flattened its roots), and every
-  generated texture is upscaled four times by Real-ESRGAN as a standard step (about a cent); long weapons are
-  generated whole from one reference laid on the diagonal of a square picture, the hand-made shaft route set aside;
-  the pieces drafting places most (lanterns, bedrolls, beds, baskets) are swapped to held pieces, not made. The
-  programme itself, the Root-Folk houses and the record rewrites wait on his reply
-  ([PROPOSAL](research/new-art/PROPOSAL.md)).
-
 - **2026-11-29, Helstrom as a city (decided by the lead, for the owner to confirm, #108).** The world's road through
   the west districts is Helstrom's main street, as in Skyrim's towns, and it goes on as the Hist Road to the Hist
   Square. The old walks' trunk is the narrower Market Street. The East Causeway brings the three roads that meet
-  north-east of the city in over a rope bridge. Each way in is marked by carved totems, Xanmeer banners and a lamp post.
-  The main streets and the lanes are painted, because a city whose streets cannot be seen is a plain visible fault
-  under the "least ground repainting" ruling. Six houses that stood on the world road's painted bed were moved off it
-  to front the road, and eight cave rocks lying on it were taken away. Fourteen houses that shared one copied room
-  each now have a home of their own from King of the Murkmire, chosen for who lives there. Nesh-Deeka's house keeps
-  the source's room because its quest spots stand in it. Every bed has no fur: the graded beds go by the sleepers'
-  wealth, with cloth mats for the rest of each household.
+  north-east of the city in over a rope bridge. Each way in is marked by carved totems, Xanmeer banners and a lamp
+  post. The main streets and the lanes are painted, because a city whose streets cannot be seen is a plain visible
+  fault under the "least ground repainting" ruling. Six houses that stood on the world road's painted bed were moved
+  off it to front the road, and eight cave rocks lying on it were taken away. Fourteen houses that shared one copied
+  room each now have a home of their own from King of the Murkmire, chosen for who lives there. Nesh-Deeka's house
+  keeps the source's room because its quest spots stand in it.
 
 ## Writing
 
-- 2026-11-29, decided by the lead, for the owner to confirm (#108): the old version's quests set in Black Marsh &
-  Valenwood's own world (MQ01, LQ25, LQ30, BC01 to BC03), its people's written lines, its opening on the barge and
-  our records in its world are no longer built into the game; their story records are kept, so the change can be
-  undone. A new game always starts in the new world. Black Marsh & Valenwood stays loaded as a mod our places take
-  pieces from, with its own openings switched off.
 - 2026-11-29, decided by the lead, for the owner to confirm (#108): the skill talk-write now writes the general
-  dialogue of everyone in a drafted place of the new world, and the place skills send a place to it after its
-  people and stock. Each person's brief is made from the place's own records (its people, the place record, its
-  region and culture, the quests there), and each fact of the place is given to one person to tell, spread across
-  the people, with the others pointing to them. The two old tools that only read Black Marsh & Valenwood's own
-  people were deleted; their rules live on in the new tool. No skill was removed.
-- Lines read as if they were Morrowind's, adapted to Black Marsh; the old written lines are not models.
-- No personification, no verbless fragments, no dangling modifiers, nothing opaque to the player; British
-  punctuation; held-back information says so; banned constructions live in `dialogue-write/bans.yaml`.
+  dialogue of everyone in a drafted place of the new world, and the place skills send a place to it after its people
+  and stock. Each person's brief is made from the place's own records (its people, the place record, its region and
+  culture, the quests there), and each fact of the place is given to one person to tell, spread across the people,
+  with the others pointing to them.
+- No personification (an inanimate thing doing a person's act: "the roll adds months", "the hold heard you"), no
+  verbless fragments, no dangling modifiers, nothing opaque to the player; British punctuation; held-back information
+  says so; banned constructions live in `dialogue-write/bans.yaml`.
 - Speakers and players may be any of the ten races; address and manner vary by player race, faction and rank.
 - Quests, places, dialogue, characters and facts are consistent first time, by how they are written.
 - Every world, people and quest call cites the lore dossiers (`story/lore/`) or the extrapolation (0032).
 - 2026-11-06: reviewers return every finding they need, no cap in any round; the 3NF story database is the single
   source of truth.
 - 2026-11-06: owner-facing writing assumes no context: every name explained, full sentences, no shorthand.
-- 2026-11-06 (#51): TrueHUD's player bars on (done, fbdff408). Add Rim Parry And Execution and Elden Parry.
-  GameSir layout like Dark Souls: B dodge and sprint, LB block, RB light attack, RT heavy or power attack, LB+RB
-  parry then RB riposte (Rim Parry And Execution), LT shouts, the Tween menu on d-pad left or right; RB pressed
-  during a dodge queues the attack for straight after it.
+- 2026-11-06 (#51): Add Rim Parry And Execution and Elden Parry. GameSir layout like Dark Souls: B dodge and sprint,
+  LB block, RB light attack, RT heavy or power attack, LB+RB parry then RB riposte (Rim Parry And Execution), LT
+  shouts, the Tween menu on d-pad left or right; RB pressed during a dodge queues the attack for straight after it.
 - 2026-11-06 (#51): Precision (Nexus 72347) goes into the stack. On the attack queued after a dodge the owner wrote
   "*make* the dodge mod support it" and "Writing our own skse code absolutely should not be ruled out by our build
   rules, I want to rule that in, make that change now". Our own SKSE plugin is allowed where no mod, record or
   script does the job (CLAUDE.md and PLAN §6 changed the same day).
 - 2026-11-06 (#50): every quest uses named Skyrim skills (One-Handed, Two-Handed, Archery, Block, Destruction,
-  Alteration, Illusion, Conjuration, Restoration, Alchemy, Sneak, Lockpicking, Pickpocket, Speech, Mysticism, plus
-  climbing and swimming), and names which. Every main quest offers at least two ways through, each with different
-  named skills, so different builds can finish it. Faction quests are tied to the faction's own skills ("for
-  consistency and immersion").
-- 2026-11-06 (#53): you can run with a weapon drawn (Arena Movement's faster variant). Explicit permission to
-  override the safety check to install the attack-queue plugin. Swimming and climbing are not skills: they do not
-  count as skills in quest writing.
+  Alteration, Illusion, Conjuration, Restoration, Alchemy, Sneak, Lockpicking, Pickpocket, Speech), and names which.
+  Every main quest offers at least two ways through, each with different named skills, so different builds can finish
+  it. Faction quests are tied to the faction's own skills ("for consistency and immersion").
+- 2026-11-06 (#53): Explicit permission to override the safety check to install the attack-queue plugin. Swimming and
+  climbing are not skills: they do not count as skills in quest writing.
 - 2026-11-07 (walk feedback): never disable, rewrite or toggle the build VM's CloudWatch idle-stop alarm (the owner's
-  `idle-stop-build-machine`: CPU at or under 3% for 6 periods of 5 minutes); for longer waits keep the CPU above 3%
-  instead. The g4dn on-demand machine is the play machine from now on; retire the g6 spot and every snapshot, image
-  and volume no longer needed. Every BM&V person must be talkable: a light backstory grounded in their place,
-  profession and spot, their own set of topics (some shared) that are all true in the world (places and how to get
-  there, nearby danger, rumours that lead to quests, loot spots, local ingredients, and more), written with the
-  dialogue writer. Enemies and the player must stagger when hit: use the stack's poise mod if it has one, else add
-  Nexus SSE mods 74032 and 72653 with all their requirements. Standing still, a dodge tap is a backstep (hop back),
-  not a backward roll. An attack pressed during a roll fires when the roll ends.
+  `idle-stop-build-machine`: CPU at or under 3% for 6 periods of 5 minutes); the machine stays awake only while it is
+  genuinely busy (a real job or lane working) or while the owner has a studio tab open (the studio's own heartbeat),
+  and no timer job is run just to hold it awake (2026-11-21). The g4dn on-demand machine is the play machine from now
+  on; retire the g6 spot and every snapshot, image and volume no longer needed. Every person of our places must be
+  talkable, except people the records make always hostile, who get no lines (2026-12-07): a light backstory grounded
+  in their place, profession and spot, their own set of topics (some shared) that are all true in the world (places
+  and how to get there, nearby danger, rumours that lead to quests, loot spots, local ingredients, and more), written
+  with the dialogue writer. Enemies and the player must stagger when hit: use the stack's poise mod if it has one,
+  else add Nexus SSE mods 74032 and 72653 with all their requirements. Standing still, a dodge tap is a backstep (hop
+  back), not a backward roll. An attack pressed during a roll fires when the roll ends.
 - 2026-11-07: the g4dn's $0.80 an hour is fine: play is about 20 hours a month at most, not 50; the play machine
   must stop itself when the owner is not playing (its 15-minute idle stop stays on).
 - 2026-11-08 (walk-2 feedback, tmp/walk-2-feedback.md): TrueHUD's new-game defaults are the mod's own except display
   criteria "dynamic" for all three player bars, hide vanilla bars on, bar width 150 (minimum 50, maximum 500), scale
   bars on, player widget anchor X 0.045 and Y 0.105. The player's health does not regenerate; magicka and stamina do.
-  The compass is back on (the owner needs it to follow directions). A weapon drawn runs at the normal run speed, not a
-  fast walk. Elden Parry's window is widened again (hard, not impossible, over the stream). A standing dodge is one
-  backstep, not two (unless that is the mod's own clip). Magistrate's Levitate (Nexus SSE 24695) goes into the stack
-  and its Levitate spell into the starting Magic menu. Talk: each person needs their own personality and their own
-  knowledge, written into the speaker brief so the dialogue writer flavours their lines. The next walk re-tests only the blocks still unproved, not the
-  whole test quest.
-- 2026-11-08 (after walk-2 fixes): Backstab must actually work, not be explained. The standing backstep
-  goes about half as far: the first of its two pushes, by trimming Dynamic Dodge's clip (the owner checked its
-  permissions: customising is allowed) or by a shorter backstep clip, whichever is better. A lore fact said by two
-  or three people is fine. The "New Order" soldiers' lines must be consistent with our lore, as everything must.
+  The compass bar starts off, with Simple Compass Hud Widget's dial and an MCM switch (2026-12-06). A weapon drawn
+  runs at the normal run speed, not a fast walk. Elden Parry's window is widened again (hard, not impossible, over the
+  stream). Magistrate's Levitate (Nexus SSE 24695) goes into the stack and its Levitate spell into the starting Magic
+  menu. Talk: each person needs their own personality and their own knowledge, written into the speaker brief so the
+  dialogue writer flavours their lines.
+- 2026-11-08 (after walk-2 fixes): Backstab must actually work, not be explained. A lore fact said by two or three
+  people is fine. The "New Order" soldiers' lines must be consistent with our lore, as everything must.
 
 - 2026-11-08 (walk-3 feedback, tmp/walk-3-feedback.md; ticks in docs/owner-walk-checks.md, e570c531): passed: no
-  health regen, compass, drawn-weapon run, Levitate, the parry window, block checks A to D. The standing backstep: cut the clip itself at the end of the first push (holding the
-  keys while the clip plays whole "looks stupid"). TrueHUD: start from the Player Widget's "Combined" preset, then
-  apply the owner's tweaks (Dynamic for the three bars, hide vanilla bars, width 150, min 50, max 500, scale bars,
-  anchor X 0.045, Y 0.105). "Block Test, the end" shows "completed" but is missing from the journal's completed
-  list (Block Test is there; Stats count 2). Directions are Morrowind's: a route by real landmarks taken from the
-  world (follow the shore, swim to the island, take the path north, on your left a ...), varied by person and
-  context; paces and a compass point only where the place is close. "My friend" at most once or twice a person, and
-  friendly address only where the person's standing with the player warrants it. The
-  backstab is Dark Souls': stand behind someone, locked on or not, and a normal attack does Rim Parry's backstab and
-  execution. Skyrim's normal game music is on for now (Argonia music later). Walk checks: ticked checks stay where they are as the record; add the fewest checks that prove the
-  change; the owner reports problems in the session.
-- 2026-11-08 (new worldspace, nw-01, in session): the new worldspace runs in parallel with the BM&V work
-  (docs/phases/). Project Tamriel's Black Marsh map, its regions map and the Hammerfell/High Rock
-  key are public domain and are kept in the repo (newworld/sources/maps/), since they are the base the world is built
-  from.
-- 2026-11-08 (new worldspace, nw-02, in session): the phase is delivered including the LOD (the brief had it after
-  the owner's walk; the owner changed this the same day). The goal is reached when the world, its LOD and the
-  in-game world map are deployed and the owner's walk check is posted. The owner's edits to the plan (nw-02's brief,
-  the README's lessons and the permission to use every mod named in the new-worldspace plan, nw-03's additions, the
-  CLAUDE.md rule on updating skills after verified feedback) are committed as written.
-- 2026-11-08 (walk-4 feedback, tmp/walk-4-feedback.md, in session): personification is banned in all dialogue (an
-  inanimate thing doing a person's act: "the roll adds months", "the hold heard you"); every line we have is swept for
-  it. The standing backstep becomes Skyrim's own vanilla backstep, not the truncated
-  Dynamic Dodge clip. TrueHUD's Combined preset did not reach the game: apply it. The backstab gave the stagger but
-  not the execution or its damage: make the execution play.
+  health regen, drawn-weapon run, Levitate, the parry window, block checks A to D. TrueHUD: start from the Player
+  Widget's "Combined" preset, then apply the owner's tweaks (Dynamic for the three bars, hide vanilla bars, width 150,
+  min 50, max 500, scale bars, anchor X 0.045, Y 0.105). "Block Test, the end" shows "completed" but is missing from
+  the journal's completed list (Block Test is there; Stats count 2). Directions are Morrowind's: a route by real
+  landmarks taken from the world (follow the shore, swim to the island, take the path north, on your left a ...),
+  varied by person and context; no paces anywhere, and a compass point only as a broad brushstroke, alone only for
+  something close (2026-12-06). "My friend" at most once or twice a person, and friendly address only where the
+  person's standing with the player warrants it. The backstab is Dark Souls': stand behind someone, locked on or not,
+  and a normal attack does Rim Parry's backstab and execution. Our own music plays, and the main menu plays the Black
+  Marsh Overture (2026-12-02). Walk checks: ticked checks stay where they are as the record; add the fewest checks
+  that prove the change; the owner reports problems in the session.
+- 2026-11-08 (new worldspace, nw-01, in session): Project Tamriel's Black Marsh map, its regions map and the
+  Hammerfell/High Rock key are public domain and are kept in the repo (newworld/sources/maps/), since they are the
+  base the world is built from.
+- 2026-11-08 (walk-4 feedback, tmp/walk-4-feedback.md, in session): The standing backstep becomes Skyrim's own vanilla
+  backstep, not the truncated Dynamic Dodge clip. TrueHUD's Combined preset did not reach the game: apply it. The
+  backstab gave the stagger but not the execution or its damage: make the execution play.
 - 2026-11-08 (nw-02, in session): the old pipeline never fully fixed hard texture edges (it did fix the bare pebble
   swathes), so the new world's texturing proves edges gone by measurement and by looking at close crops. Water
-  classification faults: closed little bodies classed as stream must be swamp, marsh or pond; a closed larger body
-  is one congruent marsh, not part marsh and part stream; river stretches are never blackwater swamp; flow directions were mostly wrong (downstream along each channel to its
-  outlet, from the channel graph, never across a channel or reversing mid-channel; a flowing channel may run into a still body, where its flow stops, and
-  flow starts again where a channel leaves it). Fixed at the
+  classification faults: closed little bodies classed as stream must be swamp, marsh or pond; a closed larger body is
+  one congruent marsh, not part marsh and part stream; river stretches are never blackwater swamp. Fixed at the
   method's root and checked by a visual loop over the map in chunks until it reads sensibly.
 - 2026-11-08 (nw-02, in session): King of the Murkmire, Tropical Skyrim, Depths of Skyrim and the other world-asset
   mods are asset dependencies of the new world's plugin, not active plugins: their meshes and textures are laid,
   their plugins stay off, and ArgoniaNewWorld.esm carries its own copies of the base records it uses (never mastering
   them).
-- 2026-11-08 (in session): the personification ban goes into the dialogue skills now, without waiting for the owner's
-  next walk; the owner is changing CLAUDE.md's rule on when skills are updated.
-- 2026-11-09 (new-world feedback, tmp/new-world-feedback-2026-11-09.md, in session): every place promises only
-  what Skyrim's own systems can deliver (a "strong current" is not something the game does), and every place gets a
-  field for what it gives the player: hard gameplay, not local colour, drawn from the full range Skyrim's places
-  give (fast travel, traders and specialist traders, smithing, crafting, cooking, enchanting, alchemy, spells,
-  trainers, combat always paired with a reward in proportion to its difficulty, shrine blessings, rare ingredients
-  and materials, treasure and so on; quests and factions left out for now). A place can give several kinds, and
-  several of each. No purely invented place: every AGENT_INVENTED place is re-derived from the lore by logical
-  extrapolation (neighbouring provinces may be drawn on, e.g. wrecks from Morrowind, Cyrodiil, Elsweyr or Valenwood,
-  with a reason), and all extrapolation is one consistent story and timeline. Ledgers, rolls, tallies and the like
-  are cut to a few, in vocabulary Black Marsh's own lore uses; all place data is reviewed and edited.
-  Water: streams in the north that flow inland are reversed; flow follows each channel's curved course downstream
-  toward the sea (even where it ends in a still body); a channel with no continuous water surface to the sea cannot
-  be a stream or river and is a still kind. The owner's atlas edits (saved 2026-11-09, "update-2026-11-09b") are kept;
-  the small stream fringes on the edges of bodies the owner made swamp or marsh become that body's kind; round
-  Helstrom only the widest river courses stay river and the rest become green marsh. The terrain honours each
-  place's terrain needs (islets for places in lakes). Then the terrain, the plants and the LOD are rebuilt and
-  deployed for the owner's first walk or fly, posted as an update to issue #56, and the atlas updated.
-  Six mods are asset and source-place dependencies only (never active plugins), for Dunmer, shanty and Ashlander
-  places in the new world: Dunmer Settlements of Solstheim (Nexus 33751), Dawn of Grey Quarter expansion
-  overhaul (71162), Project AHO (15996), Nexus 180133 (a Dunmer village), Ashlander camp New Zainab (14229), and
-  Journey to Baan Mular and Morrowind (114518). Updating skills from feedback gets one consistent system, written
-  into CLAUDE.md. On the desktop keyboard, dodge and sprint move from Alt to Space, and jump moves to Shift, on both
-  cards (BM&V and New World).
+- 2026-11-09 (new-world feedback, tmp/new-world-feedback-2026-11-09.md, in session): every place promises only what
+  Skyrim's own systems can deliver (a "strong current" is not something the game does), and every place gets a field
+  for what it gives the player: hard gameplay, not local colour, drawn from the full range Skyrim's places give (fast
+  travel, traders and specialist traders, smithing, crafting, cooking, enchanting, alchemy, spells, trainers, combat
+  always paired with a reward in proportion to its difficulty, shrine blessings, rare ingredients and materials,
+  treasure and so on; quests and factions left out for now). A place can give several kinds, and several of each. No
+  purely invented place: every AGENT_INVENTED place is re-derived from the lore by logical extrapolation (neighbouring
+  provinces may be drawn on, e.g. wrecks from Morrowind, Cyrodiil, Elsweyr or Valenwood, with a reason), and all
+  extrapolation is one consistent story and timeline. Ledgers, rolls, tallies and the like are cut to a few, in
+  vocabulary Black Marsh's own lore uses; all place data is reviewed and edited. Water: flow follows each channel's
+  curved course downstream toward the sea (even where it ends in a still body); a channel with no continuous water
+  surface to the sea cannot be a stream or river and is a still kind. The terrain honours each place's terrain needs
+  (islets for places in lakes). Six mods are asset and source-place dependencies only (never active plugins), for
+  Dunmer, shanty and Ashlander places in the new world: Dunmer Settlements of Solstheim (Nexus 33751), Dawn of Grey
+  Quarter expansion overhaul (71162), Project AHO (15996), Nexus 180133 (a Dunmer village), Ashlander camp New Zainab
+  (14229), and Journey to Baan Mular and Morrowind (114518). Updating skills from feedback gets one consistent system,
+  written into CLAUDE.md. On the desktop keyboard, dodge and sprint move from Alt to Space, and jump moves to Shift.
 - 2026-11-09 (in session): the atlas's water layer may look blobby, but in the game all water is one continuous
   connected surface at one level, and the seams between water areas, kinds and colours are smooth and gradual, never
   hard edges or gaps (a cell's water type changes only through a blend of neighbouring types, measured off game).
@@ -669,47 +523,35 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   records, registers, counts and papers are reworked into Argonian life (the Hist, eggs, trade by water, raiding,
   ruins, beasts, kin, memory carried in speech and carving), keeping a few where a document is natural (an outsider's
   papers). The rework stays faithful to canon and to the one extrapolation spine, history and faith above all: a fact other places rely on is kept and only the way it is carried changes.
-- 2026-11-09 (in session, the nw-03 interview): the place builder and the studio.
-  **Scope.** The whole of nw-03 is built in one overnight run, with no core-first trial: the studio at a URL, the
-  first draft of Helstrom loaded beside BM&V's Helstrom, the place-builder skill, the edits-to-lessons agent, and
-  both interim save-and-load and save-and-finalise proven end to end. Everything is delivered; nothing is left
-  for a later pass. Nothing is deployed to the play machine until after the owner's nw-02 walk.
-  **Built for every place.** The tooling is built from the ground up for any place seeded on any source place;
-  Helstrom on BM&V's Helstrom is only the first.
-  **Real ground and plants.** The draft and the studio use the real current in-game world: heights, water level,
-  trees, plants, ground cover and scatter are read from the built game file, checked identical to the deployed
-  one. The draft seats every placed thing correctly in or on the terrain. The agent clears vegetation as
-  appropriate while drafting; the owner can clear more and un-clear in the studio. The owner's terrain edits
-  finalise into the land records that are then deployed.
-  **Extent.** All of BM&V's Helstrom at its true size, landing included, the landing on our real riverbank. The
-  layout is adapted to fit our terrain wherever possible; a land patch is the last resort. Our record's radius
-  is corrected to what was built.
-  **People.** Every service person our place record promises, working, with a bed and a routine; guards and a
-  crime faction; residents only up to the bed count of the copied homes; each of the nine houses its own
-  interior; placeholder names until nw-05; no talk beyond services.
-  **Hosting.** The studio is drawn in the tablet's browser and served from the build machine behind the owner's
-  Cloudflare login; the machine stays awake while a studio tab is open.
-  **Interiors.** Open in the studio from the first night with the same tools; routines run unbroken from street
-  to room.
-  **Finalise.** One tap runs record, build, learn and report unattended. Lessons from fault edits land in the
-  skill as their own revertible commit; taste edits never become rules.
-  **The phase file.** The owner's wording in a phase plan is preserved; agents add below it, never rewrite it.
+- 2026-11-09 (in session, the nw-03 interview): the place builder and the studio. **Built for every place.** The
+  tooling is built from the ground up for any place seeded on any source place. **Real ground and plants.** The draft
+  and the studio use the real current in-game world: heights, water level, trees, plants, ground cover and scatter are
+  read from the built game file, checked identical to the deployed one. The draft seats every placed thing correctly
+  in or on the terrain. The agent clears vegetation as appropriate while drafting; the owner can clear more and
+  un-clear in the studio. The owner's terrain edits finalise into the land records that are then deployed. **Extent.**
+  The layout is adapted to fit our terrain wherever possible; a land patch is the last resort. Our record's radius is
+  corrected to what was built. **People.** Every service person our place record promises, working, with a bed and a
+  routine; guards and a crime faction; residents counted from the measured counts of Skyrim's places of that kind;
+  each of the nine houses its own interior. **Hosting.** The studio is drawn in the tablet's browser and served from
+  the build machine behind the owner's Cloudflare login; the machine stays awake while a studio tab is open.
+  **Interiors.** Open in the studio from the first night with the same tools; routines run unbroken from street to
+  room. **Finalise.** One tap runs record, build, learn and report unattended. Lessons from fault edits land in the
+  skill as their own revertible commit; taste edits never become rules. **The phase file.** The owner's wording in a
+  phase plan is preserved; agents add below it, never rewrite it.
 - 2026-11-10 (in session): the commit guard. When `tooling/lane_commit.sh` refuses a commit as undoing recent work
   and the change is deliberate (a redraft's own output, files of a room the drafter dropped, the owner's finalised
   edits), the agent uses `LANE_ALLOW_REVERT=1` or commits the deletion itself; the owner is not asked to run it.
-- 2026-11-10 (in session): the studio and the review. No "worth a look" list: the fault is fixed instead. No timing
-  or frame-rate measurements on the build machine. Nothing already proven is tested again, and a test that is
-  itself wrong or tests nothing the owner needs is fixed or removed, not satisfied. The lead reviews the code of
-  the drafter, the builder and the studio itself, not through subagents, and keeps the skills current with what
-  the review finds. A session with a goal never idles waiting on the owner.
-- 2026-11-10 (in session, later): lanes and models. The lead plans and orchestrates; work goes to lanes and
-  subagents again. Delivery lanes run on Opus 5.5 at medium effort; code-review lanes are forced to Fable 5.2 at
-  medium effort.
-- 2026-11-10 (in session, later): the studio draws exactly what will be in the game. People's routes are found on
-  the built place's own walking mesh; streets, patrols and door arrivals lie on the built walkable network; nothing
-  the game does not draw (editor markers, effect shells) is drawn; everything placed shows at any zoom; the owner
-  leaves notes for the agent in the studio, about the place or about selected things; the Atlas opens inside the
-  studio from the built page, with no copied code.
+- 2026-11-10 (in session): the studio and the review. No "worth a look" list: the fault is fixed instead. No timing or
+  frame-rate measurements on the build machine. Nothing already proven is tested again, and a test that is itself
+  wrong or tests nothing the owner needs is fixed or removed, not satisfied. Code review runs as lanes, and the lead
+  keeps the skills current with what the review finds. A session with a goal never idles waiting on the owner.
+- 2026-11-10 (in session, later): lanes and models. The lead plans and orchestrates; work goes to lanes and subagents.
+  Model and effort are read only from the agents' frontmatter (`.claude/agents/`) (owner, chat 2026-12-07).
+- 2026-11-10 (in session, later): the studio draws exactly what will be in the game. People's routes are found on the
+  built place's own walking mesh; streets, patrols and door arrivals lie on the built walkable network; nothing the
+  game does not draw (editor markers, effect shells) is drawn; everything placed shows at any zoom; the owner leaves
+  notes for the agent in the studio, about the place or about selected things; the Atlas opens inside the studio from
+  the built page, its place map being the studio's own code copied in each time the Atlas is rebuilt (2026-11-29).
 - 2026-11-10 (in session, later): stocking is part of nw-03 (building Helstrom "in its entirety"), as its own
   skill `place-stock`. Set dressing stays as the source has it; anything more significant is authored on purpose
   from who owns it, what and where the container is, and the place's record; no random loot, nothing levelled.
@@ -717,26 +559,21 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   security, effort, provenance; cities are safe ground with costly things hard to steal). Every promise of the
   place record is delivered, or the record is edited case by case with a reason, never as a way out. Contents are
   editable in the studio, optionally. The full text is in the nw-03 phase file.
-- 2026-11-10 (in session, later): light identities (name, household, trade, wealth, a line or two of backstory; no
-  dialogue) are brought forward into nw-03 for Helstrom's people, before stocking; nw-05 may recast anyone. The
-  stocking lane is delivered now.
-- 2026-11-10 (in session, evening): the owner's own text ranks above agent text. A note or reason the owner writes
-  in the studio is stored at an owner statement tier above anything an agent wrote, and an agent's later pass
-  never overwrites it. World facts of people, economy and stock live in the database in third normal form from
-  the start, populated more fully later (nw-05). The landing's walkability lane moves to Fable 5.2 at medium
-  effort. The skills are brought up to date with every outstanding improvement.
-- 2026-11-10 (in session, evening): travel. Fast travel from the map will be removed in time (not yet), so no
-  place promises it. The place records' fast-travel promises are rewritten as promises about the travel network
-  (boat, coach, rootworm), authored sensibly place by place, and delivered by the place build as a service.
-- 2026-11-10 (in session, evening): Helstrom's stock and record. (1) The drowned Third Era villages and their
-  boat-robbers come out of Helstrom's record. A city has no hostile occupants unless it has dungeon-like interiors
-  (a dangerous cellar, a sewer); no extra place, such as a whole village, sits inside a city's own extent. (2) The
-  levy wears BM&V's Argonian guard armour. (3) The smith carries and sells Argonian sword and armour: Helstrom is
-  the capital city and has good things. (4) The owner's statement tier ranks top, above canon.
-- 2026-11-10 (walk 5, `tmp/walk-5-feedback-2026-11-10.md`): too many people early on repeat each other (everyone in
-  the hold, and Buys-The-Months, on months added for food): the dialogue writer skill must be context aware, so
-  that several conversations in one space are written first time without repeating each other, the opening act's
-  flow above all.
+- 2026-11-10 (in session, evening): the owner's own text ranks above agent text. A note or reason the owner writes in
+  the studio is stored at an owner statement tier above anything an agent wrote, and an agent's later pass never
+  overwrites it. World facts of people, economy and stock live in the database in third normal form from the start,
+  populated more fully later (nw-05). The skills are brought up to date with every outstanding improvement.
+- 2026-11-10 (in session, evening): travel. Map fast travel stays, switchable on the player settings page and on by
+  default (2026-12-06), and places promise only the travel network. The place records' fast-travel promises are
+  rewritten as promises about the travel network (boat, coach, rootworm), authored sensibly place by place, and
+  delivered by the place build as a service.
+- 2026-11-10 (in session, evening): Helstrom's stock and record. (1) A city has no hostile occupants unless it has
+  dungeon-like interiors (a dangerous cellar, a sewer); no extra place, such as a whole village, sits inside a city's
+  own extent. (2) The smith carries and sells Argonian sword and armour: Helstrom is the capital city and has good
+  things.
+- 2026-11-10 (walk 5, `tmp/walk-5-feedback-2026-11-10.md`): too many people early on repeat each other: the dialogue
+  writer skill must be context aware, so that several conversations in one space are written first time without
+  repeating each other, the opening act's flow above all.
 - 2026-11-10 (in session, evening): the studio. A day and night view that approximates the game's lighting in
   both states, without shadows, so the owner can judge whether a place is lit enough and add or remove lights and
   see the effect. Notes are part of editing: the owner changes one thing or several and leaves one note for the
