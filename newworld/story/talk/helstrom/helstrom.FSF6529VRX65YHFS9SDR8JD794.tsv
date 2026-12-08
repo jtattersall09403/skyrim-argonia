@@ -17,11 +17,18 @@ talk.name:helstrom.27HEYZ8JQ16G29JJ49V6PW551Z	Nuexa-Lei lives in my house. By da
 talk.name:helstrom.27HEYZ8JQ16G29JJ49V6PW551Z	After she has eaten with us at night, she goes out walking. Mornings are the surest time to find her in my house.
 talk.name:helstrom.8MD2K0ANCPP0G310Z34MEHHEBM	Veexa-Oon is Jaxuul-Em's girl, learning the sap trade. She comes to my house every evening at eight and stays until midnight.
 talk.name:helstrom.8MD2K0ANCPP0G310Z34MEHHEBM	By day, try the Sap House after one, or Jaxuul-Em's House in the morning.
-talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra lives in my house. She is a naheesh, an elder of the assembly.
-talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	First thing she visits the landing, then the Xanmeer, where the assembly sits until two. After that she is at the Root Talk House.
-talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	She comes back to us for supper at six. Later she goes over to Nolu-Jeel's House, then returns here to sleep.
-talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	You have found her. I sell feathers, sap, eggs and river fish at my stall in the Market Cave, all day until eight at night.
-talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	After supper at home I go to the Boatmen's Lodge and sit there till midnight. Then home to my bed.
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra lives in my house. She is a naheesh, an elder of the assembly.	!stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	First thing she visits the landing, then the Xanmeer, where the assembly sits until two. After that she is at the Root Talk House.	!stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	She comes back to us for supper at six. Later she goes over to Nolu-Jeel's House, then returns here to sleep.	!stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Ten of my best feathers for one word at the stall-giving. The elders look after each other. I will not ask an elder for anything again.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra lives in my house. She is a naheesh, an elder of the assembly.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	First thing she visits the landing, then the Xanmeer, where the assembly sits until two. After that she is at the Root Talk House.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	She comes back to us for supper at six. Later she goes over to Nolu-Jeel's House, then returns here to sleep.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	You have found her. I sell feathers, sap, eggs and river fish at my stall in the Market Cave, all day until eight at night.	!stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	After supper at home I go to the Boatmen's Lodge and sit there till midnight. Then home to my bed.	!stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	Ten of my best feathers for one word at the stall-giving. The elders look after each other. I will not ask an elder for anything again.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	You have found her. I sell feathers, sap, eggs and river fish at my stall in the Market Cave, all day until eight at night.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	After supper at home I go to the Boatmen's Lodge and sit there till midnight. Then home to my bed.	stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	That porter owes me days of labour. She pays them off by carrying for me.
 talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	Look for her in Cheeval-Xu's House while it is light. After dark I cannot say what she does.
 talk.name:helstrom.TQRTJ0F942RQNR31D17MBB4J60	Tsaxi-Rei lives under my roof. He carries messages on the rootworm.

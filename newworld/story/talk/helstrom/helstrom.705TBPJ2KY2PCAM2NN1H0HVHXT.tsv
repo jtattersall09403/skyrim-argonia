@@ -6,7 +6,11 @@ talk.self	My name is Neeshal, and I work at the rack by the market smithy. Meshu
 talk.work	Xaleet-Ur cures the hides, and they come to me to be tanned. Vexaa minds the curing frames for me.
 talk.work	I sell the bones from my hides to the snare-minders. Fuleeka carves needles from bone, and she has not forgiven me for that.
 talk.news	The levy, our tribal guard, brings in hides from its hunts. Those hides are better than any that the traders bring.
-talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	Yes, I am the tanner. I work at the Hide House from eight until about three, with a few breaks in the open air.
-talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	After three I am at home with my partner, in Meshu-Ka's House. I take a short walk before I sleep.
+talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	Yes, I am the tanner. I work at the Hide House from eight until about three, with a few breaks in the open air.	!stage:ARG_SC_Helstrom_HearingBones:20
+talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	After three I am at home with my partner, in Meshu-Ka's House. I take a short walk before I sleep.	!stage:ARG_SC_Helstrom_HearingBones:20
+talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	The snare-minders were good buyers. Now Fuleeka picks over my bones first and pays me what she must. Ask her where she was when she owed me last season.	stage:ARG_SC_Helstrom_HearingBones:20
+talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	Yes, I am the tanner. I work at the Hide House from eight until about three, with a few breaks in the open air.	stage:ARG_SC_Helstrom_HearingBones:20
+talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	After three I am at home with my partner, in Meshu-Ka's House. I take a short walk before I sleep.	stage:ARG_SC_Helstrom_HearingBones:20
 talk.name:helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R	Vexaa looks after my curing frames, and well, for a child.
 talk.name:helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R	You will not find her outside Xaleet-Ur's House.
+talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	The snare-minders were good buyers. Now Fuleeka picks over my bones first and pays me what she must. Ask her where she was when she owed me last season.	stage:ARG_SC_Helstrom_HearingBones:20

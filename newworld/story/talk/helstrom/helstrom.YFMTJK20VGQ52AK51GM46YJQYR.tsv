@@ -12,8 +12,11 @@ talk.directions	The lodge comes next, and Sleeps-Last is inside.
 talk.directions	To leave by water, come down to the dock at the landing. My raft goes upriver from there, and so do the others.
 talk.name:helstrom.235848SZ2REAN855Y2BFV3TP49	Okaw-Neesa is the eldest in my house. Each morning, after we have eaten, she goes off to the Net Loft to make nets.
 talk.name:helstrom.235848SZ2REAN855Y2BFV3TP49	She is back with us by late afternoon. She does not go out again before morning.
-talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Jeelixus is a grown child of my household. He spends his afternoons fishing for trodh.
-talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Until mid-morning he is in my house. He comes back to eat at evening, then goes out again until late.
+talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Jeelixus is a grown child of my household. He spends his afternoons fishing for trodh.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Until mid-morning he is in my house. He comes back to eat at evening, then goes out again until late.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Jeelixus won the river bend at the elders' sitting. The elder made Tsiraxi pay him thirty gold for the mornings she fished it.	stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Jeelixus is a grown child of my household. He spends his afternoons fishing for trodh.	stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Until mid-morning he is in my house. He comes back to eat at evening, then goes out again until late.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.82Z8NX6PFJJAFJTXPT9AFW5F4G	Xuhal-Teeus is my partner. He builds the rafts for my trade, up in the Raftwrights' Tower, from nine until six.
 talk.name:helstrom.82Z8NX6PFJJAFJTXPT9AFW5F4G	He comes home to my house at six and stays until he goes back to work next morning.
 talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta lives in my house with her kin. She unloads the rafts at the landing, where I work.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20

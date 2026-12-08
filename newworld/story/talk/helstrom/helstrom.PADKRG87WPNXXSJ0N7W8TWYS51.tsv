@@ -9,7 +9,10 @@ talk.work	I do not speak of the naming secrets to strangers.
 talk.work	From nine until noon, and again from three until eight, I sit on my bench in the Xanmeer's hall. An Owing is a debt paid in days of labour, and whoever asks about one will hear the law from me.
 talk.place	Helstrom is the seat of the Xeech-Leel, the party that rules Black Marsh, because the great Root Talk is held here.
 talk.place	Their council sits in the open on the Xanmeer's benches. This city's own matters are still settled by its assembly, by agreement.
-talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra and I both sit in the assembly. We seldom agree on anything that comes before it.
-talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Mornings she is in the Xanmeer, afternoons in the Root Talk House. Her bed is at Weighs-Every-Coin's House, though her evenings go by at Nolu-Jeel's.
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra and I both sit in the assembly. We seldom agree on anything that comes before it.	!stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Mornings she is in the Xanmeer, afternoons in the Root Talk House. Her bed is at Weighs-Every-Coin's House, though her evenings go by at Nolu-Jeel's.	!stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra was paid her favour in feathers. Weighs-Every-Coin had to give her ten of her best.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra and I both sit in the assembly. We seldom agree on anything that comes before it.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Mornings she is in the Xanmeer, afternoons in the Root Talk House. Her bed is at Weighs-Every-Coin's House, though her evenings go by at Nolu-Jeel's.	stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51	You speak to her now. Most of the day I am with the assembly at the Xanmeer.
 talk.name:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51	Around midday I go to the Levy's Post for a few hours. I take my evening meal at home, then sit with Zhasa-Lok's household until late.

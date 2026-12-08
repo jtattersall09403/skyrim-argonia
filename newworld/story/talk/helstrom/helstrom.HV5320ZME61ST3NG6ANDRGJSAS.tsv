@@ -12,8 +12,11 @@ talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	She hauls at the rafts until three
 talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Deetsa-Hul won her quarrel with Shuxeeta over a load of feathers. The elder made Shuxeeta hand over the carrying fee.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Deetsa-Hul is young, one of my household. She works as a porter down at the landing.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	She hauls at the rafts until three. Later than that, look for her at my house.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
-talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra, the naheesh? She comes to my house every evening after her supper and stays until midnight.
-talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Earlier, try the Xanmeer before two, or the Root Talk House until six. She sleeps at Weighs-Every-Coin's House.
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra, the naheesh? She comes to my house every evening after her supper and stays until midnight.	!stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Earlier, try the Xanmeer before two, or the Root Talk House until six. She sleeps at Weighs-Every-Coin's House.	!stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra was paid her favour in feathers. Weighs-Every-Coin had to give her ten of her best.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra, the naheesh? She comes to my house every evening after her supper and stays until midnight.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Earlier, try the Xanmeer before two, or the Root Talk House until six. She sleeps at Weighs-Every-Coin's House.	stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF	Oleeka-Tsun is the eldest of my household. In the afternoon she carves depth sticks at the Carvers' Hall.
 talk.name:helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF	She sleeps late and stays in my house until near noon. After her supper she goes walking until midnight.
 talk.name:helstrom.GSD19Y7FZNH25ASYFXRF61NYYT	Juxee-Meen lives in my house. She pickles frog's eyes for her living, over at the Smokehouse.

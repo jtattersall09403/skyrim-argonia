@@ -7,8 +7,11 @@ talk.self	My children work the hides with me. Ruzeel-Ai scrapes them, Gojeel-Mur
 talk.work	I cure the hides of river beasts on racks above the water. In the damp they stay supple while they cure.
 talk.work	When a hide is ready, I sell it to Neeshal the tanner or to the cobbler. Neeshal takes most of them.
 talk.work	I also sell leather, leather strips and hides at the Hide House, from morning until eight at night.
-talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	Fuleeka is my mother and the eldest of my house. Until three in the afternoon she is selling her jewellery in the Carvers' Hall.
-talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	Then she walks the town until about eight. Come to my house after that and you will find her.
+talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	Fuleeka is my mother and the eldest of my house. Until three in the afternoon she is selling her jewellery in the Carvers' Hall.	!stage:ARG_SC_Helstrom_HearingBones:20
+talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	Then she walks the town until about eight. Come to my house after that and you will find her.	!stage:ARG_SC_Helstrom_HearingBones:20
+talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	Fuleeka gets the first pick of Neeshal's bones now, before the snare-minders. The elder made her pay for them on the day.	stage:ARG_SC_Helstrom_HearingBones:20
+talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	Fuleeka is my mother and the eldest of my house. Until three in the afternoon she is selling her jewellery in the Carvers' Hall.	stage:ARG_SC_Helstrom_HearingBones:20
+talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	Then she walks the town until about eight. Come to my house after that and you will find her.	stage:ARG_SC_Helstrom_HearingBones:20
 talk.name:helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ	That is me. I cure hides. My shop is the Hide House, where I sell leather and hides.
 talk.name:helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ	I am at the Hide House from the time I have eaten in the morning until it grows dark. At night I am at home with my family.
 talk.name:helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R	Vexaa is my youngest. Neeshal the tanner has her mind his curing frames.

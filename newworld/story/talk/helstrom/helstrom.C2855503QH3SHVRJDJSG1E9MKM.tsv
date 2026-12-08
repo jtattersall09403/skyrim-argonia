@@ -19,8 +19,11 @@ talk.name:helstrom.GB97J7STHRZRTTP72ZHG4RN4BE	Taxeel-Wan is one of my household.
 talk.name:helstrom.GB97J7STHRZRTTP72ZHG4RN4BE	He goes fishing at seven and comes home at one. Apart from three until five, when he walks the streets, he is under my roof.
 talk.name:helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0	Ohanga-Tsei is an elder of my house. Her work is mending nets in the Net Loft, until late in the afternoon.
 talk.name:helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0	She comes home to eat, then goes over to Poles-Upriver's House for the evening. She is back with us for the night.
-talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Tsiraxi is of my household. She brings in fish from the river fork.
-talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Come to my door before noon or after supper and she will be with us. In the afternoon she is off somewhere.
+talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Tsiraxi is of my household. She brings in fish from the river fork.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Come to my door before noon or after supper and she will be with us. In the afternoon she is off somewhere.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Tsiraxi lost the river bend to Jeelixus at the elders' sitting. Her household is working off an Owing, but the elder still made her pay him.	stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Tsiraxi is of my household. She brings in fish from the river fork.	stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Come to my door before noon or after supper and she will be with us. In the afternoon she is off somewhere.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	Kassa-Weel is a cousin of mine. She carries loads to work off her Owing.
 talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	Most of the day she is in my house. In the evening she goes out and comes back late.
 talk.services	Under the city tree is the root landing. I call the rootworm there between nine in the morning and seven at night.

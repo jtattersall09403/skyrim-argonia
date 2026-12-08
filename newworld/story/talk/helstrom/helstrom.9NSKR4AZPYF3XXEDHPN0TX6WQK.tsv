@@ -9,10 +9,17 @@ talk.work	I speak for strangers there, and I teach the art of speaking well to t
 talk.work	I know the sacred croaks of the Root Talk by heart. At that gathering the Hist speak to every tribe at once.
 talk.work	Ooxa-Leet and I have sat in the assembly together for many years.
 talk.place	The Xeech-Leel rule the province from here, and we let them. We of the assembly hear them out when they speak in the hall, and then we decide for ourselves.
-talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Each morning, before the sitting, I go to the landing. From nine I am on my bench in the Xanmeer's hall, until two.
-talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	I can teach you to speak so that people listen, there on my bench in the Xanmeer. After two I sit in the Root Talk House until supper.
-talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	My bed and my supper are at Weighs-Every-Coin's House. After supper I go to Nolu-Jeel's House for the evening.
-talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	She is head of my household, though I am its elder. Through the day she trades from her stall in the Market Cave.
-talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	She comes home to eat when the stall is shut. After that she spends the evening in the Boatmen's Lodge, up to midnight, then sleeps in our house.
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Each morning, before the sitting, I go to the landing. From nine I am on my bench in the Xanmeer's hall, until two.	!stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	I can teach you to speak so that people listen, there on my bench in the Xanmeer. After two I sit in the Root Talk House until supper.	!stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	My bed and my supper are at Weighs-Every-Coin's House. After supper I go to Nolu-Jeel's House for the evening.	!stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	A favour is paid in kind. The elder agreed with me. The feathers are locked away at home.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Each morning, before the sitting, I go to the landing. From nine I am on my bench in the Xanmeer's hall, until two.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	I can teach you to speak so that people listen, there on my bench in the Xanmeer. After two I sit in the Root Talk House until supper.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	My bed and my supper are at Weighs-Every-Coin's House. After supper I go to Nolu-Jeel's House for the evening.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	She is head of my household, though I am its elder. Through the day she trades from her stall in the Market Cave.	!stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	She comes home to eat when the stall is shut. After that she spends the evening in the Boatmen's Lodge, up to midnight, then sleeps in our house.	!stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	A favour is paid in kind. The elder agreed with me. The feathers are locked away at home.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	She is head of my household, though I am its elder. Through the day she trades from her stall in the Market Cave.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	She comes home to eat when the stall is shut. After that she spends the evening in the Boatmen's Lodge, up to midnight, then sleeps in our house.	stage:ARG_SC_Helstrom_HearingFavour:20
 talk.services	I sit on my bench in the Xanmeer's hall from nine until six. Anyone who asks may learn from me how to speak well and be heard.
 talk.services	Meeja-Tsoi sells offerings for the Hist in the Lamp Walk, also in the Xanmeer. The stand opens at eight in the morning and closes at seven.

@@ -11,8 +11,11 @@ talk.work	The city levy, our guard from the tribes, buys from me too. Levy and c
 talk.work	Bexeeh-Tul works for me and is learning to be a smith.
 talk.work	I will teach the work of the forge, for a fee. I can bring your hand as far as a journeyman's skill.
 talk.directions	My smithy is in the market, east of the South Gate, past Nolu-Jeel's house. You will find me at the anvil.
-talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	Neeshal is my partner. He tans hides at the Hide House and cuts the straps for my fittings.
-talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	He comes home to my house in the middle of the afternoon. After we eat at night, he walks out for a while.
+talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	Neeshal is my partner. He tans hides at the Hide House and cuts the straps for my fittings.	!stage:ARG_SC_Helstrom_HearingBones:20
+talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	He comes home to my house in the middle of the afternoon. After we eat at night, he walks out for a while.	!stage:ARG_SC_Helstrom_HearingBones:20
+talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	Neeshal has to sell his bones to Fuleeka first now. The snare-minders get the rest.	stage:ARG_SC_Helstrom_HearingBones:20
+talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	Neeshal is my partner. He tans hides at the Hide House and cuts the straps for my fittings.	stage:ARG_SC_Helstrom_HearingBones:20
+talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	He comes home to my house in the middle of the afternoon. After we eat at night, he walks out for a while.	stage:ARG_SC_Helstrom_HearingBones:20
 talk.name:helstrom.AADTD3DNC5VXN4R7TWAZXV034D	Saxeena mends the plank walks that join the districts. She is one of my household and lives in my house.
 talk.name:helstrom.C27961WTY6QXSFMPVKFY3T2FPH	Bexeeh-Tul is my apprentice. He works beside me at the Market Smithy from eight o'clock to five.
 talk.name:helstrom.C27961WTY6QXSFMPVKFY3T2FPH	When we stop for the day, he comes home with me. He is one of my household.
