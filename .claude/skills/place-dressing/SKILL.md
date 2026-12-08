@@ -296,7 +296,10 @@ banner, a Nordic shop board) is swapped in place for one that says the right thi
 from a mod is replaced like for like by our own version of it: the same held model with our cloth, exactly where the
 carried one hangs, at its position, turn and scale (`swap` keeps them), never moved or rehung; none is added where
 the source had none unless the owners rule needs one. A piece placed fresh: added where the place, a locale or a
-thing needs to be known for what it is.
+thing needs to be known for what it is. A faction's banners go on, at, by or flanking the building it runs, wherever
+a walker on the approach to its door sees them whole and reads the building as theirs: never on a face turned from
+the approach, through a wall or rock, or across the doorway a person walks through. A door's mouth or porch mesh is
+not that doorway: a banner on the mouth's front beside the door is where it belongs.
 
 **For reference, a comparator.** `python -m tools.places search signs-count <source-bundle> [--space S]` counts a
 held place's placed signs and banners by kind and space from its references (Riverwood, Whiterun, Raven Rock, a

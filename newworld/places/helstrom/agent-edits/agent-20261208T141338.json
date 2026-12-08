@@ -1,0 +1,290 @@
+{
+ "save_id": "agent-20261208T141338",
+ "place_id": "helstrom",
+ "name": "the Tree-Minders' Hall: both Sisei-Xul banners back flanking the door on the hall's front where they hung, raised onto the rock at its source height (owner 2026-12-08: the faction's banners at its building, seen from the approach)",
+ "at": "2026-12-08T14:13:38Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLLBANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71088.19,
+     53993.03,
+     539.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 0.6
+   },
+   "after": {
+    "pos": [
+     -70931.91035096541,
+     53753.66799579326,
+     527.0799999999999
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66344
+    ],
+    "scale": 0.6
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T14:13:38Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLLROD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71085.03,
+     53991.21,
+     540.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 0.536
+   },
+   "after": {
+    "pos": [
+     -70938.0603509654,
+     53757.197995793256,
+     529.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66345
+    ],
+    "scale": 0.4
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T14:13:38Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLLTIEA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71103.88,
+     53975.09,
+     546.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 0.253
+   },
+   "after": {
+    "pos": [
+     -70920.52035096541,
+     53774.09799579326,
+     534.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66345
+    ],
+    "scale": 0.213
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T14:13:38Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLLTIEB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71080.49,
+     54015.59,
+     546.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 0.253
+   },
+   "after": {
+    "pos": [
+     -70943.8403509654,
+     53733.547995793255,
+     534.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66345
+    ],
+    "scale": 0.213
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T14:13:38Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLRBANNER",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71217.2,
+     53374.7,
+     557.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 0.6
+   },
+   "after": {
+    "pos": [
+     -71000.46929806919,
+     53377.73400841349,
+     545.0799999999999
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66344
+    ],
+    "scale": 0.6
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-08T14:13:38Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLRROD",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71214.04,
+     53372.87,
+     558.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 0.536
+   },
+   "after": {
+    "pos": [
+     -71006.61929806918,
+     53381.26400841349,
+     547.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66345
+    ],
+    "scale": 0.4
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-08T14:13:38Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLRTIEA",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71232.89,
+     53356.75,
+     564.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 0.253
+   },
+   "after": {
+    "pos": [
+     -70989.07929806919,
+     53398.15400841349,
+     552.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66345
+    ],
+    "scale": 0.213
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-08T14:13:38Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.SIGNHALLRTIEB",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71209.5,
+     53397.26,
+     564.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.5236
+    ],
+    "scale": 0.253
+   },
+   "after": {
+    "pos": [
+     -71012.3992980692,
+     53357.61400841349,
+     552.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.66345
+    ],
+    "scale": 0.213
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-08T14:13:38Z"
+  }
+ ]
+}
