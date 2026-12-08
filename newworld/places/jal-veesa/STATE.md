@@ -31,20 +31,16 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
   Kept: "Dockmaster's House" names the building as the record's source note does; nobody is its dockmaster.
 - Streets: three lantern posts (LOOK094, LOOK1700000, LOOK1740000) and their lights stood off the walks they
   stood in. Homes locked and guards' talk: doors, people, jail, stock checks green (build 21/21).
-- Re-walk after the next lay (in game): 9-11 at the cooking fire, the arrival quarrel plays (Sells-Dry-Fish,
-  Mizeera) and the Jetty Market's door is locked until noon, open 12-20; 13-15 and 20-22 Pezuul-Ja at Mizeera's
-  stall (town-08); 23-01 Jeshun-Tal and the night guard at the guard post by the Hist (town-12); each home door
-  locked (Novice), the Jetty Market's Adept, the Levy Bunkhouse open; a guard's arrest stop speaks of the Owing,
-  never a Jarl; the three moved lantern posts stand beside their walks, none in a walker's way.
 
+## Open set (2026-12-08): owed lists cured
+- Signs: elders' hut hangs the Weaving of the Veesa-Teeleel (0157EC, 0.6, on its rod, north wall); the hunters' hide
+  banner and the lodge disc hanging at Mizeera's stall are down; the market banner on its rod beside the Jetty
+  Market's door (facing 248). signs and owners owed: empty. Walk row F044 (game look).
+- Doors: both Alten house doors are their frames' leaves (restoredoor), standing on their houses; the Jetty Market's
+  door accepted as doorfit. Footing owed: empty (F041-F043 stands). Scales owed: each row says why it stands.
+- Left on purpose: edges (road-edges world rebuild, later), the Hist's torchbugs (owed, at its sap pool).
 ## Walk rows (2026-12-07): F022 F025 F029 F032 F033 F036 cured, F034 not a fault (owner: the sand heap and bench fine)
-- F022 steps LOOK148 (1f16cf774); F025 all 12 outside doors framed in their walls (doorfit 11 pass; 2SVR..FQT9's
-  frame head meets the source's low thatch eave, looked at, framed); F032 tripod gone; F033 flight LOOK146STEPS,
-  reach road to east walk yes; F036 cured by the scenes builder (b04b30125, held 0; town-14 13-18).
-- F029: arrival life: dragonflies/torchbugs LOOK170 (lupins west of the road), bees LOOK171 (lupins NE), hawk
-  LOOK172 over the meadow north. light_pairs no longer gives critters a light (its row LOOK170PLACEL removed).
-- In-game re-check after the next update: by day at the arrival, dragonflies west, bees NE, a hawk circling north.
 ## Earlier: walk 1's 21 rows closed (a01fe2f3f, 80480cce4); foul pool by default; mud bank, ramp not flight.
 
 ## In-game list
-- Night, 20-23 h, at the Hist's sap pool: its torchbugs fly at the rim east of the pool (two spawners, added 2026-12-06; none by day).
+- Night, 20-23 h, at the Hist's sap pool: its torchbugs fly at the rim east of the pool (five spawners; none by day); by day at the arrival, dragonflies west and bees NE (F039).
