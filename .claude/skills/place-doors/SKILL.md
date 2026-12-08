@@ -70,20 +70,24 @@ King of the Murkmire's mud hut doorways are King of the Murkmire's.
    maker's-leaf finding on a surround changed in the change, and fails a door row written back from an older copy.
 2. **Putting back the maker's leaf changes the door's look only.** `restoredoor` sets the leaf's base, place, turn and
    scale; the door keeps its pair both ways (it leads to our room, and our room's door leads back out to it), its room,
-   lock, owner, name and marker as our place files have them, and it still stands on its building. A shut door in a
-   doorway whose room was not carried stays shut: where its maker's leaf is a load door, it keeps the maker's non-load
-   leaf of the same look (a load door with nowhere to go fails the plugin's parity check), and `restoredoor` refuses
-   it. Its arrival stays
-   where it was while that still stands out in front of the leaf (a leaf put back deeper in its arch, as a ruin door
-   on a vestibule's back wall), so one stepping out lands on the street, never inside the arch; a leaf brought out past
-   its arrival takes it along the floor. The draft check fails a step-out point within a body's radius of its frame's
-   front, and an owed row never holds that finding: the walking mesh in an arch is an island, and the rooms behind
-   the door are cut off with it. Set the step-out point out on the street, a body clear of the frame's front, and its
-   room's door's landing with it. A door its maker sets at its own scale is in scale, however far from a town door's
-   (the plugin's parity check reads it so). Nothing
-   points at the source's interior. A door with no frame its maker fills takes its own source row's leaf at its
-   source's scale where it stands (a room's inner door, a ship's hatch, a Xanmeer's great door, a cave mouth). The
-   draft check fails a door whose room's door does not lead back to it.
+   lock, owner, name and marker as our place files have them, and it still stands on its building. Nothing points at
+   the source's interior. A shut door in a doorway whose room was not carried stays shut: where its maker's leaf is a
+   load door, it keeps the maker's non-load leaf of the same look, and `restoredoor` refuses it. A door with no frame
+   its maker fills takes its own source row's leaf at its source's scale where it stands (a room's inner door, a ship's
+   hatch, a Xanmeer's great door, a cave mouth).
+   - **Its step-out point stays on the street.** The arrival stays where it was while that still stands out in front
+     of the leaf (a leaf put back deeper in its arch, as a ruin door on a vestibule's back wall); a leaf brought out
+     past its arrival takes it along the floor. A step-out point inside a frame's arch stands on an island of walking
+     mesh: the rooms behind the door and their people are cut off with it. Set it a body clear of the frame's front,
+     and the room's door's landing with it. The draft check fails such a point, and no owed row holds it.
+   - **Its scale is its maker's.** A door its maker sets at its own scale is in scale, however far from a town door's;
+     the plugin's parity check reads it so, and it takes no accept row.
+   - **The ground at its sill.** A maker's door set back into its arch can stand with the land over its sill. The
+     floor it opens onto is the built floor where one covers the land (a tower's plinth), and the land hidden under
+     that floor is no ground over the sill; land standing over a sill in the open is lowered with the land brush,
+     clear of the opening and its standing room, in the same change.
+   - Before it lands, the place's built check runs (`check_my_place.sh`, below): the walking mesh's link at the door,
+     the people's reach to their rooms, the plugin's parity and the footing at the sill show only there.
 3. **A frame we added** (a building of the maker's kind laid by us, whose frame was carried with no leaf) takes the
    leaf its maker sets in that kind of frame; where the maker set more than one, the one chosen for the kind
    (`MAKER_CHOICE` in `tools/places/draft/doors.py`: Black Marsh's dwelling entrance takes Solitude's house door).
@@ -182,10 +186,10 @@ may be Nordic: never a Nordic finding.
 | `smaller than its opening` (gap, where) | open space round the leaf inside its opening: a round leaf in a square hole, a leaf narrower or shorter than its arch | the same |
 | `in thin air` | no frame or wall round the leaf at all | seat it in its building's opening with its frame (`seatdoor`), or move it with its unit |
 | `proud of its wall` | the leaf's face stands out from the wall round its opening more than Skyrim's do | `seatdoor` |
-| `sill` / `sunk` | its threshold above or below the floor it is entered from | `seatdoor`; ground crossing the opening is cured by the land brush or by seating the building |
+| `sill` / `sunk` | its threshold above or below the floor it is entered from (a built floor over the land is the floor) | `seatdoor`; ground crossing the opening is cured by the land brush clear of the opening, or by seating the building |
 | `no standing room` | ground or a piece fills the space a person stands in before the door | judged by the walk: work only when the doorway is badly blocked |
 | `frame empty` | a frame its sources fill with a leaf stands without one, on a building with a room | `restoredoor` |
-| `scale` (draft check 14e, every piece at its source's scale) | a leaf or frame off its source's scale | scale the unit whole, frame and leaf together, never the leaf alone; a scale chosen on purpose (the owner's, or a piece put to another use than its source's, as a dock piling made a tall sign post) is accepted after looking: `accept <place> --check scales --ids <piece> --why ... --still <png>` |
+| `scale` (draft check 14e, every piece at its source's scale) | a leaf or frame off its source's scale | scale the unit whole, frame and leaf together, never the leaf alone; a door at its frame's maker's scale is in scale and takes no accept row; a scale chosen on purpose (the owner's, or a piece put to another use than its source's, as a dock piling made a tall sign post) is accepted after looking: `accept <place> --check scales --ids <piece> --why ... --still <png>`; an accept row the change leaves naming no finding is deleted in the same change |
 | the built `doors` check | a partner that does not lead back, a load door not persistent, no navmesh door link, an arrival off the walking mesh or inside a body | `draft add`, `place-rooms`; the arrival by `place-streets` |
 
 A leaf at the one scale its sources set it at (a Xanmeer's or a keep's great door) is held to its sources' size,
