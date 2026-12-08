@@ -2707,7 +2707,7 @@ def main(argv: list[str]) -> int:
     """Run once admitted by memory (a check reads the whole plugin: about 1 GB a place set)."""
     from tools.places.heavy_lock import heavy_lock
     # each place's check is its own kind, charged its own measured peak (Helstrom's is not an outpost's)
-    named = [a for a in argv if not a.startswith("-")][:2]
+    named = [a for a in argv if not a.startswith("-") and "/" not in a][:2]   # place ids, never an option's path
     with heavy_lock(" ".join(["place check", *named])):
         return _main(argv)
 

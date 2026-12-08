@@ -336,11 +336,11 @@ class Posed:
 
     @property
     def P(self) -> np.ndarray:
-        """The surface cloud in the world (computed when first asked)."""
-        if self._P is None:
-            mod, M = self._mod, self.M
-            self._P = mod.P.astype(float) @ M[:3, :3].T + M[:3, 3] if len(mod.cols) else np.zeros((0, 3))
-        return self._P
+        """The surface cloud in the world, made each time it is asked and never kept: every piece of a place stays
+        posed for the run (posed()), and keeping each one's world cloud as well held 3 GB of a Helstrom draft check's
+        5.4 (2026-12-08: 2,703 pieces posed; the models themselves 0.28 GB). The same arithmetic, so the same answer."""
+        mod, M = self._mod, self.M
+        return mod.P.astype(float) @ M[:3, :3].T + M[:3, 3] if len(mod.cols) else np.zeros((0, 3))
 
     @property
     def N(self) -> np.ndarray:

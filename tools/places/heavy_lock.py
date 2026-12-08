@@ -464,7 +464,7 @@ def heavy_main(verb: str):
     its own measured peak (Helstrom's draft is not a camp's)."""
     def deco(f):
         def main(argv=None, *a, **k):
-            args = [x for x in (sys.argv[1:] if argv is None else argv) if not str(x).startswith("-")]
+            args = [x for x in (sys.argv[1:] if argv is None else argv) if not str(x).startswith("-") and "/" not in str(x)]
             with heavy_lock(" ".join(["places", verb, *map(str, args[:2])])):
                 return f(argv, *a, **k)
         main.__wrapped__ = f

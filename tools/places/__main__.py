@@ -40,7 +40,7 @@ def main(argv: list[str]) -> int:
     try:
         if name in HEAVY_VERBS:   # a verb that loads a whole place runs inside the machine-wide memory admission
             from tools.places.heavy_lock import heavy_lock
-            with heavy_lock(" ".join(["places", name, *[a for a in argv[1:] if not a.startswith("-")][:2]])):
+            with heavy_lock(" ".join(["places", name, *[a for a in argv[1:] if not a.startswith("-") and "/" not in a][:2]])):
                 rc = int(mod.main(argv[1:]) or 0)
         else:
             rc = int(mod.main(argv[1:]) or 0)

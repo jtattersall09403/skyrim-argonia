@@ -276,3 +276,12 @@ def test_a_span_after_one_crossed_by_a_wall_still_reads_its_legs_by_the_ids_that
     rows = _ends(shape.joints([("bw", bw), ("d", deck)], [("bw", bw), ("w", wall), ("d", deck), ("r", rock)],
                               Flat(-1000), {"bw": "walk", "w": "house"}, walls={"w"}, held={"r", "w"}))
     assert [r["verdict"] for r in rows if r["span"] == "d"] == ["on its own legs"] * 2, rows
+
+
+def test_a_posed_pieces_world_cloud_is_made_when_asked_and_never_kept():
+    """2026-12-08: every posed piece kept its world cloud for the run, 3 GB of a Helstrom draft check's 5.4."""
+    import numpy as np
+    model = next(iter(FIX["meshes"]))
+    p = posed("a", model, (10, 20, 30), (0, 0, 45), 1.5)
+    a, b = p.P, p.P
+    assert np.array_equal(a, b) and a is not b and p._P is None
