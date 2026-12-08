@@ -446,3 +446,21 @@ def test_runs_of_an_earlier_memory_program_never_count_and_a_place_takes_its_own
     assert abs(HL.estimate(tmp_path, "places draft check helstrom") / HL.GB - 3.0) < 0.01   # the old 6.0 no longer counts
     assert abs(HL.estimate(tmp_path, "places draft check outpost-m11-m63") / HL.GB - 0.9) < 0.01  # an outpost, by outposts
     assert HL.place_class("tribal-camp-m2-m68") == "tribal-camp" and HL.place_class("helstrom") == "helstrom"
+
+
+def test_a_measurement_waiting_long_is_served_as_work(tmp_path):
+    """2026-12-08: main_check's draft warm (class 2) waited 2.8 hours behind class-1 work."""
+    lock = tmp_path / "locks" / "a.lock"
+    d = lock.parent / "a.pool"
+    d.mkdir(parents=True)
+    (d / "estimates.json").write_text(json.dumps({"big": [6.0], "small": [1.0]}))
+    env = {**_env(lock, 7), "ARGONIA_HEAVY_PRIORITY": "2", "ARGONIA_HEAVY_AGE_S": "1"}
+    holder = subprocess.Popen([sys.executable, "-c", "from tools.places.heavy_lock import heavy_lock\nimport time\n"
+                               "with heavy_lock('big'):\n    time.sleep(6)"], cwd=ROOT, env=_env(lock, 7))
+    time.sleep(1.5)
+    low = subprocess.Popen([sys.executable, "-c", "from tools.places.heavy_lock import heavy_lock\n"
+                            "with heavy_lock('small'):\n    pass"], cwd=ROOT, env=env)
+    time.sleep(4)
+    names = [p.name for p in (d / "queue").glob("*")] + [p.name for p in (d / "running").glob("*")]
+    holder.wait(30); low.wait(30)
+    assert low.returncode == 0 and not any(n.startswith("2-") for n in names), names

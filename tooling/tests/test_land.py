@@ -37,8 +37,9 @@ def setup(tmp):
 
 def stamp(lane):
     gd = Path(git(lane, "rev-parse", "--absolute-git-dir"))
-    patch = subprocess.run(f"git -C {lane} diff origin/main...HEAD | git patch-id --stable", shell=True,
-                           capture_output=True, text=True, env=ENV).stdout.split(" ")[0]
+    # the lane's own change exactly as the gate computes it (its ledgers left out)
+    patch = subprocess.run(["python3", "-c", "import sys; sys.path.insert(0, 'tooling'); import land_gate as G; "
+                            "print(G.patch_id('origin/main'))"], cwd=lane, capture_output=True, text=True, env=ENV).stdout.strip()
     (gd / "land-gate.json").write_text(json.dumps({"tree": git(lane, "rev-parse", "HEAD^{tree}"), "patch": patch,
                                                    "main": git(lane, "rev-parse", "origin/main"),
                                                    "inputs": git(lane, "diff", "--name-only", "origin/main...HEAD").split(), "at": "t"}))

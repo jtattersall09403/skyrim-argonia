@@ -77,6 +77,9 @@ def tests_for(paths: list[str]) -> list[str]:
         # a name shared by many modules (check, io, build) is the module only when the test imports it: the draft
         # check's check.py once picked every test_*_check.py (ten files, minutes) for a one-row change
         picked += [t for t in named if imports(t, m)]
+        # a test that runs the module as a file (copies it into a repo of its own, as test_land.py does land_gate.py)
+        picked += [t for t in pool if t not in named and f"{Path(m).name}" in (REPO / t).read_text(errors="ignore")
+                   and Path(m).parent.name in ("tooling",)]
     return list(dict.fromkeys(picked))[:MAX_TESTS]
 
 
@@ -88,7 +91,12 @@ LOGS = ("edits", "timelog.jsonl", "walk-faults.jsonl")
 def places_of(paths: list[str]) -> list[str]:
     if str(REPO) not in sys.path:
         sys.path.insert(0, str(REPO))
-    from tools.places.check import OWED_LISTS   # a built check's owed list: that check reads it, no draft check does
+    if not any(p.startswith("newworld/places/") for p in paths):
+        return []   # no place file: nothing to import (a tree without the place tools, as a test's own repo, lands too)
+    try:
+        from tools.places.check import OWED_LISTS   # a built check's owed list: that check reads it, no draft check does
+    except ImportError:   # a tree without the place tools has no built checks to owe lists to
+        OWED_LISTS = {}
     skip = set(LOGS) | set(OWED_LISTS.values())
     out = set()
     for p in paths:
@@ -404,7 +412,7 @@ def main(argv=None) -> int:
         ok = step("places' promises (quest text)", [_py(), "-m", "tools.places", "promises", "--quest-text"],
                   "a place's promise row says quest text that changed: python -m tools.places promises <place> --fill, "
                   "then judge and write each row by hand against the new words (place-story; consistency.md)")
-    if ok:   # every place's promises, about 3 s: any red the game-files check would show, shown at landing
+    if ok and (REPO / "tools/places/promises_all.py").exists():   # every place's promises, about 3 s
         main_faults = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia/state")) / "main-promise-faults.json"
         ok = step("every place's promises", [_py(), "-m", "tools.places.promises_all", "--new-against",
                                              str(main_faults)],

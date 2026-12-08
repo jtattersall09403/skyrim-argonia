@@ -47,6 +47,7 @@ LONG_LIVED = ("look daemon",)
 SETTLE_S = 300.0
 # when the head of the queue cannot fit, a job behind it that fits now runs, the smallest first; the head is passed
 # only this long (a first-class head: what the play machine waits on) before memory freed is kept for it alone
+AGE_S = float(os.environ.get("ARGONIA_HEAVY_AGE_S", "1200"))   # a measurement waiting this long is served as work
 PASS_HEAD_S = {"0": 120.0, "1": 600.0, "2": 600.0}
 UNMEASURED_GB = 5.5   # only when nothing at all has been measured on this machine yet
 MARGIN = 1.15         # over the median of a kind's last three measured peaks
@@ -392,6 +393,12 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
             with open(d / "admit.lock", "w") as m:
                 fcntl.flock(m, fcntl.LOCK_EX)
                 ticket.touch()   # this waiter is alive and runs this code: its ticket is fresh
+                # a measurement waiting longer than AGE_S is served as work, in its arrival order (main's own check
+                # after a landing waited 2.8 hours behind lanes' work, 2026-12-08)
+                if ticket.name.startswith("2-") and time.time() - t0 > AGE_S:
+                    aged = ticket.with_name("1-" + ticket.name[2:])
+                    ticket.rename(aged)
+                    ticket, name = aged, aged.name
                 # the head of the queue by class then arrival, among the waiters that keep their tickets fresh: a ticket
                 # untouched for STUCK_S belongs to older admission code (a lane's own worktree) that never admits it,
                 # and never holds up the machine; a later ticket never goes ahead of a fresh one
