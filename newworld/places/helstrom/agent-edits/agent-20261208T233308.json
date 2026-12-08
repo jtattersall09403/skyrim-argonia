@@ -1,0 +1,48 @@
+{
+ "save_id": "agent-20261208T233308",
+ "place_id": "helstrom",
+ "name": "doors re-seated in the surround they stand in: the shackle (a door-kind base) out of the safe house; the strongroom door's leaf at its maker's 1.032 in its frame",
+ "at": "2026-12-08T23:33:08Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "helstrom.8YF723PHB7C82MEN1F9TPGV1ZJ",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     8426.99,
+     -5762.45,
+     5648.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.032
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     8427.014,
+     -5761.178,
+     5645.384
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.032
+   },
+   "keep_arrival": true,
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T23:33:08Z"
+  }
+ ]
+}

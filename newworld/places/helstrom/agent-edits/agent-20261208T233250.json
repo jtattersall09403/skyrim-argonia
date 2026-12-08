@@ -1,0 +1,58 @@
+{
+ "save_id": "agent-20261208T233250",
+ "place_id": "helstrom",
+ "name": "the shackle (a door-kind base) out of the safe house; the strongroom door's leaf at its maker's 1.032 in its frame",
+ "at": "2026-12-08T23:32:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK154PLACE",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK154PLACE",
+    "base": "Skyrim.esm:06F791",
+    "kind": "door",
+    "pos": [
+     -6035.0,
+     20238.0,
+     14715.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "shackles cut from a freed worker's ankles, kept as the band keeps them",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T23:32:50Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "helstrom.8YF723PHB7C82MEN1F9TPGV1ZJ",
+   "call": "fault",
+   "before": {
+    "scale": 1.0
+   },
+   "after": {
+    "scale": 1.032
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T23:32:50Z"
+  }
+ ]
+}

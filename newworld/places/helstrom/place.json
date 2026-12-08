@@ -372,9 +372,9 @@
     "kind": "door",
     "space": "XeechLeelCouncilHouse",
     "pos": [
-     8426.99,
-     -5762.45,
-     5648.0
+     8427.01,
+     -5761.18,
+     5645.38
     ],
     "rot_z": 0.0,
     "need": 6,
@@ -399,7 +399,7 @@
     },
     "why": "the strongroom's iron door (Skyrim's Imperial iron door, ImpJailDoor02) in the hall's back wall, locked at Master (thieves.md:350), into a copy of Journey to Baan Malur's cellar of Imperial stone",
     "key": "13",
-    "scale": 1.0
+    "scale": 1.032
    },
    {
     "base": "Black Marsh.esm:1DE5DF",
@@ -4684,7 +4684,9 @@
   "agent-20261208T221434",
   "agent-20261208T221834",
   "agent-20261208T221918",
-  "agent-20261208T224320"
+  "agent-20261208T224320",
+  "agent-20261208T233250",
+  "agent-20261208T233308"
  ],
  "wholesale": {
   "offset": 180.0,
