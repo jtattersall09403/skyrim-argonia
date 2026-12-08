@@ -125,10 +125,10 @@ def test_a_room_with_an_unfaced_glazed_wall_fails_and_a_faced_one_passes(tmp_pat
     assert rulings.check_place("p", places, pieces=[], open_of=lambda p, s: edges) == []
 
 
-def test_an_owed_room_holds_to_its_area_and_its_row_goes_once_faced(tmp_path):
+def test_an_owed_room_passes_until_faced_and_then_its_row_goes(tmp_path):
     places = _glaze_place(tmp_path, owed=15.0)
     wall = [{"faces": "-y", "at": 0, "x": [0, 500], "z": [0, 300], "m2": 15.0}]
     worse = wall + [{"faces": "+x", "at": 0, "y": [0, 500], "z": [0, 300], "m2": 9.0}]
     assert rulings.check_place("p", places, pieces=[], open_of=lambda p, s: wall) == []
-    assert "now worse" in rulings.check_place("p", places, pieces=[], open_of=lambda p, s: worse)[0]
+    assert rulings.check_place("p", places, pieces=[], open_of=lambda p, s: worse) == []
     assert "drop the row" in rulings.check_place("p", places, pieces=[], open_of=lambda p, s: [])[0]

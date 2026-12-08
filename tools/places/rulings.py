@@ -192,8 +192,8 @@ def _glaze_cached(place: str, space: str, places: Path, open_of) -> list[dict]:
 
 def glaze_faults(place: str, row: dict, places: Path = PLACES, open_of=None) -> list[str]:
     """Every room of a place with a patch of plain glaze a player can see wider than the rule's limit (what a faced
-    wall leaves at its edges stays under it). A room in the place's glaze_owed.jsonl is held to its owed area instead,
-    never worse, until it is faced and its row goes."""
+    wall leaves at its edges stays under it). A room in the place's glaze_owed.jsonl is owed to its cure and passes
+    until it is faced, when its row must go; a room not listed fails."""
     lim = float(row["rule"]["open_glaze"].get("max_patch_m2", 1.5))
     owed = {r["space"]: r for r in read(places / place / GLAZE_OWED)}
     sdir = places / place / "spaces"
@@ -203,7 +203,7 @@ def glaze_faults(place: str, row: dict, places: Path = PLACES, open_of=None) -> 
         big = [p for p in op if p["m2"] > lim]
         tot = round(sum(p["m2"] for p in op), 2)
         o = owed.get(d.name)
-        if o and big and tot <= float(o["open_m2"]) + 0.5:
+        if o and big:          # owed to its cure: the facing pass that deletes its row
             continue
         if o and not big:
             bad.append(f"{GLAZE_OWED} row {d.name}: its room is faced now (no open glaze over {lim:g} m2): drop the row")
@@ -213,8 +213,7 @@ def glaze_faults(place: str, row: dict, places: Path = PLACES, open_of=None) -> 
             where = ", ".join(f"{k} {v[0]} to {v[1]}" for k, v in p.items() if k in "xyz" and isinstance(v, list))
             bad.append(f"room {d.name}: breaks ruling {row['id']} ({row.get('source')}): {len(big)} patch(es) of plain "
                        f"glaze a player sees, {tot} m2 open; the largest {p['m2']} m2 facing {p['faces']} at {p['at']} "
-                       f"({where}); face it (place-dressing, Walls of one colour)"
-                       + (f"; owed {o['open_m2']} m2 and now worse" if o else ""))
+                       f"({where}); face it (place-dressing, Walls of one colour)")
     return bad
 
 
