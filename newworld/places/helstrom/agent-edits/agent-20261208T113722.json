@@ -1,0 +1,83 @@
+{
+ "save_id": "agent-20261208T113722",
+ "place_id": "helstrom",
+ "name": "the Council strongroom's door: the manor's own plank door in the manor's own timber doorway, as its other door stands (owner 2026-12-08)",
+ "at": "2026-12-08T11:37:22Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "helstrom.8YF723PHB7C82MEN1F9TPGV1ZJ",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0163F0",
+    "pos": [
+     8300.0,
+     -5774.0,
+     5694.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "why": "the strongroom's iron door (Skyrim's Imperial iron door, ImpJailDoor02) in the hall's back wall, locked at Master (thieves.md:350), into a copy of Journey to Baan Malur's cellar of Imperial stone",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     8426.99,
+     -5762.45,
+     5707.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "why": "the strongroom's door: the manor's own plank door (MudHutLDoor02) in the manor's own timber doorway, as its other door stands, so the hall's back wall shows a door and not a grate on a blank wall (owner 2026-12-08: a building's doors are its maker's)",
+    "swapped_from": "Skyrim.esm:0163F0"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T11:37:22Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelCouncilHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.STRONGROOMDOORFRAME",
+    "base": "King of the Murkmire.esp:00AF44",
+    "kind": "static",
+    "pos": [
+     8415.59,
+     -5800.25,
+     5788.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.96,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the strongroom door's timber doorway, the manor's own MudHutDoorway02 as its other doors stand in it, so the leaf stands in an opening and not on a blank wall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T11:37:22Z"
+  }
+ ]
+}
