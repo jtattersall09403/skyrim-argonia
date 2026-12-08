@@ -56,3 +56,35 @@ def test_a_facing_turned_to_the_wall_hides_nothing(monkeypatch):
     monkeypatch.setattr(surfaces, "_shapes", lambda p, cat: iter(shapes[p["id"]]))
     pieces = [{"id": k, "model": "m", "lo": [0, 0, 0], "hi": [10, 400, 300]} for k in shapes]
     assert surfaces.open_glaze(pieces, {})[0]["m2"] >= 11
+
+
+def test_a_shape_is_posed_by_its_node_then_its_piece():
+    # a door leaf whose glb node carries a hinge offset of 100 along y: its triangles stand where the node puts them
+    import numpy as np
+
+    from tools.places.assets import glb
+    b = glb.Builder()
+    pos = b.accessor(np.array([[0, 0, 0], [10, 0, 0], [0, 0, 10]], float), "VEC3", minmax=True)
+    idx = b.accessor(np.array([0, 1, 2]), "SCALAR")
+    hinge = np.eye(4)
+    hinge[1, 3] = 100.0
+    b.node("leaf", hinge.T.ravel().tolist(), [{"attributes": {"POSITION": pos}, "indices": idx}])
+    j, buf = glb.read(b.glb())
+    piece = np.eye(4)
+    piece[0, 3] = 5000.0
+    (d, T), = list(surfaces._posed(j, buf, piece, {"leaf": "door_d.dds"}))
+    assert d == "door_d.dds" and np.allclose(T[0, :, 1], 100.0) and np.allclose(T[0, :, 0], [5000, 5010, 5000])
+
+
+def test_a_shape_is_read_with_its_base_s_own_texture_swap(monkeypatch):
+    # a partition whose base swaps its panels into the glaze: the swap is read by the base key, whatever the catalogue
+    # says of it, so the panels count as glaze
+    from tools.places import assets
+    seen = {}
+
+    def info(model, level, bounds, alt):
+        seen["alt"] = alt
+        return {}
+    monkeypatch.setattr(assets, "mesh_info", info)
+    list(surfaces._shapes({"model": "wall01.nif", "base": "K:122212", "m": [[1, 0, 0, 0]] * 4}, {"K:122212": {"key": "K:122212"}}))
+    assert seen["alt"] == "K:122212"

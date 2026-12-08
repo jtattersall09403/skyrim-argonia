@@ -146,12 +146,15 @@ def estimates(d: Path) -> dict:
 
 
 EXPECT: dict = {}   # kind -> the peak its caller expects of this run (GB), from the caller's own measures
+UNMEASURED: dict = {}   # kind -> a light sub-command's measured peak (GB), charged until the kind measures its own
 
 
 def estimate(d: Path, kind: str) -> float | None:
     """The kind's expected peak in bytes: the median of its last three measured runs and 15 %, never above the largest of the last five; else today's seed, else None.
     A caller that knows this run's own measured peak (a world rebuild: its largest stale stage's) gives it, and the larger
     of the two stands."""
+    if kind in UNMEASURED and not current_runs(estimates(d), strict=True).get(kind):
+        return UNMEASURED[kind] * GB
     if kind in EXPECT:
         own = _estimate(d, kind)
         return max(own or 0.0, EXPECT[kind] * GB)
@@ -662,14 +665,19 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
 
 
 
-def heavy_main(verb: str):
+def heavy_main(verb: str, expect: dict | None = None):
     """A heavy `python -m tools.places <verb>` entry point runs inside the admission whoever calls it (its command line,
     or another tool calling its main in process): its kind is the verb and the places it names, so each place keeps
-    its own measured peak (Helstrom's draft is not a camp's)."""
+    its own measured peak (Helstrom's draft is not a camp's). `expect`: a sub-command's measured peak in GB, charged
+    until the kind has its own measures (a light sub-command of a heavy verb is never charged the verb's peak)."""
     def deco(f):
         def main(argv=None, *a, **k):
             args = [x for x in (sys.argv[1:] if argv is None else argv) if not str(x).startswith("-") and "/" not in str(x)]
-            with heavy_lock(" ".join(["places", verb, *map(str, args[:2])])):
+            kind = " ".join(["places", verb, *map(str, args[:2])])
+            sub = args[1] if len(args) > 1 else None
+            if expect and sub in expect:
+                UNMEASURED[kind] = expect[sub]
+            with heavy_lock(kind):
                 return f(argv, *a, **k)
         main.__wrapped__ = f
         main.__doc__ = f.__doc__

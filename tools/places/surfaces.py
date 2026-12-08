@@ -46,21 +46,34 @@ def _shapes(p: dict, cat: dict):
     from tools.places import assets
     from tools.places.assets import glb
     b = cat.get(p.get("base") or "") or {}
-    meta = assets.mesh_info(p["model"], 0, b.get("bounds"), b["key"] if b.get("alt_tex") else None) or {}
+    # the base's own swap of the model's textures (a "Beige" partition draws its panels in the glaze) is read by
+    # its key always, as the studio draws it
+    meta = assets.mesh_info(p["model"], 0, b.get("bounds"), b.get("key") or p.get("base")) or {}
     path = meta.get("glb")
     if not path or not Path(path).exists():
         return
     diff = {m["shape"]: m.get("diffuse") or "" for m in meta.get("materials") or []}
     j, buf = glb.read(Path(path).read_bytes())
-    M = np.array(p["m"], float)
-    for mesh in j.get("meshes", []):
+    yield from _posed(j, buf, np.array(p["m"], float), diff)
+
+
+def _posed(j: dict, buf: bytes, M: np.ndarray, diff: dict):
+    """Each drawn shape of a glb, its vertices through its node's own matrix (a door's hinge, a shape's offset) and then
+    the piece's: a mesh no node draws is not drawn."""
+    from tools.places.assets import glb
+    for node in j.get("nodes", []):
+        if "mesh" not in node:
+            continue
+        mesh = j["meshes"][node["mesh"]]
         d = diff.get(mesh.get("name"))
         if d is None:
             continue
+        N = np.array(node["matrix"], float).reshape(4, 4).T if node.get("matrix") else np.eye(4)
+        W4 = M @ N
         for prim in mesh["primitives"]:
             P = glb.accessor(j, buf, prim["attributes"]["POSITION"]).astype(float)
             idx = glb.accessor(j, buf, prim["indices"]).reshape(-1, 3)
-            W = P @ M[:3, :3].T + M[:3, 3]
+            W = P @ W4[:3, :3].T + W4[:3, 3]
             yield d, W[idx]
 
 

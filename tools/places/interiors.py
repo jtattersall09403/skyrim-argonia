@@ -783,7 +783,7 @@ def surfaces_main(a) -> int:
     return 0
 
 
-@__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("interiors")
+@__import__("tools.places.heavy_lock", fromlist=["heavy_main"]).heavy_main("interiors", expect={"surfaces": 1.0})   # surfaces: 0.8 GB measured for all of Helstrom
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places interiors")
     ap.add_argument("place")

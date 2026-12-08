@@ -164,7 +164,7 @@ def room_open_glaze(place: str, space: str) -> list[dict]:
         if not p.get("model") or not surfaces._structural(p):
             continue
         b = sc.bases.get(p.get("base") or "") or {}
-        meta = assets.mesh_info(p["model"], 0, b.get("bounds"), b["key"] if b.get("alt_tex") else None) or {}
+        meta = assets.mesh_info(p["model"], 0, b.get("bounds"), b.get("key") or p.get("base")) or {}
         if any(surfaces.GLAZE.search(m.get("diffuse") or "") for m in meta.get("materials") or []):
             return surfaces.open_glaze(sc.pieces, sc.bases)
     return []

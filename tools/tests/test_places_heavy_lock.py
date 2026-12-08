@@ -674,3 +674,15 @@ def test_a_background_step_waits_as_work_after_its_bound(tmp_path):
     names = [p.name for p in (d / "queue").glob("*")] + [p.name for p in (d / "running").glob("*")]
     holder.wait(30); bg.wait(30)
     assert bg.returncode == 0 and not any(n.startswith("3-") for n in names), names
+
+
+def test_a_light_sub_command_is_charged_its_measure_until_its_kind_has_runs(tmp_path, monkeypatch):
+    """2026-12-08: `interiors <place> surfaces` (0.8 GB measured) queued at the interiors verb's 7.3 GB, more than the
+    machine can ever give."""
+    from tools.places import heavy_lock as HL
+    HL.record(tmp_path, "places interiors helstrom", 7.3 * HL.GB)
+    kind = "places interiors helstrom surfaces"
+    monkeypatch.setitem(HL.UNMEASURED, kind, 1.0)
+    assert abs(HL.estimate(tmp_path, kind) / HL.GB - 1.0) < 0.01
+    HL.record(tmp_path, kind, 0.6 * HL.GB)
+    assert abs(HL.estimate(tmp_path, kind) / HL.GB - 0.6) < 0.01       # its own runs once it has them
