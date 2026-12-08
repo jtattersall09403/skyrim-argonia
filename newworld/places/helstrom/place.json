@@ -3648,6 +3648,22 @@
      "helstrom.SIGNWARDENS1ROD"
     ],
     "why": "the Wardens' banner rod, let into its pole on open ground 2,500 units from the Hist's trunk, under the far edge of its crown; the outline shared is the crown's, overhead"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.1TS7A5V3QWCH5CNQ90WDJE5874",
+     "helstrom.58A9FSWFKT7PG833QGNKH9A6AF",
+     "helstrom.5JTQ5FPWGNNAYJ2TJ5XZNT5H26",
+     "helstrom.7GVCZB56TBJC683HT92Z03T7RT",
+     "helstrom.BV38VWG4CT14SYRVG42CHRYFP2",
+     "helstrom.C5ERQGNG5JT9XZYQATVVRZ2QEY",
+     "helstrom.CSQRG2ANC6DDW2S7SPG3EKJ4ZN",
+     "helstrom.JMJN4SBHFB65J8HBCVPK9P5PC2",
+     "helstrom.MVK3WWE2X046Y8B82GA7986EWG",
+     "helstrom.Y9TQ5C9ZZBRRM3HH0Z1PQ2A36D"
+    ],
+    "why": "its maker's leaf at its maker's scale: the leaf its frame's source sets, at the source's scale ratio to that frame (the round dome-tower door 1.5692 in its 1.02 arch, the dwelling doors 0.7192 and 1.429, the Market Cave door 1.4 as its cave mouth is); the owner's ruling puts every carried building's door back as its maker set it (2026-12-08), and the game draws a door at any scale"
    }
   ],
   "accepted_faults": [
