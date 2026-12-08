@@ -194,6 +194,17 @@ def test_a_source_leaf_as_it_ships_is_never_ours_to_cure(monkeypatch):
     assert found(refs) == ""
 
 
+def test_the_source_is_read_from_the_side_ours_is_read_from(monkeypatch):
+    refs = [door("round"), piece("h1", "house", "building"), piece("f1", "floor")]
+    refs[0]["src"] = "S:1"
+    src = [dict(r, id="S:1") if r is refs[0] else r for r in refs]
+    monkeypatch.setattr(doors, "_src_index", lambda b=None: {"S:1": ("src.x", "exterior")})
+    monkeypatch.setattr(doors, "_source_space", lambda bid, sp, b=None: (src, BASES, None))
+    for side in (1.0, -1.0):
+        sm, _ = doors.source_reading(refs[0], None, side)
+        assert sm["_pose"]["out"] == side
+
+
 # ---------- the sources' pairing, the empty frame, restoring the frame's own leaf ----------
 
 def test_a_frame_its_sources_fill_takes_their_leaf_at_their_offset_and_ratio(monkeypatch):

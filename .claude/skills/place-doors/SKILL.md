@@ -158,7 +158,10 @@ A leaf at the one scale its sources set it at (a Xanmeer's or a keep's great doo
 not to a town door's. A leaf standing on a wall (a door at the back of a porch or a vestibule, its back on the wall over much of its
 face) is judged against that wall: the wall behind it, however it slopes away, is no gap; only a hole through is.
 A finding the source's own door shows the same, carried as shipped (same leaf, same frame, same offset and ratio),
-is the source's arrangement and is not ours to cure. A door that reads right from the street though the check
+is the source's arrangement and is not ours to cure. The check knows a carried door by its row's `src` (the
+source ref's id); a carried door whose row lost it (a room's door re-added, a unit moved whole) gets it back by
+hand, from the source bundle's ref at the same offset from its building, and the check reads the source from the
+side ours is read from. A door that reads right from the street though the check
 names it (a second source's own leaf in its own frame, at that source's offsets) is accepted after looking, with
 the still it was judged from: `python -m tools.places accept <place> --check doorfit --ids <door> --why "<what was
 seen>" --still <png>`; the draft check reads those rows itself and fails one that names no finding. A door that an open fault row of the place's walk, or an open
