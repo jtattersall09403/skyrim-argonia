@@ -54,6 +54,8 @@ The owner's standing rulings about a place are rows of its `rulings.jsonl`, besi
 pass, whatever the brief says, and again before every hand-back. The look verbs that add, duplicate or swap a piece
 answer with the rulings it breaks or touches (`rulings` in the answer): a line marked BREAKS is undone or changed at
 once, never handed back. The draft check and the build's `rulings` check fail on any piece that breaks a machine rule.
+A row is `{id, words, source, touches}`; its `rule` field, where one is given, is the machine rule itself (an object the
+check reads), never prose: what a ruling means in words goes in `means`.
 
 | Step | What | Skill |
 |---|---|---|
