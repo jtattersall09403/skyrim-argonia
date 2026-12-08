@@ -15,7 +15,9 @@ static class QuestStarts
         var mods = a.Select(p => (ISkyrimModGetter)SkyrimMod.CreateFromBinaryOverlay(p, SkyrimRelease.SkyrimSE, Survey.NoStrings)).ToList();
         var esp = mods[0];
         var order = mods.Skip(1).Append(esp).ToList();
-        var placed = new HashSet<FormKey>();
+        // the player (000014, PlayerRef) is the engine's own reference, in no plugin's records, and always fills a
+        // forced alias (a timer's alias on the player, ARG_AliasEffects)
+        var placed = new HashSet<FormKey> { QuestForm.Player };
         var disabled = new Dictionary<FormKey, string>();
         var persistent = new HashSet<FormKey>();   // a forced ref must be persistent: a temporary one exists only while its cell is loaded   // the winning record: initially disabled, or under an enable parent
         var placedBases = new HashSet<FormKey>();
