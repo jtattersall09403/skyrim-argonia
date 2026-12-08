@@ -1,0 +1,145 @@
+{
+ "save_id": "agent-20261208T041645",
+ "place_id": "helstrom",
+ "name": "doors: the source's own leaf (MudHutLDoor02) back in its MudHutDoorway02B frame at the sources' offset, turn and ratio, re-pointed to the home's room (restoredoor's pose; F057)",
+ "at": "2026-12-08T04:16:45Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.2SF3W82D9VQGKQN0WTNN1F1EQK",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -64996.351,
+     54208.683,
+     162.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.433
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -64992.157,
+     54208.856,
+     158.782
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.433
+    ],
+    "scale": 1.1087,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T04:16:45Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.9TYZ8CS88C0JHGPEF4SJDRJJCS",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -79041.936,
+     73781.344,
+     130.703
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.6068
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -79046.143,
+     73781.31,
+     126.721
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.6068
+    ],
+    "scale": 1.1087,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T04:16:45Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.KRFMGHRBE44WZEW2AACHM18WXD",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -75042.392,
+     68940.828,
+     219.813
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.72361
+    ],
+    "scale": 1.02,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -75039.313,
+     68943.691,
+     215.835
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.72361
+    ],
+    "scale": 1.1087,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T04:16:45Z"
+  }
+ ]
+}

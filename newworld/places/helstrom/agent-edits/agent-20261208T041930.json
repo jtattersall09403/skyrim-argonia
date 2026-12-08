@@ -1,0 +1,84 @@
+{
+ "save_id": "agent-20261208T041930",
+ "place_id": "helstrom",
+ "name": "doors: Here There Be Monsters - Curse of Cipactli.esp:029F67 seated with its frame on the floor and the wall's face (seatdoor's move [np.float64(6.8), np.float64(-4.2), 2.8]; F044)",
+ "at": "2026-12-08T04:19:30Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "ECN2Trappers",
+   "id": "helstrom.H7S0NFH0AFV4BRDJVR3ZJ1RYCV",
+   "before": {
+    "pos": [
+     -172,
+     100,
+     4
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "seat": null
+   },
+   "after": {
+    "pos": [
+     -165.17,
+     95.83,
+     6.8
+    ],
+    "rot": [
+     0,
+     0,
+     5.2359877
+    ],
+    "seat": null
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T04:19:30Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "ECN2Trappers",
+   "id": "helstrom.RPECN2002",
+   "before": {
+    "pos": [
+     -138.5,
+     68.0,
+     88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23599
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -131.67,
+     63.83,
+     90.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     5.23599
+    ],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T04:19:30Z"
+  }
+ ]
+}

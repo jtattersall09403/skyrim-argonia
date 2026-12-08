@@ -344,8 +344,8 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -64996.35,
-     54208.68
+     -64992.16,
+     54208.86
     ],
     "rot_z": 1.433,
     "on": "helstrom.AM9WF1VR5PD1MJ3VWS1DMZYNC4",
@@ -364,7 +364,7 @@
     },
     "why": "the council house's back door, outside, in the house's back wall towards the wardens' quarters, locked at Expert (thieves.md:350)",
     "key": "12",
-    "scale": 1.02
+    "scale": 1.1087
    },
    {
     "base": "Skyrim.esm:0163F0",
@@ -372,8 +372,8 @@
     "space": "XeechLeelCouncilHouse",
     "pos": [
      8300.0,
-     -5790.0,
-     5648.0
+     -5774.0,
+     5694.8
     ],
     "rot_z": 0.0,
     "need": 6,
@@ -680,11 +680,11 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -75042.39,
-     68940.83
+     -75039.31,
+     68943.69
     ],
     "rot_z": 0.72361,
-    "scale": 1.02,
+    "scale": 1.1087,
     "dz": 0.0,
     "tier": "AGENT_INVENTED",
     "room": {
@@ -1583,11 +1583,11 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -79041.94,
-     73781.34
+     -79046.14,
+     73781.31
     ],
     "rot_z": 4.6068,
-    "scale": 1.02,
+    "scale": 1.1087,
     "on": "helstrom.KJ4DW42808037NNRSSCCQS2JRW",
     "dz": 0.0,
     "name": "The Raftwrights' Tower",
@@ -4584,7 +4584,13 @@
   "agent-20261208T011749",
   "agent-20261208T011913",
   "agent-20261208T011914",
-  "agent-20261208T040032"
+  "agent-20261208T040032",
+  "agent-20261208T041645",
+  "agent-20261208T041802",
+  "agent-20261208T041830",
+  "agent-20261208T041930",
+  "agent-20261208T041938",
+  "agent-20261208T041947"
  ],
  "wholesale": {
   "offset": 180.0,

@@ -1,0 +1,48 @@
+{
+ "save_id": "agent-20261208T041802",
+ "place_id": "helstrom",
+ "name": "doors: helstrom.8YF723PHB7C82MEN1F9TPGV1ZJ seated with its frame on the floor and the wall's face (seatdoor's move [0, 16, 46.8]; F044)",
+ "at": "2026-12-08T04:18:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "helstrom.8YF723PHB7C82MEN1F9TPGV1ZJ",
+   "before": {
+    "pos": [
+     8300.0,
+     -5790.0,
+     5648.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8300.0,
+     -5774.0,
+     5694.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T04:18:02Z"
+  }
+ ]
+}
