@@ -848,3 +848,5 @@
 {"t": "pass", "at": 1796637053.27, "edge": "end", "what": "undo bdb4b0e3d: the hold door back at the source's upper-deck door (reachable by the shell's stair 1BEC45)", "pass": "p1796636797"}
 {"t": "pass", "at": 1796646142.54, "edge": "start", "what": "machine turn: settings page, outposts' in-game lists", "id": "p1796646142", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof3", "branch": "lane/pg-proof3"}
 {"t": "pass", "at": 1796648627.04, "edge": "end", "what": "machine turn: settings page, outposts' in-game lists", "pass": "p1796646142"}
+{"t": "pass", "at": 1796729908.73, "edge": "start", "what": "set: open fault rows, owed rows, swarm and calm life (logged at the set's close; work ran 08:40-11:45 UTC without an open pass)", "id": "p1796729908", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof3", "branch": "lane/pg-proof3"}
+{"t": "pass", "at": 1796729908.86, "edge": "end", "what": "set: open fault rows, owed rows, swarm and calm life (logged at the set's close; work ran 08:40-11:45 UTC without an open pass)", "pass": "p1796729908"}

@@ -44,3 +44,7 @@ scenes 0 never; people, services, jail (lock list, arrest talk), stock, doors, r
   on the deck: neither is in the very first sight from this mat. Cured.
 - 12-07: the hold's way out is the source's upper-deck door 1BECCD (2925,3852,7256), reached from the bunk by the stair
   built into the shell (1BEC45). bdb4b0e3d moved it to 1C9449 (the Murkwood entrance) on a false 'no stair'; undone.
+- 12-08: F019 cured: the barge's hold door (7RAHXH) is BM&V's own at its maker's offset to the hull; its row names its
+  source 1BEAD6 and the door check reads the source from our side (its headroom 100 is the maker's). Owed rows cured:
+  hold banner rehung on the partition wall, road verges and the hut door's apron dressed; two sacks' and the sign
+  piling's scales accepted with stills. Draft check PASS; torchbugs and calm life clean.

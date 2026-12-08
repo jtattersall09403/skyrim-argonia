@@ -934,3 +934,5 @@
 {"t": "pass", "at": 1796636118.86, "edge": "end", "what": "four failed cures: cage collision, Sesk's package, away marker", "pass": "p1796633095"}
 {"t": "pass", "at": 1796659884.11, "edge": "start", "what": "machine: talk seen, tribal camp and Jal-Veesa", "id": "p1796659884", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof3", "branch": "lane/pg-proof3"}
 {"t": "pass", "at": 1796662149.13, "edge": "end", "what": "machine: talk seen, tribal camp and Jal-Veesa", "pass": "p1796659884"}
+{"t": "pass", "at": 1796729908.45, "edge": "start", "what": "set: open fault rows, owed rows, swarm and calm life (logged at the set's close; work ran 08:40-11:45 UTC without an open pass)", "id": "p1796729908", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof3", "branch": "lane/pg-proof3"}
+{"t": "pass", "at": 1796729908.57, "edge": "end", "what": "set: open fault rows, owed rows, swarm and calm life (logged at the set's close; work ran 08:40-11:45 UTC without an open pass)", "pass": "p1796729908"}
