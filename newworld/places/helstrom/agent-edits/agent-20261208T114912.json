@@ -1,0 +1,354 @@
+{
+ "save_id": "agent-20261208T114912",
+ "place_id": "helstrom",
+ "name": "the Xanmeer hall: each brazier up on the banners' own floor beside its pole, so its fire lights the cloth",
+ "at": "2026-12-08T11:49:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK117PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16500.0,
+     2850.0,
+     -194.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "King of the Murkmire.esp:84061E",
+     "dz": 77.2
+    }
+   },
+   "after": {
+    "pos": [
+     16560.0,
+     2800.0,
+     -39.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "King of the Murkmire.esp:84061E",
+     "dz": 232.5
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T11:49:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK117PLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16500.0,
+     2852.3,
+     -62.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     16560.0,
+     2802.3,
+     92.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T11:49:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK118PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16500.0,
+     2850.0,
+     -40.79
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "King of the Murkmire.esp:840617",
+     "dz": -8.79
+    }
+   },
+   "after": {
+    "pos": [
+     16560.0,
+     2800.0,
+     114.51
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "King of the Murkmire.esp:840617",
+     "dz": 146.51
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T11:49:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK118PLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16497.5,
+     2850.1,
+     7.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     16557.5,
+     2800.1,
+     163.01
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T11:49:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK119PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16500.0,
+     2140.0,
+     -194.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "King of the Murkmire.esp:84061D",
+     "dz": 77.24
+    }
+   },
+   "after": {
+    "pos": [
+     16560.0,
+     2180.0,
+     -38.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "King of the Murkmire.esp:84061D",
+     "dz": 233.54
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T11:49:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK119PLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16500.0,
+     2142.3,
+     -62.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     16560.0,
+     2182.3,
+     93.54
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-08T11:49:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK120PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16500.0,
+     2140.0,
+     -40.78
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "King of the Murkmire.esp:840619",
+     "dz": -8.78
+    }
+   },
+   "after": {
+    "pos": [
+     16560.0,
+     2180.0,
+     115.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "on",
+     "on": "King of the Murkmire.esp:840619",
+     "dz": 147.52
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-08T11:49:12Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HelstromXanmeer",
+   "id": "helstrom.LOOK120PLACEL",
+   "call": "fault",
+   "before": {
+    "pos": [
+     16497.5,
+     2140.1,
+     7.72
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     16557.5,
+     2180.1,
+     164.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-08T11:49:12Z"
+  }
+ ]
+}
