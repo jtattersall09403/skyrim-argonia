@@ -47,5 +47,4 @@
   yard 8 to 14 under the sill, not to it.
 - Before landing exterior changes, run tooling/check_my_place.sh helstrom; end the time log pass first.
 - Look calls with negative coordinates: options first, positionals after `--`; `look stop` has no place argument.
-## Judged in game (owner)
-- Local map: every trader's door and every hall shows its name on its marker; no street name signs.
+- Owner, judged in game: every trader's door and hall shows its name on the local map; no street name signs.
