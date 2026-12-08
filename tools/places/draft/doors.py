@@ -575,11 +575,19 @@ def pairs(bundles: Path | None = None) -> dict:
         out.setdefault(fb, []).append({"leaf": a["leaf"], "off": np.median(np.array(a["offs"]), 0).round(1).tolist(),
                                        "dyaw": float(np.median(a["dyaw"])), "ratio": round(float(np.median(a["ratio"])), 3),
                                        "n": len(a["offs"]), "srcs": a["srcs"], "nordic": a["nordic"]})
-    for v in out.values():
-        v.sort(key=lambda p: -p["n"])
+    for v in out.values():   # a mod other than Black Marsh & Valenwood first, where one uses the piece (owner, 2026-12-08)
+        v.sort(key=lambda p: (all(is_bmv(k) for k in p["srcs"]), -p["n"]))
     _PAIRS[key] = out
     return out
 
+
+
+BMV = ("Black Marsh.esm", "Black Marsh North.esp", "Valenwood.esp")
+
+
+def is_bmv(form: str) -> bool:
+    """A form of Black Marsh & Valenwood: its pairings are followed only where no other mod uses the piece."""
+    return str(form).split(":", 1)[0] in BMV
 
 _PAIRS: dict = {}
 

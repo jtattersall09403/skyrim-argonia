@@ -399,3 +399,13 @@ def test_reach_starts_a_door_at_its_real_link_not_its_nearest_triangle():
            "_reach_refs": {"rd": {"fk": "D", "door": {"to_space": "exterior"}}}}
     assert reach.door_link(ctx, "rd") == ("n", 3)
     assert reach.door_link(ctx, "1,2,3") is None
+
+
+def test_a_frames_maker_is_another_mod_before_black_marsh(monkeypatch):
+    """Owner, 2026-12-08: where a piece is used in a mod other than Black Marsh & Valenwood, that mod's pairing is the
+    model; Black Marsh & Valenwood's only where no other mod uses it."""
+    ps = {"arch": [{"leaf": "bmv", "off": [0.0, 0.0, 0.0], "dyaw": 0.0, "ratio": 1.0, "n": 9, "srcs": {"Black Marsh.esm:1": "x"}},
+                   {"leaf": "other", "off": [0.0, 0.0, 0.0], "dyaw": 0.0, "ratio": 1.0, "n": 2, "srcs": {"Other.esp:1": "y"}}]}
+    for v in ps.values():
+        v.sort(key=lambda p: (all(doors.is_bmv(k) for k in p["srcs"]), -p["n"]))
+    assert doors.source_leaf(piece("a", "arch"), ps)["base"] == "other"
