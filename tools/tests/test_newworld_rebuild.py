@@ -1319,15 +1319,46 @@ def test_the_small_worlds_cut_reads_what_no_stage_of_it_makes_as_absent(tmp_path
 
 
 def test_a_run_waits_its_turn_rather_than_refusing(monkeypatch, tmp_path):
-    """A place job running, then the tree behind: the run waits, levels the tree, and goes on."""
+    """A place job running, then a file the run reads not origin's: the run waits, levels the tree, and goes on."""
     seen = iter([["123: python -m tools.places build x"], [], []])
     monkeypatch.setattr(R, "others_running", lambda: next(seen))
-    behind = iter(["2", "0"])
-    monkeypatch.setattr(R, "_git", lambda repo, *a: type("G", (), {"returncode": 0, "stdout": next(behind) if a[0] == "rev-list" else ""})())
+    monkeypatch.setattr(R, "_git", lambda repo, *a: type("G", (), {"returncode": 0, "stdout": ""})())
+    stale = iter([["tools/newworld/esm.py"], []])
+    monkeypatch.setattr(R, "differ", lambda tree, todo=None: next(stale))
     levelled = []
     tree = type("T", (), {"repo": tmp_path})()
     R.wait_turn(tree, poll=0.0, level=lambda: levelled.append(1))
     assert levelled == [1]
+
+
+def test_a_run_never_waits_while_it_holds_the_world(monkeypatch, tmp_path):
+    monkeypatch.setattr(R, "WORLD_HELD", [True])
+    with pytest.raises(AssertionError):
+        R.wait_turn(type("T", (), {"repo": tmp_path})(), poll=0.0)
+
+
+def test_the_world_lock_is_given_back_when_its_readers_do_not_end(tmp_path, monkeypatch):
+    from tools.newworld import worldlock
+    monkeypatch.setenv("ARGONIA_WORLD_LOCK_DIR", str(tmp_path))
+    monkeypatch.delenv(worldlock.MARK, raising=False)
+    import fcntl
+    reader = open(tmp_path / "world.lock", "a+")
+    fcntl.flock(reader, fcntl.LOCK_SH)
+    with pytest.raises(TimeoutError):
+        with worldlock.write(timeout=1.0):
+            pass
+    fcntl.flock(reader, fcntl.LOCK_UN)
+    with worldlock.write(timeout=1.0):     # the gate was given back with it
+        pass
+
+
+def test_only_the_files_the_run_reads_must_be_origins(monkeypatch):
+    calls = []
+    monkeypatch.setattr(R, "_git", lambda repo, *a: calls.append(a) or type("G", (), {"returncode": 0, "stdout": "tools/x.py\n"})())
+    st = type("S", (), {"reads": ("src:tools/x.py#a", "out:newworld/y", "db:cell"), "check_reads": ()})()
+    tree = type("T", (), {"repo": None, "by_name": {"esm": st}, "stages": [type("N", (), {"name": "esm"})()]})()
+    assert R.differ(tree, ["esm"]) == ["tools/x.py"]
+    assert calls[0][:3] == ("diff", "--name-only", "origin/main") and ":(glob)tools/x.py" in calls[0]
 
 
 def test_a_place_job_is_not_waited_for_while_the_run_holds_the_world(monkeypatch):

@@ -65,8 +65,9 @@ def read(who: str = "reader"):
 
 
 @contextmanager
-def write(who: str = "world rebuild"):
-    """Hold the world alone: no new reader joins, the readers reading finish first."""
+def write(who: str = "world rebuild", timeout: float | None = None):
+    """Hold the world alone: no new reader joins, the readers reading finish first. With `timeout`, give up (raise
+    TimeoutError, the gate let go) when the readers have not ended within that many seconds."""
     d = lock_dir()
     gate = open(d / "world.gate", "a+")
     world = open(d / "world.lock", "a+")
@@ -76,7 +77,16 @@ def write(who: str = "world rebuild"):
             fcntl.flock(world, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             _say(f"{who} waits for the readers reading the world to end (the shared test, place builds and checks)")
-            fcntl.flock(world, fcntl.LOCK_EX)
+            end = None if timeout is None else time.time() + timeout
+            while True:
+                try:
+                    fcntl.flock(world, fcntl.LOCK_EX | (fcntl.LOCK_NB if end else 0))
+                    break
+                except BlockingIOError:
+                    if time.time() >= end:
+                        _say(f"{who} gives the world back: its readers did not end within {timeout:.0f} s")
+                        raise TimeoutError("the world's readers did not end") from None
+                    time.sleep(1.0)
         (d / "world.writer").write_text(f"{os.getpid()} {who} {time.strftime('%H:%M:%S')}\n")
         _say(f"{who} holds the world")
         try:

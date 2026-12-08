@@ -294,12 +294,15 @@ Then the full run:
   and the memory, and that every stale stage's tool starts; `run` runs it first and starts nothing if it is red.
 - Before a run that reaches a long stage (`navmesh`, `esm`), clear what can be cleared first: `make check`, and
   the navmesh's fast test for a change to the placement or the navmesh ([checks.md](checks.md)).
-- The run waits its turn and never refuses for it: while a place build, finalise or check runs it waits for it to
-  end, a main tree behind `origin/main` is levelled by `tooling/level_main.sh`, and the heavy lock admits it when its
-  largest stale stage's measured peak fits. It holds the world lock (`tools/newworld/worldlock.py`) from before it waits
-  its turn to its end, so no new reader starts while it waits: the shared test's pass and every place build or check read the world under that lock
-  shared, so the world's outputs change only between their runs and switch in together. The places stood on the old
-  world are then brought level (section 7, step 5) before anything else reads them.
+- The run waits its turn and never refuses for it, and never waits while it holds the world. First, holding
+  nothing: it waits while a place build, finalise or check runs, and while a file its stale stages read is not
+  `origin/main`'s (the main tree levelled by `tooling/level_main.sh`; the rest of the tree, a ledger line or another
+  lane's work, is no concern of it); then its preflight; then the heavy lock admits it when its largest stale stage's
+  measured peak fits. Only then does it take the world lock (`tools/newworld/worldlock.py`), and only if the world's
+  readers end within two minutes, else it gives the lock back and takes its turn again; held, it checks once more that
+  its files are `origin/main`'s and gives it back if not. The shared test's pass and every place build or check read
+  the world under that lock shared, so the world's outputs change only between their runs and switch in together. The
+  places stood on the old world are then brought level (section 7, step 5) before anything else reads them.
 - The run starts each stale stage as soon as the stages it reads from are done, side by side where the machine's
   memory allows. Every cheap check (the needs, the relief rows, the teleports' landings, the placement check, the
   edits' check, the patches' check) is green before the navmesh starts, and the read-back of the written file is

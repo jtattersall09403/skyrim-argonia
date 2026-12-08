@@ -1233,8 +1233,9 @@ def preflight(tree: Tree, rows: list[dict]) -> list[tuple[str, bool, str]]:
     if f.returncode:
         out.append(("the tree is level with origin/main", False, "git fetch origin main failed: " + f.stderr.strip()[:120]))
     else:
-        behind = _git(tree.repo, "rev-list", "--count", "HEAD..origin/main").stdout.strip()
-        out.append(("the tree is level with origin/main", behind == "0", "" if behind == "0" else f"{behind} commits behind: git pull --rebase"))
+        stale_reads = differ(tree, [s.name for s in stale])
+        out.append(("every file the run reads is origin/main's", not stale_reads,
+                    "" if not stale_reads else f"{len(stale_reads)} differ: {', '.join(stale_reads[:3])} (tooling/level_main.sh)"))
     busy = others_running()
     out.append(("no other rebuild, place build, studio finalise or stage tool is running", not busy, "; ".join(busy[:3])))
     # inputs
@@ -1715,31 +1716,45 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
     if held:
         print(held, file=sys.stderr)
         return 2
-    world = held_world(tree)
+    need = max((tree.by_name[n].gb for n in todo), default=0.0)
+    pre_rows = [r for r in rows if not patch or r["stage"] in todo or r["state"] in ("base", "broken")]
+    done = None
     try:
-        world.__enter__()    # before its turn: no new reader of the world starts while the run waits for one
-        if check_first:
-            for _ in range(TURN_TRIES):
+        for _ in range(TURN_TRIES):
+            # every wait comes before the world lock: the turn (other jobs, the files the run reads at origin's), the
+            # preflight, the memory; the lock is taken only when it frees within WORLD_TRY_S, and given back if a
+            # precondition no longer holds once it is held. Nothing waits while the world is held.
+            if check_first:
                 if tree.stages is STAGES:
-                    wait_turn(tree)
+                    wait_turn(tree, todo=todo)
                 print("preflight")
-                pre = preflight(tree, [r for r in rows if not patch or r["stage"] in todo or r["state"] in ("base", "broken")])
-                if print_preflight(pre):
-                    break
-                # a job that began between the turn and the preflight, or a landing that moved main: wait again
-                if tree.stages is not STAGES or any(not ok and what not in TURN_ROWS for what, ok, _ in pre):
-                    print("preflight red: nothing was run")
-                    return 2
-            else:
-                print("preflight red: nothing was run (no turn came)")
-                return 2
-        need = max((tree.by_name[n].gb for n in todo), default=0.0)
-        with admitted(tree, need):
-            budget = budget_gb if budget_gb is not None else max(mem_available_gb() - RESERVE_GB, need, 1.0)
-            print(f"run: {len(todo)} stages ({', '.join(n for n in names if n in todo)}); side by side within {budget:.1f} GB")
-            done = Run(tree, todo, budget).go(force)
+                pre = preflight(tree, pre_rows)
+                if not print_preflight(pre):
+                    # a job that began between the turn and the preflight, or a landing that moved main: wait again
+                    if tree.stages is not STAGES or any(not ok and what not in TURN_ROWS for what, ok, _ in pre):
+                        print("preflight red: nothing was run")
+                        return 2
+                    continue
+            with admitted(tree, need):
+                try:
+                    world = held_world(tree, timeout=WORLD_TRY_S)
+                    world.__enter__()
+                except TimeoutError:
+                    continue
+                try:
+                    if check_first and tree.stages is STAGES and differ(tree, todo):
+                        print("turn: main moved under the run's files as it took the world: the world given back, its turn again")
+                        continue
+                    budget = budget_gb if budget_gb is not None else max(mem_available_gb() - RESERVE_GB, need, 1.0)
+                    print(f"run: {len(todo)} stages ({', '.join(n for n in names if n in todo)}); side by side within {budget:.1f} GB")
+                    done = Run(tree, todo, budget).go(force)
+                finally:
+                    world.__exit__(None, None, None)
+            break
+        else:
+            print("preflight red: nothing was run (no turn came)")
+            return 2
     finally:
-        world.__exit__(None, None, None)
         pidf.unlink(missing_ok=True)
         tree.save_cache()
     doc = summary(tree, rows, done)
@@ -1751,37 +1766,52 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
 
 TURN_POLL_S = 10.0
 TURN_TRIES = 30          # turns a run takes before it gives up: each ended by a job that began in the gap
-TURN_ROWS = ("the tree is level with origin/main", "no other rebuild, place build, studio finalise or stage tool is running")
+TURN_ROWS = ("every file the run reads is origin/main's", "no other rebuild, place build, studio finalise or stage tool is running")
 
 
-def wait_turn(tree: Tree, poll: float = TURN_POLL_S, level=None) -> None:
-    """Before the preflight, wait for the run's turn rather than refuse it: while a place build, finalise, check or
-    stage tool runs (others_running) the run waits for it to end, and while the main tree is behind origin/main it is
-    brought level by its own tool (tooling/level_main.sh) between those jobs. What it waits for is printed when it
-    changes."""
+def differ(tree: Tree, todo: list | None = None) -> list[str]:
+    """The files the run's stale stages read (their `src:` reads, code among them) that are not origin/main's in the
+    main tree: committed there and not pulled, or changed and not committed. The run builds what origin/main holds;
+    the rest of the tree (a ledger line, another lane's work) is no concern of it."""
+    names = todo if todo is not None else [s.name for s in tree.stages]
+    globs = sorted({r[4:].partition("#")[0] for n in names if n in tree.by_name
+                    for r in (*tree.by_name[n].reads, *tree.by_name[n].check_reads) if r.startswith("src:")})
+    if not globs:
+        return []
+    got = _git(tree.repo, "diff", "--name-only", "origin/main", "--", *[f":(glob){g}" for g in globs])
+    return [ln for ln in got.stdout.splitlines() if ln.strip()]
+
+
+def wait_turn(tree: Tree, poll: float = TURN_POLL_S, level=None, todo: list | None = None) -> None:
+    """Before the preflight, never holding the world: wait while a place build, finalise, check or stage tool runs
+    (others_running), and while a file the run reads is not origin/main's (differ), the main tree being brought level by
+    its own tool (tooling/level_main.sh) between those jobs. What it waits for is printed when it changes."""
+    assert not WORLD_HELD[0], "a world rebuild never waits while it holds the world"
     import time
     level = level or (lambda: subprocess.run([str(tree.repo / "tooling/level_main.sh")], cwd=tree.repo, capture_output=True))
     said = None
     while True:
         busy = others_running()
-        behind = "0"
-        if not busy:
-            if _git(tree.repo, "fetch", "--quiet", "origin", "main").returncode == 0:
-                behind = _git(tree.repo, "rev-list", "--count", "HEAD..origin/main").stdout.strip()
-                if behind != "0":
-                    level()
-                    behind = _git(tree.repo, "rev-list", "--count", "HEAD..origin/main").stdout.strip()
-        if not busy and behind == "0":
+        stale = []
+        if not busy and _git(tree.repo, "fetch", "--quiet", "origin", "main").returncode == 0:
+            stale = differ(tree, todo)
+            if stale:
+                level()
+                stale = differ(tree, todo)
+        if not busy and not stale:
             return
         why = ("waiting for: " + "; ".join(b.split(":", 1)[0] + ":" + b.split(":", 1)[1][:90] for b in busy[:3])) if busy \
-            else f"waiting for the main tree to be levelled ({behind} commits behind)"
+            else f"waiting for the files the run reads to be origin/main's ({len(stale)}: {', '.join(stale[:3])})"
         if why != said:
             print(f"turn: {why}", flush=True)
             said = why
         time.sleep(poll)
 
 
-def held_world(tree: Tree):
+WORLD_TRY_S = 120.0     # the world lock is taken only when its readers end within this; else given back, turn again
+
+
+def held_world(tree: Tree, timeout: float | None = None):
     """The world lock held alone (tools/newworld/worldlock.py) from before the run waits its turn to its end: the world's
     outputs switch in together, never under a reader (the shared test, a place build or check), and no new reader starts
     while the run waits. The small world and tests take none."""
@@ -1791,7 +1821,7 @@ def held_world(tree: Tree):
 
     @contextlib.contextmanager
     def held():
-        with worldlock.write():
+        with worldlock.write(timeout=timeout):
             WORLD_HELD[0] = True
             try:
                 yield
