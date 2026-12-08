@@ -211,3 +211,4 @@
 {"item": "ask:guards-no-jarl:seen", "state": "open", "evidence": "reopened: Jal-Veesa talk on 0354a4cf0: Neexa-Sul's never-mind answer 'I will let it pass this once' left the bounty and the stop repeats: vanilla's never-mind fragment (TIF__0003403B SetLastArrestTime) clears no bounty, so the words promised a pardon the line does not give", "at": "2026-12-07T18:01:40Z"}
 {"item": "ask:topics-make-sense-in-context:landed", "state": "done", "evidence": "fbd8107d7: talk reviewed off the game, vanilla talk check, re-deal", "at": "2026-12-08T03:54:33Z"}
 {"item": "talk:helstrom:seen", "state": "done", "evidence": "reviewed off the game 2026-12-08: talk_check --place 0 problems; three reader passes over every person's dealt talk applied (fbd8107d7)", "at": "2026-12-08T03:54:33Z"}
+{"item": "fault:tribal-camp-m2-m68:F019", "state": "start", "by": "pg-proof3 (outposts and Karsh-Naal set)", "evidence": "pg-proof3 (outposts and Karsh-Naal set)", "at": "2026-12-08T07:56:12Z"}
