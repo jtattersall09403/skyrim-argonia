@@ -30,7 +30,8 @@ banner of the faction that runs that spot, a trade's mark or banner where that t
 hanging), or goes where nothing belongs there; a piece is swapped in only for what it was made for, its `made_for`
 in the piece index, never as dressing (`search palette`; `place-dressing`, Banners and signs). It is judgement, done looking, never a table or a script
 run over the place. A carried building keeps its own fabric, doors and frames in the place its maker put them,
-Nordic or not; the swap pass touches only loose pieces (decision 0006; [place-doors](../place-doors/SKILL.md),
+Nordic or not, and a door or hatch we add may be Nordic where that is easiest or what the building was designed to go
+with; the swap pass touches only loose pieces (decision 0006; [place-doors](../place-doors/SKILL.md),
 Swapping a leaf).
 
 1. Know the place: its record (`place_card`), its region and culture (`place` and `region_people`), who lives there

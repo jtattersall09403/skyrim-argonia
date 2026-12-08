@@ -26,7 +26,7 @@ using Noggog;
 //   thing in by no more than the seat's sink (24) and a third of its own thinnest extent rests on or leans into what it
 //   touches (moss on a log, a scar on bark) and passes; one swallowed by most of its thickness fails.
 //   Nordic: every object our plugin places (a new reference, not an override of another plugin's) fails when its base's model path holds a Nordic
-//   fragment (NordicFragments, decision 0006). Actors are not checked.
+//   fragment (NordicFragments, decision 0006). Actors, doors and hatches are not checked (a door or hatch may be Nordic).
 // Settle (seed, after every builder): each object that fails is moved up or down onto the surface the check measured.
 // Game files are read only (decision 0003).
 static class PlaceCheck
@@ -73,7 +73,8 @@ static class PlaceCheck
         var models = new Dictionary<FormKey, (string? EditorID, string? Model)>();
         foreach (var m in all)
             foreach (var r in m.EnumerateMajorRecords())
-                if (r is IModeledGetter md && r is not IPlacedGetter) models[r.FormKey] = (r.EditorID, md.Model?.File.DataRelativePath.Path);
+                if (r is IModeledGetter md && r is not IPlacedGetter && !IsDoorOrHatch(r, md))
+                    models[r.FormKey] = (r.EditorID, md.Model?.File.DataRelativePath.Path);
         var results = new List<Result>();
         var mod = all.First(m => m.ModKey == ours);
         foreach (var o in mod.EnumerateMajorRecords<IPlacedObjectGetter>().Where(o => o.FormKey.ModKey == ours))
@@ -84,6 +85,13 @@ static class PlaceCheck
         }
         return results;
     }
+
+    // A door or a hatch may be Nordic (owner, 2026-12-08: "doors and hatches I am always fine with being Nordic if it's
+    // easiest, or when it's what the building was designed to go with"): never judged by the Nordic check.
+    public static bool IsDoorOrHatch(Mutagen.Bethesda.Plugins.Records.IMajorRecordGetter r, IModeledGetter md) =>
+        r is IDoorGetter
+        || (r.EditorID ?? "").Contains("hatch", StringComparison.OrdinalIgnoreCase)
+        || (md.Model?.File.DataRelativePath.Path ?? "").Contains("hatch", StringComparison.OrdinalIgnoreCase);
 
     const float InsideMargin = 4;
 

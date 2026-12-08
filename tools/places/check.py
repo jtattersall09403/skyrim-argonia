@@ -1668,6 +1668,12 @@ def check_services(ctx) -> list[str]:
     return bad
 
 
+def is_door_or_hatch(base_type: str | None, edid: str | None, model: str | None) -> bool:
+    """A door or a hatch, which may be Nordic (owner, 2026-12-08: "doors and hatches I am always fine with being Nordic
+    if it's easiest, or when it's what the building was designed to go with")."""
+    return str(base_type or "").upper() == "DOOR" or "hatch" in f"{edid or ''} {model or ''}".lower()
+
+
 def is_nordic(model: str | None, edid: str | None) -> bool:
     return bool((model and NORDIC_MODEL.search(model)) or (edid and NORDIC_EDID.match(edid)))
 
@@ -1683,7 +1689,8 @@ def source_bases(ctx) -> set[str]:
 
 
 def check_nordic(ctx) -> list[str]:
-    """Nothing Nordic among what we add from elsewhere (decision 0006). A piece the source place itself uses is
+    """Nothing Nordic among what we add from elsewhere (decision 0006), but for a door or a hatch, which may be Nordic.
+    A piece the source place itself uses is
     accepted as it comes and is not judged. Any other ref of ours (a station, a replacement, a laid piece): the
     Nordic review's looked-at verdict on its base (newworld/places/nordic_review.jsonl) outranks the folder and
     editor-id rule."""
@@ -1699,6 +1706,8 @@ def check_nordic(ctx) -> list[str]:
         if r.get("base_type") == "LIGH" and not r.get("model"):
             continue  # a light with no model shows nothing: no look to judge
         sign = NORDIC_SIGN.search(f"{r.get('base_edid') or ''} {r.get('model') or ''}")
+        if not sign and is_door_or_hatch(r.get("base_type"), r.get("base_edid"), r.get("model")):
+            continue  # a door or a hatch may be Nordic (owner, 2026-12-08)
         if m["rows"].get(r["fk"], {}).get("base") in own and not sign:
             continue  # the source place's own piece (a Nordic sign is never accepted as it comes)
         v = review.get(m["rows"].get(r["fk"], {}).get("base"))

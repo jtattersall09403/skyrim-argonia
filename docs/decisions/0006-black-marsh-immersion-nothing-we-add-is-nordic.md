@@ -10,7 +10,8 @@ its maker put it! The 'no Nordic rule' I ALREADY relaxed ages ago to allow for t
 1. A carried building, room or source place keeps the doors, frames and pieces its maker gave it (or the ones it is
    designed for), in the place its maker put them, Nordic or not. Nothing of it is removed, refused or swapped for
    being Nordic. A borrowed interior may look Nordic; Skyrim's Nordic towns may serve as layout sources.
-2. Nothing we ourselves add or author carries a Nordic element: no Nord names, places, gods, idioms or music in our
+2. A door or hatch we add may be Nordic where that is easiest or what the building was designed to go with (owner,
+   2026-12-08: "It can be Nordic (doors and hatches I am always fine with being Nordic if it's easiest, or when it's what the building was designed to go with)."). Nothing else we ourselves add or author carries a Nordic element: no Nord names, places, gods, idioms or music in our
    records, lines, journal entries or items; no Nordic piece, model or kit chosen from elsewhere for a place, a room
    or a quest. Skyrim's own story signs (a Doomstone, a word wall, a shrine of Talos) never stand.
 3. A loose Nordic piece in a carried place (a fur bed, a lamp, a banner) has no blanket ban: keep what is nearly fine,

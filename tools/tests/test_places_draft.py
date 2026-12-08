@@ -382,3 +382,14 @@ def test_a_copied_rooms_own_door_survives_the_nordic_and_swap_passes(tmp_path, m
     monkeypatch.setattr(dio, "catalogue_bases", lambda keys, *a: {"D:2": {"type": "DOOR", "nordic": True}})
     monkeypatch.setattr(dio, "nordic_review", lambda *a: {})
     assert check.nordic_in_copies(tmp_path, NS(meta={"source_id": "mine"}), {}) == []
+
+
+def test_a_door_or_hatch_we_add_may_be_nordic():
+    """Doors and hatches may be Nordic (owner, 2026-12-08): never a Nordic finding; a Nordic sign still is."""
+    from tools.places import check as pcheck
+    from tools.places.draft import check
+    assert check.added_nordic("S:1", {"type": "DOOR", "nordic": True, "edid": "SHouseDoor02"}, {}) is None
+    assert check.added_nordic("S:2", {"nordic": True, "edid": "NorHatch01"}, {}) is None
+    assert check.added_nordic("S:3", {"nordic": True, "edid": "NordPost"}, {}) == " from outside the source place"
+    assert pcheck.is_door_or_hatch("DOOR", "RiftenDoor02", None) and pcheck.is_door_or_hatch("STAT", "x", "a/TrapHatch.nif")
+    assert not pcheck.is_door_or_hatch("STAT", "NordPost", "architecture/whiterun/post.nif")

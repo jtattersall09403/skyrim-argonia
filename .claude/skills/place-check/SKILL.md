@@ -139,6 +139,12 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
 
 ## Accepted findings
 
+Before the walk, a check's number alone makes no work: a finding is cured only where it stops the player, is plainly
+broken at a glance, or is one of these door classes: a leaf not as wide as its opening, a leaf sunk too deep in its wall
+or standing proud of it, a leaf overlapping its frame. Headroom and a great building's larger doors (the Xanmeer's)
+are no work; whether a doorway is blocked is judged by the walk, and only a badly blocked one is cured. Any other
+finding is accepted after looking, as below.
+
 A finding that is right as built after looking is accepted with what was seen (a reason of at least a sentence),
 shown apart and never failing; an entry that no longer matches a finding fails as stale and is deleted:
 

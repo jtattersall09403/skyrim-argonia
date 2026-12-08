@@ -748,10 +748,13 @@ def light_checks(pdir: Path, place: dict, src, bases: dict, refs: list[dict]) ->
 
 
 def added_nordic(key: str, base: dict, review: dict) -> str | None:
-    """Why a placed base is refused as Nordic, or None: a Nordic sign always; otherwise a base marked Nordic unless the
+    """Why a placed base is refused as Nordic, or None: a Nordic sign always; never a door or a hatch, which may be
+    Nordic; otherwise a base marked Nordic unless the
     Nordic review looked at it and judged it neutral (a stone house of Baan Malur)."""
     if io.is_nordic_sign(base):
         return " (a Nordic sign)"
+    if io.is_door(None, base) or "hatch" in f"{base.get('edid') or ''} {base.get('model') or ''}".lower():
+        return None   # a door or a hatch may be Nordic (owner, 2026-12-08)
     if base.get("nordic") and io.is_nordic(key, base, review):
         return " from outside the source place"
     return None
@@ -782,13 +785,15 @@ def nordic_in_copies(pdir: Path, src, bases: dict, bundles: Path = io.BUNDLES) -
                 continue   # the place's own source room keeps its pieces as they come; only a swapped-in base is judged
             if row.get("base") == r.get("base") and io.is_door(r, bases.get(r.get("base"))):
                 continue   # a room's own door leaf, as its maker set it, Nordic or not (decision 0006)
-            if not row.get("removed") and io.is_nordic(row.get("base"), bases.get(row.get("base")) or {}, review):
+            if not row.get("removed") and not io.is_door(row, bases.get(row.get("base"))) \
+                    and io.is_nordic(row.get("base"), bases.get(row.get("base")) or {}, review):
                 bad.append(f"{sp['space_id']}/{r['id']} keeps a Nordic base {row['base']}")
         own = set() if outside else {r.get("base") for r in (src_sp.refs if src_sp else [])}
         for row in io.read_jsonl(sj.parent / "refs.jsonl"):
             if row.get("base") in own:
                 continue   # a piece the room itself already uses (a second of its own doors) is not from outside
-            if not row.get("src") and io.is_nordic(row.get("base"), bases.get(row.get("base")) or {}, review):
+            if not row.get("src") and not io.is_door(row, bases.get(row.get("base"))) \
+                    and io.is_nordic(row.get("base"), bases.get(row.get("base")) or {}, review):
                 bad.append(f"{sp['space_id']}/{row['id']} adds a Nordic base {row['base']}")
     return bad
 
