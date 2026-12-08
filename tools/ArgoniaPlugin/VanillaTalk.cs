@@ -15,7 +15,7 @@ using Mutagen.Bethesda.Skyrim;
 // It is a leak (decision 0012) when one of those conditions is true because of who the person is or where they stand
 // (a faction, race, class, the base, a cell, a location or its keyword, a worldspace): a line written for Skyrim's people
 // of that kind or place. Lines that reach by voice type alone are Skyrim's generic barks, kept. --all prints those too.
-// QuestCheck runs Faults over the full load order: a leak fails it, save an INFO listed in vanilla_talk_accepted.json.
+// QuestCheck runs Faults over the full load order: a leak fails it, save one of a kind listed in vanilla_talk_accepted.json.
 static class VanillaTalk
 {
     enum Tri { F, T, U }
@@ -47,20 +47,22 @@ static class VanillaTalk
         return 0;
     }
 
-    /// The leaks the questcheck fails on: every one not accepted by INFO in vanilla_talk_accepted.json (beside the tool).
+    /// The leaks the questcheck fails on: every one not of a kind kept in vanilla_talk_accepted.json (beside the tool).
     public static List<string> Faults(IReadOnlyList<ISkyrimModGetter> mods)
     {
-        var accepted = new HashSet<string>();
+        // the kinds of Skyrim's talk kept by kind: a leak is kept when every reason it reaches a person is one of them
+        var kinds = new List<string>();
         var path = Path.Combine(AppContext.BaseDirectory, "vanilla_talk_accepted.json");
         if (File.Exists(path))
-            foreach (var e in JsonDocument.Parse(File.ReadAllText(path)).RootElement.GetProperty("accepted").EnumerateArray())
-                accepted.Add(e.GetProperty("info").GetString()!);
+            foreach (var e in JsonDocument.Parse(File.ReadAllText(path)).RootElement.GetProperty("kinds").EnumerateArray())
+                kinds.Add(e.GetProperty("reason").GetString()!);
+        bool Kept(Leak l) => l.Why.Split("; ").All(w => kinds.Any(k => w.StartsWith(k, StringComparison.Ordinal)));
         var (leaks, _) = Find(mods, false, out var people);
         var voices = people.Where(p => p.ForeignVoice != null).Select(p => $"FAIL vanilla talk: {p.Name} ({p.Base}) speaks with a {p.ForeignVoice} voice, so Skyrim's {p.ForeignVoice} talk reaches them: deal a voice of their own race (tools/places/voices.py)").ToList();
-        var bad = leaks.Where(l => !accepted.Contains(l.Info)).GroupBy(l => l.Info).ToList();
+        var bad = leaks.Where(l => !Kept(l)).GroupBy(l => l.Info).ToList();
         var outp = bad.Select(g => $"FAIL vanilla talk: {g.First().Quest} {g.Key} \"{Cut(g.First().Text)}\" reaches {string.Join(", ", g.Select(l => l.Person).Distinct().Take(4))}{(g.Select(l => l.Person).Distinct().Count() > 4 ? " and more" : "")} ({g.First().Why}): hold its quest off (shutdown.json) or take the person out of what it asks for").ToList();
         foreach (var f in voices.Concat(outp)) Console.WriteLine(f);
-        Console.WriteLine($"vanillatalk: {bad.Count} vanilla line(s) reach our people by who they are or where they stand ({accepted.Count} accepted), {voices.Count} people speak with another race's voice");
+        Console.WriteLine($"vanillatalk: {bad.Count} vanilla line(s) reach our people by who they are or where they stand ({leaks.Count(Kept)} kept by kind), {voices.Count} people speak with another race's voice");
         return [.. voices, .. outp];
     }
 
