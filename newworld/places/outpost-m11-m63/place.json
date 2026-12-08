@@ -3,30 +3,30 @@
  "source_id": "kingofthemurkmire.marker.ree-an-wo",
  "draft": {
   "plan": {
-   "source": "Ree-An-Wo (King of the Murkmire): its low cypress platform group on the south-west shore of the pool, four small decks with their ramps and planks over the water's edge, taken alone (draft wholesale --take 560) and set on our creek's north bank as the weir camp and its landing; the rest of the camp is Karsh-Naal Camp's and is not laid. The owner's rulings: main quest places get their closest match (2026-11-19); Reed-Sill and Karsh-Naal share Ree-An-Wo, each its own (2026-11-21).",
+   "source": "Ree-An-Wo (King of the Murkmire). Only its low cypress platform group on the south-west shore of the pool, four small decks with their ramps and planks over the water's edge, comes into this place (draft wholesale --take 560); it stands on our creek's north bank as the weir camp and its landing; the rest of the camp belongs to Karsh-Naal Camp and is not placed here. The owner's rulings: main quest places get their closest match (2026-11-19); Reed-Sill and Karsh-Naal share Ree-An-Wo, each its own (2026-11-21).",
    "differs": [
     {
      "place": "tribal-camp-m2-m68",
-     "takes": "Only the low cypress platform group at the south-west shore of Ree-An-Wo's pool (four small decks, their ramps and planks, within 560 units of its middle), where Karsh-Naal carries the whole camp round the pool.",
+     "takes": "Only the low cypress platform group at the south-west shore of Ree-An-Wo's pool (four small decks, their ramps and planks, within 560 units of its middle); Karsh-Naal has the whole camp round the pool.",
      "turn_and_approach": "Turned 45 degrees, not 90, so the decks' water side faces our creek to the south; the player comes down the open mud bank from the north and sees the tents with the weir and the water beyond them.",
      "landmark": "A woven fish weir across the head of the creek with a log walk along its top and grey moss on its fences: water and a crossing, where Karsh-Naal's landmark is its two stilt watch towers and longhouse.",
-     "prunes": "Both stilt watch towers, the ramp that climbed to them, the Xanmeer floor and busts, the fire camp's ground tents, the gas traps, the loot chest and the source's marsh trees and rocks round the pool are not laid.",
+     "prunes": "Both stilt watch towers, the ramp up to them, the Xanmeer floor and busts, the fire camp's ground tents, the gas traps, the loot chest and the source's marsh trees and rocks round the pool are left out.",
      "adds": "The weir with its log walk and posts, pale hide tents set on the low decks themselves, the cooking pot and fire set at the landing deck by the water, the weir traps, Sithis' beard moss on the fences and the thief's sack in the reeds.",
-     "dressing_and_people": "Our own open riverbank plants instead of the source's cypress canopy, and no bones, cage or trophies; five weir-wardens sleep in the tents on the decks, work the weir walk and the landing and cook by the water, where Karsh-Naal's guards keep towers and a fire."
+     "dressing_and_people": "Our own open riverbank plants instead of the source's cypress canopy, and no bones, cage or trophies; five weir-wardens sleep in the tents on the decks, work the weir walk and the landing and cook by the water, but at Karsh-Naal the guards man towers and tend a fire."
     }
    ],
    "look": [
     {
      "line": "pale hide tents",
-     "by": "three of Black Marsh's own small hide tents (Black Marsh.esm Tent, pale hide over poles), added one to a deck: Ree-An-Wo's scale-hide tents read dark, and its tents stood on the towers this place does not take"
+     "by": "three of Black Marsh's own small hide tents (Black Marsh.esm Tent, pale hide over poles), added one to a deck: Ree-An-Wo's scale-hide tents look dark. Ree-An-Wo's tents also stood on the towers, which are not part of this place."
     },
     {
      "line": "on cypress platforms",
-     "by": "Ree-An-Wo's low cypress platform group kept as built (its decks on cypress posts, the ramp to its high deck and the ground ramp), the landing deck turned to close on the middle deck, a fourth deck of the same kit added to close the square"
+     "by": "Ree-An-Wo's low cypress platform group as the source has it (its decks on cypress posts, the ramp to its high deck and the ground ramp), the landing deck turned to close on the middle deck, a fourth deck of the same kit added to close the square"
     },
     {
      "line": "on a mud bank",
-     "by": "our creek's north bank, kept as it is (no relief carried): the decks stand over its mud, the landing deck's posts in the water's edge"
+     "by": "our creek's north bank, left as it is (no relief carried), with the decks standing over its mud and the landing deck's posts in the water's edge"
     },
     {
      "line": "a woven weir across the creek",
@@ -76,7 +76,7 @@
      "structure": "walls",
      "what": "Ree-An-Wo's cypress stockade kit: the low platform decks on their posts, and the two stilt watch towers with their scale fences and the ramp up to them",
      "verdict": "kept",
-     "why": "kept in part: the twelve pieces of the low platform group are the camp's decks, kept as built; the towers, their fences and the ramp up to them were left outside the part taken or pruned by hand (Karsh-Naal Camp's landmark on this source; a weir camp of five keeps no watch towers)"
+     "why": "carried in part. The twelve pieces of the low platform group are the camp's decks, unchanged from the source; the towers, their fences and the ramp up to them were left outside the part taken or pruned by hand (on this source they are Karsh-Naal Camp's landmark; a weir camp of five has no watch towers)"
     },
     {
      "structure": "mine",
@@ -88,30 +88,30 @@
      "cluster": "landing",
      "what": "the low cypress platform group at the pool's south-west shore: three low decks, the ramp to the high deck, the ground ramp, the landing deck",
      "verdict": "kept",
-     "why": "kept as built and relabelled as the wardens' camp and landing on our creek bank; the landing deck moved to close on the middle deck (its source planks screen pruned) so it is walked onto"
+     "why": "unchanged from the source and relabelled as the wardens' camp and landing on our creek bank; the landing deck moved to close on the middle deck (with the screen of planks from the source pruned) so the player can walk onto it"
     },
     {
      "cluster": "w01",
      "what": "the high cypress deck on its posts",
      "verdict": "kept",
-     "why": "kept as built: the camp's high deck, now with a warden's tent; the ramp that climbed from it to the towers pruned"
+     "why": "as the source has it: the camp's high deck, now with a warden's tent; the ramp that led from it up to the towers pruned"
     }
    ],
    "hostiles": [
     {
      "what": "the weir with MN02's two young crocodiles, two mudcrabs, the offal stones and Sithis' beard",
      "where": "across the creek beyond its bend, some 100 m east of the decks: the weir across the water at (-107100, 165250), Sithis' beard on the log walk's north bank end, crocodile-1 in the pool a few strides downstream of it, crocodile-2 in the pool further down facing the offal stones, both in water about a metre deep, the stones and both mudcrabs at the north bank's water's edge beyond them (98 to 121 m from the nearest stop)",
-     "reasoning": "Who lives here and what they see: five weir-wardens on the pool's north bank. Zee-nassa (day watch, she leads) walks the camp's loop from the way in down the decks' west side to the bank mats from 9 to 21 and sleeps on the fifth deck; Ula-ja (night watch) walks the same loop from 21 to 9 and sleeps on the high deck; Heeta-daro and Nur-daro sleep on the bank mats west of the decks and spend the day round them and the cook fire; Dee-kai sleeps on the fourth deck by the landing and guts the catch on the landing deck, the stop nearest the water. From every one of these stops they see the camp's pool, its banks and the creek running east out of it for some 40 m: a crocodile there would be seen at once, and they would go down with spears and kill it, as Ula-ja's watch is set to do. Some 60 m east of the decks the creek bends north-east and runs down into a cut between banks a metre or more high, and from no stop of the camp, and not from the way in, can anyone see the water or the north bank beyond that bend. So the weir stands there, with everything that belongs to it (the owner's notes g2 and g3: the whole lot further along the water, so the crocodiles never meet the wardens or the player arriving at the camp). The wardens keep the weir but keep off it while the young crocodiles hold the water under it: they empty the traps on the landing, and no stop of theirs is set at the weir. The player comes from the camp along the north bank and reaches the weir's north end first: the moss lies there on the log walk, crocodile-1 a few strides downstream and crocodile-2 facing away from the weir towards the stones, so the moss can be reached by sneaking, by shooting from the log walk or by fighting. The rule asks only the 60 m of beasts (crocodiles and mudcrabs are not people the wardens would go and fight on sight, and Sithis' beard is a thing the player is sent to find), so the weir could stand nearer, in the wardens' view; it stays beyond the bend by choice: the owner asked for the whole lot further along the water, away from the camp and from the player arriving, and at 98 m a crocodile that wanders from the shallows still never reaches the decks, while the creek leads the player to it from the landing."
+     "reasoning": "Who lives here and what they see: five weir-wardens on the pool's north bank. Zee-nassa leads them and has the day watch: from 9 to 21 she walks the camp's loop from the way in, down the west side of the decks, to the bank mats. She sleeps on the fifth deck. Ula-ja has the night watch, walks the same loop from 21 to 9 and sleeps on the high deck. Heeta-daro and Nur-daro sleep on the bank mats west of the decks and spend the day round them and the cook fire. Dee-kai sleeps on the fourth deck by the landing and guts the catch on the landing deck, the stop nearest the water. From every one of these stops the wardens see the camp's pool, its banks and some 40 m of the creek where it runs east out of the pool. If a crocodile came there, they would see it at once and go down with spears to kill it; Ula-ja's watch is set to do that. Some 60 m east of the decks the creek bends north-east and runs down into a cut between banks a metre or more high. Beyond that bend the wardens cannot see the water or the north bank from any stop of the camp, nor from the way in. So the weir stands there, with everything that belongs to it (the owner's notes g2 and g3: the whole lot further along the water, so the crocodiles never meet the wardens or the player arriving at the camp). The weir is the wardens' charge, but they stay off it while the young crocodiles live in the water under it. They empty the traps on the landing; none of their stops is at the weir. The player comes from the camp along the north bank and reaches the north end of the weir first. The moss lies there on the log walk, with crocodile-1 a short way downstream and crocodile-2 facing away from the weir towards the stones, so the player can reach the moss by sneaking, by shooting from the log walk or by fighting. Under the rule the 60 m applies only to beasts (crocodiles and mudcrabs are not people whom the wardens would go and fight on sight, and Sithis' beard is a thing that the player is sent to find), so the weir could stand nearer, where the wardens would see it. The drafter set it beyond the bend by choice, because the owner asked for the whole lot further along the water, away from the camp and from the player arriving. At 98 m a crocodile that wanders from the shallows still never reaches the decks. From the landing the player follows the creek to the weir."
     },
     {
-     "what": "the thief's sack of eels and coin (a treasure give the wardens have not found)",
+     "what": "the thief's sack of eels and coin (a treasure give that the wardens have not found)",
      "where": "in the reeds at the weir's north end, beside the log walk (about 104 m from the nearest stop)",
      "reasoning": "The wardens find their traps robbed at dawn but cannot see the weir's reeds from the camp beyond the bend; the sack lies where a thief working the traps by night would leave it, out of their sight."
     }
    ],
    "indoors": {
     "kind": "outpost",
-    "services": "none: the wardens sell nothing; the record's gives (fishing, the cooking pot, the weir moss) are outdoor things",
+    "services": "none. The wardens sell nothing; what the record lists for the place to offer (fishing, the cooking pot, the weir moss) is all outdoors",
     "day": "no share owed: an outpost with no building (place-routines, Indoors by kind of place); the wardens sleep in their tents on the decks",
     "buildings": "none: tents on decks, no enterable building"
    }

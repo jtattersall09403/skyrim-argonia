@@ -2099,7 +2099,7 @@
    "look": [
     {
      "line": "reed huts, mud domes and root-hollow houses of reed, mud and living wood",
-     "by": "the source's Argonian reed huts (01arghouse), great domes (01arghousebig), mud mounds and dirt houses kept, each district at its own height over our ground"
+     "by": "the Argonian reed huts (01arghouse), great domes (01arghousebig), mud mounds and dirt houses from the source, carried unchanged, each district at its own height over our ground"
     },
     {
      "line": "no new stone",
@@ -2111,10 +2111,10 @@
     },
     {
      "line": "Black Heart-Mud pools between the roots; thick warm air",
-     "by": "five pools of near-black still water (Skyrim's WaterPuddle) at trees' roots in the waterfront, the low town, the west terrace, the east heights and the mud quarter (rows helstrom.MUD*); the source's fog and mist kept"
+     "by": "five pools of near-black still water (Skyrim's WaterPuddle) at the roots of trees in the waterfront, the low town, the west terrace, the east heights and the mud quarter (rows helstrom.MUD*); the fog and mist from the source left as they were"
     },
     {
-     "line": "rafts and plank walks thread the districts",
+     "line": "rafts and plank walks lie between the districts, so a walker can cross from each district to the next",
      "by": "the landing's two piers into the south river with the moored ship and the boats, the ridge's plank bridge and the west heights' boardwalk, and the dock steps between the districts' terraces"
     },
     {
@@ -2127,11 +2127,11 @@
     },
     {
      "line": "the council house, its wardens' quarters and strongroom",
-     "by": "kept: the draft.add rooms the thieves' line uses"
+     "by": "carried unchanged: the draft.add rooms that the thieves' line uses"
     },
     {
      "line": "the boatmen's lodge",
-     "by": "kept as the ship's hold the quests use for it"
+     "by": "carried unchanged as the ship's hold, the room that the quests use for it"
     },
     {
      "line": "the tree-minders' hall",
@@ -2139,11 +2139,11 @@
     },
     {
      "line": "Imperial green tents",
-     "by": "none laid: the source's green tents stood on its north shore, outside our footprint"
+     "by": "none placed, since the green tents of the source stood on its north shore, outside our footprint"
     },
     {
      "line": "timber stilt posts (01mosspost) and lamp posts (01lightpost)",
-     "by": "kept: plain timber posts that carry the decks and the lanterns; not Nordic by the record's flags"
+     "by": "unchanged from the source: plain timber posts that carry the decks and the lanterns; by the record's flags they are not Nordic"
     },
     {
      "line": "Imperial grave containers, war table",
@@ -2151,7 +2151,7 @@
     },
     {
      "line": "traps",
-     "by": "dropped: pressure plates, poison gas and the source's poison blooms (a hazard the friendly record names no danger for)"
+     "by": "dropped: pressure plates, poison gas and the poison blooms from the source (a hazard, but the record describes a friendly place and lists no danger there)"
     },
     {
      "line": "the market (outdoors)",
@@ -2174,7 +2174,7 @@
      "by": "Black Marsh & Valenwood's own stepped temple (01aztectemple2) at 0.78 on the city's north-western edge beyond the mud quarter, its stair turned south-east to the city, King of the Murkmire's stone door framed by two wall pillars and two fire-bowls at the stair's foot, into the Helstrom Xanmeer hall (the Teeth of Sithis Halls' throne wing, cut and lit, benches for twelve facing the throne)"
     }
    ],
-   "source": "bmv.helstrom kept: Black Marsh & Valenwood's own Helstrom, carried whole at one transform onto our peninsula between the west channels, the north-west channel and the south river, each of its fourteen districts at its own height with its own terrace (the source city stood on a hill); its Nordic, Imperial and Dwemer pieces are dropped or replaced",
+   "source": "bmv.helstrom, unchanged as the source: Black Marsh & Valenwood's own Helstrom, moved whole at one transform onto our peninsula between the west channels, the north-west channel and the south river, each of its fourteen districts at its own height with its own terrace (the source city stood on a hill); its Nordic, Imperial and Dwemer pieces are dropped or swapped",
    "gives": [
     {
      "kind": "rootworm-stop",
@@ -2202,7 +2202,7 @@
     },
     {
      "kind": "trader-innkeeper",
-     "by": "Sleeps-Last keeps the Boatmen's Lodge (the ship's hold, 01Ship)"
+     "by": "Sleeps-Last runs the Boatmen's Lodge (the ship's hold, 01Ship)"
     },
     {
      "kind": "inn-room",
@@ -2256,7 +2256,7 @@
     },
     {
      "kind": "shrine-blessing",
-     "by": "the city tree (King of the Murkmire's HistTree03 at 2.3, draft.shrine) carries the blessing"
+     "by": "the player receives the blessing at the city tree (King of the Murkmire's HistTree03 at 2.3, draft.shrine)"
     },
     {
      "kind": "communion",
@@ -2332,13 +2332,13 @@
      "structure": "harbour",
      "what": "the source's landing: docks, moorings, the Brenton ship and the boats",
      "verdict": "kept",
-     "why": "the record's raft-masters work the city landing and mn05 names the Boatmen's Lodge in the moored ship"
+     "why": "the raft-masters in the record work the city landing; in mn05 the Boatmen's Lodge is in the moored ship"
     },
     {
      "structure": "keep",
      "what": "the source's keep piece",
      "verdict": "dropped",
-     "why": "the record names no keep; Helstrom has no stone"
+     "why": "the record mentions no keep; Helstrom has no stone"
     },
     {
      "structure": "walls",
@@ -2362,7 +2362,7 @@
      "cluster": "b17,b21,b22,b23,b25,w06,w16,s14,s17,s18,s19",
      "what": "plank bridges, stilt posts and dock steps between the districts",
      "verdict": "kept",
-     "why": "the look's plank walks that thread the districts"
+     "why": "the plank walks of the look, which lie between the districts and join them"
     },
     {
      "cluster": "s15,s16,s22,s23,s24",
@@ -2380,7 +2380,7 @@
      "cluster": "b39,b40,b26,b27,b28,b29",
      "what": "the source's north shore (Imperial tents, the hidden ziggurat, waterfalls) and its stone ruins",
      "verdict": "dropped",
-     "why": "the north shore lies outside our footprint at this transform; the ruins are stone the record does not hold (only the Xanmeer stands in stone)"
+     "why": "the north shore lies outside our footprint at this transform; the ruins there are of stone, but the record lists no stone building except the Xanmeer"
     },
     {
      "cluster": "s63",
@@ -2391,8 +2391,8 @@
    ],
    "indoors": {
     "kind": "city",
-    "services": "the general trader at the Market Cave's counter, the smith at the Market Smithy's forge, the sap-seller at her mixing bench in her hut, the tree-minder in the Tree-Minders' Hall, the lodge keeper in the Boatmen's Lodge; the raft-master at the landing and the rootworm's handler at the Hist stay outdoors",
-    "day": "residents' days follow the routines stage (place-routines); the levy eats at the Levy's Post table",
+    "services": "the general trader at the Market Cave's counter, the smith at the Market Smithy's forge, the sap-seller at her mixing bench in her hut, the tree-minder in the Tree-Minders' Hall, the master of the Boatmen's Lodge inside the lodge; the raft-master at the landing and the rootworm's handler at the Hist stay outdoors",
+    "day": "the residents' days are set in the routines step (place-routines); the levy eat at the table in the Levy's Post",
     "buildings": [
      {
       "space": "01cellDUPLICATE002",

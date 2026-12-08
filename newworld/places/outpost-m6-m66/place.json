@@ -8,7 +8,7 @@
    "kingofthemurkmire.seekhatyollocation"
   ],
   "plan": {
-   "source": "Huluxinoag (King of the Murkmire): the only candidate with a Hist, the place's heart and the quest's object, with its roots and glands in a living and a dead state (the dead state serves the Take and Give endings), platforms, mud-hut walkways, a waterside landing and boats. Ree-An-Wo (palisaded stockade hamlet, no Hist) already serves Reed-Sill Weir and Karsh-Naal Camp and lends only its tents here; argoniaworld-29-29 (no camp) and Black Rose (marble arches) were rejected on looking. No other place is laid from Huluxinoag's exterior (Tailfall Mound takes only its Roots room), so no differs entry is owed. Laid turned 80 degrees at the source's own height so its waterfront wraps our creek head.",
+   "source": "Huluxinoag (King of the Murkmire): of the candidates, Huluxinoag alone has a Hist, which is the centre of the place and the object of the quest. The Hist's roots and glands come in a living and a dead state (the dead state is used for the Take and Give endings), and the source also has platforms, mud-hut walkways, a waterside landing and boats. Ree-An-Wo (a palisaded stockade hamlet with no Hist) is already the source for Reed-Sill Weir and Karsh-Naal Camp, and only its tents are used here; argoniaworld-29-29 (no camp) and Black Rose (marble arches) were looked at and rejected. No other place is made from Huluxinoag's exterior (only its Roots room is carried to Tailfall Mound), so no differs entry is owed. The source is placed turned 80 degrees at its own height, so that its waterfront wraps round our creek head.",
    "look": [
     {
      "line": "a young Hist",
@@ -20,7 +20,7 @@
     },
     {
      "line": "a small cypress platform round the young Hist",
-     "by": "the source's cypress platforms and mud-hut walkways round the Hist, kept as built and seated on our ground"
+     "by": "the source's cypress platforms and mud-hut walkways round the Hist, carried as built and seated on our ground"
     },
     {
      "line": "a woven weir across the creek",
@@ -36,7 +36,7 @@
     },
     {
      "line": "the landing (source note)",
-     "by": "the source's waterside platform, plank and boats on our creek head, kept as built"
+     "by": "the source's waterside platform, plank and boats on our creek head, unchanged from the source"
     },
     {
      "line": "the drying rack with the cooking pot by it",
@@ -82,38 +82,38 @@
      "cluster": "b01",
      "what": "the Hist with its roots, glands, root bases and the walkways and steps round it",
      "verdict": "kept",
-     "why": "kept: the walkways, steps and root rocks round the tree; the great Hist (crowns, trunk bases, roots, glands) replaced by a young Hist with its dead twin on the same enable parent; its hall entrance and door to Huluxinoag Roots pruned (no room: the record names none); three tall cliffs whose tops hung over our lower ground pruned"
+     "why": "carried unchanged: the walkways, steps and root rocks round the tree; the great Hist (crowns, trunk bases, roots, glands) replaced by a young Hist, with its dead twin on the same enable parent; its hall entrance and door to Huluxinoag Roots pruned, because the record gives the place no room; three tall cliffs pruned, since their tops hung over our lower ground"
     },
     {
      "cluster": "b02",
      "what": "the north cypress platforms: a thatch house and a thatch ruin on their platforms, furniture, crates, the workbench and fishing gear",
      "verdict": "kept",
-     "why": "kept as platforms with their furniture; the thatch house and ruin shells pruned for hide tents (the record's look)"
+     "why": "left as platforms with their furniture; the thatch house and ruin shells pruned, with hide tents put up in their place to match the look in the record"
     },
     {
      "cluster": "b03",
      "what": "the south-west cypress platform with a thatch ruin, beds and a bench",
      "verdict": "kept",
-     "why": "kept and moved up 130 onto our higher ground; the ruin shell pruned for a hide tent over its beds"
+     "why": "carried and moved up 130 onto our higher ground; the ruin shell pruned and a hide tent set over its beds"
     },
     {
      "cluster": "landing",
      "what": "the waterside: boats, a walkway into the water, crates, the map marker",
      "verdict": "kept",
-     "why": "kept as the record's landing; a boat left on dry mud moved onto the creek; the map marker named Teel-Fen Weir"
+     "why": "carried as the landing in the record; a boat left on dry mud moved onto the creek; the map marker given the name Teel-Fen Weir"
     },
     {
      "cluster": "s01",
      "what": "stairs, clay mud and gas traps across the source's channel",
      "verdict": "kept",
-     "why": "kept: the stairs and clay; the gas traps and stage triggers pruned (the record's dangers name none)"
+     "why": "the stairs and clay carried unchanged; the gas traps and stage triggers pruned, because the dangers in the record include neither"
     }
    ],
    "hostiles": [
     {
      "what": "the three Unbound sap-takers of main quest 3 (hostile), with the reed hide they guard: the hide, its screens and reeds, the crate with the note and the jar, the pack and the lone dead tree, moved as one group",
      "where": "the east end of the pool west of the camp, over the rise: the hide about 180 m west of Heem-Jasa's work spot at the Hist, the sap-takers 10 to 13 m south of the note's crate, the shooting reeds 7 to 10 m east of them",
-     "reasoning": "Who lives here and what each sees. Heem-Jasa works all day on the walkway at the young Hist on the camp's west side and wanders east to the creek in the evening: from the Hist she looks west over open low ground that climbs to a rise some 4 m higher than the camp, 80 to 120 m off, and sees nothing beyond its crest but the top of the lone dead tree. Tsa-tah keeps the traps and wanders the north platform by day; Paa-shei works the tanning rack on the waterside platform; Vasha-Ree watches the north platform; Hulzeeth watches the weir and the traps by night, facing the creek: all of them stand east of the Hist, further from the rise, with the Hist, its walkways and the tents between them and it. The old spot on the creek's west bank was 34 to 43 m from Paa-shei's bed and Hulzeeth's weir in plain view: any of them would have walked over, found the jars and the note and fought three armed strangers, so the camp could not be friendly and the quest could not be true. At the pool the hide and its three keepers stand some 180 m from the nearest stop, below the far side of the rise; the ground itself is the screen from every bed, work spot and wander stop on the camp's low ground, tested by a line of sight from each stop with no distance limit (the spacing check finds none within 60 m). The two beds on the raised south-west platform, Paa-shei's and Tsa-tah's, 171 m off, looked over the crest: a person standing on that deck could see the hide's roof and two of the sap-takers on the bare rise. So the crest in that line carries cover of the place's own set, as if it had always lain there: a fallen cypress along the crest, two boulders against it and the stump it broke from. Tested again from a standing eye on that deck, with no distance limit, nothing of the hide group is in sight; only the top of the lone dead tree shows over the rise from the camp, a landmark and nothing more. The wardens know of strangers over the rise only from what passes up the creek, which keeps Heem-Jasa's word (strangers come and go there; the wardens keep away) true without their ever seeing the jars. The player comes from the camp westward over the rise and down to the pool: the shooting reeds stand on that side, east of the sap-takers, who sit, stand and sleep south of the hide with their backs to it, 10 to 13 m from the note, so the note on the crate on the hide's west side, towards the pool, can be reached unseen. No hostile of the world's ecology stands within 170 m of the walk from the camp to the pool."
+     "reasoning": "Who lives here, and what each of them sees. Heem-Jasa works all day on the walkway at the young Hist on the camp's west side and wanders east to the creek in the evening. From the Hist she looks west over open low ground, which climbs to a rise some 4 m higher than the camp, 80 to 120 m off; beyond its crest she sees only the top of the lone dead tree. Tsa-tah sets and empties the traps and wanders the north platform by day; Paa-shei works the tanning rack on the waterside platform; Vasha-Ree watches the north platform; Hulzeeth watches the weir and the traps by night, facing the creek. All of them stand east of the Hist, further from the rise. The Hist, its walkways and the tents stand between them and the rise. The old spot on the creek's west bank was 34 to 43 m from Paa-shei's bed and Hulzeeth's weir, in plain view. Any of the wardens would have walked over, found the jars and the note and fought three armed strangers; the camp could not have been friendly, nor the quest true. At the pool the hide and the three sap-takers who stay at it stand some 180 m from the nearest stop, below the far side of the rise. From every bed, work spot and wander stop on the camp's low ground, the hide is out of sight behind the rise; this was tested by a line of sight from each stop with no distance limit (the spacing check finds no stop within 60 m). Paa-shei's and Tsa-tah's beds, the two on the raised south-west platform, are 171 m off, and from them the view went over the crest. A person standing on that deck could see the hide's roof and two of the sap-takers on the bare rise. So cover from the place's own set was put on the crest in that line, as if it had always lain there. It is a fallen cypress along the crest, with two boulders against it and the stump from which it broke. When the line of sight was tested again from a standing eye on that deck, with no distance limit, no part of the hide group was in sight. From the camp, the top of the lone dead tree, a landmark, is all that shows over the rise. The wardens know of strangers over the rise only from what passes up the creek. Because of this, what Heem-Jasa says is true (strangers come and go there; the wardens stay away), though the wardens have never seen the jars. The player comes from the camp westward over the rise and down to the pool. The shooting reeds stand on that side, east of the sap-takers. The sap-takers sit, stand and sleep south of the hide with their backs to it, 10 to 13 m from the note. The note lies on the crate on the hide's west side, towards the pool, where the player can reach it unseen. No hostile creature of the world's ecology stands within 170 m of the walk from the camp to the pool."
     }
    ]
   },

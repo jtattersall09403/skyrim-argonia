@@ -609,15 +609,15 @@
    }
   },
   "plan": {
-   "source": "Military Camp Hjaalmarch (Skyrim, Imperial side) for the camp, laid wholesale at one turn (340, +14100) with its level camp floor carried within 900 units and capped at 150, so its tents stand level on our river bank; Black Marsh & Valenwood's Imperial ship and its furnished hold for the work barge the main quest opens in (owner, 2026-11-21: the lane's recommendation applied). The camp is the closest match for a work camp of tents round a cook's fire; its Imperial tents give Ashgate a look no other place has (Reed-Sill Weir and Karsh-Naal Camp take Ree-An-Wo's hide tents). The stone hut and its room come whole from Journey to Baan Malur's Baan Malur, the one stone cottage with a one-room interior in the marsh's mods.",
+   "source": "Military Camp Hjaalmarch (Skyrim, Imperial side) for the camp, placed wholesale at one turn (340, +14100) with its level camp floor carried within 900 units and capped at 150, so its tents stand level on our river bank; the Imperial ship from Black Marsh & Valenwood, with its furnished hold, for the work barge where the main quest opens (owner, 2026-11-21: he approved the recommendation of the agent that drafted the place). Of the sources, the camp comes closest to a work camp of tents round a cook's fire. With its Imperial tents, Ashgate looks unlike any other place (the hide tents at Reed-Sill Weir and Karsh-Naal Camp come from Ree-An-Wo). The stone hut and its room come whole from Baan Malur in Journey to Baan Malur. Among the mods set in the marsh, it is the sole stone cottage with a one-room interior.",
    "look": [
     {
      "line": "a low stone hut on the river bank",
-     "by": "Journey to Baan Malur's stone house (SOMRStonehouse01) with its door frame and a Raven Rock door, south of the cook's fire, set into the slope; its room copied from Baan Malur's own house (BaanDrHutSmall02, cut to the stone house), named Gang-Master's Hut"
+     "by": "Journey to Baan Malur's stone house (SOMRStonehouse01) with its door frame and a Raven Rock door, south of the cook's fire, set into the slope; its room copied from Baan Malur's own house (BaanDrHutSmall02, cut to fit the stone house), with Gang-Master's Hut as the name on its door"
     },
     {
      "line": "the cutters' hide tents",
-     "by": "the source's six Imperial hide tents as it pitches them: three small tents of two bedrolls' room, the long tent (once the field hospital) with four bedrolls, the cook's tent with its bed and dresser, and the mess tent with its trestle tables and pelts"
+     "by": "the source's six Imperial hide tents, pitched as they stand in the source: three small tents with room for two bedrolls each, the long tent (once the field hospital) with four bedrolls, the cook's tent with its bed and dresser and the mess tent with its trestle tables and pelts"
     },
     {
      "line": "bundled reed stacked by the landing",
@@ -625,13 +625,13 @@
     },
     {
      "line": "a work barge moored in the pool below the camp",
-     "by": "Black Marsh & Valenwood's Imperial ship, its hull and deck lanterns, moored along the east bank at its own waterline, its hold door in the waist; a Raven Rock jetty from the bank laid level with its rail, as that mod moors the ship at its own docks"
+     "by": "Black Marsh & Valenwood's Imperial ship, with its hull and deck lanterns, moored along the east bank at its own waterline, the door to its cargo space in the waist; a Raven Rock jetty runs from the bank level with its rail, as the ship is moored at its own docks in that mod"
     }
    ],
    "gives": [
     {
      "kind": "trader-general",
-     "by": "Okeeh the cook: her fish drying rack beside the cook's fire, and her trade at the barge hold's mess table where the main quest finds her"
+     "by": "Okeeh the cook, with her rack for drying fish beside the cook's fire, and her trade at the mess table in the barge's cargo space, where the player finds her in the main quest"
     },
     {
      "kind": "free-bed",
@@ -655,7 +655,7 @@
      "structure": "walls",
      "what": "the camp's stockade scaffold tops, standing as trestle tables in the mess tent and the cook's tent",
      "verdict": "kept",
-     "why": "relabelled: they are the camp's tables, not walls; the mess tent eats at them"
+     "why": "relabelled from walls to the camp's tables; the camp's people eat at them in the mess tent"
     },
     {
      "cluster": "b02",
@@ -667,7 +667,7 @@
      "cluster": "b01",
      "what": "the officer's tent, the field hospital tent, the cook's fire with its spit, the smithy and the alchemy table",
      "verdict": "kept",
-     "why": "relabelled: the officer's tent is the cook's tent, the hospital tent sleeps four cutters on bedrolls in place of its pallets; the fire and spit are the cook's fire; the smithy, surgeon's table, wounded markers, blood and levelled chests pruned"
+     "why": "relabelled: the officer's tent is now the cook's tent; four cutters sleep in the hospital tent, on bedrolls where its pallets stood; the fire and spit are the cook's fire; the smithy, surgeon's table, wounded markers, blood and levelled chests were pruned"
     },
     {
      "cluster": "s04",
@@ -679,8 +679,8 @@
    "hostiles": [],
    "indoors": {
     "kind": "outpost",
-    "services": "the one service, Okeeh the cook's trade, is indoors at the barge hold's mess table (1 of 1)",
-    "day": "an outpost has no share to meet: its people eat and sleep indoors where a building of their household exists. Dralin Uveran, the gang-master, sleeps and eats in his stone hut; Okeeh and Hara-Jeel sleep and eat in the barge's hold; the reed-cutters' household is the camp of hide tents, which has no building, so they sleep in the tents and eat at the cook's fire (9% of the people's day hours indoors)",
+    "services": "Okeeh the cook's trade is the outpost's single service, and it is indoors, at the mess table in the barge's cargo space (1 of 1)",
+    "day": "there is no share of indoor hours to meet at an outpost. Its people eat and sleep indoors wherever their household has a building. Dralin Uveran, the gang-master, sleeps and eats in his stone hut; Okeeh and Hara-Jeel sleep and eat in the barge's cargo space; the reed-cutters' household has no building, only the camp of hide tents, so they sleep in the tents and eat at the cook's fire (9% of the people's day hours are spent indoors)",
     "buildings": "two enterable: the Gang-Master's Hut (Dralin by night and at meals, his strongbox) and the barge's hold (Okeeh's trade all day, Hara-Jeel, the new gang in the opening quest); no law chest, as the place has no native law"
    }
   },

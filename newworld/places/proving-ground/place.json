@@ -11,7 +11,7 @@
    }
   },
   "plan": {
-   "source": "King of the Murkmire's Keeba Hollow, Teiba's Hut alone (draft wholesale --take 700 round the hut): one plain domed mud hut with its awning, steps, baskets and its one room, turned to face south onto our path north of post 5; the rest of Keeba Hollow (five more huts, the roots cave, its walls, mine and trees) is not laid. The room is the stations' hall: one way in, an open ground floor for the keepers. Chosen over a bare clearing of added pieces because the hall must be a real carried room with a door pair, and this is the smallest held Argonian hut whose one room fits the hall stations.",
+   "source": "King of the Murkmire's Keeba Hollow, with Teiba's Hut carried alone (draft wholesale --take 700 round the hut): one plain domed mud hut with its awning, steps, baskets and its one room, turned to face south onto our path north of post 5. The rest of Keeba Hollow (five more huts, the roots cave, its walls, mine and trees) is left out. The room is the stations' hall. It has one way in and an open ground floor for the people who tend the stations. The hut was chosen over a bare clearing of added pieces because the hall must be a real carried room with a door pair. Of the Argonian huts in our mods, it is the smallest whose single room fits the stations of the hall.",
    "look": [
     {
      "line": "a clearing with one hut on dry ground north of Stormhold",
@@ -19,7 +19,7 @@
     },
     {
      "line": "the stations where each building block of our quests is walked",
-     "by": "a dirt walk from the arrival west of post 1 east past posts 1 to 10, each post a wooden pole with a banner of its own (ArgoniaPackBannerIncaendoBanner01 to 10), keepers on its south edge, each station's things on its north edge; the hall's spur at post 5; station 6's way north round the hall"
+     "by": "a dirt walk from the arrival west of post 1, running east past posts 1 to 10, which are wooden poles, each with a banner of its own (ArgoniaPackBannerIncaendoBanner01 to 10); the people who tend the stations stand on its south edge, and the things of each station lie on its north edge; the spur to the hall at post 5; station 6's way north round the hall"
     },
     {
      "line": "a young Hist at post 9 that station 12 kills",

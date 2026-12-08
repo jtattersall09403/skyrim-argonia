@@ -439,7 +439,7 @@
    "look": [
     {
      "line": "pale reed-thatched stilt houses",
-     "by": "Seekhat Yol's own MurkmireThatchHouse05 to 08 on their stilt platforms, kept as the source has them"
+     "by": "Seekhat Yol's own MurkmireThatchHouse05 to 08 on their stilt platforms, unchanged from the source"
     },
     {
      "line": "a ring of mud banks round the Hist's sap pool at the heart of the town",
@@ -447,11 +447,11 @@
     },
     {
      "line": "the Hist and its sap pool",
-     "by": "Seekhat Yol's own Hist, swapped for King of the Murkmire's HistTree03 (a living Hist the sap stage pools), with Seekhat Yol's Hist glands, flowers and mossy vines; the sap stage's WaterPuddleHist of Hist sap on its trunk"
+     "by": "Seekhat Yol's own Hist, swapped for King of the Murkmire's HistTree03 (a living Hist, so it gets a sap pool in the sap step), with Seekhat Yol's Hist glands, flowers and mossy vines; on its trunk, the WaterPuddleHist of Hist sap from the sap step"
     },
     {
      "line": "boat-lanes and the jetty market at the stream",
-     "by": "Alten Meerhleel's market (a draft.add building with its room copied) and its walkway pieces at the water south of the town, the town's streets laid down to it"
+     "by": "Alten Meerhleel's market (a draft.add building with its room copied) and its walkway pieces at the water south of the town, with the town's streets extended down to it"
     },
     {
      "line": "weirs on the stream",
@@ -521,7 +521,7 @@
     },
     {
      "kind": "shrine-blessing",
-     "by": "the Hist's sap tap in its east root, where Weeltul the tree-minder kneels (draft.shrine.ref): the one thing standing in both the sick and the healed tree's states",
+     "by": "the Hist's sap tap in its east root, where Weeltul the tree-minder kneels (draft.shrine.ref). The sick tree and the healed tree share this tap, while every other piece here changes between the two states",
      "line": "the shrine blessing"
     },
     {
@@ -540,7 +540,7 @@
      "structure": "harbour",
      "what": "the harbour",
      "verdict": "kept",
-     "why": "Seekhat Yol's platform ends and two-way platforms: the decks the stilt houses stand on"
+     "why": "Seekhat Yol's platform ends and two-way platforms, which are the decks under the stilt houses"
     },
     {
      "structure": "walls",
@@ -558,7 +558,7 @@
      "cluster": "b02",
      "what": "the treeminder's hut on the Hist's roots",
      "verdict": "kept",
-     "why": "the tree-minder's stilt house the main quest needs beside the Hist; sunk whole with the roots and knoll it stands on to a short flight over our ground"
+     "why": "the stilt house of the tree-minder, which the main quest needs beside the Hist; sunk whole, with the knoll and roots beneath it, until it stands a short flight above our ground"
     },
     {
      "cluster": "b03",
@@ -576,13 +576,13 @@
      "cluster": "b05",
      "what": "the elders' hut",
      "verdict": "kept",
-     "why": "Vosh-Leera's House, the elders' hut mn02 and mn03 send the player to; sunk whole to a short flight over our ground and joined to the fishers' deck at one height"
+     "why": "Vosh-Leera's House, the elders' hut where the player goes in mn02 and mn03; sunk whole to sit a short flight over our ground, then joined to the fishers' deck at one height"
     },
     {
      "cluster": "landing",
      "what": "the landing's walkway",
      "verdict": "kept",
-     "why": "the town's landing on the pool's bank: its walkways are how the town meets the water"
+     "why": "the town's landing on the pool's bank, whose walkways run from the town to the water's edge"
     },
     {
      "cluster": "s02",
@@ -630,18 +630,18 @@
      "cluster": "s01",
      "what": "the Hist on its mound with its glands, roots, flowers and the prayer decks round it",
      "verdict": "kept",
-     "why": "the record's Hist at the heart of the town (the rootworm stop, the blessing, the main story's sick Hist), as the source built it"
+     "why": "the Hist from the record at the heart of the town (the rootworm stop, the blessing, the sick Hist of the main story), as it stands in the source"
     }
    ],
    "source": "the source: Seekhat Yol: Seekhat Yol (King of the Murkmire): an Argonian village of pale reed-thatched stilt houses on platforms round its Hist, the closest match to the record's look; its seven rooms, topped up with three of Alten Meerhleel's (King of the Murkmire) rooms (market, bunkhouse, dockmaster's house), house the town's nine households and its jetty market. Cormaris (the allocated source) was Imperial and Dunmer and needed every house replaced",
    "indoors": {
     "kind": "town",
-    "services": "indoors: the jetty market's trader (Jetty Market), the archery trainer (Keeshu-Ra's House), the weir-warden's spells (Jeshun-Tal's House); outdoors as Skyrim keeps them: the fish-smoker's stall, the rootworm at the Hist, the Hist's blessing and its communion",
-    "day": "the trades that are done sitting (mats, rope, the elders' business, the guest mat's keeping) at home all day; the fishers, the boat-wright, the carrier, the stall and the tree-minder out at their work, home at midday and for the evening meal",
-    "buildings": "every room holds its household by day; the levy's bunkhouse its day watch's leader in the morning and the law's stolen goods chest"
+    "services": "indoors are the jetty market's trader (Jetty Market), the archery trainer (Keeshu-Ra's House), the weir-warden's spells (Jeshun-Tal's House); outdoors, as in Skyrim, are the fish-smoker's stall, the rootworm at the Hist, the Hist's blessing and its communion",
+    "day": "those whose trades are done sitting (mats, rope, the elders' business, the care of the guest mat) stay at home all day; the fishers, the boat-wright, the carrier, the stall's trader and the tree-minder are out at their work and come home at midday and for the evening meal",
+    "buildings": "by day each household stays in its own room. In the morning the leader of the day watch is in the levy's bunkhouse, which also has the law's chest of stolen goods"
    },
    "people": {
-    "why": "Jal-Veesa is the Sedge-Wardens' market town: the catch of every weir in their creeks comes here to be sold and smoked, so it holds the market's traders, smokers, plaiters and haulers beside the households of the elders and the Hist-minder, and the wardens' families who rotate out to the weirs live here between turns (record people, economy). Twenty-two is two over Skyrim's largest town and stays below a hold capital."
+    "why": "Jal-Veesa is the Sedge-Wardens' market town. The catch of every weir in their creeks is brought here to be sold and smoked. So the town is home to the market's traders, smokers, plaiters and haulers, the households of the elders and the Hist-minder and the families of the wardens who rotate out to the weirs, who live here between turns (record people, economy). Twenty-two people is two more than Skyrim's largest town has, and fewer than a hold capital has."
    }
   },
   "drop": {
