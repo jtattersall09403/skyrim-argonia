@@ -1,0 +1,1297 @@
+{
+ "save_id": "agent-20261208T011614",
+ "place_id": "helstrom",
+ "name": "Helstrom footing: 8 yards widened, 2 lean-tos seated, the Offering House lamp on a post, 2 floating rope strings removed",
+ "at": "2026-12-08T01:16:14Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -17,
+    13
+   ],
+   "verts": [
+    [
+     26,
+     31,
+     0.0,
+     -19.7
+    ],
+    [
+     26,
+     32,
+     0.0,
+     -47.3
+    ],
+    [
+     27,
+     30,
+     0.0,
+     -3.4
+    ],
+    [
+     27,
+     31,
+     -47.5,
+     -69.9
+    ],
+    [
+     27,
+     32,
+     -59.9,
+     -61.9
+    ],
+    [
+     28,
+     30,
+     0.0,
+     -4.1
+    ],
+    [
+     28,
+     31,
+     -45.7,
+     -61.9
+    ],
+    [
+     28,
+     32,
+     -51.9,
+     -53.9
+    ],
+    [
+     29,
+     31,
+     0.0,
+     -19.2
+    ],
+    [
+     29,
+     32,
+     0.0,
+     -40.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the yard before a sunk door widened so its jambs clear the ground (footing)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -16,
+    13
+   ],
+   "verts": [
+    [
+     26,
+     0,
+     0.0,
+     -47.3
+    ],
+    [
+     26,
+     1,
+     0.0,
+     -3.2
+    ],
+    [
+     27,
+     0,
+     -59.9,
+     -61.9
+    ],
+    [
+     27,
+     1,
+     -1.6,
+     -53.4
+    ],
+    [
+     28,
+     0,
+     -51.9,
+     -53.9
+    ],
+    [
+     28,
+     1,
+     -2.7,
+     -53.7
+    ],
+    [
+     29,
+     0,
+     0.0,
+     -40.9
+    ],
+    [
+     29,
+     1,
+     0.0,
+     -4.0
+    ]
+   ],
+   "call": "fault",
+   "note": "the yard before a sunk door widened so its jambs clear the ground (footing)",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -18,
+    13
+   ],
+   "verts": [
+    [
+     13,
+     23,
+     0.0,
+     -4.6
+    ],
+    [
+     14,
+     22,
+     -7.0,
+     -57.1
+    ],
+    [
+     14,
+     23,
+     -50.9,
+     -57.1
+    ],
+    [
+     14,
+     24,
+     0.0,
+     -45.3
+    ],
+    [
+     15,
+     21,
+     0.0,
+     -8.0
+    ],
+    [
+     15,
+     22,
+     -54.4,
+     -57.1
+    ],
+    [
+     15,
+     23,
+     -55.1,
+     -57.1
+    ],
+    [
+     15,
+     24,
+     -10.8,
+     -49.1
+    ],
+    [
+     16,
+     22,
+     -3.3,
+     -51.0
+    ],
+    [
+     16,
+     23,
+     -15.3,
+     -49.1
+    ],
+    [
+     16,
+     24,
+     0.0,
+     -24.6
+    ]
+   ],
+   "call": "fault",
+   "note": "the yard before a sunk door widened so its jambs clear the ground (footing)",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 2,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    14
+   ],
+   "verts": [
+    [
+     4,
+     5,
+     104.3,
+     99.6
+    ],
+    [
+     5,
+     4,
+     98.1,
+     50.0
+    ],
+    [
+     5,
+     5,
+     40.9,
+     35.6
+    ],
+    [
+     5,
+     6,
+     83.5,
+     36.1
+    ],
+    [
+     6,
+     4,
+     62.0,
+     35.6
+    ],
+    [
+     6,
+     5,
+     37.6,
+     35.6
+    ],
+    [
+     6,
+     6,
+     35.7,
+     27.6
+    ],
+    [
+     6,
+     7,
+     84.8,
+     82.5
+    ],
+    [
+     7,
+     4,
+     61.5,
+     40.2
+    ],
+    [
+     7,
+     5,
+     60.2,
+     27.6
+    ],
+    [
+     7,
+     6,
+     84.8,
+     44.3
+    ]
+   ],
+   "call": "fault",
+   "note": "the yard before a sunk door widened so its jambs clear the ground (footing)",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 3,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    15
+   ],
+   "verts": [
+    [
+     16,
+     3,
+     -11.3,
+     -39.4
+    ],
+    [
+     16,
+     4,
+     -37.8,
+     -65.2
+    ],
+    [
+     16,
+     5,
+     -39.5,
+     -44.6
+    ],
+    [
+     17,
+     2,
+     0.0,
+     -8.2
+    ],
+    [
+     17,
+     3,
+     -63.0,
+     -67.8
+    ],
+    [
+     17,
+     4,
+     -65.8,
+     -67.8
+    ],
+    [
+     17,
+     5,
+     -39.0,
+     -67.7
+    ],
+    [
+     18,
+     2,
+     10.2,
+     6.8
+    ],
+    [
+     18,
+     3,
+     -41.8,
+     -67.8
+    ],
+    [
+     18,
+     4,
+     -65.8,
+     -67.8
+    ],
+    [
+     18,
+     5,
+     -37.1,
+     -65.9
+    ],
+    [
+     19,
+     3,
+     -3.6,
+     -12.8
+    ],
+    [
+     19,
+     4,
+     -33.4,
+     -48.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the yard before a sunk door widened so its jambs clear the ground (footing)",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 4,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -18,
+    12
+   ],
+   "verts": [
+    [
+     27,
+     2,
+     -8.1,
+     -9.4
+    ],
+    [
+     27,
+     3,
+     0.0,
+     -5.0
+    ],
+    [
+     28,
+     1,
+     -11.0,
+     -24.9
+    ],
+    [
+     28,
+     2,
+     -54.2,
+     -103.4
+    ],
+    [
+     28,
+     3,
+     -93.7,
+     -103.4
+    ],
+    [
+     28,
+     4,
+     -53.7,
+     -76.2
+    ],
+    [
+     29,
+     1,
+     0.0,
+     -55.4
+    ],
+    [
+     29,
+     2,
+     -101.4,
+     -103.4
+    ],
+    [
+     29,
+     3,
+     -101.4,
+     -103.4
+    ],
+    [
+     29,
+     4,
+     -72.0,
+     -99.5
+    ],
+    [
+     30,
+     1,
+     0.0,
+     -2.1
+    ],
+    [
+     30,
+     2,
+     -56.1,
+     -102.8
+    ],
+    [
+     30,
+     3,
+     -76.4,
+     -103.4
+    ],
+    [
+     30,
+     4,
+     -72.0,
+     -78.1
+    ]
+   ],
+   "call": "fault",
+   "note": "the yard before a sunk door widened so its jambs clear the ground (footing)",
+   "space": "exterior",
+   "n": 6,
+   "stroke": 5,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    13
+   ],
+   "verts": [
+    [
+     23,
+     3,
+     183.4,
+     155.9
+    ],
+    [
+     23,
+     4,
+     166.9,
+     128.9
+    ],
+    [
+     23,
+     5,
+     154.8,
+     140.0
+    ],
+    [
+     24,
+     2,
+     208.2,
+     208.0
+    ],
+    [
+     24,
+     3,
+     151.6,
+     128.9
+    ],
+    [
+     24,
+     4,
+     130.9,
+     128.9
+    ],
+    [
+     24,
+     5,
+     126.7,
+     120.9
+    ],
+    [
+     25,
+     3,
+     165.0,
+     121.2
+    ],
+    [
+     25,
+     4,
+     122.9,
+     120.9
+    ],
+    [
+     25,
+     5,
+     131.7,
+     121.0
+    ],
+    [
+     26,
+     4,
+     133.8,
+     130.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the yard before a sunk door widened so its jambs clear the ground (footing)",
+   "space": "exterior",
+   "n": 7,
+   "stroke": 6,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    18
+   ],
+   "verts": [
+    [
+     9,
+     24,
+     -22.5,
+     -21.9
+    ],
+    [
+     9,
+     25,
+     -18.9,
+     -17.9
+    ],
+    [
+     10,
+     23,
+     -30.4,
+     -29.1
+    ],
+    [
+     10,
+     24,
+     -19.1,
+     -21.1
+    ],
+    [
+     10,
+     25,
+     -14.1,
+     -13.1
+    ],
+    [
+     11,
+     23,
+     -21.5,
+     -21.1
+    ],
+    [
+     11,
+     24,
+     -11.1,
+     -13.1
+    ],
+    [
+     11,
+     25,
+     -10.9,
+     -13.1
+    ],
+    [
+     11,
+     26,
+     9.9,
+     9.7
+    ],
+    [
+     12,
+     23,
+     144.5,
+     93.7
+    ],
+    [
+     12,
+     24,
+     139.4,
+     -4.0
+    ],
+    [
+     12,
+     25,
+     3.3,
+     -0.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the yard before a sunk door widened so its jambs clear the ground (footing)",
+   "space": "exterior",
+   "n": 8,
+   "stroke": 7,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -18,
+    13
+   ],
+   "verts": [
+    [
+     1,
+     21,
+     0.0,
+     -0.9
+    ],
+    [
+     2,
+     20,
+     -1.4,
+     -17.8
+    ],
+    [
+     2,
+     21,
+     -13.7,
+     -17.8
+    ],
+    [
+     2,
+     22,
+     0.0,
+     -13.6
+    ],
+    [
+     3,
+     19,
+     0.0,
+     -2.5
+    ],
+    [
+     3,
+     20,
+     -15.6,
+     -17.8
+    ],
+    [
+     3,
+     21,
+     -7.8,
+     -9.8
+    ],
+    [
+     3,
+     22,
+     -1.5,
+     -9.8
+    ],
+    [
+     4,
+     20,
+     0.0,
+     -9.0
+    ],
+    [
+     4,
+     21,
+     -2.9,
+     -9.8
+    ],
+    [
+     4,
+     22,
+     0.0,
+     -5.3
+    ]
+   ],
+   "call": "fault",
+   "note": "the yard before a sunk door widened so its jambs clear the ground (footing)",
+   "space": "exterior",
+   "n": 9,
+   "stroke": 8,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK792PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -75260.0,
+     55214.0,
+     358.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -75260.0,
+     55214.0,
+     290.8
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 9,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK803PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83550.0,
+     78450.0,
+     212.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83550.0,
+     78450.0,
+     104.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 10,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK111PLACE",
+    "base": "Black Marsh.esm:1DEE16",
+    "kind": "clutter",
+    "pos": [
+     -77223.1,
+     58267.7,
+     222.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.75231
+    ],
+    "scale": 1.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    },
+    "why": "the lamp post the Offering House lamp hangs from: the source has it under the lamp (01lightpost), our draft lost it and the lamp hung in the air (footing)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 12,
+   "stroke": 11,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.ANAZK6692T4C604N1J4E0TVKEF",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.ANAZK6692T4C604N1J4E0TVKEF",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -70532.99,
+     53849.64,
+     737.33
+    ],
+    "rot": [
+     0,
+     0,
+     5.23599
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9191",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s59"
+   },
+   "n": 13,
+   "stroke": 12,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.Y0S8EEQJA616XDKPCDNWNZ3VZG",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.Y0S8EEQJA616XDKPCDNWNZ3VZG",
+    "base": "Skyrim.esm:01B065",
+    "kind": "clutter",
+    "pos": [
+     -88256.46,
+     83012.33,
+     724.37
+    ],
+    "rot": [
+     0,
+     0,
+     10.51918
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEF19",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s67"
+   },
+   "n": 14,
+   "stroke": 13,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK118SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK118SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -70470.97,
+     53787.9,
+     741.568
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s59",
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847",
+    "swapped_src": "Black Marsh.esm:1D9195"
+   },
+   "n": 15,
+   "stroke": 14,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK180SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK180SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -70603.01,
+     53882.27,
+     741.568
+    ],
+    "rot": [
+     0,
+     0,
+     5.43599
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s59",
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847",
+    "swapped_src": "Black Marsh.esm:1D9193"
+   },
+   "n": 16,
+   "stroke": 15,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.4FNGZJZ9W1W5YCSMEE0T5VW8VX",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.4FNGZJZ9W1W5YCSMEE0T5VW8VX",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -70435.97,
+     53798.82,
+     711.05
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9192",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s59"
+   },
+   "n": 17,
+   "stroke": 16,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.GH7KXARK3Q46VHE8PHNAP3N18Y",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.GH7KXARK3Q46VHE8PHNAP3N18Y",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -70600.1,
+     53888.61,
+     698.3
+    ],
+    "rot": [
+     3.091,
+     6.25399,
+     4.18953
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1D9194",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s59"
+   },
+   "n": 18,
+   "stroke": 17,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK191SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK191SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -88171.0,
+     83031.17,
+     728.608
+    ],
+    "rot": [
+     0,
+     0,
+     10.71917
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s67",
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847",
+    "swapped_src": "Black Marsh.esm:1DEF1B"
+   },
+   "n": 19,
+   "stroke": 18,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.LOOK200SWAP",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.LOOK200SWAP",
+    "base": "King of the Murkmire.esp:0C1EC5",
+    "kind": "clutter",
+    "pos": [
+     -88321.75,
+     82971.05,
+     728.608
+    ],
+    "rot": [
+     0,
+     0,
+     10.71917
+    ],
+    "scale": 2.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s67",
+    "why": "a torchbug lantern of King of the Murkmire for the Nordic candle lantern: the marsh light the Root-Folk hang, keeping its light (owner #108 swap pass)",
+    "tier": "AGENT_INVENTED",
+    "swapped_from": "Skyrim.esm:02D847",
+    "swapped_src": "Black Marsh.esm:1DEF1A"
+   },
+   "n": 20,
+   "stroke": 19,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.6654WFCJJKT3RFC3JCB8YEN600",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.6654WFCJJKT3RFC3JCB8YEN600",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -88325.51,
+     82976.92,
+     685.34
+    ],
+    "rot": [
+     3.08968,
+     0.02677,
+     5.18809
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEF17",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s67"
+   },
+   "n": 21,
+   "stroke": 20,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "helstrom.VY3A5X51ATRGA65TJ493W9S540",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.VY3A5X51ATRGA65TJ493W9S540",
+    "base": "Skyrim.esm:0B735D",
+    "kind": "light",
+    "pos": [
+     -88161.28,
+     83066.52,
+     698.1
+    ],
+    "rot": [
+     3.08968,
+     0.02677,
+     5.18809
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:1DEF18",
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "cluster": "s67"
+   },
+   "n": 22,
+   "stroke": 21,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK111PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77223.1,
+     58267.7,
+     222.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.75231
+    ],
+    "scale": 1.3,
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77223.1,
+     58267.7,
+     222.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.75231
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    }
+   },
+   "n": 23,
+   "stroke": 22,
+   "at": "2026-12-08T01:16:14Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK111PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -77223.1,
+     58267.7,
+     222.16
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.75231
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -8.0
+    }
+   },
+   "after": {
+    "pos": [
+     -77199.2,
+     58263.2,
+     213.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.75231
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": -16.6
+    }
+   },
+   "n": 24,
+   "stroke": 23,
+   "at": "2026-12-08T01:16:14Z"
+  }
+ ]
+}
