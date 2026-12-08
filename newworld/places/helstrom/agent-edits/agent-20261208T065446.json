@@ -1,0 +1,59 @@
+{
+ "save_id": "agent-20261208T065446",
+ "place_id": "helstrom",
+ "name": "doors: the dwelling entrance's leaf, Curse of Cipactli's hut door at 1.0, on the vestibule's back wall, stepped off the wall's flared foot (fitleaf, the place-doors table)",
+ "at": "2026-12-08T06:54:46Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.9G97K75RF0DTW6V4C2Q3V4826H",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     -93862.95,
+     76127.35,
+     299.363
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.72399
+    ],
+    "scale": 1.1,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.PMAKGSGHSVK8XQGKD4013GQGY4",
+     "dz": -128.56
+    },
+    "why": "a square-topped plank door that fills the arch's square opening: the arched leaf left its top corner open to daylight (walk helstrom-6, F057, Meshu-Ka's House)",
+    "swapped_from": "Here There Be Monsters - Curse of Cipactli.esp:029DC6"
+   },
+   "after": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -93840.234,
+     76076.158,
+     299.363
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.72399
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "doors: the dwelling entrance's leaf, Curse of Cipactli's hut door at 1.0, on the vestibule's back wall, stepped off the wall's flared foot (fitleaf, the place-doors table)",
+    "swapped_from": "Here There Be Monsters - Curse of Cipactli.esp:029DC6"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T06:54:46Z"
+  }
+ ]
+}

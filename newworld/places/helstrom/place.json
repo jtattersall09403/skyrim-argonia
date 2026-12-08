@@ -652,8 +652,8 @@
     "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
     "kind": "door",
     "pos": [
-     -74572.19,
-     62869.63
+     -74463.31,
+     62843.4
     ],
     "rot_z": 1.80718,
     "scale": 1.0,
@@ -4602,7 +4602,12 @@
   "agent-20261208T050533",
   "agent-20261208T050543",
   "agent-20261208T052534",
-  "agent-20261208T063029"
+  "agent-20261208T063029",
+  "agent-20261208T065418",
+  "agent-20261208T065427",
+  "agent-20261208T065437",
+  "agent-20261208T065446",
+  "agent-20261208T065456"
  ],
  "wholesale": {
   "offset": 180.0,

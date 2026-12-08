@@ -1,0 +1,59 @@
+{
+ "save_id": "agent-20261208T065427",
+ "place_id": "helstrom",
+ "name": "doors: the dwelling entrance's leaf, Curse of Cipactli's hut door at 1.0, on the vestibule's back wall, stepped off the wall's flared foot (fitleaf, the place-doors table)",
+ "at": "2026-12-08T06:54:27Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.3XV2F6MD1B7PKBSFVGK00RNE9Y",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -94664.39,
+     86371.16,
+     359.774
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.724
+    ],
+    "scale": 0.9999,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.AH2RNX0DXQER3GJM3FX6R8ZHAZ",
+     "dz": -101.26
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -94632.597,
+     86407.12,
+     342.274
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.724
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "doors: the dwelling entrance's leaf, Curse of Cipactli's hut door at 1.0, on the vestibule's back wall, stepped off the wall's flared foot (fitleaf, the place-doors table)",
+    "swapped_from": "Here There Be Monsters - Curse of Cipactli.esp:029DC6"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T06:54:27Z"
+  }
+ ]
+}

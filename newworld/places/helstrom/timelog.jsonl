@@ -699,3 +699,5 @@
 {"t": "cmd", "place": "helstrom", "verb": "look", "sub": "in", "kind": "looking", "start": 1796707380.36, "end": 1796707490.32, "secs": 110.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796706176", "args": "helstrom in SithisHut at helstrom.4FTGZN9CNQQD20VD0YVSB597XZ --eye", "counts": {}}
 {"t": "cmd", "place": "helstrom", "verb": "look", "sub": "in", "kind": "looking", "start": 1796707536.88, "end": 1796708998.52, "secs": 1461.6, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796706176", "args": "helstrom in SithisHut at helstrom.4FTGZN9CNQQD20VD0YVSB597XZ --eye", "counts": {}}
 {"t": "pass", "at": 1796709021.0, "edge": "end", "what": "doors by the leaf table: Sithis hut, safe house, tower entrances", "pass": "p1796706176"}
+{"t": "pass", "at": 1796712593.89, "edge": "start", "what": "doors: seatdoor rows (jail, Xanmeer, Council House, Stew Pot)", "id": "p1796712593", "tree": "/home/ubuntu/.argonia/wt/helstrom-doorsD", "branch": "lane/helstrom-doorsD"}
+{"t": "pass", "at": 1796712906.92, "edge": "end", "what": "doors: seatdoor rows (jail, Xanmeer, Council House, Stew Pot)", "pass": "p1796712593"}
