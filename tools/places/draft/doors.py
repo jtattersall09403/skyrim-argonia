@@ -1096,6 +1096,8 @@ def read_below(d: dict, refs: list[dict], bases: dict, kind: str) -> dict | None
         elif ceil - hi[2] > LADDER_HEAD:
             found.append(f"ladder's hatch {ceil - hi[2]:.0f} under the ceiling (limit {LADDER_HEAD:.0f})")
     m = {"door": d.get("id"), "kind": kind, "floor": floor, "ceiling": ceil, "top": float(hi[2]), "foot": float(lo[2])}
+    if d.get("src"):          # a carried hatch or ladder stands where its maker set it: its reading is the maker's
+        return {"m": m, "ol": None, "findings": [], "as_source": found, "pair": None}
     return {"m": m, "ol": None, "findings": found, "as_source": [], "pair": None}
 
 
