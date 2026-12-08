@@ -21,7 +21,7 @@ talk.name:helstrom.HD30TDCTDY5CBQWW164SXD9DA4	In the day I have seen him at his 
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	That is the pilgrims' guide. She sends pilgrims to me, then tells them my prices are too high.	!stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	If you want her, she is at the Lamp Walk in the morning and the Offering House after. At night she sits in the Boatmen's Lodge.	!stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	I think she takes a share from the pilgrims on the way, so count your coin when you deal with her.	!stage:ARG_SC_Helstrom_HearingOfferings:20
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	My lodgers buy their feathers from me now, as is right. Meeja-Tsoi still guides them to the city tree.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	My lodgers buy their feathers from me now, as is right. Meeja-Tsoi has her stand and no feathers to put on it.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	That is the pilgrims' guide. She sends pilgrims to me, then tells them my prices are too high.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	If you want her, she is at the Lamp Walk in the morning and the Offering House after. At night she sits in the Boatmen's Lodge.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	I think she takes a share from the pilgrims on the way, so count your coin when you deal with her.	stage:ARG_SC_Helstrom_HearingOfferings:20
@@ -31,7 +31,7 @@ talk.name:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51	Ooxa-Leet is an elder of my househ
 talk.name:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51	She spends her days at the Xanmeer and the Levy's Post. She eats with us, then visits Zhasa-Lok's House before she sleeps.
 talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	So you want me. If you need a mat for the night, I am at the Pilgrims' Rest from eleven until four.	!stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	In the morning and again after six, I am often by the great cypress. At night I am at home.	!stage:ARG_SC_Helstrom_HearingOfferings:20
-talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	My lodgers buy their feathers from me now, as is right. Meeja-Tsoi still guides them to the city tree.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	My lodgers buy their feathers from me now, as is right. Meeja-Tsoi has her stand and no feathers to put on it.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	So you want me. If you need a mat for the night, I am at the Pilgrims' Rest from eleven until four.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	In the morning and again after six, I am often by the great cypress. At night I am at home.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.services	I let sleeping mats at the Pilgrims' Rest and sell the cook's stew, between eleven and four. My mats cost less than a bed at the Boatmen's Lodge.

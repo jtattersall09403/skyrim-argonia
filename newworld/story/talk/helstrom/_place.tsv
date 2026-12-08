@@ -23,7 +23,7 @@ talk.name:helstrom.2XC26VFV49CVC6MMG24SW81Z5N	Before work and after dark, try Ta
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu gathers herbs and roots in the swamp for Wujeel's stall.	!stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	She is mostly at Wujeel's House, though she is out for an hour in the middle of the morning.	!stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	In the late evening she leaves again and stays away past midnight.	!stage:ARG_SC_Helstrom_HearingRacks:20
-talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu lost the drying racks at the elders' sitting. Her herbs dry slowly on the bank, so her household's stall has fewer to sell.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu lost the quarrel over the drying racks at the elders' sitting. Her herbs dry slowly on the bank now, so the herb stall has fewer to sell.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu gathers herbs and roots in the swamp for Wujeel's stall.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	She is mostly at Wujeel's House, though she is out for an hour in the middle of the morning.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	In the late evening she leaves again and stays away past midnight.	stage:ARG_SC_Helstrom_HearingRacks:20
@@ -114,7 +114,7 @@ talk.name:helstrom.CWA9CJ68VPK5676GCNK6NK109T	Haj-Teesh is head warden to the co
 talk.name:helstrom.CWA9CJ68VPK5676GCNK6NK109T	His watch ends at nine in the morning. He eats in the Council Wardens' Quarters and sleeps there until the night comes round again.
 talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Ruzeel-Ai is a young hide-scraper who works with her family. Most hours of the day she is indoors at home, which is Gojeel-Mur's House.	!stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	She steps out into the city for an hour at ten, again from noon until three, and once more after supper until midnight.	!stage:ARG_SC_Helstrom_HearingRacks:20
-talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Ruzeel-Ai won the drying racks at the elders' sitting. Lieshu dries her herbs on the bank now, away from the hides.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Ruzeel-Ai won the quarrel over the drying racks at the elders' sitting. Lieshu dries her herbs on the bank now, away from the hides.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Ruzeel-Ai is a young hide-scraper who works with her family. Most hours of the day she is indoors at home, which is Gojeel-Mur's House.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	She steps out into the city for an hour at ten, again from noon until three, and once more after supper until midnight.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K	Kuzuul-Se, a daughter of Dasheel-Ko the mat weaver, cuts reed. From about nine until eight she is out in the open.
@@ -153,7 +153,7 @@ talk.name:helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0	She leaves the Loft late in the af
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Meeja-Tsoi guides the pilgrims to the Root Talk, the great gathering of the tribes where the elders recite our history.	!stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Each morning she sells from her stand up on the Xanmeer, along the Lamp Walk. Before midday she moves to the Offering House to work until evening.	!stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	At dusk she waits on the walk by the great cypress near the South Gate, then goes to the Boatmen's Lodge. Her bed is in Taleeka-Ma's House.	!stage:ARG_SC_Helstrom_HearingOfferings:20
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Meeja-Tsoi lost the offerings to Kuxeesh. The elder who judged it lodges in his house.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Meeja-Tsoi lost the quarrel over the offerings to Kuxeesh. Her stand sells no feathers now. The elder who judged it lodges in his house.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Meeja-Tsoi guides the pilgrims to the Root Talk, the great gathering of the tribes where the elders recite our history.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Each morning she sells from her stand up on the Xanmeer, along the Lamp Walk. Before midday she moves to the Offering House to work until evening.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	At dusk she waits on the walk by the great cypress near the South Gate, then goes to the Boatmen's Lodge. Her bed is in Taleeka-Ma's House.	stage:ARG_SC_Helstrom_HearingOfferings:20
@@ -174,7 +174,7 @@ talk.name:helstrom.N5M9Z77098EVAF6MHVEAQXHJYN	Pessa-Kur twists the rope for the 
 talk.name:helstrom.N5M9Z77098EVAF6MHVEAQXHJYN	After breakfast she goes to the Raftwrights' Tower. She stays there at her rope until supper.
 talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Tsiraxi fishes the fork of the river from a raft that carries only her. She lives in Cheeval-Xu's House.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Before noon, and again from supper until morning, she is in that house. Afternoons she is out, though she does not say where.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
-talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Tsiraxi lost the river bend to Jeelixus at the elders' sitting. Her household is working off an Owing, but the elder still made her pay him.	stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Tsiraxi lost the river bend to Jeelixus at the elders' sitting. Her household is working off an Owing, days of work owed for a wrong, but the elder still made her pay him.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Tsiraxi fishes the fork of the river from a raft that carries only her. She lives in Cheeval-Xu's House.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Before noon, and again from supper until morning, she is in that house. Afternoons she is out, though she does not say where.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD	Rilsa-Wen is a raft-hand, a daughter of Hameel-Jo. She sleeps at the Raftwrights' House and comes back there to eat, morning and evening.
@@ -223,7 +223,7 @@ talk.name:helstrom.V7CK5843EKQS34ZEHS9HJ39CHN	Nine to ten in the evening she sit
 talk.name:helstrom.V8XSN0ZJXPXDQZ7YC5R2EQYRBK	Gathe-Ru cooks for the council of the Xeech-Leel. She lives and works in the Council House, so look for her there.
 talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	Kuxeesh is a river fisher. He also lets sleeping mats to pilgrims at the Pilgrims' Rest, where he is from eleven until four.	!stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	Mornings and early evenings he is often out by the great cypress, on the walk. From eight in the evening until early morning he is at Kuxeesh's House.	!stage:ARG_SC_Helstrom_HearingOfferings:20
-talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	Kuxeesh won the offerings hearing. He sells the pilgrims their feathers at his door now. Some say it helps that the elder who judged it lodges with him.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	Kuxeesh won the offerings hearing. He sells the pilgrims their feathers at his door now. People point out that the elder who judged it lodges with him.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	Kuxeesh is a river fisher. He also lets sleeping mats to pilgrims at the Pilgrims' Rest, where he is from eleven until four.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	Mornings and early evenings he is often out by the great cypress, on the walk. From eight in the evening until early morning he is at Kuxeesh's House.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.VPMG44DPGP6JWZDYSAW9DBG459	Neeta-Pho is a little girl who helps with the snares. She lives at Beelum-Sah's House and is nearly always to be found there.

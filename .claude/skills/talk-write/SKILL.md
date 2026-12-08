@@ -92,7 +92,8 @@ person who is also in a quest's cast says nothing in their own talk that the que
    party's own file with that party's `own`. The hall's guards (role guard, at work in the hearing's room) tell
    `decided` on a topic named for the thing (`talk.<place>-<scene id>`, its prompt the outcome's `topic`). Write the
    person's answers before running it, so the tool splits them; the store check fails while the store and the
-   outcomes disagree.
+   outcomes disagree. A `told` line is said by everyone who answers about that party, so it names nobody but the
+   parties and the elder (say "the herb stall", not its keeper, who is among the tellers).
    `talk.services` ("Services") tells each service of the place: what it is, who gives it, the building, its hours and
    travel fares, from `people.jsonl` services and the giver's work hours. It is the place's shared answer, and each
    giver has their own (their service first, then where the others are). Services take the traders, beds, food,

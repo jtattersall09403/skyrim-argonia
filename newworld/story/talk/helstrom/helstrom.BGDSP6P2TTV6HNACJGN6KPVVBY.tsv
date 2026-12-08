@@ -16,14 +16,14 @@ talk.directions	My alchemy table is south-east of the South Gate, past Cheeval-X
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu is my sister. She gathers the herbs and roots that I sell at my stall.	!stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Most days she is in my house, drying them. She steps out for an hour mid-morning.	!stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	When we have eaten in the evening, she goes off again and is not back before midnight.	!stage:ARG_SC_Helstrom_HearingRacks:20
-talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu lost the drying racks at the elders' sitting. Her herbs dry slowly on the bank, so her household's stall has fewer to sell.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu lost the quarrel over the drying racks at the elders' sitting. Her herbs dry slowly on the bank now, so the herb stall has fewer to sell.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu is my sister. She gathers the herbs and roots that I sell at my stall.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Most days she is in my house, drying them. She steps out for an hour mid-morning.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	When we have eaten in the evening, she goes off again and is not back before midnight.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Yes, I am the sap-seller. I sell sap and herbs at my house and teach alchemy there.	!stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Buyers find me there from eight in the morning. I go to the Xanmeer from noon until two, then sell until eight in the evening.	!stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	I work at my alchemy table past Cheeval-Xu's House early in the day and after shutting. After ten at night I sit in the Boatmen's Lodge.	!stage:ARG_SC_Helstrom_HearingBalm:20
-talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	The elder says a buyer can judge. A raft crew judges by the coin in its purse. I make less salve now, because few will pay for good work.	stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	The elder said a buyer can judge. A raft crew judges by the coin in its purse. I make less salve now, because few will pay for good work.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Yes, I am the sap-seller. I sell sap and herbs at my house and teach alchemy there.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Buyers find me there from eight in the morning. I go to the Xanmeer from noon until two, then sell until eight in the evening.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	I work at my alchemy table past Cheeval-Xu's House early in the day and after shutting. After ten at night I sit in the Boatmen's Lodge.	stage:ARG_SC_Helstrom_HearingBalm:20
@@ -38,4 +38,4 @@ talk.name:helstrom.Y46N24V2QMQMA14C1EF3ZC8NP0	Come to my house for her, early or
 talk.services	I sell herbs and sap at my house from six in the morning until nine at night. Between noon and two I close the door.
 talk.services	I teach the making of potions whenever my door is open.
 talk.services	Ajum-Teel sells scale balm at the Balm House for half what my salve costs.
-talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	The elder says a buyer can judge. A raft crew judges by the coin in its purse. I make less salve now, because few will pay for good work.	stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	The elder said a buyer can judge. A raft crew judges by the coin in its purse. I make less salve now, because few will pay for good work.	stage:ARG_SC_Helstrom_HearingBalm:20

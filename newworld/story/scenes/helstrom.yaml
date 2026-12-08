@@ -853,11 +853,11 @@ scenes:
     parties:
     - person: helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
       won: true
-      told: Ruzeel-Ai won the drying racks at the elders' sitting. Lieshu dries her herbs on the bank now, away from the hides.
-      own: My hides smell of hide again, not of moss. Hixee-Ra saw it at once.
+      told: Ruzeel-Ai won the quarrel over the drying racks at the elders' sitting. Lieshu dries her herbs on the bank now, away from the hides.
+      own: My hides smell of hide again, not of moss. Lieshu has her racks on the bank now, and the traders pay me full price for a clean hide.
     - person: helstrom.2XGAS6151RPSP9V039WAPCAVWE
       won: false
-      told: Lieshu lost the drying racks at the elders' sitting. Her herbs dry slowly on the bank, so her household's stall has fewer to sell.
+      told: Lieshu lost the quarrel over the drying racks at the elders' sitting. Her herbs dry slowly on the bank now, so the herb stall has fewer to sell.
       own: Half of what I gather rots on the bank before it dries. Ruzeel-Ai has her clean hides. Wujeel's shelves are going bare.
 - id: hearing-balm
   kind: hearing
@@ -886,11 +886,11 @@ scenes:
     - person: helstrom.P47W625FPEBNNT468NCZNW8Q41
       won: true
       told: Ajum-Teel won the balm hearing. He still sells at his own price. He sells a cure for the swamp's fevers now as well.
-      own: The elder let the buyers judge. They judged. You will find my fever cure on the stall, at a fair price.
+      own: The elder let the buyers judge. The raft crews chose my balm. Wujeel can sell his salve as he likes. You will find my fever cure on the stall at a fair price.
     - person: helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
       won: false
       told: Wujeel lost the balm hearing to Ajum-Teel. The raft crews buy the cheaper balm, so Wujeel makes less of his salve.
-      own: The elder says a buyer can judge. A raft crew judges by the coin in its purse. I make less salve now, because few will pay for good work.
+      own: The elder said a buyer can judge. A raft crew judges by the coin in its purse. I make less salve now, because few will pay for good work.
 - id: hearing-offerings
   kind: hearing
   space: HelstromXanmeer
@@ -917,11 +917,11 @@ scenes:
     parties:
     - person: helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
       won: true
-      told: Kuxeesh won the offerings hearing. He sells the pilgrims their feathers at his door now. Some say it helps that the elder who judged it lodges with him.
-      own: My lodgers buy their feathers from me now, as is right. Meeja-Tsoi still guides them to the city tree.
+      told: Kuxeesh won the offerings hearing. He sells the pilgrims their feathers at his door now. People point out that the elder who judged it lodges with him.
+      own: My lodgers buy their feathers from me now, as is right. Meeja-Tsoi has her stand and no feathers to put on it.
     - person: helstrom.JTM30R0H4G18Z3F47P0AS01C6B
       won: false
-      told: Meeja-Tsoi lost the offerings to Kuxeesh. The elder who judged it lodges in his house.
+      told: Meeja-Tsoi lost the quarrel over the offerings to Kuxeesh. Her stand sells no feathers now. The elder who judged it lodges in his house.
       own: Ooxa-Leet eats at Kuxeesh's fire. She judged his quarrel. My stand has no feathers now. Buy them from him and count your change.
 - id: hearing-river-bend
   kind: hearing
@@ -954,7 +954,7 @@ scenes:
       own: The bend is mine at dawn, as it was my father's. Tsiraxi paid what she owed me. She can fish there once my net is up.
     - person: helstrom.NJMSPRDE0S07463DPEQBAYTKY4
       won: false
-      told: Tsiraxi lost the river bend to Jeelixus at the elders' sitting. Her household is working off an Owing, but the elder still made her pay him.
+      told: Tsiraxi lost the river bend to Jeelixus at the elders' sitting. Her household is working off an Owing, days of work owed for a wrong, but the elder still made her pay him.
       own: The elder said that our Owing is not his business. It is my business, because my children eat from that bend. Jeelixus has his gold.
 - id: hearing-bones
   kind: hearing
@@ -1015,7 +1015,7 @@ scenes:
     - person: helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
       won: true
       told: Hixee-Ra was paid her favour in feathers. Weighs-Every-Coin had to give her ten of her best.
-      own: A favour is paid in kind. The elder agreed with me. The feathers are locked away at home.
+      own: A favour is paid in kind. The elder agreed with me. Weighs-Every-Coin brought me ten of her best plumes. They are locked away at home.
     - person: helstrom.FSF6529VRX65YHFS9SDR8JD794
       won: false
       told: Weighs-Every-Coin owed Hixee-Ra a favour and wanted to pay it in coin. The elder made her pay ten of her best feathers instead.
