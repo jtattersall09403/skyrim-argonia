@@ -57,7 +57,8 @@ no other held mod, so Black Marsh's own use stands for them (its dwelling entran
 door, 9 with Solitude's house door, 6 empty; its tower entrance, 16 uses: 14 empty, 2 with Solitude's house door);
 King of the Murkmire's mud hut doorways are King of the Murkmire's.
 
-1. **Carry the maker's leaf in its own frame**, at the maker's offset, turn and scale ratio. It is the door that fits
+1. **Carry the maker's leaf in its own frame**, at the maker's offset, turn and scale ratio: for a frame carried from a
+   source, that very source's offset, turn and scale, never the kind's usual one. It is the door that fits
    the opening, because the maker made them together: in Black Marsh's mud dwelling entrance that is the leaf on the
    vestibule's back wall, about 220 behind the timber doorway, not in the doorway.
 2. **Putting back the maker's leaf changes the door's look only.** `restoredoor` sets the leaf's base, place, turn and
@@ -76,6 +77,12 @@ King of the Murkmire's mud hut doorways are King of the Murkmire's.
    leaf without its frame, is never done.
 5. **A frame its maker left open stays open**: an arch into the same outdoor space (as Black Marsh leaves 14 of its
    16 tower entrances) keeps no leaf; a frame that is a room's way in takes its maker's leaf (`restoredoor`).
+6. **A maker's leaf with open panes** (a window in the door, the cave porch door of Black Marsh's Tree-Minders' Hall)
+   shows dark through them, as a closed door does: Skyrim's own black plane (`BlackPlane01`, Skyrim.esm:0F13C4, 512
+   square, stood upright) is set just behind the leaf, turned with it, facing out, no wider than the leaves so it is
+   never seen from the side, and clear of the walking mesh. Nothing is set behind a door to fill its panes (a rock
+   behind a door reads as a door onto rock), and no mesh is edited. Look from 3 m at eye height and from each flank:
+   the panes read dark and nothing shows at their edges.
 
 ## A door with no maker's leaf
 

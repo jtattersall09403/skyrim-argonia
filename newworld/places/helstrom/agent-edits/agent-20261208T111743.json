@@ -1,0 +1,176 @@
+{
+ "save_id": "agent-20261208T111743",
+ "place_id": "helstrom",
+ "name": "the Tree-Minders' Hall's mouth rock back at its source height over its porch door; a black plane behind the door's open panes (owner, 2026-12-08); the Market Cave's door at its source scale in its frame, as the source has it (owner, 2026-12-08)",
+ "at": "2026-12-08T11:17:43Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.HD819ZSCJS8P22TGW3NYCEE2VV",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71286.36,
+     53732.82,
+     511.61
+    ],
+    "rot": [
+     5.95359,
+     5.77225,
+     5.3228
+    ],
+    "scale": 4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -71286.36,
+     53732.82,
+     640.61
+    ],
+    "rot": [
+     5.95359,
+     5.77225,
+     5.3228
+    ],
+    "scale": 4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T11:17:43Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.TREEMINDERSDOORBLACK",
+    "base": "Skyrim.esm:0F13C4",
+    "kind": "static",
+    "pos": [
+     -71066.96,
+     53645.79,
+     328.57
+    ],
+    "rot": [
+     4.71239,
+     5.23599,
+     0.0
+    ],
+    "scale": 0.49,
+    "layer": "place",
+    "flags": [],
+    "why": "a black plane just behind the Tree-Minders' Hall's cave door, so its two open window panes read dark as a closed door's (as Skyrim sets BlackPlane01 behind its openings); no wider than the leaves, unseen from the sides"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T11:17:43Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.1TS7A5V3QWCH5CNQ90WDJE5874",
+   "call": "fault",
+   "before": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -82821.33,
+     70532.16,
+     200.71
+    ],
+    "rot": [
+     0,
+     0,
+     7.83599
+    ],
+    "scale": 1.35,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": null,
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Black Marsh.esm:1DE5DF",
+    "pos": [
+     -82821.336,
+     70532.219,
+     200.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5528
+    ],
+    "scale": 1.4,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the Market Cave door at its source scale in its frame, as the source has it (owner, 2026-12-08) (the frame's own source leaf)",
+    "swapped_from": null
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T11:17:43Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "helstrom.TREEMINDERSDOORBLACK",
+   "before": {
+    "pos": [
+     -71066.96,
+     53645.79,
+     328.57
+    ],
+    "scale": 0.49
+   },
+   "after": {
+    "pos": [
+     -71069.96,
+     53640.6,
+     328.57
+    ],
+    "scale": 0.53
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-08T11:17:43Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "call": "fault",
+   "id": "helstrom.TREEMINDERSDOORBLACK",
+   "before": {
+    "pos": [
+     -71069.96,
+     53640.6,
+     328.57
+    ]
+   },
+   "after": {
+    "pos": [
+     -71056.11,
+     53632.6,
+     328.57
+    ]
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-08T11:17:43Z"
+  }
+ ]
+}
