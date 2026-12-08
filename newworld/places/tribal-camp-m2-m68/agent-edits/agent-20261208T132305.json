@@ -1,0 +1,49 @@
+{
+ "save_id": "agent-20261208T132305",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "Karsh-Naal: the ground at the longhouse door cut back under its sill (footing: 8 over after the world rebuild)",
+ "at": "2026-12-08T13:23:05Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -11,
+    31
+   ],
+   "verts": [
+    [
+     5,
+     21,
+     205.8,
+     201.5
+    ],
+    [
+     5,
+     22,
+     175.0,
+     172.6
+    ],
+    [
+     6,
+     21,
+     200.3,
+     193.4
+    ],
+    [
+     6,
+     22,
+     156.1,
+     151.8
+    ]
+   ],
+   "call": "fault",
+   "note": "the longhouse door threshold: the ground 8 over its sill after the world rebuild (footing check), cut back clear of the door",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T13:23:05Z"
+  }
+ ]
+}
