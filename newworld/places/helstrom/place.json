@@ -509,12 +509,12 @@
     "base": "King of the Murkmire.esp:093D0D",
     "kind": "door",
     "pos": [
-     -65642.44,
-     56799.25
+     -65579.06,
+     56778.09
     ],
-    "rot_z": 3.38571,
+    "rot_z": 4.88571,
     "on": "helstrom.SFC2MXK2C2949BFZTX887YKNXK",
-    "dz": 0.0,
+    "dz": -45.31,
     "tier": "AGENT_INVENTED",
     "room": {
      "copy_of": "kingofthemurkmire.lilmothlocation/LilmothIronworks",
@@ -528,7 +528,7 @@
     },
     "why": "the market smithy's door (MudHutLDoor02, as Lilmoth sets it), into a copy of King of the Murkmire's Lilmoth Ironworks, the source note's ironworks set here as the market smithy; its other ways out removed",
     "key": "20",
-    "scale": 0.7193
+    "scale": 1.1859
    },
    {
     "base": "King of the Murkmire.esp:05CCD1",
@@ -4627,7 +4627,8 @@
   "agent-20261208T131257",
   "agent-20261208T131306",
   "agent-20261208T141338",
-  "agent-20261208T151708"
+  "agent-20261208T151708",
+  "agent-20261208T154038"
  ],
  "wholesale": {
   "offset": 180.0,

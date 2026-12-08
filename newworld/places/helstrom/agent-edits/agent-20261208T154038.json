@@ -1,0 +1,62 @@
+{
+ "save_id": "agent-20261208T154038",
+ "place_id": "helstrom",
+ "name": "the Market Smithy's door: its maker's Solitude house door in its mud dwelling entrance (owner, 2026-12-08)",
+ "at": "2026-12-08T15:40:38Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.R1AVNGCFCTCG3J1BQ8SKK6715S",
+   "call": "fault",
+   "before": {
+    "base": "Here There Be Monsters - Curse of Cipactli.esp:029DC6",
+    "pos": [
+     -65558.79,
+     56770.21,
+     58.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.95689
+    ],
+    "scale": 0.9998,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.SMITHYENTRANCE",
+     "dz": -101.25
+    },
+    "why": "the market smithy's door (MudHutLDoor02, as Lilmoth sets it), into a copy of King of the Murkmire's Lilmoth Ironworks, the source note's ironworks set here as the market smithy; its other ways out removed",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -65579.063,
+     56778.086,
+     114.027
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.88571
+    ],
+    "scale": 1.1859,
+    "seat": {
+     "mode": "on",
+     "on": "helstrom.SMITHYENTRANCE",
+     "dz": -45.31
+    },
+    "why": "its maker's door where its maker set it (owner, 2026-12-08) (its maker's choice for this frame)",
+    "swapped_from": null
+   },
+   "keep_arrival": true,
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T15:40:38Z"
+  }
+ ]
+}
