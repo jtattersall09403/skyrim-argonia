@@ -25,7 +25,9 @@
 #   C:\argonia\ours\newworld\SEQ\ArgoniaNWPlaces.seq  copied into Data\SEQ in the NewWorld profile only
 #   C:\argonia\ours\scripts\TIF_ARG_*.pex  copied into Data\Scripts (deploy.sh sends all of out/gpu/papyrus too)
 set -euo pipefail
-export ARGONIA_HEAVY_PRIORITY=1   # the play machine waits on this deploy: its heavy steps go first (tools/places/heavy_lock.py)
+# the play machine waits on this deploy: its heavy steps go first (tools/places/heavy_lock.py); the shared test while cards
+# are being fixed says otherwise (ready_build.sh: the background class)
+export ARGONIA_HEAVY_PRIORITY=${ARGONIA_HEAVY_PRIORITY:-1}
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo"
 dry=0
 preflight=0

@@ -305,6 +305,8 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
         return False   # the world is not free for it: memory and the world are granted together or not at all
     if ticket.name.startswith("2-") and any(f.name.startswith("0-") for f, _ in q + _entries(d, "running")):
         return False   # the lowest class never runs beside, or ahead of, what the play machine waits on
+    if ticket.name.startswith("3-") and any(not f.name.startswith("3-") for f, _ in q):
+        return False   # the background takes memory only when no other job waits: a fixing job is never passed by it
     if q[0][0] == ticket:
         return True
     hp, ht = q[0][0].name.split("-")[:2]
@@ -413,8 +415,9 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
     d = lock_dir()
     for sub in ("queue", "running"):
         (d / sub).mkdir(parents=True, exist_ok=True)
-    # 0: what the play machine or the landing waits on; 1: work; 2: a measurement, which never goes ahead of work
-    prio = {"1": "0", "2": "2"}.get(os.environ.get("ARGONIA_HEAVY_PRIORITY", ""), "1")
+    # 0: what the play machine or the landing waits on; 1: work; 2: a measurement, which never goes ahead of work;
+    # 3: the background (the shared test while cards are being fixed): memory only when no other job waits, never aged
+    prio = {"1": "0", "2": "2", "3": "3"}.get(os.environ.get("ARGONIA_HEAVY_PRIORITY", ""), "1")
     name = f"{prio}-{time.time_ns():020d}-{os.getpid()}"
     me = {"kind": kind, "pid": os.getpid(), "cwd": os.getcwd(), "world": world, "admission": VERSION,
           **({"fixed": fixed} if fixed is not None else {})}

@@ -71,12 +71,17 @@ if [ -z "${READY_IN_TREE:-}" ]; then
   exec env READY_IN_TREE=1 bash "$tree/tooling/ready_build.sh"
 fi
 cd "$tree" || exit 1
-# the play machine waits on this run: its heavy steps go ahead of every waiting lane step (tools/places/heavy_lock.py)
-export ARGONIA_HEAVY_PRIORITY=1
 export DEPLOY_KEY_DIR=$tree/out/deploy-keys
 while :; do
   rm -f "$again"
   head=$(git rev-parse HEAD)
+  # while any card is being fixed, this run and all its jobs take the background class: memory only when no fixing
+  # job waits, never passing one (tools/places/heavy_lock.py, class 3); with nothing left to fix (the full update's
+  # condition, tools/ingame/walklist.py) or for the update itself (READY_FINAL=1), the top class: the run that counts
+  fixing=$("$HOME/.argonia/venv/bin/python" -c 'from tools.ingame import walklist as W; print(len(W.gather()["fixing"]))' 2>/dev/null || echo 0)
+  if [ -n "${READY_FINAL:-}" ] || [ "${fixing:-0}" = 0 ]; then export ARGONIA_HEAVY_PRIORITY=1; cls=top
+  else export ARGONIA_HEAVY_PRIORITY=3; cls="background ($fixing cards being fixed)"; fi
+  echo "ready-build: class $cls"
   last=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$state/ready.json" 2>/dev/null || true)
   if [ "$head" = "$last" ]; then echo "ready-build: main at ${head:0:9} is already ready"
   else

@@ -50,8 +50,25 @@ else
   say "The owner watching the play machine: $( [ "$(stream_state 2>/dev/null)" = streaming ] && echo yes || echo no)."
 fi
 
-# 2. the newest ready version
+# 2. a pass of the shared test on the exact commit copied: main's newest. A ready version of an earlier commit is never
+# copied: a pass running in the background ends first, then main's newest commit is checked at the top class
 ready=$(ready_field commit); build=$(ready_field build)
+git fetch -q origin 2>/dev/null; tip=$(git rev-parse origin/main 2>/dev/null)
+if [ $dry = 0 ] && [ -n "$tip" ] && [ "$ready" != "$tip" ]; then
+  while [ "$(cat "$HOME/.argonia/jobs/ready-build.state" 2>/dev/null)" = running ]; do
+    "$repo/tooling/job_guard.sh" wait ready-build >/dev/null 2>&1 || true
+  done
+  ready=$(ready_field commit)
+  if [ "$ready" != "$tip" ]; then
+    echo "== Checking main at ${tip:0:9}, the commit this update copies (the last ready version was ${ready:0:9})"
+    READY_FINAL=1 "$repo/tooling/ready_build.sh" | tee "$log"
+    ready=$(ready_field commit); build=$(ready_field build)
+    [ "$ready" = "$tip" ] || { say "Nothing changed on the play machine: main at ${tip:0:9} failed its checks (above; the notice names the faults)."; finish 1; }
+  fi
+  build=$(ready_field build)
+elif [ $dry = 1 ] && [ -n "$tip" ] && [ "$ready" != "$tip" ]; then
+  say "The ready version is main at ${ready:0:9}, not its newest commit ${tip:0:9}: the update would check ${tip:0:9} first and copy only that."
+fi
 if [ -z "$ready" ] || [ ! -d "$state/seals/$build" ]; then
   if [ $dry = 1 ]; then say "No version of main is ready yet: the update would make one first (about 5 to 15 minutes)."; ready=""
   else

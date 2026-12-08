@@ -555,3 +555,30 @@ def test_the_machine_copy_is_registered_so_its_jobs_find_their_own_entry():
     src = (ROOT / "tools/places/heavy_lock.py").read_text()
     assert "sys.modules[_spec.name] = _m" in src
     assert 'relabel = getattr(_m, "relabel", relabel)' in src and 'settle = getattr(_m, "settle", settle)' in src
+
+
+def test_the_background_class_never_passes_a_waiting_job(tmp_path, monkeypatch):
+    """2026-12-08: the shared test's jobs ran at the top class while fixing agents queued 18 to 27 minutes to look.
+    While cards are being fixed the test runs at class 3: memory only when no other job waits."""
+    from tools.places import heavy_lock as HL
+    for s in ("queue", "running"):
+        (tmp_path / s).mkdir()
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "world_free", lambda d, t, e, q: (True, ""))
+    monkeypatch.setattr(HL, "_admissible", lambda d, f, e, q: False)
+    bg = tmp_path / "queue" / "3-00000000000000000002-2"
+    fix = tmp_path / "queue" / "1-00000000000000000001-1"
+    for f, k in ((bg, "questcheck ArgoniaQuests"), (fix, "look daemon helstrom")):
+        f.write_text(json.dumps({"kind": k, "pid": int(f.name.split("-")[-1]), "cwd": "/x"}))
+    q = HL._entries(tmp_path, "queue")
+    assert not HL.may_run(tmp_path, bg, "questcheck ArgoniaQuests", q, True, time.time())
+    fix.unlink()
+    assert HL.may_run(tmp_path, bg, "questcheck ArgoniaQuests", HL._entries(tmp_path, "queue"), True, time.time())
+
+
+def test_the_shared_test_takes_the_background_class_while_cards_are_being_fixed():
+    s = (ROOT / "tooling/ready_build.sh").read_text()
+    assert 'export ARGONIA_HEAVY_PRIORITY=3' in s and 'W.gather()["fixing"]' in s and "READY_FINAL" in s
+    assert "export ARGONIA_HEAVY_PRIORITY=${ARGONIA_HEAVY_PRIORITY:-1}" in (ROOT / "infra/gpu-box/places_deploy.sh").read_text()
+    u = (ROOT / "tooling/update_play_machine.sh").read_text()
+    assert 'READY_FINAL=1 "$repo/tooling/ready_build.sh"' in u and '[ "$ready" != "$tip" ]' in u
