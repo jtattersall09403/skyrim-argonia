@@ -133,7 +133,7 @@ def test_deploy_keys_steps_and_waits_on_the_real_condition():
 def test_the_build_key_ignores_tests_docs_and_heap_bounds_but_not_inputs(tmp_path):
     import subprocess
     keys = Path(__file__).resolve().parents[2] / "infra/gpu-box/deploy_keys.sh"
-    for f in ("tools/a.py", "tools/tests/test_a.py", "tools/test_b.py", "tools/README.md", "tools/ArgoniaPlugin/heap_bound.sh",
+    for f in ("tools/a.py", "tools/tests/test_a.py", "tools/test_b.py", "tools/README.md", "tools/ArgoniaPlugin/heap_bound.sh", "tools/ArgoniaPlugin/heap_floor.json",
               "newworld/story/quests/formids.json"):
         (tmp_path / f).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / f).write_text("1")
@@ -141,7 +141,7 @@ def test_the_build_key_ignores_tests_docs_and_heap_bounds_but_not_inputs(tmp_pat
     run("git init -q && git add -A && git -c user.email=a@b -c user.name=a commit -qm x")
     key = lambda: run(f'. {keys}; input_key -- tools newworld "${{KEY_BUILD_NOISE[@]}}"')
     k = key()
-    for f in ("tools/tests/test_a.py", "tools/test_b.py", "tools/README.md", "tools/ArgoniaPlugin/heap_bound.sh"):
+    for f in ("tools/tests/test_a.py", "tools/test_b.py", "tools/README.md", "tools/ArgoniaPlugin/heap_bound.sh", "tools/ArgoniaPlugin/heap_floor.json"):
         (tmp_path / f).write_text("2")
         assert key() == k, f
     for f in ("tools/a.py", "newworld/story/quests/formids.json"):

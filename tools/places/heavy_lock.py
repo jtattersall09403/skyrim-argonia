@@ -51,7 +51,8 @@ AGE_S = float(os.environ.get("ARGONIA_HEAVY_AGE_S", "1200"))   # a measurement w
 PASS_HEAD_S = {"0": 120.0, "1": 600.0, "2": 600.0}
 UNMEASURED_GB = 5.5   # only when nothing at all has been measured on this machine yet
 MARGIN = 1.15         # over the median of a kind's last three measured peaks
-HEAP_HEADROOM = 1.25   # a seed's GC heap bound is its kind's measured peak and a quarter (plugin.sh), never a round number
+HEAP_HEADROOM = 1.25   # a seed's GC heap bound is its kind's measured floor (else its measured peak) and a quarter (plugin.sh), never a round number
+HEAP_FLOORS = Path(os.environ.get("ARGONIA_HEAP_FLOORS", "tools/ArgoniaPlugin/heap_floor.json"))   # (read from the tree plugin.sh runs in) kind -> the smallest GC heap (MB) its run completes under, measured by trying it
 STUCK_S = float(os.environ.get("ARGONIA_HEAVY_STUCK_S", "30"))
 _depth = 0
 _held = None
@@ -152,6 +153,20 @@ def estimate(d: Path, kind: str) -> float | None:
         own = _estimate(d, kind)
         return max(own or 0.0, EXPECT[kind] * GB)
     return _estimate(d, kind)
+
+
+def heap_bound(d: Path, kind: str) -> str:
+    """The GC heap bound plugin.sh gives a kind, in hex bytes: its measured floor (the smallest heap its run completed under,
+    heap_floor.json) and a quarter, else its measured peak and a quarter (a peak that is itself reached under a bound
+    would only ever grow it), else nothing."""
+    try:
+        floor = json.loads(HEAP_FLOORS.read_text()).get(kind)
+    except (OSError, ValueError):
+        floor = None
+    if floor:
+        return hex(int(floor * 1024 * 1024 * HEAP_HEADROOM))
+    e = estimate(d, kind)
+    return hex(int(e * HEAP_HEADROOM)) if e else ""
 
 
 def memory_version() -> int:
@@ -691,8 +706,7 @@ def main(argv=None) -> int:
         print(f"heavy lock: {'installed' if changed else 'already installed'} at {installed()}")
         return 0
     if a.cmd == "bound":
-        e = estimate(d, a.kind)
-        print(hex(int(e * HEAP_HEADROOM)) if e else "")
+        print(heap_bound(d, a.kind))
         return 0
     cmd = a.command[1:] if a.command[:1] == ["--"] else a.command
     with heavy_lock(a.kind, world=a.world, fixed_gb=a.gb):

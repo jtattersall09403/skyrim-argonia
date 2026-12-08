@@ -25,7 +25,7 @@ PG_CHECK_ONLY=(':(exclude)tools/questform/provingground' ':(exclude)newworld/pla
 # and, for the game files part's keys, what no build step reads or whose change cannot change an output: tests, docs, the heap
 # bounds (a memory limit never changes what a run writes)
 KEY_BUILD_NOISE=(':(exclude,glob)**/tests/**' ':(exclude,glob)**/test_*.py' ':(exclude,glob)**/conftest.py'
-  ':(exclude,glob)**/*.md' ':(exclude)tools/ArgoniaPlugin/heap_bound.sh')
+  ':(exclude,glob)**/*.md' ':(exclude)tools/ArgoniaPlugin/heap_bound.sh' ':(exclude)tools/ArgoniaPlugin/heap_floor.json')
 
 input_key() {
   local dirs=() files=() seen=0 a

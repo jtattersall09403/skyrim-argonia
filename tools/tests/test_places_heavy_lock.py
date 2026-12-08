@@ -148,10 +148,26 @@ def test_a_kinds_heap_bound_is_its_measured_estimate_and_a_quarter_never_a_round
     os.environ["ARGONIA_PLACES_LOCK_FILE"] = str(lock)
     try:
         d = hl.lock_dir(); d.mkdir(parents=True, exist_ok=True)
-        hl.record(d, "seed-forms ArgoniaScenes", 2.0 * hl.GB)
+        hl.record(d, "seed-forms ArgoniaProvingGround", 2.0 * hl.GB)
     finally:
         os.environ.pop("ARGONIA_PLACES_LOCK_FILE") if old is None else os.environ.__setitem__("ARGONIA_PLACES_LOCK_FILE", old)
-    assert out("seed-forms ArgoniaScenes") == hex(int(2.0 * hl.GB * hl.HEAP_HEADROOM))
+    assert out("seed-forms ArgoniaProvingGround") == hex(int(2.0 * hl.GB * hl.HEAP_HEADROOM))
+
+
+def test_a_kinds_measured_floor_beats_its_peak_for_the_heap_bound(tmp_path):
+    """A kind whose run was tried under smaller heaps has its floor (heap_floor.json) and a quarter: a peak reached under a
+    bound would only ever grow the bound."""
+    lock = tmp_path / "lock"
+    floors = tmp_path / "heap_floor.json"
+    floors.write_text(json.dumps({"seed-forms Floored": 2560}))
+    env = {**_env(lock, 16), "ARGONIA_HEAVY_TEST": "1", "ARGONIA_HEAP_FLOORS": str(floors)}
+    from tools.places import heavy_lock as hl
+    out = lambda k: subprocess.run([sys.executable, "-m", "tools.places.heavy_lock", "bound", "--kind", k], cwd=ROOT, env=env,
+                                   capture_output=True, text=True).stdout.strip()
+    assert out("seed-forms Floored") == hex(int(2560 * 1024 * 1024 * hl.HEAP_HEADROOM))
+    assert out("seed-forms Other") == ""
+    real = json.loads((ROOT / "tools/ArgoniaPlugin/heap_floor.json").read_text())
+    assert real and all(isinstance(v, int) and v >= 1024 for v in real.values())
 
 
 def test_a_caller_that_knows_its_runs_peak_is_admitted_for_the_larger(tmp_path, monkeypatch):

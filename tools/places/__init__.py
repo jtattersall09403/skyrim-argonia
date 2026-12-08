@@ -6,7 +6,9 @@ import os as _os
 # cloud is no longer kept (2026-12-08: a Helstrom draft check 5.0 to 3.0 GB). 3: the extractor resolves records by
 # type, never through an index of every record (an extract 6.4 to 2.1 GB). 4: the writer resolves a shrine's model
 # source by type, or through the plugin's light index, never through every record of every master (a write 3.6 to 2.1 GB).
-MEMORY_VERSION = 4
+# 5: the quest tool's load-order readers read refs, editor ids and topics without whole-load-order indexes (questcheck
+# 6.9 to 1.5 GB, placecheck 3.6 to 2.7 GB), and a seed runs under its measured floor of GC heap (seed-forms 4.1 to 3.3 GB).
+MEMORY_VERSION = 5
 from pathlib import Path as _Path
 
 if "PLACES_OUT" not in _os.environ:  # a lane's worktree shares the main tree's out/ (outlink.py)
