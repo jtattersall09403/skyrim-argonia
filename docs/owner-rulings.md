@@ -112,7 +112,6 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   himself, ready for him to start or keep working on; a guard or a tool that stands in the way of that is ours to
   sort out, not his to be asked about (2026-11-25, #100).
 - Method changes are applied and recorded without asking; a goal change is an owner call (2026-10-28).
-- The owner judges look; agents check for Nordic tells, never feel (2026-10-30, #43).
 - Agents stop only when the work is complete, a blocker needs the owner, or at a handover the owner asked for.
 - A tool gap met in the work is closed by us: make whatever tool change is needed, then finish the work with
   it; never hand the owner an item that "needs a tool change" (2026-11-22, #88, on a place's own ground paint).
@@ -231,8 +230,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   MCO file with English text; we do not run MCO, so in water the player keeps our own attack moves while its swimming
   attack, spell and creature clips are used. It brings Sink Or Swim, which also slows you in deep water and lets you
   walk the bottom in a full set of heavy armour; its 1.7.104 rebuild (Nexus 192032) supplies the game-version file.
-- Set in Argonia (Black Marsh), 4E 201; no Nordic element reaches the player through what we add (0006);
-  Skyrim's own voiced barks stay, filtered of lines naming Skyrim places, people or events (2026-10-31, #22).
+- Set in Argonia (Black Marsh), 4E 201 (2026-10-31, #22); what is Nordic and what is not is the Nordic rule below.
 - Dialogue is unvoiced text, Morrowind-like in structure and style; the writing rules live in the
   `dialogue-write` skill and `story/design/text/` (2026-10-27, 0024).
 - Nothing is ever levelled against the player: creatures, enemies, loot, chests; danger bands are fixed and the
@@ -242,7 +240,6 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - A detectives' faction, rival to the assassins and thieves (0025).
 - A creature from a mod is used as its mod designed it (2026-10-30).
 - Magic is mostly covered by Magic Expanded; reuse it rather than build magic (2026-10-30).
-- Interiors may look Nordic where a borrowed interior is all there is (2026-10-30).
 - Armour pieces stay as base Skyrim has them (2026-10-31, #21).
 - A reward is an ordinary item unless the story needs a named one: the Ashgate strongbox's ring is a plain
   enchanted ring of about the strength and use of Fargoth's ring in Morrowind (Skyrim's Ring of Minor Health), not
@@ -287,9 +284,26 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   where a measured case shows a big difference; no machine is changed before he says so (2026-11-20, #80).
 - The place skills become a map and specialised sub-skills, with the map saying when to use which, as the quest
   skills are (2026-11-20, #80).
-- Nordic pieces are fine to keep in general: no blanket ban. Use the Tropical Skyrim version where there is one,
-  take an easy swap where there is one, and judge case by case; nothing is laboriously replaced when it is nearly
-  fine as it is. This replaces decision 0006's "no Nordic element survives" for pieces in places (2026-11-20, #80).
+- **Nordic: one rule** (owner, 2026-10-27, 2026-10-30, 2026-10-31, 2026-11-06, 2026-11-10, 2026-11-20 #80,
+  2026-12-08). His deciding words: "It will be very immersion breaking for there to be Nordic design elements
+  sneaking into our Black Marsh game" (2026-10-27); "I want the full mod stack from that collection in, even if there
+  are some nordic themed elements" (2026-11-06); "don't worry so much about the nordic elements, e.g. the sconces. as
+  long as our source places are the mods + tropical skyrim we should be OK" (2026-11-10); "Nordic pieces are fine to
+  keep in general" (2026-11-20); and on doors, 2026-12-08: "use the doors that ship with the building (or that the
+  building is designed for), in the place where its maker put it! The 'no Nordic rule' I ALREADY relaxed ages ago to
+  allow for things like this." The rule:
+  1. A carried building, room or source place keeps the doors, frames and pieces its maker gave it (or the ones it is
+     designed for), in the place its maker put them, Nordic or not. Nothing of it is removed, refused or swapped for
+     being Nordic. A borrowed interior may look Nordic; Skyrim's Nordic towns may serve as layout sources.
+  2. What we ourselves add or author carries nothing Nordic: no Nord names, places, gods, idioms or music in our
+     records, lines, journal entries or items; no Nordic piece, model or kit chosen from elsewhere for a place, a room
+     or a quest. Skyrim's own story signs (a Doomstone, a word wall, a shrine of Talos) never stand.
+  3. A loose Nordic piece in a carried place (a fur bed, a lamp, a banner) has no blanket ban: keep what is nearly fine,
+     use the Tropical Skyrim version where there is one, take an easy swap where one suits the household, and never
+     replace anything laboriously.
+  4. The soulslike collection xyf1u3 and every source mod come in whole, Nordic-themed parts included. Skyrim's own
+     voiced barks stay, filtered of lines naming Skyrim places, people or events (2026-10-31, #22).
+  5. Agents point out a Nordic tell; the owner judges look and feel (2026-10-30, #43).
 - Not everyone needs a bed and a routine: a place's people are as complete as King of the Murkmire's own places
   are, by type of person and place, and no more (2026-11-20, #80).
 - A rootworm does not come up through a Hist's sap pool. Canon (The Argonian Account, book 3) has the traveller
@@ -538,8 +552,6 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - Speakers and players may be any of the ten races; address and manner vary by player race, faction and rank.
 - Quests, places, dialogue, characters and facts are consistent first time, by how they are written.
 - Every world, people and quest call cites the lore dossiers (`story/lore/`) or the extrapolation (0032).
-- 2026-11-06: the whole of the soulslike collection xyf1u3 is in the stack, Nordic-themed parts included ("I want
-  the full mod stack from that collection in, even if there are some nordic themed elements"); decision 0006 item 4.
 - 2026-11-06: reviewers return every finding they need, no cap in any round; the 3NF story database is the single
   source of truth.
 - 2026-11-06: owner-facing writing assumes no context: every name explained, full sentences, no shorthand.
@@ -723,10 +735,6 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   the hold, and Buys-The-Months, on months added for food): the dialogue writer skill must be context aware, so
   that several conversations in one space are written first time without repeating each other, the opening act's
   flow above all.
-- 2026-11-10 (in session, evening): Nordic pieces. "don't worry so much about the nordic elements, e.g. the
-  sconces. as long as our source places are the mods + tropical skyrim we should be OK." A piece a source place
-  itself uses, from its own mods or Tropical Skyrim, is accepted as it comes; it is not reviewed by look or
-  replaced. (The lead's reading: decision 0006 still governs what we add from elsewhere.)
 - 2026-11-10 (in session, evening): the studio. A day and night view that approximates the game's lighting in
   both states, without shadows, so the owner can judge whether a place is lit enough and add or remove lights and
   see the effect. Notes are part of editing: the owner changes one thing or several and leaves one note for the
@@ -740,8 +748,8 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - 2026-11-10 (issue #60, the owner's reply): A, the fights removed from small settlements are restored as
   encounters near the place. B, a friendly place's goods are capped by its wealth as well as by the land round it.
   C, Helstrom stays in wealth band 4. D, the studio needs no shadows; in the game there is no cap on
-  shadow-casting lights: each room keeps the source's own. E, vanilla Nordic pieces a source place's own room
-  uses are accepted. F, the travel network stands as built.
+  shadow-casting lights: each room keeps the source's own. E, Nordic pieces: the Nordic rule
+  under The game. F, the travel network stands as built.
 - 2026-11-10 (in session, night): law. A native Argonian place has no jail (the lore: the Owing, no cell). The
   Owing is the playable sentence: the game's jail mechanism re-dressed as days of work, no cell. Capital
   punishment is part of native law: a person who resists arrest is fought to the death by the guards. The studio
@@ -2200,7 +2208,7 @@ The owner, in session.
 - **Halls and places do not act; "hold" for belief is out; place prose reviewed** (owner, chat, 2026-12-07): "'Stormhold's trading halls pay them in kind' fails the personification rule in our text rules. 'The tribe holds those ruins to be sick ground' fails the writing rule about figurative use of the word 'holds', this should be 'believes' here. If these things came from the place record or any player- or owner-facing text, have a cheap agent review all of our place record prose and flag where rules are broken, then an opus agent rewrite those sections whole." The rule: a hall, building, town or place, by its noun or its name, never does a person's act, and is never the doer of a passive ("paid in kind by Stormhold's trading halls"); a body of people (the elders, a council, the Legion) may. Hold for believing becomes "believe". All place, region and culture record prose was read by cheap reader agents and every flagged section rewritten whole by Opus writers, facts unchanged. In story/design/owner-bar.md (Writing), story/design/text/style-guide.md rule 1 and style-core item 7.
 - **Text is reviewed by cheap reader agents; code only for the very basic things** (owner, chat, 2026-12-07): "i have ruled before I am pretty sure about how we do text review, we do it using cheap reader agents, no? code checker is fine for very basic things but most stuff needs an agent. skills and agent definitions should reflect this". The rule: prose is reviewed by cheap `reader` agents, each given the writing rules whole and a slice, reading every sentence as an editor, never by the writer; the prose linter only catches mechanical faults (a banned word, a non-ASCII mark, "you" in a record) and points readers where to look first, never judging personification, figurative keep or hold or any rule that needs reading; an Opus writer rewrites each flagged section whole. The earlier ruling it restates: a writer cannot catch its own register, so review is a separate agent, always (owner, 2026-09-01; story/design/text/review-process.md). In the text-review skill, place-research, place-people, dialogue-write, talk-write and the reader, trawl and dialogue-writer agents.
 
-- **A building keeps the doors that ship with it; one door skill, one door check** (owner, chat, 2026-12-07): "I'm also seeing a lot of doors that have a shape that doesn't match their arches/frames in the building. Why so much door trouble??? Surely buildings should be using whatever doors ship with them? This really shouldn't be this hard. Do we have a door specific skill? sort of feels like we should have one, and something should review all the door work we've done and bring it up to scratch (obeying the skill editing rules)" A building keeps the doors that ship with it: the source's own leaf in its own frame, at the source's offset, turn and scale ratio; a door given a new room is re-pointed, never replaced; a frame and its leaf move, sink and scale only together, with their unit; a leaf is swapped only when plainly of another culture, for one made for the same frame shape (or frame and leaf together); an added door is fitted to its opening from both meshes' triangles. One skill owns every door rule (place-doors) and one check enforces it in the draft check (tools/places/draft/doors.py, step 14d): a leaf crossing its frame, smaller than or of another shape from its opening, in thin air, proud, floating or sunk, ground in its doorway, no standing room, a frame its sources fill standing empty, both ends of every pair, outside and in.
+- **A building keeps the doors that ship with it; one door skill, one door check** (owner, chat, 2026-12-07): "I'm also seeing a lot of doors that have a shape that doesn't match their arches/frames in the building. Why so much door trouble??? Surely buildings should be using whatever doors ship with them? This really shouldn't be this hard. Do we have a door specific skill? sort of feels like we should have one, and something should review all the door work we've done and bring it up to scratch (obeying the skill editing rules)" A building keeps the doors that ship with it: the source's own leaf in its own frame, at the source's offset, turn and scale ratio; a door given a new room is re-pointed, never replaced; a frame and its leaf move, sink and scale only together, with their unit; a building's own leaf is never swapped for its culture (the Nordic rule, 2026-12-08); a leaf that is not the building's own is swapped only for one made for the same frame shape (or frame and leaf together); an added door is fitted to its opening from both meshes' triangles. One skill owns every door rule (place-doors) and one check enforces it in the draft check (tools/places/draft/doors.py, step 14d): a leaf crossing its frame, smaller than or of another shape from its opening, in thin air, proud, floating or sunk, ground in its doorway, no standing room, a frame its sources fill standing empty, both ends of every pair, outside and in.
 - **Doors are set by hand; the measuring verbs are instruments** (owner, chat, 2026-12-07): "For doors, I do want agents to keep hand building places, but they can decide as they go to use measurement tools, which feels like they will be important for doors (for seating - gaps around edges, whether they're sunk or too high or too far forward or back or the wrong size or shape for the frame/arch, etc)." A door is set by hand in the studio scene, door by door, and judged by eye from the street and from inside; the measuring verbs (`look <place> doors <door>`: the gap at each edge, the sill against the floor or ground, forward or back of the wall's plane, the leaf's size and shape against its opening) are the agent's instruments, reached for as it works; `seatdoor` and `restoredoor` are hand tools used on one door with a look after each, never a pass over a place; the door check is the net behind the hand work.
 - **Comma and "and"; a stock line said differently by each** (owner, chat, 2026-12-07): "'That is 25 gold, and you do not have it' breaks the 'overuse of comma + and' rule (that should be in the writing rules). Fix it. Different rootworm operators should have slight variants on something like 'it's 25 gold for the ride. Come back when you've got it', or 'The fare is 25 drakes. Come back when you can afford it', or 'You have 25 gold for the fare? No? Then you'd better have a good pair of boots for the walk'. Don't reuse any specifically, and the more idiomatic ones must only be used once (e.g. the pair of boots one). The point is, have a variety, and avoid the comma + and construction." The rule: two clauses joined by a comma and "and" are split or recast (owner-bar Writing, style guide 2.6b, lint_prose's comma-and). A stock line of a service, such as a fare the player cannot pay, is written per person in that person's voice; no two say it alike, none copies his examples word for word, and an idiomatic turn is used by one person only (a check fails two operators sharing a fare-short line).
 - **His fare examples may be used; the comma rule is one rule** (owner, chat, 2026-12-07): "You can use my fare short examples word for word once each where appropriate." and "Check the writing rules, it may be down as ', and' as well." The rule: each of his three fare-short examples may be used once, word for word, where it fits an operator; the comma rule is the style guide's long-standing ", and" rule (1.2), now findable under both wordings and enforced by lint_prose's comma-and, never a second rule.
@@ -2209,5 +2217,4 @@ The owner, in session.
 - **A place's name on its guards only in towns and above** (owner, chat, 2026-12-07): "I don't think camp sized places get place name guards, like 'Karsh-Naal Camp Guard'. Doesn't do it in Skyrim, shouldn't in ours. Think only for towns and above. Smaller places should have different names based on who they are, like Naga bandit or Naga guard (or Unbound Guard if they are Unbound)." The rule: "<Place> Guard" only in towns and cities; at camps, outposts and smaller a guard is shown by who they are ("Unbound Guard", "Naga guard"), as Skyrim shows "Bandit" or "Forsworn".
 - **Dialogue is reviewed off the game; the game proves each shape once** (owner, chat, 2026-12-07): "Re: hearing dialogue in game… I am pretty sure you shouldn't need to do an in-game walk to test this, you can have something review lines against their speaker, location, context etc off-game. In-game we only really need to prove each dialogue 'shape' once (which we have now done), then get that in the skills and use them to deliver the dialogue for everyone, then I guess do any fast checks we can (e.g. code checks of the built files or plugins or whatever) and no need to test through walks." The rule: Dialogue is proven in the game once per shape; every person's lines are then reviewed off the game: what the built plugin deals each person (our lines by their conditions and any vanilla line whose conditions they meet) is read against who they are, where they stand and what the player knows, by reader agents and by code checks (talk_check --place, the vanilla-talk check in questcheck); no walk hears a person's talk.
 - **Always-hostile people get no dialogue** (owner, chat, 2026-12-07): "people designed to always be hostile (I.e. we have no plans for them ever to be friendly, some are hostile by default but friendly when you've joined a faction I think) don't need dialogue and don't need it checked." The rule: People the records make always hostile (a place whose danger row's disposition is hostile, with no faction that turns them friendly) get no talkers row, no lines and no talk check or talk card; people hostile by default but friendly once the player joins a faction keep dialogue for the friendly state.
-- **Helstrom's dwelling entrances take the Cipactli hut door on the vestibule's back wall** (decided by the lead for the owner to confirm, 2026-12-08): Helstrom's 38 dwelling entrances (Black Marsh's mud vestibule arch, ArgoniaMudDwellingEntrance) take Curse of Cipactli's village hut door at 1.0 on the vestibule's back wall, as Black Marsh's own mod sets its leaf there (about 220 units behind the timber doorway), fitted by hand with fitleaf; no house rescaled. The lead's call on the owner's behalf (he said to decide), reversible. Measured against the others: Skyrim's Hearthfire door HHDoor02 fills the timber doorway but is a carved door with Nordic knotwork (refused on the look); OldImpDoorInt01 and the hut door at 0.78 in the 108 by 144 doorway leave corners 13 to 14 open and stand under a door's height. Still: /home/ubuntu/.argonia/wt/door-hh/out/places/look/2c04b4c6/helstrom/061736616-0001-at-1Z5V73MWGV0Y3KDG5R2WM6QV-stand.png
 - **No status comments on his issues** (owner, chat, 2026-12-08): "Don't do these. Didn't ask for them, don't want them, not reading them." The rule: only confirmations of his items, checks and calls are posted on his issues; the four-hourly status and the reminder that asked for it are removed from `owner_inbox.py`, the tick and CLAUDE.md.

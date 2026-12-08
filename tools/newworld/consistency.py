@@ -523,8 +523,6 @@ def check_source(ctx, R: Report, only=None):
                 if n is not None and s0.get(sk) is not None and n != s0[sk] and m:
                     R.add("source", "the source note's counts differ from the source", pid,
                           f"note says {mm.group(0)}, {s0['title']} has {s0[sk]} {key}", f"{nev}; {r0['_ev']}")
-        if "nordic" in (s0.get("culture_tags") or "") and not re.search(r"replac|reskin|Argonian pieces", note, re.I):
-            R.add("source", "a Nordic source whose note does not replace its Nordic pieces", pid, s0["title"], nev)
         if pid in ctx["main"] and not re.search(r"judged|fixed|closest match|from the (asset )?pool", (r0.get("why") or "") + " " + note, re.I):
             R.add("source", "a main-quest place whose source is not judged", pid,
                   f"allocated {s0['title']} by score {r0.get('score')}; no judgement recorded", f"{r0['_ev']}; {nev}")

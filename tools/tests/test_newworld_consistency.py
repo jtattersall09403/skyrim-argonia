@@ -116,7 +116,6 @@ def test_source_note_against_source():
     c["main"] = {"a", "b"}
     got, _ = causes(c, "source")
     assert {"the source note names another source than the allocated one",
-            "a Nordic source whose note does not replace its Nordic pieces",
             "a main-quest place whose source is not judged"} <= got
     c = ctx()
     c["place_source"]["b"][0]["source_place_id"] = "s1"

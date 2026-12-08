@@ -318,7 +318,8 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   to be a hatching shed, it just looks like a house" (OR 2026-11-13). The player knows only its look, the names the
   game shows, what stands there and what they have been told; every promised place and thing says which of those
   tells them.
-- No Nordic element reaches the player through what we add (decision 0006).
+- Nothing we add or author carries a Nordic element: no Nord names, places, gods, idioms or music, no Nordic model
+  chosen for a quest; a carried building keeps what its maker gave it (decision 0006; owner, 2026-12-08).
 - A native Argonian place has no jail; the Owing is the sentence; resisting arrest is a fight to the death
   (OR 2026-11-10).
 - The rulers of Argonia in 4E 201 are the **Xeech-Leel**, "the People of the New Beginning". The An-Xileel fell

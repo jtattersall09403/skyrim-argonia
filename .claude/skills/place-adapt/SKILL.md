@@ -27,8 +27,9 @@ a Nordic shop board) is swapped for the piece of the sign palette that says the 
 banner of the faction that runs that spot, a trade's mark or banner where that trade is plied, a household's
 hanging), or goes where nothing belongs there; a piece is swapped in only for what it was made for, its `made_for`
 in the piece index, never as dressing (`search palette`; `place-dressing`, Banners and signs). It is judgement, done looking, never a table or a script
-run over the place. A door leaf and its frame are swapped only as [place-doors](../place-doors/SKILL.md) says
-(Swapping a leaf: a leaf made for the same frame shape, or frame and leaf together).
+run over the place. A carried building keeps its own fabric, doors and frames in the place its maker put them,
+Nordic or not; the swap pass touches only loose pieces (decision 0006; [place-doors](../place-doors/SKILL.md),
+Swapping a leaf).
 
 1. Know the place: its record (`place_card`), its region and culture (`place` and `region_people`), who lives there
    by race (`python -m tools.places demographics <place_id>`), its people and their wealth (`place-people`). A Naga camp, a forest-green market town and an Imperial levy post want different

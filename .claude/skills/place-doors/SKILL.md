@@ -63,9 +63,11 @@ never apart.
 
 ## Swapping a leaf
 
-A leaf is swapped only when it is plainly of another culture (decision 0006 as amended: an easy swap, never a
-laborious one), as the Nordic review judges it (`newworld/places/nordic_review.jsonl`): a Solitude house door, or the
-Nordic ruin door (01loaddoorArg) Black Marsh set in its own Argonian mud houses. Such a leaf is never put back. The new leaf is one made for the **same frame
+A building's own leaf, the one it ships with or the one it is designed for, stays in the place its maker put it,
+Nordic or not (decision 0006): Black Marsh's Nordic ruin door (01loaddoorArg) stays on the back wall of its own mud
+vestibules, and a Solitude house door stays in its Solitude house. A leaf is never removed, refused or swapped for
+its culture. A leaf is swapped only where it is not the building's own (one we added that does not fit its opening)
+or where a ruling of the owner's for that place asks for it. The new leaf is one made for the **same frame
 shape**: a round-topped leaf for a round arch, a square one for a square opening, a cave mouth's black door for a
 cave mouth. Find it by the piece index (`python -m tools.places swap <place> candidates <door>`) and keep only
 candidates whose outline matches the opening's (`look <place> doors <door>` reads both). When no held leaf fits the
@@ -85,7 +87,7 @@ no gap round it reaches 10 units out, and it stands 160 or more tall):
 | Black Marsh's dome tower entrance (ArgoniaMudDomeTowerEntrance, round arch) | 144 by 186 at 1.02 | King of the Murkmire's round-topped double door OldImpDoorL01 at 0.96, by `fitleaf` | 0.95; 6; 8 to 12 |
 | King of the Murkmire's mud hut doorway (MudHutDoorway02B) | its pair | MudHutLDoor02 at the pair's offset and ratio, by `restoredoor` | a shipped pair |
 | A Cipactli mud hut room's own doorway (120 by 168) | 120 by 168 | Curse of Cipactli's village hut door CIPHTBMVillageHutDoorLoad at 0.90, by `fitleaf` | 0.98; 0; 6 |
-| Black Marsh's dwelling entrance (ArgoniaMudDwellingEntrance: a square timber doorway at the front of a mud vestibule) | the vestibule's back wall, 220 behind the doorway at 1.0 (Black Marsh sets its own leaf there) | Curse of Cipactli's village hut door CIPHTBMVillageHutDoorLoad at 1.0 on the back wall, by `fitleaf` (it steps the leaf off the wall's flared foot) | on its wall; crossing 0; gap 0 |
+| Black Marsh's dwelling entrance (ArgoniaMudDwellingEntrance: a square timber doorway at the front of a mud vestibule) | the vestibule's back wall, 220 behind the doorway (Black Marsh sets its own leaf there) | Black Marsh's own leaf, 01loaddoorArg, where Black Marsh sets it on the back wall, by `restoredoor` | as shipped |
 | An opening the sources fill with their own leaf (a cave mouth, a ship's hatch, a Xanmeer's door) | its own | the source's own leaf, as its source carries it | as shipped |
 
 A leaf that fills the frame its house ships is held to that frame, not to the town door's height: it stands at least a
@@ -126,7 +128,7 @@ inner door, a strongroom):
 | A unit moved, turned, sunk or raised | its frames and leaves go with it; arrivals move with it | move the unit whole (`unit.move`, `sink`), never a building without its door |
 | A building scaled | the frame and leaf must take the same factor | scale the unit whole; read `doors` after |
 | A room given or changed (a copy, a rehouse, a kit room) | the leaf's pair changes | re-point the source leaf (`restoredoor` on the row with `room`); never a new leaf |
-| A Nordic swap | the leaf's shape may change | a leaf made for the same frame shape, or frame and leaf together |
+| A leaf swapped (not the building's own, or a ruling asks) | the leaf's shape may change | a leaf made for the same frame shape, or frame and leaf together |
 | A building added from a second source | its door comes from that source | carry the source's frame and leaf at its offsets |
 | Ground raised or lowered near a door | the threshold may float or the opening may be buried | the land brush clear of the door's opening and its standing room |
 
