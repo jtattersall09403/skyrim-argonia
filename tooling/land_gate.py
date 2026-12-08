@@ -389,6 +389,10 @@ def main(argv=None) -> int:
         ok = step("cards named", [_py(), "tooling/card_marks.py", "check", a.base],
                   "add to a commit message `Cures: <card>` for each card this change fixes, or `Open: <card> - <why>`; "
                   "then make land again")
+    if ok and a.base and (REPO / "tooling/place_stamp.py").exists():
+        # a change to a place's doors, units, land or people lands when its built check passed on these very files
+        ok = step("place's own check run", [_py(), "tooling/place_stamp.py", "check", a.base],
+                  "run tooling/check_my_place.sh <place> in this worktree (it stamps the files it passed on), then make land")
     if ok and scripts_changed(paths):
         # a changed script lands compiled: the compile is the lane's, never left for the shared test to find
         ok = step("papyrus compiled", ["env", "PAPYRUS_CHECK_ONLY=1", "bash", "infra/gpu-box/records_jobs.sh", "papyrus"],

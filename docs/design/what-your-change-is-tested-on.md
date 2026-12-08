@@ -151,6 +151,8 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 
 - A new heavy step (a new kind of the machine's memory admission) runs its first time alone, as its measuring run: nothing charged runs beside it and nothing else is admitted until it ends; its peak is its charge from then on. Never give a step a charge by hand.
 
+- A change to a place's doors, units, land or people rows lands only after `tooling/check_my_place.sh <place>` has passed on exactly those files (it stamps them; `make land` reads the stamp).
+
 ## Reds found only after a change reached main, 2026-12-06
 
 Each became a sentence above the same day.

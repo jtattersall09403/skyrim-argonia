@@ -29,4 +29,6 @@ if [ -n "$placed" ]; then
     grep -E '^FAIL' <<<"$wc" | sed 's/^/  NO  /' | head -20; rc=1
   fi
 fi
+# green: a stamp of exactly these place files, which `make land` reads for a change to doors, units, land or people
+[ "$rc" = 0 ] && "$py" tooling/place_stamp.py write "$@"
 exit $rc
