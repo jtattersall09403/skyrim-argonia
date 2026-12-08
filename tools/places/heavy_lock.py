@@ -312,6 +312,11 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
         return False   # the lowest class never runs beside, or ahead of, what the play machine waits on
     if ticket.name.startswith("3-") and any(not f.name.startswith("3-") for f, _ in q):
         return False   # the background takes memory only when no other job waits: a fixing job is never passed by it
+    for f, e in q:   # a never-measured waiter ahead holds its turn: nothing after it passes it, or it might never run
+        if f == ticket:
+            break
+        if estimate(d, e.get("kind", "")) is None and world_free(d, f, e, q)[0]:   # waiting for memory, not the world
+            return False
     if q[0][0] == ticket:
         return True
     hp, ht = q[0][0].name.split("-")[:2]
@@ -332,18 +337,39 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
             return False   # a smaller (or as small) waiter ahead runs first
     return True
 
+def _free(running) -> float:
+    """Available memory less what running jobs are still owed and the reserve."""
+    owed = sum(max(0.0, charge(e) - tree_rss(e["pid"])) for _, e in running)
+    return mem_available() - owed - RESERVE
+
+
+def first_run_floor(d: Path, kind: str) -> float:
+    """What a never-measured kind waits for before its first run: the largest peak measured of its family (the kinds
+    sharing its first words, three, then two, then one), else of any kind; nothing measured on the machine at all, 0.
+    It is a wait, never its charge: the run is charged all the free memory there is (acquire)."""
+    top = {k: max(v) for k, v in current_runs(estimates(d)).items()}
+    words = kind.split()
+    for n in (3, 2, 1):
+        fam = [m for k, m in top.items() if k.split()[:n] == words[:n]]
+        if fam:
+            return max(fam) * GB
+    return max(top.values(), default=0.0) * GB
+
+
 def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None) -> tuple[bool, str]:
     running = _entries(d, "running")
     names = "; ".join(f"{e['kind']} pid {e['pid']} in {e['cwd']}" for _, e in running) or "none"
     est = estimate(d, kind) if fixed is None else fixed
-    measuring = [e for _, e in running if e.get("measuring")]
-    if measuring:   # a kind's first run is measured with the machine to itself: nothing else is admitted beside it
-        return False, (f"{kind} waits: {measuring[0]['kind']} pid {measuring[0]['pid']} is measuring its first run "
-                       f"with the machine to itself; running: {names}")
-    if est is None:   # never measured: its first run, alone, measures it; no guess is ever its charge
+    if est is None:   # never measured: its first run measures it, charged all the free memory there is for that run
+        other = next((e for _, e in running if e.get("measuring")), None)
+        if other:   # one first run at a time: each is charged all the free memory there was
+            return False, f"{kind} was never measured: it waits for {other['kind']}'s first run to end; running: {names}"
+        floor = first_run_floor(d, kind)
+        free = _free(running)
         alone = not [e for _, e in running if float(e.get("est") or 0.0) > 0.2 * GB]
-        return alone, (f"{kind} was never measured: it runs its first time alone, as its measuring run"
-                       + ("" if alone else f"; running: {names}"))
+        return alone or free >= floor, (f"{kind} was never measured: it runs its first time when the free memory "
+                                         f"({free / GB:.1f} GB) reaches its family's largest measured peak "
+                                         f"({floor / GB:.1f} GB), charged all of it for that run; running: {names}")
     # what the waiter already holds (a refresh loads its place before it asks) is part of its need, not memory missing
     if pid:
         est = max(0.0, est - tree_rss(int(pid)))
@@ -473,9 +499,12 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                 why = (rules.world_free(d, ticket, me, q)[1] if hasattr(rules, "world_free") else "") or why
                 if rules.may_run(d, ticket, kind, q, ok, now):
                     est = estimate(d, kind) if fixed is None else fixed
+                    first = est is None
+                    if first:   # its measuring run: charged all the free memory there is, so nothing is admitted into it
+                        est = max(rules._free(_entries(d, "running")) if hasattr(rules, "_free") else 0.0, 0.0)
                     run = d / "running" / name
-                    run.write_text(json.dumps({**me, "est": est or 0.0, "t0": time.time(),
-                                               "since": time.strftime("%H:%M:%S"), **({"measuring": True} if est is None else {})}))
+                    run.write_text(json.dumps({**me, "est": est, "t0": time.time(),
+                                               "since": time.strftime("%H:%M:%S"), **({"measuring": True} if first else {})}))
                     WAITED += time.time() - t0
                     print(f"heavy: admitted {kind} at {time.strftime('%H:%M:%S')} after {time.time() - t0:.0f} s waiting (admission {VERSION}, expects {(est or 0) / GB:.1f} GB)", file=sys.stderr, flush=True)
                     return run

@@ -13,6 +13,50 @@ CODE = ("import sys,time\nfrom tools.places.heavy_lock import heavy_lock\n"
         "with heavy_lock(sys.argv[2]):\n    print('got',sys.argv[2],time.time(),flush=True)\n    time.sleep(float(sys.argv[1]))\n")
 
 
+def test_a_never_measured_kind_runs_beside_a_daemon_that_never_exits_charged_all_the_free_memory(tmp_path, monkeypatch):
+    """2026-12-08 22:01: `places rulings`, never measured, waited to run alone while a look daemon held by an agent's
+    session (which may never end) ran: it starved, and later jobs were admitted past it. A never-measured kind runs as
+    soon as the free memory reaches its family's largest measured peak, charged all the free memory for that run, and
+    holds its turn: nothing after it passes it."""
+    from tools.places import heavy_lock as HL
+    for sub in ("queue", "running"):
+        (tmp_path / sub).mkdir()
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 3.0 * HL.GB if pid == 9 else 0.0)
+    monkeypatch.setattr(HL, "mem_available", lambda: 8.0 * HL.GB)
+    monkeypatch.setattr(HL, "world_free", lambda d, t, e, q: (True, ""))
+    HL.record(tmp_path, "look daemon helstrom", 3.0 * HL.GB)
+    HL.record(tmp_path, "places rulings jal-veesa", 1.2 * HL.GB)    # its family measured: the floor it waits for
+    HL.record(tmp_path, "place check helstrom", 2.0 * HL.GB)
+    # a look daemon that never exits, settled, holding 3 GB
+    (tmp_path / "running" / "1-0-9").write_text(json.dumps({"kind": "look daemon helstrom", "pid": 9, "cwd": "/x",
+                                                             "est": 3.0 * HL.GB, "recent": 3.0 * HL.GB, "settled": True,
+                                                             "t0": time.time() - 9999}))
+    ok, why = HL._fits(tmp_path, "places rulings helstrom")
+    assert ok and "never measured" in why                     # 8.0 available - 0.45 owed - 1.0 reserve >= 1.2
+    assert abs(HL.first_run_floor(tmp_path, "places rulings helstrom") / HL.GB - 1.2) < 0.01
+    # it holds its turn: a later, measured, fitting waiter never passes it
+    first = tmp_path / "queue" / "1-00000000000000000001-11"
+    later = tmp_path / "queue" / "1-00000000000000000002-12"
+    first.write_text(json.dumps({"kind": "places rulings helstrom", "pid": 11, "cwd": "/x"}))
+    later.write_text(json.dumps({"kind": "place check helstrom", "pid": 12, "cwd": "/x"}))
+    q = HL._entries(tmp_path, "queue")
+    assert not HL.may_run(tmp_path, later, "place check helstrom", q, True, time.time())
+    assert HL.may_run(tmp_path, first, "places rulings helstrom", q, True, time.time())
+    # too little free for its family's peak: it waits, but never for "alone"
+    monkeypatch.setattr(HL, "mem_available", lambda: 2.0 * HL.GB)
+    assert not HL._fits(tmp_path, "places rulings helstrom")[0]
+
+"""Heavy jobs are admitted by measured memory: one starts when its kind's expected peak fits in the memory free now,
+else waits in arrival order (a priority job first) saying what it waits for; an unmeasured kind runs alone; each run's
+peak becomes the kind's estimate; the lock is re-entrant within a process."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CODE = ("import sys,time\nfrom tools.places.heavy_lock import heavy_lock\n"
+        "with heavy_lock(sys.argv[2]):\n    print('got',sys.argv[2],time.time(),flush=True)\n    time.sleep(float(sys.argv[1]))\n")
+
+
 def _env(lock, mem, prio=False):
     env = {**os.environ, "ARGONIA_PLACES_LOCK_FILE": str(lock), "ARGONIA_HEAVY_MEM_GB": str(mem),
            "ARGONIA_HEAVY_RESERVE_GB": "1", "ARGONIA_HEAVY_PRIORITY": "1" if prio else "0",
@@ -668,24 +712,3 @@ def test_a_background_step_waits_as_work_after_its_bound(tmp_path):
 
 
 
-def test_a_kind_never_measured_runs_alone_as_its_measuring_run_and_nothing_runs_beside_it(tmp_path, monkeypatch):
-    """2026-12-08: `places interiors <place> surfaces` was charged 7.3 GB, a guess from other kinds, against its
-    measured 0.8 GB, and queued where it could never be admitted. A kind never measured is charged no guess: it runs
-    its first time with nothing charged beside it, and nothing else is admitted while it measures."""
-    from tools.places import heavy_lock as HL
-    for sub in ("queue", "running"):
-        (tmp_path / sub).mkdir()
-    monkeypatch.setattr(HL, "_alive", lambda pid: True)
-    monkeypatch.setattr(HL, "mem_available", lambda: 12 * HL.GB)
-    monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.0)
-    HL.record(tmp_path, "place check helstrom", 3.0 * HL.GB)
-    run = tmp_path / "running" / "1-0-9"
-    run.write_text(json.dumps({"kind": "place check helstrom", "pid": 9, "cwd": "/x", "est": 3.0 * HL.GB}))
-    ok, why = HL._fits(tmp_path, "places interiors helstrom surfaces")
-    assert not ok and "never measured" in why                  # something charged runs: it waits to run alone
-    run.unlink()
-    assert HL._fits(tmp_path, "places interiors helstrom surfaces")[0]
-    (tmp_path / "running" / "1-1-8").write_text(json.dumps({"kind": "places interiors helstrom surfaces", "pid": 8,
-                                                             "cwd": "/x", "est": 0.0, "measuring": True}))
-    ok, why = HL._fits(tmp_path, "place check helstrom")
-    assert not ok and "measuring its first run" in why
