@@ -1914,6 +1914,7 @@ static class QuestForm
             info.Conditions.Add(Cond(StageData(b.Q.FormKey), CompareOperator.LessThanOrEqualTo, I(l, "last_stage")));
             foreach (var cd in A(l, "conditions")) info.Conditions.Add(Condition(c, b, cd));
             var rows = A(l, "results").SelectMany(res => Result(c, b, res, b.Q.FormKey)).ToList();
+            rows.AddRange(HeardRows(c, S(l, "text")));   // a name said to the player opens that person's topic
             if (rows.Count > MaxRows) throw c.No("result-limits", $"line {id} holds {rows.Count} rows, over {MaxRows}");
             var script = new ScriptEntry { Name = LineScript };
             script.Properties.AddRange(Arrays(rows));
@@ -2632,6 +2633,36 @@ static class QuestForm
             vm.Aliases.Add(f);
         }
         b.Q.VirtualMachineAdapter = vm;
+    }
+
+    static Dictionary<string, string>? _names;   // person id -> the name the game shows, every place's people source
+
+    /// The rows that record each person of our places whose name a line says (SetNumber of ARG_Heard_<person> to 1): the
+    /// global is the place talk's (ArgoniaScenes.esp), found in the load order, in this plugin, or made here when the
+    /// talk is built into this same plugin (Talk.Place, the same form id key).
+    static IEnumerable<Row> HeardRows(Ctx c, string text)
+    {
+        if (_names == null)
+        {
+            _names = new(StringComparer.Ordinal);
+            var dir = Path.Combine("newworld", "sources", "people");
+            foreach (var f in Directory.Exists(dir) ? Directory.GetFiles(dir, "*.json") : [])
+                foreach (var kv in Talk.PeopleNames(Path.Combine("newworld", "story", "talk"), Path.GetFileNameWithoutExtension(f))) _names[kv.Key] = kv.Value;
+        }
+        foreach (var (pid, name) in _names.OrderBy(k => k.Key, StringComparer.Ordinal))
+        {
+            if (!Talk.Says(text, name)) continue;
+            var edid = "ARG_Heard_" + Slug(pid);
+            var g = c.Mods.SelectMany(m => m.Globals).LastOrDefault(x => x.EditorID == edid)?.FormKey
+                    ?? c.Mod.Globals.FirstOrDefault(x => x.EditorID == edid)?.FormKey;
+            if (g == null)
+            {
+                var fk = new FormKey(c.Mod.ModKey, c.Ids.Take("questform", "talk:heard:" + pid));
+                c.Mod.Globals.Add(new GlobalShort(fk, SkyrimRelease.SkyrimSE) { EditorID = edid, Data = 0 });
+                g = fk;
+            }
+            yield return new Row(24, g.Value, 1);
+        }
     }
 
     public static IEnumerable<ScriptProperty> Arrays(List<Row> rows) =>

@@ -132,6 +132,8 @@ static class QuestFormRead
         return [.. op.Select((o, i) => new Rw(o, what[i], num[i]))];
     }
 
+    static HashSet<FormKey>? heard;   // the ARG_Heard_<person> globals of the load order and the plugin read
+
     static JsonObject Read(Ctx c, IQuestGetter q)
     {
         var e = q.EditorID ?? q.FormKey.ToString();
@@ -735,6 +737,9 @@ static class QuestFormRead
                 var begin = frag?.OnBegin != null;
                 if (lrows.Count > 0 && (frag == null || (frag.OnBegin == null) == (frag.OnEnd == null) || frag.FileName != QuestForm.LineScript)) throw No($"line {id}: its rows run from no fragment");
                 if (lrows.Count == 0 && frag != null) throw No($"line {id}: a fragment with no rows");
+                // the builder's own rows that record a name said to the player (QuestForm.HeardRows) are no result of the form
+                heard ??= [.. c.All.SelectMany(m => m.Globals).Where(g => g.EditorID?.StartsWith("ARG_Heard_") == true).Select(g => g.FormKey)];
+                lrows = [.. lrows.Where(r => !(r.Op == 24 && heard.Contains(r.What)))];
                 var text = string.Join(" ", info.Responses.Select(r => r.Text.String));
                 var conds = info.Conditions.ToList();
                 if (conds.Count < 3 || conds[0].Data is not IGetIsReferenceConditionDataGetter sp || conds[1].Data is not IGetStageConditionDataGetter g1 || conds[2].Data is not IGetStageConditionDataGetter g2

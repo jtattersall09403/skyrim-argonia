@@ -95,9 +95,11 @@ static class Talk
         var q = mod.Quests.FirstOrDefault(x => x.EditorID == quest) ?? throw new InvalidOperationException($"talk: no {quest} quest to hold the place talk");
         FormKey Key(string name) => new(mod.ModKey, ids.Take("questform", "talk:" + name));
         var rows = new List<(string topic, string person, FormKey who, List<string> lines, string gate)>();
+        var names = new Dictionary<string, Dictionary<string, string>>();   // place -> person id -> the name the game shows
         foreach (var dir in Directory.GetDirectories(talkDir).OrderBy(d => d, StringComparer.Ordinal))
         {
             var place = Path.GetFileName(dir);
+            names[place] = PeopleNames(talkDir, place);
             var fids = PlaceFormIds(Path.Combine(placesDir, place));
             foreach (var f in Directory.GetFiles(dir, "*.tsv").OrderBy(f => f, StringComparer.Ordinal))
             {
@@ -109,7 +111,13 @@ static class Talk
                 foreach (var ln in File.ReadAllLines(f).Where(l => l.Trim().Length > 0))
                 {
                     var (topic, text, gate) = Row(ln);
-                    if (!prompts.ContainsKey(topic)) throw new InvalidOperationException($"talk: {person}: topic '{topic}' is not in topics.json");
+                    if (topic.StartsWith(NameTopic))
+                    {   // a topic named for a person of the place, its prompt their name
+                        var pid = topic[NameTopic.Length..];
+                        if (!names[place].TryGetValue(pid, out var nm)) throw new InvalidOperationException($"talk: {person}: topic '{topic}' names no person of {place}'s people source");
+                        prompts[topic] = nm;
+                    }
+                    else if (!prompts.ContainsKey(topic)) throw new InvalidOperationException($"talk: {person}: topic '{topic}' is not in topics.json");
                     if (text.Length == 0) throw new InvalidOperationException($"talk: {person} {topic}: an empty line");
                     if (person.StartsWith('_') && topic.StartsWith("talk.greet-")) throw new InvalidOperationException($"talk: {place}: a greeting in {person}.tsv (greetings are a person's own)");
                     if (gate.Length > 0 && topic.StartsWith("talk.greet-")) throw new InvalidOperationException($"talk: {person} {topic}: a greeting is never gated");
@@ -158,7 +166,7 @@ static class Talk
             }
             else
             {
-                var id = "ARG_Talk_" + string.Concat(g.Key.Split('.')[1].Split('-').Select(p => char.ToUpper(p[0]) + p[1..]));
+                var id = TopicEdid(g.Key);
                 var branch = new DialogBranch(Key($"branch:{g.Key}"), SkyrimRelease.SkyrimSE) { EditorID = id + "Branch", Category = DialogBranch.CategoryType.Player, Flags = DialogBranch.Flag.TopLevel };
                 t = new DialogTopic(Key($"topic:{g.Key}"), SkyrimRelease.SkyrimSE) { EditorID = id, Name = prompts[g.Key], Priority = 40 }; // below the quests' topics (60), as Skyrim's town talk (30-40) sits below its quest topics
                 branch.Quest.SetTo(q.FormKey); branch.StartingTopic.SetTo(t.FormKey);
@@ -179,6 +187,25 @@ static class Talk
                 if (r.person.StartsWith('_')) { var f = new GetInFactionConditionData(); f.Faction.Link.SetTo(r.who); info.Conditions.Add(Cond(f, CompareOperator.EqualTo)); }
                 else { var d = new GetIsReferenceConditionData(); d.Target.Link.SetTo(r.who); info.Conditions.Add(Cond(d, CompareOperator.EqualTo)); }
                 if (r.gate.Length > 0) info.Conditions.Add(Gate(mod, ids, mods, r.gate, $"{r.person} {g.Key}"));
+                if (g.Key.StartsWith(NameTopic))
+                {   // offered once the person's name has been said to the player (owner, 2026-12-08)
+                    var heard = new GetGlobalValueConditionData(); heard.Global.Link.SetTo(Heard(mod, ids, g.Key[NameTopic.Length..]));
+                    info.Conditions.Add(Cond(heard, CompareOperator.EqualTo));
+                }
+                // a line that says a person's name makes that person's topic open: the name's global set as it ends
+                var place = r.person.Contains(':') ? r.person[(r.person.IndexOf(':') + 1)..] : r.person.Split('.')[0];
+                var said = names.TryGetValue(place, out var pn)
+                    ? pn.Where(n => Says(string.Join(" ", lines), n.Value)).Select(n => n.Key).OrderBy(x => x, StringComparer.Ordinal).ToList()
+                    : [];
+                if (said.Count > 0)
+                {
+                    var rowsSaid = said.Select(pid => new QuestForm.Row(24, Heard(mod, ids, pid), 1)).ToList();
+                    var script = new ScriptEntry { Name = QuestForm.LineScript };
+                    script.Properties.AddRange(QuestForm.Arrays(rowsSaid));
+                    script.Properties.Add(new ScriptObjectProperty { Name = "Owner", Object = new FormLink<ISkyrimMajorRecordGetter>(q.FormKey) });
+                    var frag = new ScriptFragment { ScriptName = QuestForm.LineScript, FragmentName = "Fragment_End" };
+                    info.VirtualMachineAdapter = new DialogResponsesAdapter { Scripts = { script }, ScriptFragments = new ScriptFragments { FileName = QuestForm.LineScript, OnEnd = frag } };
+                }
                 if (greet)
                 {
                     var rank = new GetRelationshipRankConditionData(); rank.TargetNpc.Link.SetTo(PlayerKey);
@@ -391,6 +418,40 @@ static class Talk
     /// The place talk read back from a written plugin and compared with the store: every (topic, person, text) of the
     /// store is one response set of the quest gated to that person's ref, and nothing else; the differences, or none.
     public const string Shared = "_place";
+    /// A topic named for a person of the place: `talk.name:<person id>`, its prompt the person's name.
+    public const string NameTopic = "talk.name:";
+
+    /// The topic's editor id: ARG_Talk_<Topic> for a standing topic, ARG_Talk_Name_<person> for a person's.
+    public static string TopicEdid(string topic) => topic.StartsWith(NameTopic)
+        ? "ARG_Talk_Name_" + QuestForm.Slug(topic[NameTopic.Length..])
+        : "ARG_Talk_" + string.Concat(topic.Split('.')[1].Split('-').Select(p => char.ToUpper(p[0]) + p[1..]));
+
+    /// The place's people by id with the name the game shows them by, from its people source (newworld/sources/people,
+    /// beside the talk store's story folder); a person shown as "Guard" has no name of their own to be heard.
+    public static Dictionary<string, string> PeopleNames(string talkDir, string place)
+    {
+        var f = Path.GetFullPath(Path.Combine(talkDir, "..", "..", "sources", "people", place + ".json"));
+        var d = new Dictionary<string, string>(StringComparer.Ordinal);
+        if (!File.Exists(f)) return d;
+        foreach (var p in JsonDocument.Parse(File.ReadAllText(f)).RootElement.GetProperty("people").EnumerateArray())
+            if (p.TryGetProperty("name", out var n) && n.GetString() is { Length: > 0 } s && s != "Guard") d[p.GetProperty("id").GetString()!] = s;
+        return d;
+    }
+
+    /// Whether a line says a name, as a whole word (a name followed by 's counts).
+    public static bool Says(string text, string name) =>
+        Regex.IsMatch(text, $@"(?<![\w-]){Regex.Escape(name)}(?![\w-])");
+
+    /// The global that records a person's name has been said to the player: ARG_Heard_<person>, 0 until a line says it.
+    static FormKey Heard(SkyrimMod mod, FormIds ids, string pid)
+    {
+        var made = mod.Globals.FirstOrDefault(x => x.EditorID == "ARG_Heard_" + QuestForm.Slug(pid));   // a scene's line may have made it
+        if (made != null) return made.FormKey;
+        var fk = new FormKey(mod.ModKey, ids.Take("questform", "talk:heard:" + pid));
+        if (!mod.Globals.ContainsKey(fk))
+            mod.Globals.Add(new GlobalShort(fk, SkyrimRelease.SkyrimSE) { EditorID = "ARG_Heard_" + QuestForm.Slug(pid), Data = 0 });
+        return fk;
+    }
 
     /// The formids key a talk file's lines are gated to: a person's placed ref; `_place` the town faction (the shared
     /// answer, said last); `_<faction>` a pool, said by everyone of that faction (`_guard`, `_household.<id>`) who
@@ -421,6 +482,8 @@ static class Talk
                     else want.Add($"{g.Key.topic}|{who}|{Want(g.Key.gate)}|{string.Join(" ", g.Select(r => r.text))}");
             }
         }
+        // a person's topic is read back by its editor id (ARG_Talk_Name_<person>), the store's topics named for people
+        var byEdid = want.Select(w => w.Split('|')[0]).Where(t => t.StartsWith(NameTopic)).Distinct().ToDictionary(TopicEdid, t => t);
         var back = SkyrimMod.CreateFromBinaryOverlay(esp, SkyrimRelease.SkyrimSE);
         var q = back.Quests.Single(x => x.EditorID == quest);
         var all = (mods ?? []).Append(back).ToList();
@@ -432,7 +495,9 @@ static class Talk
                 var data = r.Conditions.Select(c => c.Data).ToList();
                 var who = data.OfType<IGetIsReferenceConditionDataGetter>().Select(d => d.Target.Link.FormKey)
                     .Concat(data.OfType<IGetInFactionConditionDataGetter>().Where(d => d.RunOnType != Mutagen.Bethesda.Skyrim.Condition.RunOnType.Reference).Select(d => d.Faction.Link.FormKey)).Single();
-                var topic = t.Subtype == DialogTopic.SubtypeEnum.Hello ? "hello" : "talk." + Regex.Replace(t.EditorID!["ARG_Talk_".Length..], "(?<!^)([A-Z])", "-$1").ToLowerInvariant();
+                var topic = t.Subtype == DialogTopic.SubtypeEnum.Hello ? "hello"
+                    : byEdid.TryGetValue(t.EditorID!, out var named) ? named
+                    : "talk." + Regex.Replace(t.EditorID!["ARG_Talk_".Length..], "(?<!^)([A-Z])", "-$1").ToLowerInvariant();
                 var gate = string.Join(",", r.Conditions.Select(c => GateOf(c, Edid, Edid)).OfType<string>());
                 got.Add($"{topic}|{who}|{gate}|{string.Join(" ", r.Responses.Select(x => x.Text.String))}");
             }
@@ -451,6 +516,8 @@ static class Talk
             foreach (var g in rs.EnumerateArray().GroupBy(r => (r.GetProperty("place").GetString()!, r.GetProperty("person").GetString()!)))
                 want.Add($"{new FormKey(ModKey.FromFileName(PlacesEsp), PlaceFormIds(Path.Combine(placesDir, g.Key.Item1))["actor:" + g.Key.Item2])}|{string.Join(" ", g.Select(r => r.GetProperty("text").GetString()!.Trim()))}");
         }
+        // a person's topic is read back by its editor id (ARG_Talk_Name_<person>), the store's topics named for people
+        var byEdid = want.Select(w => w.Split('|')[0]).Where(t => t.StartsWith(NameTopic)).Distinct().ToDictionary(TopicEdid, t => t);
         var back = SkyrimMod.CreateFromBinaryOverlay(esp, SkyrimRelease.SkyrimSE);
         var got = back.DialogTopics.Where(t => t.EditorID == "ARG_Talk_Rumours").SelectMany(t => t.Responses)
             .Select(r => $"{r.Conditions.Select(c => c.Data).OfType<IGetIsReferenceConditionDataGetter>().Single().Target.Link.FormKey}|{string.Join(" ", r.Responses.Select(x => x.Text.String))}").ToHashSet();

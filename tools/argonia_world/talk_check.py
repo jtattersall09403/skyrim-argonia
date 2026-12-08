@@ -253,6 +253,7 @@ def check_place_names(place_id: str) -> int:
 
 
 KIN_TIES = {"parent-of", "partner-of", "sibling-of", "kin-of"}
+NAME_TOPIC = "talk.name:"   # a topic named for a person of the place (Talk.cs NameTopic): its prompt is their name
 
 
 def always_hostile(place_id: str, root: Path | None = None) -> bool:
@@ -342,7 +343,8 @@ def check_place_store(place_id: str, root: Path | None = None) -> int:
             why.append("not a person of the people source (the file is named by the person's id)")
         elif refs and f"actor:{pid}" not in refs:
             why.append("no placed ref in formids.json")
-        why += [f"topic {t!r} not in topics.json" for t, *_ in lines if t not in topics]
+        why += [f"topic {t!r} not in topics.json" for t, *_ in lines
+                if t not in topics and not (t.startswith(NAME_TOPIC) and t[len(NAME_TOPIC):] in people)]
         if p is not None:
             said = " ".join(x[1] for x in lines if len(x) > 1)
             if any(n.get("aspect") == "news" for n in p.get("notes", [])) and not any(x[0] == "talk.news" for x in lines):
@@ -354,7 +356,7 @@ def check_place_store(place_id: str, root: Path | None = None) -> int:
         if why:
             bad += 1
             print(f"STORE {place_id} {pid} ({(p or {}).get('name')}): {'; '.join(why)}")
-    for m in says_self(store, people):
+    for m in says_self(store, people) + standing_topics(place_id, store, root):
         bad += 1
         print(f"STORE {place_id} {m}")
     print(f"talk_check store {place_id}: {bad} problems")
@@ -423,6 +425,37 @@ def sheet(place_id: str, root: Path | None = None) -> str:
     return "\n".join(out)
 
 
+def standing_topics(place_id: str, store: Path, root: Path) -> list[str]:
+    """The two standing topics a place's data asks for (talk-write rule 11): every person of the place whose name a line
+    says has a shared answer to their topic (`talk.name:<id>` in `_place.tsv`); once anyone gives a service
+    (people.jsonl `services`) the place has a shared Services answer (`talk.services`), and every giver has their own
+    Services answer or is told of in the shared one."""
+    import json as _json
+    from tools.argonia_world import talk_names as TN
+    if root != Path(__file__).resolve().parents[2]:
+        return []   # a fixture store: the place's data is the repo's
+    shared = {}
+    f = store / "_place.tsv"
+    for line in (f.read_text().splitlines() if f.exists() else []):
+        t, _, rest = line.partition("\t")
+        shared[t] = shared.get(t, "") + " " + rest.split("\t")[0]
+    out = [f"no shared answer to the topic of {TN.names(place_id)[pid]} ({TN.NAME_TOPIC}{pid}), whose name a line says"
+           for pid in TN.heard(place_id) if TN.NAME_TOPIC + pid not in shared]
+    pj = root / "newworld/places" / place_id / "people.jsonl"
+    givers = {r["id"] for r in (_json.loads(x) for x in (pj.read_text().splitlines() if pj.exists() else []) if x.strip())
+              if r.get("services")}
+    nm = TN.names(place_id)
+
+    def own_services(g: str) -> bool:
+        f = store / f"{g}.tsv"
+        return f.exists() and any(x.startswith("talk.services\t") for x in f.read_text().splitlines())
+    if givers and "talk.services" not in shared:
+        out.append("no shared Services answer (talk.services), though people of the place give services")
+    out += [f"{nm[g]} gives a service but has no Services answer of their own and is not told of in the shared one"
+            for g in sorted(givers) if g in nm and not own_services(g) and not TN.says(shared.get("talk.services", ""), nm[g])]
+    return out
+
+
 def says_self(store: Path, people: dict) -> list[str]:
     """No answer dealt to a person speaks of them by their own name, other than giving it ("I am Weeltul"): a shared
     answer that names one of the people who say it ("Weeltul is at the shrine", said by Weeltul) or their house
@@ -434,7 +467,7 @@ def says_self(store: Path, people: dict) -> list[str]:
         if not name:
             continue
         for t, rows in topics.items():
-            if t == "talk.self" or t.startswith("talk.greet-"):
+            if t == "talk.self" or t.startswith("talk.greet-") or t == NAME_TOPIC + pid:
                 continue    # where a person gives their name
             for src, text, _gate in rows:
                 rest = re.sub(rf"\b(?:I am|I'm|my name is|call me)\s+{re.escape(name)}\b", "", text, flags=re.I)

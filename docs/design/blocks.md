@@ -438,6 +438,20 @@ measured from the teller's place exactly as a `sends` is.
   journal entry.
 
 
+## A name heard
+
+Once a line has said a person's name to the player, that person's topic opens with the people of their place, as a
+topic opens in Morrowind once its word has been said. Skyrim gates every "where can I find" topic on a stage set when
+the player learnt the thing (155 measured, from MS08's Kematu to DA16's Vaermina); ours is the same, with a global for
+each person: `ARG_Heard_<person>` (ArgoniaScenes.esp), set to 1 by `ARG_LineEffects` (op 24) as any line that says the
+name ends. The talk builder (Talk.cs) adds that row to every place-talk line, and the quest builder (QuestForm.HeardRows)
+to every quest and scene line, from the places' people sources; no record writes it. The topic is
+`talk.name:<person id>` in the place's talk store, its prompt the person's name, each answer gated
+`GetGlobalValue(ARG_Heard_<person>) == 1`; its answers are talk-write's (rule 11). A person a quest sends the player to
+also has the quest's own topic (Ask for a person, below), offered while the stage holds and listed first. Proven in the
+game once by the walk rows of the asks `asked-about-names` and `services-topic` at Helstrom: hear a name, ask a third
+person, follow the way told, find the person; ask for a service and follow it.
+
 ## Ask for a person
 
 While a stage sends the player to a named person at a place, most of that place's people hold a topic named for the

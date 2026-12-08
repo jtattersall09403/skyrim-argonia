@@ -79,6 +79,25 @@ person who is also in a quest's cast says nothing in their own talk that the que
    (place-design, The state here) say what the Xeech-Leel and the Toh-Reel-Ka are here; a person of the order
    speaks as their cover to a player outside it, and their lines for a player of the order are gated on the
    player's membership, rank and the main quest's stage, never before the main quest's own reveal.
+11. **A heard name and the place's services are standing topics.** Once a line has said a person's name to the
+   player (any place's talk, a scene, a quest's line), that person's topic, `talk.name:<person id>` with their name as
+   its prompt, opens with the place's people: the build sets `ARG_Heard_<person>` as the line ends and gates the topic
+   on it, so nothing is written for that but the answers. The answers are the place's shared one in `_place.tsv`, the
+   person's own ("that is me", and where they are found) and an own answer for each teller with a tie to them (kin, a
+   partner, a friend, a rival, the head of their house). Each says who the person is in a clause and where they are
+   through the day, by the names the doors show, true at every hour of their routine. Where the person was a party to
+   a hearing that has played, a second response gated on the hearing's quest at its rested stage tells its outcome
+   (the scene's `outcome` row: `decided`, each party's `told`, and `own` for the party's own answer).
+   `talk.services` ("Services") tells each service of the place: what it is, who gives it, the building, its hours and
+   travel fares, from `people.jsonl` services and the giver's work hours. It is the place's shared answer, and each
+   giver has their own (their service first, then where the others are). Services take the traders, beds, food,
+   healing and travel out of the shared Directions answer, which keeps the ways out, the head and the landmarks.
+   Their where-by-hour clauses are plain facts and recur by design, so echoes and gimmicks read a person's other
+   topics, not these; vary the shape of the answers across a place all the same, as dialogue-write says.
+   `python3 -m tools.argonia_world.talk_names briefs --place P --out DIR` writes the briefs: one per heard person, and
+   the services brief. `talk_check --place P` fails a heard name with no shared answer, a shared or tie answer that makes a
+   speaker name themself (their own house is "my house"), and a service giver with no Services answer of their own
+   whom the shared one leaves out.
 
 ## The loop
 
