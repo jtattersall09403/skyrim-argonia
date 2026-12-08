@@ -75,7 +75,7 @@
    "space": "ChainbreakersSafeHouse",
    "call": "fault",
    "ref": {
-    "id": "helstrom.LOOK123PLACE",
+    "id": "helstrom.SAFEHOUSEWATERBARREL",
     "base": "Skyrim.esm:092127",
     "kind": "activator",
     "pos": [
@@ -107,7 +107,7 @@
    "space": "ChainbreakersSafeHouse",
    "call": "fault",
    "ref": {
-    "id": "helstrom.LOOK124PLACE",
+    "id": "helstrom.SAFEHOUSEBUCKET1",
     "base": "Skyrim.esm:012FDF",
     "kind": "clutter",
     "pos": [

@@ -9,7 +9,7 @@
   {
    "op": "ref.move",
    "space": "ChainbreakersSafeHouse",
-   "id": "helstrom.LOOK124PLACE",
+   "id": "helstrom.SAFEHOUSEBUCKET1",
    "call": "fault",
    "before": {
     "pos": [
