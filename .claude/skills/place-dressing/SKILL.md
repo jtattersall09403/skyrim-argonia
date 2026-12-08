@@ -349,7 +349,10 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
     way in looks at, scaled so its foot is at about waist to chest height.
   - `walldisc`: the woven disc is laid flat on a wall or a post, its painted face out and its picture upright, its
     centre at z (about 1.6 m up), 71 cm across by default. Use it under a low eave, beside the door the walk comes to.
-  To find `--at`, cast along the wall's outward line beside the door, off the door's line and the walk.
+  To find `--at`, cast along the wall's outward line beside the door, off the door's line and the walk; `--facing` is
+  the heading the door itself looks out on, so the sign hangs on the door's own wall.
+- A building rescaled or moved whole leaves the signs on its walls where they were: hang each again by `signhang` on
+  the building as it now stands, and read the sign faults after.
 - A sign on its own post (a board sign's post and arm) stands beside the door with its upright by the building
   and its arm projecting out toward the street, the board hanging from the arm's outer end, its face square to the
   building's wall so a walker along the street sees it. It is held at its own scale: a board sign is the size of Skyrim's (the Bannered Mare's board,
