@@ -63,12 +63,12 @@ trace_imports() {
   fi
   local rc=$?; rm -f "$KEY_DIR/$name.imports.new"; return $rc
 }
-traced() {
-  local f="$KEY_DIR/$1.imports"
+traced() {   # <names, space-separated> <dir>: the union of their kept lists, or the dir when any is missing
+  local n fs=()
+  for n in $1; do [ -s "$KEY_DIR/$n.imports" ] && grep -q "^$2/" "$KEY_DIR/$n.imports" || { echo "$2"; return; }; fs+=("$KEY_DIR/$n.imports"); done
   # the admission and the time log decide when a step runs and what is logged, never a byte it writes
-  if [ -s "$f" ] && grep -q "^$2/" "$f"; then grep "^$2/" "$f" | grep -vxE 'tools/places/(heavy_lock|timelog)\.py' \
+  cat "${fs[@]}" | grep "^$2/" | sort -u | grep -vxE 'tools/places/(heavy_lock|timelog)\.py' \
     | while read -r p; do [ -f "$p" ] && echo "$p"; done
-  else echo "$2"; fi
 }
 
 # a stale step names the inputs that moved since it last finished green (the listing key_mark kept), at most eight

@@ -326,11 +326,27 @@ if ! grep -q '"bake:' "$fc_dir/stamps.json" 2>/dev/null; then
 fi
 step "seq, faces restore"
 mark "preflight (refresh, scripts, SKSE stage, scenes, checks, borders)"
-"$hs_py" -m tools.places.faces build || red "faces: python -m tools.places.faces build failed (above)"
-"$hs_py" -m tools.places.faces check --before-bake | tail -40 || red "faces: the findings above"
-# the checked game files is whole or not made: every person of every place the plugin holds has a face (a few new ones baked after
-# the update); a build that saw no people, or lost a folder, stops here (2026-12-06: a checked game files of 0 faces for 132 people)
-"$hs_py" -m tools.places.faces whole > "$stg/faces.json" || red "faces: not whole: $(tr '\n' ' ' < "$stg/faces.json" | cut -c1-200)"
+# a made file's step runs again only when what it reads moved: the files it made (its folder), the places plugin and
+# the place files where it reads them, its spec, and the code it imported last time (traced); about 160 s a run before
+# (faces 50, the banners' check 68, the signs' 44) though nothing they read had changed (2026-12-08)
+made_key() { local name=$1 dir=$2 a files=() dirs=() seen=0; shift 2; tree_manifest "$dir" > "$KEY_DIR/$name.manifest" 2>/dev/null || true
+  for a in "$@"; do if [ "$a" = -- ]; then seen=1; elif [ $seen = 1 ]; then dirs+=("$a"); else files+=("$a"); fi; done
+  local code; mapfile -t code < <(traced "${MADE_TRACES:-$name}" tools)
+  input_key "$KEY_DIR/$name.manifest" "${files[@]}" -- "${dirs[@]}" "${code[@]}"; }
+export MADE_FACES="faces faces-check faces-whole"
+faces_key=$(MADE_TRACES=$MADE_FACES made_key faces "$fc_dir" "$esp" "$esm" -- newworld/places)
+if key_fresh faces "$faces_key" && [ -s "$KEY_DIR/faces.json" ]; then
+  echo "faces: inputs unchanged, the faces kept"; cp "$KEY_DIR/faces.json" "$stg/faces.json"
+else
+  faces_ok=1
+  trace_imports faces "$hs_py" -m tools.places.faces build || { faces_ok=0; red "faces: python -m tools.places.faces build failed (above)"; }
+  frc=0; trace_imports faces-check "$hs_py" -m tools.places.faces check --before-bake > "$stg/faces-check.txt" || frc=$?
+  tail -40 "$stg/faces-check.txt"; [ $frc = 0 ] || { faces_ok=0; red "faces: the findings above"; }
+  # the checked game files is whole or not made: every person of every place the plugin holds has a face (a few new ones baked after
+  # the update); a build that saw no people, or lost a folder, stops here (2026-12-06: a checked game files of 0 faces for 132 people)
+  trace_imports faces-whole "$hs_py" -m tools.places.faces whole > "$stg/faces.json" || { faces_ok=0; red "faces: not whole: $(tr '\n' ' ' < "$stg/faces.json" | cut -c1-200)"; }
+  [ $faces_ok = 0 ] || { cp "$stg/faces.json" "$KEY_DIR/faces.json"; key_mark faces "$(MADE_TRACES=$MADE_FACES made_key faces "$fc_dir" "$esp" "$esm" -- newworld/places)"; }
+fi
 cat "$stg/faces.json"
 echo "stage: $esp ($(stat -c %s "$esp") bytes), ${seq} ($( [ -f "$seq" ] && stat -c %s "$seq" || echo none)), ${pex[*]}"
 [ $dry = 1 ] && { reds_out || exit 1; echo "dry run: nothing sent"; exit 0; }
@@ -346,9 +362,15 @@ sw_dir="${ARGONIA_DERIVED:-$HOME/.argonia/derived}/argonia-sway"
 mc_dir="$repo/mcm"   # the player's settings page (MCM Helper's MCM/Config/Argonia), our own committed files
 "$hs_py" -m tools.places.hist_states build || red "Hist states: python -m tools.places.hist_states build failed (above)"
 "$hs_py" -m tools.newart.banners build || red "banners: python -m tools.newart.banners build failed (above)"
-"$hs_py" -m tools.newart.banners check >/dev/null || red "banners: python -m tools.newart.banners check"
+bn_key=$(made_key banners "$bn_dir" newworld/sources/art/faction-banners.json)
+if key_fresh banners "$bn_key"; then echo "banners: the made banners and their check unchanged: kept"
+elif trace_imports banners "$hs_py" -m tools.newart.banners check >/dev/null; then key_mark banners "$(made_key banners "$bn_dir" newworld/sources/art/faction-banners.json)"
+else red "banners: python -m tools.newart.banners check"; fi
 "$hs_py" -m tools.newart.signs build || red "signs: python -m tools.newart.signs build failed (above)"
-"$hs_py" -m tools.newart.signs check >/dev/null || red "signs: python -m tools.newart.signs check"
+sg_key=$(made_key signs "$sg_dir" newworld/sources/art/trade-marks.json)
+if key_fresh signs "$sg_key"; then echo "signs: the made signs and their check unchanged: kept"
+elif trace_imports signs "$hs_py" -m tools.newart.signs check >/dev/null; then key_mark signs "$(made_key signs "$sg_dir" newworld/sources/art/trade-marks.json)"
+else red "signs: python -m tools.newart.signs check"; fi
 "$hs_py" -m tools.newart.still build >/dev/null && "$hs_py" -m tools.newart.still check >/dev/null \
   || red "still copies: python -m tools.newart.still build, then check"
 mark "faces, banners, signs, still copies (build VM)"

@@ -79,3 +79,11 @@ def test_a_step_is_keyed_by_the_place_tools_it_really_imported(tmp_path):
     assert "tools/places/plugin_places.py" in got and "tools/places/heavy_lock.py" not in got
     assert "tools/places/look/daemon.py" not in got and out[1].split() == ["tools/places"]
     assert 'mapfile -t scenes_places < <(traced scenes tools/places)' in SRC and "trace_imports scenes" in SRC
+
+
+def test_the_made_files_checks_run_again_only_when_what_they_read_moved():
+    """2026-12-08: the faces (50 s), the banners' check (68 s) and the signs' check (44 s) ran on every run though
+    nothing they read had changed."""
+    for name in ("faces", "banners", "signs"):
+        assert f"key_fresh {name} " in SRC and f"trace_imports {name}" in SRC
+    assert 'cp "$KEY_DIR/faces.json" "$stg/faces.json"' in SRC   # the kept faces count still goes into the game files
