@@ -72,8 +72,8 @@ King of the Murkmire's mud hut doorways are King of the Murkmire's.
 4. **A building moves, turns, sinks and scales as one unit with its frames and leaves** (`look unit.move`, `sink`
    and `scale` take a structure's doors with it; `place-site`, `place-change`). Scaling a frame without its leaf, or a
    leaf without its frame, is never done.
-5. **A building that comes without a leaf** (the maker left the opening shut, or open as a doorway) takes the leaf
-   its maker sets in that frame elsewhere (`restoredoor`), or stays a doorway where the record wants it open.
+5. **A frame its maker left open stays open**: an arch into the same outdoor space (as Black Marsh leaves 14 of its
+   16 tower entrances) keeps no leaf; a frame that is a room's way in takes its maker's leaf (`restoredoor`).
 
 ## A door with no maker's leaf
 

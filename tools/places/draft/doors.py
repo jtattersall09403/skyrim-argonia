@@ -948,8 +948,8 @@ def maker_fault(d: dict, refs: list[dict], bases: dict) -> str | None:
 
 
 def empty_frames(refs: list[dict], bases: dict, space: str = "exterior") -> list[str]:
-    """A frame its sources always fill with a leaf, standing with none within FRAME_NEAR, on a building with a room
-    behind it (a load door's room within FRAME_ROOM of it, or a frame carried with its source leaf)."""
+    """A frame its maker filled with a leaf (the frame's own source set one in it), standing with none: a frame its
+    maker left open, as Black Marsh leaves most of its tower entrances, stays open."""
     ps = pairs()
     leaves = [r for r in refs if r.get("pos") and _is_leaf(r, bases)]
     out = []
@@ -962,6 +962,8 @@ def empty_frames(refs: list[dict], bases: dict, space: str = "exterior") -> list
         p = ps.get(frame_key(r.get("base")))
         if not p:
             continue
+        if not any(r.get("src") in q["srcs"] for q in p):
+            continue        # its maker left this frame open (an arch into the same outdoor space), or we added it
         posed = source_leaf(r, ps)
         at = posed["pos"] if posed else r["pos"]
         if any(np.hypot(q["pos"][0] - at[0], q["pos"][1] - at[1]) <= FRAME_NEAR and abs(q["pos"][2] - at[2]) <= 200
