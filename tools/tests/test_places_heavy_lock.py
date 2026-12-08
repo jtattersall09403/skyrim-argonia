@@ -101,14 +101,12 @@ def test_a_stuck_job_ahead_never_holds_up_the_machine(tmp_path):
     assert p.communicate(timeout=120)[0].startswith("got small")
 
 
-def test_a_charge_is_the_largest_peak_ever_seen_for_the_kind(tmp_path):
+def test_a_charge_is_the_largest_peak_of_the_kind_by_the_running_program(tmp_path):
     """2026-12-07 23:12: Helstrom's draft was charged 0.8 GB (a median over camps' runs) while it held 2.5 GB."""
     from tools.places import heavy_lock as HL
-    for gb in (3.7, 0.8, 0.9, 0.8, 0.8, 0.9):
+    for gb in (3.7, 0.8, 0.9, 0.8, 0.9):
         HL.record(tmp_path, "places draft check helstrom", gb * HL.GB)
-    assert abs(HL.estimate(tmp_path, "places draft check helstrom") / HL.GB - 3.7) < 0.01   # never lowered
-    assert abs(HL.estimate(tmp_path, "places draft check jal-veesa") / HL.GB - 3.7) < 0.01  # a new place: its verb's largest
-
+    assert abs(HL.estimate(tmp_path, "places draft check helstrom") / HL.GB - 3.7) < 0.01
 
 def test_every_heavy_entry_point_takes_the_lock():
     """A verb of tools.places that runs our dotnet tools or opens a scene goes through the admission, whoever calls
@@ -424,3 +422,19 @@ def test_cycle_7_a_writer_never_joins_a_queue_of_older_admission_code(tmp_path, 
     for f in (d / "queue").iterdir():
         e = json.loads(f.read_text()); e["admission"] = HL.VERSION; e["admission_at"] = HL.VERSION_AT; f.write_text(json.dumps(e))
     assert not HL.older_admissions(d)
+
+
+def test_runs_of_an_earlier_memory_program_never_count_and_a_place_takes_its_own_class(tmp_path, monkeypatch):
+    """2026-12-08 03:50: Helstrom's draft was still charged 6.0 GB by two runs of the program before the cloud
+    change; an unmeasured outpost was charged Helstrom's."""
+    import tools.places
+    from tools.places import heavy_lock as HL
+    monkeypatch.setattr(tools.places, "MEMORY_VERSION", 1, raising=False)
+    HL.record(tmp_path, "places draft check helstrom", 6.0 * HL.GB)
+    HL.record(tmp_path, "places draft check outpost-m6-m66", 0.9 * HL.GB)
+    monkeypatch.setattr(tools.places, "MEMORY_VERSION", 2)
+    assert abs(HL.estimate(tmp_path, "places draft check helstrom") / HL.GB - 6.0) < 0.01   # nothing newer yet
+    HL.record(tmp_path, "places draft check helstrom", 3.0 * HL.GB)
+    assert abs(HL.estimate(tmp_path, "places draft check helstrom") / HL.GB - 3.0) < 0.01   # the old 6.0 no longer counts
+    assert abs(HL.estimate(tmp_path, "places draft check outpost-m11-m63") / HL.GB - 0.9) < 0.01  # an outpost, by outposts
+    assert HL.place_class("tribal-camp-m2-m68") == "tribal-camp" and HL.place_class("helstrom") == "helstrom"

@@ -149,18 +149,52 @@ def estimate(d: Path, kind: str) -> float | None:
     return _estimate(d, kind)
 
 
+def memory_version() -> int:
+    """The place tools' memory program of the job measuring or asking (tools/places MEMORY_VERSION; 1 before it)."""
+    m = sys.modules.get("tools.places")
+    return int(getattr(m, "MEMORY_VERSION", 1)) if m is not None else 1
+
+
+def place_class(pid: str) -> str:
+    """A place's class for a charge it has not measured: the generated places by their kind (outpost-m11-m63 is an
+    outpost, tribal-camp-m2-m68 a tribal camp), a named place by itself."""
+    import re
+    return re.sub(r"-m\d+-m\d+$", "", pid)
+
+
+def current_runs(raw: dict) -> dict[str, list[float]]:
+    """Each kind's measured peaks of the program running now: a run of an earlier memory program never counts (its
+    program held what this one no longer does); a kind with none of this program keeps its older runs."""
+    ver, now = raw.get("_ver") or {}, memory_version()
+    out = {}
+    for k, v in raw.items():
+        if k.startswith("_") or not v:
+            continue
+        vs = ver.get(k) or []
+        vs = [1] * (len(v) - len(vs)) + vs
+        mine = [x for x, n in zip(v, vs) if n == now]
+        out[k] = mine or v
+    return out
+
+
 def _estimate(d: Path, kind: str) -> float | None:
     raw = estimates(d)
-    e = {k: v for k, v in raw.items() if not k.startswith("_") and v}
+    e = current_runs(raw)
     runs = e.get(kind)
     if runs:
-        # the largest peak ever measured for the kind (its process tree, children included): a charge below what the
-        # kind has held lets the machine into swap (2026-12-07 23:12: Helstrom's draft charged 0.8 GB, holding 2.5)
-        return max(max(runs), (raw.get("_max") or {}).get(kind, 0.0)) * GB
-    top = {k: max(max(v), (raw.get("_max") or {}).get(k, 0.0)) for k, v in e.items()}
-    # a kind not yet measured: the same step of other places first, then its verb, then any kind of its family
-    family = next(([m for k, m in top.items() if k.split()[:n] == kind.split()[:n]] for n in (3, 2, 1)
-                   if any(k.split()[:n] == kind.split()[:n] for k in top)), [])
+        # the largest peak measured for the kind by the program running now (its process tree, children included): a
+        # charge below what the kind holds lets the machine into swap (2026-12-07 23:12)
+        return max(runs) * GB
+    top = {k: max(v) for k, v in e.items()}
+    words = kind.split()
+    # a kind not yet measured: the same step at a place of the same class first (outposts by outposts), then the same
+    # step anywhere, then its verb, then its family
+    same_class = [m for k, m in top.items() if k.split()[:-1] == words[:-1] and len(words) > 3
+                  and place_class(k.split()[-1]) == place_class(words[-1])]
+    if same_class:
+        return max(same_class) * GB
+    family = next(([m for k, m in top.items() if k.split()[:n] == words[:n]] for n in (3, 2, 1)
+                   if any(k.split()[:n] == words[:n] for k in top)), [])
     if family or top:
         return max(family or top.values()) * GB
     return None
@@ -413,9 +447,13 @@ def record(d: Path, kind: str, peak: float) -> None:
         fcntl.flock(m, fcntl.LOCK_EX)
         e = estimates(d)
         e.pop("_code", None)
-        e[kind] = (e.get(kind) or [])[-4:] + [round(peak / GB, 2)]
-        mx = e.setdefault("_max", {})
-        mx[kind] = max(mx.get(kind, 0.0), round(peak / GB, 2))   # never lowered: the largest seen for the kind
+        e.pop("_max", None)   # the largest ever seen is no longer kept: a lighter program's runs replace a heavier's
+        old = e.get(kind) or []
+        ver = e.setdefault("_ver", {})
+        vs = ver.get(kind) or []
+        vs = [1] * (len(old) - len(vs)) + vs
+        e[kind] = old[-4:] + [round(peak / GB, 2)]
+        ver[kind] = vs[-4:] + [memory_version()]
         tmp = d / "estimates.json.tmp"
         tmp.write_text(json.dumps(e, indent=1, sort_keys=True) + "\n")
         tmp.replace(d / "estimates.json")
