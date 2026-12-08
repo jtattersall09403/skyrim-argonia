@@ -141,6 +141,8 @@ shown apart and never failing; an entry that no longer matches a finding fails a
 - a unit's flag: `draft.accepted` `[{unit, flag, why}]` (`place-site`);
 - a probe fault (`draft check` reads the same rows): `draft.accepted_faults` `[{id, fault, why}]` (`place-look`).
 
+Every accepted finding is recorded only through `python -m tools.places accept`, which stores its still in `~/.argonia/state/accepted-stills`; never write an accepted row by hand or keep a still anywhere else.
+
 ## A failure
 
 Whether a reach failure is real is read from `python -m tools.places reach` and the island report, never from a walk in the game (`place-walk`, "Reaching a thing").
