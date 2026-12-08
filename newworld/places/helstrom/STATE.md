@@ -1,71 +1,46 @@
 # Helstrom: state (current truth)
 
-- Helstrom is the capital of the Root-Folk, the Argonian tribes of Black Marsh's interior, and it is built round the Hist, their sacred tree. The place is the Helstrom of the earlier Black Marsh & Valenwood mod, carried over whole and built as a city to the design in newworld/places/helstrom/design.md (issue #118).
-  The walk after the places deploy 7f0d780c4 is being done in the worktree ~/.argonia/wt/helstrom-walk3, on the branch lane/helstrom-walk3.
-## Staffing (2026-12-06, #118: every place done with its people)
-- Landed aa3b5e3b4: working day of the 20 trade buildings (hand-set round scene stops), 10 traders with written
-  lists, trainers Ishaxa Archery, Tzalun One-handed, Meshu-Ka Smithing (Journeyman), Causeway Watch kept in turn,
-  the Pilgrims' Rest's mat to rent (LOOK106PLACE); shop keys with every hand (doors.py); promises p199-p212.
-- Shops lock when their people are out (Adept, lock list); workshops and inns stay open; Egg House Expert, no key.
-- Lane helstrom-talk: talk revised for the 13 whose work changed; the balm hearing (Wujeel, Ajum-Teel, 13:00).
-- Gaps: no bone or feather charm item (the jeweller sells silver and gold); the Egg House key and reward are the
-  parked communion quest's.
-## Walk (last helstrom-4, 2026-12-06)
-- Owed at the next slot: XSGMEE and 11GR3E from inside, 8G52S8, the Whiterun save-name control, Dragonsreach's
-  music, the Xanmeer hearing, three Tally chests, the road in for grass, F060, F015; and from staffing one still
-  per quarter at a working hour, the three trainers' menus and one trader's by E, the balm hearing at 13; a night
-  still (20 to 23 h) at the city Hist and its sap pool for the torchbugs (LOOK108, LOOK109).
-## Houses at 1.02 (landed 898c7e67f, Feather Exchange after)
-- Every tower unit (dome, entrance, door, frame) at 1.02, doors seated: open 135 x 188, headroom 184-185, sill 0
-  (Stew Pot leaf 119; Causeway Watch 183). Sap House set to the common door offset; Feather Exchange raised 17.
-- Council moved 360 east whole (back door had come out into the Hist's root); walks re-laid from both landings,
-  door guards' spot, a patrol point, the yards' paint; frames keep their entrance carrier.
-- Dressing round each grown house moved out with it (unshrink.py in scratch); lanterns back on posts; lookout and
-  boat clear; plants cleared again. Sill doors seated (6); doorfit owed: 4 left, the source's own load doors
-  (JE5874 Lilmoth-scale door 320, XSGMEE ship hatch, 8G52S8 the Xanmeer's great door, 11GR3E door in a mud mound).
-- Runners' Room: ledgers swapped for letters and parcels; chest A named "Runners' Chest" (MN05).
-- F014: the glow sits by a scale-8 source mud rock (cave rock model, 1 of 19); a matte pile swap was tried and is
-  the wrong shape; judged in game first. F007: the source's moss-post stockade; reads as built in the studio, judged
-  in game. F019: a palm behind a roof, judged in game.
-## Level over the rebuilt world (2026-12-06)
-- Cause of the 171 reds: ground unchanged (land key 20261111T100156Z; old world plants sit on today's ground);
-  the rebuild re-laid the world flora and the first refresh died before the clearance. Proper refresh: 171 to 8.
-- Hand: 8 far-west source plants seated; 6 world trees and the source's great tree out of the A4 lines; the east
-  street bent north of the Causeway Watch (kept at 1.02) on the mesh; west road bent south round two mesh holes.
-## City design on the Atlas (2026-12-06)
-- The city's design lives in design.md here (moved from docs/design/places/helstrom-city.md), current as built, story
-  parked; the Atlas shows any place's design.md. Owed by it: staffing of 20 trade buildings, 10 traders, 3 trainers.
-- Way to the Xanmeer as built: Market Street from the Hist Road; the West Road from the west lanes (design, streets, mn05 lines agree). Every talker has a sheet; Levy's Post is by the Hist Square, not the gate.
+- Helstrom is the capital of the Root-Folk, the Argonian tribes of Black Marsh's interior, built round their Hist:
+  the Helstrom of the old Black Marsh & Valenwood mod carried whole, built as a city to design.md (issue #118).
+## Done and landed
+- Staffing: 20 trade buildings with working days, 10 traders, 3 trainers, the Pilgrims' Rest's mat to rent; shops
+  lock when their people are out, workshops and inns stay open.
+- Tower units at 1.02 (no return to 1.3, F056); the Council moved 360 east whole; dressing moved out with each
+  grown house. Room names on the doors: The Xanmeer, The Market Cave, The Tree-Minders' Hall, The Boatmen's Lodge.
+- Lodge door XSGMEE; Nesh-Deeka 8-19; Keel-Raa's pack on crate LOOK110PLACE; the rootworm's arrival marker under
+  the city tree (ARRIVALROOTWORM).
+- Signs and banners (lane helstrom-signs): 15 Xeech-Leel banners on poles, 4 in the Xanmeer's hall, 2 Sisei-Xul at
+  the Tree-Minders' Hall; trade discs on posts and walls; the general trader's disc where a trade has no mark.
+- Seating (owner, film helstrom-6, "a house half sunk into a hillock"; footing check):
+  - 22 sunk doors: the ground cut to each sill with a level yard before it (the Trappers' Hut was 52 under).
+  - Floating pieces: the two lean-tos seated (LOOK792PLACE, LOOK803PLACE); the Offering House lamp on a lamp
+    post again (LOOK111PLACE), as in the source; two rope strings of lanterns that float in the source removed.
+  - Every piece reseated by its rule on the cut ground (seat: 0 moved now). Built check: 23 of 23 green.
+- 14 picked-up things raised onto their tables and shelves (F041's cause); three more torchbug spawners round the
+  Hist (five within 12 m).
+- F055: a sawhorse with its log at the Carvers' Hall, a drum at the Singing House, each opposite its totem.
+- F033: not a fault. Both stills were taken inside the mud dome LOOK757PLACE, whose collision closes it all round;
+  the mat-keepers' stall gets a street stand at -75500,56050.
+## Next: doors (doors_owed.jsonl, rows 43 to 83 are this lane's; the signs helper has 1 to 42)
+- Dome-tower entrances: King of the Murkmire's OldImpDoorL01 at 0.96 by fitleaf. Mud-hut doorways: MudHutLDoor02
+  back by restoredoor. Source leaves stay. Building-at-source-scale and seatdoor rows as listed.
+- Dwelling-entrance doors wait for the lead's new leaf choice (HHDoor02 withdrawn: Nordic knotwork; 01loaddoorArg
+  is ruled Nordic). One door at a time, a look after each; land every ten.
+## Open, reported to the lead
+- Timed hearings never start (chance-based starts): the builder's agent owes an hour window.
+- Training answers "nothing more I can teach": USSEP's catch-all lines and Teaches written as the skill index.
+- Arrest uses the Orc "Code of Malacath" line (ask:guards-no-jarl).
+## Owed at the next walk
+- XSGMEE and 11GR3E from inside, 8G52S8, the Xanmeer hearing at its hour, three Tally chests, the trainers' and a
+  trader's menus by E, the balm hearing at 13, a night still at the Hist for its torchbugs, the mat-keepers' stall.
+- Nesh-Deeka's topics told two ways; Ah-Meesei's own kit at the Boatmen's Lodge.
 ## Decisions
-- Every tower unit is at an absolute 1.02, not 0.72 x 1.02: at 0.72 a door mouth is about 133 against a person's 128 (lead, 2026-12-06); where a street clashes, the street gives way.
-- The 2 Dec shrink answered owner item 118.36 (doors two or three times the player's height), F056: no return to 1.3.
-- The load-order theory for F059 was measured wrong: foreign bases are copied into the places plugin.
-- Before landing a change to stops, walks or exterior pieces: build the tree and run `check helstrom --only people,streets` (the lane check's draft check has no built mesh; F060's rocks and the Smokehouse stops passed it red).
-- End the time log pass before every landing: the landing's own build logs to it while a pass is open.
-- A look call with negative coordinates puts its options first and its positionals after `--`.
-
-## Hand checks owed at the next walk
-- Nesh-Deeka's topics told two ways (the block in docs/design/blocks.md): in the Runners' Room ask "The Runners' Room" (the cover answer); `help ARG_F_faction_toh_reel_ka_contact 4`, `player.addfac <id> 0`, ask again (neither answer); `help ARG_F_faction_toh_reel_ka 4`, `player.addfac <id> 0`, ask again (the order's answer only); `player.removefac` both, ask again (the cover answer).
-- Ah-Meesei's own kit (MN05, at the Boatmen's Lodge): woven clothes and a bamboo hat, an Argonian hunting bow and bone dagger; no Dark Brotherhood armour.
-- Xanmeer hall at a hearing's hour (the built scene's hour, set by console): one hearing watched through, every line read; speaker, courier and Meeja-Tsoi at their posts, a greeting and two topics each (talk:helstrom:seen); the three Tally chests. Stills each (#119 items 4, 5).
-## Judged in game (owner, 2026-12-06)
-- Local map: open it in Helstrom; every trader's door and every hall the quests send the player to shows its name
-  on its door marker, as in Whiterun. No street name signs in Helstrom and no written guide to the city.
-
-## Signs and banners (2026-12-07, lane helstrom-signs; verdicts ~/.argonia/state/banners-owner/helstrom-verdicts.md)
-- No street name signs. The draft check reads every sign outside and in the rooms by the real triangles: 0 open.
-- Banners: 15 of the Xeech-Leel's (00D019) on poles: the three ways in, the waymark, the Xanmeer's door, the
-  Council House's two doors, the Levy's Post, the Wardens' Quarters; 4 on the Xanmeer inside its hall (00D01A); 2
-  Sisei-Xul at the Tree-Minders' Hall; every one on a rod fitted to its cloth. Down: Hist Square, Causeway Watch,
-  the bend stall, the West Road fork, stray lodging marks. The Chainbreakers' mark lies flat on the safe house wall.
-- Trade signs: the Stew Pot's general trader's disc on its own post (no beds); the hunters' clawed hide banner on a
-  pole at the Hide House's and the Trappers' Hut's doors; the sap seller's disc on its own post by the walk to
-  Wujeel's door; the smith's disc on its porch wall; the spell seller's banner on its rod; the general trader's disc
-  stays where a trade has no mark of its own (Offering House, Carvers' Hall, Smokehouse, Feather Exchange).
-- Door names on the local map: every one of the 52 rooms with a way in from outside has one load door, none hidden
-  from the map. Each shows its room's name. The two rooms reached from inside (Council Strongroom, Ruusa-Wan's
-  House behind the Market Cave) show theirs on the inner door.
-- Owed, door names that disagree with design.md's names on the door: "Helstrom Xanmeer" should read "The Xanmeer";
-  "Market Cave", "Tree-Minders' Hall" and "Boatmen's Lodge" should read "The Market Cave", "The Tree-Minders' Hall"
-  and "The Boatmen's Lodge", like every other hall and trade of the city. Each is the `name` of its
-  spaces/*/space.json (HelstromXanmeer, 01cellDUPLICATE002, 01BlackRoseJail, 01Ship).
+- Sunk houses: the bank in front was the fault, so the ground is cut. Raising the arch front alone bared the
+  dome's foot (the arch and the dome are separate structures).
+- The footing check reads the game's built land, which can stand a few units over the place files' ground: cut a
+  yard 8 to 14 under the sill, not to it.
+- Before landing exterior changes, run tooling/check_my_place.sh helstrom; end the time log pass first.
+- Look calls with negative coordinates: options first, positionals after `--`; `look stop` has no place argument.
+- Record walk faults from a worktree at the machine's build commit (prove_build refuses a still otherwise).
+## Judged in game (owner)
+- Local map: every trader's door and every hall shows its name on its marker; no street name signs.
