@@ -250,7 +250,10 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
     hp, ht = q[0][0].name.split("-")[:2]
     if _admissible(d, q[0][0], q[0][1], q):
         return False   # the head can run: it goes first
-    if now - int(ht) / 1e9 > PASS_HEAD_S.get(hp, 600.0):
+    # memory freed is kept for a head short of memory once it has been passed long enough; a head that waits for the
+    # world (a rebuild while the shared test reads) keeps nothing: the jobs behind it, the reader's own children among
+    # them, run as they fit, or the reader could never finish
+    if world_free(d, q[0][0], q[0][1], q)[0] and now - int(ht) / 1e9 > PASS_HEAD_S.get(hp, 600.0):
         return False   # the head has been passed long enough: memory freed now waits for it
     mine = _need(d, kind)
     for f, e in q[1:]:
@@ -495,8 +498,9 @@ def main(argv=None) -> int:
         for f, e in q:
             ok, why = _fits(d, e["kind"])
             waited = now - int(f.name.split("-")[1]) / 1e9
+            wok, wwhy = world_free(d, f, e, q)
             state = "runs at its next poll" if may_run(d, f, e["kind"], q, ok, now) else (
-                why if not ok else f"fits, but waits its turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}")
+                why if not ok else wwhy if not wok else f"fits, but waits its turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}")
             print(f"queue: {e['kind']} pid {e['pid']} (class {f.name[0]}, waited {waited:.0f} s): {state.split('; running:')[0]}")
         for k in sorted(set(estimates(d)) - {"_code"}):
             print(f"estimate {k}: {(estimate(d, k) or 0) / GB:.1f} GB (measured runs {estimates(d).get(k, [])})")

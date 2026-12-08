@@ -396,3 +396,17 @@ def test_a_writer_short_of_memory_bars_no_reader(tmp_path, monkeypatch):
     _waiting(d, "0-0002-2", "world rebuild", "write", 6.5)
     r, re_ = _waiting(d, "1-0003-3", "place build", "read")
     assert HL.world_free(d, r, re_, _queue(HL, d))[0]
+
+
+def test_cycle_6_a_readers_child_runs_past_a_writer_waiting_for_that_reader(tmp_path, monkeypatch):
+    """02:49: the shared test read the world; a rebuild waited for it at the head of the queue, passed for more than
+    two minutes, so memory was kept for it; the shared test's own extract waited behind the rebuild, and the reader could
+    not finish. A head that waits for the world keeps no memory: the child runs as it fits."""
+    HL, d = _pool(tmp_path, monkeypatch, mem_gb=12.0)
+    _running(d, "0-0001-1", "shared test", "read", 0.0)
+    old = f"{time.time_ns() - int(1200e9):020d}"
+    w, we = _waiting(d, f"0-{old}-2", "world rebuild", "write", 6.5)
+    c, ce = _waiting(d, f"0-{time.time_ns():020d}-3", "places extract jal-veesa", "none", 6.0)
+    q = _queue(HL, d)
+    assert not HL.may_run(d, w, "world rebuild", q, True, time.time())     # it waits for the reader
+    assert HL.may_run(d, c, "places extract jal-veesa", q, True, time.time())   # the reader's child goes past it
