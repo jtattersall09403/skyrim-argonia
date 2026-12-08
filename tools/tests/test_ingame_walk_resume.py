@@ -48,6 +48,7 @@ def world(tmp_path, monkeypatch):
     ws = []
     monkeypatch.setattr(L, "ledger_run", None, raising=False)
     monkeypatch.setattr(L, "film_event", lambda ev: None)
+    monkeypatch.setattr(L, "film_sync", lambda: None)
     cards = [{"card": "fault:town:F001", "kind": "fault", "place": "town", "title": "a", "stand": ["coc x"]},
              {"card": "fault:town:F002", "kind": "fault", "place": "town", "title": "b", "stand": []},
              {"card": "item:118.9", "kind": "item", "place": None, "title": "c", "stand": []},
@@ -164,3 +165,22 @@ def test_a_quest_with_a_stage_reopened_is_reopened_once_at_its_last_stage(world)
     L.judge("quest:MN09", "seen", "6", stage=20, run=world["run"])      # again: already judged
     assert [a[2:4] for a in world["ws"]] == [["open", "quest:MN09:walked"]]
     assert world["ws"][0][5].startswith("reopened: in the game, still 6: stage 10: Sesk stays in her open cage")
+
+
+
+def test_the_film_s_closed_pieces_are_copied_off_as_they_close_and_joined_by_the_record(tmp_path):
+    import shutil
+    import subprocess
+    from tools.ingame import walkfilm as W
+    listing = "s1_0000.mkv,0.000000,180.000000\ns1_0001.mkv,180.000000,360.000000\n"
+    assert W.to_fetch(listing, {"s1_0000.mkv"}) == ["s1_0001.mkv"]                   # only closed, only new
+    assert W.to_fetch("s1_0002.mkv\ns1_0000.mkv\n", {"s1_0000.mkv"}, closing=True) == ["s1_0002.mkv"]
+    if not shutil.which("ffmpeg"):
+        pytest.skip("no ffmpeg here")
+    seg = tmp_path / "s1" / "seg"
+    seg.mkdir(parents=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=64x36:rate=15", "-t", "6",
+                    "-c:v", "libx264", "-g", "15", "-f", "segment", "-segment_time", "2", "-reset_timestamps", "1",
+                    str(seg / "s1_%04d.mkv")], check=True)
+    raw = W.assemble(tmp_path / "s1")
+    assert len(list(seg.glob("*.mkv"))) == 3 and abs(W.probe_secs(raw) - 6.0) < 0.5

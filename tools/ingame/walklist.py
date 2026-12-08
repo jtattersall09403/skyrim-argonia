@@ -395,7 +395,26 @@ def judge(card: str, verdict: str, still: str, what: str = "", also: list | None
     R.mark(rec, s, {"seen": "seen", "reopen": "reopened", "skip": "not judgeable"}[verdict],
            stills=[p.stem for p in sides], words=what)
     film_event({"kind": "judged", "card": card, "stage": stage, "verdict": verdict, "still": still})
+    film_sync()
     return said
+
+
+def film_sync() -> None:
+    """The film's closed pieces copied off the play machine after each step, and listed in the record; a failure here
+    loses nothing judged (the pieces stay on the machine for the next sync, or the stop)."""
+    from tools.ingame import walkfilm as W
+    from tools.ingame import walkrecord as R
+    w = W.running()
+    if not w:
+        return
+    try:
+        W.sync(w)
+    except (OSError, subprocess.SubprocessError):
+        return
+    rec = R.read()
+    if rec is not None:
+        rec["film"] = {"part": w, "pieces": sorted(p.name for p in (W.FILMS / w / "seg").glob("*.mkv"))}
+        R.write(rec)
 
 
 def save(name: str, run=subprocess.run) -> str:

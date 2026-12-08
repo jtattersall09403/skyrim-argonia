@@ -36,7 +36,8 @@ place and per quest: a chapter starts at each `mark` (the walker entering a plac
 begin` marks the card's place or quest by itself) and, where nothing was marked, wherever the session's own stills
 show the walker at another place; each place's or quest's chapters are cut together in order into its film and filed
 under it in the index, replacing its last film, with a chapter of the film and a caption for each card begun in it
-(film.json `chapters`). The recording is of the screen, so it runs on through loads and a fresh new game taken from
+(film.json `chapters`). The recording is made in pieces of SEGMENT_SECS, each copied off the play machine as it closes
+(`sync`, run after every judged step), so a crash loses at most the open piece. The recording is of the screen, so it runs on through loads and a fresh new game taken from
 the game's own menu; a game closed and started again may stop the recorder, and `status` then says so.
 
 A walk paused and resumed is one film: start the resumed part with `--continue`, or give it the first part's id and a
@@ -832,19 +833,72 @@ def remote_start(walk: str) -> None:
           f"$sc = if ($mix) {{ '-c:a aac -b:a 96k' }} else {{ '' }}; "
           f"$(if ($mix) {{ \"sound: $mix\" }} else {{ \"silent: no capture device hears the game (devices: $($devs -join ', '))\" }}) | Set-Content {REMOTE}/{walk}.audio; "
           f"$a = \"-hide_banner -loglevel error -y -f lavfi -i ddagrab=output_idx=0:draw_mouse=0:framerate=15,hwdownload,format=bgra "
-          f"$snd-map 0:v $(if ($mix) {{ '-map 1:a' }}) -vf scale=-2:720,format=yuv420p $enc $sc {REMOTE}/{walk}.mkv\"; "
+          f"$snd-map 0:v $(if ($mix) {{ '-map 1:a' }}) -vf scale=-2:720,format=yuv420p $enc -g {GOP} $sc "
+          # short segments, each closed in turn and listed in the csv as it closes: a crash loses only the open one
+          f"-f segment -segment_time {SEGMENT_SECS} -segment_format matroska -reset_timestamps 1 "
+          f"-segment_list {REMOTE}/{walk}.csv -segment_list_type csv -segment_list_flags +live {REMOTE}/{walk}_%04d.mkv\"; "
           f"[math]::Round(((Get-Date).ToUniversalTime() - [datetime]'1970-01-01').TotalSeconds, 3) | Set-Content {REMOTE}/{walk}.t0; "
           f"(Start-Process $ff -ArgumentList $a -WindowStyle Hidden -RedirectStandardError {REMOTE}/{walk}.err -PassThru).Id | Set-Content {REMOTE}/{walk}.pid")
     subprocess.run([str(RUN), "desktop", ps], env={**os.environ, "DESKTOP_JOB": "walkfilm"}, check=True)
 
 
+SEGMENT_SECS = 180   # the recording is closed and copied off in pieces this long: a crash loses at most one
+GOP = 150            # a key frame every 10 s at 15 fps, so each piece starts near its time
+
+
+def to_fetch(listing: str, have: set[str], closing: bool = False) -> list[str]:
+    """The pieces to copy off: each the recorder's list names as closed (`name,start,end` rows), and at a stop or after a
+    crash every piece the machine holds (the last one too, cut short), that this machine does not have yet."""
+    names = []
+    for ln in listing.splitlines():
+        n = ln.strip().split(",")[0].strip().lstrip("\ufeff")
+        if n.endswith(".mkv") and n not in names:
+            names.append(n.rsplit("/", 1)[-1].rsplit("\\", 1)[-1])
+    return [n for n in (sorted(names) if closing else names) if n not in have]
+
+
+def sync(walk: str, closing: bool = False) -> list[str]:
+    """Copy the recording's closed pieces off the play machine (all of them when closing), into <walk>/seg/, and the
+    start time; run after every judged step, so the film on the build VM is never more than one piece behind."""
+    d = FILMS / walk / "seg"
+    d.mkdir(parents=True, exist_ok=True)
+    cmd = (f"Get-ChildItem {REMOTE}/{walk}_*.mkv -EA SilentlyContinue | % {{ $_.Name }}" if closing else
+           f"Get-Content {REMOTE}/{walk}.csv -EA SilentlyContinue")
+    listing = subprocess.run([str(RUN), "ps", cmd], capture_output=True, text=True).stdout
+    got = []
+    for n in to_fetch(listing, {p.name for p in d.glob("*.mkv")}, closing):
+        part = d / (n + ".part")
+        if subprocess.run([str(RUN), "get", f"{REMOTE}/{n}", str(part)]).returncode == 0 and part.exists():
+            part.replace(d / n)
+            got.append(n)
+    if not (FILMS / walk / "t0").exists():
+        subprocess.run([str(RUN), "get", f"{REMOTE}/{walk}.t0", str(FILMS / walk / "t0")])
+    return got
+
+
+def assemble(d: Path) -> Path:
+    """The pieces copied off joined in order into raw.mkv, without encoding them again."""
+    segs = sorted((d / "seg").glob("*.mkv"))
+    raw = d / "raw.mkv"
+    if not segs:
+        return raw
+    lst = d / "seg" / "list.txt"
+    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in segs))
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
+                    "-c", "copy", str(raw)], check=True)
+    return raw
+
+
 def remote_stop(walk: str, d: Path) -> float:
     subprocess.run([str(RUN), "ps", f"Stop-Process -Id (Get-Content {REMOTE}/{walk}.pid) -Force -EA SilentlyContinue; "
                     "Start-Sleep 2"], check=True)
-    subprocess.run([str(RUN), "get", f"{REMOTE}/{walk}.mkv", str(d / "raw.mkv")], check=True)
-    subprocess.run([str(RUN), "get", f"{REMOTE}/{walk}.t0", str(d / "t0")], check=True)
-    subprocess.run([str(RUN), "ps", f"Remove-Item {REMOTE}/{walk}.* -EA SilentlyContinue"], check=False)
-    raw = d / "raw.mkv"
+    sync(walk, closing=True)
+    if not (d / "t0").exists():
+        subprocess.run([str(RUN), "get", f"{REMOTE}/{walk}.t0", str(d / "t0")], check=True)
+    raw = assemble(d)
+    if raw.exists() and raw.stat().st_size >= 10_000:
+        subprocess.run([str(RUN), "ps", f"Remove-Item {REMOTE}/{walk}.*, {REMOTE}/{walk}_*.mkv -EA SilentlyContinue"],
+                       check=False)
     if not raw.exists() or raw.stat().st_size < 10_000:
         log = subprocess.run([str(RUN), "ps", f"Get-Content {REMOTE}/{walk}.err -Tail 5 -EA SilentlyContinue"],
                              capture_output=True, text=True).stdout.strip()
@@ -856,7 +910,8 @@ def remote_stop(walk: str, d: Path) -> float:
 def remote_status(walk: str) -> str:
     """The recording's size and length on the play machine, read in one call: size from the file, length from the
     start time it wrote (a Matroska still being written has no duration in its header), and whether its recorder runs."""
-    ps = (f"$f = Get-Item {REMOTE}/{walk}.mkv -EA SilentlyContinue; $t0 = [double](Get-Content {REMOTE}/{walk}.t0 -EA SilentlyContinue); "
+    ps = (f"$f = [pscustomobject]@{{Length = (Get-ChildItem {REMOTE}/{walk}_*.mkv -EA SilentlyContinue | Measure-Object Length -Sum).Sum}}; "
+          f"if (-not $f.Length) {{ $f = $null }}; $t0 = [double](Get-Content {REMOTE}/{walk}.t0 -EA SilentlyContinue); "
           f"$now = ((Get-Date).ToUniversalTime() - [datetime]'1970-01-01').TotalSeconds; "
           f"$up = [bool](Get-Process -Id (Get-Content {REMOTE}/{walk}.pid -EA SilentlyContinue) -EA SilentlyContinue); "
           "'{0} {1} {2}' -f $(if ($f) { $f.Length } else { -1 }), $(if ($t0) { [math]::Round($now - $t0) } else { -1 }), $up; "
@@ -931,6 +986,11 @@ def main(argv=None) -> int:
             append(a.walk, {"kind": "start", "session": True, "cards": a.cards or []})
             remote_start(a.walk)
             CURRENT.write_text(a.walk)
+            from tools.ingame import walkrecord as R
+            rec = R.read()
+            if rec is not None and any(x["state"] in R.OPEN for x in rec["steps"]):   # the record names the film's part
+                rec["film"] = {"part": a.walk, "pieces": []}
+                R.write(rec)
             board_poke(f"session {a.walk} started")
             print(f"walkfilm: recording the session {a.walk}; begin each card with tools/ingame/walklist.py begin")
             return 0
