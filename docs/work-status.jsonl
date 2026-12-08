@@ -205,3 +205,4 @@
 {"item": "ask:tavern-music", "state": "start", "by": "hall-music lane: tavern music after the hall", "evidence": "hall-music lane: tavern music after the hall", "at": "2026-12-07T21:20:58Z"}
 {"item": "ask:xanmeer-hall-music:landed", "state": "done", "evidence": "bae694f59 (hall-music lane)", "at": "2026-12-08T00:45:42Z"}
 {"item": "ask:tavern-music:landed", "state": "done", "evidence": "bae694f59 (hall-music lane)", "at": "2026-12-08T00:45:43Z"}
+{"item": "ask:helstrom-jal-veesa-feel-owned:landed", "state": "done", "evidence": "73ad429db: Helstrom's four council members, the_state entries, runner.json for both; talk and Jal-Veesa's guard lines owed to the dialogue lane", "at": "2026-12-08T00:55:46Z"}
