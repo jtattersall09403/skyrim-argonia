@@ -34,3 +34,9 @@ def test_a_scale_accepted_after_looking_no_longer_fails_and_a_stale_row_does(tmp
     (tmp_path / "place.json").write_text(json.dumps({"draft": {"accepted_checks": [dict(row, ids=["p.GONE"])]}}))
     got = S.ratchet(found, tmp_path)
     assert found[0] in got and any("stale accepted entry scales" in f for f in got)
+
+
+def test_an_owed_row_keyed_by_the_first_word_of_a_spaced_id_still_holds(tmp_path):
+    f = "piece King of the Murkmire.esp:1C1D25 (K:08EAD6): scale 1.35, its source ref King of the Murkmire.esp:1C1D25 stands at 1.39"
+    (tmp_path / S.OWED).write_text(json.dumps({"key": "scale King"}) + "\n")
+    assert S.ratchet([f], tmp_path) == []

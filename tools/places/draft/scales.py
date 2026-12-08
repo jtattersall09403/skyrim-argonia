@@ -134,9 +134,12 @@ def accepted_split(found: list[str], pdir: Path) -> tuple[list[str], list[str]]:
 def ratchet(found: list[str], pdir: Path) -> list[str]:
     found, problems = accepted_split(found, pdir)
     o = owed(pdir)
+
+    def held(f: str) -> bool:   # a row keyed before ids with spaces were read whole ("scale King") still holds its finding
+        return key_of(f) in o or f"scale {f.split()[1]}" in o
     if o:
-        print(f"  scales (14e): {sum(key_of(f) in o for f in found)} owed finding(s) left in {OWED}")
-    return [f for f in found if key_of(f) not in o] + problems
+        print(f"  scales (14e): {sum(held(f) for f in found)} owed finding(s) left in {OWED}")
+    return [f for f in found if not held(f)] + problems
 
 
 def place_faults(place_id: str, places: Path | None = None, bundles: Path | None = None) -> list[str]:

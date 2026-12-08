@@ -33,3 +33,10 @@ def test_only_an_owed_finding_with_a_reason_passes(tmp_path):
     got = torchbugs.faults(ext(), BASES, tmp_path)
     assert len(got) == len(found) - 1 and "no reason" in got[0]          # the bare owed row still fails
     assert torchbugs.faults(ext(), BASES, tmp_path / "none") == found
+
+
+def test_an_owed_row_holds_its_subject_when_the_rule_is_reworded(tmp_path):
+    found = torchbugs.findings(ext(), BASES)
+    old = torchbugs.subject(found[0]) + ": a Hist with no torchbugs within 12 m"
+    (tmp_path / torchbugs.OWED).write_text(json.dumps({"owed": [{"finding": old, "why": "roots fill the ring"}]}))
+    assert found[0] not in torchbugs.faults(ext(), BASES, tmp_path)

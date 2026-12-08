@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261208T112024",
+ "place_id": "jal-veesa",
+ "name": "Jal-Veesa: the lupin torchbug spot made a swarm of four (torchbug check)",
+ "at": "2026-12-08T11:20:24Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK183PLACE",
+    "base": "Skyrim.esm:0D96C3",
+    "kind": "activator",
+    "pos": [
+     -86180.0,
+     175800.0,
+     576.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "night torchbugs over the lupins west of the arrival with the dragonflies, the fourth of the swarm (torchbug check: a spot is four spawners, as Skyrim's busiest)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T11:20:24Z"
+  }
+ ]
+}

@@ -60,18 +60,25 @@ def findings(ext: list[dict], bases: dict) -> list[str]:
     return out
 
 
+def subject(finding: str) -> str:
+    """The Hist, pool or spawner a finding is about (its ref id before the colon): an owed row holds its subject
+    whatever the finding's wording, so a reworded rule never turns a reasoned row into a new fault."""
+    return finding.split(": ", 1)[0]
+
+
 def owed(pdir: Path) -> dict[str, str]:
-    """The owed findings with the reason each is let stand ("" where a row gives none)."""
+    """The owed subjects with the reason each is let stand ("" where a row gives none)."""
     f = pdir / OWED
     rows = json.loads(f.read_text())["owed"] if f.exists() else []
-    return {r: "" for r in rows if isinstance(r, str)} | {r["finding"]: r.get("why") or "" for r in rows if isinstance(r, dict)}
+    return ({subject(r): "" for r in rows if isinstance(r, str)}
+            | {subject(r["finding"]): r.get("why") or "" for r in rows if isinstance(r, dict)})
 
 
 def faults(ext: list[dict], bases: dict, pdir: Path) -> list[str]:
     """Every finding but one the place lets stand with a reason: an owed row with none is still a fault."""
     o = owed(pdir)
-    return [f if f not in o else f"{f} (owed in {OWED} with no reason: add the torchbugs, or give its row a why)"
-            for f in findings(ext, bases) if not o.get(f)]
+    return [f if subject(f) not in o else f"{f} (owed in {OWED} with no reason: add the torchbugs, or give its row a why)"
+            for f in findings(ext, bases) if not o.get(subject(f))]
 
 
 def main(argv=None) -> int:
@@ -84,13 +91,13 @@ def main(argv=None) -> int:
     pdir = st.pdir if hasattr(st, "pdir") else Path(__file__).resolve().parents[3] / "newworld/places" / a.place_id
     found = findings(st.ext, st.bases)
     if a.what == "owe":
-        keep = owed(pdir)   # a reason given stays with its finding
-        rows = [{"finding": f, "why": keep[f]} if keep.get(f) else f for f in sorted(found)]
+        keep = owed(pdir)   # a reason given stays with its subject
+        rows = [{"finding": f, "why": keep[subject(f)]} if keep.get(subject(f)) else f for f in sorted(found)]
         (pdir / OWED).write_text(json.dumps({"rule": "every living Hist and sap pool has torchbugs (tools/places/draft/torchbugs.py)",
                                              "owed": rows}, indent=1) + "\n")
     o = owed(pdir)
     for f in found:
-        print(("owed  " if f in o else "NEW   ") + f)
+        print(("owed  " if subject(f) in o else "NEW   ") + f)
     return 0
 
 
