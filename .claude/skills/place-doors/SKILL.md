@@ -70,10 +70,9 @@ King of the Murkmire's mud hut doorways are King of the Murkmire's.
    maker's-leaf finding on a surround changed in the change, and fails a door row written back from an older copy.
 2. **Putting back the maker's leaf changes the door's look only.** `restoredoor` sets the leaf's base, place, turn and
    scale; the door keeps its pair both ways (it leads to our room, and our room's door leads back out to it), its room,
-<<<<<<< HEAD
    lock, owner, name and marker as our place files have them, and it still stands on its building. Nothing points at
-   the source's interior. A shut door in a doorway whose room was not carried stays shut: where its maker's leaf is a
-   load door, it keeps the maker's non-load leaf of the same look, and `restoredoor` refuses it. A door with no frame
+   the source's interior. A door whose room was not carried keeps its maker's non-load twin
+   (place-rooms, Carried rooms). A door with no frame
    its maker fills takes its own source row's leaf at its source's scale where it stands (a room's inner door, a ship's
    hatch, a Xanmeer's great door, a cave mouth).
    - **Its step-out point stays on the street.** The arrival stays where it was while that still stands out in front
@@ -89,20 +88,6 @@ King of the Murkmire's mud hut doorways are King of the Murkmire's.
      clear of the opening and its standing room, in the same change.
    - Before it lands, the place's built check runs (`check_my_place.sh`, below): the walking mesh's link at the door,
      the people's reach to their rooms, the plugin's parity and the footing at the sill show only there.
-=======
-   lock, owner, name and marker as our place files have them, and it still stands on its building. A door whose room was not carried
-   keeps its maker's non-load twin (place-rooms, Carried rooms). Its arrival stays
-   where it was while that still stands out in front of the leaf (a leaf put back deeper in its arch, as a ruin door
-   on a vestibule's back wall), so one stepping out lands on the street, never inside the arch; a leaf brought out past
-   its arrival takes it along the floor. The draft check fails a step-out point within a body's radius of its frame's
-   front, and an owed row never holds that finding: the walking mesh in an arch is an island, and the rooms behind
-   the door are cut off with it. Set the step-out point out on the street, a body clear of the frame's front, and its
-   room's door's landing with it. A door its maker sets at its own scale is in scale, however far from a town door's
-   (the plugin's parity check reads it so). Nothing
-   points at the source's interior. A door with no frame its maker fills takes its own source row's leaf at its
-   source's scale where it stands (a room's inner door, a ship's hatch, a Xanmeer's great door, a cave mouth). The
-   draft check fails a door whose room's door does not lead back to it.
->>>>>>> 77413ed0c (place-rooms: every carried load door leads somewhere, paired or its maker's non-load twin; place-doors points there)
 3. **A frame we added** (a building of the maker's kind laid by us, whose frame was carried with no leaf) takes the
    leaf its maker sets in that kind of frame; where the maker set more than one, the one chosen for the kind
    (`MAKER_CHOICE` in `tools/places/draft/doors.py`: Black Marsh's dwelling entrance takes Solitude's house door).
