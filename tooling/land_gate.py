@@ -210,6 +210,7 @@ def restamp(st: dict, base: str) -> None:
                                         "at": time.strftime("%H:%M:%S")}))
 
 
+BANNER_SOURCES = ("newworld/sources/art/faction-banners.json", "tools/newart/banners.py", "tools/newart/emblem.py")
 TALLY = "tools/questform/provingground/tally.json"
 TALLY_SOURCES = ("newworld/story/quests/main/", "tools/questform/provingground/planned.json", "tools/questform/provingground/tally.py")
 
@@ -379,6 +380,10 @@ def main(argv=None) -> int:
         ok = step("red lesson", [_py(), "tooling/red_lesson.py", "branch", a.base],
                   "write how to prevent that red into the skill it belongs to (.claude/skills/), as clean recipe, in "
                   "this branch; then make land again")
+    if ok and any(p in BANNER_SOURCES for p in paths):
+        # a banner made or changed lands with its emblem shown on its cloth, as the shared test reads it
+        ok = step("banners check", [_py(), "-m", "tools.newart.banners", "check"],
+                  "python -m tools.newart.banners check, and cure what it names by the skill banner-make")
     if ok and scripts_changed(paths):
         # a changed script lands compiled: the compile is the lane's, never left for the shared test to find
         ok = step("papyrus compiled", ["env", "PAPYRUS_CHECK_ONLY=1", "bash", "infra/gpu-box/records_jobs.sh", "papyrus"],

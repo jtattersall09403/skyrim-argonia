@@ -96,7 +96,10 @@ Add one row to `newworld/sources/art/faction-banners.json`, after the last, with
   `~/.argonia/derived/argonia-banners/textures/argonia/banners/<id>.dds`, made from the player's copy of the cloth
   (decision 0014: never committed; `places_deploy.sh` builds and sends it).
 - `python -m tools.newart.banners check`: present, a DDS with its full mip chain, the mark standing out of the cloth
-  (at least 1.5 times plain cloth's contrast).
+  round it (its strokes at least 1.5 times further from the cloth's own level than that cloth varies, read in the
+  mark's own surround, so a trim or the next piece of an atlas sheet is not taken for cloth). `make land` runs it for
+  any change to the banner records or the banner tools; run it before the banner lands, and where the mark is faint,
+  dye it deeper on the same cloth (step 4's `colour` and `fade`), never redraw it.
 - The record of ours follows from the row: `tools/places/own_bases.py` makes it a named activator over the held
   model with its cloth swapped, named by `shown_name`, in the piece index with what it was made for
   (`python -m tools.places search query "faction banner"`). `pytest tools/tests/test_faction_banners.py

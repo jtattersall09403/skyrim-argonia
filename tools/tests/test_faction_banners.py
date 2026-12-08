@@ -58,3 +58,46 @@ def test_worn_dye_is_fixed_by_its_seed_and_keeps_to_the_mark():
     assert x[60:70, 50:80].mean() > 0.3                        # the heavy body still reads
     assert x[:10].max() == 0 and x[110:].max() == 0             # nothing far from the mark is dyed
     assert x[40:90, 30:100].std() > a[40:90, 30:100].std()     # no longer an even wash
+
+
+def _cloth(mark_lum: float, trim: bool = True):
+    """An indigo cloth 400 square with a mark in a box at its middle, a bright zigzag trim crossing the ring below."""
+    import numpy as np
+    from PIL import Image
+    a = np.full((400, 400), 60.0)
+    rng = np.random.default_rng(0)
+    a += rng.normal(0, 2, a.shape)                     # the weave
+    a[170:230, 185:215] = mark_lum                     # the mark's stroke
+    if trim:
+        for x in range(120, 280, 20):
+            a[255:265, x:x + 10] = 200.0               # a gold trim inside the ring
+    return Image.fromarray(a.clip(0, 255).astype("uint8")).convert("RGBA")
+
+
+def test_a_mark_that_reads_passes_though_a_trim_crosses_the_cloth_round_it():
+    from tools.newart.banners import emblem_contrast
+    box = [0.4, 0.4, 0.6, 0.6]
+    mark, plain, ratio = emblem_contrast(_cloth(180.0), box)
+    assert ratio >= 1.5
+
+
+def test_a_faint_mark_fails():
+    from tools.newart.banners import emblem_contrast
+    mark, plain, ratio = emblem_contrast(_cloth(66.0, trim=False), [0.4, 0.4, 0.6, 0.6])
+    assert ratio < 1.5
+
+
+def test_the_xanmeer_cloths_mark_reads_in_its_own_surround():
+    """The Xanmeer banner's texture is an atlas: its cloth is one piece of the sheet, its trim close round the mark."""
+    import pytest
+    from PIL import Image
+    from tools.newart import banners as B
+    f = B.folder() / B.texture_path("xeech-leel-xanmeer")
+    st = B.folder() / "stamps.json"
+    if not f.exists() or not st.exists():
+        pytest.skip("the built banner textures are not in this tree")
+    import json
+    from tools.places.assets.dds import decode
+    im = decode(f.read_bytes()); im = im if isinstance(im, Image.Image) else Image.fromarray(im)
+    box = json.loads(st.read_text())["xeech-leel-xanmeer"]["box"]
+    assert B.emblem_contrast(im, box)[2] >= 1.5

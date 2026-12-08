@@ -114,9 +114,8 @@ def ensure() -> bool:
 
 def check(root: Path | None = None) -> list[str]:
     """Faults, empty when every banner file is present, a DDS of the painted size with its full mip chain, and shows
-    its emblem: the light and dark inside the emblem's box spread far wider than over plain cloth of the same size
-    straight below it or above it (the quieter of the two, so a trim at the foot is not taken for plain cloth)."""
-    import numpy as np
+    its emblem: its strokes stand far further from the cloth's own level than the cloth round it varies
+    (emblem_contrast)."""
     from PIL import Image
     from tools.places.assets.dds import decode
     s = spec(); base = folder(root); faults = []
@@ -135,25 +134,45 @@ def check(root: Path | None = None) -> list[str]:
         box = (stamps.get(p["id"]) or {}).get("box") or p.get("box")
         if not box:
             faults.append(f"{p['id']}: no box in the stamps (rebuild)"); continue
-        # the emblem shows: with the weave blurred away, the light and dark inside its box spread far wider than in a
-        # box of the same size of plain cloth straight below it
-        from scipy.ndimage import gaussian_filter
-        lum = gaussian_filter(np.asarray(im.convert("L"), float), 4)
-        H, W = lum.shape; x0, y0, x1, y1 = int(box[0] * W), int(box[1] * H), int(box[2] * W), int(box[3] * H)
-        alpha = np.asarray(im.getchannel("A")) >= 128 if "A" in im.getbands() else np.ones((H, W), bool)
-        def spread(ya, yb):
-            m = alpha[ya:yb, x0:x1]; v = lum[ya:yb, x0:x1][m]
-            return float(np.percentile(v, 95) - np.percentile(v, 5)) if m.mean() > 0.5 else None
-        mark = spread(y0, y1)   # plain cloth: the box's height straight below the emblem, or above it where a trim
-        plains = [v for v in (spread(y1, y1 + (y1 - y0)), spread(max(0, 2 * y0 - y1), y0)) if v]   # runs below
-        plain = min(plains) if plains else None
-        ratio = mark / max(plain, 1) if mark and plain else None
+        mark, plain, ratio = emblem_contrast(im, box)
         if ratio is None or ratio < 1.5:
             faults.append(f"{p['id']}: the emblem does not stand out of the cloth (contrast {ratio})")
         print(f"{p['id']:20} {w}x{h} mips {mips}  emblem contrast {mark:.0f} against plain cloth {plain:.0f}"
               f" ({ratio:.1f} times)" if ratio else f"{p['id']}: unmeasured")
     return faults
 
+
+
+PLAIN_FLOOR = 8.0   # the least the cloth is taken to vary: a mark a few shades off a smooth cloth is still faint
+
+
+def emblem_contrast(im, box) -> tuple[float | None, float | None, float | None]:
+    """How far the emblem stands out of the cloth round it, as a walker sees it: with the weave blurred away, how far
+    the emblem's strongest strokes (the 95th percentile inside its box) lie from the cloth's own level (the median of
+    its surround: a ring as wide as half the box on each side), against how much that cloth itself varies (the middle
+    half of the surround's values, so a trim, a seam or a pattern that crosses part of the ring does not count as the
+    cloth), never taken as under PLAIN_FLOOR. A cloth cut from an atlas (the Xanmeer banner's) is read in its own surround, never in its neighbours'
+    pieces of the sheet. -> (mark, plain, mark / plain); Nones when the box holds too little cloth."""
+    import numpy as np
+    from scipy.ndimage import gaussian_filter
+    lum = gaussian_filter(np.asarray(im.convert("L"), float), 4)
+    H, W = lum.shape
+    x0, y0, x1, y1 = int(box[0] * W), int(box[1] * H), int(box[2] * W), int(box[3] * H)
+    alpha = np.asarray(im.getchannel("A")) >= 128 if "A" in im.getbands() else np.ones((H, W), bool)
+    mx, my = max(2, (x1 - x0) // 2), max(2, (y1 - y0) // 2)
+    X0, Y0, X1, Y1 = max(0, x0 - mx), max(0, y0 - my), min(W, x1 + mx), min(H, y1 + my)
+    ring = np.zeros((H, W), bool)
+    ring[Y0:Y1, X0:X1] = True
+    ring[y0:y1, x0:x1] = False
+    ring &= alpha
+    inside = alpha[y0:y1, x0:x1]
+    if inside.mean() < 0.5 or ring.sum() < 50:
+        return None, None, None
+    level = float(np.median(lum[ring]))
+    mark = float(np.percentile(np.abs(lum[y0:y1, x0:x1][inside] - level), 95))
+    q1, q3 = np.percentile(lum[ring], [25, 75])
+    plain = float(q3 - q1)
+    return mark, plain, round(mark / max(plain, PLAIN_FLOOR), 2)
 
 def render(outdir: Path, root: Path | None = None) -> dict:
     """Look at the final files: each banner's DDS drawn on its held model (tools/newart/held.py), captured face-on and
