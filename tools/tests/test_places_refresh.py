@@ -287,3 +287,27 @@ def test_several_places_are_checked_at_once_each_admitted_as_its_own_check(monke
     seen = []
     monkeypatch.setattr(C, "main", lambda argv: seen.append(argv) or 0)
     assert R.check_all(["helstrom", "outpost-m6-m66"], tmp_path, tmp_path) == 0 and seen[0][:2] == ["helstrom", "outpost-m6-m66"]
+
+
+def test_places_are_planned_side_by_side_then_the_plugin_written_once(monkeypatch, capsys, tmp_path):
+    """2026-12-08: a remake planned nine places one after another (955 s). Each place's plan is its own process
+    (`build <place> --no-write`), admitted by memory; the plugin is written once after."""
+    import subprocess
+    from tools.places import refresh as R
+    started = []
+
+    class P:
+        def __init__(self, cmd, **kw):
+            started.append(cmd[cmd.index("build") + 1:cmd.index("build") + 3])
+            self.pid, self.returncode = cmd[cmd.index("build") + 1], 0
+
+        def communicate(self):
+            return f"build {self.pid}: unchanged\\n", None
+    monkeypatch.setattr(subprocess, "Popen", P)
+    monkeypatch.delenv("ARGONIA_HEAVY_HELD", raising=False)
+    monkeypatch.delenv("ARGONIA_PLACES_NO_LOCK", raising=False)
+    assert R.plan_all(["helstrom", "jal-veesa"], tmp_path, tmp_path) == 0
+    assert started == [["helstrom", "--no-write"], ["jal-veesa", "--no-write"]]
+    assert capsys.readouterr().out == "build helstrom: unchanged\\nbuild jal-veesa: unchanged\\n"
+    monkeypatch.setenv("ARGONIA_HEAVY_HELD", "1")
+    assert R.plan_all(["helstrom", "jal-veesa"], tmp_path, tmp_path) == 0 and len(started) == 2

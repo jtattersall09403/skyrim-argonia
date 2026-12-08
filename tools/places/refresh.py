@@ -172,6 +172,26 @@ def lane_places(every: list[str]) -> list[str]:
           "test's (name places to refresh them here)", flush=True)
     return mine
 
+def plan_all(ids: list[str], pdir: Path, out: Path) -> int:
+    """Every named place's plan made side by side, each its own process (`build <place> --no-write`), its heavy
+    steps admitted by the machine's memory as that place's; each one's lines printed whole, in the order named. The
+    plugin is then written once, every plan standing (2026-12-08: nine places planned one after another, 955 s). A
+    place whose plan stands returns at once. Inside a job admitted for its children's memory they run in the build
+    itself, one after another, as before."""
+    if len(ids) < 2 or os.environ.get("ARGONIA_HEAVY_HELD") == "1" or os.environ.get("ARGONIA_PLACES_NO_LOCK") == "1":
+        return 0
+    import subprocess
+    procs = [(pid, subprocess.Popen([sys.executable, "-m", "tools.places", "build", pid, "--no-write",
+                                     "--places-dir", str(pdir), "--out", str(out)], stdout=subprocess.PIPE,
+                                    stderr=subprocess.STDOUT, text=True)) for pid in ids]
+    rc = 0
+    for pid, pr in procs:
+        text, _ = pr.communicate()
+        print(text, end="", flush=True)
+        rc = rc or pr.returncode
+    return rc
+
+
 def check_all(todo: list[str], out: Path, pdir: Path) -> int:
     """Every named place's check: each its own process, admitted by the machine's memory as that place's check, so
     as many run at once as memory allows (the outposts beside Helstrom, not after it); each one's lines printed whole,
@@ -219,7 +239,9 @@ def main(argv: list[str]) -> int:
     if levelled:
         print(f"refresh: brought level with the world: {' '.join(levelled)}; commit the place files the clearance "
               "stage changed", flush=True)
-    rc = B.main([*ids, "--places-dir", str(pdir), "--out", str(out)])   # one write of the plugin
+    rc = plan_all(ids, pdir, out)   # each place's plan side by side, as memory admits
+    if not rc:
+        rc = B.main([*ids, "--places-dir", str(pdir), "--out", str(out)])   # one write of the plugin
     if rc:
         print(f"refresh: the build failed (rc {rc}); nothing checked", file=sys.stderr)
         return rc

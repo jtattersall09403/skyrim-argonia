@@ -3085,6 +3085,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--keep-going", action="store_true", help="build despite problems (they are still listed): to see what else fails")
     ap.add_argument("--plan", action="store_true", help="plan only (no navmesh, no plugin): list every problem, exit 1 if any")
+    ap.add_argument("--no-write", action="store_true", help="make and keep the named places' plans; write no plugin "
+                    "(a refresh plans its places side by side this way, then writes the plugin once)")
     a = ap.parse_args(argv)
     t0 = time.time()
     root, out = Path(a.places_dir), Path(a.out)
@@ -3155,7 +3157,7 @@ def main(argv: list[str]) -> int:
         timelog.count("refs", len(plan["refs"]))
         for n in plan["notes"]:
             log(f"  note: {n}")
-    if a.plan:
+    if a.plan or a.no_write:
         return 0
     for pid in variant.game_places(root):
         # a lane's own out/ holds only the places it built: the others' plans come from the main tree's when they
