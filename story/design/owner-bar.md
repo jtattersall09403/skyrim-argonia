@@ -87,7 +87,7 @@ reads this first; a new ruling is added here the day it is made, as well as to o
   this is a pointless 'choice', you are just always going to use the ring" (OR 2026-11-16, story explorer notes).
 - A skill way in an early quest can be done by a level-one character who chose that skill: the lock is easy, the
   pocket is easy. The player starts with no kit: MN01 gives no starter kit, and the one item the player picks from
-  Dralin is the only starting item (a lockpick, if that is the pick) (OR 2026-11-16, story explorer notes; 2026-11-22).
+  Dralin is the only starting item (OR 2026-11-16, story explorer notes; 2026-11-22).
 - A sneak way is truly possible: guards few enough and far enough from what the player must reach; markers show
   the key and the cage (OR 2026-11-16, story explorer notes). The journal does not list the ways (OR 2026-11-29,
   below).
