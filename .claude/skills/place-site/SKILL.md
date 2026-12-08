@@ -119,6 +119,8 @@ and walkway end against what it meets.
   carried ground is bounded by `draft.ground_cap`). Where a mound would need more, bring the unit down instead.
   Ground that meets a walkway's or deck's end a little below it (a sand heap at the end) is left as it is: the end
   takes a short plank steps piece (`place-streets`, The way up shows).
+- **After any land brush**: every piece seated on the ground inside its radius (a jar, a crate, a plant) follows
+  it: set each to the height its seat rule now gives (the draft check's `not seated` line names it) before landing.
 - **A road or causeway over ground too steep to walk**: grade its bed along the course you lay by hand, `look <place>
   land <x,y> <x,y> [...] --grade --width <w> --shoulder <s> [--ends <z0>,<z1>] --why "<why>"` (level across, an even
   grade end to end, shoulders blended back to the ground; `place-streets`), never a row of round brush dabs.
