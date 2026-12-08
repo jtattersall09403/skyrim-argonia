@@ -14,6 +14,14 @@ from pathlib import Path
 from tools.places.plugin_places import all_places
 
 
+
+def _stands(out: Path, pid: str) -> bool:
+    try:
+        from tools.places.refresh import stands
+    except ImportError:   # a tree without the place tools (a test's own repo): only an exact read stands
+        return False
+    return stands(out, pid)
+
 def table(out: Path, commit: str = "", only: list[str] | None = None, quests: bool = True) -> dict:
     b = json.loads((out / "plugin" / "build.json").read_text())
     rows = []
@@ -21,6 +29,7 @@ def table(out: Path, commit: str = "", only: list[str] | None = None, quests: bo
         c = out / "shards" / pid / "check.json"
         r = json.loads(c.read_text()) if c.exists() else {}
         rows.append({"place": pid, "checked_against": (r.get("esp_sha256") or "")[:16],
+                     "stands": bool(r) and _stands(out, pid),
                      "checks": {k: ("green" if v["ok"] else f"red {v['n']}")
                                 for k, v in sorted((r.get("results") or {}).items())}})
     from tools.questform.quest_table import rows as quest_rows
@@ -35,12 +44,12 @@ def lines(t: dict, real: str | None = None) -> tuple[bool, list[str]]:
     if t.get("commit"):
         out.append(f"  judged main at {t['commit'][:9]}, game files {real}")
     for r in t.get("places", []):
-        same = r["checked_against"] == real
+        same = r["checked_against"] == real or bool(r.get("stands"))   # or its own inputs unchanged
         red = [f"{k} {v}" for k, v in r["checks"].items() if v != "green"]
         good = same and bool(r["checks"]) and not red
         ok &= good
         why = "green" if good else ("; ".join(red) if same and r["checks"] else
-                                    f"checked against other game files ({r['checked_against'] or 'never'})")
+                                    f"its check does not stand for its inputs ({r['checked_against'] or 'never'})")
         out.append(f"  {'ok ' if good else 'NO '} {r['place']:<22} {len(r['checks'])} checks  {why}")
     for r in t.get("quests", []):
         bad = [f"{k} {v}" for k, v in r["checks"].items() if v != "green"]

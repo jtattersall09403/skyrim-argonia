@@ -206,7 +206,7 @@ for pid in all_places(b):
     bad += [f"{pid}: {w}" for w in worldparts.stale(pid, esm.resolve())]
     c = Path("out/places/shards") / pid / "check.json"
     r = json.loads(c.read_text()) if c.exists() else {}
-    if r.get("esp_sha256") == b.get("esp_sha256"):
+    if r and refresh.stands(esp.parent.parent, pid):   # this plugin, or the place's own inputs unchanged
         red = [f"{k} {v['n']}" for k, v in sorted(r["results"].items()) if not v["ok"]]
         print(f"{pid}: {len(r['results']) - len(red)}/{len(r['results'])} checks green" + (f" (red: {', '.join(red)})" if red else ""))
         # every red check holds the game files back (accepted findings are already green): a place with red checks

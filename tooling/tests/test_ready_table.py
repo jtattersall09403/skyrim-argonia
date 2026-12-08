@@ -35,7 +35,7 @@ def test_a_red_row_is_refused(tmp_path):
 
 def test_a_row_judged_against_other_game_files_is_refused(tmp_path):
     ok, lines, _ = judge(folder(tmp_path, [("camp", G, None), ("helstrom", G, "0000000000000000")]))
-    assert not ok and any("other game files" in ln for ln in lines)
+    assert not ok and any("does not stand for its inputs" in ln for ln in lines)
 
 
 def test_a_table_missing_a_place_the_plugin_holds_is_refused(tmp_path):

@@ -50,9 +50,12 @@ def exact(out: Path, pid: str, sha: str | None) -> bool:
 
 
 def current(root: Path, out: Path, pid: str, sha: str | None) -> tuple[bool, str]:
-    """(the place needs nothing, why not): its check read this plugin and still stands for its files and code."""
-    if not exact(out, pid, sha):
-        return False, "its check did not read the plugin on disk"
+    """(the place needs nothing, why not): its check stands for the place's own inputs by content (its files, the
+    check code, the world records its plan reads: handover.current_check). Another place's change rewrites the one
+    plugin but not this place's records in it, so it never makes this place's check stale (2026-12-08: every landing
+    stranded a different set of unchanged places as "checked against other game files", and no run reached green)."""
+    if not check_of(out, pid):
+        return False, "it was never checked"
     from tools.places import handover
     rep, ok, line = handover.current_check(root, out.parent, pid)
     # a check kept by content stands for these files, but the plugin is written from the plan on disk: when that plan
@@ -105,12 +108,19 @@ def bring_level(ids: list[str]) -> tuple[int, list[str]]:
     return 0, done
 
 
-def deploy_faults(out: Path) -> list[str]:
-    """The deploy's rule, unchanged by staleness being owed: each place the plugin's build holds must have a check of
-    exactly this plugin (infra/gpu-box/places_deploy.sh refuses otherwise)."""
+def stands(out: Path, pid: str) -> bool:
+    """A place's check stands for the game files: it read this very plugin, or it stands for the place's own inputs."""
     b = json.loads((out / "plugin" / "build.json").read_text())
-    return [f"{pid}: its check did not read this build: python -m tools.places refresh {pid}"
-            for pid in PP.all_places(b) if check_of(out, pid).get("esp_sha256") != b.get("esp_sha256")]
+    if check_of(out, pid).get("esp_sha256") == b.get("esp_sha256"):
+        return True
+    return current(B.ROOT, out, pid, None)[0]
+
+
+def deploy_faults(out: Path) -> list[str]:
+    """The deploy's rule: each place the plugin's build holds has a check that stands for it (stands())."""
+    b = json.loads((out / "plugin" / "build.json").read_text())
+    return [f"{pid}: its check does not stand for its inputs: python -m tools.places refresh {pid}"
+            for pid in PP.all_places(b) if not stands(out, pid)]
 
 
 def plan_stands(pdir: Path, out: Path, pid: str) -> bool:

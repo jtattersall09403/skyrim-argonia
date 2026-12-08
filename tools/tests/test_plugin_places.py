@@ -40,7 +40,13 @@ def _judge(tmp_path, checks):
     (t / "tools/questform").mkdir()
     (t / "tools/questform/__init__.py").write_text("")
     (t / "tools/questform/quest_table.py").write_text((ROOT / "tools/questform/quest_table.py").read_text())
-    (t / "tools/places/refresh.py").write_text("def deploy_faults(out): return []\n")
+    (t / "tools/places/refresh.py").write_text(
+        "import json\n"
+        "def deploy_faults(out): return []\n"
+        "def stands(out, pid):\n"
+        "    b = json.loads((out / 'plugin/build.json').read_text())\n"
+        "    c = out / 'shards' / pid / 'check.json'\n"
+        "    return c.exists() and json.loads(c.read_text()).get('esp_sha256') == b.get('esp_sha256')\n")
     (t / "tools/places/worldparts.py").write_text("def stale(pid, esm): return []\n")
     (t / "tools/places/variant.py").write_text("def game_places(p): return ['camp', 'helstrom']\n")
     plug = t / "out/places/plugin"; plug.mkdir(parents=True)

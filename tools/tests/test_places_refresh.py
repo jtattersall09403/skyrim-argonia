@@ -101,7 +101,7 @@ def test_deploy_refuses_any_check_not_of_this_exact_plugin(tmp_path):
         (out / "shards" / p).mkdir(parents=True)
         (out / "shards" / p / "check.json").write_text(json.dumps({"esp_sha256": sha, "stamp": {}}))
     faults = R.deploy_faults(out)
-    assert len(faults) == 1 and faults[0].startswith("b: its check did not read this build")
+    assert len(faults) == 1 and faults[0].startswith("b: its check does not stand for its inputs")
     # the places deploy reads this rule, and nothing lets an owed check through it
     sh = (REPO / "infra/gpu-box/places_deploy.sh").read_text()
     assert "refresh.deploy_faults(" in sh and "sys.exit(1 if bad else 0)" in sh
@@ -191,6 +191,7 @@ def test_a_kept_check_does_not_make_a_place_current_when_its_plan_on_disk_is_of_
     from tools.places import handover, refresh
     out = tmp_path / "out/places"; (out / "shards/p").mkdir(parents=True)
     (out / "shards/p/key.txt").write_text("PLAN-OF-UNDONE-CHANGE\n")
+    (out / "shards/p/check.json").write_text("{\"esp_sha256\": \"sha\"}")
     monkeypatch.setattr(refresh, "exact", lambda out, pid, sha: True)
     monkeypatch.setattr(handover, "current_check",
                         lambda root, o, pid: ({"stamp": {"plan_key": "PLAN-OF-THESE-FILES"}}, True, "kept check stands"))
@@ -240,3 +241,23 @@ def test_a_landing_tried_again_on_unchanged_places_reuses_the_draft_check(tmp_pa
     (t / "newworld/places/p/people.jsonl").write_text("2\n")
     lg._faults("p", t)
     assert runs == ["p", "p"]
+
+
+def test_an_unchanged_places_green_stands_whatever_another_place_did(tmp_path, monkeypatch):
+    """2026-12-08 (runs at 4bd3d54ec and e904865a6): every landing rewrote the one plugin, and the run stranded the
+    places it did not recheck as "checked against other game files"; green could never be reached. A place's check
+    stands by its own inputs: B unchanged stays green when A changed; a change to what B reads (the world records,
+    its files, the check code) makes B stale."""
+    from tools.places import handover
+    out = tmp_path / "out/places"
+    (out / "plugin").mkdir(parents=True)
+    (out / "plugin/build.json").write_text(json.dumps({"esp_sha256": "AFTER-A-CHANGED", "all_places": ["a", "b"]}))
+    for p in "ab":
+        (out / "shards" / p).mkdir(parents=True)
+        (out / "shards" / p / "check.json").write_text(json.dumps({"esp_sha256": "BEFORE"}))
+    stale = {"a"}
+    monkeypatch.setattr(handover, "current_check", lambda root, o, pid: ({}, pid not in stale, "by content"))
+    assert R.stands(out, "b") and not R.stands(out, "a")
+    stale = {"a", "b"}     # the world file changed: every place's own inputs moved
+    monkeypatch.setattr(handover, "current_check", lambda root, o, pid: ({}, pid not in stale, "by content"))
+    assert not R.stands(out, "b")
