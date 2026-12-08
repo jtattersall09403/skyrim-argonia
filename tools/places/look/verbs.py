@@ -1625,7 +1625,8 @@ def _hand(sc, verb, args, sess) -> list[dict]:
     pos, o = _opts(args, {"until-feet-buried": False, "why": True, "piece": False, "rot": True, "above": True,
                           "kind": True, "depth": True, "force": False, "scale": True, "within": True, "same": False, "level": True,
                           "grade": False, "width": True, "shoulder": True, "ends": True, "on": True, "radius": True,
-                          "height": True, "roof": False, "sink": True, "roll": True, "face": True, "along": True})
+                          "height": True, "roof": False, "sink": True, "roll": True, "face": True, "along": True,
+                          "frame": True})
     if verb == "flush":
         return _flush(sc, pos, o, sess)
     if verb == "steps":

@@ -453,3 +453,11 @@ def test_a_door_must_lead_to_our_room_and_back(tmp_path):
     assert doors.pair_faults("p", tmp_path, tmp_path) == []
     (pdir / "spaces" / "Room" / "refs.jsonl").write_text(json.dumps({"id": "in", "kind": "door", "door": {"to_ref": "SOURCE:1"}}) + "\n")
     assert doors.pair_faults("p", tmp_path, tmp_path)
+
+
+def test_restoredoor_reads_its_frame_flag():
+    from tools.places.look import verbs
+    pos, o = verbs._opts(["d1", "--frame", "a1", "--why", "w"], {"why": True, "frame": True})
+    assert pos == ["d1"] and o["frame"] == "a1"
+    import inspect
+    assert '"frame": True' in inspect.getsource(verbs._hand)
