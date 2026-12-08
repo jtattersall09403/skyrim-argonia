@@ -762,3 +762,32 @@ def test_a_call_over_one_checks_findings_never_judges_a_row_stale(tmp_path, monk
     assert doors.owed_split([arrival], pdir) == ([arrival], [])                       # no stale judgement here
     bad, held = doors.owed_split([frame], pdir, stale=True, also=[arrival])
     assert held == [frame] and bad == []
+
+
+def test_a_hatch_and_its_ladder_are_read_as_skyrim_sets_them(monkeypatch):
+    # a trapdoor lying flat is read against the floor it is laid in, a ladder against the floor and the ceiling over it;
+    # neither is read as a door in a wall (blocks.md, A room below a hatch)
+    import numpy as np
+    flat = (np.array([[x, y, z] for x in (-50, 50) for y in (-50, 50) for z in (0, 9)], float), None)
+    ladder = (np.array([[x, y, z] for x in (-50, 50) for y in (-40, 70) for z in (0, 393)], float), None)
+    floor = np.array([[x, y, 0.0] for x in range(-300, 301, 20) for y in range(-300, 301, 20)])
+    ceiling = np.array([[x, y, 410.0] for x in range(-300, 301, 20) for y in range(-300, 301, 20)])
+    up, dn = np.tile([0, 0, 1.0], (len(floor), 1)), np.tile([0, 0, -1.0], (len(ceiling), 1))
+    poses = {"h": flat, "l": ladder, "f": (floor, up), "c": (ceiling, dn)}
+
+    def pose(r, b):
+        P, N = poses[r["id"]]
+        P = P + np.asarray(r["pos"], float)
+        return P, N if N is not None else np.tile([0, 0, 1.0], (len(P), 1))
+    monkeypatch.setattr(doors, "_pose_pts", pose)
+    monkeypatch.setattr(doors, "_reach", lambda r, b: 400.0)
+    bases = {"hatch": {"edid": "ShipTrapdoor01"}, "ladder": {"edid": "TrapdoorLadder01"}, "x": {"edid": "Floor"}}
+    hatch = {"id": "h", "base": "hatch", "kind": "door", "pos": [0, 0, -4], "rot": [0, 0, 3.14]}
+    lad = {"id": "l", "base": "ladder", "kind": "door", "pos": [0, 0, 0], "rot": [0, 0, 0]}
+    fl = {"id": "f", "base": "x", "pos": [0, 0, 0]}
+    ce = {"id": "c", "base": "x", "pos": [0, 0, 0]}
+    assert doors.below_kind(hatch, bases) == "hatch" and doors.below_kind(lad, bases) == "ladder"
+    assert doors.read(hatch, [hatch, fl], bases)["findings"] == []
+    assert "proud" in doors.read(dict(hatch, pos=[0, 0, 40]), [fl], bases)["findings"][0]
+    assert doors.read(lad, [lad, fl, ce], bases)["findings"] == []
+    assert "under no ceiling" in doors.read(lad, [lad, fl], bases)["findings"][0]

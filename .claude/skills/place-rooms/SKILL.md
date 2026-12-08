@@ -60,6 +60,12 @@ is still there with its door pair.
   `space` set, with `room` and an `arrival` [x, y, z] on the room's floor.
 - A further way in is a pair of added doors: one in the room, one outside naming it in `pair`, each with `arrival`.
 - Put every inner door on a wall whose floor the source's navmesh covers.
+- A room below a floor (a cellar, a hideout under a cave) is entered as Skyrim enters one (`docs/design/blocks.md`, A
+  room below a hatch): a hatch door (`ShipTrapdoor01`) lying flat in the floor above on clear floor, its top a few
+  units proud, and inside a `TrapdoorLadder01` standing on the room's floor where the ceiling is 393 to 420 over it,
+  the two paired both ways, each `arrival` a step off its end on the floor it opens onto; no door stands in the
+  room's wall (a carried room's way-in door and frame are taken out and the wall left whole). The door check reads a
+  flat trapdoor against its floor and a ladder against its floor and ceiling.
 - Rooms are kept as Skyrim keeps its towns' (`docs/research/skyrim/routines-and-locks.md`), by the build from who
   lives and works in each: a home is owned by its household and private, its way-in door locked on the inner side by
   the household's richest member (W1 and W2 Novice, W3 Apprentice, W4 Adept, W5 Expert); a shop is private and

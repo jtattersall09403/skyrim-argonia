@@ -1011,7 +1011,11 @@ def at_source_size(d: dict) -> bool:
 def read(d: dict, refs: list[dict], bases: dict, ground=None, bundles: Path | None = None,
          space: str = "exterior") -> dict | None:
     """One door read whole: its measure, its outline, the source's reading of the same leaf and its findings. In a
-    room, the side it is entered from is the side the room's things stand on."""
+    room, the side it is entered from is the side the room's things stand on. A hatch in a floor and the ladder up to
+    one are read as Skyrim sets them (blocks.md, A room below a hatch), never as a door in a wall."""
+    kind = below_kind(d, bases)
+    if kind:
+        return read_below(d, refs, bases, kind)
     out = entered_from(d, refs, bases, ground, space)
     m = measure(d, refs, bases, ground, out)
     if m is None:
@@ -1029,6 +1033,70 @@ def read(d: dict, refs: list[dict], bases: dict, ground=None, bundles: Path | No
     k = m["height"] / sm["height"] if sm and sm.get("height") else 1.0
     kept = [f for f in got if not as_source(f, m, ol, sm, sol, k) and not (pair and f.split()[0] in OUTLINE_KINDS)]
     return {"m": m, "ol": ol, "findings": kept, "as_source": [f for f in got if f not in kept], "pair": pair}
+
+
+HATCH_RE = re.compile(r"trap ?door|hatch", re.I)
+LADDER_RE = re.compile(r"ladder", re.I)
+HATCH_PROUD = 12.0     # a hatch's top over the floor round it (Skyrim's stand 3 to 8 over theirs)
+LADDER_HEAD = 40.0     # the gap from a ladder's hatch to the ceiling over it
+
+
+def below_kind(d: dict, bases: dict) -> str | None:
+    """'ladder' for a load door that is a ladder up to a ceiling hatch (TrapdoorLadder01), 'hatch' for a trapdoor lying
+    flat in a floor as posed (its real mesh under 30 units tall), else None."""
+    e = str((bases.get(d.get("base")) or {}).get("edid") or "")
+    if LADDER_RE.search(e):
+        return "ladder"
+    if HATCH_RE.search(e):
+        got = _pose_pts(d, bases.get(d.get("base")) or {})
+        if got is not None and float(np.ptp(got[0][:, 2])) < 30.0:     # lying flat as posed, by its real mesh
+            return "hatch"
+    return None
+
+
+def read_below(d: dict, refs: list[dict], bases: dict, kind: str) -> dict | None:
+    """A hatch: its top against the floor it is laid in (flush or a few units proud, never sunk or standing up). A
+    ladder: its foot on the floor and its hatch at the ceiling over it."""
+    me = _pose_pts(d, bases.get(d.get("base")) or {})
+    if me is None:
+        return None
+    lo, hi = me[0].min(0), me[0].max(0)
+    floor = ceil = None
+    o = np.asarray(d["pos"][:2], float)
+    for r in refs:
+        if r is d or r.get("id") == d.get("id") or not r.get("pos"):
+            continue
+        b = bases.get(r.get("base")) or {}
+        if np.hypot(*(np.asarray(r["pos"][:2], float) - o)) > 300.0 + _reach(r, b):
+            continue
+        got = _pose_pts(r, b)
+        if got is None or got[1] is None:
+            continue
+        Q, N = got
+        inside = (Q[:, 0] >= lo[0]) & (Q[:, 0] <= hi[0]) & (Q[:, 1] >= lo[1]) & (Q[:, 1] <= hi[1])
+        up = inside & (N[:, 2] > 0.7) & (Q[:, 2] <= hi[2] + 4) & (Q[:, 2] >= lo[2] - 200)
+        if up.any():
+            floor = max(floor if floor is not None else -1e9, float(Q[up, 2].max()))
+        dn = inside & (np.abs(N[:, 2]) > 0.5) & (Q[:, 2] >= hi[2] - 60)     # a dome's shell may face either way
+        if dn.any():
+            ceil = min(ceil if ceil is not None else 1e9, float(Q[dn, 2].min()))
+    found = []
+    if floor is None:
+        found.append(f"{kind} over no floor")
+    elif kind == "hatch":
+        if hi[2] - floor > HATCH_PROUD:
+            found.append(f"hatch {hi[2] - floor:.0f} proud of the floor it is laid in (limit {HATCH_PROUD:.0f})")
+        if hi[2] < floor - 2:
+            found.append(f"hatch sunk {floor - hi[2]:.0f} under the floor it is laid in")
+    else:
+        if abs(lo[2] - floor) > 12:
+            found.append(f"ladder's foot {lo[2] - floor:.0f} off the floor")
+        if ceil is None:
+            found.append("ladder's hatch stands under no ceiling")
+        elif ceil - hi[2] > LADDER_HEAD:
+            found.append(f"ladder's hatch {ceil - hi[2]:.0f} under the ceiling (limit {LADDER_HEAD:.0f})")
+    m = {"door": d.get("id"), "kind": kind, "floor": floor, "ceiling": ceil, "top": float(hi[2]), "foot": float(lo[2])}
+    return {"m": m, "ol": None, "findings": found, "as_source": [], "pair": None}
 
 
 # a door mesh that is its own porch or cave mouth: its size, its outline against what stands round it and its head
