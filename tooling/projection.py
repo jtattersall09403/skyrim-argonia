@@ -1173,6 +1173,96 @@ def headline(cards: list[dict]) -> str:
             f"{n['checking'] - soon} being checked in the game now")
 
 
+def board_counts(cards: list[dict], split: bool = True) -> dict:
+    """The board's cards counted by state, end-of-chain cards (the last steps) apart. `fixed` is the figure of fixed
+    work: cards whose fix is made and not yet seen in the game (waiting for the update of the play machine, on it
+    waiting for the check, being checked) plus done. The owner's own confirmations are counted nowhere. With
+    split=False (a past time, when what the play machine held then is not known) the three waiting states are one
+    figure, `waiting`, and the split keys are left out."""
+    work = [c for c in cards if c["category"] != "chain"]
+    soon = sum(c["state"] == "checking" and c["line"].startswith("about") for c in work)
+    n = {k: sum(c["state"] == k for c in work) for k in BOARD}
+    waiting = n["queued"] + n["checking"]
+    out = {"not_started": n["not started"], "doing": n["doing"], "waiting": waiting, "done": n["done"],
+           "fixed": waiting + n["done"],
+           "chain": {"open": sum(c["state"] != "done" for c in cards if c["category"] == "chain"),
+                     "done": sum(c["state"] == "done" for c in cards if c["category"] == "chain")}}
+    if split:
+        out |= {"waiting_update": n["queued"], "on_machine": soon, "checking_now": n["checking"] - soon}
+    return out
+
+
+def board_inputs(repo: Path) -> dict | None:
+    """What the board at any past time is computed from, read once: the ledgers' faults, items, pile and marks, and
+    the time of the work-status ledger's first mark (before it the cards cannot be told apart); None with no marks."""
+    marks = load_marks(repo)
+    if not marks:
+        return None
+    pile = load_pile(repo)
+    broken = set(pile.get("owner_items", {}).get("broken_down", {}))
+    first = min(ts(r["at"]) for r in marks)
+    return {"first": first, "marks": marks, "pits": pile_items(repo, pile, first),
+            "faults": (churn_faults(repo) or load_faults(repo / "newworld" / "places")) + closed_rows(repo),
+            "items": [{**i, "category": item_category(pile, i["k"])} for i in load_items(repo)
+                      if str(i["k"]) not in broken]}
+
+
+def counts_at(inp: dict | None, t: float) -> dict | None:
+    """The board's counts at t (the three waiting states as one figure), or None where they cannot be computed
+    exactly: no ledger, or t before the ledger's first mark."""
+    if not inp or t < inp["first"]:
+        return None
+    return board_counts(board(t, inp["faults"], inp["items"], inp["pits"], inp["marks"]), split=False)
+
+
+def still_to_fix(b: dict | None) -> int | None:
+    """Cards being worked on plus cards not started, the end-of-chain cards (`last:*`) apart and not in the sum."""
+    return None if b is None else b["not_started"] + b["doing"]
+
+
+def line_report(curve: list[dict], inp: dict | None = None, now_counts: dict | None = None) -> list[str]:
+    """The chart's two lines read off its own series (done; fixed, waiting for its walk) and the work still to fix
+    (cards being worked on plus not started, the end-of-chain cards left out), now and two and four hours back, one
+    line each. The curve's values are exact at every time; still to fix is computed from the ledgers at that time
+    (counts_at) and is `not known` where it cannot be."""
+    tt = lambda c: ts(c["t"]) if isinstance(c["t"], str) else c["t"]   # noqa: E731
+    now = tt(curve[-1])
+    out = []
+    for back in (0, 2, 4):
+        at = now - back * 3600
+        pts = [c for c in curve if tt(c) <= at + 1]
+        c = pts[-1] if pts else None
+        fix = still_to_fix(now_counts if not back and now_counts else counts_at(inp, at))
+        label = "now" if not back else f"{back} hours back"
+        out.append(f"lines {label}: " + (f"done {c['done']}, fixed and waiting for its walk {c['fixed']}, "
+                                          f"still to fix {'not known' if fix is None else fix}, known {c['scope']}"
+                                          if c else "not yet recorded"))
+    return out
+
+
+def backfill_board(repo: Path, hist: Path) -> int:
+    """Recompute each history row's scope, done and fixed from the ledgers at its own time, by the one count the
+    chart and the board share (board), and give it its `board` counts for the rows after the work-status ledger's
+    first mark (before it the cards cannot be told apart, so a row has its three figures and no `board`). The three
+    waiting states stay one figure, since what the play machine held then is not recorded. Returns the rows filled."""
+    inp = board_inputs(repo)
+    if not inp:
+        return 0
+    rows = [json.loads(l) for l in hist.read_text().splitlines() if l.strip()]
+    for r in rows:
+        t = ts(r["at"])
+        pt = curve(t, t, inp["faults"], inp["items"], pile_its=inp["pits"], marks=inp["marks"])[-1]
+        r["scope"], r["done"], r["fixed"] = pt["scope"], pt["done"], pt["fixed"]
+        if "by_cat" in r:
+            for k, v in r["by_cat"].items():
+                v.update(pt["by"].get(k, {"scope": 0, "done": 0, "fixed": 0}))
+        b = counts_at(inp, t)
+        if b:
+            r["board"] = b
+    hist.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    return len(rows)
+
+
 def gap(t: float, faults, items, pits, marks=()) -> list[dict]:
     """The cards nobody has started: reopened first, the last steps last."""
     return [c for c in board(t, faults, items, pits, list(marks)) if c["state"] == "not started"]
@@ -1180,36 +1270,19 @@ def gap(t: float, faults, items, pits, marks=()) -> list[dict]:
 
 # ---- (a) scope and done over time --------------------------------------------------------------------------------
 
-def curve(t0: float, t1: float, faults, items, step: float = 1800, pile_its=(), roles=None) -> list[dict]:
-    """Work known, done and fixed-waiting over time, in all and by category (each piece counts one). Fixed and
-    waiting: a fault row cured, an owner item whose fix is made, a pile item that is only the look at work made."""
-    roles = roles or {}
-    fcat, tcat = roles.get("faults", "place"), roles.get("tail", "chain")
-    done_at = {i["id"]: i["done"] for i in pile_its if "id" in i}
-    rows = owner_rows(faults)
+def curve(t0: float, t1: float, faults, items, step: float = 1800, pile_its=(), roles=None, marks=()) -> list[dict]:
+    """Work known, done and fixed-waiting over time, in all and by category (each piece counts one). Every point is
+    the board's own cards at that time counted by state (board), so the chart and the board's columns cannot differ:
+    scope is all cards, done the done column, fixed the cards whose fix is made and waiting to be seen in the game
+    (waiting for the update, or on the play machine waiting for the check)."""
     out, t = [], t0
     while True:
         by: dict[str, dict] = {}
-
-        def add(c, scope=0, done=0, fixed=0):
-            b = by.setdefault(c, {"scope": 0, "done": 0, "fixed": 0})
-            b["scope"] += scope
-            b["done"] += done
-            b["fixed"] += fixed
-        # work known never falls: a row once known stays known; ruled not a fault, or its walk voided, it is closed
-        # (counted done) from then on
-        for s in (state_at(r["events"], t) for r in faults):
-            if s:
-                add(fcat, 1, s in ("seen", "not-a-fault", "void"), s == "cured")
-        for i in items:
-            if i["added"] <= t:
-                d = bool(i["done"] and i["done"] <= t)
-                add(i.get("category", "tools"), 1, d, not d and item_fixed(i, t, rows))
-        for steps in cards_of(pile_its).values():
-            c = card_counts(steps, t, done_at, faults)
-            if c:
-                add(steps[0]["category"], 1, c[0], c[1])
-        add(tcat, len(TAIL_STEPS))
+        for c in board(t, faults, items, list(pile_its), list(marks)):
+            b = by.setdefault(c["category"], {"scope": 0, "done": 0, "fixed": 0})
+            b["scope"] += 1
+            b["done"] += c["state"] == "done"
+            b["fixed"] += c["state"] in ("queued", "checking")
         tot = {k: sum(b[k] for b in by.values()) for k in ("scope", "done", "fixed")}
         out.append({"t": t, **tot, "by": by})
         if t >= t1:
@@ -1412,7 +1485,7 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
         "estimates": [{"at": iso(p["at"]), "central": p["central"], "low": p["low"], "high": p["high"],
                        "kind": p["kind"], "by": p.get("by") or {}} for p in seq],
         "curve": [{**c, "t": iso(c["t"])} for c in curve(START, now, faults + closed_rows(repo), items,
-                                                         pile_its=pits, roles=roles)],
+                                                         pile_its=pits, roles=roles, marks=load_marks(repo))],
         "categories": categories(pile, items, pits),
         "pile": [{k: i[k] for k in ("id", "what", "category", "like")} | {"done": iso(i["done"]) if i["done"] else None}
                  for i in pits],
@@ -1443,6 +1516,7 @@ def history_row(d: dict) -> dict:
     return {"at": d["now"], "kind": "made", "central": b["central"], "low": b["low"], "high": b["high"],
             "calibrated": {k: c[k] for k in ("p5", "p25", "p50", "p75", "p95", "burn", "p_endless")},
             "inputs": b["inputs"], "scope": last["scope"], "done": last["done"], "fixed": last["fixed"],
+            "board": board_counts(d["board"]),
             "spent_h": d["spent_h"], "units": d.get("units"),
             "by_cat": {k: {"hours": v["hours"], "open": v["open"], "unestimated": v["unestimated"],
                            **last.get("by", {}).get(k, {})} for k, v in b.get("by_cat", {}).items()}}
@@ -1523,9 +1597,14 @@ def main(argv=None) -> int:
                     help="print the cards nobody has started (reopened first) and who has each card being worked on")
     ap.add_argument("--board-only", action="store_true",
                     help="with --out: write only the board's data (board.json) and its publish list; no history row")
+    ap.add_argument("--backfill-board", action="store_true",
+                    help="fill the board counts of earlier history rows that lack them, where computable exactly")
     ap.add_argument("--now", help="ISO time to compute at (tests)")
     a = ap.parse_args(argv)
     now = ts(a.now) if a.now else dt.datetime.now(dt.timezone.utc).timestamp()
+    if a.backfill_board:
+        print(f"filled {backfill_board(ROOT, HISTORY)} history rows")
+        return 0
     if a.board_only:
         if not a.out:
             ap.error("--board-only needs --out")
@@ -1559,6 +1638,7 @@ def main(argv=None) -> int:
     for k, v in d["bottom_up"]["by_cat"].items():
         print(f"  {k}: {v['open']} open, {v['hours']:.1f} h" + (f", {v['unestimated']} not yet estimated"
                                                                   if v["unestimated"] else ""))
+    print("\n".join(line_report(d["curve"], board_inputs(ROOT), board_counts(d["board"]))))
     if a.dry_run:
         print(headline(d["board"]) + " (--gap lists them)")
         return 0

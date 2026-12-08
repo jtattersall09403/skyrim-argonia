@@ -4,6 +4,8 @@ import os
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import projection as P  # noqa: E402
 
@@ -76,7 +78,8 @@ def test_curve_counts_scope_and_done(tmp_path):
            {"at": "2026-12-03T22:00:00Z", "state": "seen", "still": 2}]
     write(tmp_path / "pl" / "walk-faults.jsonl", [{"id": "F001", "state": "seen", "log": log}])
     rows = P.load_faults(tmp_path, void=[])
-    items = [{"k": 1, "added": P.START, "done": P.ts("2026-12-03T10:00:00Z")}, {"k": 2, "added": P.START, "done": None}]
+    items = [{"k": 1, "item": "a", "added": P.START, "done": P.ts("2026-12-03T10:00:00Z")},
+             {"k": 2, "item": "b", "added": P.START, "done": None}]
     c = P.curve(P.START, P.ts("2026-12-03T23:00:00Z"), rows, items)
     assert c[0]["scope"] == 2 + len(P.TAIL_STEPS) and c[0]["done"] == 0
     assert c[-1]["scope"] == 3 + len(P.TAIL_STEPS) and c[-1]["done"] == 2
@@ -219,8 +222,9 @@ def test_status_rows_and_proven_stations_mark_items_done(tmp_path):
 
 
 def test_curve_keeps_totals_by_category_that_sum_to_all():
-    faults = [{"events": [(NOW - 10, "open")]}, {"events": [(NOW - 10, "open"), (NOW - 5, "seen")]}]
-    items = [{"added": NOW - 10, "done": None, "category": "tools"}]
+    faults = [{"place": "p", "id": "F1", "events": [(NOW - 10, "open")]},
+              {"place": "p", "id": "F2", "events": [(NOW - 10, "open"), (NOW - 5, "seen")]}]
+    items = [{"k": 1, "item": "x", "added": NOW - 10, "done": None, "category": "tools"}]
     pits = [{"added": NOW - 10, "done": NOW - 1, "category": "quest"},
             {"added": NOW - 10, "done": None, "category": "quest"}]
     c = P.curve(NOW, NOW, faults, items, pile_its=pits, roles={"faults": "place", "tail": "chain"})[-1]
@@ -480,3 +484,57 @@ def test_an_owner_item_whose_fault_rows_are_all_seen_waits_for_no_look():
               "category": "place"}]
     c = next(x for x in P.board(NOW, rows, items, [], [], machine=lambda *a: True) if x["id"] == "item:118.61")
     assert c["state"] == "done" and "confirmed on its issue by the lead" in c["line"]
+
+
+def test_line_report_reads_both_lines_now_and_two_and_four_hours_back():
+    t0 = P.ts("2026-12-08T00:00:00Z")
+    curve = [{"t": P.iso(t0 + h * 1800), "scope": 10, "done": h // 4, "fixed": h} for h in range(0, 13)]
+    out = P.line_report(curve)
+    assert out[0] == "lines now: done 3, fixed and waiting for its walk 12, still to fix not known, known 10"
+    assert out[1].startswith("lines 2 hours back: done 2, fixed and waiting for its walk 8, still to fix not known")
+    assert out[2].startswith("lines 4 hours back: done 1, fixed and waiting for its walk 4")
+    assert P.line_report(curve[-2:])[2].endswith("not yet recorded")
+    now = {"not_started": 4, "doing": 2, "waiting": 1, "done": 3, "fixed": 4, "chain": {"open": 6, "done": 0}}
+    assert "still to fix 6," in P.line_report(curve, None, now)[0]    # the chain's six cards are not in the sum
+
+
+def test_board_counts_split_by_state_with_the_chain_apart_and_fixed_the_sum():
+    cards = [{"category": "place", "state": s, "line": ln} for s, ln in
+             [("not started", ""), ("doing", ""), ("queued", ""), ("checking", "about to be checked"),
+              ("checking", "being looked at"), ("done", ""), ("done", "")]]
+    cards += [{"category": "chain", "state": "not started", "line": ""}]
+    b = P.board_counts(cards)
+    assert (b["not_started"], b["doing"], b["waiting_update"], b["on_machine"], b["checking_now"], b["done"]) \
+        == (1, 1, 1, 1, 1, 2)
+    assert b["fixed"] == 3 + 2 and b["chain"] == {"open": 1, "done": 0}
+    assert "on_machine" not in P.board_counts(cards, split=False)
+
+
+def _same_count(faults, items, pits, marks, t):
+    c = P.curve(t, t, faults, items, pile_its=pits, marks=marks)[-1]
+    cards = P.board(t, faults, items, pits, list(marks))
+    n = lambda *st: sum(k["state"] in st for k in cards)   # noqa: E731
+    assert (c["scope"], c["done"], c["fixed"]) == (len(cards), n("done"), n("queued", "checking"))
+    b = P.board_counts(cards)
+    chain = [k for k in cards if k["category"] == "chain"]
+    assert b["fixed"] + b["not_started"] + b["doing"] + len(chain) == c["scope"]
+
+
+def test_the_chart_point_equals_the_boards_columns_on_a_fixture():
+    faults = [{"place": "p", "id": "F1", "events": [(NOW - 10, "open")]},
+              {"place": "p", "id": "F2", "events": [(NOW - 10, "open"), (NOW - 8, "cured")]},
+              {"place": "p", "id": "F3", "events": [(NOW - 10, "open"), (NOW - 5, "seen")]}]
+    items = [{"k": 1, "item": "x", "added": NOW - 10, "done": None, "category": "tools"},
+             {"k": 2, "item": "y", "added": NOW - 10, "done": NOW - 2, "category": "tools"}]
+    pits = [{"id": "a", "added": NOW - 10, "done": NOW - 1, "category": "quest"},
+            {"id": "b", "added": NOW - 10, "done": None, "category": "quest"}]
+    _same_count(faults, items, pits, [], NOW)
+
+
+def test_the_chart_point_equals_the_boards_columns_on_the_live_ledgers():
+    inp = P.board_inputs(P.ROOT)
+    if not inp:
+        pytest.skip("no work-status ledger")
+    last = max(P.ts(r["at"]) for r in inp["marks"])
+    for t in (inp["first"] + 3600, inp["first"] + 86400, last):
+        _same_count(inp["faults"], inp["items"], inp["pits"], inp["marks"], t)

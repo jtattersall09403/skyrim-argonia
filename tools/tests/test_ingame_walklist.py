@@ -95,3 +95,19 @@ def test_cut_session_files_one_film_per_subject_with_its_card_chapters(tmp_path,
     film = json.loads((tmp_path / "s1--jal-veesa" / "film.json").read_text())
     assert film["chapters"][0]["card"] == "fault:jal-veesa:F022" and film["chapters"][0]["at"] is not None
     assert all(s["b"] <= 100.0 for s in made[0]) and all(s["a"] >= 100.0 for s in made[1])   # no footage crosses
+
+
+def test_the_wake_gather_counts_only_cards_still_to_fix_and_leaves_the_last_steps_out():
+    class P:
+        ROOT = None
+        load_pile = staticmethod(lambda r: {})
+        pile_items = staticmethod(lambda r, p, n: [])
+        cards_of = staticmethod(lambda p: {})
+        board_data = staticmethod(lambda n: {"checking": {}, "board": [
+            {"id": "last:0", "state": "not started"}, {"id": "fault:a:F1", "state": "queued"}]})
+    g = L.gather(1.0, P)
+    assert g["fixing"] == [] and g["waiting"] == ["fault:a:F1"]
+    assert L.wake_line(g, "abc1234567", True, {}).startswith("a full update is ready: 1 cards")
+    P.board_data = staticmethod(lambda n: {"checking": {}, "board": [
+        {"id": "fault:a:F2", "state": "doing"}, {"id": "fault:a:F1", "state": "queued"}]})
+    assert L.wake_line(L.gather(1.0, P), "abc1234567", True, {}) is None
