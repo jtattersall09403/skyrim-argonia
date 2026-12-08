@@ -4,7 +4,7 @@ triangles joined by shared edges, edge links and paired doors.
 
   yes  <length> units over <n> triangles, steepest step <rise> up in <run> units
   no   A is on island <n> triangles; the nearest it comes to B is <d> units off at <x,y,z> (where the mesh ends)
-  no   too narrow at <x,y>: <w> wide (a person needs 41): the mesh joins, but a strip on the way is narrower than a body
+  yes ...; narrowest at <x,y>: <w> wide: every way there crosses a strip of mesh narrower than a body (41); look there
 
 A point is a ref of the place (its id or key) or `x,y,z` (in `--space`, default exterior; a ref uses its own space).
 Whether a way exists on foot is settled here and by the studio's probe --mesh and playwalk, never by a walk in the
@@ -213,17 +213,17 @@ def answer(ctx: dict, frm: str, to: str, space: str = "exterior") -> tuple[int, 
         if t is None:
             return 2, f"off the mesh: the {what} point {[round(x) for x in p]} stands on no walking mesh"
     pairs = C.door_pairs(ctx)
-    r = solve(ctx["navs"], pairs, ta, tb, pa, pb, fit=ACTOR_RADIUS)
+    r = solve(ctx["navs"], pairs, ta, tb, pa, pb)
     if r["yes"]:
         rise, run = r["steep"]
-        return 0, f"yes {r['length']:.0f} units over {r['tris']} triangles, steepest step {rise:.0f} up in {run:.0f} units"
-    loose = solve(ctx["navs"], pairs, ta, tb, pa, pb)
-    if loose["yes"]:    # a way the mesh joins, but somewhere along it no one fits
+        text = f"yes {r['length']:.0f} units over {r['tris']} triangles, steepest step {rise:.0f} up in {run:.0f} units"
         wide = edge_widths(ctx["navs"])
-        w, at = min((wide[(p, q)] for p, q in zip(loose["path"], loose["path"][1:]) if (p, q) in wide),
-                    key=lambda x: x[0], default=(0.0, pa))
-        return 1, (f"no: too narrow at {round(float(at[0]))},{round(float(at[1]))}: {w:.0f} wide "
-                   f"(a person needs {2 * ACTOR_RADIUS:.0f})")
+        w, at = min((wide[(p, q)] for p, q in zip(r["path"], r["path"][1:]) if (p, q) in wide),
+                    key=lambda x: x[0], default=(math.inf, pa))
+        if w < 2 * ACTOR_RADIUS and not solve(ctx["navs"], pairs, ta, tb, pa, pb, fit=ACTOR_RADIUS)["yes"]:
+            text += (f"; narrowest at {round(float(at[0]))},{round(float(at[1]))}: {w:.0f} wide, under a body's "
+                     f"{2 * ACTOR_RADIUS:.0f} (look there: a strip of hand-laid mesh that narrow is a body's squeeze)")
+        return 0, text
     cen = r["centres"]
     best = min(r["island"], key=lambda t: float(np.linalg.norm(cen[t] - np.asarray(pb))))
     d = float(np.linalg.norm(cen[best] - np.asarray(pb)))

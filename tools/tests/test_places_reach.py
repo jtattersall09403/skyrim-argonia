@@ -40,7 +40,7 @@ def test_outpost_m13_m65_hold_is_reachable():
         pytest.skip(f"outpost-m13-m65's built files are incomplete here: {e}")
     code, text = R.answer(ctx, "1BEC76", "1C018000")
     # the mesh joins the bunk to the door; where a strip on the way is narrower than a body the answer says so
-    assert code == 0 and text.startswith("yes") or "too narrow at" in text, text
+    assert code == 0 and text.startswith("yes"), text
     sa, pa = R.point(ctx, "1BEC76", "exterior")
     sb, pb = R.point(ctx, "1C018000", "exterior")
     idx = C.nav_index(ctx)

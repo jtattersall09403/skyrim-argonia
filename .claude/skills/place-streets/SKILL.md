@@ -260,10 +260,11 @@ end that does not meet.
 ## A failed check
 
 A reach failure is read from `python -m tools.places reach <place> --from A --to B` (yes with the route, or no with where the mesh ends), never from a walker's report of a thing it could not find a way to (`place-walk`, "Reaching a thing").
-A way counts only where a person fits, as in the game: the walking mesh along it is at least 41 wide (Skyrim's human
-walking capsule, radius 20.6 at Nord height; Bethesda's own doorway meshes are that wide or wider at 99 doors in 100).
-A narrower strip answers "no: too narrow at x,y: N wide"; widen the mesh there (move what narrows the doorway or
-passage, or the arrival off the strip), never accept it.
+Skyrim's pathing does not measure a strip's width against a body (it marks triangles too tight for large creatures
+with their own flag instead), so `reach` answers yes along any joined mesh and names the narrowest strip on the way
+when every way crosses one narrower than a body (41: the human walking capsule, radius 20.6 at Nord height). On
+hand-laid mesh, which runs to the walls, look there: Bethesda's own doorway meshes are that wide at 99 doors in 100.
+Generated mesh stands a body's 32 back from every wall, so a narrow strip of it is a wider way on the ground.
 
 The build's `streets`, `doors`, `navmesh` and `people` checks list a walk or patrol point off the network, a door off
 a path, an island. Full lists: `out/places/shards/<place_id>/check_failures/<check>.txt`; `python3 -m tools.places
