@@ -150,13 +150,13 @@ def test_a_first_entry_hearing_is_played_once_by_a_box_at_the_way_in(tmp_path):
 
 def test_a_patroller_is_never_in_the_hall_its_patrol_stop_names(tmp_path):
     """Raxeela-Hut (Helstrom walk 5): her day's 8 to 8 stop was a patrol naming the Xanmeer's door post, but a patrol
-    walks its chain of outdoor points, so she walked the city all day and neither hearing ever played."""
+    walks its chain of outdoor points, so her day never brings her to the hall: the court brings her for her hearing."""
     root, doc = _hall(tmp_path)
     rows = {"p.a": [{"start": 8, "hours": 12, "kind": "patrol", "at": {"space": "hall", "ref": "p.post"}}],
             "p.b": [{"start": 10, "hours": 2, "kind": "work", "at": {"space": "hall"}}]}
     (root / "newworld/places/p/people.jsonl").write_text("".join(json.dumps({"id": k, "routine": v}) + "\n"
                                                                  for k, v in rows.items()))
-    assert scenes.never(doc, root)[-1:] == ["p/hearing: its speakers' routines never have them both in hall, awake and near its spot"]
+    assert scenes.brought(doc, doc["scenes"][1], root) == ["p.a"]   # the court brings her for her hearing
 
 
 def test_speakers_both_outdoors_but_far_apart_never_meet_at_the_spot(tmp_path):
@@ -204,3 +204,19 @@ def test_a_hearing_that_follows_the_main_quest_is_offered_only_in_its_stages(tmp
     form = scenes.form_of(doc, doc["scenes"][1], root)
     assert form["quest"]["start"]["when"] == [{"is": "stage_at_least", "quest": "quest.main.mn05", "stage": 0},
                                               {"is": "stage_at_least", "quest": "quest.main.mn05", "stage": 20, "not": True}]
+
+
+def test_a_hall_court_makes_one_hearing_due_at_a_time_each_once(tmp_path):
+    """No hearing is heard twice and one is due at a time: the court's stage says which, each hearing's quest is Run
+    Once, and a speaker whose day never brings them to the hall is brought for their hearing alone."""
+    root, doc = _hall(tmp_path)
+    second = dict(doc["scenes"][1], id="hearing-2")
+    doc["scenes"].append(second)
+    court = scenes.court_form(doc, root)
+    assert rules.check(court) == []
+    assert [s["number"] for s in court["stages"]] == [10, 15, 20, 25]
+    assert {(t["kind"], t["prerequisite"], t["sets"]) for t in court["triggers"]} == {
+        ("quest_stage", 10, 15), ("timer", 15, 20), ("quest_stage", 20, 25)}
+    form = scenes.form_of(doc, second, root)
+    assert form["quest"]["start"]["once"] is True
+    assert form["quest"]["start"]["when"] == [{"is": "stage_is", "quest": "quest.scene.p.court", "stage": 20}]

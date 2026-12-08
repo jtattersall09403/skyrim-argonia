@@ -139,8 +139,8 @@ def faults(doc: dict, root: Path = REPO) -> list[str]:
         if not MIN_LINES <= len(lines) <= MAX_LINES:
             out.append(f"{where}: {len(lines)} lines, not {MIN_LINES} to {MAX_LINES}")
         speakers = [ln[0] for ln in lines if ln]
-        if len(set(speakers)) != 2:
-            out.append(f"{where}: two speakers, not {len(set(speakers))}")
+        if len(set(speakers)) != 2 and not (s.get("kind") == "hearing" and len(set(speakers)) == 3):
+            out.append(f"{where}: two speakers (a hearing: two or three), not {len(set(speakers))}")
         if any(a == b for a, b in zip(speakers, speakers[1:])):
             out.append(f"{where}: the speakers take turns")
         for pid in set(speakers):
@@ -150,6 +150,14 @@ def faults(doc: dict, root: Path = REPO) -> list[str]:
                 out.append(f"{where}: {pid} has no placed ref (formids.json)")
         if any(len(ln) != 2 or not str(ln[1]).strip() for ln in lines):
             out.append(f"{where}: every line is [person id, text]")
+    seen_held: dict[str, str] = {}
+    for s in hearings(doc):
+        if not s.get("space") or not s.get("lines"):
+            continue
+        for pid in brought(doc, s, root):
+            if pid in seen_held:
+                out.append(f"{place}/{s['id']}: {pid} is brought to the hall for {seen_held[pid]} already; one hearing a person")
+            seen_held[pid] = s["id"]
     arrivals = [s for s in doc.get("scenes") or [] if s.get("kind") in ("arrival", "overheard")]
     if not arrivals:
         out.append(f"{place}: no arrival scene")
@@ -233,6 +241,8 @@ def never(doc: dict, root: Path = REPO) -> list[str]:
     for s in doc.get("scenes") or []:
         if s.get("kind") == "overheard":   # its quest holds its speakers at the spot: no routine need bring them
             continue
+        if s.get("kind") == "hearing" and not s.get("while"):   # the court brings those whose day does not
+            continue
         h = shared_hours(doc, s, root)
         if h is None:
             out.append(f"{doc['place']}/{s['id']}: a speaker has no routine (people.jsonl)")
@@ -244,6 +254,68 @@ def never(doc: dict, root: Path = REPO) -> list[str]:
 
 def slug(s: str) -> str:
     return re.sub(r"[^A-Za-z0-9]", "", s.title())
+
+
+COURT_REST_HOURS = 48   # game hours between one hearing and the next becoming due (MS12's three days to MS12b, shorter)
+
+
+def hearings(doc: dict) -> list[dict]:
+    """A place's hearings in the order they become due: the first-entry one first, then as the file lists them."""
+    hs = [s for s in doc.get("scenes") or [] if s.get("kind") == "hearing" and not s.get("while")]
+    return sorted(hs, key=lambda s: s.get("start") != "first_entry")
+
+
+def people_rows(place: str, root: Path = REPO) -> dict:
+    f = root / "newworld/places" / place / "people.jsonl"
+    return {p["id"]: p for p in (json.loads(x) for x in (f.read_text(encoding="utf-8").splitlines() if f.exists() else []) if x.strip())}
+
+
+def brought(doc: dict, s: dict, root: Path = REPO) -> list[str]:
+    """A hearing's speakers whose own day never brings them to the hall: the court brings them for their hearing alone."""
+    people = people_rows(doc["place"], root)
+    refs = ref_positions(doc["place"], s["space"], root)
+    spot = refs.get(str(s.get("near") or "").removeprefix("ref:"))
+    return [pid for pid in dict.fromkeys(ln[0] for ln in s["lines"])
+            if not routine_hours(people.get(pid) or {}, s["space"], spot, refs)]
+
+
+def court_qid(place: str) -> str:
+    return f"quest.scene.{place}.court"
+
+
+def court_form(doc: dict, root: Path = REPO) -> dict | None:
+    """The court of a place's hall: one hearing due at a time, in order, each once in a game. At stage 10(i+1) hearing i
+    is due and its speakers whose own day never brings them there wait at its spot (the `waits` block); when it has
+    played (its stage 20) the court rests COURT_REST_HOURS, then the next is due, as MS12 waits its days before MS12b.
+    When all have played the court rests, and the elders simply sit."""
+    hs = hearings(doc)
+    if not hs:
+        return None
+    place = doc["place"]
+    ids = formids(place, root)
+    key = lambda k: f"{ids[k]:06X}:{PLACES_ESP}"   # noqa: E731
+    refs, stages, triggers = [], [], []
+    for i, s in enumerate(hs):
+        due, rest = 10 * (i + 1), 10 * (i + 1) + 5
+        spot = f"spot.court.{place}.{s['id']}"
+        refs.append({"id": spot, "kind": "marker", "enabled": True,
+                     "placement": {"base": {"kind": "existing_base", "id": SPOT_BASE},
+                                   "anchor": {"near": key(s["near"]), "rule": "surface"}}})
+        for pid in brought(doc, s, root):
+            refs.append({"id": f"person.court.{place}.{pid.split('.')[-1]}", "kind": "person",
+                         "placement": {"existing": key(f"actor:{pid}")}, "enabled": True,
+                         "waits": {"from": due, "to": due, "at": spot}})
+        stages += [{"number": due, "shown": False, "ending": "none", "results": [], "journal": None},
+                   {"number": rest, "shown": False, "ending": "none", "results": [], "journal": None}]
+        triggers.append({"id": f"quest_stage.court.{s['id']}", "kind": "quest_stage", "quest": f"quest.scene.{place}.{s['id']}",
+                         "quest_stage": 20, "prerequisite": due, "sets": rest})
+        if i < len(hs) - 1:
+            triggers.append({"id": f"timer.court.{s['id']}", "kind": "timer", "hours": COURT_REST_HOURS,
+                             "prerequisite": rest, "sets": rest + 5})
+    return {"version": 1,
+            "quest": {"id": court_qid(place), "editor_id": f"ARG_SC_{slug(place)}_Court"[:60], "name": f"{place} court",
+                      "kind": "minor", "start": {"by": "game", "stage": 10}},
+            "stages": stages, "objectives": [], "refs": refs, "lines": [], "triggers": triggers, "must_live": []}
 
 
 def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
@@ -304,6 +376,27 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
                 "objectives": [], "refs": refs, "lines": lines,
                 "triggers": [{"id": f"arrive.{box}.0-10", "kind": "arrive", "ref": box, "prerequisite": 0, "sets": 10}],
                 "must_live": []}
+    if s.get("kind") == "hearing" and not w:
+        # one hearing due at a time, once in a game (court_form): the court's stage says it is due, and its quest is Run
+        # Once; the two the Actor Dialogue event meets are those the court brought, or the first two speakers
+        hs = hearings(doc)
+        due = 10 * (next(i for i, x in enumerate(hs) if x["id"] == sid) + 1)
+        came = brought(doc, s, root)
+        pair = (came + [p for p in speakers if p not in came])[:2]
+        sitting = [p for p in speakers if p not in came]
+        hrs = window(set.intersection(*[routine_hours(people_rows(place, root).get(p) or {}, s["space"],
+                                                                     ref_positions(place, s["space"], root).get(str(s["near"]).removeprefix("ref:")),
+                                                                     ref_positions(place, s["space"], root)) for p in sitting])) if sitting else [0, 24]
+        return {"version": 1,
+                "quest": {"id": qid, "editor_id": edid, "name": f"{place} {sid}", "kind": "minor",
+                          "start": {"by": "actor_dialogue", "stage": 0, "speakers": [alias[p] for p in pair],
+                                    "spot": spot, "reach": REACH, "hours": hrs or [0, 24], "reset_hours": HEARING_RESET_HOURS,
+                                    "once": True,
+                                    "when": [{"is": "stage_is", "quest": court_qid(place), "stage": due}]}},
+                "stages": [{"number": 0, "shown": False, "ending": "none",
+                            "results": [{"do": "play_scene", "scene": scene}], "journal": None},
+                           {"number": 20, "shown": False, "ending": "none", "results": [], "journal": None}],
+                "objectives": [], "refs": refs, "lines": lines, "triggers": [], "must_live": []}
     return {"version": 1,
             "quest": {"id": qid, "editor_id": edid,
                       "name": f"{place} {sid}", "kind": "minor",
@@ -397,10 +490,13 @@ def main(argv: list[str]) -> int:
             # each scene that keeps its rules is built; a faulty one is named above and left out with the never ones
             out_dir.mkdir(parents=True, exist_ok=True)
             built = [s for s in doc["scenes"] if not any(x.startswith(f"{p}/{s.get('id')}:") for x in f)
-                     and bool(s.get("while")) == gated and (s.get("kind") == "overheard" or shared_hours(doc, s))]
+                     and bool(s.get("while")) == gated and (s.get("kind") in ("overheard", "hearing") or shared_hours(doc, s))]
             for s in built:
                 form = form_of(doc, s)
                 (out_dir / f"{form['quest']['id']}.json").write_text(json.dumps(form, indent=1, ensure_ascii=False) + "\n")
+            court = None if gated else court_form(doc)
+            if court:
+                (out_dir / f"{court['quest']['id']}.json").write_text(json.dumps(court, indent=1, ensure_ascii=False) + "\n")
             print(f"scenes {p}: {len(built)} forms in {out_dir}; {len(doc['scenes']) - len(built)} left out")
         elif cmd == "check":
             bad += len(nv)

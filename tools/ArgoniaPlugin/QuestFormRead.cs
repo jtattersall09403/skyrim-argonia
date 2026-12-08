@@ -493,7 +493,11 @@ static class QuestFormRead
         }
         if (byGame) startJ = new JsonObject { ["by"] = "game", ["stage"] = start };
 
-        else if (byEvent) startJ = ActorDialogueStart(c, q, eventAliases, start, RefName, QuestName, No);
+        else if (byEvent)
+        {
+            startJ = ActorDialogueStart(c, q, eventAliases, start, RefName, QuestName, No);
+            if (q.Flags.HasFlag(Quest.Flag.RunOnce)) startJ["once"] = true;
+        }
         else
         {
             var by = c.Rows.SelectMany(kv => kv.Value.stages.SelectMany(st => kv.Value.rows.GetRange(st.Value.from, st.Value.to - st.Value.from)

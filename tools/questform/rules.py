@@ -877,7 +877,7 @@ def _actor_dialogue(fm: Form):
         out.append(("actor-dialogue", "the start stage plays no scene, or more than one"))
     else:
         said = {ln["speaker"] for ln in fm.lines if ln.get("scene") == plays[0]}
-        if said != {a, b}:
+        if not {a, b} <= said or len(said) > 3:   # a hall's hearing may have the elder who decides as its third
             out.append(("actor-dialogue", f"scene {plays[0]} is not said by the two speakers"))
     others = [r for s in fm.f["stages"] for r in s["results"] if r["do"] == "play_scene"]
     others += [r for ln in fm.lines for r in ln["results"] if r["do"] == "play_scene"]

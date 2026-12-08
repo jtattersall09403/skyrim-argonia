@@ -295,7 +295,10 @@ static class QuestForm
         // the quest is then not started by the game on its own
         var opening = byGame && start.TryGetProperty("opening", out var op) ? FormKey.Factory(op.GetString()!) : (FormKey?)null;
         if (opening is { } at) Opening(c, q, at);
-        q.Flags = byEvent ? 0 : Mutagen.Bethesda.Skyrim.Quest.Flag.RunOnce | (byGame && opening == null ? Mutagen.Bethesda.Skyrim.Quest.Flag.StartGameEnabled : 0);
+        // a scene heard once in a game (a hall's hearing): Run Once, as Whiterun's market quarrel DialogueWhiterunArgueScene
+        // 037CC2 is, so its node never starts it again
+        var once = byEvent && start.TryGetProperty("once", out var on) && on.GetBoolean();
+        q.Flags = byEvent ? (once ? Mutagen.Bethesda.Skyrim.Quest.Flag.RunOnce : 0) : Mutagen.Bethesda.Skyrim.Quest.Flag.RunOnce | (byGame && opening == null ? Mutagen.Bethesda.Skyrim.Quest.Flag.StartGameEnabled : 0);
         if (byEvent) { q.Event = ActorDialogue; q.Priority = 30; }
         var stages = A(f, "stages").ToList();
         if (stages.Count > 0 && !stages.Any(s => I(s, "number") == b.Start)) throw c.No("start", $"the start stage {b.Start} is not a stage");
