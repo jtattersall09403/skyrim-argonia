@@ -19,7 +19,7 @@ static class QuestStarts
         // forced alias (a timer's alias on the player, ARG_AliasEffects)
         var placed = new HashSet<FormKey> { QuestForm.Player };
         var disabled = new Dictionary<FormKey, string>();
-        var persistent = new HashSet<FormKey>();   // a forced ref must be persistent: a temporary one exists only while its cell is loaded   // the winning record: initially disabled, or under an enable parent
+        var persistent = new HashSet<FormKey> { QuestForm.Player };   // a forced ref must be persistent (the player always is): a temporary one exists only while its cell is loaded   // the winning record: initially disabled, or under an enable parent
         var placedBases = new HashSet<FormKey>();
         var bases = new HashSet<FormKey>();
         var cellOf = new Dictionary<FormKey, FormKey>();
