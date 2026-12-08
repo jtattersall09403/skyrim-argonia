@@ -213,3 +213,4 @@
 {"item": "talk:helstrom:seen", "state": "done", "evidence": "reviewed off the game 2026-12-08: talk_check --place 0 problems; three reader passes over every person's dealt talk applied (fbd8107d7)", "at": "2026-12-08T03:54:33Z"}
 {"item": "fault:tribal-camp-m2-m68:F019", "state": "start", "by": "pg-proof3 (outposts and Karsh-Naal set)", "evidence": "pg-proof3 (outposts and Karsh-Naal set)", "at": "2026-12-08T07:56:12Z"}
 {"item": "fault:tribal-camp-m2-m68:F017", "state": "start", "by": "pg-proof3 (outposts and Karsh-Naal set)", "evidence": "pg-proof3 (outposts and Karsh-Naal set)", "at": "2026-12-08T07:56:31Z"}
+{"item": "fault:tribal-camp-m2-m68:F020", "state": "start", "by": "pg-proof3 (outposts and Karsh-Naal set)", "evidence": "pg-proof3 (outposts and Karsh-Naal set)", "at": "2026-12-08T07:56:49Z"}
