@@ -3633,6 +3633,14 @@
      "helstrom.SIGNWARDENS1ROD"
     ],
     "why": "the Wardens' banner rod, let into its pole on open ground 2,500 units from the Hist's trunk, under the far edge of its crown; the outline shared is the crown's, overhead"
+   },
+   {
+    "check": "doorfit",
+    "ids": [
+     "helstrom.JMJN4SBHFB65J8HBCVPK9P5PC2"
+    ],
+    "why": "the tower door fills its inner arch at its maker's pose (Black Marsh's Solitude house door on the dome's back wall, as the source sets it); the check reads 72 open beside it against the source's 42 at our size; looked at from the street (4.3 m), 2026-12-08",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/5afb1c1c1f27ba2c.png"
    }
   ],
   "accepted_faults": [
