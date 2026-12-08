@@ -490,7 +490,16 @@ static class Talk
         var back = SkyrimMod.CreateFromBinaryOverlay(esp, SkyrimRelease.SkyrimSE);
         var q = back.Quests.Single(x => x.EditorID == quest);
         var all = (mods ?? []).Append(back).ToList();
-        string? Edid(FormKey k) => all.SelectMany(m => m.EnumerateMajorRecords()).LastOrDefault(r => r.FormKey == k)?.EditorID ?? k.ToString();
+        // each form a gate names is resolved by the load order's link cache, once: a walk of every record of the load
+        // order per condition took minutes once the hearings' talk gated on their stages
+        var cache = all.ToImmutableLinkCache<ISkyrimMod, ISkyrimModGetter>();
+        var edids = new Dictionary<FormKey, string?>();
+        string? Edid(FormKey k)
+        {
+            if (!edids.TryGetValue(k, out var e))
+                edids[k] = e = cache.TryResolveIdentifier(k, out var id) && id is not null ? id : k.ToString();
+            return e;
+        }
         var got = new HashSet<string>();
         foreach (var t in back.DialogTopics.Where(t => t.Quest.FormKey == q.FormKey && t.EditorID != "ARG_Talk_Rumours"))
             foreach (var r in t.Responses)
