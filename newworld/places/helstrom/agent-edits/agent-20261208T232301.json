@@ -1,0 +1,109 @@
+{
+ "save_id": "agent-20261208T232301",
+ "place_id": "helstrom",
+ "name": "Helstrom: three boards out of furniture",
+ "at": "2026-12-08T23:23:01Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.4",
+   "id": "helstrom.FACEW04SIDE4030",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEW04SIDE4030",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4170.12,
+     -7808.27,
+     6134.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T23:23:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.4",
+   "id": "helstrom.FACEW04SIDE4031",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEW04SIDE4031",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4789.96,
+     -7808.27,
+     6134.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-08T23:23:01Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.16",
+   "id": "helstrom.FACEW16IDE16097",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEW16IDE16097",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4888.0,
+     -6554.33,
+     6117.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-08T23:23:01Z"
+  }
+ ]
+}
