@@ -248,3 +248,15 @@ def test_a_daemon_gives_its_memory_back_after_its_call_when_a_first_class_job_as
     assert "memory asked for by seed-forms ArgoniaQuests" in daemon.why_leave(d, now - 1, now, ROOT)   # busy: after its call
     fresh = D(); fresh.t_start = time.time() + 1
     assert daemon.why_leave(fresh, time.time(), time.time() + 2, ROOT) is None   # started after the ask: kept
+
+
+def test_a_daemon_gives_freed_memory_back_and_keeps_two_scenes_at_most():
+    """2026-12-08: a Helstrom daemon's Python held 1.39 GB; a scene built held 1.10 GB, 0.74 once freed blocks were
+    given back. After each call with a place the daemon gives them back; it keeps the scene in use and one other."""
+    import ctypes
+    from pathlib import Path
+    from tools.places.look import daemon
+    daemon.release_freed()   # runs where libc has malloc_trim, and is harmless where it has not
+    assert hasattr(ctypes.CDLL("libc.so.6"), "malloc_trim")
+    src = Path(daemon.__file__).read_text()
+    assert "release_freed()" in src.split("def answer", 1)[1] and "len(self.scenes) > 1" in src

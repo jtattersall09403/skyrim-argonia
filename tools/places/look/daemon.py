@@ -226,8 +226,10 @@ class Daemon:
         qs = getattr(self, "qstate", None)
         key = (place, space, json.dumps(flat(strokes), sort_keys=True), json.dumps(self.drew, sort_keys=True), qs)
         if key not in self.scenes:
-            if len(self.scenes) > 3:
+            if len(self.scenes) > 1:   # the scene in use and one other: each holds its place's files and ground
                 self.scenes.clear()
+                from tools.places import shape
+                shape._POSED.clear()     # the poses of those scenes' pieces go with them
             self.scenes[key] = Scene(place, flat(strokes), space=space, state=qs)
             if space == "exterior":   # a unit's name (house.SeekhatEldersHut, dock.03) names the whole unit
                 from tools.places.look import verbs
@@ -405,6 +407,18 @@ def _send(conn, data: bytes) -> bool:
         return False
 
 
+def release_freed() -> None:
+    """Give the memory a call freed back to the machine: parsing a place's bundles leaves freed blocks the allocator
+    keeps (a Helstrom scene held 1.10 GB, 0.74 GB once trimmed, 2026-12-08)."""
+    import ctypes
+    import gc
+    gc.collect()
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except (OSError, AttributeError):
+        pass
+
+
 def answer(d, conn) -> str | None:
     """Read one request from `conn`, run it (the page reloaded first when the place files changed) and send the
     answer. Returns "stop" for `_stop`."""
@@ -430,6 +444,7 @@ def answer(d, conn) -> str | None:
             return "stop"
         out = {"ok": True, **d.handle(req)}
         if req.get("place"):   # its scene loaded: charged what it holds from now on, never its load-time estimate
+            release_freed()
             from tools.places import heavy_lock
             heavy_lock.settle()
     except Exception as e:   # one bad call never takes the daemon down
