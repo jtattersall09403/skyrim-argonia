@@ -73,9 +73,15 @@ the destination's drafter places an XMarkerHeading in its exterior with the id `
 each line to it gets a persistent heading marker of its own there (`build.stop_arrival`). Until a place has its
 arrival ref, rides to it land on its map marker in the world ESM. A destination with neither, or with nobody yet
 who sends the player back (its operator's `people.jsonl` service of the mode naming this place, `build.return_operator`),
-is not offered: the build lists it as waiting, and the place record still carries the promise; `check.py` fails a
+is not offered: the build lists it as waiting, while the place record still carries the promise. `check.py` fails a
 one-way line. `check.py` tests that each route is
 offered at its fare and lands at its arrival point (docs/design/place-studio.md, Build: travel).
+
+Each destination's topic carries a second line after the ride, with no gold condition, as each of vanilla's carriage
+destinations does: a player short of the fare is told it, so the choice never vanishes. The words are the operator's
+own, in `newworld/sources/travel/fare_short.json` by person id, written in that person's voice by dialogue-write.
+No two operators say it alike, an idiomatic turn is used by one operator only, and the build fails an operator with
+no line (`build.fare_short_problems`).
 
 ## Signposts on the roads
 

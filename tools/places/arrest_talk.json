@@ -23,7 +23,7 @@
   "resist_prompt": "You'll get nothing from me but a fight.",
   "never_mind_prompt": "It was a small thing. Let me go on my way.",
   "never_mind": [
-   "I will let it pass this once. Do not give the elders a reason to hear of you again."
+   "Go, then. The Owing is still yours. The levy will stop you again until it is paid."
   ],
   "persuade_prompt": "It was a misunderstanding. I'll make it right with whoever I wronged.",
   "persuade": [
@@ -76,7 +76,7 @@
   ],
   "never_mind_prompt": "It was a small thing. Surely you can let it go.",
   "never_mind": [
-   "Fine. I'll let it pass this time, but keep out of trouble while you're here."
+   "Go on, then. The fine is still yours. The next guard who sees you will ask for it."
   ],
   "persuade_prompt": "There's been a misunderstanding. I'll put it right myself.",
   "persuade": [

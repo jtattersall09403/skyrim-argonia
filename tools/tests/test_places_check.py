@@ -610,7 +610,9 @@ def boat_ctx(what=None):
             "conditions": [{"fn": "GetInFaction", "run_on": "Subject", "op": "EqualTo", "value": 1.0, "faction": boat_f},
                            {"fn": "GetGold", "run_on": "Target", "op": "GreaterThanOrEqualTo", "value": 20.0}],
             "scripts": [{"name": "TIF_ARG_BoatTravel", "props": props}], "fragment": {"file": "TIF_ARG_BoatTravel", "on_end": "Fragment_0"}}
-    d["topics"] = [{"fk": k(0x71), "edid": "ANP_t_Boat_Truowa", "name": info["prompt"], "quest": k(0x73), "branch": k(0x74), "infos": [info]}]
+    short = {"fk": k(0x76), "prompt": info["prompt"], "text": ["That is 20 gold, and you do not have it."], "link_to": [],
+             "conditions": [info["conditions"][0]], "scripts": []}
+    d["topics"] = [{"fk": k(0x71), "edid": "ANP_t_Boat_Truowa", "name": info["prompt"], "quest": k(0x73), "branch": k(0x74), "infos": [info, short]}]
     c["routes"] = {"boat": [{"to_place_id": "truowa", "fare": 20}]}
     c["returns"] = {("boat", "truowa"): True, ("boat", "julo"): True, ("boat", "nowhere"): True}
     c["gives"].append({"give_kind_id": "boat-stop", "detail": "raft-masters at the landing"})
@@ -627,6 +629,8 @@ def boat_ctx(what=None):
         info["conditions"].pop(0)
     elif what == "wrong_marker":
         props[0]["value"] = julo
+    elif what == "no_short_line":   # the ride's line alone: a player short of the fare sees no choice
+        d["topics"][0]["infos"].remove(short)
     elif what == "no_fragment":
         info["fragment"] = None
     elif what == "no_boatman":
@@ -701,7 +705,7 @@ def test_a_route_to_a_place_with_no_arrival_point_waits_and_passes():
 
 
 @pytest.mark.parametrize("what", ["no_destination", "no_script", "wrong_fare", "no_gold_condition", "no_faction_condition",
-                                  "wrong_marker", "no_fragment", "no_boatman", "no_route", "no_arrival_here"])
+                                  "wrong_marker", "no_fragment", "no_boatman", "no_route", "no_arrival_here", "no_short_line"])
 def test_a_broken_boat_stop_fails_services(what):
     got = C.run(boat_ctx(what))["services"]
     assert any("boat-stop" in x for x in got), (what, got)
@@ -1063,3 +1067,27 @@ def test_a_critter_spawner_not_on_the_rain_copy_fails(tmp_path):
     assert any("t.bees" in f for f in C.check_wildlife(c))
     c["plan"]["refs"][-1]["base"] = "ArgoniaNewWorld.esm:021D00"
     assert not any("t.bees" in f for f in C.check_wildlife(c))
+
+
+def test_every_operator_says_the_fare_short_line_in_their_own_words():
+    """Each travel operator of a drafted place has a fare-short line of their own; no two alike, each names the fare,
+    none joins two clauses by a comma and "and" (owner, chat, 2026-12-07)."""
+    from tools.places import build as Bd
+    lines = Bd.fare_short_lines()
+    assert not Bd.fare_short_problems(lines)
+    for pf in Path(Bd.PLACES).glob("*/people.jsonl"):
+        if "@" in pf.parent.name:
+            continue
+        for l in pf.read_text().splitlines():
+            r = json.loads(l)
+            if any(s.get("kind", "").endswith("-stop") for s in r.get("services") or []):
+                assert r["id"] in lines, (pf.parent.name, r.get("name"))
+
+
+def test_fare_short_problems_fail_a_shared_or_comma_and_line():
+    from tools.places import build as Bd
+    got = Bd.fare_short_problems({"a": "{fare} gold. Come back when you have it.", "b": "{fare} gold! Come back when you have it",
+                                  "c": "That is {fare} gold, and you do not have it.", "d": "No coin, no ride."})
+    assert any("b: says the same" in x for x in got)
+    assert any("c: two clauses" in x for x in got)
+    assert any("d: the fare-short line does not name the fare" in x for x in got)

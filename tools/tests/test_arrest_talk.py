@@ -43,3 +43,12 @@ def test_the_check_reads_skyrims_routes():
     assert set(check.STOCK_GUARD_VOICES) == {"MaleGuard", "MaleNordCommander", "FemaleNord"}
     assert check.STOCK_GUARD_FACTION not in people.GUARD_TALK.values()
     assert Path(people.__file__).read_text().count("STOCK_GUARD_DIALOGUE") == 1   # named, never given to a guard
+
+
+@pytest.mark.parametrize("law", ["native", "foreign"])
+def test_never_mind_promises_no_pardon(law):
+    """The never-mind line runs vanilla's fragment, which clears no bounty: its words let the player go and say the
+    debt is still owed, never that it is let pass or forgotten."""
+    for s in ([WORDS[law]["never_mind"]] if isinstance(WORDS[law]["never_mind"], str) else WORDS[law]["never_mind"]):
+        assert not re.search(r"let it (pass|go)|pardon|forget|forgiven|settled|closed", s, re.I), s
+        assert re.search(r"still", s, re.I), s

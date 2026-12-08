@@ -354,6 +354,12 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 - Guards are not named: "It's actually surprisingly confusing having them have names rather than being called
   just 'guard'" (#118, 2026-12-02). A guard is "Guard"; who else is left unnamed follows Skyrim's own practice,
   measured.
+- Everyone is named but a short list, guards among them: "It's actually surprisingly confusing having them have names
+  rather than being called just 'guard'" (#118, 2026-12-02); "There was a small list that shouldn't, guards among them,
+  not a small list that should. This may be more named people than Skyrim, that's fine" (OR 2026-12-07). A guard is
+  shown as "<Place> Guard" in a town or city, as Skyrim's "Whiterun Guard", and by who they are at a camp or
+  outpost ("Unbound Guard", OR 2026-12-07); a guard who
+  leads the watch and anyone a quest names keep their names.
 - Dialogue is unvoiced text, Morrowind-like in structure and style; lines read as if they were Morrowind's,
   adapted to Black Marsh (OR, "The game" and "Writing").
 - Everyone the player can walk up to talks, with a light backstory grounded in their place, trade and spot, their
@@ -515,6 +521,8 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   code checker is fine for very basic things but most stuff needs an agent." Cheap `reader` agents, never the
   writer, read every sentence against these rules; the linter catches only the very basic things; the Opus writer
   rewrites each flagged section whole (the text-review skill).
+- **No ", and" joining two clauses** (comma + and; style guide 1.2, which has long carried it; owner, chat, 2026-12-07): "'That is 25 gold, and you do not have it' breaks the 'overuse of comma + and' rule (that should be in the writing rules)." Two clauses joined by a comma and "and" are split into two sentences or recast (lint_prose's comma-and).
+- **A line many people say is said differently by each** (owner, chat, 2026-12-07): "Different rootworm operators should have slight variants ... Don't reuse any specifically, and the more idiomatic ones must only be used once ... The point is, have a variety". A stock line of a service (a fare the player cannot pay) is written per person in that person's voice. No two say it alike, and an idiomatic turn is used by one person only; his own examples may each be used once, word for word; a figure goes where a speaker would put it, never inside a set phrase ("No gold, no raft. The fare is 25 gold.", OR 2026-12-07) ("You can use my fare short examples word for word once each where appropriate.").
 - **These rules are for every text a person reads** (owner, #108, 2026-11-30): artefacts, plans, research documents
   and issue posts as well as in-game text. They are followed while writing, by the lead and every sub-agent; a
   document is not given a full check and review pass.

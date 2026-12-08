@@ -217,14 +217,14 @@ Read the band's `about` in the scale and choose the one that describes the perso
 4. No canon name, no name the lore files carry, no name on the never-reuse list, no name another place, the
    story's roster or a quest record gives (but the one a quest record gives the person the row casts), no name of a talker of BM&V (Black Marsh & Valenwood, the source mod),
    and nothing Nordic (decision 0006).
-5. Every person gets a name here, but the game shows some by a generic name: every guard as plain "Guard" (the
-   owner's rule: a place's guards are not told apart by name; only a watch with a name of its own, a weir's
-   "Weir-Watcher", sets the source's `guard_name`), and the crowd of a work camp with no trade of their own (the
-   lookups' `generic_people` rules: a weir's wardens, a reed gang's cutters). A guard who leads the watch says so in
-   the trade and keeps the name, and so does anyone a quest casts; everyone with a trade or service, a household's
-   head, children and leaders are named. Keep the generic crowd to a quarter of a place's people who are not
-   guards. The rule is `identities.shown_name`; the place build writes the shown name. A new crowd kind is a row of
-   `generic_people`, not a name left out.
+5. Every person gets a name, and the game shows it, but for the owner's short list: guards. In a town or city a
+   guard is shown as "<Place> Guard", as Skyrim shows "Whiterun Guard". At a camp, an outpost or anything smaller,
+   a guard is shown by who they are, as Skyrim shows "Bandit" or "Forsworn": the source's `guard_name` gives it from
+   the place record ("Unbound Guard" at Karsh-Naal Camp, a weir's "Weir-Watcher"); a town's watch with a name of its
+   own sets it too. A guard who leads the watch says so in the trade and keeps the
+   name, as does anyone a quest casts. Nobody else is shown by a generic name: a kind joins the list (a rule of the
+   lookups' `generic_people`) only with the owner's words for it. The rule is `identities.shown_name`; the place
+   build writes the shown name; `tools/tests/test_generic_names.py` fails anyone else shown generically.
 
 ## 5. Write each backstory
 

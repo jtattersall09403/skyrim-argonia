@@ -141,7 +141,7 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
     look_cfg, look_parts = looks.load(), looks.load_parts()
     src_rows = looks.PEOPLE / f"{pid}.json"
     look_rows = {r["id"]: r for r in json.loads(src_rows.read_text())["people"]} if src_rows.exists() else {}
-    # the name the game shows: a guard, a weir's watcher, a gang's cutter by their generic name (identities.shown_name)
+    # the name the game shows: everyone's own, a guard's the place's guard name (identities.shown_name)
     from tools.places import identities
     shown = {i: identities.shown_name(pid, r) for i, r in identities.read(pid).items() if r.get("name")}
     # every face of the place drawn together, so no two read alike at walking distance (looks.place_looks)

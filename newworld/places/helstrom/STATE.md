@@ -66,7 +66,7 @@
 - Owed, discs of the wrong trade: "General trader" at the Offering House, Carvers' Hall, Smokehouse, Feather
   Exchange and Trappers' Hut; each wants the disc of its own trade (the Trappers' Hut may take the hide banner).
 - Door names on the local map: every one of the 52 rooms with a way in from outside has one load door, none hidden
-  from the map, and each shows its room's name. The two rooms reached from inside (Council Strongroom, Ruusa-Wan's
+  from the map. Each shows its room's name. The two rooms reached from inside (Council Strongroom, Ruusa-Wan's
   House behind the Market Cave) show theirs on the inner door.
 - Owed, door names that disagree with design.md's names on the door: "Helstrom Xanmeer" should read "The Xanmeer";
   "Market Cave", "Tree-Minders' Hall" and "Boatmen's Lodge" should read "The Market Cave", "The Tree-Minders' Hall"

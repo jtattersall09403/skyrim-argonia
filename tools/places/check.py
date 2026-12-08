@@ -1576,6 +1576,14 @@ def travel_problems(ctx: dict, m: dict, facts: dict, npcs: list[dict], mode: str
             fr = i.get("fragment") or {}
             if fr.get("file") != BOAT_SCRIPT or fr.get("on_end") != "Fragment_0":
                 bad.append(f"{dest}: fragment {fr} is not {BOAT_SCRIPT} OnEnd Fragment_0")
+            # the choice is always there to take: its topic has a line after the ride with no gold condition, the
+            # fare told to a player short of it, as each of vanilla's carriage destinations has
+            topic = next((t for t in dump.get("topics") or [] if any(x is i for x in t.get("infos") or [])), {})
+            rest = (topic.get("infos") or [])[(topic.get("infos") or []).index(i) + 1:] if topic else []
+            if not any(not any(c.get("fn") in ("GetGold", "GetItemCount") for c in x.get("conditions") or [])
+                       and not x.get("scripts") for x in rest):
+                bad.append(f"{dest}: a player short of {fare} gold gets no answer (no line after the ride without "
+                           f"a gold condition): the choice vanishes and the talk ends")
         if not bad:
             if not BOAT_PEX.exists():
                 WARNINGS.append(f"{BOAT_PEX} is not compiled: the travel lines do nothing in game until it is")

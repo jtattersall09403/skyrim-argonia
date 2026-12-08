@@ -61,9 +61,9 @@ def person_rows(place_id: str, places: Path = PLACES) -> list[dict]:
 
 
 def shown_name(place_id: str, person: dict, places: Path = PLACES) -> str:
-    """The name the game shows for a person: their own, or the generic name the lookups' `generic_people` rules give
-    (a guard as plain "Guard", a weir's watcher, a cutter of a reed gang), as Skyrim shows its guards and crowd. A
-    cast person (a quest names them) and one whose trade says they lead keep their own name."""
+    """The name the game shows for a person: their own, as everyone is named, but for the short list the owner leaves
+    unnamed (the lookups' `generic_people` rules: guards), shown by the place's guard name as Skyrim shows "Whiterun
+    Guard". A cast person (a quest names them) and one whose trade says they lead keep their own name."""
     from tools.places import variant
     look = json.loads((places.parent / "sources" / "people" / "lookups.json").read_text()).get("generic_people") or {}
     trade = (person.get("trade") or "").lower()
@@ -73,17 +73,31 @@ def shown_name(place_id: str, person: dict, places: Path = PLACES) -> str:
         if r.get("places") and variant.record_id(place_id) not in r["places"]:
             continue
         if ("role" in r and person.get("role") == r["role"]) or ("trade" in r and trade.startswith(r["trade"])):
-            return r["name"].replace("{guard}", guard_name(place_id, places))
+            g = guard_name(place_id, places)
+            return person["name"] if g is None else r["name"].replace("{guard}", g)
     return person["name"]
 
 
-def guard_name(place_id: str, places: Path = PLACES) -> str:
-    """A place's guards' shown name: its people source's guard_name where the watch has its own, else plain "Guard"."""
+TOWN_KINDS = ("city", "town")   # a hold's guards are its town's ("Whiterun Guard"); a camp's are who they are ("Bandit")
+
+
+def guard_name(place_id: str, places: Path = PLACES) -> str | None:
+    """A place's guards' shown name, as Skyrim shows them: in a town or city the place's name and "Guard" ("Whiterun
+    Guard"), unless its people source gives the watch a name of its own (`guard_name`); at a camp, an outpost or
+    anything smaller, who they are, from the people source's `guard_name` ("Unbound Guard", "Weir-Watcher"), as Skyrim
+    shows "Bandit" or "Forsworn". None where a small place's source gives none (identities check reports it)."""
     src = source(place_id, places)
     g = json.loads(src.read_text()).get("guard_name") if src.exists() else None
     if g:
         return g
-    return "Guard"
+    db = ROOT / "newworld" / "story" / "data" / "db" / "place.jsonl"
+    from tools.places import variant
+    pid = variant.record_id(place_id)
+    for line in (db.read_text().splitlines() if db.exists() else []):
+        r = json.loads(line)
+        if r.get("id") == pid and r.get("name") and r.get("place_kind_id") in TOWN_KINDS:
+            return f"{r['name']} Guard"
+    return None
 
 
 def read(place_id: str, places: Path = PLACES) -> dict[str, dict]:

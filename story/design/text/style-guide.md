@@ -122,7 +122,7 @@ Decision 0043 confirms it. It is also the cheapest to reverse: the text catalogu
 | Exclamation marks | one per scene, must be earned | Divayth Fyr may have four in a row; nobody else gets one. |
 | Semicolons | books yes, dialogue almost never | The clearest single dialogue/prose divider Morrowind has. |
 | Oxford comma | leave it out unless it is needed to clear up confusion | British English convention |
-| Constructions with a comma followed by 'and' | Avoid. Phrase differently. | British English convention. e.g. don't write constructions like e.g. "this name is important, and nobody will tell you why", or "the answer is wrong, and it changes the picture in an interesting way" |
+| Constructions with a comma followed by 'and' (", and"; comma + and; two clauses joined by a comma and "and") | Avoid. Split into two sentences or phrase differently (lint_prose's comma-and). | British English convention. e.g. don't write constructions like e.g. "this name is important, and nobody will tell you why", or "the answer is wrong, and it changes the picture in an interesting way" |
 
 ### 1.3 Capitalisation of in-world terms
 

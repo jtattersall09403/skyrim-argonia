@@ -44,6 +44,7 @@ The guard's challenge is our own arrest dialogue (ArgoniaPlaces/Build/CrimeTalk.
 | Pay | The bounty in gold, as in vanilla | The fine, as in vanilla |
 | Serve | **The Owing**: days of work in the place, no cell | Vanilla jail: the cell, the bed or a lock to pick |
 | Resist | The guards fight to the death and take no surrender | Vanilla: the guards attack, and a yield is taken |
+| Never mind | The guard lets the player go and says the Owing is still owed; the bounty stays, as vanilla's never-mind line clears nothing | The same, with the fine |
 
 ## The Owing: the game's jail with no cell
 

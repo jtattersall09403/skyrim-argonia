@@ -264,7 +264,9 @@ def _make_code_key() -> str:
     world = ROOT / "tools" / "newworld" / "world"  # the road rule and the ground's road sets the paths are painted by
     for p in sorted([Path(__file__), Path(__file__).with_name("people.py"), Path(__file__).with_name("carrynav.py"),
                      Path(__file__).with_name("arrest_talk.json"), Path(__file__).parent / "draft" / "srcnav.py", world / "roadpaint.py", world / "texture.py",
-                     world / "groundtex.py", ROOT / "newworld" / "sources" / "ground_textures.json"]
+                     world / "groundtex.py", ROOT / "newworld" / "sources" / "ground_textures.json",
+                     ROOT / "newworld" / "sources" / "travel" / "fare_short.json",
+                     Path(__file__).with_name("identities.py"), ROOT / "newworld" / "sources" / "people" / "lookups.json"]
                     + list(TOOL_PROJ.glob("*.cs"))):
         if p.exists():
             h.update(p.name.encode() + (_build_src() if p == Path(__file__) else p.read_bytes()))
@@ -338,6 +340,9 @@ def place_key(pdir: Path, world_key: str, legacy: bool = False, code: str | None
     from tools.places.stock import plan as stockplan
     h = hashlib.sha256((world_key + (code or code_key()) + stockplan.key(pdir.name)).encode())
     h.update(travel_part(pdir.name).encode())  # the network's part in the place
+    people_src = pdir.parent.parent / "sources" / "people" / f"{pdir.name.split('@')[0]}.json"
+    if people_src.exists():   # who each person is and the names the game shows (identities.shown_name)
+        h.update(hashlib.sha256(people_src.read_bytes()).hexdigest().encode())
     if once is not None:   # the files the build no longer reads, as the plan read them (its files.json)
         files = dict(sorted({**built_files(pdir), **once}.items()))
     else:
@@ -2662,6 +2667,9 @@ TRAVEL = {  # vanilla's carriage (Skyrim.esm DialogueCarriageSystem), measured: 
     # topics; each destination's INFO gates on the player's gold and runs a fragment that takes the fare and
     # fast-travels (Game.FastTravel, which works with map travel off, as the carriages do in Survival). One compiled
     # script (papyrus/TIF_ARG_BoatTravel.psc) serves every line of every mode; its properties are set per INFO.
+    # Each destination's topic has a second line after the ride, with no gold condition, as each of vanilla's
+    # carriage destinations does: the player short of the fare is told it, so the choice is always there to take.
+    # Its words are the operator's own (FARE_SHORT).
     "script": "TIF_ARG_BoatTravel", "gold": "Skyrim.esm:00000F", "quest_name": "Passage",
     "lines": {
         "boat": {"hub": "I need passage.", "hub_reply": "Where to? Say the name.",
@@ -2672,6 +2680,31 @@ TRAVEL = {  # vanilla's carriage (Skyrim.esm DialogueCarriageSystem), measured: 
                      "prompt": "To the tree at {name} ({fare} gold).", "reply": "{name}. Breathe out. Do not fight it."},
     },
 }
+
+
+FARE_SHORT = ROOT / "newworld" / "sources" / "travel" / "fare_short.json"
+COMMA_AND = re.compile(r"(?i)\w,\s+and\s+(?:I|you|he|she|it|we|they|the|this|that|there|nobody|no one|her|his|its|their|my|your)\b")
+
+
+def fare_short_lines(path: Path = FARE_SHORT) -> dict[str, str]:
+    """Each travel operator's own words to a player short of the fare, by person id ({fare} the route's fare)."""
+    return json.loads(path.read_text())["lines"] if path.exists() else {}
+
+
+def fare_short_problems(lines: dict[str, str]) -> list[str]:
+    """Every operator says it differently: no two lines alike, each names the fare, none joins two clauses by a comma
+    and "and" (owner, chat, 2026-12-07)."""
+    out, seen = [], {}
+    for who, line in lines.items():
+        if "{fare}" not in line:
+            out.append(f"{who}: the fare-short line does not name the fare ({{fare}})")
+        if COMMA_AND.search(line):
+            out.append(f"{who}: two clauses joined by a comma and \"and\": {line!r}")
+        key = re.sub(r"\W+", " ", line.lower()).strip()
+        if key in seen:
+            out.append(f"{who}: says the same fare-short line as {seen[key]}: {line!r}")
+        seen.setdefault(key, who)
+    return out
 
 
 def arrival(dest: str, markers: dict) -> str | None:
@@ -2765,6 +2798,10 @@ def plan_travel(P: dict, people: dict, ids: Ids, facts: dict) -> tuple[list[dict
         for n in ops:
             who = n["id"]
             e = ppl._edid(who)
+            short = fare_short_lines().get(who)
+            if short is None:
+                problem(f"travel: {who} has no fare-short line of their own in {FARE_SHORT.relative_to(ROOT)}")
+                continue
             key = f"{mode}:{who}" if mode != "boat" else who   # a boatman's keys stand from before the other modes
             hub = {"topic": ids(f"dial:boat:{key}"), "info": ids(f"info:boat:{key}"), "edid": f"ANP_{pid}_{mode.title()}_{e}_Hub",
                    "prompt": words["hub"], "reply": words["hub_reply"]}
@@ -2787,7 +2824,9 @@ def plan_travel(P: dict, people: dict, ids: Ids, facts: dict) -> tuple[list[dict
                               "topic": ids(f"dial:boat:{key}:{did}"), "info": ids(f"info:boat:{key}:{did}"),
                               "edid": f"ANP_{pid}_{mode.title()}_{e}_{ppl._edid(did)}",
                               "prompt": words["prompt"].format(name=names[did], fare=r["fare"]),
-                              "reply": words["reply"].format(name=names[did])})
+                              "reply": words["reply"].format(name=names[did]),
+                              "short_info": ids(f"info:boat:{key}:{did}:short"),
+                              "short": short.format(fare=r["fare"])})
             if not dests:   # every ride of this stop waits on its far end: no line until one is offered
                 continue
             out["boatmen"].append({"who": who, "mode": mode, "npc": n["fk"], "faction": n["travel"][mode],

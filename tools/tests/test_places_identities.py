@@ -138,5 +138,5 @@ def test_a_name_is_checked_against_every_other_places_people(tmp_path):
                       _row("x.g", "Uxal-Dee", "lodger", trade="the city levy")])
     given = identities.names_given("x", tmp_path / "places")
     assert given == {"meshu-ka": "the name of y.a (y)"}
-    bad = identities.check("x", tmp_path / "places", resolve=lambda c: c == "lore.md", names=(set(), given))
-    assert bad == ["x.a: 'Meshu-Ka' is already the name of y.a (y)"]
+    bad = identities.check("x", tmp_path / "places", resolve=lambda c: c == "lore.md", names=(set(), given), story={})
+    assert bad == ["x.a: 'Meshu-Ka' is already the name of y.a (y)"]   # the story's own people are no part of this fixture

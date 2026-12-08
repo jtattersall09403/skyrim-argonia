@@ -170,8 +170,10 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
   water's edge or on a deck over it, a coach's at the gate on the major road, a rootworm's where the story places
   its stop. The thing the handler works at carries `stop` (the give kind); the `people` stage sets the work and
   hours there. Destinations and fares are the travel network's (`docs/design/travel-network.md`): every route is a
-  pair, so the operator here sends the player back for the same fare by which the player came, and a ride is offered
-  only once its far end's operator is drafted (until then the build lists it as waiting).
+  pair, so the operator here sends the player back for the same fare by which the player came. A ride is offered
+  only once its far end's operator is drafted; until then the build lists it as waiting. Each operator has a
+  fare-short line of their own in `newworld/sources/travel/fare_short.json` (what they say to a player short of the
+  fare, `{fare}` in it), written in their voice by dialogue-write; no two operators say it alike.
 - A stop has its arrival ref, where a ride from elsewhere comes up: an XMarkerHeading (`Skyrim.esm:000034`) in the
   exterior with the id `<place>.ARRIVAL<MODE>` (`helstrom.ARRIVALROOTWORM`), on the walking mesh a few steps from
   the operator's work spot, facing the way a rider walks on into the place. Every line to the place lands there, as
@@ -266,11 +268,14 @@ of the mod their base came from.
 
 The sentence follows `place_law` (`docs/design/law.md`); the `jail` stage builds it (`draft jail <place_id>`) once the walks and doors stand.
 
+- A guard's shown name is place-people's (step 5): "<Place> Guard" in a town or city, who they are at anything smaller.
 - Guards hear only our arrest talk: in IsGuardFaction and, where the place has a sentence, our guard talk faction of
   its law (`GUARD_TALK` in `tools/places/people.py`), whose quest says our challenge, shouts, pay, the Owing or the
   cell, and resist in the place's law (`tools/places/arrest_talk.json`, written by dialogue-write); never Skyrim's
   GuardDialogueFaction (its lines name the Jarl and the hold) nor a GuardVoiceTypes voice (MaleGuard,
   MaleNordCommander, FemaleNord: Skyrim's guard chatter). The build's `jail` check fails a guard either way.
+- Only pay, the Owing or the cell, persuade and bribe clear a bounty, each by its vanilla fragment. The never-mind
+  answer clears nothing, as Skyrim's: its words let the player go and say the debt is still owed, never a pardon.
 - No law: no sentence; guards speak no arrest lines.
 - A foreign law jails, in the copied room holding the jail kit; the tools place the prisoner's bed, the jail marker,
   the release point and the two evidence chests. Look at the cell (`look at`).

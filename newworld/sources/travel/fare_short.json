@@ -1,0 +1,8 @@
+{
+ "_about": "What each travel operator says to a player short of the fare, in that person's own voice ({fare} is the route's fare). Every operator has a line of their own: no two alike, an idiomatic turn used by one operator only, never two clauses joined by a comma and \"and\", the number said as people say it (\"No gold, no raft. The fare is 25 gold.\"); each of the owner's three examples may be used once, word for word (owner, chat, 2026-12-07). Read by tools/places/build.py plan_travel; checked by fare_short_problems.",
+ "lines": {
+  "helstrom.C2855503QH3SHVRJDJSG1E9MKM": "{fare} gold for the ride, stranger. Come back with the coin in your hand.",
+  "helstrom.YFMTJK20VGQ52AK51GM46YJQYR": "No gold, no raft. The fare is {fare} gold. The bank path costs nothing, if your feet are good.",
+  "jal-veesa.2W0S9FR08886SKP3HS2VPP27C9": "The fare is {fare} drakes. Come back when you can afford it."
+ }
+}

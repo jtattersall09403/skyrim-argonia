@@ -93,7 +93,14 @@ static class Boat
                     ad.Scripts.AddRange(vm.Scripts);
                     ad.ScriptFragments = new ScriptFragments { FileName = script, OnEnd = new ScriptFragment { ScriptName = script, FragmentName = "Fragment_0" } };
                     info.VirtualMachineAdapter = ad;
-                    Topic(d, Str(d, "prompt"), info, 50);
+                    info.Flags = new DialogResponseFlags { Flags = DialogResponses.Flag.Goodbye };   // as vanilla's ride line
+                    var topic = Topic(d, Str(d, "prompt"), info, 50);
+                    if (d.TryGetProperty("short_info", out var si))
+                    {   // after the ride, with no gold condition (vanilla's carriage destinations' second line): the
+                        // choice always shows, and a player short of the fare is told it
+                        var shortInfo = Info(ctx, si.GetString()!, Str(d, "prompt"), Str(d, "short"), faction, null);
+                        topic.Responses.Add(shortInfo);
+                    }
                     hubInfo.LinkTo.Add(new FormLink<IDialogTopicGetter>(C.Fk(Str(d, "topic"))));
                 }
             }
