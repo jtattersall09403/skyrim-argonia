@@ -46,3 +46,43 @@ def test_a_draft_fault_already_red_on_main_does_not_block(monkeypatch, capsys):
     seen["lane"] = {"FAIL a"}
     assert L.draft_check("p", "origin/main")                # a was red on main already
     assert "already red on main" in capsys.readouterr().out
+
+
+def test_a_green_gate_survives_a_rebase_over_ledger_rows_and_other_places_tools(tmp_path, monkeypatch):
+    """2026-12-08: place-doors' green stamp was voided after a rebase that merged other lanes' rows into the ledgers
+    and others' changes to tools/places; the whole lane check ran again and timed out. No place lane landed for hours."""
+    monkeypatch.setattr(G, "REPO", tmp_path)
+    (tmp_path / "newworld/places/p").mkdir(parents=True); (tmp_path / "tools/places").mkdir(parents=True)
+    (tmp_path / ".gitattributes").write_text("docs/led.jsonl merge=union\n")
+    (tmp_path / "docs").mkdir(); (tmp_path / "docs/led.jsonl").write_text("r0\n")
+    (tmp_path / "newworld/places/p/place.json").write_text("{}\n")
+    (tmp_path / "newworld/places/p/people.jsonl").write_text("a\n")
+    (tmp_path / "tools/places/t.py").write_text("x = 1\n")
+    git(tmp_path, "init", "-q", "-b", "main"); git(tmp_path, "add", "-A"); git(tmp_path, "commit", "-qm", "b")
+    git(tmp_path, "branch", "base"); git(tmp_path, "checkout", "-qb", "lane")
+    (tmp_path / "newworld/places/p/people.jsonl").write_text("a\nb\n")
+    (tmp_path / "docs/led.jsonl").write_text("r0\nmine\n")
+    git(tmp_path, "commit", "-qam", "lane")
+    paths = ["newworld/places/p/people.jsonl", "docs/led.jsonl"]
+    G.stamp_path().write_text(json.dumps({"patch": G.patch_id("base"), "main": git(tmp_path, "rev-parse", "base").strip(),
+                                          "inputs": G.inputs_of(paths, []), "at": "now"}))
+    git(tmp_path, "checkout", "-q", "base")
+    (tmp_path / "docs/led.jsonl").write_text("r0\ntheirs\n"); (tmp_path / "tools/places/t.py").write_text("x = 2\n")
+    git(tmp_path, "commit", "-qam", "another lane"); git(tmp_path, "checkout", "-q", "lane")
+    subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t", "rebase", "-q", "base"],
+                   capture_output=True, env={"PATH": "/usr/bin:/bin", "HOME": str(tmp_path)})
+    assert G.holds("base"), G.carry("base")
+
+
+def test_the_draft_checks_key_is_the_place_and_the_place_tools_not_all_of_tools(tmp_path, monkeypatch):
+    monkeypatch.setattr(G, "REPO", tmp_path)
+    for d in ("newworld/places/p", "tools/places", "tools/other"):
+        (tmp_path / d).mkdir(parents=True)
+    (tmp_path / "newworld/places/p/people.jsonl").write_text("a\n")
+    (tmp_path / "tools/places/t.py").write_text("x = 1\n"); (tmp_path / "tools/other/o.py").write_text("y = 1\n")
+    git(tmp_path, "init", "-q", "-b", "main"); git(tmp_path, "add", "-A"); git(tmp_path, "commit", "-qm", "b")
+    k = G._draft_key("p", tmp_path)
+    (tmp_path / "tools/other/o.py").write_text("y = 2\n"); git(tmp_path, "commit", "-qam", "elsewhere in tools")
+    assert G._draft_key("p", tmp_path) == k
+    (tmp_path / "tools/places/t.py").write_text("x = 2\n"); git(tmp_path, "commit", "-qam", "the place tools")
+    assert G._draft_key("p", tmp_path) != k

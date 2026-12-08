@@ -127,17 +127,31 @@ def _git(*a: str) -> str:
     return subprocess.run(["git", "-C", str(REPO), *a], capture_output=True, text=True).stdout.strip()
 
 
+def ledgers() -> list[str]:
+    """The append-only ledgers git merges by line or by row (.gitattributes merge=union or merge=jsonl-id)."""
+    try:
+        lines = (REPO / ".gitattributes").read_text().splitlines()
+    except OSError:
+        return []
+    return [ln.split()[0] for ln in lines if len(ln.split()) > 1 and ln.split()[1] in ("merge=union", "merge=jsonl-id")]
+
+
 def patch_id(base: str) -> str:
-    """The lane's own change, by content: the same after a rebase that moved nothing of its own."""
-    diff = subprocess.run(["git", "-C", str(REPO), "diff", f"{base}...HEAD"], capture_output=True).stdout
+    """The lane's own change, by content: the same after a rebase that moved nothing of its own. The ledgers are left
+    out: a rebase merges other lanes' rows into them by line, which changes their diff but nothing the lane did
+    (2026-12-08: lanes' green stamps voided this way, the whole lane check run again and timed out)."""
+    ex = [f":(exclude,glob){g}" for g in ledgers()]
+    diff = subprocess.run(["git", "-C", str(REPO), "diff", f"{base}...HEAD", "--", ".", *ex], capture_output=True).stdout
     return subprocess.run(["git", "patch-id", "--stable"], input=diff, capture_output=True).stdout.decode().split(" ")[0]
 
 
 def inputs_of(paths: list[str], tests: list[str]) -> list[str]:
     """What the gate's verdict read (paths or folder prefixes): the changed files, the tests run, the guard and the
     gate, and for a changed place the place tools its draft check runs."""
+    # a changed place's own files are inputs; the place tools are not: another lane's change to them is judged on main
+    # after it lands (main_check), never by voiding this lane's green check
     return sorted({*paths, *tests, "tooling/guards/", "tooling/land_gate.py", "Makefile",
-                   *(["tools/places/"] if places_of(paths) else []), *(["skse/"] if any(p.startswith("skse/") for p in paths) else [])})
+                   *(["skse/"] if any(p.startswith("skse/") for p in paths) else [])})
 
 
 def stamp_path() -> Path:
@@ -157,8 +171,10 @@ def carry(base: str) -> tuple[list[str] | None, str]:
     if st.get("patch") != patch_id(base):
         return None, "the lane's own change differs from what the lane check passed"
     moved = [f for f in _git("diff", "--name-only", f"{st['main']}..{base}").split("\n") if f]
+    import fnmatch
+    led = ledgers()   # a ledger's rows merge by line: other lanes' rows in it change nothing this lane's check judged
     hit = sorted(f for f in moved if any(f == i or (i.endswith("/") and f.startswith(i)) for i in st["inputs"])
-                 and (REPO / f).is_file())
+                 and (REPO / f).is_file() and not any(fnmatch.fnmatch(f, g) for g in led))
     if not hit:
         return [], f"main brought in {len(moved)} file(s), none the lane check read"
     return hit, f"main brought in {len(hit)} file(s) the lane check read: {', '.join(hit[:4])}"
@@ -214,10 +230,13 @@ def _draft_key(pid: str, cwd: Path) -> str:
     import hashlib
     g = lambda *a: subprocess.run(["git", "-C", str(cwd), *a], capture_output=True, text=True).stdout
     h = hashlib.sha256()
-    for part in (g("rev-parse", f"HEAD:newworld/places/{pid}"), g("rev-parse", "HEAD:tools"),
+    # the place tools by content, never all of tools/: a landing anywhere in tools/ changed the key, and no result
+    # was ever reused (2026-12-08: twelve keys, no hit)
+    code = ("tools/places", "tools/__init__.py")
+    for part in (g("rev-parse", f"HEAD:newworld/places/{pid}"), *(g("rev-parse", f"HEAD:{c}") for c in code),
                  g("rev-parse", "HEAD:newworld/places/rulings.jsonl"),
-                 g("diff", "HEAD", "--", f"newworld/places/{pid}", "tools", "newworld/places/rulings.jsonl"),
-                 g("ls-files", "--others", "--exclude-standard", "--", f"newworld/places/{pid}", "tools")):
+                 g("diff", "HEAD", "--", f"newworld/places/{pid}", *code, "newworld/places/rulings.jsonl"),
+                 g("ls-files", "--others", "--exclude-standard", "--", f"newworld/places/{pid}", *code)):
         h.update(part.encode())
     return f"{pid}-{h.hexdigest()[:16]}"
 
