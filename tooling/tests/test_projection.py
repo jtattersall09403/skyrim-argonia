@@ -538,3 +538,21 @@ def test_the_chart_point_equals_the_boards_columns_on_the_live_ledgers():
     last = max(P.ts(r["at"]) for r in inp["marks"])
     for t in (inp["first"] + 3600, inp["first"] + 86400, last):
         _same_count(inp["faults"], inp["items"], inp["pits"], inp["marks"], t)
+
+
+def test_a_card_reopened_by_a_walk_and_cured_again_is_fixed_and_waiting():
+    """2026-12-08 at b221b130f: ask:guards-no-jarl, landed 12-06, seen 12-07, reopened by a walk 12-07, cured again
+    and its landed step marked done 12-08, stayed "being worked on": only the step's first done time was read."""
+    t = NOW
+    pits = [{"id": f"ask:g:{s}", "what": s, "category": "ask", "added": t - 500, "check": s != "landed",
+             "needs": ["ask:g:landed"] if s != "landed" else [], "faults": {}, "card": "ask:g", "title": "Guards",
+             "where": "your ask", "done": {"landed": t - 400, "deployed": t - 300, "seen": None}[s]}
+            for s in ("landed", "deployed", "seen")]
+    marks = [{"item": "ask:g:landed", "state": "done", "evidence": "a", "at": _iso(t - 400)},
+             {"item": "ask:g:deployed", "state": "done", "evidence": "b", "at": _iso(t - 300)},
+             {"item": "ask:g:seen", "state": "done", "evidence": "c", "at": _iso(t - 200)},
+             {"item": "ask:g:seen", "state": "open", "evidence": "reopened: the walk heard the old line", "at": _iso(t - 100)}]
+    card = lambda: next(c for c in P.board(t, [], [], pits, marks) if c["id"] == "ask:g")   # noqa: E731
+    assert card()["state"] == "doing"
+    marks.append({"item": "ask:g:landed", "state": "done", "evidence": "5fe25bd47", "at": _iso(t - 10)})
+    assert card()["state"] == "queued"

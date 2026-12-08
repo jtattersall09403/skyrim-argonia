@@ -1092,7 +1092,12 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
         s0 = steps[0]
         title, where = s0.get("title") or s0.get("what", cid), s0.get("where", "")
         verdict, vwhy = last_verdict(steps, mine, faults, t)
-        fixes = [i["done"] for i in steps if i["done"] and i["done"] <= t and not i.get("check")]
+        # a fix step's every done mark counts, never only its first: a card reopened by a walk and cured again is marked
+        # done again on the same step, and that newer fix is what moves it on (2026-12-08: two asks cured in 5fe25bd47
+        # stayed "being worked on" because only the first fix, before the reopening, was read)
+        fix_ids = {i.get("id") for i in steps if not i.get("check")}
+        fixes = [i["done"] for i in steps if i["done"] and i["done"] <= t and not i.get("check")] + \
+            [ts(r["at"]) for r in mine if r.get("item") in fix_ids and r.get("state") == "done"]
         if done:
             ev = next((r.get("evidence", "") for r in reversed(mine) if r.get("state") == "done"), "")
             card(cid, title, where, s0["category"], "done", seen_line(ev),
