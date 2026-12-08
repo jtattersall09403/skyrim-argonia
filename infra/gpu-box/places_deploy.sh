@@ -35,7 +35,14 @@ seal_key=""
 for a in "$@"; do case "$a" in --dry-run) dry=1 ;; --quests-only) echo "places deploy: --quests-only is retired (it copied a build no checked game files held): run --preflight, then update the play machine with its checked game files" >&2; exit 2 ;; --preflight) preflight=1 ;; --seal=*) seal_key=${a#--seal=} ;; *) sed -n '2,17p' "$0"; exit 2 ;; esac; done
 # each step's time, as deploy.sh prints its "== N s" lines
 mark_t=$SECONDS; mark() { echo "== $1: $(( SECONDS - mark_t )) s"; mark_t=$SECONDS; }
-step_t=$SECONDS; step() { echo "-- $1: $(( SECONDS - step_t )) s, at $(date +%T)"; step_t=$SECONDS; }   # each part of a mark, timed
+# each part of a mark, timed: its own work apart from its waits for memory, and each heavy job's peak and charge
+# (heavy_lock writes ARGONIA_HEAVY_STEPLOG as each job ends)
+export ARGONIA_HEAVY_STEPLOG=${ARGONIA_HEAVY_STEPLOG:-$(mktemp)}
+step_t=$SECONDS; step() {
+  local w jobs; w=$(python3 -c 'import json,sys; print(sum(json.loads(l)["wait_s"] for l in open(sys.argv[1]) if l.strip()))' "$ARGONIA_HEAVY_STEPLOG" 2>/dev/null || echo 0)
+  jobs=$(python3 -c 'import json,sys; print("; ".join(f"{r["kind"]} {r["run_s"]} s, peak {r["peak_gb"]} GB, charged {r["charge_gb"]} GB" for r in map(json.loads, filter(str.strip, open(sys.argv[1])))))' "$ARGONIA_HEAVY_STEPLOG" 2>/dev/null)
+  echo "-- $1: $(( SECONDS - step_t )) s, of them ${w:-0} s waiting for memory, at $(date +%T)${jobs:+ [$jobs]}"
+  : > "$ARGONIA_HEAVY_STEPLOG"; step_t=$SECONDS; }
 # every red of the run, gathered: no step stops the run for an earlier step's red; the reds come out in one table at
 # the end, and nothing is saved as checked game files (nothing copied, nothing marked ready) unless there are none
 reds=(); red() { reds+=("$1"); echo "RED: $1" >&2; }
@@ -201,12 +208,16 @@ if [ -f "$argonia" ] && key_fresh argonia "$argonia_key"; then echo "argonia: so
   else red "Argonia.esp: plugin.sh build failed (above)$( [ -f "$argonia" ] && echo ": the steps below read the last one built")"; fi
 fi
 step "Argonia.esp"
+# of the place tools, only the files the last green scenes build imported (traced): a change to the look daemon or the
+# admission made the scenes again on every landing (2026-12-08: 420 to 770 s a run)
+mapfile -t scenes_places < <(traced scenes tools/places)
 scenes_key=$(input_key "$esp" "$esm" "$argonia" out/questform-windows.json "$scenes" tools/questform/provingground/loadorder.py \
-  -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")
+  -- newworld/story story tools/questform tools/ArgoniaPlugin "${scenes_places[@]}" papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")
 if key_fresh scenes "$scenes_key"; then echo "scenes: inputs unchanged, $scenes kept"; else
-  if ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh scenes; then
+  if trace_imports scenes ARGONIA_PLACES_DIR="$(cd "$(dirname "$esp")" && pwd)" bash tools/ArgoniaPlugin/plugin.sh scenes; then
+  mapfile -t scenes_places < <(traced scenes tools/places)
   key_mark scenes "$(input_key "$esp" "$esm" "$argonia" out/questform-windows.json "$scenes" tools/questform/provingground/loadorder.py \
-    -- newworld/story story tools/questform tools/ArgoniaPlugin tools/places papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")"
+    -- newworld/story story tools/questform tools/ArgoniaPlugin "${scenes_places[@]}" papyrus "${KEY_BUILD_NOISE[@]}" "${PG_CHECK_ONLY[@]}")"
   else red "scenes: plugin.sh scenes failed (above)$( [ -f "$scenes" ] && echo ": the quests below are built over the last scenes built")"; fi
 fi
 step "SKSE stage, papyrus, scenes"

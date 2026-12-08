@@ -548,7 +548,9 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
         peak, stop = [0.0], threading.Event()
         granted = False
         if _depth == 0:
+            t_ask = time.time()
             _held = acquire(kind, wait, mode, None if fixed_gb is None else fixed_gb * GB)
+            waited_s = time.time() - t_ask
             if mode in ("read", "write"):
                 os.environ[GRANT] = mode
                 granted = True
@@ -580,10 +582,19 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
             if _depth == 0:
                 stop.set()
                 peak[0] = max(peak[0], tree_rss(os.getpid()))
+                charged = 0.0
                 try:   # the kind it ends as (relabel): a daemon's peak is its place's
-                    kind = json.loads(_held.read_text()).get("kind", kind)
+                    ent = json.loads(_held.read_text())
+                    kind, charged = ent.get("kind", kind), float(ent.get("est") or 0.0)
                 except (OSError, ValueError):
                     pass
+                if os.environ.get("ARGONIA_HEAVY_STEPLOG"):   # a run's steps: waiting, work, peak and charge apart
+                    try:
+                        with open(os.environ["ARGONIA_HEAVY_STEPLOG"], "a") as h:
+                            h.write(json.dumps({"kind": kind, "wait_s": round(waited_s), "run_s": round(time.time() - t_run),
+                                                "peak_gb": round(peak[0] / GB, 2), "charge_gb": round(charged / GB, 2)}) + "\n")
+                    except OSError:
+                        pass
                 _held.unlink(missing_ok=True)
                 _held = None
                 print(f"heavy: done {kind} at {time.strftime('%H:%M:%S')} in {time.time() - t_run:.0f} s, peak "

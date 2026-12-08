@@ -50,6 +50,27 @@ input_key() {
   find "$KEY_DIR/inputs" -name '*.txt' -mmin +2880 -delete 2>/dev/null || true
 }
 
+# a step keyed by the code it really runs: `trace_imports <name> VAR=val... cmd...` runs it with every Python process
+# recording the repository files it imported (tooling/importlog/sitecustomize.py) and, when it succeeds, keeps that
+# list as <name>.imports; `traced <name> <dir>` prints the kept files under dir, or the dir itself when none is kept
+trace_imports() {
+  local name=$1; shift
+  local here_; here_=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+  mkdir -p "$KEY_DIR"; : > "$KEY_DIR/$name.imports.new"
+  if env ARGONIA_IMPORT_LOG="$KEY_DIR/$name.imports.new" ARGONIA_IMPORT_ROOT="$here_" \
+       PYTHONPATH="$here_/tooling/importlog${PYTHONPATH:+:$PYTHONPATH}" "$@"; then
+    sort -u "$KEY_DIR/$name.imports.new" > "$KEY_DIR/$name.imports"; rm -f "$KEY_DIR/$name.imports.new"; return 0
+  fi
+  local rc=$?; rm -f "$KEY_DIR/$name.imports.new"; return $rc
+}
+traced() {
+  local f="$KEY_DIR/$1.imports"
+  # the admission and the time log decide when a step runs and what is logged, never a byte it writes
+  if [ -s "$f" ] && grep -q "^$2/" "$f"; then grep "^$2/" "$f" | grep -vxE 'tools/places/(heavy_lock|timelog)\.py' \
+    | while read -r p; do [ -f "$p" ] && echo "$p"; done
+  else echo "$2"; fi
+}
+
 # a stale step names the inputs that moved since it last finished green (the listing key_mark kept), at most eight
 key_fresh() {
   [ "$(cat "$KEY_DIR/$1.key" 2>/dev/null)" = "$2" ] && return 0

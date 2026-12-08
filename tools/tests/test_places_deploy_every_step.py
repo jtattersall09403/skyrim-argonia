@@ -66,3 +66,16 @@ def test_a_made_file_that_fails_to_build_is_a_red_not_the_end_of_the_run():
     b = SRC[SRC.index("mark \"preflight"):SRC.index("# the one table of every red this run found")]
     builds = [ln for ln in b.splitlines() if re.match(r'^"\$hs_py" -m tools\.\S+ (build|whole|check)', ln)]
     assert builds and all("|| red" in ln or "&&" in ln for ln in builds), builds
+
+
+def test_a_step_is_keyed_by_the_place_tools_it_really_imported(tmp_path):
+    """2026-12-08: the scenes were made again (420 to 770 s) on every change to tools/places, the look daemon's and the
+    admission's among them, which they never import."""
+    keys = ROOT / "infra/gpu-box/deploy_keys.sh"
+    sh = (f'. {keys}; KEY_DIR={tmp_path}; trace_imports t python3 -c "import tools.places.plugin_places, tools.places.heavy_lock"'
+          ' && traced t tools/places && echo --- && traced none tools/places')
+    out = subprocess.run(["bash", "-c", sh], cwd=ROOT, capture_output=True, text=True).stdout.split("---")
+    got = out[0].split()
+    assert "tools/places/plugin_places.py" in got and "tools/places/heavy_lock.py" not in got
+    assert "tools/places/look/daemon.py" not in got and out[1].split() == ["tools/places"]
+    assert 'mapfile -t scenes_places < <(traced scenes tools/places)' in SRC and "trace_imports scenes" in SRC
