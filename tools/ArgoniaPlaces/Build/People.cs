@@ -319,6 +319,9 @@ static class People
             // a person, never a character-creation preset: the Creation Kit bakes no face for a preset (the source's
             // presets, copied as people, came out with none)
             o.Configuration.Flags &= ~NpcConfiguration.Flag.IsCharGenFacePreset;
+            // nobody is essential or protected (decision 0035, Mortality in the quest builder): a source base's flags are
+            // not ours (King of the Murkmire's base made Helstrom's Nesh-Deeka unkillable, so MN05's death ending never came)
+            o.Configuration.Flags &= ~(NpcConfiguration.Flag.Essential | NpcConfiguration.Flag.Protected);
             o.Configuration.Level = new NpcLevel { Level = (short)n.GetProperty("level").GetInt32() };
             o.Packages.Clear();
             foreach (var pk in n.GetProperty("packages").EnumerateArray()) o.Packages.Add(new FormLink<IPackageGetter>(C.Fk(pk.GetString()!)));

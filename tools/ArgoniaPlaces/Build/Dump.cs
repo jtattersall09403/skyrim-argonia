@@ -92,7 +92,7 @@ static class Dump
 
         var npcs = mod.Npcs.Select(n => new Dictionary<string, object?>
         {
-            ["fk"] = C.Key(n.FormKey), ["edid"] = n.EditorID, ["name"] = n.Name?.String, ["short_name"] = n.ShortName?.String, ["race"] = C.Key(n.Race.FormKey),
+            ["fk"] = C.Key(n.FormKey), ["edid"] = n.EditorID, ["name"] = n.Name?.String, ["short_name"] = n.ShortName?.String, ["unkillable"] = (n.Configuration.Flags & (NpcConfiguration.Flag.Essential | NpcConfiguration.Flag.Protected)) != 0, ["race"] = C.Key(n.Race.FormKey),
             ["level"] = n.Configuration.Level is INpcLevelGetter nl ? nl.Level : -1, ["pc_level_mult"] = n.Configuration.Level is IPcLevelMultGetter,
             ["template"] = C.Key(n.Template.FormKey), ["face_from"] = People.FaceFrom(n, cache), ["female"] = n.Configuration.Flags.HasFlag(NpcConfiguration.Flag.Female), ["race_edid"] = cache.TryResolve<IRaceGetter>(n.Race.FormKey, out var rc) ? rc.EditorID : null, ["face_sig"] = People.FaceSig(n), ["crime_faction"] = C.Key(n.CrimeFaction.FormKey), ["class"] = C.Key(n.Class.FormKey),
             ["packages"] = n.Packages.Select(p => C.Key(p.FormKey)).ToList(),

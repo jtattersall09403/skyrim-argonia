@@ -272,7 +272,9 @@ A person's base carries only its looks and voice from the source actor: the buil
 packages and scripts, their own AI data (no template's), and everyone not set `"aggressive"` is Unaggressive with no
 aggro radius, as every resident and guard of Skyrim.esm is; a monster mod's soldier taken for a farmer stays calm.
 The `people` check fails a person the record does not make hostile who is built otherwise, or who keeps a faction
-of the mod their base came from.
+of the mod their base came from. Nobody is essential or protected: the build drops the source base's flags and its
+short name unless that ends the person's name, and the `people` check fails a person built unkillable or speaking
+under another short name, so every death a quest reads can happen and every subtitle shows the person's own name.
 
 ## The law
 

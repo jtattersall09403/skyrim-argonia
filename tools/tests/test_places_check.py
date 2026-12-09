@@ -994,6 +994,8 @@ def test_a_person_is_shown_by_our_name_never_a_templates():
     n = {"id": "tribal-camp-m2-m68.O", "name": "Ozhi-Rak"}
     assert C.name_problems(n, {"name": "Ozhi-Rak", "template": ""}) == []
     assert any("built name" in b for b in C.name_problems(n, {"name": "Neebu"}))
+    # Helstrom's Nesh-Deeka kept her source base's Essential flag, so MN05's death ending never came
+    assert any("unkillable" in b for b in C.name_problems(n, {"name": "Ozhi-Rak", "unkillable": True}))
     # the short name, which subtitles show: Teel-Fen Weir's Heem-Jasa spoke as the source's "Neebu"
     assert any("short name" in b for b in C.name_problems(n, {"name": "Ozhi-Rak", "short_name": "Neebu"}))
     assert C.name_problems({"id": "x.D", "name": "Dockmaster Mexhira"}, {"name": "Dockmaster Mexhira", "short_name": "Mexhira"}) == []
