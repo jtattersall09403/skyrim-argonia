@@ -71,7 +71,7 @@ def current(root: Path, out: Path, pid: str, sha: str | None) -> tuple[bool, str
     if ok and plan_key and key.exists() and key.read_text().strip() != plan_key:
         return False, "its plan on disk is of other files than the check that stands: made again"
     from tools.places import build as B
-    if ok and (out / "shards" / pid / "plan.json").exists() and not B.ids_stand(root / pid, out / "shards" / pid):
+    if ok and (out / "shards" / pid / "plan.json").exists() and not B.ids_stand(root / "newworld/places" / pid, out / "shards" / pid):
         return False, "its form ids changed since its plan (one renumbered): made again"
     return ok, line
 

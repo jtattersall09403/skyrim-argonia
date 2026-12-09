@@ -42,9 +42,10 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
    all once (one write of the plugin) and then checks them all once, so every check reads the plugin the deploy sends;
    a rerun skips what is current. `refresh --dry-run` says for each place what a refresh would run (a build, its
    checks again, or one check alone) and why. A place is built again only when a file the game files reads changed, or
-   its form ids did (a key renumbered by `python -m tools.places.formids renumber`, which plans the place again by
-   itself; never clear a stored plan by hand):
-   promises and quest spots rerun the promises check alone. The costly steps of a build, the collision and the
+   its form ids did (a key renumbered by `python -m tools.places.formids renumber` plans the place again by itself;
+   never clear a stored plan by hand). Promises and quest spots rerun the promises check alone. Straight after a
+   refresh, `refresh --dry-run` reads every place it made as current; a place it calls stale then is a fault of the
+   tool's test of what stands (fix that test, with a test of its own that refreshes and then asks), never of the place. The costly steps of a build, the collision and the
    outside walking mesh, are kept by what they were given and what they read, so a people change re-plans the
    people and reuses them whole. Never build and check places one after another: each build rewrites the plugin, the
    earlier places' checks then read an older one, and the places deploy refuses them. A built check stale only

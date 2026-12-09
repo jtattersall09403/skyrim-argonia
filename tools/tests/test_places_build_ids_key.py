@@ -44,3 +44,23 @@ def test_the_build_the_refresh_and_a_shared_plan_each_ask_whether_the_ids_stand(
     share = src[src.index("def shared_shard("):src.index("def kept_problems(")]
     assert "ids_stand(pdir, src)" in share
     assert "B.ids_stand(" in (REPO / "tools/places/refresh.py").read_text()
+
+
+def test_a_place_refreshed_and_untouched_stands_for_the_places_step(tmp_path, monkeypatch):
+    """49494f93e: the refresh planned and checked every place, then the places step read each as "its check does not
+    stand for its inputs": current() looked for the form ids under the repo root, not the place's folder."""
+    from tools.places import handover
+    from tools.places import refresh as R
+    root, out = tmp_path, tmp_path / "out/places"
+    pdir, shard = root / "newworld/places/p", out / "shards/p"
+    shard.mkdir(parents=True)
+    pdir.mkdir(parents=True)
+    F.write(pdir, {"ref:p.A": 0x16346})
+    (shard / "plan.json").write_text(json.dumps({"refs": [{"id": "p.A", "fk": B.key_of(B.PLUGIN, 0x16346)}]}))
+    (shard / B.IDS_FILE).write_text(B.ids_digest(pdir))     # as the build leaves it
+    monkeypatch.setattr(R, "check_of", lambda o, pid: {"esp_sha256": "e"})
+    monkeypatch.setattr(R, "exact", lambda o, pid, sha: True)
+    monkeypatch.setattr(handover, "current_check", lambda r, o, pid: ({}, True, "current"))
+    assert R.current(root, out, "p", "e") == (True, "current")
+    F.renumber(pdir, ["ref:p.A"])
+    assert R.current(root, out, "p", "e")[0] is False
