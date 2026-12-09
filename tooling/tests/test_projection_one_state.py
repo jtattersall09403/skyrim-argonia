@@ -114,3 +114,21 @@ def test_a_walk_row_must_say_where_it_belongs():
     assert F.belonging("none", "very-broken", False, "") == "--new and --later need --why"
     assert F.belonging("none", None, True, "a stall a little off") is None
     assert F.belonging("ask:a", "very-broken", False, "x")                # --new is for a row of no earlier card
+
+
+def test_a_card_whose_row_the_walk_reopened_is_fixed_again_by_a_newer_cure_and_keeps_its_last_lane():
+    """2026-12-09: ask:new-game-face-then-name read reopened and unassigned: its row F017 was reopened at 08:04 and the
+    card cured again at 08:39 (11ec5cd4a); a newer cure is the fix, waiting for the update; a reopening keeps its lane."""
+    t = NOW
+    pits = [{"id": f"ask:n:{s}", "card": "ask:n", "what": f"n {s}", "category": "ask", "added": t - 500,
+             "check": s != "landed", "needs": ["ask:n:landed"] if s != "landed" else [], "faults": {},
+             "done": {"landed": t - 400, "deployed": t - 300}.get(s)} for s in ("landed", "deployed", "seen")]
+    row = [{"place": "pl", "id": "F017", "what": "Done still asks the name", "card": "ask:n",
+            "events": [(t - 350, "cured"), (t - 200, "reopened")]}]
+    marks = [{"item": "ask:n", "state": "start", "by": "the opening agent", "evidence": "e", "at": P.iso(t - 450)},
+             {"item": "ask:n:landed", "state": "done", "evidence": "first", "at": P.iso(t - 400)}]
+    c = next(x for x in P.board(t, row, [], pits, marks) if x["id"] == "ask:n")
+    assert c["state"] == "doing" and "the opening agent" in c["line"]            # reopened: its last lane has it
+    marks.append({"item": "ask:n:landed", "state": "done", "evidence": "11ec5cd4a", "at": P.iso(t - 100)})
+    c = next(x for x in P.board(t, row, [], pits, marks) if x["id"] == "ask:n")
+    assert c["state"] == "queued" and "next update" in c["line"]                 # cured again after the reopening

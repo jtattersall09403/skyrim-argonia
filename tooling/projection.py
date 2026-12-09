@@ -857,14 +857,23 @@ def owner_rows(faults) -> dict[str, list[dict]]:
     return by
 
 
-def pile_fixed(i: dict, t: float, done_at: dict, faults) -> bool:
+def pile_fixed(i: dict, t: float, done_at: dict, faults, latest: dict | None = None) -> bool:
     """An open pile item is fixed and ready to check at t when it is the look in the game at work already made (a
     'check' step), every other step for the same thing is done by t, and no fault row it names is open or reopened."""
     if not i.get("check"):
         return False
     if any(n in done_at and not (done_at[n] and done_at[n] <= t) for n in i.get("needs", ())):
         return False
-    return not any(state_at(r["events"], t) in OWED for r in linked_rows([i], faults))
+    # a row the walk reopened owes a fix only until the card's own fix is made again after it: the card's newest fix
+    # (its needs' done time) after the row's last opening is that fix, waiting for the next update
+    fix_t = max((max([done_at.get(n) or 0.0, *[a for a in (latest or {}).get(n, []) if a <= t]])
+                 for n in i.get("needs", ()) if done_at.get(n) and done_at[n] <= t), default=None)
+    def owes(r):
+        if state_at(r["events"], t) not in OWED:
+            return False
+        opened = max((a for a, st in r["events"] if a <= t and st in OWED), default=0.0)
+        return fix_t is None or opened > fix_t
+    return not any(owes(r) for r in linked_rows([i], faults))
 
 
 def linked_rows(steps: list[dict], faults) -> list[dict]:
@@ -939,14 +948,14 @@ def cards_of(pits) -> dict[str, list[dict]]:
     return out
 
 
-def card_counts(steps: list[dict], t: float, done_at: dict, faults) -> tuple[bool, bool] | None:
+def card_counts(steps: list[dict], t: float, done_at: dict, faults, latest: dict | None = None) -> tuple[bool, bool] | None:
     """(done, fixed and ready to check) of one pile card at t, or None before any of its steps is known: done when
     every step is done; ready when every open step is a look at work already made."""
     have = [i for i in steps if i["added"] <= t]
     if not have:
         return None
     left = [i for i in have if not (i["done"] and i["done"] <= t)]
-    return not left, bool(left) and all(pile_fixed(i, t, done_at, faults) for i in left)
+    return not left, bool(left) and all(pile_fixed(i, t, done_at, faults, latest) for i in left)
 
 
 def load_marks(repo: Path) -> list[dict]:
@@ -1239,6 +1248,10 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
     own = [{**r, "events": sorted(r["events"] + kids.get(f"fault:{r['place']}:{r.get('id')}", []), key=lambda e: e[0])}
            if f"fault:{r['place']}:{r.get('id')}" in kids else r for r in own]
     rows = owner_rows(faults)
+    latest: dict[str, list[float]] = {}   # every done mark of each step: a fix made again counts from its newest
+    for r in marks:
+        if r.get("state") == "done":
+            latest.setdefault(r.get("item"), []).append(ts(r["at"]))
     last = {}
     for r in marks:
         last.setdefault(r.get("item"), []).append(r)
@@ -1257,7 +1270,7 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
                     "at": iso(at) if at else None, "reopened": reopened})
 
     for cid, steps in cards_of(pits).items():
-        c = card_counts(steps, t, done_at, faults)
+        c = card_counts(steps, t, done_at, faults, latest)
         if c is None:
             continue
         done, ready = c
@@ -1281,14 +1294,16 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
                  max((i["done"] for i in steps if i["done"]), default=None))
         elif verdict is not None and not any(f > verdict for f in fixes):
             # judged not right in the game, and no fix made since: being worked on until a new fix is in the shared copy
+            lane = taken(ids, mine, 0.0)   # the lane that last worked it has it again
+            by = f" by {lane.get('by') or lane.get('evidence')}" if lane else ""
             card(cid, title, where, s0["category"], "doing",
-                 f"reopened in the game, being fixed: {vwhy}"[:160], reopened=True)
+                 f"reopened in the game, being fixed{by}: {vwhy}"[:160], reopened=True)
         elif ready:
             fixed = max(fixes, default=None)
             card(cid, title, where, s0["category"], "queued", "fix made; waits for the play machine's next update",
                  on=machine("pile", steps, fixed))
         else:
-            who = taken(ids, mine, max(changes, default=0.0))
+            who = taken(ids, mine, max(changes, default=0.0)) or (reopened and taken(ids, mine, 0.0))
             why = next((r["evidence"] for r in reversed(mine) if r.get("state") == "open"), "") if reopened else ""
             card(cid, title, where, s0["category"], "not started", why[:140] or "nobody has it yet", reopened=reopened,
                  who=who and (who.get("by") or who.get("evidence")))
@@ -1313,7 +1328,8 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
                  on=all(linked_on) if linked_on else machine("item", i))
         else:
             since = max((e[0] for r in linked for e in r["events"] if e[0] <= t), default=0.0)
-            who = taken({cid}, [r for r in marks if ts(r["at"]) <= t], since)
+            mk = [r for r in marks if ts(r["at"]) <= t]
+            who = taken({cid}, mk, since) or (reopened and taken({cid}, mk, 0.0))   # the lane that last worked it
             card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "not started",
                  "reopened: a fix did not hold in the game" if reopened else "nobody has it yet", reopened=reopened,
                  who=who and (who.get("by") or who.get("evidence")))
@@ -1340,7 +1356,8 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
             card(cid, title, where, "place", "queued", "a look in the game: nothing to fix; waits for its walk",
                  on=machine("fault", r, when))
         else:
-            who = taken({cid}, [m for m in marks if ts(m["at"]) <= t], when)
+            mk = [m for m in marks if ts(m["at"]) <= t]
+            who = taken({cid}, mk, when) or (st == "reopened" and taken({cid}, mk, 0.0))   # the lane that last worked it
             card(cid, title, where, "place", "not started",
                  "reopened: the fix did not hold in the game" if st == "reopened" else "nobody has it yet",
                  reopened=st == "reopened", who=who and (who.get("by") or who.get("evidence")))

@@ -340,7 +340,7 @@ def _iso(t):
 
 def test_the_board_moves_a_card_from_not_started_to_doing_to_queued_and_back_when_reopened():
     """A card is doing while an agent's start mark is newer than its last change; a fix made moves it to queued and
-    clears the mark; a reopening sends it back, marked reopened, not started until an agent takes it again."""
+    clears the mark; a reopening sends it back, marked reopened, to the lane that last worked it (2026-12-09)."""
     t = NOW
     pits = [{"id": f"ask:a:{s}", "what": s, "category": "ask", "added": t - 100, "check": s != "landed",
              "needs": ["ask:a:landed"] if s != "landed" else [], "faults": {}, "done": None, "card": "ask:a",
@@ -358,17 +358,17 @@ def test_the_board_moves_a_card_from_not_started_to_doing_to_queued_and_back_whe
     pits[0]["done"] = t - 20                                  # the fix landed: queued, the mark spent
     marks.append({"item": "ask:a:landed", "state": "done", "evidence": "abc1234", "at": _iso(t - 20)})
     assert state("ask:a", marks)["state"] == "queued"
-    pits[0]["done"] = None                                    # reopened with --redo: back, marked, nobody on it
+    pits[0]["done"] = None                                    # reopened with --redo: back to the lane that last had it
     marks.append({"item": "ask:a:landed", "state": "open", "evidence": "reopened: did not hold", "at": _iso(t - 10)})
     c = state("ask:a", marks)
-    assert c["state"] == "not started" and c["reopened"]
+    assert c["state"] == "doing" and c["reopened"] and "the opening agent" in c["line"]
     marks.append({"item": "ask:a", "state": "start", "by": "the opening agent", "at": _iso(t - 5)})
     assert state("ask:a", marks)["state"] == "doing"
     row["events"].append((t - 40, "cured"))                    # the fault's fix made after the mark
     assert state("fault:pl:F001", marks)["state"] == "queued"
     row["events"].append((t - 30, "reopened"))
     f = state("fault:pl:F001", marks)
-    assert f["state"] == "not started" and f["reopened"]
+    assert f["state"] == "doing" and f["reopened"] and "helper" in f["line"]
     row["events"].append((t - 30, "seen"))
     row["log"] = [{"state": "seen", "still": 9327, "at": _iso(t - 30)}]
     assert state("fault:pl:F001", marks)["line"] == "seen fixed in the game, still 9327"
