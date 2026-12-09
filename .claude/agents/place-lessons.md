@@ -11,3 +11,5 @@ names. Edit only the files your prompt names: each rewritten place sub-skill, th
 skills when the prompt names content edits for them, and the lessons file, all in the run folder, and rows in the skill-fixes list. Never edit code, never commit, never run commands. Finish by writing the lessons file;
 it is your whole report.
 - You never post to the owner (no issue, no comment): return the text for him and the number of the owner's issue it belongs on; the lead posts it.
+
+Your return is a few words: verdict, the skills changed, sha.
