@@ -55,10 +55,18 @@ The shapes this takes, each found on a walk:
 - A quest or a scene started by console is not one started by play: aliases a console start leaves empty, or a
   hearing judged from a console arrival that never crossed its start, are the start's doing until the quest is
   started, or the scene's start crossed, as a player does it.
+- A stored stand is where an earlier walker's camera stood, never proof that a player can stand there. On arriving by
+  console the walker looks round and takes a step; where the view is of thin slabs, see-through faces, rods with
+  nothing round them or the world's underside, it is standing inside something (a cliff's one-sided inside reads as
+  shells of rock), and it moves to where a player walks before judging. A fault seen only from a stand no player
+  reaches is no fault: the row is closed `not-a-fault` with the stand's measurement.
 
-Two tools back this up, second to the walker's own doubt and never in its place: `walklist seen|reopen` refuses a
-still whose stand is on none of a room's floor, and `python3 -m tools.ingame.walklist papyrus` reads the tail of the
-game's script log for a backlog.
+Three tools back this up, second to the walker's own doubt and never in its place: `walklist seen|reopen` refuses a
+still whose stand is on none of a room's floor; `python3 -m tools.ingame.stand_check <place> [<row>]` measures each
+stand of a row against the place's walking mesh and the pieces round it (off the walk by more than a body, cut off
+from the main walk, or closed on every side and overhead by a piece), and `faults retakes` prints a failing stand as
+"stand not a player's" instead of a move, for the walker to find a real one (`look <place> stand --for <thing>`, then
+`faults more`); and `python3 -m tools.ingame.walklist papyrus` reads the tail of the game's script log for a backlog.
 
 ## Talk is not walked
 
@@ -294,7 +302,9 @@ so the walking agent starts from them after the deploy.
 After each round, `faults churn` says per place whether the cures are making progress: progressing, churning (it
 opens as many as it closes) or circling (its own cures make its faults). A place churning or circling gets no more
 cures of the same kind: the lead reads its regression rows with the commits that made them, and the next round
-changes the method (a narrower change, a check in the studio that catches the class) before any cure lands.
+changes the method (a narrower change, a check in the studio that catches the class) before any cure lands. A row
+cured twice and open again is listed by `churn` with the order to measure its cause first (its stand, the piece at
+the spot, what each cure changed there); no third cure of the same guess lands before that measurement.
 
 Each fault class the game showed that a record or the studio could have shown gets a check there (a test, a place
 check, the studio drawing what the game draws), named in the hand-back, so the machine is kept for what only the

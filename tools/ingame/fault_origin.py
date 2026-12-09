@@ -377,14 +377,29 @@ def rates(reg: int, cures: int, seen: int, reo: int, found: int) -> dict:
     return dict(regression_rate=rr, hold_rate=hold, net=net, verdict=v)
 
 
+def measure_first(rows: list[dict]) -> list[dict]:
+    """Rows cured twice or more and open again: two cures that changed nothing seen say the cause was guessed. The next
+    order on such a row is to measure the cause first (where the stand is, what the piece under the crosshair is, what
+    the cure changed at that spot), never a third cure of the same guess."""
+    out = []
+    for r in rows:
+        log = [ev for ev in r.get("log") or [] if not ev.get("void")]
+        cures = sum(ev.get("state") == "cured" for ev in log)
+        if cures >= 2 and r.get("state") in ("reopened", "open"):
+            out.append({"id": r["id"], "cures": cures, "what": r.get("what", "")[:80]})
+    return out
+
+
 def churn(places: Path, names: list[str], walks: list[dict] | None = None) -> dict:
     """Every place's rounds, and totals over the proven rounds only."""
     from tools.ingame import faults
     out: dict = {"places": {}, "total": {}}
     tot = dict(found=0, cures=0, seen=0, reopened=0, origin={o: 0 for o in (*ORIGINS, "unset")})
     for p in names:
-        rs = churn_place(faults.read(p, places), walks, p)
+        rows = faults.read(p, places)
+        rs = churn_place(rows, walks, p)
         out["places"][p] = rs
+        out.setdefault("measure_first", {})[p] = measure_first(rows)
         for r in [r for r in rs if r["proven"]]:
             for k in ("found", "cures", "seen", "reopened"):
                 tot[k] += r[k]
@@ -422,4 +437,9 @@ def churn_text(c: dict) -> str:
                f"{o['new-scope']}, unset {o['unset']}); cures {t['cures']}, seen {t['seen']}, reopened {t['reopened']}")
     out.append(f"{'total':<20} latest rounds with cures ({t['latest_rounds']} places): regression rate {_pct(t['regression_rate'])}, "
                f"hold {_pct(t['hold_rate'])}, net {t['net']:+d}: {t['verdict']}")
+    for p, ms in (c.get("measure_first") or {}).items():
+        for m in ms:
+            out.append(f"{p:<20} {m['id']} cured {m['cures']} times and open again: next order MEASURE THE CAUSE FIRST "
+                       f"(the stand: python3 -m tools.ingame.stand_check {p} {m['id']}; the piece at the spot; what each cure "
+                       f"changed there), no third cure of the same guess: {m['what']}")
     return "\n".join(out)

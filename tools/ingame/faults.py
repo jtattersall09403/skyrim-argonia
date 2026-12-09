@@ -17,7 +17,8 @@
     python3 -m tools.ingame.faults stand <place> --what "..." --owner-item 118.28 --note "<the cure that landed>"
                                      --at x,y[,z]@heading[,pitch][,hour] --at ... [--cell C]   (a cure of an owner item with no still yet:
                                      a cured row whose stands are planned, each a retake spot; z read from the ground)
-    python3 -m tools.ingame.faults retakes <place> [--sh FILE]                   (every cured row's spot, as hand.sh calls)
+    python3 -m tools.ingame.faults retakes <place> [--sh FILE]                   (every cured row's spot, as hand.sh calls;
+                                     a stand tools/ingame/stand_check.py fails is printed "stand not a player's", no move)
     python3 -m tools.ingame.faults tally [<place>]
     python3 -m tools.ingame.faults propose <place> [<id>...] [--set]             (the origin the evidence gives, printed)
     python3 -m tools.ingame.faults origin <place> <id> regression|missed|new-scope --why "..." [--commit C] [--cures F003]
@@ -1047,6 +1048,41 @@ def more(place: str, fid: str, ats: list[str], cell: str | None = None, places: 
 
 
 RETAKEN = ("open", "reopened", "cured")   # every row not yet seen fixed nor ruled no fault
+NOT_A_PLAYERS = "stand not a player's"
+
+
+def check_stands(place: str, fid: str | None = None, places: Path = PLACES) -> list[str]:
+    """Each stand of a row (or of every open, reopened or cured row) measured by tools/ingame/stand_check.py: off the
+    walk by more than a body, cut off from the main walk, or closed by a piece on every side and overhead. Kept on the
+    row as `stand_check`, a failing stand marked "stand not a player's"; the failing stands' labels are returned.
+    Measured only on the real ledgers, where the place's build is."""
+    if places != PLACES:
+        return []
+    from tools.ingame import stand_check as SC
+    rows, bad, changed = read(place, places), [], False
+    for r in rows:
+        if (fid and r["id"] != fid) or (not fid and r["state"] not in RETAKEN):
+            continue
+        got = {}
+        for label, sp in SC.row_stands(r):
+            v = SC.judge(place, sp)
+            if v["ok"] is None:
+                continue
+            got[label] = {"ok": v["ok"], "why": v["why"] if v["ok"] else f"{NOT_A_PLAYERS}: {v['why']}"}
+            if not v["ok"]:
+                bad.append(label)
+        if got and (r.get("stand_check") or {}).get("stands") != got:
+            r["stand_check"] = {"at": today(), "stands": got}
+            changed = True
+    if changed:
+        write(place, rows, places)
+    return bad
+
+
+def _say_bad(place: str, bad: list[str]) -> None:
+    for label in bad:
+        print(f"{label}: {NOT_A_PLAYERS} (python3 -m tools.ingame.stand_check {place} {label.split('-')[0]}): find a "
+              f"stand a player reaches (look {place} stand --for <thing>, then faults more) before judging from it")
 
 
 def retake_stands(place: str, places: Path = PLACES) -> list[dict]:
@@ -1089,7 +1125,14 @@ def retake_stands(place: str, places: Path = PLACES) -> list[dict]:
 def retakes(place: str, places: Path = PLACES) -> list[str]:
     """The stands as hand.sh calls, the list a walking agent starts from: it makes each move by hand and looks at each still before the next."""
     lines = []
+    check_stands(place, places=places)
+    marks = {r["id"]: (r.get("stand_check") or {}).get("stands") or {} for r in read(place, places)}
     for st in retake_stands(place, places):
+        m = marks.get(st["row"].split("-")[0], {}).get(st["label"].rsplit(f"{place}-", 1)[-1]) or {}
+        if m.get("ok") is False:
+            lines.append(f"# {st['label']}: {m['why']}; find a stand a player reaches (look {place} stand --for "
+                         f"<thing>, then faults more)   # {st['what']}")
+            continue
         a = st["args"]
         arg = " ".join(f"-{k} '{a[k]}'" for k in ("Console", "Cmd") if k in a)
         lines.append(f"tools/ingame/hand.sh {st['label']} {arg} -Wait   # {st['what']}")
@@ -1206,6 +1249,7 @@ def main(argv: list[str]) -> int:
                 raise SystemExit(f"faults add: {o.earlier} is reopened with the still that shows the fault: give --still")
             move(o.place, o.earlier, "reopen", None, o.still, o.what, also=o.also, forced=o.forced)
             print(f"{o.earlier} reopened (a failed cure of an earlier row, not a new one)")
+            _say_bad(o.place, check_stands(o.place, o.earlier))
             return
         row = add(o.place, None if o.unseen else o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also, route_evidence=o.route_evidence, forced=o.forced)
         refound = row.pop("refound", False)
@@ -1216,6 +1260,7 @@ def main(argv: list[str]) -> int:
             next(r for r in rows if r["id"] == row["id"])["quest"] = o.quest
             write(o.place, rows)
         print(f"{row['id']} " + ("opened again (the same fault as before, not a new one)" if refound else f"open: {row['name'] or 'unseen'}"))
+        _say_bad(o.place, check_stands(o.place, row["id"]))
     elif o.verb == "deployed":
         if o.from_machine:
             import tempfile
@@ -1227,6 +1272,8 @@ def main(argv: list[str]) -> int:
     elif o.verb == "state":
         row = move(o.place, o.id, o.to, o.note or o.why, o.still, o.what, also=o.also, cure=o.cure, forced=o.forced)
         print(f"{row['id']} {row['state']}")
+        if o.to == "reopen":
+            _say_bad(o.place, check_stands(o.place, o.id))
     elif o.verb == "accept":
         r = accept(o.place, o.id, o.words, o.source, int(o.still) if o.still else None)
         print(f"{r['id']}: accepted as it is on the owner's word")
@@ -1249,9 +1296,11 @@ def main(argv: list[str]) -> int:
     elif o.verb == "more":
         row = more(o.place, o.id, o.at, o.cell, ground=None if o.cell else place_ground(o.place))
         print(f"{row['id']} {1 + len(row['also'])} stands")
+        _say_bad(o.place, check_stands(o.place, o.id))
     elif o.verb == "stand":
         row = stand(o.place, o.what, o.owner_item, o.note, o.at, ground=None if o.cell else place_ground(o.place), cell=o.cell)
         print(f"{row['id']} cured, {1 + len(row['also'])} stands")
+        _say_bad(o.place, check_stands(o.place, row["id"]))
     elif o.verb in ("retakes", "retake"):
         lines = retakes(o.place)
         text = "\n".join(lines)
