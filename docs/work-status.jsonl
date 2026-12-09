@@ -234,3 +234,4 @@
 {"item": "ask:helstrom-market-cave:deployed", "state": "done", "evidence": "the play machine updated with main at 8b91bc3bf", "at": "2026-12-09T07:58:31Z"}
 {"item": "ask:guards-no-jarl:deployed", "state": "done", "evidence": "the play machine updated with main at 8b91bc3bf", "at": "2026-12-09T07:58:31Z"}
 {"item": "ask:rootworm-topic-fare:deployed", "state": "done", "evidence": "the play machine updated with main at 8b91bc3bf", "at": "2026-12-09T07:58:31Z"}
+{"item": "ask:new-game-face-then-name:seen", "state": "open", "evidence": "reopened: in the game, still 11136: After Done on the race screen no name is asked, but the game stays paused under an invisible menu (hour frozen at 08:01, the menu flag set; stills 11121-11124 show only the character's face, 11136) until Escape is pressed; a new player sees no way on", "at": "2026-12-09T08:03:47Z"}
