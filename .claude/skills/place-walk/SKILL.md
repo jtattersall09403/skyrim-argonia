@@ -43,12 +43,16 @@ mesh and the collision floor under it:
   exists is left as it stands, and the walker is shown it.
 - `hand.sh --help` prints the rule.
 
-## Arriving in a room, and anything a script drives
+## Arriving in a room, the hour, and anything a script drives
 
 - A room is entered by its door: the stand inside is the door's own arrival or `look <place> in <room> stand
   <thing>`, reached by `coc` into the room's cell and the last steps by play. A console move onto a door
   (`moveto` to its ref) lands outside the room's walls, where the walls read bare and the room reads empty;
   `walklist seen|reopen` refuses a still whose stand is on none of the room's floor.
+- A shop's or a routine's state (a door open by day, a keeper at the counter, people at work) is judged at an hour
+  reached by waiting with its people loaded nearby: a console hour (`set gamehour`) puts a keeper in place without
+  the arrival that opens the shop, so its door stays locked from the night. The console sets the hour only where
+  light, weather or the sky are judged.
 - Anything a script drives (a quest stage, a scene, a spawner, a service, a door a script unlocks) is judged only
   after `python3 -m tools.ingame.walklist papyrus` says no script backlog: a script still waiting has not acted
   yet, so the walker waits by play and reads it again before judging.
@@ -155,7 +159,7 @@ default who turns friendly on joining a faction is talked to in the friendly sta
 
 Write the route down before the machine starts, from the place's files: `approaches.json` (every way in and its
 stations), the design's table of buildings (`place-design`), the rooms and their doors, the open items of the
-walk sheet. One loaded game serves the whole route; set the hour by console where an item is about the day. Move by
+walk sheet. One loaded game serves the whole route; an item about the day is reached by waiting near its people (above). Move by
 console to beside each thing an item is about, then take the last few steps, the look and the act by play. Whether a
 way exists (a walk, a door's path, a gap between pieces) is settled in the studio with its route and collision tools,
 never by walking it in the game. A block on the route is forced past as "A block on the way" says. A quest walk that passes through the place takes
