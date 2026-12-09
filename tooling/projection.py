@@ -36,8 +36,9 @@ STILLS = Path(os.environ.get("ARGONIA_STILLS", Path.home() / ".argonia" / "state
 ISSUE = 118
 START = dt.datetime(2026, 12, 2, 19, 49, tzinfo=dt.timezone.utc).timestamp()   # the owner's #118 walk ended
 SLUG = "6e2b67f7-82be-4394-b96e-06113fae2e48"   # the dashboard artifact: claude.ai/artifact/Ec3YujQ2pMJWzx9W79mAf9
-TAIL_STEPS = ("making the far landscape, once, at the very end", "making the SKSE plugin and the quests into game files",
-              "the full test of the game files", "the last update of the play machine",
+# the closing steps (CLAUDE.md, the loop): each truly once, after every card is seen right in the game. The SKSE
+# plugins and the quests' game files are no step of their own: every update of the play machine makes and copies them
+TAIL_STEPS = ("making the far landscape", "the full test of the game files", "the last update of the play machine",
               "telling you on each issue what was done", "the Atlas and story explorer pages")
 # Reference class (planning fallacy: people finish later than they forecast; Buehler 1994, Flyvbjerg 2006): the
 # typical software or project forecast slips by a factor near 1.5, so the prior on the finish drift k (hours the
@@ -217,7 +218,7 @@ def load_items(repo: Path) -> list[dict]:
 JOB_KINDS = [
     ("landing", r"tooling/land\.sh"), ("bench", r"bench_deploy\.sh"), ("rebuild", r"tools/newworld/rebuild\.sh"),
     ("lod", r"gpu-box/lod\.sh"), ("skse", r"skse_build"), ("quest", r"quest_build|tools\.questbuild|questform build|plugin\.sh (quests|pg-test)"), ("scenes", r"plugin\.sh scenes"),
-    ("deploy", r"places_deploy\.sh|gpu-box/deploy\.sh|tooling/deploy\.sh"), ("gate", r"make (-C \S+ )?check"),
+    ("deploy", r"update_play_machine\.sh|places_deploy\.sh|gpu-box/deploy\.sh|tooling/deploy\.sh"), ("gate", r"make (-C \S+ )?check"),
 ]
 
 
@@ -640,6 +641,12 @@ def lanes(chains: list[float], n: int | None = None) -> float:
     return max(ls)
 
 
+def tail_hours(tail: dict) -> float:
+    """The closing steps' hours: the far landscape and the full test side by side, then the last update (its measured
+    time carries the SKSE plugins' build and the quests' game files, which every update makes)."""
+    return (max(tail["lod"], tail["gate"]) + tail["deploy"]) / 3600
+
+
 def bottom_up(t: float, faults, worklog, items, jobs, stills, pile_its=(), roles=None, like=None) -> dict | None:
     places: dict[str, dict] = {}
     reopen = seen = 0
@@ -745,7 +752,7 @@ def bottom_up(t: float, faults, worklog, items, jobs, stills, pile_its=(), roles
         item_h[i["id"]] = [round(h, 2) if h is not None else None, how]
 
     tail, measured = {}, {}
-    for kind in ("lod", "gate", "deploy", "skse", "quest"):
+    for kind in ("lod", "gate", "deploy"):
         seq = sequences(jobs, kind, t)
         if kind in MEASURED_ELSEWHERE and (not seq or max(seq) < MEASURED_ELSEWHERE[kind][0] / 4):
             tail[kind], measured[kind] = MEASURED_ELSEWHERE[kind]
@@ -759,7 +766,7 @@ def bottom_up(t: float, faults, worklog, items, jobs, stills, pile_its=(), roles
         if tail[k] is None:
             tail[k] = stand_in
             measured[k] = "not measured: counted as the longest measured tail step"
-    tail_h = (max(tail["lod"] + tail["skse"], tail["gate"] + tail["quest"]) + tail["deploy"]) / 3600
+    tail_h = tail_hours(tail)
     c = max(loop_c, items_h + pile_h) + tail_h
     lo = max(loop_lo, items_h * 0.8 + pile_h) + tail_h
     hi = max(loop_hi, items_h * 1.25 + pile_h) + tail_h
@@ -1257,7 +1264,7 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
                  reopened=st == "reopened", who=who and (who.get("by") or who.get("evidence")))
     for n, s in enumerate(TAIL_STEPS):
         card(f"last:{n}", s[:1].upper() + s[1:], "the last steps", "chain", "not started",
-             "waits for everything else, at the very end")
+             "once, after every card above is seen right in the game")
     order = {k: n for n, k in enumerate(BOARD)}
     out.sort(key=lambda c: (order[c["state"]], c["category"] == "chain", not c["reopened"],
                             -(ts(c["at"]) if c["at"] else 0)))

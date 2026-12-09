@@ -69,3 +69,12 @@ def test_the_page_draws_every_figure_from_the_one_state():
     page = (Path(P.__file__).parent / "projection_page.html").read_text()
     assert "LB=D.state" in page and "D.board" not in page and "D.checking" not in page
     assert "LB.headline" in page and "LB.walk.sentence" in page and "pointOf" in page
+
+
+def test_the_closing_steps_are_only_those_truly_once_at_the_end_and_their_hours_add_up():
+    """Owner, 2026-12-09, of "Making the SKSE plugin and the quests into game files": "aren't we doing this already as
+    we go along, otherwise how are agents playing it?" Every update makes and copies them; no step of their own."""
+    assert len(P.TAIL_STEPS) == 5 and not any("SKSE" in s or "quests into" in s for s in P.TAIL_STEPS)
+    import re
+    assert any(k == "deploy" and re.search(rx, "tooling/update_play_machine.sh") for k, rx in P.JOB_KINDS)
+    assert P.tail_hours({"lod": 7200, "gate": 1800, "deploy": 3600}) == 3.0   # landscape and test side by side, then the update

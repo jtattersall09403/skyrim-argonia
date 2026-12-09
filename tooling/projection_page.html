@@ -84,7 +84,7 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 <p class="now" id="bnow"></p>
 <p class="lede">Each card is one piece of work, in one column only. Not started: no agent has it. Being fixed: an agent has it, named on the card. Fixed, waiting for the next update: the fix is made and goes onto the play machine with its next update. On the play machine, waiting for its check: an agent will look at it in the game. Being checked in the game now: the card in the agent's hands. Done: seen right in the game, or closed on your word.</p>
 <div class="board" id="board"></div>
-<p class="lede" style="margin-top:18px">These come once, after every card above is done; they are not counted above.</p>
+<h3 style="margin-top:18px">Once at the end, after every card above is seen right in the game</h3><p class="lede">Each of these happens once, when nothing above is left; they are not counted in the columns above.</p>
 <div class="board" id="last"></div>
 </section>
 <section class="band">
@@ -240,7 +240,7 @@ function boardView(){
  const card=c=>`<li class="card">${c.reopened?'<span class="re">reopened</span>':''}<div class="t" title="${esc(c.full||c.title)}">${esc(c.title)}</div>${c.where?`<div class="w">${esc(c.where)}</div>`:''}<div class="l">${esc(c.line)}${c.column==='done'&&c.at?' &middot; '+esc(fmtS(T(c.at))):''}</div></li>`;
  const col=(k,lab,C,show)=>{const all=OPEN[k],vis=all?C:C.slice(0,show);return `<div class="col ${CLS[k]||'ns'}"><h3><span>${lab}</span><b>${C.length}</b></h3><ul class="cards">${vis.map(card).join('')||`<li class="none">${k==='checking'&&LB.walk.live?esc(LB.walk.sentence):'None.'}</li>`}</ul>${C.length>show?`<button type="button" class="more" data-col="${k}" aria-expanded="${!!all}">${all?'Show fewer':'Show all '+C.length}</button>`:''}</div>`};
  $('board').innerHTML=LB.columns.map(k=>col(k.key,k.label,B.filter(c=>c.column===k.key),k.key==='done'?4:8)).join('');
- $('last').innerHTML=col('last','The last steps of the whole job',LB.last_steps,8)}
+ $('last').innerHTML=col('last','Once at the end',LB.last_steps,8)}
 ['board','last'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-col]');if(b){OPEN[b.dataset.col]=!OPEN[b.dataset.col];boardView()}}));
 function stills(){
  const S=D.stills;if(!S||!S.places.length)return;$('stills').hidden=false;
