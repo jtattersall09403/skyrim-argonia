@@ -374,6 +374,9 @@ else red "signs: python -m tools.newart.signs check"; fi
 "$hs_py" -m tools.newart.still build >/dev/null && "$hs_py" -m tools.newart.still check >/dev/null \
   || red "still copies: python -m tools.newart.still build, then check"
 mark "faces, banners, signs, still copies (build VM)"
+# a cache a lane's check reuses is read afresh by this whole run: a difference is a red of the cache (and drops it)
+"$hs_py" -m tools.places.draft.doors --cache-verify >/dev/null \
+  || red "doors cache: a kept source reading differs from a fresh one (python -m tools.places.draft.doors --cache-verify)"
 # the one table of every red this run found: any red, and nothing is saved, copied or marked ready
 reds_out || exit 1
 # the game files this update carries: every machine step below is stamped with it, so a rerun of the same build starts at the

@@ -552,11 +552,19 @@ def frame_key(base: str) -> str:
 def pairs(bundles: Path | None = None) -> dict:
     """{frame base: [{leaf, off [x, y, z] in the frame's axes per unit of its scale, dyaw (radians), ratio (leaf
     scale / frame scale), n, srcs: {frame src id: leaf src id}}]}, most used first."""
-    from tools.places import xform
     from tools.places.draft import io
     key = str(bundles or io.BUNDLES)
     if key in _PAIRS:
         return _PAIRS[key]
+    from tools.places.draft import rowcache   # kept across runs by the bundles it read (437 files, 15 s a run)
+    _PAIRS[key] = rowcache.cached("doors-pairs", lambda: _pairs(bundles), args=[key], pickled=True)
+    return _PAIRS[key]
+
+
+def _pairs(bundles: Path | None = None) -> dict:
+    from tools.places import xform
+    from tools.places.draft import io
+    key = str(bundles or io.BUNDLES)
     acc: dict = {}
     root = bundles or io.BUNDLES
     # every space of every source, rooms too: a room's doorway frame and its leaf are paired by their maker as an
@@ -599,7 +607,7 @@ def pairs(bundles: Path | None = None) -> dict:
                                        "nordic": a["nordic"]})
     for v in out.values():   # a mod other than Black Marsh & Valenwood first, where one uses the piece (owner, 2026-12-08)
         v.sort(key=lambda p: (all(is_bmv(k) for k in p["srcs"]), -p["n"]))
-    _PAIRS[key] = out
+    del key
     return out
 
 
@@ -882,17 +890,24 @@ def _src_index(bundles: Path | None = None) -> dict:
     """Every source bundle's door refs by id: (bundle, space)."""
     from tools.places.draft import io
     if "ix" not in _SRC:
-        ix = {}
-        root = bundles or io.BUNDLES
-        for bdir in sorted(root.iterdir()) if root.exists() else []:
-            if not bdir.name.startswith("src."):
-                continue
-            for f in sorted((bdir / "spaces").glob("*/refs.jsonl")):
-                for r in io.read_jsonl(f):
-                    if r.get("kind") == "door" and r.get("id"):
-                        ix.setdefault(r["id"], (bdir.name, f.parent.name))
-        _SRC["ix"] = ix
+        from tools.places.draft import rowcache
+        _SRC["ix"] = rowcache.cached("doors-src-index", lambda: _src_index_build(bundles), args=[str(bundles or io.BUNDLES)],
+                                     pickled=True)
     return _SRC["ix"]
+
+
+def _src_index_build(bundles: Path | None = None) -> dict:
+    from tools.places.draft import io
+    ix = {}
+    root = bundles or io.BUNDLES
+    for bdir in sorted(root.iterdir()) if root.exists() else []:
+        if not bdir.name.startswith("src."):
+            continue
+        for f in sorted((bdir / "spaces").glob("*/refs.jsonl")):
+            for r in io.read_jsonl(f):
+                if r.get("kind") == "door" and r.get("id"):
+                    ix.setdefault(r["id"], (bdir.name, f.parent.name))
+    return ix
 
 
 _SRC: dict = {}
@@ -902,17 +917,24 @@ def _built_index(bundles: Path | None = None) -> dict:
     """Every source bundle's built pieces (a frame, a wall) by id: (bundle, space)."""
     from tools.places.draft import io
     if "bx" not in _SRC:
-        ix = {}
-        root = bundles or io.BUNDLES
-        for bdir in sorted(root.iterdir()) if root.exists() else []:
-            if not bdir.name.startswith("src."):
-                continue
-            for f in sorted((bdir / "spaces").glob("*/refs.jsonl")):
-                for r in io.read_jsonl(f):
-                    if r.get("kind") in BUILT and r.get("id"):
-                        ix.setdefault(r["id"], (bdir.name, f.parent.name))
-        _SRC["bx"] = ix
+        from tools.places.draft import rowcache
+        _SRC["bx"] = rowcache.cached("doors-built-index", lambda: _built_index_build(bundles),
+                                     args=[str(bundles or io.BUNDLES)], pickled=True)
     return _SRC["bx"]
+
+
+def _built_index_build(bundles: Path | None = None) -> dict:
+    from tools.places.draft import io
+    ix = {}
+    root = bundles or io.BUNDLES
+    for bdir in sorted(root.iterdir()) if root.exists() else []:
+        if not bdir.name.startswith("src."):
+            continue
+        for f in sorted((bdir / "spaces").glob("*/refs.jsonl")):
+            for r in io.read_jsonl(f):
+                if r.get("kind") in BUILT and r.get("id"):
+                    ix.setdefault(r["id"], (bdir.name, f.parent.name))
+    return ix
 
 
 def _source_space(bid: str, space: str, bundles: Path | None):
@@ -2203,10 +2225,30 @@ def norm(bundle_ids: list[str]) -> list[dict]:
     return rows
 
 
+def cache_verify(bundles: Path | None = None) -> list[str]:
+    """The source readings kept across runs (pairs, the door and built indices) read again from the bundles: any one
+    that differs is a red of the cache, and its kept results are dropped so the next run reads afresh."""
+    import shutil
+    from tools.places.draft import rowcache
+    bad = []
+    for name, build, kept in (("doors-pairs", _pairs, pairs), ("doors-src-index", _src_index_build, _src_index),
+                              ("doors-built-index", _built_index_build, _built_index)):
+        _PAIRS.clear()
+        _SRC.clear()
+        if build(bundles) != kept(bundles):
+            bad.append(f"doors cache: {name} differs from a fresh reading of the bundles: its kept results dropped")
+            shutil.rmtree(rowcache.root() / name, ignore_errors=True)
+    return bad
+
+
 def main(argv=None) -> int:
     """python3 -m tools.places.draft.doors [place_id ...] | --norm [bundle_id ...] | --json [place_id ...]"""
     from tools.places.draft import io
     args = list(argv if argv is not None else sys.argv[1:])
+    if "--cache-verify" in args:   # the shared test's whole run: the kept source readings against a fresh reading
+        bad = cache_verify()
+        print("\n".join(bad) or "doors cache: the kept source readings equal a fresh reading")
+        return 1 if bad else 0
     if "--norm" in args:
         ids = [a for a in args if a != "--norm"] or sorted(p.name for p in io.BUNDLES.iterdir() if p.name.startswith("src."))
         for r in norm(ids):
