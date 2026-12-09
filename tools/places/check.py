@@ -1662,6 +1662,41 @@ def check_population(ctx) -> list[str]:
     return P.place_faults(P.measure(pid, P.records().get(pid, {}), places=places))
 
 
+def vendor_day_problems(dump: dict, npcs: list[dict]) -> list[str]:
+    """Each trader's vendor faction as Skyrim.esm makes all 145 of its own: it names where it trades (PLVD), its hours
+    never wrap midnight (0 to 24 for a whole day), and at its opening hour the trader's running package stands in that
+    place (a shop's room, or the stall's marker); a vendor faction with no place, or a trader elsewhere at the hour,
+    never trades."""
+    facts = {f["fk"]: f for f in dump["factions"]}
+    pk = {p["fk"]: p for p in dump["packages"]}
+    space = {r["fk"]: r.get("space") for r in dump["refs"]}
+    cells = {c["fk"]: c.get("space") for c in dump["cells"]}
+    bad = []
+    for n in npcs:
+        for fk in n.get("faction_keys") or []:
+            f = facts.get(fk) or {}
+            if not f.get("vendor"):
+                continue
+            who = f"{f.get('edid')}"
+            plvd, hours = f.get("plvd"), f.get("vendor_hours") or [0, 0]
+            if not plvd:
+                bad.append(f"vendor {who}: no place it trades (PLVD): the trader is never at his trade, so never trades")
+                continue
+            a, b = hours
+            if not a < b <= 24:
+                bad.append(f"vendor {who}: hours {a} to {b} wrap or are empty: Skyrim's run 0 to 24 or end by 24")
+                continue
+            running = [p for p in (pk.get(k) for k in n.get("packages") or []) if p and (p.get("hour") if p.get("hour") is not None else -1) >= 0
+                       and (a - p["hour"]) % 24 * 60 < (p.get("minutes") or 0)]
+            at = running[0].get("location") if running else None
+            if "cell" in plvd and space.get(at) != cells.get(plvd["cell"]):
+                bad.append(f"vendor {who}: trades in {cells.get(plvd['cell'])} but at {a}:00 its trader's package is in "
+                           f"{space.get(at) or 'no place'}")
+            elif "ref" in plvd and at != plvd["ref"]:
+                bad.append(f"vendor {who}: trades at {plvd['ref']} but at {a}:00 its trader's package is at {at}")
+    return bad
+
+
 def check_services(ctx) -> list[str]:
     bad = service_rows(ctx)
     m = mine(ctx)
@@ -1669,6 +1704,7 @@ def check_services(ctx) -> list[str]:
     classes = {c["fk"]: c for c in ctx["dump"]["classes"]}
     placed_npcs = {a["base"] for a in m["actors"].values()}
     npcs = [n for n in m["npcs"].values() if n["fk"] in placed_npcs]
+    bad += vendor_day_problems(ctx["dump"], npcs)
     for g in ctx["gives"]:
         k = g["give_kind_id"]
         if k in NOT_A_PLACE_SERVICE:

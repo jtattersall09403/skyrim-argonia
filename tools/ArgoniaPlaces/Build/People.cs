@@ -223,6 +223,29 @@ static class People
                 };
                 fa.VendorBuySellList.SetTo(C.Fk(v.GetProperty("list").GetString()!));
                 fa.MerchantContainer.SetTo(C.Fk(v.GetProperty("chest").GetString()!));
+                // where it trades (PLVD), as all 145 of Skyrim.esm's vendor factions name it: a shop's room
+                // (ServicesWhiterunBelethorsGoods: LocationCell), a stall's work marker within VENV's radius
+                // (ServicesRiverwoodAlvor: LocationTarget, 256), else near the trader (NearSelf); none, and the
+                // trader is never at his trade, so never trades
+                if (v.TryGetProperty("where", out var w))
+                {
+                    if (w.TryGetProperty("cell", out var cell))
+                        fa.VendorLocation = new LocationTargetRadius { Target = new LocationCell { Link = new FormLink<ICellGetter>(interiors[cell.GetString()!].FormKey) } };
+                    else if (w.TryGetProperty("ref", out var at))
+                    {
+                        var t = new LocationTarget(); t.Link.SetTo(C.Fk(at.GetString()!));
+                        fa.VendorLocation = new LocationTargetRadius { Target = t };
+                        fa.VendorValues.Radius = (ushort)w.GetProperty("radius").GetInt32();
+                    }
+                    else
+                    {
+                        var near = new LocationFallback();
+                        var tp = typeof(LocationFallback).GetProperty("Type")!;
+                        tp.SetValue(near, Enum.Parse(tp.PropertyType, "NearSelf"));
+                        fa.VendorLocation = new LocationTargetRadius { Target = near };
+                        fa.VendorValues.Radius = (ushort)w.GetProperty("near_self").GetInt32();
+                    }
+                }
             }
             // a faction that owns a room (a household's, a shop's vendor faction) can be an owner, as Skyrim.esm's
             // RiverwoodAlvorsHouseFaction (DATA 0x8000) and our crime factions

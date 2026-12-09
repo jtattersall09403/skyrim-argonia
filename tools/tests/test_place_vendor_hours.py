@@ -1,4 +1,4 @@
-from tools.places.people import vendor_hours
+from tools.places.people import vendor_hours, vendor_where
 
 
 def stop(start, hours, kind="work"):
@@ -15,5 +15,39 @@ def test_one_stop_and_none():
     assert vendor_hours([stop(0, 8, "sleep")]) == (8, 20)
 
 
-def test_stop_past_midnight_comes_last():
-    assert vendor_hours([stop(18, 4), stop(22, 4)]) == (18, 2)
+def test_a_day_past_midnight_ends_at_24_and_a_whole_day_is_0_to_24():
+    # Skyrim.esm's vendor factions never wrap: 0-24 for an innkeeper, never 0-0; a late shop ends at 24, never 12-0
+    assert vendor_hours([stop(18, 4), stop(22, 4)]) == (18, 24)
+    assert vendor_hours([stop(12, 12)]) == (12, 24)
+    assert vendor_hours([stop(0, 24)]) == (0, 24)
+
+
+def test_a_trader_trades_in_their_room_or_at_their_stall():
+    made = []
+    def place_at(at, why):
+        made.append(why)
+        return at.get("ref") or "marker"
+    shop = {"routine": [stop(7, 1, "eat"), {"start": 8, "hours": 12, "kind": "work", "at": {"space": "Shop"}}]}
+    assert vendor_where(shop, "p", place_at) == {"cell": "Shop"}
+    stall = {"routine": [{"start": 7, "hours": 1, "kind": "work", "at": {"space": "Smithy"}},
+                         {"start": 8, "hours": 10, "kind": "work", "at": {"space": "exterior", "ref": "stall", "radius": 128}}]}
+    assert vendor_where(stall, "p", place_at) == {"ref": "stall", "radius": 256}
+    assert vendor_where({"routine": []}, "p", place_at) == {"near_self": 512}
+
+
+def test_the_check_reads_where_and_when_each_vendor_trades():
+    from tools.places.check import vendor_day_problems
+    dump = {"factions": [{"fk": "v", "edid": "V", "vendor": True, "plvd": {"cell": "c"}, "vendor_hours": [8, 20]}],
+            "packages": [{"fk": "w", "hour": 8, "minutes": 720, "location": "m"},
+                         {"fk": "s", "hour": 0, "minutes": 480, "location": "bed"}],
+            "refs": [{"fk": "m", "space": "Shop"}, {"fk": "bed", "space": "Home"}],
+            "cells": [{"fk": "c", "space": "Shop"}]}
+    npc = {"faction_keys": ["v"], "packages": ["s", "w"]}
+    assert not vendor_day_problems(dump, [npc])
+    dump["factions"][0]["plvd"] = None
+    assert "no place" in vendor_day_problems(dump, [npc])[0]
+    dump["factions"][0].update(plvd={"cell": "c"}, vendor_hours=[12, 0])
+    assert "wrap" in vendor_day_problems(dump, [npc])[0]
+    dump["factions"][0]["vendor_hours"] = [8, 20]
+    dump["refs"][0]["space"] = "Street"
+    assert "package is in Street" in vendor_day_problems(dump, [npc])[0]

@@ -257,6 +257,8 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
             return r["fk"]
         key = f"marker:{why}"
         fk = ids(key)
+        if fk in by_fk:   # the same stop asked again (a vendor faction's place is its keeper's work stop)
+            return fk
         sp = at.get("space", "exterior")
         out["markers"].append({"fk": fk, "base": XMARKER_HEADING, "space": sp, "pos": at["pos"], "rot": [0.0, 0.0, 0.0],
                                "cell": list(cell_of(*at["pos"][:2])) if sp == "exterior" else None})
@@ -448,7 +450,7 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                 fk = ids(f"fact:vendor:{who}:{g}")
                 out["factions"].append({"fk": fk, "edid": f"ANP_{pid}_{_edid(who)}_{g}", "name": f"{p.get('name') or who} ({g})",
                                         "vendor": {"list": sk(flst), "chest": chest_ref, "start": start, "end": end,
-                                                   "stolen_only": g == "fence"}})
+                                                   "stolen_only": g == "fence", "where": vendor_where(p, who, place_at)}})
                 # vanilla's barter line (DialogueGeneric OfferServicesTopic) asks for JobMerchantFaction as well as the
                 # trade's own job faction, inside the vendor faction's hours (GetOffersServicesNow)
                 factions += [{"faction": fk, "rank": 0}, {"faction": sk(job), "rank": 0}]
@@ -566,6 +568,23 @@ RESIST_SCRIPT = "TIF_ARG_NoSurrender"  # papyrus/: SetPlayerResistingArrest() an
 RESIST_REPLY = "You refused the Owing. There is no second offer."  # the guard's answer (no voice: a subtitle)
 
 
+VENDOR_REACH = 256   # a stall trader trades this far from their stall, as Alvor at his forge's work marker
+
+
+def vendor_where(p: dict, who: str, place_at) -> dict:
+    """Where a trader trades (the vendor faction's PLVD), as every vendor faction of Skyrim.esm names one: a keeper
+    with a room trades in that room (the shop's cell, as Belethor's and the Riverwood Trader's); a stall trader within
+    reach of their stall (their main work stop's target, as Alvor's forge marker); anyone else near themselves."""
+    work = [(i, st) for i, st in enumerate(p.get("routine") or []) if st.get("kind") == "work" and st.get("at")]
+    if not work:
+        return {"near_self": 512}
+    i, st = max(work, key=lambda w: (float(w[1].get("hours") or 0), -w[0]))
+    sp = st["at"].get("space", "exterior")
+    if sp != "exterior":
+        return {"cell": sp}
+    return {"ref": place_at(st["at"], f"{who}:{i}"), "radius": max(VENDOR_REACH, int(st["at"].get("radius") or 0))}
+
+
 def vendor_hours(routine: list[dict]) -> tuple[int, int]:
     """A trader's VENV hours: from the first work stop's start to the last work stop's end, so every hour the routine
     puts them at work they trade (a split day, 8 to 9 and 10 to 15, trades 8 to 15); 8 to 20 with no work stop."""
@@ -574,7 +593,10 @@ def vendor_hours(routine: list[dict]) -> tuple[int, int]:
         return 8, 20
     work.sort(key=lambda s: (int(s["start"]) - 4) % 24)  # the day starts at four, so a stop past midnight comes last
     first, last = work[0], work[-1]
-    return int(first["start"]), (int(last["start"]) + int(round(float(last["hours"])))) % 24
+    a = int(first["start"])
+    span = (int(last["start"]) - a) % 24 + int(round(float(last["hours"])))
+    # Skyrim.esm's 145 vendor factions never wrap midnight: a whole day is 0 to 24, a day running on past it ends at 24
+    return (0, 24) if span >= 24 else (a, min(24, a + span))
 
 
 def jail_plan(P: dict, by_id: dict, pid: str) -> dict | None:

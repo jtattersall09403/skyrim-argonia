@@ -197,6 +197,16 @@ static class Dump
             ["jail"] = C.Key(f.ExteriorJailMarker.FormKey), ["wait"] = C.Key(f.FollowerWaitMarker.FormKey),
             ["stolen"] = C.Key(f.StolenGoodsContainer.FormKey), ["inventory"] = C.Key(f.PlayerInventoryContainer.FormKey),
             ["jail_outfit"] = C.Key(f.JailOutfit.FormKey),
+            // where and when it trades: VENV's hours and radius, PLVD's target (a cell, a ref, or a fallback's kind)
+            ["vendor_hours"] = f.VendorValues is { } vv ? new[] { (int)vv.StartHour, (int)vv.EndHour } : null,
+            ["vendor_radius"] = f.VendorValues is { } vr ? (int)vr.Radius : null,
+            ["plvd"] = f.VendorLocation?.Target switch
+            {
+                ILocationCellGetter lc => new Dictionary<string, object?> { ["cell"] = C.Key(lc.Link.FormKey) },
+                ILocationTargetGetter lt => new Dictionary<string, object?> { ["ref"] = C.Key(lt.Link.FormKey) },
+                ILocationFallbackGetter fb => new Dictionary<string, object?> { ["fallback"] = fb.Type.ToString() },
+                _ => null,
+            },
         }).ToList();
         var classes = mod.Classes.Select(c => new Dictionary<string, object?> { ["fk"] = C.Key(c.FormKey), ["edid"] = c.EditorID, ["teaches"] = c.Teaches?.ToString(), ["max_level"] = c.MaxTrainingLevel }).ToList();
         // anything levelled against the player that our records reach (decision 0035): levelled lists in an inventory, an
