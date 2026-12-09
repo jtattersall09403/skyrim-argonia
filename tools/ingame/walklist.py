@@ -358,6 +358,8 @@ def ledger(card: str, verdict: str, still: str, what: str, also, run=subprocess.
         _, place, fid = card.split(":", 2)
         row = next((r for r in F.read(place) if r["id"] == fid), None)
         last = (row or {}).get("log", [{}])[-1]
+        if row and row.get("state") == "accepted":   # closed on the owner's word: a session's verdict never reopens it
+            return f"{card} accepted on the owner's word (left as it is)"
         if row and last.get("state") == ("seen" if verdict == "seen" else "reopened") and \
                 str(last.get("still")) == str(still).split("-")[0].lstrip("0"):
             return f"{card} {row['state']} (already in its ledger)"

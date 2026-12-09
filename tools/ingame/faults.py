@@ -10,6 +10,8 @@
     python3 -m tools.ingame.faults reopen <place> <id> --ruling "<the owner's or the lead's words>"   (no still)
     python3 -m tools.ingame.faults note <place> <id> --text "..."              (a free note, kept in the row's note)
     python3 -m tools.ingame.faults state <place> <id> not-a-fault --why "..."
+    python3 -m tools.ingame.faults accept <place> <id> --words "<the owner's words>" --source "owner, chat, <date>"
+                                     [--still N]   (closed as it is on the owner's word: a one-off, no rulings row)
     python3 -m tools.ingame.faults more <place> <id> --at x,y[,z]@heading[,pitch][,hour] --at ... [--cell C]
                                      (further planned stands for a row: depth wants two directions; z given in a room)
     python3 -m tools.ingame.faults stand <place> --what "..." --owner-item 118.28 --note "<the cure that landed>"
@@ -67,7 +69,7 @@ REPO = Path(__file__).resolve().parents[2]
 PLACES = REPO / "newworld" / "places"
 STILLS = Path(os.environ.get("ARGONIA_INGAME_CHECK", Path.home() / ".argonia" / "state" / "ingame-check"))
 NAME = "walk-faults.jsonl"
-STATES = ("open", "cured", "seen", "reopened", "not-a-fault")
+STATES = ("open", "cured", "seen", "reopened", "not-a-fault", "accepted")
 WALKS = "walks.jsonl"
 OUT = REPO / "out"   # this tree's own build output (each tree's out/ is its own)
 OVER = 160.0   # the seat ray starts this far over the recorded feet (as tools/ingame/look.py)
@@ -87,7 +89,7 @@ def read(place: str, places: Path = PLACES) -> list[dict]:
     return [json.loads(ln) for ln in p.read_text().splitlines() if ln.strip()] if p.exists() else []
 
 
-LOGGED = ("open", "cured", "seen", "reopened", "not-a-fault")   # the states a log event may carry
+LOGGED = ("open", "cured", "seen", "reopened", "not-a-fault", "accepted")   # the states a log event may carry
 
 
 def bad_events(rows: list[dict]) -> list[str]:
@@ -641,6 +643,26 @@ def note(place: str, fid: str, text: str, places: Path = PLACES) -> dict:
     return row
 
 
+def accept(place: str, fid: str, words: str, source: str, n: int | None = None, places: Path = PLACES) -> dict:
+    """A row closed as it is on the owner's word ("Close this, I'm fine with it"): done, never "seen fixed", with his
+    words, where he said them and the walk's still that showed it. A one-off: no standing ruling, so no rulings row."""
+    if not words.strip() or not source.strip():
+        raise SystemExit("faults: accept needs --words (the owner's own words) and --source (where he said them)")
+    rows = read(place, places)
+    row = next((r for r in rows if r["id"] == fid), None)
+    if row is None:
+        raise SystemExit(f"faults: no row {fid} in {place}")
+    if row["state"] in ("seen", "accepted", "not-a-fault"):
+        raise SystemExit(f"faults: {fid} is {row['state']} already")
+    ev = {"at": today(), "state": "accepted", "words": words.strip(), "source": source.strip(), "one_off": True}
+    if n is not None:
+        ev["still"] = int(n)
+    row["log"].append(ev)
+    row["state"] = settle(row)
+    write(place, rows, places)
+    return row
+
+
 def look_only(place: str, fid: str, why: str, places: Path = PLACES) -> dict:
     """An open row whose one step is the walk's look (a check that something shows in the game, nothing to fix before
     the walk): marked `look`, with why. The board counts it as waiting for its walk, never as still to fix."""
@@ -1042,6 +1064,9 @@ def main(argv: list[str]) -> int:
     s.add_argument("--also", action="append", help="another still from another stand (repeat for each)")
     nt = sub.add_parser("note", help="a free note on a row, kept in its note (never in its log)")
     nt.add_argument("place"); nt.add_argument("id"); nt.add_argument("--text", required=True)
+    ac = sub.add_parser("accept", help="closed as it is on the owner's word (a one-off: no rulings row)")
+    ac.add_argument("place"); ac.add_argument("id"); ac.add_argument("--words", required=True)
+    ac.add_argument("--source", required=True); ac.add_argument("--still")
     lk = sub.add_parser("look", help="an open row whose one step is the walk's look: waits for its walk, nothing to fix")
     lk.add_argument("place"); lk.add_argument("id"); lk.add_argument("--why", required=True)
     ro = sub.add_parser("reopen", help="open a row again on a ruling, with no still")
@@ -1106,6 +1131,9 @@ def main(argv: list[str]) -> int:
     elif o.verb == "state":
         row = move(o.place, o.id, o.to, o.note or o.why, o.still, o.what, also=o.also, cure=o.cure, forced=o.forced)
         print(f"{row['id']} {row['state']}")
+    elif o.verb == "accept":
+        r = accept(o.place, o.id, o.words, o.source, int(o.still) if o.still else None)
+        print(f"{r['id']}: accepted as it is on the owner's word")
     elif o.verb == "look":
         r = look_only(o.place, o.id, o.why)
         print(f"{r['id']}: a look in the game only; waits for its walk")

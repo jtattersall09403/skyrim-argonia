@@ -136,15 +136,12 @@
     "helstrom.HFYJ889FRJQXBTDZ4NV45K4ZCZ"
    ],
    "landmark": "hist",
-   "seen_from": [
-    100,
-    40
-   ],
+   "seen_from": [],
    "wall": {
     "left": "the great rock beside the road (helstrom.N77C8SW1KCZADZEZ7N673NHY1G), where the west palisade run ends",
     "right": "a root of the Hist breaking from the ground (helstrom.SOUTHGATEROOTEAST), where the east palisade run ends"
    },
-   "note": "The gate is the Hist's own root, raised over the road: the city is entered under its tree. A short cypress palisade runs from the root's flanks to the great rock on the west and to another of the Hist's roots, breaking from the ground, on the east."
+   "note": "The gate is the Hist's own root, raised over the road: the city is entered under its tree. A short cypress palisade runs from the root's flanks to the great rock on the west and to another of the Hist's roots, breaking from the ground, on the east. The Hist is not in sight on the road's last stretch before the South Gate (trees close the view, the walk's still 11203); the owner accepts the way as built: \"Close this, I'm fine with it\" (chat, 2026-12-09). Its first view inside still shows the Hist."
   },
   {
    "id": "xanmeer-gate",

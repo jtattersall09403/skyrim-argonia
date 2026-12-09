@@ -1169,7 +1169,7 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
         title = i["item"]
         if i["done"] and i["done"] <= t:
             card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "done", "done", i["done"])
-        elif linked and all(state_at(r["events"], t) in ("seen", "not-a-fault", "void") for r in linked):
+        elif linked and all(state_at(r["events"], t) in ("seen", "not-a-fault", "accepted", "void") for r in linked):
             # every fault row of it judged in the game: nothing left to look at; the lead confirms it on its issue
             card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "done",
                  "seen right in the game (its fault rows); confirmed on its issue by the lead",
@@ -1192,11 +1192,12 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
         cid = f"fault:{r['place']}:{r.get('id')}"
         title, where = (r.get("what") or "").strip(), f"{place_label(r['place'])}, fault {r.get('id')}"
         when = max(e[0] for e in r["events"] if e[0] <= t)
-        if st in ("seen", "not-a-fault", "void"):
+        if st in ("seen", "not-a-fault", "accepted", "void"):
             still = next((e.get("still") for e in reversed(r.get("log", [])) if e.get("state") == "seen"
                           and e.get("still") is not None and not e.get("void")), None)
             line = {"seen": f"seen fixed in the game{f', still {still}' if still is not None else ''}",
-                    "not-a-fault": "ruled not a fault", "void": "set aside: its walk saw old game files"}[st]
+                    "not-a-fault": "ruled not a fault", "void": "set aside: its walk saw old game files",
+                    "accepted": "accepted as it is on the owner's word"}[st]
             card(cid, title, where, "place", "done", line, when)
         elif st == "cured":
             card(cid, title, where, "place", "queued", "fix made; waits for the play machine's next update",
@@ -1487,7 +1488,7 @@ def units_at(t: float, faults, items) -> dict:
             continue
         k = (r.get("origin") or {}).get("kind") or "not recorded"
         rows[k] = rows.get(k, 0) + 1
-        done += st == "seen"
+        done += st in ("seen", "accepted")
     return {"items": len(it), "rows": rows, "tail": len(TAIL_STEPS),
             "scope": len(it) + sum(rows.values()) + len(TAIL_STEPS), "done": done}
 

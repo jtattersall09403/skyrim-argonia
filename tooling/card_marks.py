@@ -168,7 +168,7 @@ def settled(card: str, cwd: Path = ROOT) -> bool:
         for x in (f.read_text().splitlines() if f.exists() else []):
             r = json.loads(x) if x.strip() else {}
             if r.get("id") == fid:
-                return r.get("state") in ("cured", "seen", "not-a-fault", "void") or bool(r.get("look"))
+                return r.get("state") in ("cured", "seen", "not-a-fault", "accepted", "void") or bool(r.get("look"))
         return True   # no such row: nothing to name
     if card.startswith("item:"):
         issue, k = card[5:].split(".")
@@ -302,7 +302,7 @@ def mark(base: str, cwd: Path = ROOT) -> list[str]:
                 continue
             rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
             row = next((r for r in rows if r.get("id") == fid), None)
-            if row is None or row.get("state") in ("cured", "seen", "not-a-fault", "void"):
+            if row is None or row.get("state") in ("cured", "seen", "not-a-fault", "accepted", "void"):
                 continue
             row["state"] = "cured"
             row.setdefault("log", []).append({"at": now, "state": "cured", "cure": sha[:9], "note": f"named cured by {ev}"})

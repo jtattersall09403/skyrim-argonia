@@ -642,3 +642,27 @@ def test_a_new_scope_row_is_born_waiting_for_its_walk(env):
     r2 = F.add("town", None, "a door sunk 30", places=places, stills=stills, origin="missed",
                evidence="the door check")
     assert not r2.get("look")
+
+
+def test_a_row_closed_on_the_owners_word_is_done_as_it_is_and_a_session_never_reopens_it(env, monkeypatch):
+    """2026-12-09: fault:helstrom:F050, reopened by the walk, closed by the owner ("Close this, I'm fine with it"):
+    done, accepted as it is (never "seen fixed"), his words kept, a one-off."""
+    places, stills = env
+    F.add("town", 1, "the Hist not in sight from the gate", places=places, stills=stills, **O)
+    with pytest.raises(SystemExit):
+        F.accept("town", "F001", " ", "owner, chat", places=places)
+    r = F.accept("town", "F001", "Close this, I'm fine with it", "owner, chat, 2026-12-09", 1, places=places)
+    ev = r["log"][-1]
+    assert r["state"] == "accepted" and ev["words"] == "Close this, I'm fine with it" and ev["still"] == 1 and ev["one_off"]
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tooling"))
+    import projection as P
+    row = {**r, "place": "town", "events": [(P.ts(e["at"]), e["state"]) for e in r["log"]]}
+    cards = P.board(P.ts(ev["at"]) + 1, [row], [], [], [])
+    c = next(c for c in cards if c["id"] == "fault:town:F001")
+    assert c["state"] == "done" and "owner's word" in c["line"]
+    from tools.ingame import walklist as W
+    real = F.read
+    monkeypatch.setattr(F, "read", lambda place, *_a, **_k: real(place, places))
+    assert "owner's word" in W.ledger("fault:town:F001", "reopen", "5", "still not in sight", None)
