@@ -697,3 +697,13 @@ def test_a_look_waiting_for_its_walk_is_seen(env):
     F.add("town", None, "read the hatch in the game", places=places, stills=stills, origin="new-scope",
           evidence="the hatch made")
     assert F.move("town", "F001", "seen", n=1, places=places, stills=stills)["state"] == "seen"
+
+
+def test_a_reopening_is_withdrawn_by_a_seen_of_the_same_session_and_never_by_another(env):
+    places, stills = env
+    F.add("town", 1, "a fault", places=places, stills=stills, **O)
+    F.move("town", "F001", "cured", "cured it", places=places, stills=stills)
+    F.move("town", "F001", "reopen", None, 3, "seen from outside the room", places=places, stills=stills)
+    with pytest.raises(SystemExit, match="only a cured row"):              # another session's still
+        F.move("town", "F001", "seen", n=5, places=places, stills=stills)
+    assert F.move("town", "F001", "seen", n=1, places=places, stills=stills)["state"] == "seen"

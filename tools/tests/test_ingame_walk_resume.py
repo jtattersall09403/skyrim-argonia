@@ -31,7 +31,8 @@ def world(tmp_path, monkeypatch):
         @staticmethod
         def move(place, fid, to, note, still, what, also=None):
             d = json.loads(led.read_text())
-            d[fid].append({"state": "seen" if to == "seen" else "reopened", "still": int(still)})
+            d[fid].append({"state": "seen" if to == "seen" else "reopened", "still": int(still),
+                           **({"what": what} if to == "reopen" else {})})
             led.write_text(json.dumps(d))
             return {"state": d[fid][-1]["state"]}
 
@@ -136,7 +137,8 @@ def test_killed_between_any_two_steps_the_session_ends_with_every_verdict_once(w
                     run=world["run"])
     rec = R.read()
     assert [s["state"] for s in rec["steps"]] == ["seen", "reopened", "seen", "seen", "seen"]
-    assert ledger(world) == {"F001": [{"state": "seen", "still": 1}], "F002": [{"state": "reopened", "still": 3}]}
+    assert ledger(world) == {"F001": [{"state": "seen", "still": 1}],
+                             "F002": [{"state": "reopened", "still": 3, "what": "the leaf stands proud"}]}
     assert [a[2:4] for a in world["ws"]] == [["done", "quest:MN09:walked"]]   # the quest's verdict once, at its last stage
     assert R.next_text(rec).endswith("hand back.")
 
@@ -208,3 +210,25 @@ def test_a_save_is_made_at_each_place_arrival_and_quest_stage_and_offered_on_res
     rec = R.read()
     assert rec["saves"][0]["after_step"] == 1 and rec["steps"][1]["state"] == "in hand"
     assert "load s1_001" in R.next_text(rec)
+
+
+def test_a_later_verdict_in_the_session_replaces_the_earlier_and_both_are_kept(world):
+    """2026-12-09: the walker had to withdraw a reopening (its stand was outside the room) and save a fuller one."""
+    L.judge("fault:town:F001", "reopen", "1", "the walls bare")
+    L.judge("fault:town:F001", "seen", "3")                               # withdrawn: seen from the doors' arrivals
+    s = R.step_of(R.read(), "fault:town:F001")
+    assert s["state"] == "seen" and s["stills"] == ["003-x"] and s["history"][0]["state"] == "reopened"
+    assert [e["state"] for e in ledger(world)["F001"]] == ["reopened", "seen"]
+    L.judge("fault:town:F002", "reopen", "4", "short")
+    L.judge("fault:town:F002", "reopen", "4", "the fuller account of what the still shows")
+    assert R.step_of(R.read(), "fault:town:F002")["words"].startswith("the fuller")
+    assert len(ledger(world)["F002"]) == 2
+    assert "already judged" in L.judge("fault:town:F002", "reopen", "4", "the fuller account of what the still shows")
+
+
+def test_a_card_blocked_by_another_is_said_so_and_judged_once_unblocked(world):
+    L.judge("item:118.9", "skip", None, "blocked by fault:town:F001: the hatch will not open")
+    s = R.step_of(R.read(), "item:118.9")
+    assert s["state"] == "not judgeable" and s["blocked_by"] == "fault:town:F001"
+    L.judge("item:118.9", "seen", "5")
+    assert R.step_of(R.read(), "item:118.9")["state"] == "seen"

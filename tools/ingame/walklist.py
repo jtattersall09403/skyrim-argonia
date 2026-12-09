@@ -339,7 +339,7 @@ def poke(why: str) -> None:
 def commit_verdict(card: str, state: str, paths: list[str]) -> None:
     """A verdict reaches main at once, by path, from the main tree (lane_commit.sh), and the board is made again:
     the walker never holds uncommitted ledger files, and the board never lags the walk. A worktree's lane commits it."""
-    if not (REPO / ".git").is_dir():
+    if not (REPO / ".git").is_dir() or os.environ.get("PYTEST_CURRENT_TEST"):
         return
     r = subprocess.run([str(REPO / "tooling" / "lane_commit.sh"), "-m", f"walk verdict: {card} {state}\n\n"
                         "Cards: none - the walk's verdict, written by walklist", "--", *paths],
@@ -361,7 +361,8 @@ def ledger(card: str, verdict: str, still: str, what: str, also, run=subprocess.
         if row and row.get("state") == "accepted":   # closed on the owner's word: a session's verdict never reopens it
             return f"{card} accepted on the owner's word (left as it is)"
         if row and last.get("state") == ("seen" if verdict == "seen" else "reopened") and \
-                str(last.get("still")) == str(still).split("-")[0].lstrip("0"):
+                str(last.get("still")) == str(still).split("-")[0].lstrip("0") and \
+                (verdict == "seen" or "what" not in last or (last.get("what") or "") == (what or "")):
             return f"{card} {row['state']} (already in its ledger)"
         r = F.move(place, fid, verdict, None, still, what or None, also=also)
         commit_verdict(card, r["state"], [f"newworld/places/{place}/walk-faults.jsonl"])
@@ -402,8 +403,18 @@ def judge(card: str, verdict: str, still: str, what: str = "", also: list | None
         raise SystemExit(f"walklist: {verdict} needs --what (what the still shows, or why it cannot be judged)")
     R_, rec = record()
     s = R.step_of(rec, card, stage)
+    state = {"seen": "seen", "reopen": "reopened", "skip": "not judgeable"}[verdict]
     if s["state"] in R.DONE:
-        return f"{card} already judged ({s['state']}): nothing judged is done again"
+        # the same verdict on the same still again is a resume after a crash: nothing is done twice; any other verdict
+        # replaces the earlier one (a reopening withdrawn, a fuller reopening, a blocked card judged once unblocked),
+        # the earlier kept in the step's history
+        num = lambda x: str(x).split("-")[0].lstrip("0")   # noqa: E731
+        first = (s.get("stills") or [None])[0]
+        if s["state"] == state and (not still or (first and num(first) == num(still))) and \
+                (state != "reopened" or (what or "") == (s.get("words") or "")):
+            return f"{card} already judged ({s['state']}): nothing judged is done again"
+        s.setdefault("history", []).append({k: s.get(k) for k in ("state", "at", "stills", "words", "blocked_by")})
+        s["stills"] = []
     why = R.quest_order_ok(rec, s)
     if why:
         raise SystemExit(f"walklist: {why}")
@@ -429,8 +440,9 @@ def judge(card: str, verdict: str, still: str, what: str = "", also: list | None
         where = {"place": W.place_at(st, W.place_spots(), W.place_rooms()) or s.get("place"), "cell": st.get("cell"),
                  "pos": st.get("pos"), "still": sides[0].stem}
     rec["where"] = {**where, "at": R.now()} if where else rec.get("where", {})
-    R.mark(rec, s, {"seen": "seen", "reopen": "reopened", "skip": "not judgeable"}[verdict],
-           stills=[p.stem for p in sides], words=what)
+    R.mark(rec, s, state, stills=[p.stem for p in sides], words=what,
+           blocked_by=(what[len("blocked by "):].split()[0].rstrip(":,;") if verdict == "skip" and what.startswith("blocked by ")
+                       else None))
     poke(f"judged {card}")   # the board reads the record: the verdict shows at once
     film_event({"kind": "judged", "card": card, "stage": stage, "verdict": verdict, "still": still})
     film_sync()
@@ -565,6 +577,7 @@ def main(argv=None) -> int:
     ap.add_argument("card", nargs="?")
     ap.add_argument("--still"); ap.add_argument("--what", default=""); ap.add_argument("--also", action="append")
     ap.add_argument("--stage", type=int, help="a quest's stage (its steps are its stages, in order)")
+    ap.add_argument("--blocked-by", help="skip: the card whose fault stops this one being judged; judge it later")
     a = ap.parse_args(argv)
     if a.verb == "list":
         print(text(gather()))
@@ -588,7 +601,8 @@ def main(argv=None) -> int:
     elif a.verb in ("seen", "reopen", "skip"):
         if not a.card or (a.verb != "skip" and not a.still):
             ap.error(f"{a.verb} <card> --still N [--stage N]")
-        print(judge(a.card, a.verb, a.still, a.what, a.also, a.stage))
+        what = f"blocked by {a.blocked_by}" + (f": {a.what}" if a.what else "") if a.blocked_by else a.what
+        print(judge(a.card, a.verb, a.still, what, a.also, a.stage))
         R, rec = record()
         print(R.next_text(rec))
     elif a.verb == "save":

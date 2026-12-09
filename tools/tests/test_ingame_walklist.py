@@ -188,6 +188,7 @@ def test_a_fault_verdict_is_committed_by_path_from_the_main_tree_and_the_board_p
     """2026-12-09: twelve of the walk's thirteen verdicts sat uncommitted in the main tree; the board, made from
     origin/main, did not see them."""
     calls = []
+    monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
     (tmp_path / ".git").mkdir()
     monkeypatch.setattr(L, "REPO", tmp_path)
     monkeypatch.setattr(L.subprocess, "run", lambda cmd, **k: calls.append(cmd) or type("R", (), {"returncode": 0})())
