@@ -462,3 +462,4 @@
 {"t": "cmd", "place": "helstrom", "verb": "draft", "sub": "", "kind": "editing", "start": 1796830497.01, "end": 1796830827.3, "secs": 330.3, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796829403", "args": "check helstrom --only seat,floating,life", "counts": {}}
 {"t": "cmd", "place": "helstrom", "verb": "refresh", "sub": "", "kind": "other", "start": 1796830868.93, "end": 1796831410.17, "secs": 541.2, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796829403", "args": "helstrom", "counts": {"dotnet_s": 8}}
 {"t": "cmd", "place": "helstrom", "verb": "draft", "sub": "", "kind": "editing", "start": 1796831498.7, "end": 1796831815.96, "secs": 317.3, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796829403", "args": "check helstrom --no-build", "counts": {"dotnet_s": 2}}
+{"t": "pass", "at": 1796832106.79, "edge": "end", "what": "root-turn audit: rows of the 22 models the studio drew turned", "pass": "p1796829403"}
