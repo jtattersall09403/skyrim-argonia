@@ -1,9 +1,10 @@
 # Skills
 
-The skills are one modular system, built as good code is: cleanly documented and routed, a well designed network.
+The skills are treated as code is: one modular system, each skill a function, cleanly documented and routed, a well
+designed network.
 
-- **One function each, with a stated interface.** A skill owns one function and says what it owns, what it takes
-  from which skills and what it hands to which.
+- **One function each, with a stated interface.** A skill does one job and states its inputs and outputs: what it
+  owns, what it takes from which skills and what it hands to which.
 - **Entered through a map.** A job is entered at its map skill: `place-system` for a place, `quest-system` for a
   quest or a story line, `place-npcs` for a person. The map names every part of the job, in order, with the one
   skill that owns it, and routes to it.
@@ -11,6 +12,8 @@ The skills are one modular system, built as good code is: cleanly documented and
   twice. A part that lives only as a clause inside another part's skill is a fault: it gets its owner and its route.
 - **Several skills for one subject** are right when they are designed and routed so; wrong when they grew apart
   unplanned or are not connected.
+- **Refactored, never duplicated.** A skill is called through its map and never copied into another; a skill that
+  grows two jobs is split, and two skills that say one thing are merged or one routes to the other.
 - **A clean recipe.** Each skill reads simply as how to do the thing correctly: never a patchwork, never a history of
   feedback or decisions; internally consistent, nothing important from before lost when it is rewritten.
 
