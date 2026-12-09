@@ -172,3 +172,14 @@ def test_a_wall_sized_static_filed_as_clutter_holds_a_sign_and_a_small_one_does_
     monkeypatch.setitem(MODELS, "cup.nif", box(-2, 2, -5, 5, 280, 310))
     got = sh.sign_faults([row("p.CUP", "cup", [0, 0, 0], "clutter")] + disc_set(), bases, Flat())
     assert len(got) == 1 and "p.CUP" not in got[0]
+
+
+def test_a_banner_the_palette_replaces_fails_where_the_place_hangs_the_palette_one():
+    from tools.places import signhang
+    palette = [{"key": "Own.esp:00D01A", "name": "Xanmeer cloth", "replaces": "King of the Murkmire's Xanmeer banner "
+                "(King of the Murkmire.esp:4B5B24) at a xanmeer"}]
+    hall = {"Hall": [{"id": "a", "base": "Own.esp:00D01A"}, {"id": "b", "base": "King of the Murkmire.esp:4B5B24"}]}
+    got = signhang.palette_missed(hall, palette)
+    assert len(got) == 1 and "banner b" in got[0]
+    elsewhere = {"Hall": [{"id": "b", "base": "King of the Murkmire.esp:4B5B24"}]}
+    assert signhang.palette_missed(elsewhere, palette) == []      # a place that hangs none of it keeps the maker's

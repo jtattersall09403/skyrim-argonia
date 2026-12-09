@@ -114,6 +114,25 @@ def unnamed_use(refs: list[dict], bases: dict) -> list[str]:
     return out
 
 
+def _spaces_as_built(pdir: Path, src, bundles: Path, exterior: list[dict]) -> dict[str, list[dict]]:
+    """Each space's refs as the build writes them: the exterior's rows, and each room's carried refs with the room's
+    own rows laid over them (a row with a carried ref's id overrides it; the rest are added)."""
+    out = {"exterior": [r for r in exterior if not r.get("removed")]}
+    for sdir in sorted((pdir / "spaces").iterdir()) if (pdir / "spaces").exists() else []:
+        sj = sdir / "space.json"
+        if sdir.name == "exterior" or not sj.exists():
+            continue
+        info = json.loads(sj.read_text())
+        copied = io.copied_space(info["copy_of"], src, bundles)
+        kept = interiors.kept(info["copy_of"], info.get("room"), info.get("cut"))     # the room's cut, as the build
+        over = {r.get("src") or r["id"]: r for r in io.read_jsonl(sdir / "refs.jsonl")} \
+            if (sdir / "refs.jsonl").exists() else {}
+        room = [{**r, **over.pop(r["id"], {})} for r in (copied.refs if copied else [])
+                if kept is None or r["id"] in kept] + list(over.values())
+        out[sdir.name] = [r for r in room if not r.get("removed")]
+    return out
+
+
 def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode: str, geo: dict | None = None):
     """mode "all" every row; "place" the place's rows, returned with what the people rows read of them; "people"
     the people rows, given that."""
@@ -468,6 +487,8 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     # 15a. every sign and banner fixed to a wall, post or the ground by its real triangles, a blade sign clear of a
     # walker's head, a banner's cloth through its sway clear of the ground and of what it does not hang by
     bad += signhang.ratchet(signhang.sign_faults(refs, bases, G), pdir)
+    # 15b. no banner the palette replaces left hanging where the place hangs its palette banner (a missed swap)
+    bad += signhang.palette_missed(_spaces_as_built(pdir, src, bundles, refs))
 
     # what the people rows read of the place: its beds, its venues' room, its rooms' source names
     beds_total = 0

@@ -774,6 +774,24 @@ def owed(pdir: Path) -> dict[str, dict]:
     return {(r := json.loads(line))["key"]: r for line in f.read_text().splitlines() if line.strip()}
 
 
+BANNERS = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "art" / "faction-banners.json"
+KEY = re.compile(r"[\w' ]+\.es[mpl]:[0-9A-F]{6}")
+
+
+def palette_missed(spaces: dict[str, list[dict]], palette: list[dict] | None = None) -> list[str]:
+    """Every ref still on a banner base a palette banner replaces, in a place that hangs that palette banner
+    (`spaces`: each space's refs as the game gets them, a room's carried refs with its own rows over them): the
+    banner the swap pass missed, named before the walk finds it. A palette piece's `replaces` names the held bases
+    it stands in for by their keys."""
+    if palette is None:
+        palette = json.loads(BANNERS.read_text())["pieces"] if BANNERS.exists() else []
+    hung = {r.get("base") for refs in spaces.values() for r in refs}
+    swap = {k: p for p in palette if p.get("key") in hung for k in KEY.findall(p.get("replaces") or "")}
+    return [f"banner {r['id']} (in {sp}): still {r['base']}, which {swap[r['base']]['key']} "
+            f"({swap[r['base']].get('name')}) replaces in this place: swap it like for like"
+            for sp, refs in sorted(spaces.items()) for r in refs if r.get("base") in swap and not r.get("removed")]
+
+
 def key_of(fault: str) -> str:
     """A finding's key: its pieces and the first words of what is wrong, without the measured numbers (they move as a
     sign is mended)."""
