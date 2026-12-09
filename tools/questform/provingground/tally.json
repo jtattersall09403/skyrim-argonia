@@ -297,7 +297,8 @@
   },
   "result.fade": {
    "used_by": [
-    "MN03"
+    "MN03",
+    "MN04"
    ],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
@@ -516,6 +517,7 @@
   },
   "result.switch_off:person@outside": {
    "used_by": [
+    "MN04",
     "MN18",
     "MN19"
    ],
