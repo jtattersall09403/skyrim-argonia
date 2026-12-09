@@ -681,7 +681,7 @@ PAGE = Path(os.environ.get("ARGONIA_PROJECTION_OUT", Path.home() / ".argonia" / 
 CUT_DONE = "cut.done"   # in a session's first part's folder: its films are cut and on the page
 
 
-def cut_job(walk: str, run=subprocess.Popen) -> str:
+def cut_job(walk: str, run=subprocess.run) -> str:
     """A session's cut started as a job of its own, in the background, under the machine's memory admission: the
     films (one per place and per quest, every part joined) are cut and copied into the page's film folder, and the
     board is told which films changed. Nothing is left for the walker to run. Returns the job's name."""
@@ -690,7 +690,9 @@ def cut_job(walk: str, run=subprocess.Popen) -> str:
     py = str(py) if py.exists() else sys.executable
     run([str(REPO / "tooling" / "job_guard.sh"), "run", name, "--", py, "-m", "tools.places.heavy_lock", "run",
          "--kind", "film cut", "--world", "none", "--gb", "2", "--", py, "-m", "tools.ingame.walkfilm", "cut", walk,
-         "--publish"], cwd=str(REPO), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+         "--publish"], cwd=str(REPO), capture_output=True, text=True)
+    # waited for: job_guard returns once the job's own unit runs; a child left running dies with the caller's unit
+    # when the stop itself ran as a job (2026-12-09: the 17:32 session's cut never started)
     return name
 
 
