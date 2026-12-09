@@ -828,12 +828,12 @@ static class QuestFormRead
             var first = lines.IndexOf(mine[0]);
             foreach (var l in mine) lines.Remove(l);
             foreach (var (a, k) in acts.Select((a, k) => (a, k))) lines.Insert(Math.Min(first + k, lines.Count), mine.Single(l => (string?)l!["id"] == a.Name).DeepClone());
-            // an overheard scene: its first phase waits for the player near the speaker (QuestForm.Scene)
+            // an overheard scene, or a hearing heard once: its first phase waits for the player near the speaker (QuestForm.Scene)
             if (sc.Phases.Skip(1).Any(ph => ph.StartConditions.Count > 0)) throw No($"scene {sid}: a phase after the first waits on a condition");
             if (sc.Phases.Count > 0 && sc.Phases[0].StartConditions is { Count: > 0 } sw)
             {
                 if (sw.Count != 1 || sw[0].Data is not IGetDistanceConditionDataGetter gd || gd.Target.Link.FormKey != QuestForm.Player
-                    || sw[0].CompareOperator != CompareOperator.LessThanOrEqualTo || town)
+                    || sw[0].CompareOperator != CompareOperator.LessThanOrEqualTo)
                     throw No($"scene {sid}: its first phase waits on something other than the player near its speaker");
                 if (sc.Actors.Any(x => x.BehaviorFlags != (SceneActor.BehaviorFlag.DeathEnd | SceneActor.BehaviorFlag.CombatEnd | SceneActor.BehaviorFlag.DialoguePause)))
                     throw No($"scene {sid}: an overheard scene's actor does not end on a death or a fight");
