@@ -289,10 +289,9 @@ def main(argv=None) -> int:
     for m, n in sorted(by.items(), key=lambda x: -x[1]):
         print(f"{m}: {len([f for f in fs if f.relative_to(STACK / 'MO2' / 'mods').parts[0] == m])} files, {n / 2**20:.0f} MB")
     print(f"{'would free' if a.dry_run else 'freed'} {sum(by.values()) / 2**30:.2f} GB in {len(fs)} unused models and textures")
-    if not a.dry_run:
-        for f in fs:
-            f.unlink(missing_ok=True)
-        mark_cut()
+    if not a.dry_run:   # 2026-12-09: the tidy's cut deleted 87 models and textures the game files reach (red-b26129)
+        raise SystemExit("pack_cut lists only: the staged mods are changed by stack.py's own commands alone "
+                         "(stage, prune, evict), never by this or any other tool")
     return 0
 
 

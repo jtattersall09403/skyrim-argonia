@@ -109,13 +109,7 @@ but the newest and any a running process uses; Claude CLI versions (`~/.local/sh
 200 MB. `disk.sh report` shows how much of the transcripts is subagent transcripts. Also: the navmesh tool's input
 rasters (`in/*.f32`, `in/*.u8` of every place, draft-check and sample navmesh build, never the world's own) untouched
 for two days, since every build writes them whole; the studio's compressed copies cut to their newest 1.5 GB
-(`TIDY_ZCACHE_GB`); and the models and textures of the staged mod packs that no record reaches (`tooling/pack_cut.py`): a model
-reached by a plugin (any staged mod's, the game's, our built world's and places'), a config, the asset catalogue,
-an engine folder or another reached model stays, and so does a texture such a model, a plugin or a config names by
-its exact path, one an archive holds, a map of a kept texture, one in a folder the engine reads by name, our own
-rows (`argonia-*`) and any mod with its own archive; only rows staged under their key and already pushed are cut.
-Its reference scan is cached by what is staged and by its own rules, so it costs minutes only after a stage;
-`--dry-run` lists what goes and `--listed` deletes exactly that list; a restage lays a row whole and the next tidy cuts it again.
+(`TIDY_ZCACHE_GB`). The staged mod packs (`~/.argonia/stack`) are never the tidy's: only stack.py's own commands (stage, prune, evict) change them, and the tidy refuses any path under them; `tooling/pack_cut.py --dry-run` only lists what no record seems to reach.
 
 **Bucket** (`s3://argonia-private-050977237313`). Things are deleted only under `nw/terrain/`, `nw/plugin/` and
 `nw/lod/`, and there only a build that no reference names, that is not the newest, and that is over a day old.

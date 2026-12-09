@@ -436,7 +436,16 @@ def _newest(p: Path) -> float:
     return t
 
 
+STACK_ROOT = HOME / ".argonia" / "stack"   # the staged mods: stack.py's alone, never the tidy's
+
+
 def _rm(p: Path):
+    try:
+        under = Path(os.path.abspath(p)).is_relative_to(Path(os.path.abspath(STACK_ROOT)))
+    except ValueError:
+        under = False
+    if under:   # what the game's mods hold is changed only by stack.py's own named commands (stage, prune, evict)
+        raise RuntimeError(f"tidy: refused to delete {p}: under {STACK_ROOT}, which only stack.py changes")
     if p.is_dir() and not p.is_symlink():
         shutil.rmtree(p, ignore_errors=True)
     else:
@@ -778,16 +787,6 @@ def _lanes(main: Path) -> list[dict]:
         return []
 
 
-def unused_pack_files() -> list[tuple[Path, str]]:
-    """Loose textures of the pushed mod packs that nothing names (tooling/pack_cut.py; its scan is cached by what
-    is staged, so it costs minutes only after a stage)."""
-    try:
-        import pack_cut
-        return [(f, "a mod-pack texture nothing names (pack_cut.py)") for f in pack_cut.plan(HOME / ".argonia/stack")]
-    except Exception:
-        return []
-
-
 def git_housekeeping(main: Path, dry: bool, log) -> None:
     """The repository's own housekeeping, which `git gc --auto` gave up on (it leaves .git/gc.log and warns "too many
     unreachable loose objects" until the log goes): the log removed and `git gc --prune=2.weeks.ago` run, when loose
@@ -857,7 +856,7 @@ def tidy_disk(main: Path, dry: bool, log) -> int:
                         ("lane scratch", [(d, "a lane's scratch folder untouched over two days")
                                           for d in sorted((HOME / ".argonia/scratch").glob("*"))
                                           if (HOME / ".argonia/scratch").is_dir() and now - _newest(d) > JOB_DAYS * DAY]),
-                        ("unused mod-pack files", unused_pack_files())):
+                        ):
         if not items:
             continue
         n = sum(_size(p) for p, _ in items)

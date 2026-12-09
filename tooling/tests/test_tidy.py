@@ -629,3 +629,24 @@ def test_git_housekeeping_clears_the_gc_log_and_waits_for_a_rebase(repo):
     (repo / ".git/rebase-merge").rmdir()
     tidy.git_housekeeping(repo, False, said.append)
     assert not (repo / ".git/gc.log").exists() and "done" in said[-1]
+
+
+def test_nothing_but_stack_py_deletes_under_the_staged_mods(tmp_path, monkeypatch):
+    """2026-12-09 14:10: the tidy's automatic cut (pack_cut, run at a landing) deleted 87 models and textures of seven
+    staged mods that the game files reach (red-b26129). The staged mods are stack.py's alone."""
+    import pytest
+    import pack_cut
+    import tidy
+    monkeypatch.setattr(tidy, "STACK_ROOT", tmp_path / "stack")
+    f = tmp_path / "stack" / "MO2" / "mods" / "m" / "meshes" / "a.nif"
+    f.parent.mkdir(parents=True)
+    f.write_text("x")
+    with pytest.raises(RuntimeError, match="only stack.py changes"):
+        tidy._rm(f)
+    assert f.exists()
+    assert "unused_pack_files" not in Path(tidy.__file__).read_text()
+    monkeypatch.setattr(pack_cut, "plan", lambda *a, **k: [f])
+    monkeypatch.setattr(pack_cut, "STACK", tmp_path / "stack")
+    with pytest.raises(SystemExit, match="lists only"):
+        pack_cut.main([])
+    assert f.exists()
