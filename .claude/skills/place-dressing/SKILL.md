@@ -142,6 +142,15 @@ nothing in rain or snow, and Black Marsh rains a third of the time); the row nam
 rest, and the place's `wildlife` check fails a spawner left on Skyrim's. So a spawner row needs nothing more. Each Hist and pool given torchbugs goes on the place's `STATE.md`
 in-game list, seen at night as `place-walk` says for night critters.
 
+Small life by day lies along every walk of a place, as round Skyrim's villages: each point of the place's walks has a
+calm animal or a day critter spawner within 78 m (Skyrim's median nearest calm animal round its villages). The world's
+ecology lays its calm kinds round the ways in and keeps clear of what the place built, so a walled town's streets, its
+squares and its landing have only what the place sets itself. Set the region's own day kinds (the ones the ecology lays
+round the place's arrival: bees, dragonflies, flesh flies by fish and meat, frogs and mudskippers at water) as exterior
+spawner rows beside the walks, on open ground or over water, never in a doorway, seated by their rule (60 over the
+ground, or over a deck). `python -m tools.places check <place>`'s wildlife check fails a place with a walk point
+farther than that from day life and names the first; night-only spawners count for nothing by day.
+
 A pool the record's look promises that is not a Hist's (black mud, a still pond) is the same puddle outline with the
 water type that reads as it (Skyrim's `WaterPuddle`, `PuddleWater`, near black, for black mud), set by hand as an
 exterior row seated `stilts` on a flat low spot between roots, clear of streets, houses and the water line.

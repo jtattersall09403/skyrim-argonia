@@ -156,3 +156,20 @@ def test_a_calm_animal_just_past_the_distance_in_its_sample_counts(tmp_path, mon
     pl = _plugin(tmp_path, [{"actor": "calm", "x": 1000 - 78.2 * 70, "y": 1000, "hostile": False},
                             {"actor": "calm", "x": 1500 + 78.2 * 70, "y": 1000, "hostile": False}])
     assert A.way_faults("camp", places, pl, v) == []
+
+
+def test_every_walk_has_small_life_by_day_within_reach(tmp_path, monkeypatch):
+    """A walled town's streets lie past the approach rule's reach: the check reads every walk, not only the ways in;
+    a night-only critter counts for nothing by day, a spawner the place set itself counts."""
+    places, shards = _place(tmp_path)
+    monkeypatch.setattr(P, "SHARDS", shards)
+    v = _villages(tmp_path)
+    pl = _plugin(tmp_path, [{"actor": "calm", "x": 90000, "y": 0, "hostile": False}])
+    (pl / "ecology/critters").mkdir()
+    (pl / "ecology/critters/cy+000.jsonl").write_text(json.dumps({"x": 0, "y": 500, "time": "night"}) + "\n")
+    assert "points of its walks have no calm animal" in A.walk_faults("camp", places, pl, v)[0]
+    (pl / "ecology/critters/cy+000.jsonl").write_text(json.dumps({"x": 0, "y": 500, "time": "day"}) + "\n")
+    assert A.walk_faults("camp", places, pl, v) == []
+    (pl / "ecology/critters/cy+000.jsonl").write_text("")
+    places, shards = _place(tmp_path / "own", [{"base": "Skyrim.esm:0C9AF7", "pos": [0, 500, 0]}])
+    assert A.walk_faults("camp", places, pl, v) == []

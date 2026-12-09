@@ -121,6 +121,9 @@ def lifts(places: Path = PLACES) -> dict:
     return out
 
 
+DAY_CRITTERS = frozenset({"Black Marsh.esm:1E4294"})   # Black Marsh's flesh flies, beside Skyrim.esm's measured spawners
+
+
 def critter_bases(villages: Path | None = None) -> frozenset:
     """Skyrim.esm's critter spawners and critter activators (measured with its villages)."""
     return frozenset(json.loads(Path(villages or VILLAGES).read_text()).get("critter_bases", []))
@@ -593,3 +596,48 @@ def way_faults(name: str, places: Path = PLACES, plugin: Path | None = None, vil
             out.append(f"no calm animal within {m['nearest_calm_m']:g} m of {what} (Skyrim's median round its villages): "
                        f"the ecology-patch stage has not laid this place's ways in (tools/newworld/rebuild.sh run --patch ecology-patch)")
     return out
+
+
+def walk_faults(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list[str]:
+    """Small life by day along every walk of a built place, not only at its ways in: each point of its walks has a calm
+    animal or a day critter spawner (the world's ecology, or one the place set among its own things) within Skyrim's
+    median nearest calm animal round its villages. A walled town keeps the approach rule's life outside its walls (it
+    lays nothing within CLEAR_M of what the place built), so its streets have only what the place set itself."""
+    d = Path(plugin or P.PLUGIN) / "ecology"
+    if not (d / "actors.json").exists() or not Path(villages or VILLAGES).exists():
+        return []
+    walks = walk_points(name, places)
+    if not walks:
+        return []
+    m = measures(villages)
+    reach = (m["nearest_calm_m"] + P.CLEAR_SLACK_M) * U
+    box = (min(x for x, _ in walks) - reach, max(x for x, _ in walks) + reach,
+           min(y for _, y in walks) - reach, max(y for _, y in walks) + reach)
+    inside = lambda x, y: box[0] <= x <= box[1] and box[2] <= y <= box[3]   # noqa: E731
+    acts = {a["name"]: a for a in json.loads((d / "actors.json").read_text())["actors"]}
+    life = []
+    for f in sorted(d.glob("cy*.jsonl")):
+        for ln in f.read_text().splitlines():
+            if ln:
+                o = json.loads(ln)
+                if inside(o["x"], o["y"]) and not acts.get(o["actor"], {}).get("hostile", True):
+                    life.append((o["x"], o["y"]))
+    for f in sorted((d / "critters").glob("cy*.jsonl")):
+        for ln in f.read_text().splitlines():
+            if ln:
+                o = json.loads(ln)
+                if inside(o["x"], o["y"]) and o.get("time") != "night":
+                    life.append((o["x"], o["y"]))
+    from tools.places.draft import io
+    rows = [json.loads(x) for x in (places / name / "spaces/exterior/refs.jsonl").read_text().splitlines() if x.strip()] \
+        if (places / name / "spaces/exterior/refs.jsonl").exists() else []
+    kinds = critter_bases(villages) | DAY_CRITTERS
+    eds = io.catalogue_bases({r["base"] for r in rows if r.get("base") in kinds})
+    life += [(r["pos"][0], r["pos"][1]) for r in rows if r.get("base") in kinds and r.get("pos")
+             and "nocturnal" not in ((eds.get(r["base"]) or {}).get("edid") or "").lower()]
+    far = [(x, y) for x, y in walks if not any(math.hypot(x - a, y - b) <= reach for a, b in life)]
+    if not far:
+        return []
+    return [f"{len(far)} of {len(walks)} points of its walks have no calm animal or day critter within "
+            f"{m['nearest_calm_m']:g} m (Skyrim's median round its villages), first at {far[0][0]:.0f},{far[0][1]:.0f}: "
+            f"set the region's calm kinds beside those walks (place-dressing)"]
