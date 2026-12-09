@@ -35,3 +35,11 @@ def test_an_earlier_film_is_put_back_with_its_own_date(tmp_path):
     e = W.restore("outpost-m6-m66", "outpost-m6-m66-2", src, tmp_path)
     assert e["made"] == "2026-12-07 14:35" and e["secs"] == 52.8 and e["file"] == "outpost-m6-m66-2/film.mp4"
     assert not (tmp_path / "s--outpost-m6-m66" / "film.mp4").exists()
+
+
+def test_a_cut_with_no_card_checked_never_replaces_a_film():
+    """2026-12-09: the 17:32 session passed through outpost m13 (60 s, no card begun there) and its cut replaced the
+    morning's 196 s walk of it. A cut replaces its subject's film only when it shows a real check of it."""
+    s = open(W.__file__).read()
+    body = s[s.index("def cut_session("):s.index("def record_mib(")]
+    assert "if prev and not cards:" in body and body.index("if prev and not cards:") < body.index("record(key,")

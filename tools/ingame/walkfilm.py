@@ -880,6 +880,12 @@ def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None, conca
                                                    "secs": length, "sound": sound, "shots": sh, "chapters": cards},
                                                   indent=1))
         prev = load_index(FILMS / "index.json").get(key) or {}
+        if prev and not cards:   # no card of it begun in this cut: passing through, no check of it shown
+            print(f"walkfilm: {walk}'s cut of {key} shows no card checked ({length} s): dropped; its film of "
+                  f"{prev.get('made')} stays")
+            import shutil
+            shutil.rmtree(sub, ignore_errors=True)
+            continue
         if length < SHORT_FILM and (prev.get("secs") or 0) > length:
             print(f"walkfilm: {walk}'s cut of {key} is {length} s, under {SHORT_FILM:.0f} s, and its film of "
                   f"{prev.get('made')} is {prev.get('secs')} s: dropped; the longer film stays")
