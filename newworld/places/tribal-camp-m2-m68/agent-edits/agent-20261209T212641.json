@@ -1,0 +1,106 @@
+{
+ "save_id": "agent-20261209T212641",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "item 118.8: bees, dragonflies and a bird at the way in, as Jal-Veesa's arrival holds them",
+ "at": "2026-12-09T21:26:41Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK001TDPLACE",
+    "base": "Skyrim.esm:0A914E",
+    "kind": "activator",
+    "pos": [
+     -44430.0,
+     125980.0,
+     236.56
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "item 118.8: calm life at the arrival in a walker's view, as Jal-Veesa's (valley-of-storms' cicada-chorus: bees by day on the mud's edge at the way in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T21:26:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK002TDPLACE",
+    "base": "Skyrim.esm:0DBB2B",
+    "kind": "activator",
+    "pos": [
+     -44430.0,
+     125700.0,
+     241.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "item 118.8: calm life at the arrival in a walker's view, as Jal-Veesa's (valley-of-storms' reed-borer: dragonflies by day toward the creek)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-09T21:26:41Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "tribal-camp-m2-m68.LOOK003TDPLACE",
+    "base": "Skyrim.esm:105824",
+    "kind": "activator",
+    "pos": [
+     -44150.0,
+     126100.0,
+     1084.71
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 900.0
+    },
+    "why": "item 118.8: calm life at the arrival in a walker's view, as Jal-Veesa's (valley-of-storms' kingfisher: a bird circling over the way in)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-09T21:26:41Z"
+  }
+ ]
+}

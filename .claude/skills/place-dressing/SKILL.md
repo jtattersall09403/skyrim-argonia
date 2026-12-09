@@ -403,6 +403,12 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
 - A boat lies at water, afloat or drawn up on the bank's edge, never on dry grass; only a boat on its building rack
   at a boat-wright's bench stands ashore, by the bench.
 - A trough, a rack or a stack stands against a wall, never through it.
+- Every way in shows harmless life by day within Skyrim's median nearest critter to a village (20.5 m,
+  `newworld/sources/ecology/skyrim_villages.json`), as Skyrim's villages do: the region's day kinds as the ecology
+  binds them (`bindings.json` `critter_kinds`: bees for cicada-chorus, dragonflies for reed-borer, Skyrim's circling
+  bird for crow or kingfisher), each placed by hand on dry open ground in a walker's view of the arrival, clear of the
+  way and of what the place built (`look <place> place <base> x,y --above 60`, the bird `--above 900`). A place's
+  night torchbugs do not count by day. Measure the nearest of each kind from `arrival.json` before and after.
 - A porch or vestibule before a door is dressed as its maker dresses that entrance, read from the maker's own uses of
   it (every source bundle that places the piece): Black Marsh leaves its mud dwelling's entrance bare but for its
   door and, in some, a light. Nothing stands on the way from the porch's mouth to the door.
