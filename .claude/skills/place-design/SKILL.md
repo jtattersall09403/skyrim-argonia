@@ -66,7 +66,10 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
    people who already live here (`place-routines`, Indoors by kind of place). No person is added for a building;
    nobody is renamed.
    A city or town has armour, light and heavy, for sale at one building at least, beside its weapons, food, potions
-   and spells (`place-stock`, Traders' lists).
+   and spells (`place-stock`, Traders' lists). A name promises what a player finds: a place called a market has
+   several sellers at its stalls, each stall dressed for what it sells; a hall, a smithy or an exchange holds the
+   people and the goods its name says. Who sells, and what, is chosen by `place-stock`'s rule, among people the place
+   already has, in the stalls and counters the building already shows.
 5. **A room behind every door.** Every building has a door into a room of its own. A shell the streets do not need is
    removed; or it becomes what honestly needs no room (an open shed, a lean-to with its work in view); or it becomes
    a home, a store or a workshop of a named household.
@@ -77,7 +80,9 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
 7. **The first view inside each way in.** Two or three steps past each threshold a player sees roofs, light, work and
    something to walk to: a lodge's banner, people at a trade, a lamp line leading on. Write it beside the way's
    storyboard (`place-streets`, A town's plan).
-8. **Signs and locks.** Every shop and hall carries its sign and one thing of its trade at its door, and a banner
+8. **Signs and locks.** Every shop and hall carries its sign and its trade's working thing at its door, whole and seated
+   as the trade uses it (a log on its sawhorse, a drum before a singing house), in view from the street's approach
+   (`place-dressing`, Banners and signs, chooses the piece by looking at it whole), and a banner
    only where the table and the place's influences make the building its faction's: the faction that runs the place
    at its ways in, seat and civic buildings, another faction on its own hall (`place-dressing`, Banners and signs,
    whose check reads this design); every lock follows the household's wealth and the place's temper. The
