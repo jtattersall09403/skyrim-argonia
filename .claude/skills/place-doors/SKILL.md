@@ -57,6 +57,18 @@ no other held mod, so Black Marsh's own use stands for them (its dwelling entran
 door, 9 with Solitude's house door, 6 empty; its tower entrance, 16 uses: 14 empty, 2 with Solitude's house door);
 King of the Murkmire's mud hut doorways are King of the Murkmire's.
 
+**A wrong door is cured first from its building's known-good copy, exactly.** A building model (a dwelling
+entrance, a dome tower entrance) holds its door the same way in every copy: the same leaf at the same place, turn
+and scale ratio in the building's own axes. Before any other cure of a door that reads wrong in the game, find the
+copies of its building model in the place (`python3 -m tools.places.draft.doors` lists each door's seat in its
+building), pick one a game still shows right, and set this door to that copy's leaf, place, turn and ratio, nothing
+else: no other leaf, no added frame, no ground moved for it. Where ours already matches the good copies and still
+reads wrong, measure what differs (the building's scale or turn, its piece, the ground) and cure that. A tool's
+number is not the game: a reading the game stills of the model do not show is a fault of the tool, and the tool is
+mended, never the door. The check fails a door held unlike its building's other copies (`odd seat`), reads the
+outline findings most copies share as the model's own shape, and counts a door held as its copies hold it as at its
+maker's seat.
+
 1. **Carry the maker's leaf in its own frame**, at the maker's offset, turn and scale ratio: for a frame carried from a
    source, that very source's offset, turn and scale, never the kind's usual one. It is the door that fits
    the opening, because the maker made them together: in Black Marsh's mud dwelling entrance that is the leaf on the
@@ -208,9 +220,10 @@ door or hatch, carried or added, may be Nordic: never a Nordic finding.
 | Finding | What it is | Cure |
 |---|---|---|
 | `not its maker's leaf` | a frame whose maker set a leaf in it holds another, or the maker's leaf elsewhere | `restoredoor` |
-| `crosses its frame` (with where: head corner, head middle, side, foot) | the leaf's outline passes through its frame, arch or wall where nothing hides it | restore the frame's own leaf (`restoredoor`); else a leaf made for this frame's shape; a leaf scaled apart from its frame takes the frame's ratio |
+| `crosses its frame` (with where: head corner, head middle, side, foot) | the leaf's outline passes through its frame, arch or wall where nothing hides it; a crossing at the head is never the source's to excuse | its building's known-good copy, exactly (above); else restore the frame's own leaf (`restoredoor`); a leaf scaled apart from its frame takes the frame's ratio |
 | `smaller than its opening` (gap, where) | open space round the leaf inside its opening: a round leaf in a square hole, a leaf narrower or shorter than its arch | the same; first look from the side a player stands on (a room's door from inside the room, at eye height): a leaf that fills its arch to the lip, the gap being the arch's round head over the leaf's square bounds, is accepted with that still |
-| `narrower than its opening` | outside, the leaf narrower than its opening wall to wall at its middle height by more than 20, whoever set it so | look from the street first: plaster or wall showing down both sides of the leaf is cured by a leaf of the building's kind that fills it, at the maker's spot and turn (King of the Murkmire's round mud hut doorway takes Curse of Cipactli's Argonian hut door at 1.05 of its frame's 1.02); where the maker's own leaf is the narrow one, the filling leaf is the door's own and no `not its maker's leaf` is read; a leaf the still shows filling its doorway between the frame's posts is accepted with that still |
+| `narrower than its opening` | outside, the leaf narrower than its opening wall to wall at its middle height by more than 20, whoever set it so | its building's known-good copy, exactly (above); a leaf the still shows filling its doorway between the frame's posts is accepted with that still |
+| `odd seat` | a leaf held unlike its building model's other copies (more than 24 in the building's units, 8% of scale, or 0.3 of a turn off their median) | its building's known-good copy, exactly (above) |
 | `foot over the ground` | outside, the front foot of the entrance or frame a door stands in over the floor under it (our ground, or a built floor over it) by more than 16; an entrance carrying its own plinth floor by more than 64 (a step up); over 120 it stands on a deck or stilts | look from where a player comes to it first: the door shape the game shows broken (the wall's edge over the ground, the frame's posts or the leaf's foot showing under it) is cured by the ground brought to the entrance's foot (rule 2, The ground at its sill), or the building sunk whole where the ground may not rise (the waterline); a door the still shows standing on its deck or step is accepted with that still |
 | `in thin air` | no frame or wall round the leaf at all | seat it in its building's opening with its frame (`seatdoor`), or move it with its unit |
 | `proud of its wall` | the leaf's face stands out from the wall round its opening more than Skyrim's do | `seatdoor` |

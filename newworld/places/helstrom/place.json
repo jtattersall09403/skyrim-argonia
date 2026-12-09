@@ -3640,14 +3640,6 @@
    {
     "check": "doorfit",
     "ids": [
-     "helstrom.JMJN4SBHFB65J8HBCVPK9P5PC2"
-    ],
-    "why": "the tower door fills its inner arch at its maker's pose (Black Marsh's Solitude house door on the dome's back wall, as the source sets it); the check reads 72 open beside it against the source's 42 at our size; looked at from the street (4.3 m), 2026-12-08",
-    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/5afb1c1c1f27ba2c.png"
-   },
-   {
-    "check": "doorfit",
-    "ids": [
      "helstrom.RPOUTSTEWPOT"
     ],
     "why": "the Stew Pot's door is its maker's (Black Marsh's ruin door in the tower arch at its maker's pose and scale); from its path it fills the inner arch with nothing crossing it in sight; the check reads 70 at its side against the source's 12 (2026-12-09)",
@@ -3676,6 +3668,38 @@
     ],
     "why": "looked at from the street at eye height: the double door stands down on the ground inside its dwelling entrance, no gap or post under it; the entrance meets the ground",
     "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/256f78c1b97f240e.png"
+   },
+   {
+    "check": "doorfit",
+    "ids": [
+     "helstrom.WAEXC2DP3KNA8GWK9GFVDBGD07"
+    ],
+    "why": "seen in the game from the street: the double door stands in its dwelling entrance with only a hand's breadth of its posts under it, as its building's other copies (2KSG, 8EZ5) stand; nearly fine, no change",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/3eb68539c0550ec0.jpg"
+   },
+   {
+    "check": "doorfit",
+    "ids": [
+     "helstrom.CSQRG2ANC6DDW2S7SPG3EKJ4ZN"
+    ],
+    "why": "the same double door in the same dwelling entrance as WAEXC and 8EZ5, which the game shows standing nearly right (game stills 12133, 12135); its studio still shows the same",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/871e0e2249e8d0da.png"
+   },
+   {
+    "check": "doorfit",
+    "ids": [
+     "helstrom.2SF3W82D9VQGKQN0WTNN1F1EQK"
+    ],
+    "why": "set exactly as the Sap House's door in its dome tower entrance, which the game shows right (12129, also the Root Talk and Singing House, 12130-12131); the studio still from the walk's stand shows it filling the inner arch; the check reads no wall round it because the council house's entrance is set into its tower",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/67b68c14c29161ed.png"
+   },
+   {
+    "check": "doorfit",
+    "ids": [
+     "helstrom.PJAB81V6GANARBBQNZ6H23Y39G"
+    ],
+    "why": "set exactly as the Sap House's door in its dome tower entrance, which the game shows right (12129-12131); the studio still from the street shows it filling the inner arch; the check reads no wall round it because the council house's entrance is set into its tower",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/1c201683965761f6.png"
    }
   ],
   "accepted_faults": [

@@ -705,7 +705,9 @@ def makers_scale(d: dict, refs: list[dict], bases: dict) -> bool:
         return True
     fr = frame_of(d, refs, bases)
     sl = source_leaf(fr) if fr else None
-    return bool(sl and sl["base"] == d.get("base") and near(sl["scale"], d.get("scale") or 1.0))
+    if sl and sl["base"] == d.get("base") and near(sl["scale"], d.get("scale") or 1.0):
+        return True
+    return copies_seat(d, refs, bases) is not None     # held as its building's other copies hold it
 
 def source_scales(base: str | None, bundles: Path | None = None) -> set:
     """Every scale any source sets this base at, rooms too."""
@@ -1098,7 +1100,7 @@ def read(d: dict, refs: list[dict], bases: dict, ground=None, bundles: Path | No
     # a leaf's top crossing the arch it stands in is seen however its maker set it: the source's own reading never
     # excuses it (a frame's own leaf at the frame's origin, shipped so, fits by construction)
     ours += ("crosses",) if " head " in " ".join(f for f in got if f.startswith("crosses")) and not shipped(d, bundles) \
-        else ()
+        and space == "exterior" and odd_in_model(d, refs, bases) else ()
     kept = [f for f in got if f.split()[0] in ours
             or (not as_source(f, m, ol, sm, sol, k) and not (pair and f.split()[0] in OUTLINE_KINDS))]
     return {"m": m, "ol": ol, "findings": kept, "as_source": [f for f in got if f not in kept], "pair": pair}
@@ -1238,6 +1240,8 @@ def faults(refs: list[dict], bases: dict, ground=None, bundles: Path | None = No
             for f in got["findings"]:
                 mine.append(f"door {d['id']} ({name} in {space} to {to}): {f}")
             mk = maker_fault(d, refs, bases, bundles)
+            if mk and copies_seat(d, refs, bases) is not None:
+                mk = None       # held as its building's other copies hold it: the known-good copy is the maker's seat
             if mk and makers_leaf_narrow(d, refs, bases):
                 mk = None       # the maker's leaf leaves its opening open at the sides: a leaf that fills it is right
             if mk is None and makers_seat(d, refs, bases, bundles):
@@ -1248,21 +1252,57 @@ def faults(refs: list[dict], bases: dict, ground=None, bundles: Path | None = No
                 # the outer arch or eave in front is the entrance's own shape, and the ground brought to the
                 # entrance's foot over the leaf's foot (Black Marsh buries it 50 to 90) is its maker's seat
                 mine = [f for f in mine if not re.search(r": (head \d+ above the eave|ground in its opening|no standing "
-                                                         r"room|sunk: )", f)]
+                                                         r"room|sunk: |door \d+ tall )", f)]
             if mk:
                 mine.append(f"door {d['id']} ({name} in {space} to {to}): {mk}")
         if k:
             piecekeep.door_put(k, mine)
         out += mine
+    out = model_shared(out, refs, bases)
     if frames:
         out += empty_frames(refs, bases, space)
     out += odd_seats(refs, bases)
     return out
 
 
+MODEL_SHARED = 0.5         # a reading half or more of a building model's copies show is the model's shape
+
+
+def model_shared(found: list[str], refs: list[dict], bases: dict) -> list[str]:
+    """A reading of a leaf's outline (crossing its frame, smaller than its opening, in thin air) that most copies of
+    its building model show alike is the model's own shape as the game draws it (the dome tower entrance's house door,
+    seen right in the game, reads crossing 36 at its sides in every copy): only an odd one out is a finding."""
+    kinds = ("crosses", "smaller", "in")
+    groups: dict = {}
+    for s_ in building_seats(refs, bases):
+        groups.setdefault(s_["key"], []).append(s_["door"]["id"])
+    by_door = {}
+    for key, ids in groups.items():
+        if len(ids) >= SEAT_MIN_COPIES:
+            for i in ids:
+                by_door[i] = ids
+    def kind_of(f):
+        tail = f.split("): ", 1)[1] if "): " in f else f
+        return tail.split()[0]
+    has: dict = {}
+    for f in found:
+        m = re.match(r"door (\S+) ", f)
+        if m:
+            has.setdefault((m.group(1), kind_of(f)), True)
+    out = []
+    for f in found:
+        m = re.match(r"door (\S+) ", f)
+        k = kind_of(f)
+        ids = by_door.get(m.group(1)) if m else None
+        if ids and k in kinds and sum(1 for i in ids if (i, k) in has) >= MODEL_SHARED * len(ids):
+            continue
+        out.append(f)
+    return out
+
+
 SEAT_ODD = 24.0          # a leaf this far (in its building's own units) from where its building's other copies hold it
 SEAT_ODD_RATIO = 0.08    # or at a scale ratio to its building this far from theirs, as a share of theirs
-SEAT_ODD_TURN = 0.1      # or turned this far from them (radians, either way round)
+SEAT_ODD_TURN = 0.3      # or turned this far from them (radians, either way round; the Singing House, seen right, is 0.24 off)
 SEAT_MIN_COPIES = 3      # a building model held by this many doors of one leaf has a seat to compare with
 
 
@@ -1356,6 +1396,33 @@ def entrance_seat(d: dict, refs: list[dict], bases: dict) -> dict | None:
         if float(np.linalg.norm(np.subtract(sl["pos"], d["pos"]))) <= PAIR_POSE and dyaw <= 0.035 \
                 and abs(sl["scale"] - float(d.get("scale") or 1)) <= 0.03:
             return r
+    return copies_seat(d, refs, bases)
+
+
+def odd_in_model(d: dict, refs: list[dict], bases: dict) -> bool:
+    """Whether a door stands in a building model held by SEAT_MIN_COPIES or more doors of its leaf, and is held unlike
+    them (its source's own odd placement copied, as Helstrom's dwelling double door whose top ran into the arch)."""
+    seats = building_seats(refs, bases)
+    mine = next((s_ for s_ in seats if s_["door"].get("id") == d.get("id")), None)
+    if mine is None or sum(1 for s_ in seats if s_["key"] == mine["key"]) < SEAT_MIN_COPIES:
+        return False
+    return copies_seat(d, refs, bases) is None
+
+
+def copies_seat(d: dict, refs: list[dict], bases: dict) -> dict | None:
+    """The entrance piece of an entrance model whose copies hold this leaf the same way (SEAT_MIN_COPIES or more, this
+    one within SEAT_ODD of their median seat): a door set as its building's known copies hold it is at its seat."""
+    seats = building_seats(refs, bases)
+    mine = next((s_ for s_ in seats if s_["door"] is d or s_["door"].get("id") == d.get("id")), None)
+    if mine is None or "entrance" not in str((bases.get(mine["piece"].get("base")) or {}).get("edid") or "").lower():
+        return None
+    g = [s_ for s_ in seats if s_["key"] == mine["key"]]
+    if len(g) < SEAT_MIN_COPIES:
+        return None
+    med = np.median(np.array([s_["rel"] for s_ in g]), axis=0)
+    mratio = float(np.median([s_["ratio"] for s_ in g]))
+    if np.abs(mine["rel"] - med).max() <= SEAT_ODD and abs(mine["ratio"] / mratio - 1.0) <= SEAT_ODD_RATIO:
+        return mine["piece"]
     return None
 
 

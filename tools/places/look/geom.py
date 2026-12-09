@@ -332,6 +332,9 @@ def end_support(pieces, x: float, y: float, z: float, skip, boxes, r: float = 24
     return best[1] if best else None
 
 
+DOOR_BURIED = 120.0   # the deepest the makers bury a door's foot under the ground it opens onto
+
+
 def door_report(p, ground, pieces, boxes) -> dict:
     """The ground where one comes out of the door (its arrival point, else 100 units each way along its model y)."""
     sill = shape.posed(p).low()
@@ -342,7 +345,9 @@ def door_report(p, ground, pieces, boxes) -> dict:
     for x, y in pts:
         g = ground.height(x, y)
         held = support_under(pieces, x, y, sill + DOOR_TOL, 2 * DOOR_TOL, p["id"], boxes)
-        ok = held is not None or (g is not None and abs(sill - g) <= DOOR_TOL)
+        # a leaf set down into its entrance's floor (Black Marsh's dome tower and dwelling entrances bury the house
+        # door's foot 50 to 115 under the ground they stand in) opens onto that ground: its sill is under it
+        ok = held is not None or (g is not None and (abs(sill - g) <= DOOR_TOL or sill <= g <= sill + DOOR_BURIED))
         r = {"at": [round(x, 1), round(y, 1)], "ground": None if g is None else round(g, 1), "sill": round(sill, 1),
              "held_by": held, "walkable": ok}
         if best is None or ok:

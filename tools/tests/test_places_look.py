@@ -1098,3 +1098,11 @@ def test_a_lantern_swapped_for_another_kind_carries_the_new_kinds_light_on_the_o
     assert ops[0]["after"]["seat"]["dz"] == 17.1 and ops[0]["before"]["base"] == "Skyrim.esm:0B735D"
     assert relit(sc, [dict(old, base=lit["base"], pos=lit["pos"])], lit) == []
     assert relit(sc, [], lit) == []
+
+
+def test_a_door_set_down_into_the_ground_it_opens_onto_has_ground_to_stand_on():
+    """Black Marsh's dome tower and dwelling entrances bury the house door's foot under the ground before it."""
+    g = Flat(0)
+    door = piece("door", [0, 0, -100], [-60, -10, 0], [60, 10, 290], kind="door",
+                 door={"to_space": "Hut", "arrival": [0, -120, 0]})
+    assert not any(x["fault"] == "no ground at door" for x in geom.faults([door], g))

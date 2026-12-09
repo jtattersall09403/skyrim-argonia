@@ -979,3 +979,20 @@ def test_a_door_held_unlike_its_buildings_other_copies_is_the_odd_one_out(monkey
     assert len(got) == 1 and got[0].startswith("door d3") and "odd seat" in got[0]
     refs[-1]["pos"][2] = -120.0
     assert doors.odd_seats(refs, bases) == []
+
+
+def test_a_reading_most_copies_of_a_building_share_is_its_shape_and_a_door_held_like_them_is_at_its_seat(monkeypatch):
+    """The dome tower entrance's house door reads crossing 36 at its sides in every copy, and the game shows it right
+    in three of them (Helstrom's Sap House, Root Talk House, Singing House): only an odd one out is a finding."""
+    monkeypatch.setattr(doors, "shipped", lambda d, b=None: False)
+    bases = {**BASES, "ent": {"model": "t/ent.nif", "edid": "MudDomeTowerEntrance"}}
+    refs = []
+    for k in range(4):
+        refs.append(dict(piece(f"e{k}", "ent", "building"), pos=[1000.0 * k, 0.0, 0.0]))
+        refs.append(dict(door(), id=f"d{k}", pos=[1000.0 * k, -170.0, -150.0]))
+    found = [f"door d{k} (Door in exterior to Inside): crosses its frame: 36 in from the leaf's edge (side 27)"
+             for k in range(3)] + ["door d3 (Door in exterior to Inside): in thin air: no frame or wall round the leaf"]
+    assert doors.model_shared(found, refs, bases) == [found[-1]]
+    assert doors.copies_seat(refs[1], refs, bases) is refs[0]
+    refs[-1]["pos"] = [3000.0, -100.0, -150.0]
+    assert doors.copies_seat(refs[-1], refs, bases) is None
