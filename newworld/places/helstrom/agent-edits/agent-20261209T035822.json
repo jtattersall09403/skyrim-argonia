@@ -1,0 +1,202 @@
+{
+ "save_id": "agent-20261209T035822",
+ "place_id": "helstrom",
+ "name": "Zeexa-Num hut door: the ground up to the dwelling entrance foot",
+ "at": "2026-12-09T03:58:22Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    15
+   ],
+   "verts": [
+    [
+     28,
+     10,
+     -14.0,
+     5.0
+    ],
+    [
+     29,
+     10,
+     -2.1,
+     6.5
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground up to the dwelling entrance foot beside its door",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T03:58:22Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    15
+   ],
+   "verts": [
+    [
+     29,
+     12,
+     16.8,
+     48.0
+    ],
+    [
+     29,
+     13,
+     92.8,
+     91.3
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground up to the dwelling entrance foot beside its door",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-09T03:58:22Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    15
+   ],
+   "verts": [
+    [
+     28,
+     11,
+     -23.1,
+     18.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground up to the dwelling entrance foot before its door, as its maker sets the ground",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-09T03:58:22Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    15
+   ],
+   "verts": [
+    [
+     28,
+     11,
+     18.9,
+     29.3
+    ],
+    [
+     28,
+     12,
+     3.8,
+     3.9
+    ],
+    [
+     29,
+     11,
+     -39.1,
+     11.6
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground before the door up to the entrance foot, as its maker sets the ground over the door foot",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-09T03:58:22Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    15
+   ],
+   "verts": [
+    [
+     28,
+     10,
+     5.0,
+     11.4
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground up to the dwelling entrance foot, as its maker sets the ground (0 to 30 over the entrance bottom, the leaf foot under it)",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-09T03:58:22Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    15
+   ],
+   "verts": [
+    [
+     28,
+     11,
+     29.3,
+     32.7
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground up to the dwelling entrance foot, as its maker sets the ground (0 to 30 over the entrance bottom, the leaf foot under it)",
+   "space": "exterior",
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-09T03:58:22Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    15
+   ],
+   "verts": [
+    [
+     29,
+     12,
+     48.0,
+     58.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground up to the dwelling entrance foot, as its maker sets the ground (0 to 30 over the entrance bottom, the leaf foot under it)",
+   "space": "exterior",
+   "n": 7,
+   "stroke": 8,
+   "at": "2026-12-09T03:58:22Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    15
+   ],
+   "verts": [
+    [
+     29,
+     12,
+     58.9,
+     59.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground up to the dwelling entrance foot, as its maker sets the ground (0 to 30 over the entrance bottom, the leaf foot under it)",
+   "space": "exterior",
+   "n": 8,
+   "stroke": 9,
+   "at": "2026-12-09T03:58:22Z"
+  }
+ ]
+}

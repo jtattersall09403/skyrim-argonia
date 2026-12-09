@@ -1,0 +1,61 @@
+{
+ "save_id": "agent-20261209T035904",
+ "place_id": "helstrom",
+ "name": "Zeexa-Num hut door: the ground up to the dwelling entrance foot",
+ "at": "2026-12-09T03:59:04Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    15
+   ],
+   "verts": [
+    [
+     28,
+     10,
+     11.4,
+     11.7
+    ],
+    [
+     28,
+     11,
+     32.7,
+     42.0
+    ],
+    [
+     28,
+     12,
+     3.9,
+     66.0
+    ],
+    [
+     29,
+     10,
+     6.5,
+     6.6
+    ],
+    [
+     29,
+     11,
+     11.6,
+     26.0
+    ],
+    [
+     29,
+     12,
+     59.9,
+     58.0
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground up to the dwelling entrance foot, as its maker sets the ground (0 to 30 over the entrance bottom, the leaf foot under it)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T03:59:04Z"
+  }
+ ]
+}

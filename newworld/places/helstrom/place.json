@@ -3652,6 +3652,30 @@
     ],
     "why": "the Stew Pot's door is its maker's (Black Marsh's ruin door in the tower arch at its maker's pose and scale); from its path it fills the inner arch with nothing crossing it in sight; the check reads 70 at its side against the source's 12 (2026-12-09)",
     "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/1ffa6dcbb688652f.png"
+   },
+   {
+    "check": "doorfit",
+    "ids": [
+     "Dawnguard.esm:005EB3"
+    ],
+    "why": "looked at from inside the jail at eye height (2790,-6780 and 2790,-6650): the hole door fills its stone arch to the arch's lip, no open hole shows round it; the 42 open is the arch's round head over the leaf's square bounds",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/441b57cbf45c2cd5.png"
+   },
+   {
+    "check": "doorfit",
+    "ids": [
+     "helstrom.C5ERQGNG5JT9XZYQATVVRZ2QEY"
+    ],
+    "why": "its maker's seat: in the source's seven placements of this leaf in this entrance the leaf's foot stands 52 to 92 under the entrance's bottom edge and the ground 0 to 30 over that edge, so the ground covers the leaf's foot; ours stands 42 under, the ground brought to the entrance foot (218 against its 212 edge); looked at from the path and each side",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/d8504b2877253595.png"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "helstrom.C5ERQGNG5JT9XZYQATVVRZ2QEY"
+    ],
+    "why": "its maker's seat: the source sets this house door in the mud dwelling entrance with its foot 52 to 92 under the entrance's bottom edge and the ground 0 to 30 over that edge, so the ground over the leaf's foot is the maker's; ours: foot 42 under, ground at the entrance foot; looked at from the path and each side",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/d8504b2877253595.png"
    }
   ],
   "accepted_faults": [
@@ -4725,7 +4749,9 @@
   "agent-20261209T005441",
   "agent-20261209T005653",
   "agent-20261209T012034",
-  "agent-20261209T030344"
+  "agent-20261209T030344",
+  "agent-20261209T035822",
+  "agent-20261209T035904"
  ],
  "wholesale": {
   "offset": 180.0,

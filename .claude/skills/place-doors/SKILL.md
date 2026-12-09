@@ -85,7 +85,14 @@ King of the Murkmire's mud hut doorways are King of the Murkmire's.
    - **The ground at its sill.** A maker's door set back into its arch can stand with the land over its sill. The
      floor it opens onto is the built floor where one covers the land (a tower's plinth), and the land hidden under
      that floor is no ground over the sill; land standing over a sill in the open is lowered with the land brush,
-     clear of the opening and its standing room, in the same change.
+     clear of the opening and its standing room, in the same change. Read the maker's ground before moving any:
+     in Black Marsh's mud dwelling entrance the maker's house door stands with its foot 50 to 90 under the
+     entrance's bottom edge and the ground 0 to 30 over that edge, round the door and along the wall. Where our
+     ground lies under the entrance's edge (the wall floating, the frame's posts showing under it), the leaf stays
+     where its maker sets it and the ground comes up: `look <place> land <x,y> <r> --level <edge + a few>` on a point
+     just in front of the door, its radius reaching both ends of the wall, then the door's arrival set on the new
+     ground. Look from the path and from each side at eye height; the check's "ground in its opening" and "no
+     standing room" readings of that seat are the maker's and are accepted with the still.
    - Before it lands, the place's built check runs (`check_my_place.sh`, below): the walking mesh's link at the door,
      the people's reach to their rooms, the plugin's parity and the footing at the sill show only there.
 3. **A frame we added** (a building of the maker's kind laid by us, whose frame was carried with no leaf) takes the
@@ -183,7 +190,7 @@ may be Nordic: never a Nordic finding.
 |---|---|---|
 | `not its maker's leaf` | a frame whose maker set a leaf in it holds another, or the maker's leaf elsewhere | `restoredoor` |
 | `crosses its frame` (with where: head corner, head middle, side, foot) | the leaf's outline passes through its frame, arch or wall where nothing hides it | restore the frame's own leaf (`restoredoor`); else a leaf made for this frame's shape; a leaf scaled apart from its frame takes the frame's ratio |
-| `smaller than its opening` (gap, where) | open space round the leaf inside its opening: a round leaf in a square hole, a leaf narrower or shorter than its arch | the same |
+| `smaller than its opening` (gap, where) | open space round the leaf inside its opening: a round leaf in a square hole, a leaf narrower or shorter than its arch | the same; first look from the side a player stands on (a room's door from inside the room, at eye height): a leaf that fills its arch to the lip, the gap being the arch's round head over the leaf's square bounds, is accepted with that still |
 | `in thin air` | no frame or wall round the leaf at all | seat it in its building's opening with its frame (`seatdoor`), or move it with its unit |
 | `proud of its wall` | the leaf's face stands out from the wall round its opening more than Skyrim's do | `seatdoor` |
 | `sill` / `sunk` | its threshold above or below the floor it is entered from (a built floor over the land is the floor) | `seatdoor`; ground crossing the opening is cured by the land brush clear of the opening, or by seating the building |
