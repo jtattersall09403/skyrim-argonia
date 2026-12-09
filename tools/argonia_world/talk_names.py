@@ -170,7 +170,7 @@ def hearing_store(place: str, store: Path | None = None, people_rows: Path | Non
     Once a hearing has decided (its quest's stage 20 done), each answer of a party's name topic is told two ways: as
     before, gated on the hearing not decided, and after it with the outcome first: how the town tells it (`told`), or,
     in either party's own file, that party's own telling (`own`). The hall's guards (role guard, at work in the hearing's room)
-    tell what was decided on a topic named for the thing (`topic`), from then on."""
+    tell what was decided on a topic named for the thing (`topic`), from then on, and each party tells their own on it."""
     store = store or TALK / place
     files = {f.stem: [ln for ln in f.read_text().splitlines() if ln.strip()] for f in sorted(store.glob("*.tsv"))}
     sf = (scenes or SCENES) / f"{place}.yaml"
@@ -208,6 +208,9 @@ def hearing_store(place: str, store: Path | None = None, people_rows: Path | Non
         for g in (r for r in rows if r.get("role") == "guard" and (r.get("work") or {}).get("space") == sc.get("space")):
             lines = [ln for ln in files.get(g["id"], []) if ln.split("\t")[0] != t]
             files[g["id"]] = lines + [f"{t}\t{oc['decided']}\t{gate}"]
+        for q in oc["parties"]:   # each party tells it on the same topic, their own way
+            lines = [ln for ln in files.get(q["person"], []) if ln.split("\t")[0] != t]
+            files[q["person"]] = lines + [f"{t}\t{q['own']}\t{gate}"]
     return {k: v for k, v in files.items() if v}, topics
 
 
@@ -223,6 +226,24 @@ def hearing_faults(place: str, root: Path | None = None) -> list[str]:
     out = [f"{who}.tsv: not as the hearings' outcomes make it (python3 -m tools.argonia_world.talk_names hearings --place {place})"
            for who in sorted(set(want) | set(have)) if want.get(who, []) != have.get(who, [])]
     out += [f"topic {t!r} not in topics.json as {p!r} (talk_names hearings)" for t, p in topics.items() if known.get(t) != p]
+    # a party's line that speaks of the hearing as still to come is gated on the hearing not yet decided, and the topic
+    # has its answer for after it (a gate and its opposite)
+    sf = base / "newworld/story/scenes" / f"{place}.yaml"
+    names = {p["id"]: p["name"] for p in json.loads((base / "newworld/sources/people" / f"{place}.json").read_text())["people"]} \
+        if (base / "newworld/sources/people" / f"{place}.json").exists() else {}
+    for sc in ((yaml.safe_load(sf.read_text()) or {}).get("scenes") or [] if sf.exists() else []):
+        oc = sc.get("outcome") or {}
+        gate = hearing_gate(place, sc["id"])
+        ps = [q["person"] for q in oc.get("parties") or []]
+        for pid in ps:
+            others = [names.get(o, "") for o in ps if o != pid]
+            for ln in have.get(pid, []):
+                c = ln.split("\t")
+                if c[0].startswith(NAME_TOPIC) or c[0].startswith("talk.greet-") or len(c) > 2 and c[2] in (gate, "!" + gate):
+                    continue
+                if any(o and o in c[1] for o in others) and re.search(r"\b(elders?|Xanmeer|hearing|argue)\b", c[1]):
+                    out.append(f"{pid}.tsv {c[0]}: speaks of {sc['id']} as still to come, said after it too: gate it "
+                               f"!{gate} and give the topic its answer for after ({gate})")
     return out
 
 

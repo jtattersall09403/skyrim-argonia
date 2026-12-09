@@ -91,7 +91,10 @@ person who is also in a quest's cast says nothing in their own talk that the que
    hearings --place P` writes it into the store. Every answer about a party is then told two ways, gated on the
    hearing's quest at stage 20 and its opposite; after the hearing it opens with the party's `told`, and in either
    party's own file with that party's `own`. The hall's guards (role guard, at work in the hearing's room) tell
-   `decided` on a topic named for the thing (`talk.<place>-<scene id>`, its prompt the outcome's `topic`). Write the
+   `decided` on a topic named for the thing (`talk.<place>-<scene id>`, its prompt the outcome's `topic`), and each
+   party tells their `own` on it. A party's own line that speaks of the hearing as still to come (their work, their
+   day) is written two ways by hand: gated `!stage:<the hearing's quest>:20`, and its answer for after the hearing on
+   the gate itself (`talk_check` fails one left ungated). Write the
    person's answers before running it, so the tool splits them; the store check fails while the store and the
    outcomes disagree. A `told` line is said by everyone who answers about that party, so it names nobody but the
    parties and the elder (say "the herb stall", not its keeper, who is among the tellers). Echoes and gimmicks read

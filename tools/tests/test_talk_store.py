@@ -58,9 +58,11 @@ def test_a_hearing_outcome_is_told_two_ways_and_by_the_halls_guard(tmp_path, mon
     (root / "newworld/story/scenes/p.yaml").write_text(yaml.safe_dump({"scenes": [{"id": "hearing-load", "space": "Hall", "outcome": oc}]}))
     files, topics = TN.hearing_store("p", root / "newworld/story/talk/p", root / "newworld/places/p/people.jsonl", root / "newworld/story/scenes")
     gate = "stage:ARG_SC_P_HearingLoad:20"
-    assert files["p.a"][2:] == [f"talk.name:p.b\tBo carries at the landing.\t!{gate}", f"talk.name:p.b\tBo sat at the lodge.\t{gate}",
+    told = {w: [ln for ln in files[w] if not ln.startswith("talk.p-hearing-load")] for w in ("p.a", "p.b")}
+    assert files["p.a"][-1] == f"talk.p-hearing-load\tBo sat at the lodge.\t{gate}"
+    assert told["p.a"][2:] == [f"talk.name:p.b\tBo carries at the landing.\t!{gate}", f"talk.name:p.b\tBo sat at the lodge.\t{gate}",
                                 f"talk.name:p.b\tBo carries at the landing.\t{gate}", f"talk.name:p.a\tBo sat at the lodge.\t{gate}"]
-    assert files["p.b"] == [f"talk.name:p.b\tI carry at the landing.\t!{gate}", f"talk.name:p.b\tThe elder saw it my way.\t{gate}",
+    assert told["p.b"] == [f"talk.name:p.b\tI carry at the landing.\t!{gate}", f"talk.name:p.b\tThe elder saw it my way.\t{gate}",
                             f"talk.name:p.b\tI carry at the landing.\t{gate}", f"talk.name:p.a\tThe elder saw it my way.\t{gate}"]
     assert files["p.g"] == [f"talk.p-hearing-load\tThe elder gave Bo the fee.\t{gate}"] and topics == {"talk.p-hearing-load": "The load"}
     assert any("not as the hearings' outcomes make it" in m for m in TN.hearing_faults("p", root))
@@ -89,3 +91,20 @@ def test_a_walk_stand_is_one_the_talk_gives_and_answers_stay_short(tmp_path):
     assert long_answers(store) == []
     (store / "_place.tsv").write_text("".join(f"talk.services\t{'Word ' * 22}one.\n" for _ in range(9)))
     assert long_answers(store) == ["_place talk.services: 9 responses, more than 8: shorten it"]
+
+
+def test_a_partys_line_that_speaks_of_the_hearing_to_come_is_gated_before_it(tmp_path):
+    import yaml
+
+    from tools.argonia_world import talk_names as TN
+    root = _root(tmp_path, "talk.self\tI am Ana. Bo cheats.\ntalk.news\tThe weir is low.\n"
+                           "talk.work\tAt one I go to the Xanmeer, where Bo and I argue before the elders.\n")
+    (root / "newworld/places/p/people.jsonl").write_text("")
+    (root / "newworld/story/scenes").mkdir(parents=True)
+    oc = {"topic": "the load", "decided": "The elder gave Bo the fee.", "parties": [
+        {"person": "p.b", "won": True, "told": "Bo won.", "own": "The elder saw it my way."},
+        {"person": "p.a", "won": False, "told": "Ana lost.", "own": "Bo sat at the lodge."}]}
+    (root / "newworld/story/scenes/p.yaml").write_text(yaml.safe_dump({"scenes": [{"id": "hearing-load", "space": "Hall", "outcome": oc}]}))
+    assert any("talk.work: speaks of hearing-load as still to come" in m for m in TN.hearing_faults("p", root))
+    files, _ = TN.hearing_store("p", root / "newworld/story/talk/p", root / "newworld/places/p/people.jsonl", root / "newworld/story/scenes")
+    assert "talk.p-hearing-load\tBo sat at the lodge.\tstage:ARG_SC_P_HearingLoad:20" in files["p.a"]   # each party tells it on its topic
