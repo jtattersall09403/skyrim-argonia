@@ -1,0 +1,79 @@
+{
+ "save_id": "agent-20261209T135950",
+ "place_id": "helstrom",
+ "name": "58A9: the ground level with its sill",
+ "at": "2026-12-09T13:59:50Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    17
+   ],
+   "verts": [
+    [
+     22,
+     4,
+     -42.1,
+     -35.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought level with the double door's sill across its width, as its building's good copy stands on level ground",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T13:59:50Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    17
+   ],
+   "verts": [
+    [
+     21,
+     4,
+     -45.6,
+     -45.2
+    ],
+    [
+     21,
+     5,
+     -45.6,
+     -38.0
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought level with the double door's sill across its width, as its building's good copy stands on level ground",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-09T13:59:50Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    17
+   ],
+   "verts": [
+    [
+     21,
+     5,
+     -38.0,
+     -35.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought level with the double door's sill across its width, as its building's good copy stands on level ground",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-09T13:59:50Z"
+  }
+ ]
+}
