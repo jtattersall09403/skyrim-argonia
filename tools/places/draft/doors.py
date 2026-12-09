@@ -1775,9 +1775,10 @@ def main(argv=None) -> int:
     bad = 0
     for pid in ids:
         pdir = io.PLACES / pid
-        found = place_faults(pid)
+        found, problems = accepted_split(place_faults(pid), pdir)   # what the draft check reads: accepted rows apart
         from tools.places.draft import arrivals
         fail, held = owed_split(found, pdir, stale=True, also=arrivals.faults(arrivals.rows_of(pdir)))
+        fail += problems
         o = owed(pdir)
         for f in fail:
             print(json.dumps({"place": pid, "finding": f, "owed": None}) if as_json else f"{pid} FAIL {f}")

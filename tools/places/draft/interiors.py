@@ -180,7 +180,7 @@ def built_room(src_refs: list[dict], keep: frozenset | None, overrides: list[dic
         if row is None:
             out.append(r)
         elif not row.get("removed"):
-            out.append({**r, **{k: v for k, v in row.items() if k in ("base", "pos", "kind", "radius")}})
+            out.append({**r, **{k: v for k, v in row.items() if k in ("base", "pos", "rot", "scale", "kind", "radius")}})
     return out
 
 

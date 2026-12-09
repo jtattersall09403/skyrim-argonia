@@ -3644,6 +3644,14 @@
     ],
     "why": "the tower door fills its inner arch at its maker's pose (Black Marsh's Solitude house door on the dome's back wall, as the source sets it); the check reads 72 open beside it against the source's 42 at our size; looked at from the street (4.3 m), 2026-12-08",
     "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/5afb1c1c1f27ba2c.png"
+   },
+   {
+    "check": "doorfit",
+    "ids": [
+     "helstrom.RPOUTSTEWPOT"
+    ],
+    "why": "the Stew Pot's door is its maker's (Black Marsh's ruin door in the tower arch at its maker's pose and scale); from its path it fills the inner arch with nothing crossing it in sight; the check reads 70 at its side against the source's 12 (2026-12-09)",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/1ffa6dcbb688652f.png"
    }
   ],
   "accepted_faults": [
@@ -4716,7 +4724,8 @@
   "agent-20261209T005218",
   "agent-20261209T005441",
   "agent-20261209T005653",
-  "agent-20261209T012034"
+  "agent-20261209T012034",
+  "agent-20261209T030344"
  ],
  "wholesale": {
   "offset": 180.0,

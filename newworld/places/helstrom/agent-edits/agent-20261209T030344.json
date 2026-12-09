@@ -1,0 +1,31 @@
+{
+ "save_id": "agent-20261209T030344",
+ "place_id": "helstrom",
+ "name": "the ground clear of the Zeexa-Num hut door's opening",
+ "at": "2026-12-09T03:03:44Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    15
+   ],
+   "verts": [
+    [
+     29,
+     12,
+     45.9,
+     16.8
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground clear of the Zeexa-Num hut door opening (it rose 26 up the leaf on its right side)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T03:03:44Z"
+  }
+ ]
+}

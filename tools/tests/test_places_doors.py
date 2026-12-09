@@ -791,3 +791,17 @@ def test_a_hatch_and_its_ladder_are_read_as_skyrim_sets_them(monkeypatch):
     assert "proud" in doors.read(dict(hatch, pos=[0, 0, 40]), [fl], bases)["findings"][0]
     assert doors.read(lad, [lad, fl, ce], bases)["findings"] == []
     assert "under no ceiling" in doors.read(lad, [lad, fl], bases)["findings"][0]
+
+
+def test_the_door_command_reads_accepted_doors_as_the_draft_check_does():
+    import inspect
+    assert "accepted_split(place_faults(pid), pdir)" in inspect.getsource(doors.main)
+
+
+def test_a_carried_rooms_door_is_read_at_the_turn_and_scale_its_row_gives():
+    """Helstrom's Raftwrights' room door, set at 1.075 in its doorway, was read at its source's 1.0."""
+    from tools.places.draft import interiors
+    src = [{"id": "S:1", "kind": "door", "base": "a", "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1.0}]
+    row = {"id": "p.1", "src": "S:1", "base": "a", "pos": [1, 0, 0], "rot": [0, 0, 3.14], "scale": 1.075}
+    got = interiors.built_room(src, None, [row])[0]
+    assert got["scale"] == 1.075 and got["rot"] == [0, 0, 3.14] and got["pos"] == [1, 0, 0]
