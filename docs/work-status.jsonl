@@ -238,3 +238,4 @@
 {"item": "ask:new-game-face-then-name:landed", "state": "done", "evidence": "11ec5cd4a: ArgoniaNaming: Done by its key closes the hidden name box by force (it is modal and always open: a plain hide left it up", "at": "2026-12-09T08:39:38Z"}
 {"item": "ask:helstrom-local-map:seen", "state": "done", "evidence": "seen right in the game, still 11375, also 11378", "at": "2026-12-09T09:16:34Z"}
 {"item": "ask:helstrom-jal-veesa-feel-owned:seen", "state": "done", "evidence": "seen right in the game, still 11207, also 11351", "at": "2026-12-09T09:16:55Z"}
+{"item": "ask:helstrom-flat-colour-walls:seen", "state": "open", "evidence": "reopened: in the game, still 11400, also 11403: Dasheel-Ko's House (house .17), standing just inside its door (6867,-5186): looking north and west the walls are a plain flat grey-green with no texture beside the plank wall (11400, 11403); the Council House walls are textured wood (11383)", "at": "2026-12-09T09:23:04Z"}
