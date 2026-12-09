@@ -1,0 +1,37 @@
+"""A laid thing rests as its shape rests (tools/places/rest.py): a fish lies on its side, a thing stands on a face
+whose polygon holds its centre; read from triangles, never bounds."""
+import numpy as np
+
+from tools.places import rest
+
+
+def box(lx, ly, lz, tilt_about_x=0.0):
+    """A closed box's twelve triangles, its long side along x, turned about x by tilt (radians), resting at z 0."""
+    x, y, z = lx / 2, ly / 2, lz / 2
+    V = np.array([[sx * x, sy * y, sz * z] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)], float)
+    F = [(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1), (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4),
+         (1, 5, 7), (1, 7, 3)]
+    c, s = np.cos(tilt_about_x), np.sin(tilt_about_x)
+    V = V @ np.array([[1, 0, 0], [0, c, -s], [0, s, c]]).T
+    V[:, 2] -= V[:, 2].min()
+    return V[np.array(F)]
+
+
+def test_a_fish_on_its_side_rests_and_one_on_its_edge_does_not():
+    assert rest.judge(box(60, 6, 20), "FoodSalmon") is not None               # thin side upright: on its fins
+    assert rest.judge(box(60, 6, 20, np.pi / 2), "FoodSalmon") is None        # turned onto its side
+
+
+def test_a_jar_on_its_base_rests_and_one_on_its_corner_does_not():
+    assert rest.judge(box(20, 20, 30), "Jar") is None
+    assert rest.judge(box(20, 20, 30, np.pi / 5), "Jar") is not None
+
+
+def test_a_flat_thing_set_as_used_is_not_turned():
+    assert rest.judge(box(100, 6, 80), "ALPAFenceWoven01") is None
+
+
+def test_the_rest_pose_lays_a_fish_on_its_side():
+    T = box(60, 6, 20)
+    pos, rot = rest.rest_pose(T, [0.0, 0.0, 0.0], [0.0, 0.0, 0.0], "FoodSalmon")
+    assert abs(abs(rot[0]) - np.pi / 2) < 0.05 or abs(abs(rot[1]) - np.pi / 2) < 0.05

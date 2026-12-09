@@ -1,0 +1,243 @@
+"""How a laid thing rests, read from its mesh's triangles (never its bounds): every loose thing we lay on a surface
+rests as its shape rests under gravity. A flat thing (a fish, a blade, a tool, a plank: its thinnest extent well under
+its middle one) lies with its thinnest axis upright, on its side; any other thing stands on a stable face, its centre
+of mass over the polygon of the points it stands on.
+
+    python -m tools.places.rest <place> [--space S]   every laid thing of ours that does not rest so, by room
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+
+import numpy as np
+
+FLAT = 0.6          # a thing whose thinnest extent is under this share of its middle one is flat: it lies on its side
+TILT = 35.0         # degrees: a flat thing's thinnest axis within this of upright lies on its side
+CONTACT = 1.5       # units over its lowest point: the points a thing stands on
+LIES = ("fish", "salmon", "eel", "meat", "food", "sword", "dagger", "axe", "knife", "blade", "hammer", "tongs", "saw",
+        "chisel", "pick", "ladle", "spoon", "fork", "arrow", "bow", "feather", "pelt", "hide", "ingot", "bone")
+SET_AS_USED = ("rope", "stake", "fence", "shelf", "rack")   # tied, planted, stood or hung as it is used
+# things a household lays on their side; a flat thing of another kind (a woven panel, a grave stake, a book on a
+# shelf, a plate in a rack) is set as it is used and judged only by its footing
+
+
+def _axes(P: np.ndarray):
+    """The thing's own axes by its points' spread (principal axes), thinnest first, and its extent along each."""
+    c = P.mean(0)
+    w, v = np.linalg.eigh(np.cov((P - c).T))
+    ext = [float(np.ptp((P - c) @ v[:, i])) for i in range(3)]
+    order = np.argsort(ext)
+    return [v[:, i] for i in order], [ext[i] for i in order]
+
+
+def _inside(pt, poly: np.ndarray, margin: float = 0.0) -> bool:
+    from scipy.spatial import ConvexHull
+    if len(poly) < 3:
+        return False
+    try:
+        h = ConvexHull(poly)
+    except Exception:          # the points it stands on lie on a line: it stands on an edge
+        return False
+    return all(float(eq[:2] @ pt + eq[2]) <= -margin for eq in h.equations)
+
+
+def judge(T: np.ndarray, edid: str = "") -> str | None:
+    """None when a thing posed as T (its world triangles) rests as its shape rests; else why not."""
+    P = T.reshape(-1, 3)
+    if len(P) < 9:
+        return None
+    axes, ext = _axes(P)
+    thin, mid = ext[0], ext[1]
+    e = (edid or "").lower()
+    if any(k in e for k in SET_AS_USED):
+        return None
+    if thin < FLAT * mid and abs(float(axes[0][2])) >= math.cos(math.radians(TILT)):
+        return None            # a flat thing lying flat (a rug, a plank, a fish on its side)
+    if thin < FLAT * mid and any(k in e for k in LIES):
+        up = abs(float(axes[0][2]))
+        tilt = math.degrees(math.acos(min(1.0, up)))
+        if tilt > TILT:
+            return f"a flat thing ({thin:.0f} thin, {mid:.0f} across) standing on its edge, {tilt:.0f} degrees from lying on its side"
+        return None
+    a = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1)
+    com = (T.mean(1) * a[:, None]).sum(0) / max(float(a.sum()), 1e-9)
+    z0 = float(P[:, 2].min())
+    feet = P[P[:, 2] <= z0 + CONTACT][:, :2]
+    if not _inside(com[:2], feet):
+        return "it stands on a point or an edge: its centre is not over what it stands on"
+    return None
+
+
+SMALL = 120.0       # a thing laid by hand: its middle extent under this (a burner or a cupboard is furniture)
+UNDER = 4.0         # a laid thing has a surface facing up within this under its lowest points; a hung one has none
+
+
+def laid(T: np.ndarray, own: str, posed: dict) -> bool:
+    """Whether a thing lies on a surface (a table, a shelf, a floor): small, with an upward face of another piece
+    straight under its lowest points within UNDER. A thing hung on a wall, a rack or a hook has none and is not judged."""
+    P = T.reshape(-1, 3)
+    lo, hi = P.min(0), P.max(0)
+    if sorted(hi - lo)[1] > SMALL:
+        return False
+    z0 = float(lo[2])
+    feet = P[P[:, 2] <= z0 + CONTACT]
+    d = np.array([0.0, 0.0, -1.0])
+    for oid, shapes in posed.items():
+        if oid == own:
+            continue
+        for S in shapes:
+            Q = S.reshape(-1, 3)
+            if Q[:, 0].max() < lo[0] or Q[:, 0].min() > hi[0] or Q[:, 1].max() < lo[1] or Q[:, 1].min() > hi[1] \
+                    or Q[:, 2].min() > z0 + 1 or Q[:, 2].max() < z0 - UNDER - 1:
+                continue
+            e1, e2 = S[:, 1] - S[:, 0], S[:, 2] - S[:, 0]
+            up = np.cross(e1, e2)[:, 2] > 0
+            for o in feet[:: max(1, len(feet) // 8)]:
+                o = o + np.array([0.0, 0.0, 1.0])
+                p_ = np.cross(d, e2)
+                det = (e1 * p_).sum(1)
+                ok = up & (np.abs(det) > 1e-9)
+                inv = np.where(ok, 1 / np.where(ok, det, 1), 0)
+                s_ = o - S[:, 0]
+                u = (s_ * p_).sum(1) * inv
+                q = np.cross(s_, e1)
+                v = (q * d).sum(1) * inv
+                t = (e2 * q).sum(1) * inv
+                if (ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0) & (t <= UNDER + 1)).any():
+                    return True
+    return False
+
+
+def rest_pose(T: np.ndarray, pos: list[float], rot: list[float], edid: str = "") -> tuple[list[float], list[float]]:
+    """The pose in which a thing posed as T rests as its shape rests, turned as little as it can be from where it is:
+    a flat thing of LIES turned so its thinnest axis is upright, any other onto the stable face of its hull nearest
+    its present underside; then seated so its lowest point is where its lowest point was. -> (pos, rot)."""
+    from scipy.spatial import ConvexHull
+    from tools.places import xform
+    P = T.reshape(-1, 3)
+    axes, ext = _axes(P)
+    a = np.linalg.norm(np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]), axis=1)
+    com = (T.mean(1) * a[:, None]).sum(0) / max(float(a.sum()), 1e-9)
+    down = np.array([0.0, 0.0, -1.0])
+    if ext[0] < FLAT * ext[1] and any(k in (edid or "").lower() for k in LIES):
+        n = axes[0] if axes[0][2] < 0 else -axes[0]           # the face it will lie on looks down
+    else:
+        h = ConvexHull(P)
+        best = None
+        for eq, simplex in zip(h.equations, h.simplices):
+            nrm, off = eq[:3], eq[3]
+            face = P[h.simplices[np.all(np.isclose(h.equations, eq, atol=1e-6), axis=1)].reshape(-1)]
+            # the face is stable when the centre's foot on its plane lies inside it
+            foot = com - (nrm @ com + off) * nrm
+            u = np.cross(nrm, [1.0, 0, 0] if abs(nrm[0]) < 0.9 else [0, 1.0, 0])
+            u /= np.linalg.norm(u)
+            v = np.cross(nrm, u)
+            poly = np.c_[face @ u, face @ v]
+            if not _inside(np.array([foot @ u, foot @ v]), poly, 0.5):
+                continue
+            turn = math.acos(max(-1.0, min(1.0, float(nrm @ down))))
+            if best is None or turn < best[0]:
+                best = (turn, nrm)
+        n = best[1] if best else down
+    # the turn that brings n to point straight down, about the thing's centre
+    axis = np.cross(n, down)
+    s_ = np.linalg.norm(axis)
+    c = float(n @ down)
+    if s_ < 1e-9:
+        Q = np.eye(3) if c > 0 else np.diag([1.0, -1.0, -1.0])
+    else:
+        k = axis / s_
+        K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
+        Q = np.eye(3) + s_ * K + (1 - c) * K @ K
+    R = np.array(xform.rotation(rot)) @ np.eye(3)
+    R2 = Q @ R
+    p = np.array(pos, float)
+    p2 = com + Q @ (p - com)
+    P2 = (P - com) @ Q.T + com
+    p2[2] += float(P[:, 2].min()) - float(P2[:, 2].min())
+    return [round(float(v), 2) for v in p2], [round(float(v), 5) for v in xform._angles(R2.tolist())]
+
+
+def faults(place: str, space: str | None = None) -> list[str]:
+    """Every loose thing of ours (a row with no source, laid as clutter) in the place's rooms and grounds that does
+    not rest as its shape rests."""
+    from tools.places import surfaces
+    from tools.places.draft import io
+    from tools.places.look.scene import Scene
+    pdir = io.PLACES / place
+    out = []
+    spaces = [space] if space else sorted(p.name for p in (pdir / "spaces").iterdir() if p.is_dir())
+    for sp in spaces:
+        rows = {r["id"]: r for r in io.read_jsonl(pdir / "spaces" / sp / "refs.jsonl")
+                if not r.get("src") and r.get("kind") == "clutter" and not r.get("removed")} \
+            if (pdir / "spaces" / sp / "refs.jsonl").exists() else {}
+        if not rows:
+            continue
+        sc = Scene(place, None) if sp == "exterior" else Scene(place, None, space=sp)
+        posed = {p["id"]: [t for _, t in surfaces._shapes(p, sc.bases)] for p in sc.pieces
+                 if p.get("model") and p.get("m") and p.get("kind") not in ("light", "actor")}
+        for p in sc.pieces:
+            if p["id"] not in rows or not posed.get(p["id"]):
+                continue
+            T = np.concatenate(posed[p["id"]])
+            if not laid(T, p["id"], posed):
+                continue
+            why = judge(T, p.get("edid") or "")
+            if why:
+                out.append(f"laid {p['id']} {p.get('edid')} (in {sp}): {why}")
+    return out
+
+
+OWED = "rest_owed.jsonl"
+
+
+def place_faults(place: str, places=None) -> list[str]:
+    """The draft check's reading: each space's findings kept against the space's own files and this code (out/,
+    never committed), less those the place's rest_owed.jsonl holds (one row a laid thing, each to be turned and its
+    row deleted); a row no finding names is stale."""
+    import hashlib
+    from pathlib import Path
+    from tools.places.draft import io
+    pdir = (places or io.PLACES) / place
+    root = Path(__file__).resolve().parents[2]
+    code = Path(__file__).read_bytes()
+    got = []
+    for sdir in sorted(p for p in (pdir / "spaces").iterdir() if p.is_dir()) if (pdir / "spaces").exists() else []:
+        h = hashlib.sha256(code)
+        for f in (sdir / "refs.jsonl", sdir / "space.json"):
+            h.update(f.read_bytes() if f.exists() else b"-")
+        cache = root / "out" / "places" / "rest" / place / f"{sdir.name}.json"
+        key = h.hexdigest()[:20]
+        hit = json.loads(cache.read_text()) if cache.exists() else {}
+        if hit.get("key") == key:
+            got += hit["faults"]
+            continue
+        fs = faults(place, sdir.name)
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps({"key": key, "faults": fs}))
+        got += fs
+    owed = {json.loads(x)["id"] for x in (pdir / OWED).read_text().splitlines() if x.strip()} \
+        if (pdir / OWED).exists() else set()
+    named = {g.split()[1] for g in got}
+    return [f"rest: {g}: turn it onto a face it rests on (place-dressing, Furnishing a room; python -m "
+            f"tools.places.rest {place})" for g in got if g.split()[1] not in owed] + \
+        [f"rest: {OWED} row {i} names no laid thing that misrests now: delete it" for i in sorted(owed - named)]
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(prog="rest")
+    ap.add_argument("place")
+    ap.add_argument("--space")
+    a = ap.parse_args(argv)
+    got = faults(a.place, a.space)
+    for g in got:
+        print(g)
+    print(json.dumps({"place": a.place, "not resting": len(got)}))
+    return 1 if got else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

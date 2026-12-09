@@ -431,7 +431,12 @@ the table moves, so the large pieces are settled before anything goes on them.
    or a candle of the room's own set, never a row squared to the shelf edge. Hangings: one tapestry or banner
    design in a room, or two alternating; a great hall may hold more; each hung centred on its wall section, its pole
    and cords clear of the beams and ceiling.
-4. **Seat each thing on the real surface.** Choose the spot first: a place on the surface flat enough that the
+4. **Lay each thing as it rests under gravity.** A fish, a blade, a tool or a feather lies on its side, its thinnest
+   axis upright; a jar, a bottle or a bundle stands on a face of its own shape that holds its centre over what it
+   stands on, never on a point, an edge or its fins. Choose the face from the mesh, never its bounds:
+   `python -m tools.places.rest <place> [--space <room>]` names every laid thing that does not rest so, and the draft
+   check fails it. A thing set as it is used (a rope, a stake, a woven panel, a book on a shelf) is not laid.
+   **Seat each thing on the real surface.** Choose the spot first: a place on the surface flat enough that the
    thing's whole base rests on one face of it (`look in <room> at <surface> --top` shows the surface's real faces;
    the uneven tops of rough marsh furniture have few such spots). `look place <base> <x,y,z> --within <what it rests
    on>`, then `probe` it: its feet meet the surface with neither gap nor cut. On a sloped or uneven top, `tilt` and

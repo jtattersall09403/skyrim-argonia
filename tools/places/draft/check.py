@@ -487,6 +487,9 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     # 15a. every sign and banner fixed to a wall, post or the ground by its real triangles, a blade sign clear of a
     # walker's head, a banner's cloth through its sway clear of the ground and of what it does not hang by
     bad += signhang.ratchet(signhang.sign_faults(refs, bases, G), pdir)
+    # 15c. every loose thing we lay rests as its shape rests (a fish on its side, a jar on its base), from its mesh
+    from tools.places import rest
+    bad += rest.place_faults(place_id, places)
     # 15b. no banner the palette replaces left hanging where the place hangs its palette banner (a missed swap)
     bad += signhang.palette_missed(_spaces_as_built(pdir, src, bundles, refs))
 
