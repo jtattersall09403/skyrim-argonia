@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261209T220013",
+ "place_id": "tribal-camp-m2-m68",
+ "name": "the way in's dragonflies north of the landing deck, out of its planks (overlap check)",
+ "at": "2026-12-09T22:00:13Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "tribal-camp-m2-m68.LOOK002TDPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -44430.0,
+     125700.0,
+     241.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    }
+   },
+   "after": {
+    "pos": [
+     -44400.0,
+     126250.0,
+     241.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T22:00:13Z"
+  }
+ ]
+}
