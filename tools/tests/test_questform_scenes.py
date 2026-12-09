@@ -136,9 +136,21 @@ def test_a_hearing_plays_whenever_its_speakers_are_in_the_room_and_rests_as_skyr
     assert any("no hour" in f for f in scenes.faults(doc, root))
 
 
+def _hall_refs(root, door_at):
+    hall = root / "newworld/places/p/spaces/hall"
+    hall.mkdir(parents=True, exist_ok=True)
+    rows = [{"id": "p.post", "pos": [0, 0, 0]},
+            {"id": "p.door", "kind": "door", "pos": [*door_at, 0], "door": {"to_space": "exterior", "to_ref": "p.out"}}]
+    (hall / "refs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+
+
 def test_a_first_entry_hearing_is_played_once_by_a_box_at_the_way_in(tmp_path):
+    """Helstrom walk, F069: the box stood at a mat 2,700 units from the hall's one door, and a player who came in and
+    stood at the hearing never set it off; its judge, whose day has her in the hall 9 to 12 and 3 to 8, was away."""
     root, doc = _hall(tmp_path, start="first_entry", enter="ref:p.post")
+    _hall_refs(root, [100, 100])
     assert scenes.faults(doc, root) == []
+    assert scenes.brought(doc, doc["scenes"][1], root) == ["p.a", "p.b"]   # heard at any hour: everyone is brought
     form = scenes.form_of(doc, doc["scenes"][1], root)
     assert rules.check(form) == []
     assert form["quest"]["start"] == {"by": "game", "stage": 0}
@@ -148,7 +160,11 @@ def test_a_first_entry_hearing_is_played_once_by_a_box_at_the_way_in(tmp_path):
                                  "prerequisite": 0, "sets": 10}]
     assert form["stages"][1]["results"] == [{"do": "play_scene", "scene": form["lines"][0]["scene"]}]
     assert all(ln["first_stage"] == 10 for ln in form["lines"])
+    assert form["lines"][0]["player_within"] == scenes.HEARD_WITHIN   # heard whole: it waits for the player near
     assert not any(s["shown"] or s["ending"] != "none" for s in form["stages"])
+    _hall_refs(root, [2700, 0])                                        # a way in beyond the box: refused
+    assert any("outside the arrive box" in f for f in scenes.faults(doc, root))
+    _hall_refs(root, [100, 100])
     doc["scenes"][1]["start"] = "at_noon"
     assert any("first_entry or none" in f for f in scenes.faults(doc, root))
 

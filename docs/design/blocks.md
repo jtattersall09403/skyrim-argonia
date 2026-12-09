@@ -230,9 +230,11 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   has played; then the court rests 48 game hours (a timer) and the next is due, as MS12 waits its days before MS12b.
   Each hearing is an Actor Dialogue quest whose node holds the court's stage (GetStage = its due stage) and the hours
   its sitting speakers are there, and whose quest is Run Once, as Whiterun's market quarrel
-  `DialogueWhiterunArgueScene` 037CC2 is: it never plays twice. The first, heard on the player's first coming in, is
-  Understone Keep's court (`DialogueMarkarthKeepIntroCourtScene`): an `arrive` box at the room's way in sets its stage
-  10, whose `play_scene` plays it. Its last line sets stage 20, whose results are its outcome: things put into a
+  `DialogueWhiterunArgueScene` 037CC2 is: it never plays twice. Played once, it is heard whole: its first line waits
+  until the player is within 1000 of its speaker (GetDistance, as an overheard scene's first line waits). The first, heard on the player's first coming in, is
+  Understone Keep's court (`DialogueMarkarthKeepIntroCourtScene`): an `arrive` box over the room's door (`enter`; every
+  door of the room that leads out lies inside it, `scenes check`) sets its stage 10, whose `play_scene` plays it; heard at whatever hour the player first comes in, every speaker whose day does not keep them in the
+  hall at every hour (its elder too) waits at its spot until it has played. Its last line sets stage 20, whose results are its outcome: things put into a
   container of the world (`put_item`, `take_from`: a valuable in the winner's locked chest at home; generic ops 68 to
   70) and a grudge (`set_number grudge.<loser>.<winner> 1`). A container a put or take changes never respawns, since a
   restock would undo it (`scenes build` proves it on the built places plugin). A trader's stock or gold changes as

@@ -796,7 +796,7 @@ scenes:
   space: HelstromXanmeer
   near: ref:helstrom.XANSPEAKERSPOT
   start: first_entry
-  enter: ref:helstrom.XANCOURIERMAT
+  enter: ref:helstrom.XRX8GKGR8YACRG4EY3549K02X9
   cites: person_note:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA/relationships
   lines:
   - - helstrom.AZBB3MKKD7RXK477V5P4Q20373

@@ -133,6 +133,8 @@ def faults(doc: dict, root: Path = REPO) -> list[str]:
                 out.append(f"{where}: a hearing's start is first_entry or none")
             if first and s.get("enter") not in ids:
                 out.append(f"{where}: enter {s.get('enter')!r} is no placed ref of the place (formids.json)")
+            elif first and s.get("space"):
+                out += [f"{where}: {x}" for x in way_in_faults(place, s["space"], str(s["enter"]).removeprefix("ref:"), root)]
         if s.get("near") not in ids:
             out.append(f"{where}: near {s.get('near')!r} is no placed ref of the place (formids.json)")
         if not CITE.match(s.get("cites") or ""):
@@ -183,6 +185,25 @@ def routine_hours(person: dict, space: str = "exterior", spot=None, refs=None) -
             continue
         out |= {(r["start"] + i) % 24 for i in range(r["hours"])}
     return out
+
+
+HEARD_WITHIN = 1000   # a hearing's first line waits for the player this near its speaker: played once, it is heard
+#                       whole, never out of earshot (Helstrom walk, F069: it ran its lines 1,400 units away, unheard)
+ZONE_HALF = 600   # the arrive box's half width (QuestForm.cs ZoneHalf): it reaches 600 units each way from `enter`
+
+
+def way_in_faults(place: str, space: str, enter: str, root: Path = REPO) -> list[str]:
+    """A first-entry hearing is heard by whoever comes in: every door of its room that leads out (a load door) has
+    `enter`'s arrive box over it, so a player coming in by that door, walking or by the console's coc, arrives inside it."""
+    f = root / "newworld/places" / place / "spaces" / space / "refs.jsonl"
+    rows = [json.loads(ln) for ln in f.read_text(encoding="utf-8").splitlines() if ln.strip()] if f.exists() else []
+    at = next((r["pos"] for r in rows if r["id"] == enter), None)
+    if at is None:
+        return [f"enter {enter} is not in {space}"]
+    return [f"the room's way in {r['id']} at [{r['pos'][0]:.0f}, {r['pos'][1]:.0f}] is outside the arrive box at enter "
+            f"[{at[0]:.0f}, {at[1]:.0f}]: a player coming in there never sets it off (enter on that door)"
+            for r in rows if isinstance(r.get("door"), dict) and r["door"].get("to_space")
+            and (abs(r["pos"][0] - at[0]) > ZONE_HALF or abs(r["pos"][1] - at[1]) > ZONE_HALF)]
 
 
 def ref_positions(place: str, space: str, root: Path = REPO) -> dict[str, list[float]]:
@@ -332,12 +353,15 @@ def people_rows(place: str, root: Path = REPO) -> dict:
 
 
 def brought(doc: dict, s: dict, root: Path = REPO) -> list[str]:
-    """A hearing's speakers whose own day never brings them to the hall: the court brings them for their hearing alone."""
+    """A hearing's speakers the court brings to the hall for their hearing alone: those whose own day never brings them
+    there; for the first-entry hearing, heard at whatever hour the player first comes in, every speaker whose day does
+    not keep them there at every hour (the elder who judges it among them)."""
     people = people_rows(doc["place"], root)
     refs = ref_positions(doc["place"], s["space"], root)
     spot = refs.get(str(s.get("near") or "").removeprefix("ref:"))
+    need = 24 if s.get("start") == "first_entry" else 1
     return [pid for pid in dict.fromkeys(ln[0] for ln in s["lines"])
-            if not routine_hours(people.get(pid) or {}, s["space"], spot, refs)]
+            if len(routine_hours(people.get(pid) or {}, s["space"], spot, refs)) < need]
 
 
 def court_qid(place: str) -> str:
@@ -520,9 +544,13 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
                 "triggers": [{"id": f"quest_stage.{qid}.past", "kind": "quest_stage", "quest": w["quest"],
                               "quest_stage": w["to"] + 1, "prerequisite": 0, "sets": 20}],
                 "must_live": []}
+    if s.get("kind") == "hearing":
+        # heard once in a game, so heard whole: its first line waits until the player is within HEARD_WITHIN of its
+        # speaker, as an overheard scene's does
+        lines[0]["player_within"] = HEARD_WITHIN
     if first:
         # heard once, the first time the player comes in (Understone Keep's court): hidden from the game's start, the
-        # box at `enter` sets 10, which plays the scene; its last line completes the quest
+        # box over the room's way in (`enter`) sets 10, which plays the scene; its last line completes the quest
         box = f"zone.scene.{place}.{sid}"
         refs = [r for r in refs if r["id"] != spot]
         refs_o, res_o = outcome_rows(s, key, place)
