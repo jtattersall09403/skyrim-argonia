@@ -338,3 +338,13 @@ def test_a_leaf_carried_as_its_source_set_it_is_its_makers(monkeypatch):
     assert D.maker_fault(carried, [], {}) is None
     swapped = dict(carried, base="K:OTHER")
     assert "not its maker's leaf" in D.maker_fault(swapped, [], {})
+
+
+def test_a_shop_keepers_work_opens_the_room_at_the_hour():
+    from tools.places.check import unlock_problems
+    refs = {"m:in": {"space": "Shop"}}
+    plan_ = [{"fk": "K:1", "kind": "work", "unlock_at_start": True}]
+    built = {"K:1": {"edid": "Work", "location": "m:in", "unlock_on_arrival": True, "unlock_at_start": False}}
+    assert ["Unlock doors at package start" in b for b in unlock_problems(plan_, built, refs)] == [True]
+    built["K:1"]["unlock_at_start"] = True
+    assert unlock_problems(plan_, built, refs) == []

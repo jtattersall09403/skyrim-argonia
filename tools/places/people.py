@@ -300,6 +300,8 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
             fk = ids(f"pack:{who}:{i}")
             row = {"fk": fk, "edid": f"ANP_{pid}_{_edid(who)}_{kind}{i}", "from": TEMPLATE[kind], "kind": kind,
                    "hour": int(st["start"]), "minutes": int(round(float(st["hours"]) * 60)), "days": st.get("days")}
+            if kind == "work" and p.get("services") and ((st.get("at") or {}).get("space") or "exterior") != "exterior":
+                row["unlock_at_start"] = True   # a service-giver's room opens at the hour, loaded or not
             if kind == "patrol" and patrol_start is not None:
                 row["target_linked"] = True  # a second patrol stop of the day walks the same chain
             elif kind == "patrol":

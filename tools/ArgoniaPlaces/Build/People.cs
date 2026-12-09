@@ -260,6 +260,10 @@ static class People
                 if (set == 0)
                     throw new InvalidDataException($"package {k.EditorID} ({p.GetProperty("from").GetString()}): its template {tpl.EditorID ?? C.Key(tpl.FormKey)} has no Unlock On Arrival input, so the keeper's door would never open");
             }
+            // a shop's keeper who lives elsewhere opens it at the hour whether or not the room is loaded (the flag
+            // Lucan's trading package carries): the arrival step alone runs only for a keeper the engine processes
+            if (p.TryGetProperty("unlock_at_start", out var uas) && uas.ValueKind == JsonValueKind.True)
+                k.Flags |= Package.Flag.UnlockDoorsAtPackageStart;
             if (p.TryGetProperty("location", out var loc))
             {
                 var at = C.Fk(loc.GetProperty("ref").GetString()!);

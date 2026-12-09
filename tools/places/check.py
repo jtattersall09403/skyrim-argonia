@@ -940,6 +940,9 @@ def unlock_problems(plan_packages: list[dict], built: dict, refs: dict) -> list[
         space = (refs.get(b.get("location")) or {}).get("space", "exterior")
         if space != "exterior" and not b["unlock_on_arrival"]:
             bad.append(f"package {b.get('edid') or p['fk']}: a {p['kind']} stop in {space} that does not unlock its door on arrival")
+        if p.get("unlock_at_start") and "unlock_at_start" in b and not b["unlock_at_start"]:
+            bad.append(f"package {b.get('edid') or p['fk']}: a service-giver's work in {space} without Unlock doors at "
+                       f"package start: the shop stays locked through its hours when its room is not loaded")
     return bad
 
 

@@ -185,6 +185,8 @@ static class Dump
             ["target_linked"] = p.Data.Values.OfType<IPackageDataTargetGetter>().Take(1).Any(d => d.Target is IPackageTargetLinkedReferenceGetter),
             // the template's "Unlock On Arrival" input as set (People.cs): the keeper opens his door when he arrives
             ["unlock_on_arrival"] = People.UnlockOnArrival(p, cache) ?? false,
+            // the package's own "Unlock doors at package start" flag: the room opens at the hour, loaded or not
+            ["unlock_at_start"] = p.Flags.HasFlag(Package.Flag.UnlockDoorsAtPackageStart),
             ["link_keyword"] = p.Data.Values.OfType<IPackageDataTargetGetter>().Take(1).Select(d => d.Target as IPackageTargetLinkedReferenceGetter).Where(t => t != null && !t.Keyword.IsNull).Select(t => C.Key(t!.Keyword.FormKey)).FirstOrDefault(),
         }).ToList();
         var factions = mod.Factions.Select(f => new Dictionary<string, object?>
