@@ -46,6 +46,24 @@ as a list of symptoms to ask the lanes about, never as the check. Do not put the
 within the hour unless something changed: follow up on what you advised and whether it helped. Where a lane is
 working the best way and its evidence is good, leave it alone: never invent an improvement.
 
+What the skills owe, at every tick (owner, 2026-12-09: "figure out what I would want updated in the skills ... and
+then figure out if any of that is not being done or been done properly, or has only been done or is being done
+partially, and sort it out"): look back over the last three hours, or to the start of the walk session in progress
+if that is longer, and list every thing that showed how work should be done: each fault a walk reopened or found,
+each cure that joined main (`git log origin/main --since=<then>` with its `Cures:`, `Guard:` and `Skill:` lines),
+each red of the shared test, each ruling and each remark of the owner's in the chat or on an issue about how a
+thing should be (rows of docs/rulings-index.jsonl by date, and his messages since), and each order you sent a
+lane. For each, say the general shape a follower of the skills would need (the kind of mistake, not the instance)
+and which skill owns the step where it is first prevented; then open that skill and read the passage: is the shape
+there, whole, as clean recipe, agreeing with the rest of the skill and with his rulings, nothing that was in the
+skill before lost? Sort each into: in the skill; ordered and on its way with a named lane's cure (check the order
+you sent really says so); partly there (in one skill of the two that need it, or the instance without the shape);
+missing. Everything partly there or missing is sorted out in that tick: sent to the lane that owns that kind of
+work, with the skill to be read whole and rewritten so it stays one consistent recipe, never a line added, or, for
+a shape with no cure behind it (a ruling, a remark), to the agent that owns that skill's subject. A fault whose
+cause is not yet known is listed as waiting for its cause, and looked at again next tick. Say in the tick's reply
+how many shapes were looked at and what was sent.
+
 The owner's rulings: at every tick, and before any brief or order that changes how work is done, ask the
 `rulings-reader` agent with the order's text and read what it returns before sending.
 
