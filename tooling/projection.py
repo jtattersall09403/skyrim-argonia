@@ -1175,7 +1175,76 @@ def state(now: float, repo: Path = ROOT, stills_dir: Path = STILLS, rec: dict | 
     _, linked = link_rows(faults, on_board | {f"fault:{r['place']}:{r.get('id')}" for r in faults})
     alias = {f"fault:{r['place']}:{r.get('id')}": r["_parent"] for r in linked
              if r.get("_parent") in on_board}
+    cards = unproven(now, cards, load_marks(repo), faults, alias, landings(repo))
     return assemble(now, cards, rec, rules, made, alias)
+
+
+TRAILER = re.compile(r"^(Cures|Open):\s*(.+)$", re.M)
+CARD_ID = re.compile(r"(?:fault:[a-z0-9-]+:F\d+|ask:[a-z0-9-]+|item:\d+\.\d+|quest:[A-Za-z0-9-]+|station:[a-z0-9-]+|talk:[a-z0-9-]+)")
+
+
+def landings(repo: Path, days: int = 30) -> dict[str, list[tuple[float, str, str]]]:
+    """Each card a change on main named in a `Cures:` or `Open:` line: (when it reached main, the kind, its words)."""
+    out = subprocess.run(["git", "-C", str(repo), "log", f"--since={days}.days", "--format=%H%x00%ct%x00%B%x01", "HEAD"],
+                         capture_output=True, text=True).stdout
+    got: dict[str, list[tuple[float, str, str]]] = {}
+    for chunk in out.split("\x01"):
+        if chunk.count("\x00") < 2:
+            continue
+        sha, ct, body = chunk.strip().split("\x00", 2)
+        for kind, rest in TRAILER.findall(body):
+            words = rest.split(" - ", 1)[1].strip() if " - " in rest else ""
+            for c in CARD_ID.findall(rest.split(" - ", 1)[0]):
+                got.setdefault(c, []).append((float(ct), kind, words or sha[:9]))
+    return got
+
+
+def unproven(now: float, cards: list[dict], marks: list[dict], faults, alias: dict[str, str],
+             lands: dict[str, list[tuple[float, str, str]]]) -> list[dict]:
+    """A card being fixed or not started whose newest change on main (a `Cures:` or `Open:` landing naming it or one of
+    its rows) came after its newest reopening, or whose owner marked it to be judged at the next walk with the reason
+    (`work_status.py judge <card> --why`), with no lane taking it up since, is fixed and waits for the update: shown
+    "unproven", since only the walk can say it holds. A card can be cured only by what the game shows: its last change
+    is in and the walk judges it."""
+    by_card: dict[str, list[tuple[float, str]]] = {}
+    for k, ev in lands.items():
+        for t, _kind, words in ev:
+            by_card.setdefault(alias.get(k, k), []).append((t, words))
+    for m in marks:
+        if m.get("state") == "judge" and m.get("item"):
+            by_card.setdefault(m["item"], []).append((ts(m["at"]), m.get("evidence", "")))
+    rows: dict[str, list[float]] = {}   # each card's reopenings: its rows' and its own marks'
+    for r in faults:
+        rid = f"fault:{r['place']}:{r.get('id')}"
+        oi = str(r.get("owner_item") or "")
+        cid = alias.get(rid) or (f"item:{oi if '.' in oi else f'{ISSUE}.{oi}'}" if oi and not r.get("_parent")
+                                 else r.get("_parent") or rid)
+        for a, st in r.get("events", []):
+            if st in ("reopened", "open"):
+                rows.setdefault(cid, []).append(a)
+                rows.setdefault(rid, []).append(a)
+    starts: dict[str, list[float]] = {}
+    for m in marks:
+        item = str(m.get("item") or "")
+        cid = item if CARD_ID.fullmatch(item) else item.rsplit(":", 1)[0]   # a step's card: ask:x:seen -> ask:x
+        if m.get("state") == "open":
+            rows.setdefault(cid, []).append(ts(m["at"]))
+            rows.setdefault(item, []).append(ts(m["at"]))
+        if m.get("state") == "start" and not str(m.get("evidence", "")).startswith("named in a commit"):
+            starts.setdefault(cid, []).append(ts(m["at"]))
+    out = []
+    for c in cards:
+        ev = [e for e in by_card.get(c["id"], []) if e[0] <= now]
+        if c["state"] not in ("doing", "not started") or c.get("category") == "chain" or not ev:
+            out.append(c)
+            continue
+        t, why = max(ev)
+        if t < max(rows.get(c["id"], []), default=0.0) or any(s > t + 60 for s in starts.get(c["id"], [])):
+            out.append(c)
+            continue
+        out.append({**c, "state": "queued", "unproven": True,
+                    "line": f"fixed, unproven: waits for the play machine's next update; the walk judges it ({why})"[:200]})
+    return out
 
 
 LATER = ROOT / "docs" / "later.jsonl"

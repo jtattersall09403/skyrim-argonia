@@ -12,6 +12,10 @@
                                                     also times its kind, start to done)
     python3 tooling/work_status.py done <item> --evidence "<what shows it: a commit, a job, a walk sheet>"
     python3 tooling/work_status.py open <item> --evidence "<why it is open again>"
+    python3 tooling/work_status.py judge <card> --why "<what only the walk can show>"
+                                                    the card's owner says no change can come before the next walk
+                                                    judges it: the board shows it fixed, "unproven", waiting for the
+                                                    update, until it is reopened or a lane takes it up again
     python3 tooling/work_status.py add ask:<slug> --title "<plain words>" [--steps landed,deployed,seen]
                                                     --evidence "<issue #N item K, or the chat date>"
                                                     an owner ask enters the pile (docs/asks.jsonl) when it is
@@ -66,7 +70,7 @@ def card_id(item: str) -> str:
 
 def mark(item: str, state: str, evidence: str, repo: Path = P.ROOT, at: str | None = None, by: str = "") -> dict:
     ids = {i["id"] for i in P.load_pile(repo)["items"]}
-    if state == "start":
+    if state in ("start", "judge"):
         item = card_id(item)
         if item not in ids and item not in card_ids(repo):
             raise SystemExit(f"work_status: no card or pile item {item!r} (python3 tooling/projection.py --gap)")
@@ -240,13 +244,14 @@ def drop(item: str, why: str, repo: Path = P.ROOT) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", choices=("start", "done", "open", "list", "quests", "add", "deployed", "reopen", "merge", "drop"))
+    ap.add_argument("verb", choices=("start", "done", "open", "judge", "list", "quests", "add", "deployed", "reopen", "merge", "drop"))
     ap.add_argument("--into", default="")
     ap.add_argument("--redo", action="store_true", help="reopen: the cure must be made again (landed, deployed too)")
     ap.add_argument("item", nargs="?")
     ap.add_argument("quests", nargs="*")
     ap.add_argument("--evidence", default="")
     ap.add_argument("--by", default="", help="start: the agent that has the card and what it is doing")
+    ap.add_argument("--why", default="", help="judge: why nothing more can be done before the walk sees it")
     ap.add_argument("--title", default="")
     ap.add_argument("--steps", default="landed,deployed,seen")
     ap.add_argument("--at", default=None, help="the time the row is true from (ISO, UTC); default now")
@@ -287,6 +292,10 @@ def main(argv=None) -> int:
         return 0
     if not a.item:
         ap.error("name the item")
+    if a.verb == "judge":   # its owner says: nothing more to change before the next walk judges it (board: unproven)
+        if not a.why.strip():
+            ap.error("judge needs --why: what only the walk can show, and why no change can come first")
+        a.evidence = a.why
     if a.verb == "add":
         print(json.dumps(add_ask(a.item, a.title, [x for x in a.steps.split(",") if x], a.evidence, at=a.at)))
         commit_mark(f"{a.item} add", ["docs/work-status.jsonl", "docs/asks.jsonl"])
