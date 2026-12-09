@@ -79,6 +79,7 @@
 {"person_id":"helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA","aspect_id":"news","source_id":"cite-place-note-helstrom-conflict"}
 {"person_id":"helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA","aspect_id":"relationships","source_id":"cite-place-note-helstrom-people"}
 {"person_id":"helstrom.9KTJXVEC98AQMA102H36RAZ4NC","aspect_id":"backstory","source_id":"cite-place-note-helstrom-economy"}
+{"person_id":"helstrom.9KTJXVEC98AQMA102H36RAZ4NC","aspect_id":"backstory","source_id":"cite-story-lore-topics-hist-and-sap-md"}
 {"person_id":"helstrom.9KTJXVEC98AQMA102H36RAZ4NC","aspect_id":"backstory","source_id":"cite-story-lore-topics-material-culture-md"}
 {"person_id":"helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK","aspect_id":"backstory","source_id":"cite-place-note-helstrom-present"}
 {"person_id":"helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK","aspect_id":"backstory","source_id":"cite-story-lore-extrapolation-gap-register-md"}
@@ -100,6 +101,8 @@
 {"person_id":"helstrom.BW3NCY7HAY3B814SESJG6NG0ZW","aspect_id":"backstory","source_id":"cite-story-lore-topics-material-culture-md"}
 {"person_id":"helstrom.BW3NCY7HAY3B814SESJG6NG0ZW","aspect_id":"relationships","source_id":"cite-place-note-helstrom-people"}
 {"person_id":"helstrom.C27961WTY6QXSFMPVKFY3T2FPH","aspect_id":"backstory","source_id":"cite-place-give-helstrom-11"}
+{"person_id":"helstrom.C27961WTY6QXSFMPVKFY3T2FPH","aspect_id":"backstory","source_id":"cite-place-give-helstrom-3"}
+{"person_id":"helstrom.C27961WTY6QXSFMPVKFY3T2FPH","aspect_id":"backstory","source_id":"cite-place-give-helstrom-37"}
 {"person_id":"helstrom.C27961WTY6QXSFMPVKFY3T2FPH","aspect_id":"backstory","source_id":"cite-place-give-helstrom-8"}
 {"person_id":"helstrom.C27961WTY6QXSFMPVKFY3T2FPH","aspect_id":"relationships","source_id":"cite-place-note-helstrom-people"}
 {"person_id":"helstrom.C2855503QH3SHVRJDJSG1E9MKM","aspect_id":"backstory","source_id":"cite-place-note-helstrom-economy"}
@@ -117,7 +120,10 @@
 {"person_id":"helstrom.D7F5JD4W07GZEZDYM8XD4CW34H","aspect_id":"relationships","source_id":"cite-place-note-helstrom-idea"}
 {"person_id":"helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K","aspect_id":"backstory","source_id":"cite-place-note-helstrom-economy"}
 {"person_id":"helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K","aspect_id":"backstory","source_id":"cite-story-lore-regions-middle-argonia-md"}
+{"person_id":"helstrom.E4G7P7W1SB055JJNA9BMYTA5FC","aspect_id":"backstory","source_id":"cite-place-give-helstrom-38"}
+{"person_id":"helstrom.E4G7P7W1SB055JJNA9BMYTA5FC","aspect_id":"backstory","source_id":"cite-story-lore-topics-magic-practice-md-100"}
 {"person_id":"helstrom.E4G7P7W1SB055JJNA9BMYTA5FC","aspect_id":"backstory","source_id":"cite-story-lore-topics-material-culture-md"}
+{"person_id":"helstrom.E4G7P7W1SB055JJNA9BMYTA5FC","aspect_id":"backstory","source_id":"cite-story-lore-topics-material-culture-md-77"}
 {"person_id":"helstrom.E4G7P7W1SB055JJNA9BMYTA5FC","aspect_id":"news","source_id":"cite-place-note-helstrom-idea"}
 {"person_id":"helstrom.ETTKJD26YX7XDKFXRPAAG9Z1H6","aspect_id":"backstory","source_id":"cite-place-note-helstrom-economy"}
 {"person_id":"helstrom.ETTKJD26YX7XDKFXRPAAG9Z1H6","aspect_id":"backstory","source_id":"cite-story-lore-regions-middle-argonia-md"}
@@ -132,6 +138,8 @@
 {"person_id":"helstrom.GB97J7STHRZRTTP72ZHG4RN4BE","aspect_id":"backstory","source_id":"cite-place-note-helstrom-people"}
 {"person_id":"helstrom.GSD19Y7FZNH25ASYFXRF61NYYT","aspect_id":"backstory","source_id":"cite-story-lore-topics-material-culture-md"}
 {"person_id":"helstrom.H1Y2S0QD2H95J3E9PMD9H0V8SA","aspect_id":"backstory","source_id":"cite-place-note-helstrom-economy"}
+{"person_id":"helstrom.H1Y2S0QD2H95J3E9PMD9H0V8SA","aspect_id":"backstory","source_id":"cite-story-lore-topics-ingredients-alchemy-md"}
+{"person_id":"helstrom.H1Y2S0QD2H95J3E9PMD9H0V8SA","aspect_id":"backstory","source_id":"cite-story-lore-topics-magic-practice-md-100"}
 {"person_id":"helstrom.H1Y2S0QD2H95J3E9PMD9H0V8SA","aspect_id":"backstory","source_id":"cite-story-lore-topics-material-culture-md"}
 {"person_id":"helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02","aspect_id":"backstory","source_id":"cite-place-note-helstrom-dangers"}
 {"person_id":"helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02","aspect_id":"backstory","source_id":"cite-place-note-helstrom-people"}

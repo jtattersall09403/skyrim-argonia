@@ -714,6 +714,12 @@
    "status": "extended"
   },
   {
+   "place": "helstrom",
+   "who": "Ekaneesh (the grave-singer's stall in the Market Cave)",
+   "sheet": "Conjuration of the marsh (its beasts and its staked dead), Illusion of hush and stillness, and the marsh's lightning (Destruction), to Expert; no atronach and no Daedra (story/lore/topics/magic-practice.md:100-103)",
+   "status": "new"
+  },
+  {
    "place": "aroxhu",
    "who": "the Sisei-Xul's alchemists by the Hist",
    "sheet": "Viperbolt line, Toxic Cloud, Poison Cloak, Sludge, Sludge Bolt, Mire (Destruction); Black Hand, Leech Seed, Horrid Wilting from Leaf-Hand; Necroplague and Decompose at the top rank (Restoration)",

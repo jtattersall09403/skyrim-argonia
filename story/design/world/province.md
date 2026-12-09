@@ -269,7 +269,7 @@ Counts by region of what the places promise (a place record's gives), and of the
 | Hatandros Bight | 0 | 4 | 0 | 0 | 3 | 2 | 4 | 0 |
 | Kotherra Mangroves | 3 | 11 | 5 | 2 | 3 | 0 | 3 | 0 |
 | Lake Ulaish | 3 | 12 | 8 | 1 | 0 | 0 | 0 | 0 |
-| Murkwood | 8 | 20 | 5 | 1 | 0 | 0 | 0 | 9 |
+| Murkwood | 8 | 22 | 5 | 1 | 0 | 0 | 0 | 9 |
 | Nha Enasa | 2 | 10 | 0 | 0 | 4 | 0 | 4 | 2 |
 | Nushara Bayou | 3 | 23 | 3 | 1 | 1 | 1 | 2 | 5 |
 | Okuwun Rahei | 3 | 26 | 2 | 1 | 3 | 0 | 4 | 7 |

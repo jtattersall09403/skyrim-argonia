@@ -48,6 +48,8 @@
 {"id":"cite-place-give-helstrom-2","kind":"reasoning","title":"place_give:helstrom/2","locator":"place_give:helstrom/2"}
 {"id":"cite-place-give-helstrom-22","kind":"reasoning","title":"place_give:helstrom/22","locator":"place_give:helstrom/22"}
 {"id":"cite-place-give-helstrom-3","kind":"reasoning","title":"place_give:helstrom/3","locator":"place_give:helstrom/3"}
+{"id":"cite-place-give-helstrom-37","kind":"reasoning","title":"place_give:helstrom/37","locator":"place_give:helstrom/37"}
+{"id":"cite-place-give-helstrom-38","kind":"reasoning","title":"place_give:helstrom/38","locator":"place_give:helstrom/38"}
 {"id":"cite-place-give-helstrom-4","kind":"reasoning","title":"place_give:helstrom/4","locator":"place_give:helstrom/4"}
 {"id":"cite-place-give-helstrom-5","kind":"reasoning","title":"place_give:helstrom/5","locator":"place_give:helstrom/5"}
 {"id":"cite-place-give-helstrom-6","kind":"reasoning","title":"place_give:helstrom/6","locator":"place_give:helstrom/6"}
@@ -130,8 +132,11 @@
 {"id":"cite-story-lore-regions-middle-argonia-md","kind":"dossier","title":"story/lore/regions/middle-argonia.md","locator":"story/lore/regions/middle-argonia.md"}
 {"id":"cite-story-lore-topics-hist-and-sap-md","kind":"dossier","title":"story/lore/topics/hist-and-sap.md","locator":"story/lore/topics/hist-and-sap.md"}
 {"id":"cite-story-lore-topics-hist-placement-md","kind":"dossier","title":"story/lore/topics/hist-placement.md","locator":"story/lore/topics/hist-placement.md"}
+{"id":"cite-story-lore-topics-ingredients-alchemy-md","kind":"dossier","title":"story/lore/topics/ingredients-alchemy.md","locator":"story/lore/topics/ingredients-alchemy.md"}
 {"id":"cite-story-lore-topics-labour-and-bondage-md","kind":"dossier","title":"story/lore/topics/labour-and-bondage.md","locator":"story/lore/topics/labour-and-bondage.md"}
+{"id":"cite-story-lore-topics-magic-practice-md-100","kind":"dossier","title":"story/lore/topics/magic-practice.md:100","locator":"story/lore/topics/magic-practice.md:100"}
 {"id":"cite-story-lore-topics-material-culture-md","kind":"dossier","title":"story/lore/topics/material-culture.md","locator":"story/lore/topics/material-culture.md"}
+{"id":"cite-story-lore-topics-material-culture-md-77","kind":"dossier","title":"story/lore/topics/material-culture.md:77","locator":"story/lore/topics/material-culture.md:77"}
 {"id":"cite-story-lore-topics-sky-moons-calendar-md","kind":"dossier","title":"story/lore/topics/sky-moons-calendar.md","locator":"story/lore/topics/sky-moons-calendar.md"}
 {"id":"dossier-10-the-spine","kind":"dossier","title":"story/lore/extrapolation/argonia-4e201-state.md","locator":"§10 the spine"}
 {"id":"dossier-an-xileel-md","kind":"dossier","title":"story/lore/an-xileel.md","locator":"an-xileel.md"}

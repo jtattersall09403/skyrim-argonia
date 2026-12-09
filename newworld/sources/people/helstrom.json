@@ -1416,7 +1416,7 @@
     "role": "grown child"
    },
    "role": "resident",
-   "trade": "apprentice smith",
+   "trade": "apprentice smith; keeps the forge's market stall",
    "wealth": "W3",
    "level": null,
    "status": "alive",
@@ -1424,16 +1424,18 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He works the bellows and the grindstone at the smithy and is learning the forge from his father.",
+     "text": "He works the bellows and the grindstone at the smithy and is learning the forge from his father. By day he keeps the forge's stall in the Market Cave and sells what the smithy makes, heavy plate and light hide and its blades, since Meshu-Ka wants the anvil's hours at the forge.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_give:helstrom/8",
-      "place_give:helstrom/11"
+      "place_give:helstrom/11",
+      "place_give:helstrom/37",
+      "place_give:helstrom/3"
      ]
     },
     {
      "aspect": "relationships",
-     "text": "She is apprenticed to Meshu-Ka at the market smithy, who lets her work the bellows and the grindstone but not yet the anvil.",
+     "text": "He is apprenticed to Meshu-Ka at the market smithy, who lets him work the bellows and the grindstone but not yet the anvil.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/people"
@@ -1593,7 +1595,7 @@
     "role": "elder"
    },
    "role": "resident",
-   "trade": "grave-singer",
+   "trade": "grave-singer; sells the grave-singers' tomes and scrolls at the market",
    "wealth": "W3",
    "level": null,
    "status": "alive",
@@ -1601,10 +1603,13 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She is a grave-singer. She stakes the city's dead and sings the final song over them.",
+     "text": "She is a grave-singer. She stakes the city's dead and sings the final song over them. By day she keeps a stall in the Market Cave and sells the tomes and scrolls of the grave-singers' songs: the calling of the marsh's beasts and its staked dead, the hush that stills a foe, the marsh's rot and lightning.",
      "tier": "AGENT_INVENTED",
      "cites": [
-      "story/lore/topics/material-culture.md"
+      "story/lore/topics/material-culture.md",
+      "story/lore/topics/magic-practice.md:100",
+      "story/lore/topics/material-culture.md:77",
+      "place_give:helstrom/38"
      ]
     },
     {
@@ -3051,7 +3056,7 @@
     "role": "grown child"
    },
    "role": "resident",
-   "trade": "fish-smoker; sells smoked fish at the Smokehouse",
+   "trade": "fish-smoker; sells smoked fish and the venoms the smokehouse renders",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -3059,11 +3064,13 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She smokes the catch over a root-wood fire so it keeps for the river traders, and she knows every fisher's boat by the smell of its fish.",
+     "text": "She smokes the catch over a root-wood fire so it keeps for the river traders, and she knows every fisher's boat by the smell of its fish. From the catch's offal she renders eel and frog venom and sells it in stoppered vials to the hunters and the raft-guards.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/economy",
-      "story/lore/topics/material-culture.md"
+      "story/lore/topics/material-culture.md",
+      "story/lore/topics/magic-practice.md:100",
+      "story/lore/topics/ingredients-alchemy.md"
      ]
     }
    ],
@@ -4394,7 +4401,7 @@
     "role": "elder"
    },
    "role": "resident",
-   "trade": "stew-pot keeper; sells food and drink at the Stew Pot",
+   "trade": "stew-pot keeper; sells food, drink and sap tonics at the Stew Pot",
    "wealth": "W2",
    "level": null,
    "status": "alive",
@@ -4402,11 +4409,12 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "Zhasa-Lok's mother, she keeps the household's stew pot simmering at the hearth and adds to it until it is a week old.",
+     "text": "Zhasa-Lok's mother, she keeps the household's stew pot simmering at the hearth and adds to it until it is a week old. She steeps the tree-minders' sap release into tonics that steady breath and mind for the road, and sells them by the cup or the stoppered gourd.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/economy",
-      "story/lore/topics/material-culture.md"
+      "story/lore/topics/material-culture.md",
+      "story/lore/topics/hist-and-sap.md"
      ]
     }
    ],

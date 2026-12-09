@@ -1075,6 +1075,43 @@
    "cites": [
     "newworld/places/helstrom/design.md"
    ]
+  },
+  {
+   "ref": "helstrom.COUNCILCOFFER",
+   "space": "XeechLeelStrongroom",
+   "kind": "chest",
+   "owner_faction": "helstrom.town",
+   "lock": "Master",
+   "security": "S5",
+   "tier": "T5",
+   "gold": 1500,
+   "items": [
+    {
+     "item": "Skyrim.esm:06851F",
+     "count": 1,
+     "why": "a flawless diamond the council holds against the city's levy (T5)"
+    },
+    {
+     "item": "Skyrim.esm:0877F1",
+     "count": 1,
+     "why": "a gold necklace set with a diamond, a gift to the council (T5)"
+    },
+    {
+     "item": "King of the Murkmire.esp:394B35",
+     "count": 2,
+     "why": "sealed jars of Hist sap from the release, the city's most valuable contraband (ecology-encounters-loot.md:117-135)"
+    }
+   ],
+   "key": {
+    "name": "Council Coffer Key",
+    "person": "helstrom.74BRDR7G71970VP71SNFA60T7F",
+    "why": "Soorka, elder of the Xeech-Leel's council, keeps the council's coffer key"
+   },
+   "why": "the capital's S5 store: a Master lock behind the strongroom's Master iron door, the council's guarded coffer holding T5 goods and gold in T5's range (place-stock, Containers' contents)",
+   "cites": [
+    "place_wealth:helstrom",
+    "newworld/places/helstrom/design.md"
+   ]
   }
  ],
  "loose": [
@@ -1165,6 +1202,24 @@
    "count": 1,
    "owner_faction": "helstrom.household.HR38AjumTeelHouse",
    "why": "the design's thing for the player in Ajum-Teel's house: his recipe notes, an Alchemy skill book (Song of the Alchemists), kept by the balm-maker who trades against his father; owned by his household"
+  },
+  {
+   "id": "helstrom.CARVERSSHOWPIECE",
+   "space": "CarversHall",
+   "item": "Aves SkyAmulet.esp:0065A3",
+   "count": 1,
+   "pos": [
+    7130.0,
+    -5390.0,
+    5741.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.4
+   ],
+   "why": "the Carvers' Hall's finest piece on show on Fuleeka's counter, an amulet of ebony and amethyst a tier over the city's open goods (T3), in plain view and watched from the counter: take it and it is stolen (place-stock, Loose things)",
+   "owner_faction": "helstrom.household.01ArgonianHouseinside.16"
   }
  ],
  "possessions": [
@@ -4605,6 +4660,11 @@
      "item": "Skyrim.esm:05AD93",
      "count": 5,
      "why": "a smithing ingredient made here (ironwork)"
+    },
+    {
+     "item": "King of the Murkmire.esp:05AC98",
+     "count": 1,
+     "why": "T5: a masu-plate cuirass, his own work to the Reel-ka pattern (material-culture.md:57): the city's dearest armour"
     }
    ],
    "why": "the Root-Folk smith at the market smithy, who works iron bought from the raft crews: iron, steel, hide and leather made here and in number, the city's own pattern at T3, one far-carried piece at T4; vanilla's blacksmith gold 1000 times P4's 1.25; within P4's list value 3000",
@@ -4728,6 +4788,26 @@
      "item": "Skyrim.esm:03EAF6",
      "count": 1,
      "why": "T3: one solution of health, his finest brew"
+    },
+    {
+     "item": "Skyrim.esm:03EB0C",
+     "count": 1,
+     "why": "T5: a philter of regeneration, his finest brew of the city's sap, sold at its own value"
+    },
+    {
+     "item": "Skyrim.esm:0FFA00",
+     "count": 1,
+     "why": "T5: an elixir of lasting potency"
+    },
+    {
+     "item": "Skyrim.esm:0FF9FD",
+     "count": 1,
+     "why": "T4: an elixir of extra magicka"
+    },
+    {
+     "item": "Skyrim.esm:03EAFC",
+     "count": 2,
+     "why": "T3: philters of extra magicka"
     }
    ],
    "why": "the sap and herb seller: sap and swamp herbs made here first and in number, then the draughts he brews from them, fewer of each tier upward; vanilla's apothecary gold 500 times P4's 1.25; within P4's list value 3000",
@@ -5081,6 +5161,21 @@
      "item": "Here There Be Monsters - Curse of Cipactli.esp:02D173",
      "count": 4,
      "why": "pickling leaves, the pickler Juxee-Meen's (made here)"
+    },
+    {
+     "item": "Skyrim.esm:074A38",
+     "count": 3,
+     "why": "frog's venom she renders from the catch, a paralysis poison (made here)"
+    },
+    {
+     "item": "Skyrim.esm:074A39",
+     "count": 1,
+     "why": "a stronger frog's venom, a potent paralysis poison (made here)"
+    },
+    {
+     "item": "Skyrim.esm:073F8C",
+     "count": 3,
+     "why": "eel's venom that saps a foe's stamina, a vigor poison (made here)"
     }
    ],
    "why": "the fish-smoker of the Smokehouse: smoked fish and the pickler's leaves, all made here; vanilla's food-seller gold 100 times P4's 1.25"
@@ -5124,6 +5219,21 @@
      "item": "Skyrim.esm:03133C",
      "count": 2,
      "why": "wine carried in by the rafts"
+    },
+    {
+     "item": "King of the Murkmire.esp:394B35",
+     "count": 3,
+     "why": "sap tonics she steeps from the tree-minders' release (made here)"
+    },
+    {
+     "item": "Skyrim.esm:03EAE5",
+     "count": 3,
+     "why": "stamina draughts for the road (T1, made here)"
+    },
+    {
+     "item": "Skyrim.esm:03EAE0",
+     "count": 2,
+     "why": "magicka draughts (T1, made here)"
     }
    ],
    "why": "the keeper of the Stew Pot, the city's second hearth: its soups, cooked meat and theilul made here, wine carried in; vanilla's innkeeper gold 100 times P4's 1.25"
@@ -5157,6 +5267,21 @@
      "item": "Skyrim.esm:0877D5",
      "count": 1,
      "why": "a gold necklace, carried in"
+    },
+    {
+     "item": "Skyrim.esm:0877F1",
+     "count": 1,
+     "why": "T5: a gold necklace set with a diamond, carried in by the rafts and sold at its own value"
+    },
+    {
+     "item": "Skyrim.esm:0877C9",
+     "count": 1,
+     "why": "T5: a gold ring set with a diamond, carried in"
+    },
+    {
+     "item": "Skyrim.esm:0877CA",
+     "count": 1,
+     "why": "T4: a gold ring set with an emerald, carried in"
     }
    ],
    "why": "the bone-needle carver of the Carvers' Hall: the held lists have no charm of bone or feather, so she sells the plain silver and gold pieces carried in by the rafts, one set stone at the top; vanilla's jeweller gold 750 times P4's 1.25"
@@ -5215,6 +5340,16 @@
      "item": "Skyrim.esm:039BE4",
      "count": 1,
      "why": "Ajum-Teel's own balm, sold under his father's price: T5 RestoreHealth (grade 5)"
+    },
+    {
+     "item": "Skyrim.esm:0FF9FC",
+     "count": 1,
+     "why": "T4: an elixir of health, the Balm House's strongest"
+    },
+    {
+     "item": "Skyrim.esm:03EAF5",
+     "count": 2,
+     "why": "T3: philters of health"
     }
    ],
    "why": "Ajum-Teel at the Balm House, who sells the same draughts as his father's stall for less: vanilla's apothecary gold 500 times P4's 1.25"
@@ -5289,6 +5424,187 @@
     }
    ],
    "why": "the snare-maker of the Trappers' Hut: feathers and small game from the traplines, strips for snares, all made here; vanilla's hunter gold 100 times P4's 1.25"
+  },
+  {
+   "person": "helstrom.C27961WTY6QXSFMPVKFY3T2FPH",
+   "give_seq": 37,
+   "gold": 1250,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:05AC98",
+     "count": 1,
+     "why": "T5: a masu-plate cuirass, plate over hardened wamasu hide, made at the market smithy to the Reel-ka pattern (material-culture.md:57): the heaviest Argonian make, sold at its own value"
+    },
+    {
+     "item": "King of the Murkmire.esp:05AC99",
+     "count": 1,
+     "why": "T5: its bracers, made at the market smithy"
+    },
+    {
+     "item": "King of the Murkmire.esp:05AC9A",
+     "count": 1,
+     "why": "T5: its boots, made at the market smithy"
+    },
+    {
+     "item": "Dragonborn.esm:01CD8A",
+     "count": 1,
+     "why": "T3: a heavy chitin cuirass the smithy makes from the river's chitin (an uncommon material)"
+    },
+    {
+     "item": "Dragonborn.esm:01CD8C",
+     "count": 1,
+     "why": "T3: its helmet"
+    },
+    {
+     "item": "Dragonborn.esm:01CD8B",
+     "count": 1,
+     "why": "T3: its gauntlets"
+    },
+    {
+     "item": "Dragonborn.esm:01CD82",
+     "count": 1,
+     "why": "T3: its boots"
+    },
+    {
+     "item": "1AncArgArm.esp:000801",
+     "count": 1,
+     "why": "T4: a pre-Duskfall bronze war cuirass, an old piece the rafts bought in from a ruin's finds and the smithy refitted (material-culture.md:52-54): bought in, never made here"
+    },
+    {
+     "item": "1AncArgArm.esp:000802",
+     "count": 1,
+     "why": "T4: its gauntlets, bought in with it"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF0",
+     "count": 1,
+     "why": "T3: an Argonian light cuirass of the city's pattern (BM&V's), the smithy's light work"
+    },
+    {
+     "item": "Black Marsh North.esp:037DF3",
+     "count": 1,
+     "why": "T3: its leggings"
+    },
+    {
+     "item": "Skyrim.esm:013911",
+     "count": 2,
+     "why": "T1 hide, light, the smithy's tanning rack's work"
+    },
+    {
+     "item": "Black Marsh North.esp:03E3F9",
+     "count": 1,
+     "why": "T3: a blade of the city's own pattern from the forge"
+    },
+    {
+     "item": "Skyrim.esm:013986",
+     "count": 2,
+     "why": "T2 knives from the forge"
+    },
+    {
+     "item": "Skyrim.esm:0800E4",
+     "count": 4,
+     "why": "straps for a player's own fittings at the smithy"
+    }
+   ],
+   "why": "the forge's market stall in the Market Cave (place_give:helstrom/37): the smithy's heavy and light armour and its weapons, gold at the scale's smith's figure times the capital's band"
+  },
+  {
+   "person": "helstrom.E4G7P7W1SB055JJNA9BMYTA5FC",
+   "give_seq": 38,
+   "gold": 1250,
+   "items": [
+    {
+     "item": "Skyrim.esm:09E2AA",
+     "count": 1,
+     "why": "Conjuration, Novice: the staked dead's call (grave-singing) (story/lore/topics/magic-practice.md:100-103)"
+    },
+    {
+     "item": "Skyrim.esm:09E2AB",
+     "count": 1,
+     "why": "Conjuration, Novice: a spirit beast of the marsh (story/lore/topics/magic-practice.md:100-103)"
+    },
+    {
+     "item": "Skyrim.esm:0A26EB",
+     "count": 1,
+     "why": "Conjuration, Apprentice: the staked dead raised (story/lore/topics/magic-practice.md:100-103)"
+    },
+    {
+     "item": "Skyrim.esm:0A26F2",
+     "count": 1,
+     "why": "Conjuration, Adept (story/lore/topics/magic-practice.md:100-103)"
+    },
+    {
+     "item": "Skyrim.esm:09CD54",
+     "count": 1,
+     "why": "Conjuration, Apprentice: the soul's snare (life clings to the grave-stakes) (story/lore/topics/magic-practice.md:100-103)"
+    },
+    {
+     "item": "Skyrim.esm:0A26F7",
+     "count": 1,
+     "why": "Conjuration, Expert: the grave-singer's highest call (story/lore/topics/magic-practice.md:100-103)"
+    },
+    {
+     "item": "Skyrim.esm:0A2711",
+     "count": 1,
+     "why": "Illusion, Apprentice: the hush (story/lore/topics/magic-practice.md:100-103)"
+    },
+    {
+     "item": "Skyrim.esm:0A270F",
+     "count": 1,
+     "why": "Illusion, Apprentice: stillness (story/lore/topics/magic-practice.md:100-103)"
+    },
+    {
+     "item": "Skyrim.esm:0A2712",
+     "count": 1,
+     "why": "Illusion, Apprentice (story/lore/topics/magic-practice.md:100-103)"
+    },
+    {
+     "item": "Skyrim.esm:0A2717",
+     "count": 1,
+     "why": "Illusion, Adept: the final song's peace (story/lore/topics/magic-practice.md:100-103)"
+    },
+    {
+     "item": "Skyrim.esm:0A2715",
+     "count": 1,
+     "why": "Illusion, Expert: unseen as the dead (story/lore/topics/magic-practice.md:100-103)"
+    },
+    {
+     "item": "Skyrim.esm:09CD53",
+     "count": 1,
+     "why": "Destruction, Novice: the marsh's lightning, as the wamasu has it (story/lore/topics/magic-practice.md:100-103)"
+    },
+    {
+     "item": "Skyrim.esm:0A26FF",
+     "count": 1,
+     "why": "Destruction, Apprentice: lightning (story/lore/topics/magic-practice.md:100-103)"
+    },
+    {
+     "item": "Skyrim.esm:0A2702",
+     "count": 1,
+     "why": "Destruction, Adept: lightning (story/lore/topics/magic-practice.md:100-103)"
+    },
+    {
+     "item": "Skyrim.esm:0A2708",
+     "count": 1,
+     "why": "Destruction, Adept: lightning (story/lore/topics/magic-practice.md:100-103)"
+    },
+    {
+     "item": "Skyrim.esm:0A2705",
+     "count": 1,
+     "why": "Destruction, Adept: lightning (story/lore/topics/magic-practice.md:100-103)"
+    },
+    {
+     "item": "Skyrim.esm:0A270B",
+     "count": 1,
+     "why": "Destruction, Expert: lightning (story/lore/topics/magic-practice.md:100-103)"
+    },
+    {
+     "item": "Skyrim.esm:02E4E2",
+     "count": 2,
+     "why": "petty soul gems for the dead's call"
+    }
+   ],
+   "why": "the grave-singer's stall in the Market Cave (place_give:helstrom/38): the grave-singers' tomes of Conjuration, Illusion and the marsh's lightning to Expert, gold at the scale's spell seller's figure times the capital's band"
   }
  ],
  "deliveries": [],
