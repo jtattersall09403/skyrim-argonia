@@ -2557,7 +2557,9 @@ def apply_accepted(res: dict[str, list[str]], rows: list[dict]) -> tuple[dict[st
             if why_still := accept.still_fault(r):   # the one rule, the lane check's too
                 fails.setdefault(key, []).append(f"accepted entry {chk} {ids} is invalid: {why_still}")
                 continue
-        hit = [f for f in res.get(chk, []) if all(_names(f, i) for i in ids)
+        # each id first by plain substring (cheap), then by the whole-id rule: thousands of overlap findings
+        # against hundreds of rows took 38 s of every draft check of Helstrom
+        hit = [f for f in res.get(chk, []) if all(i in f for i in ids) and all(_names(f, i) for i in ids)
                and (chk not in ACCEPT_ONLY or ACCEPT_ONLY[chk].match(f))]
         if not hit:
             fails.setdefault(key, []).append(f"stale accepted entry {chk} {ids}: no finding names them now; delete it")

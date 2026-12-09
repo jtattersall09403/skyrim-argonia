@@ -29,7 +29,7 @@ from tools.places.seat import Ground, foot_points, foot_relief, seat_all
 
 from tools.places.check import WADE   # the one depth rule: deeper water than a wade needs a walkway
 
-SEAT_TOL = 1.0
+SEAT_TOL = 8.0   # units: one step of the game's ground heights (VHGT), as the build's seat check: a seat nearer than that is the ground's own rounding, never seen
 RELIEF_SLACK_ALL = 48.0
 SOLID = {"building", "static", "furniture", "container", "door", "activator"}
 summary: dict = {}       # the last check's measures (patches, streets, aligned pieces), printed by main
@@ -863,9 +863,67 @@ def phases(place_id: str, no_build: bool = False, fast=None, built=None) -> tupl
     return built(place_id), "build"
 
 
+SCOPES = ("seat", "life", "doors", "glaze", "floating")   # `draft check <place> --only a,b`: each in seconds
+
+
+def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: Path = io.PLACES) -> list[str]:
+    """The rules named, alone, over the place as it stands, every red at once: seat (each exterior piece at the height
+    its seat rule gives), life (people at their work, shops open, R28 to R34), doors (every door of every space),
+    glaze (the rooms' plain walls), floating (nothing floating, buried or a stand-in). The full check stays the one
+    that counts; this is the quick look after a hand change."""
+    pdir = places / place_id
+    place = json.loads((pdir / "place.json").read_text())
+    out: list[str] = []
+    refs = io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl")
+    G = grd = bases = None
+    if names & {"seat", "floating", "life"}:
+        src = io.load(f"src.{place['source_id']}", bundles)
+        grd = io.load(f"ground.{place_id}", bundles)
+        bases = io.place_bases(src, grd, place)
+    if names & {"seat", "floating"}:
+        G = Ground.load(grd.path)
+        G.apply_patches(io.read_jsonl(pdir / "land.jsonl"))
+    if "seat" in names:
+        want = [dict(r, pos=list(r["pos"])) for r in refs]
+        seat_all(want, G)
+        out += [f"{r['id']} ({r['base']}) not seated: z {r['pos'][2]:.1f}, its rule gives {w['pos'][2]:.1f}"
+                for r, w in zip(refs, want) if abs(r["pos"][2] - w["pos"][2]) > SEAT_TOL]
+    if "floating" in names:
+        from tools.places.draft import obvious
+        from tools.places.look import piecekeep
+        wrefs = grd.exterior.refs if grd.exterior else []
+        with piecekeep.kept():
+            out += obvious.faults(refs, {**io.catalogue_bases({r["base"] for r in refs + wrefs} - set(bases)), **bases},
+                                  G, wrefs, (place.get("draft") or {}).get("accepted_faults") or [])
+    if "life" in names:
+        from tools.places import life
+        out += life.split_accepted([f for f in life.faults(life.load(place_id, places, bases=dict(bases)),
+                                                           life.place_kind(place_id)[0])[0]
+                                    if not f.startswith(("R33 idle markers", "R33 seats"))], pdir)[0]
+    if "doors" in names:
+        from tools.places.draft import doors
+        out += doors.place_faults(place_id, places, bundles)
+    if "glaze" in names:
+        from tools.places import rulings
+        out += rulings.check_place(place_id, places)
+    return out
+
+
 def main(argv: list[str]) -> int:
     no_build = "--no-build" in argv
     argv = [a for a in argv if a != "--no-build"]
+    if "--only" in argv:
+        i = argv.index("--only")
+        names = {n for n in argv[i + 1].split(",") if n} if i + 1 < len(argv) else set()
+        argv = argv[:i] + argv[i + 2:]
+        if not names or names - set(SCOPES) or len(argv) != 1:
+            print(f"usage: python -m tools.places draft check <place_id> --only {','.join(SCOPES)} (any of them)")
+            return 2
+        bad = scoped(argv[0], names)
+        for b in bad:
+            print("FAIL", b)
+        print(f"draft check {argv[0]} --only {','.join(sorted(names))}: {'PASS' if not bad else f'{len(bad)} problems'}")
+        return 0 if not bad else 1
     if len(argv) != 1:
         print("usage: python -m tools.places draft check <place_id> [--no-build]")
         return 2

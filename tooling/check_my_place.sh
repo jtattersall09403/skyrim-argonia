@@ -12,6 +12,9 @@ set -uo pipefail
 # a run on inputs already judged gives that result again (tooling/same_inputs.sh)
 source "$(dirname "$0")/same_inputs.sh" "$0" "$@"
 py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
+# check_my_place.sh <place> --only seat,life,doors,glaze,floating: those rules alone over the place as it stands, every
+# red at once, in seconds (tools/places/draft/check.py scoped): the look after each hand change; no stamp
+if [ "${2:-}" = --only ]; then exec "$py" -m tools.places draft check "$1" --only "${3:?which rules}"; fi
 # the same refresh the shared test runs for this change (only what the change made stale is made and checked again),
 # so the two can never disagree
 # a refresh whose build or plugin write failed checked nothing: its results would be of older files, never these

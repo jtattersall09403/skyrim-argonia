@@ -19,6 +19,7 @@ asset converter's record of the model; its name only where no texture can be rea
 """
 from __future__ import annotations
 
+import os
 import json
 import re
 import sys
@@ -155,24 +156,30 @@ GLAZE_OWED = "glaze_owed.jsonl"
 
 
 def _glaze_cached(place: str, space: str, places: Path, open_of) -> list[dict]:
-    """room_open_glaze, kept per room against the room's own files and the measuring code (out/, never committed)."""
+    """room_open_glaze, kept per room by the room's own files and the measuring code, in one store every worktree
+    shares (~/.argonia/state/glaze): a lane's check measures only the rooms its change touched (a room took 17 s, and
+    a fresh worktree measured all 54 of Helstrom's, 15 minutes of every lane check)."""
     import hashlib
     sdir = places / place / "spaces" / space
     h = hashlib.sha256()
     for f in (sdir / "refs.jsonl", sdir / "space.json", Path(__file__).with_name("surfaces.py")):
         h.update(f.read_bytes() if f.exists() else b"-")
     key = h.hexdigest()[:20]
-    cache = ROOT / "out" / "places" / "glaze" / place / f"{space}.json"
+    store = Path(os.environ.get("ARGONIA_GLAZE_STORE") or Path.home() / ".argonia" / "state" / "glaze")
+    cache = store / place / f"{space}.{key}.json"
     if open_of is None and cache.exists():
-        got = json.loads(cache.read_text())
-        if got.get("key") == key:
-            return got["open"]
+        try:
+            return json.loads(cache.read_text())["open"]
+        except (OSError, ValueError, KeyError):
+            pass
     if open_of is None:
         from tools.places.interiors import room_open_glaze as open_of_room
     op = (open_of or open_of_room)(place, space)
     if open_of is None:
         cache.parent.mkdir(parents=True, exist_ok=True)
-        cache.write_text(json.dumps({"key": key, "open": op}))
+        tmp = cache.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_text(json.dumps({"key": key, "open": op}))
+        os.replace(tmp, cache)
     return op
 
 
