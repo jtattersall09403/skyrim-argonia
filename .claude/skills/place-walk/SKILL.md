@@ -12,8 +12,9 @@ Step 11a of the place path ([place-system](../place-system/SKILL.md)). Before: t
 
 Every known item is fixed first; only then is the play machine updated once, with everything
 (`tooling/update_play_machine.sh`); then one session walks all of it, every place and quest whose cards the
-update carries, and each card is kept open or marked done; then the reopened cards are fixed and the loop goes
-round again. The play machine is off between; nothing starts it for part of a batch, and the walk agent never
+update carries, and each card is kept open or marked done. Each fault's fix is started as soon as the walk records
+it, by the agent that owns that kind of work; nothing goes to the play machine until the walk is over and every known
+fix is in; then the loop goes round again. The play machine is off between; nothing starts it for part of a batch, and the walk agent never
 waits on a reader: readers work while it walks the next place. The closing steps (the far view and the other final
 tickets) come once, when every card is confirmed done, never in front of an update. The recipe for driving the game by
 hand, its rules and its tools is [agent-walks](../../../docs/design/agent-walks.md), read whole before a walk.

@@ -26,7 +26,7 @@ change, so we never go back to something already found slow.
 4. **One session.** One walker checks every card whose fix is on the play machine, from one list
    (`python3 -m tools.ingame.walklist`): the new-game cards first, then place by place, then each quest whole, in an
    order it may change as it goes. Each card is marked seen or reopened as it is judged. The session is filmed whole
-   and cut by place and quest afterwards. The machine is stopped; the reopened cards are fixed; the loop goes round.
+   and cut by place and quest afterwards. Each fault's fix is started as soon as it is recorded; the machine is stopped; when every known fix is in, the loop goes round.
 5. **The far landscape** (the distant view) is made once at the very end, never on the way.
 
 The owner, 2026-12-06: "I don't care how you do it, what I care is that you deliver work and get it walked by

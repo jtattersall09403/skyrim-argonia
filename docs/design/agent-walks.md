@@ -28,8 +28,9 @@ down what it found. This page is the recipe. The owner's ruling behind it is in
 The play machine is started for a full update and one session, and stopped between (the owner, chat 2026-12-07).
 The loop: every card is fixed; when nothing is being fixed and main is ready, the lead is woken once ("a full update
 is ready: N cards"), starts the play machine and updates it (`tooling/update_play_machine.sh`); one agent walks every
-card whose fix is on it, in one session; each card is marked seen or reopened as judged; the machine is stopped; the
-reopened cards are fixed, and the loop goes round again. When every card is confirmed done, the closing steps follow
+card whose fix is on it, in one session; each card is marked seen or reopened as judged, and each fault's fix is
+started as soon as it is recorded, by the agent that owns that kind of work; the machine is stopped; when every known
+fix is in, the loop goes round again. When every card is confirmed done, the closing steps follow
 (the far landscape last). Nothing starts the machine for part of a batch.
 
 `python3 -m tools.ingame.walklist` prints the list: per card where to stand and what to look for, and how many cards
