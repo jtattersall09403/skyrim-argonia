@@ -1,0 +1,96 @@
+{
+ "save_id": "agent-20261209T045749",
+ "place_id": "helstrom",
+ "name": "Helstrom: the boards over the yellow partition end out to its south end",
+ "at": "2026-12-09T04:57:49Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "helstrom.FACEW17D04",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6978.0,
+     -5160.0,
+     5705.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6978.0,
+     -5200.0,
+     5705.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T04:57:49Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "helstrom.FACEW17D05",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6978.0,
+     -5160.0,
+     5800.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6978.0,
+     -5200.0,
+     5800.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 0.4,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-09T04:57:49Z"
+  }
+ ]
+}

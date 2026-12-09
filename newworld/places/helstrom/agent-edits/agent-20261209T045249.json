@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261209T045249",
+ "place_id": "helstrom",
+ "name": "Helstrom: the Levy Post facing and its rails door head boarded and the strip at its corner closed with a post",
+ "at": "2026-12-09T04:52:49Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "LevyPost",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACELVD01",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "static",
+    "pos": [
+     9046.0,
+     -6126.6,
+     6168.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing the plaster over the door, behind its frame's head"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T04:52:49Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "LevyPost",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACELVD02",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8904.0,
+     -6118.0,
+     5984.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.5,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "post closing the strip of plaster between the door's frame and the corner"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-09T04:52:49Z"
+  }
+ ]
+}

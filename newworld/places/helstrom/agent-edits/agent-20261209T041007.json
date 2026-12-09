@@ -1,0 +1,51 @@
+{
+ "save_id": "agent-20261209T041007",
+ "place_id": "helstrom",
+ "name": "Helstrom: the Wardens bedside piece moved with its bed",
+ "at": "2026-12-09T04:10:07Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "XeechLeelWardensQuarters",
+   "id": "King of the Murkmire.esp:89DE54",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7683.85,
+     -5298.1177,
+     5711.614
+    ],
+    "rot": [
+     0,
+     0,
+     5.983187
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7683.85,
+     -5320.118,
+     5711.614
+    ],
+    "rot": [
+     0,
+     0,
+     5.983187
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T04:10:07Z"
+  }
+ ]
+}

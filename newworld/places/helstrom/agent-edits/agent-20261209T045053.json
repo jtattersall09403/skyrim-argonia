@@ -1,0 +1,182 @@
+{
+ "save_id": "agent-20261209T045053",
+ "place_id": "helstrom",
+ "name": "Helstrom: the Levy Post facing and its rails stopped at the door frame, never across the door",
+ "at": "2026-12-09T04:50:53Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "LevyPost",
+   "id": "helstrom.FACELVT010",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9215.0,
+     -6109.9,
+     5851.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.364,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     9255.0,
+     -6109.9,
+     5851.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.364,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T04:50:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "LevyPost",
+   "id": "helstrom.FACEWLPVYPOST005",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9117.44,
+     -6108.69,
+     5974.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.361,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     9267.44,
+     -6108.69,
+     5974.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.361,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-09T04:50:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "LevyPost",
+   "id": "helstrom.FACEWLPVYPOST001",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9281.61,
+     -6122.69,
+     5979.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     9420.61,
+     -6122.69,
+     5979.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-09T04:50:53Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "LevyPost",
+   "id": "helstrom.FACEWLPVYPOST003",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9281.61,
+     -6122.69,
+     6105.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     9420.61,
+     -6122.69,
+     6105.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-09T04:50:53Z"
+  }
+ ]
+}

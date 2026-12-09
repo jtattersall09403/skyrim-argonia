@@ -1,0 +1,395 @@
+{
+ "save_id": "agent-20261209T035806",
+ "place_id": "helstrom",
+ "name": "Helstrom: furniture set against the facing; a board off the partitions in Kuxeesh house; a small board over the strip by the door under the bed in .12",
+ "at": "2026-12-09T03:58:06Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "LevyPost",
+   "id": "King of the Murkmire.esp:85F7D5",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9332.754,
+     -6068.355,
+     5840.298
+    ],
+    "rot": [
+     0,
+     0,
+     4.4831896
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     9354.754,
+     -6068.355,
+     5840.298
+    ],
+    "rot": [
+     0,
+     0,
+     4.4831896
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T03:58:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.12",
+   "id": "helstrom.LOOK639SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7580.73,
+     -5214.765,
+     5649.081
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7580.73,
+     -5236.765,
+     5649.081
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-09T03:58:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.7",
+   "id": "helstrom.LOOK518SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7100.7983,
+     -5480.1777,
+     6244.2344
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7100.798,
+     -5458.178,
+     6244.234
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-09T03:58:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.7",
+   "id": "King of the Murkmire.esp:87448A",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7264.619,
+     -5524.4995,
+     6244.6675
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7264.619,
+     -5502.499,
+     6244.667
+    ],
+    "rot": [
+     0,
+     0,
+     3.1415927
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-09T03:58:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.9",
+   "id": "helstrom.LOOK521SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     9616,
+     -6288,
+     6096.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     9638.0,
+     -6288.0,
+     6096.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-09T03:58:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelWardensQuarters",
+   "id": "helstrom.LOOK590SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7610.73,
+     -5214.765,
+     5648.728
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7610.73,
+     -5236.765,
+     5648.728
+    ],
+    "rot": [
+     0,
+     0,
+     4.712389
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-09T03:58:06Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "helstrom.LOOK649SWAP",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7102.917,
+     -5213.211,
+     5648.73
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7102.917,
+     -5235.211,
+     5648.73
+    ],
+    "rot": [
+     0,
+     0,
+     1.5707964
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-09T03:58:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.9",
+   "id": "helstrom.FACEK9T015",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEK9T015",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     10329.4,
+     -6648.0,
+     6120.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 2.545,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "rail over a seam of plaster between rows of facing (-x at 10368)"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-09T03:58:06Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.12",
+   "id": "helstrom.FACEW12D05",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEW12D05",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "static",
+    "pos": [
+     7045.0,
+     -5222.0,
+     5950.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing the plaster right of the door above the cupboard, behind the frame's head beam and the jamb post"
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-09T03:58:06Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.12",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW12D06",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "static",
+    "pos": [
+     6923.0,
+     -5223.2,
+     5875.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.3,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing the strip of plaster right of the door's head beam, under the bed on the gallery"
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-09T03:58:06Z"
+  }
+ ]
+}
