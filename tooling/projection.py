@@ -1133,10 +1133,10 @@ def walk_summary(rec: dict | None, cards: list[dict], updating: Path | None = No
         steps = rec["steps"]
         judged = sum(s["state"] in ("seen", "reopened", "not judgeable") for s in steps)
         left = sum(s["state"] in ("todo", "in hand") for s in steps)
-        hand = [c for c in cards if c["state"] == "checking" and "in the walker's hands" in str(c.get("line"))]
-        now = (f"now in hand: {hand[0]['title']}." if hand else "between cards.")
+        hand = [s for s in steps if s["state"] == "in hand"]   # read from the record itself, as the walker wrote it
+        now = (f"now in hand: {hand[0].get('title') or hand[0]['card']}." if hand else "between cards.")
         return {"live": True, "session": rec["session"], "since": rec.get("started"), "judged": judged, "left": left,
-                "in_hand": [c["id"] for c in hand],
+                "in_hand": [s["card"] for s in hand],
                 "sentence": f"A walk is running: {judged} checked, {left} still to check in this session; {now}"}
     if updating.exists():
         return {"live": False, "sentence": "The play machine is being updated with the newest checked game files."}
@@ -1287,7 +1287,8 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
         # stayed "being worked on" because only the first fix, before the reopening, was read)
         fix_ids = {i.get("id") for i in steps if not i.get("check")}
         fixes = [i["done"] for i in steps if i["done"] and i["done"] <= t and not i.get("check")] + \
-            [ts(r["at"]) for r in mine if r.get("item") in fix_ids and r.get("state") == "done"]
+            [ts(r["at"]) for r in mine if r.get("item") in fix_ids and r.get("state") == "done"] + \
+            [a for r in linked_rows(steps, faults) for a, st in r["events"] if st == "cured" and a <= t]   # its rows' cures
         if done:
             ev = next((r.get("evidence", "") for r in reversed(mine) if r.get("state") == "done"), "")
             card(cid, title, where, s0["category"], "done", seen_line(ev),

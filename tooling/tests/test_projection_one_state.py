@@ -132,3 +132,56 @@ def test_a_card_whose_row_the_walk_reopened_is_fixed_again_by_a_newer_cure_and_k
     marks.append({"item": "ask:n:landed", "state": "done", "evidence": "11ec5cd4a", "at": P.iso(t - 100)})
     c = next(x for x in P.board(t, row, [], pits, marks) if x["id"] == "ask:n")
     assert c["state"] == "queued" and "next update" in c["line"]                 # cured again after the reopening
+
+
+def _ask(cid, landed, deployed):
+    return [{"id": f"{cid}:{s}", "card": cid, "what": f"{cid} {s}", "category": "ask", "added": NOW - 9000,
+             "check": s != "landed", "needs": [f"{cid}:landed"] if s != "landed" else [], "faults": {},
+             "done": {"landed": landed, "deployed": deployed}.get(s)} for s in ("landed", "deployed", "seen")]
+
+
+def test_a_card_whose_reopened_rows_are_all_cured_again_waits_for_the_update_whatever_the_walk_record_says():
+    """2026-12-09 13:09: ask:xanmeer-hearings-variety and ask:services-topic read being fixed or being checked though
+    every row the walk reopened was cured again after the update: its rows' cures are the card's fix."""
+    t = NOW
+    pits = _ask("ask:h", t - 8000, t - 6000)
+    rows = [{"place": "pl", "id": f"F{n}", "what": "hearing", "card": "ask:h",
+             "events": [(t - 8000, "cured"), (t - 5000, "reopened"), (t - 1000 - n, "cured")]} for n in (1, 2)]
+    machine = P.machine_holds({"commit": "x", "at": t - 6000})
+    cards = P.board(t, rows, [], pits, [], machine=machine)
+    c = next(x for x in cards if x["id"] == "ask:h")
+    assert P.column(c) == "waiting_update"
+    rec = {"session": "s", "steps": [{"card": "fault:pl:F1", "state": "reopened", "words": "never starts"},
+                                     {"card": "ask:h", "state": "todo"}, {"card": "fault:pl:F9", "state": "todo"}]}
+    st = P.assemble(t, cards, rec, RULES, alias={"fault:pl:F1": "ask:h", "fault:pl:F2": "ask:h"})
+    assert next(x for x in st["cards"] if x["id"] == "ask:h")["column"] == "waiting_update"
+
+
+def test_a_row_of_an_owner_item_is_no_card_and_its_item_is_fixed_while_any_row_owes():
+    t = NOW
+    items = [{"k": 31, "item": "mismatches", "added": t - 9000, "done": None, "state": "doing", "commit": "",
+              "category": "place"}]
+    rows = [{"place": "pl", "id": "F57", "what": "doors", "owner_item": "118.31", "events": [(t - 5000, "cured")]},
+            {"place": "pl", "id": "F77", "what": "hatch", "card": "fault:pl:F57", "events": [(t - 3000, "reopened")]}]
+    cards = {c["id"]: c for c in P.board(t, rows, items, [], [])}
+    assert "fault:pl:F57" not in cards and "fault:pl:F77" not in cards
+    assert cards["item:118.31"]["state"] in ("not started", "doing")
+
+
+def test_a_card_seen_in_this_session_is_done():
+    t = NOW
+    cards = P.board(t, [], [], _ask("ask:w", t - 8000, t - 6000), [], machine=P.machine_holds({"commit": "x", "at": t}))
+    rec = {"session": "s", "steps": [{"card": "ask:w", "state": "seen"}, {"card": "ask:z", "state": "todo"}]}
+    st = P.assemble(t, cards, rec, RULES)
+    assert next(x for x in st["cards"] if x["id"] == "ask:w")["column"] == "done"
+
+
+def test_the_pages_walk_counts_are_the_records():
+    rec = {"session": "s", "started": "x", "steps": [
+        {"card": "a", "state": "seen"}, {"card": "b", "state": "reopened"}, {"card": "c", "state": "not judgeable"},
+        {"card": "d", "state": "in hand", "title": "the hatch"}, {"card": "e", "state": "todo"}]}
+    w = P.walk_summary(rec, [])
+    states = [s["state"] for s in rec["steps"]]
+    assert w["judged"] == sum(s in ("seen", "reopened", "not judgeable") for s in states) == 3
+    assert w["left"] == sum(s in ("todo", "in hand") for s in states) == 2
+    assert w["in_hand"] == ["d"] and "now in hand: the hatch" in w["sentence"]
