@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261209T194044",
+ "place_id": "jal-veesa",
+ "name": "the racked boat 220 units east, clear of the torchbugs' landing point by the bench (navmesh check)",
+ "at": "2026-12-09T19:40:44Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK001SJPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86430.0,
+     175160.0,
+     504.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86210.0,
+     175160.0,
+     504.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T19:40:44Z"
+  }
+ ]
+}
