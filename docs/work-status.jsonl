@@ -285,3 +285,4 @@
 {"item": "ask:rootworm-topic-fare:seen", "state": "done", "evidence": "seen right in the game, still 12980, also 12931, 12620", "at": "2026-12-09T18:46:42Z"}
 {"item": "quest:MN04:walked", "state": "done", "evidence": "seen right in the game, still 13103, also 13100", "at": "2026-12-09T19:06:13Z"}
 {"item": "quest:MN05:walked", "state": "open", "evidence": "reopened: in the game, still 13290, also 13289, 13298: stage 95: Nesh-Deeka cannot die, so ending 95 cannot be reached: at MN05 20 (the stage-20 save, read back whole), console kill only makes her kneel and bleed out with 'Talk' still on her; IsEssential 1, GetDead 0, health 155, MN05 stays 20 (13289, 13290). She is essential at MN05 90 too (13298)", "at": "2026-12-09T19:45:36Z"}
+{"item": "ask:helstrom-door-depth-width:seen", "state": "done", "evidence": "seen right in the game, still 13346, also 13329, 13333, 13334, 13338, 13340, 13307, 13310, 13313, 13316, 13319, 13343", "at": "2026-12-09T20:02:56Z"}
