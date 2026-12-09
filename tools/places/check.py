@@ -2254,6 +2254,22 @@ def _makers_door(ctx, rid: str, src: str | None = None) -> bool:
     return memo[rid]
 
 
+def _entrance_seated(ctx, rid: str) -> bool:
+    """Whether the place's outside door `rid` is its maker's leaf on its entrance's back wall (doors.entrance_seat)."""
+    from tools.places.draft import doors as D
+    pid = ctx.get("place_id")
+    if not pid:
+        return False
+    memo = ctx.setdefault("_entrance_seated", {})
+    if "exterior" not in memo:
+        memo["exterior"] = D.place_inputs(pid)
+    refs, bases, _ = memo["exterior"]
+    if rid not in memo:
+        d = next((r for r in refs if r.get("id") == rid), None)
+        memo[rid] = d is not None and D.entrance_seat(d, refs, bases) is not None
+    return memo[rid]
+
+
 def check_parity(ctx) -> list[str]:
     """What the studio shows is what the game shows. Every row the studio draws has a built reference, shown at the
     game's start exactly when the studio's start state shows it (a parent no state of ours names hides nothing); its
@@ -2419,7 +2435,10 @@ def check_footing(ctx) -> list[str]:
     floating, sunk or a door in the ground beyond Skyrim's own tolerances (tools/places/footing.py), less the place's
     owed list."""
     from tools.places import footing
-    found = footing_found(ctx)
+    # a maker's leaf on its entrance's back wall stands with its foot under the ground its maker brings to the
+    # entrance's foot (draft/doors.py entrance_seat): its sill under that ground is the maker's seat
+    found = [f for f in footing_found(ctx) if not (f.get("kind") == "door" and f.get("fault") == "door sunk"
+                                                    and _entrance_seated(ctx, f["id"]))]
     pdir = Path(ctx.get("place_dir") or B.PLACES / ctx["place_id"])
     fails, owed, notes = footing.apply_owed(found, footing.owed_rows(pdir), pdir.name)
     NOTES.extend(f"footing owed ({footing.OWED}): {o}" for o in owed)

@@ -87,12 +87,14 @@ King of the Murkmire's mud hut doorways are King of the Murkmire's.
      that floor is no ground over the sill; land standing over a sill in the open is lowered with the land brush,
      clear of the opening and its standing room, in the same change. Read the maker's ground before moving any:
      in Black Marsh's mud dwelling entrance the maker's house door stands with its foot 50 to 90 under the
-     entrance's bottom edge and the ground 0 to 30 over that edge, round the door and along the wall. Where our
-     ground lies under the entrance's edge (the wall floating, the frame's posts showing under it), the leaf stays
-     where its maker sets it and the ground comes up: `look <place> land <x,y> <r> --level <edge + a few>` on a point
-     just in front of the door, its radius reaching both ends of the wall, then the door's arrival set on the new
-     ground. Look from the path and from each side at eye height; the check's "ground in its opening" and "no
-     standing room" readings of that seat are the maker's and are accepted with the still.
+     entrance's bottom edge and the ground 0 to 30 over that edge, round the door and along the wall; its ruin door
+     stands with its foot on the ground. Our ground is brought to that: where the entrance's front edge stands over
+     the ground (`foot over the ground`) or a leaf hangs over it (`sill`), the leaf stays where its maker sets it and
+     the ground comes up, `look <place> land <x,y> <r> --level <the entrance's foot + a few, or the leaf's foot>` on
+     the middle of the entrance's front foot, its radius reaching both ends of the wall, then the door's arrival set
+     on the new ground. The check reads the ground over a leaf at that seat (`ground in its opening`, `no standing
+     room`, `sunk`) as the maker's and drops it, and the built footing check does the same. Look from the path and
+     from each side at eye height, as the game will.
    - **Read against the inner arch.** A maker's leaf on an entrance's back wall (the dwelling and the dome tower
      entrances) is read against the inner arch it fills, never the outer arch or eave in front: the check finds the
      entrance whose maker sets this leaf at this pose (`entrance_seat`) and drops the head-over-eave reading. Look
@@ -195,7 +197,10 @@ hung on the front beside the opening is never part of the doorway: the door is n
 moved for a door.
 
 Before the walk, door work is a leaf not as wide as its opening, a leaf sunk too deep in its wall or standing proud
-of it, a leaf overlapping its frame, and a frame on a wall or onto nothing that stands empty. Headroom and a
+of it, a leaf overlapping its frame, a leaf or an entrance standing over the ground, and a frame on a wall or onto
+nothing that stands empty. What a player sees from the street (`narrower`, `foot over the ground`, a `sill` over our
+ground) is ours however the maker set it: the source's own reading never excuses it, since our ground is not the
+source's. Headroom and a
 Xanmeer's or keep's larger door are no work: the check drops headroom alone on a leaf at its maker's seat, and the
 walk judges it there. A doorway blocked by something is judged by the walk, and only a badly blocked one is work. A
 door or hatch, carried or added, may be Nordic: never a Nordic finding.
@@ -205,6 +210,8 @@ door or hatch, carried or added, may be Nordic: never a Nordic finding.
 | `not its maker's leaf` | a frame whose maker set a leaf in it holds another, or the maker's leaf elsewhere | `restoredoor` |
 | `crosses its frame` (with where: head corner, head middle, side, foot) | the leaf's outline passes through its frame, arch or wall where nothing hides it | restore the frame's own leaf (`restoredoor`); else a leaf made for this frame's shape; a leaf scaled apart from its frame takes the frame's ratio |
 | `smaller than its opening` (gap, where) | open space round the leaf inside its opening: a round leaf in a square hole, a leaf narrower or shorter than its arch | the same; first look from the side a player stands on (a room's door from inside the room, at eye height): a leaf that fills its arch to the lip, the gap being the arch's round head over the leaf's square bounds, is accepted with that still |
+| `narrower than its opening` | outside, the leaf narrower than its opening wall to wall at its middle height by more than 20, whoever set it so | look from the street first: plaster or wall showing down both sides of the leaf is cured by a leaf of the building's kind that fills it, at the maker's spot and turn (King of the Murkmire's round mud hut doorway takes Curse of Cipactli's Argonian hut door at 1.05 of its frame's 1.02); where the maker's own leaf is the narrow one, the filling leaf is the door's own and no `not its maker's leaf` is read; a leaf the still shows filling its doorway between the frame's posts is accepted with that still |
+| `foot over the ground` | outside, the front foot of the entrance or frame a door stands in over the floor under it (our ground, or a built floor over it) by more than 16; an entrance carrying its own plinth floor by more than 64 (a step up); over 120 it stands on a deck or stilts | look from where a player comes to it first: the door shape the game shows broken (the wall's edge over the ground, the frame's posts or the leaf's foot showing under it) is cured by the ground brought to the entrance's foot (rule 2, The ground at its sill), or the building sunk whole where the ground may not rise (the waterline); a door the still shows standing on its deck or step is accepted with that still |
 | `in thin air` | no frame or wall round the leaf at all | seat it in its building's opening with its frame (`seatdoor`), or move it with its unit |
 | `proud of its wall` | the leaf's face stands out from the wall round its opening more than Skyrim's do | `seatdoor` |
 | `sill` / `sunk` | its threshold above or below the floor it is entered from (a built floor over the land is the floor) | `seatdoor`; ground crossing the opening is cured by the land brush clear of the opening, or by seating the building |

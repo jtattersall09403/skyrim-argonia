@@ -1,0 +1,48 @@
+{
+ "save_id": "agent-20261209T105037",
+ "place_id": "helstrom",
+ "name": "doors re-seated in the surround they stand in: the smokehouse brought down whole to its ground",
+ "at": "2026-12-09T10:50:37Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.99QZN4EEVST75HMD6JRZ3X8B4T",
+   "call": "fault",
+   "before": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -86190.913,
+     60580.11,
+     121.695
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.45281
+    ],
+    "scale": 1.1862
+   },
+   "after": {
+    "base": "Skyrim.esm:0453D8",
+    "pos": [
+     -86190.913,
+     60580.11,
+     85.695
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.45281
+    ],
+    "scale": 1.1862
+   },
+   "keep_arrival": true,
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T10:50:37Z"
+  }
+ ]
+}

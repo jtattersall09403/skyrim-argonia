@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261209T105020",
+ "place_id": "helstrom",
+ "name": "the smokehouse brought down whole to its ground",
+ "at": "2026-12-09T10:50:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.FYBWE5666G7NAJDCAN5B2X7K1R",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86103.9,
+     60585.3,
+     167.018
+    ],
+    "rot": [
+     0,
+     0,
+     6.23599
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86103.9,
+     60585.3,
+     131.018
+    ],
+    "rot": [
+     0,
+     0,
+     6.23599
+    ],
+    "scale": 0.8301,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T10:50:20Z"
+  }
+ ]
+}

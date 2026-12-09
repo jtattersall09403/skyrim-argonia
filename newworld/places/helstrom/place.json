@@ -3664,18 +3664,18 @@
    {
     "check": "doorfit",
     "ids": [
-     "helstrom.C5ERQGNG5JT9XZYQATVVRZ2QEY"
+     "helstrom.8EZ5SNQWGX7N0ECPQB2ED2H9G6"
     ],
-    "why": "its maker's seat: in the source's seven placements of this leaf in this entrance the leaf's foot stands 52 to 92 under the entrance's bottom edge and the ground 0 to 30 over that edge, so the ground covers the leaf's foot; ours stands 42 under, the ground brought to the entrance foot (218 against its 212 edge); looked at from the path and each side",
-    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/d8504b2877253595.png"
+    "why": "looked at from the street at eye height: the double door stands down on the ground inside its dwelling entrance, no gap or post under it; the entrance meets the ground",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/0450c173e9aef452.png"
    },
    {
-    "check": "footing",
+    "check": "doorfit",
     "ids": [
-     "helstrom.C5ERQGNG5JT9XZYQATVVRZ2QEY"
+     "helstrom.2KSGTS01ARA3FSRPQ9GASVGDVE"
     ],
-    "why": "its maker's seat: the source sets this house door in the mud dwelling entrance with its foot 52 to 92 under the entrance's bottom edge and the ground 0 to 30 over that edge, so the ground over the leaf's foot is the maker's; ours: foot 42 under, ground at the entrance foot; looked at from the path and each side",
-    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/d8504b2877253595.png"
+    "why": "looked at from the street at eye height: the double door stands down on the ground inside its dwelling entrance, no gap or post under it; the entrance meets the ground",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/256f78c1b97f240e.png"
    }
   ],
   "accepted_faults": [
@@ -3772,7 +3772,8 @@
    ],
    "rz": 1.5708,
    "why": "the levy keeps what the Owing takes from a thief in its post: on the ground floor in the north-east corner, where the post kept its crates, as Skyrim keeps its stolen goods chest in each hold's jail room"
-  }
+  },
+  "agent_saves": null
  },
  "fit": {
   "pivot": [
@@ -4766,7 +4767,10 @@
   "agent-20261209T045542",
   "agent-20261209T045749",
   "agent-20261209T050904",
-  "agent-20261209T051114"
+  "agent-20261209T051114",
+  "agent-20261209T105020",
+  "agent-20261209T105037",
+  "agent-20261209T111443"
  ],
  "wholesale": {
   "offset": 180.0,

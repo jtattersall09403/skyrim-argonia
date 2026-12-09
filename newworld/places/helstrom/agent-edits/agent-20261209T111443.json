@@ -1,0 +1,2539 @@
+{
+ "save_id": "agent-20261209T111443",
+ "place_id": "helstrom",
+ "name": "the ground brought to the dwelling entrances' feet at their doors",
+ "at": "2026-12-09T11:14:43Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    17
+   ],
+   "verts": [
+    [
+     21,
+     4,
+     -45.6,
+     -10.0
+    ],
+    [
+     21,
+     5,
+     -45.6,
+     -10.0
+    ],
+    [
+     22,
+     4,
+     -42.1,
+     -10.1
+    ],
+    [
+     22,
+     5,
+     -41.0,
+     -10.0
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the double door's foot in its dwelling entrance, as its maker sets the ground at this leaf's foot (walk, 2026-12-09: the leaf hung 36 over the ground)",
+   "space": "exterior",
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -24,
+    21
+   ],
+   "verts": [
+    [
+     1,
+     28,
+     -1.7,
+     -1.4
+    ],
+    [
+     2,
+     27,
+     6.3,
+     17.8
+    ],
+    [
+     2,
+     28,
+     -1.7,
+     56.0
+    ],
+    [
+     2,
+     29,
+     -1.7,
+     56.0
+    ],
+    [
+     3,
+     27,
+     6.3,
+     18.5
+    ],
+    [
+     3,
+     28,
+     6.3,
+     64.0
+    ],
+    [
+     3,
+     29,
+     -1.7,
+     56.0
+    ],
+    [
+     4,
+     28,
+     6.3,
+     7.0
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    14
+   ],
+   "verts": [
+    [
+     5,
+     4,
+     50.0,
+     80.6
+    ],
+    [
+     5,
+     5,
+     35.6,
+     97.5
+    ],
+    [
+     5,
+     6,
+     36.1,
+     90.7
+    ],
+    [
+     6,
+     4,
+     35.8,
+     97.3
+    ],
+    [
+     6,
+     5,
+     36.7,
+     97.5
+    ],
+    [
+     6,
+     6,
+     27.8,
+     89.5
+    ],
+    [
+     7,
+     4,
+     40.2,
+     54.6
+    ],
+    [
+     7,
+     5,
+     35.6,
+     89.5
+    ],
+    [
+     7,
+     6,
+     44.3,
+     78.5
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    14
+   ],
+   "verts": [
+    [
+     6,
+     32,
+     172.2,
+     211.0
+    ],
+    [
+     7,
+     32,
+     170.6,
+     215.2
+    ],
+    [
+     8,
+     32,
+     156.0,
+     183.7
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -20,
+    14
+   ],
+   "verts": [
+    [
+     5,
+     1,
+     104.4,
+     106.3
+    ],
+    [
+     6,
+     0,
+     172.2,
+     211.0
+    ],
+    [
+     6,
+     1,
+     146.0,
+     215.2
+    ],
+    [
+     6,
+     2,
+     170.2,
+     209.4
+    ],
+    [
+     7,
+     0,
+     170.6,
+     215.2
+    ],
+    [
+     7,
+     1,
+     137.9,
+     215.2
+    ],
+    [
+     7,
+     2,
+     192.8,
+     215.2
+    ],
+    [
+     8,
+     0,
+     156.0,
+     183.7
+    ],
+    [
+     8,
+     1,
+     148.0,
+     214.1
+    ],
+    [
+     8,
+     2,
+     148.0,
+     172.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 5,
+   "stroke": 4,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    20
+   ],
+   "verts": [
+    [
+     5,
+     6,
+     36.1,
+     36.3
+    ],
+    [
+     6,
+     5,
+     26.9,
+     80.2
+    ],
+    [
+     6,
+     6,
+     20.0,
+     90.7
+    ],
+    [
+     6,
+     7,
+     67.5,
+     89.5
+    ],
+    [
+     7,
+     5,
+     28.5,
+     74.7
+    ],
+    [
+     7,
+     6,
+     11.4,
+     82.7
+    ],
+    [
+     7,
+     7,
+     35.6,
+     90.5
+    ],
+    [
+     8,
+     5,
+     -6.9,
+     26.5
+    ],
+    [
+     8,
+     6,
+     -10.1,
+     71.0
+    ],
+    [
+     8,
+     7,
+     3.0,
+     17.4
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 6,
+   "stroke": 5,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -23,
+    19
+   ],
+   "verts": [
+    [
+     19,
+     9,
+     3.4,
+     61.7
+    ],
+    [
+     19,
+     10,
+     3.4,
+     61.9
+    ],
+    [
+     19,
+     11,
+     3.4,
+     14.1
+    ],
+    [
+     20,
+     8,
+     -4.6,
+     3.5
+    ],
+    [
+     20,
+     9,
+     3.4,
+     61.9
+    ],
+    [
+     20,
+     10,
+     3.4,
+     61.9
+    ],
+    [
+     20,
+     11,
+     3.4,
+     47.3
+    ],
+    [
+     21,
+     9,
+     -4.6,
+     47.3
+    ],
+    [
+     21,
+     10,
+     -4.6,
+     53.7
+    ],
+    [
+     21,
+     11,
+     3.4,
+     6.8
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 7,
+   "stroke": 6,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    15
+   ],
+   "verts": [
+    [
+     16,
+     3,
+     -39.4,
+     -33.0
+    ],
+    [
+     16,
+     4,
+     -65.2,
+     -28.6
+    ],
+    [
+     16,
+     5,
+     -44.6,
+     -44.3
+    ],
+    [
+     17,
+     3,
+     -67.8,
+     -9.0
+    ],
+    [
+     17,
+     4,
+     -67.8,
+     -9.0
+    ],
+    [
+     17,
+     5,
+     -67.7,
+     -11.5
+    ],
+    [
+     18,
+     3,
+     -67.8,
+     -9.0
+    ],
+    [
+     18,
+     4,
+     -67.8,
+     -9.0
+    ],
+    [
+     18,
+     5,
+     -65.9,
+     -17.4
+    ],
+    [
+     19,
+     4,
+     -48.9,
+     -40.6
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 8,
+   "stroke": 7,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -23,
+    18
+   ],
+   "verts": [
+    [
+     17,
+     3,
+     19.4,
+     20.2
+    ],
+    [
+     18,
+     2,
+     19.4,
+     77.9
+    ],
+    [
+     18,
+     3,
+     19.4,
+     77.9
+    ],
+    [
+     18,
+     4,
+     19.4,
+     41.6
+    ],
+    [
+     19,
+     1,
+     19.4,
+     24.9
+    ],
+    [
+     19,
+     2,
+     19.4,
+     77.9
+    ],
+    [
+     19,
+     3,
+     19.4,
+     77.9
+    ],
+    [
+     19,
+     4,
+     27.3,
+     70.7
+    ],
+    [
+     20,
+     2,
+     19.4,
+     54.8
+    ],
+    [
+     20,
+     3,
+     19.4,
+     68.7
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 9,
+   "stroke": 8,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -18,
+    11
+   ],
+   "verts": [
+    [
+     32,
+     24,
+     -50.6,
+     -46.5
+    ],
+    [
+     32,
+     25,
+     -50.3,
+     -2.8
+    ],
+    [
+     32,
+     26,
+     -50.0,
+     -9.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 10,
+   "stroke": 9,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -18,
+    12
+   ],
+   "verts": [
+    [
+     0,
+     24,
+     -50.6,
+     -46.5
+    ],
+    [
+     0,
+     25,
+     -50.3,
+     -2.8
+    ],
+    [
+     0,
+     26,
+     -50.0,
+     -9.9
+    ],
+    [
+     1,
+     24,
+     -66.8,
+     -14.3
+    ],
+    [
+     1,
+     25,
+     -57.0,
+     -2.6
+    ],
+    [
+     1,
+     26,
+     -49.2,
+     -2.6
+    ],
+    [
+     1,
+     27,
+     -42.8,
+     -39.4
+    ],
+    [
+     2,
+     24,
+     -115.5,
+     -87.7
+    ],
+    [
+     2,
+     25,
+     -79.1,
+     -2.6
+    ],
+    [
+     2,
+     26,
+     -81.6,
+     -3.4
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 11,
+   "stroke": 9,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -23,
+    18
+   ],
+   "verts": [
+    [
+     7,
+     32,
+     -32.3,
+     -65.4
+    ],
+    [
+     8,
+     32,
+     -94.2,
+     -72.2
+    ],
+    [
+     9,
+     32,
+     -61.9,
+     -65.6
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 12,
+   "stroke": 10,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -22,
+    18
+   ],
+   "verts": [
+    [
+     6,
+     1,
+     -14.7,
+     -15.2
+    ],
+    [
+     7,
+     0,
+     -32.3,
+     -65.4
+    ],
+    [
+     7,
+     1,
+     -95.1,
+     -72.2
+    ],
+    [
+     7,
+     2,
+     -87.6,
+     -73.6
+    ],
+    [
+     8,
+     0,
+     -94.2,
+     -72.2
+    ],
+    [
+     8,
+     1,
+     -95.1,
+     -72.2
+    ],
+    [
+     8,
+     2,
+     -95.1,
+     -72.2
+    ],
+    [
+     9,
+     0,
+     -61.9,
+     -65.6
+    ],
+    [
+     9,
+     1,
+     -93.9,
+     -72.4
+    ],
+    [
+     9,
+     2,
+     -70.5,
+     -71.3
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 13,
+   "stroke": 10,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    13
+   ],
+   "verts": [
+    [
+     23,
+     3,
+     155.9,
+     159.7
+    ],
+    [
+     23,
+     4,
+     128.9,
+     166.2
+    ],
+    [
+     23,
+     5,
+     140.0,
+     147.1
+    ],
+    [
+     24,
+     3,
+     128.9,
+     172.2
+    ],
+    [
+     24,
+     4,
+     128.9,
+     172.2
+    ],
+    [
+     24,
+     5,
+     120.9,
+     164.2
+    ],
+    [
+     25,
+     3,
+     121.2,
+     159.0
+    ],
+    [
+     25,
+     4,
+     120.9,
+     164.2
+    ],
+    [
+     25,
+     5,
+     121.0,
+     161.7
+    ],
+    [
+     26,
+     4,
+     130.9,
+     132.5
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 14,
+   "stroke": 11,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -17,
+    14
+   ],
+   "verts": [
+    [
+     8,
+     5,
+     -3.3,
+     21.5
+    ],
+    [
+     8,
+     6,
+     7.5,
+     41.5
+    ],
+    [
+     8,
+     7,
+     -1.4,
+     38.8
+    ],
+    [
+     9,
+     5,
+     -16.5,
+     40.7
+    ],
+    [
+     9,
+     6,
+     -33.6,
+     41.5
+    ],
+    [
+     9,
+     7,
+     -25.4,
+     41.5
+    ],
+    [
+     10,
+     5,
+     5.1,
+     13.1
+    ],
+    [
+     10,
+     6,
+     -2.3,
+     41.3
+    ],
+    [
+     10,
+     7,
+     14.4,
+     31.3
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 15,
+   "stroke": 12,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -17,
+    18
+   ],
+   "verts": [
+    [
+     3,
+     20,
+     0.0,
+     44.6
+    ],
+    [
+     3,
+     21,
+     0.0,
+     30.7
+    ],
+    [
+     4,
+     19,
+     0.0,
+     41.4
+    ],
+    [
+     4,
+     20,
+     0.0,
+     58.5
+    ],
+    [
+     4,
+     21,
+     0.0,
+     58.5
+    ],
+    [
+     4,
+     22,
+     0.0,
+     5.5
+    ],
+    [
+     5,
+     19,
+     0.0,
+     24.2
+    ],
+    [
+     5,
+     20,
+     0.0,
+     58.5
+    ],
+    [
+     5,
+     21,
+     0.0,
+     58.5
+    ],
+    [
+     5,
+     22,
+     0.0,
+     0.2
+    ],
+    [
+     6,
+     20,
+     0.0,
+     2.6
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 16,
+   "stroke": 13,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -18,
+    12
+   ],
+   "verts": [
+    [
+     28,
+     2,
+     -103.4,
+     -39.2
+    ],
+    [
+     28,
+     3,
+     -103.4,
+     -39.1
+    ],
+    [
+     28,
+     4,
+     -76.2,
+     -70.2
+    ],
+    [
+     29,
+     1,
+     -55.4,
+     -52.8
+    ],
+    [
+     29,
+     2,
+     -97.3,
+     -39.1
+    ],
+    [
+     29,
+     3,
+     -101.8,
+     -39.1
+    ],
+    [
+     29,
+     4,
+     -99.5,
+     -55.9
+    ],
+    [
+     30,
+     2,
+     -61.1,
+     -41.4
+    ],
+    [
+     30,
+     3,
+     -103.4,
+     -39.5
+    ],
+    [
+     30,
+     4,
+     -78.1,
+     -76.3
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 17,
+   "stroke": 14,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    13
+   ],
+   "verts": [
+    [
+     17,
+     16,
+     0.0,
+     39.4
+    ],
+    [
+     17,
+     17,
+     18.8,
+     58.5
+    ],
+    [
+     17,
+     18,
+     0.1,
+     52.2
+    ],
+    [
+     18,
+     16,
+     0.0,
+     58.5
+    ],
+    [
+     18,
+     17,
+     0.0,
+     58.5
+    ],
+    [
+     18,
+     18,
+     0.0,
+     58.5
+    ],
+    [
+     19,
+     16,
+     0.5,
+     16.5
+    ],
+    [
+     19,
+     17,
+     32.5,
+     57.8
+    ],
+    [
+     19,
+     18,
+     0.4,
+     23.5
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 18,
+   "stroke": 15,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    14
+   ],
+   "verts": [
+    [
+     8,
+     16,
+     5.1,
+     14.4
+    ],
+    [
+     8,
+     17,
+     9.5,
+     17.4
+    ],
+    [
+     9,
+     15,
+     -7.5,
+     -0.1
+    ],
+    [
+     9,
+     16,
+     -34.8,
+     22.0
+    ],
+    [
+     9,
+     17,
+     -36.4,
+     22.0
+    ],
+    [
+     9,
+     18,
+     8.4,
+     14.8
+    ],
+    [
+     10,
+     15,
+     -7.2,
+     -4.5
+    ],
+    [
+     10,
+     16,
+     -41.5,
+     22.0
+    ],
+    [
+     10,
+     17,
+     -42.7,
+     22.0
+    ],
+    [
+     10,
+     18,
+     8.4,
+     11.8
+    ],
+    [
+     11,
+     16,
+     0.0,
+     0.7
+    ],
+    [
+     11,
+     17,
+     7.7,
+     8.5
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 19,
+   "stroke": 16,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    18
+   ],
+   "verts": [
+    [
+     9,
+     24,
+     -21.9,
+     -6.8
+    ],
+    [
+     10,
+     23,
+     -29.1,
+     28.2
+    ],
+    [
+     10,
+     24,
+     -11.3,
+     40.3
+    ],
+    [
+     10,
+     25,
+     9.2,
+     48.3
+    ],
+    [
+     11,
+     23,
+     -21.1,
+     39.8
+    ],
+    [
+     11,
+     24,
+     -13.1,
+     48.3
+    ],
+    [
+     11,
+     25,
+     -11.5,
+     48.3
+    ],
+    [
+     12,
+     23,
+     93.7,
+     92.6
+    ],
+    [
+     12,
+     24,
+     -4.0,
+     28.9
+    ],
+    [
+     12,
+     25,
+     -0.9,
+     4.8
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 20,
+   "stroke": 17,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    18
+   ],
+   "verts": [
+    [
+     23,
+     21,
+     -111.8,
+     -56.1
+    ],
+    [
+     23,
+     22,
+     -78.0,
+     -9.6
+    ],
+    [
+     23,
+     23,
+     -49.5,
+     -49.2
+    ],
+    [
+     24,
+     20,
+     -120.2,
+     -116.7
+    ],
+    [
+     24,
+     21,
+     -52.0,
+     15.1
+    ],
+    [
+     24,
+     22,
+     -52.4,
+     15.1
+    ],
+    [
+     24,
+     23,
+     -24.6,
+     15.1
+    ],
+    [
+     25,
+     21,
+     -18.6,
+     23.1
+    ],
+    [
+     25,
+     22,
+     -39.1,
+     23.1
+    ],
+    [
+     25,
+     23,
+     -2.8,
+     11.1
+    ],
+    [
+     26,
+     22,
+     4.6,
+     5.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 21,
+   "stroke": 18,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    13
+   ],
+   "verts": [
+    [
+     18,
+     11,
+     48.3,
+     63.4
+    ],
+    [
+     18,
+     12,
+     16.9,
+     47.2
+    ],
+    [
+     19,
+     10,
+     10.1,
+     21.0
+    ],
+    [
+     19,
+     11,
+     18.7,
+     76.7
+    ],
+    [
+     19,
+     12,
+     2.1,
+     60.7
+    ],
+    [
+     19,
+     13,
+     0.0,
+     31.0
+    ],
+    [
+     20,
+     10,
+     26.6,
+     28.4
+    ],
+    [
+     20,
+     11,
+     15.2,
+     76.7
+    ],
+    [
+     20,
+     12,
+     5.3,
+     60.7
+    ],
+    [
+     20,
+     13,
+     0.0,
+     17.6
+    ],
+    [
+     21,
+     11,
+     32.0,
+     32.4
+    ],
+    [
+     21,
+     12,
+     16.8,
+     19.2
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 22,
+   "stroke": 19,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -17,
+    13
+   ],
+   "verts": [
+    [
+     26,
+     31,
+     -19.7,
+     -19.5
+    ],
+    [
+     26,
+     32,
+     -47.3,
+     -33.5
+    ],
+    [
+     27,
+     31,
+     -69.9,
+     -9.0
+    ],
+    [
+     27,
+     32,
+     -61.9,
+     -1.0
+    ],
+    [
+     28,
+     31,
+     -61.9,
+     -1.0
+    ],
+    [
+     28,
+     32,
+     -53.9,
+     7.0
+    ],
+    [
+     29,
+     31,
+     -19.2,
+     -17.7
+    ],
+    [
+     29,
+     32,
+     -40.9,
+     -17.3
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 23,
+   "stroke": 20,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -16,
+    13
+   ],
+   "verts": [
+    [
+     26,
+     0,
+     -47.3,
+     -33.5
+    ],
+    [
+     27,
+     0,
+     -61.9,
+     -1.0
+    ],
+    [
+     27,
+     1,
+     -53.4,
+     3.0
+    ],
+    [
+     28,
+     0,
+     -53.9,
+     7.0
+    ],
+    [
+     28,
+     1,
+     -53.7,
+     4.5
+    ],
+    [
+     29,
+     0,
+     -40.9,
+     -17.3
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 24,
+   "stroke": 20,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    17
+   ],
+   "verts": [
+    [
+     4,
+     5,
+     278.6,
+     300.5
+    ],
+    [
+     4,
+     6,
+     254.1,
+     314.8
+    ],
+    [
+     4,
+     7,
+     269.5,
+     295.8
+    ],
+    [
+     5,
+     5,
+     253.9,
+     314.8
+    ],
+    [
+     5,
+     6,
+     247.3,
+     314.8
+    ],
+    [
+     5,
+     7,
+     253.0,
+     314.8
+    ],
+    [
+     6,
+     5,
+     275.7,
+     301.1
+    ],
+    [
+     6,
+     6,
+     255.2,
+     314.8
+    ],
+    [
+     6,
+     7,
+     201.3,
+     272.4
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 25,
+   "stroke": 21,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -18,
+    16
+   ],
+   "verts": [
+    [
+     22,
+     17,
+     -17.2,
+     4.0
+    ],
+    [
+     22,
+     18,
+     -16.7,
+     3.7
+    ],
+    [
+     23,
+     16,
+     -13.8,
+     0.4
+    ],
+    [
+     23,
+     17,
+     -32.1,
+     27.8
+    ],
+    [
+     23,
+     18,
+     -32.1,
+     27.8
+    ],
+    [
+     23,
+     19,
+     -13.7,
+     -0.8
+    ],
+    [
+     24,
+     16,
+     4.0,
+     9.2
+    ],
+    [
+     24,
+     17,
+     -32.1,
+     27.8
+    ],
+    [
+     24,
+     18,
+     -32.1,
+     27.8
+    ],
+    [
+     24,
+     19,
+     -13.2,
+     -5.3
+    ],
+    [
+     25,
+     17,
+     15.5,
+     16.9
+    ],
+    [
+     25,
+     18,
+     16.4,
+     17.6
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 26,
+   "stroke": 22,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -17,
+    16
+   ],
+   "verts": [
+    [
+     19,
+     6,
+     -89.8,
+     -80.4
+    ],
+    [
+     19,
+     7,
+     -113.5,
+     -95.3
+    ],
+    [
+     20,
+     5,
+     -92.6,
+     -82.8
+    ],
+    [
+     20,
+     6,
+     -82.3,
+     -19.8
+    ],
+    [
+     20,
+     7,
+     -79.0,
+     -19.8
+    ],
+    [
+     20,
+     8,
+     -67.2,
+     -51.0
+    ],
+    [
+     21,
+     5,
+     -73.1,
+     -62.8
+    ],
+    [
+     21,
+     6,
+     -78.0,
+     -19.8
+    ],
+    [
+     21,
+     7,
+     -74.0,
+     -19.8
+    ],
+    [
+     21,
+     8,
+     -53.0,
+     -38.8
+    ],
+    [
+     22,
+     6,
+     -78.0,
+     -58.1
+    ],
+    [
+     22,
+     7,
+     -78.0,
+     -53.1
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 27,
+   "stroke": 23,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    15
+   ],
+   "verts": [
+    [
+     32,
+     29,
+     0.0,
+     29.5
+    ],
+    [
+     32,
+     30,
+     0.0,
+     25.9
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 28,
+   "stroke": 24,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    16
+   ],
+   "verts": [
+    [
+     0,
+     29,
+     0.0,
+     29.5
+    ],
+    [
+     0,
+     30,
+     0.0,
+     25.9
+    ],
+    [
+     1,
+     28,
+     0.0,
+     25.2
+    ],
+    [
+     1,
+     29,
+     0.0,
+     64.0
+    ],
+    [
+     1,
+     30,
+     0.0,
+     64.0
+    ],
+    [
+     1,
+     31,
+     0.0,
+     15.7
+    ],
+    [
+     2,
+     28,
+     0.0,
+     18.1
+    ],
+    [
+     2,
+     29,
+     0.0,
+     64.0
+    ],
+    [
+     2,
+     30,
+     0.0,
+     64.0
+    ],
+    [
+     2,
+     31,
+     0.0,
+     9.9
+    ],
+    [
+     3,
+     29,
+     0.0,
+     9.4
+    ],
+    [
+     3,
+     30,
+     0.0,
+     7.3
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 29,
+   "stroke": 24,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    15
+   ],
+   "verts": [
+    [
+     14,
+     21,
+     -103.6,
+     -103.5
+    ],
+    [
+     14,
+     22,
+     -102.7,
+     -102.1
+    ],
+    [
+     15,
+     21,
+     -151.2,
+     -92.1
+    ],
+    [
+     15,
+     22,
+     -157.4,
+     -92.1
+    ],
+    [
+     15,
+     23,
+     -138.6,
+     -108.2
+    ],
+    [
+     16,
+     21,
+     -148.9,
+     -92.1
+    ],
+    [
+     16,
+     22,
+     -157.4,
+     -92.1
+    ],
+    [
+     16,
+     23,
+     -138.6,
+     -104.5
+    ],
+    [
+     17,
+     21,
+     -120.6,
+     -116.6
+    ],
+    [
+     17,
+     22,
+     -128.1,
+     -108.3
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 30,
+   "stroke": 25,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -17,
+    13
+   ],
+   "verts": [
+    [
+     10,
+     30,
+     0.0,
+     0.3
+    ],
+    [
+     10,
+     31,
+     -4.6,
+     40.1
+    ],
+    [
+     10,
+     32,
+     -0.1,
+     35.7
+    ],
+    [
+     11,
+     30,
+     0.0,
+     27.5
+    ],
+    [
+     11,
+     31,
+     -26.3,
+     42.4
+    ],
+    [
+     11,
+     32,
+     -26.3,
+     42.4
+    ],
+    [
+     12,
+     30,
+     0.0,
+     7.4
+    ],
+    [
+     12,
+     31,
+     -22.4,
+     42.4
+    ],
+    [
+     12,
+     32,
+     -10.8,
+     42.4
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 31,
+   "stroke": 26,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -16,
+    13
+   ],
+   "verts": [
+    [
+     10,
+     0,
+     -0.1,
+     35.7
+    ],
+    [
+     11,
+     0,
+     -26.3,
+     42.4
+    ],
+    [
+     11,
+     1,
+     0.0,
+     8.7
+    ],
+    [
+     12,
+     0,
+     -10.8,
+     42.4
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 32,
+   "stroke": 26,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -21,
+    17
+   ],
+   "verts": [
+    [
+     29,
+     22,
+     -4.4,
+     3.9
+    ],
+    [
+     29,
+     23,
+     8.6,
+     6.9
+    ],
+    [
+     29,
+     24,
+     25.2,
+     17.6
+    ],
+    [
+     30,
+     22,
+     -7.2,
+     6.9
+    ],
+    [
+     30,
+     23,
+     -7.2,
+     6.9
+    ],
+    [
+     30,
+     24,
+     19.7,
+     6.9
+    ],
+    [
+     31,
+     22,
+     -6.9,
+     5.4
+    ],
+    [
+     31,
+     23,
+     -6.1,
+     6.9
+    ],
+    [
+     31,
+     24,
+     18.3,
+     11.6
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 33,
+   "stroke": 27,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -18,
+    13
+   ],
+   "verts": [
+    [
+     14,
+     22,
+     -57.1,
+     3.8
+    ],
+    [
+     14,
+     23,
+     -57.1,
+     4.4
+    ],
+    [
+     14,
+     24,
+     -45.3,
+     -18.4
+    ],
+    [
+     15,
+     22,
+     -57.1,
+     4.4
+    ],
+    [
+     15,
+     23,
+     -57.1,
+     4.4
+    ],
+    [
+     15,
+     24,
+     -49.1,
+     9.2
+    ],
+    [
+     16,
+     22,
+     -51.0,
+     -18.5
+    ],
+    [
+     16,
+     23,
+     -49.1,
+     9.9
+    ],
+    [
+     16,
+     24,
+     -24.6,
+     -20.6
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 34,
+   "stroke": 28,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    18
+   ],
+   "verts": [
+    [
+     23,
+     14,
+     -2.0,
+     14.4
+    ],
+    [
+     23,
+     15,
+     3.9,
+     25.5
+    ],
+    [
+     24,
+     13,
+     -9.1,
+     -0.4
+    ],
+    [
+     24,
+     14,
+     -30.4,
+     36.4
+    ],
+    [
+     24,
+     15,
+     -22.4,
+     44.4
+    ],
+    [
+     24,
+     16,
+     7.9,
+     27.1
+    ],
+    [
+     25,
+     13,
+     -9.1,
+     -6.9
+    ],
+    [
+     25,
+     14,
+     -20.4,
+     44.4
+    ],
+    [
+     25,
+     15,
+     -13.6,
+     52.4
+    ],
+    [
+     25,
+     16,
+     15.9,
+     26.1
+    ],
+    [
+     26,
+     14,
+     7.1,
+     7.6
+    ],
+    [
+     26,
+     15,
+     14.3,
+     16.0
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 35,
+   "stroke": 29,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -19,
+    13
+   ],
+   "verts": [
+    [
+     24,
+     16,
+     28.1,
+     51.3
+    ],
+    [
+     24,
+     17,
+     19.7,
+     48.2
+    ],
+    [
+     25,
+     15,
+     -0.8,
+     25.1
+    ],
+    [
+     25,
+     16,
+     -0.8,
+     57.9
+    ],
+    [
+     25,
+     17,
+     -0.7,
+     57.9
+    ],
+    [
+     25,
+     18,
+     0.0,
+     20.0
+    ],
+    [
+     26,
+     15,
+     -0.8,
+     7.2
+    ],
+    [
+     26,
+     16,
+     14.7,
+     57.9
+    ],
+    [
+     26,
+     17,
+     2.5,
+     57.9
+    ],
+    [
+     26,
+     18,
+     15.3,
+     18.7
+    ],
+    [
+     27,
+     16,
+     5.0,
+     5.1
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 36,
+   "stroke": 30,
+   "at": "2026-12-09T11:14:43Z"
+  },
+  {
+   "op": "land.patch",
+   "cell": [
+    -17,
+    18
+   ],
+   "verts": [
+    [
+     3,
+     25,
+     0.0,
+     21.1
+    ],
+    [
+     3,
+     26,
+     0.0,
+     51.7
+    ],
+    [
+     3,
+     27,
+     0.0,
+     1.7
+    ],
+    [
+     4,
+     25,
+     0.0,
+     55.7
+    ],
+    [
+     4,
+     26,
+     0.7,
+     63.7
+    ],
+    [
+     4,
+     27,
+     10.7,
+     59.7
+    ],
+    [
+     5,
+     25,
+     0.0,
+     55.7
+    ],
+    [
+     5,
+     26,
+     11.9,
+     63.7
+    ],
+    [
+     5,
+     27,
+     40.8,
+     56.2
+    ],
+    [
+     6,
+     26,
+     0.0,
+     3.7
+    ]
+   ],
+   "call": "fault",
+   "note": "the ground brought up to the dwelling entrance's foot at its door, as its maker sets the ground at the entrance's edge (the entrance stood over the ground round the door; walk, 2026-12-09)",
+   "space": "exterior",
+   "n": 37,
+   "stroke": 31,
+   "at": "2026-12-09T11:14:43Z"
+  }
+ ]
+}

@@ -448,7 +448,7 @@ def _kept_key(p: dict, B: "Boxes", by_id: dict, near: dict, ground, tol: float) 
     if wall_fixed(p) or p.get("kind") == "door":
         cands |= {B.ids[i] for i in B.touching(lo, hi)}
     car = (p.get("seat") or {}).get("carrier")
-    if car and car in by_id:
+    if isinstance(car, str) and car in by_id:     # a carrier given as a position (a list) names no piece
         cands.add(car)
     cands.discard(p["id"])
     return piecekeep.key(p, ps, sorted(cands), near, ground,

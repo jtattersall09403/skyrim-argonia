@@ -981,6 +981,67 @@ def as_source(finding: str, m: dict, ol: dict | None, sm: dict | None, sol: dict
     return float(f(m, ol)) - size * float(f(sm, sol)) <= AS_SOURCE
 
 
+NARROW_MAX = 2 * GAP_IN   # a leaf this much narrower than the opening it stands in, wall to wall at its middle height
+FOOT_FLOAT = 16.0         # an entrance's or frame's foot this far over the ground round the door
+FOOT_STEP = 64.0          # an entrance on its own plinth: the plinth's edge over the ground, a step up
+FOOT_DECK = 120.0         # higher than this it stands on a deck or stilts, whose own floor is read as its sill
+
+
+def player_sees(d: dict, refs: list[dict], bases: dict, m: dict, ground=None) -> list[str]:
+    """What a player sees wrong at a door from the street, whoever set it so (the maker's own arrangement included,
+    never excused as the source's): a leaf narrower than its opening, wall to wall at its middle height; the foot of
+    the entrance or frame it stands in standing over our ground, the ground showing under its edge (a frame on a deck
+    or stilts stands on their floor, not the ground). Read outside, where `ground` is given."""
+    out = []
+    if ground is not None and m.get("open_w") and m["open_w"] - m["width"] > NARROW_MAX:
+        out.append(f"narrower than its opening: the leaf {m['width']:.0f} wide in an opening {m['open_w']:.0f} wide "
+                   f"(limit {NARROW_MAX:.0f} narrower)")
+    if ground is None:
+        return out
+    fr = frame_of(d, refs, bases) or entrance_seat(d, refs, bases)
+    got = _pose_pts(fr, bases.get(fr.get("base")) or {}) if fr else None
+    if got is not None and len(got[0]):
+        F = got[0]
+        foot = F[F[:, 2] < float(F[:, 2].min()) + 8.0]
+        arr = (d.get("door") or {}).get("arrival")
+        if arr:     # the foot a player sees: the entrance's face on the side the door is walked up to
+            v = np.subtract(arr[:2], d["pos"][:2])
+            front = (foot[:, :2] - np.asarray(d["pos"][:2], float)) @ v > 0
+            foot = foot[front] if front.any() else foot
+        # the floor under each foot: the ground, or a built floor over it (a tower's plinth, a deck) the foot stands on
+        under = []
+        for r in refs:
+            if r is fr or r is d or r.get("kind") not in BUILT or not r.get("pos") or r.get("removed"):
+                continue
+            if np.hypot(r["pos"][0] - fr["pos"][0], r["pos"][1] - fr["pos"][1]) > NEAR:
+                continue
+            g2 = _pose_pts(r, bases.get(r.get("base")) or {})
+            if g2 is not None and g2[1] is not None and len(g2[0]):
+                up = g2[1][:, 2] > 0.7
+                under.append(g2[0][up])
+        U = np.concatenate(under) if under else np.zeros((0, 3))
+        over = []
+        for p in foot[:: max(1, len(foot) // 64)]:
+            h = ground.height(float(p[0]), float(p[1]))
+            if h is None:
+                continue
+            if len(U):
+                k = (np.hypot(U[:, 0] - p[0], U[:, 1] - p[1]) <= 24) & (U[:, 2] <= p[2] + 4) & (U[:, 2] > h)
+                if k.any():
+                    h = float(U[k, 2].max())
+            over.append(float(p[2]) - h)
+        # an entrance carrying its own floor at its foot (a dome tower's plinth) stands on it as on a step: its edge
+        # over the ground is the step's height, as Skyrim's stone plinths stand, up to FOOT_STEP
+        Nf = got[1]
+        bottom = float(F[:, 2].min())
+        plinth = Nf is not None and bool(((Nf[:, 2] > 0.7) & (F[:, 2] < bottom + 80) & (F[:, 2] > bottom + 4)).sum() > 32)
+        limit = FOOT_STEP if plinth else FOOT_FLOAT
+        if over and limit < float(np.median(over)) <= FOOT_DECK:
+            out.append(f"foot over the ground: its {(bases.get(fr.get('base')) or {}).get('edid') or 'frame'} stands "
+                       f"{float(np.median(over)):.0f} over the ground round the door (limit {limit:.0f})")
+    return out
+
+
 def entered_from(d: dict, refs: list[dict], bases: dict, ground=None, space: str = "exterior") -> float | None:
     """In a room, the side of a door it is entered from: the side with a floor at its foot (the smaller step to the
     floor in front, then the more headroom), as one stands at a door to open it (+1 along the leaf's n as measure
@@ -1028,10 +1089,14 @@ def read(d: dict, refs: list[dict], bases: dict, ground=None, bundles: Path | No
     ol = outline(d, refs, bases, ground, m["_pose"]["out"])
     ms = d.get("src") or maker_src(d, refs, bases, bundles)
     sm, sol = source_reading(dict(d, src=ms), bundles, m["_pose"]["out"]) if ms else (None, None)
-    got = findings(m, ol)
+    got = findings(m, ol) + player_sees(d, refs, bases, m, ground if space == "exterior" else None)
     pair = paired_with(d, refs, bases)
     k = m["height"] / sm["height"] if sm and sm.get("height") else 1.0
-    kept = [f for f in got if not as_source(f, m, ol, sm, sol, k) and not (pair and f.split()[0] in OUTLINE_KINDS)]
+    # the ground is ours, never the source's: a leaf hanging over our ground (a sill) is ours to cure however the
+    # source stood it on its own; a foot under the ground is the maker's where its entrance buries it
+    ours = ("sill",) if space == "exterior" and ground is not None else ()
+    kept = [f for f in got if f.split()[0] in ours
+            or (not as_source(f, m, ol, sm, sol, k) and not (pair and f.split()[0] in OUTLINE_KINDS))]
     return {"m": m, "ol": ol, "findings": kept, "as_source": [f for f in got if f not in kept], "pair": pair}
 
 
@@ -1169,13 +1234,17 @@ def faults(refs: list[dict], bases: dict, ground=None, bundles: Path | None = No
             for f in got["findings"]:
                 mine.append(f"door {d['id']} ({name} in {space} to {to}): {f}")
             mk = maker_fault(d, refs, bases, bundles)
+            if mk and makers_leaf_narrow(d, refs, bases):
+                mk = None       # the maker's leaf leaves its opening open at the sides: a leaf that fills it is right
             if mk is None and makers_seat(d, refs, bases, bundles):
                 # headroom alone on a maker's door at its maker's seat is the walk's to judge, never work before it
                 mine = [f for f in mine if ": headroom " not in f]
             if mk is None and entrance_seat(d, refs, bases) is not None:
                 # a maker's leaf on its entrance's back wall is read against the inner arch it fills: its head over
-                # the outer arch or eave in front is the entrance's own shape
-                mine = [f for f in mine if not re.search(r": head \d+ above the eave", f)]
+                # the outer arch or eave in front is the entrance's own shape, and the ground brought to the
+                # entrance's foot over the leaf's foot (Black Marsh buries it 50 to 90) is its maker's seat
+                mine = [f for f in mine if not re.search(r": (head \d+ above the eave|ground in its opening|no standing "
+                                                         r"room|sunk: )", f)]
             if mk:
                 mine.append(f"door {d['id']} ({name} in {space} to {to}): {mk}")
         if k:
@@ -1222,6 +1291,20 @@ def entrance_seat(d: dict, refs: list[dict], bases: dict) -> dict | None:
                 and abs(sl["scale"] - float(d.get("scale") or 1)) <= 0.03:
             return r
     return None
+
+
+def makers_leaf_narrow(d: dict, refs: list[dict], bases: dict) -> bool:
+    """Whether the leaf its maker sets in this door's frame, where the maker sets it, stands narrower than the opening
+    by more than NARROW_MAX (King of the Murkmire's mud hut door in its round doorway, 28 narrower): a leaf of the same
+    kind that fills the opening is then the door's own, not a swap."""
+    fr = frame_of(d, refs, bases)
+    sl = source_leaf(fr) if fr else None
+    if sl is None or sl["base"] == d.get("base"):
+        return False
+    cand = dict(d, base=sl["base"], pos=list(sl["pos"]), rot=list(sl["rot"]), scale=sl["scale"])
+    b = with_catalogue([cand], bases)
+    m = measure(cand, [cand] + [r for r in refs if r is not d], b)
+    return bool(m and m.get("open_w") and m["open_w"] - m["width"] > NARROW_MAX)
 
 
 def makers_seat(d: dict, refs: list[dict], bases: dict, bundles: Path | None = None) -> bool:

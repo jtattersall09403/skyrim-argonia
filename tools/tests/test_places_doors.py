@@ -342,7 +342,7 @@ def test_a_leaf_shipped_at_its_frames_origin_fits_by_construction():
     """Karsh-Naal: Skyrim's cage door (MetalCageDoor01) stands at its cage's origin and turn, as Bethesda pairs them
     (125 of the sources' 1,907 doors share their frame's origin: jail doors, Redoran frames, cages); its outline
     against the cage's open bars is never a fault."""
-    _reg("t/cage.nif", ((-150, 0, 0), (0, 8, 260)), ((100, 0, 0), (250, 8, 260)), ((-150, -200, 0), (250, -192, 260)))
+    _reg("t/cage.nif", ((-150, 0, 0), (12, 8, 260)), ((88, 0, 0), (250, 8, 260)), ((-150, -200, 0), (250, -192, 260)))
     bases = dict(BASES, cage={"model": "t/cage.nif", "edid": "MetalCage01"}, cagedoor={"model": "t/narrow.nif", "edid": "MetalCageDoor01"})
     refs = [door("cagedoor"), piece("c1", "cage", "static"), piece("f1", "floor")]
     assert doors.paired_with(refs[0], refs, bases) == "c1"
@@ -877,3 +877,88 @@ def test_a_makers_leaf_on_its_entrances_back_wall_is_read_against_the_inner_arch
     moved = dict(d, pos=[40.0, 0.0, 0.0])          # off its maker's seat: the eave reading stands
     assert doors.entrance_seat(moved, [moved, ent], bases) is None
     assert any("above the eave" in f for f in doors.faults([moved, ent], bases))
+
+
+# ---------- what a player sees at a door, whoever set it so ----------
+
+class _Flat:
+    def __init__(self, z):
+        self.z = z
+
+    def height(self, x, y):
+        return self.z
+
+
+def _entrance(monkeypatch, foot_z):
+    ent = dict(piece("e1", "bigarch", "building"), pos=[0.0, -60.0, 0.0])
+    ring = np.array([[x, y, foot_z] for x in range(-150, 151, 10) for y in (-80, -40)], float)
+    monkeypatch.setattr(doors, "frame_of", lambda d, refs, bases: ent)
+    monkeypatch.setattr(doors, "_pose_pts", lambda r, b: (ring, np.tile([0, 0, 1.0], (len(ring), 1))))
+    return ent
+
+
+def test_an_entrance_standing_over_the_ground_at_its_door_is_seen(monkeypatch):
+    """Helstrom's dwellings: the mud entrance's front ended 52 over the ground, the door standing below it (walk 11174)."""
+    d = dict(door(), door={"to_space": "Inside", "arrival": [0, -150, 0]})
+    _entrance(monkeypatch, 52.0)
+    got = doors.player_sees(d, [d], BASES, {"width": 120}, _Flat(0.0))
+    assert any(f.startswith("foot over the ground") and " 52 " in f for f in got)
+    assert doors.player_sees(d, [d], BASES, {"width": 120}, _Flat(40.0)) == []      # the ground at its foot
+    assert doors.player_sees(d, [d], BASES, {"width": 120}, _Flat(-300.0)) == []    # on a deck or stilts
+
+
+def test_a_leaf_narrower_than_its_opening_is_seen_even_as_its_maker_set_it():
+    """Helstrom's council house: King of the Murkmire's door 28 narrower than its round doorway (walk 11160)."""
+    d = door()
+    got = doors.player_sees(d, [d], BASES, {"width": 106, "open_w": 135}, _Flat(0.0))
+    assert any(f.startswith("narrower than its opening") for f in got)
+    assert doors.player_sees(d, [d], BASES, {"width": 122, "open_w": 134}, _Flat(0.0)) == []
+    assert doors.player_sees(d, [d], BASES, {"width": 106, "open_w": 135}, None) == []    # rooms: read by the walk
+
+
+def test_a_leaf_hanging_over_our_ground_is_never_excused_as_the_sources(monkeypatch):
+    """Helstrom's double door hung 36 over the ground; its source stood it on its own ground (walk 11170)."""
+    monkeypatch.setattr(doors, "below_kind", lambda d, b: None)
+    monkeypatch.setattr(doors, "entered_from", lambda *a, **k: None)
+    monkeypatch.setattr(doors, "measure", lambda *a, **k: {"height": 170, "width": 190, "sill": 36.0,
+                                                           "_pose": {"out": 1.0}})
+    monkeypatch.setattr(doors, "outline", lambda *a, **k: None)
+    monkeypatch.setattr(doors, "own_leaf", lambda *a, **k: None)
+    monkeypatch.setattr(doors, "maker_src", lambda *a, **k: "S:1")
+    monkeypatch.setattr(doors, "source_reading", lambda *a, **k: ({"height": 170, "width": 190, "sill": 36.0}, None))
+    monkeypatch.setattr(doors, "paired_with", lambda *a, **k: "f1")
+    monkeypatch.setattr(doors, "player_sees", lambda *a, **k: [])
+    d = door()
+    assert any(f.startswith("sill 36") for f in doors.read(d, [d], BASES, _Flat(0.0))["findings"])
+    assert doors.read(d, [d], BASES, None, space="Inside")["findings"] == []     # a room's floor is the source's
+
+
+def test_the_ground_over_a_makers_leaf_on_its_entrances_back_wall_is_its_seat(monkeypatch):
+    """Black Marsh buries its house door's foot 50 to 90 under the dwelling entrance's edge: with our ground brought to
+    that edge, the ground in its opening and before it is the maker's seat (Helstrom's Zeexa-Num hut, walk 11174)."""
+    d = door()
+    monkeypatch.setattr(doors, "read", lambda *a, **k: {"findings": [
+        "ground in its opening: the ground rises 48 up the leaf (across its foot)",
+        "no standing room before it: the ground rises 45 where one stands before it",
+        "sunk: its foot 48 under the floor it is entered from (limit 24)", "proud of its wall: its face 40 out"]})
+    monkeypatch.setattr(doors, "maker_fault", lambda *a, **k: None)
+    monkeypatch.setattr(doors, "makers_seat", lambda *a, **k: True)
+    monkeypatch.setattr(doors, "empty_frames", lambda *a, **k: [])
+    monkeypatch.setattr(doors, "with_catalogue", lambda refs, bases: bases)
+    from tools.places.look import piecekeep
+    monkeypatch.setattr(piecekeep, "ON", [False])
+    monkeypatch.setattr(doors, "entrance_seat", lambda *a, **k: {"id": "e1"})
+    got = doors.faults([d], BASES)
+    assert len(got) == 1 and "proud" in got[0]
+    monkeypatch.setattr(doors, "entrance_seat", lambda *a, **k: None)
+    assert len(doors.faults([d], BASES)) == 4
+
+
+def test_a_leaf_that_fills_an_opening_its_makers_leaf_leaves_open_is_the_doors_own(monkeypatch):
+    d = dict(door(), base="wide")
+    monkeypatch.setattr(doors, "frame_of", lambda *a, **k: {"id": "f1"})
+    monkeypatch.setattr(doors, "source_leaf", lambda f, ps=None: {"base": "narrow", "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1.0})
+    monkeypatch.setattr(doors, "measure", lambda c, *a, **k: {"width": 106, "open_w": 135})
+    assert doors.makers_leaf_narrow(d, [d], BASES)
+    monkeypatch.setattr(doors, "measure", lambda c, *a, **k: {"width": 122, "open_w": 134})
+    assert not doors.makers_leaf_narrow(d, [d], BASES)
