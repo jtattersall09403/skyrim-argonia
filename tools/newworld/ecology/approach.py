@@ -62,6 +62,7 @@ def measures(path: Path | None = None) -> dict:
     return {"rings": {float(r): (math.ceil(v["wild_calm"][r]["median"]), math.ceil(v["critters"][r]["median"]))
                       for r in v["wild_calm"]},
             "nearest_calm_m": v["nearest_calm_m"]["median"],
+            "nearest_critter_m": (v.get("nearest_critter_m") or {}).get("median"),
             "nearest_hostile_m": v["nearest_hostile_m"]["median"],
             "road_calm": v["road_calm_a_cell"]["median"], "road_critters": v["road_critters_a_cell"]["median"],
             "ratio": {float(r): (v["ratio_calm"][r]["median"], v["ratio_critters"][r]["median"]) for r in v["ratio_calm"]},
@@ -641,3 +642,50 @@ def walk_faults(name: str, places: Path = PLACES, plugin: Path | None = None, vi
     return [f"{len(far)} of {len(walks)} points of its walks have no calm animal or day critter within "
             f"{m['nearest_calm_m']:g} m (Skyrim's median round its villages), first at {far[0][0]:.0f},{far[0][1]:.0f}: "
             f"set the region's calm kinds beside those walks (place-dressing)"]
+
+
+def day_spawners(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None,
+                 box: tuple | None = None) -> list:
+    """(x, y) of every day critter spawner of Skyrim's own near a place: the world's ecology rows (never a night-only
+    row) and the place's own exterior rows of Skyrim's measured spawners (never a NocturnalOnly one)."""
+    d = Path(plugin or P.PLUGIN) / "ecology"
+    inside = (lambda x, y: box[0] <= x <= box[1] and box[2] <= y <= box[3]) if box else (lambda x, y: True)
+    out = []
+    for f in sorted((d / "critters").glob("cy*.jsonl")):
+        for ln in f.read_text().splitlines():
+            if ln:
+                o = json.loads(ln)
+                if inside(o["x"], o["y"]) and o.get("time") != "night" and str(o.get("base", "")).startswith("Skyrim.esm:") \
+                        and "nocturnal" not in str(o.get("base", "")).lower():
+                    out.append((o["x"], o["y"]))
+    f = places / name / "spaces/exterior/refs.jsonl"
+    rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
+    kinds = critter_bases(villages)
+    from tools.places.draft import io
+    eds = io.catalogue_bases({r["base"] for r in rows if r.get("base") in kinds})
+    out += [(r["pos"][0], r["pos"][1]) for r in rows if r.get("base") in kinds and r.get("pos")
+            and "nocturnal" not in ((eds.get(r["base"]) or {}).get("edid") or "").lower()]
+    return out
+
+
+def critter_way_faults(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list[str]:
+    """Each way in of a built place (its arrival, then each threshold) has a day critter spawner of Skyrim's own within
+    Skyrim's median nearest critter spawner round its villages (20.5 m), the place's own rows counting. The calm-animal
+    rule alone passes a way in whose only life is a deer 70 m off, so a player arrives to no bees or birds."""
+    d = Path(plugin or P.PLUGIN) / "ecology"
+    if not (d / "actors.json").exists() or not (places / name / "arrival.json").exists() or not Path(villages or VILLAGES).exists():
+        return []
+    m = measures(villages)
+    if not m.get("nearest_critter_m"):
+        return []
+    reach = m["nearest_critter_m"] * U
+    pts, _ = ways(name, places)
+    xs, ys = [x for x, _ in pts], [y for _, y in pts]
+    crit = day_spawners(name, places, plugin, villages, (min(xs) - reach, max(xs) + reach, min(ys) - reach, max(ys) + reach))
+    out = []
+    for i, (x, y) in enumerate(pts):
+        if not any(math.hypot(x - a, y - b) <= reach for a, b in crit):
+            what = "its arrival" if i == 0 else f"its way in at {x:.0f},{y:.0f}"
+            out.append(f"no day critter spawner within {m['nearest_critter_m']:g} m of {what} (Skyrim's median round its "
+                       f"villages; night torchbugs do not count): set one of the region's day kinds there (place-dressing)")
+    return out

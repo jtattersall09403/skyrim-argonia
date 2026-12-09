@@ -1892,7 +1892,8 @@ def check_wildlife(ctx) -> list[str]:
         NOTES.append(f"wildlife: waiting for the ecology-patch stage to lay {pdir.name}'s ways in "
                      f"(tools/newworld/rebuild.sh run --patch ecology-patch); not judged on an older world file")
         return out
-    return out + approach.way_faults(pdir.name, pdir.parent, eco) + approach.walk_faults(pdir.name, pdir.parent, eco)
+    return out + approach.way_faults(pdir.name, pdir.parent, eco) + approach.walk_faults(pdir.name, pdir.parent, eco) \
+        + approach.critter_way_faults(pdir.name, pdir.parent, eco)
 
 
 def rain_faults(ctx) -> list[str]:
