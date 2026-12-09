@@ -1,0 +1,175 @@
+{
+ "save_id": "agent-20261209T002921",
+ "place_id": "helstrom",
+ "name": "Helstrom: five facing pieces out of furniture",
+ "at": "2026-12-09T00:29:21Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "LevyPost",
+   "id": "helstrom.FACEWLPVYPOST007",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEWLPVYPOST007",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     9717.94,
+     -6100.69,
+     6117.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T00:29:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "LevyPost",
+   "id": "helstrom.FACEWLPVYPOST024",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEWLPVYPOST024",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     9740.57,
+     -6081.44,
+     6135.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-09T00:29:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.12",
+   "id": "helstrom.FACEW12D02",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEW12D02",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "static",
+    "pos": [
+     7045.0,
+     -5222.0,
+     5813.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing the plaster right of the door, its edge at the door's jamb"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-09T00:29:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "XeechLeelWardensQuarters",
+   "id": "helstrom.FACEWWQARTERS002",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEWWQARTERS002",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7713.7,
+     -5229.56,
+     6059.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-09T00:29:21Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "XeechLeelWardensQuarters",
+   "id": "helstrom.FACEWWQD02",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEWWQD02",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "static",
+    "pos": [
+     7045.0,
+     -5222.0,
+     5813.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing the plaster right of the door, its edge at the door's jamb"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-09T00:29:21Z"
+  }
+ ]
+}
