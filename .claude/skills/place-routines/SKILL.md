@@ -161,6 +161,10 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
 - No more than three people share one outdoor wander spot. The rest go to the place's other spots: its idle markers
   (each with the thing it plays at), seats, stations and fires, inside the footprint; with none free, to their own
   pitch. More spots are made by `place-dressing`, never by raising the cap.
+- A furniture or marker seats one body: the one a person works at is theirs for their working hours. Someone who
+  visits them there (a meal brought, a word at the kneel) has a stop centred beside it, a `pos` a metre or two off
+  with a small radius or an idle marker of its own, never the worker's furniture itself, or the two are drawn inside
+  each other; `draft check` names a wander, meal or visit stop on furniture another works at in the same hours.
 - `python -m tools.places.life check <place>` reports every rule's faults; `draft check` fails on all but the floors of idle
   markers and seats, which `place-dressing` meets by hand before hand-over (`place-check` runs `life check`). A
   finding seen to be right as built (a guest mat the record promises in a house) is accepted by a `life` row of
