@@ -51,8 +51,9 @@ then figure out if any of that is not being done or been done properly, or has o
 partially, and sort it out"): look back over the last three hours, or to the start of the walk session in progress
 if that is longer, and list every thing that showed how work should be done: each fault a walk reopened or found,
 each cure that joined main (`git log origin/main --since=<then>` with its `Cures:`, `Guard:` and `Skill:` lines),
-each red of the shared test, each ruling and each remark of the owner's in the chat or on an issue about how a
-thing should be (rows of docs/rulings-index.jsonl by date, and his messages since), and each order you sent a
+each red of the shared test, each fault of a walker's own handling (a false reopening, a probe its own handling
+caused, found by anyone; owned by place-walk), each ruling and each remark of the owner's in the chat or on an issue
+about how a thing should be (rows of docs/rulings-index.jsonl by date, and his messages since), and each order you sent a
 lane. For each, say the general shape a follower of the skills would need (the kind of mistake, not the instance)
 and which skill owns the step where it is first prevented; then open that skill and read the passage: is the shape
 there, whole, as clean recipe, agreeing with the rest of the skill and with his rulings, nothing that was in the

@@ -9,7 +9,9 @@ down what it found. This page is the recipe. The owner's ruling behind it is in
 
 - No route is scripted. The walker decides where to go next from what it sees, one action at a time.
 - No verdict is automatic. A capture or a state line never passes an item by itself. The walker looks at the
-  capture and judges the item.
+  capture and judges the item, doubting its own handling first (a console move, a console hour, a person held still,
+  a console start): it tries another vantage or another way of reaching the state before recording a fault, as
+  place-walk's "The walker's judgement at each step" says.
 - The game state is read only for what the eye cannot see: a door's lock, who owns a thing or a room, the music
   that is playing, the hour and the place.
 - The walker keeps one game running through a session where it can and moves by the console's `coc` and the

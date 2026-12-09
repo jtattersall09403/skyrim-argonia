@@ -19,6 +19,47 @@ waits on a reader: readers work while it walks the next place. The closing steps
 tickets) come once, when every card is confirmed done, never in front of an update. The recipe for driving the game by
 hand, its rules and its tools is [agent-walks](../../../docs/design/agent-walks.md), read whole before a walk.
 
+## The walker's judgement at each step
+
+The walk is the walker's reasoning, step by step, never a route followed on rails. At each step it asks what it is
+looking at and whether the look is fair, and it acts on the answer at once, in the game, without handing back.
+
+Before a thing is recorded as a fault, the walker doubts the look:
+
+- Is the subject in frame, whole, with what it rests on? Is the camera inside something, clipped by a wall or a
+  roof, or pressed against the player?
+- Is it standing where a player stands, on the floor or the ground the player walks, and did it arrive as a player
+  arrives?
+- Did its own handling set the state it is judging: a console move, a console hour, a person held still, a quest or
+  a scene started by console?
+
+Then it tries another way: another vantage (another side, nearer, lower, from above), another way in (by the door,
+the last steps walked), another way of reaching the state (waiting instead of setting the hour, the person's AI on,
+another person of the same kind, the quest started as a player starts it, a second try once the game's scripts have
+caught up). A fault is recorded only when it survives those tries, and its row says what was tried. Something that
+seems not to have worked is first suspected of being the walker's own doing, tested live, and either cleared or
+recorded; only what needs another agent's change goes back to the lead.
+
+The shapes this takes, each found on a walk:
+
+- A console move can land where no player stands. A move onto a door's ref puts the player outside the room's
+  walls, where the walls read bare and the room empty: a room is entered by its door, its arrival or `look <place>
+  in <room> stand <thing>`, and the last steps walked.
+- A person held still by console (AI off, `tai`) stays put but speaks no picked line: a person is spoken to with his
+  AI on, where his routine has him.
+- A state that a routine or an arrival makes (a shop's door open by day, a keeper at the counter) may differ when the
+  hour is set by console from when it is reached by waiting; where it reads wrong, the walker tries the other way
+  before recording it, and records it when it is wrong both ways.
+- What scripts drive (a quest stage, a scene, a spawner, a service, a door a script unlocks) can lag while the game's
+  scripts are backed up: the walker waits by play and tries again before judging.
+- A quest or a scene started by console is not one started by play: aliases a console start leaves empty, or a
+  hearing judged from a console arrival that never crossed its start, are the start's doing until the quest is
+  started, or the scene's start crossed, as a player does it.
+
+Two tools back this up, second to the walker's own doubt and never in its place: `walklist seen|reopen` refuses a
+still whose stand is on none of a room's floor, and `python3 -m tools.ingame.walklist papyrus` reads the tail of the
+game's script log for a backlog.
+
 ## Talk is not walked
 
 A walk never hears a place's people to judge their lines. Each dialogue shape (a greeting, a topic, a pool, a
@@ -42,19 +83,6 @@ mesh and the collision floor under it:
 - A place agent changes a door, a stair or a way for reach only when the measurement shows no route; a route that
   exists is left as it stands, and the walker is shown it.
 - `hand.sh --help` prints the rule.
-
-## Arriving in a room, speaking to a person, and anything a script drives
-
-- A room is entered by its door: the stand inside is the door's own arrival or `look <place> in <room> stand
-  <thing>`, reached by `coc` into the room's cell and the last steps by play. A console move onto a door
-  (`moveto` to its ref) lands outside the room's walls, where the walls read bare and the room reads empty;
-  `walklist seen|reopen` refuses a still whose stand is on none of the room's floor.
-- A person is spoken to with his AI on, where he stands: a console move only brings the walker beside him. With
-  his AI off (`tai`) he stays put, but a topic picked from him plays no line and nothing the line does happens; turn
-  his AI on before talking to him.
-- Anything a script drives (a quest stage, a scene, a spawner, a service, a door a script unlocks) is judged only
-  after `python3 -m tools.ingame.walklist papyrus` says no script backlog: a script still waiting has not acted
-  yet, so the walker waits by play and reads it again before judging.
 
 ## A block on the way
 
@@ -222,10 +250,9 @@ and tables.
 
 ## Faults back to the place
 
-A fault is opened only when a second angle agrees with the first; a thing that shows wrong from one stand alone is
-looked at again from another before it becomes a row, and is dropped if the other angle shows it right. A stand is
-in open air on walked ground: a still that shows the backs of a door or of wall planks, dark slats or rods with
-nothing round them, was taken from inside a wall; the stand is moved (`look <place> stand --for <thing>`, then
+A fault is opened only once the walker's doubt (The walker's judgement at each step) has been worked through and a
+second angle agrees with the first. A still that shows the backs of a door or of wall planks, dark slats or rods
+with nothing round them, was taken from inside a wall; the stand is moved (`look <place> stand --for <thing>`, then
 `faults more`) and the thing judged again from there.
 
 A walk checks whether the work it walks was done properly: each owed row is seen from its stands and closed or reopened, and every fault of that work, blocking or not, reopens the card it came from, never a new one. A new row is added only for something very clearly broken: it stops a player going on, or is plainly visually broken (a door not attached to its building, a thing sunk in the ground or hovering, people clipping through each other or walking through walls, an obvious artefact such as grey planes blocking the screen), and belongs to no older work; where it belongs to older work, that work is reopened. Anything else the walker sees is left unrecorded.
