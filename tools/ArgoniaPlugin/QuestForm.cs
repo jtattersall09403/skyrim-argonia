@@ -1115,6 +1115,11 @@ static class QuestForm
         if (r.Created) throw c.No(what, $"{r.Id}: a thing made in a container or a pocket has no reference to {(hasLock ? "lock" : "own")}");
         var o = Overrides.Placed(c.Mod, r.Placed) as PlacedObject ?? throw c.No(what, $"{r.Id}: only a placed object takes a {what}");
         var before = c.Placed.TryGetValue(r.Placed, out var src) ? src.rec as IPlacedObjectGetter : null;
+        // a reference a quest locks or gives an owner is persistent in its own record, as Skyrim's quest doors and chests
+        // are: one temporary in its place and made persistent only by our override loses the override's lock when its
+        // cell or a save is loaded again (Sesk's cage, MN04: locked on a new game, unlocked after a load)
+        if (before != null && (before.MajorRecordFlagsRaw & 0x400) == 0)
+            throw c.No(what, $"{r.Id}: its reference is temporary in its own place; make it persistent there (its row's flags: persistent), so its {what} holds through a load");
         if (hasLock)
         {
             if (r.Kind == "thing" ? !IsContainer(c.Mods.Append(c.Mod), r.Base) : r.Kind != "door") throw c.No("lock", $"{r.Id}: only a door or a container is locked");
@@ -2285,7 +2290,10 @@ static class QuestForm
         var wait = new LocationTarget(); wait.Link.SetTo(r.Placed);
         ((PackageDataLocation)p.Data[8]).Location = new LocationTargetRadius { Target = wait, Radius = 150 };
         ((PackageDataLocation)p.Data[62]).Location.Radius = (uint)reach;   // the player within reach of the package start greets
-        ((PackageDataLocation)p.Data[75]).Location.Radius = held ? 0u : 300;   // he walks up to 300 from the player; a held person stays put
+        // input 75 is the template's "Forcegreet Distance": how near the player he walks before he speaks (300); a held
+        // person speaks from where she stands, so hers is the reach that sets the greeting off: she is already that near
+        // (0 here walked her right up to the player, out of a cage that was unlocked: Sesk, MN04 15)
+        ((PackageDataLocation)p.Data[75]).Location.Radius = held ? (uint)reach : 300;
         c.Mod.Packages.Add(p);
         r.A.PackageData.Add(p.ToLink());
         // the opening holds while the force-greet is his current package (Bethesda's GetIsCurrentPackage on 0DD039, 0996DB)

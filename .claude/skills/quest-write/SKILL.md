@@ -236,7 +236,7 @@ general.md's table of dramatic jobs, not scripted.
       turns on the player by his own line (`speaker_hostile`).
     - **A captive** is `held: true` in a cage or bonds: she stays on her spot through any fight. Her cage is Skyrim's
       named cage door with the cage's own frame (so the Open prompt shows), set on the ground with its door in its own
-      doorway at the cage's origin and turn, and its lock always has a key, which the record names and places on the person who carries it (with no key she opens it herself; the builder refuses a keyless cage lock). A captive the player frees carries `freed: {stage, to}`: from that stage she walks out by the cage door
+      doorway at the cage's origin and turn, and its lock always has a key, which the record names and places on the person who carries it (with no key she opens it herself; the builder refuses a keyless cage lock). The cage door is persistent in its own place (its row's flags: persistent), so the lock the quest gives it holds through a load or a cell's reload; the builder refuses a lock on a reference that is temporary there. She speaks first from where she stands, never walking up to the player. A captive the player frees carries `freed: {stage, to}`: from that stage she walks out by the cage door
       to `to`, a marker past the place's edge, and the ending switches her off. The walk must be a person's: the
       walking mesh through the cage's doorway as wide as the gap between its bars (a walk zone through the doorway,
       place-streets), never a thin bridge; the builder refuses a freed walk through a gap narrower than a person.

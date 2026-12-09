@@ -247,6 +247,13 @@ static class QuestFormRead
                         if (b.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData)
                             || b.AIData.Aggression != Aggression.Unaggressive || b.AIData.Assistance != Assistance.HelpsNobody)
                             throw No($"{a.Name} is held but would join a fight (aggression {b.AIData.Aggression}, assistance {b.AIData.Assistance}): her captors' fight would keep her in combat, unable to talk");
+                        // and speaks first from where she stands: each force-greet of her alias greets from its trigger's
+                        // reach (the template's Forcegreet Distance, input 75, at least input 62's radius), never walking
+                        // up to the player and out of a cage
+                        foreach (var fg in a.PackageData.Select(x => c.Recs.GetValueOrDefault(x.FormKey) as IPackageGetter).OfType<IPackageGetter>())
+                            if (fg.Data.TryGetValue(75, out var gd) && gd is IPackageDataLocationGetter gl && fg.Data.TryGetValue(62, out var trd) && trd is IPackageDataLocationGetter tl
+                                && gl.Location.Radius < tl.Location.Radius)
+                                throw No($"{a.Name} is held but her force-greet {fg.EditorID} walks her to within {gl.Location.Radius} of the player, out of her cage (Forcegreet Distance below its trigger's {tl.Location.Radius})");
                         j["held"] = true;
                     }
                     bas = new JsonObject { ["kind"] = "template_person", ["id"] = b.Template.FormKey.ToString() };
