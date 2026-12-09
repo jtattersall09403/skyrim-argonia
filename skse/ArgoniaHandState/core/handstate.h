@@ -5,6 +5,7 @@
 #include <cmath>
 #include <cstdio>
 #include <optional>
+#include <cctype>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -23,7 +24,22 @@ struct Command {
   std::optional<double> hour;
   bool drop = false;
   std::string view, ref;
+  // a start state read back: these quests' stages (editor ids) and the player's count of these items (form ids, hex)
+  std::vector<std::string> stages, items, avs;
 };
+
+inline std::vector<std::string> names(const std::string& s, bool hex) {
+  std::vector<std::string> out;
+  std::stringstream in(s);
+  std::string tok;
+  while (std::getline(in, tok, ',')) {
+    if (tok.empty() || tok.size() > (hex ? 8u : 120u)) return {};
+    for (char ch : tok)
+      if (hex ? !std::isxdigit((unsigned char)ch) : !(std::isalnum((unsigned char)ch) || ch == '_')) return {};
+    out.push_back(tok);
+  }
+  return out;
+}
 
 inline std::vector<double> numbers(const std::string& s) {
   std::vector<double> out;
@@ -54,6 +70,9 @@ inline std::optional<Command> parse(const std::string& text) {
       try { c.hour = std::stod(v); } catch (...) { return std::nullopt; }
       if (*c.hour < 0 || *c.hour >= 24) return std::nullopt;
     }
+    else if (k == "stages") { c.stages = names(v, false); if (c.stages.empty()) return std::nullopt; }
+    else if (k == "items") { c.items = names(v, true); if (c.items.empty()) return std::nullopt; }
+    else if (k == "avs") { c.avs = names(v, false); if (c.avs.empty()) return std::nullopt; }
     else if (k == "ref") {
       if (v != "selected" && (v.empty() || v.size() > 8 || v.find_first_not_of("0123456789abcdefABCDEF") != std::string::npos))
         return std::nullopt;
@@ -138,7 +157,16 @@ struct Sample {
     bool enabled = true;
   };
   std::vector<Spawner> spawners;
+  // what a start state's read-back asked for: each quest's current stage (-1: no such quest) and each item's count
+  std::vector<std::pair<std::string, int>> stages, items, avs;   // avs: the player's actor values, whole numbers
 };
+
+inline std::string pairs_json(const std::vector<std::pair<std::string, int>>& ps) {
+  std::string o = "{";
+  for (std::size_t i = 0; i < ps.size(); ++i)
+    o += (i ? "," : "") + std::string("\"") + ps[i].first + "\":" + std::to_string(ps[i].second);
+  return o + "}";
+}
 
 constexpr double SPAWNER_RANGE = 6300.0;   // 90 m (70 units a metre): the wildlife reading judges 80 m
 constexpr std::size_t SPAWNER_CAP = 512;
@@ -244,7 +272,8 @@ inline std::string json(const Sample& s, bool settled) {
            "{\"ref\":\"" + esc(s.pointer) + "\",\"base\":\"" + esc(s.pointer_base) + "\"" +
            (s.pointer_picked ? std::string(",\"picked\":true") : std::string()) + "}") +
          ",\"crosshair\":" + (s.crosshair.empty() ? std::string("null") : "\"" + esc(s.crosshair) + "\"") +
-         ",\"people\":" + people_json(s.people) + ",\"spawners\":" + spawners_json(s.spawners) + "}";
+         ",\"people\":" + people_json(s.people) + ",\"spawners\":" + spawners_json(s.spawners) +
+         ",\"stages\":" + pairs_json(s.stages) + ",\"items\":" + pairs_json(s.items) + ",\"avs\":" + pairs_json(s.avs) + "}";
 }
 
 }  // namespace argonia::handstate

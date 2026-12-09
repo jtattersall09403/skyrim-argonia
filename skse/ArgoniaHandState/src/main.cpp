@@ -29,6 +29,7 @@ RE::ObjectRefHandle pointed;   // what the crosshair rests on (SKSE's crosshair 
 int tick = 0;
 std::vector<Sample::Person> people;   // the last people reading, kept between readings
 std::vector<Sample::Spawner> spawners;   // the last spawner reading
+std::vector<std::string> askStages, askItems, askAvs;   // a start state's read-back: asked once, read on every tick after
 
 struct Crosshair : RE::BSTEventSink<SKSE::CrosshairRefEvent> {
   RE::BSEventNotifyControl ProcessEvent(const SKSE::CrosshairRefEvent* e,
@@ -200,6 +201,9 @@ void Apply(const Command& c) {
   if (c.hour)
     if (auto* cal = RE::Calendar::GetSingleton(); cal && cal->gameHour) cal->gameHour->value = (float)*c.hour;
   if (c.edits) ApplyEdits();
+  if (!c.stages.empty()) askStages = c.stages;
+  if (!c.items.empty()) askItems = c.items;
+  if (!c.avs.empty()) askAvs = c.avs;
   if (!c.ref.empty()) {
     query = c.ref; queryId = 0;
     if (c.ref == "selected") { if (auto r = RE::Console::GetSelectedRef()) queryId = r->GetFormID(); }
@@ -282,6 +286,23 @@ void Tick() {
     if (cr->GetBaseObject()->GetActivateText(cr.get(), text) && text.c_str()) s.crosshair = text.c_str();
   }
   if (tick++ % 8 == 0) { people = People(p); spawners = Spawners(p); }   // every two seconds
+  for (auto& e : askStages) {
+    auto* q = RE::TESForm::LookupByEditorID<RE::TESQuest>(e);
+    s.stages.emplace_back(e, q ? (int)q->GetCurrentStageID() : -1);
+  }
+  if (!askItems.empty()) {
+    auto counts = p->GetInventoryCounts();
+    for (auto& h : askItems) {
+      auto* f = RE::TESForm::LookupByID<RE::TESBoundObject>((RE::FormID)std::stoul(h, nullptr, 16));
+      auto it = f ? counts.find(f) : counts.end();
+      s.items.emplace_back(h, !f ? -1 : it == counts.end() ? 0 : (int)it->second);
+    }
+  }
+  if (auto* avl = RE::ActorValueList::GetSingleton())
+    for (auto& n : askAvs) {
+      auto av = avl->LookupActorValueByName(n);
+      s.avs.emplace_back(n, av == RE::ActorValue::kNone ? -1 : (int)p->AsActorValueOwner()->GetActorValue(av));
+    }
   s.people = people;
   s.spawners = spawners;
   s.done = applied;

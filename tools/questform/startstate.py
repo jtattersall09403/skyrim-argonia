@@ -3,6 +3,9 @@ stage that starts it and give the player what it expects him to hold.
 
     python3 -m tools.questform.startstate <quest id or code> [--forms DIR]    (default out/questform-nw)
     python3 -m tools.questform.startstate --check     every price a quest asks against the gold the quests give
+    python3 -m tools.questform.startstate <quest> --apply   typed into the running new game and read back: every stage,
+                                                     item and value set must show (a line not taken is typed once more;
+                                                     exit 1 naming any still not taken)
 
 The quests it waits on are walked back from its start (`quest_stage`) or its first triggers on another quest's stage,
 each brought to that stage in order with `setstage`, which also runs that stage's own results (the next quest
@@ -199,6 +202,80 @@ def syntax_faults(lines_: list[str]) -> list[str]:
     return out
 
 
+SET = re.compile(r"^setstage (\S+) (\d+)$", re.I)
+ADD = re.compile(r"^player\.additem (\S+) (\d+)$", re.I)
+MOD = re.compile(r"^player\.modav (\S+) (-?\d+)$", re.I)
+ITEM_ID = {"f": "0000000F", "a": "0000000A"}   # Gold001 and Lockpick, as the console's short ids give them
+
+
+def expected(lines_: list[str]) -> tuple[dict[str, int], dict[str, int], dict[str, int]]:
+    """What the lines set: each quest's stage (at least it), each item's count added, each actor value's change."""
+    st, it, av = {}, {}, {}
+    for ln in lines_:
+        if m := SET.match(ln):
+            st[m[1]] = max(st.get(m[1], 0), int(m[2]))
+        elif m := ADD.match(ln):
+            k = ITEM_ID.get(m[1].lower(), m[1].upper().zfill(8))
+            it[k] = it.get(k, 0) + int(m[2])
+        elif m := MOD.match(ln):
+            av[m[1]] = av.get(m[1], 0) + int(m[2])
+    return st, it, av
+
+
+def missed(lines_: list[str], before: dict, after: dict) -> list[str]:
+    """The lines whose effect the game does not show: a stage below the one set, an item count not grown by what was
+    added, an actor value not moved by its change. `before`/`after`: the hand state's read-back ({stages, items, avs})."""
+    st, it, av = expected(lines_)
+    out = []
+    for ln in lines_:
+        if (m := SET.match(ln)) and (after.get("stages") or {}).get(m[1], -1) < int(m[2]):
+            out.append(ln)
+        elif m := ADD.match(ln):
+            k = ITEM_ID.get(m[1].lower(), m[1].upper().zfill(8))
+            if (after.get("items") or {}).get(k, -1) - max((before.get("items") or {}).get(k, 0), 0) < it[k]:
+                out.append(ln)
+        elif m := MOD.match(ln):
+            if (after.get("avs") or {}).get(m[1], -1) - (before.get("avs") or {}).get(m[1], 0) < av[m[1]]:
+                out.append(ln)
+    return out
+
+
+def _hand(label: str, args: list[str], run) -> dict:
+    """One hand.sh call; the game's state line it wrote beside its still."""
+    out = run(["tools/ingame/hand.sh", label, *args])
+    still = (out or "").strip().splitlines()[-1] if out else ""
+    try:
+        return json.loads(Path(still).with_suffix(".json").read_text()).get("state") or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def apply(lines_: list[str], run=None) -> list[str]:
+    """The start state typed into the game line by line, then read back (ArgoniaHandState's stages, items and actor
+    values); a line whose effect does not show is typed once more, and the lines still not taken are returned. A mod's
+    window taking the typing cuts a line silently: nothing is used until the read-back is whole."""
+    import subprocess
+    run = run or (lambda cmd: subprocess.run(cmd, cwd=Path(__file__).resolve().parents[2], capture_output=True,
+                                             text=True).stdout)
+    st, it, av = expected(lines_)
+    ask = "|".join(x for x in (st and "stages=" + ",".join(st), it and "items=" + ",".join(it),
+                               av and "avs=" + ",".join(av)) if x)
+    before = _hand("startstate-before", ["-Cmd", ask, "-Wait"], run) if ask else {}
+    for n, ln in enumerate(lines_):
+        run(["tools/ingame/hand.sh", f"startstate-{n}", "-Console", ln])
+    after = _hand("startstate-after", ["-Cmd", ask, "-Wait"], run) if ask else {}
+    if ask and "stages" not in after:
+        raise SystemExit("startstate: the hand plugin on the play machine reads no stages back yet (it comes with the "
+                         "next update): check each setstage with `getstage` in the console before walking")
+    bad = missed(lines_, before, after)
+    if bad:
+        for n, ln in enumerate(bad):
+            run(["tools/ingame/hand.sh", f"startstate-again-{n}", "-Console", ln])
+        after = _hand("startstate-again", ["-Cmd", ask, "-Wait"], run)
+        bad = missed(lines_, before, after)
+    return bad
+
+
 def resolve(name: str, by: dict) -> str:
     if name in by:
         return name
@@ -213,6 +290,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("quest", nargs="?")
     ap.add_argument("--forms", default="out/questform-nw")
     ap.add_argument("--check", action="store_true", help="every quest's prices against the gold the quests give")
+    ap.add_argument("--apply", action="store_true", help="type the lines into the running game (a new game) by hand.sh, "
+                    "read back every stage, item and value set, type a line not taken once more; exit 1 naming any "
+                    "line still not taken")
     o = ap.parse_args(argv)
     by = load(Path(o.forms))
     order = load_order()
@@ -239,8 +319,16 @@ def main(argv: list[str]) -> int:
     print(f"# {q}: a new game, then")
     if order is None:
         raise SystemExit("startstate: no load order of the game (~/.argonia/state/loadorder.json): the update writes it")
-    for ln in console(lines(q, by), order):
+    typed = console(lines(q, by), order)
+    for ln in typed:
         print(ln)
+    if o.apply:
+        bad = apply(typed)
+        if bad:
+            print("START STATE NOT WHOLE: the game does not show these lines taken, even typed twice: " + "; ".join(bad)
+                  + ". Do not walk the quest from it: start a new game and apply it again.")
+            return 1
+        print("start state read back whole: every stage, item and value set shows in the game")
     nxt = next_quests(q, by)
     print("# the walk ends once " + (", ".join(nxt) + " is seen started" if nxt else "its ending is reached"))
     return 0

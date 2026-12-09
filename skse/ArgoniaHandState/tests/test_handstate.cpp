@@ -17,6 +17,19 @@ int main() {
   assert(parse("id=3\nref=selected\n")->ref == "selected");
   assert(!parse("id=3\nhour=24\n") && !parse("id=3\nref=xyz\n") && !parse("id=3\nref=123456789\n"));
 
+  // a start state read back: quests by editor id, items by form id
+  auto r = parse("id=5\nstages=ARG_MN02,ARG_MN04\nitems=0000000F\navs=OneHanded\n");
+  assert(r->avs.size() == 1 && r->avs[0] == "OneHanded");
+  assert(r && r->stages.size() == 2 && r->stages[0] == "ARG_MN02" && r->items[0] == "0000000F");
+  assert(!parse("id=5\nstages=ARG MN02\n") && !parse("id=5\nitems=xyz\n") && !parse("id=5\nstages=\n"));
+  {
+    Sample st;
+    st.stages = {{"ARG_MN02", 90}};
+    st.items = {{"0000000F", 120}};
+    auto j = json(st, true);
+    assert(j.find("\"stages\":{\"ARG_MN02\":90}") != std::string::npos && j.find("\"items\":{\"0000000F\":120}") != std::string::npos);
+  }
+
   assert(parse("id=4\nedits=1\n")->edits);
   auto e = parse_edit("set 1B014F93 7300 -3810 5901 0 0 1.5708 1\r");
   assert(e && e->op == "set" && e->form == 0x1B014F93 && e->v[2] == 5901 && e->v[6] == 1);
@@ -52,7 +65,7 @@ int main() {
   assert(j.find("\"lock_level\":4") != std::string::npos && j.find("\"owner\":\"Hulzeeth 1B028092\"") != std::string::npos);
   assert(j.back() == '}');
   Sample q;
-  assert(json(q, true).find("\"pointer\":null,\"crosshair\":null,\"people\":[],\"spawners\":[]}") != std::string::npos);
+  assert(json(q, true).find("\"pointer\":null,\"crosshair\":null,\"people\":[],\"spawners\":[],\"stages\":{},\"items\":{},\"avs\":{}}") != std::string::npos);
   {
     auto w = q;   // the prompt under the crosshair, and the days passed so a 24-hour wait shows
     w.crosshair = "Open\nThe Feather Exchange"; w.days = 3.5;
@@ -82,7 +95,7 @@ int main() {
   w.people = {ox}; w.spawners = {sp};
   auto wj = json(w, true);
   assert(wj.find("\"base\":\"ANW_Eco_Trike_D1 0A012345\",\"race\":\"\",\"aggression\":0,\"confidence\":0,\"targets_player\":false,\"killer\":\"\",") != std::string::npos);
-  assert(wj.find("\"spawners\":[{\"id\":\"0AF00002\",\"base\":\"critterSpawnFirefly24x7 000A3A5F\",\"pos\":[0,0,0],\"enabled\":false}]}") != std::string::npos);
+  assert(wj.find("\"spawners\":[{\"id\":\"0AF00002\",\"base\":\"critterSpawnFirefly24x7 000A3A5F\",\"pos\":[0,0,0],\"enabled\":false}],\"stages\":{},\"items\":{},\"avs\":{}}") != std::string::npos);
   std::puts("handstate ok");
   return 0;
 }

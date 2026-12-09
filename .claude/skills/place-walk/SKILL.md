@@ -153,7 +153,10 @@ The play machine is started for a full update and then one session that checks e
 `python3 -m tools.ingame.walklist` prints the session's list: every card whose fix is in the game files the machine
 holds (cured fault rows, owner items, asks, a place's talk, quests), each with where to stand and what to look for.
 Its order is a suggestion: every card that needs a fresh new game first, together, in one new game; then place by
-place; then each quest whole, start to end, from its own console start state. The walker changes the order as it
+place; then each quest whole, start to end, from its own console start state, laid on a new game with
+`python3 -m tools.questform.startstate <quest> --apply` and used only once it reads back whole (every stage, item and
+value it set shows in the game; a line a mod's window cut is typed again, and a state that stays short is laid again
+on a new game). The walker changes the order as it
 goes wherever another order saves a new game or a journey, and judges each card as it goes: `walklist begin <card>`,
 the look, then `walklist seen <card> --still N` (with `--also M` for its other angles) or `walklist reopen <card>
 --still N --what "..."`. A card that cannot be judged this session stays on the list.
