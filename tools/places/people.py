@@ -446,11 +446,16 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                 chest_ref = ids(f"ref:chest:{who}:{g}")
                 out["markers"].append({"fk": chest_ref, "base": chest_base, "space": "__chests__", "pos": [0.0, 0.0, 0.0],
                                        "rot": [0.0, 0.0, 0.0], "cell": None})
-                start, end = vendor_hours(p.get("routine", []))
+                where = vendor_where(p, who, place_at)
+                # its hours are the work stops at the place it trades, as a Skyrim keeper's package in the shop
+                at_where = [st for st in p.get("routine", []) if st.get("kind") == "work" and st.get("at")
+                            and (st["at"].get("space", "exterior") == where.get("cell")
+                                 or ("ref" in where and place_at(st["at"], f"{who}:{p['routine'].index(st)}") == where["ref"]))]
+                start, end = vendor_hours(at_where or p.get("routine", []))
                 fk = ids(f"fact:vendor:{who}:{g}")
                 out["factions"].append({"fk": fk, "edid": f"ANP_{pid}_{_edid(who)}_{g}", "name": f"{p.get('name') or who} ({g})",
                                         "vendor": {"list": sk(flst), "chest": chest_ref, "start": start, "end": end,
-                                                   "stolen_only": g == "fence", "where": vendor_where(p, who, place_at)}})
+                                                   "stolen_only": g == "fence", "where": where}})
                 # vanilla's barter line (DialogueGeneric OfferServicesTopic) asks for JobMerchantFaction as well as the
                 # trade's own job faction, inside the vendor faction's hours (GetOffersServicesNow)
                 factions += [{"faction": fk, "rank": 0}, {"faction": sk(job), "rank": 0}]
