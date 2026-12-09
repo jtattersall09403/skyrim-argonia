@@ -435,7 +435,10 @@ the table moves, so the large pieces are settled before anything goes on them.
    axis upright; a jar, a bottle or a bundle stands on a face of its own shape that holds its centre over what it
    stands on, never on a point, an edge or its fins. Choose the face from the mesh, never its bounds:
    `python -m tools.places.rest <place> [--space <room>]` names every laid thing that does not rest so, and the draft
-   check fails it. A thing set as it is used (a rope, a stake, a woven panel, a book on a shelf) is not laid.
+   check fails it. A thing set as it is used (a rope, a stake, a woven panel, a book on a shelf) is not laid. Turn a
+   thing only to set it as the thing rests, never to make the studio's drawing of it look right: where a model's own
+   bounds (OBND, in the catalogue) and its drawn box disagree by a turn, the drawing is at fault; report it to the
+   process lane and leave the row as the thing rests in the game.
    **Seat each thing on the real surface.** Choose the spot first: a place on the surface flat enough that the
    thing's whole base rests on one face of it (`look in <room> at <surface> --top` shows the surface's real faces;
    the uneven tops of rough marsh furniture have few such spots). `look place <base> <x,y,z> --within <what it rests
