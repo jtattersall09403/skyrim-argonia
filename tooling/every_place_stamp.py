@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A change to an input every place's built check stands on (the build's code, the stock tables and scale, the
-travel, the checks' code) lands only with those places checked again in the lane, or with the input kept out of the
+travel, the checks' code) lands only with the proving places (PROVING: one large, one small) checked again in the lane, or with the input kept out of the
 stamp (a check-only table in a file the build never reads). Otherwise every place's check on main stops standing for
 its inputs and the shared test goes red on all of them at once.
 
@@ -18,6 +18,9 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+# a change to the build's own code is proved in the lane on one large place and one small; the shared test, after the
+# landing, builds and checks every place (the lane is never made to wait an hour for all seven)
+PROVING = ("helstrom", "outpost-m6-m66")
 CHECK_CODE = ("tools/places/check.py", "tools/places/footing.py", "tools/places/footing_calibration.json")
 SHARED = ("tools/places/", "newworld/sources/stock/", "newworld/sources/travel/", "newworld/sources/people/lookups.json",
           "newworld/sources/ground_textures.json", "tools/newworld/world/", "newworld/story/data/db/")
@@ -45,7 +48,7 @@ def stale(root: Path = REPO, ready: Path | None = None, paths: list[str] | None 
             continue
         out = root / "out" if (root / "out/places/shards" / pid / "check.json").exists() else ready / "out"
         _, ok, line = handover.current_check(root, out, pid)
-        if not ok and C.PLAN_CODE_CHANGED in line:
+        if not ok and C.PLAN_CODE_CHANGED in line and pid in PROVING:
             bad.append(f"{pid}: {line}")
         elif not ok and C.CHECK_CODE_CHANGED in line and (paths is None or changes_check_code(paths)):
             # a check's code changed on main before this change (the shared test is checking every place again):

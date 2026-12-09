@@ -41,3 +41,17 @@ def test_a_check_made_stale_by_mains_code_never_blocks_a_lane_that_does_not_touc
     assert eps.stale(tmp_path / "root", ready, paths=["tools/places/check.py"]) != []
     monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, False, f"NOT CURRENT: {C.PLAN_CODE_CHANGED}"))
     assert eps.stale(tmp_path / "root", ready, paths=["tools/places/finalise.py"]) != []   # the build's own code: still judged
+
+
+def test_a_builder_code_change_is_proved_on_one_large_and_one_small_place(tmp_path, monkeypatch):
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from tools.places import check as C, handover
+    ready = tmp_path / "ready"
+    for pid in ("helstrom", "outpost-m6-m66", "jal-veesa"):
+        (ready / "out/places/shards" / pid).mkdir(parents=True)
+        (ready / "out/places/shards" / pid / "check.json").write_text("{}")
+        (tmp_path / "root/newworld/places" / pid).mkdir(parents=True)
+    monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, False, f"NOT CURRENT: {C.PLAN_CODE_CHANGED}"))
+    got = eps.stale(tmp_path / "root", ready, paths=["tools/places/build.py"])
+    assert sorted(b.split(":")[0] for b in got) == ["helstrom", "outpost-m6-m66"]   # jal-veesa: the shared test's
