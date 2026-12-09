@@ -1022,3 +1022,32 @@ def test_a_trapdoor_on_edge_or_under_the_floor_is_named(tmp_path, monkeypatch):
     assert len(buried) == 1 and "under the floor" in buried[0]
     flush = doors.buried_hatches("p", tmp_path, scene=lambda sp: Sc(-1015.0, np.pi / 2))
     assert flush == []
+
+
+def test_an_arrival_off_its_rooms_floor_or_in_its_wall_is_named(tmp_path):
+    import numpy as np
+    (tmp_path / "p" / "spaces" / "exterior").mkdir(parents=True)
+    row = {"id": "p.D", "kind": "door", "door": {"to_space": "Room", "to_pos": [0.0, 0.0, 0.0]}}
+    (tmp_path / "p" / "spaces" / "exterior" / "refs.jsonl").write_text(json.dumps(row) + "\n")
+
+    def floor_and_wall(wall_x):
+        a, b, c, d = [-300, -300, 0], [300, -300, 0], [300, 300, 0], [-300, 300, 0]
+        F = [[a, b, c], [a, c, d]]
+        w1, w2, w3, w4 = [wall_x, -300, 0], [wall_x, 300, 0], [wall_x, 300, 300], [wall_x, -300, 300]
+        W = [[w1, w2, w3], [w1, w3, w4], [w1, w3, w2], [w1, w4, w3]]
+        return np.array(F + W, float)
+
+    class Sc:
+        def __init__(self, wall_x):
+            self.bases = {}
+            self.pieces = [{"id": "shell", "kind": "static", "model": "m"}]
+            self.T = floor_and_wall(wall_x)
+    from tools.places import surfaces
+    import pytest as _pt
+    mp = _pt.MonkeyPatch()
+    for wall_x, bad in ((10.0, True), (150.0, False)):
+        sc = Sc(wall_x)
+        mp.setattr(surfaces, "_shapes", lambda p, cat, T=sc.T: iter([("w.dds", T)]))
+        got = doors.arrivals_in_rooms("p", tmp_path, scene=lambda sp, sc=sc: sc)
+        assert bool(got) is bad
+    mp.undo()

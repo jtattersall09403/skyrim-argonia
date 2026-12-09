@@ -1825,7 +1825,8 @@ def place_faults(place_id: str, places: Path | None = None, bundles: Path | None
             out += faults(refs, bases, ground, bundles, space=sp)
             _POSED.clear()             # each space's clouds held only while it is read
     return out + name_faults(place_id, places) + arrival_faults(place_id, places, bundles) \
-        + pair_faults(place_id, places, bundles) + written_back(place_id, places) + buried_hatches(place_id, places)
+        + pair_faults(place_id, places, bundles) + written_back(place_id, places) + buried_hatches(place_id, places) \
+        + arrivals_in_rooms(place_id, places)
 
 
 HATCH_THIN = 30.0     # a door whose posed leaf is thinner than this in height lies flat: a hatch in a floor
@@ -1886,6 +1887,60 @@ def buried_hatches(place_id: str, places: Path | None = None, scene=None) -> lis
                 out.append(f"door {p['id']} (in {sp}): a hatch {best[0] - top:.0f} under the floor of {best[1]} at its "
                            f"spot (its top {top:.0f}, the floor {best[0]:.0f}): the game shows the floor and no prompt; "
                            f"raise it to lie on the floor")
+    return out
+
+
+BODY = 20.0          # a person's half-width: an arrival stands this clear of every wall at chest height
+
+
+def arrivals_in_rooms(place_id: str, places: Path | None = None, scene=None) -> list[str]:
+    """Every arrival into a room (a street door's to_pos) stands on the room's floor, read from its pieces' triangles
+    (an upward face within 48 of its feet), with a body's room round it at chest height: an arrival on a
+    door wall's plane stands in the wall, outside the shell, where the player is wedged and cannot walk."""
+    from tools.places.draft import io
+    from tools.places import surfaces
+    pdir = (places or io.PLACES) / place_id
+    ext = pdir / "spaces" / "exterior" / "refs.jsonl"
+    rows = [r for r in io.read_jsonl(ext) if (r.get("door") or {}).get("to_space") not in (None, "exterior")
+            and (r.get("door") or {}).get("to_pos") and not r.get("removed")] if ext.exists() else []
+    tris: dict = {}
+    out = []
+    for r in rows:
+        sp, at = r["door"]["to_space"], np.asarray(r["door"]["to_pos"], float)
+        if sp not in tris:
+            if scene is None:
+                from tools.places.look.scene import Scene
+                try:
+                    sc = Scene(place_id, None, space=sp)
+                except Exception:   # noqa: BLE001 - a room the scene cannot draw is the rooms check's
+                    tris[sp] = None
+                    continue
+            else:
+                sc = scene(sp)
+            ts = [t for p in sc.pieces if p.get("model") and p.get("kind") not in ("door", "clutter", "light", "actor")
+                  for _, t in surfaces._shapes(p, sc.bases)]
+            tris[sp] = np.concatenate(ts) if ts else None
+        T = tris[sp]
+        if T is None:
+            continue
+        near = T[(np.abs(T[:, :, 0].mean(1) - at[0]) < 400) & (np.abs(T[:, :, 1].mean(1) - at[1]) < 400)]
+        fl = _floor_over(near, at + np.array([0.0, 0.0, 48.0]), at[2] - 48.0)
+        if fl is None:
+            out.append(f"door {r['id']} (to {sp}): its arrival {at[0]:.0f},{at[1]:.0f},{at[2]:.0f} stands over no "
+                       f"floor of the room: the player lands outside its shell")
+            continue
+        for h in (100.0,):
+            for a in range(0, 360, 45):
+                d = np.array([np.sin(np.radians(a)), np.cos(np.radians(a)), 0.0])
+                if surfaces._hits(at + np.array([0.0, 0.0, h]), d, near, BODY) or \
+                        surfaces._hits(at + np.array([0.0, 0.0, h]) + d * BODY, -d, near, BODY):
+                    out.append(f"door {r['id']} (to {sp}): its arrival {at[0]:.0f},{at[1]:.0f} has a wall within "
+                               f"{BODY:.0f} at {h:.0f} high (heading {a}): the player is wedged; set it a step into "
+                               f"the room on open floor")
+                    break
+            else:
+                continue
+            break
     return out
 
 

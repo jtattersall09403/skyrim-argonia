@@ -174,8 +174,10 @@ inner door, a strongroom):
 - **An arrival on each side**, a step out from the door on the walking mesh, facing away from the door
   (`place-streets`, Ways and arrivals), clear of every other piece, and a body's width inside the room's shell: an
   arrival on the door wall's own plane stands half in the wall, where the room shows its back faces and the fog.
-  Read it against the room's floor and walls, and look from it; a still taken anywhere but at a door's own arrival
-  judges nothing of that door's room.
+  Rooms of one plan take one known-good arrival, copied from the sister whose arrival is walked. The door check fails
+  an arrival over no floor of its room (an upward face within 48 of its feet, from the pieces' triangles) or with a
+  wall within a body's half-width at chest height; a still taken anywhere but at a door's own arrival judges nothing
+  of that door's room.
 - **The arrival stays on the floor the door opens onto.** A door raised onto its threshold step keeps its arrival,
   and its link to the walking mesh, on the floor that holds the room's beds: an arrival rides down with its door,
   never up. The draft check fails a room door whose foot stands more than 16 above its room's floor; `reach` starts a
