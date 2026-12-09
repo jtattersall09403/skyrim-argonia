@@ -452,6 +452,9 @@ def assign(w, settlement: str, owner: dict[str, str] | None = None, write: bool 
 TALK = ROOT / "newworld" / "story" / "talk"
 
 
+HEARING_GATE = re.compile(r"stage:ARG_SC_\w+:20")
+
+
 def place_speech(place: str, talk: pathlib.Path = TALK) -> list[Speech]:
     """Every person's lines of one new-world place, one Speech per person and topic, all in the window `talk P`."""
     out = []
@@ -462,6 +465,9 @@ def place_speech(place: str, talk: pathlib.Path = TALK) -> list[Speech]:
         for ln in f.read_text(encoding="utf-8").splitlines():
             if "\t" in ln:
                 t, x, *g = ln.split("\t", 2)   # a third column gates the answer: its own row of the topic
+                if g and HEARING_GATE.fullmatch(g[0].strip()):
+                    continue    # a hearing's told answer (talk_names hearings): the outcome's lines, said by its tellers
+                    # by design, before the answer as it stood, which is read under the opposite gate
                 by.setdefault(t.strip() + (f" [{g[0].strip()}]" if g and g[0].strip() else ""), []).append(x.strip())
         who = f.stem.split(".", 1)[-1]
         for i, (t, xs) in enumerate(by.items()):

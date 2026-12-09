@@ -171,11 +171,16 @@ def spread_faults(people: list[dict], label: str) -> list[str]:
     return out
 
 
+HEARING_GATE = re.compile(r"stage:ARG_SC_\w+:20")
+
+
 def replies(path: pathlib.Path) -> dict[str, str]:
     by: dict[str, list[str]] = {}
     for ln in path.read_text(encoding="utf-8").splitlines():
         if "\t" in ln:
             t, x, *g = ln.split("\t", 2)   # a third column gates the answer: its own row of the topic
+            if g and HEARING_GATE.fullmatch(g[0].strip()):
+                continue    # a hearing's told answer, the answer as it stood with the outcome first (echoes.HEARING_GATE)
             by.setdefault(t.strip() + (f" [{g[0].strip()}]" if g and g[0].strip() else ""), []).append(x.strip())
     return {t: " ".join(xs) for t, xs in by.items()}
 
@@ -185,6 +190,8 @@ def rows(path: pathlib.Path) -> dict[str, list[str]]:
     for ln in path.read_text(encoding="utf-8").splitlines():
         if "\t" in ln:
             t, x, *g = ln.split("\t", 2)   # a third column gates the answer: its own row of the topic
+            if g and HEARING_GATE.fullmatch(g[0].strip()):
+                continue    # a hearing's told answer, the answer as it stood with the outcome first (echoes.HEARING_GATE)
             by.setdefault(t.strip() + (f" [{g[0].strip()}]" if g and g[0].strip() else ""), []).append(x.strip())
     return by
 

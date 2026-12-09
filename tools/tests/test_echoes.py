@@ -134,3 +134,15 @@ def test_place_store_echoes(tmp_path):
     assert [c.kind for c in found] == ["clause"] and set(found[0].speakers) == {"A", "B"}
     (d / "px.B.tsv").write_text("talk.work\tI sell eels.\n")
     assert echoes.clusters(echoes.place_speech("px", tmp_path)) == []
+
+
+def test_a_hearings_told_answer_is_read_once(tmp_path):
+    # talk_names hearings writes the answer as it stood twice (before and after the hearing) and the outcome's lines
+    # for every teller: the copy after the hearing is not read as an echo of the one before
+    (tmp_path / "p").mkdir()
+    gate = "stage:ARG_SC_P_HearingLoad:20"
+    (tmp_path / "p" / "p.a.tsv").write_text(f"talk.name:p.b\tBo carries at the landing.\t!{gate}\n"
+                                            f"talk.name:p.b\tBo won the quarrel.\t{gate}\n"
+                                            f"talk.name:p.b\tBo carries at the landing.\t{gate}\n")
+    got = echoes.place_speech("p", tmp_path)
+    assert [(s.topic, s.texts) for s in got] == [(f"talk.name:p.b [!{gate}]", ["Bo carries at the landing."])]
