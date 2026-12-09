@@ -15,8 +15,8 @@ Callers: walkfilm start, mark and stop; faults (every ledger write); work_status
 
 The page reads board.json beside it (and again every minute while open), so the lead publishes only that file:
 publish_files with mode patch and the list in pp-board.json. A walk's many marks make one wake at most every
-WAKE_EVERY seconds (the coordinator's limit for the lead's wakes, 2026-12-07); the last change of a burst always
-gets its wake, after the wait.
+WAKE_EVERY seconds (ten minutes: each wake costs a lead turn); a change inside the wait leaves one pending waker that
+wakes for the newest board when the wait is out, so the last change always gets its wake.
 """
 from __future__ import annotations
 
@@ -32,12 +32,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state"))
 DEFAULT_OUT = Path.home() / ".argonia" / "projection"
-WAKE_EVERY = float(os.environ.get("BOARD_WAKE_EVERY", "60"))
+WAKE_EVERY = float(os.environ.get("BOARD_WAKE_EVERY", "600"))   # the lead is woken to republish at most this often
 # a burst of marks (ten starts in a row, a walk's seen marks) is remade once, after this long with no new mark
 QUIET = float(os.environ.get("BOARD_QUIET", "10"))
 LOCK = STATE / "board-refresh.lock"
 DIRTY = STATE / "board-refresh.dirty"
 LAST = STATE / "board-refresh.last.json"      # {"hash": the board last woken for, "at": when}
+PENDING = STATE / "board-refresh.pending"     # one waker waits out the rest of WAKE_EVERY (its pid); never a queue
 SLUG = "6e2b67f7-82be-4394-b96e-06113fae2e48"
 
 
@@ -113,20 +114,61 @@ def run() -> int:
             except (subprocess.SubprocessError, OSError, ValueError) as e:
                 print(f"board_refresh: the board could not be made: {e}", file=sys.stderr)
                 return 1
+            # the board file is made at every mark; the lead is woken to republish it at most once in WAKE_EVERY: a
+            # change inside the wait leaves one pending waker, which wakes for the newest board when the wait is out
             last = json.loads(LAST.read_text()) if LAST.exists() else {}
             if h != last.get("hash"):
-                wait = WAKE_EVERY - (time.time() - last.get("at", 0))
-                if wait > 0 and not DIRTY.exists():
-                    time.sleep(wait)          # one wake for the burst; what came in meanwhile is made again first
-                    DIRTY.touch()
-                    continue
-                if wait <= 0:
-                    made = json.loads((out / "board.json").read_text()).get("made_from", "?")
-                    wake(f"board changed: republish board.json (publish_files slug={SLUG} mode=patch, the files in "
-                         f"{out / 'pp-board.json'}); made from origin/main at {made}{lag()}")
-                    LAST.write_text(json.dumps({"hash": h, "at": time.time()}))
+                if WAKE_EVERY - (time.time() - last.get("at", 0)) <= 0:
+                    wake_for(out, h)
+                else:
+                    spawn_waker()
             if not DIRTY.exists():
                 return 0
+
+
+def wake_for(out: Path, h: str) -> None:
+    made = json.loads((out / "board.json").read_text()).get("made_from", "?")
+    wake(f"board changed: republish board.json (publish_files slug={SLUG} mode=patch, the files in "
+         f"{out / 'pp-board.json'}); made from origin/main at {made}{lag()}")
+    LAST.write_text(json.dumps({"hash": h, "at": time.time()}))
+
+
+def _alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+        return True
+    except (OSError, ValueError):
+        return False
+
+
+def spawn_waker() -> None:
+    """One waker at most: a pending one already waits out the rest of the interval."""
+    try:
+        if PENDING.exists() and _alive(int(PENDING.read_text().strip() or 0)):
+            return
+    except ValueError:
+        pass
+    p = subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "waker"], stdin=subprocess.DEVNULL,
+                         stdout=subprocess.DEVNULL, stderr=open(STATE / "board-refresh.log", "a"),
+                         start_new_session=True, cwd=str(ROOT))
+    PENDING.write_text(str(p.pid))
+
+
+def waker(wait: bool = True) -> int:
+    """Wait out the rest of WAKE_EVERY since the last wake, then wake once for the board as it is then (the newest),
+    unless it is the board last woken for."""
+    try:
+        last = json.loads(LAST.read_text()) if LAST.exists() else {}
+        left = WAKE_EVERY - (time.time() - last.get("at", 0))
+        if wait and left > 0:
+            time.sleep(left)
+        out = out_dir()
+        h = digest(out / "board.json")
+        if h != (json.loads(LAST.read_text()) if LAST.exists() else {}).get("hash"):
+            wake_for(out, h)
+    finally:
+        PENDING.unlink(missing_ok=True)
+    return 0
 
 
 def poke(why: str = "") -> int:
@@ -161,6 +203,8 @@ def main(argv=None) -> int:
         return poke(" ".join(argv[1:]))
     if argv[:1] == ["run"]:
         return run()
+    if argv[:1] == ["waker"]:
+        return waker()
     if argv[:1] == ["status"]:
         last = json.loads(LAST.read_text()) if LAST.exists() else {}
         b = out_dir() / "board.json"

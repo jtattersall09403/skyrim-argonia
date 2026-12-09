@@ -17,6 +17,7 @@ def _setup(tmp_path, monkeypatch, every="0"):
     monkeypatch.setattr(B, "LOCK", state / "lock")
     monkeypatch.setattr(B, "DIRTY", state / "dirty")
     monkeypatch.setattr(B, "LAST", state / "last.json")
+    monkeypatch.setattr(B, "PENDING", state / "pending")
     monkeypatch.setattr(B, "WAKE_EVERY", float(every))
     monkeypatch.setenv("BOARD_CMD", f"cp {src} {out / 'board.json'}")
     return src, state
@@ -38,14 +39,34 @@ def test_a_change_wakes_once_and_the_same_board_wakes_no_one(tmp_path, monkeypat
     assert "pp-board.json" in _wakes(state)[-1]
 
 
-def test_a_burst_waits_and_ends_in_one_wake_for_its_last_board(tmp_path, monkeypatch):
-    src, state = _setup(tmp_path, monkeypatch, every="0.3")
+def test_every_verdict_makes_the_board_and_the_lead_is_woken_at_most_once_in_ten_minutes(tmp_path, monkeypatch):
+    """2026-12-09: the board woke the lead at every walk verdict, four wakes in twelve minutes."""
+    src, state = _setup(tmp_path, monkeypatch, every="600")
+    spawned = []
+    monkeypatch.setattr(B, "spawn_waker", lambda: spawned.append(1))
     src.write_text(json.dumps({"headline": "a"}))
     B.run()
-    src.write_text(json.dumps({"headline": "b"}))      # within the wait: the runner waits it out, then wakes
-    assert B.run() == 0
-    assert len(_wakes(state)) == 2
-    assert json.loads((tmp_path / "out" / "board.json").read_text())["headline"] == "b"
+    assert len(_wakes(state)) == 1                     # the first change wakes at once
+    for h in ("b", "c", "d"):                          # three verdicts inside the ten minutes
+        src.write_text(json.dumps({"headline": h}))
+        assert B.run() == 0
+        assert json.loads((tmp_path / "out" / "board.json").read_text())["headline"] == h   # made each time
+    assert len(_wakes(state)) == 1 and len(spawned) == 3
+    B.waker(wait=False)                                # the wait is out: one wake, for the newest board
+    assert len(_wakes(state)) == 2 and not (state / "pending").exists()
+    B.waker(wait=False)
+    assert len(_wakes(state)) == 2                     # the same board wakes no one
+
+
+def test_one_pending_waker_never_a_queue(tmp_path, monkeypatch):
+    _, state = _setup(tmp_path, monkeypatch, every="600")
+    state.mkdir()
+    import os
+    (state / "pending").write_text(str(os.getpid()))   # a live waker
+    started = []
+    monkeypatch.setattr(B.subprocess, "Popen", lambda *a, **k: started.append(a))
+    B.spawn_waker()
+    assert started == []
 
 
 def test_a_poke_inside_a_test_run_does_nothing(tmp_path, monkeypatch):

@@ -286,6 +286,16 @@ def deployed_plugins(repo: Path = REPO) -> list[Path]:
     return [t / "out" / "places" / "plugin" / "ArgoniaNWPlaces.esp" for t in trees] + kept
 
 
+def on_machine(plugin: str, deploys: Path | None = None) -> bool:
+    """Whether `plugin` is the places plugin of the latest update of the play machine (the last places deploy)."""
+    deploys = DEPLOYS if deploys is None else deploys
+    try:
+        lines = [ln for ln in deploys.read_text().splitlines() if ln.strip()]
+        return bool(lines) and json.loads(lines[-1]).get("esp_sha256") == plugin
+    except (OSError, ValueError):
+        return False
+
+
 def deploy_of(plugin: str, place: str, deploys: Path | None = None, files: list[Path] | None = None) -> dict | None:
     """The deploy whose plugin is `plugin` and holds `place`: named in its record, or proven from the plugin file of
     that sha still on this machine (a record lists only the places its build rebuilt, never what the plugin holds)."""
@@ -483,6 +493,14 @@ def prove_build(place: str, name: str, worldspace: str = "", stills: Path = STIL
     if not stands(b["commit"], place, spot or {}):
         if seen_on:
             return {**st, "built_from": b["commit"], "walked_on": b["commit"]}
+        if on_machine(got):
+            # the walk judges what the play machine holds: fixes join main during the walk, so main is ahead of it;
+            # a change elsewhere in the place never voids the still. Only a newer fix of this very row, landed since
+            # the update, leaves the row waiting for the next update.
+            if cure and not holds(b["commit"], cure):
+                raise SystemExit(f"faults: {name} shows the play machine's build of {b['commit'][:12]}, and this row's "
+                                 f"newer fix ({cure[:12]}) joined main since: it waits for the next update")
+            return {**st, "built_from": b["commit"], "on_machine": True}
         raise SystemExit(f"faults: still {name} shows the build of {b['commit']}, and {place} changed near it since "
                          f"(git diff {b['commit']} HEAD -- newworld/places/{place}): take it again on the current build")
     if worldspace and b.get("world_sha256") and (st.get("world") or "").lower() != b["world_sha256"]:
@@ -620,8 +638,8 @@ def move(place: str, fid: str, to: str, note: str | None = None, n: int | None =
         if to == "cured":   # the commit the cure landed in: a seen still is of a build holding it
             ev["cure"] = cure or subprocess.run(["git", "-C", str(REPO), "rev-parse", "--short=12", "HEAD"],
                                                 capture_output=True, text=True).stdout.strip() or None
-    if to == "seen" and row["state"] != "cured":
-        raise SystemExit(f"faults: {fid} is {row['state']}; only a cured row is seen")
+    if to == "seen" and row["state"] != "cured" and not (row["state"] == "open" and row.get("look")):
+        raise SystemExit(f"faults: {fid} is {row['state']}; only a cured row, or a look waiting for its walk, is seen")
     row["log"].append(ev)
     row["state"] = settle(row)
     write(place, rows, places)

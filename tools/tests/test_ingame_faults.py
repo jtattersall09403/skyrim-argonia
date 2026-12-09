@@ -490,7 +490,7 @@ def test_a_seen_still_counts_when_the_build_it_was_taken_on_holds_the_cure(env, 
     assert F.read("town", places)[0]["log"][-1]["cure"] == "curecommit"
     _still(stills, 11, "after", [0.0, 0.0, 10.0], stamp={"plugin": H(old), "world": H(WORLD)})
     monkeypatch.setattr(F, "holds", lambda commit, cure, repo=None: False)
-    with pytest.raises(SystemExit, match="changed near it since"):
+    with pytest.raises(SystemExit, match="newer fix"):   # the machine's build lacks the cure: it waits for the next update
         F.move("town", r["id"], "seen", n=11, places=places, stills=stills)
     monkeypatch.setattr(F, "holds", lambda commit, cure, repo=None: (commit, cure) == ("deploycommit", "curecommit"))
     got = F.move("town", r["id"], "seen", n=11, places=places, stills=stills)
@@ -666,3 +666,34 @@ def test_a_row_closed_on_the_owners_word_is_done_as_it_is_and_a_session_never_re
     real = F.read
     monkeypatch.setattr(F, "read", lambda place, *_a, **_k: real(place, places))
     assert "owner's word" in W.ledger("fault:town:F001", "reopen", "5", "still not in sight", None)
+
+
+def test_a_still_of_the_play_machines_build_is_judged_whatever_main_changed_in_the_place_since(tmp_path, monkeypatch):
+    """2026-12-09: `walklist seen fault:helstrom:F076 --still 11199` was refused because Helstrom changed on main since
+    the update; fixes join main during the walk, and the walk judges what the play machine holds."""
+    plug = "a" * 64
+    deploys = tmp_path / "deploys.jsonl"
+    deploys.write_text(json.dumps({"esp_sha256": plug, "places": ["town"]}) + "\n")
+    monkeypatch.setattr(F, "DEPLOYS", deploys)
+    monkeypatch.setattr(F, "stamp_of", lambda name, stills: {"plugin": plug})
+    monkeypatch.setattr(F, "tree_plugins", lambda place, out: set())          # main is ahead of the machine
+    monkeypatch.setattr(F, "build_of", lambda got, place: None)
+    monkeypatch.setattr(F, "stands", lambda commit, place, spot: False)       # the place changed near the still
+    monkeypatch.setattr(F, "holds", lambda commit, cure, repo=None: cure == "old")
+    monkeypatch.setattr(F, "proof_of", lambda p: None)
+    monkeypatch.setattr(F, "deploy_of", lambda got, place: {"commit": "machine"})
+    got = F.prove_build("town", "11199-t9b", out=tmp_path)
+    assert got["on_machine"] and got["built_from"] == "machine"
+    assert F.prove_build("town", "11199-t9b", out=tmp_path, cure="old")["built_from"] == "machine"
+    with pytest.raises(SystemExit, match="newer fix"):                        # a newer fix of this row since the update
+        F.prove_build("town", "11199-t9b", out=tmp_path, cure="new")
+    deploys.write_text(deploys.read_text() + json.dumps({"esp_sha256": "b" * 64}) + "\n")
+    with pytest.raises(SystemExit, match="changed near it since"):            # an older update's still: taken again
+        F.prove_build("town", "11199-t9b", out=tmp_path)
+
+
+def test_a_look_waiting_for_its_walk_is_seen(env):
+    places, stills = env
+    F.add("town", None, "read the hatch in the game", places=places, stills=stills, origin="new-scope",
+          evidence="the hatch made")
+    assert F.move("town", "F001", "seen", n=1, places=places, stills=stills)["state"] == "seen"
