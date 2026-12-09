@@ -300,7 +300,7 @@ void Tick() {
   }
   if (auto* avl = RE::ActorValueList::GetSingleton())
     for (auto& n : askAvs) {
-      auto av = avl->LookupActorValueByName(n);
+      auto av = avl->LookupActorValueByName(n.c_str());
       s.avs.emplace_back(n, av == RE::ActorValue::kNone ? -1 : (int)p->AsActorValueOwner()->GetActorValue(av));
     }
   s.people = people;
