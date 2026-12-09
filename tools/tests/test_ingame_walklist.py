@@ -184,14 +184,16 @@ def test_no_full_update_wake_while_a_walk_session_is_live(tmp_path, monkeypatch)
     assert L.wake_check(g, state) is None and not (state / "agent-wake-pending").exists()
 
 
-def test_a_fault_verdict_is_committed_by_path_from_the_main_tree_and_the_board_poked(tmp_path, monkeypatch):
-    """2026-12-09: twelve of the walk's thirteen verdicts sat uncommitted in the main tree; the board, made from
-    origin/main, did not see them."""
+def test_every_ledger_write_in_the_main_tree_is_committed_by_path(tmp_path, monkeypatch):
+    """2026-12-09: the walk's verdicts and a new row (F078, by faults add) sat uncommitted in the main tree; the board,
+    made from origin/main, did not see them, and the main tree could not be levelled."""
+    from tools.ingame import faults as F
     calls = []
     monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
     (tmp_path / ".git").mkdir()
-    monkeypatch.setattr(L, "REPO", tmp_path)
-    monkeypatch.setattr(L.subprocess, "run", lambda cmd, **k: calls.append(cmd) or type("R", (), {"returncode": 0})())
-    L.commit_verdict("fault:helstrom:F063", "seen", ["newworld/places/helstrom/walk-faults.jsonl"])
-    assert calls[0][0].endswith("tooling/lane_commit.sh") and calls[0][-1] == "newworld/places/helstrom/walk-faults.jsonl"
-    assert calls[1][-2] == "poke"
+    (tmp_path / "newworld/places/town").mkdir(parents=True)
+    monkeypatch.setattr(F, "REPO", tmp_path)
+    monkeypatch.setattr(F.subprocess, "run", lambda cmd, **k: calls.append(cmd) or type("R", (), {"returncode": 0})())
+    monkeypatch.setattr(F, "board_poke", lambda why: None)
+    F.write("town", [], tmp_path / "newworld/places")
+    assert calls[0][0].endswith("tooling/lane_commit.sh") and calls[0][-1] == "newworld/places/town/walk-faults.jsonl"

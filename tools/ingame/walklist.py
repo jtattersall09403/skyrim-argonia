@@ -336,20 +336,6 @@ def poke(why: str) -> None:
     subprocess.run([sys.executable, str(REPO / "tooling" / "board_refresh.py"), "poke", why], capture_output=True)
 
 
-def commit_verdict(card: str, state: str, paths: list[str]) -> None:
-    """A verdict reaches main at once, by path, from the main tree (lane_commit.sh), and the board is made again:
-    the walker never holds uncommitted ledger files, and the board never lags the walk. A worktree's lane commits it."""
-    if not (REPO / ".git").is_dir() or os.environ.get("PYTEST_CURRENT_TEST"):
-        return
-    r = subprocess.run([str(REPO / "tooling" / "lane_commit.sh"), "-m", f"walk verdict: {card} {state}\n\n"
-                        "Cards: none - the walk's verdict, written by walklist", "--", *paths],
-                       cwd=REPO, capture_output=True, text=True)
-    if r.returncode:
-        print(f"walklist: the verdict is written but not committed ({(r.stderr or r.stdout).strip()[-200:]}); "
-              f"commit it: tooling/lane_commit.sh -m 'walk verdict: {card}' -- {' '.join(paths)}", file=sys.stderr)
-    poke(f"walk verdict {card}")
-
-
 def ledger(card: str, verdict: str, still: str, what: str, also, run=subprocess.run, status: Path | None = None) -> str:
     """The verdict in the card's own ledger, once: a verdict already there (the same still) is not written again."""
     evidence = f"still {still}" + (f", also {', '.join(map(str, also))}" if also else "")
@@ -365,7 +351,6 @@ def ledger(card: str, verdict: str, still: str, what: str, also, run=subprocess.
                 (verdict == "seen" or "what" not in last or (last.get("what") or "") == (what or "")):
             return f"{card} {row['state']} (already in its ledger)"
         r = F.move(place, fid, verdict, None, still, what or None, also=also)
-        commit_verdict(card, r["state"], [f"newworld/places/{place}/walk-faults.jsonl"])
         return f"{card} {r['state']}"
     if card.startswith("item:"):
         rows = [json.loads(x) for x in JUDGED.read_text().splitlines() if x.strip()] if JUDGED.exists() else []

@@ -114,7 +114,22 @@ def write(place: str, rows: list[dict], places: Path = PLACES) -> None:
                          f"(`python3 -m tools.ingame.faults note {place} <id> --text \"...\"`). Not events: "
                          + "; ".join(bad))
     p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    commit_main(p, f"walk faults: {place}")
     board_poke(f"faults {place}")
+
+
+def commit_main(p: Path, label: str) -> None:
+    """A ledger written in the main tree is committed by path at once (tooling/lane_commit.sh), whichever verb wrote
+    it (add, state, accept, look, reopen ...): nobody is left holding an uncommitted ledger in the tree the studio
+    serves, and the board, made from origin/main, sees it. A worktree's lane commits its own; tests commit nothing."""
+    if not (REPO / ".git").is_dir() or os.environ.get("PYTEST_CURRENT_TEST") or not p.is_relative_to(REPO):
+        return
+    rel = str(p.relative_to(REPO))
+    r = subprocess.run([str(REPO / "tooling" / "lane_commit.sh"), "-m", f"{label}\n\nCards: none - a ledger row "
+                        "written by tools.ingame.faults", "--", rel], cwd=REPO, capture_output=True, text=True)
+    if r.returncode:
+        print(f"faults: {rel} is written but not committed ({(r.stderr or r.stdout).strip()[-200:]}); commit it: "
+              f"tooling/lane_commit.sh -m '{label}' -- {rel}", file=sys.stderr)
 
 
 def board_poke(why: str) -> None:
