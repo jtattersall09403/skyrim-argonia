@@ -1820,7 +1820,84 @@ def place_faults(place_id: str, places: Path | None = None, bundles: Path | None
             out += faults(refs, bases, ground, bundles, space=sp)
             _POSED.clear()             # each space's clouds held only while it is read
     return out + name_faults(place_id, places) + arrival_faults(place_id, places, bundles) \
-        + pair_faults(place_id, places, bundles) + written_back(place_id, places)
+        + pair_faults(place_id, places, bundles) + written_back(place_id, places) + buried_hatches(place_id, places)
+
+
+HATCH_THIN = 30.0     # a door whose posed leaf is thinner than this in height lies flat: a hatch in a floor
+
+
+def buried_hatches(place_id: str, places: Path | None = None, scene=None) -> list[str]:
+    """A hatch (a door whose leaf lies flat) whose top lies under the floor at its spot: the topmost upward face of
+    the room's built pieces over its middle, read from their triangles, stands above the leaf, so the game draws
+    floor where the hatch should be and gives no prompt."""
+    from tools.places.draft import io
+    from tools.places import surfaces
+    pdir = (places or io.PLACES) / place_id
+    out = []
+    for sp in spaces_of(place_id, places):
+        rows = io.read_jsonl(pdir / "spaces" / sp / "refs.jsonl") if (pdir / "spaces" / sp / "refs.jsonl").exists() else []
+        if not any(r.get("kind") == "door" and not r.get("removed") for r in rows):
+            continue
+        if scene is None:
+            from tools.places.look.scene import Scene
+            sc = Scene(place_id, None, space=sp)
+        else:
+            sc = scene(sp)
+        hatches = []
+        for p in sc.pieces:
+            b = (sc.bases.get(p.get("base") or "") or {}).get("bounds")
+            if p.get("kind") != "door" or not p.get("m") or not b:
+                continue
+            M = np.array(p["m"], float)
+            C = np.array([[x, y, z, 1.0] for x in (b[0][0], b[1][0]) for y in (b[0][1], b[1][1])
+                          for z in (b[0][2], b[1][2])]) @ M[:3].T
+            lo, hi = C.min(0), C.max(0)
+            if hi[2] - lo[2] < HATCH_THIN:
+                hatches.append((p, (lo + hi) / 2, hi[2]))
+            elif hi[2] - lo[2] < 150 and "trapdoor" in (p.get("edid") or "").lower() and not p.get("src"):
+                # a leaf (not a ladder) we placed; a maker's own trapdoor stands as its maker set it
+                # a floor trapdoor posed by the game's own bounds (OBND) stands on edge: the game draws its back face
+                # to a person above it and nothing shows, though the prompt does (the studio's mesh may lie flat)
+                out.append(f"door {p['id']} (in {sp}): the trapdoor {p.get('edid')} stands on edge by the game's own "
+                           f"bounds ({hi[2] - lo[2]:.0f} tall): turn it as Bethesda lays it flat in a floor "
+                           f"(docs/design/blocks.md, A room below a hatch)")
+        if not hatches:
+            continue
+        for p, mid, top in hatches:
+            o = np.array([mid[0], mid[1], top + 80.0])
+            best = None
+            for q in sc.pieces:
+                if q is p or not q.get("model") or q.get("kind") in ("door", "clutter", "light", "actor") or not q.get("m"):
+                    continue
+                if abs(q["m"][0][3] - mid[0]) > 3000 or abs(q["m"][1][3] - mid[1]) > 3000:
+                    continue
+                for _, T in surfaces._shapes(q, sc.bases):
+                    z = _floor_over(T, o, top)
+                    if z is not None and (best is None or z > best[0]):
+                        best = (z, q.get("edid") or q["id"])
+            if best and best[0] > top + 1.0:
+                out.append(f"door {p['id']} (in {sp}): a hatch {best[0] - top:.0f} under the floor of {best[1]} at its "
+                           f"spot (its top {top:.0f}, the floor {best[0]:.0f}): the game shows the floor and no prompt; "
+                           f"raise it to lie on the floor")
+    return out
+
+
+def _floor_over(T: np.ndarray, o: np.ndarray, top: float) -> float | None:
+    """The highest upward face of triangles T straight under o, between `top` and o: a floor laid over a hatch."""
+    d = np.array([0.0, 0.0, -1.0])
+    e1, e2 = T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]
+    up = np.cross(e1, e2)[:, 2] > 0
+    p = np.cross(d, e2)
+    det = (e1 * p).sum(1)
+    ok = up & (np.abs(det) > 1e-9)
+    inv = np.where(ok, 1 / np.where(ok, det, 1), 0)
+    s = o - T[:, 0]
+    u = (s * p).sum(1) * inv
+    q = np.cross(s, e1)
+    v = (q * d).sum(1) * inv
+    t = (e2 * q).sum(1) * inv
+    hit = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 0) & (o[2] - t >= top - 0.5)
+    return float(o[2] - t[hit].min()) if hit.any() else None
 
 
 def name_faults(place_id: str, places: Path | None = None, locations: Path | None = None) -> list[str]:

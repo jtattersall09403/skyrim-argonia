@@ -420,12 +420,19 @@ doors paired both ways, no door in a wall. Measured from Skyrim.esm (bundles `sr
 | Cracked Tusk Keep from outside | `ShipTrapdoor01` 02834E in the ground, rot (1.57, -1.38, 3.14) | `TrapdoorLadder01` 05AD3C, z 208, rot (0, 0, 2.36) | 34 off the ladder's foot, level with it | 44 off the hatch, 6 over it | none |
 | The Katariah, deck to below | `ShipKatariahTrapdoor01` 098584 in the deck, rot (-1.58, 0.3, 6.28) | `TrapdoorLadder01` 05AD3C, z 467, rot (0, 0, 3.14) | 25 off the ladder's foot, on the deck 147 over it | on the hatch, 6 over it | none |
 
-So: the hatch above is a flat trapdoor door (`ShipTrapdoor01`, 114 by 104 and 10 thick, laid flat by a quarter turn
-about x) seated flush in the floor; the inside end is the one `TrapdoorLadder01` (a ceiling trapdoor with its ladder,
-393 tall, its origin at the ladder's foot) standing on the room's floor, and the ladder carries the teleport up;
-arrivals stand a step from each end on the floor that end opens onto; door flags 0; the prompt reads the room's name
-going down and the place's going up (A door's name); a lock only where the story keeps the room shut. Our place layer
-builds it with the same two bases and the same pairing (place-rooms, A room below a hatch).
+Black Marsh North builds the same block with the farmhouse pair, measured from its own cells (bundle
+`src.blackmarsh.cluster.blackmarsh-5-0.5.0` and `01LilmothDungeon`): `FarmBTrapdoor02` 0E9E08 lying on the ground above
+(rot (0.2, 0, 4.68), its frame 17 thick standing on the ground) and `FarmBTrapdoor01` 0E9E07 below (its ladder 232
+tall with the trapdoor at its head, rot (0, 0, 3.2), standing on the cellar's floor).
+
+So: the hatch above is a flat trapdoor door lying on the floor, and the inside end is a ladder whose trapdoor meets
+the ceiling straight over it, standing on the room's floor; the ladder carries the teleport up; arrivals stand a step
+from each end on the floor that end opens onto; door flags 0; the prompt reads the room's name going down and the
+place's going up (A door's name); a lock only where the story keeps the room shut. Our place layer builds it with
+Black Marsh North's pair: `FarmBTrapdoor02` on the floor above, `FarmBTrapdoor01` below where the ceiling stands 232
+over the floor, its trapdoor within a person's reach from the ladder's foot (place-rooms, A room below a hatch).
+`ShipTrapdoor01` is a hatch only with Bethesda's quarter turn about x: unturned, the game stands it on edge with its
+back to a person above (the studio draws its mesh lying flat either way), and nothing shows but the prompt.
 
 ### A sign's name
 

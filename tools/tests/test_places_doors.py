@@ -996,3 +996,29 @@ def test_a_reading_most_copies_of_a_building_share_is_its_shape_and_a_door_held_
     assert doors.copies_seat(refs[1], refs, bases) is refs[0]
     refs[-1]["pos"] = [3000.0, -100.0, -150.0]
     assert doors.copies_seat(refs[-1], refs, bases) is None
+def test_a_trapdoor_on_edge_or_under_the_floor_is_named(tmp_path, monkeypatch):
+    import numpy as np
+    from tools.places import surfaces
+    (tmp_path / "p" / "spaces" / "Cave").mkdir(parents=True)
+    (tmp_path / "p" / "spaces" / "Cave" / "refs.jsonl").write_text('{"id": "p.H", "kind": "door"}\n')
+    monkeypatch.setattr(doors, "spaces_of", lambda pid, places=None: ["Cave"])
+
+    def floor(z):
+        a, b, c, d = [-500, -500, z], [500, -500, z], [500, 500, z], [-500, 500, z]
+        return np.array([[a, b, c], [a, c, d]], float)
+    monkeypatch.setattr(surfaces, "_shapes", lambda p, cat: iter([("dirt.dds", floor(p["z"]))]))
+
+    class Sc:
+        def __init__(self, hatch_z, rot_x):
+            c, s_ = np.cos(rot_x), np.sin(rot_x)
+            self.bases = {"T": {"bounds": [[-57, 0, -52], [57, 10, 52]]}}
+            self.pieces = [{"id": "p.H", "kind": "door", "base": "T", "edid": "ShipTrapdoor01",
+                            "m": [[1, 0, 0, 0], [0, c, -s_, 0], [0, s_, c, hatch_z], [0, 0, 0, 1]]},
+                           {"id": "floor", "kind": "static", "model": "f.nif", "z": -1015.5,
+                            "m": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]}]
+    on_edge = doors.buried_hatches("p", tmp_path, scene=lambda sp: Sc(-1020.0, 0.0))
+    assert len(on_edge) == 1 and "stands on edge" in on_edge[0]
+    buried = doors.buried_hatches("p", tmp_path, scene=lambda sp: Sc(-1030.0, np.pi / 2))
+    assert len(buried) == 1 and "under the floor" in buried[0]
+    flush = doors.buried_hatches("p", tmp_path, scene=lambda sp: Sc(-1015.0, np.pi / 2))
+    assert flush == []

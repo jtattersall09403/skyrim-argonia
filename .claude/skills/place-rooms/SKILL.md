@@ -66,11 +66,13 @@ is still there with its door pair.
 - A further way in is a pair of added doors: one in the room, one outside naming it in `pair`, each with `arrival`.
 - Put every inner door on a wall whose floor the source's navmesh covers.
 - A room below a floor (a cellar, a hideout under a cave) is entered as Skyrim enters one (`docs/design/blocks.md`, A
-  room below a hatch): a hatch door (`ShipTrapdoor01`) lying flat in the floor above on clear floor, its top a few
-  units proud, and inside a `TrapdoorLadder01` standing on the room's floor where the ceiling is 393 to 420 over it,
-  the two paired both ways, each `arrival` a step off its end on the floor it opens onto; no door stands in the
-  room's wall (a carried room's way-in door and frame are taken out and the wall left whole). The door check reads a
-  flat trapdoor against its floor and a ladder against its floor and ceiling.
+  room below a hatch): Black Marsh North's pair, a `FarmBTrapdoor02` lying on clear floor above, and inside a
+  `FarmBTrapdoor01` standing on the room's floor where the ceiling stands 232 over it (find the spot by casting the
+  floor and ceiling over the room), so its trapdoor is in reach from the ladder's foot; the two paired both ways,
+  each `arrival` a step off its end on the floor it opens onto; no door stands in the room's wall (a carried room's
+  way-in door and frame are taken out and the wall left whole). The studio may draw a trapdoor's mesh lying flat
+  where the game stands it on edge: the door check reads each trapdoor we place by the game's own bounds, and fails
+  one on edge or with its top under the floor at its spot.
 - Rooms are kept as Skyrim keeps its towns' (`docs/research/skyrim/routines-and-locks.md`), by the build from who
   lives and works in each: a home is owned by its household and private, its way-in door locked on the inner side by
   the household's richest member (W1 and W2 Novice, W3 Apprentice, W4 Adept, W5 Expert); a shop is private and

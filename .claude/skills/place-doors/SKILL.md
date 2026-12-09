@@ -172,7 +172,10 @@ inner door, a strongroom):
 - **The pair leads back.** Each door's partner leads to it; `draft add` pairs added doors both ways, a carried room's
   pair comes from the source. A load door is persistent.
 - **An arrival on each side**, a step out from the door on the walking mesh, facing away from the door
-  (`place-streets`, Ways and arrivals), clear of every other piece.
+  (`place-streets`, Ways and arrivals), clear of every other piece, and a body's width inside the room's shell: an
+  arrival on the door wall's own plane stands half in the wall, where the room shows its back faces and the fog.
+  Read it against the room's floor and walls, and look from it; a still taken anywhere but at a door's own arrival
+  judges nothing of that door's room.
 - **The arrival stays on the floor the door opens onto.** A door raised onto its threshold step keeps its arrival,
   and its link to the walking mesh, on the floor that holds the room's beds: an arrival rides down with its door,
   never up. The draft check fails a room door whose foot stands more than 16 above its room's floor; `reach` starts a
@@ -181,7 +184,14 @@ inner door, a strongroom):
   shows the name of where it leads: the city's own for a city's rooms, "Argonia" for every other place on the
   mainland, an isle's own on an isle.
 - **Its lock and key** are the room's (`place-rooms`, A room inside another, a back door), its map marker the
-  building's.
+  building's. A shop's room is opened by its keeper's work package on arrival and shut by its Lock List when the last
+  of the list leaves, as Skyrim's are: the keeper's hours in the place's design are the package's, the keeper is on
+  the list, and the room's inner load door is owned by the room's owner, so the shop stands open in its hours.
+- **A hatch** is a door we place in a floor: the game draws a trapdoor as its own bounds stand it, which the studio's
+  mesh may not show (an unturned `ShipTrapdoor01` lies flat in the studio and stands on edge in the game, its back to
+  a person above: nothing shows but the prompt). Use Black Marsh North's pair (`place-rooms`, A room below a hatch);
+  the door check fails a trapdoor we place that stands on edge by its own bounds, or whose top lies under the floor at
+  its spot, and the built check fails a planned door the built plugin lacks.
 
 ## What a place change does to doors
 
