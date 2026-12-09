@@ -630,9 +630,9 @@ def test_the_background_class_never_passes_a_waiting_job(tmp_path, monkeypatch):
     assert HL.may_run(tmp_path, bg, "questcheck ArgoniaQuests", HL._entries(tmp_path, "queue"), True, time.time())
 
 
-def test_the_shared_test_takes_the_background_class_while_cards_are_being_fixed():
+def test_the_shared_test_takes_the_background_class_unless_the_update_waits_on_it():
     s = (ROOT / "tooling/ready_build.sh").read_text()
-    assert 'export ARGONIA_HEAVY_PRIORITY=3' in s and 'W.gather()["fixing"]' in s and "READY_FINAL" in s
+    assert 'export ARGONIA_HEAVY_PRIORITY=3' in s and "READY_FINAL" in s
     assert "export ARGONIA_HEAVY_PRIORITY=${ARGONIA_HEAVY_PRIORITY:-1}" in (ROOT / "infra/gpu-box/places_deploy.sh").read_text()
     u = (ROOT / "tooling/update_play_machine.sh").read_text()
     assert 'READY_FINAL=1 "$repo/tooling/ready_build.sh"' in u and '[ "$ready" != "$tip" ]' in u

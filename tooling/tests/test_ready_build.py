@@ -219,3 +219,13 @@ def test_a_quest_change_touching_no_place_writes_this_commits_places_never_anoth
     out = r.stdout + r.stderr
     assert "VERB build ['helstrom', 'p1'] ['helstrom', 'p1']" in out, out
     assert "could not be written for this commit" in out and str(tmp_path / "main") not in out
+
+
+def test_the_shared_test_yields_to_the_lanes_unless_the_update_waits_on_it():
+    """2026-12-09: lanes' place checks waited 117 to 151 s each behind the shared test's, which ran at the top class
+    whenever no card read 'being fixed'."""
+    from pathlib import Path
+    s = (Path(__file__).resolve().parents[1] / "ready_build.sh").read_text()
+    assert 'if [ -n "${READY_FINAL:-}" ]; then export ARGONIA_HEAVY_PRIORITY=1; cls=top' in s
+    assert 'else export ARGONIA_HEAVY_PRIORITY=3; cls=background; fi' in s
+    assert 'fixing=$(' not in s
