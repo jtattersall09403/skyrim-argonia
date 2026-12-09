@@ -60,7 +60,9 @@ if ! { command -v rtk >/dev/null && rtk --version 2>&1 | grep -q "$want"; }; the
 fi
 
 # nifdump, the place studio's mesh reader, compiled from the pinned ousnius/nifly (tools/places/assets/nifdump)
-[ -x "$HOME/.argonia/bin/nifdump" ] || bash "$HERE/../../tools/places/assets/nifdump/build.sh"
+# (built again when its source changed: the binary keeps the source hash it was built from)
+nd="$HOME/.argonia/bin/nifdump"; src_h=$(sha1sum "$HERE/../../tools/places/assets/nifdump/nifdump.cpp" | cut -c1-12)
+{ [ -x "$nd" ] && [ "$(cat "$nd.src" 2>/dev/null)" = "$src_h" ]; } || { bash "$HERE/../../tools/places/assets/nifdump/build.sh" && echo "$src_h" > "$nd.src"; }
 
 echo "setup ok. Activate with:"
 echo '  export PATH="$HOME/.argonia/venv/bin:$HOME/.dotnet:$HOME/.dotnet/tools:$HOME/.local/bin:$PATH" DOTNET_ROOT="$HOME/.dotnet"'

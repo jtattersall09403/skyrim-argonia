@@ -31,7 +31,7 @@ from pathlib import Path
 
 import numpy as np
 
-VERSION = 5
+VERSION = 6
 SPACING = 8.0
 MAX_POINTS = 400_000
 CELL = 16.0

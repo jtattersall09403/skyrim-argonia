@@ -36,7 +36,11 @@ static std::string dump(const std::string& in, const std::string& out) {
 		if (!nif.GetVertsForShape(s, v) || v.empty()) continue;
 		s->GetTriangles(t);
 		if (t.empty()) continue;
-		// the shape's transform to the root: its own, then every parent node's
+		// the shape's transform to the root: its own, then every parent node's below the root. The root node's own
+		// transform is never used: the game sets it to the reference's place and turn (ShipTrapdoor01's root turns a
+		// quarter about x; its record's OBND and every Bethesda placement read it without that turn)
+		NiNode* root = nif.GetRootNode();
+		MatTransform rootInv = root ? root->GetTransformToParent().InverseTransform() : MatTransform();
 		MatTransform x = s->GetTransformToParent();
 		bool hidden = s->flags & 1;
 		// moves: the shape hangs under a node a transform controller carries along a path (a rock's circling birds)
@@ -50,7 +54,7 @@ static std::string dump(const std::string& in, const std::string& out) {
 		};
 		bool coll = !s->collisionRef.IsEmpty(), moves = !coll && moved(s);
 		for (NiNode* p = nif.GetParentNode(s); p; p = nif.GetParentNode(p)) {
-			x = p->GetTransformToParent().ComposeTransforms(x);
+			if (p != root) x = p->GetTransformToParent().ComposeTransforms(x);
 			if (p->flags & 1) hidden = true;
 			if (!p->collisionRef.IsEmpty()) coll = true;
 			if (!coll && moved(p)) moves = true;
@@ -69,7 +73,7 @@ static std::string dump(const std::string& in, const std::string& out) {
 			for (uint32_t b = 0; b < bones.size(); b++) {
 				MatTransform s2b, b2g;
 				if (!nif.GetShapeTransformSkinToBone(s, b, s2b) || !nif.GetNodeTransformToGlobal(bones[b], b2g)) continue;
-				MatTransform t = b2g.ComposeTransforms(s2b);
+				MatTransform t = rootInv.ComposeTransforms(b2g).ComposeTransforms(s2b);
 				std::unordered_map<uint16_t, float> w;
 				nif.GetShapeBoneWeights(s, b, w);
 				for (auto& [i, wt] : w) {

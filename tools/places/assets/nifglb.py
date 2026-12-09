@@ -40,7 +40,7 @@ import numpy as np
 from tools.places.assets.glb import Builder
 
 NIFDUMP = Path(os.environ.get("ARGONIA_NIFDUMP", Path.home() / ".argonia" / "bin" / "nifdump"))
-VERSION = 11  # bump when the GLB this writes changes; it is part of every cache key
+VERSION = 12  # bump when the GLB this writes changes; it is part of every cache key
 POSE_VERSION = 1  # bump when only how a skinned shape is posed changes: part of a skinned model's key alone
 LIGHT_TRIS = 1500
 LIGHT_VERSION = 4  # bump when only the light (level 1) model changes: part of its file name, so level 0 is kept

@@ -192,11 +192,11 @@ inner door, a strongroom):
   package start (as Lucan's trading does), since its arrival step runs only for a keeper the engine is processing:
   a keeper who lives elsewhere is moved into an unloaded shop without arriving. The build sets the flag on every
   service-giver's work in a room, and the doors check fails one without it.
-- **A hatch** is a door we place in a floor: the game draws a trapdoor as its own bounds stand it, which the studio's
-  mesh may not show (an unturned `ShipTrapdoor01` lies flat in the studio and stands on edge in the game, its back to
-  a person above: nothing shows but the prompt). Use Black Marsh North's pair (`place-rooms`, A room below a hatch);
-  the door check fails a trapdoor we place that stands on edge by its own bounds, or whose top lies under the floor at
-  its spot, and the built check fails a planned door the built plugin lacks.
+- **A hatch** is a door we place in a floor, at the turn Skyrim gives that leaf in its own floors (`ShipTrapdoor01`
+  at x 1.57, as in Dushnikh Yal and Cracked Tusk), so it lies flat with its face up. Use Black Marsh North's pair
+  (`place-rooms`, A room below a hatch); the door check fails a trapdoor we place that stands on edge by its own
+  bounds, or whose top lies under the floor at its spot, and the built check fails a planned door the built plugin
+  lacks.
 
 ## What a place change does to doors
 
@@ -270,7 +270,10 @@ From the street, square on, at 45 degrees and along the wall, at eye height (`lo
 from inside the room the same (`look <place> in <room> at <door> --eye`): the leaf in its frame with nothing of the
 frame crossing it and no gap round it, its foot on the floor, the frame no prouder than its neighbours'. The leaf
 seen going in is the leaf seen coming out. A door that passes the check and reads wrong is a fault of the check:
-mend the check.
+mend the check. The studio draws each model as the game does, without its root node's own turn (the game sets the root to the
+reference's place and turn). Where the studio's pose of a piece and the game's ever differ (a still, or the record's
+own bounds, OBND, against the mesh as the studio stands it), the game's own placements of that base win: set our row
+to the turn Skyrim's refs give it, and mend the studio's reader; never turn a row to suit the studio.
 
 ## What only the game shows
 
