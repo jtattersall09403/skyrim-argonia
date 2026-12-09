@@ -255,3 +255,4 @@
 {"item": "ask:sellers-stock-useful-and-of-the-province", "state": "start", "by": "the rulings agent: the rule is in place-stock; Helstrom's restock with the market, by the Helstrom place agent", "evidence": "the rulings agent: the rule is in place-stock; Helstrom's restock with the market, by the Helstrom place agent", "at": "2026-12-09T10:20:30Z"}
 {"item": "fault:helstrom:F078", "state": "start", "by": "the Helstrom place agent: the Feather Exchange locked in opening hours", "evidence": "the Helstrom place agent: the Feather Exchange locked in opening hours", "at": "2026-12-09T10:20:47Z"}
 {"item": "fault:helstrom:F072", "state": "start", "by": "lane/hear46", "lane": "lane/hear46", "evidence": "named in a commit of lane/hear46", "at": "2026-12-09T12:13:29Z"}
+{"item": "ask:helstrom-flat-colour-walls:seen", "state": "done", "evidence": "seen right in the game, still 11517, also 11524, 11383, 12011, 12101", "at": "2026-12-09T12:48:37Z"}
