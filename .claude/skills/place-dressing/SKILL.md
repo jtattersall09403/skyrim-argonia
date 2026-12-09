@@ -522,7 +522,12 @@ its extent and area. Cover each patch a player can reach with a look: a door's r
 under a ceiling with a beam, a field over an opening with boards.
 
 Each facing piece stands upright a hand off the wall on its glazed side, clear of every door and doorway, then is
-looked at from the door and the room's far corners.
+looked at from the door and the room's far corners. A faced wall is boarded to its door and window frames, so each
+sits in the faced wall as it sat in the bare one: the boards beside and over a door stand 3 off the plaster, behind
+the door's frame, with their edges at its jambs, never across the leaf. After facing a room, `python -m
+tools.places.draft.doors <place>` reads every door again; a door it now reads proud of its wall or sunk in it is
+judged against a facing piece near it (a board on the next wall can be taken for the wall round the door): take the
+pieces near it out one at a time until the reading clears, and set that one back or leave it out.
 
 The draft check holds every room of ours to this: a patch of open glaze over 1.5 m2 fails it (a faced wall leaves
 only edge patches under that). A glazed room carried before it is faced is listed in the place's `glaze_owed.jsonl`
