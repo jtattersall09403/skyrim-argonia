@@ -97,7 +97,11 @@ compiles every script under `papyrus/` against the game's script sources in seco
 and error, so a mistake is found before the play machine is used (the gate runs it as `tooling/tests/test_papyrus_compile.py`
 whenever `papyrus/` changes). A script that only declares our SKSE plugin's functions (`Function X() global native`,
 in a script marked `Hidden` as SKSE's own are) is read there as an import, and its fixture is copied beside any
-script a test compiles that calls it. Then `tooling/job_guard.sh run papyrus -- bash
+script a test compiles that calls it. Our SKSE plugin that steers a game menu for a quest (`skse/ArgoniaNaming`, the
+opening's race menu) decides each act in its pure core (`core/*.h`, tested by `skse/check.sh`) and logs every act to
+its SKSE log, so the walk reads what it did. A menu it closes is closed the game's way: a modal box over it (the
+"Finish and name your character?" box) is closed by force first, the menu itself on the box's close event, and a
+menu still open on the next UI frame is closed by force; the walk's log then shows the menu's hide. Then `tooling/job_guard.sh run papyrus -- bash
 infra/gpu-box/records_jobs.sh papyrus`, which compiles on the play machine with the Creation Kit's compiler and skips
 an unchanged set; the compiler can exit 0 having written nothing, so the step fails unless every `.psc` has its own
 non-empty `.pex`. A changed script reaches the game only in a new game: an instance already in a save runs its old
