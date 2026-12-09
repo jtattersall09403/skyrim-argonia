@@ -301,3 +301,4 @@
 {"item": "quest:MN05:built", "state": "done", "evidence": "590f4c1f5: MN05: \"Get Keel-Raa's jar\" stays open until the jar is held, and the line's end promises no rootworm to Gideon the game ", "at": "2026-12-09T23:05:43Z"}
 {"item": "ask:helstrom-market-cave", "state": "start", "by": "the Helstrom place agent", "evidence": "the Helstrom place agent", "at": "2026-12-09T23:27:19Z"}
 {"item": "ask:sellers-stock-useful-and-of-the-province", "state": "start", "by": "the Helstrom place agent", "evidence": "the Helstrom place agent", "at": "2026-12-09T23:27:43Z"}
+{"item": "item:118.43", "state": "start", "by": "the Helstrom place agent", "evidence": "the Helstrom place agent", "at": "2026-12-09T23:27:52Z"}
