@@ -228,6 +228,22 @@ def bury_dz(pieces: list[dict], ground, depth: float = 8.0) -> float | None:
     return min(-(min(per) + depth), 0.0)
 
 
+def _surface_at(B: "Boxes", x: float, y: float, z: float, reach: float = 64.0) -> float | None:
+    """The highest walked top of another solid piece under (x, y), up to `reach` over z (shape.walk): the surface a
+    thing there stands on, which in a room may stand over the floor its source's walkable mesh gives."""
+    best = None
+    for k in np.nonzero(B._over(x, y) & (B.lo[:, 2] <= z + reach) & ~B.tree)[0]:
+        S2 = shape.posed(B.by[B.ids[k]])
+        if not S2.walk.size:
+            continue
+        i, j = int(np.floor(x / shape.CELL)) - S2.i0, int(np.floor(y / shape.CELL)) - S2.j0
+        if 0 <= i < S2.walk.shape[0] and 0 <= j < S2.walk.shape[1]:
+            h = S2.walk[i, j]
+            if np.isfinite(h) and h <= z + reach and (best is None or h > best):
+                best = round(float(h), 1)
+    return best
+
+
 # ---------- probe ----------
 def probe_piece(p: dict, ground, pieces: list[dict], boxes: dict | None = None) -> dict:
     """One piece's numbers, from its mesh in its pose (shape.py): its box (the mesh's extent), its feet (where the
@@ -247,6 +263,9 @@ def probe_piece(p: dict, ground, pieces: list[dict], boxes: dict | None = None) 
     cl = S.clearance(ground)
     sup = None
     B = Boxes([q for q in pieces if q["id"] != p["id"]], boxes)
+    for f in feet:        # the walked top of the pieces under each foot: a room's floor laid over its navmesh's
+        f["surface"] = _surface_at(B, f["at"][0], f["at"][1], f["z"])
+        f["over_surface"] = None if f["surface"] is None else round(f["z"] - f["surface"], 1)
     for k in sorted(B.under_box(lo, hi, float(lo[2]), FLOAT_TOL), key=lambda i: (-float(B.hi[i][2]), B.ids[i])):
         if shape.rests_on(S, shape.posed(B.by[B.ids[k]]), FLOAT_TOL, REACH):   # the box first, then the meshes
             sup = B.ids[k]
