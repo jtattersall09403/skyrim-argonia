@@ -82,6 +82,9 @@ SMALL_HEIGHT = 432
 AUDIO_KBPS = 48       # mono AAC: 48 kbit/s x 60 s / 8 / 1024 = 0.35 MiB a minute of film
 FREEZE_NOISE, FREEZE_SECS = 0.02, 0.6   # a stretch this still for this long is idle
 KEEP_STILL = 0.4      # seconds of a still stretch kept so the cut does not jump mid-motion
+MOVE_SEEN = 2.0       # seconds of each move's shot always kept, still or not: the new view a console move or a turn
+                      # lands on is still at once (2026-12-09: freeze detection took MN04's 198 shots down to 27 s)
+SHORT_FILM = 20.0     # a new cut this short never replaces a longer film of its subject: it is dropped, said
 # dshow capture devices that carry what the machine plays (no driver is installed for this: the recorder looks)
 STEREO_MIX = ("Stereo Mix", "What U Hear", "CABLE Output", "virtual-audio-capturer", "Steam Streaming", "Sunshine")
 
@@ -275,7 +278,8 @@ def drop_still(sh: list[dict], still: list[tuple[float, float]]) -> list[dict]:
         if s["caption"]:
             out.append(s)
             continue
-        pieces = [(s["a"], s["b"])]
+        head = min(s["b"], s["a"] + MOVE_SEEN)   # the view the move lands on, kept whole
+        pieces = [(head, s["b"])] if s["b"] > head else []
         for fa, fb in still:
             fa += KEEP_STILL
             nxt = []
@@ -288,7 +292,10 @@ def drop_still(sh: list[dict], still: list[tuple[float, float]]) -> list[dict]:
                 if fb < b:
                     nxt.append((fb, b))
             pieces = nxt
-        out += [{"a": round(a, 3), "b": round(b, 3), "caption": None} for a, b in pieces if b - a >= 0.5]
+        kept = [(s["a"], head)] + [(a, b) for a, b in pieces if b - a >= 0.5]
+        if len(kept) > 1 and kept[1][0] <= head + 0.01:   # the head and what follows it straight on are one shot
+            kept[:2] = [(s["a"], kept[1][1])]
+        out += [{"a": round(a, 3), "b": round(b, 3), "caption": None} for a, b in kept if b - a >= 0.5]
     return out
 
 
@@ -720,6 +727,19 @@ def publish(walk: str, outs: list[Path], page: Path | None = None, wake=None) ->
     return files
 
 
+def restore(key: str, walk: str, src: Path, films: Path | None = None) -> dict:
+    """A subject's earlier film put back as its latest (a copy of it, from the page): laid in its walk's folder, its
+    entry made again from that walk's own film.json (its date, length and shots), the newer film it replaces dropped."""
+    import shutil
+    films = films or FILMS
+    meta = json.loads((films / walk / "film.json").read_text())
+    shutil.copy2(src, films / walk / "film.mp4")
+    extra = {"quest": key[6:]} if key.startswith("quest-") else {}
+    return record(key, walk, {"made": meta.get("made"), "secs": meta.get("secs"), "shots": len(meta.get("shots") or []),
+                              "mib": round((films / walk / "film.mp4").stat().st_size / 2 ** 20, 2),
+                              "sound": meta.get("sound", False)}, films, **extra)[key]
+
+
 def _wake(line: str) -> None:
     w = Path.home() / ".argonia" / "state" / "agent-wake-pending"
     w.parent.mkdir(parents=True, exist_ok=True)
@@ -748,7 +768,7 @@ def concat(parts: list[Path], out: Path) -> None:
 
 
 def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None, concat_fn=None,
-                stills: Path | None = None, spots=None) -> list[Path]:
+                stills: Path | None = None, spots=None, only: list[str] | None = None) -> list[Path]:
     """A session's recording (every part of it) cut by its chapters: one film per place and per quest, filed under its
     subject and replacing its last film, each card begun in it a chapter of the film with its caption. Where the walker
     marked nothing, the place is found from the session's own stills (auto_marks)."""
@@ -781,6 +801,8 @@ def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None, conca
     sound = all(p["sound"] for p in parts)
     outs = []
     for key in dict.fromkeys(c["subject"] for c in chs):
+        if only and key not in only:
+            continue
         tagged = []
         for n, p in enumerate(parts):
             evs = subject_events(p["events"] + [e for e in events if e.get("auto")], chs, key)
@@ -819,6 +841,13 @@ def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None, conca
         (sub / "film.json").write_text(json.dumps({"walk": walk, "subject": key, "made": made, "kbps": kbps,
                                                    "secs": length, "sound": sound, "shots": sh, "chapters": cards},
                                                   indent=1))
+        prev = load_index(FILMS / "index.json").get(key) or {}
+        if length < SHORT_FILM and (prev.get("secs") or 0) > length:
+            print(f"walkfilm: {walk}'s cut of {key} is {length} s, under {SHORT_FILM:.0f} s, and its film of "
+                  f"{prev.get('made')} is {prev.get('secs')} s: dropped; the longer film stays")
+            import shutil
+            shutil.rmtree(sub, ignore_errors=True)
+            continue
         ch = next(c for c in chs if c["subject"] == key)
         extra = {"quest": key[6:], **({"place": ch["place"]} if ch.get("place") else {})} if key.startswith("quest-") else {}
         record(key, f"{walk}--{key}", {"made": made, "secs": length, "shots": len(sh),
@@ -1026,6 +1055,9 @@ def main(argv=None) -> int:
     c.add_argument("walk")
     c.add_argument("--target-mib", type=float, default=TARGET_MIB)
     c.add_argument("--publish", action="store_true", help="a session: copy its films into the page's folder after")
+    c.add_argument("--only", nargs="*", help="a session: cut these subjects alone (tribal-camp-m2-m68 quest-mn04)")
+    rs = sub.add_parser("restore", help="put a subject's earlier film back as its latest, from a copy of it")
+    rs.add_argument("key"); rs.add_argument("walk"); rs.add_argument("file")
     a = ap.parse_args(argv)
     if a.cmd == "start":
         if a.session and a.resume:
@@ -1133,6 +1165,9 @@ def main(argv=None) -> int:
         for place, e in sorted(load_index().items()):
             print(f"{place}: {e['walk']}{' (%d parts)' % len(parts_of(e)) if len(parts_of(e)) > 1 else ''} {e['made']} {e['secs']} s {e['shots']} shots {e['mib']} MiB"
                   f"{'' if e.get('sound') else ' silent'}")
+    elif a.cmd == "restore":
+        e = restore(a.key, a.walk, Path(a.file))
+        print(f"{a.key}: {e['walk']} of {e['made']}, {e['secs']} s, back as its latest film")
     elif a.cmd == "status":
         w = running()
         if not w:
@@ -1140,7 +1175,7 @@ def main(argv=None) -> int:
         print(remote_status(w))
     else:
         if is_session(a.walk):
-            outs = cut_session(a.walk, a.target_mib)
+            outs = cut_session(a.walk, a.target_mib, only=a.only)
             if a.publish:
                 publish(a.walk, outs)
         else:

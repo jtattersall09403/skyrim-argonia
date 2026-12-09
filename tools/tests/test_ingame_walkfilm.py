@@ -90,7 +90,7 @@ def test_freezes_are_read_and_cut_from_moves_only():
     assert still == [(12.5, 20.0), (30.0, float("inf"))]
     sh = [{"a": 10, "b": 22, "caption": None}, {"a": 25, "b": 33, "caption": "Reading."}, {"a": 29, "b": 35, "caption": None}]
     got = wf.drop_still(sh, still)
-    assert [(s["a"], s["b"]) for s in got] == [(10, 12.9), (20, 22), (25, 33), (29, 30.4)]
+    assert [(s["a"], s["b"]) for s in got] == [(10, 12.9), (20, 22), (25, 33), (29, 31.0)]   # a move keeps its first MOVE_SEEN seconds, still or not
 
 
 def test_fit_takes_the_sound_out_of_the_budget():
