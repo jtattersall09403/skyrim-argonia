@@ -1106,7 +1106,7 @@ def read(d: dict, refs: list[dict], bases: dict, ground=None, bundles: Path | No
     return {"m": m, "ol": ol, "findings": kept, "as_source": [f for f in got if f not in kept], "pair": pair}
 
 
-HATCH_RE = re.compile(r"trap ?door|hatch", re.I)
+HATCH_RE = re.compile(r"trap ?door|(?<![a-z])hatch(?![a-z])", re.I)   # never the "hatch" of a "ThatchHut"
 LADDER_RE = re.compile(r"ladder", re.I)
 HATCH_PROUD = 12.0     # a hatch's top over the floor round it (Skyrim's stand 3 to 8 over theirs)
 LADDER_HEAD = 40.0     # the gap from a ladder's hatch to the ceiling over it
@@ -1122,6 +1122,8 @@ def below_kind(d: dict, bases: dict) -> str | None:
         got = _pose_pts(d, bases.get(d.get("base")) or {})
         if got is not None and float(np.ptp(got[0][:, 2])) < 30.0:     # lying flat as posed, by its real mesh
             return "hatch"
+        if got is not None and float(np.ptp(got[0][:, 2])) >= 150.0:   # a trapdoor on its ladder (FarmBTrapdoor01)
+            return "ladder"
     return None
 
 
@@ -1145,7 +1147,10 @@ def read_below(d: dict, refs: list[dict], bases: dict, kind: str) -> dict | None
             continue
         Q, N = got
         inside = (Q[:, 0] >= lo[0]) & (Q[:, 0] <= hi[0]) & (Q[:, 1] >= lo[1]) & (Q[:, 1] <= hi[1])
-        up = inside & (N[:, 2] > 0.7) & (Q[:, 2] <= hi[2] + 4) & (Q[:, 2] >= lo[2] - 200)
+        # a hatch's floor is the face it is laid in; a ladder's, the face its foot stands on (never a rock or a wall's
+        # ledge risen beside its rungs higher up)
+        top_z = hi[2] + 4 if kind == "hatch" else lo[2] + 60
+        up = inside & (N[:, 2] > 0.7) & (Q[:, 2] <= top_z) & (Q[:, 2] >= lo[2] - 200)
         if up.any():
             floor = max(floor if floor is not None else -1e9, float(Q[up, 2].max()))
         dn = inside & (np.abs(N[:, 2]) > 0.5) & (Q[:, 2] >= hi[2] - 60)     # a dome's shell may face either way
@@ -1844,6 +1849,7 @@ def buried_hatches(place_id: str, places: Path | None = None, scene=None) -> lis
         else:
             sc = scene(sp)
         hatches = []
+        carried = {r["id"] for r in rows if r.get("src")}       # a maker's door stands as its maker set it
         for p in sc.pieces:
             b = (sc.bases.get(p.get("base") or "") or {}).get("bounds")
             if p.get("kind") != "door" or not p.get("m") or not b:
@@ -1854,7 +1860,8 @@ def buried_hatches(place_id: str, places: Path | None = None, scene=None) -> lis
             lo, hi = C.min(0), C.max(0)
             if hi[2] - lo[2] < HATCH_THIN:
                 hatches.append((p, (lo + hi) / 2, hi[2]))
-            elif hi[2] - lo[2] < 150 and "trapdoor" in (p.get("edid") or "").lower() and not p.get("src"):
+            elif hi[2] - lo[2] < 150 and "trapdoor" in (p.get("edid") or "").lower() and p["id"] not in carried \
+                    and not p.get("src"):
                 # a leaf (not a ladder) we placed; a maker's own trapdoor stands as its maker set it
                 # a floor trapdoor posed by the game's own bounds (OBND) stands on edge: the game draws its back face
                 # to a person above it and nothing shows, though the prompt does (the studio's mesh may lie flat)
