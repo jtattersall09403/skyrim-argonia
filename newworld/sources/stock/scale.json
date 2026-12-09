@@ -166,6 +166,8 @@
   {"id": "S5", "label": "Vault", "means": "a Master lock or a key-only lock, guarded", "holds_up_to": "any tier up to the place's ceiling; the ledger's things"}
  ],
  "lock_level": {"Novice": 1, "Apprentice": 25, "Adept": 50, "Expert": 75, "Master": 100, "Requires key": 255},
+ "security_reach": {"P5": "S5"},
+ "security_reach_why": "A capital (P5) owes at least one S5 store (a Master or key-only lock, guarded) holding goods of its ceiling tier, beside an S4 strong room; its key has a named holder among the place's people. A village's top store is S2, a town's S3, a city's S4 (owner, 2026-12-09; the lead's reading of Morrowind's vaults).",
  "security_why": "Value and protection agree (owner, 2026-11-10): what lies open is ordinary; each tier above the open tier needs one more step of protection. A container's lock is the lock of the best tier in it (the tier's `lock`), never lower. Vanilla does the same in towns: 94% of chests stand unlocked, every strongbox is locked (31 of 33 at Apprentice), safes at Adept and Expert.",
  "effort": [
   {"id": "E0", "means": "in plain sight on the way", "tier": "below"},
@@ -238,6 +240,8 @@
   "gold": {"trader-general": 750, "trader-blacksmith": 1000, "trader-apothecary": 500, "trader-spells": 500, "trader-innkeeper": 100, "trader-jeweller": 750, "trader-clothier": 500, "trader-fletcher": 750, "trader-bookseller": 500, "trader-hunter": 100, "fence": 1000},
   "list_value": {"P1": 400, "P2": 900, "P3": 1800, "P4": 3000, "P5": 4500},
   "best_tier": "the place's wealth ceiling, never above T5",
+  "reach": {"P1": {"tier": "T1", "sellers": 1}, "P2": {"tier": "T2", "sellers": 1}, "P3": {"tier": "T3", "sellers": 1}, "P4": {"tier": "T4", "sellers": 1}, "P5": {"tier": "T5", "sellers": 3}},
+  "reach_why": "A place's open sale reaches its band's tier, not merely permits it (owner, 2026-12-09: a place must be 'worth going to as a low-level player and as a high-level player and everything in between'; the capital's high tier seen early and bought later, nothing reading the player's level, decision 0035). A capital's lists reach T4 and T5 at three sellers or more, a few units of each, at the item's own value; those top lines stand beside the band's list value, which budgets the rest. The traders' gold stays vanilla's times the band, so a dear thing cannot be sold back at once.",
   "why": "Vanilla's vendor gold lists (VendorGoldMisc 750, VendorGoldBlacksmith 1000 or 500 in a town, Apothecary and Spells 500, Inn 100, Street vendor 50), times the place's trader_gold_mult. A trader restocks every 48 hours, as vanilla's do, from one fixed authored list (stock rows `where.trader`), never a levelled one; vanilla's merchant chests hold 2,700 to 5,600 gold of significant things, so the list's value follows the place's band."
  },
  "ledger": {

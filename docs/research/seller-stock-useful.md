@@ -31,3 +31,16 @@ What each seller of the drafted places offers, measured on 2026-12-09 by `python
 The seventh drafted place, the proving ground, is temporary and has no stock.
 
 Armour for sale (a city or town offers light and heavy): Helstrom's smith sells light armour only (hide and leather) and no heavy armour, so Helstrom falls short. This is owed to Helstrom's agent, with its market.
+
+## Reach: does each place's stock reach its band?
+
+Measured on 2026-12-09 by `python3 -m tools.places.stock.spread`, against `scale.json` `traders.reach` and `security_reach`.
+
+| Place | Band | Lists reach | Best store holding goods | Shortfall |
+|---|---|---|---|---|
+| helstrom | P5 (capital) | T3 | S3 (Adept), T3 | lists must reach T5 at three sellers; an S5 store of T5 goods is owed (both owed to Helstrom's agent in `spread_owed.jsonl`) |
+| jal-veesa | P3 | T3 | S2, T2 | none |
+| outpost-m11-m63 | P1 | no seller | S0, T1 | none |
+| outpost-m13-m65 | P1 | T2 | S2, T2 | none |
+| outpost-m6-m66 | P1 | T1 | none | none |
+| tribal-camp-m2-m68 | P1 (hostile camp) | no seller | S3, T3 | none |

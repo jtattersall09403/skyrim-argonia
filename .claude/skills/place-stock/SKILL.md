@@ -116,10 +116,13 @@ a trader sells first what the place itself makes, and each household keeps the t
   of the trade, and jewellery from W3 up.
 - Each person's gear follows their trade kit and their region (section 4).
 - Dress and arms follow the wearer's people and office (`item_material.json` `dress`, each rule with its lore source):
-  Naga clothes, leathers and flint weapons only for the people of a place whose record says they are Naga (a tribeless
-  camp), Kothringi dress only where a record says so (the Chime-Keepers), mage robes only for mages; every other piece
-  is neutral. With no wearer (a trader's list, a container, the ground) a people's piece is held only at that people's
-  own places. Where a kit's material has only a people's make (flint knives are the Naga's), the next material serves
+  Naga clothes, leathers and flint weapons are worn only by the people of a place whose record says they are Naga (a
+  tribeless camp), Kothringi dress only where a record says so (the Chime-Keepers), mage robes only by mages; every
+  other piece is neutral. With no wearer (a container, the ground) a people's piece is held only at that people's own
+  places. No Naga place trades, so a player reaches Naga make by taking it from Naga bands and their camps' chests (at
+  the camp's reward band), or buying a few pieces second-hand from a general trader or fence of a place whose record
+  says Naga visit it or are fought from it (the people's `secondhand` row in `item_material.json`), priced as
+  carried-in goods, the list row's `why` saying second-hand; never new from a smith, never from a Naga seller. Where a kit's material has only a people's make (flint knives are the Naga's), the next material serves
   (bone, wood), and a hand pick follows the same rule. A new piece whose make names a people or office is tagged.
   `dress.misdressed(<place>)` lists every breach of the committed stock; it must be empty (tested).
 - A guard's worn issue may stand above a poor place's ceiling, up to the guard faction's issue tier (T2): the levy
@@ -157,6 +160,11 @@ a trader sells first what the place itself makes, and each household keeps the t
 - An encounter near a settlement (a fight with `setting: nearby`) keeps its reward with it, outside the settlement
   and nobody's: the loot give marked `nearby` is stocked at the highest reward band of the nearby fights that name
   it (`place_encounter`, in `place_danger show <place>`), never at the settlement's ceiling.
+- Locks follow the place's wealth: a village's best store is S2 (Novice or Apprentice), a town's S3 (Adept), a city's S4
+  (Expert, a guarded or private upper room). A capital (P5) holds at least one S5 store, a Master or key-only lock
+  that someone guards, holding goods of its ceiling tier and gold at that tier's range, two to four things, beside an
+  S4 strong room; its key has a holder among the place's people (`key` above). `python3 -m tools.places.stock.spread
+  <place>` reads the best store against the band (`scale.json` `security_reach`).
 - Each container stays within its budget: its tier's `value_max` times its owner's share. A container the owner asks to hold more
   carries `owner_exception` {ruling (his words, where and when), why} in its row: the tier and value rules pass it by
   that ruling, and every other rule holds.
@@ -173,7 +181,9 @@ tools at a bench. Each lies on a ref or at a position, with an owner where peopl
 - Gear follows who runs the place: the guards' issue row is chosen by the place's holder (`guard_issue`, above),
   and a body's members wear its own gear where its page gives one (a warden's scale, a council elder's fine robe at
   their wealth band); everyone else wears their own.
-- What lies open in a street is the open tier. A source's display of fine or exceptional things in the open goes.
+- What lies open in a street is the open tier. A place of band P3 or above shows one to three fine things owned and
+  in plain view (a case, a rack, a mantel) at one tier above its open tier, in reach to steal and watched by a person
+  or a lock; a source's display of such things stays where it fits that place.
 
 **Food and drink** in a house, a store or on a table are the place's own: by far most of them grown, caught or
 gathered in its region (the region's goods, the kit's food), food travelling least; a carried-in food or drink marks a
@@ -213,9 +223,20 @@ key) is a new row with its reason, named for the place.
   ceiling and its region's materials, as it offers weapons, food, potions and spells (`place-design` sets which
   building sells what).
 
-A list is fixed: a trader's merchant chest restocks to its own list and nothing else. The gold is the scale's
-vanilla figure times the place's band. The list runs from T1 to the place's ceiling, fewer of each tier upward,
-within the band's list value. A line a hall's hearing turns on or off (a `stock` effect in the place's scenes file) is
+A list is fixed: a trader's merchant chest restocks to its own list and nothing else; nothing on it reads the
+player's level, so a dear thing is seen early and bought later. The gold is the scale's vanilla figure times the
+place's band, so the player cannot sell a dear thing back at once. The open sale reaches the band's tier, never
+stopping short of it (`scale.json` `traders.reach`; `python3 -m tools.places.stock.spread <place>`): a camp's T1, a
+village's T2, a town's T3, a city's T4, and a capital's T5 at three sellers or more (its smith, a jeweller or fence,
+its spell seller or enchanter), a few units of each at the item's own value, so its dearest thing costs thousands.
+Those top lines stand beside the band's list value, which budgets the rest, fewer of each tier upward. A capital of
+an Argonian people sells its high tiers of Argonian kind: gear of the province's top materials, spells of the
+Argonian magic (`magic.json`, tiered as `docs/design/items.md` says), potions of the top grades, alchemy ingredients
+and the potion-making apparatus the game has. Services are tiered as goods are: a trainer's cap follows the band (a
+village's to Journeyman, a town's to Expert, a capital's to Master), and spell and enchanting sellers stand in
+cities. A place also offers its goods by the other ways the province uses, as its record and its quests give them:
+owned things on show, locked and guarded stores, a named person carrying a fine thing, a faction's rank rewards, a
+quest's reward, and the hoards of the ruins and lairs round it at their own reward band. A line a hall's hearing turns on or off (a `stock` effect in the place's scenes file) is
 not written into the row by hand: the build takes an `off` line's count out of the row and puts it, like an `on`
 line, in a one-entry list at level 1 under a global the hearing sets, so the trader's row is written as the stall
 stands before any hearing.

@@ -54,11 +54,18 @@ def may_wear(garment_row: dict, person) -> bool:
     return True
 
 
-def may_stock(garment_row: dict, place_id: str | None) -> bool:
+def may_stock(garment_row: dict, place_id: str | None, secondhand: bool = False, count: int = 1) -> bool:
     """True when the place may hold the piece with no wearer named (a trader's list, a body's knife): a people's
-    gear only at that people's own places; an office's piece is anyone's to sell."""
+    gear at that people's own places, or, sold second-hand by a trader (a list row whose why says so, a few at most),
+    at a place the people's `secondhand` row names; an office's piece is anyone's to sell."""
     people = garment_row.get("people")
-    return not people or place_id in rules()["peoples"][people]["wearers"].get("places", [])
+    if not people:
+        return True
+    row = rules()["peoples"][people]
+    if place_id in row["wearers"].get("places", []):
+        return True
+    sh = row.get("secondhand") or {}
+    return secondhand and place_id in sh.get("places", []) and count <= sh.get("max_count", 0)
 
 
 def misdressed(place_id: str) -> list[str]:
@@ -74,12 +81,14 @@ def misdressed(place_id: str) -> list[str]:
     gear = split.item_materials()["gear"]
     bad = []
     st = json.loads(sp.read_text(encoding="utf-8"))
-    held = [(f"container {c.get('ref')}", c.get("items", [])) for c in st.get("containers", [])] + \
-        [("loose", st.get("loose", []))] + [(f"trader {t.get('person')}", t.get("items", [])) for t in st.get("traders", [])]
-    for where, items in held:
+    held = [(f"container {c.get('ref')}", c.get("items", []), False) for c in st.get("containers", [])] + \
+        [("loose", st.get("loose", []), False)] + \
+        [(f"trader {t.get('person')}", t.get("items", []), True) for t in st.get("traders", [])]
+    for where, items, trader in held:
         for i in items:
             g = gear.get(i["item"]) or {}
-            if g.get("people") and not may_stock(g, place_id):
+            sh = trader and "second-hand" in str(i.get("why") or "").lower()
+            if g.get("people") and not may_stock(g, place_id, sh, int(i.get("count") or 1)):
                 bad.append(f"{place_id}: {where} holds {i['item']} ({g['people']} gear) outside that people's places")
     for h in st.get("possessions", []):
         r = who.get(h.get("person"), {})

@@ -145,3 +145,15 @@ def test_a_guards_worn_issue_is_allowed_above_a_poor_places_ceiling_in_the_studi
     assert S.allowed({"tier": "T2"}, "T1", sc, guard=True)[0]
     assert not S.allowed({"tier": "T3"}, "T1", sc, guard=True)[0]
     assert S.allowed({"tier": "T3"}, "T3", sc, guard=True)[0]
+
+
+def test_naga_gear_is_sold_second_hand_only_where_naga_are_met():
+    """No Naga place trades: a few pieces are sold second-hand where Naga visit or are fought from (decided by the
+    lead on the owner's order of 2026-12-09), never new and never in numbers."""
+    from tools.places.stock import dress
+    naga = {"people": "naga"}
+    assert dress.may_stock(naga, "tribal-camp-m2-m68")                       # a Naga camp's own
+    assert dress.may_stock(naga, "helstrom", secondhand=True, count=2)        # second-hand where Naga visit
+    assert not dress.may_stock(naga, "helstrom")                              # new: never
+    assert not dress.may_stock(naga, "helstrom", secondhand=True, count=9)    # never in numbers
+    assert not dress.may_stock(naga, "gideon", secondhand=True)               # where no Naga are met

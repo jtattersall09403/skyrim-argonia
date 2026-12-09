@@ -103,3 +103,7 @@ travel stops, the places reached on foot, the places in sight of the way, the qu
 69. Joxhi (joxhi), not drafted: MN16: passed on the way from Hirecan
 70. Tazhul (outpost-22-m77), not drafted: MN16: passed on the way from Hirecan
 71. Vorannuhl (velothi-ruin-23-m73), not drafted: MN16: passed on the way from Hirecan
+
+## Goods by more ways than sale (added by the lead, 2026-12-09)
+
+- The faction lines built in this phase give their rank rewards a ladder from T1 to T5 across the ranks, from a chest or a quartermaster, tied to rank and never to level; each city and capital whose story gives one has a named person carrying a T4 or T5 thing (a ledger row); each capital has a low-danger hoard in sight and a deep one further off. These come with the quests and faction lines that give them (place-stock, Traders' lists, names the ways), never as new people or quests on their own.

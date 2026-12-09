@@ -5210,6 +5210,27 @@
       "tribal-camp-m7-m80",
       "tribal-camp-m9-m70"
      ]
+    },
+    "secondhand": {
+     "places": [
+      "helstrom",
+      "jal-veesa",
+      "inoja",
+      "julo",
+      "marzai",
+      "nacydes",
+      "fort-silvermoth",
+      "tydeos",
+      "peak-m11-m84",
+      "outpost-1-m75",
+      "outpost-1-m81",
+      "outpost-2-m68",
+      "outpost-m2-m79",
+      "outpost-m3-m83",
+      "outpost-m7-m77"
+     ],
+     "max_count": 3,
+     "why": "Decided by the lead on the owner's order of 2026-12-09, his to overturn: no Naga place trades (all six are hostile), so a few pieces taken from Naga bands are sold second-hand by a general trader or fence of a place whose record says Naga visit it or are fought from it (place_note: Helstrom 'Paatru and Naga visit the city'; the towns and posts whose notes record Naga raiders and hunters), priced as carried-in goods; the list row's why says second-hand; never new from a smith, never a Naga seller."
     }
    },
    "kothringi": {
