@@ -166,7 +166,8 @@ else
   bash "$gpu/places_deploy.sh" --seal="$build" 2>&1 | tee "$log" || { say "Copying stopped part way (above); run the update again: it carries on where it stopped."; finish 1; }
   say "Places, quests, scenes, scripts and faces of main at ${ready:0:9}: copied (only files that differ); the game reached its main menu."
   # what the play machine now holds, read by the board and the session's list (tooling/projection.py play_machine)
-  printf '{"commit": "%s", "build": "%s", "at": "%s"}\n' "$ready" "$build" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$state/play-machine.json"
+  gf=$(python3 -c 'import json,sys; print((json.load(open(sys.argv[1])).get("judged") or {}).get("game_files", ""))' "$state/ready.json" 2>/dev/null)
+  printf '{"commit": "%s", "build": "%s", "game_files": "%s", "at": "%s"}\n' "$ready" "$build" "$gf" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$state/play-machine.json"
   # each of our SKSE plugins as the game loaded it, read from its SKSE log at the start proof (a start of its own when
   # the proof was done for this build already and the plugins were compiled again)
   if ! grep -q "step start-proof: start" "$log" && [ $rebuilt = 1 ]; then python3 "$gpu/stack.py" menu --world NewWorld >> "$log" 2>&1 || true; fi

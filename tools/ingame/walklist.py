@@ -263,6 +263,20 @@ def session(name: str | None = None, g: dict | None = None) -> dict:
                  m and m["commit"])
 
 
+def machine_of_record(P=None) -> tuple[str | None, str | None]:
+    """The open session's record set to what the play machine holds now (tooling/projection.py play_machine: the
+    update's own record, a still's stamp only for other game files): (was, now); written with an event when it moved."""
+    R, rec = record()
+    P = P or projection()
+    m = P.play_machine()
+    now_c, was = m and m["commit"], rec.get("machine")
+    if now_c and now_c != was:
+        rec["machine"] = now_c
+        rec.setdefault("events", []).append({"at": R.now(), "kind": "machine", "was": was, "now": now_c})
+        R.write(rec)
+    return was, now_c
+
+
 def begin(card: str, stage: int | None = None) -> dict:
     """A step in hand: recorded, and a chapter of the session's film (a mark of its place or quest when it changes)."""
     R, rec = record()
@@ -606,7 +620,7 @@ def main(argv=None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("verb", nargs="?", default="list",
                     choices=("list", "json", "session", "next", "resume", "begin", "seen", "reopen", "skip", "save",
-                             "wake-check", "papyrus"))
+                             "wake-check", "papyrus", "machine"))
     ap.add_argument("card", nargs="?")
     ap.add_argument("--still"); ap.add_argument("--what", default=""); ap.add_argument("--also", action="append")
     ap.add_argument("--stage", type=int, help="a quest's stage (its steps are its stages, in order)")
@@ -625,7 +639,11 @@ def main(argv=None) -> int:
         R, rec = record()
         print(R.next_text(rec))
     elif a.verb == "resume":
+        machine_of_record()
         print("\n".join(resume()))
+    elif a.verb == "machine":
+        was, now_c = machine_of_record()
+        print(f"walk record: machine {str(now_c)[:9]}" + (f" (was {str(was)[:9]})" if was != now_c else " (unchanged)"))
     elif a.verb == "begin":
         if not a.card:
             ap.error("begin <card> [--stage N]")

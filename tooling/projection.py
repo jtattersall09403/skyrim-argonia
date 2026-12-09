@@ -990,9 +990,11 @@ def _commit_time(commit: str, repo: Path = ROOT) -> float | None:
     return float(out) if out else None
 
 
-def stamped_build(stills: Path = STILLS, seals: Path = SEALS) -> dict | None:
+def stamped_build(stills: Path = STILLS, seals: Path = SEALS, repo: Path = ROOT) -> dict | None:
     """The game files the play machine's game held at its latest still: the still's stamped places plugin, matched to
-    the checked game files (seals/*/verdicts.json `game_files`) that hold it. {commit, at: the still's time}."""
+    the checked game files (seals/*/verdicts.json `game_files`) that hold it. The same game files are checked at many
+    commits, so a stamp says only "at least the earliest of them": {commit: that earliest, at: the still's time,
+    game_files, builds: every checked build whose game files the stamp matches}."""
     best = None
     for e in os.scandir(stills) if stills.is_dir() else ():
         if e.name.endswith(".json") and e.name[:1].isdigit():
@@ -1005,14 +1007,18 @@ def stamped_build(stills: Path = STILLS, seals: Path = SEALS) -> dict | None:
         plugin = (json.loads(Path(best[1]).read_text()).get("stamp") or {}).get("plugin") or ""
     except (OSError, ValueError):
         return None
-    for v in seals.glob("*/verdicts.json") if plugin and seals.is_dir() else ():
+    hits = []
+    for v in sorted(seals.glob("*/verdicts.json")) if plugin and seals.is_dir() else ():
         try:
             d = json.loads(v.read_text())
         except (OSError, ValueError):
             continue
         if d.get("game_files") and plugin.startswith(d["game_files"]) and d.get("commit"):
-            return {"commit": d["commit"], "at": best[0]}
-    return None
+            hits.append((_commit_time(d["commit"], repo) or float("inf"), d["commit"], v.parent.name, d["game_files"]))
+    if not hits:
+        return None
+    first = min(hits)
+    return {"commit": first[1], "at": best[0], "game_files": first[3], "builds": sorted({h[2] for h in hits})}
 
 
 def play_machine(deploys: Path | None = None, record: Path | None = None, stills: Path = STILLS,
@@ -1023,13 +1029,20 @@ def play_machine(deploys: Path | None = None, record: Path | None = None, stills
     (places-deploys.jsonl). {commit, at: the commit's time}; None before any."""
     found = []
     rec = record or MACHINE
+    upd = None
     if rec.exists():
         try:
-            d = json.loads(rec.read_text())
-            found.append((ts(d["at"]), d["commit"]))
+            upd = json.loads(rec.read_text())
+            found.append((ts(upd["at"]), upd["commit"]))
         except (OSError, ValueError, KeyError):
-            pass
+            upd = None
     st = stamped_build(stills, seals)
+    if st and upd and (upd.get("build") in st["builds"] or not upd.get("game_files")
+                       or str(st["game_files"]).startswith(str(upd["game_files"])[:16])
+                       or str(upd["game_files"]).startswith(str(st["game_files"])[:16])):
+        # a still of the game files the update copied (or an update record from before it named them): the update's
+        # own record says which commit; a still's stamp says only "at least", and wins only for other game files
+        st = None
     if st:
         found.append((st["at"], st["commit"]))
     f = deploys or DEPLOYS
