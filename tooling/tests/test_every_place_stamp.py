@@ -1,0 +1,25 @@
+"""A change to an input of every place's built check lands only with those checks made again."""
+import importlib.util
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("eps", Path(__file__).resolve().parents[1] / "every_place_stamp.py")
+eps = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(eps)
+
+
+def test_only_shared_inputs_are_judged(tmp_path, monkeypatch):
+    assert eps.touches_shared(["newworld/sources/stock/scale.json"])
+    assert eps.touches_shared(["tools/places/check.py"])
+    assert not eps.touches_shared(["docs/owner-rulings.md", "tools/places/tests/test_x.py"])
+    assert eps.main(["check", "docs/owner-rulings.md"]) == 0            # nothing shared: no place judged
+    monkeypatch.setattr(eps, "stale", lambda *a, **k: ["helstrom: built check NOT CURRENT"])
+    assert eps.main(["check", "newworld/sources/stock/scale.json"]) == 1
+    assert eps.stale.__name__ == "<lambda>" and eps.stale(tmp_path) == ["helstrom: built check NOT CURRENT"]
+
+
+def test_no_shared_test_tree_judges_nothing(tmp_path):
+    import importlib
+    spec2 = importlib.util.spec_from_file_location("eps2", Path(__file__).resolve().parents[1] / "every_place_stamp.py")
+    m = importlib.util.module_from_spec(spec2)
+    spec2.loader.exec_module(m)
+    assert m.stale(tmp_path, tmp_path / "no-ready") == []

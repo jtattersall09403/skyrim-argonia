@@ -164,7 +164,7 @@ a trader sells first what the place itself makes, and each household keeps the t
   (Expert, a guarded or private upper room). A capital (P5) holds at least one S5 store, a Master or key-only lock
   that someone guards, holding goods of its ceiling tier and gold at that tier's range, two to four things, beside an
   S4 strong room; its key has a holder among the place's people (`key` above). `python3 -m tools.places.stock.spread
-  <place>` reads the best store against the band (`scale.json` `security_reach`).
+  <place>` reads the best store against the band (`reach.json` `security_reach`).
 - Each container stays within its budget: its tier's `value_max` times its owner's share. A container the owner asks to hold more
   carries `owner_exception` {ruling (his words, where and when), why} in its row: the tier and value rules pass it by
   that ruling, and every other rule holds.
@@ -226,7 +226,7 @@ key) is a new row with its reason, named for the place.
 A list is fixed: a trader's merchant chest restocks to its own list and nothing else; nothing on it reads the
 player's level, so a dear thing is seen early and bought later. The gold is the scale's vanilla figure times the
 place's band, so the player cannot sell a dear thing back at once. The open sale reaches the band's tier, never
-stopping short of it (`scale.json` `traders.reach`; `python3 -m tools.places.stock.spread <place>`): a camp's T1, a
+stopping short of it (`reach.json` `traders.reach`; `python3 -m tools.places.stock.spread <place>`): a camp's T1, a
 village's T2, a town's T3, a city's T4, and a capital's T5 at three sellers or more (its smith, a jeweller or fence,
 its spell seller or enchanter), a few units of each at the item's own value, so its dearest thing costs thousands.
 Those top lines stand beside the band's list value, which budgets the rest, fewer of each tier upward. A capital of
@@ -289,6 +289,11 @@ A person's service `detail` copies the place record's promise word for word. Rew
 - No levelled list anywhere but a hearing's one-entry lists at level 1, and no never material (decision 0006), judged on our material.
 
 ## 8. Load, check and iterate
+
+`scale.json`, the stock tables and the stock plan's code are inputs of every place's build: a change to any of them
+makes every place's built check stand for nothing until it is made again (`tooling/check_my_place.sh <place>` for
+each place, before the change lands; `make land` refuses it otherwise). A minimum only a check reads (how far a
+place's goods reach, `reach.json`) lives in a file the build never reads, so changing it makes nothing stale.
 
 1. `python3 -m tools.newworld.stockdb items` (adds every item you named to the catalogue), then
    `python3 -m tools.newworld.refresh` (the tables, the story digest and the story explorer, in order). A load error reports the row and the

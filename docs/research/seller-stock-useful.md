@@ -34,7 +34,7 @@ Armour for sale (a city or town offers light and heavy): Helstrom's smith sells 
 
 ## Reach: does each place's stock reach its band?
 
-Measured on 2026-12-09 by `python3 -m tools.places.stock.spread`, against `scale.json` `traders.reach` and `security_reach`.
+Measured on 2026-12-09 by `python3 -m tools.places.stock.spread`, against `reach.json` `traders.reach` and `security_reach`.
 
 | Place | Band | Lists reach | Best store holding goods | Shortfall |
 |---|---|---|---|---|

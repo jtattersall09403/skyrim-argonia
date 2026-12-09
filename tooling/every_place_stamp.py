@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""A change to an input every place's built check stands on (the build's code, the stock tables and scale, the
+travel, the checks' code) lands only with those places checked again in the lane, or with the input kept out of the
+stamp (a check-only table in a file the build never reads). Otherwise every place's check on main stops standing for
+its inputs and the shared test goes red on all of them at once.
+
+    python3 tooling/every_place_stamp.py check [path ...]   exit 1 naming each place the change makes stale
+
+Each place's check is judged by content (tools/places/handover.current_check): the lane's own built check where the
+lane built the place, else the shared test's (READY_TREE, ~/.argonia/wt/ready). Only a staleness from code or the
+plan's key counts (a place's own file changes are its own lane's draft check), and only when this change touches
+code or a shared source, so a place already stale on main never blocks an unrelated lane.
+"""
+from __future__ import annotations
+
+import os
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+SHARED = ("tools/places/", "newworld/sources/stock/", "newworld/sources/travel/", "newworld/sources/people/lookups.json",
+          "newworld/sources/ground_textures.json", "tools/newworld/world/", "newworld/story/data/db/")
+
+
+def touches_shared(paths: list[str]) -> bool:
+    return any(p.startswith(SHARED) and "/tests/" not in p for p in paths)
+
+
+def stale(root: Path = REPO, ready: Path | None = None) -> list[str]:
+    from tools.places import check as C, handover
+    ready = ready or Path(os.environ.get("READY_TREE", Path.home() / ".argonia/wt/ready"))
+    shards = ready / "out/places/shards"
+    if not shards.is_dir():
+        return []
+    bad = []
+    for sh in sorted(p for p in shards.iterdir() if (p / "check.json").exists() and "@" not in p.name):
+        pid = sh.name
+        if not (root / "newworld/places" / pid).is_dir():
+            continue
+        out = root / "out" if (root / "out/places/shards" / pid / "check.json").exists() else ready / "out"
+        _, ok, line = handover.current_check(root, out, pid)
+        if not ok and (C.PLAN_CODE_CHANGED in line or C.CHECK_CODE_CHANGED in line):
+            bad.append(f"{pid}: {line}")
+    return bad
+
+
+def main(argv: list[str]) -> int:
+    if argv[:1] != ["check"]:
+        print(__doc__)
+        return 2
+    paths = argv[1:]
+    if paths and not touches_shared(paths):
+        return 0
+    bad = stale()
+    for b in bad:
+        print(f"every place's check: {b}")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(REPO))
+    sys.exit(main(sys.argv[1:]))

@@ -432,6 +432,12 @@ def main(argv=None) -> int:
         # a change to a place's doors, units, land or people lands when its built check passed on these very files
         ok = step("place's own check run", [_py(), "tooling/place_stamp.py", "check", a.base],
                   "run tooling/check_my_place.sh <place> in this worktree (it stamps the files it passed on), then make land")
+    if ok and (REPO / "tooling/every_place_stamp.py").exists():
+        # a change to an input every place's built check stands on lands with those checks made again, or with the
+        # input kept out of the stamp (a check-only table): else the shared test goes red on every place at once
+        ok = step("every place's check stands", [_py(), "tooling/every_place_stamp.py", "check", *paths],
+                  "run tooling/check_my_place.sh <place> for each place it names (under tooling/job_guard.sh), or move "
+                  "what only a check reads into a file the build never reads (newworld/sources/stock/reach.json)")
     if ok and a.base and any(p == "newworld/places/rulings.jsonl" or p.endswith("/rulings.jsonl") and p.startswith("newworld/places/")
                              for p in paths):
         # a ruling row gaining a machine rule lands with every place it reaches holding it, or owing its findings

@@ -1,7 +1,8 @@
 """A place's goods reach its band (owner, 2026-12-09: a place "needs to be worth going to as a low-level player and as
 a high-level player and everything in between"; nothing reads the player's level, decision 0035). Read from the
 place's stock source: the best tier its traders' lists reach, how many sellers reach the band's top, and the best
-lock that holds goods, each against its wealth band's minimum (scale.json `traders.reach` and `security.reach`).
+lock that holds goods, each against its wealth band's minimum (reach.json `traders.reach` and `security_reach`: read by
+this check alone, never by the build, so the minimums never make a place's built plan stale).
 
     python3 -m tools.places.stock.spread [place_id ...]              the reach of each place and its shortfalls
     python3 -m tools.places.stock.spread --baseline place_id ...     write the place's shortfalls as owed
@@ -26,7 +27,7 @@ TIER = re.compile(r"\bT([1-6])\b")
 
 
 def scale() -> dict:
-    return json.loads((STOCK / "scale.json").read_text())
+    return json.loads((STOCK / "reach.json").read_text())
 
 
 def band_of(place_id: str) -> str | None:

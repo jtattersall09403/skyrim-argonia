@@ -146,8 +146,12 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   (tools/tests/test_places_heavy_lock.py): put scene work in a module that already does (`interiors`), and give a light
   sub-command of a heavy verb its measured charge (`heavy_main(verb, expect={sub: GB})`).
 
-- A change to tools/places can change every place. Run `python -m tools.places refresh` (it makes and checks every
-  place whose files it touches) before the change joins main.
+- A change to tools/places, or to a shared source every place's build reads (the stock tables and `scale.json`, the
+  travel network, the people lookups, the world records), can change every place: each place's built check stops
+  standing for its inputs, and the shared test goes red on all of them at once. Run `tooling/check_my_place.sh <place>`
+  for each place it names first; `make land` runs `tooling/every_place_stamp.py` (seconds) and refuses the change
+  until every place's check stands. A table only a check reads goes in a file the build never reads
+  (`newworld/sources/stock/reach.json`), so it makes nothing stale.
 
 - A change to `tools/ArgoniaPlugin/shutdown.json` or `plugin/Argonia` is judged only on an `Argonia.esp` built from it:
   `bash tools/ArgoniaPlugin/plugin.sh seed` in your tree before `check_my_quests.sh`; the quest checks otherwise read
@@ -197,3 +201,4 @@ Each became a sentence above the same day.
 | 2026-12-08 | Helstrom's plan: three people working in a private room not on its lock list | A person or work stop | yes, now in `make land` |
 | 2026-12-08 | Helstrom **owners** (28): owed rows a sign cure had made stale | A room, a source piece or a sign | yes, now in `make land` |
 | 2026-12-08 | Jal-Veesa and Teel-Fen **services** (1 each): a communion's reworded detail left behind in the people file | A person or work stop | yes, now in `make land` |
+| 2026-12-09 | every place's check stale: a check-only table added to `scale.json`, a build input of every place | A change to tools/places or a shared source | yes, now in `make land` (`tooling/every_place_stamp.py`) |
