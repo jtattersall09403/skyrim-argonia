@@ -30,14 +30,15 @@
 - Porches: the doorstep rule (walkclear: door to its step-out line is a walk) bares each porch floor of grass.
 - Dressing, the maker's: Black Marsh's 21 uses of the entrance hold their door (19 its own leaf, 1 Solitude's,
   1 none) and, in 4, a light; nothing else. Helstrom carries those 4 lights; nothing added.
-- Flat plaster: 14 rooms faced (stills ~/.argonia/state/stills/walls/helstrom-*.png), each door boarded to its
-  frame and read clean of proud/sunk; owed: .12 and the Wardens' Quarters (a patch each by furniture), the
-  Council House, CarversHall and Kuxeesh's .9 (after the helper's doors lane).
+- Walls faced in every room, door surrounds included; F055 (sawhorse, drum), F065 (Xanmeer banners), F078 (shops
+  open at the hour: Unlock doors at package start), F087 (arrivals on floors), the Market Cave's three sellers and
+  the T5/S5 restock landed at c0ef49ea4; F077 hatch swapped to Black Marsh North's farm pair, cause unproven.
 ## Open, reported to the lead
 - Timed hearings never start (chance-based starts): the builder's agent owes an hour window.
 - Training answers "nothing more I can teach": USSEP's catch-all lines and Teaches written as the skill index.
 - Arrest uses the Orc "Code of Malacath" line (ask:guards-no-jarl).
 ## Owed at the next walk
+- F077: does the farm hatch draw in the Market Cave, and does the farm ladder give its prompt.
 - XSGMEE and 11GR3E from inside, 8G52S8, the Xanmeer hearing at its hour, three Tally chests, the trainers' and a
   trader's menus by E, the balm hearing at 13, a night still at the Hist for its torchbugs, the mat-keepers' stall,
   porch floors for grass; Nesh-Deeka's topics told two ways; Ah-Meesei's own kit at the Boatmen's Lodge.
