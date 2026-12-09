@@ -91,8 +91,10 @@ def ctx():
                       "voice": "Skyrim.esm:013AEE",
                       "scripts": [{"name": "RentRoomScript", "props": [{"name": "Bed", "type": "object", "value": k(6)},
                                                                       {"name": "WI", "type": "object", "value": "Skyrim.esm:035D64"}]}]}],
-            "packages": [{"fk": k(20), "edid": "sleep", "location": k(4)}, {"fk": k(21), "edid": "work", "location": k(5)}],
-            "factions": [{"fk": k(30), "vendor": False}, {"fk": k(31), "vendor": True, "chest": k(40)}], "classes": []}
+            "packages": [{"fk": k(20), "edid": "sleep", "location": k(4)},
+                         {"fk": k(21), "edid": "work", "location": k(5), "hour": 8, "minutes": 720}],
+            "factions": [{"fk": k(30), "vendor": False}, {"fk": k(31), "vendor": True, "chest": k(40), "plvd": {"ref": k(5)},
+                                                          "vendor_hours": [8, 20]}], "classes": []}
     navs = {k(0x600, W): nav(k(0x600, W), "exterior", (0, 0), 1000, 1000, 3500, 3500, 800, doors=[(0, k(2))]),
             k(50): nav(k(50), "house", None, -200, -200, 600, 600, 0, doors=[(0, k(3))])}
     return {"place_id": "t", "faces_resolver": SimpleNamespace(ident=lambda p: "held"), "faces_full_head": lambda key: False,
