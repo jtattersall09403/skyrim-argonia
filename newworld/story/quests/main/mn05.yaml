@@ -258,7 +258,7 @@ facts:
     trees.'
   from: t3
 - id: fact.mn05.gideon
-  claim: An "Eye of Argonia" is for sale in Gideon's market; the rootworm runs from Helstrom's city tree to Gideon.
+  claim: An "Eye of Argonia" is for sale in Gideon's market.
   from: t2
 cast:
 - id: npc.mn.nesh-deeka
@@ -1564,8 +1564,8 @@ stages:
     order's armour, two hundred gold and a key to the Runners' Room, where a chest is mine now. She also gave me a
     key to her house, and the spare mat there is mine to sleep on. The order's traders will deal with me now. The
     order means to find the Root before the Unbound, and she wants me to use the Eye where it sits to heal the trees.
-    Her one lead is that an "Eye of Argonia" is for sale in Gideon's market. Cheeval-Xu, the root-tender at the root
-    landing under Helstrom's city tree, can send me there by the rootworm.
+    Her one lead is that an "Eye of Argonia" is for sale in Gideon's market. She will send word when she has a way to
+    put me there.
   onEnter:
   - changeDisposition:
     - npc.mn.nesh-deeka
@@ -1583,7 +1583,7 @@ stages:
   information:
     going: I am a Voh-Vastei of the Toh-Reel-Ka. The order wants the Root found before the Unbound and the Eye used there
       to heal the trees.
-    next: Ride the rootworm from Helstrom's city tree to Gideon and find the "Eye of Argonia" for sale (MN06).
+    next: Wait for Nesh-Deeka's word on a way to Gideon, where the "Eye of Argonia" is for sale (MN06, built with Gideon).
     ways: One way on.
     carriers:
     - know: my rank and what it gives
@@ -1594,7 +1594,7 @@ stages:
       by:
       - journal
       - line:topic.mn05-give-jar
-    - know: the Gideon lead and the rootworm
+    - know: the Gideon lead
       by:
       - journal
       - line:topic.mn05-give-jar
@@ -1892,8 +1892,8 @@ topics:
     order, and gives them the order's light armour and two hundred gold for the road, a key to the Runners' Room, where the chest by the table is now theirs, and a key to her house, where the spare mat is theirs to sleep on; the order's traders will deal
     with them now. The order's aim: the Root must be found before the Unbound find it, and the player is to use the Eye
     where it sits to heal the trees. She has one lead: an \"Eye of Argonia\" is for sale in Gideon's market, the
-    relic-dealers' city to the west. Most such eyes are glass; find out where this one came from. The rootworm runs
-    from the root landing under Helstrom's city tree to Gideon; Cheeval-Xu, the root-tender at the root landing, takes the fare. Does:
+    relic-dealers' city to the west. Most such eyes are glass; find out where this one came from. She will send word
+    when she has a way to put the player there. Does:
     sets stage 90. "
   uses:
   - fact.mn05.aim

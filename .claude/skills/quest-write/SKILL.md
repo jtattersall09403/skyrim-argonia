@@ -301,6 +301,9 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
 6. **Hand over between quests.** The last stage says where the next quest starts and why, with a marker on the
    person or place; a report back is written out as the lines that say what the handler makes of the find and where
    the player goes next. An ending also says what it has closed (a trader who will no longer deal, a door shut).
+   Where the next quest, its place or the way there is not built yet, the last stage ends the line where it stands:
+   the lead is told, and the handler sends word when there is a way, so no line, journal or fact sends the player by a
+   travel, to a person or into a quest the game does not hold; the send is written with the next quest.
 7. **Bring the line's centre within reach.** The line's aim and central things (in the main quest the Eye of Argonia
    and the Root) are told once where they matter; a topic with the line's handler restates the whole aim and stays
    open to the end (outside a core exchange, rule 8a), for the player who forgets. A late quest that turns on something told long before (a twist on
@@ -339,7 +342,9 @@ The sections are those of [quest-record.md](quest-record.md) §2.
 5. **Things** and **placements** (§3.11).
 6. **Conclusions and clues**: three clues per conclusion, in two forms at least.
 7. **`shapeData`** for each shape.
-8. **Stages**: journal, objectives with targets, `successors` and `failForward` with their gates, `onEnter`,
+8. **Stages**: journal, objectives with targets (an objective is done when the quest leaves its stage; its
+   `completeWhen` at this quest's stage N, where N is a next stage, keeps it open through a step below N on the way,
+   as "Get the jar" stays open while the jar paid for is still in the pack), `successors` and `failForward` with their gates, `onEnter`,
    `ending`, `actions` or `approaches`, `learns`, `directions`, `hidden` for the stage the quest waits at before its
    opening line. A stage that sends the player to another place carries `sends` (quest-form.md, "Directions"),
    listing the giver's topics in `lines`; how a way is told (the way on foot, the network's way, the rootworm, "ask

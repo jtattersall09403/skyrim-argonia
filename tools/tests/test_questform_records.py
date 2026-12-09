@@ -138,3 +138,17 @@ def test_who_took_the_player_on_greets_a_friend(world, q, stage, who):
     assert refused == []
     st = next(s for s in form["stages"] if s["number"] == stage)
     assert any(r.get("do") == "change_regard" and r.get("ref") == who for r in st.get("results") or [])
+
+
+def test_an_objective_stays_open_on_a_step_below_its_completion():
+    # MN05: paying Keel-Raa (stage 26) left "Get Keel-Raa's jar" marked done before the jar was taken; its record says
+    # it is done at stage 30, a stage it goes to, so it stays open at 26 and closes at 30, from 20 or from 26
+    c = qc.Compiler.__new__(qc.Compiler)
+    c.qid = "quest.main.x"
+    c.stage_of = {20: {"successors": [{"to": 26}, {"to": 30}], "failForward": [{"to": 95}]},
+                  26: {"successors": [{"to": 30}], "failForward": [{"to": 95}]}, 30: {}, 95: {"ending": "failed"}}
+    jar = {"completeWhen": {"questStage": ["quest.main.x", "≥", 30]}}
+    assert c.closes_at(jar, [26, 30]) == [30]
+    # a record whose stated stage is not a next stage of its own keeps the rule: leaving the stage completes it
+    assert c.closes_at({"completeWhen": {"questStage": ["quest.main.x", "≥", 90]}}, [26, 30]) == [26, 30]
+    assert c.closes_at({}, [26]) == [26]

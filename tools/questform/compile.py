@@ -380,6 +380,28 @@ class Compiler:
             self.refuse(f"{term} as a mover", where, "a gate moves nothing: a line, a take, a use, a death or "
                         "another quest's stage moves a stage")
 
+    def closes_at(self, o: dict, done: list[int]) -> list[int]:
+        """The stages that complete an objective. Leaving its stage completes it, but for an objective whose record says
+        it is complete at this quest's stage N (`completeWhen: questStage: [this quest, ≥, N]`) where N is one of the
+        stage's next stages: a step below N on the way there (stage 26, the jar paid for and still in the pack) leaves it
+        open, and it completes at N or at whichever stage at or past N the quest reaches from that step."""
+        cw = o.get("completeWhen") or {}
+        q = cw.get("questStage") if isinstance(cw, dict) else None
+        if not (isinstance(q, list) and len(q) == 3 and q[0] == self.qid and q[1] in ("≥", ">=") and q[2] in done):
+            return done
+        n, out, seen, todo = q[2], {x for x in done if x >= q[2]}, set(), [x for x in done if x < q[2]]
+        while todo:
+            x = todo.pop()
+            if x in seen:
+                continue
+            seen.add(x)
+            for y in (self.stage_of.get(x, {}).get("successors") or []) + (self.stage_of.get(x, {}).get("failForward") or []):
+                to = y["to"]
+                if self.stage_of.get(to, {}).get("ending") in ("complete", "failed"):
+                    continue
+                (out.add(to) if to >= n else todo.append(to))
+        return sorted(out)
+
     def _trigger(self, kind, ref, frm, to, until=None):
         self.triggers.append({"kind": kind, "ref": ref, "prerequisite": frm, "sets": to}
                              | ({"until": int(until)} if until is not None else {}))
@@ -589,6 +611,8 @@ class Compiler:
                            if self.stage_of.get(x["to"], {}).get("ending") not in ("complete", "failed")})
             for i, o in enumerate(s.get("objectives") or []):
                 ow = f"{where} objective {o['id']}"
+                done_o = self.closes_at(o, done)
+                kept = sorted(x for x in done if x not in done_o)   # steps it stays open through: shown there too
                 self.scan(o.get("completeWhen") or {"all": []}, ow)
                 target = o.get("target")
                 if not target or target == "none":
@@ -597,8 +621,8 @@ class Compiler:
                 if not o.get("objectiveText"):
                     self.refuse("objective text", ow, "write the objective's words (objectiveText)")
                 targets = [t.strip() for t in (target or "").split(",") if t.strip() and t.strip() != "none"]
-                objectives.append({"number": n + i, "text": o.get("objectiveText") or o["id"], "shown_at": [n],
-                                   "completed_at": done, "targets": [self.use(t, ow) for t in targets]})
+                objectives.append({"number": n + i, "text": o.get("objectiveText") or o["id"], "shown_at": [n] + kept,
+                                   "completed_at": done_o, "targets": [self.use(t, ow) for t in targets]})
         objectives = _merged(objectives)
         for npc in sorted(set(self.death_moves) & set(self.must_live)):
             at = self.must_live_at.get(npc, set())
