@@ -171,7 +171,7 @@ else
   # the game's load order as it numbers forms: the start states type their form ids by it (tools/questform/startstate.py)
   bash "$gpu/load_order.sh" "$state/loadorder.json" 2>/dev/null || say "The game's load order could not be read: start states keep the last one read."
   # a new game, Done by its key at the race menu, and the game running on after it: reported, never refusing the update
-  say "$(bash "$repo/tools/ingame/newgame_proof.sh" 2>/dev/null | tail -1)"
+  while IFS= read -r l; do say "$l"; done < <(bash "$repo/tools/ingame/newgame_proof.sh" 2>/dev/null | tail -2)
   # every piece of work that reached main at or before this version is now on the play machine: its step is marked
   while IFS= read -r l; do say "$l"; done < <(cd "$repo" && python3 tooling/work_status.py deployed "$ready" 2>&1 | grep -E "^(deployed|landed with no commit)")
 fi

@@ -27,3 +27,12 @@ def test_a_hide_the_menu_refused_is_said():
 def test_an_unread_state_fails():
     ok, line = verdict(GOOD, {}, {})
     assert not ok and "could not be read" in line
+
+
+def test_a_script_backlog_is_said_with_what_waits_most():
+    from tools.ingame.newgame_proof import papyrus
+    log = ("[12/09/2026 - 09:29:01AM] Suspended stack count is over our warning threshold, dumping stacks:\n"
+           + "[12/09/2026 - 09:29:01AM] \t[alias npc.mn.vosh-leera on quest ARG_MortalWatch (1E8000C0)].ARG_AliasEffects.OnMagicEffectApply() - \"ARG_AliasEffects.psc\" Line 72\n" * 3)
+    line = papyrus(log)
+    assert "backed up" in line and "ARG_AliasEffects.OnMagicEffectApply (3)" in line
+    assert "no script backlog" in papyrus("[12/09/2026 - 09:00:00AM] Papyrus log opened (PC)\n")

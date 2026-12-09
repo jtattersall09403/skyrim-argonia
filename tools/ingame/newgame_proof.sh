@@ -3,7 +3,8 @@
 # a new game from the main menu, Argonian at the race menu the opening opens, Done by its key (R), then the proof read
 # from what the game wrote (tools/ingame/newgame_proof.py): ArgoniaNaming.log shows the name box closed and the race
 # menu hidden, and two of the hand plugin's states after Done show no menu open and the hour moving. The game is quit
-# after. Prints one plain line and always exits 0: the update reports it, never refused for it.
+# after by its console, and its Papyrus log read for the scripts' backlog ("Suspended stack count"). Prints two plain lines
+# and always exits 0: the update reports them, never refused for them.
 #   tools/ingame/newgame_proof.sh
 set -uo pipefail
 here=$(cd "$(dirname "$0")/../.." && pwd); gpu=$here/infra/gpu-box; run="${HAND_RUN:-$gpu/run.sh}"
@@ -30,5 +31,9 @@ hand ng-done -Keys R -Settle 3 >/dev/null
 first=$(state_of ng-proof-1 1)
 later=$(state_of ng-proof-2 10)
 "$run" ps 'Get-Content "$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\SKSE\ArgoniaNaming.log" -EA SilentlyContinue' > "$tmp/naming.log" 2>/dev/null
+# the game quit by its console, so its Papyrus log is written out; then the scripts' backlog read from it
+hand ng-quit -Console qqq -Settle 15 >/dev/null
 quit
+"$run" ps 'Get-Content "$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\Logs\Script\Papyrus.0.log" -EA SilentlyContinue' > "$tmp/papyrus.log" 2>/dev/null
 cd "$here" && "$py" -m tools.ingame.newgame_proof "$tmp/naming.log" "$first" "$later"
+"$py" -m tools.ingame.newgame_proof --papyrus "$tmp/papyrus.log"
