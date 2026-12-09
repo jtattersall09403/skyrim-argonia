@@ -164,7 +164,8 @@ def test_every_heavy_entry_point_takes_the_lock():
     missing = []
     for f in sorted(root.glob("*.py")):
         src = f.read_text()
-        if "\ndef main(" not in src or not re.search(r"ArgoniaPlaces|Scene\(|dotnet", src):
+        code = re.sub(r"#[^\n]*", "", src)   # what the module runs, not what its comments say of other tools
+        if "\ndef main(" not in src or not re.search(r"ArgoniaPlaces|Scene\(|dotnet", code):
             continue
         if "heavy_lock" not in src and f.stem not in M.HEAVY_VERBS:
             missing.append(f.stem)
