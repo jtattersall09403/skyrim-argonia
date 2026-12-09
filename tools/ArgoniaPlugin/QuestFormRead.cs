@@ -440,6 +440,10 @@ static class QuestFormRead
                     case QuestForm.Op.ShowObjective: Obj(shownAt, (int)r.Num, n); break;
                     case QuestForm.Op.CompleteObjective: Obj(doneAt, (int)r.Num, n); break;
                     case QuestForm.Op.SetActive: break;
+                    case QuestForm.Op.Into when i + 1 < mine.Count && mine[i + 1].Op == QuestForm.Op.MoveTo:   // move_to: the mark, then the person
+                        results.Add(new JsonObject { ["do"] = "move_to", ["ref"] = RefName(mine[i + 1].What, $"stage {n}'s moved person"),
+                            ["to"] = RefName(r.What, $"stage {n}'s mark"), ["side"] = (int)mine[i + 1].Num });
+                        i++; break;
                     case QuestForm.Op.Into:                                                 // put_item / take_from: the container, then the item
                         if (i + 1 >= mine.Count || mine[i + 1].Op is not (QuestForm.Op.PutItem or QuestForm.Op.TakeFromIt)) throw No($"stage {n}: a container named for no item");
                         var put = mine[i + 1].Op == QuestForm.Op.PutItem;
@@ -557,10 +561,33 @@ static class QuestFormRead
                         Only("myQST", "preReqStage", "StageToSet"); Mine("myQST");
                         if (ints["preReqStage"] == -1) { minorDeaths[an] = (ints["StageToSet"], null, null); continue; }
                         (kindT, pre, sets) = ("death", ints["preReqStage"], ints["StageToSet"]); break;
-                    case QuestForm.AliasScript or QuestForm.CastScript:
+                    case QuestForm.AliasScript or QuestForm.CastScript or QuestForm.EntryScript:
                         Only("Op", "What", "Num", "On", "School", "Effect");
                         if ((s.Name == QuestForm.CastScript) != (ints.GetValueOrDefault("On", 0) == QuestForm.AliasOnCast))
                             throw No($"{an}: {s.Name} with On {ints.GetValueOrDefault("On", 0)}: a cast is heard by {QuestForm.CastScript} alone");
+                        if ((s.Name == QuestForm.EntryScript) != (ints.GetValueOrDefault("On", 0) == QuestForm.AliasOnEnter))
+                            throw No($"{an}: {s.Name} with On {ints.GetValueOrDefault("On", 0)}: an entry is heard by {QuestForm.EntryScript} alone");
+                        if (s.Name == QuestForm.EntryScript)
+                        {
+                            // an entry (QuestForm.Triggers): its prerequisite twice (done, and at most), its hours' mask, the stage
+                            var er = Arrays(s.Properties, e);
+                            if (er.Count != 4 || er[0].Op != QuestForm.Op.IfStageDone || er[1].Op != QuestForm.Op.IfStageAtMost || er[2].Op != QuestForm.Op.IfHourIn
+                                || er[3].Op != QuestForm.Op.SetStageIfRunning || er[0].What != q.FormKey || er[1].What != q.FormKey || er[3].What != q.FormKey || er[0].Num != er[1].Num)
+                                throw No($"{an}: an entry whose rows are not its prerequisite, its hours and its stage");
+                            var mask = (int)er[2].Num;
+                            var hrs = new JsonArray();
+                            for (var h0 = 0; h0 < 24; h0++)
+                                if ((mask >> h0 & 1) == 1 && (h0 == 0 || (mask >> (h0 - 1) & 1) == 0))
+                                {
+                                    var h1 = h0;
+                                    while (h1 < 24 && (mask >> h1 & 1) == 1) h1++;
+                                    hrs.Add(h0); hrs.Add(h1);
+                                }
+                            var el = trigLabels.FirstOrDefault(p => p[1] == "enter" && p[2] == an) ?? throw No($"an entry trigger on {an} has no label");
+                            triggers.Add(new JsonObject { ["id"] = el[0], ["kind"] = "enter", ["ref"] = an, ["prerequisite"] = (int)er[0].Num,
+                                ["sets"] = (int)er[3].Num, ["hours"] = hrs });
+                            continue;
+                        }
                         var on = ints.GetValueOrDefault("On", 0);
                         if (on == QuestForm.AliasOnCast)
                         {

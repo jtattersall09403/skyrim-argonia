@@ -46,7 +46,7 @@ static class QuestForm
             LeaveFaction = 41, AddPerk = 42, RemovePerk = 43, MarkOnMap = 44, SetBounty = 45, OwnRoom = 46, RaiseSkill = 47, OpenRecipe = 48,
             LearnIngredient = 49, Kill = 50, Fade = 51, CharacterMenu = 52, ShowChoice = 53, IfChoice = 54,
             StartFight = 55, EndFight = 56, PlayShader = 57, PlaySound = 58, StopOther = 59,
-            BringToPlayer = 60, SendHome = 61, StartOther = 62, StartTimer = 63, IfMadePotion = 64, PlayScene = 65, IfAlive = 66, EvaluatePackage = 67, Into = 68, PutItem = 69, TakeFromIt = 70;
+            BringToPlayer = 60, SendHome = 61, StartOther = 62, StartTimer = 63, IfMadePotion = 64, PlayScene = 65, IfAlive = 66, EvaluatePackage = 67, Into = 68, PutItem = 69, TakeFromIt = 70, IfHourIn = 71, MoveTo = 72;
         public static readonly Dictionary<string, int> OfResult = new()
         {
             ["set_stage"] = SetStage, ["give_item"] = GiveItem, ["take_item"] = TakeItem, ["give_gold"] = GiveGold, ["take_gold"] = TakeGold,
@@ -59,7 +59,7 @@ static class QuestForm
             ["open_recipe"] = OpenRecipe, ["learn_ingredient"] = LearnIngredient, ["kill"] = Kill, ["fade"] = Fade,
             ["character_menu"] = CharacterMenu, ["choice"] = ShowChoice, ["fight_to_yield"] = StartFight,
             ["bring_to_player"] = BringToPlayer, ["play_scene"] = PlayScene, ["take_made_potion"] = IfMadePotion,
-            ["put_item"] = PutItem, ["take_from"] = TakeFromIt,
+            ["put_item"] = PutItem, ["take_from"] = TakeFromIt, ["move_to"] = MoveTo,
         };
     }
     public sealed record Row(int Op, FormKey What, float Num);
@@ -89,6 +89,8 @@ static class QuestForm
     // a cast trigger's alias: ARG_AliasEffects with OnMagicEffectApply, on no other alias (a cloak's pulse queues a stack on every
     // alias that handles the event)
     public const string CastScript = "ARG_AliasCastEffects";
+    // an entry trigger's box: ARG_AliasEffects with OnTriggerEnter, its rows run each time the player comes in
+    public const string EntryScript = "ARG_AliasEntryEffects";
     public static readonly string FormIdsPath = Environment.GetEnvironmentVariable("QUESTFORM_IDS") ?? "plugin/questform-formids.json";
     public const string Kind = "questform";
     public const string WatchId = "ARG_MortalWatch";
@@ -105,7 +107,7 @@ static class QuestForm
     public const float ZoneHalf = 600, ZoneHalfHeight = 450;
     // ARG_AliasEffects's On: the event its rows run on (its death when left out); a take, use or read with an `until`
     public const int AliasOnTake = 1, AliasOnActivate = 2, AliasOnRead = 3, AliasOnCast = 4, AliasOnYield = 5,
-        AliasOnWake = 6, AliasOnTheft = 7, AliasOnTimer = 8, AliasOnOpen = 9;
+        AliasOnWake = 6, AliasOnTheft = 7, AliasOnTimer = 8, AliasOnOpen = 9, AliasOnEnter = 10;
     // the triggers on the player's own alias (a forced reference to the player): the event, by the form's kind
     public static readonly Dictionary<string, int> PlayerTriggers = new() { ["wake"] = AliasOnWake, ["theft"] = AliasOnTheft, ["timer"] = AliasOnTimer };
     public const string PowerScript = "ARG_PowerEffects", AllyAlias = "ally";
@@ -408,6 +410,9 @@ static class QuestForm
             // in the winner's chest)
             "put_item" => [new Row(Op.Into, PlacedRef(c, b, S(res, "into"), w), 0), new Row(op, Item(c, b, S(res, "item")), I(res, "count"))],
             "take_from" => [new Row(Op.Into, PlacedRef(c, b, S(res, "from"), w), 0), new Row(op, Item(c, b, S(res, "item")), I(res, "count"))],
+            // a person moved to a mark (a hearing's party brought as the player comes in): the mark first, then the person,
+            // `side` steps of 80 units to its side so two parties stand apart
+            "move_to" => [new Row(Op.Into, PlacedRef(c, b, S(res, "to"), w), 0), new Row(op, PersonRef(c, b, S(res, "ref"), w), I(res, "side"))],
             "show_message" => [new Row(op, Message(c, b, S(res, "text")), 0)],
             "speaker_hostile" => [new Row(op, FormKey.Null, 0)],
             "start_quest" => [new Row(op, QuestKey(c, S(res, "quest")), I(res, "stage"))],
@@ -2428,6 +2433,28 @@ static class QuestForm
                 if (I(t, "prerequisite") != fs[0]) throw c.No("trigger", $"{id}: the yield's prerequisite is not the stage that starts the fight ({fs[0]})");
                 FightQuest(c, b, yr, fs[0], I(t, "prerequisite"), I(t, "sets"));
                 b.Labels.Add($"trigger={id}|yield|{yr.Id}|{I(t, "prerequisite")}|{I(t, "sets")}|");
+                continue;
+            }
+            if (kind == "enter")
+            {
+                // the player coming into a room through its way in, each time, within the trigger's hours: a trigger box
+                // of the form (on defaultSetStageTRIG's base, as an arrival's) whose alias carries ARG_AliasEntryEffects;
+                // its rows set the stage while the quest stands at the prerequisite and the hour is one of `hours` (a
+                // hall's court: the next hearing starts when the player comes in in its hours)
+                if (r.Kind != "marker" || r.Base != ZoneBase || !r.Fresh) throw c.No("trigger", $"{id}: an entry is a marker of the form on defaultSetStageTRIG ({ZoneBase}), placed by the form");
+                var hrs = A(t, "hours").Select(x => x.GetInt32()).ToList();
+                if (hrs.Count < 2 || hrs.Count % 2 != 0) throw c.No("trigger", $"{id}: hours are runs [from, to, from, to ...]");
+                var mask = 0;
+                for (var k = 0; k < hrs.Count; k += 2)
+                    for (var hh = 0; hh < (hrs[k + 1] > hrs[k] ? hrs[k + 1] - hrs[k] : hrs[k + 1] + 24 - hrs[k]); hh++) mask |= 1 << ((hrs[k] + hh) % 24);
+                var ebox = Overrides.Placed(c.Mod, r.Placed) as PlacedObject ?? throw c.No("trigger", $"{id}: {r.Id} is not a placed object of ours");
+                ebox.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = new P3Float(ZoneHalf, ZoneHalf, ZoneHalfHeight), Color = System.Drawing.Color.FromArgb(0, 204, 76, 51), Unknown = 0.15f };
+                var ee = new ScriptEntry { Name = EntryScript };
+                ee.Properties.AddRange(Arrays([new Row(Op.IfStageDone, b.Q.FormKey, pre), new Row(Op.IfStageAtMost, b.Q.FormKey, pre),
+                    new Row(Op.IfHourIn, FormKey.Null, mask), new Row(Op.SetStageIfRunning, b.Q.FormKey, sets)]));
+                ee.Properties.Add(QuestKit.Int("On", AliasOnEnter));
+                AddAliasScript(c, b, r, ee, id);
+                b.Labels.Add($"trigger={id}|enter|{r.Id}|{string.Join(",", hrs)}|{pre}|{sets}|");
                 continue;
             }
             if (kind == "arrive")

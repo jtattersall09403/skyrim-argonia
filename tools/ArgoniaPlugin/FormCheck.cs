@@ -69,7 +69,7 @@ static partial class QuestCheck
         if (!q.Watch && !q.Scripts.Contains(QuestForm.StagesScript, StringComparer.OrdinalIgnoreCase)) yield return FFail(q, "scripts", "the quest does not carry ARG_QuestStages");
         foreach (var a in q.Aliases)
             foreach (var s in a.Scripts)
-                if (!(AliasScriptsOk.Contains(s) || s.Equals(QuestForm.AliasScript, StringComparison.OrdinalIgnoreCase) || s.Equals(QuestForm.CastScript, StringComparison.OrdinalIgnoreCase)))
+                if (!(AliasScriptsOk.Contains(s) || s.Equals(QuestForm.AliasScript, StringComparison.OrdinalIgnoreCase) || s.Equals(QuestForm.CastScript, StringComparison.OrdinalIgnoreCase) || s.Equals(QuestForm.EntryScript, StringComparison.OrdinalIgnoreCase)))
                     yield return FFail(q, "scripts", $"alias {a.Name}: script {s} is not allowed");
         foreach (var (topic, scripts) in q.Responses)
             foreach (var s in scripts.Where(s => !s.Equals(QuestForm.LineScript, StringComparison.OrdinalIgnoreCase)))

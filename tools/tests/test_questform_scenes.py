@@ -108,14 +108,24 @@ def test_no_built_town_scene_can_hold_its_speakers():
     assert scenes.held(BUILT) == []
 
 
+HEAR = [["p.a", "One."], ["p.c", "Two."], ["p.b", "Three."], ["p.c", "Four."]]   # two parties and their elder
+
+
 def _hall(tmp_path, **start):
     root, doc = _root(tmp_path, GOOD)
+    (root / "newworld/sources/people/p.json").write_text(json.dumps({"people": [
+        {"id": "p.a", "name": "Ana"}, {"id": "p.b", "name": "Bo"}, {"id": "p.c", "name": "Elder"}]}))
+    (root / "newworld/places/p/formids.json").write_text(json.dumps({"actor:p.a": 65537, "actor:p.b": 65538,
+                                                                     "ref:p.post": 65539, "actor:p.c": 65540, "ref:p.door": 65541}))
     hall = {"kind": "work", "at": {"space": "hall"}}
-    rows = {"p.a": [{"start": 9, "hours": 8, **hall}], "p.b": [{"start": 10, "hours": 2, **hall}]}
+    rows = {"p.a": [{"start": 6, "hours": 6, "kind": "work", "at": {"space": "exterior"}}],
+            "p.b": [{"start": 14, "hours": 2, "kind": "work", "at": {"space": "exterior"}}],
+            "p.c": [{"start": 9, "hours": 3, **hall}, {"start": 15, "hours": 5, **hall}]}
     (root / "newworld/places/p/people.jsonl").write_text("".join(json.dumps({"id": k, "routine": v}) + "\n"
                                                                  for k, v in rows.items()))
-    doc["scenes"].append({"id": "hearing", "kind": "hearing", "space": "hall", "near": "ref:p.post",
-                          "cites": "place_note:p/present", "lines": GOOD, "heard": scenes.lines_key({"lines": GOOD}), **start,
+    _hall_refs(root, [100, 100])
+    doc["scenes"].append({"id": "hearing", "kind": "hearing", "space": "hall", "near": "ref:p.post", "enter": "ref:p.door",
+                          "cites": "place_note:p/present", "lines": HEAR, "heard": scenes.lines_key({"lines": HEAR}), **start,
                           "outcome": {"topic": "the racks", "decided": "The racks go to the bank.",
                                       "effects": [{"put": "item.gold", "count": 10, "into": "ref:p.post"},
                                                   {"grudge": ["p.b", "p.a"]}],
@@ -124,61 +134,12 @@ def _hall(tmp_path, **start):
     return root, doc
 
 
-def test_a_hearing_plays_whenever_its_speakers_are_in_the_room_and_rests_as_skyrims_courts(tmp_path):
-    """Skyrim's court scenes are Actor Dialogue quests gated only on their speakers, never on the hour, each resting
-    576 hours after it plays (Dragonsreach, Understone, the Palace of the Kings)."""
-    root, doc = _hall(tmp_path)
-    assert scenes.faults(doc, root) == []
-    form = scenes.form_of(doc, doc["scenes"][1], root)
-    assert rules.check(form) == []
-    start = form["quest"]["start"]
-    assert start["by"] == "actor_dialogue" and start["hours"] == [10, 12] and start["reset_hours"] == 576
-    doc["scenes"][1]["at"] = 10                  # a fixed hour is the old way: refused
-    assert any("no hour" in f for f in scenes.faults(doc, root))
-
-
 def _hall_refs(root, door_at):
     hall = root / "newworld/places/p/spaces/hall"
     hall.mkdir(parents=True, exist_ok=True)
     rows = [{"id": "p.post", "pos": [0, 0, 0]},
             {"id": "p.door", "kind": "door", "pos": [*door_at, 0], "door": {"to_space": "exterior", "to_ref": "p.out"}}]
     (hall / "refs.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-
-
-def test_a_first_entry_hearing_is_played_once_by_a_box_at_the_way_in(tmp_path):
-    """Helstrom walk, F069: the box stood at a mat 2,700 units from the hall's one door, and a player who came in and
-    stood at the hearing never set it off; its judge, whose day has her in the hall 9 to 12 and 3 to 8, was away."""
-    root, doc = _hall(tmp_path, start="first_entry", enter="ref:p.post")
-    _hall_refs(root, [100, 100])
-    assert scenes.faults(doc, root) == []
-    assert scenes.brought(doc, doc["scenes"][1], root) == ["p.a", "p.b"]   # heard at any hour: everyone is brought
-    form = scenes.form_of(doc, doc["scenes"][1], root)
-    assert rules.check(form) == []
-    assert form["quest"]["start"] == {"by": "game", "stage": 0}
-    box = next(r for r in form["refs"] if r["kind"] == "marker")
-    assert box["placement"]["base"]["id"] == scenes.ZONE_BASE
-    assert form["triggers"] == [{"id": f"arrive.{box['id']}.0-10", "kind": "arrive", "ref": box["id"],
-                                 "prerequisite": 0, "sets": 10}]
-    assert form["stages"][1]["results"] == [{"do": "play_scene", "scene": form["lines"][0]["scene"], "stops": True}]   # its end stops the quest, which then holds nobody
-    assert all(ln["first_stage"] == 10 for ln in form["lines"])
-    assert form["lines"][0]["player_within"] == scenes.HEARD_WITHIN   # heard whole: it waits for the player near
-    assert not any(s["shown"] or s["ending"] != "none" for s in form["stages"])
-    _hall_refs(root, [2700, 0])                                        # a way in beyond the box: refused
-    assert any("outside the arrive box" in f for f in scenes.faults(doc, root))
-    _hall_refs(root, [100, 100])
-    doc["scenes"][1]["start"] = "at_noon"
-    assert any("first_entry or none" in f for f in scenes.faults(doc, root))
-
-
-def test_a_patroller_is_never_in_the_hall_its_patrol_stop_names(tmp_path):
-    """Raxeela-Hut (Helstrom walk 5): her day's 8 to 8 stop was a patrol naming the Xanmeer's door post, but a patrol
-    walks its chain of outdoor points, so her day never brings her to the hall: the court brings her for her hearing."""
-    root, doc = _hall(tmp_path)
-    rows = {"p.a": [{"start": 8, "hours": 12, "kind": "patrol", "at": {"space": "hall", "ref": "p.post"}}],
-            "p.b": [{"start": 10, "hours": 2, "kind": "work", "at": {"space": "hall"}}]}
-    (root / "newworld/places/p/people.jsonl").write_text("".join(json.dumps({"id": k, "routine": v}) + "\n"
-                                                                 for k, v in rows.items()))
-    assert scenes.brought(doc, doc["scenes"][1], root) == ["p.a"]   # the court brings her for her hearing
 
 
 def test_speakers_both_outdoors_but_far_apart_never_meet_at_the_spot(tmp_path):
@@ -228,22 +189,6 @@ def test_a_hearing_that_follows_the_main_quest_is_offered_only_in_its_stages(tmp
                                               {"is": "stage_at_least", "quest": "quest.main.mn05", "stage": 20, "not": True}]
 
 
-def test_a_hall_court_makes_one_hearing_due_at_a_time_each_once(tmp_path):
-    """No hearing is heard twice and one is due at a time: the court's stage says which, each hearing's quest is Run
-    Once, and a speaker whose day never brings them to the hall is brought for their hearing alone."""
-    root, doc = _hall(tmp_path)
-    second = dict(doc["scenes"][1], id="hearing-2")
-    doc["scenes"].append(second)
-    court = scenes.court_form(doc, root)
-    assert rules.check(court) == []
-    assert [s["number"] for s in court["stages"]] == [10, 15, 20, 25]
-    assert {(t["kind"], t["prerequisite"], t["sets"]) for t in court["triggers"]} == {
-        ("quest_stage", 10, 15), ("timer", 15, 20), ("quest_stage", 20, 25)}
-    form = scenes.form_of(doc, second, root)
-    assert form["quest"]["start"]["once"] is True
-    assert form["quest"]["start"]["when"] == [{"is": "stage_is", "quest": "quest.scene.p.court", "stage": 20}]
-
-
 def test_a_hearing_changes_something_a_player_can_touch(tmp_path):
     root, doc = _hall(tmp_path)
     form = scenes.form_of(doc, doc["scenes"][1], root)
@@ -265,16 +210,57 @@ def test_a_scene_whose_lines_changed_since_they_were_heard_is_refused(tmp_path):
     assert yaml.safe_load(f.read_text())["scenes"][0]["heard"] == "abc123"
 
 
-def test_a_hearing_starts_in_every_sitting_of_its_elder(tmp_path):
-    """Helstrom walk, F072: the offerings' elder sits 9 to 12 and 3 to 8; its start took only the longer sitting, so a
-    walker at the hall from 9:36 to 14:32 never heard it. Every run of the sitting speakers' hours is a start window."""
+def test_a_hearing_plays_only_to_a_player_who_comes_into_the_hall_in_its_hours(tmp_path):
+    """The owner (2026-12-09): no hearing plays when the player is not there. The court's box over the hall's way in
+    starts the next hearing when the player comes in within its elder's sittings; its parties are moved to their marks
+    and kept there; its first line waits for the player near; its scene's end stops its quest."""
     root, doc = _hall(tmp_path)
-    hall = {"kind": "work", "at": {"space": "hall"}}
-    rows = {"p.a": [{"start": 9, "hours": 3, **hall}, {"start": 15, "hours": 5, **hall}],
-            "p.b": [{"start": 9, "hours": 11, **hall}]}
-    (root / "newworld/places/p/people.jsonl").write_text("".join(json.dumps({"id": k, "routine": v}) + "\n"
-                                                                 for k, v in rows.items()))
+    assert scenes.faults(doc, root) == []
     form = scenes.form_of(doc, doc["scenes"][1], root)
-    assert form["quest"]["start"]["hours"] == [9, 12, 15, 20]
     assert rules.check(form) == []
-    assert scenes.runs({22, 23, 0, 1}) == scenes.window({22, 23, 0, 1})   # round midnight: one run, as before
+    assert form["quest"]["start"] == {"by": "start_quest", "stage": 0}
+    moves = [r for r in form["stages"][0]["results"] if r["do"] == "move_to"]
+    assert [m["ref"] for m in moves] == ["person.scene.p.a", "person.scene.p.b"] and [m["side"] for m in moves] == [0, 1]
+    assert form["stages"][0]["results"][-1] == {"do": "play_scene", "scene": form["lines"][0]["scene"], "stops": True}
+    waits = {r["id"]: r.get("waits") for r in form["refs"] if r["kind"] == "person"}
+    assert waits["person.scene.p.a"]["from"] == 0 and waits["person.scene.p.c"] is None   # the elder sits by her own day
+    assert form["lines"][0]["player_within"] == scenes.HEARD_WITHIN
+    court = scenes.court_form(doc, root)
+    assert rules.check(court) == []
+    enter = next(t for t in court["triggers"] if t["kind"] == "enter")
+    assert enter["hours"] == [9, 12, 15, 20] and (enter["prerequisite"], enter["sets"]) == (10, 11)
+    assert scenes.hour_mask(enter["hours"]) == sum(1 << h for h in (9, 10, 11, 15, 16, 17, 18, 19))
+    assert next(s for s in court["stages"] if s["number"] == 11)["results"] == [
+        {"do": "start_quest", "quest": "quest.scene.p.hearing", "stage": 0}]
+    doc["scenes"][1]["start"] = "first_entry"                                  # a start of its own is the old way
+    assert any("no start" in f for f in scenes.faults(doc, root))
+
+
+def test_the_court_plays_its_hearings_in_order_two_days_apart_and_none_after_the_last(tmp_path):
+    root, doc = _hall(tmp_path)
+    second = dict(doc["scenes"][1], id="hearing-2")
+    second.pop("enter")
+    doc["scenes"].append(second)
+    court = scenes.court_form(doc, root)
+    assert rules.check(court) == []
+    assert [s["number"] for s in court["stages"]] == [10, 11, 15, 20, 21, 25]
+    got = {(t["kind"], t["prerequisite"], t["sets"]) for t in court["triggers"]}
+    assert got == {("enter", 10, 11), ("quest_stage", 11, 15), ("timer", 15, 20),
+                   ("enter", 20, 21), ("quest_stage", 21, 25)}                 # no timer after the last: no more
+    assert next(t for t in court["triggers"] if t["kind"] == "timer")["hours"] == 48
+    doc["scenes"][1].pop("enter")
+    assert any("no way in named" in f for f in scenes.faults(doc, root))
+
+
+def test_the_hall_box_covers_every_way_in(tmp_path):
+    """A second way into the hall, beyond the box over the first: a player coming in there would never start a hearing."""
+    root, doc = _hall(tmp_path)
+    f = root / "newworld/places/p/spaces/hall/refs.jsonl"
+    f.write_text(f.read_text() + json.dumps({"id": "p.door2", "kind": "door", "pos": [2700, 0, 0],
+                                             "door": {"to_space": "exterior", "to_ref": "p.out2"}}) + "\n")
+    assert any("outside the arrive box" in x for x in scenes.faults(doc, root))
+
+
+def test_a_hearing_starts_in_every_sitting_of_its_elder():
+    assert scenes.runs({9, 10, 11, 15, 16, 17, 18, 19}) == [9, 12, 15, 20]
+    assert scenes.runs({22, 23, 0, 1}) == scenes.window({22, 23, 0, 1})   # round midnight: one run

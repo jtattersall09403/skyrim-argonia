@@ -136,6 +136,7 @@ RESULT_ARGS = {
     "bring_to_player": {"ref": CONTACT}, "play_scene": {"scene": "scene.x"},
     "take_made_potion": {"effect": "03EB15:Skyrim.esm", "stage": 20},
     "give_ally": {"ref": CONTACT, "call": "Call Her", "dismiss": "Send Her Home"},
+    "move_to": {"ref": CONTACT, "to": DOOR, "side": 1},
     "put_item": {"item": "item.x", "count": 2, "into": DOOR}, "take_from": {"item": "item.x", "count": 1, "from": DOOR},
 }
 

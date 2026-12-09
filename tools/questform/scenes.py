@@ -7,25 +7,20 @@ A place's scenes are data, kept as `newworld/story/scenes/<place id>.yaml`:
     scenes:
     - id: arrival                 # unique in the place
       kind: arrival               # arrival (the moment at a way in), town (two people at their work outdoors) or
-                                  # hearing (a matter put to an elder inside a hall: `space`, and `start` for the one
-                                  # heard on first coming in)
+                                  # hearing (a matter put to an elder inside a hall: `space`, and on the first
+                                  # hearing `enter`, the hall's way in)
       near: <a key of the place's formids.json: a placed ref the trigger box stands at>
       cites: place_note:jal-veesa/arrival      # the record row the scene says: the arrival, the conflict, a news note
       lines:                      # four to six, two speakers taking turns, each a person of the place's people source
       - [<person id>, <text>]
 
-A hearing is spoken where its two speakers' routines put them in the room `space` (a space of the place's
-people.jsonl), and is started one of two ways. Without `start` it is a town scene of that room, offered at any hour
-the routines have both speakers there and the player near, and after it plays it waits `HEARING_RESET_HOURS` (24 game
-days) before it may play again, as Skyrim's courts are made: every court scene an Actor Dialogue quest gated only on
-its speakers, never on the hour, the speakers in the hall by their own routines (Dragonsreach's nine, Understone's
-fifteen, the Palace of the Kings' nine, each with a reset of 576 hours; the Blue Palace's ten). A hall's hearings are
-many, so a player passing through it again hears another. With `start: first_entry` and `enter: <a key of the place's
-formids.json>` it is heard the first time the player comes in, as Understone Keep's court is (Skyrim.esm: DialogueMarkarthKeepIntroCourtScene, set to its
-stage 10 by the set-stage box MarkarthCourtSceneTrigger on the way in; the scene begins with that stage and its end
-ends the quest): the quest runs hidden from the game's start, an `arrive` box of the quest at `enter` sets stage 10,
-which plays the scene once, and the last line sets stage 20, after which nothing
-moves it again (an ending would show in the journal, and an overheard scene never does).
+A hall's hearings (kind `hearing`) are played by the place's court (court_form) to a player in the hall, one at a time
+in the file's order, each once in a game: the first time the player comes in through the hall's way in (`enter`, on
+the first hearing) within a hearing's hours (its elder's sittings in the hall), the next due one starts; its parties
+are moved to their marks at its spot and kept there, and its first line waits until the player is within
+`HEARD_WITHIN` of its speaker; two game days after it has played, the next is due, and is played the next time the
+player comes in within its hours; after the last, nothing more. A player who never comes in hears none, and nobody
+waits in the hall for him.
 
 Each other scene is built as one quest form started as Skyrim starts its town scenes (Whiterun's market and house scenes:
 Story Manager quests on the Actor Dialogue event): the engine offers the event when two of its people who are loaded,
@@ -130,14 +125,11 @@ def faults(doc: dict, root: Path = REPO) -> list[str]:
         if s.get("kind") == "hearing":
             if not s.get("space"):
                 out.append(f"{where}: a hearing names its room (space)")
-            first = s.get("start") == "first_entry"
-            if "at" in s:
-                out.append(f"{where}: a hearing has no hour (at): it plays whenever its speakers are in the room")
-            if s.get("start") not in (None, "first_entry"):
-                out.append(f"{where}: a hearing's start is first_entry or none")
-            if first and s.get("enter") not in ids:
+            if "at" in s or "start" in s:
+                out.append(f"{where}: a hearing has no hour (at) and no start: the court plays it to a player who comes in")
+            if s.get("enter") is not None and s.get("enter") not in ids:
                 out.append(f"{where}: enter {s.get('enter')!r} is no placed ref of the place (formids.json)")
-            elif first and s.get("space"):
+            elif s.get("enter") and s.get("space"):
                 out += [f"{where}: {x}" for x in way_in_faults(place, s["space"], str(s["enter"]).removeprefix("ref:"), root)]
         if s.get("near") not in ids:
             out.append(f"{where}: near {s.get('near')!r} is no placed ref of the place (formids.json)")
@@ -158,14 +150,14 @@ def faults(doc: dict, root: Path = REPO) -> list[str]:
                 out.append(f"{where}: {pid} has no placed ref (formids.json)")
         if any(len(ln) != 2 or not str(ln[1]).strip() for ln in lines):
             out.append(f"{where}: every line is [person id, text]")
-    seen_held: dict[str, str] = {}
-    for s in hearings(doc):
-        if not s.get("space") or not s.get("lines"):
-            continue
-        for pid in brought(doc, s, root):
-            if pid in seen_held:
-                out.append(f"{place}/{s['id']}: {pid} is brought to the hall for {seen_held[pid]} already; one hearing a person")
-            seen_held[pid] = s["id"]
+    hs = [h for h in hearings(doc) if h.get("space") and h.get("lines")]
+    if hs and not any(h.get("enter") for h in hs):
+        out.append(f"{place}: its hearings' hall has no way in named (enter on the first hearing): the court hears the player come in there")
+    if len({h["space"] for h in hs}) > 1:
+        out.append(f"{place}: its hearings are in one hall, not {sorted({h['space'] for h in hs})}")
+    for h in hs:
+        if (h.get("outcome") or {}).get("parties") and not hearing_hours(doc, h, root):
+            out.append(f"{place}/{h['id']}: its elder never sits in the hall, so it has no hours to be heard in")
     arrivals = [s for s in doc.get("scenes") or [] if s.get("kind") in ("arrival", "overheard")]
     if not arrivals:
         out.append(f"{place}: no arrival scene")
@@ -301,9 +293,31 @@ COURT_REST_HOURS = 48   # game hours between one hearing and the next becoming d
 
 
 def hearings(doc: dict) -> list[dict]:
-    """A place's hearings in the order they become due: the first-entry one first, then as the file lists them."""
-    hs = [s for s in doc.get("scenes") or [] if s.get("kind") == "hearing" and not s.get("while")]
-    return sorted(hs, key=lambda s: s.get("start") != "first_entry")
+    """A place's hearings in the order they play, the file's."""
+    return [s for s in doc.get("scenes") or [] if s.get("kind") == "hearing" and not s.get("while")]
+
+
+def hearing_hours(doc: dict, s: dict, root: Path = REPO) -> list[int]:
+    """The hours a hearing may start: every sitting of its elder (the speakers who are not its parties) in the hall,
+    as runs [from, to, from, to ...]; the whole day when it has no elder."""
+    place = doc["place"]
+    parties = {p["person"] for p in (s.get("outcome") or {}).get("parties") or []}
+    elders = [p for p in dict.fromkeys(ln[0] for ln in s["lines"]) if p not in parties]
+    if not elders:
+        return [0, 24]
+    pos = ref_positions(place, s["space"], root)
+    spot = pos.get(str(s["near"]).removeprefix("ref:"))
+    hrs = set.intersection(*[routine_hours(people_rows(place, root).get(p) or {}, s["space"], spot, pos) for p in elders])
+    return runs(hrs) or []
+
+
+def hour_mask(runs_: list[int]) -> int:
+    """Runs [from, to, ...] (a run may close round midnight) as a mask of the day's hours, bit h for the hour from h."""
+    m = 0
+    for a, b in zip(runs_[::2], runs_[1::2]):
+        for k in range(b - a if b > a else b + 24 - a):
+            m |= 1 << ((a + k) % 24)
+    return m
 
 
 # the plugins every scene's items may come from: the game's and ours that the scenes plugin loads after
@@ -424,48 +438,40 @@ def people_rows(place: str, root: Path = REPO) -> dict:
     return {p["id"]: p for p in (json.loads(x) for x in (f.read_text(encoding="utf-8").splitlines() if f.exists() else []) if x.strip())}
 
 
-def brought(doc: dict, s: dict, root: Path = REPO) -> list[str]:
-    """A hearing's speakers the court brings to the hall for their hearing alone: those whose own day never brings them
-    there; for the first-entry hearing, heard at whatever hour the player first comes in, every speaker whose day does
-    not keep them there at every hour (the elder who judges it among them)."""
-    people = people_rows(doc["place"], root)
-    refs = ref_positions(doc["place"], s["space"], root)
-    spot = refs.get(str(s.get("near") or "").removeprefix("ref:"))
-    need = 24 if s.get("start") == "first_entry" else 1
-    return [pid for pid in dict.fromkeys(ln[0] for ln in s["lines"])
-            if len(routine_hours(people.get(pid) or {}, s["space"], spot, refs)) < need]
-
-
 def court_qid(place: str) -> str:
     return f"quest.scene.{place}.court"
 
 
 def court_form(doc: dict, root: Path = REPO) -> dict | None:
-    """The court of a place's hall: one hearing due at a time, in order, each once in a game. At stage 10(i+1) hearing i
-    is due and its speakers whose own day never brings them there wait at its spot (the `waits` block); when it has
-    played (its stage 20) the court rests COURT_REST_HOURS, then the next is due, as MS12 waits its days before MS12b.
-    When all have played the court rests, and the elders simply sit."""
+    """The court of a place's hall: its hearings played one at a time, in the file's order, each once in a game, and only
+    to a player in the hall. At stage 10(i+1) hearing i is next. A box over the hall's way in (the first hearing's
+    `enter`) is the court's for each hearing: the player coming in through it within that hearing's hours (its elder's
+    sittings) while it is next sets 10(i+1)+1, which starts the hearing's quest (its parties moved to their marks, its
+    scene waiting for the player near). Its stage 20 sets the court's 10(i+1)+5, which rests COURT_REST_HOURS (two days)
+    before the next is next, so a player who comes back two days on, in hours, hears the next one. After the last,
+    nothing more."""
     hs = hearings(doc)
     if not hs:
         return None
     place = doc["place"]
     ids = formids(place, root)
     key = lambda k: f"{ids[k]:06X}:{PLACES_ESP}"   # noqa: E731
+    door = next((h["enter"] for h in hs if h.get("enter")), None)
     refs, stages, triggers = [], [], []
     for i, s in enumerate(hs):
-        due, rest = 10 * (i + 1), 10 * (i + 1) + 5
-        spot = f"spot.court.{place}.{s['id']}"
-        refs.append({"id": spot, "kind": "marker", "enabled": True,
-                     "placement": {"base": {"kind": "existing_base", "id": SPOT_BASE},
-                                   "anchor": {"near": key(s["near"]), "rule": "surface"}}})
-        for pid in brought(doc, s, root):
-            refs.append({"id": f"person.court.{place}.{pid.split('.')[-1]}", "kind": "person",
-                         "placement": {"existing": key(f"actor:{pid}")}, "enabled": True,
-                         "waits": {"from": due, "to": due, "at": spot}})
+        due, playing, rest = 10 * (i + 1), 10 * (i + 1) + 1, 10 * (i + 1) + 5
+        box = f"zone.court.{place}.{s['id']}"
+        refs.append({"id": box, "kind": "marker", "enabled": True,
+                     "placement": {"base": {"kind": "existing_base", "id": ZONE_BASE},
+                                   "anchor": {"near": key(door), "rule": "surface"}}})
         stages += [{"number": due, "shown": False, "ending": "none", "results": [], "journal": None},
+                   {"number": playing, "shown": False, "ending": "none",
+                    "results": [{"do": "start_quest", "quest": f"quest.scene.{place}.{s['id']}", "stage": 0}], "journal": None},
                    {"number": rest, "shown": False, "ending": "none", "results": [], "journal": None}]
-        triggers.append({"id": f"quest_stage.court.{s['id']}", "kind": "quest_stage", "quest": f"quest.scene.{place}.{s['id']}",
-                         "quest_stage": 20, "prerequisite": due, "sets": rest})
+        triggers += [{"id": f"enter.court.{s['id']}", "kind": "enter", "ref": box, "prerequisite": due, "sets": playing,
+                      "hours": hearing_hours(doc, s, root)},
+                     {"id": f"quest_stage.court.{s['id']}", "kind": "quest_stage", "quest": f"quest.scene.{place}.{s['id']}",
+                      "quest_stage": 20, "prerequisite": playing, "sets": rest}]
         if i < len(hs) - 1:
             triggers.append({"id": f"timer.court.{s['id']}", "kind": "timer", "hours": COURT_REST_HOURS,
                              "prerequisite": rest, "sets": rest + 5})
@@ -590,8 +596,7 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
     refs.append({"id": spot, "kind": "marker", "enabled": True,
                  "placement": {"base": {"kind": "existing_base", "id": SPOT_BASE},
                                "anchor": {"near": key(s["near"]), "rule": "surface"}}})
-    first = s.get("start") == "first_entry"
-    played = 10 if first else 0
+    played = 0
     lines = [{"id": f"{scene}.{i + 1}", "speaker": alias[pid], "kind": "scene", "prompt": None,
               "text": str(text).strip(), "written": True, "conditions": [],
               "results": [{"do": "set_stage", "stage": 20}] if i == len(s["lines"]) - 1 else [],
@@ -620,50 +625,25 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
         # heard once in a game, so heard whole: its first line waits until the player is within HEARD_WITHIN of its
         # speaker, as an overheard scene's does
         lines[0]["player_within"] = HEARD_WITHIN
-    if first:
-        # heard once, the first time the player comes in (Understone Keep's court): hidden from the game's start, the
-        # box over the room's way in (`enter`) sets 10, which plays the scene; its last line sets 20, and the scene's end
-        # stops the quest (stops), so it holds its speakers no longer: its elder judges the later hearings
-        box = f"zone.scene.{place}.{sid}"
-        refs = [r for r in refs if r["id"] != spot]
-        refs_o, res_o = outcome_rows(s, key, place)
-        refs += refs_o
-        refs.append({"id": box, "kind": "marker", "enabled": True,
-                     "placement": {"base": {"kind": "existing_base", "id": ZONE_BASE},
-                                   "anchor": {"near": key(s["enter"]), "rule": "surface"}}})
-        names = {x["item"]: STOCK_NAMES[x["item"]] for x in res_o if x.get("item") in STOCK_NAMES}
-        return {"version": 1, **({"names": names} if names else {}),
-                "quest": {"id": qid, "editor_id": edid, "name": f"{place} {sid}", "kind": "minor",
-                          "start": {"by": "game", "stage": 0}},
-                "stages": [{"number": 0, "shown": False, "ending": "none", "results": [], "journal": None},
-                           {"number": 10, "shown": False, "ending": "none",
-                            "results": [{"do": "play_scene", "scene": scene, "stops": True}], "journal": None},
-                           {"number": 20, "shown": False, "ending": "none", "results": res_o, "journal": None}],
-                "objectives": [], "refs": refs, "lines": lines,
-                "triggers": [{"id": f"arrive.{box}.0-10", "kind": "arrive", "ref": box, "prerequisite": 0, "sets": 10}],
-                "must_live": []}
     if s.get("kind") == "hearing" and not w:
-        # one hearing due at a time, once in a game (court_form): the court's stage says it is due, and its quest is Run
-        # Once; the two the Actor Dialogue event meets are those the court brought, or the first two speakers
-        hs = hearings(doc)
-        due = 10 * (next(i for i, x in enumerate(hs) if x["id"] == sid) + 1)
-        came = brought(doc, s, root)
-        pair = (came + [p for p in speakers if p not in came])[:2]
-        sitting = [p for p in speakers if p not in came]
-        hrs = runs(set.intersection(*[routine_hours(people_rows(place, root).get(p) or {}, s["space"],
-                                                                   ref_positions(place, s["space"], root).get(str(s["near"]).removeprefix("ref:")),
-                                                                   ref_positions(place, s["space"], root)) for p in sitting])) if sitting else [0, 24]
+        # started by the court when the player comes into the hall in its hours and it is due (court_form): its parties
+        # are moved to their marks at the hearing's spot and kept there until it has played (a wait), its scene's first
+        # line waits for the player near, its last line sets 20 (the outcome), and the scene's end stops the quest, so
+        # it holds nobody after
+        parties = [p["person"] for p in (s.get("outcome") or {}).get("parties") or []]
+        moves = []
+        for k, pid in enumerate(p for p in speakers if p in parties):
+            ref = next(r for r in refs if r["id"] == alias[pid])
+            ref["waits"] = {"from": 0, "to": 0, "at": spot}
+            moves.append({"do": "move_to", "ref": alias[pid], "to": spot, "side": k})
         refs_o, res_o = outcome_rows(s, key, place)
         refs += refs_o
         names = {x["item"]: STOCK_NAMES[x["item"]] for x in res_o if x.get("item") in STOCK_NAMES}
         return {"version": 1, **({"names": names} if names else {}),
                 "quest": {"id": qid, "editor_id": edid, "name": f"{place} {sid}", "kind": "minor",
-                          "start": {"by": "actor_dialogue", "stage": 0, "speakers": [alias[p] for p in pair],
-                                    "spot": spot, "reach": REACH, "hours": hrs or [0, 24], "reset_hours": HEARING_RESET_HOURS,
-                                    "once": True,
-                                    "when": [{"is": "stage_is", "quest": court_qid(place), "stage": due}]}},
+                          "start": {"by": "start_quest", "stage": 0}},
                 "stages": [{"number": 0, "shown": False, "ending": "none",
-                            "results": [{"do": "play_scene", "scene": scene}], "journal": None},
+                            "results": moves + [{"do": "play_scene", "scene": scene, "stops": True}], "journal": None},
                            {"number": 20, "shown": False, "ending": "none", "results": res_o, "journal": None}],
                 "objectives": [], "refs": refs, "lines": lines, "triggers": [], "must_live": []}
     return {"version": 1,

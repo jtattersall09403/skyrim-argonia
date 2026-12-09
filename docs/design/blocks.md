@@ -224,19 +224,21 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   <plugin>` names any built scene that breaks this. The reader reads the start
   back from the event aliases and the node, and the start stage's `play_scene` from the scene's flags.
 - **A hearing in a hall** (a place's scene of kind `hearing`; stations 36 and 37). A quarrel between two people of the
-  place put to an elder, two or three speakers, heard once in a game. The place's court (`quest.scene.<place>.court`,
-  started with the game) makes one hearing due at a time, in the file's order: at its stage 10(i+1) hearing i is due,
-  and each party whose own day never brings them to the hall waits at the hearing's spot (the `waits` block) until it
-  has played; then the court rests 48 game hours (a timer) and the next is due, as MS12 waits its days before MS12b.
-  Each hearing is an Actor Dialogue quest whose node holds the court's stage (GetStage = its due stage) and every run
-  of hours its sitting speakers are there (an elder who sits in the morning and again in the afternoon: either; t >= a1
-  AND (t < b1 OR t >= a2) AND t < b2), and whose quest is Run Once, as Whiterun's market quarrel
-  `DialogueWhiterunArgueScene` 037CC2 is: it never plays twice. Played once, it is heard whole: its first line waits
-  until the player is within 1000 of its speaker (GetDistance, as an overheard scene's first line waits). The first, heard on the player's first coming in, is
-  Understone Keep's court (`DialogueMarkarthKeepIntroCourtScene`): an `arrive` box over the room's door (`enter`; every
-  door of the room that leads out lies inside it, `scenes check`) sets its stage 10, whose `play_scene` plays it and whose end stops its quest (Stop Quest on End, as a town scene's),
-  so it holds its elder for no later hearing; heard at whatever hour the player first comes in, every speaker whose day does not keep them in the
-  hall at every hour (its elder too) waits at its spot until it has played. Its last line sets stage 20, whose results are its outcome: things put into a
+  place put to an elder, two or three speakers, heard once in a game and only by a player in the hall. The place's
+  court (`quest.scene.<place>.court`, started with the game) holds the hearings in the file's order: at its stage
+  10(i+1) hearing i is next. Over the hall's way in (`enter` on the first hearing; every door of the room that leads
+  out lies inside it, `scenes check`) the court has one trigger box per hearing, as Skyrim.esm starts what is due when
+  the player walks through a box with its own script (`WETriggerScript` 146 boxes, `WICommentTriggerScript` 130,
+  `defaultStartSceneTrigScript` 47): an `enter` trigger, `ARG_AliasEntryEffects` on the box's alias, whose rows run
+  each time the player comes in (On 10) and set 10(i+1)+1 while the court is at 10(i+1) and the hour is one of the
+  hearing's hours (op 71, a mask of the day's hours: every sitting of its elder in the hall). That stage starts the
+  hearing's quest (`start_quest`), whose start stage moves its parties to their marks beside the spot (`move_to`:
+  op 68 names the mark, op 72 moves the person, 80 units apart, and re-chooses her package), keeps them there (a
+  wait, `waits`, until the hearing's stage 20) and plays its scene; its first line waits until the player is within
+  1000 of its speaker (GetDistance), and the scene's end stops its quest (Stop Quest on End), so it holds nobody after.
+  The hearing's stage 20 sets the court's 10(i+1)+5, which rests 48 game hours (a timer) before the next is next: a
+  player who comes in two days on, in hours, hears the next one. After the last there is no timer and nothing more. A
+  player who never comes in hears none, and nobody waits in the hall for him. Its last line sets stage 20, whose results are its outcome: things put into a
   container of the world (`put_item`, `take_from`: a valuable in the winner's locked chest at home; generic ops 68 to
   70) and a grudge (`set_number grudge.<loser>.<winner> 1`). A container a put or take changes never respawns, since a
   restock would undo it (`scenes build` proves it on the built places plugin). A trader's stock or gold changes as

@@ -144,16 +144,15 @@ general.md's table of dramatic jobs, not scripted.
    (`newworld/story/scenes/<place>.yaml`), each built as its own small quest by `tools.questform.scenes`
    (`docs/design/town-character.md`); they are not quest records. A quest that needs a scene of its own writes it
    here, as `scene` lines. A hall's hearings are a quarrel between two named people of the place over a thing, a
-   debt, a stall or a right, put to an elder who decides it (two or three speakers). Each is heard once in a game,
-   one due at a time in the file's order, two days apart (the hall's court); a party whose day never brings them to
-   the hall is brought for their own hearing alone, so nobody waits about in court. A hearing heard on the player's
-   first coming in (`start: first_entry`) names as `enter` the room's door from outside (every door of the room that
-   leads out must lie in its box, which `scenes check` holds), and the court keeps all its speakers, its elder too,
-   in the hall until it has played, and the end of its scene stops its quest (`stops` on its `play_scene`), so it holds
-   its elder for no later hearing; its walk row says to come in by that door. Every hearing's first line waits for
-   the player within 1000 of its speaker, so a hearing heard once is never spent out of earshot. A due hearing starts in
-   any sitting of its elder (every run of the hours its sitting speakers are in the hall), and its walk row gives
-   those hours. Its lines, like every
+   debt, a stall or a right, put to an elder who decides it (two or three speakers). Each is heard once in a game, in
+   the file's order, and only by a player in the hall: the first time the player comes into the hall within a
+   hearing's hours (every sitting of its elder there), the next one plays, its parties brought to their marks as he
+   comes in; two game days after one has played, the next plays the next time he comes in within its hours; after
+   the last, nothing more, and nobody waits in the hall for him. The first hearing names as `enter` the hall's door
+   from outside (every door of the room that leads out must lie in its box, which `scenes check` holds); no hearing
+   has a `start` or an hour of its own. Every hearing's first line waits for the player within 1000 of its speaker,
+   and its walk row says to come in by that door within its hours, and to come back two days later for the next.
+   Its lines, like every
    overheard scene's, are written for a listener who knows only the place (a quest's overheard scene: that quest and
    its journal) and pass the listener test (dialogue-write, "An overheard exchange is written for its listener", and
    section 6): the first line says who brings what quarrel and why it matters, each reply answers the one before, and

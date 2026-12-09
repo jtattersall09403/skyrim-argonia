@@ -276,6 +276,19 @@
           {
             "type": "object",
             "additionalProperties": false,
+            "required": ["id", "kind", "ref", "hours", "prerequisite", "sets"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "kind": {"const": "enter"},
+              "ref": {"$ref": "#/$defs/id"},
+              "hours": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 24}, "minItems": 2},
+              "prerequisite": {"$ref": "#/$defs/stage"},
+              "sets": {"$ref": "#/$defs/stage"}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
             "required": ["id", "kind", "hours", "prerequisite", "sets"],
             "properties": {
               "id": {"$ref": "#/$defs/id"},
@@ -439,6 +452,7 @@
         {"$ref": "#/$defs/r_stage"},
         {"$ref": "#/$defs/r_item"},
         {"$ref": "#/$defs/r_put"},
+        {"$ref": "#/$defs/r_move"},
         {"$ref": "#/$defs/r_take_from"},
         {"$ref": "#/$defs/r_gold"},
         {"$ref": "#/$defs/r_number"},
@@ -469,6 +483,11 @@
         {"$ref": "#/$defs/r_potion"},
         {"$ref": "#/$defs/r_ally"}
       ]
+    },
+    "r_move": {
+      "type": "object", "additionalProperties": false, "required": ["do", "ref", "to", "side"],
+      "properties": {"do": {"const": "move_to"}, "ref": {"$ref": "#/$defs/id"}, "to": {"$ref": "#/$defs/id"},
+                     "side": {"type": "integer", "minimum": 0, "maximum": 4}}
     },
     "r_put": {
       "type": "object", "additionalProperties": false, "required": ["do", "item", "count", "into"],

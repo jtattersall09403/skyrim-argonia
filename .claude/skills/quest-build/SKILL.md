@@ -95,7 +95,8 @@ quest; a quest's results are rows in their properties, so a new or changed quest
 a stack for every event a script attached to a reference handles, whatever the handler then decides, so the script
 every alias carries (`ARG_AliasEffects`) handles only events that come rarely (a death, a take, a read); an event the
 game raises over and over (`OnMagicEffectApply`, which a cloak's pulse raises on everyone near the player about once a
-second, or `OnHit`) lives in a script of its own (`ARG_AliasCastEffects`) put only on the aliases that listen for it,
+second, or `OnHit`) lives in a script of its own put only on the aliases that listen for it (`ARG_AliasCastEffects`
+for a cast; `ARG_AliasEntryEffects`, on a trigger box's alias, for the player coming in through it each time),
 with a Busy state that drops a second event while one runs, and no handler waits or loops unbounded without such a
 state (`tools/tests/test_papyrus_events.py`). After each update the new-game proof prints the Papyrus log's script
 backlog in the update's summary. Recompile only

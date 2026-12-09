@@ -70,8 +70,12 @@ The operation numbers are QuestForm.cs's (tools/ArgoniaPlugin); a number not lis
 ; 65 PlayScene                  What: the scene; started (it waits for its actors if they are in another scene)
 ; 66 IfAlive                    What: the person; Num: 1 alive, 0 dead; guards the next row: it runs only if that holds
 ; 67 EvaluatePackage            What: the person; chooses her package again now (a stage that frees or posts her)
-; 68 Into                       What: a container of the world (a merchant chest, a house's chest); the next row puts in
-;                               or takes from it
+; 68 Into                       What: a reference of the world (a merchant chest, a house's chest, a mark); the next row
+;                               puts in or takes from it, or moves a person to it
+; 71 IfHourIn                   Num: a mask of the day's 24 hours (bit h for the hour from h); guards the next row: it runs
+;                               only in one of those hours
+; 72 MoveTo                     What: the person; Num: steps of 80 units to the side; moved to the reference the row before
+;                               named (Into), and chooses her package again (a party brought to her mark)
 ; 69 PutItem                    What: the item; Num: how many; put into the container the row before named
 ; 70 TakeFromIt                 What: the item; Num: how many; taken from the container the row before named
 ;                       (Fade and ShowChoice wait for the screen or the player: the only rows that do)
@@ -143,7 +147,7 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 			x = w as Quest
 			If (o == 10 && !x.GetStageDone(n)) || (o == 11 && (x.IsCompleted() || (x.IsStopped() && x.GetStage() > 0))) || (o == 13 && x.GetStage() > n) || (o == 14 && player.GetItemCount(w) < n)
 				i += 1
-				While i < to && (op[i] == 10 || op[i] == 11 || op[i] == 13 || op[i] == 14)
+				While i < to && (op[i] == 10 || op[i] == 11 || op[i] == 13 || op[i] == 14 || op[i] == 71)
 					i += 1
 				EndWhile
 			EndIf
@@ -291,6 +295,23 @@ Function Run(Int[] op, Form[] what, Float[] num, Int from, Int to, Quest q, Obje
 			into.AddItem(w, n, True)
 		ElseIf o == 70
 			into.RemoveItem(w, n, True)
+		ElseIf o == 71
+			; the hour of the day, as a bit of the 24-hour mask Num
+			Float t = Utility.GetCurrentGameTime()
+			Int h = ((t - Math.Floor(t)) * 24.0) as Int
+			If Math.LogicalAnd(n, Math.LeftShift(1, h)) == 0
+				i += 1
+				While i < to && (op[i] == 10 || op[i] == 11 || op[i] == 13 || op[i] == 14 || op[i] == 71)
+					i += 1
+				EndWhile
+			EndIf
+		ElseIf o == 72
+			; the person moved to the reference the row before named, Num steps of 80 units to its side (a party to its mark)
+			a = w as Actor
+			If a && !a.IsDead()
+				a.MoveTo(into, 0.0, 80.0 * n, 0.0, True)
+				a.EvaluatePackage()
+			EndIf
 		ElseIf o == 34
 			a = speaker as Actor
 			If a && !a.IsDead()

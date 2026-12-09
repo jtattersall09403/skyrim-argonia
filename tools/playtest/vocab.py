@@ -228,6 +228,8 @@ RESULTS = {
     else g._set_stage(q, r["stage"], sp),
     "give_item": _r_item(1),
     "take_item": _r_item(-1),
+    # a person moved to a mark (a hearing's party, as the player comes into the hall): the engine says nothing
+    "move_to": lambda g, q, r, _: [],
     "put_item": _r_into(1),
     "take_from": _r_into(-1),
     "give_gold": _r_gold(1),

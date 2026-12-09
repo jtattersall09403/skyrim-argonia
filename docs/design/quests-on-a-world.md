@@ -183,8 +183,9 @@ meet near the scene's spot, awake, in no other scene and in the hours both their
 place's own people is read as subtitles, ends when its last line is said (each line a phase that ends when it is said), and can play again a day later. A
 scene whose speakers' routines never have them both outdoors and awake at one hour is named by `scenes check` and
 not built: its pair or its people's routines change. A hall's hearings are scenes of the same data (kind `hearing`,
-blocks.md "A hearing in a hall"): a quarrel heard once in a game, one due at a time by the place's court, its parties
-brought to the hall only for it; its outcome changes a chest the player can open or a trader's stock (a levelled list
+blocks.md "A hearing in a hall"): a quarrel heard once in a game, in order, played by the place's court to a player
+who comes into the hall within its elder's sittings, its parties brought to their marks as he comes in, the next two
+game days after the last, none after the seventh; its outcome changes a chest the player can open or a trader's stock (a levelled list
 under a global the hearing sets, which outlasts a restock) and leaves a grudge, and the place's talk tells it after
 (`python3 -m tools.argonia_world.talk_names hearings --place P` writes those rows from the `outcome` row whenever it
 is added or changed; the talk store check fails until it is run). A scene that follows a quest (a hostile place's overheard scene, a hearing of
