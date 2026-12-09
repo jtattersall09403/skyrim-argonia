@@ -641,7 +641,6 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
     for s_ in st.get("missing") or []:
         bad.append(f"promised station {s_} is missing")
     bad += station_faults(st.get("added") or [], folk, {r["id"]: r for r in refs})
-    bad += shared_seat_faults(io.read_jsonl(pdir / "people.jsonl"), refs)
 
     from tools.places import rulings     # the place's standing rulings a machine can test (rulings.jsonl)
     bad += rulings.check_place(place_id, places)
@@ -706,33 +705,6 @@ def station_faults(added: list[dict], folk: list[dict], ref_by: dict) -> list[st
                 bad.append(f"station {a['station']} stands away from its worker's work stop")
         elif w.get("space") != a["space"]:
             bad.append(f"station {a['station']} is not where its worker works")
-    return bad
-
-
-def shared_seat_faults(folk: list[dict], refs: list[dict]) -> list[str]:
-    """No person's wander or meal stop is centred on a piece of furniture another person works at in the same hours:
-    a furniture seats one body, so the second stands where the first kneels and the two are drawn inside each other."""
-    furn = {r["id"] for r in refs if r.get("kind") == "furniture"}
-
-    def stops(p):
-        for s in p.get("routine") or []:
-            a = int(s.get("start", 0))
-            yield s.get("kind"), {(a + i) % 24 for i in range(int(s.get("hours", 0)))}, s.get("at") or {}
-
-    bad = []
-    for p in folk:
-        for q in folk:
-            if p is q:
-                continue
-            for k, h, at in stops(p):
-                if k not in ("wander", "eat", "sandbox", "visit") or at.get("ref") not in furn:
-                    continue
-                for k2, h2, at2 in stops(q):
-                    if k2 == "work" and h & h2 and at2.get("ref") == at["ref"] and at2.get("space") == at.get("space"):
-                        bad.append(f"{p.get('name')} {k}s at {at['ref'].split('.')[-1]} from {min(h & h2)}:00 while "
-                                   f"{q.get('name')} works on it: one seat, two bodies drawn inside each other (centre "
-                                   f"the stop beside it, by the skill place-npcs)")
-                        break
     return bad
 
 

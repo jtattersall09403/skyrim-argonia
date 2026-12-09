@@ -70,10 +70,12 @@ their own sheet. Hostile people get theirs by the SPID file, not here.
 
 The carried place already holds its people's furniture: beds, the trader's counter, the fire and cook stand, racks,
 idle and sit markers. Put each person there by hand, by trade and household: their `bed` on a carried bed, their
-`work` stop on the source's own marker or furniture of that trade, a day spot where the source's people stood. Two
-people kept at one room or one spot at the same hour (at work, eating, a scene's pair) each have a spot of their own: a
-marker or piece each (a seat may take two), never only the room (that sets them on its door's arrival) and never two
-points within a body's width; the life check's rule 41 fails it. A
+`work` stop on the source's own marker or furniture of that trade, a day spot where the source's people stood. A
+marker or a piece of furniture seats one body (a bench two): two people kept at one room or one spot at the same hour
+(at work, eating, visiting, a scene's pair) each have a spot of their own, never only the room (that sets them on its
+door's arrival) and never two points within a body's width. Someone who visits a worker (a meal brought, a word at
+the kneel) stands beside the worker's piece, a `pos` a metre or two off with a small radius or an idle marker of
+their own, never on it; the life check's rule 41 fails each pair. A
 person whose role the source has no furniture for gets it added beside the place's own (`place-adapt`). Look at
 each spot (`look at <person>`): every stop, and the whole circle a wander stop's radius sweeps, stands on the walking
 mesh over dry ground or a deck; only a trade worked in the water (a fisher at a weir) stands in it.
@@ -212,10 +214,6 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
 - No more than three people share one outdoor wander spot. The rest go to the place's other spots: its idle markers
   (each with the thing it plays at), seats, stations and fires, inside the footprint; with none free, to their own
   pitch. More spots are made by `place-dressing`, never by raising the cap.
-- A furniture or marker seats one body: the one a person works at is theirs for their working hours. Someone who
-  visits them there (a meal brought, a word at the kneel) has a stop centred beside it, a `pos` a metre or two off
-  with a small radius or an idle marker of its own, never the worker's furniture itself, or the two are drawn inside
-  each other; `draft check` names a wander, meal or visit stop on furniture another works at in the same hours.
 - `python -m tools.places.life check <place>` reports every rule's faults; `draft check` fails on all but the floors of idle
   markers and seats, which `place-dressing` meets by hand before hand-over (`place-check` runs `life check`). A
   finding seen to be right as built (a guest mat the record promises in a house) is accepted by a `life` row of

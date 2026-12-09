@@ -154,13 +154,14 @@ def sync_faults(P: dict) -> list[str]:
 
 
 BODY = 40.0      # two people whose spots are nearer than a body's width stand inside each other
-STAY = ("work", "wander", "eat", "sandbox")   # stops a person keeps to; a patrol or a walk moves along its way
+STAY = ("work", "wander", "eat", "sandbox", "visit")   # stops a person keeps to; a patrol or a walk moves along its way
 ROAM = 512       # a stop this wide is a wander over ground, never one point
+BENCH = re.compile(r"bench(?!.*work)", re.I)   # a bench seats two or more; every other piece seats one body
 
 
 def spot_faults(P: dict) -> list[str]:
     """Rule 41: two people keeping to a stop away from home in one room, or at one spot outdoors, at the same hour each have a spot of
-    their own: never the same marker (a seat excepted, which seats two), never both only the room, never spots within
+    their own: never the same marker or furniture (a piece seats one body; a bench seats two), never both only the room, never spots within
     a body's width; the game sets people on a stop's one point and two on one point stand inside each other."""
     refs = {r.get("id"): r for r in P.get("refs") or []}
     bad, seen = [], set()
@@ -183,7 +184,7 @@ def spot_faults(P: dict) -> list[str]:
                     (a, ra, pa, ha), (b, rb, pb, hb) = ps[i], ps[j]
                     why = None
                     if ra and ra == rb:
-                        why = None if is_seat(P, refs.get(ra) or {}) else f"share the marker {ra}"
+                        why = None if BENCH.search(edid(P, refs.get(ra) or {})) else f"share {ra}"
                     elif sp != "exterior" and not (ha and hb) and not ra and not pa and not rb and not pb:
                         why = "have only the room, no spot of their own"
                     elif pa and pb and ((pa[0] - pb[0]) ** 2 + (pa[1] - pb[1]) ** 2) ** 0.5 < BODY:

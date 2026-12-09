@@ -257,16 +257,24 @@ def test_two_at_work_in_one_room_each_have_a_spot_of_their_own():
                 "routine": [{"start": 9, "hours": 8, "kind": "work", "at": at}]}
     refs = [{"id": "m1", "base": "b:warm", "space": "Hall", "pos": [0, 0, 0]},
             {"id": "m2", "base": "b:warm", "space": "Hall", "pos": [300, 0, 0]},
-            {"id": "s", "base": "b:bench", "space": "Hall", "pos": [600, 0, 0]}]
+            {"id": "s", "base": "b:bench", "space": "Hall", "pos": [600, 0, 0]},
+            {"id": "k", "base": "b:spit", "space": "Hall", "pos": [900, 0, 0]}]
     only_room = [worker(0, {"space": "Hall"}), worker(1, {"space": "Hall"})]
     assert any("only the room" in f for f in life.spot_faults(P(only_room, refs)))
     one_marker = [worker(0, {"space": "Hall", "ref": "m1"}), worker(1, {"space": "Hall", "ref": "m1"})]
-    assert any("share the marker" in f for f in life.spot_faults(P(one_marker, refs)))
+    assert any("share m1" in f for f in life.spot_faults(P(one_marker, refs)))
     close = [worker(0, {"space": "exterior", "pos": [0.0, 0.0]}), worker(1, {"space": "exterior", "pos": [20.0, 0.0]})]
     assert life.spot_faults(P(close, refs))
     own = [worker(0, {"space": "Hall", "ref": "m1"}), worker(1, {"space": "Hall", "ref": "m2"}),
-           worker(2, {"space": "Hall", "ref": "s"}), worker(3, {"space": "Hall", "ref": "s"})]
-    assert not life.spot_faults(P(own, refs))
+           worker(2, {"space": "Hall", "ref": "s"}), worker(3, {"space": "Hall", "ref": "s"}),
+           worker(5, {"space": "Hall", "ref": "k"})]
+    assert not life.spot_faults(P(own, refs))   # a bench seats two
+    # a visitor's stop on the furniture someone works at draws the two inside each other; beside it, it passes
+    visit = dict(worker(4, {"space": "Hall", "ref": "k"}), routine=[
+        {"start": 10, "hours": 2, "kind": "wander", "at": {"space": "Hall", "ref": "k", "radius": 256}}])
+    assert life.spot_faults(P(own + [visit], refs))
+    visit["routine"][0]["at"] = {"space": "Hall", "pos": [900.0, 160.0], "radius": 64}
+    assert not life.spot_faults(P(own + [visit], refs))
     apart = [worker(0, {"space": "Hall"}), dict(worker(1, {"space": "Hall"}), routine=[
         {"start": 18, "hours": 3, "kind": "work", "at": {"space": "Hall"}}])]
     assert not life.spot_faults(P(apart, refs))
