@@ -503,8 +503,9 @@ lists every glazed wall plane: which way it faces, where it stands, its extent a
 that no open glaze wider than a hand shows from anywhere a player stands, and faced as a builder frames a wall:
 
 - **The frame.** A post at each corner and at each panel's end, and a horizontal rail along every join between
-  rows of facing (Murkmire's cypress beams and platform pillars), so the seam is covered by the rail, never hidden
-  by sinking rows. The rail and posts make a wall read as built and are where things hang.
+  rows of facing (Murkmire's cypress beams and platform pillars), the rows meeting or overlapping behind it so no
+  seam of plaster shows above or below the rail. The rail and posts make a wall read as built and are where things
+  hang.
 - **Below the rail**, boards as a dado.
 - **Above the rail**, by the household's trade, and no two walls of a room alike: woven reed and mat panels for a
   healer; hides and feather strings for a hide or feather trader; carved and half-finished boards, hides stretched to
@@ -516,22 +517,34 @@ that no open glaze wider than a hand shows from anywhere a player stands, and fa
 
 A woven reed or mat facing shows the glaze through its weave, so it hangs over boards, never straight on the glaze.
 Murkmire's plank walls are one flat face a few units off their origin: measure the face against the wall's plane,
-so it stands in front of the glaze, never in it or behind it. Then `interiors <place> surfaces --space <room> --open
-[--session]` lists every patch of glaze still seen (nothing within a hand in front of it): its side, where it stands,
-its extent and area. Cover each patch a player can reach with a look: a door's reveals with a frame, the strip
-under a ceiling with a beam, a field over an opening with boards.
+so it stands in front of the glaze, never in it or behind it. Each facing piece stands upright 3 off the wall on its
+glazed side.
 
-Each facing piece stands upright a hand off the wall on its glazed side, clear of every door and doorway, then is
-looked at from the door and the room's far corners. A faced wall is boarded to its door and window frames, so each
-sits in the faced wall as it sat in the bare one: the boards beside and over a door stand 3 off the plaster, behind
-the door's frame, with their edges at its jambs, never across the leaf. After facing a room, `python -m
-tools.places.draft.doors <place>` reads every door again; a door it now reads proud of its wall or sunk in it is
-judged against a facing piece near it (a board on the next wall can be taken for the wall round the door): take the
-pieces near it out one at a time until the reading clears, and set that one back or leave it out.
+**The door surround first.** A door is the first thing a player sees of a room, and the wall round it is boarded
+before any other: boards on both sides up to the frame's outer edge, from the floor, and a board over the frame's
+head, all behind the frame's face so the door still sits in its wall as it sat in the bare one, never across the
+leaf. Where furniture stands too near a jamb for a board, a post (a platform pillar) closes the strip between the
+frame and the furniture.
+
+**Then every field, and every seam.** `interiors <place> surfaces --space <room> --open [--session]` lists every
+patch of glaze still seen from straight on and from a slant: its side, where it stands, its extent and area, and
+`door` on a patch in a door's surround. Cover each one: a field with boards; a seam between rows of facing, or a
+strip at the floor or under a ceiling, with a thin board flat over it (a rail in front of a seam frames it, but the
+seam still shows above and below the rail from a slant); a door's reveal with a frame. A facing piece never stands
+inside furniture: set the board behind it 3 off the wall and move the furniture forward against the facing, or use
+a post.
+
+**Then the doors and the look.** `python -m tools.places.draft.doors <place>` reads every door again. A door it
+now reads proud of its wall or sunk in it is judged against a facing piece near it (a board on the next wall can be
+taken for the wall round the door): take the pieces near it out one at a time until the reading clears, and set
+that one back or leave it out. Look at every door of every faced room from the room at eye height, straight on and
+from a slant (`look <place> in <room> at <door> --eye --stand x,y --face deg --lit`), and at the room from its far
+corners; read each still for bare plaster before calling the room faced.
 
 The draft check holds every room of ours to this: a patch of open glaze over 1.5 m2 fails it (a faced wall leaves
-only edge patches under that). A glazed room carried before it is faced is listed in the place's `glaze_owed.jsonl`
-with its open area, held there and never worse, and its row goes the day it is faced.
+only edge patches under that), and so does any open glaze in a door's surround, however small. A glazed room
+carried before it is faced is listed in the place's `glaze_owed.jsonl` with its open area, held there and never
+worse, and its row goes the day it is faced; a room a player can see is never left owed once its facing is begun.
 
 ## Point sounds
 

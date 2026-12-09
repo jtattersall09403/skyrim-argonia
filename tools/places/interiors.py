@@ -761,14 +761,15 @@ def room_open_glaze(place: str, space: str) -> list[dict]:
         b = sc.bases.get(p.get("base") or "") or {}
         meta = assets.mesh_info(p["model"], 0, b.get("bounds"), b.get("key") or p.get("base")) or {}
         if any(surfaces.GLAZE.search(m.get("diffuse") or "") for m in meta.get("materials") or []):
-            return surfaces.open_glaze(sc.pieces, sc.bases)
+            return surfaces.by_doors(surfaces.open_glaze(sc.pieces, sc.bases), sc.pieces, sc.bases)
     return []
 
 
 def room_glaze(sc) -> dict:
     """One room's open glaze: its open patches and their sum in m2 (surfaces.open_glaze on the room's own pieces)."""
     from tools.places import surfaces
-    op = surfaces.open_glaze(sc.pieces, getattr(sc, "bases", {}) or {})
+    cat = getattr(sc, "bases", {}) or {}
+    op = surfaces.by_doors(surfaces.open_glaze(sc.pieces, cat), sc.pieces, cat)
     return {"space": sc.space, "open": op, "open_m2": round(sum(p["m2"] for p in op), 2)}
 
 

@@ -178,8 +178,9 @@ def _glaze_cached(place: str, space: str, places: Path, open_of) -> list[dict]:
 
 def glaze_faults(place: str, row: dict, places: Path = PLACES, open_of=None) -> list[str]:
     """Every room of a place with a patch of plain glaze a player can see wider than the rule's limit (what a faced
-    wall leaves at its edges stays under it). A room in the place's glaze_owed.jsonl is owed to its cure and passes
-    until it is faced, when its row must go; a room not listed fails."""
+    wall leaves at its edges stays under it), or any open glaze round a door (surfaces.by_doors: the first thing a
+    player sees of a room, so a faced wall is boarded to its frames). A room in the place's glaze_owed.jsonl is owed
+    to its cure and passes until it is faced, when its row must go; a room not listed fails."""
     lim = float(row["rule"]["open_glaze"].get("max_patch_m2", 1.5))
     owed = {r["space"]: r for r in read(places / place / GLAZE_OWED)}
     sdir = places / place / "spaces"
@@ -189,10 +190,13 @@ def glaze_faults(place: str, row: dict, places: Path = PLACES, open_of=None) -> 
         big = [p for p in op if p["m2"] > lim]
         tot = round(sum(p["m2"] for p in op), 2)
         o = owed.get(d.name)
-        if o and big:          # owed to its cure: the facing pass that deletes its row
+        if o:                  # owed to its cure: the facing pass that deletes its row
             continue
-        if o:                  # faced here; its row goes with the cure's own commit
-            continue
+        for p in [p for p in op if p.get("door") and p not in big][:1]:
+            where = ", ".join(f"{k} {v[0]} to {v[1]}" for k, v in p.items() if k in "xyz" and isinstance(v, list))
+            bad.append(f"room {d.name}: breaks ruling {row['id']} ({row.get('source')}): plain glaze round door "
+                       f"{p['door']}, {p['m2']} m2 facing {p['faces']} at {p['at']} ({where}): board the wall up to "
+                       f"the frame at both sides and over its head (place-dressing, Walls of one colour)")
         if big:
             p = big[0]
             where = ", ".join(f"{k} {v[0]} to {v[1]}" for k, v in p.items() if k in "xyz" and isinstance(v, list))

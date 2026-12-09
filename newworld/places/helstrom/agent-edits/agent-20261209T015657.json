@@ -1,0 +1,909 @@
+{
+ "save_id": "agent-20261209T015657",
+ "place_id": "helstrom",
+ "name": "Helstrom: door surrounds faced: the side boards down to the floor, a post at the jamb where a cupboard stands, the Carvers Hall door wall, the plaster south of .16s door, the Wardens board back with the basket off it, the Pottery seam closed",
+ "at": "2026-12-09T01:56:57Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "helstrom.FACEW17D01",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6441.0,
+     -5222.0,
+     5813.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6441.0,
+     -5222.0,
+     5783.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.17",
+   "id": "helstrom.FACEW17D02",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7045.0,
+     -5222.0,
+     5813.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7045.0,
+     -5222.0,
+     5783.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.12",
+   "id": "helstrom.FACEW12D01",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6441.0,
+     -5222.0,
+     5813.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6441.0,
+     -5222.0,
+     5783.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.7",
+   "id": "helstrom.FACEW07D01",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6441.0,
+     -5222.0,
+     5813.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6441.0,
+     -5222.0,
+     5783.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.7",
+   "id": "helstrom.FACEW07D02",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7045.0,
+     -5222.0,
+     5813.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7045.0,
+     -5222.0,
+     5783.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR10FeatherExchange",
+   "id": "helstrom.FACEW10D01",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6441.0,
+     -5222.0,
+     5813.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6441.0,
+     -5222.0,
+     5783.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR10FeatherExchange",
+   "id": "helstrom.FACEW10D02",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7045.0,
+     -5222.0,
+     5813.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7045.0,
+     -5222.0,
+     5783.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelWardensQuarters",
+   "id": "helstrom.FACEWWQD01",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6441.0,
+     -5222.0,
+     5813.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6441.0,
+     -5222.0,
+     5783.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR37WeaversHall",
+   "id": "helstrom.FACEW37D01",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6441.0,
+     -5222.0,
+     5813.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6441.0,
+     -5222.0,
+     5783.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR37WeaversHall",
+   "id": "helstrom.FACEW37D02",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7045.0,
+     -5222.0,
+     5813.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7045.0,
+     -5222.0,
+     5783.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR02OfferingHouse",
+   "id": "helstrom.FACEW02D01",
+   "call": "fault",
+   "before": {
+    "pos": [
+     6441.0,
+     -5222.0,
+     5813.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     6441.0,
+     -5222.0,
+     5783.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR02OfferingHouse",
+   "id": "helstrom.FACEW02D02",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7045.0,
+     -5222.0,
+     5813.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7045.0,
+     -5222.0,
+     5783.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.12",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW12D04",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     6950.0,
+     -5245.0,
+     5918.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "post beside the door's right jamb, closing the plaster between the frame and the cupboard's recess"
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.16",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW16D01",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "static",
+    "pos": [
+     4681.0,
+     -7462.0,
+     5931.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing the plaster south of the door"
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.16",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW16D02",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "static",
+    "pos": [
+     4681.0,
+     -7462.0,
+     6010.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing the plaster south of the door, its upper row"
+   },
+   "n": 15,
+   "stroke": 14,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversHall",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWCHD01",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "static",
+    "pos": [
+     6441.0,
+     -5222.0,
+     5783.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing the plaster left of the door, its edge at the door's jamb"
+   },
+   "n": 16,
+   "stroke": 15,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversHall",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWCHD02",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "static",
+    "pos": [
+     7045.0,
+     -5222.0,
+     5783.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing the plaster right of the door, its edge at the door's jamb"
+   },
+   "n": 17,
+   "stroke": 15,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "CarversHall",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWCHD03",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "static",
+    "pos": [
+     6935.0,
+     -5222.0,
+     5975.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing the plaster over the door, behind its frame's head beam"
+   },
+   "n": 18,
+   "stroke": 15,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelWardensQuarters",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWWQD04",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     6950.0,
+     -5245.0,
+     5918.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "post beside the door's right jamb, closing the plaster between the frame and the cupboard's recess"
+   },
+   "n": 19,
+   "stroke": 16,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelWardensQuarters",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWWQARTERS002",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "static",
+    "pos": [
+     7713.7,
+     -5229.56,
+     6059.66
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 20,
+   "stroke": 17,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "XeechLeelWardensQuarters",
+   "id": "King of the Murkmire.esp:89DE61",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7695.2036,
+     -5227.7153,
+     6054.7886
+    ],
+    "rot": [
+     0,
+     0,
+     2.0000029
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     7675.204,
+     -5227.715,
+     6054.789
+    ],
+    "rot": [
+     0,
+     0,
+     2.0000029
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 21,
+   "stroke": 18,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR12Pottery",
+   "id": "helstrom.FACEWP12GOTTERY001",
+   "call": "fault",
+   "before": {
+    "pos": [
+     4992.42,
+     -7058.0,
+     6133.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.8,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     4992.42,
+     -7058.0,
+     6118.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.8,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 22,
+   "stroke": 19,
+   "at": "2026-12-09T01:56:57Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "HR12Pottery",
+   "id": "helstrom.FACEWP12GOTTERY002",
+   "call": "fault",
+   "before": {
+    "pos": [
+     5062.09,
+     -7058.0,
+     6133.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.8,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     5062.09,
+     -7058.0,
+     6118.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.8,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 23,
+   "stroke": 20,
+   "at": "2026-12-09T01:56:57Z"
+  }
+ ]
+}

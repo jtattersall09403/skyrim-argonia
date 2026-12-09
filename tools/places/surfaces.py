@@ -210,6 +210,63 @@ def open_glaze(pieces: list[dict], cat: dict) -> list[dict]:
     return sorted(out, key=lambda r: -r["m2"])
 
 
+DOOR_NEAR = 125              # a door's surround: the wall within a half board's width of its frame
+DOOR_MIN = 0.05              # m2: less open glaze than this by a door is the edge a board leaves
+
+
+def _door_boxes(pieces: list[dict], cat: dict) -> list[dict]:
+    """Each door of a room as its world box from its base's bounds and its pose ('m', as the scene draws it), with its
+    leaf's normal turned to face the room (towards the middle of the room's pieces)."""
+    mids = [(p["m"][0][3], p["m"][1][3]) for p in pieces if p.get("m")]
+    if not mids:
+        return []
+    mid = np.array(mids).mean(0)
+    out = []
+    for p in pieces:
+        b = (cat.get(p.get("base") or "") or {}).get("bounds")
+        if p.get("kind") != "door" or not p.get("m") or not b:
+            continue
+        M = np.array(p["m"], float)
+        corners = np.array([[x, y, z, 1.0] for x in (b[0][0], b[1][0]) for y in (b[0][1], b[1][1])
+                            for z in (b[0][2], b[1][2])]) @ M[:3].T
+        c = M[:2, 3]
+        n = M[:2, 1] / (np.linalg.norm(M[:2, 1]) or 1.0)
+        if float((mid - c) @ n) < 0:
+            n = -n
+        out.append({"id": p["id"], "c": c, "n": n, "lo": corners.min(0), "hi": corners.max(0)})
+    return out
+
+
+def by_doors(op: list[dict], pieces: list[dict], cat: dict) -> list[dict]:
+    """Mark each open patch that lies in a door's surround ('door': its id): a wall patch on the room's side of the leaf
+    (or up to a leaf's depth behind it) within DOOR_NEAR of the frame along the wall and in height. A reveal behind the
+    leaf is the doorway's outside, never seen from the room."""
+    D = _door_boxes(pieces, cat)
+    for p in op:
+        if p["faces"][1] == "z" or p["m2"] < DOOR_MIN:
+            continue
+        f = "xyz".index(p["faces"][1])
+        for d in D:
+            k = int(abs(d["n"][1]) > abs(d["n"][0]))           # the leaf's normal axis
+            along = 1 - k
+            if f == k:
+                off = (p["at"] - d["c"][k]) * d["n"][k]
+                if (p["faces"][0] == "+") != (d["n"][k] > 0) or not -40 <= off <= 80:
+                    continue
+                span = p["xyz"[along]]
+            else:
+                offs = [(v - d["c"][k]) * d["n"][k] for v in p["xyz"[k]]]
+                if max(offs) <= 0 or min(offs) > 80 or abs(p["at"] - d["c"][along]) > \
+                        (d["hi"][along] - d["lo"][along]) / 2 + DOOR_NEAR:
+                    continue
+                span = [p["at"], p["at"]]
+            gap = lambda a, lo, hi: max(0.0, lo - a[1], a[0] - hi)   # noqa: E731
+            if gap(span, d["lo"][along], d["hi"][along]) <= DOOR_NEAR and gap(p["z"], d["lo"][2], d["hi"][2]) <= DOOR_NEAR:
+                p["door"] = d["id"]
+                break
+    return op
+
+
 SLANT = math.radians(35)      # a player sees a wall from the side as well as straight on
 
 

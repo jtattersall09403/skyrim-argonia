@@ -101,3 +101,23 @@ def test_plaster_seen_between_rails_laid_across_it_is_open(monkeypatch):
     railed = surfaces.open_glaze([dict(piece, id="shell"), dict(piece, id="rails")], {})
     boarded = surfaces.open_glaze([dict(piece, id="shell"), dict(piece, id="boards")], {})
     assert sum(p["m2"] for p in railed) > 6 and sum(p["m2"] for p in boarded) < 1
+
+
+def _door(x, y, yaw_faces_y=1):
+    """A door piece 96 wide and 176 tall at (x, y), its leaf's normal along y."""
+    return {"id": "door", "kind": "door", "base": "D", "m": [[1, 0, 0, x], [0, yaw_faces_y, 0, y], [0, 0, 1, 0],
+                                                             [0, 0, 0, 1]]}
+
+
+def test_open_glaze_round_a_door_is_marked_and_glaze_elsewhere_is_not():
+    cat = {"D": {"bounds": [[-48, -15, 0], [48, 14, 176]]}}
+    room = [_door(0, 0), {"id": "bed", "m": [[1, 0, 0, 0], [0, 1, 0, -400], [0, 0, 1, 0], [0, 0, 0, 1]]}]
+    op = [{"faces": "-y", "at": -2, "x": [60, 100], "z": [0, 180], "m2": 0.7},       # beside the frame, room side
+          {"faces": "-y", "at": -2, "x": [400, 600], "z": [0, 180], "m2": 0.9},      # the same wall, far along
+          {"faces": "+x", "at": -50, "y": [5, 30], "z": [0, 170], "m2": 0.4},        # the reveal behind the leaf
+          {"faces": "+y", "at": -400, "x": [-50, 50], "z": [0, 180], "m2": 1.0},     # the far wall, facing the door
+          {"faces": "-y", "at": -2, "x": [-90, -60], "z": [0, 10], "m2": 0.02},      # a board's edge
+          {"faces": "+x", "at": 60, "y": [-900, -880], "z": [0, 170], "m2": 0.3},    # a reveal far into the room
+          {"faces": "-x", "at": 50, "y": [-30, -2], "z": [0, 170], "m2": 0.3}]       # the reveal on the room's side
+    got = surfaces.by_doors(op, room, cat)
+    assert [p.get("door") for p in got] == ["door", None, None, None, None, None, "door"]

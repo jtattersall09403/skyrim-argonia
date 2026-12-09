@@ -132,3 +132,12 @@ def test_an_owed_room_passes_however_much_glaze_it_shows(tmp_path):
     assert rulings.check_place("p", places, pieces=[], open_of=lambda p, s: wall) == []
     assert rulings.check_place("p", places, pieces=[], open_of=lambda p, s: worse) == []
     assert rulings.check_place("p", places, pieces=[], open_of=lambda p, s: []) == []
+
+
+def test_open_glaze_round_a_door_fails_however_small_unless_owed(tmp_path):
+    places = _glaze_place(tmp_path)
+    surround = [{"faces": "-y", "at": 0, "x": [60, 100], "z": [0, 180], "m2": 0.7, "door": "d1"}]
+    bad = rulings.check_place("p", places, pieces=[], open_of=lambda p, s: surround)
+    assert len(bad) == 1 and "round door d1" in bad[0]
+    owed = _glaze_place(tmp_path / "o", owed=0.7)
+    assert rulings.check_place("p", owed, pieces=[], open_of=lambda p, s: surround) == []

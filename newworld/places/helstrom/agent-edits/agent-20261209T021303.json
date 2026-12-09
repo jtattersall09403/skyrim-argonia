@@ -1,0 +1,48 @@
+{
+ "save_id": "agent-20261209T021303",
+ "place_id": "helstrom",
+ "name": "doors re-seated in the surround they stand in: Helstrom: the seams and fields of plaster left in the Council House, Kuxeesh house, the Carvers Hall, the Levy Post and the Balm House faced with rails and boards; the jamb posts set to the frame",
+ "at": "2026-12-09T02:13:03Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "helstrom.EB2QYX38HZMAZ8YJJ19YG4ETDG",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     8270.0,
+     -5762.45,
+     5648.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     8270.024,
+     -5761.178,
+     5645.384
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.032
+   },
+   "keep_arrival": true,
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T02:13:03Z"
+  }
+ ]
+}
