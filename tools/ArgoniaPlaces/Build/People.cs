@@ -306,6 +306,11 @@ static class People
             var o = (Npc)src.Duplicate(C.Fk(n.GetProperty("fk").GetString()!));
             o.EditorID = n.GetProperty("edid").GetString();
             o.Name = new TranslatedString(Language.English, n.GetProperty("name").GetString());
+            // the short name the game shows in subtitles and talk: the source's only where it is the end of our name (a
+            // title before it: Dockmaster Mexhira, Mexhira), else none, so the game shows our name (a source's "Neebu"
+            // spoke under Heem-Jasa's lines at Teel-Fen Weir)
+            var shown = n.GetProperty("name").GetString()!;
+            if (o.ShortName?.String is { } sh && !(sh.Length > 0 && shown.EndsWith(" " + sh, StringComparison.Ordinal))) o.ShortName = null;
             o.VirtualMachineAdapter = n.TryGetProperty("scripts", out var scs) && scs.GetArrayLength() > 0 ? C.Vmad(scs) : null;
             if (S(n, "voice") is { } vk) o.Voice.SetTo(C.Fk(vk));
             else if (S(n, "voice_list") is { } vl) o.Voice.SetTo(RentVoice(src, C.Fk(vl)));

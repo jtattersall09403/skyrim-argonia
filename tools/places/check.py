@@ -1006,6 +1006,9 @@ def name_problems(n: dict, got: dict) -> list[str]:
     who, bad = n["id"], []
     if n.get("name") and got.get("name") != n["name"]:
         bad.append(f"{who}: built name {got.get('name')!r}, not the person's name {n['name']!r}")
+    if got.get("short_name") and not (n.get("name") or "").endswith(" " + got["short_name"]):
+        bad.append(f"{who}: built short name {got['short_name']!r}, which the game shows in subtitles and talk, is not part "
+                   f"of the person's name {n.get('name')!r}")
     if got.get("name_from_template"):
         bad.append(f"{who}: takes Base Data from template {got.get('template')}, so the game shows the template's name, "
                    f"not {n.get('name')!r}")
