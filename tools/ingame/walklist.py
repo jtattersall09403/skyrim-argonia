@@ -374,6 +374,20 @@ def ledger(card: str, verdict: str, still: str, what: str, also, run=subprocess.
     return f"{card} {verdict}"
 
 
+PAPYRUS_LOG = r"$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\Logs\Script\Papyrus.0.log"
+
+
+def papyrus(run=None) -> str:
+    """The scripts' backlog now, from the tail of the game's Papyrus log on the play machine: read before judging
+    anything a script drives (a quest stage, a scene, a spawner, a service), since a script still waiting has not
+    acted yet."""
+    from tools.ingame import newgame_proof as NP
+    run = run or (lambda cmd: subprocess.run([str(REPO / "infra" / "gpu-box" / "run.sh"), "ps", cmd],
+                                             capture_output=True, text=True).stdout)
+    text = run(f'Get-Content "{PAPYRUS_LOG}" -Tail 400 -EA SilentlyContinue')
+    return NP.papyrus(text).replace("after the new game", "now")
+
+
 def outside_room(state: dict, name: str, place_of=None, mesh_of=None) -> str | None:
     """Why a still taken in one of our rooms cannot judge it: its stand is on no floor of the room (the room's built
     walking mesh, from the place files), so it was taken outside the room's walls, as a console move onto a door
@@ -592,7 +606,7 @@ def main(argv=None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("verb", nargs="?", default="list",
                     choices=("list", "json", "session", "next", "resume", "begin", "seen", "reopen", "skip", "save",
-                             "wake-check"))
+                             "wake-check", "papyrus"))
     ap.add_argument("card", nargs="?")
     ap.add_argument("--still"); ap.add_argument("--what", default=""); ap.add_argument("--also", action="append")
     ap.add_argument("--stage", type=int, help="a quest's stage (its steps are its stages, in order)")
@@ -624,6 +638,8 @@ def main(argv=None) -> int:
         print(judge(a.card, a.verb, a.still, what, a.also, a.stage))
         R, rec = record()
         print(R.next_text(rec))
+    elif a.verb == "papyrus":
+        print(papyrus())
     elif a.verb == "save":
         if not a.card:
             ap.error("save <name>")

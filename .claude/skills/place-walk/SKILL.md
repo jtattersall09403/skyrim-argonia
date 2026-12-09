@@ -43,6 +43,16 @@ mesh and the collision floor under it:
   exists is left as it stands, and the walker is shown it.
 - `hand.sh --help` prints the rule.
 
+## Arriving in a room, and anything a script drives
+
+- A room is entered by its door: the stand inside is the door's own arrival or `look <place> in <room> stand
+  <thing>`, reached by `coc` into the room's cell and the last steps by play. A console move onto a door
+  (`moveto` to its ref) lands outside the room's walls, where the walls read bare and the room reads empty;
+  `walklist seen|reopen` refuses a still whose stand is on none of the room's floor.
+- Anything a script drives (a quest stage, a scene, a spawner, a service, a door a script unlocks) is judged only
+  after `python3 -m tools.ingame.walklist papyrus` says no script backlog: a script still waiting has not acted
+  yet, so the walker waits by play and reads it again before judging.
+
 ## A block on the way
 
 A walk does as much of what is owed as it can in one turn. Whatever stops it reaching the next owed item in the game (a

@@ -211,3 +211,11 @@ def test_a_still_taken_outside_a_rooms_walls_judges_nothing_in_it():
     assert "outside the walls of HR12Pottery" in why and "by its door" in why
     assert L.outside_room({**room, "worldspace": "ArgoniaBlackMarsh 0A000800"}, "x", **where) is None   # outdoors
     assert L.outside_room(room, "x", place_of=lambda c: "helstrom", mesh_of=lambda p, s: None) is None   # no mesh: no word
+
+
+def test_the_script_log_is_read_for_a_backlog_before_a_script_driven_verdict():
+    ok = L.papyrus(run=lambda cmd: "[12/09/2026 - 10:00:00AM] ARG_Quest script ran\n")
+    assert "no script backlog" in ok and "now" in ok
+    busy = L.papyrus(run=lambda cmd: "Suspended stack count is over our warning threshold\n"
+                                       "[ (00012345)].ARG_Spawner.OnUpdate() - \"x.psc\" Line 10\n")
+    assert "scripts backed up" in busy and "ARG_Spawner.OnUpdate" in busy
