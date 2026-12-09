@@ -285,24 +285,10 @@ placements:
   name: Sesk
   level: 5
   held: true
-  freed:
-    stage: 30
-    to: marker.mn04.sesk-away
   anchor:
     place: tribal-camp-m2-m68
     rule: navmesh
     need: inside Sesk's Cage at the camp's west edge, the side farthest from the fire; the cage faces the creek
-  enabled: true
-- ref: marker.mn04.sesk-away
-  kind: marker
-  base:
-    kind: existing_base
-    id: '00003B:Skyrim.esm'
-    about: an XMarker
-  anchor:
-    place: tribal-camp-m2-m68
-    rule: navmesh
-    need: past the camp's south edge on its own path out, where Sesk walks once she has told what she knows
   enabled: true
 - ref: thing.mn04.cage
   kind: door
@@ -690,6 +676,9 @@ stages:
 - id: 30
   place: jal-veesa
   journal: text.journal.mn04.30
+  onEnter:
+  - fadeToBlack: true
+  - disableRef: npc.mn.sesk
   sends: {"from": "tribal-camp-m2-m68", "to": "jal-veesa", "back": true, "routes": [[{"by": "foot", "way": "marsh", "heading": "north-west", "to": "outpost-m6-m66", "past": ["water:wb-1571-767", "place:nenria"]}, {"by": "foot", "way": "road", "heading": "north", "past": ["sign:36", "sign:16"]}]]}
   journalText: Sesk talked as soon as I opened her cage. She drew sap for the Unbound, a cult of the tribeless whose
     leader is Cuts-the-Old-Knot, an Argonian woman. She brews the sap into a draught, and the draught has something
@@ -867,7 +856,7 @@ stages:
 endings:
 - id: e-sent
   when: Weeltul told the player about the rootworm
-  seen: Sesk gone from the camp (switched off by this ending, set in Jal-Veesa, another cell far from the camp) and standing
+  seen: Sesk gone from the camp (switched off under a fade as her last line ends, MN04 30) and standing
     at Helstrom's city landing (switched on there, far from Jal-Veesa), waiting for a raft; the camp's guards still at the
     fire if alive
   world:

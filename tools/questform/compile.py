@@ -1049,15 +1049,10 @@ class Compiler:
                     self.refuse("placement", where, f"{ref}: picked is for a new item thing of ours placed at a place, picked from a plant")
                 o["picked"] = r["picked"]
             if r.get("freed_stage") is not None:
-                if not r.get("held"):
-                    self.refuse("placement", where, f"{ref}: freed is the second half of a held person; add held")
-                if r["freed_to"] not in self.rows:
-                    self.refuse("placement", where, f"{r['freed_to']}: add a placements row for where {ref} walks when freed")
-                elif not self.rows[r["freed_to"]]["enabled"]:
-                    # a travel package to a ref the game holds disabled finds no place to go: she stands in her open
-                    # cage with no package at all (Bethesda's freed captives walk to an enabled marker, 0CA34B)
-                    self.refuse("placement", where, f"{r['freed_to']}: where {ref} walks when freed must be enabled")
-                o["freed"] = {"stage": r["freed_stage"], "to": r["freed_to"]}
+                # a freed captive leaves as her last line ends, behind a fade (the stage that line sets: fadeToBlack, then
+                # disableRef her, and enableRef where the story has her next); a walk out of her cage is not built
+                self.refuse("placement", where, f"{ref}: freed is retired: the stage her last line sets fades to black and "
+                            "switches her off (onEnter: fadeToBlack, disableRef), and on where the story has her next")
             if r.get("waits_from") is not None:
                 # a person the player comes back to waits at her post while those stages are open, as Skyrim's quest-givers
                 # do (an alias sandbox at a ref on the quest's stage: MG02 Tolfdir, TG01 Brynjolf), whatever her routine
