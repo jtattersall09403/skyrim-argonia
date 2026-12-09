@@ -62,3 +62,22 @@ def test_a_price_out_of_reach_of_what_the_quests_give_is_a_fault():
     assert S.check({"earn": EARN, "spend": SPEND}) == []
     dear = {**SPEND, "lines": [_line("buy", "seller", 10, sets=90, gold=200)]}
     assert S.check({"earn": EARN, "spend": dear}) == ["spend: buy asks 200 gold; the quests up to it give 175"]
+
+
+ORDER = {"skyrim.esm": [0, False], "argonianewworld.esm": [10, False], "ccbgssse001-fish.esm": [1, True]}
+
+
+def test_every_form_key_is_typed_as_its_load_order_form_id():
+    """Walk 2026-12-09, F064: MN05's start state typed `player.additem 020200:ArgoniaNewWorld.esm 1`, which the console
+    refuses ("Item not found"); it takes the form id the running game gives the record."""
+    out = S.console(["player.additem 020200:ArgoniaNewWorld.esm 1", "player.addspell Skyrim.esm:012FCD",
+                     "player.additem 000801:ccBGSSSE001-Fish.esm 2", "setstage ARG_MN04 90", "player.additem f 175"], ORDER)
+    assert out == ["player.additem 0A020200 1", "player.addspell 00012FCD", "player.additem FE001801 2",
+                   "setstage ARG_MN04 90", "player.additem f 175"]
+    assert S.syntax_faults(out) == []
+
+
+def test_a_line_the_console_refuses_is_named():
+    bad = S.syntax_faults(["player.additem 020200:ArgoniaNewWorld.esm 1", "player.additem 020200ArgoniaNewWorld.esm 1",
+                           "givegold 5"])
+    assert len(bad) == 3

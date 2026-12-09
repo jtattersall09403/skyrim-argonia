@@ -172,7 +172,9 @@ places on its route are on the same list and are judged as the walker passes the
 
 Only owed quests are walked. A quest is walked from its own start: a new game, then the console lines of `python3 -m
 tools.questform.startstate <quest>` (the earlier quests brought to the stage that starts it, and what the stages they
-passed gave: the gold, items, spells, ranks and skills a player who took the first way of each choice holds), and the walk runs from its first stage to its end and stops once the next quest is seen started (the
+passed gave: the gold, items, spells, ranks and skills a player who took the first way of each choice holds, each
+form id typed as the running game numbers it, from the load order the update saves; `startstate --check`, run by
+the quest check, refuses a line the console would not take), and the walk runs from its first stage to its end and stops once the next quest is seen started (the
 seam). Owed quests that follow one another may be walked back to back by one walker in one game; an earlier quest
 is never walked to reach a later one. A walk again after a cure goes by console straight to the cured stage.
 

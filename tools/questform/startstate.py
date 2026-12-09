@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -153,6 +154,51 @@ def next_quests(qid: str, by: dict[str, dict]) -> list[str]:
     return [q for q, f in by.items() if (w := waits_on(f)) and w[0] == qid]
 
 
+# the load order the game read, as the update saves it ({plugin: [index, light]}); a bench session's copy before any
+ORDERS = [Path.home() / ".argonia" / "state" / "loadorder.json", Path.home() / ".argonia" / "bench" / "loadorder.json"]
+FORM_KEY = re.compile(r"^(?:([0-9A-Fa-f]{1,6}):(\S+\.es[mpl])|(\S+\.es[mpl]):([0-9A-Fa-f]{1,6}))$")
+VERBS = {"setstage", "startquest", "player.additem", "player.addspell", "player.addtofaction", "player.modav",
+         "player.addperk"}
+
+
+def load_order(paths: list[Path] | None = None) -> dict[str, list] | None:
+    for p in paths or ORDERS:
+        if p.exists():
+            return {k.lower(): v for k, v in json.loads(p.read_text()).items()}
+    return None
+
+
+def console_id(key: str, order: dict) -> str:
+    """A form key (`FID:Plugin` or `Plugin:FID`) as the console takes it: the load-order form id the running game
+    gives it (a light plugin's FE index and its 12 bits)."""
+    m = FORM_KEY.match(key)
+    fid, plugin = (m.group(1), m.group(2)) if m.group(1) else (m.group(4), m.group(3))
+    got = order.get(plugin.lower())
+    if got is None:
+        raise KeyError(f"{key}: {plugin} is not in the game's load order")
+    idx, light = got
+    n = int(fid, 16)
+    return f"FE{idx:03X}{n & 0xFFF:03X}" if light else f"{idx:02X}{n & 0xFFFFFF:06X}"
+
+
+def console(lines_: list[str], order: dict) -> list[str]:
+    """The start state's lines as typed into the console: every form key turned into its load-order form id."""
+    return [" ".join(console_id(t, order) if FORM_KEY.match(t) else t for t in ln.split()) for ln in lines_]
+
+
+def syntax_faults(lines_: list[str]) -> list[str]:
+    """Each line the console would refuse: an unknown verb, or an argument that is neither an editor id, a number nor
+    a load-order form id (a plugin's name in it, a colon)."""
+    out = []
+    for ln in lines_:
+        verb, *args = ln.split()
+        if verb not in VERBS:
+            out.append(f"{ln!r}: {verb} is no console verb a start state uses")
+        out += [f"{ln!r}: {a} is not console syntax (a form id with its plugin's name)" for a in args
+                if ":" in a or re.search(r"\.es[mpl]$", a, re.I) or not re.fullmatch(r"[A-Za-z0-9_.\-]+", a)]
+    return out
+
+
 def resolve(name: str, by: dict) -> str:
     if name in by:
         return name
@@ -169,17 +215,31 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--check", action="store_true", help="every quest's prices against the gold the quests give")
     o = ap.parse_args(argv)
     by = load(Path(o.forms))
+    order = load_order()
     if o.check:
         faults = check(by)
+        typed = []
+        if order is None:
+            typed.append("no load order of the game (~/.argonia/state/loadorder.json, written by the update)")
+        else:
+            for q in by:
+                try:
+                    typed += [f"{q}: {x}" for x in syntax_faults(console(lines(q, by), order))]
+                except KeyError as e:
+                    typed.append(f"{q}: {e.args[0]}")
         for x in faults:
             print("  NO  start state: " + x)
-        print(f"start states: {len(by)} quests, {len(faults)} prices out of reach")
-        return 1 if faults else 0
+        for x in typed:
+            print("  NO  start state console: " + x)
+        print(f"start states: {len(by)} quests, {len(faults)} prices out of reach, {len(typed)} lines the console refuses")
+        return 1 if faults or typed else 0
     if not o.quest:
         ap.error("a quest, or --check")
     q = resolve(o.quest, by)
     print(f"# {q}: a new game, then")
-    for ln in lines(q, by):
+    if order is None:
+        raise SystemExit("startstate: no load order of the game (~/.argonia/state/loadorder.json): the update writes it")
+    for ln in console(lines(q, by), order):
         print(ln)
     nxt = next_quests(q, by)
     print("# the walk ends once " + (", ".join(nxt) + " is seen started" if nxt else "its ending is reached"))

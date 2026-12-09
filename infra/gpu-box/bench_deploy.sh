@@ -72,10 +72,7 @@ look() {
   if [ -f "$state/bench-world" ]; then note="${note:+$note; }far views: the far terrain (LOD) is the deployed world's, older than this world file"; fi
   "$py" -m tools.ingame.tiles "$1" ${note:+--note "$note"} >/dev/null
 }
-load_order() {   # the game's load order as it numbers forms: {plugin: [index, light]}, from Plugins.txt and headers
-  "$run" ps '$g="C:\Program Files (x86)\Steam\steamapps\common\Skyrim Special Edition\Data"; $names=@("Skyrim.esm","Update.esm","Dawnguard.esm","HearthFires.esm","Dragonborn.esm"); if (Test-Path "$g\..\Skyrim.ccc") { $names += @(Get-Content "$g\..\Skyrim.ccc" | ? { Test-Path "$g\$_" }) }; $names += @(Get-Content "$env:LOCALAPPDATA\Skyrim Special Edition\Plugins.txt" | ? { $_ -like "[*]*" } | % { $_.Substring(1) }); $seen=@{}; $rows=@(); foreach ($n in $names) { if ($seen[$n.ToLower()] -or -not (Test-Path "$g\$n")) { continue }; $seen[$n.ToLower()]=1; $fs=[IO.File]::OpenRead("$g\$n"); $b=New-Object byte[] 12; [void]$fs.Read($b,0,12); $fs.Close(); $f=[BitConverter]::ToUInt32($b, 8); $rows += ,@($n, (($f -band 1) -or $n -match "\.es[ml]$"), (($f -band 0x200) -or $n -match "\.esl$")) }; $o=[ordered]@{}; $i=0; $l=0; foreach ($r in @($rows | ? { $_[1] }) + @($rows | ? { -not $_[1] })) { if ($r[2]) { $o[$r[0]]=@($l,$true); $l++ } else { $o[$r[0]]=@($i,$false); $i++ } }; $o | ConvertTo-Json -Compress' \
-    | tr -d '\r' > "$state/loadorder.json"
-}
+load_order() { bash "$here/load_order.sh" "$state/loadorder.json"; }   # the game's load order as it numbers forms
 if [ $mode = restore ]; then
   "$run" up >/dev/null
   "$run" ps 'Stop-Process -Name SkyrimSE, skse64_loader -Force -EA SilentlyContinue; Start-Sleep 3; & C:\argonia\infra\stack.ps1 on -World NewWorld | Select -Last 3' | tr -d '\r'

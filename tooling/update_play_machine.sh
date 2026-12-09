@@ -168,6 +168,8 @@ else
     while IFS= read -r l; do say "${l^}."; done <<<"$got"
     [ $rc = 0 ] || { say "The game started without one of our SKSE plugins (above): the update is not complete."; finish 1; }
   else say "Our SKSE plugins: the game was not started again (its start proof was done for this build)."; fi
+  # the game's load order as it numbers forms: the start states type their form ids by it (tools/questform/startstate.py)
+  bash "$gpu/load_order.sh" "$state/loadorder.json" 2>/dev/null || say "The game's load order could not be read: start states keep the last one read."
   # a new game, Done by its key at the race menu, and the game running on after it: reported, never refusing the update
   say "$(bash "$repo/tools/ingame/newgame_proof.sh" 2>/dev/null | tail -1)"
   # every piece of work that reached main at or before this version is now on the play machine: its step is marked
