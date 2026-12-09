@@ -476,7 +476,7 @@ def restage_hint(m: str) -> str:
     from tools.places.assets.resolve import default, norm
     r = default()
     mod = r.loose.get(norm(m, "meshes"))
-    return f"restage {mod}: python3 infra/gpu-box/stack.py stage after removing ~/.argonia/stack/staged/{mod}.json" \
+    return f"restage {mod}: python3 infra/gpu-box/stack.py stage --again {mod}" \
         if mod else "no staged row holds it"
 
 

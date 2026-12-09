@@ -313,9 +313,9 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
   coming out as +Z, and looked at.
 - A held piece whose body the game drops at cell load (a woven disc, a jar of eggs, a hanging meat) is placed as its
   still copy, `argonia/still/<held path>` (tools/newart/still.py, listed in `newworld/sources/own/still_models.json`),
-  made from the held model on every update. The held model stays staged: the mod pack's cut keeps every model that
-  list names, and `python -m tools.newart.still build` names `restage <row>` for a listed model the disk lacks, which
-  is cured by removing that row's `~/.argonia/stack/staged/<row>.json` and running `infra/gpu-box/stack.py stage`.
+  made from the held model on every update. The held model stays staged, as every installed file does, and
+  `python -m tools.newart.still build` names `restage <row>` for a listed model the disk lacks, which is cured by
+  `infra/gpu-box/stack.py stage --again <row>`.
 - A banner hangs plumb as the game draws it. A skinned banner (Incaendo's model and the hide banner `00GV_Banner01`
   are both Skyrim's `GenericBannerRed01`, posed by its bones) hangs plumb with no X or Y turn, as Bethesda places
   it; its stored bind pose leans 27 degrees, and the studio draws that bind pose, so in the studio it leans though

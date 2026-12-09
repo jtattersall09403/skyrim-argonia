@@ -919,6 +919,19 @@ def ready_tree(a):
 
 
 def cmd_stage(a):
+    """The stage of the build VM's own stack holds the world for writing (tools/places/heavy_lock.py): the shared test
+    reads the staged plugins and models whole, and a pass that ran while a row was half laid went red on a plugin that
+    was not there (red-626dcc: bmv restaged under it). Inside a job that already holds the world (the shared test's
+    own SKSE stage) its grant covers this one; a scratch stage (--into) touches nothing the test reads."""
+    if getattr(a, "into", None):
+        return _stage(a)
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
+    from tools.places.heavy_lock import heavy_lock
+    with heavy_lock("mod stage", world="write", fixed_gb=1.0):
+        return _stage(a)
+
+
+def _stage(a):
     global RESERVE
     if getattr(a, "reserve_gb", None) is not None:
         RESERVE = max(int(a.reserve_gb) << 30, FLOOR)
@@ -932,6 +945,10 @@ def cmd_stage(a):
         if stale:
             raise SystemExit(f"stage: this tree is behind origin/main on {', '.join(stale)}; merge main first (the "
                              "stack is shared: an older manifest would be laid over main's and pushed)")
+    again = set(getattr(a, "again", None) or ())   # rows laid whole again though their key is unchanged
+    unknown = again - {m["id"] for m in rows}
+    if unknown:
+        raise SystemExit(f"stage --again: no such row: {', '.join(sorted(unknown))}")
     only = getattr(a, "only", None)
     if only:  # a dry run's chosen rows (scratch dir only, like --group)
         if not getattr(a, "into", None):
@@ -961,7 +978,7 @@ def cmd_stage(a):
     for m in rows:
         data, key = mods / m["id"], stage_key(m)
         kf = keys / f"{m['id']}.json"
-        if staged_ok(m, key, keys, mods, tools):
+        if m["id"] not in again and staged_ok(m, key, keys, mods, tools):
             taken = json.loads(kf.read_text())["fomod"]
             if json.loads(kf.read_text()).get("pruned"):
                 pruned.add(m["id"])
@@ -1693,6 +1710,8 @@ def main():
             s.add_argument("--only", nargs="*", help="with --into: only these rows")
             s.add_argument("--into", help="stage into this dir instead of ~/.argonia/stack (a dry run)")
             s.add_argument("--group", help="with --into: only this group's rows")
+            s.add_argument("--again", nargs="*", help="lay these rows whole again though their stage key is unchanged "
+                           "(files gone from them: tooling/stack_record.py rows names which)")
             s.add_argument("--reserve-gb", type=int, help="free space every big write must leave, for this run "
                            "(default 10, never under 3): only when no rebuild or lane that writes is running")
     sub.add_parser("push").add_argument("--only", nargs="*", help="send these mods alone (the rest stay as on the machine)")

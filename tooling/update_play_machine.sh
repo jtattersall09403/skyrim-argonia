@@ -50,6 +50,13 @@ else
   say "The owner watching the play machine: $( [ "$(stream_state 2>/dev/null)" = streaming ] && echo yes || echo no)."
 fi
 
+# 1b. the staged mods whole: a file the game reaches missing from them is said loudly in the summary, never a refusal
+# (no tool refuses an update: owner, 2026-12-08); the shared test is red on it too (places_deploy.sh)
+if ! sr=$(python3 "$repo/tooling/stack_record.py" check 2>&1); then
+  say "WARNING: $(tail -1 <<<"$sr" | cut -d' ' -f1) files of the staged mods are missing from the disk: the game may draw nothing where they are used. Stage those mods again: python3 infra/gpu-box/stack.py stage --again \$(python3 tooling/stack_record.py rows). By mod: $(head -3 <<<"$sr" | tr '\n' ';')"
+  echo "$sr" | head -20
+fi
+
 # 2. a pass of the shared test on the exact commit copied: main's newest. A ready version of an earlier commit is never
 # copied: a pass running in the background ends first, then main's newest commit is checked at the top class
 ready=$(ready_field commit); build=$(ready_field build)

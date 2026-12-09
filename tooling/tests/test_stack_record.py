@@ -1,0 +1,66 @@
+"""Installed mods are kept whole and checked against their record (2026-12-09: a cut had thinned 3,117 files from 68
+mods, 1,013 of them files the game reached); a stage of the build VM's stack and the shared test never overlap."""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tooling"))
+import stack_record as S  # noqa: E402
+
+
+def _stack(tmp_path, files, on_disk):
+    st = tmp_path / "stack"
+    (st / "MO2" / "root").mkdir(parents=True)
+    rec = {"rows": {}, "plugins": [], "files": {k: [m, "x"] for k, m in files.items()}}
+    (st / S.RECORD).write_text(json.dumps(rec))
+    for rel in on_disk:
+        f = st / "MO2" / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text("x")
+    return st
+
+
+def test_the_check_counts_every_missing_file_whatever_its_use(tmp_path, monkeypatch):
+    files = {"meshes\\a\\Used.nif": "m", "textures\\a\\unused.dds": "m", "..\\skse64_loader.exe": "skse"}
+    st = _stack(tmp_path, files, ["mods/m/Meshes/A/used.nif", "mods/skse/scripts/x.pex", "root/skse64_loader.exe"])
+    monkeypatch.setattr(S, "STACK", st)
+    n, lines = S.check()
+    assert n == 1 and lines == ["m: 1 missing (e.g. textures\\a\\unused.dds)"]   # case ignored; root files found
+    assert S.main(["check"]) == 1
+
+
+def test_what_the_game_reaches_is_measured_from_the_files():
+    named = {"armor\\x\\boots_1.nif", "textures\\x\\wall.dds", "meshes\\y\\rock.nif"}
+    assert S.reached("meshes\\armor\\x\\boots_0.nif", named, set()) == "weight twin of a named model"
+    assert S.reached("textures\\x\\wall_n.dds", named, set()) == "a map of a named texture"
+    assert S.reached("meshes\\y\\rock.nif", named, set()) == "named"
+    assert S.reached("meshes\\t\\tree_lod_flat.nif", set(), set()).startswith("a far (LOD) copy")
+    assert S.reached("scripts\\q.pex", set(), set()).startswith("reached by convention")
+    assert S.reached("textures\\v\\override.dds", set(), {"textures\\v\\override.dds"}) == "overrides an archived file"
+    assert S.reached("meshes\\z\\spare.nif", named, set()) is None
+    assert "meshes\\y\\rock.nif" in S.strings(b"MODL\x13\x00Meshes/Y/Rock.nif\x00")
+
+
+def test_the_update_says_a_miss_loudly_and_the_deploy_check_is_red_on_it():
+    up = (ROOT / "tooling" / "update_play_machine.sh").read_text()
+    i = up.index("tooling/stack_record.py\" check")
+    block = up[i:up.index("\nfi\n", i)]
+    assert "say \"WARNING" in block and "finish" not in block and "exit" not in block   # never a refusal
+    import deploy_check as D
+    assert any(name == "staged mods" and "stack_record.py" in " ".join(cmd) for name, cmd, *_ in D.STAGES)
+    assert "staged mods" in D.MACHINE   # the machine's state: run every time, never kept green by the tree
+
+
+def test_the_mods_are_never_thinned():
+    tidy = (ROOT / "tooling" / "tidy.py").read_text()
+    assert "pack_cut" not in tidy
+    assert re.search(r'raise SystemExit\("pack_cut lists only', (ROOT / "tooling" / "pack_cut.py").read_text())
+
+
+def test_a_stage_of_the_stack_holds_the_world_for_writing():
+    s = (ROOT / "infra" / "gpu-box" / "stack.py").read_text()
+    body = s[s.index("def cmd_stage(a):"):s.index("def _stage(a):")]
+    assert 'heavy_lock("mod stage", world="write"' in body and "return _stage(a)" in body
+    assert '"--again"' in s

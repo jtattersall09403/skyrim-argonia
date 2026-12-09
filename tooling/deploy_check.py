@@ -52,10 +52,15 @@ STAGES = [
     ("reach", [PY, "-m", "tools.playtest", "reach", "--compiled", "--gate"],
      "a quest no player can finish from a new game",
      "python -m tools.playtest reach --compiled names the quest and the stage it stops at"),
+    ("staged mods", [PY, "tooling/stack_record.py", "check"],
+     "a file of the installed mods missing from the disk (a cut thinned them, 2026-11-30 and 2026-12-09)",
+     "python3 infra/gpu-box/stack.py stage --again <the mods it names> (under tooling/job_guard.sh)"),
     ("pages", [PY, "tooling/pages.py", "status"],
      "the owner's Atlas or story explorer not showing what is deployed",
      "python3 tooling/pages.py owed, publish what it names, python3 tooling/pages.py mark <page>"),
 ]
+
+MACHINE = {"staged mods"}   # stages of the machine's state, not the tree's: run every time
 
 
 def tree() -> str:
@@ -72,7 +77,7 @@ def main(argv: list[str]) -> int:
     if subprocess.run([PY, "tooling/pages.py", "owe"], cwd=REPO, env=env, capture_output=True).returncode:
         print("deploy check: could not judge the pages")
     for name, cmd, fault, cure in STAGES:
-        if name in green:
+        if name in green and name not in MACHINE:
             print(f"deploy check: {name} green for this tree (kept)")
             continue
         t = time.time()

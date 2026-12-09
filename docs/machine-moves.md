@@ -109,7 +109,7 @@ but the newest and any a running process uses; Claude CLI versions (`~/.local/sh
 200 MB. `disk.sh report` shows how much of the transcripts is subagent transcripts. Also: the navmesh tool's input
 rasters (`in/*.f32`, `in/*.u8` of every place, draft-check and sample navmesh build, never the world's own) untouched
 for two days, since every build writes them whole; the studio's compressed copies cut to their newest 1.5 GB
-(`TIDY_ZCACHE_GB`). The staged mod packs (`~/.argonia/stack`) are never the tidy's: only stack.py's own commands (stage, prune, evict) change them, and the tidy refuses any path under them; `tooling/pack_cut.py --dry-run` only lists what no record seems to reach.
+(`TIDY_ZCACHE_GB`). Installed mods are never thinned: a place drafted later carries from them, so every file a mod installs is kept whether anything uses it yet or not. The staged mod packs (`~/.argonia/stack`) are never the tidy's: only stack.py's own commands (stage, prune, evict) change them, and the tidy refuses any path under them; `tooling/pack_cut.py --dry-run` only lists. `python3 tooling/stack_record.py check` reads the installed record against the disk (0 missing is the rule; the update of the play machine says any miss loudly and the deploy check is red on it); `python3 infra/gpu-box/stack.py stage --again $(python3 tooling/stack_record.py rows)` lays a mod with a file missing whole again.
 
 **Bucket** (`s3://argonia-private-050977237313`). Things are deleted only under `nw/terrain/`, `nw/plugin/` and
 `nw/lod/`, and there only a build that no reference names, that is not the newest, and that is over a day old.
