@@ -194,12 +194,31 @@ in a nearby place. `interiors <place> check` names two copies of one book in a r
 room of ours (the split takes them out, section 2). A thing of our own made for the room (a named ledger, a household
 key) is a new row with its reason, named for the place.
 
-**Traders' lists** are fixed: a trader's merchant chest restocks to its own list and nothing else. The gold is the scale's vanilla figure times the place's
-band. The list runs from T1 to the place's ceiling, fewer of each tier upward, within the band's list value. Things
-made here come first and in number; carried-in things are rarer, by road distance. A line a hall's hearing turns on
-or off (a `stock` effect in the place's scenes file) is not written into the row by hand: the build takes an `off`
-line's count out of the row and puts it, like an `on` line, in a one-entry list at level 1 under a global the hearing
-sets, so the trader's row is written as the stall stands before any hearing.
+**Traders' lists.** What a seller offers is chosen for the player and for the seller together:
+
+- **Of use to the player.** The large majority of a list, three rows in four or more, is something the player uses:
+  worn or wielded, shot, eaten or drunk for its effect, read to learn a spell or a recipe, crafted or brewed with,
+  cast, filled, or wanted by a quest or a recipe (the row's `use` says which, where its record type does not show
+  it). Plain goods of no use are a small remainder. `python3 -m tools.places.stock.useful <place>` gives each
+  seller's share; the stock check fails a seller under it.
+- **Fits who the seller is.** The list follows the seller's people, faction, origin and trade: an Argonian mage of
+  the order of magic sells its spells, scrolls and reagents; an Imperial merchant in Gideon, Cyrodiilic goods and
+  Imperial gear; a Dunmer trader in Archon, Morrowind's trade goods; a Khajiit caravan, Elsweyr's. Where a person's
+  trade yields only goods of little use (a potter, a net-mender), the person is given a trade of use that still fits
+  them (`place-people`), never a padded list or a useless one.
+- **Of our province.** The large majority of goods are authored as Black Marsh's own, by region and place
+  (section 4); imports from Morrowind, Cyrodiil and Elsweyr and old relics appear where the seller's origin or the
+  place brings them. Things made here come first and in number; carried-in things are rarer, by road distance.
+- **What a settlement offers.** A city or town offers armour, light and heavy, at one seller at least, within its
+  ceiling and its region's materials, as it offers weapons, food, potions and spells (`place-design` sets which
+  building sells what).
+
+A list is fixed: a trader's merchant chest restocks to its own list and nothing else. The gold is the scale's
+vanilla figure times the place's band. The list runs from T1 to the place's ceiling, fewer of each tier upward,
+within the band's list value. A line a hall's hearing turns on or off (a `stock` effect in the place's scenes file) is
+not written into the row by hand: the build takes an `off` line's count out of the row and puts it, like an `on`
+line, in a one-entry list at level 1 under a global the hearing sets, so the trader's row is written as the stall
+stands before any hearing.
 
 Price every choice by its **provenance**. Something made here is common. Something carried in counts against the budget at its value times the scale's `cost`, and is stocked at the made-here number times the scale's `count`. The derive's reason gives the distance.
 

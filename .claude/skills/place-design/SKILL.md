@@ -65,6 +65,8 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
 4. **A building for every trade.** Every trade of the place's people gets a building to work in, staffed by day by
    people who already live here (`place-routines`, Indoors by kind of place). No person is added for a building;
    nobody is renamed.
+   A city or town has armour, light and heavy, for sale at one building at least, beside its weapons, food, potions
+   and spells (`place-stock`, Traders' lists).
 5. **A room behind every door.** Every building has a door into a room of its own. A shell the streets do not need is
    removed; or it becomes what honestly needs no room (an open shed, a lean-to with its work in view); or it becomes
    a home, a store or a workshop of a named household.

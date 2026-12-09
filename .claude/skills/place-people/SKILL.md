@@ -183,6 +183,9 @@ Copy `role` from `people.jsonl` unchanged. The `trade` is what the person does, 
   living.
 - A trade never rests on a mechanic or a theme the place record may not use (the skill `place-research` holds
   both rules).
+- A seller's trade gives the player goods of use (`place-stock`, Traders' lists): where a trade yields only goods of
+  little use (a potter, a net-mender), give the person a nearby trade of use that still fits them and the economy
+  note (the potter who also fires the alchemist's flasks and sells reagents).
 - A trade is worked where its building is: the smith in the smithy, the apothecary at her own counter, the healer in
   the hall. Give a building's trade to the household that lives in it or beside it, so every enterable building has
   someone in it by day; where the trade and the building part, the work stop moves (`place-routines`, Indoors by
