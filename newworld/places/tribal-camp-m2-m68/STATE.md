@@ -25,7 +25,9 @@ Orc-built house that holds the pay. Not hung, and why: the band is tribeless (no
 banner is the Veesa-Teeleel's); the Unbound are secret and have no banner (Sesk names them only once freed); nothing
 is sold to strangers (hostile camp), so no trade mark; bunting, tapestries and feathered baskets belong to a
 settled tribe or a festival. Bone already marks the camp at every scale (trophy pole, totem, shrine).
-**Walks 1-3 (2026-12-04) done. Pass 2026-12-08:** F019 cured (hard paint over the shallows, d3a796c45); F017 closed:
+**F019 (2026-12-09):** not a place fault. Both stands lie inside the SW creek cliff GW05W7XS (its collision closes them
+on every side; reach: off the walk mesh by 366 and 539 u); the shells are its inside. Measurement on the row.
+**Walks 1-3 (2026-12-04) done. Pass 2026-12-08:** F017 closed:
 the owner dropped the arrival scene (2026-12-08); F020 cured by the quest lane (5d934ebec: the cage doorway meshed wide).
 **Pass 2026-12-04 evening (#118 items 28, 29; lead's adds).**
 - People: the record's 6 is 4 own + 2 quest people (guard-1, Sesk), as `populations` counts; the consistency rule
