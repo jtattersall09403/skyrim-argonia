@@ -302,3 +302,4 @@
 {"item": "ask:helstrom-market-cave", "state": "start", "by": "the Helstrom place agent", "evidence": "the Helstrom place agent", "at": "2026-12-09T23:27:19Z"}
 {"item": "ask:sellers-stock-useful-and-of-the-province", "state": "start", "by": "the Helstrom place agent", "evidence": "the Helstrom place agent", "at": "2026-12-09T23:27:43Z"}
 {"item": "item:118.43", "state": "start", "by": "the Helstrom place agent", "evidence": "the Helstrom place agent", "at": "2026-12-09T23:27:52Z"}
+{"item": "ask:sellers-stock-useful-and-of-the-province:landed", "state": "done", "evidence": "132d2572d: A shop that works, as Skyrim's: every trader's vendor faction names where it trades (PLVD: the shop's cell, a stall's ma", "at": "2026-12-09T23:36:17Z"}
