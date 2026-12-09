@@ -109,6 +109,30 @@ def new(session: str, cards: list[dict], forms: Path, machine: str | None, home:
     return rec
 
 
+def live(rec: dict | None) -> bool:
+    """A session is live while its record has a step not yet judged: the walk is not over (it may be paused)."""
+    return bool(rec) and any(s["state"] in OPEN for s in rec.get("steps") or [])
+
+
+def card_states(rec: dict | None) -> dict[str, str]:
+    """Each card of a live session as the record has it now, the one truth the board reads while the walk runs:
+    `in hand` (being checked), `todo`, `seen` (every step of it seen), `reopened` (any step reopened), `not judgeable`.
+    A quest's stages make one card: reopened if any stage was, in hand if any is, seen only when all are."""
+    out: dict[str, list[str]] = {}
+    for s in (rec or {}).get("steps") or []:
+        out.setdefault(s["card"], []).append(s["state"])
+    def one(states: list[str]) -> str:
+        for k in ("reopened", "in hand"):
+            if k in states:
+                return k
+        if all(x == "seen" for x in states):
+            return "seen"
+        if "not judgeable" in states and all(x in DONE for x in states):
+            return "not judgeable"
+        return "todo"
+    return {c: one(v) for c, v in out.items()}
+
+
 def count(rec: dict) -> str:
     done = sum(s["state"] in DONE for s in rec["steps"])
     return f"{done} of {len(rec['steps'])} steps judged"

@@ -166,3 +166,31 @@ def test_a_session_is_refused_without_room_for_its_film(tmp_path, monkeypatch):
     assert "the play machine has 1.0 GB free" in W.disk_room(machine_free_mb=1000, here=tmp_path)
     monkeypatch.setattr(W, "SESSION_HOURS", 0)
     assert W.disk_room(machine_free_mb=1000, here=tmp_path) is None
+
+
+def test_no_full_update_wake_while_a_walk_session_is_live(tmp_path, monkeypatch):
+    """2026-12-09: the walklist job woke the lead with "a full update is ready" in the middle of a live walk."""
+    from tools.ingame import walkrecord as R
+    g = {"fixing": [], "waiting": ["fault:a:F1"], "cards": []}
+    assert L.wake_line(g, "abc1234567", True, {})
+    assert L.wake_line({**g, "live": True}, "abc1234567", True, {}) is None
+    home = tmp_path / "ws"
+    monkeypatch.setattr(R, "HOME", home)
+    R.write({"session": "s", "steps": [{"card": "fault:a:F1", "state": "todo"}]}, home)
+    state = tmp_path / "state"
+    state.mkdir()
+    monkeypatch.setattr(L, "ready_commit", lambda st: "abc1234567")
+    monkeypatch.setattr(L, "main_ready", lambda r: True)
+    assert L.wake_check(g, state) is None and not (state / "agent-wake-pending").exists()
+
+
+def test_a_fault_verdict_is_committed_by_path_from_the_main_tree_and_the_board_poked(tmp_path, monkeypatch):
+    """2026-12-09: twelve of the walk's thirteen verdicts sat uncommitted in the main tree; the board, made from
+    origin/main, did not see them."""
+    calls = []
+    (tmp_path / ".git").mkdir()
+    monkeypatch.setattr(L, "REPO", tmp_path)
+    monkeypatch.setattr(L.subprocess, "run", lambda cmd, **k: calls.append(cmd) or type("R", (), {"returncode": 0})())
+    L.commit_verdict("fault:helstrom:F063", "seen", ["newworld/places/helstrom/walk-faults.jsonl"])
+    assert calls[0][0].endswith("tooling/lane_commit.sh") and calls[0][-1] == "newworld/places/helstrom/walk-faults.jsonl"
+    assert calls[1][-2] == "poke"

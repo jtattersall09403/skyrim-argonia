@@ -1060,10 +1060,19 @@ def board_data(now: float, repo: Path = ROOT, stills_dir: Path = STILLS) -> dict
     broken = set(pile.get("owner_items", {}).get("broken_down", {}))
     items = [{**i, "category": item_category(pile, i["k"])} for i in load_items(repo) if str(i["k"]) not in broken]
     pits = pile_items(repo, pile, now)
-    recording = session_live(stills_dir, now)
+    rec = walk_record()
+    # a live record says which card is in hand; the film alone (no record) marks every card on the machine as checked
+    recording = session_live(stills_dir, now) and not live_record(rec)
     cards = board(now, faults + closed_rows(repo), items, pits, load_marks(repo),
                   machine=machine_holds(play_machine(), repo), recording=recording)
+    cards = with_session(cards, rec)
     chk = checking_now(stills_dir, [c["id"] for c in cards if c["state"] == "checking"])
+    if live_record(rec):
+        hand = [s for s in rec["steps"] if s["state"] == "in hand"]
+        chk = {**chk, "walk": chk.get("walk") or rec["session"], "since": chk.get("since") or rec.get("started"),
+               "subject": (place_label(hand[0]["place"]) if hand and hand[0].get("place") else
+                           (hand[0].get("quest") or "").upper() if hand else None) or chk.get("subject"),
+               "who": "the walk agent", "next": None, "next_cards": []}
     made = subprocess.run(["git", "-C", str(repo), "rev-parse", "--short", "HEAD"], capture_output=True,
                           text=True).stdout.strip()
     return {"as_of": iso(now), "made_from": made, "checking": chk, "board": cards, "headline": headline(cards)}
@@ -1208,6 +1217,53 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
     order = {k: n for n, k in enumerate(BOARD)}
     out.sort(key=lambda c: (order[c["state"]], c["category"] == "chain", not c["reopened"],
                             -(ts(c["at"]) if c["at"] else 0)))
+    return out
+
+
+WALK_RECORD = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state")) / "walk-session" / "record.json"
+
+
+def walk_record(path: Path | None = None) -> dict | None:
+    """The live walk session's record (tools/ingame/walkrecord.py), rewritten by the walker at each step."""
+    p = path or WALK_RECORD
+    try:
+        return json.loads(p.read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def live_record(rec: dict | None) -> bool:
+    return bool(rec) and any(s.get("state") in ("todo", "in hand") for s in rec.get("steps") or [])
+
+
+def with_session(cards: list[dict], rec: dict | None) -> list[dict]:
+    """The board as the live session has it at this moment, read from its record (the one place the walk writes
+    first): the card in hand is being checked now, the session's cards still to do wait on the machine for this
+    session, a card judged seen is done, a card reopened is being fixed. The ledgers say the same once the verdict
+    is committed; the record is never behind them. Outside a live session the board is the ledgers' alone."""
+    if not live_record(rec):
+        return cards
+    sys.path.insert(0, str(ROOT))
+    from tools.ingame import walkrecord as WR
+    states = WR.card_states(rec)
+    words = {s["card"]: s.get("words") or "" for s in rec["steps"] if s.get("state") == "reopened"}
+    out = []
+    for c in cards:
+        st = states.get(c["id"])
+        waiting = c["state"] == "checking" or (c["state"] == "queued" and c.get("line") == ON_MACHINE)
+        if not waiting:   # the ledger has moved past the session's copy (committed, cured again, closed): it stands
+            out.append(c)
+            continue
+        if st == "in hand":
+            c = {**c, "state": "checking", "line": "being looked at in the game now"}
+        elif st == "todo":
+            c = {**c, "state": "queued", "line": ON_MACHINE}
+        elif st == "seen":
+            c = {**c, "state": "done", "line": "seen right in the game in this session"}
+        elif st == "reopened":
+            c = {**c, "state": "doing", "line": f"reopened in the game, being fixed: {words.get(c['id'], '')}"[:160],
+                 "reopened": True}
+        out.append(c)
     return out
 
 

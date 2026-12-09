@@ -292,6 +292,7 @@ def begin(card: str, stage: int | None = None) -> dict:
     first_here = not any(x["state"] in R.DONE + ("in hand",) and x is not s and
                          (x.get("place"), x.get("quest")) == (s.get("place"), s.get("quest")) for x in rec["steps"])
     R.mark(rec, s, "in hand")
+    poke(f"in hand {card}")   # the board shows the card in hand at once
     if first_here or s.get("stage") is not None:   # a save at each place arrival and each quest stage boundary
         name = f"{rec['session']}_{s['n']:03d}".replace("-", "_")
         try:
@@ -330,6 +331,25 @@ def marked(item: str, state: str, evidence: str, status: Path | None = None) -> 
     return False
 
 
+def poke(why: str) -> None:
+    """The board made again from the record and the ledgers (tooling/board_refresh.py: never waits, never fails)."""
+    subprocess.run([sys.executable, str(REPO / "tooling" / "board_refresh.py"), "poke", why], capture_output=True)
+
+
+def commit_verdict(card: str, state: str, paths: list[str]) -> None:
+    """A verdict reaches main at once, by path, from the main tree (lane_commit.sh), and the board is made again:
+    the walker never holds uncommitted ledger files, and the board never lags the walk. A worktree's lane commits it."""
+    if not (REPO / ".git").is_dir():
+        return
+    r = subprocess.run([str(REPO / "tooling" / "lane_commit.sh"), "-m", f"walk verdict: {card} {state}\n\n"
+                        "Cards: none - the walk's verdict, written by walklist", "--", *paths],
+                       cwd=REPO, capture_output=True, text=True)
+    if r.returncode:
+        print(f"walklist: the verdict is written but not committed ({(r.stderr or r.stdout).strip()[-200:]}); "
+              f"commit it: tooling/lane_commit.sh -m 'walk verdict: {card}' -- {' '.join(paths)}", file=sys.stderr)
+    poke(f"walk verdict {card}")
+
+
 def ledger(card: str, verdict: str, still: str, what: str, also, run=subprocess.run, status: Path | None = None) -> str:
     """The verdict in the card's own ledger, once: a verdict already there (the same still) is not written again."""
     evidence = f"still {still}" + (f", also {', '.join(map(str, also))}" if also else "")
@@ -342,6 +362,7 @@ def ledger(card: str, verdict: str, still: str, what: str, also, run=subprocess.
                 str(last.get("still")) == str(still).split("-")[0].lstrip("0"):
             return f"{card} {row['state']} (already in its ledger)"
         r = F.move(place, fid, verdict, None, still, what or None, also=also)
+        commit_verdict(card, r["state"], [f"newworld/places/{place}/walk-faults.jsonl"])
         return f"{card} {r['state']}"
     if card.startswith("item:"):
         rows = [json.loads(x) for x in JUDGED.read_text().splitlines() if x.strip()] if JUDGED.exists() else []
@@ -408,6 +429,7 @@ def judge(card: str, verdict: str, still: str, what: str = "", also: list | None
     rec["where"] = {**where, "at": R.now()} if where else rec.get("where", {})
     R.mark(rec, s, {"seen": "seen", "reopen": "reopened", "skip": "not judgeable"}[verdict],
            stills=[p.stem for p in sides], words=what)
+    poke(f"judged {card}")   # the board reads the record: the verdict shows at once
     film_event({"kind": "judged", "card": card, "stage": stage, "verdict": verdict, "still": still})
     film_sync()
     return said
@@ -510,15 +532,17 @@ def main_ready(ready: str | None, repo: Path = REPO) -> bool:
 def wake_line(g: dict, ready: str | None, ready_ok: bool, last: dict) -> str | None:
     """The one wake of a loop's turn: when nothing is being fixed, main is ready and cards wait for the update, once
     per ready commit; None otherwise."""
-    if g["fixing"] or not ready_ok or not g["waiting"] or last.get("ready") == ready:
-        return None
+    if g.get("live") or g["fixing"] or not ready_ok or not g["waiting"] or last.get("ready") == ready:
+        return None   # the update waits until the walk has ended and every fix is in
     n = len(g["waiting"]) + len(g["cards"])
     return (f"a full update is ready: {n} cards (main at {ready[:9]}); start the play machine, update it "
             f"(tooling/update_play_machine.sh) and walk the one list (python3 -m tools.ingame.walklist)")
 
 
 def wake_check(g: dict | None = None, state: Path = STATE) -> str | None:
+    from tools.ingame import walkrecord as R
     g = g or gather()
+    g = {**g, "live": g.get("live", R.live(R.read()))}
     ready = ready_commit(state)
     wf = state / WAKE.name
     last = json.loads(wf.read_text()) if wf.exists() else {}
