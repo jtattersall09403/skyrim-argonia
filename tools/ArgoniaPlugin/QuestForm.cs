@@ -1577,7 +1577,9 @@ static class QuestForm
             var src = c.Mods[0].Packages.FirstOrDefault(p => p.FormKey == FreedCopy) ?? throw c.No("freed", "vanilla dunFellglow_PrisonersFlee is not in the load order");
             var p = src.Duplicate(c.Key($"pack:{b.Qid}:freed:{r.Id}"));
             p.EditorID = $"{b.Edid}_Freed_{Slug(r.Id)}";
-            p.OwnerQuest.SetTo(b.Q.FormKey);
+            // on her own list, as Bethesda's freed prisoners' flee is (dunFellglow_PrisonersFlee 0CA34D: no owner quest,
+            // only its GetStage condition): a package of the actor's list that names an owner quest is never chosen
+            p.OwnerQuest.Clear();
             p.Conditions.Clear();
             p.Conditions.Add(Cond(StageData(b.Q.FormKey), CompareOperator.GreaterThanOrEqualTo, I(fr, "stage")));
             var target = new LocationTarget(); target.Link.SetTo(to);
