@@ -253,10 +253,44 @@ def forms_dir() -> Path:
     return REPO / "out" / "questform-nw"
 
 
-def session(name: str | None = None, g: dict | None = None) -> dict:
-    """The session's record, frozen from the one list now: every card, each quest as its stages."""
+def join(g: dict | None = None, tries: int = 5) -> list[str]:
+    """Every card now on the play machine that the open session's record lacks, added as new steps after the last
+    (each quest as its stages), touching no step already there: a card put on the machine after the session began
+    (its fix found in the copy later) joins the walk. The walker rewrites the record whole at each step, so the record
+    is read again just before the write and the join made again if it moved meanwhile: nothing of either is lost."""
     from tools.ingame import walkrecord as R
     g = g or gather()
+    for _ in range(tries):
+        rec = R.read()
+        if rec is None or not any(x["state"] in R.OPEN for x in rec["steps"]):
+            return []
+        have = {x["card"] for x in rec["steps"]}
+        new = [c for c in g["cards"] if c["card"] not in have]
+        if not new:
+            return []
+        steps = R.steps_of(new, forms_dir())
+        n0 = max((x.get("n") or 0 for x in rec["steps"]), default=0)
+        for i, x in enumerate(steps, 1):
+            x["n"] = n0 + i
+        stamp = rec.get("updated")
+        rec["steps"] += steps
+        rec.setdefault("events", []).append({"at": R.now(), "kind": "joined", "cards": [c["card"] for c in new]})
+        if (R.read() or {}).get("updated") != stamp:
+            continue   # the walker wrote meanwhile: join again on its record
+        R.write(rec)
+        return [c["card"] for c in new]
+    raise SystemExit("walklist: the record kept moving; run `walklist resume` again in a quiet moment")
+
+
+def session(name: str | None = None, g: dict | None = None) -> dict:
+    """The session's record, frozen from the one list now: every card, each quest as its stages; on an open session,
+    the cards on the machine it lacks join it (join) and the record is returned."""
+    from tools.ingame import walkrecord as R
+    g = g or gather()
+    old = R.read()
+    if old and any(x["state"] in R.OPEN for x in old["steps"]):
+        join(g)
+        return R.read()
     P = projection()
     m = P.play_machine()
     return R.new(name or time.strftime("session-%Y%m%d-%H%M", time.gmtime()), g["cards"], forms_dir(),
@@ -535,10 +569,11 @@ def save(name: str, run=None, step: dict | None = None) -> str:
 
 def resume(probe=None, act=None) -> list[str]:
     """Whatever is down is started (the play machine, the game, the film), then the record says what is next."""
+    joined = join()
     R_, rec = record()
     probe = probe or machine_probe
     act = act or (lambda cmd: subprocess.run(cmd, cwd=REPO).returncode)
-    done = []
+    done = [f"joined the session: {', '.join(joined)}"] if joined else []
     state = probe()
     if state["machine"] != "up":
         done.append("the play machine started")

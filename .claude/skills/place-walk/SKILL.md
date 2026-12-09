@@ -165,6 +165,9 @@ build VM, a timeout. Its work is saved as it goes and never held only in memory 
   then the record. Judging a step again writes nothing twice.
 - `walklist begin` makes a named game save at each place arrival and each quest stage, listed in the record.
 - The film is recorded in three-minute pieces, each copied off after every judged step.
+- A card put on the play machine after the session began (its fix found in the copy later) joins the open session:
+  `walklist resume` (or `walklist session` on an open session) adds every card on the machine the record lacks as
+  new steps after the last, touching nothing judged.
 - After any crash, `python3 -m tools.ingame.walklist resume` starts whatever is down (the play machine, the game, the
   film's next part) and prints the first step not judged and how to reach it: the save to load, or the console way
   from a new game (a place's stand by coc and position, a quest by its start state and the stage before). A new
