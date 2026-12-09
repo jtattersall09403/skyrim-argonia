@@ -3,9 +3,11 @@
 # the ledgers and the Atlas record by their rows (.gitattributes), whoever runs it: never only land.sh's own rebase.
 # A driver named in .gitattributes but not registered falls back to a merge by lines, which doubles a row both sides
 # wrote. Idempotent; run by tooling/land.sh and by the lane check (make land).
-#   tooling/git_merge_setup.sh [--check]      --check: exit 1 when a driver is missing or differs
+#   tooling/git_merge_setup.sh [--check] [<repo>]   --check: exit 1 when a driver is missing or differs; <repo>: the
+#                                                  checkout whose config (default: this script's)
 set -euo pipefail
-cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
+check=""; [ "${1:-}" = "--check" ] && { check=1; shift; }
+cd "$(git -C "${1:-$(dirname "$0")}" rev-parse --show-toplevel)"
 # git runs a merge driver in the worktree's top folder: each worktree uses its own copy of the driver
 want=(
   "merge.jsonl-id.name|ledger rows by key (tooling/ledgers.py)"
@@ -19,7 +21,7 @@ bad=0
 for kv in "${want[@]}"; do
   k=${kv%%|*}; v=${kv#*|}
   [ "$(git config --get "$k" 2>/dev/null || true)" = "$v" ] && continue
-  if [ "${1:-}" = "--check" ]; then echo "git merge driver not registered: $k (run tooling/git_merge_setup.sh)"; bad=1
+  if [ -n "$check" ]; then echo "git merge driver not registered: $k (run tooling/git_merge_setup.sh)"; bad=1
   else git config "$k" "$v"; fi
 done
 exit $bad

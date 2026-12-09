@@ -19,7 +19,7 @@ def setup(tmp):
     origin, main = tmp / "origin.git", tmp / "main"
     git(tmp, "init", "-q", "--bare", "-b", "main", str(origin))
     git(tmp, "clone", "-q", str(origin), str(main))
-    for f in ("land.sh", "land_gate.py", "jsonl_id_merge.py", "atlas_merge.py", "cpu_turn.py"):
+    for f in ("land.sh", "land_gate.py", "jsonl_id_merge.py", "ledgers.py", "git_merge_setup.sh", "atlas_merge.py", "cpu_turn.py"):
         (main / "tooling").mkdir(exist_ok=True)
         shutil.copy(REPO / "tooling" / f, main / "tooling" / f)
     shutil.copytree(REPO / "tooling/guards", main / "tooling/guards")

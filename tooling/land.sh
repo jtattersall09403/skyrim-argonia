@@ -41,7 +41,7 @@ fi
 [ "$judged" = "$tree" ] \
   || die "no green lane check for this commit: (cd $wt && make land GATE_BASE=origin/main), then land again"
 t0=$(date +%s)
-"$here/git_merge_setup.sh"   # the ledgers' merge drivers, registered for every worktree's rebase (.gitattributes)
+"$here/git_merge_setup.sh" "$wt"   # the ledgers' merge drivers, registered for every worktree's rebase (.gitattributes)
 landed=""
 for try in 1 2 3 4 5; do
   git -C "$wt" fetch -q origin || die "fetch failed"
