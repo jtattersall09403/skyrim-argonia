@@ -173,3 +173,30 @@ def test_every_walk_has_small_life_by_day_within_reach(tmp_path, monkeypatch):
     (pl / "ecology/critters/cy+000.jsonl").write_text("")
     places, shards = _place(tmp_path / "own", [{"base": "Skyrim.esm:0C9AF7", "pos": [0, 500, 0]}])
     assert A.walk_faults("camp", places, pl, v) == []
+
+
+def test_each_way_in_has_a_day_critter_within_skyrims_median(tmp_path, monkeypatch):
+    """Skyrim's villages have a critter spawner within 20.5 m of their edge (median); a calm animal 70 m off passed the
+    old rule with none. A night-only row counts for nothing; a row the place set counts; an owed way in waits."""
+    places, shards = _place(tmp_path)
+    monkeypatch.setattr(P, "SHARDS", shards)
+    v = _villages(tmp_path)
+    data = json.loads(v.read_text())
+    data["nearest_critter_m"] = {"median": 20.5, "min": 5, "max": 53}
+    v.write_text(json.dumps(data))
+    pl = _plugin(tmp_path, [{"actor": "calm", "x": 1000 + 20 * 70, "y": 1000, "hostile": False}])
+    (pl / "ecology/critters").mkdir()
+    (pl / "ecology/critters/cy+000.jsonl").write_text(
+        json.dumps({"x": 1000, "y": 1100, "time": "night", "base": "Skyrim.esm:critterSpawnInsects_ManyNocturnalOnly"}) + "\n")
+    assert A.way_faults("camp", places, pl, v) == []
+    assert len(A.critter_way_faults("camp", places, pl, v)) == 2          # the arrival and the threshold
+    (pl / "ecology/critters/cy+000.jsonl").write_text(
+        json.dumps({"x": -200, "y": 1000, "time": "day", "base": "Skyrim.esm:critterSpawnInsects_Bees"}) + "\n")
+    got = A.critter_way_faults("camp", places, pl, v)
+    assert len(got) == 1 and "1500,1000" in got[0]
+    (places / "camp" / A.CRITTERS_OWED).write_text(json.dumps({"key": "1500,1000", "why": "owed"}) + "\n")
+    assert A.critter_way_faults("camp", places, pl, v) == []
+    (pl / "ecology/critters/cy+000.jsonl").write_text(
+        json.dumps({"x": 1500, "y": 1100, "time": "day", "base": "Skyrim.esm:critterSpawnInsects_Bees"}) + "\n"
+        + json.dumps({"x": 1000, "y": 1100, "time": "day", "base": "Skyrim.esm:critterSpawnInsects_Bees"}) + "\n")
+    assert "names no finding now" in A.critter_way_faults("camp", places, pl, v)[0]

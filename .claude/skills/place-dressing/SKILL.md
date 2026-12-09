@@ -149,7 +149,10 @@ squares and its landing have only what the place sets itself. Set the region's o
 round the place's arrival: bees, dragonflies, flesh flies by fish and meat, frogs and mudskippers at water) as exterior
 spawner rows beside the walks, on open ground or over water, never in a doorway, seated by their rule (60 over the
 ground, or over a deck). `python -m tools.places check <place>`'s wildlife check fails a place with a walk point
-farther than that from day life and names the first; night-only spawners count for nothing by day.
+farther than that from day life and names the first; night-only spawners count for nothing by day. Each way in of
+the place (its arrival and each road's threshold) has a day critter spawner of Skyrim's own within 20.5 m (Skyrim's
+median round its villages), the world's or the place's; the same check fails a way in without one, unless the place's
+`critters_owed.jsonl` holds it for its agent.
 
 A pool the record's look promises that is not a Hist's (black mud, a still pond) is the same puddle outline with the
 water type that reads as it (Skyrim's `WaterPuddle`, `PuddleWater`, near black, for black mud), set by hand as an

@@ -644,6 +644,9 @@ def walk_faults(name: str, places: Path = PLACES, plugin: Path | None = None, vi
             f"set the region's calm kinds beside those walks (place-dressing)"]
 
 
+CRITTERS_OWED = "critters_owed.jsonl"
+
+
 def day_spawners(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None,
                  box: tuple | None = None) -> list:
     """(x, y) of every day critter spawner of Skyrim's own near a place: the world's ecology rows (never a night-only
@@ -682,10 +685,17 @@ def critter_way_faults(name: str, places: Path = PLACES, plugin: Path | None = N
     pts, _ = ways(name, places)
     xs, ys = [x for x, _ in pts], [y for _, y in pts]
     crit = day_spawners(name, places, plugin, villages, (min(xs) - reach, max(xs) + reach, min(ys) - reach, max(ys) + reach))
-    out = []
+    f = places / name / CRITTERS_OWED     # {key: "<x>,<y>" of the way in, why}: owed to the place's agent
+    owed = {json.loads(x)["key"] for x in f.read_text().splitlines() if x.strip()} if f.exists() else set()
+    out, bare = [], set()
     for i, (x, y) in enumerate(pts):
         if not any(math.hypot(x - a, y - b) <= reach for a, b in crit):
-            what = "its arrival" if i == 0 else f"its way in at {x:.0f},{y:.0f}"
+            key = f"{x:.0f},{y:.0f}"
+            bare.add(key)
+            if key in owed:
+                continue
+            what = "its arrival" if i == 0 else f"its way in at {key}"
             out.append(f"no day critter spawner within {m['nearest_critter_m']:g} m of {what} (Skyrim's median round its "
                        f"villages; night torchbugs do not count): set one of the region's day kinds there (place-dressing)")
-    return out
+    from tools.places import owedlist
+    return out + owedlist.stale(name, CRITTERS_OWED, sorted(owed - bare))
