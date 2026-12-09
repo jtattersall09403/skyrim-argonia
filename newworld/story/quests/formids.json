@@ -899,6 +899,7 @@
    "ref:thing.mn04.sap-stack": "0x80016A",
    "ref:thing.mn05.keel-raa-pack": "0x8001A9",
    "ref:zone.mn04.tribal-camp-m2-m68": "0x80016B",
+   "ref:zone.scene.tribal-camp-m2-m68.approach": "0x800A37",
    "scene:quest.scene.tribal-camp-m2-m68.approach:scene.tribal-camp-m2-m68.approach": "0x800A18",
    "spell:012FCD:Skyrim.esm": "0x800007",
    "spell:05AD5C:Skyrim.esm": "0x800008",
