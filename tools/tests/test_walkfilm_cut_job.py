@@ -56,3 +56,15 @@ def test_stop_of_a_session_starts_the_job_instead_of_cutting_in_the_walkers_turn
     assert "cut_job(base)" in stop and "cut_session(" not in stop
     start = s[s.index('if a.cmd == "start":'):s.index('elif a.cmd == "stop":')]
     assert "uncut_sessions()" in start
+
+
+def test_contact_sheets_give_each_frame_its_film_time(tmp_path):
+    film = tmp_path / "film.mp4"
+    film.write_bytes(b"x")
+    def fake(cmd, check=True):
+        out = Path(cmd[-1]).parent
+        for n in (1, 2):
+            (out / f"sheet-{n:02d}.jpg").write_bytes(b"j")
+    got = W.sheets(film, every=4.0, run=fake)
+    assert len(got) == 2 and got[0]["times_s"][:3] == [0.0, 4.0, 8.0] and got[1]["times_s"][0] == 36.0
+    assert json.loads((tmp_path / "sheets" / "sheets.json").read_text()) == got

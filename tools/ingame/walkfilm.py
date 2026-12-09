@@ -718,8 +718,16 @@ def publish(walk: str, outs: list[Path], page: Path | None = None, wake=None) ->
     r = subprocess.run([sys.executable, str(REPO / "tooling" / "projection.py"), "--out", str(page), "--no-history"],
                        cwd=str(REPO), capture_output=True, text=True)
     files = [str(page / "film" / f"{k}.mp4") for k in subjects]
+    made = []
+    for o in outs:   # the backstop of the walker's own reading: every frame of the film read by an inspector
+        try:
+            made += [x["sheet"] for x in sheets(o)]
+        except (subprocess.CalledProcessError, OSError):
+            pass
     line = (f"films of {walk} cut and on the page's folder ({', '.join(subjects) or 'none'}): {' '.join(files)}"
-            + ("" if r.returncode == 0 else f"; the page was not remade ({(r.stderr or r.stdout).strip()[-160:]})"))
+            + ("" if r.returncode == 0 else f"; the page was not remade ({(r.stderr or r.stdout).strip()[-160:]})")
+            + (f"; contact sheets for an inspector each (no brief but the kind of place; its findings go onto the "
+               f"cards they belong to): {' '.join(sorted({str(Path(m).parent) for m in made}))}" if made else ""))
     print(line)
     (wake or _wake)(line)
     board_poke(f"films changed: {', '.join(subjects)}")
@@ -738,6 +746,29 @@ def restore(key: str, walk: str, src: Path, films: Path | None = None) -> dict:
     return record(key, walk, {"made": meta.get("made"), "secs": meta.get("secs"), "shots": len(meta.get("shots") or []),
                               "mib": round((films / walk / "film.mp4").stat().st_size / 2 ** 20, 2),
                               "sound": meta.get("sound", False)}, films, **extra)[key]
+
+
+SHEET_EVERY, SHEET_GRID = 4.0, (3, 3)   # a frame every 4 s of the film; nine 640-wide frames a sheet, each readable
+
+
+def sheets(film: Path, out: Path | None = None, every: float = SHEET_EVERY, run=subprocess.run) -> list[dict]:
+    """A film's contact sheets: one frame every `every` seconds, nine to a sheet (3 by 3, 640 wide each), for an
+    inspector to read the whole frame of everything the walk showed, not only the row it was checking. Each sheet
+    with the film time of each of its frames, written to sheets.json beside them."""
+    out = out or film.parent / "sheets"
+    out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob("sheet-*.jpg"):
+        old.unlink()
+    cols, rows = SHEET_GRID
+    run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(film), "-vf",
+         f"fps=1/{every},scale=640:-2,tile={cols}x{rows}:padding=4:color=white", "-q:v", "3",
+         str(out / "sheet-%02d.jpg")], check=True)
+    got = []
+    for n, f in enumerate(sorted(out.glob("sheet-*.jpg"))):
+        times = [round((n * cols * rows + k) * every, 1) for k in range(cols * rows)]
+        got.append({"sheet": str(f), "frames": "left to right, top to bottom", "times_s": times})
+    (out / "sheets.json").write_text(json.dumps(got, indent=1))
+    return got
 
 
 def _wake(line: str) -> None:
@@ -1056,6 +1087,8 @@ def main(argv=None) -> int:
     c.add_argument("--target-mib", type=float, default=TARGET_MIB)
     c.add_argument("--publish", action="store_true", help="a session: copy its films into the page's folder after")
     c.add_argument("--only", nargs="*", help="a session: cut these subjects alone (tribal-camp-m2-m68 quest-mn04)")
+    sh = sub.add_parser("sheets", help="a film's contact sheets (a frame every 4 s, nine a sheet) for an inspector")
+    sh.add_argument("film")
     rs = sub.add_parser("restore", help="put a subject's earlier film back as its latest, from a copy of it")
     rs.add_argument("key"); rs.add_argument("walk"); rs.add_argument("file")
     a = ap.parse_args(argv)
@@ -1165,6 +1198,9 @@ def main(argv=None) -> int:
         for place, e in sorted(load_index().items()):
             print(f"{place}: {e['walk']}{' (%d parts)' % len(parts_of(e)) if len(parts_of(e)) > 1 else ''} {e['made']} {e['secs']} s {e['shots']} shots {e['mib']} MiB"
                   f"{'' if e.get('sound') else ' silent'}")
+    elif a.cmd == "sheets":
+        for x in sheets(Path(a.film)):
+            print(x["sheet"], f"{x['times_s'][0]}-{x['times_s'][-1]} s")
     elif a.cmd == "restore":
         e = restore(a.key, a.walk, Path(a.file))
         print(f"{a.key}: {e['walk']} of {e['made']}, {e['secs']} s, back as its latest film")

@@ -33,6 +33,12 @@ Before a thing is recorded as a fault, the walker doubts the look:
 - Did its own handling set the state it is judging: a console move, a console hour, a person held still, a quest or
   a scene started by console?
 
+While it checks one card, the walker reads the whole frame, not only the card's subject. A plain fault in view (a
+building hovering clear of the ground, a door's foot below its entrance, a thing sunk or floating) that belongs to
+work already on a card is written at once against that card (`faults add --earlier <card>`); it is new only by the
+owner's bar (stops a player, or plainly broken), else on the later list. Before it closes a place, the walker reads
+its own stills of that place again as a stranger, the whole frame of each, and writes what it missed the same way.
+
 Then it tries another way: another vantage (another side, nearer, lower, from above), another way in (by the door,
 the last steps walked), another way of reaching the state (waiting instead of setting the hour, the person's AI on,
 another person of the same kind, the quest started as a player starts it, a second try once the game's scripts have
@@ -191,7 +197,10 @@ cut then runs by itself as a job (`film-cut-<session>`, every part joined): one 
 seconds of each move with its still stretches dropped, each note held long enough to read, everything between them
 dropped, captions at the bottom, about 8 MiB each), with a chapter for each card begun in it, each replacing that
 place's or quest's last one (`walkfilm index`), copied into the progress dashboard's film folder with the date it was
-filmed, and the lead woken with the films that changed to publish. A session left uncut (a crash, a stop cut off) is
+filmed, and the lead woken with the films that changed to publish and each film's contact sheets (a frame every
+four seconds, nine to a sheet: `walkfilm sheets <film>`). The lead gives each place's sheets to an `inspector` with
+no brief but the kind of place; its findings, with their film times, go to the owners of the cards they belong to,
+never new cards by themselves, and onto the later list where no card holds them and no player is stopped. A session left uncut (a crash, a stop cut off) is
 cut by the next `walkfilm start --session`. Nothing about the films is left for the walker to remember.
 
 The talk cards leave out every person who is always hostile: they need no dialogue and no check. One hostile by
