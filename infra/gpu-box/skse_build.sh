@@ -19,6 +19,10 @@ done
 stage=${1:-build}
 preset=${2:-windows-dev}
 case "$stage" in tools|build|all|pack) ;; *) sed -n '2,4p' "$0"; exit 2 ;; esac
+# nothing is built on the play machine while a walk session is open (the update's own build sets SKSE_ALLOW_LIVE=1)
+if [ "$stage" != pack ] && [ -z "${SKSE_ALLOW_LIVE:-}" ] && (cd "$repo" && python3 -c 'import sys; sys.path.insert(0, "tooling"); import projection as P; sys.exit(0 if P.live_record(P.walk_record()) else 1)') 2>/dev/null; then
+  echo "skse: not built, nothing sent: a walk is live: compile after it ends" >&2; exit 5
+fi
 run="$here/run.sh"
 
 # pack: the built player DLLs, ArgoniaDodgeBuffer, ArgoniaDoorNames, ArgoniaSignNames and ArgoniaNaming (and the inis from the tree) fetched back as the tar stack.py lays, ~/.argonia/mods/built-argonia-skse-<sha12>.tar
@@ -77,11 +81,16 @@ out=$("$run" ps "powershell -ExecutionPolicy Bypass -File C:\\argonia\\infra\\sk
   || { echo "$out"; exit 1; }
 echo "$out"
 grep -q REBOOT-NEEDED <<<"$out" && echo "skse: the Build Tools asked for a reboot; not done here" || true
+# the source this machine compiled cleanly, kept on the build VM: the lane check reads it for a change to our C++
+compiled() { [ "$worktree" = 0 ] || [ -z "$(cd "$repo" && git status --porcelain -- skse)" ] || return 0
+  mkdir -p "$HOME/.argonia/state"
+  echo "{\"skse\": \"$(cd "$repo" && git rev-parse HEAD:skse)\", \"target\": \"${SKSE_TARGET:-all}\", \"at\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}" >> "$HOME/.argonia/state/skse-compiled.jsonl"; }
 if [ -n "${SKSE_TARGET:-}" ]; then  # a compile-only pass: the manifest stays as the last full build left it
-  grep -q "SKSE-TARGET OK" <<<"$out" && exit 0 || { echo "no SKSE-TARGET OK line" >&2; exit 1; }
+  grep -q "SKSE-TARGET OK" <<<"$out" && { compiled; exit 0; } || { echo "no SKSE-TARGET OK line" >&2; exit 1; }
 fi
 grep -q "SKSE-BUILD OK" <<<"$out" || [ "$stage" = tools ] || { echo "no SKSE-BUILD OK line" >&2; exit 1; }
 [ "$stage" = tools ] || python3 "$here/skse_manifest.py" save "$tree" "$manifest" "$filelist"
+[ "$stage" = tools ] || compiled
 # the stamp deploy.sh reads to skip an unchanged build: written only after success, and only for a clean skse/ tree
 if [ "$stage" != tools ] && { [ "$worktree" = 0 ] || [ -z "$(cd "$repo" && git status --porcelain -- skse)" ]; }; then
   "$run" ps "Set-Content -NoNewline -Path C:\\argonia\\skse\\out\\$preset\\skse.stamp -Value '$(cd "$repo" && git rev-parse HEAD:skse):$preset'" >/dev/null

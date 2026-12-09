@@ -118,7 +118,7 @@ if mods_moved || [ -n "$skse_why" ]; then
       # compiled on the machine from the ready commit's skse/ (the build writes the source key), packed beside the
       # other packs, recorded in the tree the mods are copied from, then on main
       echo "== Compiling our SKSE plugins (${skse_why#stale: })"
-      pk=$(cd "$rt" && infra/gpu-box/skse_build.sh build >&2 && infra/gpu-box/skse_build.sh pack) \
+      pk=$(cd "$rt" && SKSE_ALLOW_LIVE=1 infra/gpu-box/skse_build.sh build >&2 && infra/gpu-box/skse_build.sh pack) \
         || fail "Our SKSE plugins did not compile on the play machine (C:\\argonia\\logs\\skse-build.log); nothing was copied."
       sha=$(sed -n 's/^packed .* \([0-9a-f]\{64\}\)$/\1/p' <<<"$pk")
       [ -n "$sha" ] && (cd "$rt" && python3 infra/gpu-box/stack.py record-built argonia-skse "$sha") \
@@ -179,7 +179,7 @@ else
   # the game's load order as it numbers forms: the start states type their form ids by it (tools/questform/startstate.py)
   bash "$gpu/load_order.sh" "$state/loadorder.json" 2>/dev/null || say "The game's load order could not be read: start states keep the last one read."
   # a new game, Done by its key at the race menu, and the game running on after it: reported, never refusing the update
-  while IFS= read -r l; do say "$l"; done < <(bash "$repo/tools/ingame/newgame_proof.sh" 2>/dev/null | tail -2)
+  while IFS= read -r l; do say "$l"; done < <(HAND_ALLOW_BUILD=1 bash "$repo/tools/ingame/newgame_proof.sh" 2>/dev/null | tail -2)
   # every piece of work that reached main at or before this version is now on the play machine: its step is marked
   while IFS= read -r l; do say "$l"; done < <(cd "$repo" && python3 tooling/work_status.py deployed "$ready" 2>&1 | grep -E "^(deployed|landed with no commit)")
 fi

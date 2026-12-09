@@ -18,8 +18,13 @@ pack_sha=${ARGONIA_SKSE_PACK_SHA:-$("$py" -c 'import json,sys; print(next(m["sha
 want="$(cd "$repo" && git rev-parse HEAD:skse/ArgoniaHandState)+pack:$pack_sha"
 have=$("$run" ps "Get-Content $to\\stamp -EA SilentlyContinue" 2>/dev/null | tr -d '\r\n ' || true)
 if [ "$have" = "$want" ]; then echo "hand plugin: current ($want)"; exit 0; fi
+# a walk session open (its record has a step not judged): nothing is built or sent to the play machine while it lasts;
+# a restart inside it starts the game with what the update put there (HAND_ALLOW_BUILD=1 overrides, for the update)
+if [ -n "$have" ] && [ -z "${HAND_ALLOW_BUILD:-}" ] && (cd "$repo" && "$py" -c 'import sys; sys.path.insert(0, "tooling"); import projection as P; sys.exit(0 if P.live_record(P.walk_record()) else 1)') 2>/dev/null; then
+  echo "hand plugin: a walk is live: the staged copy kept ($have), nothing built or sent"; exit 0
+fi
 echo "hand plugin: staged copy is ${have:-none}, this tree's $want: building"
-SKSE_TARGET=ArgoniaHandState "${HAND_BUILD:-$here/skse_build.sh}" build >/dev/null \
+SKSE_ALLOW_LIVE=${HAND_ALLOW_BUILD:-} SKSE_TARGET=ArgoniaHandState "${HAND_BUILD:-$here/skse_build.sh}" build >/dev/null \
   || { echo "hand plugin: skse_build.sh failed (C:\\argonia\\logs\\skse-build.log)" >&2; exit 1; }
 dll='C:\argonia\skse\build\windows-dev\ArgoniaHandState\ArgoniaHandState.dll'
 p="$to\\argonia-hand\\SKSE\\Plugins"  # paths unquoted: they hold no spaces

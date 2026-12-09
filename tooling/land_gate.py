@@ -117,6 +117,20 @@ def places_of(paths: list[str]) -> list[str]:
     return sorted(out)
 
 
+def plugin_cpp(p: str) -> bool:
+    """A file of a plugin's own Windows-built C++: skse/<plugin>/src or the shared build files, not its tested core."""
+    return p.startswith("skse/") and ("/src/" in p or p in ("skse/CMakeLists.txt", "skse/CMakePresets.json")
+                                      or p.startswith("skse/cmake/")) and p.endswith((".cpp", ".h", ".txt", ".json", ".cmake"))
+
+
+def skse_compiled(repo: Path = REPO) -> bool:
+    """This tree's skse/ compiled cleanly by the game's toolchain (infra/gpu-box/skse_build.sh records it)."""
+    tree = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD:skse"], capture_output=True, text=True).stdout.strip()
+    f = Path.home() / ".argonia" / "state" / "skse-compiled.jsonl"
+    rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
+    return bool(tree) and any(r.get("skse") == tree for r in rows)
+
+
 PAPYRUS_WALK_LIVE = 5   # records_jobs.sh papyrus: refused while a walk is live
 
 
@@ -419,6 +433,13 @@ def main(argv=None) -> int:
                   f"{_py()} -m pytest -q {' '.join(tests)}", budget=TEST_BUDGET)
     if ok and any(p.startswith("skse/") for p in paths):
         ok = step("skse", ["bash", "skse/check.sh"], "bash skse/check.sh, and fix the C++ test it names")
+    if ok and any(plugin_cpp(p) for p in paths):
+        # a plugin's own C++ (beyond the Linux-tested core) is compiled by the game's toolchain before it lands: the
+        # build VM has no Windows headers, so the play machine compiles it (never while a walk is live)
+        ok = step("skse compiled", [_py(), "-c", "import sys; sys.path.insert(0, 'tooling'); import land_gate as G; "
+                                    "sys.exit(0 if G.skse_compiled() else 1)"],
+                  "infra/gpu-box/skse_build.sh build in this lane (it starts the play machine; refused while a walk is "
+                  "live: compile after it ends), then make land again")
     if ok:
         # every ledger one row a key, no conflict marker: a rebase merged by lines doubles a row both sides wrote
         ok = step("ledgers one row a key", [_py(), "tooling/ledgers.py", "check"],
