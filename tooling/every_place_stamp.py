@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+CHECK_CODE = ("tools/places/check.py", "tools/places/footing.py", "tools/places/footing_calibration.json")
 SHARED = ("tools/places/", "newworld/sources/stock/", "newworld/sources/travel/", "newworld/sources/people/lookups.json",
           "newworld/sources/ground_textures.json", "tools/newworld/world/", "newworld/story/data/db/")
 
@@ -26,7 +27,12 @@ def touches_shared(paths: list[str]) -> bool:
     return any(p.startswith(SHARED) and "/tests/" not in p for p in paths)
 
 
-def stale(root: Path = REPO, ready: Path | None = None) -> list[str]:
+def changes_check_code(paths: list[str]) -> bool:
+    """Whether the change edits the checks' own code (a stale check from it is this change's to make current)."""
+    return any(p in CHECK_CODE or p.startswith("tools/places/footing") for p in paths)
+
+
+def stale(root: Path = REPO, ready: Path | None = None, paths: list[str] | None = None) -> list[str]:
     from tools.places import check as C, handover
     ready = ready or Path(os.environ.get("READY_TREE", Path.home() / ".argonia/wt/ready"))
     shards = ready / "out/places/shards"
@@ -39,7 +45,11 @@ def stale(root: Path = REPO, ready: Path | None = None) -> list[str]:
             continue
         out = root / "out" if (root / "out/places/shards" / pid / "check.json").exists() else ready / "out"
         _, ok, line = handover.current_check(root, out, pid)
-        if not ok and (C.PLAN_CODE_CHANGED in line or C.CHECK_CODE_CHANGED in line):
+        if not ok and C.PLAN_CODE_CHANGED in line:
+            bad.append(f"{pid}: {line}")
+        elif not ok and C.CHECK_CODE_CHANGED in line and (paths is None or changes_check_code(paths)):
+            # a check's code changed on main before this change (the shared test is checking every place again):
+            # main's to make current, never a block on a lane that does not touch the checks
             bad.append(f"{pid}: {line}")
     return bad
 
@@ -51,7 +61,7 @@ def main(argv: list[str]) -> int:
     paths = argv[1:]
     if paths and not touches_shared(paths):
         return 0
-    bad = stale()
+    bad = stale(paths=paths or None)
     for b in bad:
         print(f"every place's check: {b}")
     return 1 if bad else 0

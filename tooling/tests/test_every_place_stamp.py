@@ -23,3 +23,21 @@ def test_no_shared_test_tree_judges_nothing(tmp_path):
     m = importlib.util.module_from_spec(spec2)
     spec2.loader.exec_module(m)
     assert m.stale(tmp_path, tmp_path / "no-ready") == []
+
+
+def test_a_check_made_stale_by_mains_code_never_blocks_a_lane_that_does_not_touch_the_checks(tmp_path, monkeypatch):
+    """2026-12-09: lane/hear46 changed check_people and landed; while the shared test checked every place again, a
+    lane renaming a skill in tool messages was refused for every place's check."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from tools.places import check as C, handover
+    ready = tmp_path / "ready"
+    for pid in ("helstrom",):
+        (ready / "out/places/shards" / pid).mkdir(parents=True)
+        (ready / "out/places/shards" / pid / "check.json").write_text("{}")
+        (tmp_path / "root/newworld/places" / pid).mkdir(parents=True)
+    monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, False, f"NOT CURRENT: {C.CHECK_CODE_CHANGED}: people"))
+    assert eps.stale(tmp_path / "root", ready, paths=["tools/places/finalise.py"]) == []
+    assert eps.stale(tmp_path / "root", ready, paths=["tools/places/check.py"]) != []
+    monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, False, f"NOT CURRENT: {C.PLAN_CODE_CHANGED}"))
+    assert eps.stale(tmp_path / "root", ready, paths=["tools/places/finalise.py"]) != []   # the build's own code: still judged
