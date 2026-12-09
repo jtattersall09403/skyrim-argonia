@@ -18,8 +18,12 @@ quit
 "$gpu/hand_plugin.sh" >/dev/null || { echo "A new game was not tried: the hand plugin could not be laid."; exit 0; }
 "$run" put "$gpu/stack.ps1" "$gpu/hand.ps1" C:/argonia/infra/ >/dev/null
 "$run" ps 'Remove-Item C:\argonia\logs\hand-cmd.txt, C:\argonia\logs\hand-state.json -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\logs | Out-Null' >/dev/null
-if ! ARGONIA_KEEP=1 python3 "$gpu/stack.py" menu --world NewWorld --hand 2>&1 | grep -q "MAIN-MENU OK"; then
-  quit; echo "A new game was not tried: the game did not reach its main menu."; exit 0
+# its own start of the game, with the hand plugin laid (the update's start proof before it is a separate start): kept
+mlog=${NEWGAME_MENU_LOG:-$HOME/.argonia/state/newgame-proof-menu.log}
+ARGONIA_KEEP=1 python3 "$gpu/stack.py" menu --world NewWorld --hand > "$mlog" 2>&1
+if ! grep -q "MAIN-MENU OK" "$mlog"; then
+  why=$(grep -vE '^\s*$' "$mlog" | tail -1 | cut -c1-160)
+  quit; echo "A new game was not tried: its own start of the game with the hand plugin did not reach the main menu (the update's start proof, a separate start, did); last line: ${why:-none} (log $mlog)."; exit 0
 fi
 # the main menu takes letter keys: S from Continue to New, Enter, Enter for "Start a new game?"; the opening opens the
 # race, face and body screen on Nord, Argonian six entries up (W); R is Done

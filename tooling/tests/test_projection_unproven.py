@@ -73,3 +73,35 @@ def test_the_judge_verb_needs_its_why():
     import work_status as W
     with pytest.raises(SystemExit):
         W.main(["judge", "ask:captive-and-regard"])
+
+
+def test_a_card_waiting_on_the_walk_is_on_the_machine_once_its_change_is_in_the_copy():
+    """After a whole update every card whose newest fix is in the copied commit is on the machine (2026-12-09: six
+    read "waits for the next update" after an update at a0ee843d1 that held them)."""
+    c = card("ask:door-depth")
+    lands = {"ask:door-depth": [(h(4), "Open", "until the walk sees it", "abc1234")]}
+    on = lambda kind, x, t=None: kind == "commit" and x == "abc1234"   # noqa: E731
+    out = P.unproven(h(5), [c], [], [], {}, lands, on)[0]
+    assert P.column(out) == "on_machine" and "unproven" in out["line"]
+    judged = [{"item": "ask:captive", "state": "judge", "evidence": "a clean reading", "at": P.iso(h(3))}]
+    at = lambda kind, x, t=None: kind == "time" and t <= h(4)   # noqa: E731
+    assert P.column(P.unproven(h(5), [card("ask:captive")], judged, [], {}, {}, at)[0]) == "on_machine"
+    assert P.column(P.unproven(h(5), [card("ask:captive")], judged, [], {}, {})[0]) == "waiting_update"
+
+
+def test_a_card_whose_newest_fix_is_its_rows_cure_is_on_the_machine_and_a_lane_at_it_again_is_said():
+    t = T
+    pits = [{"id": f"ask:h:{s}", "what": s, "category": "ask", "added": t - 200, "check": s != "landed",
+             "needs": ["ask:h:landed"] if s != "landed" else [], "faults": {"place": "pl"} if s == "landed" else {},
+             "done": {"landed": t - 150, "deployed": t - 140}.get(s), "card": "ask:h", "title": "Hearings",
+             "where": "your ask"} for s in ("landed", "deployed", "seen")]
+    row = {"place": "pl", "id": "F072", "what": "a hearing never starts", "log": [],
+           "events": [(t - 100, "open"), (t - 50, "cured")]}
+    marks = [{"item": "ask:h:landed", "state": "done", "evidence": "abc1234", "at": P.iso(t - 150)},
+             {"item": "ask:h:deployed", "state": "done", "evidence": "update", "at": P.iso(t - 140)}]
+    held = lambda kind, x, at=None: kind == "fault" and at is not None and at <= t - 10   # noqa: E731
+    c = next(x for x in P.board(t, [row], [], pits, marks, machine=held) if x["id"] == "ask:h")
+    assert P.column(c) == "on_machine", c
+    marks.append({"item": "ask:h", "state": "start", "by": "quest agent", "evidence": "a new ruling", "at": P.iso(t - 20)})
+    c = next(x for x in P.board(t, [row], [], pits, marks, machine=held) if x["id"] == "ask:h")
+    assert P.column(c) == "on_machine" and "also being changed for the next round by quest agent" in c["line"]

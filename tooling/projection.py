@@ -1079,6 +1079,8 @@ def machine_holds(machine: dict | None, repo: Path = ROOT):
             got = has(F.cure_of(x, repo))
         elif kind == "item":
             got = has(x.get("commit"))
+        elif kind == "commit":   # a landing's own commit (a Cures or Open line): in the copied commit or not
+            got = has(x)
         else:   # a pile card's steps
             dep = [i for i in x if i["id"].endswith(":deployed")]
             if dep:   # marked by an update (the machine holds the latest) made after the newest fix: its latest mark
@@ -1166,8 +1168,9 @@ def state(now: float, repo: Path = ROOT, stills_dir: Path = STILLS, rec: dict | 
     items = [{**i, "category": item_category(pile, i["k"])} for i in load_items(repo) if str(i["k"]) not in broken]
     pits = pile_items(repo, pile, now)
     rec = walk_record() if rec is None else rec
+    held = machine_holds(play_machine(), repo)
     cards = board(now, faults + closed_rows(repo), items, pits, load_marks(repo),
-                  machine=machine_holds(play_machine(), repo),
+                  machine=held,
                   recording=session_live(stills_dir, now) and not live_record(rec))
     made = subprocess.run(["git", "-C", str(repo), "rev-parse", "--short", "HEAD"], capture_output=True,
                           text=True).stdout.strip()
@@ -1175,7 +1178,7 @@ def state(now: float, repo: Path = ROOT, stills_dir: Path = STILLS, rec: dict | 
     _, linked = link_rows(faults, on_board | {f"fault:{r['place']}:{r.get('id')}" for r in faults})
     alias = {f"fault:{r['place']}:{r.get('id')}": r["_parent"] for r in linked
              if r.get("_parent") in on_board}
-    cards = unproven(now, cards, load_marks(repo), faults, alias, landings(repo))
+    cards = unproven(now, cards, load_marks(repo), faults, alias, landings(repo), held)
     return assemble(now, cards, rec, rules, made, alias)
 
 
@@ -1183,7 +1186,7 @@ TRAILER = re.compile(r"^(Cures|Open):\s*(.+)$", re.M)
 CARD_ID = re.compile(r"(?:fault:[a-z0-9-]+:F\d+|ask:[a-z0-9-]+|item:\d+\.\d+|quest:[A-Za-z0-9-]+|station:[a-z0-9-]+|talk:[a-z0-9-]+)")
 
 
-def landings(repo: Path, days: int = 30) -> dict[str, list[tuple[float, str, str]]]:
+def landings(repo: Path, days: int = 30) -> dict[str, list[tuple]]:
     """Each card a change on main named in a `Cures:` or `Open:` line: (when it reached main, the kind, its words)."""
     out = subprocess.run(["git", "-C", str(repo), "log", f"--since={days}.days", "--format=%H%x00%ct%x00%B%x01", "HEAD"],
                          capture_output=True, text=True).stdout
@@ -1195,24 +1198,25 @@ def landings(repo: Path, days: int = 30) -> dict[str, list[tuple[float, str, str
         for kind, rest in TRAILER.findall(body):
             words = rest.split(" - ", 1)[1].strip() if " - " in rest else ""
             for c in CARD_ID.findall(rest.split(" - ", 1)[0]):
-                got.setdefault(c, []).append((float(ct), kind, words or sha[:9]))
+                got.setdefault(c, []).append((float(ct), kind, words or sha[:9], sha))
     return got
 
 
 def unproven(now: float, cards: list[dict], marks: list[dict], faults, alias: dict[str, str],
-             lands: dict[str, list[tuple[float, str, str]]]) -> list[dict]:
+             lands: dict[str, list[tuple]], machine=None) -> list[dict]:
     """A card being fixed or not started whose newest change on main (a `Cures:` or `Open:` landing naming it or one of
     its rows) came after its newest reopening, or whose owner marked it to be judged at the next walk with the reason
     (`work_status.py judge <card> --why`), with no lane taking it up since, is fixed and waits for the update: shown
     "unproven", since only the walk can say it holds. A card can be cured only by what the game shows: its last change
     is in and the walk judges it."""
-    by_card: dict[str, list[tuple[float, str]]] = {}
+    machine = machine or (lambda kind, x, t=None: False)
+    by_card: dict[str, list[tuple[float, str, str | None]]] = {}
     for k, ev in lands.items():
-        for t, _kind, words in ev:
-            by_card.setdefault(alias.get(k, k), []).append((t, words))
+        for t, _kind, words, *sha in ev:
+            by_card.setdefault(alias.get(k, k), []).append((t, words, sha[0] if sha else None))
     for m in marks:
         if m.get("state") == "judge" and m.get("item"):
-            by_card.setdefault(m["item"], []).append((ts(m["at"]), m.get("evidence", "")))
+            by_card.setdefault(m["item"], []).append((ts(m["at"]), m.get("evidence", ""), None))
     rows: dict[str, list[float]] = {}   # each card's reopenings: its rows' and its own marks'
     for r in faults:
         rid = f"fault:{r['place']}:{r.get('id')}"
@@ -1238,12 +1242,15 @@ def unproven(now: float, cards: list[dict], marks: list[dict], faults, alias: di
         if c["state"] not in ("doing", "not started") or c.get("category") == "chain" or not ev:
             out.append(c)
             continue
-        t, why = max(ev)
+        t, why, sha = max(ev, key=lambda e: e[0])
         if t < max(rows.get(c["id"], []), default=0.0) or any(s > t + 60 for s in starts.get(c["id"], [])):
             out.append(c)
             continue
+        # on the machine when the change it waits on is in the copy: a landing by its commit, a judge mark by its time
+        on = machine("commit", sha) if sha else machine("time", None, t)
+        head = ON_MACHINE if on else "fixed; waits for the play machine's next update"
         out.append({**c, "state": "queued", "unproven": True,
-                    "line": f"fixed, unproven: waits for the play machine's next update; the walk judges it ({why})"[:200]})
+                    "line": f"{head}; unproven, the walk judges it ({why})"[:200]})
     return out
 
 
@@ -1326,7 +1333,7 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
         last.setdefault(r.get("item"), []).append(r)
     out = []
 
-    def card(cid, title, where, cat, state, line, at=None, reopened=False, who=None, keys=(), on=False):
+    def card(cid, title, where, cat, state, line, at=None, reopened=False, who=None, keys=(), on=False, again=None):
         if state == "not started" and who:
             state, line = "doing", f"with {who}"
         # being checked only while a walk session is live and looking at it; a fix already on the play machine waits
@@ -1334,7 +1341,7 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
         if state == "queued" and recording and (cid in checking or on):
             state, line = "checking", "being looked at in the game now"
         elif state == "queued" and (cid in upcoming or on):
-            line = ON_MACHINE
+            line = ON_MACHINE + (f"; also being changed for the next round by {again}" if again else "")
         out.append({"id": cid, "title": short(title), "full": title, "where": where, "category": cat, "state": state, "line": line,
                     "at": iso(at) if at else None, "reopened": reopened})
 
@@ -1370,8 +1377,18 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
                  f"reopened in the game, being fixed{by}: {vwhy}"[:160], reopened=True)
         elif ready:
             fixed = max(fixes, default=None)
-            card(cid, title, where, s0["category"], "queued", "fix made; waits for the play machine's next update",
-                 on=machine("pile", steps, fixed))
+            cured = [r for r in linked_rows(steps, faults) if state_at(r["events"], t) == "cured"]
+            row_t = max((a for r in cured for a, st in r["events"] if st == "cured" and a <= t), default=None)
+            # a card whose newest fix is its rows' cure is on the machine when every cured row's cure is in its copy
+            # (an update marks a pile card's deployed step only where a landed step names a commit)
+            on = machine("pile", steps, fixed) or bool(cured and row_t is not None and fixed is not None
+                                                        and row_t >= fixed and all(machine("fault", r, max(a for a, st in r["events"] if st == "cured"))
+                                                                               for r in cured))
+            again = taken(ids, mine, fixed or 0.0)   # a lane at it again for the next round, beside this walk's look
+            card(cid, title, where, s0["category"], "queued",
+                 "fix made; waits for the play machine's next update"
+                 + (f"; also being changed for the next round by {again.get('by') or again.get('evidence')}" if again else ""),
+                 on=on, again=again and (again.get("by") or again.get("evidence")))
         else:
             who = taken(ids, mine, max(changes, default=0.0)) or (reopened and taken(ids, mine, 0.0))
             why = next((r["evidence"] for r in reversed(mine) if r.get("state") == "open"), "") if reopened else ""

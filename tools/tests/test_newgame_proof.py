@@ -36,3 +36,12 @@ def test_a_script_backlog_is_said_with_what_waits_most():
     line = papyrus(log)
     assert "backed up" in line and "ARG_AliasEffects.OnMagicEffectApply (3)" in line
     assert "no script backlog" in papyrus("[12/09/2026 - 09:00:00AM] Papyrus log opened (PC)\n")
+
+
+def test_a_new_game_not_tried_says_it_was_its_own_start_and_keeps_its_log():
+    """The update's summary read both 'the game reached its main menu' (its start proof) and 'the game did not reach
+    its main menu' (this proof's own second start): the line says which start, why, and where the log is."""
+    from pathlib import Path
+    s = (Path(__file__).resolve().parents[2] / "tools" / "ingame" / "newgame_proof.sh").read_text()
+    assert "its own start of the game with the hand plugin did not reach the main menu" in s
+    assert 'grep -q "MAIN-MENU OK" "$mlog"' in s and "newgame-proof-menu.log" in s
