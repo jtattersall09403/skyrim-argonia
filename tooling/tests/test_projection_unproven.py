@@ -121,3 +121,10 @@ def test_a_walk_row_born_open_against_an_items_row_reopens_the_item():
              "origin": {"kind": "missed"}, "log": [], "events": [(t - 100, "open")]}
     c = next(x for x in P.board(t, [seen, child], [item], [], []) if x["id"] == "item:118.33")
     assert c["state"] != "done" and c["reopened"] and "F090" in c["line"]
+
+
+
+def test_a_judge_mark_is_held_by_its_time_against_the_machines_commit(monkeypatch):
+    """2026-12-09: `projection --gap` crashed on machine("time", None, t) (no steps to read)."""
+    held = P.machine_holds({"commit": "abc", "at": h(4)})
+    assert held("time", None, h(3)) is True and held("time", None, h(5)) is False

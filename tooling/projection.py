@@ -1094,6 +1094,8 @@ def machine_holds(machine: dict | None, repo: Path = ROOT):
             got = has(x.get("commit"))
         elif kind == "commit":   # a landing's own commit (a Cures or Open line): in the copied commit or not
             got = has(x)
+        elif kind == "time":     # a mark with no commit (a judge mark): by its time against the copied commit's
+            got = None
         else:   # a pile card's steps
             dep = [i for i in x if i["id"].endswith(":deployed")]
             if dep:   # marked by an update (the machine holds the latest) made after the newest fix: its latest mark
