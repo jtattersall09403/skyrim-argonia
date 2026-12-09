@@ -171,6 +171,10 @@ case "$cmd" in
     cat /proc/sys/kernel/random/boot_id > "$JOBS/$name.boot"; echo $jpid > "$JOBS/$name.pid"; echo "started $name (pid $jpid), log $JOBS/$name.log" ;;
   wait)
     name=$1; end=$((SECONDS + 270))
+    # a name job_guard never started (a shell's background task id, a typo) is refused at once, never waited on
+    if [ ! -e "$JOBS/$name.pid" ] && [ ! -e "$JOBS/$name.rc" ]; then
+      echo "job_guard: no job named $name: wait only for a job started with \`job_guard.sh run $name -- ...\`; a shell's background task is waited for by its own notice"; exit 2
+    fi
     while [ $SECONDS -lt $end ]; do
       touch "$JOBS/$name.waited"   # a session waits on it in the foreground: its end wakes no one (owner-wake.sh)
       if [ -f "$JOBS/$name.rc" ]; then rc=$(cat "$JOBS/$name.rc"); tail -5 "$JOBS/$name.log"; [ "$rc" = 0 ] && exit 0 || exit 1; fi

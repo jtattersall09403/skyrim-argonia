@@ -75,6 +75,8 @@ def reads(answer: dict) -> str:
     p = s.get("pointer")
     parts.append((f"pointer {p['ref']} ({p['base']})" + (", the console's pick, not the crosshair" if p.get("picked") else ""))
                  if p else "pointer none")
+    if "crosshair" in s:   # the prompt the crosshair shows, as the game words it
+        parts.append("prompt " + (" / ".join(str(s["crosshair"]).splitlines()) if s["crosshair"] else "none"))
     if "people" in s:
         parts.append(f"people {len(s['people'])}")
     return " | ".join(parts)

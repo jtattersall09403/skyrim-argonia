@@ -230,3 +230,10 @@ def test_lane_jobs_run_at_low_priority_and_what_the_play_machine_waits_on_does_n
         assert r.returncode == 0, r.stderr
         assert guard(tmp_path, "wait", name, env={"JOB_GUARD_NO_SYSTEMD": "1"}).returncode == 0
         assert (tmp_path / ".argonia/jobs" / f"{name}.log").read_text().strip().splitlines()[-1] == want, name
+
+
+def test_waiting_on_a_name_it_never_started_is_refused_at_once(tmp_path):
+    """A shell's background task id passed to `wait` hung for 270 s (kill -0 0 is true); it is refused, said why."""
+    r = guard(tmp_path, "wait", "bxyz12345")
+    assert r.returncode == 2 and "no job named bxyz12345" in r.stdout
+    assert not (tmp_path / ".argonia" / "jobs" / "bxyz12345.waited").exists()

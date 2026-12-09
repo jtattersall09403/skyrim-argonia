@@ -228,7 +228,7 @@ void Tick() {
   s.angle_x = p->GetAngleX() * D; s.angle_z = p->GetAngleZ() * D;
   s.cell = Key(p->GetParentCell());
   s.worldspace = Key(p->GetWorldspace());
-  if (auto* cal = RE::Calendar::GetSingleton()) s.hour = cal->GetHour();
+  if (auto* cal = RE::Calendar::GetSingleton()) { s.hour = cal->GetHour(); s.days = cal->GetDaysPassed(); }
   if (auto* sky = RE::Sky::GetSingleton()) s.weather = Key(sky->currentWeather);
   s.loading = ui->IsMenuOpen(RE::LoadingMenu::MENU_NAME);
   s.console = ui->IsMenuOpen(RE::Console::MENU_NAME);
@@ -275,6 +275,12 @@ void Tick() {
   auto r = pointed.get();
   if (!r) { r = RE::Console::GetSelectedRef(); s.pointer_picked = static_cast<bool>(r); }
   if (r) { s.pointer = Key(r.get()); s.pointer_base = Key(r->GetBaseObject()); }
+  // the prompt the crosshair shows, worded as the game words it (the same call the HUD makes); none on a console pick
+  s.crosshair.clear();
+  if (auto cr = pointed.get(); cr && cr->GetBaseObject()) {
+    RE::BSString text;
+    if (cr->GetBaseObject()->GetActivateText(cr.get(), text) && text.c_str()) s.crosshair = text.c_str();
+  }
   if (tick++ % 8 == 0) { people = People(p); spawners = Spawners(p); }   // every two seconds
   s.people = people;
   s.spawners = spawners;

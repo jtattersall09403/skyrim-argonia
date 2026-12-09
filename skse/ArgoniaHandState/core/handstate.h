@@ -101,6 +101,7 @@ struct Sample {
   int close_hits = 0;                // of six short rays out from the camera, how many hit within CLOSE
   std::string cell, worldspace, weather;
   double hour = 0;
+  double days = -1;                  // the game's days passed (the calendar's), so a wait of 24 hours shows; -1 unread
   // the reference asked for by ref= (empty when none): its lock (level -1 unlocked or no lock; 0 novice .. 4 needs a
   // key) and owner, and its cell's owner; the player's cell's owner, music type and acoustic space; the music playing
   std::string ref, ref_owner, ref_cell_owner, cell_owner, cell_music, acoustic, music;
@@ -110,6 +111,8 @@ struct Sample {
   // what the crosshair rests on, as the game's own pick has it (empty when nothing): "<name> <id>" and its base
   std::string pointer, pointer_base;
   bool pointer_picked = false;       // no crosshair pick: the pointer is the console's selected reference (prid)
+  // the prompt the crosshair shows, as the game words it ("Open\nThe Feather Exchange"), empty when it shows none
+  std::string crosshair;
   // the people of the loaded cells: who, where, what each is doing (filled every couple of seconds)
   struct Person {
     std::string name, id, cell, package, furniture;
@@ -180,7 +183,11 @@ struct Settle {
 
 inline std::string esc(const std::string& s) {
   std::string o;
-  for (char c : s) { if (c == '"' || c == '\\') o += '\\'; if (static_cast<unsigned char>(c) >= 0x20) o += c; }
+  for (char c : s) {
+    if (c == '\n') { o += "\\n"; continue; }   // a prompt's two lines kept as JSON's newline
+    if (c == '"' || c == '\\') o += '\\';
+    if (static_cast<unsigned char>(c) >= 0x20) o += c;
+  }
   return o;
 }
 
@@ -221,11 +228,11 @@ inline std::string json(const Sample& s, bool settled) {
   std::snprintf(b, sizeof b,
     "{\"pos\":[%.1f,%.1f,%.1f],\"facing\":{\"x\":%.1f,\"z\":%.1f},\"camera\":[%.1f,%.1f,%.1f],\"camera_to_head\":%.1f,"
     "\"hour\":%.2f,\"first_person\":%s,\"loading\":%s,\"console\":%s,\"menu\":%s,\"cells_attached\":%s,\"settled\":%s,"
-    "\"close_hits\":%d,\"inside\":%s,\"pressed\":%s,\"done\":%ld,",
+    "\"close_hits\":%d,\"inside\":%s,\"pressed\":%s,\"done\":%ld,\"days\":%.3f,",
     s.pos[0], s.pos[1], s.pos[2], s.angle_x, s.angle_z, s.cam[0], s.cam[1], s.cam[2], dist(s.cam, s.eye), s.hour,
     s.first_person ? "true" : "false", s.loading ? "true" : "false", s.console ? "true" : "false", s.menu ? "true" : "false",
     s.cells_attached ? "true" : "false", settled ? "true" : "false", s.close_hits, v.inside ? "true" : "false",
-    v.pressed ? "true" : "false", s.done);
+    v.pressed ? "true" : "false", s.done, s.days);
   return std::string(b) + "\"cell\":\"" + esc(s.cell) + "\",\"worldspace\":\"" + esc(s.worldspace) + "\",\"weather\":\"" +
          esc(s.weather) + "\",\"why\":\"" + esc(v.why) + "\",\"cell_owner\":\"" + esc(s.cell_owner) +
          "\",\"cell_music\":\"" + esc(s.cell_music) + "\",\"acoustic\":\"" + esc(s.acoustic) + "\",\"music\":\"" + esc(s.music) +
@@ -236,6 +243,7 @@ inline std::string json(const Sample& s, bool settled) {
          ",\"pointer\":" + (s.pointer.empty() ? std::string("null") :
            "{\"ref\":\"" + esc(s.pointer) + "\",\"base\":\"" + esc(s.pointer_base) + "\"" +
            (s.pointer_picked ? std::string(",\"picked\":true") : std::string()) + "}") +
+         ",\"crosshair\":" + (s.crosshair.empty() ? std::string("null") : "\"" + esc(s.crosshair) + "\"") +
          ",\"people\":" + people_json(s.people) + ",\"spawners\":" + spawners_json(s.spawners) + "}";
 }
 

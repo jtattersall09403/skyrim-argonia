@@ -20,6 +20,8 @@ if [ "${1:-}" = inv ] && [ $# -eq 3 ]; then
   p=$("$0" "$2" -Console "prid $3|inv" -KeepConsole | tail -1); "$0" "$2-closed" -Keys TILDE >/dev/null
   rm -f "${p%/*}"/*-"$2-closed".*; echo "$p"; exit 0
 fi
+# hand.sh wait <hours>: the game's own Wait, the hours really passed reported (tools/ingame/wait.py)
+[ "${1:-}" = wait ] && [ $# -ge 2 ] && { shift; cd "$(dirname "$0")/../.." && exec "${HAND_PY:-$HOME/.argonia/venv/bin/python}" -m tools.ingame.wait "$@"; }
 # hand.sh aerial <place>...: each place seen whole from the air (tools/ingame/aerial.py)
 [ "${1:-}" = aerial ] && [ $# -ge 2 ] && { shift; cd "$(dirname "$0")/../.." && exec "${HAND_PY:-$HOME/.argonia/venv/bin/python}" -m tools.ingame.aerial "$@"; }
 [ "${1:-}" = door ] && [ $# -ge 3 ] && { [ "$2" = --by-play ] || [ "${2#-}" = "$2" ]; } && { shift; exec "$(dirname "$0")/door.sh" "$@"; }   # hand.sh door: a door used as a player does

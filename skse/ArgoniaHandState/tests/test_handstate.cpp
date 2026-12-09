@@ -52,7 +52,14 @@ int main() {
   assert(j.find("\"lock_level\":4") != std::string::npos && j.find("\"owner\":\"Hulzeeth 1B028092\"") != std::string::npos);
   assert(j.back() == '}');
   Sample q;
-  assert(json(q, true).find("\"pointer\":null,\"people\":[],\"spawners\":[]}") != std::string::npos);
+  assert(json(q, true).find("\"pointer\":null,\"crosshair\":null,\"people\":[],\"spawners\":[]}") != std::string::npos);
+  {
+    auto w = q;   // the prompt under the crosshair, and the days passed so a 24-hour wait shows
+    w.crosshair = "Open\nThe Feather Exchange"; w.days = 3.5;
+    auto jw = json(w, true);
+    assert(jw.find("\"crosshair\":\"Open\\nThe Feather Exchange\"") != std::string::npos);
+    assert(jw.find("\"days\":3.500,") != std::string::npos);
+  }
   q.pointer = "Hesseth's House 0A0012AB"; q.pointer_base = "WRDoor 000123";
   Sample::Person pr; pr.name = "Neeba"; pr.id = "0A00AB12"; pr.cell = "ANP_Longhouse"; pr.package = "ANW_Sleep22";
   pr.pos[0] = 1; pr.sleeping = true; pr.furniture = "BedRoll 0001";
