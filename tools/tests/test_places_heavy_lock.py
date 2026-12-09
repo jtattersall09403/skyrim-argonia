@@ -715,3 +715,15 @@ def test_a_background_step_waits_as_work_after_its_bound(tmp_path):
 
 
 
+
+
+def test_a_ticket_gone_between_listing_and_reading_waits_for_nothing(tmp_path):
+    """A waiter removes its own ticket outside the admission lock when it is admitted or ends: another waiter that
+    listed it a moment before reads it as gone, never as a crash (a place check of the shared test died so, 2026-12-09)."""
+    import time as _t
+    from tools.places import heavy_lock as H
+    t = tmp_path / "1-0001-42"
+    t.write_text("{}")
+    assert H._fresh(t, _t.time())
+    t.unlink()
+    assert not H._fresh(t, _t.time())

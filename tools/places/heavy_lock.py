@@ -221,6 +221,15 @@ def _estimate(d: Path, kind: str) -> float | None:
     return max(runs) * GB if runs else None
 
 
+def _fresh(f: Path, now: float) -> bool:
+    """A waiter's ticket touched within STUCK_S. Another waiter removes its own ticket outside the admission lock (it was
+    admitted, or it ended), so a ticket listed a moment ago may be gone: a gone ticket waits for nothing."""
+    try:
+        return now - f.stat().st_mtime < STUCK_S
+    except FileNotFoundError:
+        return False
+
+
 def _entries(d: Path, sub: str) -> list[tuple[Path, dict]]:
     out = []
     for f in sorted((d / sub).glob("*")):
@@ -492,7 +501,7 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                 # untouched for STUCK_S belongs to older admission code (a lane's own worktree) that never admits it,
                 # and never holds up the machine; a later ticket never goes ahead of a fresh one
                 now = time.time()
-                q = [(f, e) for f, e in _entries(d, "queue") if f == ticket or now - f.stat().st_mtime < STUCK_S]
+                q = [(f, e) for f, e in _entries(d, "queue") if f == ticket or _fresh(f, now)]
                 first = bool(q) and q[0][0] == ticket
                 rules = _rules()   # the rule as it stands on disk now: a waiter started under an older one follows it
                 ok, why = rules._fits(d, kind, pid=os.getpid()) if fixed is None else rules._fits(d, kind, fixed, pid=os.getpid())
