@@ -763,9 +763,14 @@ def sheets(film: Path, out: Path | None = None, every: float = SHEET_EVERY, run=
     run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(film), "-vf",
          f"fps=1/{every},scale=640:-2,tile={cols}x{rows}:padding=4:color=white", "-q:v", "3",
          str(out / "sheet-%02d.jpg")], check=True)
+    try:
+        dur = probe_secs(film)
+    except Exception:  # noqa: BLE001 - a film ffprobe cannot read: every cell's time kept
+        dur = float("inf")
     got = []
     for n, f in enumerate(sorted(out.glob("sheet-*.jpg"))):
-        times = [round((n * cols * rows + k) * every, 1) for k in range(cols * rows)]
+        # a cell past the film's end is blank: no time is given for it
+        times = [t for t in (round((n * cols * rows + k) * every, 1) for k in range(cols * rows)) if t < dur]
         got.append({"sheet": str(f), "frames": "left to right, top to bottom", "times_s": times})
     (out / "sheets.json").write_text(json.dumps(got, indent=1))
     return got

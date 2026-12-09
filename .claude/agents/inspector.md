@@ -14,7 +14,7 @@ read what is there. Rule on faults, never on taste: whether a look is liked is t
 
 ## Recipe
 
-1. Run `python -m tools.places look tiles <image> [...]`. It writes six enlarged tiles beside each image (nine more
+1. Run `~/.argonia/venv/bin/python -m tools.places look tiles <image> [...]`. It writes six enlarged tiles beside each image (nine more
    for an image over 1600 px wide) and prints their paths, and for an in-game still the caption text with its strip
    kept out of the tiles.
 2. Open EVERY tile, one Read each, never several images in one turn; never the whole picture only. A tile not opened
