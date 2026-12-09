@@ -2829,8 +2829,14 @@ def recheck(place_id: str, out: Path, places_dir: Path, names: tuple[str, ...], 
 
 
 def run(ctx: dict) -> dict[str, list[str]]:
+    """Every check, each one's seconds kept in ctx["check_times"] (the report's `check_times`, printed slowest first)."""
     NOTES.clear()
-    res = {name: fn(ctx) for name, fn in CHECKS.items()}
+    res, times = {}, {}
+    for name, fn in CHECKS.items():
+        t = time.time()
+        res[name] = fn(ctx)
+        times[name] = round(time.time() - t, 1)
+    ctx["check_times"] = times
     res, ctx["accepted"] = apply_accepted(res, accepted_checks(ctx))
     return res
 
@@ -2905,7 +2911,8 @@ def check_one(a, place_id: str, shared: dict) -> int:
     res = run(ctx)
     counts = ctx["dump"]["counts"]
     esp_sha = hashlib.sha256((Path(a.out) / "plugin" / B.PLUGIN).read_bytes()).hexdigest()  # which build was checked
-    report = {"place_id": a.place_id, "check_s": round(time.time() - t0, 1), "masters": ctx["dump"]["masters"], "counts": counts,
+    report = {"place_id": a.place_id, "check_s": round(time.time() - t0, 1), "check_times": ctx.get("check_times", {}),
+              "masters": ctx["dump"]["masters"], "counts": counts,
               "esp_sha256": esp_sha,
               "results": {k: {"ok": not v, "failures": v[:REPORT_MAX], "n": len(v), "accepted": ctx["accepted"].get(k, []),
                               "n_accepted": len(ctx["accepted"].get(k, []))} for k, v in res.items()},
@@ -2936,7 +2943,9 @@ def check_one(a, place_id: str, shared: dict) -> int:
         from tools.places import timelog
         timelog.count("checks_green", sum(1 for v in res.values() if not v))
         timelog.count("checks", len(res))
-        print(f"check {a.place_id}: {sum(1 for v in res.values() if not v)}/{len(res)} green in {report['check_s']} s")
+        slow = sorted(report["check_times"].items(), key=lambda x: -x[1])[:6]
+        print(f"check {a.place_id}: {sum(1 for v in res.values() if not v)}/{len(res)} green in {report['check_s']} s"
+              + (f" (slowest: {', '.join(f'{n} {s} s' for n, s in slow)})" if slow else ""))
         print(handover_line(a.place_id, Path(a.places_dir)))
     return 0 if not any(res.values()) else 1
 
