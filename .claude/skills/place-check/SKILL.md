@@ -41,7 +41,9 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
    `python3 -m tools.places refresh [<place_id> ...]` (default every place; under `tooling/job_guard.sh`) builds them
    all once (one write of the plugin) and then checks them all once, so every check reads the plugin the deploy sends;
    a rerun skips what is current. `refresh --dry-run` says for each place what a refresh would run (a build, its
-   checks again, or one check alone) and why. A place is built again only when a file the game files reads changed:
+   checks again, or one check alone) and why. A place is built again only when a file the game files reads changed, or
+   its form ids did (a key renumbered by `python -m tools.places.formids renumber`, which plans the place again by
+   itself; never clear a stored plan by hand):
    promises and quest spots rerun the promises check alone. The costly steps of a build, the collision and the
    outside walking mesh, are kept by what they were given and what they read, so a people change re-plans the
    people and reuses them whole. Never build and check places one after another: each build rewrites the plugin, the

@@ -3026,9 +3026,13 @@ def shared_shard(pid: str, pdir: Path, out: Path, no_navmesh: bool) -> Path | No
             was = json.loads((src / "world.json").read_text())
             if key_stands(held, pdir, world_stamp(pid, was["cells"])["key"], ":nonav" if no_navmesh else "", src) is None:
                 continue
+            if not ids_stand(pdir, src):   # planned on other form ids than the place's now
+                continue
             dst = out / "shards" / pid
             dst.mkdir(parents=True, exist_ok=True)
-            for f in ("plan.json", "world.json", "problems.json", "files.json"):
+            for f in ("plan.json", "world.json", "problems.json", "files.json", IDS_FILE):
+                if not (src / f).exists():
+                    continue
                 tmp = dst / f"{f}.tmp"
                 shutil.copyfile(src / f, tmp)
                 os.replace(tmp, dst / f)
@@ -3040,6 +3044,42 @@ def shared_shard(pid: str, pdir: Path, out: Path, no_navmesh: bool) -> Path | No
         except (OSError, ValueError, KeyError):
             continue
     return None
+
+
+IDS_FILE = "formids.sha"   # in a shard: the place's form id map its plan was made with, by content
+
+
+def ids_digest(pdir: Path) -> str:
+    """The place's form id map by content (all its parts as one map)."""
+    from tools.places import formids
+    try:
+        ids = formids.read(pdir)
+    except (OSError, ValueError):
+        return ""
+    return hashlib.sha256(json.dumps(ids, sort_keys=True).encode()).hexdigest()
+
+
+def ids_stand(pdir: Path, shard: Path) -> bool:
+    """Whether a plan's form ids are the place's still. The build writes the map, so it is no part of the plan's key;
+    a map changed by another hand (an id renumbered off another lane's) leaves the place files as they were, and the
+    plan stood on the old ids until the plugin's write failed on two records with one FormKey (2026-12-09). A plan made
+    before its map was kept is held to the map ref by ref, and keeps the map's digest when it holds."""
+    now = ids_digest(pdir)
+    f = shard / IDS_FILE
+    if f.exists():
+        return f.read_text().strip() == now
+    try:
+        from tools.places import formids
+        ids = formids.read(pdir)
+        plan = json.loads((shard / "plan.json").read_text())
+    except (OSError, ValueError):
+        return False
+    for r in plan.get("refs") or []:
+        fk, have = r.get("fk"), ids.get(f"ref:{r.get('id')}")
+        if fk and have is not None and fk != key_of(PLUGIN, have):
+            return False
+    f.write_text(now)
+    return True
 
 
 def kept_problems(pid: str, shard: Path, keep_going: bool) -> bool:
@@ -3121,6 +3161,9 @@ def main(argv: list[str]) -> int:
         kp = shard / "key.txt"
         key = was and kp.exists() and key_stands(kp.read_text(), pdir, world_stamp(pid, was["cells"])["key"],
                                                  ":nonav" if a.no_navmesh else "", shard)
+        if key and (shard / "plan.json").exists() and not ids_stand(pdir, shard):
+            log(f"build {pid}: its form ids changed since its plan (another hand renumbered one): planned again")
+            key = None
         if key and (shard / "plan.json").exists():
             if kp.read_text() != key:   # the same files under the old key: the plan takes the new key in place
                 kp.write_text(key)
@@ -3152,6 +3195,7 @@ def main(argv: list[str]) -> int:
         atomic_json(shard / "world.json", world)
         atomic_json(shard / "problems.json", list(PROBLEMS))
         atomic_json(shard / "files.json", built_files(pdir))   # what this plan read, by content (plan_stale)
+        (shard / IDS_FILE).write_text(ids_digest(pdir))         # the form ids it was made with (ids_stand)
         atomic_json(shard / "keyparts.json", key_parts(pdir, world["key"]))   # what its key was made of (plan_why)
         kp.write_text(place_key(pdir, world["key"]) + (":nonav" if a.no_navmesh else ""))
         report["remade_this_run"][pid] = {"rebuilt": True, "plan_s": round(time.time() - t1, 1), "notes": plan["notes"]}
