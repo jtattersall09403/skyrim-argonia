@@ -2547,7 +2547,34 @@ def apply_accepted(res: dict[str, list[str]], rows: list[dict]) -> tuple[dict[st
 
 
 def check_code_key() -> str:
-    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16]
+    """check.py and every module of tools.places it reaches by import (outline_overlap, and facing through it): a
+    stored red is judged again when any of them changed."""
+    import ast
+    if _CODE_KEY:
+        return _CODE_KEY[0]
+    me = Path(__file__).resolve()
+    root = me.parents[2]
+    h = hashlib.sha256(me.read_bytes())
+    seen, todo = {me}, [me]
+    while todo:
+        names = set()
+        for n in ast.walk(ast.parse(todo.pop().read_bytes())):
+            if isinstance(n, ast.ImportFrom) and (n.module or "").startswith("tools.places"):
+                names |= {f"{n.module}.{a.name}" for a in n.names} | {n.module}
+            elif isinstance(n, ast.Import):
+                names |= {a.name for a in n.names if a.name.startswith("tools.places")}
+        for name in names:
+            f = root / (name.replace(".", "/") + ".py")
+            if f.exists() and f.resolve() not in seen:
+                seen.add(f.resolve())
+                todo.append(f.resolve())
+    for f in sorted(seen - {me}):
+        h.update(f.read_bytes())
+    _CODE_KEY.append(h.hexdigest()[:16])
+    return _CODE_KEY[0]
+
+
+_CODE_KEY: list = []
 
 
 # check.py's whole-file keys of stamps made before each check had its own key, of a file whose checks are those of

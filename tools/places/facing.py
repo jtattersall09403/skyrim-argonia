@@ -38,7 +38,13 @@ def piece(r: dict) -> dict | None:
     bb = r.get("bounds") or [-32, -32, -32, 32, 32, 32]
     return {"id": r.get("id"), "kind": r.get("kind"), "model": r.get("model"), "edid": r.get("edid"),
             "m": xform.matrix(r["pos"], r.get("rot") or [0, 0, 0], float(r.get("scale") or 1.0)),
-            "lo": list(bb[:3]), "hi": list(bb[3:])}
+            "lo": list(bb[:3]), "hi": list(bb[3:]), "shut": shut(r)}
+
+
+def shut(r: dict) -> bool:
+    """A leaf that leads nowhere and never opens: no pair, its lock one only a key opens (Skyrim's door on a wall).
+    It is no doorway: a facing laid over the wall round it crosses nothing."""
+    return r.get("kind") == "door" and not r.get("door") and (r.get("lock") or {}).get("level") == "RequiresKey"
 
 
 def panel(p: dict) -> dict | None:
@@ -109,7 +115,7 @@ def facings(rows: list[dict]) -> dict[str, dict]:
     panels = {p["id"]: f for p in ps if p.get("kind") in ("static", "building", "furniture", "activator")
               for f in [panel(p)] if f is not None}
     walls = [p for p in ps if p["id"] not in panels and p.get("kind") in ("building", "static") and capture.shell(p)]
-    doors = [p for p in ps if p.get("kind") == "door"]
+    doors = [p for p in ps if p.get("kind") == "door" and not p.get("shut")]
     return {i: f for i, f in panels.items() if not crosses_door(f, doors) and covered(f, walls) >= COVER}
 
 

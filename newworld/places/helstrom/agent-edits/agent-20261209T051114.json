@@ -1,0 +1,58 @@
+{
+ "save_id": "agent-20261209T051114",
+ "place_id": "helstrom",
+ "name": "the council house door at its maker's seat",
+ "at": "2026-12-09T05:11:14Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "XeechLeelCouncilHouse",
+   "id": "helstrom.EB2QYX38HZMAZ8YJJ19YG4ETDG",
+   "call": "fault",
+   "before": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     8270.0,
+     -5762.45,
+     5648.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "the council house's back door, inside: a Murkmire door (MudHutLDoor02, the house's own) in the hall's back wall on the ground floor, at the floor's height (the shell's 5648)",
+    "swapped_from": null
+   },
+   "after": {
+    "base": "King of the Murkmire.esp:093D0D",
+    "pos": [
+     8270.024,
+     -5761.178,
+     5645.384
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.032,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "its maker's leaf where its maker sets it in its frame (the leaf its sources set in this frame (19 times))",
+    "swapped_from": null
+   },
+   "keep_arrival": true,
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T05:11:14Z"
+  }
+ ]
+}

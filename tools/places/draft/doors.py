@@ -1169,6 +1169,9 @@ def faults(refs: list[dict], bases: dict, ground=None, bundles: Path | None = No
             for f in got["findings"]:
                 mine.append(f"door {d['id']} ({name} in {space} to {to}): {f}")
             mk = maker_fault(d, refs, bases, bundles)
+            if mk is None and makers_seat(d, refs, bases, bundles):
+                # headroom alone on a maker's door at its maker's seat is the walk's to judge, never work before it
+                mine = [f for f in mine if ": headroom " not in f]
             if mk:
                 mine.append(f"door {d['id']} ({name} in {space} to {to}): {mk}")
         if k:
@@ -1193,6 +1196,15 @@ def shipped(d: dict, bundles: Path | None = None) -> bool:
         and abs(float(sd.get("scale") or 1) - float(d.get("scale") or 1)) <= 0.03
 
 
+def makers_seat(d: dict, refs: list[dict], bases: dict, bundles: Path | None = None) -> bool:
+    """Whether a leaf stands where its maker set it: carried as its source set it, or in a frame its maker fills, at
+    the maker's pose (maker_fault finds nothing there)."""
+    if shipped(d, bundles):
+        return True
+    fr = frame_of(d, refs, bases)
+    return fr is not None and source_leaf(fr) is not None
+
+
 def maker_fault(d: dict, refs: list[dict], bases: dict, bundles: Path | None = None) -> str | None:
     """A building's door is the leaf its maker set in its frame, at the maker's place, turn and scale (place-doors):
     a frame whose sources set a leaf in it, holding another leaf or the same one elsewhere, is a fault. A leaf carried
@@ -1211,6 +1223,52 @@ def maker_fault(d: dict, refs: list[dict], bases: dict, bundles: Path | None = N
     name = (bases.get(sl["base"]) or {}).get("edid") or sl["base"]
     return (f"not its maker's leaf: its frame {fr['id']} holds {name} at scale {sl['scale']} as its maker set it "
             f"({sl['why']}); restoredoor")
+
+
+THROUGH_STEPS = (16.0, 48.0, 96.0)   # an empty frame's way through is read at these distances past each face
+THROUGH_NEAR = 24.0     # within this of each point
+THROUGH_FLOOR = 48.0    # a floor within this of the frame's foot at the furthest point
+THROUGH_CLEAR = (40.0, 150.0)   # and nothing built over the way at a person's height (a wall behind the frame)
+
+
+def opens_through(frame: dict, refs: list[dict], bases: dict) -> bool:
+    """Whether an empty frame inside a room is an open doorway: on both sides of its way through, nothing built at a
+    person's height for a stride past its face and a floor at its foot beyond. A frame onto void, or set against a
+    wall, is not."""
+    got = _pose_pts(frame, bases.get(frame.get("base")) or {})
+    yaw = frame_normal(frame, bases)
+    if got is None or yaw is None:
+        return False
+    F = got[0]
+    foot = float(F[:, 2].min())
+    c = F[:, :2].mean(0)
+    u = np.array([np.cos(yaw), np.sin(yaw)])
+    depth = float(np.abs((F[:, :2] - c) @ u).max())
+    clouds = []
+    for r in refs:
+        if r is frame or not r.get("pos") or r.get("removed") or r.get("door"):
+            continue
+        if np.hypot(r["pos"][0] - c[0], r["pos"][1] - c[1]) > depth + max(THROUGH_STEPS) + 600:
+            continue
+        g = _pose_pts(r, bases.get(r.get("base")) or {})
+        if g is not None and g[1] is not None and len(g[0]):
+            clouds.append((g[0], g[1], r.get("kind") in BUILT))
+    for side in (1.0, -1.0):
+        floor = False
+        for step in THROUGH_STEPS:
+            p = c + u * side * (depth + step)
+            for P, N, built in clouds:
+                near = np.hypot(P[:, 0] - p[0], P[:, 1] - p[1]) <= THROUGH_NEAR
+                if not near.any():
+                    continue
+                z = P[near, 2] - foot
+                if built and ((z > THROUGH_CLEAR[0]) & (z < THROUGH_CLEAR[1])).any():
+                    return False
+                if step == THROUGH_STEPS[-1]:
+                    floor |= bool(((np.abs(z) <= THROUGH_FLOOR) & (N[near, 2] > 0.7)).any())
+        if not floor:
+            return False
+    return True
 
 
 def empty_frames(refs: list[dict], bases: dict, space: str = "exterior") -> list[str]:
@@ -1235,6 +1293,8 @@ def empty_frames(refs: list[dict], bases: dict, space: str = "exterior") -> list
         if any(np.hypot(q["pos"][0] - at[0], q["pos"][1] - at[1]) <= FRAME_NEAR and abs(q["pos"][2] - at[2]) <= 200
                for q in leaves):
             continue
+        if space != "exterior" and opens_through(r, refs, bases):
+            continue        # an inner doorway standing open between two floors of one room: no finding before the walk
         out.append(f"frame {r['id']} ({b.get('edid')} in {space}): stands empty; its maker sets "
                    f"{(bases.get((posed or {}).get('base')) or {}).get('edid') or (posed or {}).get('base')} in it")
     return out

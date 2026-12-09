@@ -104,6 +104,15 @@ King of the Murkmire's mud hut doorways are King of the Murkmire's.
    leaf without its frame, is never done.
 5. **A frame its maker left open stays open**: an arch into the same outdoor space (as Black Marsh leaves 14 of its
    16 tower entrances) keeps no leaf; a frame that is a room's way in takes its maker's leaf (`restoredoor`).
+   Inside a room, a frame its maker fills that stands empty between two floors of the room is an open doorway and
+   stays as it is. One set against a wall or opening onto nothing (King of the Murkmire's hut doorways on a
+   partition wall, a doorway whose room beyond was not carried) takes its maker's leaf where its maker sets it, shut:
+   `look <place> in <room> place <leaf base> <x,y,z> --rot <deg> --scale <s> --kind door --why ...` at the pose
+   `source_leaf` gives for the frame, its lock `RequiresKey`, as Skyrim shuts a door that leads nowhere; where the
+   maker ships a static of that leaf (Journey to Baan Malur's `DLC2RRDoorSTATIC`), the static, and where its leaf is a
+   load door, its non-load twin. Such a shut leaf is no doorway: a wall facing laid over the wall round it stays a
+   facing (`tools/places/facing.py`). A partition wall can be drawn one-sided, so the empty frame reads as open from one
+   side: the check reads the wall's own triangles, and the look is taken from both sides.
 6. **A maker's leaf with open panes** (a window in the door, the cave porch door of Black Marsh's Tree-Minders' Hall)
    shows dark through them, as a closed door does: Skyrim's own black plane (`BlackPlane01`, Skyrim.esm:0F13C4, 512
    square, stood upright) is set just behind the leaf, turned with it, facing out, no wider than the leaves so it is
@@ -182,9 +191,10 @@ hung on the front beside the opening is never part of the doorway: the door is n
 moved for a door.
 
 Before the walk, door work is a leaf not as wide as its opening, a leaf sunk too deep in its wall or standing proud
-of it, and a leaf overlapping its frame. Headroom and a Xanmeer's or keep's larger door are no work; a doorway
-blocked by something is judged by the walk, and only a badly blocked one is work. A door or hatch, carried or added,
-may be Nordic: never a Nordic finding.
+of it, a leaf overlapping its frame, and a frame on a wall or onto nothing that stands empty. Headroom and a
+Xanmeer's or keep's larger door are no work: the check drops headroom alone on a leaf at its maker's seat, and the
+walk judges it there. A doorway blocked by something is judged by the walk, and only a badly blocked one is work. A
+door or hatch, carried or added, may be Nordic: never a Nordic finding.
 
 | Finding | What it is | Cure |
 |---|---|---|
@@ -195,7 +205,8 @@ may be Nordic: never a Nordic finding.
 | `proud of its wall` | the leaf's face stands out from the wall round its opening more than Skyrim's do | `seatdoor` |
 | `sill` / `sunk` | its threshold above or below the floor it is entered from (a built floor over the land is the floor) | `seatdoor`; ground crossing the opening is cured by the land brush clear of the opening, or by seating the building |
 | `no standing room` | ground or a piece fills the space a person stands in before the door | judged by the walk: work only when the doorway is badly blocked |
-| `frame empty` | a frame its sources fill with a leaf stands without one, on a building with a room | `restoredoor` |
+| `stands empty` | a frame its sources fill with a leaf stands without one: outside on a building with a room, or inside a room against a wall or onto nothing (an empty inner frame between two floors of its room is an open doorway, no finding) | a door's frame: `restoredoor`; a frame with no door: its maker's leaf placed shut (rule 5) |
+| `headroom` | the lowest thing over the way in under a person's height | a leaf at its maker's seat: no finding, the walk judges it; any other leaf: its maker's leaf (`restoredoor`) |
 | `scale` (draft check 14e, every piece at its source's scale) | a leaf or frame off its source's scale | scale the unit whole, frame and leaf together, never the leaf alone; a door at its frame's maker's scale is in scale and takes no accept row; a scale chosen on purpose (the owner's, or a piece put to another use than its source's, as a dock piling made a tall sign post) is accepted after looking: `accept <place> --check scales --ids <piece> --why ... --still <png>`; an accept row the change leaves naming no finding is deleted in the same change |
 | the built `doors` check | a partner that does not lead back, a load door not persistent, no navmesh door link, an arrival off the walking mesh or inside a body | `draft add`, `place-rooms`; the arrival by `place-streets` |
 

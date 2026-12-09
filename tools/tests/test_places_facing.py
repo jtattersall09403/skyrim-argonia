@@ -75,3 +75,15 @@ def test_the_real_plank_wall_against_a_wall_is_a_facing():
          "rot": [0, math.pi / 2, 0], "scale": 1.0, "bounds": [-125, -131, -15, 123, 131, 4], "edid": "MurkmirePlankWall01"}
     faced, shells = facing.room([room_row(), r])
     assert "plank" in faced and facing.exempt("plank", "room", faced, shells)
+
+
+def test_a_shut_leaf_on_a_wall_is_no_doorway_a_facing_crosses():
+    """Helstrom's Stew Pot: the maker's leaf set shut in an empty doorway frame on the wall the facing covers."""
+    door = row("door", "door", "door", (-R + 5, 0, 0), (0, 0, 0), [-10, -50, 0, 10, 50, 220], "Door")
+    shut = dict(door, lock={"level": "RequiresKey", "key": None, "flags": "0"})
+    rows = [room_row(), board("indoor", -R + 10), shut]
+    ids = {frozenset((a["id"], b["id"])) for a, b, _ in OO.pairs(rows, lambda r: r.get("model"))}
+    assert frozenset(("indoor", "room")) not in ids
+    led = dict(shut, door={"to_space": "exterior"})
+    ids = {frozenset((a["id"], b["id"])) for a, b, _ in OO.pairs([room_row(), board("indoor", -R + 10), led], lambda r: r.get("model"))}
+    assert frozenset(("indoor", "room")) in ids

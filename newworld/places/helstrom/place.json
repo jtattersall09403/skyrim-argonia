@@ -330,16 +330,16 @@
     "kind": "door",
     "space": "XeechLeelCouncilHouse",
     "pos": [
-     8270.0,
-     -5762.45,
-     5648.0
+     8270.02,
+     -5761.18,
+     5645.38
     ],
     "rot_z": 0.0,
     "need": 6,
     "tier": "AGENT_INVENTED",
     "why": "the council house's back door, inside: a Murkmire door (MudHutLDoor02, the house's own) in the hall's back wall on the ground floor, at the floor's height (the shell's 5648)",
     "key": "11",
-    "scale": 1.0
+    "scale": 1.032
    },
    {
     "base": "King of the Murkmire.esp:093D0D",
@@ -4751,7 +4751,9 @@
   "agent-20261209T012034",
   "agent-20261209T030344",
   "agent-20261209T035822",
-  "agent-20261209T035904"
+  "agent-20261209T035904",
+  "agent-20261209T050904",
+  "agent-20261209T051114"
  ],
  "wholesale": {
   "offset": 180.0,

@@ -60,6 +60,7 @@
 {"id":"helstrom.JCTQDH24BXPQRZQWK8P4F8KAN7","src":"King of the Murkmire.esp:86A13D","removed":true}
 {"id":"helstrom.JFHNJDGS2QTJKPKKQ151FE872R","src":"King of the Murkmire.esp:86A16D","removed":true}
 {"id":"helstrom.K9J8BKEGE5V7S3R3YP2R7E45DN","src":"King of the Murkmire.esp:86A14E","removed":true}
+{"id":"helstrom.LOOK006QNPLACE","base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[9757.63,-5685.16,5840.33],"rot":[0.0,0.0,1.5708],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"its maker's leaf where its maker sets it in this frame, shut (the frame stands against a wall; owner, 2026-12-08: the doors that ship with the building, where its maker put them)","tier":"AGENT_INVENTED","lock":{"level":"RequiresKey","key":null,"flags":"0"}}
 {"id":"helstrom.N1E5BK0WFJ9PZS9C6M5Z6N2DE7","src":"King of the Murkmire.esp:86A0FB","removed":true}
 {"id":"helstrom.NKM8NGKKPN01HP74R9VTXWN41K","src":"King of the Murkmire.esp:86A10A","removed":true}
 {"id":"helstrom.NN6EKEEDP48N9JJM4J3KVTRMX3","src":"King of the Murkmire.esp:86A110","removed":true}

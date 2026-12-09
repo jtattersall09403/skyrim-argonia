@@ -805,3 +805,52 @@ def test_a_carried_rooms_door_is_read_at_the_turn_and_scale_its_row_gives():
     row = {"id": "p.1", "src": "S:1", "base": "a", "pos": [1, 0, 0], "rot": [0, 0, 3.14], "scale": 1.075}
     got = interiors.built_room(src, None, [row])[0]
     assert got["scale"] == 1.075 and got["rot"] == [0, 0, 3.14] and got["pos"] == [1, 0, 0]
+
+
+# ---------- an empty inner frame: an open doorway or a frame on a wall; headroom at the maker's seat ----------
+
+def _sheet(x0, x1, y0, y1, z0, z1, n):
+    """A cloud of points over a box face, with one normal for all of them."""
+    xs, ys, zs = np.linspace(x0, x1, 9), np.linspace(y0, y1, 9), np.linspace(z0, z1, 9)
+    P = np.array([[x, y, z] for x in xs for y in ys for z in zs], float)
+    return P, np.tile(np.asarray(n, float), (len(P), 1))
+
+
+def _clouds(monkeypatch, wall_behind):
+    frame = dict(piece("fr", "arch", "building"))
+    floor = piece("fl", "floor")
+    refs = [frame, floor] + ([piece("w", "house", "building")] if wall_behind else [])
+    clouds = {"fr": _sheet(-72, 72, -8, 8, 0, 200, [0, 1, 0]),        # a doorway frame, its way through along y
+              "fl": _sheet(-400, 400, -400, 400, 0, 0, [0, 0, 1]),     # one floor both sides
+              "w": _sheet(-200, 200, 30, 36, 0, 260, [0, -1, 0])}      # a partition just past its face
+    monkeypatch.setattr(doors, "_pose_pts", lambda r, b: clouds.get(r["id"]))
+    monkeypatch.setattr(doors, "frame_normal", lambda f, b: np.pi / 2)
+    return frame, refs
+
+
+def test_an_empty_inner_frame_between_two_floors_is_an_open_doorway(monkeypatch):
+    frame, refs = _clouds(monkeypatch, wall_behind=False)
+    assert doors.opens_through(frame, refs, BASES)
+
+
+def test_an_empty_frame_set_against_a_wall_is_no_doorway(monkeypatch):
+    # King of the Murkmire's hut rooms: a doorway frame on a partition wall, its maker's leaf the only thing that
+    # makes it read as a door (Helstrom's Market Smithy, Hide House, Net Loft and Pottery)
+    frame, refs = _clouds(monkeypatch, wall_behind=True)
+    assert not doors.opens_through(frame, refs, BASES)
+
+
+def test_headroom_alone_at_the_makers_seat_is_left_for_the_walk(monkeypatch):
+    d = dict(door(), src="S:d")
+    monkeypatch.setattr(doors, "read", lambda *a, **k: {"findings": ["headroom 96 on the way in, under a person's 128 "
+                                                                     "(limit 101)", "sunk 80"]})
+    monkeypatch.setattr(doors, "maker_fault", lambda *a, **k: None)
+    monkeypatch.setattr(doors, "empty_frames", lambda *a, **k: [])
+    monkeypatch.setattr(doors, "with_catalogue", lambda refs, bases: bases)
+    from tools.places.look import piecekeep
+    monkeypatch.setattr(piecekeep, "ON", [False])
+    monkeypatch.setattr(doors, "makers_seat", lambda *a, **k: True)
+    got = doors.faults([d], BASES)
+    assert not any("headroom" in f for f in got) and any("sunk 80" in f for f in got)
+    monkeypatch.setattr(doors, "makers_seat", lambda *a, **k: False)
+    assert any("headroom" in f for f in doors.faults([d], BASES))

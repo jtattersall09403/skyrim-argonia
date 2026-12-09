@@ -1,0 +1,266 @@
+{
+ "save_id": "agent-20261209T050904",
+ "place_id": "helstrom",
+ "name": "the maker's leaves in the empty frames that stand against a wall",
+ "at": "2026-12-09T05:09:04Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "StewPot",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK001QNPLACE",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     6272.13,
+     -4136.46,
+     5835.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "its maker's leaf where its maker sets it in this frame, shut (the frame stands against a wall; owner, 2026-12-08: the doors that ship with the building, where its maker put them)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T05:09:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MarketSmithy",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK002QNPLACE",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     7104.37,
+     -5974.37,
+     5835.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "its maker's leaf where its maker sets it in this frame, shut (the frame stands against a wall; owner, 2026-12-08: the doors that ship with the building, where its maker put them)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-09T05:09:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "MarketSmithy",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK003QNPLACE",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     6190.71,
+     -4530.68,
+     5835.91
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "its maker's leaf where its maker sets it in this frame, shut (the frame stands against a wall; owner, 2026-12-08: the doors that ship with the building, where its maker put them)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-09T05:09:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK004QNPLACE",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     4949.17,
+     -6441.97,
+     5839.98
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "its maker's leaf where its maker sets it in this frame, shut (the frame stands against a wall; owner, 2026-12-08: the doors that ship with the building, where its maker put them)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-09T05:09:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR08NetLoft",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK005QNPLACE",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     9660.65,
+     -5429.94,
+     5840.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "its maker's leaf where its maker sets it in this frame, shut (the frame stands against a wall; owner, 2026-12-08: the doors that ship with the building, where its maker put them)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-09T05:09:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR06HideHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK006QNPLACE",
+    "base": "King of the Murkmire.esp:093D0D",
+    "kind": "door",
+    "pos": [
+     9757.63,
+     -5685.16,
+     5840.33
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "its maker's leaf where its maker sets it in this frame, shut (the frame stands against a wall; owner, 2026-12-08: the doors that ship with the building, where its maker put them)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-09T05:09:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.13",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK007QNPLACE",
+    "base": "King of the Murkmire.esp:0259D2",
+    "kind": "door",
+    "pos": [
+     8296.0,
+     -4411.5,
+     6828.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.1,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "its maker's leaf where its maker sets it in this frame, shut (the frame stands against a wall; owner, 2026-12-08: the doors that ship with the building, where its maker put them)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-09T05:09:04Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelStrongroom",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK008QNPLACE",
+    "base": "Journey to Baan Malur.esp:000A35",
+    "kind": "static",
+    "pos": [
+     913.8,
+     -611.62,
+     -47.96
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "its maker's own shut leaf (Journey to Baan Malur's static of the Raven Rock door it sets here) where its maker sets it; the strongroom's way in is the council house door",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-09T05:09:04Z"
+  }
+ ]
+}

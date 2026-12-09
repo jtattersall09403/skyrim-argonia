@@ -322,3 +322,22 @@ def test_places_are_planned_side_by_side_then_the_plugin_written_once(monkeypatc
     assert capsys.readouterr().out == "build helstrom: unchanged\\nbuild jal-veesa: unchanged\\n"
     monkeypatch.setenv("ARGONIA_HEAVY_HELD", "1")
     assert R.plan_all(["helstrom", "jal-veesa"], tmp_path, tmp_path) == 0 and len(started) == 2
+
+
+def test_a_red_is_judged_again_when_a_module_the_checks_import_changes(monkeypatch, tmp_path):
+    """Helstrom's Stew Pot overlap stayed red after the fix in tools/places/facing.py: the key covered check.py alone."""
+    from pathlib import Path
+    import shutil
+    root = tmp_path / "r"
+    (root / "tools" / "places").mkdir(parents=True)
+    real = Path(C.__file__)
+    fake = root / "tools" / "places" / "check.py"
+    shutil.copy(real, fake)
+    (root / "tools" / "places" / "outline_overlap.py").write_text("from tools.places import facing\n")
+    (root / "tools" / "places" / "facing.py").write_text("A = 1\n")
+    monkeypatch.setattr(C, "__file__", str(fake))
+    monkeypatch.setattr(C, "_CODE_KEY", [])
+    before = C.check_code_key()
+    (root / "tools" / "places" / "facing.py").write_text("A = 2\n")
+    C._CODE_KEY.clear()
+    assert C.check_code_key() != before
