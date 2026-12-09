@@ -61,7 +61,7 @@ def rounds(rows: list[dict]) -> dict[str, dict]:
             r = out.setdefault(day, {"start": at, "end": at})
             r["start"], r["end"] = min(r["start"], at), max(r["end"], at)
     for r in rows:
-        note(r["spot"].get("session"), _t(r["spot"].get("taken")))
+        note((r.get("spot") or {}).get("session"), _t((r.get("spot") or {}).get("taken")))
         for ev in r["log"][1:]:
             if ev["state"] in ("seen", "reopened", "open") and ev.get("session"):
                 note(ev["session"], _t(ev["at"]))
@@ -253,7 +253,7 @@ def propose(place: str, row: dict, rows: list[dict], places: Path, stills: Path,
             tables: Path = INSPECTOR_TABLES, build: str | None = None) -> dict:
     """{origin, commit, cures, evidence: [lines]} for one row, from evidence only. With build (the commit the walk's
     plugin was built from) only changes in that build can have made what the walk saw."""
-    spot = row["spot"]
+    spot = row.get("spot") or {}
     day = spot.get("session") or ""
     prev = previous_round(rows, day)
     ev: list[str] = []
@@ -342,7 +342,7 @@ def churn_place(rows: list[dict], walks: list[dict] | None = None, place: str | 
     for i, day in enumerate(days):
         start = rs[day]["start"]
         pstart = rs[days[i - 1]]["start"] if i else None
-        found = [r for r in rows if r["spot"].get("session") == day]
+        found = [r for r in rows if (r.get("spot") or {}).get("session") == day]
         by = {o: sum((r.get("origin") or {}).get("kind") == o for r in found) for o in ORIGINS}
         by["unset"] = len(found) - sum(by.values())
         cures = sum(1 for r in rows for ev in r["log"] if ev["state"] == "cured" and (pstart is None or _t(ev["at"]) > pstart)

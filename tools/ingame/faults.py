@@ -103,6 +103,12 @@ def bad_events(rows: list[dict]) -> list[str]:
     return out
 
 
+def spot_of(r: dict) -> dict:
+    """Where a row was seen from: its first still's spot, else the stand a walker planned or judged it from, else
+    nothing (a fault found in the records, `unseen`, has no spot until a still shows it)."""
+    return r.get("spot") or (r.get("stand") or {}).get("spot") or {}
+
+
 def write(place: str, rows: list[dict], places: Path = PLACES) -> None:
     p = ledger(place, places)
     if not p.parent.is_dir():
@@ -889,7 +895,7 @@ def void_walk(which: str, why: str, build: str | None = None, places: Path = PLA
                     n += 1
             r["state"] = settle(r)
         for r in rows:
-            if n and not r.get("retake") and hit(r["still"], r["spot"].get("session")):
+            if n and not r.get("retake") and hit(r["still"], spot_of(r).get("session")):
                 r["retake"] = f"seen on an old build: retake ({why})"
                 n += 1
         if n:
@@ -921,8 +927,8 @@ def order(rows: list[dict]) -> list[dict]:
     """Nearest neighbour from the first row: the walk that is short enough."""
     left, out = list(rows), []
     while left:
-        here = out[-1]["spot"]["pos"] if out else left[0]["spot"]["pos"]
-        nxt = min(left, key=lambda r: math.dist(here[:2], r["spot"]["pos"][:2]))
+        here = (spot_of(out[-1]) if out else spot_of(left[0])).get("pos") or [0.0, 0.0]
+        nxt = min(left, key=lambda r: math.dist(here[:2], (spot_of(r).get("pos") or [0.0, 0.0])[:2]))
         left.remove(nxt)
         out.append(nxt)
     return out
@@ -1026,11 +1032,11 @@ def retake_stands(place: str, places: Path = PLACES) -> list[dict]:
             args = {"Console": f"coc {room.split()[0]}", **args}
         return {"label": f"retake-{place}-{r['id']}", "args": args, "what": r["what"][:60],
                 "place": place, "row": r["id"], "state": r["state"], "room": room}
-    out_rows = [r for r in rows if outside(r["spot"])]
+    out_rows = [r for r in rows if outside(spot_of(r))]
     rooms: dict[str, list[dict]] = {}
     for r in rows:
         if r not in out_rows:
-            rooms.setdefault(r["spot"].get("cell") or "", []).append(r)
+            rooms.setdefault(spot_of(r).get("cell") or "", []).append(r)
     out = [shot(r) for r in order(out_rows)]
     for cell, rs in sorted(rooms.items()):
         out += [shot(r) for r in order(rs)]
@@ -1059,7 +1065,7 @@ def tally(places: Path = PLACES, place: str | None = None) -> str:
             for ev in r["log"]:
                 if ev.get("void"):
                     continue
-                day = ev.get("session") or (r["spot"].get("session") if ev["state"] == "open" and ev.get("still") == r["still"] else None)
+                day = ev.get("session") or (spot_of(r).get("session") if ev["state"] == "open" and ev.get("still") == r["still"] else None)
                 if day:
                     c = sess.setdefault(day, {})
                     c[ev["state"]] = c.get(ev["state"], 0) + 1
@@ -1193,9 +1199,9 @@ def main(argv: list[str]) -> int:
         print(text or "(nothing cured)")
     elif o.verb == "propose":
         rows = read(o.place)
-        last = max((r["spot"].get("session") or "" for r in rows), default="")
-        for r in [r for r in rows if (r["id"] in o.ids if o.ids else r["spot"].get("session") == last)]:
-            built = next((w.get("built_from") for w in of_day(walks(), r["spot"].get("session") or "", o.place)
+        last = max((spot_of(r).get("session") or "" for r in rows), default="")
+        for r in [r for r in rows if (r["id"] in o.ids if o.ids else spot_of(r).get("session") == last)]:
+            built = next((w.get("built_from") for w in of_day(walks(), spot_of(r).get("session") or "", o.place)
                           if w.get("built_from")), None)
             p = FO.propose(o.place, r, rows, PLACES, STILLS, build=built)
             if r.get("retake"):

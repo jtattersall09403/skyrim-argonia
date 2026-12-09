@@ -707,3 +707,16 @@ def test_a_reopening_is_withdrawn_by_a_seen_of_the_same_session_and_never_by_ano
     with pytest.raises(SystemExit, match="only a cured row"):              # another session's still
         F.move("town", "F001", "seen", n=5, places=places, stills=stills)
     assert F.move("town", "F001", "seen", n=1, places=places, stills=stills)["state"] == "seen"
+
+
+def test_a_row_found_in_the_records_has_no_spot_and_every_reader_takes_it(env):
+    """2026-12-09: `faults churn` crashed on rows added unseen (found in the records, no still yet: spot None), the
+    ledger's own form for such a row."""
+    from tools.ingame import fault_origin as FO
+    places, stills = env
+    F.add("town", 1, "a fault seen", places=places, stills=stills, **O)
+    r = F.add("town", None, "a door locked at noon, found in the records", places=places, stills=stills,
+              origin="missed", evidence="the routines check")
+    assert r["spot"] is None and F.spot_of(r) == {}
+    rows = F.read("town", places)
+    assert FO.rounds(rows) and len(F.order(rows)) == 2
