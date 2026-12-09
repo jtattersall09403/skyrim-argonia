@@ -486,7 +486,7 @@
     },
     "r_scene": {
       "type": "object", "additionalProperties": false, "required": ["do", "scene"],
-      "properties": {"do": {"const": "play_scene"}, "scene": {"$ref": "#/$defs/id"}}
+      "properties": {"do": {"const": "play_scene"}, "scene": {"$ref": "#/$defs/id"}, "stops": {"const": true}}
     },
     "r_potion": {
       "type": "object", "additionalProperties": false, "required": ["do", "effect", "stage"],

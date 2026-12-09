@@ -149,7 +149,8 @@ general.md's table of dramatic jobs, not scripted.
    the hall is brought for their own hearing alone, so nobody waits about in court. A hearing heard on the player's
    first coming in (`start: first_entry`) names as `enter` the room's door from outside (every door of the room that
    leads out must lie in its box, which `scenes check` holds), and the court keeps all its speakers, its elder too,
-   in the hall until it has played; its walk row says to come in by that door. Every hearing's first line waits for
+   in the hall until it has played, and the end of its scene stops its quest (`stops` on its `play_scene`), so it holds
+   its elder for no later hearing; its walk row says to come in by that door. Every hearing's first line waits for
    the player within 1000 of its speaker, so a hearing heard once is never spent out of earshot. A due hearing starts in
    any sitting of its elder (every run of the hours its sitting speakers are in the hall), and its walk row gives
    those hours. Its lines, like every

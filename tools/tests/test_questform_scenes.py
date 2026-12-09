@@ -159,7 +159,7 @@ def test_a_first_entry_hearing_is_played_once_by_a_box_at_the_way_in(tmp_path):
     assert box["placement"]["base"]["id"] == scenes.ZONE_BASE
     assert form["triggers"] == [{"id": f"arrive.{box['id']}.0-10", "kind": "arrive", "ref": box["id"],
                                  "prerequisite": 0, "sets": 10}]
-    assert form["stages"][1]["results"] == [{"do": "play_scene", "scene": form["lines"][0]["scene"]}]
+    assert form["stages"][1]["results"] == [{"do": "play_scene", "scene": form["lines"][0]["scene"], "stops": True}]   # its end stops the quest, which then holds nobody
     assert all(ln["first_stage"] == 10 for ln in form["lines"])
     assert form["lines"][0]["player_within"] == scenes.HEARD_WITHIN   # heard whole: it waits for the player near
     assert not any(s["shown"] or s["ending"] != "none" for s in form["stages"])

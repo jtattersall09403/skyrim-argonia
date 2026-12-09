@@ -622,7 +622,8 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
         lines[0]["player_within"] = HEARD_WITHIN
     if first:
         # heard once, the first time the player comes in (Understone Keep's court): hidden from the game's start, the
-        # box over the room's way in (`enter`) sets 10, which plays the scene; its last line completes the quest
+        # box over the room's way in (`enter`) sets 10, which plays the scene; its last line sets 20, and the scene's end
+        # stops the quest (stops), so it holds its speakers no longer: its elder judges the later hearings
         box = f"zone.scene.{place}.{sid}"
         refs = [r for r in refs if r["id"] != spot]
         refs_o, res_o = outcome_rows(s, key, place)
@@ -636,7 +637,7 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
                           "start": {"by": "game", "stage": 0}},
                 "stages": [{"number": 0, "shown": False, "ending": "none", "results": [], "journal": None},
                            {"number": 10, "shown": False, "ending": "none",
-                            "results": [{"do": "play_scene", "scene": scene}], "journal": None},
+                            "results": [{"do": "play_scene", "scene": scene, "stops": True}], "journal": None},
                            {"number": 20, "shown": False, "ending": "none", "results": res_o, "journal": None}],
                 "objectives": [], "refs": refs, "lines": lines,
                 "triggers": [{"id": f"arrive.{box}.0-10", "kind": "arrive", "ref": box, "prerequisite": 0, "sets": 10}],

@@ -18,7 +18,7 @@ using Mutagen.Bethesda.Skyrim;
 //   package      the quest's aliases carry at most one package in all, and it has the ForceGreet template (03C1C4:Skyrim.esm)
 //   zones-scenes no placed reference of ours carries defaultSetStageTrigScript but the quest's own arrival boxes (OwnZone),
 //                and no scene has the quest as its quest but its own ending scene with speakers (dialogue actions by its aliases
-//                only), which in a town scene's quest begins with the quest and stops it
+//                only), which in a town scene's quest begins with the quest and stops it, and in a hall's first hearing stops it
 //   target-on    for each stage that shows an objective (op 2), each target alias's forced reference is on there: enabled
 //                from the start, or left on by every stage of another quest that starts this one (its StartOnStage or
 //                StartQuest row), or switched on (op 29) at or below the stage with no later switch off (op 30) at or below
@@ -234,7 +234,7 @@ static partial class QuestCheck
             // a scene of the quest's own ending with speakers (QuestForm.Scene) is the form's; any other is not
             var ids = q.Aliases.Select(a => (int)a.ID).ToHashSet();
             var townFlags = Scene.Flag.BeginOnQuestStart | Scene.Flag.StopQuestOnEnd;
-            fq.Scenes = mine.Scenes.Count(s => s.Quest.FormKey == q.FormKey && !((s.Flags is null or 0 || fq.Town && s.Flags == townFlags) && s.VirtualMachineAdapter == null
+            fq.Scenes = mine.Scenes.Count(s => s.Quest.FormKey == q.FormKey && !((s.Flags is null or 0 || fq.Town && s.Flags == townFlags || s.Flags == Scene.Flag.StopQuestOnEnd) && s.VirtualMachineAdapter == null
                 && s.Actions.Count > 0 && s.Actions.All(x => x.Type == SceneAction.TypeEnum.Dialog && x.ActorID is { } id && ids.Contains(id))));
             var forced = q.Aliases.Select(a => a.ForcedReference.FormKey).Where(k => !k.IsNull).ToHashSet();
             foreach (var r in mine.EnumerateMajorRecords<IPlacedObjectGetter>())

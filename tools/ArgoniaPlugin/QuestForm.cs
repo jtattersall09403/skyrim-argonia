@@ -152,6 +152,7 @@ static class QuestForm
         public HashSet<int> Endings = [];
         public int Start;
         public string? Begins;             // the scene an Actor Dialogue quest begins with (its start stage's play_scene)
+        public HashSet<string> Stops = []; // scenes whose end stops their quest (play_scene with stops: a hall's first hearing, which then holds nobody)
     }
 
     // ---- the build
@@ -412,7 +413,7 @@ static class QuestForm
             "character_menu" => [new Row(op, FormKey.Null, 0)],
             "fight_to_yield" => [new Row(op, FightKey(c, b, S(res, "ref")), 0)],
             "bring_to_player" => [new Row(op, PersonRef(c, b, S(res, "ref"), w), 0)],
-            "play_scene" => [new Row(op, c.Key($"scene:{b.Qid}:{S(res, "scene")}"), 0)],
+            "play_scene" => PlayScene(c, b, res, op),
             "take_made_potion" => [new Row(op, MagicEffectKey(c, S(res, "effect")), B(res, "poison") ? 1 : 0), new Row(Op.SetStage, FormKey.Null, I(res, "stage"))],
             "choice" => stage > 0 ? Choice(c, b, res, op) : throw c.No("vocabulary", "a choice is a stage's result, shown once the line that leads to it has ended"),
             _ => throw c.No("vocabulary", $"no result {w}"),
@@ -2066,6 +2067,12 @@ static class QuestForm
     /// An ending scene with speakers (blocks.md): a Scene owned by the quest, its actors the speakers' aliases, one phase
     /// per line in the form's order, each phase one dialogue action by the line's speaker saying the line's topic. Started
     /// by a stage's or line's play_scene row (Start(), never Begin on Quest Start); the last line's rows end it.
+    static Row[] PlayScene(Ctx c, Built b, JsonElement res, int op)
+    {
+        if (B(res, "stops")) b.Stops.Add(S(res, "scene"));
+        return [new Row(op, c.Key($"scene:{b.Qid}:{S(res, "scene")}"), 0)];
+    }
+
     static void Scene(Ctx c, Built b, string sid, List<(JsonElement l, DialogTopic t)> sl)
     {
         var sc = new Scene(c.Key($"scene:{b.Qid}:{sid}"), SkyrimRelease.SkyrimSE) { EditorID = $"{b.Edid}_Scene_{Slug(sid)}", Flags = 0 };
@@ -2075,6 +2082,9 @@ static class QuestForm
         // holds until they are true, so each phase ends when its one line is said and the scene lasts its lines' time
         var town = b.Begins == sid;
         if (town) sc.Flags = Mutagen.Bethesda.Skyrim.Scene.Flag.BeginOnQuestStart | Mutagen.Bethesda.Skyrim.Scene.Flag.StopQuestOnEnd;
+        // a scene whose end stops its quest (Stop Quest on End, as a town scene's): a hall's first hearing, so its quest holds
+        // its speakers no longer once it has played (the elder it holds could start no other hearing)
+        else if (b.Stops.Contains(sid)) sc.Flags = Mutagen.Bethesda.Skyrim.Scene.Flag.StopQuestOnEnd;
         // an overheard scene (its first line waits for the player within `player_within`, as Skyrim's camp scenes wait,
         // dunHaltedStreamCampQST 0A409D: GetDistance to the player on the speaker) ends when the speakers see him and
         // fight: a hostile camp is heard only while it has not seen the player

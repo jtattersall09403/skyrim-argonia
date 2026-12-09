@@ -234,7 +234,8 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   `DialogueWhiterunArgueScene` 037CC2 is: it never plays twice. Played once, it is heard whole: its first line waits
   until the player is within 1000 of its speaker (GetDistance, as an overheard scene's first line waits). The first, heard on the player's first coming in, is
   Understone Keep's court (`DialogueMarkarthKeepIntroCourtScene`): an `arrive` box over the room's door (`enter`; every
-  door of the room that leads out lies inside it, `scenes check`) sets its stage 10, whose `play_scene` plays it; heard at whatever hour the player first comes in, every speaker whose day does not keep them in the
+  door of the room that leads out lies inside it, `scenes check`) sets its stage 10, whose `play_scene` plays it and whose end stops its quest (Stop Quest on End, as a town scene's),
+  so it holds its elder for no later hearing; heard at whatever hour the player first comes in, every speaker whose day does not keep them in the
   hall at every hour (its elder too) waits at its spot until it has played. Its last line sets stage 20, whose results are its outcome: things put into a
   container of the world (`put_item`, `take_from`: a valuable in the winner's locked chest at home; generic ops 68 to
   70) and a grudge (`set_number grudge.<loser>.<winner> 1`). A container a put or take changes never respawns, since a

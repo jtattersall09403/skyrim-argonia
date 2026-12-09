@@ -810,7 +810,14 @@ static class QuestFormRead
             // a town scene begins with its Actor Dialogue quest and stops it; its start stage's play_scene is that flag
             const Scene.Flag townFlags = Scene.Flag.BeginOnQuestStart | Scene.Flag.StopQuestOnEnd;
             var town = byEvent && sc.Flags == townFlags;
-            if (sid == sc.FormKey.ToString() || !town && sc.Flags is { } sf && sf != 0) throw No($"scene {sc.EditorID}: no form's scene, or flags {sc.Flags}");
+            var stops = !town && sc.Flags == Scene.Flag.StopQuestOnEnd;
+            if (sid == sc.FormKey.ToString() || !town && !stops && sc.Flags is { } sf && sf != 0) throw No($"scene {sc.EditorID}: no form's scene, or flags {sc.Flags}");
+            // a scene whose end stops its quest: every play_scene of it says so (stops)
+            if (stops)
+                foreach (var rr in stages.OfType<JsonObject>().SelectMany(x => ((JsonArray)x["results"]!).OfType<JsonObject>())
+                             .Concat(lines.OfType<JsonObject>().SelectMany(x => ((JsonArray)x["results"]!).OfType<JsonObject>()))
+                             .Where(x => (string?)x["do"] == "play_scene" && (string?)x["scene"] == sid))
+                    rr["stops"] = true;
             if (town)
             {
                 if (stages.OfType<JsonObject>().FirstOrDefault(x => (int)x["number"]! == start) is not { } ss) throw No($"scene {sid}: the start stage {start} is not a stage");
