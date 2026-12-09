@@ -17,7 +17,7 @@ def test_a_risky_change_asks_for_its_places_check_until_its_stamp_is_of_these_fi
     sh = lambda c: subprocess.run(["bash", "-c", c], cwd=r, check=True, capture_output=True)   # noqa: E731
     sh(f"git init -q -b main && git add -A && {G} commit -qm base && git checkout -qb lane")
     monkeypatch.setenv("ARGONIA_STATE", str(tmp_path / "state"))
-    monkeypatch.setattr(S, "files_hash", lambda p, root=S.ROOT, by_bytes=False: (r / "newworld/places/helstrom/spaces/exterior/refs.jsonl").read_text())
+    monkeypatch.setattr(S, "files_hash", lambda p, root=S.ROOT, by_bytes=False, raw_rows=False: (r / "newworld/places/helstrom/spaces/exterior/refs.jsonl").read_text())
     (r / "newworld/places/helstrom/notes.md").write_text("y\n")
     sh(f"git add -A && {G} commit -qm notes")
     assert S.check("main", r) == []                               # not a door, unit, land or people row
@@ -41,7 +41,7 @@ def test_a_red_already_on_main_never_stops_another_lane_and_its_own_red_does(tmp
     """2026-12-08: a helper's Helstrom batch could not land for crates LOOK121/122 in walk 7H4P and the Phitt
     entrances 6EZ5AP3A/4SFCW5B5 floating, red on main and owned by another lane."""
     monkeypatch.setenv("ARGONIA_STATE", str(tmp_path / "state"))
-    monkeypatch.setattr(S, "files_hash", lambda p, root=S.ROOT, by_bytes=False: "h1")
+    monkeypatch.setattr(S, "files_hash", lambda p, root=S.ROOT, by_bytes=False, raw_rows=False: "h1")
     lane, main = tmp_path / "lane", tmp_path / "main"
     for root, lines in ((lane / "out/places/shards", ["helstrom.LOOK121 stands in walk 7H4P", "helstrom.6EZ5AP3A floats 40 over"]),
                         (main, ["helstrom.LOOK121 stands in walk 7H4P", "helstrom.6EZ5AP3A floats 40 over"])):
@@ -55,3 +55,33 @@ def test_a_red_already_on_main_never_stops_another_lane_and_its_own_red_does(tmp
     assert S.write_if_only_main_reds(["helstrom"], lane, main) == 1
     assert "NEW red of this change: helstrom: doors: door helstrom.SAFE1" in capsys.readouterr().out
     assert not (tmp_path / "state/place-checked/helstrom.h1").exists()
+
+
+def test_the_stamp_stands_over_the_canonical_rewrite_and_a_rebase_that_touches_no_place_file(tmp_path, monkeypatch):
+    """hel-land51/52 ran ~15 minutes before the one-second refusal; the stamp must survive the lane check's own
+    canonical rewrite (rows reordered, keys reordered, a land row's vertices sorted) and anything outside the place."""
+    import json
+    import shutil
+    monkeypatch.setenv("ARGONIA_STATE", str(tmp_path / "state"))
+    root = tmp_path / "r"
+    src = Path(__file__).resolve().parents[2] / "newworld/places/outpost-m6-m66"
+    shutil.copytree(src, root / "newworld/places/outpost-m6-m66")
+    S.write(["outpost-m6-m66"], root)
+    f = root / "newworld/places/outpost-m6-m66/people.jsonl"
+    rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
+    f.write_text("".join(json.dumps(dict(reversed(list(r.items())))) + "\n" for r in reversed(rows)))   # keys and rows turned
+    land = root / "newworld/places/outpost-m6-m66/land.jsonl"
+    if land.exists():
+        lr = [json.loads(x) for x in land.read_text().splitlines() if x.strip()]
+        land.write_text("".join(json.dumps({**r, "verts": list(reversed(r.get("verts", [])))}) + "\n" for r in lr))
+    (root / "docs").mkdir()
+    (root / "docs/elsewhere.md").write_text("a rebase brought this in\n")             # outside the place
+    assert S.stamped("outpost-m6-m66", root)
+    f.write_text(f.read_text() + json.dumps({**rows[0], "id": "zz.new"}) + "\n")       # a real change: owed again
+    assert not S.stamped("outpost-m6-m66", root)
+
+
+def test_the_place_check_refusal_runs_first_in_the_lane_check():
+    gate = (Path(__file__).resolve().parents[1] / "land_gate.py").read_text()
+    main = gate[gate.index("def main("):]
+    assert main.index("place's own check run") < main.index('"no-assets guard"') < main.index("tests (")

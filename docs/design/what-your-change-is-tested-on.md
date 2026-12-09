@@ -38,7 +38,9 @@ checks on them, as part of the work, like a walk: `tooling/check_my_place.sh <pl
 tooling/job_guard.sh). It runs the very refresh the shared test runs for your change (it makes and checks again what your change made out of date) and prints the same table the game files are judged
 on after the change reaches main, one row a place, ok or its red checks. When the game files cannot be made from your
 files (a plugin write that fails, as on two rows with one form id), it fails at once with nothing checked and no stamp,
-never a table of older results. Your tree shares main's heavy caches by
+never a table of older results. Chain it as `tooling/check_my_place.sh <place> && make land GATE_BASE=origin/main`:
+a red row of your own change stamps nothing, and the lane check refuses an unstamped place first, in a second. Your
+tree shares main's heavy caches by
 itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5 minutes to check.
 
 ## A person, a household or a work stop

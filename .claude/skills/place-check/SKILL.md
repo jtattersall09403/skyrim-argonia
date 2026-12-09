@@ -135,7 +135,10 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
     built from identical files counts. Make the place and check it in your own worktree with `tooling/check_my_place.sh <place_id>`
     (under job_guard): it prints the table the game files are judged on, and every row must be ok. When the game
     files cannot be made from your files (a failed write, as when two rows share one form id), it says so, checks
-    nothing and stamps nothing: cure the build first, then run it again.
+    nothing and stamps nothing: cure the build first, then run it again. A red row of your own change ("NEW red of
+    this change") is mended before anything else, so the lane check follows only a green one: run them as
+    `tooling/check_my_place.sh <place_id> && make land GATE_BASE=origin/main`. The stamp is of the files in canonical
+    form, so the lane check's own reordering keeps it, and a rebase that brings in nothing of the place keeps it.
     The place goes to `place-people`.
 14. The walk in the game (`place-walk`), the place's tree laid by the bench: its faults come back here and are
     mended by the table below, each re-checked by a still from each stand it was judged from, until a walk is clean; after the deploy, one whole walk.

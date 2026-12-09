@@ -398,7 +398,13 @@ def main(argv=None) -> int:
         return 0
     paths = a.paths or changed(a.base)
     subprocess.run(["bash", str(REPO / "tooling/git_merge_setup.sh")], capture_output=True)   # every rebase merges by rows
-    ok = step("no-assets guard", ["python3", "tooling/guards/no_assets.py", "--tree"],
+    ok = True
+    if a.base and (REPO / "tooling/place_stamp.py").exists():
+        # first, in a second: a change to a place's doors, units, land or people lands only when its built check passed
+        # on these very files (by content, in canonical form), so a lane with its check owed learns it before anything long
+        ok = step("place's own check run", [_py(), "tooling/place_stamp.py", "check", a.base],
+                  "run tooling/check_my_place.sh <place> in this worktree (it stamps the files it passed on), then make land")
+    ok = ok and step("no-assets guard", ["python3", "tooling/guards/no_assets.py", "--tree"],
               "remove the game or mod file it names from the commit (git rm --cached <file>)")
     py = [p for p in paths if p.endswith(".py")]
     ruff = Path.home() / ".argonia" / "venv" / "bin" / "ruff"
@@ -428,10 +434,6 @@ def main(argv=None) -> int:
         ok = step("cards named", [_py(), "tooling/card_marks.py", "check", a.base],
                   "add to a commit message `Cures: <card>` for each card this change fixes, or `Open: <card> - <why>`; "
                   "then make land again")
-    if ok and a.base and (REPO / "tooling/place_stamp.py").exists():
-        # a change to a place's doors, units, land or people lands when its built check passed on these very files
-        ok = step("place's own check run", [_py(), "tooling/place_stamp.py", "check", a.base],
-                  "run tooling/check_my_place.sh <place> in this worktree (it stamps the files it passed on), then make land")
     if ok and (REPO / "tooling/every_place_stamp.py").exists():
         # a change to an input every place's built check stands on lands with those checks made again, or with the
         # input kept out of the stamp (a check-only table): else the shared test goes red on every place at once

@@ -30,7 +30,19 @@ def store() -> Path:
     return Path(os.environ.get("ARGONIA_STATE") or Path.home() / ".argonia" / "state") / "place-checked"
 
 
-def files_hash(place: str, root: Path = ROOT, by_bytes: bool = False) -> str:
+def canonical_row(line: str) -> str:
+    """A row as the canonical form has it (tools/places/edits.py canonical): its keys in order and a land row's
+    vertices sorted, so the lane check's own canonical rewrite of a place file is the same files to its stamp."""
+    try:
+        r = json.loads(line)
+    except ValueError:
+        return line.strip()
+    if isinstance(r, dict) and isinstance(r.get("verts"), list):
+        r = {**r, "verts": sorted(r["verts"], key=json.dumps)}
+    return json.dumps(r, sort_keys=True, separators=(",", ":"))
+
+
+def files_hash(place: str, root: Path = ROOT, by_bytes: bool = False, raw_rows: bool = False) -> str:
     """The place's checked files by content: a row file's rows in any order are the same files, so the lane check's
     putting them in canonical order (which moves no row) never voids a stamp. `by_bytes`: as stamps were first kept."""
     sys.path.insert(0, str(root))
@@ -40,13 +52,16 @@ def files_hash(place: str, root: Path = ROOT, by_bytes: bool = False) -> str:
     if not by_bytes:
         for rel in files:
             if rel.endswith(".jsonl") and (pdir / rel).is_file():
-                rows = sorted(ln.strip() for ln in (pdir / rel).read_text(encoding="utf-8").splitlines() if ln.strip())
+                lines = [ln for ln in (pdir / rel).read_text(encoding="utf-8").splitlines() if ln.strip()]
+                rows = sorted(ln.strip() if raw_rows else canonical_row(ln) for ln in lines)
                 files[rel] = hashlib.sha256("\n".join(rows).encode()).hexdigest()
     return hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()[:20]
 
 
 def stamped(place: str, root: Path = ROOT) -> bool:
-    return any((store() / f"{place}.{files_hash(place, root, b)}").exists() for b in (False, True))
+    # the canonical form first; then the stamps written before it (rows as written, or the files' bytes)
+    return any((store() / f"{place}.{files_hash(place, root, **k)}").exists()
+               for k in ({}, {"raw_rows": True}, {"by_bytes": True}))
 
 
 def write(places: list[str], root: Path = ROOT) -> None:
