@@ -1,21 +1,70 @@
 ---
 name: place-npcs
-description: A person of a place who works in the game - the actor base taken from the source with what is kept and dropped (looks and voice kept; source factions, packages, AI, essential and protected flags and short names dropped), one spot of their own on the source's furniture, beds and households, the day's packages and their hours, the ways between stops, how many people and how much of their day is indoors, each service-giver whole (a trader's vendor faction, hours, chest and list, a trainer, an innkeeper's rented bed, a travel operator), the shop's day (its door opened by its keeper's work, shut by its Lock List), and the read-back of each from the built plugin and in the game. Use when a place's people, beds, routines, services or shops are made, judged or changed, and when a person reads wrong in the game; who each person is belongs to place-people, what they sell to place-stock, what they say to talk-write, a quest's own behaviour of a person to quest-write, the law and the guards' duty to place-law.
+description: A person of a place, any person (a child, an elder at home, a guard, a beggar, a bandit, a trader, a quest person), made whole - the map of every part of one in order with the skill, tool and check that own it (who they are, the base, face and body, voice and the shared lines they speak, clothes and gear, what they carry and own, bed, day and spots, a service, talk, law, quest hooks), and the parts this skill owns itself: the actor base taken from the source with what is kept and dropped, one spot of their own on the source's furniture, beds and households, the day's packages and hours, each service-giver whole (a trader's vendor faction, hours, chest and list, a trainer, an innkeeper's rented bed, a travel operator), the shop's day, and the read-back of each. Open it first for any person made, judged or changed, and when a person reads wrong in the game.
 ---
 
-# A person who works in the game
+# A person of a place
 
-Step 7 of the place path ([place-system](../place-system/SKILL.md)). Stages: `people`, `stations` (the worker's
-stop). Who each person is (name, household's story, trade, wealth) is `place-people`; what a trader sells and what
-each person holds is `place-stock`; what they say is `talk-write`; a quest's own use of a person (speaking first, a
-held captive, a scene and its speakers) is `quest-write` and [blocks](../../../docs/design/blocks.md); the town's
-law, its sentence and the guards' duty are `place-law`. The draft gives placeholder names.
+Step 7 of the place path ([place-system](../place-system/SKILL.md)), entered for every person of a place, whatever
+their kind: a worker, a child, an elder at home, a guard, a beggar, a bandit, a quest person. A person is made in the
+order below; each part is owned by one skill, and its check is the read-back that says it holds. This skill owns
+parts 2 and 7 to 8 itself; the draft gives placeholder names until part 1 is done.
+
+| # | Part | Skill and section | Tool | Check (read-back) |
+|---|---|---|---|---|
+| 1 | Who they are: household, trade, wealth band, name, backstory, sheet | `place-people`, steps 1 to 6 | the people source (`people.jsonl`) | `place-people` step 7; the build's `people` check (names) |
+| 2 | The base: the source actor, what it keeps (looks, voice) and drops (factions, packages, AI, essential, protected, short name); hostile or calm | this skill, The base | `draft people`; the place build | the build's `people` check (`name_problems`: unkillable, another short name, a source faction) |
+| 3 | Face and body | `place-people`, Face and body | `tools/places/looks.py`; the FaceGen bake | `faces` (`near_face`) |
+| 4 | Voice and the shared lines they speak (barks) | `place-people`, Voice and the shared lines they speak | `tools/places/voices.py` | the draft check (voice shares); `check people` (no voice); questcheck's vanilla-talk (leaks) |
+| 5 | Clothes and gear | `place-stock`, 4 (Materials) and 5 (People's possessions); a guard's issue | the stock source; the worn-mesh audit | `faces` (`same_dress`, `hidden_face`); `wornmesh` |
+| 6 | What they carry and own | `place-stock`, 5 (People's possessions, Containers' contents) | the stock source | the build's `stock` check |
+| 7 | Bed, day and spots | this skill, On the source's own furniture to A day of one's own | `draft people`; `tools.places.life` | `life check`; `draft check`; the build's `people` check |
+| 8 | A service, if they give one; a shop's day | this skill, A service-giver whole, The shop's day | the place build's services | the build's `services` and `doors` checks; the walk opens each trade |
+| 9 | Talk: greetings, their own lines, the Services answer | `talk-write`; `dialogue-write` | the talk plugin | `talk_check --place` |
+| 10 | The law, for a guard or a person of the watch | `place-law` | `draft jail` | the build's `jail` check |
+| 11 | A quest's use of them: speaking first, held, a scene, a death | `quest-write`; [blocks](../../../docs/design/blocks.md) | the quest form | the form check; the quest's walk |
+
 A captive a quest holds at the place is the place's only as far as her cage: the cage door and its lock are rows of
 the place's own files, never set only by a quest's override (quest-write, A captive).
 
 Every promise-list row shown by a `schedule` (a person at a stall, on a watch, asleep at an hour a quest sends
 the player) is delivered here: the person's routine puts them there at that hour, and the row turns `built` naming
 the person.
+
+## The base: what comes from the source, what is dropped
+
+Bases come from the source's own actors. Where the source's people are not the place's, name in
+`draft.people_from` the sources whose actors are (`["bmv.helstrom"]` for Argonians). A source with no person to build
+on takes Black Marsh's own. The build's `levelled` and `people` checks and `draft check` fail a person built on a
+beast, a levelled character or a template that is no fitting base.
+
+A place the record calls hostile (`place_danger` disposition `hostile`: a bandit camp, a raiders' or a cult's
+ground) attacks the player as Skyrim's bandit camps do: every one of its people (its guards, its raiders, and the
+camp's weaker members, each armed as who they are, the lowest tier) carries `"aggression": "aggressive"`, which the build writes as Skyrim's bandits are made
+(EncBandit00Template): VeryAggressive and Foolhardy, no crime faction, no guard's factions, and in the place's town
+faction, made Ally to itself as BanditFaction is; every other person of the place and every quest person the quest
+form places there share it, so the band never turns on its own camp. Never a faction set against
+the player: Skyrim's BanditFaction has no relation to the player at all, and a VeryAggressive actor attacks the
+neutral; an Aggressive one attacks only enemies and leaves a stranger be, and a crime faction's member keeps the peace
+with a player who owes it nothing. Only a captive, a quest person, stays calm; nobody of a hostile place is spoken to,
+traded with or walked up to, and no walk checks talk there. The test `test_hostile_places` fails a hostile place whose
+guards are not set, the `people` check fails a hostile person built otherwise, and `talk_check --place` fails a
+person of the place who serves, greets or does not fight, and any talk check recorded there.
+
+A person's base carries only its looks and voice from the source actor: the build gives every person our factions,
+packages and scripts, their own AI data (no template's), and everyone not set `"aggressive"` is Unaggressive with no
+aggro radius, as every resident and guard of Skyrim.esm is; a monster mod's soldier taken for a farmer stays calm.
+The `people` check fails a person the record does not make hostile who is built otherwise, or who keeps a faction
+of the mod their base came from. Nobody is essential or protected: the build drops the source base's flags and its
+short name unless that ends the person's name, and the `people` check fails a person built unkillable or speaking
+under another short name, so every death a quest reads can happen and every subtitle shows the person's own name.
+
+
+### Spells people cast
+
+A person whose trade the culture's `people_cast` names in `newworld/sources/magic/magic.json` (healers, guards,
+grave-singers, wardens, pilots) carries those spells on their actor base, never levelled; a spell seller casts from
+their own sheet. Hostile people get theirs by the SPID file, not here.
 
 ## On the source's own furniture
 
@@ -241,41 +290,6 @@ Buildings are worth entering because people work and live in them. Skyrim's meas
   at their table in the post), or a stated reason in the plan: a `draft.plan.indoors.buildings` row
   `{space, holds: store | shrine | quest, why}`. `python -m tools.places spacing <place_id>` (`place-check`) reports
   the place's shares against these numbers and names each empty building.
-
-## The base: what comes from the source, what is dropped
-
-Bases come from the source's own actors. Where the source's people are not the place's, name in
-`draft.people_from` the sources whose actors are (`["bmv.helstrom"]` for Argonians). A source with no person to build
-on takes Black Marsh's own. The build's `levelled` and `people` checks and `draft check` fail a person built on a
-beast, a levelled character or a template that is no fitting base.
-
-A place the record calls hostile (`place_danger` disposition `hostile`: a bandit camp, a raiders' or a cult's
-ground) attacks the player as Skyrim's bandit camps do: every one of its people (its guards, its raiders, and the
-camp's weaker members, each armed as who they are, the lowest tier) carries `"aggression": "aggressive"`, which the build writes as Skyrim's bandits are made
-(EncBandit00Template): VeryAggressive and Foolhardy, no crime faction, no guard's factions, and in the place's town
-faction, made Ally to itself as BanditFaction is; every other person of the place and every quest person the quest
-form places there share it, so the band never turns on its own camp. Never a faction set against
-the player: Skyrim's BanditFaction has no relation to the player at all, and a VeryAggressive actor attacks the
-neutral; an Aggressive one attacks only enemies and leaves a stranger be, and a crime faction's member keeps the peace
-with a player who owes it nothing. Only a captive, a quest person, stays calm; nobody of a hostile place is spoken to,
-traded with or walked up to, and no walk checks talk there. The test `test_hostile_places` fails a hostile place whose
-guards are not set, the `people` check fails a hostile person built otherwise, and `talk_check --place` fails a
-person of the place who serves, greets or does not fight, and any talk check recorded there.
-
-A person's base carries only its looks and voice from the source actor: the build gives every person our factions,
-packages and scripts, their own AI data (no template's), and everyone not set `"aggressive"` is Unaggressive with no
-aggro radius, as every resident and guard of Skyrim.esm is; a monster mod's soldier taken for a farmer stays calm.
-The `people` check fails a person the record does not make hostile who is built otherwise, or who keeps a faction
-of the mod their base came from. Nobody is essential or protected: the build drops the source base's flags and its
-short name unless that ends the person's name, and the `people` check fails a person built unkillable or speaking
-under another short name, so every death a quest reads can happen and every subtitle shows the person's own name.
-
-
-### Spells people cast
-
-A person whose trade the culture's `people_cast` names in `newworld/sources/magic/magic.json` (healers, guards,
-grave-singers, wardens, pilots) carries those spells on their actor base, never levelled; a spell seller casts from
-their own sheet. Hostile people get theirs by the SPID file, not here.
 
 ## Checked by
 

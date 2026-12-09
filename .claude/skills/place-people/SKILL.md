@@ -287,9 +287,9 @@ the place's culture unless the backstory makes the person an outsider. `level` s
 A name, note or reason at the tier `OWNER_STATED` is the owner's own words, written in the studio. Never change or
 remove it. Build the rest of the person round it.
 
-## Looks and voices
+## Face and body
 
-People of one place look and sound like different people, as a Skyrim village's do:
+People of one place look like different people, as a Skyrim village's do:
 
 - No two people of a place look alike, guards included. Every person with a row in the people source gets a face of
   their own (`looks.py` `person_look`: crest or horns, eyes, skin tone, markings, the eighteen face morphs, nose, eyes
@@ -306,6 +306,12 @@ People of one place look and sound like different people, as a Skyrim village's 
   race, sex and kind last; past that (a city), the least-used source, never the same one for two people of one
   household or one spot. A person whose source changes needs their face baked again (the build's FaceGen job on the
   play machine, laid by the final deploy).
+## Voice and the shared lines they speak
+
+People of one place sound like different people. A voice type is a person's barks as well as their voice: Skyrim's
+shared lines (greetings in passing, idles, combat and crime calls) belong to the voice type, so the voices dealt
+here are what a place's people say to a passer-by.
+
 - Every person's voice is dealt across the place by `tools/places/voices.py`, from vanilla voice types that carry the
   full set of shared lines and read as neutral; the build writes it (`voice_type`). For an Argonian:
   - each row first gets an age band (`python -m tools.places.voices age <place>` writes `age_band` and
@@ -329,8 +335,11 @@ People of one place look and sound like different people, as a Skyrim village's 
   voices, MaleEvenToned). A row's own `voice` and an innkeeper's rent list stand. The draft check fails a place where
   one voice serves more than 35% of its Argonians of a sex (four or more) or a household of three shares one voice;
   `check people` fails a built person with no voice.
-- No two people of a place wear the same clothes, and headgear that hides the crest and horns is on at most half of
-  them (`place-stock`; `faces` reports `same_dress` and `hidden_face`).
+- Skyrim's lines written for a kind of person or place (a faction, a race, a hold, a location) reach ours only where
+  that kind is kept as ours (a trade's, a bandit's, a race's own lines: `tools/ArgoniaPlugin/vanilla_talk_accepted.json`);
+  every other such line reaching a person of ours is a leak, and questcheck's vanilla-talk check
+  (`ArgoniaPlugin vanillatalk`) fails it. A voice is chosen from those that carry the full shared set, so no person is
+  silent in passing.
 
 ## 7. Check, review and hand on
 
