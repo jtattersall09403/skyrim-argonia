@@ -850,3 +850,6 @@
 {"t": "pass", "at": 1796648627.04, "edge": "end", "what": "machine turn: settings page, outposts' in-game lists", "pass": "p1796646142"}
 {"t": "pass", "at": 1796729908.73, "edge": "start", "what": "set: open fault rows, owed rows, swarm and calm life (logged at the set's close; work ran 08:40-11:45 UTC without an open pass)", "id": "p1796729908", "tree": "/home/ubuntu/skyrim-argonia/.claude/worktrees/pg-proof3", "branch": "lane/pg-proof3"}
 {"t": "pass", "at": 1796729908.86, "edge": "end", "what": "set: open fault rows, owed rows, swarm and calm life (logged at the set's close; work ran 08:40-11:45 UTC without an open pass)", "pass": "p1796729908"}
+{"t": "pass", "at": 1796843977.74, "edge": "start", "what": "film-inspect read of 2026-12-09: weigh and fix", "id": "p1796843977", "tree": "/home/ubuntu/wt-film", "branch": "film-fixes"}
+{"t": "phase", "at": 1796843977.9, "name": "walk loop: film-inspect items", "note": "", "pass": "p1796843977"}
+{"t": "pass", "at": 1796845599.62, "edge": "end", "what": "film-inspect read of 2026-12-09: weigh and fix", "pass": "p1796843977"}

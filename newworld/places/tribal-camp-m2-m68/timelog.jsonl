@@ -1024,3 +1024,6 @@
 {"t": "cmd", "place": "tribal-camp-m2-m68", "verb": "look", "sub": "at", "kind": "looking", "start": 1796831188.13, "end": 1796831214.97, "secs": 26.8, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796829448", "args": "tribal-camp-m2-m68 at LOOK013PLACE --stand-report --distance 1.5 --size 800x450 --no-grass --once", "counts": {}}
 {"t": "cmd", "place": "tribal-camp-m2-m68", "verb": "look", "sub": "at", "kind": "looking", "start": 1796831215.29, "end": 1796831242.25, "secs": 27.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796829448", "args": "tribal-camp-m2-m68 at LOOK024PLACE --stand-report --distance 1.5 --size 800x450 --no-grass --once", "counts": {}}
 {"t": "pass", "at": 1796831356.38, "edge": "end", "what": "root-turn recheck: rows we placed of the 22 models the old studio turned", "pass": "p1796829448"}
+{"t": "pass", "at": 1796843977.52, "edge": "start", "what": "film-inspect read of 2026-12-09: weigh and fix", "id": "p1796843977", "tree": "/home/ubuntu/wt-film", "branch": "film-fixes"}
+{"t": "phase", "at": 1796843977.62, "name": "walk loop: film-inspect items", "note": "", "pass": "p1796843977"}
+{"t": "pass", "at": 1796845599.48, "edge": "end", "what": "film-inspect read of 2026-12-09: weigh and fix", "pass": "p1796843977"}
