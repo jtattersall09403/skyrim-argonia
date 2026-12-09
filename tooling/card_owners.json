@@ -1,0 +1,12 @@
+[
+ {"id": "^quest:", "owner": "the quest agent"},
+ {"id": "^talk:", "owner": "the dialogue agent"},
+ {"id": "^fault:(?P<place>[^:]+):", "owner": "the {place} place agent"},
+ {"id": "^ask:helstrom-", "owner": "the Helstrom place agent"},
+ {"id": "^ask:", "category": "quest", "owner": "the quest agent"},
+ {"id": "^ask:", "category": "dialogue", "owner": "the dialogue agent"},
+ {"id": "^ask:", "category": "tools", "owner": "the process lane"},
+ {"id": "^item:", "category": "tools", "owner": "the process lane"},
+ {"id": "^item:", "category": "quest", "owner": "the quest agent"},
+ {"id": "^item:", "category": "dialogue", "owner": "the dialogue agent"}
+]

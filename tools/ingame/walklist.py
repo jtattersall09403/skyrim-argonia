@@ -190,18 +190,15 @@ def gather(now: float | None = None, P=None) -> dict:
     next update, being fixed."""
     P = P or projection()
     now = now or time.time()
-    d = P.board_data(now)
+    d = P.state(now)   # the page's one state: the same cards, columns and walk the owner sees
     pile = P.load_pile(P.ROOT)
     steps = P.cards_of(P.pile_items(P.ROOT, pile, now))
     names = place_names()
-    om = getattr(P, "ON_MACHINE", None)
-    held = lambda c: c["state"] == "checking" or (c["state"] == "queued" and om and c.get("line") == om)   # noqa: E731
-    on = [c for c in d["board"] if held(c)]
-    return {"cards": order([describe(c, steps.get(c["id"], []), names) for c in on]),
-            "waiting": [c["id"] for c in d["board"] if c["state"] == "queued" and not held(c)],
-            "fixing": [c["id"] for c in d["board"] if c["state"] in ("not started", "doing")
-                       and not c["id"].startswith("last:")],
-            "recording": d["checking"].get("walk")}
+    col = lambda k: [c for c in d["cards"] if c["column"] == k]   # noqa: E731
+    return {"cards": order([describe(c, steps.get(c["id"], []), names) for c in col("checking") + col("on_machine")]),
+            "waiting": [c["id"] for c in col("waiting_update")],
+            "fixing": [c["id"] for c in col("not_started") + col("fixing")],
+            "recording": d["walk"].get("session"), "live": d["walk"]["live"]}
 
 
 def text(g: dict) -> str:

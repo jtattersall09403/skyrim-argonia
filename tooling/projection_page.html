@@ -74,7 +74,7 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 <h2>Progress</h2>
 <p class="lede">Only work that our agents do and check for you is counted. New work turns up while work is finished; the finish is where the two lines meet, and the bars there show the range.</p>
 <div class="fig" id="f1"><svg></svg><div class="tip"></div></div>
-<div class="key"><span><i style="border-color:var(--grey)"></i>Work known</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Done and seen in the game</span><span><i style="border-color:var(--fix);border-top-style:dashed"></i>Done, plus those waiting for their check in the game</span><span><i style="border-color:var(--red);border-top-style:dotted;border-top-width:3px"></i>Done, carried forward</span><span><i style="border-color:var(--grey);border-top-style:dashed"></i>Work known, carried forward</span><span><b style="color:var(--grey)">&#9679;</b> The finish if no new work turned up</span></div>
+<div class="key"><span><i style="border-color:var(--grey)"></i>Work known</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Done and seen in the game</span><span><i style="border-color:var(--fix);border-top-style:dashed"></i>Done, plus those fixed and not yet seen in the game</span><span><i style="border-color:var(--red);border-top-style:dotted;border-top-width:3px"></i>Done, carried forward</span><span><i style="border-color:var(--grey);border-top-style:dashed"></i>Work known, carried forward</span><span><b style="color:var(--grey)">&#9679;</b> The finish if no new work turned up</span></div>
 <p class="lede" id="catnote"></p>
 <p class="small" id="churn"></p>
 <ul class="ev" id="ev"></ul>
@@ -82,8 +82,10 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 <section class="band">
 <h2 id="bhead">Every piece of work</h2>
 <p class="now" id="bnow"></p>
-<p class="lede">Each card is one piece of work. It moves from not started to being worked on when an agent takes it, to waiting for its walk once its fix is made (on the play machine already, or for its next update), to being checked only while an agent on the play machine looks at it, and to done when the agent has seen it right in the game. A fix that did not hold goes back, marked reopened.</p>
+<p class="lede">Each card is one piece of work, in one column only. Not started: no agent has it. Being fixed: an agent has it, named on the card. Fixed, waiting for the next update: the fix is made and goes onto the play machine with its next update. On the play machine, waiting for its check: an agent will look at it in the game. Being checked in the game now: the card in the agent's hands. Done: seen right in the game, or closed on your word.</p>
 <div class="board" id="board"></div>
+<p class="lede" style="margin-top:18px">These come once, after every card above is done; they are not counted above.</p>
+<div class="board" id="last"></div>
 </section>
 <section class="band">
 <h2>Is the estimate coming down as it should?</h2>
@@ -121,15 +123,20 @@ async function saveFilm(b){const say=t=>{b.nextElementSibling.textContent=t};con
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-film]");if(b)saveFilm(b)});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const CATS=D.categories||[],BY=bu.by_cat||{},sumAll=Math.max(bu.parts['place loop'],bu.parts.items+(bu.parts.pile||0))+bu.parts.tail;
-let cat='all',CV=D.curve,sum=sumAll,last=D.curve[D.curve.length-1],cal=D.calibrated;
+// the one state (board.json beside the page, made at every change; the copy inside the page until it is read): every
+// number, the headline, the cards and the chart's newest point come from it
+let LB=D.state;
 const Z={scope:0,done:0,fixed:0};
+const pointOf=c=>{if(c==='all')return LB.point;const C=LB.cards.filter(k=>k.category===c);return {t:LB.as_of,scope:C.length,done:C.filter(k=>k.column==='done').length,fixed:C.filter(k=>['waiting_update','on_machine','checking'].includes(k.column)).length}};
+const withNow=cv=>{const p=pointOf(cat);return cv.filter(k=>T(k.t)<T(p.t)).concat([p])};
+let cat='all',CV=withNow(D.curve),sum=sumAll,last=CV[CV.length-1],cal=D.calibrated;
 function setCat(c){cat=CATS.some(k=>k.id===c)?c:'all';
- if(cat==='all'){CV=D.curve;sum=sumAll;cal=D.calibrated}
- else{CV=D.curve.map(k=>({t:k.t,...((k.by||{})[cat]||Z)}));sum=(BY[cat]||{}).hours||0;const sc=v=>v==null?null:v*sum/sumAll;cal={...D.calibrated,p5:sc(D.calibrated.p5),p25:sc(D.calibrated.p25),p50:sc(D.calibrated.p50),p75:sc(D.calibrated.p75),p95:sc(D.calibrated.p95)}}
+ if(cat==='all'){CV=withNow(D.curve);sum=sumAll;cal=D.calibrated}
+ else{CV=withNow(D.curve.map(k=>({t:k.t,...((k.by||{})[cat]||Z)})));sum=(BY[cat]||{}).hours||0;const sc=v=>v==null?null:v*sum/sumAll;cal={...D.calibrated,p5:sc(D.calibrated.p5),p25:sc(D.calibrated.p25),p50:sc(D.calibrated.p50),p75:sc(D.calibrated.p75),p95:sc(D.calibrated.p95)}}
  last=CV[CV.length-1]}
 const obsLine=o=>{const d=o.change_h,h=o.hours.toFixed(1),mv=d>0.5?`has risen ${Math.abs(d).toFixed(0)} h`:d<-0.5?`has fallen ${Math.abs(d).toFixed(0)} h`:'has not moved';return `The estimate ${mv} in ${h} h; on track it would have fallen ${h} h.`};
 let nf,f50,f25,f75,f5,f95;function tiles(){nf=cal.p50==null||sum<=0;f50=now+cal.p50*H,f25=now+cal.p25*H,f75=now+cal.p75*H,f5=now+cal.p5*H,f95=cal.p95==null?null:now+cal.p95*H;
-$('asof').textContent='Measured from the logs at '+fmtD(now,1)+'. Hours are clock hours.';
+$('asof').textContent='Time left reckoned at '+fmtD(now,1)+'; the cards and the newest point of the chart as of '+fmtD(T(LB.as_of),1)+'. Hours are clock hours.';
 $('spent').innerHTML=Math.round(D.spent_h)+'<small> h</small>';$('spentp').textContent='since '+fmtD(start,1);
 if(nf){$('left').innerHTML='no finish';$('leftp').textContent=Math.round(sum)+' h of known work in the logs, but at the rate so far work is being found faster than it is done';
 $('fin').textContent='none yet';$('finp').textContent='a finish date appears once the estimate starts coming down'}
@@ -156,7 +163,7 @@ function chart1(){
  g+=`<line x1="${x(now)}" x2="${x(fFlat)}" y1="${y(last.scope)}" y2="${y(last.scope)}" stroke="var(--grey)" stroke-dasharray="1 4"/><circle cx="${x(fFlat)}" cy="${y(last.scope)}" r="4" fill="var(--grey)"/><text x="${x(fFlat)-8}" y="${y(last.scope)+(W<520?20:-8)}" text-anchor="end">if no new work turned up: ${fmtS(fFlat)}, ${p2(new Date(fFlat).getUTCHours())}:00</text>`;
  g+=`<line x1="${x(now)}" x2="${x(now)}" y1="${m.t}" y2="${base}" stroke="var(--ink)"/><text class="lab" x="${x(now)-6}" y="${m.t+10}" text-anchor="end">now</text>`;
  const lx=x(now)-8,lab=(v,txt,dy)=>`<text x="${lx}" y="${y(v)+4+dy}" text-anchor="end" class="lab">${txt}</text>`;
- g+=lab(last.scope,last.scope+' known',-10)+lab(last.done+last.fixed,(last.fixed)+' waiting for their check',-8)+lab(last.done,last.done+' done',-8);
+ g+=lab(last.scope,last.scope+' known',-10)+lab(last.done+last.fixed,(last.fixed)+' fixed, not yet seen in the game',-8)+lab(last.done,last.done+' done',-8);
  // the range on the time axis, at the meeting level
  const yb=y(M);
  if(!nf){g+=`<line x1="${x(f5)}" x2="${x(f95==null?xmax:f95)}" y1="${yb}" y2="${yb}" stroke="var(--red)" stroke-width="2"/>`;
@@ -173,7 +180,7 @@ function chart1(){
  g+=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${base-m.t}" fill="transparent" id="h1"/>`;s.innerHTML=g;
  const h=s.querySelector('#h1');h.onpointermove=ev=>{const r=s.getBoundingClientRect(),px=ev.clientX-r.left,t=start+(px-m.l)/(W-m.l-m.r)*(xmax-start);
   if(t>now)return tp.show(px,ev.clientY-r.top,fmtD(t)+'<br>projection');let c=CV[0];for(const k of CV)if(T(k.t)<=t)c=k;
-  tp.show(px,ev.clientY-r.top,`${fmtD(T(c.t))}<br>known ${c.scope}, done ${c.done}, waiting for their check ${c.fixed}`)};h.onpointerleave=tp.hide;
+  tp.show(px,ev.clientY-r.top,`${fmtD(T(c.t))}<br>known ${c.scope}, done ${c.done}, fixed and not yet seen in the game ${c.fixed}`)};h.onpointerleave=tp.hide;
 }
 function chart2(){
  const fig=$('f2'),s=fig.querySelector('svg'),W=fig.clientWidth,Hh=fig.clientHeight,m={l:44,r:W<520?12:40,t:18,b:30},tp=tipper(fig);
@@ -223,22 +230,18 @@ function pileTable(){
  const un=P.filter(i=>!i.done&&IH[i.id]&&IH[i.id][0]==null);
  $('pile').innerHTML=smp+(un.length?`<p class="lede">Not yet estimated, because no like work has been measured: ${un.map(i=>esc(i.what)).join('; ')}.</p>`:'')+(P.length?`<h2 style="margin-top:18px">Each piece of work</h2><table><thead><tr><th>Work</th><th>State</th><th style="text-align:right">Hours</th></tr></thead><tbody>${P.map(i=>{const h=IH[i.id];return `<tr><td>${esc(i.what)}${h&&h[1]?`<br><small style="color:var(--mute)">${esc(h[1])}</small>`:''}</td><td>${i.done?'done '+esc(fmtS(T(i.done))):'open'}</td><td class="n">${h&&h[0]!=null?h[0].toFixed(1):'&ndash;'}</td></tr>`}).join('')}</tbody></table>`:'');
 }
-const COLS=[['not started','Not started','ns',8],['doing','Doing','dg',8],['queued','Waiting for its walk in the game','qd',8],['checking','Being checked in the game now','ck',8],['done','Done','dn',4]],OPEN={};
-// the board's own data: board.json beside the page, made again whenever a card or the play machine moves; read at
-// load and every minute, the newest wins over the copy inside the page
-let LB={as_of:D.now,board:D.board||[],checking:D.checking||{}};
-async function live(){try{const r=await fetch('board.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.as_of&&T(j.as_of)>=T(LB.as_of)){LB=j;boardView()}}catch(e){}}
+const CLS={not_started:'ns',fixing:'dg',waiting_update:'qd',on_machine:'qd',checking:'ck',done:'dn'},OPEN={};
+async function live(){try{const r=await fetch('board.json',{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.as_of&&j.columns&&T(j.as_of)>=T(LB.as_of)){LB=j;setCat(cat);tiles();draw();boardView()}}catch(e){}}
 const hm=t=>{const d=new Date(t);return p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())+' UTC'};
 function boardView(){
- const B=(LB.board||[]).filter(c=>cat==='all'||c.category===cat),soon=c=>c.state==='queued'&&/^on the play machine/.test(c.line),n=k=>B.filter(c=>c.state===k&&!soon(c)).length;
- $('bhead').textContent=`${n('not started')} not started, ${n('doing')} being worked on, ${n('queued')} fixed and waiting for the play machine's next update, ${B.filter(soon).length} already on the play machine and waiting for their walk, ${n('checking')} being checked in the game now`;
- const CK=LB.checking||{};
- $('bnow').textContent=`As of ${hm(T(LB.as_of))}: `+(CK.walk?`one session on the play machine is checking every card whose fix is on it${CK.since?', since '+hm(T(CK.since)):''}; now at ${CK.subject||CK.walk}.`:CK.updating_since?`the play machine is being updated with the newest checked game files, since ${hm(T(CK.updating_since))}. Next: ${CK.next||'no card waits on the play machine'}.`:`nobody is on the play machine. Next: ${CK.next||'no card waits on the play machine'}.`);
- const ckNone=CK.walk?'The session on the play machine has checked every card on it.':'No card waits on the play machine: their fixes come with its next full update.';
- $('board').innerHTML=COLS.map(([k,lab,cls,show])=>{const C=B.filter(c=>c.state===k),all=OPEN[k],vis=all?C:C.slice(0,show);
-  const card=c=>`<li class="card">${c.reopened?'<span class="re">reopened</span>':''}<div class="t" title="${esc(c.full||c.title)}">${esc(c.title)}</div>${c.where?`<div class="w">${esc(c.where)}</div>`:''}<div class="l">${esc(c.line)}${c.state==='done'&&c.at?' &middot; '+esc(fmtS(T(c.at))):''}</div></li>`;
-  return `<div class="col ${cls}"><h3><span>${lab}</span><b>${C.length}</b></h3><ul class="cards">${vis.map(card).join('')||`<li class="none">${k==='checking'?ckNone:'None.'}</li>`}</ul>${C.length>show?`<button type="button" class="more" data-col="${k}" aria-expanded="${!!all}">${all?'Show fewer':'Show all '+C.length}</button>`:''}</div>`}).join('')}
-$('board').addEventListener('click',e=>{const b=e.target.closest('button[data-col]');if(b){OPEN[b.dataset.col]=!OPEN[b.dataset.col];boardView()}});
+ const B=LB.cards.filter(c=>cat==='all'||c.category===cat);
+ $('bhead').textContent=cat==='all'?LB.headline.split('. ')[0]+'.':LB.columns.map(k=>`${B.filter(c=>c.column===k.key).length} ${k.label.toLowerCase()}`).join(', ')+'.';
+ $('bnow').textContent=`As of ${hm(T(LB.as_of))}: ${LB.walk.sentence}`;
+ const card=c=>`<li class="card">${c.reopened?'<span class="re">reopened</span>':''}<div class="t" title="${esc(c.full||c.title)}">${esc(c.title)}</div>${c.where?`<div class="w">${esc(c.where)}</div>`:''}<div class="l">${esc(c.line)}${c.column==='done'&&c.at?' &middot; '+esc(fmtS(T(c.at))):''}</div></li>`;
+ const col=(k,lab,C,show)=>{const all=OPEN[k],vis=all?C:C.slice(0,show);return `<div class="col ${CLS[k]||'ns'}"><h3><span>${lab}</span><b>${C.length}</b></h3><ul class="cards">${vis.map(card).join('')||`<li class="none">${k==='checking'&&LB.walk.live?esc(LB.walk.sentence):'None.'}</li>`}</ul>${C.length>show?`<button type="button" class="more" data-col="${k}" aria-expanded="${!!all}">${all?'Show fewer':'Show all '+C.length}</button>`:''}</div>`};
+ $('board').innerHTML=LB.columns.map(k=>col(k.key,k.label,B.filter(c=>c.column===k.key),k.key==='done'?4:8)).join('');
+ $('last').innerHTML=col('last','The last steps of the whole job',LB.last_steps,8)}
+['board','last'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-col]');if(b){OPEN[b.dataset.col]=!OPEN[b.dataset.col];boardView()}}));
 function stills(){
  const S=D.stills;if(!S||!S.places.length)return;$('stills').hidden=false;
  const fig=(x,cls='')=>`<figure class="shot ${cls}"><button data-src="${esc(x.file)}" data-cap="${esc(x.caption)}" aria-label="See this still large"><img src="${esc(x.file)}" width="${x.w}" height="${x.h}" loading="lazy" alt="${esc(x.caption)}"></button><figcaption>${esc(x.caption)}</figcaption></figure>`;

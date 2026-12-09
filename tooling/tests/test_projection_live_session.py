@@ -30,8 +30,8 @@ def test_a_live_session_gives_exactly_its_counts():
     assert "still floating" in out["fault:p:F3"]["line"] and out["fault:p:F5"]["line"] == ON
     assert out["fault:p:F10"]["state"] == "done"           # closed on the owner's word: the ledger stands
     assert out["fault:p:F7"]["state"] == "queued"          # on the machine, not in this session's record
-    h = P.headline(list(out.values()))
-    assert "1 being checked in the game now" in h and "1 being worked on" in h
+    n = P.counts([{**c, "column": P.column(c)} for c in out.values()])
+    assert n["checking"] == 1 and n["fixing"] == 1
 
 
 def test_outside_a_live_session_the_board_is_the_ledgers_alone():

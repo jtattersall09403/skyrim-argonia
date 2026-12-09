@@ -1020,62 +1020,105 @@ def machine_holds(machine: dict | None, repo: Path = ROOT):
     return test
 
 
-def checking_now(stills: Path = STILLS, waiting: list[str] | None = None, updating: Path | None = None) -> dict:
-    """The play machine's present turn. One session checks every card whose fix is on the play machine
-    (tools/ingame/walklist.py): while its film records (tools/ingame/walkfilm.py writes the session's id to
-    walkfilm/current) those cards are being checked now, and the subject is the place or quest of its latest chapter;
-    with nothing recording, they are the cards about to be checked, and whether the machine is being updated
-    (tooling/update_play_machine.sh)."""
-    waiting = list(waiting or [])
-    updating = updating or PLAY_UPDATING
-    upd = updating.stat().st_mtime if updating.exists() else None
-    cur = stills / "walkfilm" / "current"
-    walk = cur.read_text().strip() if cur.exists() else ""
-    nxt = f"{len(waiting)} card{'s' if len(waiting) != 1 else ''} on the play machine wait for their check" if waiting else None
-    base = {"next": None if walk else nxt, "next_cards": [] if walk else waiting,
-            "updating_since": iso(upd) if upd else None}
-    if not walk:
-        return {"walk": None, "cards": [], **base}
-    since, subject = None, place_label(walk)
-    log = stills / "walkfilm" / walk / "log.jsonl"
-    for ln in (log.read_text().splitlines() if log.exists() else []):
-        try:
-            e = json.loads(ln)
-        except ValueError:
+COLUMNS = (("not_started", "Not started"), ("fixing", "Being fixed"),
+           ("waiting_update", "Fixed, waiting for the next update of the play machine"),
+           ("on_machine", "On the play machine, waiting for its check"),
+           ("checking", "Being checked in the game now"), ("done", "Done"))
+OWNERS = ROOT / "tooling" / "card_owners.json"
+
+
+def column(c: dict) -> str:
+    """A card's one column, from its state and line (board, with_session, with_owners)."""
+    if c["state"] == "queued":
+        return "on_machine" if c.get("line") == ON_MACHINE else "waiting_update"
+    return {"not started": "not_started", "doing": "fixing", "checking": "checking", "done": "done"}[c["state"]]
+
+
+def owner_of(c: dict, rules: list[dict]) -> str | None:
+    """Whose a card is, by the lead's table (tooling/card_owners.json): the first rule whose id pattern (its named
+    group `place` filled from the card's id) and category match."""
+    for r in rules:
+        m = re.search(r.get("id", ""), c["id"])
+        if not m or ("category" in r and c.get("category") != r["category"]):
             continue
-        if e.get("kind") == "start" and since is None:
-            since = e.get("t")
-        if e.get("kind") in ("start", "mark") and (e.get("quest") or e.get("place")):
-            subject = (e.get("quest") or "").upper() or place_label(e["place"])
-    return {"walk": walk, "subject": subject, "since": iso(since) if since else None, "who": None, "cards": waiting,
-            **base}
+        place = m.groupdict().get("place")
+        return r["owner"].format(place=place_label(place) if place else "")
+    return None
 
 
-def board_data(now: float, repo: Path = ROOT, stills_dir: Path = STILLS) -> dict:
-    """The board alone, for a refresh between projections (tooling/board_refresh.py): its cards, the play machine's
-    turn, the headline, and the time it was made."""
+def with_owners(cards: list[dict], rules: list[dict] | None = None) -> list[dict]:
+    """A card nobody has taken is given to its owner by kind the moment it is reopened or added: shown being fixed
+    by them, with nothing to run. A card the table gives no owner stays not started (the lead's tick lists it)."""
+    if rules is None:
+        rules = json.loads(OWNERS.read_text()) if OWNERS.exists() else []
+    out = []
+    for c in cards:
+        who = owner_of(c, rules) if c["state"] == "not started" and c.get("category") != "chain" else None
+        out.append({**c, "state": "doing", "line": f"being fixed by {who}"} if who else c)
+    return out
+
+
+def walk_summary(rec: dict | None, cards: list[dict], updating: Path | None = None) -> dict:
+    """The play machine's present turn in one plain sentence, from the walk's own record."""
+    updating = updating or PLAY_UPDATING
+    if live_record(rec):
+        steps = rec["steps"]
+        judged = sum(s["state"] in ("seen", "reopened", "not judgeable") for s in steps)
+        left = sum(s["state"] in ("todo", "in hand") for s in steps)
+        hand = [c for c in cards if c["state"] == "checking"]
+        now = (f"now checking: {hand[0]['title']}." if hand else "between cards.")
+        return {"live": True, "session": rec["session"], "since": rec.get("started"), "judged": judged, "left": left,
+                "in_hand": [c["id"] for c in hand],
+                "sentence": f"A walk is running: {judged} checked, {left} still to check; {now}"}
+    if updating.exists():
+        return {"live": False, "sentence": "The play machine is being updated with the newest checked game files."}
+    return {"live": False, "sentence": "No walk is running."}
+
+
+def counts(cards: list[dict]) -> dict:
+    """The columns counted, the last steps apart; total is their sum."""
+    work = [c for c in cards if c.get("category") != "chain"]
+    n = {k: sum(column(c) == k for c in work) for k, _ in COLUMNS}
+    return {**n, "total": len(work)}
+
+
+def headline(n: dict, walk: dict) -> str:
+    return (f"{n['done']} done, {n['checking']} being checked now, {n['on_machine']} on the play machine waiting for "
+            f"their check, {n['waiting_update']} fixed and waiting for the next update, {n['fixing']} being fixed, "
+            f"{n['not_started']} not started; {n['total']} in all. {walk['sentence']}")
+
+
+def state(now: float, repo: Path = ROOT, stills_dir: Path = STILLS, rec: dict | None = None, rules=None) -> dict:
+    """The page's one state, made by this one function from the ledgers and the live walk record at one moment:
+    every number, the headline, the cards, the last steps and the chart's newest point are drawn from it."""
     places = repo / "newworld" / "places"
     faults = churn_faults(repo) or load_faults(places)
     pile = load_pile(repo)
     broken = set(pile.get("owner_items", {}).get("broken_down", {}))
     items = [{**i, "category": item_category(pile, i["k"])} for i in load_items(repo) if str(i["k"]) not in broken]
     pits = pile_items(repo, pile, now)
-    rec = walk_record()
-    # a live record says which card is in hand; the film alone (no record) marks every card on the machine as checked
-    recording = session_live(stills_dir, now) and not live_record(rec)
+    rec = walk_record() if rec is None else rec
     cards = board(now, faults + closed_rows(repo), items, pits, load_marks(repo),
-                  machine=machine_holds(play_machine(), repo), recording=recording)
-    cards = with_session(cards, rec)
-    chk = checking_now(stills_dir, [c["id"] for c in cards if c["state"] == "checking"])
-    if live_record(rec):
-        hand = [s for s in rec["steps"] if s["state"] == "in hand"]
-        chk = {**chk, "walk": chk.get("walk") or rec["session"], "since": chk.get("since") or rec.get("started"),
-               "subject": (place_label(hand[0]["place"]) if hand and hand[0].get("place") else
-                           (hand[0].get("quest") or "").upper() if hand else None) or chk.get("subject"),
-               "who": "the walk agent", "next": None, "next_cards": []}
+                  machine=machine_holds(play_machine(), repo),
+                  recording=session_live(stills_dir, now) and not live_record(rec))
     made = subprocess.run(["git", "-C", str(repo), "rev-parse", "--short", "HEAD"], capture_output=True,
                           text=True).stdout.strip()
-    return {"as_of": iso(now), "made_from": made, "checking": chk, "board": cards, "headline": headline(cards)}
+    return assemble(now, cards, rec, rules, made)
+
+
+def assemble(now: float, cards: list[dict], rec: dict | None, rules=None, made: str = "") -> dict:
+    """The one state from the ledgers' cards and the walk record: the session's verdicts and the owners applied,
+    each card given its one column, and everything on the page counted from those columns."""
+    cards = with_owners(with_session(cards, rec), rules)
+    cards = [{**c, "column": column(c)} for c in cards]
+    n = counts(cards)
+    walk = walk_summary(rec, cards)
+    return {"as_of": iso(now), "made_from": made, "columns": [{"key": k, "label": lab, "n": n[k]} for k, lab in COLUMNS],
+            "counts": n, "headline": headline(n, walk), "walk": walk,
+            "cards": [c for c in cards if c.get("category") != "chain"],
+            "last_steps": [c for c in cards if c.get("category") == "chain"],
+            "point": {"t": iso(now), "scope": n["total"], "done": n["done"],
+                      "fixed": n["waiting_update"] + n["on_machine"] + n["checking"]}}
 
 
 def short(text: str, n: int = 110) -> str:
@@ -1278,30 +1321,18 @@ def session_live(stills_dir: Path, now: float) -> bool:
     return now - max(newest, cur.stat().st_mtime) <= LIVE_S
 
 
-def headline(cards: list[dict]) -> str:
-    on = sum(c["state"] == "queued" and c["line"] == ON_MACHINE for c in cards)   # on the machine, not yet walked
-    n = {k: sum(c["state"] == k for c in cards) for k in BOARD}
-    return (f"{n['not started']} not started, {n['doing']} being worked on, {n['queued']} waiting for their walk "
-            f"({n['queued'] - on} for the play machine's next update, {on} already on it), "
-            f"{n['checking']} being checked in the game now")
-
-
 def board_counts(cards: list[dict], split: bool = True) -> dict:
-    """The board's cards counted by state, end-of-chain cards (the last steps) apart. `fixed` is the figure of fixed
-    work: cards whose fix is made and not yet seen in the game (waiting for the update of the play machine, on it
-    waiting for the check, being checked) plus done. The owner's own confirmations are counted nowhere. With
-    split=False (a past time, when what the play machine held then is not known) the three waiting states are one
-    figure, `waiting`, and the split keys are left out."""
-    work = [c for c in cards if c["category"] != "chain"]
-    soon = sum(c["state"] == "queued" and c["line"] == ON_MACHINE for c in work)
-    n = {k: sum(c["state"] == k for c in work) for k in BOARD}
-    waiting = n["queued"] + n["checking"]
-    out = {"not_started": n["not started"], "doing": n["doing"], "waiting": waiting, "done": n["done"],
+    """The history row's counts, by the page's own columns (counts): `waiting` is fixed and not yet seen in the game
+    (the three waiting columns), `fixed` that plus done. With split=False (a past time, when what the play machine
+    held then is not known) the three waiting columns are one figure and the split keys are left out."""
+    n = counts([{**c, "column": column(c)} for c in cards])
+    waiting = n["waiting_update"] + n["on_machine"] + n["checking"]
+    out = {"not_started": n["not_started"], "doing": n["fixing"], "waiting": waiting, "done": n["done"],
            "fixed": waiting + n["done"],
-           "chain": {"open": sum(c["state"] != "done" for c in cards if c["category"] == "chain"),
-                     "done": sum(c["state"] == "done" for c in cards if c["category"] == "chain")}}
+           "chain": {"open": sum(c["state"] != "done" for c in cards if c.get("category") == "chain"),
+                     "done": sum(c["state"] == "done" for c in cards if c.get("category") == "chain")}}
     if split:
-        out |= {"waiting_update": n["queued"] - soon, "on_machine": soon, "checking_now": n["checking"]}
+        out |= {"waiting_update": n["waiting_update"], "on_machine": n["on_machine"], "checking_now": n["checking"]}
     return out
 
 
@@ -1392,6 +1423,8 @@ def curve(t0: float, t1: float, faults, items, step: float = 1800, pile_its=(), 
     while True:
         by: dict[str, dict] = {}
         for c in board(t, faults, items, list(pile_its), list(marks)):
+            if c.get("category") == "chain":   # the last steps of the whole job: their own row, never a card
+                continue
             b = by.setdefault(c["category"], {"scope": 0, "done": 0, "fixed": 0})
             b["scope"] += 1
             b["done"] += c["state"] == "done"
@@ -1608,7 +1641,7 @@ def compute(now: float, repo: Path = ROOT, jobs_dir: Path = JOBS, stills_dir: Pa
         "observed": observed(est := [{"at": iso(p["at"]), "central": p["central"], "kind": p["kind"]} for p in seq]),
         "split": split(est, faults, items),
         "units": units_at(now, faults, items),
-        **{k: v for k, v in board_data(now, repo, stills_dir).items() if k in ("checking", "board")},
+        "state": state(now, repo, stills_dir),
     }
 
 
@@ -1629,7 +1662,7 @@ def history_row(d: dict) -> dict:
     return {"at": d["now"], "kind": "made", "central": b["central"], "low": b["low"], "high": b["high"],
             "calibrated": {k: c[k] for k in ("p5", "p25", "p50", "p75", "p95", "burn", "p_endless")},
             "inputs": b["inputs"], "scope": last["scope"], "done": last["done"], "fixed": last["fixed"],
-            "board": board_counts(d["board"]),
+            "board": board_counts(d["state"]["cards"] + d["state"]["last_steps"]),
             "spent_h": d["spent_h"], "units": d.get("units"),
             "by_cat": {k: {"hours": v["hours"], "open": v["open"], "unestimated": v["unestimated"],
                            **last.get("by", {}).get(k, {})} for k, v in b.get("by_cat", {}).items()}}
@@ -1713,6 +1746,8 @@ def main(argv=None) -> int:
     ap.add_argument("--backfill-board", action="store_true",
                     help="fill the board counts of earlier history rows that lack them, where computable exactly")
     ap.add_argument("--now", help="ISO time to compute at (tests)")
+    ap.add_argument("--no-history", action="store_true",
+                    help="with --out: make the page now without a history row (the rows stay two-hourly)")
     a = ap.parse_args(argv)
     now = ts(a.now) if a.now else dt.datetime.now(dt.timezone.utc).timestamp()
     if a.backfill_board:
@@ -1721,50 +1756,44 @@ def main(argv=None) -> int:
     if a.board_only:
         if not a.out:
             ap.error("--board-only needs --out")
-        out = write_board(Path(a.out).expanduser(), board_data(now))
+        out = write_board(Path(a.out).expanduser(), state(now))
         print(f"wrote {out}; send it alone: mcp__claude-artifacts__publish_files slug={SLUG} mode=patch, the files in "
               f"{out.parent / 'pp-board.json'}")
         return 0
-    d = compute(now)
-    last = d["curve"][-1]
     if a.gap:
-        n = {k: [c for c in d["board"] if c["state"] == k] for k in BOARD}
-        print(headline(d["board"]) + f"; {len(n['done'])} done (chart: known {last['scope']}, done {last['done']}, "
-              f"waiting for their check {last['fixed']})")
-        print(f"Not started ({len(n['not started'])}): give each an agent (work_status.py start <id> --by <who>)")
-        for c in n["not started"]:
+        st = state(now)
+        by = {k: [c for c in st["cards"] if c["column"] == k] for k, _ in COLUMNS}
+        print(f"Unassigned ({len(by['not_started'])}): give each an owner in tooling/card_owners.json, or start it "
+              "(work_status.py start <id> --by <who>)")
+        for c in by["not_started"]:
             print(f"  {'REOPENED ' if c['reopened'] else ''}{c['id']}  {c['where'] + ': ' if c['where'] else ''}"
                   f"{c['title'][:110]}")
-        ck = d["checking"]
-        print(f"Being checked in the game now ({len(n['checking'])}): "
-              + (f"walk {ck['walk']}" + (f" by {ck['who']}" if ck.get("who") else "") if ck["walk"]
-                 else f"nobody is on the play machine; next: {ck['next'] or 'nothing queued'}"))
-        for c in n["checking"]:
-            print(f"  {c['id']}  {c['title'][:90]}")
-        print(f"Doing ({len(n['doing'])}):")
-        for c in n["doing"]:
-            print(f"  {c['id']}  {c['title'][:80]}  [{c['line'][5:] if c['line'].startswith('with ') else c['line']}]")
+        print(st["headline"])
+        print(f"Being fixed ({len(by['fixing'])}):")
+        for c in by["fixing"]:
+            print(f"  {c['id']}  {c['title'][:80]}  [{c['line']}]")
         return 0
+    d = compute(now)
     c = d["calibrated"]
     print(f"spent {d['spent_h']:.1f} h; left (calibrated) {c['p50']} h, 50% {c['p25']}-{c['p75']}, "
           f"90% {c['p5']}-{c['p95']}; bottom-up {d['bottom_up']['central']} h; burn {c['burn']}")
     for k, v in d["bottom_up"]["by_cat"].items():
         print(f"  {k}: {v['open']} open, {v['hours']:.1f} h" + (f", {v['unestimated']} not yet estimated"
                                                                   if v["unestimated"] else ""))
-    print("\n".join(line_report(d["curve"], board_inputs(ROOT), board_counts(d["board"]))))
+    print("\n".join(line_report(d["curve"], board_inputs(ROOT), board_counts(d["state"]["cards"] + d["state"]["last_steps"]))))
     if a.dry_run:
-        print(headline(d["board"]) + " (--gap lists them)")
+        print(d["state"]["headline"] + " (--gap lists them)")
         return 0
-    with HISTORY.open("a") as f:
-        f.write(json.dumps(history_row(d)) + "\n")
+    if not a.no_history:
+        with HISTORY.open("a") as f:
+            f.write(json.dumps(history_row(d)) + "\n")
     if a.out:
         out = Path(a.out).expanduser()
         out.mkdir(parents=True, exist_ok=True)
         d["stills"] = place_stills(out / "stills")
         d["films"] = walk_films(out / "film")
         (out / "index.html").write_text(render(d))
-        write_board(out, {"as_of": d["now"], "checking": d["checking"], "board": d["board"],
-                          "headline": headline(d["board"])})
+        write_board(out, d["state"])
         for old in out.glob("pp-files-*.json"):
             old.unlink()
         bs = batches(out)

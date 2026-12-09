@@ -81,8 +81,8 @@ def test_curve_counts_scope_and_done(tmp_path):
     items = [{"k": 1, "item": "a", "added": P.START, "done": P.ts("2026-12-03T10:00:00Z")},
              {"k": 2, "item": "b", "added": P.START, "done": None}]
     c = P.curve(P.START, P.ts("2026-12-03T23:00:00Z"), rows, items)
-    assert c[0]["scope"] == 2 + len(P.TAIL_STEPS) and c[0]["done"] == 0
-    assert c[-1]["scope"] == 3 + len(P.TAIL_STEPS) and c[-1]["done"] == 2
+    assert c[0]["scope"] == 2 and c[0]["done"] == 0   # the last steps are no card of the chart
+    assert c[-1]["scope"] == 3 and c[-1]["done"] == 2
 
 
 def test_two_runs_fifteen_minutes_apart_agree(tmp_path):
@@ -163,7 +163,7 @@ def test_work_known_never_falls():
               {"place": "p", "events": [(t0 + 4000, "void")]}]
     c = P.curve(t0, t0 + 6 * 3600, faults, [], step=900)
     assert all(b["scope"] >= a["scope"] for a, b in zip(c, c[1:]))
-    assert c[-1]["scope"] == 3 + len(P.TAIL_STEPS) and c[-1]["done"] == 2   # the ruled and the voided rows are closed
+    assert c[-1]["scope"] == 3 and c[-1]["done"] == 2   # the ruled and the voided rows are closed
 
 
 def test_publish_batches_stay_under_the_call_limit(tmp_path):
@@ -230,7 +230,7 @@ def test_curve_keeps_totals_by_category_that_sum_to_all():
     c = P.curve(NOW, NOW, faults, items, pile_its=pits, roles={"faults": "place", "tail": "chain"})[-1]
     assert c["by"]["place"] == {"scope": 2, "done": 1, "fixed": 0}
     assert c["by"]["quest"] == {"scope": 2, "done": 1, "fixed": 0}
-    assert c["by"]["chain"]["scope"] == len(P.TAIL_STEPS)
+    assert "chain" not in c["by"]   # the last steps of the whole job: their own row on the page
     for k in ("scope", "done", "fixed"):
         assert c[k] == sum(b[k] for b in c["by"].values())
 
@@ -311,7 +311,7 @@ def test_a_look_at_work_made_counts_fixed_and_the_owners_act_is_no_item(tmp_path
     assert c["by"]["quest"]["fixed"] == 1 and c["by"]["ask"]["fixed"] == 2 and c["by"]["place"]["fixed"] == 2
     owed = sorted(g["id"] for g in P.gap(t, faults, items, pits) if g["category"] != "chain")
     assert owed == ["ask:b:landed", "ask:b:seen", "fault:pl:F001", "item:118.8"]   # MN05: its walk's fault open, being worked on
-    cards = P.board(t, faults, items, pits, [])
+    cards = [x for x in P.board(t, faults, items, pits, []) if x["category"] != "chain"]
     assert len(cards) == c["scope"] and sum(x["state"] == "queued" for x in cards) == c["fixed"]
     assert sum(x["state"] == "done" for x in cards) == c["done"]
     # the fault of MN05's walk cured: its walk is ready to check
@@ -392,11 +392,11 @@ def test_cards_whose_fix_is_on_the_play_machine_wait_for_their_walk_and_are_chec
     assert cards["fault:pl:F001"]["state"] == "queued" and cards["fault:pl:F001"]["line"] == P.ON_MACHINE
     assert cards["fault:pl:F002"]["state"] == "done" and cards["fault:pl:F003"]["state"] == "queued"
     assert sum(c["state"] == "checking" for c in cards.values()) == 0          # the machine off, no session: none
-    assert "2 waiting for their walk (1 for the play machine's next update, 1 already on it), 0 being checked" \
-        in P.headline(list(cards.values()))
+    n = P.counts([{**c, "column": P.column(c)} for c in cards.values()])
+    assert (n["waiting_update"], n["on_machine"], n["checking"]) == (1, 1, 0)
     cards = {c["id"]: c for c in P.board(NOW, rows, [], [], [], machine=on, recording=True)}
     assert cards["fault:pl:F001"]["line"] == "being looked at in the game now"
-    assert "1 being checked in the game now" in P.headline(list(cards.values()))
+    assert P.counts([{**c, "column": P.column(c)} for c in cards.values()])["checking"] == 1
 
 
 def test_the_play_machine_holds_a_fix_by_its_commit_or_its_deployed_step(tmp_path):
@@ -446,30 +446,10 @@ def test_a_card_judged_not_right_is_being_worked_on_until_a_new_fix_and_on_the_m
     assert c["state"] == "queued" and c["line"] == P.ON_MACHINE     # on the machine, no session live: waits for its walk
 
 
-def test_the_board_says_what_the_session_is_on_and_how_many_cards_wait(tmp_path):
-    """While the session's film records, its subject is the place or quest of its latest chapter; between sessions
-    the cards on the machine show as about to be checked, and an update of the play machine shows while it runs."""
-    films = tmp_path / "walkfilm"
-    (films / "session-1").mkdir(parents=True)
-    (films / "session-1" / "log.jsonl").write_text(
-        json.dumps({"t": NOW - 600, "kind": "start", "session": True}) + "\n"
-        + json.dumps({"t": NOW - 500, "kind": "mark", "place": "jal-veesa"}) + "\n"
-        + json.dumps({"t": NOW - 100, "kind": "mark", "quest": "mn05"}) + "\n")
-    (films / "current").write_text("session-1")
-    ck = P.checking_now(tmp_path, ["fault:helstrom:F001"], tmp_path / "updating")
-    assert ck["walk"] == "session-1" and ck["subject"] == "MN05" and ck["since"] == P.iso(NOW - 600)
-    assert ck["cards"] == ["fault:helstrom:F001"] and ck["next"] is None
-    (films / "current").unlink()
-    (tmp_path / "updating").write_text("")
-    ck = P.checking_now(tmp_path, ["fault:helstrom:F001", "ask:x"], tmp_path / "updating")
-    assert ck["walk"] is None and ck["updating_since"] and ck["next_cards"] == ["fault:helstrom:F001", "ask:x"]
-    assert ck["next"] == "2 cards on the play machine wait for their check"
-
-
 def test_a_board_refresh_writes_the_board_alone_and_no_history_row(tmp_path, monkeypatch):
     hist = tmp_path / "history.jsonl"
     monkeypatch.setattr(P, "HISTORY", hist)
-    monkeypatch.setattr(P, "board_data", lambda now: {"as_of": P.iso(now), "board": [], "checking": {}, "headline": "h"})
+    monkeypatch.setattr(P, "state", lambda now: {"as_of": P.iso(now), "cards": [], "headline": "h"})
     monkeypatch.setattr(P, "compute", lambda now: (_ for _ in ()).throw(AssertionError("the whole projection ran")))
     assert P.main(["--board-only", "--out", str(tmp_path / "out")]) == 0
     assert not hist.exists() and json.loads((tmp_path / "out" / "board.json").read_text())["headline"] == "h"
@@ -514,11 +494,11 @@ def test_board_counts_split_by_state_with_the_chain_apart_and_fixed_the_sum():
 def _same_count(faults, items, pits, marks, t):
     c = P.curve(t, t, faults, items, pile_its=pits, marks=marks)[-1]
     cards = P.board(t, faults, items, pits, list(marks))
-    n = lambda *st: sum(k["state"] in st for k in cards)   # noqa: E731
-    assert (c["scope"], c["done"], c["fixed"]) == (len(cards), n("done"), n("queued", "checking"))
+    work = [k for k in cards if k["category"] != "chain"]
+    n = lambda *st: sum(k["state"] in st for k in work)   # noqa: E731
+    assert (c["scope"], c["done"], c["fixed"]) == (len(work), n("done"), n("queued", "checking"))
     b = P.board_counts(cards)
-    chain = [k for k in cards if k["category"] == "chain"]
-    assert b["fixed"] + b["not_started"] + b["doing"] + len(chain) == c["scope"]
+    assert b["fixed"] + b["not_started"] + b["doing"] == c["scope"]
 
 
 def test_the_chart_point_equals_the_boards_columns_on_a_fixture():

@@ -104,16 +104,15 @@ def test_the_wake_gather_counts_only_cards_still_to_fix_and_leaves_the_last_step
         load_pile = staticmethod(lambda r: {})
         pile_items = staticmethod(lambda r, p, n: [])
         cards_of = staticmethod(lambda p: {})
-        board_data = staticmethod(lambda n: {"checking": {}, "board": [
-            {"id": "last:0", "state": "not started"}, {"id": "fault:a:F1", "state": "queued"}]})
+        state = staticmethod(lambda n: {"walk": {"live": False}, "cards": [
+            {"id": "fault:a:F1", "state": "queued", "line": "x", "column": "waiting_update", "title": "t"}]})
     g = L.gather(1.0, P)
     assert g["fixing"] == [] and g["waiting"] == ["fault:a:F1"]
     assert L.wake_line(g, "abc1234567", True, {}).startswith("a full update is ready: 1 cards")
-    P.board_data = staticmethod(lambda n: {"checking": {}, "board": [
-        {"id": "fault:a:F2", "state": "doing"}, {"id": "fault:a:F1", "state": "queued"}]})
+    P.state = staticmethod(lambda n: {"walk": {"live": False}, "cards": [
+        {"id": "fault:a:F2", "state": "doing", "column": "fixing", "title": "t"},
+        {"id": "fault:a:F1", "state": "queued", "column": "waiting_update", "title": "t"}]})
     assert L.wake_line(L.gather(1.0, P), "abc1234567", True, {}) is None
-
-
 
 def test_where_the_walker_was_is_read_from_the_session_s_own_stills():
     spots = {"helstrom": (-76463.0, 52896.0), "jal-veesa": (-85560.0, 175700.0)}
