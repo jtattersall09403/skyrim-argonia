@@ -263,3 +263,18 @@ def test_a_scene_whose_lines_changed_since_they_were_heard_is_refused(tmp_path):
     f = root / "newworld/story/scenes/p.yaml"
     f.write_text(scenes.stamp_heard(f.read_text(), "arrival", "abc123"))
     assert yaml.safe_load(f.read_text())["scenes"][0]["heard"] == "abc123"
+
+
+def test_a_hearing_starts_in_every_sitting_of_its_elder(tmp_path):
+    """Helstrom walk, F072: the offerings' elder sits 9 to 12 and 3 to 8; its start took only the longer sitting, so a
+    walker at the hall from 9:36 to 14:32 never heard it. Every run of the sitting speakers' hours is a start window."""
+    root, doc = _hall(tmp_path)
+    hall = {"kind": "work", "at": {"space": "hall"}}
+    rows = {"p.a": [{"start": 9, "hours": 3, **hall}, {"start": 15, "hours": 5, **hall}],
+            "p.b": [{"start": 9, "hours": 11, **hall}]}
+    (root / "newworld/places/p/people.jsonl").write_text("".join(json.dumps({"id": k, "routine": v}) + "\n"
+                                                                 for k, v in rows.items()))
+    form = scenes.form_of(doc, doc["scenes"][1], root)
+    assert form["quest"]["start"]["hours"] == [9, 12, 15, 20]
+    assert rules.check(form) == []
+    assert scenes.runs({22, 23, 0, 1}) == scenes.window({22, 23, 0, 1})   # round midnight: one run, as before

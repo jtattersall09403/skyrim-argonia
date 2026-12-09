@@ -870,8 +870,13 @@ def _actor_dialogue(fm: Form):
         out.append(("actor-dialogue", "the two speakers are one person"))
     if (fm.refs.get(st["spot"]) or {}).get("kind") != "marker":
         out.append(("actor-dialogue", f"spot {st['spot']} is not a marker of the form"))
-    if st["hours"][0] % 24 == st["hours"][1] % 24 and st["hours"] != [0, 24]:
-        out.append(("actor-dialogue", f"hours {st['hours']} are no window"))
+    h = st["hours"]
+    if len(h) % 2:
+        out.append(("actor-dialogue", f"hours {h} are not runs [from, to, from, to ...]"))
+    elif len(h) == 2 and h[0] % 24 == h[1] % 24 and h != [0, 24]:
+        out.append(("actor-dialogue", f"hours {h} are no window"))
+    elif len(h) > 2 and any(h[i] >= h[i + 1] for i in range(len(h) - 1)):
+        out.append(("actor-dialogue", f"hours {h}: several runs are in order within one day"))
     plays = [r["scene"] for r in fm.stages.get(st["stage"], {}).get("results", []) if r["do"] == "play_scene"]
     if len(plays) != 1:
         out.append(("actor-dialogue", "the start stage plays no scene, or more than one"))

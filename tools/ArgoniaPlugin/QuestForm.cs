@@ -2161,7 +2161,23 @@ static class QuestForm
             var n = new StoryManagerQuestNode(c.Key($"smnode:{b.Qid}"), SkyrimRelease.SkyrimSE) { EditorID = $"{b.Edid}_Node" };
             n.Parent.SetTo(branch.FormKey);
             if (!prev.IsNull) n.PreviousSibling.SetTo(prev);
-            if (h[0] != 0 || h[1] != 24)
+            if (h.Count % 2 != 0) throw c.No("actor-dialogue", $"{b.Qid}: hours are runs [from, to, from, to ...]");
+            if (h.Count > 2)
+            {
+                // several runs in one day (an elder who sits in the morning and again in the afternoon): from the first's
+                // start to the last's end, and outside each gap between them, as (t >= a1) AND (t < b1 OR t >= a2) AND
+                // ... AND (t < bn): Skyrim joins a condition flagged OR with the next one and ANDs the groups
+                if (Enumerable.Range(0, h.Count - 1).Any(i => h[i] >= h[i + 1])) throw c.No("actor-dialogue", $"{b.Qid}: hour runs {string.Join(",", h)} are not in order within one day");
+                n.Conditions.Add(Cond(new GetCurrentTimeConditionData(), CompareOperator.GreaterThanOrEqualTo, h[0]));
+                for (var g = 1; g + 1 < h.Count; g += 2)
+                {
+                    var before = Cond(new GetCurrentTimeConditionData(), CompareOperator.LessThan, h[g]);
+                    before.Flags = Mutagen.Bethesda.Skyrim.Condition.Flag.OR;
+                    n.Conditions.AddRange([before, Cond(new GetCurrentTimeConditionData(), CompareOperator.GreaterThanOrEqualTo, h[g + 1])]);
+                }
+                n.Conditions.Add(Cond(new GetCurrentTimeConditionData(), CompareOperator.LessThan, h[^1]));
+            }
+            else if (h[0] != 0 || h[1] != 24)
             {
                 var from = Cond(new GetCurrentTimeConditionData(), CompareOperator.GreaterThanOrEqualTo, h[0]);
                 var to = Cond(new GetCurrentTimeConditionData(), CompareOperator.LessThan, h[1]);

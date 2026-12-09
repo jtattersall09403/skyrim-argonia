@@ -1147,8 +1147,9 @@ static class QuestFormRead
         var hours = new JsonArray(0, 24);
         var times = node.Conditions.Where(x => x.Data is IGetCurrentTimeConditionDataGetter).Select(x => (int)((IConditionFloatGetter)x).ComparisonValue).ToList();
         var stages = node.Conditions.Where(x => x.Data is IGetStageConditionDataGetter).ToList();
-        if (node.Conditions.Count != times.Count + stages.Count || times.Count is not (0 or 2)) throw no($"its node {node.EditorID}'s conditions are not a scene's hours and another quest's stage");
-        if (times.Count == 2) hours = new JsonArray(times[0], times[1]);
+        if (node.Conditions.Count != times.Count + stages.Count || times.Count == 1 || times.Count % 2 != 0) throw no($"its node {node.EditorID}'s conditions are not a scene's hours and another quest's stage");
+        // one run [from, to), or several in a day: from the first's start, each gap as (t < its end OR t >= the next's start), to the last's end
+        if (times.Count >= 2) hours = new JsonArray([.. times.Select(t => (JsonNode)t)]);
         var j = new JsonObject { ["by"] = "actor_dialogue", ["stage"] = start, ["speakers"] = speakers, ["spot"] = spot, ["reach"] = reach,
             ["hours"] = hours, ["reset_hours"] = (int)(node.Quests[0].HoursUntilReset ?? 0) };
         if (stages.Count > 0)

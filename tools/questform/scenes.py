@@ -244,6 +244,20 @@ def shared_hours(doc: dict, s: dict, root: Path = REPO) -> set[int] | None:
     return set.intersection(*sets)
 
 
+def runs(hours: set[int]) -> list[int] | None:
+    """Every run of whole hours in a day as [from, to, from, to ...] (a hearing may start in any sitting of its elder,
+    morning or afternoon); a run round midnight, or one alone, as `window` gives it."""
+    if not hours or len(hours) == 24 or (0 in hours and 23 in hours):
+        return window(hours)
+    out = []
+    for h in sorted(hours):
+        if out and out[-1] == h:
+            out[-1] = h + 1
+        else:
+            out += [h, h + 1]
+    return out
+
+
 def window(hours: set[int]) -> list[int] | None:
     """The longest run of whole hours (round midnight too) as [from, to): the hours a scene may start."""
     if not hours:
@@ -635,9 +649,9 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
         came = brought(doc, s, root)
         pair = (came + [p for p in speakers if p not in came])[:2]
         sitting = [p for p in speakers if p not in came]
-        hrs = window(set.intersection(*[routine_hours(people_rows(place, root).get(p) or {}, s["space"],
-                                                                     ref_positions(place, s["space"], root).get(str(s["near"]).removeprefix("ref:")),
-                                                                     ref_positions(place, s["space"], root)) for p in sitting])) if sitting else [0, 24]
+        hrs = runs(set.intersection(*[routine_hours(people_rows(place, root).get(p) or {}, s["space"],
+                                                                   ref_positions(place, s["space"], root).get(str(s["near"]).removeprefix("ref:")),
+                                                                   ref_positions(place, s["space"], root)) for p in sitting])) if sitting else [0, 24]
         refs_o, res_o = outcome_rows(s, key, place)
         refs += refs_o
         names = {x["item"]: STOCK_NAMES[x["item"]] for x in res_o if x.get("item") in STOCK_NAMES}

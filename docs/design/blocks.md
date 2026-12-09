@@ -228,8 +228,9 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   started with the game) makes one hearing due at a time, in the file's order: at its stage 10(i+1) hearing i is due,
   and each party whose own day never brings them to the hall waits at the hearing's spot (the `waits` block) until it
   has played; then the court rests 48 game hours (a timer) and the next is due, as MS12 waits its days before MS12b.
-  Each hearing is an Actor Dialogue quest whose node holds the court's stage (GetStage = its due stage) and the hours
-  its sitting speakers are there, and whose quest is Run Once, as Whiterun's market quarrel
+  Each hearing is an Actor Dialogue quest whose node holds the court's stage (GetStage = its due stage) and every run
+  of hours its sitting speakers are there (an elder who sits in the morning and again in the afternoon: either; t >= a1
+  AND (t < b1 OR t >= a2) AND t < b2), and whose quest is Run Once, as Whiterun's market quarrel
   `DialogueWhiterunArgueScene` 037CC2 is: it never plays twice. Played once, it is heard whole: its first line waits
   until the player is within 1000 of its speaker (GetDistance, as an overheard scene's first line waits). The first, heard on the player's first coming in, is
   Understone Keep's court (`DialogueMarkarthKeepIntroCourtScene`): an `arrive` box over the room's door (`enter`; every
