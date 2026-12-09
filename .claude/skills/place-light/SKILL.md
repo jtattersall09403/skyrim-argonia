@@ -1,0 +1,83 @@
+---
+name: place-light
+description: A place's light and fire - the source's lights kept with their fixtures, light on what we add, rope lanterns hung from the Hist and its trees, a camp fire with its spit, pot, seats and stall; every glow from a fixture and every fixture lit. Use when a light, a lantern, a fire or a room's light is placed, judged or missing, including a lantern floating in the air.
+---
+
+# Light and fire
+
+Stages: `lights`, `hang`. Part of step 9 of the place path ([place-system](../place-system/SKILL.md)); each stage runs on the place as it stands (`draft <stage> <place_id>`) and is then looked at; what the baseline carried from the source (its lights with fixtures, its lanterns) stays as it came.
+
+## Lights
+
+- A light belongs to its fixture: the nearest lantern, sconce, window or fire within 128 units in the source. It
+  stands at its source offset and goes when the fixture goes; `draft check` fails a light more than 16 units off.
+- What we add is lit as Skyrim lights it: an added forge carries LightForgeFire01 in its own frame (`draft check`
+  fails an unlit added forge); an added smelter or alchemy lab carries none. A town's streets on a way in are lit as
+  [town-approaches](../../../docs/design/town-approaches.md) says (a lamp post, brazier or lantern every 30 m at most,
+  and at each threshold and junction); other added walks and steps at the rate the source lit its own, usually none.
+- Every light source we add carries its light: a candle, chandelier, sconce, brazier, fire, forge, glowing crystal or
+  anything else the measured pairing holds (`tools/places/light_pairs.json`: what Skyrim, its DLCs and our source mods
+  place with a light beside it, that light and its offset in the thing's own frame). The `lights` stage, `look place`
+  and the studio's Add things all add it, seated on the thing; `draft check` fails an added source without it. A thing
+  that looks lit but was never placed lit takes the light of the measured thing of its class nearest its size, at the
+  flame or glow its own mesh shows; one named an unlit variant, or not a source at all, gets none.
+  A new source plugin is measured again (`ArgoniaPlacesBuild lightpairs`, then `python -m tools.places.light_pairs`)
+  before its things are added.
+- A sconce, torch holder, shelf, sign or banner hangs on a wall: in the studio Hang on a wall and a tap on the face
+  (or tap a wall when adding one) puts its back on the wall's real face, turned to face out, seated on that wall.
+- Every glow has a fixture in view and every fixture glows: a lit shell, a white streak on a post or a glow at a
+  wall's foot with no lamp or fire is a light to move onto its fixture or take out.
+- A light shaft (`FXAmbBeam*`, a sunbeam through mist) hangs as Skyrim hangs it: its origin is its bright top, at
+  the opening or the canopy, and its faded foot reaches the ground (`probe` gives the foot's height over the ground:
+  raise the shaft until it is 0). One sunk with its origin near the ground puts its bright core at eye level, a white
+  glare with no source. The studio does not draw it (`look undrawn`): place it by the probe and judge it in the game.
+- Daylight in a room comes through a window the player sees: a lit pane in the wall, with its window light; a room
+  with no opening (a mud dome, a root cave) is lit by its fixtures alone.
+- The mud hut's amber panes (`MudHutWindow01`, `MudHutWindow02`) carry a back-light map and glow by day as by night:
+  use them small and sparingly, in a wall, never as a roof dome.
+- A guard's torch is stock (`place-stock`).
+
+## Hanging lanterns
+
+A place's Hist and the trees within 15 m carry King of the Murkmire's rope lanterns (`DLC2DarkElfLantern05Rope`,
+`04Rope`, self-lit), 1 to 5 per tree (`newworld/sources/dressing/kinds.json`), each on a hang point of the tree's
+mesh, seated `on` the tree and switched by the tree's enable parent; a dead twin (enabled opposite to its parent)
+carries none, since no one is left to hang them in the ending that shows it. Run `draft hang <place>` (dry run:
+`python3 -m tools.places.draft.hang <place>`) after a tree is moved, turned or swapped. A lantern floating in the
+air means its tree moved: `look probe` it, then `draft hang`. `draft check` fails a lantern not on a limb of its
+tree. A source's own hanging lanterns come with the baseline.
+
+A promised station, stall, pool or shrine is a promise-list row; it turns `built` with the refs placed here. A camp's
+fire, its spit and pot, its seats and the stall beside it, and every stack, crate and rack of clutter, stand off the
+world's road and the walks (`place-streets`, Walks first): beside the way, near enough that the cook works at her
+fire and its light falls on the tents, never in it; moved, they move together with their lights. A
+Hist's sap pool, its clutch and its lanterns go on the living tree's enable parent where the place has quest states,
+so a dead ending takes them with the tree (`place-story`, Quest states). A sick Hist's pool is fouled: our
+`ArgoniaHistSapPoolFoul` (black sap scummed yellow-green) at the amber pool's spot and scale, on the sick state's
+parent, the amber pool on the healthy tree's.
+
+## A camp fire
+
+A fire is one set, laid and checked whole (`tools/places/draft/fires.py`):
+
+- **The hearth.** A base that reads as a hearth: a ring of stones, the burner `ALPAFurnWoodBurner01`, or Bethesda's
+  `Campfire01LandBurning`, which carries its own rocks, logs and flame.
+- **The flame.** On a base with no flame of its own, the flame effect `FXfireWithEmbersLogs01` 46 units over the
+  base, at its middle.
+- **Stands clear of it.** Every spot a person takes by a fire (a warm-hands or sitting marker, a watch's patrol
+  point, a work or routine spot, a quest person's spot) stands 56 units (0.8 m) clear of the hearth's stones and
+  logs, measured from its real triangles, never inside the ring; nearer, the game stands them in the fire
+  (`fires.stand_faults`, in `draft check`).
+- **The light and the embers.** The light at the flame's measured pair offset (`light_pairs.json`), the embers'
+  sound at the flame. A fire pit's light or embers with nothing burning is no fire.
+- **A cook fire.** The cooking stand with its stones (`CookingStand01WithStoneArgonian`) on the hearth's rim, its
+  hook within 40 units of the fire's middle at the flame's height + 20, the pot on the hook: the pot and the stand
+  share their origin and turn. The `stations` stage lays exactly this for a cook pot it adds outdoors (on the stand
+  over the nearest standing fire, or a whole cook fire where none stands).
+- **Under it.** Bare ground (Bare ground, below), never deck planks: a fire on a deck stands on a clay or stone
+  hearth piece.
+
+`draft check` fails a flame with no hearth base within 64 units, a flame on planks with no hearth piece under it, a
+pot or spit more than 60 units from its fire's middle, a fire with nothing under it (its base more than 24 units
+over the ground or a deck), a camp fire's light or embers with no flame beside it, and a standing lamp (a brazier)
+with a foot on nothing, by its real triangles. A lamp's own flame is tested by the lamp's feet, not as a fire.

@@ -71,7 +71,10 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 6 | A town's ways in (each road, landing, travel stop and the arrival designed as a sequence of views to the heart, by town-approaches.md), its streets, lanes and squares; the walking mesh carried from the source; what a hand change does to it; spurs to what is added; patrols | `place-streets` |
 | 7 | Every person of the place, any kind, made whole in order (who, base, face and body, voice and shared lines, clothes, what they carry, bed and day, service, talk, law, quest use): `place-npcs` is the person's map and owns the base, the day and the services; then the law and the watch | `place-npcs`; `place-law` |
 | 8 | Quest things and persons placed where a player finds and recognises them, hostiles and hidden things far from the place's people and out of their sight; the sight test; each quest state built and checkable | `place-story` |
-| 9 | The rules then a look: sap pool, lights, lanterns, stations, collision boxes; each room furnished by hand for its household; the signs and banners that say whose the place, its locales and its single things are, chosen from the palette (`search palette`) as the place needs | `place-dressing` |
+| 9 | The rules then a look: light and fire (lights with fixtures, lanterns, the camp fire) | `place-light` |
+| 9a | The grounds: bare ground, each living Hist's sap pool, stations and a promised shrine, things outdoors | `place-grounds` |
+| 9b | Each room furnished by hand for its household, no wall one plain colour, where people spend the day, point sounds, collision boxes | `place-dressing` |
+| 9c | The signs and banners that say whose the place, its locales and its single things are, chosen from the palette (`search palette`) as the place needs | `place-signs` |
 | 10 | Look, probe and act in the studio's 3D scene; the hand-over look | `place-look` (the inner loop of every step) |
 | 10a | The place's map (Map, minimap, Services, Ways in in the studio): made by itself from the place files whenever its draft bundle changes; read it as a check that every building, service and way in is what the record says | `place-check` (step 6) |
 | 11 | Verify once at the end: draft check, seat, build with the carried mesh, the build's checks (footing among them), the promises check green | `place-check` |
@@ -101,7 +104,9 @@ Which skill for a common job:
 | A door: its leaf against its frame, a gap or a crossing, a door in thin air, a door given a room, swapped, moved or scaled; its pair, arrival or the name it shows | `place-doors` |
 | A room's fit to its building, its light, water or private flag | `place-rooms` (Fitting the building outside, Cell settings) |
 | Furnishing a room, its tableware, soft goods, books and hangings | `place-dressing` (Furnishing a room); what it holds, `place-stock` |
-| A sign or banner: a faction's, a trade's, a household's; swapped for a source's or placed fresh | `place-dressing` (Banners and signs) |
+| A sign or banner: a faction's, a trade's, a household's; swapped for a source's or placed fresh | `place-signs` (Banners and signs) |
+| A light, lantern or fire: a glow with no fixture, a dark room, a lantern in the air | `place-light` |
+| A sap pool, a station, a shrine, bare ground or a thing outdoors | `place-grounds` |
 | A room's walking mesh | `place-streets` (A room's walking mesh) |
 | A streets, doors or people check failing | `place-streets` or `place-npcs`, as `place-check`'s table says |
 | A quest thing with no spot | `place-story` |

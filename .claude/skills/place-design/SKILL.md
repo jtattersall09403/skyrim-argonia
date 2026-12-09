@@ -82,9 +82,9 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
    storyboard (`place-streets`, A town's plan).
 8. **Signs and locks.** Every shop and hall carries its sign and its trade's working thing at its door, whole and seated
    as the trade uses it (a log on its sawhorse, a drum before a singing house), in view from the street's approach
-   (`place-dressing`, Banners and signs, chooses the piece by looking at it whole), and a banner
+   (`place-signs`, Banners and signs, chooses the piece by looking at it whole), and a banner
    only where the table and the place's influences make the building its faction's: the faction that runs the place
-   at its ways in, seat and civic buildings, another faction on its own hall (`place-dressing`, Banners and signs,
+   at its ways in, seat and civic buildings, another faction on its own hall (`place-signs`, Banners and signs,
    whose check reads this design); every lock follows the household's wealth and the place's temper. The
    design says whether the place names its streets on posts, from what it should feel like (an ordered city may; an
    organic one does not), and checks that every door a player is sent to shows its name on the local map.
@@ -141,7 +141,7 @@ branch a head and a member or two; a presence, one or two or an agent under cove
 **What the call can mean**, each delivered by the skill that owns it:
 
 1. **Banners**: the banner of the body that carries the place (`state`) and of each hall, where the banner rule
-   hangs them; no body's banner on what it does not run (`place-dressing`, Banners and signs; the `owners` check).
+   hangs them; no body's banner on what it does not run (`place-signs`, Banners and signs; the `owners` check).
 2. **Its people**: the body's members and officers, in Black Marsh's own words for what they do (an elder of the
    council, an envoy to the tribes, a warden-captain), never an office of rolls and counts (`place-people`, Members
    of who runs it); where they work and sleep: the body's hall (`place-law`, Who runs it).

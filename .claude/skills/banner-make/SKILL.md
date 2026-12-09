@@ -14,7 +14,7 @@ rows of `newworld/sources/art/faction-banners.json`; each new one is a row there
 
 - A banner is made for an owner the records give ground to: a faction, order, company or state with a hall, a seat,
   a post, a ship or a place it runs (the place record's holder, its `influences`, a design table's row, a story
-  line's seat). A banner hangs only on what its owner runs (`place-dressing`, Banners and signs), so an owner with no
+  line's seat). A banner hangs only on what its owner runs (`place-signs`, Banners and signs), so an owner with no
   ground in the records gets none.
 - No town or place has a banner of its own; a state's banner is a faction's banner. A secret body (the Toh-Reel-Ka,
   the Shadowscales) has no banner; a hidden one (the Eelskins, the Chainbreakers) has a scratched mark, shown only in

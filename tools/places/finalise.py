@@ -350,7 +350,7 @@ def write_notes(run: Run, save: dict) -> None:
     (run.dir / "notes.json").write_text(json.dumps({"notes": said}, indent=1, ensure_ascii=False) + "\n")
 
 
-DRAFT_SKILLS = ("place-plan", "place-site", "place-adapt", "place-rooms", "place-doors", "place-streets", "place-npcs", "place-law",
+DRAFT_SKILLS = ("place-plan", "place-site", "place-adapt", "place-rooms", "place-doors", "place-streets", "place-npcs", "place-law", "place-light", "place-grounds", "place-signs",
                 "place-story", "place-dressing", "place-look", "place-check", "place-change")
 
 

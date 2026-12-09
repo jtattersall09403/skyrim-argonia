@@ -182,7 +182,7 @@ Each failure's full list is in `out/places/shards/<place_id>/check_failures/<che
 | a front, a yard, grass on a street, a way in that reads shut | `place-streets` (Doors and fronts) |
 | a door's leaf, frame, fit, pair, arrival or the name it shows; the draft check's door findings (14d); the `doors` check | `place-doors` |
 | a room unlike its outside, an arrival facing a wall, outside showing through | `place-rooms` |
-| a sign fallen or a thing on its rim, in the air, in a row or a mirrored pair | `place-dressing` (Things outdoors) |
+| a sign fallen or a thing on its rim, in the air, in a row or a mirrored pair | `place-grounds` (Things outdoors) |
 | `seat`, `footing`, `land`, `clear`, `nordic`, `levelled`, floating or buried pieces, unit flags | `place-site` (and `place-look`) |
 | `overlap` with something added, moved or pruned | `place-adapt` |
 | `streets`, `navmesh`, a door's navmesh link, reach | `place-streets` |

@@ -100,7 +100,7 @@ It is designed by hand and by eye, a stretch at a time; the tools measure, check
    plus a grass blade's reach, `roadpatch.GRASS_REACH_M`, 1.06 m) or a trodden area (a yard or a square painted a
    grassless texture at half or more) touches (`walkclear.zero_vertices`), whatever lies or is brushed under it,
    its weight on the texture's grassless twin (the same look, no grass), then the ground; never a cleared plant. What stands low on the ground (a deck, a stair, a fire, a bedroll, a sap
-   pool) gets the same paint under it from the `bare` stage (`place-dressing`, Bare ground). A road's way in
+   pool) gets the same paint under it from the `bare` stage (`place-grounds`, Bare ground). A road's way in
    (`approaches.json`, kind road) is kept clear of the world's plants by the `clearance` stage like a street, from its
    route through its threshold to the nearest street. The draft check's build check reads every vertex of those
    triangles, for every walk, way and trodden area, on the land the game loads (the place's land rows over the

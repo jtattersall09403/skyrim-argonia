@@ -28,7 +28,7 @@ that fit who lives here. A source's banner or sign that says the wrong thing for
 a Nordic shop board) is swapped for the piece of the sign palette that says the right thing at its scale (the
 banner of the faction that runs that spot, a trade's mark or banner where that trade is plied, a household's
 hanging), or goes where nothing belongs there; a piece is swapped in only for what it was made for, its `made_for`
-in the piece index, never as dressing (`search palette`; `place-dressing`, Banners and signs). It is judgement, done looking, never a table or a script
+in the piece index, never as dressing (`search palette`; `place-signs`, Banners and signs). It is judgement, done looking, never a table or a script
 run over the place. A carried building keeps its own fabric in the place its maker put it, Nordic or not, and its
 doors exactly as designed, part of the building; the swap pass touches only loose pieces (decision 0006;
 [place-doors](../place-doors/SKILL.md)).

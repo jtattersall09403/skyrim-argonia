@@ -192,7 +192,7 @@ A room is a cell, and its cell carries settings the player feels at once:
   for most homes and a cave or a ruin template for dungeons, with directional light low (median 80 of 255 in the
   63 vanilla interiors we hold) so the room's own lights do the work. A room's daylight has a cause the player sees (a
   window, a door left open); a room with no window takes no sun streak and no leaf shadow: its template's directional light is low and casts no pattern, and every light has its fixture in
-  view (`place-dressing`, Lights). Judged in the studio's night view, and in the game on the walk (`place-walk`).
+  view (`place-light`, Lights). Judged in the studio's night view, and in the game on the walk (`place-walk`).
 - **Private or public.** A home or a shop is private (sleeping in its beds or staying after hours is a crime); an
   inn, a guard room or a temple is public: set by the build from who lives there (A room inside another, a back door, above), a
   space's own `public` standing over it.

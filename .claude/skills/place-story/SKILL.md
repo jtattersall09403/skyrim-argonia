@@ -99,7 +99,7 @@ Point the need's `rests` at it. Outside, it stands on ground that carries its wh
 that does not, and `draft check` fails one with no ground under part of it. A thing set on another gives that row's id in `on` with `dz`. A map marker a story mentions is a row on `Skyrim.esm:000010` with `map_marker` (the name the map
 shows).
 
-A faction's hall, camp, ship or hidden room that a story mentions may be told to the player by its banner, or left untold by having none, as the story wants it known (`place-dressing`, Banners and signs).
+A faction's hall, camp, ship or hidden room that a story mentions may be told to the player by its banner, or left untold by having none, as the story wants it known (`place-signs`, Banners and signs).
 
 ## Hooks of who runs it
 

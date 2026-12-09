@@ -38,7 +38,10 @@ The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks t
 - `place-streets`: A place's walking.
 - `place-law`: A place's law and its watch.
 - `place-story`: What the stories need of a place.
-- `place-dressing`: A place's dressing.
+- `place-light`: A place's light and fire.
+- `place-grounds`: A place's outdoors beyond its buildings: bare ground, sap pools, stations, things outdoors.
+- `place-dressing`: A place's rooms dressed.
+- `place-signs`: The signs and banners that say whose a place, a locale or a thing is.
 - `place-look`: The drafter's eyes and hands in the studio's own 3D scene, outside and inside a room.
 - `place-check`: Verify a drafted place once at the end.
 - `place-walk`: The agent's walk of a drafted place in the game, walked in the one session that follows each full update of the play machine, the loop that cures what only the game shows.

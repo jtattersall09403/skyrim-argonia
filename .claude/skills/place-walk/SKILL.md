@@ -19,133 +19,16 @@ waits on a reader: readers work while it walks the next place. The closing steps
 tickets) come once, when every card is confirmed done, never in front of an update. The recipe for driving the game by
 hand, its rules and its tools is [agent-walks](../../../docs/design/agent-walks.md), read whole before a walk.
 
-## The walker's judgement at each step
+## Plan the route
 
-The walk is the walker's reasoning, step by step, never a route followed on rails. At each step it asks what it is
-looking at and whether the look is fair, and it acts on the answer at once, in the game, without handing back.
-
-Before a thing is recorded as a fault, the walker doubts the look:
-
-- Is the subject in frame, whole, with what it rests on? Is the camera inside something, clipped by a wall or a
-  roof, or pressed against the player?
-- Is it standing where a player stands, on the floor or the ground the player walks, and did it arrive as a player
-  arrives?
-- Did its own handling set the state it is judging: a console move, a console hour, a person held still, a quest or
-  a scene started by console?
-
-While it checks one card, the walker reads the whole frame, not only the card's subject. A plain fault in view (a
-building hovering clear of the ground, a door's foot below its entrance, a thing sunk or floating) that belongs to
-work already on a card is written at once against that card (`faults add --earlier <card>`); it is new only by the
-owner's bar (stops a player, or plainly broken), else on the later list. Before it closes a place, the walker reads
-its own stills of that place again as a stranger, the whole frame of each, and writes what it missed the same way.
-
-Then it tries another way: another vantage (another side, nearer, lower, from above), another way in (by the door,
-the last steps walked), another way of reaching the state (waiting instead of setting the hour, the person's AI on,
-another person of the same kind, the quest started as a player starts it, a second try once the game's scripts have
-caught up). A fault is recorded only when it survives those tries, and its row says what was tried. Something that
-seems not to have worked is first suspected of being the walker's own doing, tested live, and either cleared or
-recorded; only what needs another agent's change goes back to the lead.
-
-The shapes this takes, each found on a walk:
-
-- A console move can land where no player stands. A move onto a door's ref puts the player outside the room's
-  walls, where the walls read bare and the room empty: a room is entered by its door, its arrival or `look <place>
-  in <room> stand <thing>`, and the last steps walked.
-- A person held still by console (AI off, `tai`) stays put but speaks no picked line: a person is spoken to with his
-  AI on, where his routine has him.
-- A state that a routine or an arrival makes (a shop's door open by day, a keeper at the counter) may differ when the
-  hour is set by console from when it is reached by waiting; where it reads wrong, the walker tries the other way
-  before recording it, and records it when it is wrong both ways.
-- What scripts drive (a quest stage, a scene, a spawner, a service, a door a script unlocks) can lag while the game's
-  scripts are backed up: the walker waits by play and tries again before judging.
-- A quest or a scene started by console is not one started by play: aliases a console start leaves empty, or a
-  hearing judged from a console arrival that never crossed its start, are the start's doing until the quest is
-  started, or the scene's start crossed, as a player does it.
-- An overheard scene in a hostile place (a camp whose people attack on sight) is listened to with the walker set
-  undetected by console first (`tdetect`), or the people fight instead of talking; the walker says so in its note.
-- A stored stand is where an earlier walker's camera stood, never proof that a player can stand there. On arriving by
-  console the walker looks round and takes a step; where the view is of thin slabs, see-through faces, rods with
-  nothing round them or the world's underside, it is standing inside something (a cliff's one-sided inside reads as
-  shells of rock), and it moves to where a player walks before judging. A fault seen only from a stand no player
-  reaches is no fault: the row is closed `not-a-fault` with the stand's measurement.
-
-Three tools back this up, second to the walker's own doubt and never in its place: `walklist seen|reopen` refuses a
-still whose stand is on none of a room's floor; `python3 -m tools.ingame.stand_check <place> [<row>]` measures each
-stand of a row against the place's walking mesh and the pieces round it (off the walk by more than a body, cut off
-from the main walk, or closed on every side and overhead by a piece), and `faults retakes` prints a failing stand as
-"stand not a player's" instead of a move, for the walker to find a real one (`look <place> stand --for <thing>`, then
-`faults more`); and `python3 -m tools.ingame.walklist papyrus` reads the tail of the game's script log for a backlog.
-
-## Talk is not walked
-
-A walk never hears a place's people to judge their lines. Each dialogue shape (a greeting, a topic, a pool, a
-speaks-first opening, a service) is proven in the game once; every person's talk is then reviewed off the game, as
-talk-write's loop says: what the built plugin deals each person, read against who they are, where they stand and
-what the player knows, by readers and by `talk_check --place` and questcheck's vanilla-talk check.
-
-## Reaching a thing
-
-The walk agent moves by console (`player.setpos`, `coc`) to beside the thing and walks only the last few steps and the
-act itself (E, talk, pick, fight) by play; walkers are poor route finders, so the walk is never the evidence that a way
-exists or does not. Whether a thing can be reached on foot is settled outside the game, from the place's built walking
-mesh and the collision floor under it:
-
-- `python -m tools.places reach <place> --from <ref|x,y,z> --to <ref|x,y,z>` answers yes with the route's length and
-  steepest step, or no with the island A is on and where the mesh ends nearest B. The studio's `probe --mesh` and
-  `playwalk`, and the navmesh and nif collision readers, give the same from the other side.
-- A fault of the kind "cannot reach / blocked / no way to" is recorded only with that output:
-  `python3 -m tools.ingame.faults add ... --route-evidence <file>` refuses it without. A walker's failure to find a way
-  is a still to read, never a fault.
-- A place agent changes a door, a stair or a way for reach only when the measurement shows no route; a route that
-  exists is left as it stands, and the walker is shown it.
-- `hand.sh --help` prints the rule.
-
-## A block on the way
-
-A walk does as much of what is owed as it can in one turn. Whatever stops it reaching the next owed item in the game (a
-door that will not open, a stair that will not take the player, a person who will not let him by, any blocker of an
-area, a building, a room or a person of the place) is a fault row (`faults add ... --forced "<console command>"`); the
-walker passes it by console (`unlock`, `player.setpos`, `coc`, `moveto`), the command written on the row, and checks
-everything owed behind it in the same turn. A look reached through a forcing records what it shows and is never a
-row's `seen` (`faults state ... seen` refuses `--forced`): a cure is seen only on a look reached with nothing forced.
-The rows found go back as one list and are cured as a batch. A block is a fault of the game's play, never a finding
-that no way exists: that needs `reach` (above).
-
-## What only the game shows
-
-The studio is the place to build and to judge shape. The game adds what a studio still cannot stand in for, and a
-walk looks at each:
-
-- things fading in as the player nears them, and grass and ground cover as the game grows them from the ground's
-  textures (reeds on a street, grass through a doorway);
-- physics settling at cell load: a loose thing on a slope rolls, a sign whose model is not a fixed body falls;
-- light: the cell's template, sun and leaf shadows, a glow with no fixture, a dark room, and windows: each room's
-  windows against the building's outside, wall by wall, and daylight with no window to cause it;
-- the music that plays and whether it changes at a threshold;
-- the text a door, a sign or a person shows under the crosshair, and a door's lock and owner;
-- each door: the maker's leaf where the maker set it, and its pair taking the player into the right room and back
-  out to the right place ([place-doors](../place-doors/SKILL.md));
-- night critters (torchbugs and moths at a Hist or a sap pool): each spawner makes its three insects once per load,
-  only while the player is within 4,000 units, between 20:00 and 23:00, with no rain or snow; arriving later by
-  console, or changing the hour or the weather after arrival, can find none. So the walker arrives beside the Hist
-  before 19:30 in clear weather (setting both by console on arrival, never after) and stays, letting the hours pass
-  by waiting. They are small, fly round and blink, so the walker then stands off the Hist on each of its four sides
-  in turn, the camera on the tree and its pool, and takes three stills some seconds apart from each side, each read
-  enlarged. Where none is seen, the walker selects the spawner in the console and reads its script variables
-  (`sv`): `iCurrentCritterCount` 3 with `bLooping` false means they were made; 0 with the loop still running means
-  a condition is unmet. Still none with them made, the walker films a slow full orbit of about a minute round the
-  tree, the camera on it, under the walk's film name, so the owner can look himself, and says so in the row.
-
-## The camera
-
-A walk is taken in true first person, whatever view the game starts in: `walk_ready.sh` ends with `hand.sh first`,
-which sends view=first and reads the camera back until the game shows true first person (the camera at the eye, the
-player's own head out of view). A view set while a menu is open is lost or leaves the camera inside the head, so after
-a new game the walker runs `tools/ingame/hand.sh first` once the race menu and the name box have closed. While a walk
-is filmed, a still not in true first person is refused, and the fault ledger takes no refused still: run `hand.sh
-first` and take it again. The walker switches to third person (`hand.sh ... -Cmd 'view=third'`) only to judge
-something that needs it (the player's body or gear, the view through a door or in a tight room), and back with
-`hand.sh first` at once.
+Write the route down before the machine starts, from the place's files: `approaches.json` (every way in and its
+stations), the design's table of buildings (`place-design`), the rooms and their doors, the open items of the
+walk sheet. One loaded game serves the whole route; set the hour by console where an item is about the day. Move by
+console to beside each thing an item is about, then take the last few steps, the look and the act by play. Whether a
+way exists (a walk, a door's path, a gap between pieces) is settled in the studio with its route and collision tools,
+never by walking it in the game. A block on the route is forced past as "A block on the way" says. A quest walk that passes through the place takes
+the same owed stills on its way (the place's cards are on the same list) and records them against the place's rows,
+so a place's open items are kept current in `STATE.md` and the fault rows for any walker to pick up.
 
 ## One session, one list, one film
 
@@ -222,16 +105,101 @@ cut by the next `walkfilm start --session`. Nothing about the films is left for 
 The talk cards leave out every person who is always hostile: they need no dialogue and no check. One hostile by
 default who turns friendly on joining a faction is talked to in the friendly state only, joined first.
 
-## Plan the route
+## The camera
 
-Write the route down before the machine starts, from the place's files: `approaches.json` (every way in and its
-stations), the design's table of buildings (`place-design`), the rooms and their doors, the open items of the
-walk sheet. One loaded game serves the whole route; set the hour by console where an item is about the day. Move by
-console to beside each thing an item is about, then take the last few steps, the look and the act by play. Whether a
-way exists (a walk, a door's path, a gap between pieces) is settled in the studio with its route and collision tools,
-never by walking it in the game. A block on the route is forced past as "A block on the way" says. A quest walk that passes through the place takes
-the same owed stills on its way (the place's cards are on the same list) and records them against the place's rows,
-so a place's open items are kept current in `STATE.md` and the fault rows for any walker to pick up.
+A walk is taken in true first person, whatever view the game starts in: `walk_ready.sh` ends with `hand.sh first`,
+which sends view=first and reads the camera back until the game shows true first person (the camera at the eye, the
+player's own head out of view). A view set while a menu is open is lost or leaves the camera inside the head, so after
+a new game the walker runs `tools/ingame/hand.sh first` once the race menu and the name box have closed. While a walk
+is filmed, a still not in true first person is refused, and the fault ledger takes no refused still: run `hand.sh
+first` and take it again. The walker switches to third person (`hand.sh ... -Cmd 'view=third'`) only to judge
+something that needs it (the player's body or gear, the view through a door or in a tight room), and back with
+`hand.sh first` at once.
+
+## The walker's judgement at each step
+
+The walk is the walker's reasoning, step by step, never a route followed on rails. At each step it asks what it is
+looking at and whether the look is fair, and it acts on the answer at once, in the game, without handing back.
+
+Before a thing is recorded as a fault, the walker doubts the look:
+
+- Is the subject in frame, whole, with what it rests on? Is the camera inside something, clipped by a wall or a
+  roof, or pressed against the player?
+- Is it standing where a player stands, on the floor or the ground the player walks, and did it arrive as a player
+  arrives?
+- Did its own handling set the state it is judging: a console move, a console hour, a person held still, a quest or
+  a scene started by console?
+
+While it checks one card, the walker reads the whole frame, not only the card's subject. A plain fault in view (a
+building hovering clear of the ground, a door's foot below its entrance, a thing sunk or floating) that belongs to
+work already on a card is written at once against that card (`faults add --earlier <card>`); it is new only by the
+owner's bar (stops a player, or plainly broken), else on the later list. Before it closes a place, the walker reads
+its own stills of that place again as a stranger, the whole frame of each, and writes what it missed the same way.
+
+Then it tries another way: another vantage (another side, nearer, lower, from above), another way in (by the door,
+the last steps walked), another way of reaching the state (waiting instead of setting the hour, the person's AI on,
+another person of the same kind, the quest started as a player starts it, a second try once the game's scripts have
+caught up). A fault is recorded only when it survives those tries, and its row says what was tried. Something that
+seems not to have worked is first suspected of being the walker's own doing, tested live, and either cleared or
+recorded; only what needs another agent's change goes back to the lead.
+
+The shapes this takes, each found on a walk:
+
+- A console move can land where no player stands. A move onto a door's ref puts the player outside the room's
+  walls, where the walls read bare and the room empty: a room is entered by its door, its arrival or `look <place>
+  in <room> stand <thing>`, and the last steps walked.
+- A person held still by console (AI off, `tai`) stays put but speaks no picked line: a person is spoken to with his
+  AI on, where his routine has him.
+- A state that a routine or an arrival makes (a shop's door open by day, a keeper at the counter) may differ when the
+  hour is set by console from when it is reached by waiting; where it reads wrong, the walker tries the other way
+  before recording it, and records it when it is wrong both ways.
+- What scripts drive (a quest stage, a scene, a spawner, a service, a door a script unlocks) can lag while the game's
+  scripts are backed up: the walker waits by play and tries again before judging.
+- A quest or a scene started by console is not one started by play: aliases a console start leaves empty, or a
+  hearing judged from a console arrival that never crossed its start, are the start's doing until the quest is
+  started, or the scene's start crossed, as a player does it.
+- An overheard scene in a hostile place (a camp whose people attack on sight) is listened to with the walker set
+  undetected by console first (`tdetect`), or the people fight instead of talking; the walker says so in its note.
+- A stored stand is where an earlier walker's camera stood, never proof that a player can stand there. On arriving by
+  console the walker looks round and takes a step; where the view is of thin slabs, see-through faces, rods with
+  nothing round them or the world's underside, it is standing inside something (a cliff's one-sided inside reads as
+  shells of rock), and it moves to where a player walks before judging. A fault seen only from a stand no player
+  reaches is no fault: the row is closed `not-a-fault` with the stand's measurement.
+
+Three tools back this up, second to the walker's own doubt and never in its place: `walklist seen|reopen` refuses a
+still whose stand is on none of a room's floor; `python3 -m tools.ingame.stand_check <place> [<row>]` measures each
+stand of a row against the place's walking mesh and the pieces round it (off the walk by more than a body, cut off
+from the main walk, or closed on every side and overhead by a piece), and `faults retakes` prints a failing stand as
+"stand not a player's" instead of a move, for the walker to find a real one (`look <place> stand --for <thing>`, then
+`faults more`); and `python3 -m tools.ingame.walklist papyrus` reads the tail of the game's script log for a backlog.
+
+## Reaching a thing
+
+The walk agent moves by console (`player.setpos`, `coc`) to beside the thing and walks only the last few steps and the
+act itself (E, talk, pick, fight) by play; walkers are poor route finders, so the walk is never the evidence that a way
+exists or does not. Whether a thing can be reached on foot is settled outside the game, from the place's built walking
+mesh and the collision floor under it:
+
+- `python -m tools.places reach <place> --from <ref|x,y,z> --to <ref|x,y,z>` answers yes with the route's length and
+  steepest step, or no with the island A is on and where the mesh ends nearest B. The studio's `probe --mesh` and
+  `playwalk`, and the navmesh and nif collision readers, give the same from the other side.
+- A fault of the kind "cannot reach / blocked / no way to" is recorded only with that output:
+  `python3 -m tools.ingame.faults add ... --route-evidence <file>` refuses it without. A walker's failure to find a way
+  is a still to read, never a fault.
+- A place agent changes a door, a stair or a way for reach only when the measurement shows no route; a route that
+  exists is left as it stands, and the walker is shown it.
+- `hand.sh --help` prints the rule.
+
+## A block on the way
+
+A walk does as much of what is owed as it can in one turn. Whatever stops it reaching the next owed item in the game (a
+door that will not open, a stair that will not take the player, a person who will not let him by, any blocker of an
+area, a building, a room or a person of the place) is a fault row (`faults add ... --forced "<console command>"`); the
+walker passes it by console (`unlock`, `player.setpos`, `coc`, `moveto`), the command written on the row, and checks
+everything owed behind it in the same turn. A look reached through a forcing records what it shows and is never a
+row's `seen` (`faults state ... seen` refuses `--forced`): a cure is seen only on a look reached with nothing forced.
+The rows found go back as one list and are cured as a batch. A block is a fault of the game's play, never a finding
+that no way exists: that needs `reach` (above).
 
 ## The stills
 
@@ -280,6 +248,31 @@ No place or quest is ever walked whole for its own sake: each card is judged onc
 A still counts only once settled and only if it shows its subject; a refused or failed capture is never evidence of
 anything and is retaken.
 
+## What only the game shows
+
+The studio is the place to build and to judge shape. The game adds what a studio still cannot stand in for, and a
+walk looks at each:
+
+- things fading in as the player nears them, and grass and ground cover as the game grows them from the ground's
+  textures (reeds on a street, grass through a doorway);
+- physics settling at cell load: a loose thing on a slope rolls, a sign whose model is not a fixed body falls;
+- light: the cell's template, sun and leaf shadows, a glow with no fixture, a dark room, and windows: each room's
+  windows against the building's outside, wall by wall, and daylight with no window to cause it;
+- the music that plays and whether it changes at a threshold;
+- the text a door, a sign or a person shows under the crosshair, and a door's lock and owner;
+- each door: the maker's leaf where the maker set it, and its pair taking the player into the right room and back
+  out to the right place ([place-doors](../place-doors/SKILL.md));
+- night critters (torchbugs and moths at a Hist or a sap pool): each spawner makes its three insects once per load,
+  only while the player is within 4,000 units, between 20:00 and 23:00, with no rain or snow; arriving later by
+  console, or changing the hour or the weather after arrival, can find none. So the walker arrives beside the Hist
+  before 19:30 in clear weather (setting both by console on arrival, never after) and stays, letting the hours pass
+  by waiting. They are small, fly round and blink, so the walker then stands off the Hist on each of its four sides
+  in turn, the camera on the tree and its pool, and takes three stills some seconds apart from each side, each read
+  enlarged. Where none is seen, the walker selects the spawner in the console and reads its script variables
+  (`sv`): `iCurrentCritterCount` 3 with `bLooping` false means they were made; 0 with the loop still running means
+  a condition is unmet. Still none with them made, the walker films a slow full orbit of about a minute round the
+  tree, the camera on it, under the walk's film name, so the owner can look himself, and says so in the row.
+
 ## Reading them
 
 Every still is cut into six enlarged tiles (`python -m tools.ingame.tiles <still>`) and handed, with one line naming
@@ -287,6 +280,13 @@ the kind of place and nothing else, to an `inspector` agent, which writes a tabl
 on or hangs from, its fault. The lead reads the inspector's tables against the tiles themselves: a fault the table
 missed or invented is named. The walk sheet (agent-walks.md, The walk sheet) holds one row per item with its stills
 and tables.
+
+## Talk is not walked
+
+A walk never hears a place's people to judge their lines. Each dialogue shape (a greeting, a topic, a pool, a
+speaks-first opening, a service) is proven in the game once; every person's talk is then reviewed off the game, as
+talk-write's loop says: what the built plugin deals each person, read against who they are, where they stand and
+what the player knows, by readers and by `talk_check --place` and questcheck's vanilla-talk check.
 
 ## Faults back to the place
 
