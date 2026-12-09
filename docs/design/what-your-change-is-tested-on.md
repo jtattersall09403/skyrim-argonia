@@ -156,6 +156,9 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 - A change to `tools/ArgoniaPlugin/shutdown.json` or `plugin/Argonia` is judged only on an `Argonia.esp` built from it:
   `bash tools/ArgoniaPlugin/plugin.sh seed` in your tree before `check_my_quests.sh`; the quest checks otherwise read
   the ready game files' older `Argonia.esp`, and its quests show as not held off.
+- A change to a scene's lines (`newworld/story/scenes/<place>.yaml`): `python3 -m tools.questform.scenes check <place>`
+  fails a scene whose lines have not passed the listener test as they stand; the test is dialogue-write's section 6
+  (`scenes listen <place> <id>`, a reader with no brief, then `--pass`).
 - A change to a place's talk (`newworld/story/talk/<place>`): `python -m tools.argonia_world.talk_check --place <place>`
   (in `make land`); its review off the game is talk-write's loop, step 6a. It also fails an answer the build
   would make into more than eight responses (offered in the game and never said: Services in Helstrom and Jal-Veesa

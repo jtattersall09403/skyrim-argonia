@@ -150,7 +150,11 @@ general.md's table of dramatic jobs, not scripted.
    first coming in (`start: first_entry`) names as `enter` the room's door from outside (every door of the room that
    leads out must lie in its box, which `scenes check` holds), and the court keeps all its speakers, its elder too,
    in the hall until it has played; its walk row says to come in by that door. Every hearing's first line waits for
-   the player within 1000 of its speaker, so a hearing heard once is never spent out of earshot. The listener can see both sides,
+   the player within 1000 of its speaker, so a hearing heard once is never spent out of earshot. Its lines, like every
+   overheard scene's, are written for a listener who knows only the place (a quest's overheard scene: that quest and
+   its journal) and pass the listener test (dialogue-write, "An overheard exchange is written for its listener", and
+   section 6): the first line says who brings what quarrel and why it matters, each reply answers the one before, and
+   the elder's ruling gives its reason. The listener can see both sides,
    and some judgements are doubtful (a rule that goes against the one in the right, a winner helped by whom they
    know). Its `outcome` changes something a player can touch at its end: a valuable put into a locked, owned chest in
    the winner's house (a container that does not respawn: a merchant chest restocks, so nothing put there stays), a

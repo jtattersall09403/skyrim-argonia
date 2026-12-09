@@ -24,7 +24,8 @@ def _root(tmp_path, lines, near="ref:p.post"):
     (tmp_path / "newworld/places/p/people.jsonl").write_text(
         "".join(json.dumps({"id": k, "routine": v}) + "\n" for k, v in routine.items()))
     doc = {"place": "p", "scenes": [{"id": "arrival", "kind": "arrival", "near": near,
-                                     "cites": "place_note:p/arrival", "lines": lines}]}
+                                     "cites": "place_note:p/arrival", "lines": lines,
+                                     "heard": scenes.lines_key({"lines": lines})}]}
     (tmp_path / "newworld/story/scenes/p.yaml").write_text(yaml.safe_dump(doc))
     return tmp_path, doc
 
@@ -114,7 +115,7 @@ def _hall(tmp_path, **start):
     (root / "newworld/places/p/people.jsonl").write_text("".join(json.dumps({"id": k, "routine": v}) + "\n"
                                                                  for k, v in rows.items()))
     doc["scenes"].append({"id": "hearing", "kind": "hearing", "space": "hall", "near": "ref:p.post",
-                          "cites": "place_note:p/present", "lines": GOOD, **start,
+                          "cites": "place_note:p/present", "lines": GOOD, "heard": scenes.lines_key({"lines": GOOD}), **start,
                           "outcome": {"topic": "the racks", "decided": "The racks go to the bank.",
                                       "effects": [{"put": "item.gold", "count": 10, "into": "ref:p.post"},
                                                   {"grudge": ["p.b", "p.a"]}],
@@ -253,3 +254,12 @@ def test_a_hearing_changes_something_a_player_can_touch(tmp_path):
     assert any("can touch" in f for f in scenes.faults(doc, root))
     del doc["scenes"][1]["outcome"]
     assert any("has an outcome" in f for f in scenes.faults(doc, root))
+
+
+def test_a_scene_whose_lines_changed_since_they_were_heard_is_refused(tmp_path):
+    root, doc = _root(tmp_path, GOOD)
+    doc["scenes"][0]["lines"][0][1] = "One, reworded."
+    assert any("have not passed the listener test" in x for x in scenes.faults(doc, root))
+    f = root / "newworld/story/scenes/p.yaml"
+    f.write_text(scenes.stamp_heard(f.read_text(), "arrival", "abc123"))
+    assert yaml.safe_load(f.read_text())["scenes"][0]["heard"] == "abc123"

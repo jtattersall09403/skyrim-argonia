@@ -271,6 +271,15 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   it cost whom, and send the player back to whoever gave it.
 - **Evidence the player must read** is pointed to by the journal and the objective, is short, and is handed on to
   the person it concerns (quest-write §3a.2: an optional topic is never the only channel).
+- **An overheard exchange is written for its listener.** A town scene, an arrival scene, a hearing or a quest's
+  overheard scene is heard by a player who knows only what a player is known to know there: a town's scenes and
+  hearings, nothing but the place they stand in; a quest's overheard scene, that quest and its journal up to the
+  scene's stages, and nothing else. Its first two lines say, in plain words, who the speakers are to each other where
+  it matters, what is in dispute or in question, and why it matters to them; a person, place or thing the listener
+  cannot place is said with what it is ("Wujeel, my brother, who sells the herbs"), or is left out. Each line follows
+  from the one before: a claim, its answer, what is at stake, then the ruling, the agreement or where it is left. A
+  hearing's elder is addressed as elder and rules in words a stranger follows, with the reason. Afterwards a stranger
+  could say what the exchange was about and who wanted what. Section 6, the listener test, checks it.
 - **A thing that was there from the start may already be taken**: "it was left there", never "it still lies there".
 - **A giver's briefing of the task is four short paragraphs at most**; the rest is told by the people on the spot.
 - **One topic per speaker**: a line several people share is one topic each.
@@ -308,3 +317,14 @@ must deliver what the intent said. A reader who is not the writer (a `reader` ag
 writes one row per topic: the topic, its intent, the facts the stage's information plan (`information.carriers`
 with `line:<topic>`) needs the player to learn from it, delivered yes or no, and what is missing. Every "no" goes back
 to the writer, who rewrites the line and runs steps 4 and 5 again; the check is done when every row says yes.
+
+**The listener test** (every overheard exchange, at its first writing and at every change of its lines). `python3 -m
+tools.questform.scenes listen <place> [scene id]` prints each scene as its listener meets it: what the player knows at
+that point (the place; for a quest's overheard scene, that quest's journal to the scene's last stage) and each line
+under the name the game shows its speaker. A `reader` agent with no brief is given only that packet and writes one
+row per scene: CLEAR or UNCLEAR, what the exchange was about and who wanted what, and every line that does not follow
+from the one before or every name it could not place. The writer compares the reader's account with what the scene
+was meant to say. An UNCLEAR row, or a CLEAR one that says something other than the scene meant, is a rewrite of the
+scene whole, read again. A scene that passes is stamped with `listen <place> <id> --pass`, which writes `heard:`, the
+key of its lines; `scenes check` fails a scene whose lines have changed since they were heard.
+

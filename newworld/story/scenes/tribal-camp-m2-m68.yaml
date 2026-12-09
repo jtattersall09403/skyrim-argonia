@@ -1,6 +1,7 @@
 place: tribal-camp-m2-m68
 scenes:
 - id: approach
+  heard: '534e3a14b175'
   kind: overheard
   near: ref:tribal-camp-m2-m68.DNHPWFRCCYY4HPK038TDHZMV57
   cites: place_note:tribal-camp-m2-m68/conflict

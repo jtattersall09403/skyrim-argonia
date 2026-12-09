@@ -62,6 +62,7 @@ any.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import struct
@@ -116,6 +117,9 @@ def faults(doc: dict, root: Path = REPO) -> list[str]:
             out.append(f"{where}: while is {{quest: <quest id>, from: <stage>, to: <stage>}}")
         if s.get("kind") == "hearing" and not w:
             out += [f"{where}: {x}" for x in outcome_faults(s, ids)]
+        if str(s.get("heard")) != lines_key(s):
+            out.append(f"{where}: its lines have not passed the listener test as they stand (python3 -m "
+                       f"tools.questform.scenes listen {place} {sid}; dialogue-write, Overheard)")
         if s.get("kind") == "overheard":
             if w is None:
                 out.append(f"{where}: an overheard scene follows a quest (while)")
@@ -345,6 +349,60 @@ def outcome_faults(s: dict, ids: dict) -> list[str]:
         if not str(p.get("told") or "").strip() or not str(p.get("own") or "").strip():
             out.append(f"party {p.get('person')} has how the town tells it (told) and their own telling (own)")
     return out
+
+
+def lines_key(s: dict) -> str:
+    """The key of a scene's lines as said (speaker and words), stamped as `heard` once a listener has passed them."""
+    return hashlib.sha256(json.dumps(s.get("lines") or [], ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+def known(place: str, s: dict, root: Path = REPO) -> list[str]:
+    """What a player is known to know when they overhear the scene: the place they stand in, and for a scene that
+    follows a quest, that quest's journal up to the scene's last stage."""
+    db = root / "newworld/story/data/db/place.jsonl"
+    name = next((r.get("name") for r in (json.loads(x) for x in (db.read_text().splitlines() if db.exists() else []) if x.strip())
+                 if r.get("id") == place), None)
+    out = [f"The player is a newcomer standing in {name or place}; they know nothing of its people or their affairs."]
+    if s.get("kind") == "hearing":
+        out.append("They are in the hall where the town's elders sit, and see two people bring a quarrel to an elder.")
+    w = s.get("while")
+    if w:
+        qid = w["quest"].split(".")[-1]
+        f = next(iter(sorted((root / "newworld/story/quests").rglob(f"{qid}.yaml"))), None)
+        if f:
+            for st in yaml.safe_load(f.read_text()).get("stages") or []:
+                if isinstance(st.get("id"), int) and st["id"] <= w["to"] and st.get("journalText"):
+                    out.append(f"Their journal (stage {st['id']}): {st['journalText']}")
+    return out
+
+
+def listen_packet(doc: dict, s: dict, root: Path = REPO) -> str:
+    """A scene as a listener meets it: what they know, then each line under the name the game shows its speaker."""
+    place = doc["place"]
+    people = {p["id"]: p for p in json.loads((root / "newworld/sources/people" / f"{place}.json").read_text())["people"]}
+    rows = people_rows(place, root)
+    def shown(pid: str) -> str:
+        p = people.get(pid, {})
+        if (rows.get(pid) or {}).get("role") == "guard" or p.get("name") in (None, "Guard"):
+            return f"{place.split('-')[0].title()} Guard"
+        return p.get("name") or pid
+    out = [f"## {place}/{s['id']}", "", *[f"- {k}" for k in known(place, s, root)], ""]
+    out += [f"{shown(pid)}: {text}" for pid, text in s.get("lines") or []]
+    return "\n".join(out) + "\n"
+
+
+def stamp_heard(text: str, sid: str, key: str) -> str:
+    """The scene's `heard:` line set to key (added under its `id:` where it has none), the rest of the file as it stands."""
+    lines = text.split("\n")
+    at = next(i for i, ln in enumerate(lines) if re.fullmatch(rf"(- |  )id: {re.escape(sid)}", ln))
+    top = next(i for i in range(at, -1, -1) if lines[i].startswith("- "))
+    end = next((i for i in range(at + 1, len(lines)) if lines[i].startswith("- ") or (lines[i] and not lines[i].startswith(" "))), len(lines))
+    for i in range(top, end):
+        if re.match(r"(- |  )heard: ", lines[i]):
+            lines[i] = lines[i][:2] + f"heard: '{key}'"
+            return "\n".join(lines)
+    lines.insert(at + 1, f"  heard: '{key}'")   # quoted: a key of digits alone would read as a number
+    return "\n".join(lines)
 
 
 def people_rows(place: str, root: Path = REPO) -> dict:
@@ -665,6 +723,29 @@ def main(argv: list[str]) -> int:
             print(f"SCENE held: {x}: a phase has completion conditions, so it waits on them after its line")
         print(f"held: {len(h)} scenes")
         return 1 if h else 0
+    if cmd == "listen":
+        # listen <place> [scene...]: each scene's packet for a listener with no brief; --pass stamps the scenes as heard
+        stamp = "--pass" in rest
+        rest = [a for a in rest if a != "--pass"]
+        place, ids = rest[0], set(rest[1:])
+        f = REPO / "newworld/story/scenes" / f"{place}.yaml"
+        doc = load(place)
+        for sc in doc["scenes"]:
+            if ids and sc["id"] not in ids:
+                continue
+            if stamp:
+                sc["heard"] = lines_key(sc)
+            else:
+                print(listen_packet(doc, sc))
+        if stamp:
+            text = f.read_text()
+            for sc in doc["scenes"]:
+                if ids and sc["id"] not in ids:
+                    continue
+                text = stamp_heard(text, sc["id"], sc["heard"])
+            f.write_text(text)
+            print(f"listen: {place}: {len(ids) or len(doc['scenes'])} scenes stamped as heard")
+        return 0
     pl = rest or places()
     if cmd == "count":
         for p in pl:

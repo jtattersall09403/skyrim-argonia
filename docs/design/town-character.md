@@ -124,7 +124,9 @@ Skyrim's smallest city (47) and a town of twenty or more as Skyrim's smallest to
 Town scenes are between people who are outdoors near each other at the same hours, the spot at the first speaker's
 work spot; the arrival pair is given a stop at the spot for the hours the `arrival` note names (`place-routines`),
 placed by eye.
-The lines are written by dialogue-writers from a brief of the pair, their notes and the cited row.
+The lines are written by dialogue-writers from a brief of the pair, their notes and the cited row, for a listener who
+knows only the place, and each scene passes the listener test before it is built (dialogue-write, section 6;
+`scenes check` fails a scene whose lines changed since they were heard).
 
 A seat of power is seen deciding, so a hall where elders sit has **hearings** (kind `hearing`, its room as `space`):
 two people of the city put a quarrel over a thing, a debt, a stall or a right to an elder, who decides it, four to six

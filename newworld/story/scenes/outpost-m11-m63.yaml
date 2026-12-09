@@ -1,6 +1,7 @@
 place: outpost-m11-m63
 scenes:
 - id: arrival
+  heard: 'e02338be4870'
   kind: arrival
   near: ref:outpost-m11-m63.LOOK013PLACE
   cites: place_note:outpost-m11-m63/arrival

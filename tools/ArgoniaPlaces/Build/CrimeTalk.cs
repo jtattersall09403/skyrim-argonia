@@ -124,9 +124,11 @@ static class CrimeTalk
                 var info = (DialogResponses)van.Duplicate(Ours(mod, next++));
                 info.EditorID = null;
                 info.Conditions.Clear();
-                info.Conditions.AddRange(van.Conditions.Where(Keep).Select(c => c.DeepCopy()));
+                // the law's faction first: Skyrim's lines end on an OR pair (the speech check or the bounty size), and a
+                // condition after it would join that OR group, so the line would hold for any guard
                 var inF = new GetInFactionConditionData(); inF.Faction.Link.SetTo(faction);
                 info.Conditions.Add(new ConditionFloat { CompareOperator = CompareOperator.EqualTo, ComparisonValue = 1, Data = inF });
+                info.Conditions.AddRange(van.Conditions.Where(Keep).Select(c => c.DeepCopy()));
                 info.LinkTo.Clear();
                 info.LinkTo.AddRange(van.LinkTo.Where(l => tmap.ContainsKey(l.FormKey)).Select(l => (IFormLinkGetter<IDialogTopicGetter>)new FormLink<IDialogTopicGetter>(tmap[l.FormKey])));
                 info.Responses.Clear();

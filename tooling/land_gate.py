@@ -515,6 +515,12 @@ def main(argv=None) -> int:
                   "shared answer that names one of the people who say it (give that person their own answer to the "
                   "topic: dialogue-write section 4, talk-write rule 1), or a hearing's outcome not yet in the talk "
                   "(python3 -m tools.argonia_world.talk_names hearings --place <place>)")
+    scened = sorted({p.split("/")[3][:-5] for p in paths if p.startswith("newworld/story/scenes/") and p.endswith(".yaml")
+                     and p.split("/")[3] != "formids.json"})
+    if ok and scened:
+        ok = step(f"scenes ({len(scened)} places)", [_py(), "-m", "tools.questform.scenes", "check", *scened],
+                  "python -m tools.questform.scenes check <place>: a scene's rules, or lines changed since a reader with no "
+                  "brief last followed them (dialogue-write section 6: scenes listen <place> <id>, then --pass)")
     if ok and quest_text_changed(paths):
         ok = step("places' promises (quest text)", [_py(), "-m", "tools.places", "promises", "--quest-text"],
                   "a place's promise row says quest text that changed: python -m tools.places promises <place> --fill, "
