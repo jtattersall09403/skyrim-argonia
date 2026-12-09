@@ -374,6 +374,38 @@ def ledger(card: str, verdict: str, still: str, what: str, also, run=subprocess.
     return f"{card} {verdict}"
 
 
+def outside_room(state: dict, name: str, place_of=None, mesh_of=None) -> str | None:
+    """Why a still taken in one of our rooms cannot judge it: its stand is on no floor of the room (the room's built
+    walking mesh, from the place files), so it was taken outside the room's walls, as a console move onto a door
+    lands; None when it stands on the floor, or the room's mesh is not built here to tell."""
+    if state.get("worldspace") or not state.get("cell") or len(state.get("pos") or []) < 3:
+        return None
+    from tools.ingame import walkfilm as W
+    cell = str(state["cell"]).split()[0]
+    if not cell.startswith("ANP_"):
+        return None
+    space = cell[len("ANP_"):]
+    place = (place_of or (lambda c: W.place_rooms().get(W._room_key(c))))(cell)
+    if not place:
+        return None
+    mesh = (mesh_of or _room_mesh)(place, space)
+    if mesh is None:
+        return None
+    x, y, z = state["pos"][:3]
+    if mesh.tri_at(x, y, z)[0] >= 0:
+        return None
+    return (f"still {name} stands outside the walls of {space} (on none of its floor at {round(x)},{round(y)},"
+            f"{round(z)}): a console move onto a door ref lands there. Enter the room by its door "
+            f"(`look {place} in {space} stand <thing>`) and take the still again")
+
+
+def _room_mesh(place: str, space: str):
+    from tools.places import build as B
+    from tools.places.look import mesh as M
+    path, _ = M.find(place, B.OUT)
+    return M.load(path, space) if path else None
+
+
 def judge(card: str, verdict: str, still: str, what: str = "", also: list | None = None, stage: int | None = None,
           run=subprocess.run) -> str:
     """One step judged: its still on the build VM, its verdict in its ledger, then the record. A quest is judged stage
@@ -402,6 +434,11 @@ def judge(card: str, verdict: str, still: str, what: str = "", also: list | None
         raise SystemExit(f"walklist: {why}")
     stills = [still, *(also or [])] if still else []
     sides = [still_here(x) for x in stills]          # refused here when a still is not on the build VM
+    if verdict != "skip":
+        for sd in sides:
+            why = outside_room(json.loads(sd.read_text()).get("state") or {}, sd.stem)
+            if why:
+                raise SystemExit(f"walklist: {why}")
     said = f"{card} not judgeable here: {what}"
     if verdict != "skip":
         if s.get("stage") is None:

@@ -196,3 +196,18 @@ def test_every_ledger_write_in_the_main_tree_is_committed_by_path(tmp_path, monk
     monkeypatch.setattr(F, "board_poke", lambda why: None)
     F.write("town", [], tmp_path / "newworld/places")
     assert calls[0][0].endswith("tooling/lane_commit.sh") and calls[0][-1] == "newworld/places/town/walk-faults.jsonl"
+
+
+def test_a_still_taken_outside_a_rooms_walls_judges_nothing_in_it():
+    """2026-12-09: a stand reached by `moveto` onto a door ref lands outside the room's shell; the walls read bare
+    from there and the card was reopened falsely."""
+    class Floor:
+        def tri_at(self, x, y, z):
+            return (0, 0.0) if 0 <= x <= 100 and 0 <= y <= 100 else (-1, None)
+    where = dict(place_of=lambda cell: "helstrom", mesh_of=lambda place, space: Floor())
+    room = {"cell": "ANP_HR12Pottery 1C0000AA", "worldspace": "", "pos": [50.0, 50.0, 0.0]}
+    assert L.outside_room(room, "11500-a", **where) is None
+    why = L.outside_room({**room, "pos": [-40.0, 50.0, 0.0]}, "11501-a", **where)
+    assert "outside the walls of HR12Pottery" in why and "by its door" in why
+    assert L.outside_room({**room, "worldspace": "ArgoniaBlackMarsh 0A000800"}, "x", **where) is None   # outdoors
+    assert L.outside_room(room, "x", place_of=lambda c: "helstrom", mesh_of=lambda p, s: None) is None   # no mesh: no word
