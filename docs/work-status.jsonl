@@ -243,3 +243,4 @@
 {"item": "fault:helstrom:F067", "state": "start", "by": "lane/topics-context2", "lane": "lane/topics-context2", "evidence": "named in a commit of lane/topics-context2", "at": "2026-12-09T09:33:24Z"}
 {"item": "item:118.31", "state": "start", "by": "the Helstrom place agent: the hatch, the hall banners, the sawhorse", "evidence": "the Helstrom place agent: the hatch, the hall banners, the sawhorse", "at": "2026-12-09T10:17:41Z"}
 {"item": "item:118.43", "state": "start", "by": "the dialogue and quest agents: Services answers and the script flood", "evidence": "the dialogue and quest agents: Services answers and the script flood", "at": "2026-12-09T10:18:05Z"}
+{"item": "fault:helstrom:F055", "state": "start", "by": "the Helstrom place agent: sawhorse and drum, cured in the studio, joining the shared copy", "evidence": "the Helstrom place agent: sawhorse and drum, cured in the studio, joining the shared copy", "at": "2026-12-09T10:18:17Z"}
