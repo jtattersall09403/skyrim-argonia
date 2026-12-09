@@ -1,5 +1,21 @@
 # Skills
 
+The skills are one modular system, built as good code is: cleanly documented and routed, a well designed network.
+
+- **One function each, with a stated interface.** A skill owns one function and says what it owns, what it takes
+  from which skills and what it hands to which.
+- **Entered through a map.** A job is entered at its map skill: `place-system` for a place, `quest-system` for a
+  quest or a story line, `place-npcs` for a person. The map names every part of the job, in order, with the one
+  skill that owns it, and routes to it.
+- **Every part owned once.** Each part of a job is owned by exactly one skill and named in a map; nothing is said
+  twice. A part that lives only as a clause inside another part's skill is a fault: it gets its owner and its route.
+- **Several skills for one subject** are right when they are designed and routed so; wrong when they grew apart
+  unplanned or are not connected.
+- **A clean recipe.** Each skill reads simply as how to do the thing correctly: never a patchwork, never a history of
+  feedback or decisions; internally consistent, nothing important from before lost when it is rewritten.
+
+The skills:
+
 - `quest-write`: design a quest record (shapes, principles, skill-use catalogue, brief and action-plan generators) from the story data and the lore (decisions 0024, 0025).
 - `quest-review`: independent design critique of a quest record before any dialogue exists.
 - `dialogue-write`: write one person's dialogue from a generated brief, with the ban linter, voices and the Morrowind corpus tools.

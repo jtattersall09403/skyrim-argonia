@@ -55,7 +55,10 @@ or stood and failed in the game); each recipe section not yet proven in the game
 it. It exits non-zero while a lesson is lost and unassigned: give each, that tick, to the lane that owns the skill,
 to read the skill whole and rewrite it so a follower cannot make the fault, with the guard that catches it where one
 can exist, and set the class's `owner` in docs/fault-classes.jsonl. Beside it, each ruling and remark of the owner's
-since the last tick about how a thing should be is checked the same way against the skill that owns it. Say in the
+since the last tick about how a thing should be is checked the same way against the skill that owns it. Of every skill touched in the window, ask too
+whether each new line sits in the skill that owns that part, whether that part is routed from its map (place-system,
+quest-system, place-npcs) and whether anything is now said twice or orphaned: the skills are one modular system,
+each part owned once and routed (.claude/skills/README.md; owner, 2026-12-09). Say in the
 tick's reply the counts it printed and what was sent. `make land` refuses a cure of a class seen before whose Skill
 line names no skill the change rewrote.
 
