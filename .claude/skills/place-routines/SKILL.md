@@ -17,7 +17,9 @@ the person.
 
 The carried place already holds its people's furniture: beds, the trader's counter, the fire and cook stand, racks,
 idle and sit markers. Put each person there by hand, by trade and household: their `bed` on a carried bed, their
-`work` stop on the source's own marker or furniture of that trade, a day spot where the source's people stood. A
+`work` stop on the source's own marker or furniture of that trade, a day spot where the source's people stood; two
+people at work in one room at the same hours each have a spot of their own (a bench, a counter, a marker), never only
+the room, or the game places both on the room's one spot and they stand inside each other. A
 person whose role the source has no furniture for gets it added beside the place's own (`place-adapt`). Look at
 each spot (`look at <person>`): every stop, and the whole circle a wander stop's radius sweeps, stands on the walking
 mesh over dry ground or a deck; only a trade worked in the water (a fisher at a weir) stands in it.
