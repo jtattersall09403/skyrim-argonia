@@ -257,7 +257,9 @@ hand.
 
 - **The room.** Owned by the shop's household faction and not public. Its way-in load door holds the lock on its
   inner side, in the door's own record: Adept for a shop, with the shop's key, owned by the same faction; the outer
-  side has no lock and no owner. The room's Lock List names its keepers.
+  side has no lock and no owner. The room's Lock List names its keepers. A market hall, where traders of two or more
+  households keep their trades under one roof, is public and unlocked as an inn is: no one household's list could
+  open it for the rest, and a private hall greets every buyer as a trespasser.
 - **The keeper's day.** One work package from the trade's opening hour for all its hours (8 to 20 for most), its
   place a marker or the counter inside the shop with a small radius, Unlock On Arrival set (and Unlock doors at
   package start, as the Markarth general store's). The keeper may sleep in the shop (Belethor) or come in from home

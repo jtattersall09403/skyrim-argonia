@@ -348,3 +348,11 @@ def test_a_shop_keepers_work_opens_the_room_at_the_hour():
     assert ["Unlock doors at package start" in b for b in unlock_problems(plan_, built, refs)] == [True]
     built["K:1"]["unlock_at_start"] = True
     assert unlock_problems(plan_, built, refs) == []
+
+
+def test_a_market_hall_of_several_households_is_public():
+    folk = PEOPLE + [{"id": "p.m", "role": "resident", "home": "HouseA", "work": {"space": "Store"},
+                      "services": [{"kind": "trader-blacksmith"}]}]
+    rooms = doors.kinds(folk, HOUSEHOLDS, PERSONS | {"p.m": {"household_id": "h.a", "wealth": "W2"}})
+    assert rooms["Store"]["kind"] == "public" and doors.level(rooms["Store"]) is None
+    assert doors.kinds(PEOPLE, HOUSEHOLDS, PERSONS)["Store"]["kind"] == "shop"   # one household's shop stays locked

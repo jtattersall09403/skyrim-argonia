@@ -6,6 +6,7 @@ Skyrim.esm's towns (Riverwood, Whiterun, Riften, Ivarstead, measured by `Argonia
   Riverwood and Whiterun's plain homes, Apprentice in Ivarstead and Riften's poorer homes, Adept in Riften's better
   ones, Expert at Black-Briar Manor) whose key every member of the household carries;
 - a shop is owned by its shop's faction, not public, locked Adept (13 of 15), its key with every person who works it;
+- a market hall (traders of two or more households under one roof) is public and unlocked, as an inn;
 - an inn, a temple (a spell-trader's hall),  a jail, a barracks or a guard house is owned and public, with no lock on its door;
   a spell-trader's own household home stays a private home (an inn stays public though its keeper lives there) (Falion's House, Arcadia's Cauldron);
 """
@@ -51,6 +52,14 @@ def kinds(people: list[dict], households: dict[str, dict], persons: dict[str, di
             if room["kind"] == "shop" and r["id"] not in room["holders"]:
                 room["holders"] = sorted(room["holders"] + [r["id"]])
             room.setdefault("trader", r["id"])
+    # a room where traders of two or more households keep their trades is a market hall, open to all as an inn is:
+    # no one household's lock list can open it for the rest, so a private hall reads trespass to a buyer
+    for space, room in out.items():
+        sellers = {persons.get(r["id"], {}).get("household_id") or r["id"] for r in people
+                   if (r.get("work") or {}).get("space") == space
+                   and (r.get("role") in TRADERS or any(str(sv.get("kind", "")).startswith("trader") for sv in r.get("services") or []))}
+        if room.get("kind") == "shop" and len(sellers) >= 2:
+            room["kind"] = "public"
     for r in people:   # a shop's key is with every person who works it (Skyrim's), its trader's hands as well as its own
         room = out.get((r.get("work") or {}).get("space") or "")
         if room and room["kind"] == "shop" and r.get("role") != "guard" and r["id"] not in room["holders"]:
