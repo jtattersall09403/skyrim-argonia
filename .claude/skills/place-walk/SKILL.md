@@ -55,6 +55,8 @@ The shapes this takes, each found on a walk:
 - A quest or a scene started by console is not one started by play: aliases a console start leaves empty, or a
   hearing judged from a console arrival that never crossed its start, are the start's doing until the quest is
   started, or the scene's start crossed, as a player does it.
+- An overheard scene in a hostile place (a camp whose people attack on sight) is listened to with the walker set
+  undetected by console first (`tdetect`), or the people fight instead of talking; the walker says so in its note.
 - A stored stand is where an earlier walker's camera stood, never proof that a player can stand there. On arriving by
   console the walker looks round and takes a step; where the view is of thin slabs, see-through faces, rods with
   nothing round them or the world's underside, it is standing inside something (a cliff's one-sided inside reads as
