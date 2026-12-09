@@ -1,0 +1,48 @@
+"""The tick's reading of lessons: a fault class seen twice is read against the skill that should have stopped it
+(2026-12-09: shop locks and traders' barter failed in the game though fixed before; the tick read only Cures lines)."""
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import skill_lessons as S  # noqa: E402
+
+NOW = time.time()
+
+
+def _row(place, fid, cls, hours_ago, state="open"):
+    at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - hours_ago * 3600))
+    return {"place": place, "id": fid, "class": cls, "state": state, "log": [{"at": at, "state": "open"}]}
+
+
+def test_a_class_seen_again_with_its_skill_unchanged_is_a_lesson_lost():
+    cls = {"shop door locked by day": {"class": "shop door locked by day", "times": 2, "skill": "place-npcs",
+                                       "section": "The shop's day"}}
+    rows = [_row("helstrom", "F078", "shop door locked by day", 1)]
+    d = S.reading(3, cls, rows, NOW, changed=lambda skill, t: False, fx=lambda h: [])
+    assert d["lessons"][0]["state"].startswith("LESSON LOST") and len(d["lost_unassigned"]) == 1
+    d = S.reading(3, cls, rows, NOW, changed=lambda skill, t: True, fx=lambda h: [])
+    assert d["lessons"][0]["state"].startswith("lesson written") and not d["lost_unassigned"]
+    cls["shop door locked by day"]["owner"] = "the Helstrom agent"
+    d = S.reading(3, cls, rows, NOW, changed=lambda skill, t: False, fx=lambda h: [])
+    assert d["lessons"][0]["state"].startswith("LESSON LOST") and not d["lost_unassigned"]   # given to a lane
+
+
+def test_a_class_no_skill_owns_is_lost_and_a_class_seen_once_is_not_read():
+    rows = [_row("jal-veesa", "F052", "trader has no barter option", 1), _row("jal-veesa", "F053", "trader has no barter option", 30)]
+    d = S.reading(3, {}, rows, NOW, changed=lambda s, t: True, fx=lambda h: [])
+    assert d["lessons"][0]["state"] == "LESSON LOST: no skill owns this class"
+    d = S.reading(3, {}, [rows[0]], NOW, changed=lambda s, t: True, fx=lambda h: [])
+    assert d["lessons"] == []
+
+
+def test_unproven_sections_are_listed_with_the_walk_that_proves_them():
+    cls = {"x": {"class": "x", "skill": "place-npcs", "section": "The shop's day", "unproven": True,
+                 "walk_step": "the walk opens the shop at its hour"}}
+    d = S.reading(3, cls, [], NOW, changed=lambda s, t: True, fx=lambda h: [])
+    assert d["unproven"][0]["walk"] == "the walk opens the shop at its hour" and "proved by" in S.text(d)
+
+
+def test_the_classes_file_holds_the_audit():
+    c = S.classes()
+    assert len(c) >= 40 and "shop door locked by day" in c and c["shop door locked by day"]["skill"]

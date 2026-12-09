@@ -46,24 +46,18 @@ as a list of symptoms to ask the lanes about, never as the check. Do not put the
 within the hour unless something changed: follow up on what you advised and whether it helped. Where a lane is
 working the best way and its evidence is good, leave it alone: never invent an improvement.
 
-What the skills owe, at every tick (owner, 2026-12-09: "figure out what I would want updated in the skills ... and
-then figure out if any of that is not being done or been done properly, or has only been done or is being done
-partially, and sort it out"): look back over the last three hours, or to the start of the walk session in progress
-if that is longer, and list every thing that showed how work should be done: each fault a walk reopened or found,
-each cure that joined main (`git log origin/main --since=<then>` with its `Cures:`, `Guard:` and `Skill:` lines),
-each red of the shared test, each fault of a walker's own handling (a false reopening, a probe its own handling
-caused, found by anyone; owned by place-walk), each ruling and each remark of the owner's in the chat or on an issue
-about how a thing should be (rows of docs/rulings-index.jsonl by date, and his messages since), and each order you sent a
-lane. For each, say the general shape a follower of the skills would need (the kind of mistake, not the instance)
-and which skill owns the step where it is first prevented; then open that skill and read the passage: is the shape
-there, whole, as clean recipe, agreeing with the rest of the skill and with his rulings, nothing that was in the
-skill before lost? Sort each into: in the skill; ordered and on its way with a named lane's cure (check the order
-you sent really says so); partly there (in one skill of the two that need it, or the instance without the shape);
-missing. Everything partly there or missing is sorted out in that tick: sent to the lane that owns that kind of
-work, with the skill to be read whole and rewritten so it stays one consistent recipe, never a line added, or, for
-a shape with no cure behind it (a ruling, a remark), to the agent that owns that skill's subject. A fault whose
-cause is not yet known is listed as waiting for its cause, and looked at again next tick. Say in the tick's reply
-how many shapes were looked at and what was sent.
+What the skills owe, at every tick (owner, 2026-12-09: "your 20 minute tick was supposed to catch things like this
+(I.e. skills not being updated when they should be)"): run `python3 tooling/skill_lessons.py report` and read all of
+it. It lists, for the last three hours and anything still open from before: each fix that reached main with its
+Skill line, or `none` and why; each fault class seen twice or more with its owning skill line, and LESSON LOST where
+no skill owns the class or the owning skill did not change after the class was seen before (the line was missing,
+or stood and failed in the game); each recipe section not yet proven in the game, with the walk step that proves
+it. It exits non-zero while a lesson is lost and unassigned: give each, that tick, to the lane that owns the skill,
+to read the skill whole and rewrite it so a follower cannot make the fault, with the guard that catches it where one
+can exist, and set the class's `owner` in docs/fault-classes.jsonl. Beside it, each ruling and remark of the owner's
+since the last tick about how a thing should be is checked the same way against the skill that owns it. Say in the
+tick's reply the counts it printed and what was sent. `make land` refuses a cure of a class seen before whose Skill
+line names no skill the change rewrote.
 
 The owner's rulings: at every tick, and before any brief or order that changes how work is done, ask the
 `rulings-reader` agent with the order's text and read what it returns before sending.
@@ -82,7 +76,7 @@ Only owed quests are walked, each checked in its stage order as part of the sess
 down; ask each walker for its `walkfilm result`, and treat a walk that stopped at a block as a fault of the walk.
 A quest fault is closed only when its cure is seen in the game and its class is taught: a line in the skill that
 owns the step where it could first have been prevented, and a check or a proven block where one can exist. Read
-`python3 -m tools.ingame.faults untaught`; send each row it lists to the lane that cured it, to teach it, that tick.
+`python3 tooling/skill_lessons.py report` (What the skills owe, above).
 
 The bottleneck, at every tick: what is finished work waiting on (a landing, a gate, a machine, a page, the lead)?
 Count the lanes whose work is done and not on main and how long each has waited, and the refusals since the last

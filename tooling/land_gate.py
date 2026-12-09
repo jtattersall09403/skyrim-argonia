@@ -453,6 +453,11 @@ def main(argv=None) -> int:
         # a banner made or changed lands with its emblem shown on its cloth, as the shared test reads it
         ok = step("banners check", [_py(), "-m", "tools.newart.banners", "check"],
                   "python -m tools.newart.banners check, and cure what it names by the skill banner-make")
+    if ok and a.base and (REPO / "tooling/skill_lessons.py").exists():
+        # a cure of a fault whose kind was seen before carries the lesson: its Skill line names the skill it rewrote
+        ok = step("skill lessons", [_py(), "tooling/skill_lessons.py", "gate", a.base],
+                  "rewrite the skill that owns the fault's class (python3 tooling/skill_lessons.py classes) so a follower "
+                  "cannot make it again, in this change, and name it in the commit's Skill line")
     if ok and a.base and (REPO / "tooling/card_marks.py").exists():
         # a branch that started cards names each: `Cures: <card>` (marked when it reaches main) or `Open: <card> - why`
         ok = step("cards named", [_py(), "tooling/card_marks.py", "check", a.base],

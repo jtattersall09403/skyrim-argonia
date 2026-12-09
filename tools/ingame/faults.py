@@ -577,10 +577,11 @@ def reach_evidence_needed(what: str, check: str | None, evidence_file: str | Non
 def add(place: str, n: int, what: str, tile: str | None = None, item: str | None = None, check: str | None = None,
         places: Path = PLACES, stills: Path = STILLS, origin: str | None = None, evidence: str | None = None,
         out: Path | None = None, also: list | None = None, route_evidence: str | None = None,
-        forced: str | None = None) -> dict:
+        forced: str | None = None, fclass: str | None = None) -> dict:
     """forced: a block the walk passed by console (the command), so the walk went on behind it (place-walk, "A block
     on the way"); the row records it."""
     reach_evidence_needed(what, check, route_evidence)
+    fclass = fault_class(fclass)
     if origin not in ORIGINS or not evidence:
         raise SystemExit(f"faults: add needs --origin ({'|'.join(ORIGINS)}) and --origin-evidence")
     rows = read(place, places)
@@ -616,8 +617,27 @@ def add(place: str, n: int, what: str, tile: str | None = None, item: str | None
         row["walked_on"] = {"commit": st["walked_on"], "plugin": (st.get("plugin") or "").lower()}
     if forced:
         row["forced"] = forced
+    if fclass:
+        row["class"] = fclass
     write(place, rows + [row], places)
     return row
+
+
+def fault_class(c: str | None) -> str | None:
+    """A row's fault class: one of docs/fault-classes.jsonl's (`python3 tooling/skill_lessons.py classes`), or
+    `new: <a few words>` for a kind of fault not seen before. The tick reads a class seen twice against its skill."""
+    if c is None:
+        return None
+    sys.path.insert(0, str(REPO / "tooling"))
+    import skill_lessons
+    known = skill_lessons.classes()
+    if c in known:
+        return c
+    if c.startswith("new:") and c[4:].strip():
+        return c[4:].strip()
+    near = [k for k in known if any(w in k for w in c.lower().split() if len(w) > 3)][:5]
+    raise SystemExit(f"faults: --class {c!r} is no known class (python3 tooling/skill_lessons.py classes"
+                     + (f"; near: {', '.join(near)}" if near else "") + "), or say `new: <a few words>`")
 
 
 def move(place: str, fid: str, to: str, note: str | None = None, n: int | None = None, what: str | None = None,
@@ -1171,6 +1191,8 @@ def main(argv: list[str]) -> int:
     a.add_argument("--forced", help="a block: the console command the walk passed it with, going on behind it")
     a.add_argument("--quest", help="the quest or proving-ground station whose walk found it (a quest fault)")
     a.add_argument("--origin", required=True, choices=ORIGINS)
+    a.add_argument("--class", dest="fclass", help="the fault's kind, from python3 tooling/skill_lessons.py classes, or "
+                   "`new: <a few words>`")
     a.add_argument("--earlier", "--card", dest="earlier", required=True,
                    help="the card whose work this checks: an earlier row (F012: reopened with this still, no new row) or a "
                    "work-pile card (ask:<slug>, quest:<code>, item:<issue>.<k>, talk:<place>: the row is a check of it and "
@@ -1251,7 +1273,10 @@ def main(argv: list[str]) -> int:
             print(f"{o.earlier} reopened (a failed cure of an earlier row, not a new one)")
             _say_bad(o.place, check_stands(o.place, o.earlier))
             return
-        row = add(o.place, None if o.unseen else o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also, route_evidence=o.route_evidence, forced=o.forced)
+        if not o.fclass and not (o.earlier and re.fullmatch(r"F\d+", o.earlier)):
+            raise SystemExit("faults add: --class names the fault's kind (python3 tooling/skill_lessons.py classes), or "
+                             "`new: <a few words>`: the tick reads a kind seen twice against the skill that should stop it")
+        row = add(o.place, None if o.unseen else o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also, route_evidence=o.route_evidence, forced=o.forced, fclass=o.fclass)
         refound = row.pop("refound", False)
         if not refound:   # a new row stands where the work says: a check of its card, new, or on the later list
             place_row(o.place, row["id"], o.earlier, o.new, o.later, o.why)
