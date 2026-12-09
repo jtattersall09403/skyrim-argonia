@@ -605,20 +605,31 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
     edid = f"ARG_SC_{slug(place)}_{slug(sid)}"[:60]
     w = s.get("while")
     if s.get("kind") == "overheard":
-        # started at the quest's `from` stage; both speakers wait at the spot until `to` passes; the first line waits
-        # for the player within `within`; the last line, or the quest moving past `to`, ends it (stage 20)
+        # started at the quest's `from` stage; both speakers wait at the spot from then (their wait brings them out of
+        # their houses at any hour); the scene starts only when the player comes into the box over the spot (stage 5),
+        # so it never runs while they are unloaded somewhere else, and its first line waits for him within `within`;
+        # the last line, or the quest moving past `to`, ends it (stage 20)
         for r in refs:
             if r["kind"] == "person":
-                r["waits"] = {"from": 0, "to": 0, "at": spot}
+                r["waits"] = {"from": 0, "to": 5, "at": spot}
         lines[0]["player_within"] = s["within"]
+        for ln in lines:
+            ln["first_stage"] = ln["last_stage"] = 5
+        box = f"zone.scene.{place}.{sid}"
+        refs.append({"id": box, "kind": "marker", "enabled": True,
+                     "placement": {"base": {"kind": "existing_base", "id": ZONE_BASE},
+                                   "anchor": {"near": key(s["near"]), "rule": "surface"}}})
         return {"version": 1,
                 "quest": {"id": qid, "editor_id": edid, "name": f"{place} {sid}", "kind": "minor",
                           "start": {"by": "quest_stage", "quest": w["quest"], "quest_stage": w["from"], "stage": 0}},
-                "stages": [{"number": 0, "shown": False, "ending": "none",
+                "stages": [{"number": 0, "shown": False, "ending": "none", "results": [], "journal": None},
+                           {"number": 5, "shown": False, "ending": "none",
                             "results": [{"do": "play_scene", "scene": scene}], "journal": None},
                            {"number": 20, "shown": False, "ending": "none", "results": [], "journal": None}],
                 "objectives": [], "refs": refs, "lines": lines,
-                "triggers": [{"id": f"quest_stage.{qid}.past", "kind": "quest_stage", "quest": w["quest"],
+                "triggers": [{"id": f"enter.{box}", "kind": "enter", "ref": box, "prerequisite": 0, "sets": 5,
+                              "hours": [0, 24]},
+                             {"id": f"quest_stage.{qid}.past", "kind": "quest_stage", "quest": w["quest"],
                               "quest_stage": w["to"] + 1, "prerequisite": 0, "sets": 20}],
                 "must_live": []}
     if s.get("kind") == "hearing":

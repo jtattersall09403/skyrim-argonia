@@ -174,9 +174,15 @@ def test_an_overheard_scene_follows_its_quest_and_waits_for_the_player(tmp_path)
     assert rules.check(form) == []
     assert form["quest"]["start"] == {"by": "quest_stage", "quest": "quest.main.mn04", "quest_stage": 10, "stage": 0}
     assert form["lines"][0]["player_within"] == 1200 and not any("player_within" in ln for ln in form["lines"][1:])
-    assert all(r["waits"] == {"from": 0, "to": 0, "at": next(x["id"] for x in form["refs"] if x["kind"] == "marker")}
-               for r in form["refs"] if r["kind"] == "person")
-    assert form["triggers"][0]["quest_stage"] == 15 and form["triggers"][0]["sets"] == 20
+    spot = next(x["id"] for x in form["refs"] if x["id"].startswith("spot."))
+    assert all(r["waits"] == {"from": 0, "to": 5, "at": spot} for r in form["refs"] if r["kind"] == "person")
+    # Karsh-Naal's walk (2026-12-09): started while its speakers sat unloaded in their longhouse, the scene ran its
+    # lines unheard and the quest stood at 20 before the player came; it starts only when he comes into its box
+    enter = next(t for t in form["triggers"] if t["kind"] == "enter")
+    assert (enter["prerequisite"], enter["sets"]) == (0, 5)
+    assert form["stages"][0]["results"] == [] and form["stages"][1]["results"][0]["do"] == "play_scene"
+    past = next(t for t in form["triggers"] if t["kind"] == "quest_stage")
+    assert past["quest_stage"] == 15 and past["sets"] == 20
     del doc["scenes"][0]["while"]
     assert any("follows a quest" in f for f in scenes.faults(doc, root))
 

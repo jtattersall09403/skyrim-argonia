@@ -258,7 +258,9 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   0786B9, `DLC1dunRedwaterDenQST` 02007C4F: the speakers already in place, the first phase waiting on GetDistance to
   the player, the actors ending the scene on a fight or a death). Built with the quests, since it follows one: its quest
   starts at the `from` stage; a wait (`waits`, an alias sandbox within 128 of the spot) holds each speaker there at any
-  hour; the scene's first phase waits for the player within `within` (GetDistance on the speaker), each later phase is
+  hour; its scene starts only when the player comes into an entry box over the spot (an `enter` trigger, stage 5), so
+  it never runs while its speakers are unloaded in another cell, where its lines would pass unheard; the scene's first
+  phase waits for the player within `within` (GetDistance on the speaker), each later phase is
   one line, and its actors end it on a fight or a death, so a camp that sees the player is never heard; the last line,
   or the quest passing `to`, sets the quest's resting stage, where the wait ends and their routines take them back.
 - **A hearing that follows the main quest** (a hearing with `while`): its Story Manager node holds the quest's stage

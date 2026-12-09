@@ -167,7 +167,8 @@ general.md's table of dramatic jobs, not scripted.
    town's telling, said by everyone in the place, so it calls no one but the two parties by name: "the elder who
    judged it", "her household's stall") and `own` (their own). Its items are the game's or ours: the scenes load after no other mod. A hostile place, where nobody can be spoken to, may
    still be heard: an overheard scene (`kind: overheard`, `while`, `within`) holds two of its people at a spot while
-   the quest sends the player there and plays when he comes near unseen; a fight ends it. Nothing in such a place is a
+   the quest sends the player there and plays when he comes near unseen (its scene starts only once he is in its
+   box over the spot, so it never runs while its speakers are indoors and unloaded); a fight ends it. Nothing in such a place is a
    teller, a quest-giver or a rumour.
 8. **Whoever the player expects to take the initiative leads.** One who sent for the player, one the player is
    brought before, a guard who stops them, one reacting to what the player carries or did: their line opens the
