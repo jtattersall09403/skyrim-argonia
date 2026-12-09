@@ -17,6 +17,12 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
 - Every place's promise list must still agree with what the quests, stations and places say. `make land` runs it on
   every change (about 4 seconds), whatever kind of file you touched.
 
+- Every ledger holds one row a key and no conflict marker (the red lessons, the work pile, the owner's items and asks,
+  the rulings, each place's owed lists, time log, walk faults and form ids). `make land` runs it on every change in
+  under a second: `python3 tooling/ledgers.py check`. A rebase merges them by row (`tooling/git_merge_setup.sh`
+  registers how, and `make land` runs it); where one still stops on a ledger, `python3 tooling/ledgers.py single
+  <file>`, never both sides' lines kept.
+
 ## A place's people, work stops, walks or outdoor pieces
 
 A change to any of these is finished only when you have made that place's game files in your own tree and run its

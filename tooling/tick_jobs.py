@@ -49,7 +49,9 @@ print("\nnot green, by family:", dict(bad) or "none")
 print(f"waiting for a slot: {sum(r[3] for r in rows.values())} s; running: {sum(r[2] for r in rows.values())} s")
 # the reds whose lesson a skill still owes (tooling/red_lesson.py owed lists them)
 _rl = Path(__file__).resolve().parents[1] / "docs/red-lessons.jsonl"
-_owed = [ln for ln in (_rl.read_text().splitlines() if _rl.exists() else []) if '"state": "owed"' in ln]
+sys.path.insert(0, str(_rl.parents[1] / "tooling"))
+import ledgers  # noqa: E402
+_owed = [ln for ln in (ledgers.single(str(_rl), _rl.read_text().splitlines()) if _rl.exists() else []) if '"state": "owed"' in ln]
 print(f"red lessons owed: {len(_owed)} ({sum(1 for ln in _owed if '\"green_sha\": null' not in ln)} cured without their lesson)")
 try:
     k = subprocess.run("sudo -n dmesg -T | grep -i 'Killed process' | tail -5", shell=True, capture_output=True, text=True).stdout

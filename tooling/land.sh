@@ -3,7 +3,7 @@
 #
 #   1. the worktree is clean and its HEAD's tree carries the lane check's green stamp (`make land` in the lane,
 #      tooling/land_gate.py), else refused: run make land, commit, land again;
-#   2. fetch, rebase onto origin/main (ledgers merge by union or by id: .gitattributes), the no-assets guard on what
+#   2. fetch, rebase onto origin/main (ledgers merge by their rows' keys: .gitattributes, tooling/ledgers.py), the no-assets guard on what
 #      the lane adds, push; a push race fetches, rebases and pushes again; a true conflict is the only refusal and
 #      names its files;
 #   3. when the rebase brought in a change to something the lane check read, the lane check again (only then);
@@ -41,12 +41,12 @@ fi
 [ "$judged" = "$tree" ] \
   || die "no green lane check for this commit: (cd $wt && make land GATE_BASE=origin/main), then land again"
 t0=$(date +%s)
-merge=(-c merge.atlas-record.driver="python3 $here/atlas_merge.py %O %A %B" -c merge.jsonl-id.driver="python3 $here/jsonl_id_merge.py %O %A %B")
+"$here/git_merge_setup.sh"   # the ledgers' merge drivers, registered for every worktree's rebase (.gitattributes)
 landed=""
 for try in 1 2 3 4 5; do
   git -C "$wt" fetch -q origin || die "fetch failed"
   if [ -z "$(git -C "$wt" rev-list -n1 origin/main..HEAD)" ]; then landed="nothing left to land: $branch is on origin/main"; break; fi
-  if ! git -C "$wt" "${merge[@]}" rebase -q origin/main >/dev/null 2>&1; then
+  if ! git -C "$wt" rebase -q origin/main >/dev/null 2>&1; then
     files=$(git -C "$wt" diff --name-only --diff-filter=U | tr '\n' ' ')
     git -C "$wt" rebase --abort >/dev/null 2>&1
     die "conflict with main in: ${files:-?} (nothing landed, rebase undone): in the lane, git rebase origin/main, resolve, make land, land again"

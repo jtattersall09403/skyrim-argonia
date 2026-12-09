@@ -215,7 +215,9 @@ def ledger_rows(base: str, cwd: Path = ROOT) -> list[str]:
     """Each cure of base..HEAD into the one ledger (docs/red-lessons.jsonl, never rotated): card, cure sha, guard,
     skill, came from; a red of the shared test is closed there by its skill line (as red_lesson.py close)."""
     f = cwd / LEDGER
-    rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import ledgers   # by id, one row a red: an unclosed copy a merge left never stands beside its closed row
+    rows = [json.loads(x) for x in ledgers.single(LEDGER, f.read_text().splitlines())] if f.exists() else []
     seen = {(r.get("card"), r.get("cure")) for r in rows if r.get("kind") == "cure"}
     at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
     done = []

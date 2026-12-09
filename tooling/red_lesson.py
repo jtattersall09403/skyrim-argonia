@@ -56,8 +56,14 @@ def rid(key: str) -> str:
 
 
 def load(path: Path = None) -> list[dict]:
+    """The ledger by id: one row a red, its furthest copy where a merge left two (a closed row over an unclosed copy
+    of it); the next save writes it single (tooling/ledgers.py)."""
     p = path or LEDGER
-    return [json.loads(ln) for ln in p.read_text().splitlines() if ln.strip()] if p.exists() else []
+    if not p.exists():
+        return []
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import ledgers
+    return [json.loads(ln) for ln in ledgers.single("docs/red-lessons.jsonl", p.read_text().splitlines())]
 
 
 def save(rows: list[dict], path: Path = None) -> None:

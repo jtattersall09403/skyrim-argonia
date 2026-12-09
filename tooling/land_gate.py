@@ -382,6 +382,7 @@ def main(argv=None) -> int:
         print(f"LAND GATE GREEN (stands: {why})")
         return 0
     paths = a.paths or changed(a.base)
+    subprocess.run(["bash", str(REPO / "tooling/git_merge_setup.sh")], capture_output=True)   # every rebase merges by rows
     ok = step("no-assets guard", ["python3", "tooling/guards/no_assets.py", "--tree"],
               "remove the game or mod file it names from the commit (git rm --cached <file>)")
     py = [p for p in paths if p.endswith(".py")]
@@ -394,6 +395,10 @@ def main(argv=None) -> int:
                   f"{_py()} -m pytest -q {' '.join(tests)}", budget=TEST_BUDGET)
     if ok and any(p.startswith("skse/") for p in paths):
         ok = step("skse", ["bash", "skse/check.sh"], "bash skse/check.sh, and fix the C++ test it names")
+    if ok:
+        # every ledger one row a key, no conflict marker: a rebase merged by lines doubles a row both sides wrote
+        ok = step("ledgers one row a key", [_py(), "tooling/ledgers.py", "check"],
+                  "python3 tooling/ledgers.py single <the file it names>, read what it kept, commit it by path")
     if ok and a.base and (REPO / "tooling/red_lesson.py").exists():
         # a lane that cures a red the shared test reported brings the skill that prevents it (tooling/red_lesson.py)
         ok = step("red lesson", [_py(), "tooling/red_lesson.py", "branch", a.base],

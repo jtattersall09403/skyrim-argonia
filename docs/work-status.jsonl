@@ -169,16 +169,6 @@
 {"item": "fault:jal-veesa:F038", "state": "start", "by": "dialogue agent", "evidence": "dialogue agent", "at": "2026-12-07T21:53:10Z"}
 {"item": "fault:jal-veesa:F039", "state": "start", "by": "ecology agent", "evidence": "ecology agent", "at": "2026-12-07T21:53:22Z"}
 {"item": "fault:jal-veesa:F040", "state": "start", "by": "Jal-Veesa's own agent", "evidence": "Jal-Veesa's own agent", "at": "2026-12-07T21:53:32Z"}
-{"item": "fault:helstrom:F063", "state": "start", "by": "quest walk cures agent", "evidence": "quest walk cures agent", "at": "2026-12-07T21:51:39Z"}
-{"item": "fault:helstrom:F064", "state": "start", "by": "quest walk cures agent", "evidence": "quest walk cures agent", "at": "2026-12-07T21:51:59Z"}
-{"item": "fault:outpost-m13-m65:F017", "state": "start", "by": "quest walk cures agent", "evidence": "quest walk cures agent", "at": "2026-12-07T21:52:12Z"}
-{"item": "fault:outpost-m13-m65:F018", "state": "start", "by": "quest walk cures agent", "evidence": "quest walk cures agent", "at": "2026-12-07T21:52:27Z"}
-{"item": "fault:tribal-camp-m2-m68:F020", "state": "start", "by": "quest walk cures agent", "evidence": "quest walk cures agent", "at": "2026-12-07T21:52:38Z"}
-{"item": "fault:tribal-camp-m2-m68:F021", "state": "start", "by": "quest walk cures agent", "evidence": "quest walk cures agent", "at": "2026-12-07T21:52:49Z"}
-{"item": "fault:helstrom:F062", "state": "start", "by": "Helstrom signs and doors helper", "evidence": "Helstrom signs and doors helper", "at": "2026-12-07T21:52:59Z"}
-{"item": "fault:jal-veesa:F038", "state": "start", "by": "dialogue agent", "evidence": "dialogue agent", "at": "2026-12-07T21:53:10Z"}
-{"item": "fault:jal-veesa:F039", "state": "start", "by": "ecology agent", "evidence": "ecology agent", "at": "2026-12-07T21:53:22Z"}
-{"item": "fault:jal-veesa:F040", "state": "start", "by": "Jal-Veesa's own agent", "evidence": "Jal-Veesa's own agent", "at": "2026-12-07T21:53:32Z"}
 {"item": "ask:core-exchange-first:seen", "state": "open", "evidence": "reopened: jal-veesa walk F038: Vosh-Leera's 'This place' beside her core topics (still 10786)", "at": "2026-12-07T22:39:22Z"}
 {"item": "ask:core-exchange-first:landed", "state": "open", "evidence": "reopened: jal-veesa walk F038: Vosh-Leera's 'This place' beside her core topics (still 10786)", "at": "2026-12-07T22:39:22Z"}
 {"item": "ask:core-exchange-first:deployed", "state": "open", "evidence": "reopened: jal-veesa walk F038: Vosh-Leera's 'This place' beside her core topics (still 10786)", "at": "2026-12-07T22:39:22Z"}
@@ -187,12 +177,6 @@
 {"item": "ask:new-game-face-then-name:deployed", "state": "open", "evidence": "reopened: walk on 22e76652a: Done still asks the name (10689); the race text under Okeeh's name box (10721)", "at": "2026-12-07T22:39:30Z"}
 {"item": "ask:opening-spells:seen", "state": "done", "evidence": "outpost-m13-m65-4 (22e76652a): nightblade at Okeeh gives Sludge (Destruction) and Clairvoyance (Illusion), the table's spells (still 11056)", "at": "2026-12-07T23:23:50Z"}
 {"item": "ask:banners-only-for-their-owners:landed", "state": "done", "evidence": "main 43d9a39f8, 96eb6520b, 7a1d4efbe (rule, owners check, crosshair names, banner-make, the Xeech-Leel banner)", "at": "2026-12-07T23:23:56Z"}
-{"item": "ask:helstrom-signs-still:seen", "state": "done", "evidence": "outpost walk session 2026-12-07 (22e76652a): at F015's stand the round sign hangs on its post, nothing fallen on the street (still 11067)", "at": "2026-12-07T23:28:18Z"}
-{"item": "ask:helstrom-signs-still:seen", "state": "done", "evidence": "outpost walk session 2026-12-07 (22e76652a): at F015's stand the round sign hangs on its post, nothing fallen on the street (still 11067)", "at": "2026-12-07T23:28:18Z"}
-{"item": "ask:helstrom-market-cave:seen", "state": "done", "evidence": "session 2026-12-07 (22e76652a): the Market Cave's door stands inside its arch, its top under the arch, from -65200,56680 facing 284 (still 11069); thin dark seams at the door's sides", "at": "2026-12-07T23:32:17Z"}
-{"item": "ask:helstrom-signs-still:seen", "state": "done", "evidence": "outpost walk session 2026-12-07 (22e76652a): at F015's stand the round sign hangs on its post, nothing fallen on the street (still 11067)", "at": "2026-12-07T23:28:18Z"}
-{"item": "ask:helstrom-market-cave:seen", "state": "done", "evidence": "session 2026-12-07 (22e76652a): the Market Cave's door stands inside its arch, its top under the arch, from -65200,56680 facing 284 (still 11069); thin dark seams at the door's sides", "at": "2026-12-07T23:32:17Z"}
-{"item": "ask:helstrom-market-cave:seen", "state": "open", "evidence": "reopened: still 11069: dark speckled strips down both sides of the door leaf: the leaf does not fill its opening; no cave mouth reads", "at": "2026-12-07T23:33:25Z"}
 {"item": "ask:helstrom-signs-still:seen", "state": "done", "evidence": "outpost walk session 2026-12-07 (22e76652a): at F015's stand the round sign hangs on its post, nothing fallen on the street (still 11067)", "at": "2026-12-07T23:28:18Z"}
 {"item": "ask:helstrom-market-cave:seen", "state": "done", "evidence": "session 2026-12-07 (22e76652a): the Market Cave's door stands inside its arch, its top under the arch, from -65200,56680 facing 284 (still 11069); thin dark seams at the door's sides", "at": "2026-12-07T23:32:17Z"}
 {"item": "ask:helstrom-market-cave:seen", "state": "open", "evidence": "reopened: still 11069: dark speckled strips down both sides of the door leaf: the leaf does not fill its opening; no cave mouth reads", "at": "2026-12-07T23:33:25Z"}

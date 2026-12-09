@@ -212,6 +212,13 @@ with builds and checks run beside his editing:
   tests beside changed code, the changed place's draft check, data parses; it stamps the tree green), then
   `tooling/land.sh <worktree>` (seconds: rebase on `origin/main`, push, the studio's tree levelled, the worktree
   removed). A conflict is the only refusal; it names the files. Main is judged after, by the shared test's table (`tooling/ready_build.sh`).
+- **Every rebase merges the ledgers by their rows** (the red lessons, the work pile, the owner's items and asks, the
+  rulings, each place's owed lists, time log, walk faults and form ids): the merge drivers `.gitattributes` names are
+  registered for every worktree by `tooling/git_merge_setup.sh`, which `make land` and `land.sh` run, so a rebase
+  you run yourself merges the same way and a row another lane moved on (a red closed, a card marked) stands once. A
+  ledger is never settled by keeping both sides' lines: where a rebase stops on one, `python3 tooling/ledgers.py
+  single <file>` keeps each key's settled copy; read what it kept, commit it by path. The lane check fails on a
+  ledger holding one key twice or a conflict marker (`python3 tooling/ledgers.py check`, under a second).
   A built check is judged by content against the tree that asks: one built from identical files by another tree
   counts, and a build from a tree with other files never makes yours stale. A check stale only because code or
   shared records changed is owed, not failed: the consistency stage lists it with its command.
