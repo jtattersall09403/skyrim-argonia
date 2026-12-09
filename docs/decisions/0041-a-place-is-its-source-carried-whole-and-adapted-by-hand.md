@@ -29,7 +29,8 @@ saw the comparison, took the places over in the studio and ruled the carried-who
 2. The drafter decides how much of the source's ground to bring (all of it, a structure's own platform or terrace,
    or none); our water line never moves.
 3. A tool lays the baseline: every source piece inside the footprint at one transform and height, the chosen
-   ground, and what works in the source carried with it (rooms, door pairs, walks, patrols, furniture, lights,
+   ground, and what works in the source carried with it (rooms, each building's door exactly in its sitting as part of
+   the building, door pairs, walks, patrols, furniture, lights,
    ownership, its own walking mesh: `draft wholesale`, `wholesale.navmesh: "source"`).
 4. The drafter adapts it by hand, looking: fits it to our ground, relabels, prunes, moves and adds; people go on the
    source's own furniture; quest things where a player finds them. Rules only where a rule does well (sap pool,

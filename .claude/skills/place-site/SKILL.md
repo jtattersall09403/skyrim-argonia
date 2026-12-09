@@ -104,12 +104,13 @@ and walkway end against what it meets.
   decks) is held as a whole by what it rests on, is set into or hangs from, through a chain that reaches the ground.
   Every outside door's sill is measured against the ground at both jambs and the middle, on the sill line and two
   paces either side: ground over the sill by more than the door tolerance is a sunk building (a bank against an arch,
-  a house set too deep), judged by its door, never by its floor. The two tolerances are Skyrim's own, measured over
+  a house set too deep), judged by its door, never by its floor, unless its source sinks it so, which stands. The two tolerances are Skyrim's own, measured over
   its villages (`footing --calibrate`, kept in `tools/places/footing_calibration.json`: a leg 56 units, a sill 8).
   The build runs the same measure on the game's own land as its `footing` check, so `tooling/check_my_place.sh`
   shows it before landing. Cure a floating leg by sinking the piece or its unit until every leg is in the ground
   (`look <place> sink <piece> --until-feet-buried --depth 4 --piece`), a sunk door by raising its house whole with
-  its door, arch and deck, or by cutting the bank back with the land brush; never by stretching a post. A finding
+  its door, arch and deck, or by cutting the bank back with the land brush; never by stretching a post, and never by
+  moving a door apart from its building: the door is part of the building and seats and sinks with it. A finding
   that is right as it stands (a post on a world rock the check does not read) is accepted only after looking, in
   `place.json` `draft.accepted_checks` as `{check: "footing", ids, why, still}`, `still` the path of the image it
   was judged from. A finding listed in the place's `footing_owed.jsonl` is owed, not failing, while it reads no worse

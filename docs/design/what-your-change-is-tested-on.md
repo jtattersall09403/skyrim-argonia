@@ -68,7 +68,7 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
   (**clear**), and does not sink into another piece (**overlap**).
 - Every leg of every structure, carried or ours, stands on the game's land or on a standing piece, never more than
   Skyrim's own 56 units over it, and no outside door has the ground over its sill by more than Skyrim's 8 units
-  (**footing**), but for the findings each place's `footing_owed.jsonl` lists (each owed to that place's agent, no worse
+  unless its source sinks it so (**footing**), but for the findings each place's `footing_owed.jsonl` lists (each owed to that place's agent, no worse
   than its row, the row deleted when cured). A lean-to resting on a house still needs its front poles in the ground.
   The command above shows it;
   `python -m tools.places footing <place>` lists it from the place files in about a minute.
@@ -83,9 +83,10 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
 
 ## A room, a source piece or a sign
 
-- Every door, outside and in, keeps the leaf its building ships with, fitted to its frame: no leaf crossing its
-  frame or smaller than its opening, none in thin air, proud, floating or sunk, no ground in a doorway, no frame its
-  sources fill standing empty (the draft check, in `make land` for a changed place; the skill place-doors):
+- Every door, outside and in, is the leaf its building was designed with, kept exactly in its maker's sitting
+  relative to the building (an opening no source building owns: its kit's or source's pairing), no building closed
+  that was designed with a door, a door judged only where it departs from that sitting (the draft check, in `make
+  land` for a changed place; the skill place-doors):
   `python3 -m tools.places.draft.doors <place>`.
 - A change to a door check's rule (`tools/places/draft/doors.py`, `arrivals.py`) is judged on every place, not only
   the changed ones: `python3 -m tools.places.draft.doors` (no place: all of them) is green before it lands, each

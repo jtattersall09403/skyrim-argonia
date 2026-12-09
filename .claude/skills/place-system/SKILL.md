@@ -22,11 +22,13 @@ The draft is the place files under `newworld/places/<place_id>/`; the drafter's 
 block, hand changes through `look commit`. The file contract is `docs/design/place-studio.md`; never write mod
 record or asset content into a place file.
 
-Doors, at every step: a carried building keeps its maker's door leaves in their frames, where the maker set them,
-Nordic or not, and only their links are ours (each re-pointed to our room, its pair leading in and back out to the
-right place). A building we add or compose takes the door its maker uses for that piece, read from another mod's use
-first and Black Marsh & Valenwood's last; where a building is customised, the source's seat for its door wins and looking
-in the studio decides only where the source is silent. No swap, prune or Nordic pass touches a carried door. The detail is [place-doors](../place-doors/SKILL.md).
+Doors, at every step: every building we place is either one never designed for a door (an open tent, a platform
+tower) or one with the door it was designed with; never a closed, unenterable building. A building's source load door
+is kept exactly, in its sitting relative to the building, as part of the building: it moves, swaps, seats and sinks
+with it, partly underground where its source has it so; a swapped-in building or room brings its own door. No swap,
+refit or culture pass touches it; only our pair is ours, re-pointed to our room, in and back out. A building whose
+source placement left it closed takes the door its maker hangs on that model elsewhere, exactly so (another mod's
+placement read before Black Marsh & Valenwood's), or is swapped or left out. The detail is [place-doors](../place-doors/SKILL.md).
 
 ## Who decides what
 
@@ -65,7 +67,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 3a | The settlement's design, sized to its kind and the source's grade: quarters, a building for every trade, a room behind every door, functions where a walker needs them, the first view inside each way in, signs and locks, the table of every building | `place-design` |
 | 4 | Adapt to the record and the design: first the like-for-like swap pass by hand (pieces of another culture swapped for held ones that fit, from the piece index, judged by eye), then relabel, prune, move, add (an added building placed where it can be walked to) | `place-adapt` |
 | 5 | Rooms: carried, added from one other source, inner doors, names; a room made new from a kit (an empty copy, its door added) or a copied room grown by one; each household its own room (no two rooms near copies) | `place-rooms`; `place-kit-rooms` |
-| 5a | Doors, outside and in: each building keeps the leaves that ship with it in their own frames, re-pointed to its rooms, moved and scaled only with its unit; a swapped leaf made for its frame's shape; an added door fitted to its opening; pairs, arrivals, the name each shows; the door check green | `place-doors` |
+| 5a | Doors, outside and in: every building has no door by design or the door it was designed with, kept exactly in its sitting as part of the building, moving, seating and sinking with it, never swapped; each re-pointed to its room, in and back out; arrivals, the name each shows; the door check green | `place-doors` |
 | 6 | A town's ways in (each road, landing, travel stop and the arrival designed as a sequence of views to the heart, by town-approaches.md), its streets, lanes and squares; the walking mesh carried from the source; what a hand change does to it; spurs to what is added; patrols | `place-streets` |
 | 7 | People on the source's furniture: beds, work spots, sleep, guards, services, the law | `place-routines` |
 | 8 | Quest things and persons placed where a player finds and recognises them, hostiles and hidden things far from the place's people and out of their sight; the sight test; each quest state built and checkable | `place-story` |

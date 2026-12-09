@@ -124,7 +124,8 @@ furniture on the same spots).
    an agent's own furnishing out with the old plan, never an owner's; a room added by hand is re-housed behind its door outside, once that door is laid). A room a quest stands in keeps its plan. Choose a
    home that sleeps the whole household (its beds, doubles for two, and floor for a mat); a household moves whole and
    only by `rehouse`: no stage moves who lives where, and the streets stage refuses a run that would. `rehouse`
-   seats the room's doors again in the plan they now stand in and names any door no maker's pair decides, to fit by hand.
+   seats the room's doors again in the plan they now stand in, each at its maker's sitting, and names any door no
+   maker's pair decides ([place-doors](../place-doors/SKILL.md)).
    Small houses share a few shells and differ by household, as Whiterun's do: the first room of a shell is made
    whole as a block (the shell, its layout, its light, its door pair and arrival, furnished and looked at in the
    game), and what the proven empty shell is gets written in the place's notes; only then is it copied. Run
@@ -172,7 +173,7 @@ A room fits the building it is behind, judged early, once its shell is chosen an
   local map to match (the build carries it); a room added from another source or grown from a kit has one, turned
   so the map's north is the world's.
 - **Doors.** Both ends of every pair, the street's leaf and the room's, follow [place-doors](../place-doors/SKILL.md):
-  the room's own door in its own frame, re-pointed and never replaced, each leaf fitted to its opening.
+  the room's own door in its own frame at its maker's sitting, re-pointed and never replaced.
 - **Nothing of outside shows.** No piece of the exterior, the void or another cell shows from inside: through a gap
   beside a door, between wall planks, past a cut edge. Each such gap is closed with the shell's own piece.
 

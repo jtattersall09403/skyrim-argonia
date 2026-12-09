@@ -1,17 +1,19 @@
 # 0006: Black Marsh immersion: nothing we add is Nordic, and we make no art but music
 
-**Status:** decided 2026-10-27; amended 2026-11-10, 2026-11-20 (#80) and 2026-12-08 (owner). Owner:
+**Status:** decided 2026-10-27; amended 2026-11-10, 2026-11-20 (#80), 2026-12-08 and 2026-12-09 (owner). Owner:
 "It will be very immersion breaking for there to be Nordic design elements sneaking into our Black Marsh game."
 On 2026-12-08: "use the doors that ship with the building (or that the building is designed for), in the place where
 its maker put it! The 'no Nordic rule' I ALREADY relaxed ages ago to allow for things like this."
 
 ## Decision
 
-1. A carried building, room or source place keeps the doors, frames and pieces its maker gave it (or the ones it is
-   designed for), in the place its maker put them, Nordic or not. Nothing of it is removed, refused or swapped for
-   being Nordic. A borrowed interior may look Nordic; Skyrim's Nordic towns may serve as layout sources.
-2. A door or hatch we add may be Nordic where that is easiest or what the building was designed to go with (owner,
-   2026-12-08: "It can be Nordic (doors and hatches I am always fine with being Nordic if it's easiest, or when it's what the building was designed to go with)."). Nothing else we ourselves add or author carries a Nordic element: no Nord names, places, gods, idioms or music in our
+1. A carried building, room or source place keeps the pieces its maker gave it, in the place its maker put them,
+   Nordic or not; nothing of it is removed, refused or swapped for being Nordic. A borrowed interior may look Nordic;
+   Skyrim's Nordic towns may serve as layout sources. Its doors are as their buildings were designed (owner,
+   2026-12-09: "Never swap them out, for Nordic reasons or otherwise"; docs/owner-rulings.md, Doors as their buildings
+   were designed).
+2. Doors and hatches are never chosen or swapped for their culture (owner, 2026-12-08: "doors and hatches I am always
+   fine with being Nordic"). Nothing else we ourselves add or author carries a Nordic element: no Nord names, places, gods, idioms or music in our
    records, lines, journal entries or items; no Nordic piece, model or kit chosen from elsewhere for a place, a room
    or a quest. Skyrim's own story signs (a Doomstone, a word wall, a shrine of Talos) never stand.
 3. A loose Nordic piece in a carried place (a fur bed, a lamp, a banner) has no blanket ban: keep what is nearly fine,

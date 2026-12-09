@@ -118,7 +118,7 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
    `python -m tools.places sources-match --pin <place_id>`; set `place.json` `source_id` to it. Never edit the match
    files by hand.
    The first `draft wholesale` of a new place seeds `draft.replace` from the easy-swap table
-   (`newworld/sources/dressing/swaps.json`: tents, lamp posts, braziers, doors and the Talos shrine swapped for held native
+   (`newworld/sources/dressing/swaps.json`: tents, lamp posts, braziers and the Talos shrine swapped for held native
    pieces of like size, each passing `keeps_function`); a drafted place is never re-seeded, and its own rows stand.
    Each seeded swap is looked at in place by the swap pass (`place-adapt`) and kept or reverted.
 8. **New art owed here.** Once the source is pinned, run `python3 -m tools.newart.at_draft <place_id>`. It lists the

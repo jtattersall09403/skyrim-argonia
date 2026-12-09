@@ -29,10 +29,9 @@ a Nordic shop board) is swapped for the piece of the sign palette that says the 
 banner of the faction that runs that spot, a trade's mark or banner where that trade is plied, a household's
 hanging), or goes where nothing belongs there; a piece is swapped in only for what it was made for, its `made_for`
 in the piece index, never as dressing (`search palette`; `place-dressing`, Banners and signs). It is judgement, done looking, never a table or a script
-run over the place. A carried building keeps its own fabric, doors and frames in the place its maker put them,
-Nordic or not, and a door or hatch we add may be Nordic where that is easiest or what the building was designed to go
-with; the swap pass touches only loose pieces (decision 0006; [place-doors](../place-doors/SKILL.md),
-Swapping a leaf).
+run over the place. A carried building keeps its own fabric in the place its maker put it, Nordic or not, and its
+doors exactly as designed, part of the building; the swap pass touches only loose pieces (decision 0006;
+[place-doors](../place-doors/SKILL.md)).
 
 1. Know the place: its record (`place_card`), its region and culture (`place` and `region_people`), who lives there
    by race (`python -m tools.places demographics <place_id>`), its people and their wealth (`place-people`). A Naga camp, a forest-green market town and an Imperial levy post want different
@@ -137,7 +136,7 @@ that stands on it (storeys, lean-tos, frames and their leaves) take the chosen s
 straight with the house's scale: read them at one scale (`look <place> doors <door>`) and solve for the scale at
 which the mouth is the door's 176-unit leaf plus up to 24 and the headroom over the way in is 144 or more, as
 Skyrim's houses stand a person (128 units). The whole unit takes that scale, frame and leaf with it. Its door, frame
-and pair are fitted by [place-doors](../place-doors/SKILL.md) (An added door).
+and pair go with it as part of the building ([place-doors](../place-doors/SKILL.md)).
 
 **Site it by whether it can be walked to**, beside the place and joined to it: its door faces the place, the ground
 from its arrival to the nearest walk is no steeper than a walk (a ramp graded with `look land` where a short rise

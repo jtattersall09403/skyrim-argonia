@@ -150,8 +150,9 @@ how to tell the viewer from a real fault in one step; a question marked for the 
 
 A door is read, seated and restored by its own verbs, each a hand of [place-doors](../place-doors/SKILL.md):
 `doors [<door> ...]` reads each door of the space (outside or in a room) as the door check does, with every number,
-the findings and the move that seats it; `seatdoor <door> --why "<why>"` makes that move, leaf and frame together;
-`restoredoor <door> [--frame <frame>] --why "<why>"` puts back the leaf its frame's sources set in it; `fitleaf <door> <leaf base> --scale s --why "<why>"` puts a held leaf in its opening at the scale place-doors gives that opening kind.
+the findings and how the door departs from its maker's sitting; `restoredoor <door> [--frame <frame>] --why "<why>"`
+puts back the leaf its building's maker set, at its sitting relative to the building; `seatdoor` and `fitleaf` serve
+only an opening no source building owns (a quest hatch, a kit room's inner door), set as its kit or source pairs it.
 
 Faults with a known cause:
 
