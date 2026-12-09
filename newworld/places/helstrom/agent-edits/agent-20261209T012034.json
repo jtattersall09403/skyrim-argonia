@@ -1,0 +1,234 @@
+{
+ "save_id": "agent-20261209T012034",
+ "place_id": "helstrom",
+ "name": "Helstrom: a board over each kit door, behind its head beam",
+ "at": "2026-12-09T01:20:34Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.12",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW12D03",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "static",
+    "pos": [
+     6935.0,
+     -5222.0,
+     5975.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing the plaster over the door, behind its frame's head beam"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T01:20:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.17",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW17D03",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "static",
+    "pos": [
+     6935.0,
+     -5222.0,
+     5975.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing the plaster over the door, behind its frame's head beam"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-09T01:20:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01ArgonianHouseinside.7",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW07D03",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "static",
+    "pos": [
+     6935.0,
+     -5222.0,
+     5975.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing the plaster over the door, behind its frame's head beam"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-09T01:20:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR02OfferingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW02D03",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "static",
+    "pos": [
+     6935.0,
+     -5222.0,
+     5975.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing the plaster over the door, behind its frame's head beam"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-09T01:20:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR10FeatherExchange",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW10D03",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "static",
+    "pos": [
+     6935.0,
+     -5222.0,
+     5975.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing the plaster over the door, behind its frame's head beam"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-09T01:20:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR37WeaversHall",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW37D03",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "static",
+    "pos": [
+     6935.0,
+     -5222.0,
+     5975.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing the plaster over the door, behind its frame's head beam"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-09T01:20:34Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelWardensQuarters",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWWQD03",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "static",
+    "pos": [
+     6935.0,
+     -5222.0,
+     5975.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing the plaster over the door, behind its frame's head beam"
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-09T01:20:34Z"
+  }
+ ]
+}

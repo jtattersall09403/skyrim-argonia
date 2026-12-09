@@ -27,11 +27,12 @@
   (Xanmeer) stay; the 11 empty tower frames stay open as Black Marsh leaves 14 of its 16.
 - The Mat-Keepers' room door stays on the floor (owed, F044): raised to the threshold, its frame cut the room's
   generated mesh and the beds' bench was an island; with the frame at 104 or 110 the bench joins.
-- Porches (39 mud dwelling entrances): plants standing inside 0 (the clearing takes anything rooted in a placed
-  thing); grass: 38 of 39 floors on a grass-bearing world texture with no paint or walk over them. The doorstep
-  rule (walkclear: door to its step-out line is a walk) bares them once each door stands at its porch's back.
+- Porches: the doorstep rule (walkclear: door to its step-out line is a walk) bares each porch floor of grass.
 - Dressing, the maker's: Black Marsh's 21 uses of the entrance hold their door (19 its own leaf, 1 Solitude's,
   1 none) and, in 4, a light; nothing else. Helstrom carries those 4 lights; nothing added.
+- Flat plaster: 14 rooms faced (stills ~/.argonia/state/stills/walls/helstrom-*.png), each door boarded to its
+  frame and read clean of proud/sunk; owed: .12 and the Wardens' Quarters (a patch each by furniture), the
+  Council House, CarversHall and Kuxeesh's .9 (after the helper's doors lane).
 ## Open, reported to the lead
 - Timed hearings never start (chance-based starts): the builder's agent owes an hour window.
 - Training answers "nothing more I can teach": USSEP's catch-all lines and Teaches written as the skill index.
@@ -46,5 +47,4 @@
 - The footing check reads the game's built land, which can stand a few units over the place files' ground: cut a
   yard 8 to 14 under the sill, not to it.
 - Before landing exterior changes, run tooling/check_my_place.sh helstrom; end the time log pass first.
-- Look calls with negative coordinates: options first, positionals after `--`; `look stop` has no place argument.
 - Owner, judged in game: every trader's door and hall shows its name on the local map; no street name signs.

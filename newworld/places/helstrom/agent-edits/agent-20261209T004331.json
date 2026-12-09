@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261209T004331",
+ "place_id": "helstrom",
+ "name": "Helstrom: the Weavers Hall banner off the partition it crossed",
+ "at": "2026-12-09T00:43:31Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HR37WeaversHall",
+   "id": "helstrom.RPHR37008",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7402.48,
+     -5462.27,
+     5897
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7402.48,
+     -5447.27,
+     5897.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.34907
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T00:43:31Z"
+  }
+ ]
+}

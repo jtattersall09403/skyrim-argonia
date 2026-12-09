@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261209T005441",
+ "place_id": "helstrom",
+ "name": "Helstrom: the Weavers Hall banner hung by its own board",
+ "at": "2026-12-09T00:54:41Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "HR37WeaversHall",
+   "id": "helstrom.RPHR37008",
+   "call": "fault",
+   "before": {
+    "pos": [
+     7230.48,
+     -5488.27,
+     5897.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     7230.48,
+     -5502.27,
+     5857.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T00:54:41Z"
+  }
+ ]
+}
