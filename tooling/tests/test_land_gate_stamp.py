@@ -107,3 +107,24 @@ def test_a_step_that_writes_from_the_lanes_own_files_commits_them_and_never_refu
     src = (Path(LG.__file__)).read_text()
     # every step that writes from the lane's own files commits them in a lane; none says "commit them ... make land again"
     assert src.count("commit_own(") >= 4 and "then make land again\\n{r.stdout}" not in src
+
+
+def test_the_form_ids_its_own_runs_wrote_are_committed_even_when_listed_first(tmp_path, monkeypatch):
+    """hel-land42: the first porcelain line lost its leading space to a strip, its name read "ewworld/...", nothing was
+    committed, the green check went unstamped and the landing was refused."""
+    import subprocess
+    import land_gate as LG
+    r = tmp_path / "r"
+    (r / "newworld/places/p").mkdir(parents=True)
+    f = r / "newworld/places/p/formids.json"
+    f.write_text('{"a": 1}\n')
+    sh = lambda c: subprocess.run(["bash", "-c", c], cwd=r, check=True, capture_output=True, text=True).stdout   # noqa: E731
+    sh("git init -q -b main && git add -A && git -c user.email=a@b -c user.name=a commit -qm base")
+    for k in ("GIT_AUTHOR_NAME", "GIT_COMMITTER_NAME"):
+        monkeypatch.setenv(k, "a")
+    for k in ("GIT_AUTHOR_EMAIL", "GIT_COMMITTER_EMAIL"):
+        monkeypatch.setenv(k, "a@b")
+    monkeypatch.setattr(LG, "REPO", r)
+    f.write_text('{"a": 1, "b": 2}\n')
+    assert LG.commit_tool_written() == ["newworld/places/p/formids.json"]
+    assert sh("git status --porcelain") == ""

@@ -69,6 +69,21 @@ def test_a_failed_bring_level_builds_nothing(tmp_path, monkeypatch):
     assert calls == []
 
 
+def test_a_write_that_fails_on_a_duplicate_form_key_is_a_failed_build_never_a_check(tmp_path, monkeypatch, capsys):
+    """hel-land42: the C# writer stopped on two records with one FormKey (SystemExit with its output); the refresh let
+    it out without its marker, and check_my_place read the older shards as green."""
+    pdir, out, calls = fake_tree(tmp_path, monkeypatch)
+
+    def dup(argv):
+        raise SystemExit("ArgoniaPlacesBuild write failed\nUnhandled exception. System.ArgumentException: Two records "
+                         "with the same FormKey were encountered: 016347:ArgoniaNWPlaces.esp")
+    monkeypatch.setattr(B, "main", dup)
+    assert R.main(["--places-dir", str(pdir), "--out", str(out)]) == 1
+    err = capsys.readouterr().err
+    assert "refresh: the build failed" in err and "same FormKey" in err
+    assert not [c for c in calls if c[0] == "check"]
+
+
 def test_one_build_then_one_check_of_every_place(tmp_path, monkeypatch):
     pdir, out, calls = fake_tree(tmp_path, monkeypatch)
     assert R.main(["--places-dir", str(pdir), "--out", str(out)]) == 0
@@ -176,11 +191,11 @@ def test_the_agents_check_refuses_when_its_build_failed():
     """A failed plugin write left the shards of an older build; check_my_place read them and judged the wrong files."""
     from pathlib import Path
     s = (Path(__file__).resolve().parents[2] / "tooling/check_my_place.sh").read_text()
-    build = s.index('grep -q "refresh: the build failed"')
+    build = s.index("refresh: the build failed|ArgoniaPlacesBuild")
     assert build < s.index("tools.places.verdicts") and build < s.index("place_stamp.py write")
     assert "exit 1" in s[build:s.index("tools.places.verdicts")]
     r = (Path(__file__).resolve().parents[2] / "tools/places/refresh.py").read_text()
-    assert r.count("refresh: the build failed") == 2      # the plugin write and the bringing level both say it
+    assert r.count("refresh: the build failed") >= 2      # the plugin write and the bringing level both say it
 
 
 def test_a_kept_red_check_of_old_code_does_not_stand_either(tmp_path, monkeypatch):

@@ -14,6 +14,10 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
   inside the machine's memory admission: `python3 -m tools.places.heavy_lock run --kind <a name for it> -- <command>`.
   Outside it, it can push the whole machine into swap.
 
+- Two keys of one place on one form id (two lanes adding pieces to one place side by side) make the plugin's write fail
+  on main. `make land` fails such a place (`python -m tools.places.formids clashes <place>` shows it), and `land.sh`
+  gives a lane's new keys ids main has not taken after its rebase; `formids renumber <place> <the later key>` cures one.
+
 - What `make land`'s own steps write from your files (form ids, the time log, place files put in canonical order, the
   world tables, the block-shape tally) it commits by path itself; it never refuses for its own rewrite. Write place
   rows through `tools.places.hands.write_rows` so nothing needs reordering.

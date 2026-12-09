@@ -154,7 +154,8 @@ ${table}" "main at ${head:0:9} red: ${red:-$(head -1 <<<"$faults" | cut -c1-120)
     fi
     # one line a run, never rotated: what the projection tick measures from (the logs keep the newest eight)
     now_ready=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$state/ready.json" 2>/dev/null || true)
-    if [ "$now_ready" = "$head" ] || [ "${now_ready:0:9}" = "${built:0:9}" -a -n "${built:-}" ]; then verdict=ready
+    b9=${built:-}; b9=${b9:0:9}   # the failure path never set `built` (set -u)
+    if [ "$now_ready" = "$head" ] || { [ -n "$b9" ] && [ "${now_ready:0:9}" = "$b9" ]; }; then verdict=ready
     elif [ $rc = 0 ]; then verdict="checks green, not ready"; else verdict=red; fi
     python3 "$tree/tooling/run_summary.py" "$log" "$head" "$(( $(date +%s) - SECONDS + t0 ))" "${verdict:-unknown}" 2>/dev/null || true
   fi

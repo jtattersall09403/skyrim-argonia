@@ -52,6 +52,23 @@ for try in 1 2 3 4 5; do
     die "conflict with main in: ${files:-?} (nothing landed, rebase undone): in the lane, git rebase origin/main, resolve, make land, land again"
   fi
   (cd "$wt" && python3 "$here/guards/no_assets.py" --tree >/dev/null) || die "a game or mod file is in the lane: python3 tooling/guards/no_assets.py --tree names it"
+  # the lane's NEW form id keys off the ids main took while it worked (two lanes on one place each take the next free
+  # id), then every place's form ids one id a form: before the lane check is asked whether it holds
+  fplaces=$(git -C "$wt" diff --name-only origin/main...HEAD -- 'newworld/places/*/formids*.json' | cut -d/ -f3 | sort -u | tr '\n' ' ')
+  if [ -n "$fplaces" ] && [ -f "$wt/tools/places/formids.py" ]; then
+    # shellcheck disable=SC2086
+    moved=$(cd "$wt" && "$PY" -m tools.places.formids settle origin/main $fplaces) || die "form ids could not be settled: $moved"
+    if [ -n "$moved" ]; then
+      git -C "$wt" commit -q -m "Form ids: this lane's new keys given ids main had not taken
+
+$moved
+
+Cards: none - written by the landing, no card of the board" -- 'newworld/places/*/formids*.json' || die "the settled form ids could not be committed"
+      echo "land: $moved"
+    fi
+    # shellcheck disable=SC2086
+    clash=$(cd "$wt" && "$PY" -m tools.places.formids clashes $fplaces) || die "two forms on one id: $clash"
+  fi
   rerun=$(cd "$wt" && "$PY" "$wt/tooling/land_gate.py" --holds origin/main 2>&1) || { echo "$rerun" >&2; die "the lane check is red over the new main (above): fix in the lane, land again"; }
   rerun=$(echo "$rerun" | grep -E "^re-ran" | head -1)
   # the cards this change names cured (`Cures:` in its commit messages) marked in the same push: the fault rows cured,

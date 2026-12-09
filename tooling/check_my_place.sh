@@ -16,7 +16,7 @@ py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
 # so the two can never disagree
 # a refresh whose build or plugin write failed checked nothing: its results would be of older files, never these
 rout=$(mktemp); "$py" -m tools.places refresh "$@" 2>&1 | tee "$rout" || true
-if grep -q "refresh: the build failed" "$rout"; then
+if grep -qE "refresh: the build failed|ArgoniaPlacesBuild [a-z]+ failed" "$rout"; then
   echo "check_my_place: the places could not be built from these files (above): nothing checked, no stamp; fix the build, run again"
   rm -f "$rout"; exit 1
 fi

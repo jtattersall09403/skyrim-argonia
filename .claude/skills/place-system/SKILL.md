@@ -208,25 +208,32 @@ with builds and checks run beside his editing:
   tool writes a place's row files in the contract's canonical order; a script of your own writes them through
   `tools.places.hands.write_rows` (or runs `python -m tools.places.canonical <place>` before committing), never by
   appending lines.
-- **Build and check the place as your own work** (`python -m tools.places refresh <place_id>`) before landing a
-  change that moves what the build reads: the built check of your tree is the place's proof, and nothing builds or
-  checks it again at landing.
+- **Build and check the place as your own work** (`tooling/check_my_place.sh <place_id>` under
+  `tooling/job_guard.sh`) before landing a change that moves what the build reads: the built check of your tree is
+  the place's proof, and nothing builds or checks it again at landing. When the game files cannot be made from your
+  files (the writer stopped, as on two records with one form id) it checks nothing and stamps nothing: cure the build,
+  run it again. A built check is judged by content against the tree that asks: one built from identical files by
+  another tree counts, and a build from a tree with other files never makes yours stale. A check stale only because
+  code or shared records changed is owed, not failed: the consistency stage lists it with its command.
 - **Land with two commands**: `make land GATE_BASE=origin/main` in the worktree (the lane check: the guard, ruff, the
   tests beside changed code, the changed place's draft check, data parses; what its own steps write from your files,
   the form ids, the time log, the place files put in canonical order, the world tables and the tally, it commits by
   path itself, and a reorder keeps the place's own check standing; it stamps the tree green), then
   `tooling/land.sh <worktree>` (seconds: rebase on `origin/main`, push, the studio's tree levelled, the worktree
   removed). A conflict is the only refusal; it names the files. Main is judged after, by the shared test's table (`tooling/ready_build.sh`).
+- **Two lanes may work one place side by side.** Each takes the next free form id from the map it started from, so
+  their new pieces meet on the same ids; the landing settles it: after its rebase, `land.sh` gives the lane's new keys
+  ids main has not taken (`python -m tools.places.formids settle origin/main <place>`) and refuses a place where two
+  keys hold one id. A form id is never written by hand: `python -m tools.places.formids clashes [<place>]` lists every
+  id two keys hold, and `formids renumber <place> <the later key>` gives one a fresh id.
 - **Every rebase merges the ledgers by their rows** (the red lessons, the work pile, the owner's items and asks, the
   rulings, each place's owed lists, time log, walk faults and form ids): the merge drivers `.gitattributes` names are
   registered for every worktree by `tooling/git_merge_setup.sh`, which `make land` and `land.sh` run, so a rebase
   you run yourself merges the same way and a row another lane moved on (a red closed, a card marked) stands once. A
   ledger is never settled by keeping both sides' lines: where a rebase stops on one, `python3 tooling/ledgers.py
   single <file>` keeps each key's settled copy; read what it kept, commit it by path. The lane check fails on a
-  ledger holding one key twice or a conflict marker (`python3 tooling/ledgers.py check`, under a second).
-  A built check is judged by content against the tree that asks: one built from identical files by another tree
-  counts, and a build from a tree with other files never makes yours stale. A check stale only because code or
-  shared records changed is owed, not failed: the consistency stage lists it with its command.
+  ledger holding one key twice, a conflict marker or two form id keys on one id (`python3 tooling/ledgers.py check`,
+  under a second).
 - **Before a places deploy, refresh once**: `python -m tools.places refresh` under `tooling/job_guard.sh` builds every
   place once and checks every place once, so each check reads the plugin the deploy sends (the deploy refuses any
   other); never a loop of build and check place by place, which rewrites the plugin at each build.

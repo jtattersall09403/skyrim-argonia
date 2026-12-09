@@ -233,16 +233,24 @@ def main(argv: list[str]) -> int:
             behind = "; the world moved under its ground: extract --ground and clearance first" if ground_behind(pid) else ""
             print(f"{pid}: {'current' if ok and not behind else 'to refresh: ' + what(pdir, out, pid, sha, why) + behind}")
         return 0
-    rc, levelled = bring_level(ids)
+    try:
+        rc, levelled = bring_level(ids)
+    except SystemExit as e:   # a tool that stops with a message (the C# writer's failure) is a failed build too
+        print(e.code if isinstance(e.code, str) else "", file=sys.stderr)
+        rc, levelled = (e.code if isinstance(e.code, int) and e.code else 1), []
     if rc:
         print(f"refresh: the build failed (rc {rc}, bringing level with the world); nothing checked", file=sys.stderr)
         return rc
     if levelled:
         print(f"refresh: brought level with the world: {' '.join(levelled)}; commit the place files the clearance "
               "stage changed", flush=True)
-    rc = plan_all(ids, pdir, out)   # each place's plan side by side, as memory admits
-    if not rc:
-        rc = B.main([*ids, "--places-dir", str(pdir), "--out", str(out)])   # one write of the plugin
+    try:
+        rc = plan_all(ids, pdir, out)   # each place's plan side by side, as memory admits
+        if not rc:
+            rc = B.main([*ids, "--places-dir", str(pdir), "--out", str(out)])   # one write of the plugin
+    except SystemExit as e:   # ArgoniaPlacesBuild write failed (two records with one FormKey): never a pass
+        print(e.code if isinstance(e.code, str) else "", file=sys.stderr)
+        rc = e.code if isinstance(e.code, int) and e.code else 1
     if rc:
         print(f"refresh: the build failed (rc {rc}); nothing checked", file=sys.stderr)
         return rc

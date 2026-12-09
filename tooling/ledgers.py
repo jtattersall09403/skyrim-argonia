@@ -164,6 +164,26 @@ def split_ids(root: Path, rels: list[str]) -> list[str]:
     return out
 
 
+def id_clashes(root: Path, rels: list[str]) -> list[str]:
+    """Two keys of one place on one form id that are not aliases (any parts): two records with one FormKey, and the
+    plugin's write fails. Two lanes each taking the next free id meet so; the landing settles a lane's new keys."""
+    if str(root) not in sys.path:
+        sys.path.insert(0, str(root))
+    try:
+        from tools.places import formids
+    except ImportError:   # a tree without the place tools (a test's own repo)
+        return []
+    out = []
+    for place in sorted({Path(r).parent for r in rels if fnmatch.fnmatch(r, FORMIDS)}):
+        try:
+            got = formids.clashes(root / place)
+        except ValueError:
+            continue   # a key in two parts: split_ids says it
+        out += [f"{place}: form id {v:06X} held by {', '.join(ks)}: `python -m tools.places.formids renumber "
+                f"{place.name} <the later key>`" for v, ks in got.items()]
+    return out
+
+
 def every(root: Path = REPO) -> list[str]:
     globs = [g for g, _ in LEDGERS] + [FORMIDS]
     return sorted({str(p.relative_to(root)) for g in globs for p in root.glob(g) if p.is_file()})
@@ -184,7 +204,7 @@ def main(argv=None) -> int:
         print(__doc__)
         return 2
     rels = paths or every()
-    bad = [f for rel in rels for f in faults(REPO / rel, rel)] + split_ids(REPO, rels)
+    bad = [f for rel in rels for f in faults(REPO / rel, rel)] + split_ids(REPO, rels) + id_clashes(REPO, rels)
     for f in bad:
         print(f)
     return 1 if bad else 0

@@ -104,6 +104,7 @@ def test_a_failure_wakes_with_one_line_and_keeps_the_last_ready(tmp_path):
     assert "not ready for the play machine" in n and "stop off the walking mesh" in n and "helstrom:" in n
     wake = (state / "agent-wake-pending").read_text().splitlines()
     assert len(wake) == 1 and "red: helstrom: people red 2" in wake[0] and "log " in wake[0]
+    assert "unbound variable" not in r.stderr + r.stdout   # the failure path never set `built` (2026-12-09)
 
 
 def test_the_same_fault_wakes_once(tmp_path):

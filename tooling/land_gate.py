@@ -154,7 +154,9 @@ TOOL_WRITTEN = re.compile(r"^newworld/places/(formid_blocks\.json|[^/]+/(formids
 
 def commit_tool_written() -> list[str]:
     """Commit, by path, the tracked files the check's own runs changed, when they are the only changes; returns them."""
-    dirty = [ln[3:] for ln in _git("status", "--porcelain", "--untracked-files=no").splitlines() if ln.strip()]
+    # the names alone: a stripped porcelain line loses its first column (" M f" read as "ewworld/..."), which once
+    # left a green check unstamped and its landing refused (hel-land42)
+    dirty = _git("diff", "--name-only", "HEAD").split()
     if not dirty or not all(TOOL_WRITTEN.match(f) for f in dirty):
         return []
     subprocess.run(["git", "-C", str(REPO), "commit", "-q", "-m", "The files the lane check's own runs wrote (form ids, "
@@ -179,12 +181,13 @@ def commit_own(files: list[str], what: str) -> bool:
 
 
 def ledgers() -> list[str]:
-    """The append-only ledgers git merges by line or by row (.gitattributes merge=union or merge=jsonl-id)."""
+    """The ledgers git merges by line, row or key (.gitattributes merge=union, jsonl-id or json-keys: form ids)."""
     try:
         lines = (REPO / ".gitattributes").read_text().splitlines()
     except OSError:
         return []
-    return [ln.split()[0] for ln in lines if len(ln.split()) > 1 and ln.split()[1] in ("merge=union", "merge=jsonl-id")]
+    return [ln.split()[0] for ln in lines if len(ln.split()) > 1
+            and ln.split()[1] in ("merge=union", "merge=jsonl-id", "merge=json-keys")]
 
 
 def patch_id(base: str) -> str:
