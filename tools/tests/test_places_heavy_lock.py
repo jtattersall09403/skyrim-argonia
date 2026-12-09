@@ -335,9 +335,11 @@ def test_a_job_that_must_not_wait_is_refused_at_once(tmp_path, monkeypatch):
     from tools.places import heavy_lock as HL
     monkeypatch.setenv("ARGONIA_PLACES_LOCK_FILE", str(tmp_path / "h.lock"))
     monkeypatch.delenv("ARGONIA_PLACES_NO_LOCK", raising=False)
-    monkeypatch.setattr(HL, "mem_available", lambda: 0.5 * HL.GB)
+    monkeypatch.setattr(HL, "mem_available", lambda: 4.0 * HL.GB)
+    monkeypatch.setattr(HL, "_rules", lambda: HL)   # the rule read from disk is a fresh module: it would read the real memory
     (tmp_path / "h.pool" / "running").mkdir(parents=True)
     (tmp_path / "h.pool" / "running" / "1-0-1").write_text(json.dumps({"kind": "place build", "pid": os.getpid(), "cwd": ".", "est": 9 * HL.GB}))
+    HL.record(tmp_path / "h.pool", "world rebuild", 3.0 * HL.GB)   # measured: a never-measured kind runs its first time
     t = time.time()
     with pytest.raises(BlockingIOError):
         HL.acquire("world rebuild", wait=False)
