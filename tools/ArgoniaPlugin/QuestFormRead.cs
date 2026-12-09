@@ -557,8 +557,10 @@ static class QuestFormRead
                         Only("myQST", "preReqStage", "StageToSet"); Mine("myQST");
                         if (ints["preReqStage"] == -1) { minorDeaths[an] = (ints["StageToSet"], null, null); continue; }
                         (kindT, pre, sets) = ("death", ints["preReqStage"], ints["StageToSet"]); break;
-                    case QuestForm.AliasScript:
+                    case QuestForm.AliasScript or QuestForm.CastScript:
                         Only("Op", "What", "Num", "On", "School", "Effect");
+                        if ((s.Name == QuestForm.CastScript) != (ints.GetValueOrDefault("On", 0) == QuestForm.AliasOnCast))
+                            throw No($"{an}: {s.Name} with On {ints.GetValueOrDefault("On", 0)}: a cast is heard by {QuestForm.CastScript} alone");
                         var on = ints.GetValueOrDefault("On", 0);
                         if (on == QuestForm.AliasOnCast)
                         {

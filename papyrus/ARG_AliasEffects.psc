@@ -3,8 +3,9 @@ Scriptname ARG_AliasEffects extends ReferenceAlias Hidden
 as vanilla's set-stage scripts hook them: 0 its death (the mortal watch, a who-must-live window, a death trigger with an
 until); 1 the player takes it (defaultSetStageOnPlayerAcquire's OnContainerChanged); 2 the player activates it
 (defaultSetStageAliasScript's OnActivate); 3 it is read (defaultSetStageOnCloseBook's OnRead); 4 the player casts a
-spell of the School skill (or the one Effect) on it (OnMagicEffectApply, as MG01's spell test hooks the cast on its
-target's alias); 5 it yields in a fight (OnEnterBleedout: its fight quest's alias is Essential while the fight runs); on
+spell of the School skill (or the one Effect) on it, heard by ARG_AliasCastEffects alone (this script has no
+OnMagicEffectApply: the game queues a stack for every effect applied to a reference whose alias script handles it, and a
+cloak's pulse reaches every scripted person about once a second); 5 it yields in a fight (OnEnterBleedout: its fight quest's alias is Essential while the fight runs); on
 the player's own alias: 6 the player wakes from sleep (OnSleepStop, as the Dark Brotherhood's visit waits on the
 player's sleep); 7 the player steals a thing (OnItemAdded on the player's alias with
 the stat Items Stolen above its count when the quest started, as the Thieves Guild's TGRNTPlayer reads the stolen
@@ -65,12 +66,6 @@ Event OnCombatStateChanged(Actor akTarget, Int aeCombatState)
 	; a fight the player walked away from: out of combat, the fight quest stops, so the person is mortal and calm again
 	If On == 5 && aeCombatState == 0
 		GetOwningQuest().Stop()
-	EndIf
-EndEvent
-
-Event OnMagicEffectApply(ObjectReference akCaster, MagicEffect akEffect)
-	If On == 4 && akCaster == Game.GetPlayer() && ((Effect && akEffect == Effect) || (!Effect && akEffect.GetAssociatedSkill() == School))
-		ARG_Effects.Run(Op, What, Num, 0, Op.Length, GetOwningQuest(), GetReference())
 	EndIf
 EndEvent
 

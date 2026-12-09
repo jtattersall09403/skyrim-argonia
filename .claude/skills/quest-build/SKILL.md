@@ -91,7 +91,14 @@ a shape no walk has proven is reported, never refused.
 ## 4. The generic scripts
 
 The scripts in `papyrus/` (`ARG_QuestStages`, `ARG_Effects`, `ARG_LineEffects`, `ARG_AliasEffects`) serve every
-quest; a quest's results are rows in their properties, so a new or changed quest needs no recompile. Recompile only
+quest; a quest's results are rows in their properties, so a new or changed quest needs no recompile. The game queues
+a stack for every event a script attached to a reference handles, whatever the handler then decides, so the script
+every alias carries (`ARG_AliasEffects`) handles only events that come rarely (a death, a take, a read); an event the
+game raises over and over (`OnMagicEffectApply`, which a cloak's pulse raises on everyone near the player about once a
+second, or `OnHit`) lives in a script of its own (`ARG_AliasCastEffects`) put only on the aliases that listen for it,
+with a Busy state that drops a second event while one runs, and no handler waits or loops unbounded without such a
+state (`tools/tests/test_papyrus_events.py`). After each update the new-game proof prints the Papyrus log's script
+backlog in the update's summary. Recompile only
 when a `.psc` changed (a new operation, a fix), and compile it in the same change that edits it: `make land` refuses a changed script that is not compiled. The compile step (`infra/gpu-box/records_jobs.sh papyrus`) starts the play machine when it is off and is refused while the owner streams. First `python3 tooling/papyrus_compile.py check` on the build VM: it
 compiles every script under `papyrus/` against the game's script sources in seconds and fails with the file, line
 and error, so a mistake is found before the play machine is used (the gate runs it as `tooling/tests/test_papyrus_compile.py`

@@ -86,6 +86,9 @@ static class QuestForm
     public static readonly FormKey CagedStand = FormKey.Factory("09362C:Skyrim.esm");
     public static readonly FormKey CageDoor = FormKey.Factory("0AA043:Skyrim.esm");   // MetalCageDoor01
     public const string StagesScript = "ARG_QuestStages", LineScript = "ARG_LineEffects", AliasScript = "ARG_AliasEffects";
+    // a cast trigger's alias: ARG_AliasEffects with OnMagicEffectApply, on no other alias (a cloak's pulse queues a stack on every
+    // alias that handles the event)
+    public const string CastScript = "ARG_AliasCastEffects";
     public static readonly string FormIdsPath = Environment.GetEnvironmentVariable("QUESTFORM_IDS") ?? "plugin/questform-formids.json";
     public const string Kind = "questform";
     public const string WatchId = "ARG_MortalWatch";
@@ -2355,13 +2358,13 @@ static class QuestForm
             if (!seen.Add(id)) throw c.No("unique-ids", $"two triggers {id}");
             if (kind == "cast")
             {
-                // a spell of a school cast on a person by the player: ARG_AliasEffects on the person's alias, on the magic
+                // a spell of a school cast on a person by the player: ARG_AliasCastEffects on the person's alias, on the magic
                 // effect applied (as MG01 hooks its spell test on its target's alias); its rows set a number, or the stage
                 var cr = RefOf(c, b, S(t, "ref"), $"trigger {id}");
                 if (!cr.Npc) throw c.No("trigger", $"{id}: a spell is cast on a person");
                 var school = S(t, "school");
                 if (!Schools.Contains(school)) throw c.No("vocabulary", $"{id}: no school {school}");
-                var ce = new ScriptEntry { Name = AliasScript };
+                var ce = new ScriptEntry { Name = CastScript };
                 List<Row> crow = So(t, "number") is { } num ? [new Row(Op.SetNumber, Number(c, num), 1)]
                     : [new Row(Op.IfStageDone, b.Q.FormKey, I(t, "prerequisite")), new Row(Op.SetStageIfRunning, b.Q.FormKey, I(t, "sets"))];
                 ce.Properties.AddRange(Arrays(crow));
