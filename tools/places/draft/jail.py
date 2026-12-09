@@ -408,7 +408,7 @@ def plan_owing(place_id: str, things: list[dict], people: list[dict], paths: lis
     `chest` is the drafter's `draft.owing_chest`; without it the plan refuses."""
     if not chest or not chest.get("pos"):
         raise ValueError(f"{place_id}: give the stolen goods chest a spot of the place: place.json draft.owing_chest "
-                         "{space, pos, rz?} in a room of the elder, the council or the guards (place-routines, The law)")
+                         "{space, pos, rz?} in a room of the elder, the council or the guards (place-law, The law)")
     spot, how = work_spot(people)
     wx, wy = dry_spot(spot, paths, things, bases, ground)
     if (wx, wy) != spot:

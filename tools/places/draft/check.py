@@ -675,7 +675,7 @@ def stranger_faults(place_id: str, folk: list[dict]) -> list[str]:
     persons = {p["id"]: {"household_id": (p.get("household") or {}).get("id"), "wealth": p.get("wealth")}
                for p in doc.get("people") or []}
     return [f"{who} works in {space}, a private room not on its lock list: a player sent to them there trespasses "
-            f"(work them in a public room or their own, by the skill place-routines)"
+            f"(work them in a public room or their own, by the skill place-npcs)"
             for who, space in doors.strangers(folk, doors.kinds(folk, households, persons))]
 
 
@@ -731,7 +731,7 @@ def shared_seat_faults(folk: list[dict], refs: list[dict]) -> list[str]:
                     if k2 == "work" and h & h2 and at2.get("ref") == at["ref"] and at2.get("space") == at.get("space"):
                         bad.append(f"{p.get('name')} {k}s at {at['ref'].split('.')[-1]} from {min(h & h2)}:00 while "
                                    f"{q.get('name')} works on it: one seat, two bodies drawn inside each other (centre "
-                                   f"the stop beside it, by the skill place-routines)")
+                                   f"the stop beside it, by the skill place-npcs)")
                         break
     return bad
 

@@ -1,5 +1,5 @@
 """Where a place's hostile and hidden things stand against its people, how deep or high its things stand, and how
-much of its life is indoors, from the place files (place-story, Who sees what; place-routines, Indoors by kind of
+much of its life is indoors, from the place files (place-story, Who sees what; place-npcs, Indoors by kind of
 place; the measure in docs/research/skyrim/town-life.md, sections 7 to 9).
 
     python -m tools.places spacing <place_id> [<place_id> ...] [--json] [--no-sight]

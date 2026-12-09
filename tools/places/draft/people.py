@@ -608,7 +608,7 @@ def has_trade(p: dict) -> bool:
 def days(folk: list[dict], kind: str | None = None, has_inn: bool | None = None, spots: list[dict] | None = None,
          inside=None, holds: dict | None = None, hearths: list[str] | None = None, where=None,
          ages: dict[str, str] | None = None) -> dict:
-    """Each adult's day and late evening by the kind of place (town-life.md sections 7 and 10, place-routines rule 8).
+    """Each adult's day and late evening by the kind of place (town-life.md sections 7 and 10, place-npcs rule 8).
     A person with a trade keeps their day at their work stop. Elders and children (`ages` {id: "old"|"child"}) with a
     room of their own keep the home by day (they use its furniture and the markers placed for them); any other
     grown-up with no trade spends the day (their wander from 8) in their own home's room by the measured share of
