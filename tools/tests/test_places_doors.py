@@ -962,3 +962,20 @@ def test_a_leaf_that_fills_an_opening_its_makers_leaf_leaves_open_is_the_doors_o
     assert doors.makers_leaf_narrow(d, [d], BASES)
     monkeypatch.setattr(doors, "measure", lambda c, *a, **k: {"width": 122, "open_w": 134})
     assert not doors.makers_leaf_narrow(d, [d], BASES)
+
+
+def test_a_door_held_unlike_its_buildings_other_copies_is_the_odd_one_out(monkeypatch):
+    """Helstrom's dwelling double door stood 30 higher in its entrance than its building's other copies hold it, its top
+    in the arch; the copies' seat is the cure (owner, walk of 2026-12-09)."""
+    monkeypatch.setattr(doors, "shipped", lambda d, b=None: False)
+    bases = {**BASES, "ent": {"model": "t/ent.nif", "edid": "MudDwellingEntrance"}}
+    refs = []
+    for k in range(4):
+        x = 1000.0 * k
+        refs.append(dict(piece(f"e{k}", "ent", "building"), pos=[x, 0.0, 0.0]))
+        dz = 30.0 if k == 3 else 0.0
+        refs.append(dict(door(), id=f"d{k}", pos=[x - 10.0, 5.0, -120.0 + dz]))
+    got = doors.odd_seats(refs, bases)
+    assert len(got) == 1 and got[0].startswith("door d3") and "odd seat" in got[0]
+    refs[-1]["pos"][2] = -120.0
+    assert doors.odd_seats(refs, bases) == []

@@ -1095,6 +1095,10 @@ def read(d: dict, refs: list[dict], bases: dict, ground=None, bundles: Path | No
     # the ground is ours, never the source's: a leaf hanging over our ground (a sill) is ours to cure however the
     # source stood it on its own; a foot under the ground is the maker's where its entrance buries it
     ours = ("sill",) if space == "exterior" and ground is not None else ()
+    # a leaf's top crossing the arch it stands in is seen however its maker set it: the source's own reading never
+    # excuses it (a frame's own leaf at the frame's origin, shipped so, fits by construction)
+    ours += ("crosses",) if " head " in " ".join(f for f in got if f.startswith("crosses")) and not shipped(d, bundles) \
+        else ()
     kept = [f for f in got if f.split()[0] in ours
             or (not as_source(f, m, ol, sm, sol, k) and not (pair and f.split()[0] in OUTLINE_KINDS))]
     return {"m": m, "ol": ol, "findings": kept, "as_source": [f for f in got if f not in kept], "pair": pair}
@@ -1252,6 +1256,68 @@ def faults(refs: list[dict], bases: dict, ground=None, bundles: Path | None = No
         out += mine
     if frames:
         out += empty_frames(refs, bases, space)
+    out += odd_seats(refs, bases)
+    return out
+
+
+SEAT_ODD = 24.0          # a leaf this far (in its building's own units) from where its building's other copies hold it
+SEAT_ODD_RATIO = 0.08    # or at a scale ratio to its building this far from theirs, as a share of theirs
+SEAT_ODD_TURN = 0.1      # or turned this far from them (radians, either way round)
+SEAT_MIN_COPIES = 3      # a building model held by this many doors of one leaf has a seat to compare with
+
+
+def building_seats(refs: list[dict], bases: dict) -> list[dict]:
+    """Each door with the entrance or frame piece it stands in (the nearest within ENTRANCE_REACH whose name is a
+    frame's), and its seat in that piece's own axes: offset over the piece's scale, turn against it, scale ratio."""
+    from tools.places import xform
+    pieces = [r for r in refs if r.get("pos") and r.get("kind") in BUILT and not r.get("removed")
+              and FRAME_RE.search(f"{(bases.get(r.get('base')) or {}).get('edid') or ''}")]
+    out = []
+    for d in doors_of(refs):
+        if not d.get("pos"):
+            continue
+        near = [e for e in pieces if np.hypot(e["pos"][0] - d["pos"][0], e["pos"][1] - d["pos"][1]) <= ENTRANCE_REACH]
+        if not near:
+            continue
+        e = min(near, key=lambda e: np.hypot(e["pos"][0] - d["pos"][0], e["pos"][1] - d["pos"][1]))
+        R = np.asarray(xform.rotation(e.get("rot") or [0, 0, 0]), float)
+        sc = float(e.get("scale") or 1.0)
+        rel = R.T @ np.subtract(d["pos"], e["pos"]) / sc
+        turn = (float((d.get("rot") or [0, 0, 0])[2]) - float((e.get("rot") or [0, 0, 0])[2])) % (2 * np.pi)
+        out.append({"door": d, "piece": e, "key": (e.get("base"), d.get("base")), "rel": rel, "turn": turn,
+                    "ratio": float(d.get("scale") or 1.0) / sc})
+    return out
+
+
+def odd_seats(refs: list[dict], bases: dict) -> list[str]:
+    """A building model's copies hold its door the same way: a leaf whose seat in its building differs from where the
+    building's other copies hold the same leaf (their median) is the odd one out. Its cure is the seat of a copy seen
+    right, exactly (place-doors, A wrong door)."""
+    seats = building_seats(refs, bases)
+    groups: dict = {}
+    for s_ in seats:
+        groups.setdefault(s_["key"], []).append(s_)
+    out = []
+    for key, g in groups.items():
+        if len(g) < SEAT_MIN_COPIES:
+            continue
+        med = np.median(np.array([s_["rel"] for s_ in g]), axis=0)
+        mratio = float(np.median([s_["ratio"] for s_ in g]))
+        # a leaf turned half round faces the same way through its opening: turns are compared over half a turn
+        mturn = float(np.angle(np.mean([np.exp(2j * s_["turn"]) for s_ in g]))) / 2.0
+        for s_ in g:
+            if shipped(s_["door"]):
+                continue        # carried as its own source set it: its maker's own copy
+            off = np.abs(s_["rel"] - med)
+            dturn = abs((s_["turn"] - mturn + np.pi / 2) % np.pi - np.pi / 2)
+            if off.max() > SEAT_ODD or abs(s_["ratio"] / mratio - 1.0) > SEAT_ODD_RATIO or dturn > SEAT_ODD_TURN:
+                d, e = s_["door"], s_["piece"]
+                name = (bases.get(d.get("base")) or {}).get("edid") or d.get("base")
+                pname = (bases.get(e.get("base")) or {}).get("edid") or e.get("base")
+                out.append(f"door {d['id']} ({name} in exterior to {(d.get('door') or {}).get('to_space') or '-'}): "
+                           f"odd seat in its {pname}: {', '.join(f'{v:.0f}' for v in s_['rel'] - med)} off, ratio "
+                           f"{s_['ratio']:.3f} against {mratio:.3f}, turned {dturn:.2f} from the {len(g)} copies' seat "
+                           f"(limit {SEAT_ODD:.0f}, {SEAT_ODD_RATIO}, {SEAT_ODD_TURN})")
     return out
 
 
