@@ -1,0 +1,128 @@
+{
+ "save_id": "agent-20261209T084647",
+ "place_id": "helstrom",
+ "name": "Helstrom F055: the Carvers Hall log on a sawhorse; the Singing House drum before its porch, in sight from the approach",
+ "at": "2026-12-09T08:46:47Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK115HORSE",
+    "base": "Skyrim.esm:06D611",
+    "kind": "static",
+    "pos": [
+     -71322.6,
+     68377.1,
+     140.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.12217
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "the sawhorse the Carvers' Hall's cut log rests on, beside the doorway opposite their totem (F055: the log alone lay on the ground as a loose plank)"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T08:46:47Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK115PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -71322.6,
+     68377.1,
+     139.727
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.12217
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -71322.6,
+     68377.1,
+     209.727
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.12217
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 70.0
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-09T08:46:47Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "helstrom.LOOK116PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -81941.5,
+     62233.3,
+     161.333
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.72271
+    ],
+    "scale": 1.79,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -81973.6,
+     62313.6,
+     161.333
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     2.72271
+    ],
+    "scale": 1.79,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-09T08:46:47Z"
+  }
+ ]
+}

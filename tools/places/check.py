@@ -590,6 +590,8 @@ def check_plugin(ctx) -> list[str]:
     if ctx.get("esp"):
         bad += own_texture_paths(ctx["plan"].get("own") or [], ctx["esp"])
         bad += own_model_paths(ctx["plan"].get("own") or [], ctx["esp"])
+        bad += refs_absent(ctx["plan"].get("refs") or [], ctx["esp"])
+        bad += own_models_unloadable(ctx["plan"].get("own") or [])
         from tools.places import room_music
         mine_rooms = {i.get("edid") for i in ctx["plan"].get("interiors") or []}
         bad += [f for f in room_music.faults(Path(ctx["esp"]).read_bytes()) if f.split(":", 1)[0] in mine_rooms]
@@ -658,6 +660,37 @@ def own_model_paths(own: list[dict], esp) -> list[str]:
         elif (rec.zstr("MODL") or "").lower() != mesh_rel(r["model"]).lower():
             bad.append(f"{edid}: its model is {rec.zstr('MODL')!r}, the plan asked {mesh_rel(r['model'])!r}")
     return bad
+
+
+def refs_absent(refs: list[dict], esp) -> list[str]:
+    """Each ref the plan places (its form key `fk`), read back from the built plugin's cells: a planned ref the plugin
+    does not hold (a write that dropped it, a plugin older than its plan) is named, so a placed thing missing from the
+    game fails the build's check, never the walk."""
+    want = {r["fk"]: r for r in refs if r.get("fk")}
+    if not want:
+        return []
+    from tools.argonia_world.esm import Plugin
+    pl = Plugin.read(esp, {"WRLD", "CELL"})
+    have = {pl.form_key(r.formid) for r in pl.records() if r.sig in ("REFR", "ACHR")}
+    def as_read(fk: str) -> str:              # "Plugin.esp:01ABCD" as the reader names it: "01ABCD:Plugin.esp"
+        plugin, fid = fk.rsplit(":", 1)
+        return f"{fid.upper()}:{plugin}"
+    miss = [r for fk, r in want.items() if as_read(fk) not in have]
+    return [f"ref {r['id']} ({r.get('base')}, in {r.get('space') or 'exterior'}): planned but not in the built plugin"
+            for r in miss[:20]] + ([f"... and {len(miss) - 20} more planned refs not in the built plugin"]
+                                    if len(miss) > 20 else [])
+
+
+def own_models_unloadable(own: list[dict], resolver=None) -> list[str]:
+    """Each base of ours that the plan gives a model whose mesh no data file the game loads holds (a loose file of a
+    mod in the load order or a BSA): the game draws nothing for it, so its refs stand invisible."""
+    want = sorted({r["model"] for r in own if r.get("kind") in MODEL_KINDS and r.get("model")})
+    if not want:
+        return []
+    from tools.places.assets.resolve import default, norm
+    res = resolver or default()
+    return [f"model {m}: no mesh of that path in the game's data (an own base's refs would draw nothing)"
+            for m in want if res.ident(norm(m, "meshes")) is None]
 
 
 def built_ground(ctx):

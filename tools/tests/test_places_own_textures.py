@@ -66,3 +66,31 @@ def test_a_model_keeps_a_meshes_folder_inside_its_path(tmp_path):
     assert C.own_model_paths(DISC, stat_plugin(tmp_path, "argonia\\still\\gv_meshes\\argoniannest\\wallhanging01.nif")) == []
     got = C.own_model_paths(DISC, stat_plugin(tmp_path, "argonia\\still\\gv_argoniannest\\wallhanging01.nif"))
     assert len(got) == 1 and "gv_argoniannest" in got[0]
+
+
+def ref_plugin(tmp_path, formids: list[int]):
+    """A plugin of one exterior cell group holding a REFR of each form id (own index 1: one master)."""
+    recs = b"".join(record("REFR", (1 << 24) | f, sub("EDID", f"r{f}")) for f in formids)
+    grup = b"GRUP" + struct.pack("<I", 24 + len(recs)) + b"WRLD" + struct.pack("<iII", 0, 0, 0) + recs
+    head = record("TES4", 0, sub("MAST", "Skyrim.esm") + struct.pack("<4sH", b"DATA", 8) + b"\0" * 8)
+    p = tmp_path / "ArgoniaNWPlaces.esp"
+    p.write_bytes(head + grup)
+    return p
+
+
+def test_a_planned_ref_the_built_plugin_lacks_is_named(tmp_path):
+    esp = ref_plugin(tmp_path, [0x15CA4])
+    refs = [{"id": "p.SAW", "fk": "ArgoniaNWPlaces.esp:015CA4", "base": "Skyrim.esm:06D611"},
+            {"id": "p.DRUM", "fk": "ArgoniaNWPlaces.esp:015CA5", "base": "K.esp:01ACD5"}]
+    got = C.refs_absent(refs, esp)
+    assert len(got) == 1 and "p.DRUM" in got[0]
+
+
+def test_an_own_model_no_data_file_holds_is_named():
+    class Res:
+        def ident(self, key):
+            return ("bsa", "Skyrim - Meshes0.bsa") if key == "meshes\\clutter\\common\\drum01.nif" else None
+    own = [{"kind": "modelstatic", "edid": "A", "model": "clutter/common/drum01.nif"},
+           {"kind": "modelstatic", "edid": "B", "model": "argonia/none/gone.nif"}]
+    got = C.own_models_unloadable(own, Res())
+    assert len(got) == 1 and "gone.nif" in got[0]
