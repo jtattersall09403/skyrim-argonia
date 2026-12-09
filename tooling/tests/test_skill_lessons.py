@@ -46,3 +46,19 @@ def test_unproven_sections_are_listed_with_the_walk_that_proves_them():
 def test_the_classes_file_holds_the_audit():
     c = S.classes()
     assert len(c) >= 40 and "shop door locked by day" in c and c["shop door locked by day"]["skill"]
+
+
+def test_the_skills_are_one_routed_system(tmp_path):
+    sk = tmp_path / ".claude" / "skills"
+    for n, body in {"place-system": "# m\n\nopen `place-rooms`.\n", "place-rooms": "# r\n\n## Room names\n\nsee [x](../place-gone/SKILL.md); `place-doors`, Room names; `place-rooms`, No such part.\n",
+                    "place-orphan": "# o\n"}.items():
+        (sk / n).mkdir(parents=True)
+        (sk / n / "SKILL.md").write_text(body)
+    (sk / "README.md").write_text("`place-system` `place-rooms`")
+    bad = S.routes(sk)
+    assert "place-orphan: no entry in the index (.claude/skills/README.md)" in bad
+    assert "place-orphan: its map (place-system) does not route to it" in bad
+    assert "place-rooms: links to a skill that does not exist (place-gone)" in bad
+    assert "place-rooms: names a skill that does not exist (`place-doors`)" in bad
+    assert "place-rooms: routes to place-rooms, 'No such part', which has no such section" in bad
+    assert not any("Room names" in b for b in bad)

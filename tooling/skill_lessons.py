@@ -167,9 +167,48 @@ def gate(base: str, cls: dict | None = None, all_rows: list[dict] | None = None,
     return bad
 
 
+SKILLS = REPO / ".claude" / "skills"
+MAPS = ("place-system", "quest-system", "place-npcs")   # the routed system's maps, under the index README.md
+
+
+def routes(skills: Path | None = None) -> list[str]:
+    """The skills as one routed system: every skill named by the index (README.md) and, for a place or quest skill, by
+    its map; every link to a skill's file goes to one that exists; every `<skill>, <Section>` a skill routes to names
+    a heading that skill has. Each fault one line."""
+    import re
+    skills = skills or SKILLS
+    names = sorted(p.parent.name for p in skills.glob("*/SKILL.md"))
+    texts = {n: (skills / n / "SKILL.md").read_text() for n in names}
+    index = (skills / "README.md").read_text() if (skills / "README.md").exists() else ""
+    # a section is a heading, or a bold lead a recipe opens a paragraph or a point with (**Traders' lists.**)
+    heads = {n: [h.strip().lower() for h in re.findall(r"^#{2,4} (.+)$", t, re.M) + re.findall(r"\*\*([^*]{3,80})\*\*", t)]
+             for n, t in texts.items()}
+    agents = {p.stem for p in (skills.parent / "agents").glob("*.md")}
+    files = subprocess.run(["git", "-C", str(skills.parent.parent), "ls-files"], capture_output=True, text=True).stdout
+    bad = []
+    for n in names:
+        if f"`{n}`" not in index and n not in index:
+            bad.append(f"{n}: no entry in the index (.claude/skills/README.md)")
+        group = "place-system" if n.startswith("place-") else "quest-system" if n.startswith("quest-") else None
+        if group and n not in MAPS and group in texts and n not in texts[group] and n not in texts.get("place-npcs", ""):
+            bad.append(f"{n}: its map ({group}) does not route to it")
+    for n, t in texts.items():
+        for link in re.findall(r"\]\(\.\./([\w-]+)/SKILL\.md\)", t):
+            if link not in names:
+                bad.append(f"{n}: links to a skill that does not exist ({link})")
+        for ref in set(re.findall(r"`(place-[a-z-]+|quest-[a-z-]+)`", t)):
+            own = " ".join(f.read_text(errors="replace") for f in (skills / n).iterdir() if f.is_file() and f.name != "SKILL.md")
+            if ref not in names and ref not in agents and ref not in files and ref not in own:   # an agent, a file or a data group
+                bad.append(f"{n}: names a skill that does not exist (`{ref}`)")
+        for ref, sec in re.findall(r"`?((?:place|quest)-[a-z-]+)`?, ([A-Z][A-Za-z' ]{3,60}?)(?=[).;:]|,| \()", t):
+            if ref in heads and not any(h.lstrip("0123456789. ").startswith(sec.strip().lower()) for h in heads[ref]):
+                bad.append(f"{n}: routes to {ref}, '{sec.strip()}', which has no such section")
+    return sorted(set(bad))
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", choices=("report", "gate", "classes"))
+    ap.add_argument("verb", choices=("report", "gate", "classes", "routes"))
     ap.add_argument("base", nargs="?")
     ap.add_argument("--hours", type=float, default=3.0)
     ap.add_argument("--json", action="store_true")
@@ -178,13 +217,19 @@ def main(argv=None) -> int:
         for c, r in sorted(classes().items()):
             print(f"{c}: {r.get('skill') or 'none'} ({r.get('verdict', '')[:80]})")
         return 0
+    if a.verb == "routes":
+        bad = routes()
+        print("\n".join(bad) or "skills: every skill routed, every link and routed section there")
+        return 1 if bad else 0
     if a.verb == "gate":
         bad = gate(a.base or "origin/main")
         print("\n".join(bad) or "skill lessons: every cure of a class seen before names its rewritten skill")
         return 1 if bad else 0
     d = reading(a.hours)
-    print(json.dumps(d, indent=1) if a.json else text(d))
-    return 1 if d["lost_unassigned"] else 0
+    d["routes"] = routes()
+    print(json.dumps(d, indent=1) if a.json else text(d) + f"\nskills not routed as one system: {len(d['routes'])}"
+          + "".join(f"\n  {b}" for b in d["routes"]))
+    return 1 if d["lost_unassigned"] or d["routes"] else 0
 
 
 if __name__ == "__main__":

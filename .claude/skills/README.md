@@ -14,15 +14,62 @@ The skills are one modular system, built as good code is: cleanly documented and
 - **A clean recipe.** Each skill reads simply as how to do the thing correctly: never a patchwork, never a history of
   feedback or decisions; internally consistent, nothing important from before lost when it is rewritten.
 
-The skills:
+The skills, under their maps (`python3 tooling/skill_lessons.py routes` checks that every skill is here and routed, and that every link and routed section exists):
 
-- `quest-write`: design a quest record (shapes, principles, skill-use catalogue, brief and action-plan generators) from the story data and the lore (decisions 0024, 0025).
-- `quest-review`: independent design critique of a quest record before any dialogue exists.
-- `dialogue-write`: write one person's dialogue from a generated brief, with the ban linter, voices and the Morrowind corpus tools.
-- `text-review`: one `reader` pass then the linter over changed player-visible prose.
-- `cost-review`: periodic Claude usage and cost review from `tooling/session_tokens.py`.
-- `grill-me`: stress-test a plan with the owner, one question at a time, after the repo has answered what it can (adapted from mattpocock/skills, MIT).
-- `place-system`: the map of the place skills: a place is its source carried whole and adapted by hand; the order of work from record to the owner's studio check, the working method, the hand-over bar and how the lead runs the one agent that owns a place; it says when to open each sub-skill.
-- Place drafting sub-skills: `place-plan` (the record, the source choice and its grade), `place-design` (a settlement designed as a place in a game: what each building is for), `place-site` (the ground, the baseline, fitting to our ground), `place-adapt` (relabel, prune, move, add), `place-rooms` (interiors), `place-streets` (the carried walking mesh and walks), `place-npcs` (a person who works in the game: the base, spots, beds, days, services and shops), `place-law` (the law and the watch), `place-story` (quest things and the sight test), `place-dressing` (sap, lights, lanterns, stations, collision boxes), `place-look` (eyes and hands, the hand-over look), `place-check` (verify once), `place-walk` (the agent's walk of the deployed place in the game), `place-change` (narrow changes, the owner's notes).
-- `banner-make`: a new faction banner (a Fal stencil dyed into a held banner cloth), its record, name and look.
-- `place-research`, `place-people`, `place-stock`, `place-lessons`: a place's record, its people's identities, what it holds, and lessons from the owner's finalised edits.
+## The maps (open first)
+
+- `place-system`: The map of Argonia's place skills.
+- `quest-system`: The map of Argonia's quest skills.
+- `place-npcs`: A person of a place, any person (a child, an elder at home, a guard, a beggar, a bandit, a trader, a quest person), made whole.
+
+## A place, in place-system's order
+
+- `place-research`: Research places and regions of the new world (Project Tamriel's Black Marsh, newworld/) as they stand in 4E 201 and write their records for the database, each with who li.
+- `place-plan`: Start a place draft of the new world.
+- `place-site`: Put a place's source onto our ground.
+- `place-design`: Design a settlement as a place in a game before its rooms are made or dressed.
+- `place-adapt`: Adapt a carried source place to what our record says the place is.
+- `place-rooms`: A place's interiors.
+- `place-kit-rooms`: Build a room from a modular kit.
+- `place-doors`: Every door of a place, outside and inside.
+- `place-streets`: A place's walking.
+- `place-law`: A place's law and its watch.
+- `place-story`: What the stories need of a place.
+- `place-dressing`: A place's dressing.
+- `place-look`: The drafter's eyes and hands in the studio's own 3D scene, outside and inside a room.
+- `place-check`: Verify a drafted place once at the end.
+- `place-walk`: The agent's walk of a drafted place in the game, walked in the one session that follows each full update of the play machine, the loop that cures what only the game shows.
+- `place-people`: Give every person of one drafted place of the new world a light identity.
+- `place-stock`: Stock one place of the new world (a city, a village, a camp, a ruin, a wreck) with what is in it.
+- `place-change`: Change a drafted place narrowly.
+- `place-lessons`: Turn the owner's studio edits of one place, as he goes or finalised, into better place recipes.
+
+## A quest, in quest-system's order
+
+- `story-line`: Write the overall story of Argonia's main quest or of one faction's line of quests inside the quest ceiling (first a short plot page the owner reads, then the arc and eac.
+- `quest-write`: Write or rework one Argonia quest as a record in the story database (truth, cast, things, placements, stages, objectives, lines, who must live) that compiles to the quest.
+- `quest-review`: A fresh reader's review of one Argonia quest record (or a line's record) against the quest ceiling, the owner's bar and the design principles' checklists, as a player and.
+- `quest-playtest`: Play an Argonia quest on paper with a fresh headless player who knows nothing of it, milestone by milestone, to prove the player always knows what is going on, what they .
+- `quest-build`: Take Argonia's quest records into the game.
+- `story-feedback`: Pick up the owner's note batches from the story explorer page, act on each note through the quest skills, and write the answer back per note.
+
+## Talk and text
+
+- `talk-write`: General dialogue for everyone in one drafted place of the new world.
+- `dialogue-write`: Write topic dialogue in Morrowind's voice, built as Skyrim topics, for one Argonia NPC of any race from a generated speaker brief, using matched Morrowind lines as the mo.
+- `text-review`: Review player-visible or world-record prose (place records, quest rows, text strings, dialogue) before commit.
+
+## The world
+
+- `world-build`: Change the new world and rebuild it with one command that runs only the stages a change made stale, each check straight after its stage.
+- `world-lod`: Build the new world's LOD (far terrain, trees, objects, the map) on the play machine from the world file, running only the steps a change made stale, the small test world.
+
+## Art and music
+
+- `banner-make`: Make a new faction banner for Argonia.
+- `hall-music`: Make a place's hall music and tavern music.
+
+## The process
+
+- `cost-review`: Periodic cost review of our Claude Code usage.
+- `grill-me`: Grill the owner relentlessly about a plan, decision or idea until we share one understanding, answering everything the repo already knows first and asking one question at.

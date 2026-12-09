@@ -52,7 +52,7 @@ it. It lists, for the last three hours and anything still open from before: each
 Skill line, or `none` and why; each fault class seen twice or more with its owning skill line, and LESSON LOST where
 no skill owns the class or the owning skill did not change after the class was seen before (the line was missing,
 or stood and failed in the game); each recipe section not yet proven in the game, with the walk step that proves
-it. It exits non-zero while a lesson is lost and unassigned: give each, that tick, to the lane that owns the skill,
+it. It also lists every skill not routed as one system (missing from the index or its map, a link or a routed section that does not exist), sent to the skill's owner that tick. It exits non-zero while a lesson is lost and unassigned or a skill is not routed: give each, that tick, to the lane that owns the skill,
 to read the skill whole and rewrite it so a follower cannot make the fault, with the guard that catches it where one
 can exist, and set the class's `owner` in docs/fault-classes.jsonl. Beside it, each ruling and remark of the owner's
 since the last tick about how a thing should be is checked the same way against the skill that owns it. Of every skill touched in the window, ask too
