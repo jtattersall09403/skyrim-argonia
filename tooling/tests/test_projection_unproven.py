@@ -105,3 +105,19 @@ def test_a_card_whose_newest_fix_is_its_rows_cure_is_on_the_machine_and_a_lane_a
     marks.append({"item": "ask:h", "state": "start", "by": "quest agent", "evidence": "a new ruling", "at": P.iso(t - 20)})
     c = next(x for x in P.board(t, [row], [], pits, marks, machine=held) if x["id"] == "ask:h")
     assert P.column(c) == "on_machine" and "also being changed for the next round by quest agent" in c["line"]
+
+
+def test_a_walk_row_born_open_against_an_items_row_reopens_the_item():
+    """2026-12-09: item 118.33 had its row seen (done); the film's finding F090 was added as a check of that row and the
+    item read "not started, nobody has it yet" instead of reopened."""
+    t = T
+    item = {"k": 33, "item": "two unknown banners at the arrival", "added": t - 900, "done": None, "state": "doing",
+            "commit": "", "category": "place"}
+    seen = {"place": "helstrom", "id": "F051", "what": "banners", "owner_item": "118.33", "log": [],
+            "events": [(t - 800, "open"), (t - 600, "cured"), (t - 500, "seen")]}
+    c = next(x for x in P.board(t, [seen], [item], [], []) if x["id"] == "item:118.33")
+    assert c["state"] == "done"
+    child = {"place": "helstrom", "id": "F090", "what": "a flat black disc on a pole", "card": "fault:helstrom:F051",
+             "origin": {"kind": "missed"}, "log": [], "events": [(t - 100, "open")]}
+    c = next(x for x in P.board(t, [seen, child], [item], [], []) if x["id"] == "item:118.33")
+    assert c["state"] != "done" and c["reopened"] and "F090" in c["line"]

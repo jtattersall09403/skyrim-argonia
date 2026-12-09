@@ -1412,7 +1412,11 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
             continue
         cid = f"item:{ISSUE}.{i['k']}"
         linked = rows.get(f"{ISSUE}.{i['k']}", [])
-        reopened = any(state_at(r["events"], t) == "reopened" for r in linked)
+        # a row of it reopened, or a walk row born open as a check of its work (a film's finding against an earlier
+        # row of the item: faults add --earlier), reopens the item: said so, never "nobody has it yet"
+        reopening = [r for r in linked if state_at(r["events"], t) == "reopened"
+                     or (state_at(r["events"], t) == "open" and r.get("_parent") and r.get("origin"))]
+        reopened = bool(reopening)
         title = i["item"]
         if i["done"] and i["done"] <= t:
             card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "done", "done", i["done"])
@@ -1430,8 +1434,10 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
             since = max((e[0] for r in linked for e in r["events"] if e[0] <= t), default=0.0)
             mk = [r for r in marks if ts(r["at"]) <= t]
             who = taken({cid}, mk, since) or (reopened and taken({cid}, mk, 0.0))   # the lane that last worked it
+            why = (f"reopened by {reopening[-1]['place']} {reopening[-1].get('id')}: {short(reopening[-1].get('what', ''), 90)}"
+                   if reopening else "")
             card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "not started",
-                 "reopened: a fix did not hold in the game" if reopened else "nobody has it yet", reopened=reopened,
+                 why or "nobody has it yet", reopened=reopened,
                  who=who and (who.get("by") or who.get("evidence")))
     for r in own:
         st = state_at(r["events"], t)
