@@ -650,3 +650,15 @@ def test_nothing_but_stack_py_deletes_under_the_staged_mods(tmp_path, monkeypatc
     with pytest.raises(SystemExit, match="lists only"):
         pack_cut.main([])
     assert f.exists()
+
+
+def test_pack_cut_keeps_the_models_our_still_copies_are_made_from(tmp_path, monkeypatch):
+    """The cut took the held models of our still copies (no plugin names them: ours place the copy), and the update's
+    still build went red; they are reached through tools/newart/still.py's list."""
+    import pack_cut
+    from tools.newart import still
+    monkeypatch.setattr(still, "models", lambda: ["plants/CITSSugarCaneINGR.nif"])
+    monkeypatch.setattr(still, "rigs", lambda: {})
+    monkeypatch.setattr(still, "hides", lambda: {})
+    assert "plants\\citssugarcaneingr.nif" in pack_cut.held_sources()
+

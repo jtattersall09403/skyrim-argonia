@@ -109,6 +109,11 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
   main tree after it lands (the lead's, under the job guard). Every critter spawner the place set stands as the
   world's copy that spawns in rain (the place's build takes it by itself once the world file holds it).
 
+- A piece placed as its still copy is made from its held model on every update; the model must stay staged. The mod
+  pack's cut keeps every model `newworld/sources/own/still_models.json` names; `python -m tools.newart.still build`
+  names `restage <row>` for one the disk lacks, cured by restaging that row (`stack.py stage` after its staged record
+  is removed).
+
 ## A quest, a quest form, a line, a proving-ground station or the quest builder
 
 A change to any of these is finished only when you have made the quest files in your own tree and run the quest
@@ -207,3 +212,4 @@ Each became a sentence above the same day.
 | 2026-12-08 | Helstrom **owners** (28): owed rows a sign cure had made stale | A room, a source piece or a sign | yes, now in `make land` |
 | 2026-12-08 | Jal-Veesa and Teel-Fen **services** (1 each): a communion's reworded detail left behind in the people file | A person or work stop | yes, now in `make land` |
 | 2026-12-09 | every place's check stale: a check-only table added to `scale.json`, a build input of every place | A change to tools/places or a shared source | yes, now in `make land` (`tooling/every_place_stamp.py`) |
+| 2026-12-09 | **still copies**: the mod pack's cut (tooling/pack_cut.py, run by the tidy) took the held models our still copies are made from, which no plugin names | A room, a source piece or a sign | no: a machine step, now kept by the cut (`held_sources`) and named by `still build` as `restage <row>` |

@@ -470,12 +470,22 @@ def measure() -> list[str]:
             if r["type"] in place_falls.STAYS and r.get("model") and place_falls.moving(r["model"])]
 
 
+def restage_hint(m: str) -> str:
+    """For a held model the build could not read: the staged row the stack's record says holds it, to restage (the
+    mod pack's cut or a lost file took it from disk), or that no staged row holds it."""
+    from tools.places.assets.resolve import default, norm
+    r = default()
+    mod = r.loose.get(norm(m, "meshes"))
+    return f"restage {mod}: python3 infra/gpu-box/stack.py stage after removing ~/.argonia/stack/staged/{mod}.json" \
+        if mod else "no staged row holds it"
+
+
 def main(argv: list[str]) -> int:
     verb = argv[0] if argv else "check"
     if verb == "build":
         res = build()
         for k, v in res.items():
-            print(f"{v:7} {k}")
+            print(f"{v:7} {k}" + (f"  ({restage_hint(k.split(' ')[0])})" if v == "missing" else ""))
         return 1 if "missing" in res.values() else 0
     got = check() if verb == "check" else measure() if verb == "measure" else [f"unknown verb {verb}"]
     for x in got:

@@ -2,7 +2,7 @@
 """Cut the staged mod packs to what the records reach: a loose model or texture nothing reaches is deleted.
 
 A model is reached when a plugin (any staged mod's, the game's or our own built world and places) or a config names
-it, when it lies in a folder the engine reads by name (actors, terrain, LOD, effects, markers), or when a reached
+it, when our still copies are made from it (tools/newart/still.py), when it lies in a folder the engine reads by name (actors, terrain, LOD, effects, markers), or when a reached
 model names it. A texture is reached when a reached model, a plugin or a config names it by its exact path, when it
 replaces a path some archive holds, when it is a map of a reached texture (`x_n.dds` beside `x.dds`), or when the
 engine reads its folder by name (terrain, LOD, faces, the interface, the sky). The asset pool, the studio, the
@@ -115,11 +115,23 @@ def alias_sources(table: Path = REPO / "mods" / "texture-aliases.json") -> set[s
         return set()
 
 
+def held_sources() -> set[str]:
+    """The held models our still, swaying and hidden-card copies are made from (tools/newart/still.py, listed in
+    newworld/sources/own/still_models.json): no plugin names them, since ours place the copy, yet `still build` reads
+    them every update, so they are reached."""
+    sys.path.insert(0, str(REPO))
+    try:
+        from tools.newart import still
+        return {norm(m) for m in [*still.models(), *still.rigs(), *still.hides()]}
+    except Exception:   # a tree without the still copies' list: nothing more is reached
+        return set()
+
+
 def referenced(roots, mods: Path, workers: int = 2, plugin_roots=()) -> set[str]:
     """What the records reach: every model a plugin (any staged mod's, the game's, ours) or a config names, every
     model in a folder the engine reads by name, the models those models name, and every texture any of them names."""
     refs = _scan(files([*roots, *plugin_roots], PLUGINS + TEXT), workers)
-    refs |= alias_sources()
+    refs |= alias_sources() | held_sources()
     every = {}
     for r in roots:
         for mod in sorted(Path(r).iterdir()) if Path(r).is_dir() else ():
