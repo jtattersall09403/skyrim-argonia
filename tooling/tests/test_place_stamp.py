@@ -85,3 +85,21 @@ def test_the_place_check_refusal_runs_first_in_the_lane_check():
     gate = (Path(__file__).resolve().parents[1] / "land_gate.py").read_text()
     main = gate[gate.index("def main("):]
     assert main.index("place's own check run") < main.index('"no-assets guard"') < main.index("tests (")
+
+
+def test_a_refusal_says_which_file_and_row_changed_since_the_check_that_passed(tmp_path, monkeypatch):
+    """Owner, 2026-12-09: a check that passed on the same content counts whatever rewrote the files; where content
+    really changed, say which file and row, in the first second."""
+    import json
+    import shutil
+    monkeypatch.setenv("ARGONIA_STATE", str(tmp_path / "state"))
+    root = tmp_path / "r"
+    shutil.copytree(Path(__file__).resolve().parents[2] / "newworld/places/outpost-m6-m66", root / "newworld/places/outpost-m6-m66")
+    assert "no check of this place has passed" in S.changed_since("outpost-m6-m66", root)
+    S.write(["outpost-m6-m66"], root)
+    f = root / "newworld/places/outpost-m6-m66/people.jsonl"
+    rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
+    rows[0]["name"] = rows[0].get("name", "") + " Jr"
+    f.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    said = S.changed_since("outpost-m6-m66", root)
+    assert "people.jsonl: changed " + rows[0]["id"] in said

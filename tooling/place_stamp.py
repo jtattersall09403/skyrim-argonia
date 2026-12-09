@@ -64,10 +64,66 @@ def stamped(place: str, root: Path = ROOT) -> bool:
                for k in ({}, {"raw_rows": True}, {"by_bytes": True}))
 
 
+def rows_of(place: str, root: Path = ROOT) -> dict[str, dict[str, str]]:
+    """The checked files row by row, in canonical form: {file: {row id (or its own content): hash}}; a file that is
+    not rows is one entry. What a stamp keeps, so a later refusal can say what changed since."""
+    sys.path.insert(0, str(root))
+    from tools.places import build as B
+    pdir = root / "newworld" / "places" / place
+    out: dict[str, dict[str, str]] = {}
+    for rel, h in B.checked_files(pdir).items():
+        f = pdir / rel
+        if not (rel.endswith(".jsonl") and f.is_file()):
+            out[rel] = {"": h}
+            continue
+        rows: dict[str, str] = {}
+        for ln in f.read_text(encoding="utf-8").splitlines():
+            if ln.strip():
+                c = canonical_row(ln)
+                try:
+                    key = str(json.loads(ln).get("id") or "")
+                except (ValueError, AttributeError):
+                    key = ""
+                rows[key or hashlib.sha256(c.encode()).hexdigest()[:12]] = hashlib.sha256(c.encode()).hexdigest()[:16]
+        out[rel] = rows
+    return out
+
+
 def write(places: list[str], root: Path = ROOT) -> None:
     store().mkdir(parents=True, exist_ok=True)
     for p in places:
-        (store() / f"{p}.{files_hash(p, root)}").write_text(json.dumps({"place": p, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}))
+        (store() / f"{p}.{files_hash(p, root)}").write_text(json.dumps(
+            {"place": p, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "rows": rows_of(p, root)}))
+
+
+def changed_since(place: str, root: Path = ROOT) -> str:
+    """What changed since the newest check that passed for the place here: each file and the rows changed, added or
+    gone; or that no check of it has passed here at all."""
+    kept = sorted(store().glob(f"{place}.*"), key=lambda f: f.stat().st_mtime) if store().exists() else []
+    if not kept:
+        return "no check of this place has passed here (a check red for the change's own faults stamps nothing)"
+    was = None
+    for f in reversed(kept):
+        try:
+            was = json.loads(f.read_text()).get("rows")
+        except (OSError, ValueError):
+            continue
+        if was:
+            break
+    if not was:
+        return "the last check that passed kept no rows to compare"
+    now = rows_of(place, root)
+    said = []
+    for rel in sorted(set(was) | set(now)):
+        a, b = was.get(rel, {}), now.get(rel, {})
+        if a == b:
+            continue
+        ch = sorted(k for k in set(a) & set(b) if a[k] != b[k])
+        add, gone = sorted(set(b) - set(a)), sorted(set(a) - set(b))
+        bits = [f"{n} {', '.join(x[:3])}{' ...' if len(x) > 3 else ''}" for n, x in
+                (("changed", ch), ("added", add), ("gone", gone)) if x]
+        said.append(f"{rel}: {'; '.join(bits) or 'changed'}")
+    return "since the last check that passed: " + (" | ".join(said[:4]) or "nothing the check reads")
 
 
 def failures(shards: Path, place: str) -> dict[str, set[str]]:
@@ -112,7 +168,8 @@ def risky(base: str, root: Path = ROOT) -> list[str]:
 
 
 def check(base: str, root: Path = ROOT) -> list[str]:
-    return [f"{p}: this change touches its doors, units, land or people: run `tooling/job_guard.sh run chk-{p} -- "
+    return [f"{p}: this change touches its doors, units, land or people, and its own check has not passed on these "
+            f"files ({changed_since(p, root)}): run `tooling/job_guard.sh run chk-{p} -- "
             f"tooling/check_my_place.sh {p}` on these files, then make land again"
             for p in risky(base, root) if not stamped(p, root)]
 
