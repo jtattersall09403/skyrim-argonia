@@ -1,0 +1,138 @@
+{
+ "save_id": "agent-20261209T234325",
+ "place_id": "jal-veesa",
+ "name": "a day critter of Skyrim's by each way in the wildlife check owed",
+ "at": "2026-12-09T23:43:25Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK001JXPLACE",
+    "base": "Skyrim.esm:0A914E",
+    "kind": "activator",
+    "pos": [
+     -83221.0,
+     174887.0,
+     893.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "the wildlife check's way-in rule: a day critter of Skyrim's within 20.5 m of the way in at -83550,174767 (bees on open ground beside it)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T23:43:25Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK002JXPLACE",
+    "base": "Skyrim.esm:0A914E",
+    "kind": "activator",
+    "pos": [
+     -84700.0,
+     168984.0,
+     407.75
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "the wildlife check's way-in rule: a day critter of Skyrim's within 20.5 m of the way in at -84465,168898 (bees on open ground beside it)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-09T23:43:25Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK003JXPLACE",
+    "base": "Skyrim.esm:0A914E",
+    "kind": "activator",
+    "pos": [
+     -85931.0,
+     174723.0,
+     548.19
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "the wildlife check's way-in rule: a day critter of Skyrim's within 20.5 m of the way in at -85631,174203 (bees on open ground beside it)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-09T23:43:25Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK004JXPLACE",
+    "base": "Skyrim.esm:0DBB2B",
+    "kind": "activator",
+    "pos": [
+     -88650.0,
+     174450.0,
+     1282.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the wildlife check's way-in rule: a day critter of Skyrim's within 20.5 m of the way in at -88854,174498, the rootworm stop on the Hist's deck (dragonflies over the deck by the sap pool)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-09T23:43:25Z"
+  }
+ ]
+}

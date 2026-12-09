@@ -1,0 +1,42 @@
+{
+ "save_id": "agent-20261209T234332",
+ "place_id": "proving-ground",
+ "name": "a day critter of Skyrim's by each way in the wildlife check owed",
+ "at": "2026-12-09T23:43:32Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "proving-ground.LOOK001JXPLACE",
+    "base": "Skyrim.esm:0A914E",
+    "kind": "activator",
+    "pos": [
+     -27518.0,
+     210236.0,
+     276.12
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "the wildlife check's way-in rule: a day critter of Skyrim's within 20.5 m of the way in at -27768,210236 (bees on open ground beside it)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T23:43:32Z"
+  }
+ ]
+}
