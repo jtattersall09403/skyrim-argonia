@@ -1,0 +1,266 @@
+{
+ "save_id": "agent-20261208T233730",
+ "place_id": "helstrom",
+ "name": "Helstrom: HR10FeatherExchange its last plaster filled",
+ "at": "2026-12-08T23:37:30Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "HR10FeatherExchange",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW10FCHANGE001",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7211.36,
+     -5156.39,
+     6339.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T23:37:30Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR10FeatherExchange",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW10FCHANGE002",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7282.26,
+     -5156.39,
+     6339.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T23:37:30Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR10FeatherExchange",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW10FCHANGE003",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7350.78,
+     -5526.4,
+     6335.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T23:37:30Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR10FeatherExchange",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW10FCHANGE004",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7553.3,
+     -5526.4,
+     6335.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T23:37:30Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR10FeatherExchange",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW10FCHANGE005",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7115.19,
+     -5166.23,
+     6373.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-08T23:37:30Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR10FeatherExchange",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW10FCHANGE006",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7396.16,
+     -5166.23,
+     6373.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-08T23:37:30Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR10FeatherExchange",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW10FCHANGE007",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7138.24,
+     -5239.08,
+     6508.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-08T23:37:30Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR10FeatherExchange",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW10FCHANGE008",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7373.11,
+     -5239.08,
+     6508.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-08T23:37:30Z"
+  }
+ ]
+}

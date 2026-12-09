@@ -1,0 +1,208 @@
+{
+ "save_id": "agent-20261209T001728",
+ "place_id": "helstrom",
+ "name": "Helstrom: one fill board out of six rooms: the door was read proud of it",
+ "at": "2026-12-09T00:17:28Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "HR10FeatherExchange",
+   "id": "helstrom.FACEW10CHANGE098",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEW10CHANGE098",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     6830.57,
+     -5562.07,
+     5786.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T00:17:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "XeechLeelWardensQuarters",
+   "id": "helstrom.FACEWWQARTERS094",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEWWQARTERS094",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     6830.57,
+     -5562.07,
+     5786.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-09T00:17:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "HR37WeaversHall",
+   "id": "helstrom.FACEW37RSHALL096",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEW37RSHALL096",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     6830.57,
+     -5562.07,
+     5786.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-09T00:17:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.17",
+   "id": "helstrom.FACEW17IDE17100",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEW17IDE17100",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     6830.57,
+     -5562.07,
+     5786.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-09T00:17:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.12",
+   "id": "helstrom.FACEW12IDE12104",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEW12IDE12104",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     6830.57,
+     -5562.07,
+     5786.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-09T00:17:28Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01ArgonianHouseinside.7",
+   "id": "helstrom.FACEW07SIDE7096",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.FACEW07SIDE7096",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     6830.57,
+     -5562.07,
+     5786.24
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-09T00:17:28Z"
+  }
+ ]
+}

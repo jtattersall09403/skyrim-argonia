@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261208T233902",
+ "place_id": "helstrom",
+ "name": "Helstrom: XeechLeelWardensQuarters its last plaster filled",
+ "at": "2026-12-08T23:39:02Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "XeechLeelWardensQuarters",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWWQFARTERS001",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7211.36,
+     -5156.39,
+     6339.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T23:39:02Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "XeechLeelWardensQuarters",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWWQFARTERS002",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7282.26,
+     -5156.39,
+     6339.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T23:39:02Z"
+  }
+ ]
+}

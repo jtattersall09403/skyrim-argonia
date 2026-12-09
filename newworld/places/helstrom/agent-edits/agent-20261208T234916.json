@@ -1,0 +1,202 @@
+{
+ "save_id": "agent-20261208T234916",
+ "place_id": "helstrom",
+ "name": "Helstrom: BalmHouse boarded over its flat plaster",
+ "at": "2026-12-08T23:49:16Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "BalmHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWBHMHOUSE001",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8575.93,
+     -5242.67,
+     5923.4
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T23:49:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BalmHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWBHMHOUSE002",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8553.93,
+     -5593.67,
+     6061.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T23:49:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BalmHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWBHMHOUSE003",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8553.93,
+     -5244.4,
+     6061.17
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T23:49:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BalmHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWBHMHOUSE004",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8608.27,
+     -5510.33,
+     5851.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T23:49:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BalmHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWBHMHOUSE005",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     8630.27,
+     -5594.44,
+     5989.3
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-08T23:49:16Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "BalmHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWBHMHOUSE006",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     8574.0,
+     -5243.44,
+     5851.53
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-08T23:49:16Z"
+  }
+ ]
+}

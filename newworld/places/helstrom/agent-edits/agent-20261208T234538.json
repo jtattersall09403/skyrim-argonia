@@ -1,0 +1,74 @@
+{
+ "save_id": "agent-20261208T234538",
+ "place_id": "helstrom",
+ "name": "Helstrom: HR12Pottery its last plaster filled",
+ "at": "2026-12-08T23:45:38Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12FOTTERY001",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4992.42,
+     -7053.12,
+     6170.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:38Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12FOTTERY002",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     5062.09,
+     -7053.12,
+     6170.29
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:38Z"
+  }
+ ]
+}

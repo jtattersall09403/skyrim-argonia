@@ -1,0 +1,1258 @@
+{
+ "save_id": "agent-20261208T234501",
+ "place_id": "helstrom",
+ "name": "Helstrom: HR12Pottery boarded over its flat plaster",
+ "at": "2026-12-08T23:45:01Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY001",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4503.99,
+     -7056.12,
+     5997.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY002",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4503.99,
+     -7056.12,
+     6144.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY003",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     4311.39,
+     -7042.12,
+     6013.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.174,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY004",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     4668.19,
+     -7042.12,
+     6013.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.174,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY005",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     5024.98,
+     -7042.12,
+     6013.09
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.174,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY006",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4152.99,
+     -7034.12,
+     6134.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY007",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     5183.38,
+     -7034.12,
+     6134.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY008",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4698.57,
+     -7728.66,
+     5997.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY009",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4698.57,
+     -7728.66,
+     6028.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 9,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY010",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     4480.0,
+     -7714.66,
+     5897.46
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.003,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 10,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY011",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4347.57,
+     -7706.66,
+     6134.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 11,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY012",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4612.43,
+     -7706.66,
+     6134.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 12,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY013",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4302.18,
+     -7477.22,
+     5997.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 13,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY014",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4303.68,
+     -7577.29,
+     5997.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 14,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY015",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4324.18,
+     -7126.22,
+     6134.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 15,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY016",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4324.18,
+     -7680.29,
+     6134.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 16,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY017",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4657.82,
+     -7329.47,
+     5997.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 17,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY018",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4656.32,
+     -7229.22,
+     5997.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 18,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY019",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4635.82,
+     -7680.47,
+     6134.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 19,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY020",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4635.82,
+     -7126.22,
+     6134.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 20,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY021",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     5221.27,
+     -6650.38,
+     5997.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 21,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY022",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     5219.77,
+     -6593.16,
+     5997.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 22,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY023",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     5199.27,
+     -7001.38,
+     6135.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 23,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY024",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     5199.27,
+     -6490.16,
+     6135.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 24,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY025",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4832.38,
+     -6435.42,
+     5997.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 25,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY026",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4338.38,
+     -6436.92,
+     5997.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 26,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY027",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4255.41,
+     -6435.42,
+     5997.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 27,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY028",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4832.38,
+     -6435.42,
+     6145.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 28,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY029",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4338.38,
+     -6436.92,
+     6145.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 29,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY030",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4255.41,
+     -6435.42,
+     6145.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 30,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY031",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     5024.88,
+     -6449.42,
+     6014.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.174,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 31,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY032",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     4667.89,
+     -6449.42,
+     6014.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.174,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 32,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY033",
+    "base": "King of the Murkmire.esp:055579",
+    "kind": "static",
+    "pos": [
+     4310.9,
+     -6449.42,
+     6014.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.174,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a rail over the seam of the facing, between two posts"
+   },
+   "n": 33,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY034",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     5183.38,
+     -6457.42,
+     6134.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 34,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY035",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4152.41,
+     -6457.42,
+     6134.92
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 35,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY036",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4114.37,
+     -6841.16,
+     5997.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 36,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY037",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     4115.87,
+     -6898.38,
+     5997.55
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "board facing over the glazed wall, as a builder of the town lines it"
+   },
+   "n": 37,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY038",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4136.37,
+     -6490.16,
+     6135.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 38,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR12Pottery",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEWP12OTTERY039",
+    "base": "King of the Murkmire.esp:157330",
+    "kind": "static",
+    "pos": [
+     4136.37,
+     -7001.38,
+     6135.32
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.93,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "a post of the wall's frame, the rail let into it"
+   },
+   "n": 39,
+   "stroke": 1,
+   "at": "2026-12-08T23:45:01Z"
+  }
+ ]
+}

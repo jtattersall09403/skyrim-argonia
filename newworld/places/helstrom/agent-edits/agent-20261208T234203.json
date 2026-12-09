@@ -1,0 +1,266 @@
+{
+ "save_id": "agent-20261208T234203",
+ "place_id": "helstrom",
+ "name": "Helstrom: HR02OfferingHouse its last plaster filled",
+ "at": "2026-12-08T23:42:03Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "HR02OfferingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW02FGHOUSE001",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7211.36,
+     -5156.39,
+     6339.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-08T23:42:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR02OfferingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW02FGHOUSE002",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7282.26,
+     -5156.39,
+     6339.52
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-08T23:42:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR02OfferingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW02FGHOUSE003",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7350.78,
+     -5526.4,
+     6335.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-08T23:42:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR02OfferingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW02FGHOUSE004",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7553.3,
+     -5526.4,
+     6335.88
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-08T23:42:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR02OfferingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW02FGHOUSE005",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7115.19,
+     -5166.23,
+     6373.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-08T23:42:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR02OfferingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW02FGHOUSE006",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7396.16,
+     -5166.23,
+     6373.02
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-08T23:42:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR02OfferingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW02FGHOUSE007",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7138.24,
+     -5239.08,
+     6508.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 7,
+   "stroke": 1,
+   "at": "2026-12-08T23:42:03Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "HR02OfferingHouse",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.FACEW02FGHOUSE008",
+    "base": "King of the Murkmire.esp:0C41DA",
+    "kind": "building",
+    "pos": [
+     7373.11,
+     -5239.08,
+     6508.97
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.8,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "tier": "AGENT_INVENTED",
+    "why": "boards over a field of plaster"
+   },
+   "n": 8,
+   "stroke": 1,
+   "at": "2026-12-08T23:42:03Z"
+  }
+ ]
+}
