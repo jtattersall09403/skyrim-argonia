@@ -283,3 +283,4 @@
 {"item": "ask:karsh-naal-arrival-scene:landed", "state": "done", "evidence": "e49330ee9: The overheard scene starts only when the player comes into a box over its spot (an entry trigger, stage 5): its speakers", "at": "2026-12-09T18:12:07Z"}
 {"item": "ask:captive-and-regard:landed", "state": "done", "evidence": "a75f12376: A captive's cage holds through a load and she speaks first from where she stands: Sesk's cage door is persistent in the ", "at": "2026-12-09T18:41:54Z"}
 {"item": "ask:rootworm-topic-fare:seen", "state": "done", "evidence": "seen right in the game, still 12980, also 12931, 12620", "at": "2026-12-09T18:46:42Z"}
+{"item": "quest:MN04:walked", "state": "done", "evidence": "seen right in the game, still 13103, also 13100", "at": "2026-12-09T19:06:13Z"}
