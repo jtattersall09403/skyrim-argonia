@@ -244,6 +244,37 @@ def ledger_rows(base: str, cwd: Path = ROOT) -> list[str]:
     return done
 
 
+def born_fixed(base: str, opens: dict, cwd: Path = ROOT) -> list[str]:
+    """A walk row this change adds for new work of its own (origin new-scope: the walk is to judge what the change
+    made) is born fixed, waiting for its walk: marked `look` with the commit that added it, whatever tool wrote it.
+    A row named `Open:` stays to fix; a row a walk saw (a still, a missed fault) is a fault, never born fixed."""
+    done = []
+    for rel in _git("diff", "--name-only", f"{base}...HEAD", "--", "newworld/places/*/walk-faults.jsonl",
+                    cwd=cwd).split():
+        f = cwd / rel
+        if not f.exists():
+            continue
+        old = {json.loads(x).get("id") for x in _git("show", f"{base}:{rel}", cwd=cwd).splitlines() if x.strip()}
+        place = rel.split("/")[2]
+        rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
+        moved = False
+        for r in rows:
+            card = f"fault:{place}:{r.get('id')}"
+            if (r.get("id") in old or r.get("state") != "open" or r.get("look") or card in opens
+                    or (r.get("origin") or {}).get("kind") != "new-scope"):
+                continue
+            sha = _git("log", "-1", "--format=%h", f"{base}..HEAD", "-S", f'"id": "{r["id"]}"', "--", rel, cwd=cwd).strip()
+            r["look"] = True
+            r["note"] = f"born with its fix ({sha or 'this change'}): a look in the game at work already made"
+            r.setdefault("log", []).append({"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                            "state": "open", "look": True, "note": f"born fixed in {sha}"})
+            moved = True
+            done.append(card)
+        if moved:
+            f.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    return done
+
+
 def mark(base: str, cwd: Path = ROOT) -> list[str]:
     """Write the marks of every card a `Cures:` line names; return what was marked."""
     cures, opens = trailers(base, cwd)
@@ -297,6 +328,7 @@ def mark(base: str, cwd: Path = ROOT) -> list[str]:
                     h.write(json.dumps({"item": s, "state": "done", "evidence": ev, "at": now}) + "\n")
             done.append(card)
     done += [c for c in ledger_rows(base, cwd) if c not in done]
+    done += [c for c in born_fixed(base, opens, cwd) if c not in done]
     return done
 
 

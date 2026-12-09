@@ -139,3 +139,20 @@ def test_a_named_skill_is_changed_in_the_commit_its_changed_lines_read_as_recipe
     CM.mark("origin/main", r)
     cure = next(json.loads(x) for x in (r / "docs/red-lessons.jsonl").read_text().splitlines() if '"cure"' in x)
     assert cure["skill_lines"] == [3, 3]
+
+
+def test_a_walk_row_added_with_the_work_it_checks_is_born_fixed_at_the_landing(tmp_path):
+    """F076 and F077 read "not started": rows added with their fix, by a faults.py that did not mark them."""
+    r = repo(tmp_path)
+    f = r / "newworld/places/helstrom/walk-faults.jsonl"
+    new = [{"id": "F077", "state": "open", "unseen": True, "origin": {"kind": "new-scope"}, "log": []},
+           {"id": "F078", "state": "open", "unseen": True, "origin": {"kind": "new-scope"}, "log": []},
+           {"id": "F079", "state": "open", "still": 12, "origin": {"kind": "seen"}, "log": []}]
+    f.write_text(f.read_text() + "".join(json.dumps(x) + "\n" for x in new))
+    sh(r, f"git add -A && {G} commit -qm 'the hatch, its walk row' -m 'Open: fault:helstrom:F078 - its ladder still owed'")
+    got = CM.mark("origin/main", r)
+    assert got == ["fault:helstrom:F077"]
+    rows = {x["id"]: x for x in map(json.loads, f.read_text().splitlines())}
+    assert rows["F077"]["look"] and "born with its fix" in rows["F077"]["note"]
+    assert not rows["F078"].get("look") and not rows["F079"].get("look") and not rows["F039"].get("look")
+    assert CM.mark("origin/main", r) == []   # once
