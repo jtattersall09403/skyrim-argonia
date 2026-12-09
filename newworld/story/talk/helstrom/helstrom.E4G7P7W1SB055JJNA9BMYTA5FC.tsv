@@ -1,15 +1,17 @@
 talk.greet-stranger	You find me between songs, stranger.
-talk.greet-stranger	I do not know you yet. Speak, and I will listen.
+talk.greet-stranger	I do not know you yet. Speak. I will listen.
 talk.greet-friend	It gladdens me to see you, friend. Stay beside me a while.
 talk.greet-friend	I am glad you have come back to me.
 talk.self	I am Ekaneesh, an elder of my household. Meshu-Ka, Neeshal, Saxeena, Bexeeh-Tul and Uxal-Dee are of that household too.
 talk.self	Taleeka-Ma the healer has been my friend for many years. Our work brings us to the same bedsides.
 talk.work	When someone in this city dies, I set a stake for them. Then I sing the final song over them.
-talk.work	Huzeel-Tan carves the grave-stakes, and I set them. A song for the dead is not hurried.
+talk.work	Huzeel-Tan carves the grave-stakes. I set them. A song for the dead is not hurried.
 talk.news	Of all the carvers whose dead I have sung over, none worked as quickly as Huzeel-Tan. Families ask for him by name.
 talk.name:helstrom.BW3NCY7HAY3B814SESJG6NG0ZW	Huzeel-Tan is my friend. When there is a burial, he carves the stake and I sing the song.
 talk.name:helstrom.BW3NCY7HAY3B814SESJG6NG0ZW	He carves at the Singing House each afternoon. At night he is home at Kuxeesh's House.
-talk.name:helstrom.E4G7P7W1SB055JJNA9BMYTA5FC	I sing over the graves of the dead. From eleven in the morning to seven in the evening I am at the Singing House.
-talk.name:helstrom.E4G7P7W1SB055JJNA9BMYTA5FC	In the morning before I sing, and in the evening, I walk about the town. I sleep at home and go back there to eat at eight.
+talk.name:helstrom.E4G7P7W1SB055JJNA9BMYTA5FC	I sing over the graves of the dead. From eleven in the morning to seven in the evening I sell spell tomes and scrolls at my stall in the Market Cave.
+talk.name:helstrom.E4G7P7W1SB055JJNA9BMYTA5FC	In the morning before that, and in the evening, I walk about the town. I sleep at home and go back there to eat at eight.
 talk.name:helstrom.V7CK5843EKQS34ZEHS9HJ39CHN	She and I are old friends. Look for her in the Tree-Minders' Hall while it is light.
 talk.name:helstrom.V7CK5843EKQS34ZEHS9HJ39CHN	At nine in the evening she walks over to the Boatmen's Lodge and sits there for an hour.
+talk.services	At my stall by the mouth of the Market Cave I sell tomes and scrolls of spells, from eleven until seven.
+talk.services	With them you can summon a marsh beast or one of the dead, silence an enemy or strike with lightning. For healing spells, go to Taleeka-Ma at the Tree-Minders' Hall.

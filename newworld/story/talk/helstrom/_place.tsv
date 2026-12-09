@@ -102,7 +102,8 @@ talk.name:helstrom.BHNM413RZTQSZ9GQEBBHED0W6G	Wahzeel is a young snare-maker. At
 talk.name:helstrom.BHNM413RZTQSZ9GQEBBHED0W6G	She lives with her family at the Trappers' House and is home from six in the evening. For a few hours after the hut closes, she walks in the town.
 talk.name:helstrom.BW3NCY7HAY3B814SESJG6NG0ZW	Huzeel-Tan is the young man who carves the grave-stakes set over the dead. He carves at the Singing House, two to six.
 talk.name:helstrom.BW3NCY7HAY3B814SESJG6NG0ZW	He lives in Kuxeesh's House and is there early in the day and every night. He walks out between nine and two.
-talk.name:helstrom.C27961WTY6QXSFMPVKFY3T2FPH	Bexeeh-Tul is the young apprentice to the smith, Meshu-Ka. He works at the Market Smithy eight till five, then heads back to Meshu-Ka's House.
+talk.name:helstrom.C27961WTY6QXSFMPVKFY3T2FPH	Bexeeh-Tul is the young apprentice to the smith, Meshu-Ka. From eight till five he sells the smithy's armour and weapons at its stall in the Market Cave.
+talk.name:helstrom.C27961WTY6QXSFMPVKFY3T2FPH	After that he heads home to Meshu-Ka's House.
 talk.name:helstrom.C2855503QH3SHVRJDJSG1E9MKM	Cheeval-Xu calls up the rootworm, a great worm that carries travellers beneath the marsh. Go to him for a ride.
 talk.name:helstrom.C2855503QH3SHVRJDJSG1E9MKM	Between nine and seven he waits at the root landing. It lies beyond the Tree-Minders' Hall, by a hut, east of the South Gate.
 talk.name:helstrom.C2855503QH3SHVRJDJSG1E9MKM	Earlier in the morning, or after seven in the evening, he is at Cheeval-Xu's House.
@@ -119,7 +120,7 @@ talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Ruzeel-Ai is a young hide-scraper 
 talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	She steps out into the city for an hour at ten, again from noon until three, and once more after supper until midnight.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K	Kuzuul-Se, a daughter of Dasheel-Ko the mat weaver, cuts reed. From about nine until eight she is out in the open.
 talk.name:helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K	In the evening, from eight, she is back at Dasheel-Ko's House. She sleeps there and stays in until nine the next morning.
-talk.name:helstrom.E4G7P7W1SB055JJNA9BMYTA5FC	Ekaneesh, an old woman, sings over the graves. She goes to the Singing House at eleven in the morning and leaves it at seven.
+talk.name:helstrom.E4G7P7W1SB055JJNA9BMYTA5FC	Ekaneesh, an old woman, sings over the graves of the dead. She also sells books of spells and scrolls from her stall by the mouth of the Market Cave, eleven until seven in the evening.
 talk.name:helstrom.E4G7P7W1SB055JJNA9BMYTA5FC	She sleeps in Meshu-Ka's House until nine and eats her supper there at eight. The rest of her hours she spends walking about the streets.
 talk.name:helstrom.ETTKJD26YX7XDKFXRPAAG9Z1H6	Chaleeka is a daughter of Kehluk-Aa, the egg-gatherer. Her own work is finding nests.
 talk.name:helstrom.ETTKJD26YX7XDKFXRPAAG9Z1H6	She lives at the Mat-Keepers' House and is there before eight in the morning and after six in the evening. In between, she is outside looking for nests.
@@ -252,8 +253,8 @@ talk.name:helstrom.YZJDRDTCVBY1H416H6H5M1WW9T	Wethu-Zan, a boy of Dasheel-Ko's h
 talk.name:helstrom.YZJDRDTCVBY1H416H6H5M1WW9T	Once the evening meal is over, he is out in the town till midnight.
 talk.services	Sleeps-Last rents beds and sells food at the Boatmen's Lodge, day and night.
 talk.services	Leeshaa cooks at the Stew Pot, noon till midnight. Wujeel sells herbs at his house, early morning till nine at night.
-talk.services	Taleeka-Ma heals at the Tree-Minders' Hall, and Weighs-Every-Coin buys and sells in the Market Cave, both eight till eight by day.
-talk.services	Meshu-Ka the smith works the Market Smithy from seven in the morning till eight at night.
+talk.services	Taleeka-Ma heals and sells healing spells at the Tree-Minders' Hall, and Weighs-Every-Coin buys and sells in the Market Cave, both eight till eight.
+talk.services	Meshu-Ka the smith works at the Market Smithy by day. His apprentice Bexeeh-Tul sells its armour and weapons in the Market Cave, eight till five.
+talk.services	Ekaneesh sells spell tomes and scrolls in the Market Cave from eleven till seven: spells to call beasts and the dead, hush a foe or throw lightning.
 talk.services	Cheeval-Xu calls the riding rootworm under the city tree, nine in the morning till seven at night: 25 gold to Jal-Veesa, Aroxhu, Gideon or Korydon.
-talk.services	Raft-masters at the city landing sail from eight in the morning till eight at night.
-talk.services	By raft it is 20 gold to Julo, 25 to Gul-Tej or Stormhold, 30 to Truowa and 40 to Korydon.
+talk.services	Raft-masters sail from the city landing by day: 20 gold to Julo, 25 to Gul-Tej or Stormhold, 30 to Truowa, 40 to Korydon.

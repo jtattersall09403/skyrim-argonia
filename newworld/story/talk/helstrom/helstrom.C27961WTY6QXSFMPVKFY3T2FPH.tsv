@@ -1,9 +1,11 @@
 talk.greet-stranger	Speak. I will answer if I can.
-talk.greet-stranger	The bellows will not wait long.
+talk.greet-stranger	I must get back to the bellows soon.
 talk.greet-friend	I am glad that it is you. Stay and talk with me.
 talk.greet-friend	Meshu-Ka let me work the grindstone all morning.
-talk.self	I am Bexeeh-Tul, an apprentice smith. Meshu-Ka teaches me at the market smithy.
-talk.self	I work the bellows and the grindstone. Meshu-Ka does not let me near the anvil yet.
-talk.work	My master is Meshu-Ka. I work his bellows and his grindstone until he trusts me at the anvil.
-talk.name:helstrom.C27961WTY6QXSFMPVKFY3T2FPH	Yes, I am learning the smith's trade from Meshu-Ka. I am at the Market Smithy all day, eight until five.
+talk.self	I am Bexeeh-Tul, an apprentice smith. Meshu-Ka teaches me at the Market Smithy.
+talk.self	I sell what his forge makes from a stall in the Market Cave. He does not let me near the anvil yet.
+talk.work	My master is Meshu-Ka. I sell his heavy and light armour and his weapons at the stall in the Market Cave, until he trusts me at the anvil.
+talk.name:helstrom.C27961WTY6QXSFMPVKFY3T2FPH	Yes, I am Meshu-Ka's apprentice. From eight until five I sell his armour and weapons at the smithy's stall in the Market Cave.
 talk.name:helstrom.C27961WTY6QXSFMPVKFY3T2FPH	Evenings and nights I spend at Meshu-Ka's House. I live with that household.
+talk.services	Heavy armour, light armour and weapons from the Market Smithy are what I sell at my stall in the Market Cave, from eight until five.
+talk.services	For spells, Ekaneesh has a stall by the mouth of the same cave. Meshu-Ka himself works at the smithy by day.
