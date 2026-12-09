@@ -1172,6 +1172,10 @@ def faults(refs: list[dict], bases: dict, ground=None, bundles: Path | None = No
             if mk is None and makers_seat(d, refs, bases, bundles):
                 # headroom alone on a maker's door at its maker's seat is the walk's to judge, never work before it
                 mine = [f for f in mine if ": headroom " not in f]
+            if mk is None and entrance_seat(d, refs, bases) is not None:
+                # a maker's leaf on its entrance's back wall is read against the inner arch it fills: its head over
+                # the outer arch or eave in front is the entrance's own shape
+                mine = [f for f in mine if not re.search(r": head \d+ above the eave", f)]
             if mk:
                 mine.append(f"door {d['id']} ({name} in {space} to {to}): {mk}")
         if k:
@@ -1196,13 +1200,37 @@ def shipped(d: dict, bundles: Path | None = None) -> bool:
         and abs(float(sd.get("scale") or 1) - float(d.get("scale") or 1)) <= 0.03
 
 
+ENTRANCE_REACH = 400.0   # an entrance piece whose maker's leaf stands on its back wall, this far from its origin
+
+
+def entrance_seat(d: dict, refs: list[dict], bases: dict) -> dict | None:
+    """The entrance piece (a dwelling's or a dome tower's, whose maker sets its leaf on the vestibule's back wall)
+    holding this leaf at its maker's pose: base, place within PAIR_POSE, turn and scale as `source_leaf` gives them."""
+    for r in refs:
+        if r is d or not r.get("pos") or r.get("kind") not in BUILT or r.get("removed"):
+            continue
+        b = bases.get(r.get("base")) or {}
+        if "entrance" not in f"{b.get('edid') or ''} {b.get('model') or ''}".lower():
+            continue
+        if np.hypot(r["pos"][0] - d["pos"][0], r["pos"][1] - d["pos"][1]) > ENTRANCE_REACH:
+            continue
+        sl = source_leaf(r)
+        if sl is None or sl["base"] != d.get("base"):
+            continue
+        dyaw = abs((float(sl["rot"][2]) - float((d.get("rot") or [0, 0, 0])[2]) + np.pi) % (2 * np.pi) - np.pi)
+        if float(np.linalg.norm(np.subtract(sl["pos"], d["pos"]))) <= PAIR_POSE and dyaw <= 0.035 \
+                and abs(sl["scale"] - float(d.get("scale") or 1)) <= 0.03:
+            return r
+    return None
+
+
 def makers_seat(d: dict, refs: list[dict], bases: dict, bundles: Path | None = None) -> bool:
     """Whether a leaf stands where its maker set it: carried as its source set it, or in a frame its maker fills, at
     the maker's pose (maker_fault finds nothing there)."""
     if shipped(d, bundles):
         return True
     fr = frame_of(d, refs, bases)
-    return fr is not None and source_leaf(fr) is not None
+    return (fr is not None and source_leaf(fr) is not None) or entrance_seat(d, refs, bases) is not None
 
 
 def maker_fault(d: dict, refs: list[dict], bases: dict, bundles: Path | None = None) -> str | None:

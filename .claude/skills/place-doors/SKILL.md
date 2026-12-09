@@ -93,6 +93,10 @@ King of the Murkmire's mud hut doorways are King of the Murkmire's.
      just in front of the door, its radius reaching both ends of the wall, then the door's arrival set on the new
      ground. Look from the path and from each side at eye height; the check's "ground in its opening" and "no
      standing room" readings of that seat are the maker's and are accepted with the still.
+   - **Read against the inner arch.** A maker's leaf on an entrance's back wall (the dwelling and the dome tower
+     entrances) is read against the inner arch it fills, never the outer arch or eave in front: the check finds the
+     entrance whose maker sets this leaf at this pose (`entrance_seat`) and drops the head-over-eave reading. Look
+     from the path straight through both arches: the leaf fills the inner one.
    - Before it lands, the place's built check runs (`check_my_place.sh`, below): the walking mesh's link at the door,
      the people's reach to their rooms, the plugin's parity and the footing at the sill show only there.
 3. **A frame we added** (a building of the maker's kind laid by us, whose frame was carried with no leaf) takes the

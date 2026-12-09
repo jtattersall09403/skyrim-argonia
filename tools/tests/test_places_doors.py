@@ -854,3 +854,26 @@ def test_headroom_alone_at_the_makers_seat_is_left_for_the_walk(monkeypatch):
     assert not any("headroom" in f for f in got) and any("sunk 80" in f for f in got)
     monkeypatch.setattr(doors, "makers_seat", lambda *a, **k: False)
     assert any("headroom" in f for f in doors.faults([d], BASES))
+
+
+def test_a_makers_leaf_on_its_entrances_back_wall_is_read_against_the_inner_arch(monkeypatch):
+    """Helstrom's Sap House: Solitude's house door where Black Marsh sets it, on the dome tower entrance's back wall;
+    its head stands over the outer arch in front, which hides it exactly as the maker built it."""
+    d = dict(door(), pos=[0.0, 0.0, 0.0], scale=1.5692)
+    ent = dict(piece("e1", "bigarch", "building"), pos=[0.0, -178.0, 0.0])
+    monkeypatch.setattr(doors, "source_leaf", lambda f, ps=None: {"base": "door", "pos": [0.0, 0.0, 0.0],
+                                                                  "rot": [0, 0, 0], "scale": 1.5692})
+    bases = {**BASES, "bigarch": {"model": "t/bigarch.nif", "edid": "ArgoniaMudDomeTowerEntrance"}}
+    assert doors.entrance_seat(d, [d, ent], bases) is ent
+    monkeypatch.setattr(doors, "read", lambda *a, **k: {"findings": ["head 292 above the eave 150 by 142 (limit 93)",
+                                                                     "sunk 80"]})
+    monkeypatch.setattr(doors, "maker_fault", lambda *a, **k: None)
+    monkeypatch.setattr(doors, "empty_frames", lambda *a, **k: [])
+    monkeypatch.setattr(doors, "with_catalogue", lambda refs, bases: bases)
+    from tools.places.look import piecekeep
+    monkeypatch.setattr(piecekeep, "ON", [False])
+    got = doors.faults([d, ent], bases)
+    assert not any("above the eave" in f for f in got) and any("sunk 80" in f for f in got)
+    moved = dict(d, pos=[40.0, 0.0, 0.0])          # off its maker's seat: the eave reading stands
+    assert doors.entrance_seat(moved, [moved, ent], bases) is None
+    assert any("above the eave" in f for f in doors.faults([moved, ent], bases))
