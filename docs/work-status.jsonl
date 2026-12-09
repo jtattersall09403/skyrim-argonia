@@ -306,3 +306,4 @@
 {"item": "ask:helstrom-market-cave:landed", "state": "done", "evidence": "b029e64d9 (the Market Cave a public market hall, unlocked by day), 132d2572d (its traders' vendor factions name where they trade)", "at": "2026-12-09T23:50:36Z"}
 {"item": "ask:helstrom-market-cave:deployed", "state": "open", "evidence": "a new fix since the last update: b029e64d9 (the Market Cave a public market hall, unlocked by day), 132d2572d (its traders' vendor factions name where they trade)", "at": "2026-12-09T23:50:55Z"}
 {"item": "ask:helstrom-market-cave", "state": "judge", "evidence": "the barter line and the open door show only in the game: owed at the next walk, the Market Cave at noon and the Feather Exchange at 9", "at": "2026-12-09T23:51:05Z"}
+{"item": "ask:helstrom-market-cave-a-market:landed", "state": "done", "evidence": "b029e64d9 (a market hall of three households' traders), 132d2572d (each trader trades in the cave in hours)", "at": "2026-12-09T23:51:15Z"}
