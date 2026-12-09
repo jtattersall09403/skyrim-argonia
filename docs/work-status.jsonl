@@ -272,3 +272,6 @@
 {"item": "ask:helstrom-door-depth-width", "state": "judge", "evidence": "its fixes are in (fcaf04db6, affb6c15b, 5d7cc0b1a: Open fault:helstrom:F057): the cause is cured as far as the studio shows; only the walk can see the doorways in the game", "at": "2026-12-09T16:52:26Z"}
 {"item": "ask:captive-and-regard", "state": "judge", "evidence": "no cure possible before the walk: its cause needs a clean reading at the next walk's start (a fresh new game, the cage door read before any console arrival at the camp), as its row says", "at": "2026-12-09T16:52:27Z"}
 {"item": "ask:captive-and-regard", "state": "start", "by": "lane/unproven", "lane": "lane/unproven", "evidence": "named in a commit of lane/unproven", "at": "2026-12-09T16:53:00Z"}
+{"item": "ask:new-game-face-then-name:deployed", "state": "done", "evidence": "the play machine updated with main at a0ee843d1", "at": "2026-12-09T17:27:18Z"}
+{"item": "ask:helstrom-market-cave-a-market:deployed", "state": "done", "evidence": "the play machine updated with main at a0ee843d1", "at": "2026-12-09T17:27:18Z"}
+{"item": "ask:sellers-stock-useful-and-of-the-province:deployed", "state": "done", "evidence": "the play machine updated with main at a0ee843d1", "at": "2026-12-09T17:27:18Z"}
