@@ -1,4 +1,4 @@
-"""How people live in a place (docs/research/skyrim/town-life.md rules 28 to 34): the checks a draft must pass, the
+"""How people live in a place (docs/research/skyrim/town-life.md rules 28 to 34 and 41): the checks a draft must pass, the
 tool that gives each person a day of their own and a spot of their own, and the hand work it proposes.
 
     python -m tools.places.life check <place>...     faults by rule, on the committed place files
@@ -153,6 +153,69 @@ def sync_faults(P: dict) -> list[str]:
     return []
 
 
+BODY = 40.0      # two people whose spots are nearer than a body's width stand inside each other
+STAY = ("work", "wander", "eat", "sandbox")   # stops a person keeps to; a patrol or a walk moves along its way
+ROAM = 512       # a stop this wide is a wander over ground, never one point
+
+
+def spot_faults(P: dict) -> list[str]:
+    """Rule 41: two people keeping to a stop away from home in one room, or at one spot outdoors, at the same hour each have a spot of
+    their own: never the same marker (a seat excepted, which seats two), never both only the room, never spots within
+    a body's width; the game sets people on a stop's one point and two on one point stand inside each other."""
+    refs = {r.get("id"): r for r in P.get("refs") or []}
+    bad, seen = [], set()
+    for h in range(24):
+        here = {}
+        for p in P["folk"]:
+            st = dpeople.stop_at(p, h)
+            at = (st or {}).get("at") or {}
+            sp = at.get("space")
+            home = p.get("home")
+            home = home.get("space") if isinstance(home, dict) else home
+            if not st or not sp or st.get("kind") not in STAY or (at.get("radius") or 0) >= ROAM:
+                continue
+            ref = at.get("ref")
+            pos = at.get("pos") or ((refs.get(ref) or {}).get("pos") if ref else None)
+            here.setdefault(sp, []).append((p, ref, pos, sp == home))
+        for sp, ps in here.items():
+            for i in range(len(ps)):
+                for j in range(i + 1, len(ps)):
+                    (a, ra, pa, ha), (b, rb, pb, hb) = ps[i], ps[j]
+                    why = None
+                    if ra and ra == rb:
+                        why = None if is_seat(P, refs.get(ra) or {}) else f"share the marker {ra}"
+                    elif sp != "exterior" and not (ha and hb) and not ra and not pa and not rb and not pb:
+                        why = "have only the room, no spot of their own"
+                    elif pa and pb and ((pa[0] - pb[0]) ** 2 + (pa[1] - pb[1]) ** 2) ** 0.5 < BODY:
+                        why = f"stand within {BODY:.0f} of each other"
+                    key = (a.get("id"), b.get("id"), sp)
+                    if why and key not in seen:
+                        seen.add(key)
+                        bad.append(f"R41 spot: {a.get('name')} and {b.get('name')} in {sp} at {h}:00 {why}: they "
+                                   f"stand inside each other; give each a spot of their own")
+    return bad
+
+
+SPOTS_OWED = "spots_owed.jsonl"   # {key: "<name>|<name>|<space>", by, why}: a rule-41 finding owed to the place's agent
+
+
+def spot_key(line: str) -> str:
+    m = re.match(r"R41 spot: (.+?) and (.+?) in (\S+) at ", line)
+    return "|".join(sorted(m.group(1, 2)) + [m.group(3)]) if m else line
+
+
+def owed_spots(P: dict, found: list[str]) -> tuple[list[str], list[str]]:
+    """Rule 41's findings split by the place's spots_owed.jsonl: an owed one is a warning, the rest fail, and an owed
+    row that names no finding now fails as stale."""
+    f = Path(P.get("dir") or "") / SPOTS_OWED
+    rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if P.get("dir") and f.exists() else []
+    owed = {r["key"] for r in rows}
+    keys = {spot_key(x) for x in found}
+    from tools.places import owedlist
+    return ([x for x in found if spot_key(x) not in owed] + owedlist.stale(P["id"], SPOTS_OWED, sorted(owed - keys)),
+            [f"owed: {x}" for x in found if spot_key(x) in owed])
+
+
 def shop_faults(P: dict) -> list[str]:
     """Rule 34: every keeper with a shop room is in it for every hour of the trade's posted hours."""
     bad = []
@@ -294,7 +357,8 @@ def faults(P: dict, kind: str | None = None) -> tuple[list[str], list[str]]:
     f, w = count_faults(P, kind)
     f += sync_faults(P) + shop_faults(P) + target_faults(P) + bed_faults(P, kind) + bedroll_faults(P) + marker_faults(P) \
         + floor_faults(P)
-    return f, w + sound_warnings(P, kind) + bedtime_warnings(P)
+    sf, sw = owed_spots(P, spot_faults(P))
+    return f + sf, w + sw + sound_warnings(P, kind) + bedtime_warnings(P)
 
 
 # ---------------------------------------------------------------- the tool

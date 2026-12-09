@@ -1,4 +1,4 @@
-"""How people live in a place (tools/places/life.py; town-life.md rules 28 to 34)."""
+"""How people live in a place (tools/places/life.py; town-life.md rules 28 to 34 and 41)."""
 from __future__ import annotations
 
 import json
@@ -249,3 +249,36 @@ def test_a_life_finding_is_accepted_by_a_row_naming_it_and_a_stale_row_fails(tmp
     fails, acc = _life.split_accepted(found, tmp_path)
     assert len(acc) == 1 and "SeekhatEldersHut" in acc[0]
     assert fails[0].startswith("R32") and any("stale accepted entry life ['NoSuchRoom']" in f for f in fails)
+
+
+def test_two_at_work_in_one_room_each_have_a_spot_of_their_own():
+    def worker(i, at):
+        return {"id": f"w.{i}", "name": f"W{i}", "role": "resident", "home": "House",
+                "routine": [{"start": 9, "hours": 8, "kind": "work", "at": at}]}
+    refs = [{"id": "m1", "base": "b:warm", "space": "Hall", "pos": [0, 0, 0]},
+            {"id": "m2", "base": "b:warm", "space": "Hall", "pos": [300, 0, 0]},
+            {"id": "s", "base": "b:bench", "space": "Hall", "pos": [600, 0, 0]}]
+    only_room = [worker(0, {"space": "Hall"}), worker(1, {"space": "Hall"})]
+    assert any("only the room" in f for f in life.spot_faults(P(only_room, refs)))
+    one_marker = [worker(0, {"space": "Hall", "ref": "m1"}), worker(1, {"space": "Hall", "ref": "m1"})]
+    assert any("share the marker" in f for f in life.spot_faults(P(one_marker, refs)))
+    close = [worker(0, {"space": "exterior", "pos": [0.0, 0.0]}), worker(1, {"space": "exterior", "pos": [20.0, 0.0]})]
+    assert life.spot_faults(P(close, refs))
+    own = [worker(0, {"space": "Hall", "ref": "m1"}), worker(1, {"space": "Hall", "ref": "m2"}),
+           worker(2, {"space": "Hall", "ref": "s"}), worker(3, {"space": "Hall", "ref": "s"})]
+    assert not life.spot_faults(P(own, refs))
+    apart = [worker(0, {"space": "Hall"}), dict(worker(1, {"space": "Hall"}), routine=[
+        {"start": 18, "hours": 3, "kind": "work", "at": {"space": "Hall"}}])]
+    assert not life.spot_faults(P(apart, refs))
+
+
+def test_an_owed_spot_finding_warns_and_a_stale_row_fails(tmp_path):
+    w = [{"id": f"w.{i}", "name": f"W{i}", "role": "resident", "home": "House",
+          "routine": [{"start": 9, "hours": 8, "kind": "work", "at": {"space": "Hall"}}]} for i in range(2)]
+    x = dict(P(w), id="t", dir=str(tmp_path))
+    found = life.spot_faults(x)
+    (tmp_path / life.SPOTS_OWED).write_text(json.dumps({"key": "W0|W1|Hall", "by": "agent", "why": "owed"}) + "\n")
+    f, warn = life.owed_spots(x, found)
+    assert not f and warn
+    f, _ = life.owed_spots(x, [])
+    assert any("names no finding now" in s for s in f)

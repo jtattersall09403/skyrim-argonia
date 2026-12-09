@@ -372,3 +372,7 @@ people at any hour than it has seats and standing spots.
     FemaleArgonian); we deal each place's Argonians over thirteen or so vanilla voice types per sex with full shared
     lines, by age and standing, about a third on the native voice, no household of three on one voice and no voice
     over 35% of a sex (tools/places/voices.py; owner, #118, 2026-12-03).
+41. No two people stand on one point. A package sets its actor on its location's one point, so two people kept at one
+    room or one spot at the same hour (at work, eating, a scene's pair) each have a marker or piece of their own (a
+    seat may take two), never a stop naming only the room (which falls on its door's arrival) and never two points
+    within a body's width (40 units); a stop of 512 or wider is a wander over ground (tools/places/life.py).
