@@ -982,6 +982,18 @@ def machine_holds(machine: dict | None, repo: Path = ROOT):
     if not machine:
         return lambda kind, x, t=None: False
     seen: dict[str, bool] = {}
+    latest: dict[str, float] = {}
+    st = repo / "docs" / "work-status.jsonl"
+    for r in status_rows(st) if st.exists() else []:
+        if r.get("item", "").endswith(":deployed"):
+            if r.get("state") == "done":
+                latest[r["item"]] = ts(r["at"])
+            elif r.get("state") == "open":
+                latest.pop(r["item"], None)
+
+    def deployed_at(item: str, first: float | None) -> float | None:
+        """A deployed step's newest mark: an update after a card's newer fix marks it again (work_status.py)."""
+        return max(latest.get(item, first), first) if first else None
 
     def has(commit: str | None) -> bool | None:
         if not commit:
@@ -1001,8 +1013,8 @@ def machine_holds(machine: dict | None, repo: Path = ROOT):
             got = has(x.get("commit"))
         else:   # a pile card's steps
             dep = [i for i in x if i["id"].endswith(":deployed")]
-            if dep:   # marked by an update (the machine holds the latest) made after the newest fix
-                return all(i["done"] and (t is None or i["done"] >= t) for i in dep)
+            if dep:   # marked by an update (the machine holds the latest) made after the newest fix: its latest mark
+                return all((d := deployed_at(i["id"], i["done"])) and (t is None or d >= t) for i in dep)
             got = None
         return got if got is not None else bool(t and t <= machine["at"])
     return test

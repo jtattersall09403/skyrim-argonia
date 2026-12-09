@@ -24,10 +24,44 @@ def test_landed_at_or_before_the_copied_commit_is_marked_deployed(tmp_path, monk
     rows = [("ask:a:landed", f"landed {one[:9]}"), ("ask:b:landed", f"landed as {three[:9]}"),
             ("ask:c:landed", "landed in the chat"), ("ask:d:landed", f"{two}")]
     (tmp_path / "docs/work-status.jsonl").write_text("".join(
-        json.dumps({"item": i, "state": "done", "evidence": e, "at": "x"}) + "\n" for i, e in rows))
+        json.dumps({"item": i, "state": "done", "evidence": e,
+                    "at": "2099-01-01T00:00:00Z" if i == "ask:c:landed" else "2026-01-01T00:00:00Z"}) + "\n"
+        for i, e in rows))
     marked, unknown = W.mark_deployed(two, tmp_path)
     assert sorted(marked) == ["ask:a:deployed", "ask:d:deployed"] and unknown == ["ask:c:landed"]
     assert W.mark_deployed(two, tmp_path)[0] == []
+
+
+def test_a_card_reopened_and_cured_again_is_marked_deployed_again_by_the_next_update(tmp_path, monkeypatch):
+    """8b91bc3bf: four cards cured again after a walk reopened them stayed "wait for the next full update" after it:
+    their deployed step was done from an update before the reopening, and the update marked only steps not done."""
+    g = lambda *a: subprocess.run(["git", "-C", str(tmp_path), *a], check=True, capture_output=True, text=True).stdout.strip()  # noqa: E731
+    g("init", "-q")
+    for m in ("one", "two"):
+        g("-c", "user.email=a@b", "-c", "user.name=a", "commit", "-q", "--allow-empty", "-m", m)
+    one, two = g("rev-list", "--reverse", "HEAD").split()
+    pile = {"items": [{"id": "ask:a:landed", "category": "ask", "what": "a"},
+                      {"id": "ask:a:deployed", "category": "ask", "what": "a", "check": True},
+                      {"id": "ask:a:seen", "category": "ask", "what": "a", "check": True},
+                      {"id": "quest:Q:fit", "category": "quest", "what": "q"},
+                      {"id": "quest:Q:deployed", "category": "quest", "what": "q", "check": True}]}
+    monkeypatch.setattr(W.P, "load_pile", lambda repo: pile)
+    (tmp_path / "docs").mkdir()
+    rows = [("ask:a:landed", "done", one[:9], "2026-01-01T00:00:00Z"),
+            ("ask:a:deployed", "done", "updated", "2026-01-02T00:00:00Z"),
+            ("ask:a:seen", "open", "reopened: still 1", "2026-01-03T00:00:00Z"),
+            ("ask:a:landed", "done", two[:9], "2026-01-04T00:00:00Z"),       # cured again, in the copied commit
+            ("quest:Q:deployed", "done", "updated", "2026-01-02T00:00:00Z"),
+            ("quest:Q:fit", "done", "reach finding withdrawn", "2026-01-04T00:00:00Z")]   # no commit: by its time
+    (tmp_path / "docs/work-status.jsonl").write_text("".join(
+        json.dumps({"item": i, "state": s, "evidence": e, "at": t}) + "\n" for i, s, e, t in rows))
+    marked, _ = W.mark_deployed(two, tmp_path)
+    assert sorted(marked) == ["ask:a:deployed", "quest:Q:deployed"]
+    assert W.mark_deployed(two, tmp_path)[0] == []                           # once
+    import projection as P
+    test = P.machine_holds({"commit": two, "at": 0.0}, tmp_path)
+    steps = [{"id": "ask:a:deployed", "done": P.ts("2026-01-02T00:00:00Z")}]
+    assert test("pile", steps, P.ts("2026-01-04T00:00:00Z"))                # the board reads the newest mark
 
 
 def test_a_failed_cure_reopens_its_own_item_and_a_refound_ask_merges(tmp_path, monkeypatch):

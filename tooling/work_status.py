@@ -130,36 +130,59 @@ def mark_quests(step: str, quests: list[str], evidence: str, repo: Path = P.ROOT
 
 
 def mark_deployed(commit: str, repo: Path = P.ROOT) -> tuple[list[str], list[str]]:
-    """After the play machine was updated with main at `commit`: every item whose `landed` step is done with a commit
-    on main at or before `commit` gets its `deployed` step done. Returns (marked, landed items whose evidence holds no
-    commit: listed, never guessed)."""
+    """After the play machine was updated with main at `commit`: every card whose newest fix is in `commit` has its
+    `deployed` step done, again when it was done before that fix (a card reopened by a walk and cured since). A fix is
+    each done mark of a step that is not a check (`landed`, a quest's `built` or `fit`); it is in `commit` when every
+    commit its evidence names is an ancestor of it, and a fix whose evidence names no commit, when it was made before
+    `commit`'s time. Returns (marked, fixes whose evidence names no commit and were made after it: listed, never
+    guessed)."""
     import re
     import subprocess
     pile = P.load_pile(repo)
-    ids = {i["id"] for i in pile["items"]}
-    done = P.pile_done(repo, pile)
-    last: dict[str, dict] = {}
-    for ln in (repo / "docs" / "work-status.jsonl").read_text().splitlines():
-        if ln.strip():
-            r = json.loads(ln)
-            last[r["item"]] = r
+    steps: dict[str, list[dict]] = {}
+    for i in pile["items"]:
+        steps.setdefault(i["id"].rsplit(":", 1)[0], []).append(i)
+    rows = P.status_rows(repo / "docs" / "work-status.jsonl")
+    last_done: dict[str, float] = {}
+    marks: dict[str, list[dict]] = {}
+    for r in rows:
+        marks.setdefault(r["item"], []).append(r)
+        if r.get("state") == "done":
+            last_done[r["item"]] = P.ts(r["at"])
+        elif r.get("state") == "open":
+            last_done.pop(r["item"], None)
+    when = subprocess.run(["git", "-C", str(repo), "show", "-s", "--format=%ct", commit], capture_output=True,
+                          text=True).stdout.strip()
+    at_commit = float(when) if when else 0.0
+    known: dict[str, bool] = {}
+
+    def held(sha: str) -> bool:
+        if sha not in known:
+            known[sha] = subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", sha, commit],
+                                        capture_output=True).returncode == 0
+        return known[sha]
+
+    def is_commit(s: str) -> bool:
+        return subprocess.run(["git", "-C", str(repo), "cat-file", "-e", f"{s}^{{commit}}"], capture_output=True).returncode == 0
+
     marked, unknown = [], []
-    for item, r in last.items():
-        if not item.endswith(":landed") or r.get("state") != "done":
+    for base, items in steps.items():
+        dep = next((i["id"] for i in items if i["id"].endswith(":deployed")), None)
+        if not dep:
             continue
-        dep = item[: -len("landed")] + "deployed"
-        if dep not in ids or dep in done:
+        fixes = [r for i in items if not i.get("check") for r in marks.get(i["id"], []) if r.get("state") == "done"]
+        if not fixes:
             continue
-        shas = [s for s in re.findall(r"\b[0-9a-f]{7,40}\b", r.get("evidence", ""))
-                if subprocess.run(["git", "-C", str(repo), "cat-file", "-e", f"{s}^{{commit}}"],
-                                  capture_output=True).returncode == 0]
-        if not shas:
-            unknown.append(item)
-            continue
-        if all(subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", s, commit],
-                              capture_output=True).returncode == 0 for s in shas):
+        newest = max(P.ts(r["at"]) for r in fixes)
+        if last_done.get(dep, -1.0) >= newest:
+            continue   # deployed after its newest fix already
+        top = [r for r in fixes if P.ts(r["at"]) == newest]
+        shas = [s for r in top for s in re.findall(r"\b[0-9a-f]{7,40}\b", r.get("evidence", "")) if is_commit(s)]
+        if shas and all(held(s) for s in shas) or not shas and newest <= at_commit:
             mark(dep, "done", f"the play machine updated with main at {commit[:9]}", repo)
             marked.append(dep)
+        elif not shas:
+            unknown.extend(r["item"] for r in top)
     return marked, unknown
 
 
