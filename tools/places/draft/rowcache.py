@@ -109,10 +109,15 @@ def cached(name: str, fn, args=None, pickled: bool = False):
     import pickle
     given = hashlib.sha256(pickle.dumps(args, protocol=4)).hexdigest()[:24] if args is not None else None
     d = root() / name
+    verify = bool(os.environ.get("ARGONIA_ROWCACHE_VERIFY"))   # the shared test: every kept result made again
+    kept_hit = None
     for f, e in _load(d) if d.is_dir() else []:
         if e.get("args") == given and _valid(e):
-            os.utime(f)
-            return pickle.loads(base64.b64decode(e["result"])) if e.get("pickled") else e["result"]
+            if not verify:
+                os.utime(f)
+                return pickle.loads(base64.b64decode(e["result"])) if e.get("pickled") else e["result"]
+            kept_hit = (f, e)
+            break
     _install()
     reads: set = set()
     _rec.append(reads)
@@ -122,6 +127,16 @@ def cached(name: str, fn, args=None, pickled: bool = False):
         after = {m.__file__ for m in list(sys.modules.values()) if getattr(m, "__file__", None)}
     finally:
         _rec.remove(reads)
+    if kept_hit is not None:
+        f, e = kept_hit
+        was = base64.b64decode(e["result"]) if e.get("pickled") else json.dumps(e["result"], sort_keys=True).encode()
+        now = pickle.dumps(result, protocol=4) if pickled else json.dumps(result, sort_keys=True).encode()
+        if was != now:   # a kept result a lane reused differs from the result made afresh: a red of the cache
+            f.unlink(missing_ok=True)
+            red = Path(os.environ.get("ARGONIA_ROWCACHE_REDS") or root() / "reds.txt")
+            red.parent.mkdir(parents=True, exist_ok=True)
+            with red.open("a") as h:
+                h.write(f"{name}: a kept result differs from the one made afresh (dropped)\n")
     # the code that ran: every module of ours loaded before the row began, as well as those it imported itself
     reads |= {("f", f) for f in before | after if f.startswith(str(REPO))}
     made = {_norm(p) for k, p in reads if k == "w"}      # what the row wrote is its output, never its input

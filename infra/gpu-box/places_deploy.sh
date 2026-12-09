@@ -28,6 +28,9 @@ set -euo pipefail
 # the play machine waits on this deploy: its heavy steps go first (tools/places/heavy_lock.py); the shared test while cards
 # are being fixed says otherwise (ready_build.sh: the background class)
 export ARGONIA_HEAVY_PRIORITY=${ARGONIA_HEAVY_PRIORITY:-1}
+# the shared test's whole run makes every kept result afresh and compares (tools/places/draft/rowcache.py): a kept
+# result a lane reused that differs is a red of the cache, listed and dropped
+for a in "$@"; do [ "$a" = --preflight ] && { export ARGONIA_ROWCACHE_VERIFY=1 ARGONIA_ROWCACHE_REDS="${TMPDIR:-/tmp}/rowcache-reds-$$.txt"; rm -f "$ARGONIA_ROWCACHE_REDS"; }; done
 here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); cd "$repo"
 dry=0
 preflight=0
@@ -374,6 +377,9 @@ else red "signs: python -m tools.newart.signs check"; fi
 "$hs_py" -m tools.newart.still build >/dev/null && "$hs_py" -m tools.newart.still check >/dev/null \
   || red "still copies: python -m tools.newart.still build, then check"
 mark "faces, banners, signs, still copies (build VM)"
+if [ -n "${ARGONIA_ROWCACHE_REDS:-}" ] && [ -s "$ARGONIA_ROWCACHE_REDS" ]; then
+  while IFS= read -r l; do red "kept result: $l"; done < "$ARGONIA_ROWCACHE_REDS"
+fi
 # a cache a lane's check reuses is read afresh by this whole run: a difference is a red of the cache (and drops it)
 "$hs_py" -m tools.places.draft.doors --cache-verify >/dev/null \
   || red "doors cache: a kept source reading differs from a fresh one (python -m tools.places.draft.doors --cache-verify)"
