@@ -228,7 +228,7 @@ static class QuestFormRead
                     // a held person freed: her walk out and away first, on a stage of this quest (QuestForm.Freed)
                     if (pks.Count == 2 && pks[1] == QuestForm.HeldStayId && c.Mod.Packages.FirstOrDefault(x => x.FormKey == b.Packages[0].FormKey) is { } fp)
                     {
-                        if (!fp.OwnerQuest.IsNull || fp.Conditions.Count != 1 || fp.Conditions[0].Data is not IGetStageConditionDataGetter gs
+                        if (fp.OwnerQuest.FormKey != q.FormKey || fp.Conditions.Count != 1 || fp.Conditions[0].Data is not IGetStageConditionDataGetter gs
                             || gs.Quest.Link.FormKey != q.FormKey || fp.Conditions[0].CompareOperator != CompareOperator.GreaterThanOrEqualTo
                             || ((IPackageDataLocationGetter)fp.Data[0]).Location.Target is not ILocationTargetGetter ft)
                             throw No($"{a.Name}'s package {fp.EditorID} is not a freed walk on one stage of this quest");
