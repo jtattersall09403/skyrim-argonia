@@ -186,6 +186,12 @@ build VM, a timeout. Its work is saved as it goes and never held only in memory 
   walker, or the same one after a compaction, carries on from `walklist next` alone. Nothing judged is done again,
   and nothing requires a whole pass in one run; a quest is still judged in its stage order.
 - The session's first minutes are the crash drill (agent-walks, "The crash drill"), before any real work.
+- Then the game's memory is read, before any card: on a fresh new game with no console line typed, the game's
+  private bytes (`infra/gpu-box/run.sh ps '$p=Get-Process SkyrimSE; "{0}`t{1:N2}" -f (Get-Date -Format
+  HH:mm),($p.PagedMemorySize64/1GB)'`) every 10 minutes for 30 minutes standing still and 30 walking the place on
+  foot, once with the film recording and once with it stopped, each reading a row of
+  `~/.argonia/state/walk-session/memory-<date>.tsv` (time, GB, what was done). The same reading is taken at every
+  save load and every hour of the session after, so the play that grows it shows by its rows.
 
 The session is filmed whole: `python3 -m tools.ingame.walkfilm start --session` once the game is loaded, before the
 first move, and `walkfilm stop` at the end. The game is never closed inside a session: a fresh new game is taken from
