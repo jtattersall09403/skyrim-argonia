@@ -53,8 +53,8 @@ A door or a way is moved for reachability only with `python -m tools.places reac
 | `clearance` | buildings or doors moved; the world's plants were placed again | `place-site` |
 | `add` | `draft.add` changed | `place-adapt`, `place-rooms` |
 | `names` | who lives or works in a room changed; `draft.room_names` changed | `place-rooms` |
-| `people` | the people source or the promises changed; a person has no fit base | `place-routines` |
-| `jail` | the law, the jail room or its door changed | `place-routines` |
+| `people` | the people source or the promises changed; a person has no fit base | `place-npcs` |
+| `jail` | the law, the jail room or its door changed | `place-law` |
 | `lights` | a station was added; a room's lights changed | `place-dressing` |
 | `stations` | the record promises a station the files lack | `place-dressing` |
 | `hang` | trees round a Hist moved, turned or were swapped | `place-dressing` |

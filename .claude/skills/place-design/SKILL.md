@@ -63,7 +63,7 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
 3. **Functions where a walker needs them.** An inn and a guard inside the main way in; shops round the market or the
    heart; the poor and the secret at the edges; the seat of power at the far end of the main street.
 4. **A building for every trade.** Every trade of the place's people gets a building to work in, staffed by day by
-   people who already live here (`place-routines`, Indoors by kind of place). No person is added for a building;
+   people who already live here (`place-npcs`, Indoors by kind of place). No person is added for a building;
    nobody is renamed.
    A city or town has armour, light and heavy, for sale at one building at least, beside its weapons, food, potions
    and spells (`place-stock`, Traders' lists). A name promises what a player finds: a place called a market has
@@ -144,9 +144,9 @@ branch a head and a member or two; a presence, one or two or an agent under cove
    hangs them; no body's banner on what it does not run (`place-dressing`, Banners and signs; the `owners` check).
 2. **Its people**: the body's members and officers, in Black Marsh's own words for what they do (an elder of the
    council, an envoy to the tribes, a warden-captain), never an office of rolls and counts (`place-people`, Members
-   of who runs it); where they work and sleep: the body's hall (`place-routines`).
+   of who runs it); where they work and sleep: the body's hall (`place-law`, Who runs it).
 3. **Its guards**: whose they are, their faction and crime faction, their gear, and what they say: a guard says whom
-   the watch answers to and speaks the place's own law (`place-routines`; `place-stock`, the guards' issue;
+   the watch answers to and speaks the place's own law (`place-law`; `place-stock`, the guards' issue;
    `talk-write`, the `_guard` pool).
 4. **What people say of who runs it**: a spread of stances, each from the speaker's own faction, backstory, trade,
    wealth and lot, as in Morrowind and Skyrim; never one line dealt to all (`talk-write`, rule 10).
@@ -155,7 +155,7 @@ branch a head and a member or two; a presence, one or two or an agent under cove
    never turn on the player's faction (Skyrim: 0 of 437 guard lines) (`dialogue-write`, section 2).
 6. **Members' perks**: small perks at the body's own hall (a bed, a chest, a trainer, a members' door), as Skyrim's
    guilds give; a city's services, streets and ordinary doors are never barred by faction, and a body nobody can join
-   (the Xeech-Leel) gives none (`place-routines`, Who runs it).
+   (the Xeech-Leel) gives none (`place-law`, Who runs it).
 7. **Hooks**: a few of the place's hooks from its runners' people, for when its minor quests are written
    (`place-story`, Hooks of who runs it).
 
@@ -196,7 +196,7 @@ on without asking, members who wear no mark, the dreamers in the forts' cellars)
 (`story/design/quests/lines/main-plot.md`, read whole) and the cast roster (`story/design/quests/36-cast-roster.md`):
 
 - whether the order has anyone here, and each one's cover: a trade and a household that stand up as any other
-  person's do in `place-people` and `place-routines`;
+  person's do in `place-people` and `place-npcs`;
 - what a player who is not of the order meets: the cover only, nothing that gives the order away;
 - what changes with the player's standing in the main quest (its stage and the player's rank): which lines open,
   which door or cache, which service; built by conditions on the lines as the game does it, `in_faction` and
@@ -207,7 +207,7 @@ on without asking, members who wear no mark, the dreamers in the forts' cellars)
 
 **Delivered from the entries.** Each person an entry names is cast in the people source with the trade and the
 household the entry gives (`place-people`, Members of who runs it), works and sleeps where the entry says
-(`place-routines`), carries their stance into their lines (`talk-write`, rule 10) and enters the promise list
+(`place-npcs`), carries their stance into their lines (`talk-write`, rule 10) and enters the promise list
 through their row (`place-plan`); the hooks go into the record's `hooks` note (`place-story`).
 `python -m tools.places state --check <place>` fails a drafted place that is not hostile without both entries, or
 with a person the people source does not give the trade and household it names.
@@ -215,6 +215,6 @@ with a person the people source does not give the trade and household it names.
 ## Carrying it out
 
 The table is the brief for every later step: `place-adapt` removes or changes the shells, `place-rooms` gives each
-building its room and name, `place-routines` sets who works where and the hours, `place-stock` fills what rewards
+building its room and name, `place-npcs` sets who works where and the hours, `place-stock` fills what rewards
 going in, `place-dressing` hangs the signs. Record the design in `draft.plan.indoors` (`place-plan`) and every
 place record, person row or quest line it changes, in the same pass.

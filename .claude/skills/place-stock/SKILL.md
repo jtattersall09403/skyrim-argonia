@@ -274,7 +274,7 @@ Skyrim's own disease and poison traps at its tier (`ecology.traps`). Apothecarie
 potions and poisons from their kits; a deed's things (`communion.things`) are place-story's spots, not stock.
 
 A service promise (a trade, a trainer, a travel stop) is delivered by the person whose `people.jsonl` service names
-its seq; the place files give it (the skill `place-routines`). When the place's people hold the right person but the
+its seq; the place files give it (the skill `place-npcs`). When the place's people hold the right person but the
 place files do not yet give them the service (a rootworm handler at the root landing for a `rootworm-stop`), run `python3 -m tools.places draft people <place>`, which gives a resident's promise to its keeper (the skill `place-people`, section 2). A promised station the files lack is `draft stations <place>`. Only when neither stage can give it, write the
 delivery `open`, `by: person`, naming them, with a `why` that says which service at which seq and where they work.
 

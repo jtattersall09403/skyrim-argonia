@@ -69,7 +69,7 @@ check reads), never prose: what a ruling means in words goes in `means`.
 | 5 | Rooms: carried, added from one other source, inner doors, names; a room made new from a kit (an empty copy, its door added) or a copied room grown by one; each household its own room (no two rooms near copies) | `place-rooms`; `place-kit-rooms` |
 | 5a | Doors, outside and in: every building has no door by design or the door it was designed with, kept exactly in its sitting as part of the building, moving, seating and sinking with it, never swapped; each re-pointed to its room, in and back out; arrivals, the name each shows; the door check green | `place-doors` |
 | 6 | A town's ways in (each road, landing, travel stop and the arrival designed as a sequence of views to the heart, by town-approaches.md), its streets, lanes and squares; the walking mesh carried from the source; what a hand change does to it; spurs to what is added; patrols | `place-streets` |
-| 7 | People on the source's furniture: beds, work spots, sleep, guards, services, the law | `place-routines` |
+| 7 | People who work in the game: the base from the source, spots on the source's furniture, beds, days, services and shops, read back; then the law and the watch | `place-npcs`; `place-law` |
 | 8 | Quest things and persons placed where a player finds and recognises them, hostiles and hidden things far from the place's people and out of their sight; the sight test; each quest state built and checkable | `place-story` |
 | 9 | The rules then a look: sap pool, lights, lanterns, stations, collision boxes; each room furnished by hand for its household; the signs and banners that say whose the place, its locales and its single things are, chosen from the palette (`search palette`) as the place needs | `place-dressing` |
 | 10 | Look, probe and act in the studio's 3D scene; the hand-over look | `place-look` (the inner loop of every step) |
@@ -103,7 +103,7 @@ Which skill for a common job:
 | Furnishing a room, its tableware, soft goods, books and hangings | `place-dressing` (Furnishing a room); what it holds, `place-stock` |
 | A sign or banner: a faction's, a trade's, a household's; swapped for a source's or placed fresh | `place-dressing` (Banners and signs) |
 | A room's walking mesh | `place-streets` (A room's walking mesh) |
-| A streets, doors or people check failing | `place-streets` or `place-routines`, as `place-check`'s table says |
+| A streets, doors or people check failing | `place-streets` or `place-npcs`, as `place-check`'s table says |
 | A quest thing with no spot | `place-story` |
 | A place that reads as parts, not one place; what its people do, say and are known for | the place's character notes (`place-plan`, step 1; `docs/design/town-character.md`) |
 | An owner's note | `place-change` |

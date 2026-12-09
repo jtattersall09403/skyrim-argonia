@@ -74,7 +74,7 @@ gang-master, the tree-minder) and where its `need` stands them. That person's ro
   no other);
 - the trade, household and backstory built round what the record says of them, never contradicting it;
 - where they stand: the drafted work stop is where the record's `need` puts them. Where it is not, set the role's
-  spot with `draft.roles` (`{<role>: {space, pos}}`, the skill `place-routines`) and run `draft people` again.
+  spot with `draft.roles` (`{<role>: {space, pos}}`, the skill `place-npcs`) and run `draft people` again.
 
 A person the record places here whom the drafted people lack (a prisoner in a hold, a visitor) is the quest's to
 place, and gets no row here. Every other person is invented below.
@@ -188,8 +188,8 @@ Copy `role` from `people.jsonl` unchanged. The `trade` is what the person does, 
   note (the potter who also fires the alchemist's flasks and sells reagents).
 - A trade is worked where its building is: the smith in the smithy, the apothecary at her own counter, the healer in
   the hall. Give a building's trade to the household that lives in it or beside it, so every enterable building has
-  someone in it by day; where the trade and the building part, the work stop moves (`place-routines`, Indoors by
-  kind of place, holds the shares by kind of place). A work stop is never in a private room unless that person is on the room's Lock List: check the room's owner and its Lock List when a stop is placed, or a player sent to the person there trespasses.
+  someone in it by day; where the trade and the building part, the work stop moves (`place-npcs`, Indoors by
+  kind of place, holds the shares by kind of place).
 
 ## 3. Set each wealth band
 

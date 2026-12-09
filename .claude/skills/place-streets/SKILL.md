@@ -255,8 +255,8 @@ What a hand must keep true for it:
   the built check names it and how far and which way the walkable mesh lies, and the point is moved onto it there.
 - People's ways between their stops follow the walks: the paths and walks are preferred-path triangles on the built
   mesh; a house or tent the mesh runs through is closed by `houses_cut --fix` (walking zones); a way drawn by hand
-  on a stop (`route`) is walked as a marker chain (`place-routines`).
-- Work stops and day spots stand on the mesh (`place-routines`).
+  on a stop (`route`) is walked as a marker chain (`place-npcs`).
+- Work stops and day spots stand on the mesh (`place-npcs`).
 
 ## Read it
 

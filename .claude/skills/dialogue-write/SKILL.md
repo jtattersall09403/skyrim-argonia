@@ -132,7 +132,7 @@ changes:
   leave reactions between factions as owed until a block proves them. A body the player cannot join (the
   Xeech-Leel) gets no membership variant.
 - **Guards:** a guard says whom the watch answers to and speaks the place's own law (the owner's bar: never a Jarl,
-  a hold or Skyrim), in the place's `_guard` pool (talk-write, rule 10) and the arrest talk (place-routines, The
+  a hold or Skyrim), in the place's `_guard` pool (talk-write, rule 10) and the arrest talk (place-law, The
   law).
 - **Player crime here:** the person's crime greeting replaces the normal one.
 

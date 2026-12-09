@@ -1,5 +1,5 @@
 {
- "about": "The province's magic as data, read by the place skills (place-plan, place-people, place-routines, place-stock, place-story), the quest skills (communion deeds) and the patch-plugin and SPID lanes. Full reasoning: docs/research/magic/PROPOSAL.md; the work and its timing: docs/phases/nw-magic.md. A spell keeps its mod's name; `mod` is the row id in mods/dependencies.json; tiers are Skyrim's (Novice, Apprentice, Adept, Expert, Master). Masters are never sold. Nothing is levelled to the player.",
+ "about": "The province's magic as data, read by the place skills (place-plan, place-people, place-npcs, place-stock, place-story), the quest skills (communion deeds) and the patch-plugin and SPID lanes. Full reasoning: docs/research/magic/PROPOSAL.md; the work and its timing: docs/phases/nw-magic.md. A spell keeps its mod's name; `mod` is the row id in mods/dependencies.json; tiers are Skyrim's (Novice, Apprentice, Adept, Expert, Master). Masters are never sold. Nothing is levelled to the player.",
  "mods": [
   {
    "id": "magic-expanded",

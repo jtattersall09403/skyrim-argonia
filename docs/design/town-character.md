@@ -51,7 +51,7 @@ In the order of the place path; a layer that cannot say the idea says why in its
 3. **place-people** gives each person a place in the society: a household, a trade from the economy, ties across
    households in a town or city (friend, rival, owes, works for), each with a note saying why, and `news` to at least
    two people of a place of eight or more; then `place-plan` rewrites the conflict and the arrival to name them.
-4. **place-routines** builds the arrival moment: its two people stand at their spot at its hours, in sight of the way in.
+4. **place-npcs** builds the arrival moment: its two people stand at their spot at its hours, in sight of the way in.
 5. **place-rooms** gives each household its own room, and **place-dressing** puts in it the one thing that is
    theirs (from their people row), and lays the point sounds and the lights.
 6. **place-stock** sells what the place makes and keeps what each household's trade needs.
@@ -122,7 +122,7 @@ rules.
 way in that a city's record names (Helstrom: the landing and the South Gate). A city has about as many town scenes as
 Skyrim's smallest city (47) and a town of twenty or more as Skyrim's smallest town (14) (living-towns, section 4).
 Town scenes are between people who are outdoors near each other at the same hours, the spot at the first speaker's
-work spot; the arrival pair is given a stop at the spot for the hours the `arrival` note names (`place-routines`),
+work spot; the arrival pair is given a stop at the spot for the hours the `arrival` note names (`place-npcs`),
 placed by eye.
 The lines are written by dialogue-writers from a brief of the pair, their notes and the cited row, for a listener who
 knows only the place, and each scene passes the listener test before it is built (dialogue-write, section 6;

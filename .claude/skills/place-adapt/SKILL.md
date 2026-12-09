@@ -7,7 +7,7 @@ description: Adapt a carried source place to what our record says the place is -
 
 Step 4 of the place path ([place-system](../place-system/SKILL.md)). Before: the baseline fitted to our ground
 (`place-site`) and the settlement's design (`place-design`), whose table says which shells are removed, opened or
-given a new use; a source graded good needs little of what follows, a poor one all of it. After: rooms, walks, people and quest spots (`place-rooms`, `place-streets`, `place-routines`, `place-story`).
+given a new use; a source graded good needs little of what follows, a poor one all of it. After: rooms, walks, people and quest spots (`place-rooms`, `place-streets`, `place-npcs`, `place-story`).
 
 The source already works as a place; the adaptation makes it **our** place. Go round it group by group, looking
 (`look survey <unit>`, `at`, `at --stand x,y` at eye level), with the record open, and give each group one verdict; record it in `draft.plan` as `kept` (as built, relabelled

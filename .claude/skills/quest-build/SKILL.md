@@ -19,7 +19,7 @@ load order are; the seed and the deploy run under `tooling/job_guard.sh`.
    started one way, every stage another form refers to exists).
 2. `python3 -m tools.questform.scenes check`: every place's scenes obey their rules, and each one's two speakers
    share an hour outdoors and awake (a scene that never could is reported and left out of the game files; its cure is in
-   place-routines).
+   place-npcs).
 3. `python3 -m tools.questform.directions check`: every sending stage has its `sends`, journal entry and written
    lines, and every teller topic its line (bookkeeping; the ways themselves were followed by the reviewer).
 4. `make questform reach`: the gate's form check against `story/data/questform_owed.json` and every compiled quest

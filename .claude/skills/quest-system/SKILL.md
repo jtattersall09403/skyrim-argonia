@@ -66,7 +66,7 @@ explain; a station that has passed proves its shapes too. Nothing refuses a ques
 **One added block for one use only**, the main quest's three ending visions and nothing else: one staged ending
 scene (a fade to black, the ending's music and the trees shown changing, then messages).
 
-**Anyone can die.** No person of our places, placed by us or carried from a source mod, is made unkillable. A quest lists the people it
+**Anyone can die.** No person of our places, placed by us or carried from a source mod, is made unkillable (what the place build takes from a source base and drops: `place-npcs`, The base). A quest lists the people it
 cannot go on without; if one dies the quest fails with a journal entry. Quest-write rule 5 gives the windows, the
 message of a main or faction quest and the person needed only until a stage.
 

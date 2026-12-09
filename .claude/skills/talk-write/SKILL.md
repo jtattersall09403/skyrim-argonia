@@ -5,7 +5,7 @@ description: General dialogue for everyone in one drafted place of the new world
 
 # Talk for one place
 
-**When.** A place's general lines are written as soon as its people (place-people) and their spots (place-routines)
+**When.** A place's general lines are written as soon as its people (place-people) and their spots (place-npcs)
 are committed, so that no place stands silent while it waits on the owner; the finalise chain's `talk` step
 (`tools/places/finalise.py`) makes the briefs (loop step 3) and starts one headless `dialogue-writer` per person
 still without a lines file (loop step 4), eight at once (a headless chain shares the machine; by hand, the loop's 20); a writer that fails leaves its person without

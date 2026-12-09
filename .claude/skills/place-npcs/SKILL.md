@@ -1,13 +1,17 @@
 ---
-name: place-routines
-description: Where a place's people sleep, work and walk - beds, households under one roof, guards and their shifts, services and travel-stop operators, actor bases of the place's people, how complete people must be, and the place's law (a jail or the native Owing). Use when a draft's people, beds, guards, services or sentence are judged or changed; who each person is belongs to place-people.
+name: place-npcs
+description: A person of a place who works in the game - the actor base taken from the source with what is kept and dropped (looks and voice kept; source factions, packages, AI, essential and protected flags and short names dropped), one spot of their own on the source's furniture, beds and households, the day's packages and their hours, the ways between stops, how many people and how much of their day is indoors, each service-giver whole (a trader's vendor faction, hours, chest and list, a trainer, an innkeeper's rented bed, a travel operator), the shop's day (its door opened by its keeper's work, shut by its Lock List), and the read-back of each from the built plugin and in the game. Use when a place's people, beds, routines, services or shops are made, judged or changed, and when a person reads wrong in the game; who each person is belongs to place-people, what they sell to place-stock, what they say to talk-write, a quest's own behaviour of a person to quest-write, the law and the guards' duty to place-law.
 ---
 
-# Beds, routines and law
+# A person who works in the game
 
 Step 7 of the place path ([place-system](../place-system/SKILL.md)). Stages: `people`, `stations` (the worker's
-stop), `jail`. Who each person is (name, household's story, trade, wealth) is `place-people`; the draft gives
-placeholder names.
+stop). Who each person is (name, household's story, trade, wealth) is `place-people`; what a trader sells and what
+each person holds is `place-stock`; what they say is `talk-write`; a quest's own use of a person (speaking first, a
+held captive, a scene and its speakers) is `quest-write` and [blocks](../../../docs/design/blocks.md); the town's
+law, its sentence and the guards' duty are `place-law`. The draft gives placeholder names.
+A captive a quest holds at the place is the place's only as far as her cage: the cage door and its lock are rows of
+the place's own files, never set only by a quest's override (quest-write, A captive).
 
 Every promise-list row shown by a `schedule` (a person at a stall, on a watch, asleep at an hour a quest sends
 the player) is delivered here: the person's routine puts them there at that hour, and the row turns `built` naming
@@ -144,10 +148,7 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
   moves earlier sleeps longer, so its breakfast still falls from 6; a hand-held row the stage gives back whole is
   counted at the hour it keeps.
 - Trade hours are the building's, never hashed (above): a worker sleeps at least six hours, eats the hour before
-  opening and after closing, and lies down after closing; a keeper with a shop room is in it for every hour of the
-  trade, with no outdoor stop inside those hours; work and eat packages open the keeper's own door on arrival
-  (Unlock On Arrival), and the room's Lock List locks it when the last keeper leaves or sleeps, so the shop is open
-  whenever its keeper is in and awake.
+  opening and after closing, and lies down after closing; a keeper's day in a shop is the shop's day (below).
 - A hand-set day (`routine_hand`, or a routine a studio or agent save holds) keeps its stops and places; only its
   rest moves, and only where every hour it spends away from home (a scene's spot, a bench, another room) stays
   where it was: the hours at home beside the rest give way. A keeper's outdoor work stop inside shop hours moves
@@ -170,7 +171,7 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
   finding seen to be right as built (a guest mat the record promises in a house) is accepted by a `life` row of
   place.json `draft.accepted_checks`, naming the room or ids the finding names and saying what was seen.
 
-## Services and travel stops
+## A service-giver whole
 
 - A promise a townsman serves beside his own life (a rootworm stop's handler, a follower) makes no person: it goes to
   a resident (`place-people` chooses; until then the first resident with no service).
@@ -190,29 +191,28 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
   the public (a healer's hall, a mage's room), as Skyrim's court wizards do; a trainer of a school teaches where they
   work.
 - A person's work stop is never in a private room unless that person is on the room's Lock List; check the room's owner and Lock List when placing the stop, or a player sent there trespasses.
+- **A trader** is a vendor faction of ours, one per trader (`tools/places/people.py`, services): its hours are the
+  person's work stop's (VENV, from the routine), its list the vanilla vendor list of the trade (VEND), its merchant
+  chest a chest of ours in the place's chest cell (VENC: the trader row's list and gold from `place-stock`), and the
+  trade's vanilla Job faction beside it. Skyrim offers the barter answer only to a person in a vendor faction inside
+  its hours, in reach of its place: a trader whose work stop lies outside the shop's hours, or who stands elsewhere
+  at those hours, shows no barter answer. A trainer is a class of ours with Teaches and the trade's Job trainer
+  factions; an innkeeper is JobInnkeeperFaction with the rented bed owned by the inn's vendor faction until rented.
+- **Read back each service from the built plugin** before hand-over: `python -m tools.places check <place> --only
+  services` names a service-giver without the faction, the hours, the chest or the bed; in the game the walk speaks
+  to each at their hours and opens the trade (`place-walk`).
 
-## Who runs it: officers, guards and members' doors
+## The shop's day
 
-The design's call on who runs the place (`place-design`, Who runs it) sets which bodies have people here; this
-section sets where they work and sleep.
-
-- **The state and the order.** A person of the place's `the_state` entries works where their job or cover puts
-  them: a warden at the toll or the fort's gate, a councillor at the seat, the order's handler at the cover's own
-  work, never at a post that marks them.
-- **Officers at their hall.** A body's members (place-people, Members of who runs it) work by day in the hall the
-  design gives it, as a jarl's court sits in the longhouse, and sleep in its quarters where the hall has beds,
-  else at home; its head is in the hall through its open hours.
-- **Guards are the ruler's.** The place's guards belong to whoever rules it, by the design's call: the governing
-  body's people, or the `guards` body where the records give a reason the watch is someone else's (hired guards
-  at a camp) (`guard_body` in the people source); they share the one guard faction and the place's crime faction (The law, below), wear its issue
-  (`place-stock`, the guards' issue) and say whom they answer to in the `_guard` pool (talk-write, rule 10). Where a
-  hall has its own wardens (a council's house by night), they are of the place's guard faction and stand at the
-  hall.
-- **Members' doors and beds, small.** A body's own hall may give its members a perk, as Skyrim's guild halls do: a
-  bed or a chest owned by the faction (its members may use them, anyone else is trespassing or stealing), an inner
-  door locked with a key its members are given. Only the hall's inner rooms: the hall's front door, the city's
-  streets, its shops, inns, temples and every ordinary door stay open to everyone, whatever the player's factions. A
-  body the player cannot join owns its rooms and things for its own people, and gives the player no perk.
+A shop's room is opened at its hour by its keeper's work package and shut by its Lock List when the last of the list
+leaves, as Skyrim's are: the keeper's hours in the place's design are the package's, the keeper is on the list, the
+room's inner load door is owned by the room's owner, and the work package carries Unlock doors at package start (as
+Lucan's trading does), since its arrival step runs only for a keeper the engine is processing: a keeper who lives
+elsewhere is moved into an unloaded shop without arriving. The build sets the flag on every service-giver's work in a
+room, and the doors check fails one without it. A keeper with a shop room is in it for every hour of the trade, with
+no outdoor stop inside those hours; work and eat packages open the keeper's own door on arrival, so the shop is open
+whenever its keeper is in and awake. A shop's lock level and its Lock List are set with the room (`place-rooms`, A
+room inside another); a door's leaf and frame are `place-doors`'.
 
 ## Indoors by kind of place
 
@@ -242,13 +242,7 @@ Buildings are worth entering because people work and live in them. Skyrim's meas
   `{space, holds: store | shrine | quest, why}`. `python -m tools.places spacing <place_id>` (`place-check`) reports
   the place's shares against these numbers and names each empty building.
 
-## Spells people cast
-
-A person whose trade the culture's `people_cast` names in `newworld/sources/magic/magic.json` (healers, guards,
-grave-singers, wardens, pilots) carries those spells on their actor base, never levelled; a spell seller casts from
-their own sheet. Hostile people get theirs by the SPID file, not here.
-
-## Actor bases
+## The base: what comes from the source, what is dropped
 
 Bases come from the source's own actors. Where the source's people are not the place's, name in
 `draft.people_from` the sources whose actors are (`["bmv.helstrom"]` for Argonians). A source with no person to build
@@ -276,33 +270,14 @@ of the mod their base came from. Nobody is essential or protected: the build dro
 short name unless that ends the person's name, and the `people` check fails a person built unkillable or speaking
 under another short name, so every death a quest reads can happen and every subtitle shows the person's own name.
 
-## The law
 
-The sentence follows `place_law` (`docs/design/law.md`); the `jail` stage builds it (`draft jail <place_id>`) once the walks and doors stand.
+### Spells people cast
 
-- A guard's shown name is place-people's (step 5): "<Place> Guard" in a town or city, who they are at anything smaller.
-- Guards hear only our arrest talk: in IsGuardFaction and, where the place has a sentence, our guard talk faction of
-  its law (`GUARD_TALK` in `tools/places/people.py`), whose quest says our challenge, shouts, pay, the Owing or the
-  cell, and resist in the place's law (`tools/places/arrest_talk.json`, written by dialogue-write); never Skyrim's
-  GuardDialogueFaction (its lines name the Jarl and the hold) nor a GuardVoiceTypes voice (MaleGuard,
-  MaleNordCommander, FemaleNord: Skyrim's guard chatter). The build's `jail` check fails a guard either way.
-- Only pay, the Owing or the cell, persuade and bribe clear a bounty, each by its vanilla fragment. The never-mind
-  answer clears nothing, as Skyrim's: its words let the player go and say the debt is still owed, never a pardon.
-- No law: no sentence; guards speak no arrest lines.
-- A foreign law jails, in the copied room holding the jail kit; the tools place the prisoner's bed, the jail marker,
-  the release point and the two evidence chests. Look at the cell (`look at`).
-- A native law has the Owing (labour served in place of a jail, `docs/design/law.md`): a work spot where the place's labour is done with a bedroll, a return spot at least
-  384 units off on a street, the stolen goods chest, our Owing line and resist line for the
-  place's guards, who must share one guard faction (`<place>.guard` in `people.jsonl`). Look at both spots.
-- The stolen goods chest keeps what the law takes from a thief: the goods go back to their owners, and a player who
-  dares may break in and take them back, as Skyrim keeps its stolen goods chest in each hold's jail room. Give it a
-  spot before the `jail` stage runs: `place.json` `draft.owing_chest` `{space, pos, rz?}`, in the room of whoever
-  keeps the law (the elder's house, the council hall, the guards' post), on its floor against a wall. The stage
-  lays it there, locked and owned by the crime faction, and refuses without the spot.
-- Only a chest nothing in play opens by hand (a merchant's stock) stands under the floor, out of sight, at Skyrim's
-  depth (60 to 320 units); its row carries `unseen: true`, which the studio labels "hidden stock chest (not seen in
-  game)" and the place map leaves out.
+A person whose trade the culture's `people_cast` names in `newworld/sources/magic/magic.json` (healers, guards,
+grave-singers, wardens, pilots) carries those spells on their actor base, never levelled; a spell seller casts from
+their own sheet. Hostile people get theirs by the SPID file, not here.
 
-Enforced by the checks: a bed for every sleeper, an unowned bed to rent, guards out of the inn, every resident in
-one household under one roof, every service given and worked (`draft check`; the build's `people`, `services` and
-`jail` checks).
+## Checked by
+
+A bed for every sleeper, an unowned bed to rent, guards out of the inn, every resident in one household under one
+roof, every service given and worked: `draft check`, and the build's `people` and `services` checks.

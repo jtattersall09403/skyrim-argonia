@@ -158,7 +158,7 @@ committed match (`newworld/sources/source_match/place_source.jsonl`), the catalo
   source group with a standing building: `kept` (as built, relabelled or moved: the `why` says which and to what) or
   `dropped` (pruned). A `kept` building keeps its maker's door leaves in their frames where the maker set them,
   Nordic or not ([place-doors](../place-doors/SKILL.md)). What is added is a `draft.add` row or a hand placement; `look` names it.
-- `indoors`: the place's kind and its indoor targets (`place-routines`, Indoors by kind of place): which buildings
+- `indoors`: the place's kind and its indoor targets (`place-npcs`, Indoors by kind of place): which buildings
   hold which services, how much of the day its people spend indoors, and what gives each enterable building a reason
   to go in, carried from the settlement's design (`place-design`, made once the baseline stands). Choose the source
   with these in view: a city whose source has no buildings to hold its trades is the wrong source.

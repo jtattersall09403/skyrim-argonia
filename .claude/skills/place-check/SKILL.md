@@ -84,11 +84,11 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
    a hidden thing nearer a friendly stop than the rule, or in sight of one), `depth` (a thing, stop or marker more
    than 2 m under its ground or floor, an unreachable chest more than 15 m, or a thing over 2 m above the ground with
    nothing solid under it) fail; `indoors` reports the shares against the kind of place. Mend by `place-story` (Who
-   sees what) and `place-routines` (Indoors by kind of place).
+   sees what) and `place-npcs` (Indoors by kind of place).
    Then `python3 -m tools.places.life check <place_id>`: how its people live (town-life.md rules 28 to 34): the
    count for the kind, own days, shops open with their keepers in, no more than three on a spot, beds in houses,
    bedrolls by shelter, every idle marker with the thing it plays at, and the floors of idle markers and seats. Mend
-   by `place-routines` (A day of one's own) and `place-dressing` (Where people spend the day).
+   by `place-npcs` (A day of one's own) and `place-dressing` (Where people spend the day).
 6. `python3 -m tools.places navexport <place_id>`: the walking mesh the studio draws. Then the place's map:
    `python3 -m tools.places placemap <place_id>` (it is made by itself with the draft bundle; this brings it level
    and prints what it holds). Open Map in the studio and read it: every house labelled with whose it is and its
@@ -187,7 +187,8 @@ Each failure's full list is in `out/places/shards/<place_id>/check_failures/<che
 | `overlap` with something added, moved or pruned | `place-adapt` |
 | `streets`, `navmesh`, a door's navmesh link, reach | `place-streets` |
 | `rooms`, room names | `place-rooms` |
-| `people`, `services`, `jail`, `spacing` indoors | `place-routines` |
+| `people`, `services`, `spacing` indoors | `place-npcs` |
+| `jail` | `place-law` |
 | `spacing` hostile, depth of a quest thing | `place-story` |
 | lights, lanterns, sap, stations, `primitives`; `interiors check` faults of furnishing | `place-dressing` |
 | `interiors check` `off_grid`, a kit room's joints | `place-kit-rooms` |

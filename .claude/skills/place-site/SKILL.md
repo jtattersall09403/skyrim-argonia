@@ -17,9 +17,9 @@ After: the settlement's design (`place-design`), then the adaptation (`place-ada
    piece and clears paths, land rows and agent edits, so it is refused on a place holding hand edits (re-carry with
    `--rooms` or `--walks`, or change by hand or by a stage; `--discard-hand-edits` only to lose them deliberately).
 4. Commit, then hand work: fit to our ground (section 4), the adaptation (`place-adapt`), rooms (`place-rooms`),
-   people on the furniture (`place-routines`), quest spots (`place-story`).
+   people on the furniture (`place-npcs`), quest spots (`place-story`).
 5. The rule stages on the place as it stands: `draft sap`, `draft stations`, `draft hang` where a Hist's trees lack
-   lanterns, `draft primitives`, `draft clearance`, `draft names`, `draft jail` (`place-dressing`, `place-routines`),
+   lanterns, `draft primitives`, `draft clearance`, `draft names`, `draft jail` (`place-dressing`, `place-law`),
    each looked at.
 6. Verify once (`place-check`).
 
