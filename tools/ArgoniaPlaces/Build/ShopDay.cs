@@ -61,11 +61,12 @@ public static class ShopDay
                 var pairs = room.Persistent.Concat(room.Temporary).OfType<IPlacedObjectGetter>()
                     .Where(d => d.TeleportDestination is { } t && cellOf.TryGetValue(t.Door.FormKey, out var oc) && oc.FormKey != room.FormKey)
                     .Select(d => cache.TryResolve<IPlacedObjectGetter>(d.TeleportDestination!.Door.FormKey, out var od) ? $"inside {Side(d)} | outside {Side(od)} in {cellOf[od.FormKey].EditorID}" : $"inside {Side(d)} | outside ?");
-                Console.WriteLine($"  room {room.EditorID} owner {Name(room.Owner.FormKey)} public {room.Flags.HasFlag(Cell.Flag.PublicArea)} doors [{string.Join("; ", pairs)}]");
+                var lockList = cache.TryResolve<IFormListGetter>(room.LockList.FormKey, out var ll) ? $"{ll.EditorID}[{string.Join(",", ll.Items.Select(i => Name(i.FormKey)))}]" : Name(room.LockList.FormKey);
+                Console.WriteLine($"  room {room.EditorID} owner {Name(room.Owner.FormKey)} public {room.Flags.HasFlag(Cell.Flag.PublicArea)} lock_list {lockList} doors [{string.Join("; ", pairs)}]");
             }
             foreach (var n in members.GetValueOrDefault(f.FormKey) ?? [])
             {
-                Console.WriteLine($"  member {n.EditorID}[{n.FormKey.ID:X6}]");
+                Console.WriteLine($"  member {n.EditorID}[{n.FormKey.ID:X6}] ranks [{string.Join(", ", n.Factions.Select(x => $"{Name(x.Faction.FormKey)} {x.Rank}"))}]");
                 foreach (var pk in n.Packages)
                 {
                     if (!cache.TryResolve<IPackageGetter>(pk.FormKey, out var p)) continue;

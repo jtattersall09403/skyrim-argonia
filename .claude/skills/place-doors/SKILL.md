@@ -186,12 +186,7 @@ inner door, a strongroom):
   shows the name of where it leads: the city's own for a city's rooms, "Argonia" for every other place on the
   mainland, an isle's own on an isle.
 - **Its lock and key** are the room's (`place-rooms`, A room inside another, a back door), its map marker the
-  building's. A shop's room is opened at its hour by its keeper's work package and shut by its Lock List when the last
-  of the list leaves, as Skyrim's are: the keeper's hours in the place's design are the package's, the keeper is on
-  the list, the room's inner load door is owned by the room's owner, and the work package carries Unlock doors at
-  package start (as Lucan's trading does), since its arrival step runs only for a keeper the engine is processing:
-  a keeper who lives elsewhere is moved into an unloaded shop without arriving. The build sets the flag on every
-  service-giver's work in a room, and the doors check fails one without it.
+  building's. A shop's door, its lock and what opens and shuts it are `place-npcs`, A shop that works.
 - **A hatch** is a door we place in a floor, at the turn Skyrim gives that leaf in its own floors (`ShipTrapdoor01`
   at x 1.57, as in Dushnikh Yal and Cracked Tusk), so it lies flat with its face up. Use Black Marsh North's pair
   (`place-rooms`, A room below a hatch); the door check fails a trapdoor we place that stands on edge by its own

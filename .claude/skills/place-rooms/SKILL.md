@@ -75,13 +75,13 @@ is still there with its door pair.
   one on edge or with its top under the floor at its spot.
 - Rooms are kept as Skyrim keeps its towns' (`docs/research/skyrim/routines-and-locks.md`), by the build from who
   lives and works in each: a home is owned by its household and private, its way-in door locked on the inner side by
-  the household's richest member (W1 and W2 Novice, W3 Apprentice, W4 Adept, W5 Expert); a shop is private and
-  locked Adept; an inn, a spell-trader's hall and a room only guards live in are public and open, but a spell-trader
-  who works in their own household's home keeps it a private home; every member or worker carries the room's key. A
-  private room with people also gets a Lock List (the household of a home, the workers of a shop) and its way-in
-  doors owned by the room's owner: the owner's work or eat package unlocks the door when he arrives, and it
-  locks again when the last one on the list leaves or goes to bed; entering then is trespass. Every lived-in home
-  is locked so: a home with no lock is never opened by its list, and entering it is trespass at any hour.
+  the household's richest member (W1 and W2 Novice, W3 Apprentice, W4 Adept, W5 Expert); a shop is built as
+  `place-npcs`, A shop that works, says; an inn, a spell-trader's hall and a room only guards live in are public
+  and open, but a spell-trader who works in their own household's home keeps it a private home; every member or
+  worker carries the room's key. A private home with people also gets a Lock List (its household) and its way-in
+  doors owned by the household: a member's eat or home package unlocks the door when he arrives, and it locks again
+  when the last one on the list leaves or goes to bed; entering then is trespass. Every lived-in home is locked so: a
+  home with no lock is never opened by its list, and entering it is trespass at any hour.
   A public room has no list. A room nobody lives or works in is left as the source has it, a lock on it a lock only.
 - A door's own lock is its row's `lock` ({level, key, flags}) and a room's own owner its space's `owner`: either one
   set by hand stands over the rule. A container's key keeper is a stock row (`place-stock`).

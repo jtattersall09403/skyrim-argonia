@@ -449,6 +449,21 @@ banner folder: the sign reads "General trader" alone. Proved by `skse/ArgoniaSig
 `tools/tests/test_sign_names.py` (every sign and banner model is in its folders, no harvest is) and one in-game
 reading per deploy; shipped in the stack's `argonia-skse` row.
 
+### A shop that opens at its hour and whose keeper trades
+
+Skyrim's shop, measured on all 145 of Skyrim.esm's vendor factions and its 22 locked shops (`ArgoniaPlacesBuild
+shopday`): the room owned by the shop's faction and private, the lock on the inner side of its way-in door in that
+door's own record (Adept, the shop's key, owned by the faction), the outer side unlocked and no one's, the keepers on
+the room's Lock List; the keeper's work package from the opening hour with Unlock On Arrival, placed inside the shop;
+a vendor faction whose hours never wrap midnight and whose place is the shop's cell (77 of 145), a stall's marker
+with a radius (40) or the trader himself (28), with its chest and the keeper at rank 0; the keeper also in
+JobMerchantFaction and his trade's job faction, which with GetOffersServicesNow are what DialogueGeneric's
+OfferServicesTopic asks. The build makes every field from the people source (`tools/places/people.py`,
+`People.cs`), and the place check reads each back (`check.py` vendor_day_problems, services, doors). The recipe is
+`place-npcs`, A shop that works. Unproven in the game: its proof is owed at the next walk, at one shop first
+(the Feather Exchange: locked before 08:00, open with Ishaxa inside and trading from her arrival, locked after she
+leaves), then copied to every shop.
+
 ## Ask around
 
 While a stage sends the player to a place (its `sends`, quest-form.md "Directions"), people who would know the place
