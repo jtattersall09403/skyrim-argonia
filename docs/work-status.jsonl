@@ -247,3 +247,4 @@
 {"item": "fault:helstrom:F057", "state": "start", "by": "the door agent: three door shapes and the check that catches them", "evidence": "the door agent: three door shapes and the check that catches them", "at": "2026-12-09T10:18:27Z"}
 {"item": "fault:helstrom:F065", "state": "start", "by": "the Helstrom place agent: the two hall banners", "evidence": "the Helstrom place agent: the two hall banners", "at": "2026-12-09T10:18:39Z"}
 {"item": "fault:helstrom:F070", "state": "start", "by": "the quest agent: the hearings' quests will not start", "evidence": "the quest agent: the hearings' quests will not start", "at": "2026-12-09T10:18:51Z"}
+{"item": "fault:helstrom:F077", "state": "start", "by": "the Helstrom place agent: the Market Cave hatch, waiting on the walker's reading", "evidence": "the Helstrom place agent: the Market Cave hatch, waiting on the walker's reading", "at": "2026-12-09T10:19:02Z"}
