@@ -154,7 +154,9 @@ of a village's or camp's outdoors.
 1. `python -m tools.places.life handwork <place>` lists the faults and proposes spots: a warm-hands marker and a seat
    by every fire, a browse marker at every stall or counter, a look-far marker at the end of every jetty.
 2. Judge each spot by eye in the studio scene and place it by hand: the marker stands on the walking mesh, inside the
-   radius of the sandbox meant to use it, facing what it plays at.
+   radius of the sandbox meant to use it, facing what it plays at. Work furniture stands at least half a metre clear
+   of a rail or wall beyond it: a worker leans over the bench as they hammer, and a rail at its far edge takes their
+   head.
 3. An idle marker plays at a thing: warm-hands at a lit fire, spit or brazier within 3.7 m; browse at a stall,
    counter or table; chopping at a block; a lean at a wall. A marker carried without its thing drawn (its fire's
    enable parent left disabled, or the fire pruned) is a person acting at nothing: give it its thing or take it out.
@@ -164,7 +166,9 @@ of a village's or camp's outdoors.
    cooking pot and spit, NPCCarpentersWorkbench, HammerTableMarker and HammerWallMarker, the alchemy workbench,
    WoodPileCypress, King of the Murkmire's ALPA rustic chairs, benches and beds, and the fish rack. Net-mending is
    SitCrossLegged with a net beside it; reed-cutting the chopping block; drying fish the tanning rack; boat work the
-   carpenter's bench; watching the water LookFar.
+   carpenter's bench with a boat on its rack beside it (Black Marsh's `01boatracked`); watching the water LookFar.
+   A trade the record promises shows its work at its worker's spot: the thing being made or mended lies there, so a
+   player who walks up sees the trade before anyone names it.
 5. Run `life check` again: the floors met, every marker with its thing.
 
 ## Stations and a shrine
@@ -394,7 +398,8 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
   a leaf grows from a stem; a cloth hangs from a bar and a line ends at a post.
 - No mirrored pairs: two of one piece either side of a way read as made by a tool; vary the pieces or their turns.
 - No even rows: plants, stakes and stacks set in a grid read as planted; scatter them as they would fall or grow.
-- A boat lies at water, afloat or drawn up on the bank's edge, never on dry grass.
+- A boat lies at water, afloat or drawn up on the bank's edge, never on dry grass; only a boat on its building rack
+  at a boat-wright's bench stands ashore, by the bench.
 - A trough, a rack or a stack stands against a wall, never through it.
 - A porch or vestibule before a door is dressed as its maker dresses that entrance, read from the maker's own uses of
   it (every source bundle that places the piece): Black Marsh leaves its mud dwelling's entrance bare but for its

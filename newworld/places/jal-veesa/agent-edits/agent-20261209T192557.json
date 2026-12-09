@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261209T192557",
+ "place_id": "jal-veesa",
+ "name": "film read 2026-12-09: Dazhul-Tei's bench 40 units off the deck rail in all, its far edge 39 units clear",
+ "at": "2026-12-09T19:25:57Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.MJ96GF6WDS5HV64QR6P0WD3T4W",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86858.85,
+     175179.2,
+     566.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86868.85,
+     175179.2,
+     566.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T19:25:57Z"
+  }
+ ]
+}

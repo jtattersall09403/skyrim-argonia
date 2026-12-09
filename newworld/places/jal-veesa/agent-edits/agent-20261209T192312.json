@@ -1,0 +1,85 @@
+{
+ "save_id": "agent-20261209T192312",
+ "place_id": "jal-veesa",
+ "name": "film read 2026-12-09: Dazhul-Tei's bench 30 units off the deck rail (her snout went into it as she worked); a boat on its rack below her bench for p17 (she builds reed boats)",
+ "at": "2026-12-09T19:23:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.MJ96GF6WDS5HV64QR6P0WD3T4W",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -86828.85,
+     175179.2,
+     566.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -86858.85,
+     175179.2,
+     566.0
+    ],
+    "rot": [
+     0,
+     0,
+     1.5708
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-09T19:23:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK001SJPLACE",
+    "base": "Black Marsh.esm:08ABC1",
+    "kind": "building",
+    "pos": [
+     -86430.0,
+     175160.0,
+     504.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    },
+    "why": "p17: Dazhul-Tei builds reed boats; a boat on its rack below her bench shows the work (film read 2026-12-09)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-09T19:23:12Z"
+  }
+ ]
+}
