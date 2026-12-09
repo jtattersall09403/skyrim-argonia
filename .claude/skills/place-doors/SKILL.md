@@ -31,7 +31,7 @@ building's seat on the ground leaves part of the door's foot underground, as its
    it, the building is swapped for one with a door, or left out. No building made for a door stands closed.
 3. **An opening no source building owns** (a kit room's way in, a back door) follows its kit's or source's own pairing:
    the kit's door at the kit's offsets. A hatch lies in a floor as its maker lays it (Black Marsh North's pair,
-   `place-rooms`, A room below a hatch).
+   `place-rooms`, A room inside another, a back door).
 4. **A leaf re-pointed to another room is the same door.** A room given to a carried building (a copy, a rehouse)
    changes the leaf's pair only; base, place, turn and scale stay.
 5. **A door whose room was not carried stays, shut**: at its seat, its maker's non-load twin of the leaf (Skyrim's
