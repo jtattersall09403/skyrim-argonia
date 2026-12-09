@@ -2575,13 +2575,6 @@
     "why": "the source's own boardwalk over the north-west mud (Skyrim.esm 0B3A02 at 1.5x), its sections laid end to end with their ends lapped so the planks run on unbroken, as the source set them: one walk, seen whole from above"
    },
    {
-    "check": "parity",
-    "ids": [
-     "helstrom.TP78Z1NVDQ8JRJP893FR8G52S8"
-    ],
-    "why": "the Xanmeer's stone door stands against the pyramid's face, where the check's box test of a building misses the pyramid's sloping steps; looked at from the south-east (at, 2026-12-02)"
-   },
-   {
     "check": "overlap",
     "ids": [
      "helstrom.COUNCILENTRANCE",
@@ -3636,62 +3629,6 @@
      "helstrom.SIGNWARDENS1ROD"
     ],
     "why": "the Wardens' banner rod, let into its pole on open ground 2,500 units from the Hist's trunk, under the far edge of its crown; the outline shared is the crown's, overhead"
-   },
-   {
-    "check": "doorfit",
-    "ids": [
-     "helstrom.RPOUTSTEWPOT"
-    ],
-    "why": "the Stew Pot's door is its maker's (Black Marsh's ruin door in the tower arch at its maker's pose and scale); from its path it fills the inner arch with nothing crossing it in sight; the check reads 70 at its side against the source's 12 (2026-12-09)",
-    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/1ffa6dcbb688652f.png"
-   },
-   {
-    "check": "doorfit",
-    "ids": [
-     "Dawnguard.esm:005EB3"
-    ],
-    "why": "looked at from inside the jail at eye height (2790,-6780 and 2790,-6650): the hole door fills its stone arch to the arch's lip, no open hole shows round it; the 42 open is the arch's round head over the leaf's square bounds",
-    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/441b57cbf45c2cd5.png"
-   },
-   {
-    "check": "doorfit",
-    "ids": [
-     "helstrom.8EZ5SNQWGX7N0ECPQB2ED2H9G6"
-    ],
-    "why": "looked at from the street at eye height: the double door stands down on the ground inside its dwelling entrance, no gap or post under it; the entrance meets the ground",
-    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/0450c173e9aef452.png"
-   },
-   {
-    "check": "doorfit",
-    "ids": [
-     "helstrom.2KSGTS01ARA3FSRPQ9GASVGDVE"
-    ],
-    "why": "looked at from the street at eye height: the double door stands down on the ground inside its dwelling entrance, no gap or post under it; the entrance meets the ground",
-    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/256f78c1b97f240e.png"
-   },
-   {
-    "check": "doorfit",
-    "ids": [
-     "helstrom.WAEXC2DP3KNA8GWK9GFVDBGD07"
-    ],
-    "why": "seen in the game from the street: the double door stands in its dwelling entrance with only a hand's breadth of its posts under it, as its building's other copies (2KSG, 8EZ5) stand; nearly fine, no change",
-    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/3eb68539c0550ec0.jpg"
-   },
-   {
-    "check": "doorfit",
-    "ids": [
-     "helstrom.2SF3W82D9VQGKQN0WTNN1F1EQK"
-    ],
-    "why": "set exactly as the Sap House's door in its dome tower entrance, which the game shows right (12129, also the Root Talk and Singing House, 12130-12131); the studio still from the walk's stand shows it filling the inner arch; the check reads no wall round it because the council house's entrance is set into its tower",
-    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/67b68c14c29161ed.png"
-   },
-   {
-    "check": "doorfit",
-    "ids": [
-     "helstrom.PJAB81V6GANARBBQNZ6H23Y39G"
-    ],
-    "why": "set exactly as the Sap House's door in its dome tower entrance, which the game shows right (12129-12131); the studio still from the street shows it filling the inner arch; the check reads no wall round it because the council house's entrance is set into its tower",
-    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/1c201683965761f6.png"
    }
   ],
   "accepted_faults": [

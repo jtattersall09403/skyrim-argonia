@@ -163,7 +163,7 @@ def _makers_door(place_id: str, fault: str, refs: list[dict], space_of: dict, pl
     from tools.places.draft import doors
     prefs, bases, _ = doors.place_inputs(place_id, places, bundles, space=space_of.get(r["id"], "exterior"))
     d = next((x for x in prefs if x.get("id") in (r["id"], r.get("src"))), None)
-    return bool(d and doors.makers_scale(d, prefs, bases))
+    return bool(d and doors.at_makers_seat(d, prefs, bases))
 
 
 def baseline(place_id: str, places: Path | None = None) -> int:

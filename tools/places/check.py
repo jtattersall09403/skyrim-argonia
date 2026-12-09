@@ -2310,7 +2310,7 @@ def asset_resolver(shared: dict):
 
 
 def _makers_door(ctx, rid: str, src: str | None = None) -> bool:
-    """Whether the place's door `rid` is its maker's leaf at its maker's scale (draft/doors.py makers_scale)."""
+    """Whether the place's door `rid` is its building's source door at its source seat (draft/doors.py at_makers_seat)."""
     from tools.places.draft import doors as D
     pid = ctx.get("place_id")
     if not pid:
@@ -2325,7 +2325,7 @@ def _makers_door(ctx, rid: str, src: str | None = None) -> bool:
             # a carried room's rows are composed under their source ids
             d = next((r for r in refs if r.get("id") == rid or (src and r.get("id") == src)), None)
             if d is not None:
-                memo[rid] = D.makers_scale(d, refs, bases)
+                memo[rid] = D.at_makers_seat(d, refs, bases)
                 break
         else:
             memo[rid] = False
@@ -2333,7 +2333,8 @@ def _makers_door(ctx, rid: str, src: str | None = None) -> bool:
 
 
 def _entrance_seated(ctx, rid: str) -> bool:
-    """Whether the place's outside door `rid` is its maker's leaf on its entrance's back wall (doors.entrance_seat)."""
+    """Whether the place's outside door `rid` is its building's source door at its source seat (doors.at_makers_seat):
+    a foot its maker buries stays buried."""
     from tools.places.draft import doors as D
     pid = ctx.get("place_id")
     if not pid:
@@ -2344,7 +2345,7 @@ def _entrance_seated(ctx, rid: str) -> bool:
     refs, bases, _ = memo["exterior"]
     if rid not in memo:
         d = next((r for r in refs if r.get("id") == rid), None)
-        memo[rid] = d is not None and D.entrance_seat(d, refs, bases) is not None
+        memo[rid] = d is not None and D.at_makers_seat(d, refs, bases)
     return memo[rid]
 
 

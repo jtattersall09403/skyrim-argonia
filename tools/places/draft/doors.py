@@ -611,7 +611,6 @@ def _pairs(bundles: Path | None = None) -> dict:
     return out
 
 
-
 BMV = ("Black Marsh.esm", "Black Marsh North.esp", "Valenwood.esp")
 
 
@@ -737,7 +736,6 @@ def source_scales(base: str | None, bundles: Path | None = None) -> set:
 # more than one: Black Marsh's mud dwelling entrance holds its Nordic ruin door ten times and Solitude's house door
 # seven; the owner chose Solitude's (2026-12-08).
 MAKER_CHOICE = {"Black Marsh.esm:1CE8D6": "Skyrim.esm:0453D8"}
-
 
 
 def frame_of(door: dict, refs: list[dict], bases: dict) -> dict | None:
@@ -1247,89 +1245,278 @@ def paired_with(d: dict, refs: list[dict], bases: dict) -> str | None:
 
 def faults(refs: list[dict], bases: dict, ground=None, bundles: Path | None = None, space: str = "exterior",
            frames: bool = True) -> list[str]:
-    """Every door of one space against the recipe (place-doors): each leaf against a person, its building and its
-    opening, and each frame its sources fill standing empty."""
+    """The one door rule (place-doors; owner, 2026-12-09: doors as designed): every door is its building's source door,
+    the same base at the same scale, place and turn against its building as its source placement set it, or, where
+    that placement left the building closed, as one of its maker's own placements of the same building model sets it;
+    and no building its maker made with a door stands closed. What makes a door work (its pair, its arrival, its
+    lock and its link to the walking mesh) is checked apart; no fit of ours against the opening is judged."""
     bases = with_catalogue(refs, bases)
     out = []
-    from tools.places.look import piecekeep   # in the draft check, each door's lines kept by exactly what it read
     for d in doors_of(refs):
-        k = piecekeep.door_key(d, refs, bases, ground if space == "exterior" else None, bundles, space) \
-            if piecekeep.ON[0] else None
-        kept = piecekeep.door_get(k) if k else None
-        if kept is not None:
-            out += kept
-            continue
-        mine = []
-        got = read(d, refs, bases, ground if space == "exterior" else None, bundles, space)
-        if got is not None:
+        f = seat_fault(d, refs, bases, bundles)
+        if f:
             name = (bases.get(d.get("base")) or {}).get("edid") or d.get("base")
             to = (d.get("door") or {}).get("to_space") or "-"
-            for f in got["findings"]:
-                mine.append(f"door {d['id']} ({name} in {space} to {to}): {f}")
-            mk = maker_fault(d, refs, bases, bundles)
-            if mk and copies_seat(d, refs, bases) is not None:
-                mk = None       # held as its building's other copies hold it: the known-good copy is the maker's seat
-            if mk and makers_leaf_narrow(d, refs, bases):
-                mk = None       # the maker's leaf leaves its opening open at the sides: a leaf that fills it is right
-            if mk is None and makers_seat(d, refs, bases, bundles):
-                # headroom alone on a maker's door at its maker's seat is the walk's to judge, never work before it
-                mine = [f for f in mine if ": headroom " not in f]
-            if mk is None and entrance_seat(d, refs, bases) is not None:
-                # a maker's leaf on its entrance's back wall is read against the inner arch it fills: its head over
-                # the outer arch or eave in front is the entrance's own shape, and the ground brought to the
-                # entrance's foot over the leaf's foot (Black Marsh buries it 50 to 90) is its maker's seat
-                mine = [f for f in mine if not re.search(r": (head \d+ above the eave|ground in its opening|no standing "
-                                                         r"room|sunk: |door \d+ tall )", f)]
-            if mk:
-                mine.append(f"door {d['id']} ({name} in {space} to {to}): {mk}")
-        if k:
-            piecekeep.door_put(k, mine)
-        out += mine
-    out = model_shared(out, refs, bases)
+            out.append(f"door {d['id']} ({name} in {space} to {to}): {f}")
+    out += closed_buildings(refs, bases, space, bundles)
     if frames:
         out += empty_frames(refs, bases, space)
-    out += odd_seats(refs, bases)
     return out
 
 
-MODEL_SHARED = 0.5         # a reading half or more of a building model's copies show is the model's shape
-
-
-def model_shared(found: list[str], refs: list[dict], bases: dict) -> list[str]:
-    """A reading of a leaf's outline (crossing its frame, smaller than its opening, in thin air) that most copies of
-    its building model show alike is the model's own shape as the game draws it (the dome tower entrance's house door,
-    seen right in the game, reads crossing 36 at its sides in every copy): only an odd one out is a finding."""
-    kinds = ("crosses", "smaller", "in")
-    groups: dict = {}
-    for s_ in building_seats(refs, bases):
-        groups.setdefault(s_["key"], []).append(s_["door"]["id"])
-    by_door = {}
-    for key, ids in groups.items():
-        if len(ids) >= SEAT_MIN_COPIES:
-            for i in ids:
-                by_door[i] = ids
-    def kind_of(f):
-        tail = f.split("): ", 1)[1] if "): " in f else f
-        return tail.split()[0]
-    has: dict = {}
-    for f in found:
-        m = re.match(r"door (\S+) ", f)
-        if m:
-            has.setdefault((m.group(1), kind_of(f)), True)
+def closed_buildings(refs: list[dict], bases: dict, space: str = "exterior", bundles: Path | None = None) -> list[str]:
+    """Every carried building whose source placement hung a door in it and has nothing at that door's seat: closed
+    and unenterable. A door whose room was not carried stays shut: its maker's non-load twin, or the maker's static of
+    the leaf, at its seat, never taken out."""
+    withdoor = {p["frame"]: p for v in maker_placements(bundles).values() for p in v}
+    held = {id(b) for b in (door_building(d, refs, bases) for d in doors_of(refs)) if b is not None}
     out = []
-    for f in found:
-        m = re.match(r"door (\S+) ", f)
-        k = kind_of(f)
-        ids = by_door.get(m.group(1)) if m else None
-        if ids and k in kinds and sum(1 for i in ids if (i, k) in has) >= MODEL_SHARED * len(ids):
-            continue
-        out.append(f)
+    for r in refs:
+        if r.get("kind") in BUILT and not r.get("removed") and r.get("pos") and r.get("src") in withdoor \
+                and id(r) not in held:
+            p = withdoor[r["src"]]
+            from tools.places import xform
+            at = np.asarray(r["pos"]) + np.asarray(xform.rotation(r.get("rot") or [0, 0, 0]), float) @ (
+                np.asarray(p["rel"]) * float(r.get("scale") or 1.0))
+            if any(x is not r and x.get("pos") and not x.get("removed")
+                   and float(np.linalg.norm(np.subtract(x["pos"], at))) <= SEAT_POS for x in refs):
+                continue    # its maker's leaf, or the maker's static of it, stands at its seat
+            name = (bases.get(r.get("base")) or {}).get("edid") or r.get("base")
+            out.append(f"building {r['id']} ({name} in {space}): closed: its source placement hangs {p['leaf']} in it "
+                       f"and no door stands in it here: carry that door at its source seat (barred where its room is "
+                       f"not carried)")
     return out
+
+
+SEAT_POS = 4.0      # a door this near its source seat, in its building's units
+SEAT_TURN = 0.02    # turned this near it (radians)
+SEAT_SCALE = 0.02   # at this near its source scale ratio
+
+
+def maker_placements(bundles: Path | None = None) -> dict:
+    """{building model path: [placement]} for every source placement of a building with its door: the door's base and
+    its place, turn and scale ratio in the building's own axes, the source refs named (`frame`, `leaf`)."""
+    from tools.places import xform
+    if _PLACEMENTS.get(bundles) is not None:
+        return _PLACEMENTS[bundles]
+    out: dict = {}
+    for _, lst in pairs(bundles).items():
+        for p in lst:
+            for fs, ls in p["srcs"].items():
+                hit = _built_index(bundles).get(fs)
+                if not hit:
+                    continue
+                sr, sb, _ = _source_space(*hit, bundles)
+                f = next((r for r in sr if r.get("id") == fs), None)
+                d = next((r for r in sr if r.get("id") == ls), None)
+                if not f or not d:
+                    continue
+                R = np.asarray(xform.rotation(f.get("rot") or [0, 0, 0]), float)
+                sc = float(f.get("scale") or 1.0)
+                model = str((sb.get(f.get("base")) or {}).get("model") or "").lower()
+                out.setdefault(model, []).append({
+                    "frame": fs, "leaf": ls, "base": d.get("base"),
+                    "rel": (R.T @ np.subtract(d["pos"], f["pos"]) / sc).tolist(),
+                    "turn": float((d.get("rot") or [0, 0, 0])[2]) - float((f.get("rot") or [0, 0, 0])[2]),
+                    "ratio": float(d.get("scale") or 1.0) / sc})
+    _PLACEMENTS[bundles] = out
+    return out
+
+
+_PLACEMENTS: dict = {}
+
+
+def door_building(d: dict, refs: list[dict], bases: dict) -> dict | None:
+    """The piece whose opening the leaf stands in: a piece sharing the door's origin (a kit's snap), else of the frame
+    and entrance pieces within ENTRANCE_REACH, the one
+    whose real triangles stand on both sides of the leaf across its width at its middle height, nearest first; None
+    where none does."""
+    for r in refs:     # a kit's door and frame share one origin (Skyrim's cages and jail doors, Baan Malur's SOMR frames)
+        if r is not d and r.get("pos") and r.get("kind") in BUILT and not r.get("removed") \
+                and float(np.linalg.norm(np.subtract(r["pos"], d["pos"]))) < 0.5:
+            return r
+    D = _pose_pts(d, bases.get(d.get("base")) or {})
+    if D is None:
+        return None
+    P = D[0]
+    c = P.mean(0)
+    span = P[:, :2] - c[:2]
+    w, v = np.linalg.eigh(np.cov(span.T)) if len(P) > 2 else (None, None)
+    across = v[:, -1] if v is not None else np.array([1.0, 0.0])
+    zlo, zhi = float(P[:, 2].min()), float(P[:, 2].max())
+    mid = (zlo + zhi) / 2
+    half = float(np.abs(span @ across).max())
+    found = []
+    for r in refs:
+        if r is d or not r.get("pos") or r.get("kind") not in BUILT or r.get("removed"):
+            continue
+        b = bases.get(r.get("base")) or {}
+        if not FRAME_RE.search(f"{b.get('edid') or ''} {b.get('model') or ''}"):
+            continue
+        dist = float(np.hypot(r["pos"][0] - c[0], r["pos"][1] - c[1]))
+        if dist > ENTRANCE_REACH:
+            continue
+        g = _pose_pts(r, b)
+        if g is None or not len(g[0]):
+            continue
+        F = g[0]
+        band = np.abs(F[:, 2] - mid) < (zhi - zlo) / 4
+        a = (F[band, :2] - c[:2]) @ across
+        if (a < -half * 0.6).any() and (a > half * 0.6).any():
+            found.append((dist, r))
+    if found:
+        return min(found, key=lambda t: t[0])[1]
+    return paired_building(d, refs, bases)
+
+
+PAIRED_REACH = 2500.0   # a building this near a door, whose maker hangs this door on it at this seat, is its building
+
+
+def paired_building(d: dict, refs: list[dict], bases: dict, bundles: Path | None = None) -> dict | None:
+    """A building with no frame round the leaf (a longhouse, a temple whose door stands at its stair's foot) whose
+    maker hangs this very door on it at this very seat in one of its placements; None where none does."""
+    places = door_placements(str(d.get("base")), bundles)
+    near = sorted((r for r in refs if r is not d and r.get("pos") and r.get("kind") in BUILT and not r.get("removed")),
+                  key=lambda r: float(np.linalg.norm(np.subtract(r["pos"], d["pos"]))))
+    for r in near:
+        if float(np.linalg.norm(np.subtract(r["pos"], d["pos"]))) > PAIRED_REACH:
+            break
+        pool = places.get(str((bases.get(r.get("base")) or {}).get("model") or "").lower())
+        if pool and _matches(d, r, pool):
+            return r
+    return None
+
+
+def door_placements(base: str, bundles: Path | None = None) -> dict:
+    """{building model: [placement]} for every source placement of a load door of this base: each built piece within
+    PAIRED_REACH of it in its source space, with the door's place, turn and scale ratio in that piece's axes."""
+    from tools.places.draft import io
+    if base in _DOOR_PLACEMENTS:
+        return _DOOR_PLACEMENTS[base]
+    out: dict = {}
+    root = bundles or io.BUNDLES
+    for bdir in sorted(root.iterdir()) if root.exists() else []:
+        if not bdir.name.startswith("src."):
+            continue
+        try:
+            b = io.load(bdir.name, root)
+        except Exception:  # noqa: BLE001 - an unreadable bundle holds no placement
+            continue
+        sps = [b.exterior] if b.exterior is not None else []
+        sps += list(b.spaces.values()) if isinstance(b.spaces, dict) else []
+        for sp in sps:
+            doors_here = [r for r in sp.refs if r.get("base") == base and r.get("door") and r.get("pos")]
+            for d in doors_here:
+                for r in sp.refs:
+                    if r is d or r.get("kind") not in BUILT or not r.get("pos") \
+                            or float(np.linalg.norm(np.subtract(r["pos"], d["pos"]))) > PAIRED_REACH:
+                        continue
+                    rel, turn, ratio = _rel(d, r)
+                    model = str((b.bases.get(r.get("base")) or {}).get("model") or "").lower()
+                    out.setdefault(model, []).append({"frame": r["id"], "leaf": d["id"], "base": base,
+                                                      "rel": rel.tolist(), "turn": turn, "ratio": ratio})
+    _DOOR_PLACEMENTS[base] = out
+    return out
+
+
+_DOOR_PLACEMENTS: dict = {}
+
+
+def _rel(d: dict, b: dict) -> tuple:
+    """The door's place, turn and scale ratio in its building's own axes."""
+    from tools.places import xform
+    R = np.asarray(xform.rotation(b.get("rot") or [0, 0, 0]), float)
+    sc = float(b.get("scale") or 1.0)
+    return (R.T @ np.subtract(d["pos"], b["pos"]) / sc,
+            float((d.get("rot") or [0, 0, 0])[2]) - float((b.get("rot") or [0, 0, 0])[2]),
+            float(d.get("scale") or 1.0) / sc)
+
+
+def _matches(d: dict, b: dict, pool: list[dict]) -> dict | None:
+    """The placement of `pool` this door matches against building `b`, within SEAT_POS, SEAT_TURN and SEAT_SCALE."""
+    rel, turn, ratio = _rel(d, b)
+    for p in pool:
+        if p["base"] == d.get("base") and np.abs(rel - np.asarray(p["rel"])).max() <= SEAT_POS \
+                and abs((turn - p["turn"] + np.pi) % (2 * np.pi) - np.pi) <= SEAT_TURN \
+                and abs(ratio - p["ratio"]) <= SEAT_SCALE:
+            return p
+    return None
+
+
+def source_pair(d: dict, b: dict, bundles: Path | None = None) -> dict | None:
+    """The door and its building as their own source rows stand together in one source space, in the building's
+    axes; None where either has no source row or they stand in different spaces."""
+    from tools.places import xform
+    hd, hb = _src_index(bundles).get(d.get("src") or ""), _built_index(bundles).get(b.get("src") or "")
+    if not hd or not hb or tuple(hd) != tuple(hb):
+        return None
+    sr = _source_space(*hd, bundles)[0]
+    sd = next((r for r in sr if r.get("id") == d["src"]), None)
+    sf = next((r for r in sr if r.get("id") == b["src"]), None)
+    if not sd or not sf:
+        return None
+    R = np.asarray(xform.rotation(sf.get("rot") or [0, 0, 0]), float)
+    sc = float(sf.get("scale") or 1.0)
+    return {"frame": sf["id"], "leaf": sd["id"], "base": sd.get("base"),
+            "rel": (R.T @ np.subtract(sd["pos"], sf["pos"]) / sc).tolist(),
+            "turn": float((sd.get("rot") or [0, 0, 0])[2]) - float((sf.get("rot") or [0, 0, 0])[2]),
+            "ratio": float(sd.get("scale") or 1.0) / sc}
+
+
+def at_makers_seat(d: dict, refs: list[dict], bases: dict, bundles: Path | None = None) -> bool:
+    """Whether a door stands in a building of its maker's at its maker's seat (no seat fault, a building found or
+    its own source row), so its scale and a foot its maker buries are its maker's."""
+    bases = with_catalogue(refs, bases)
+    if seat_fault(d, refs, bases, bundles) is not None:
+        return False
+    return door_building(d, refs, bases) is not None or bool(d.get("src"))
+
+
+def seat_fault(d: dict, refs: list[dict], bases: dict, bundles: Path | None = None) -> str | None:
+    """Whether a door is its building's source door at its source seat: its own source placement where the building's
+    source had a door, else one of its maker's placements of the building's model; a door carried with no frame or
+    entrance of its maker's (a room's own door, a gate) keeps its own source row's base and scale."""
+    b = door_building(d, refs, bases)
+    if b is not None and not b.get("src") and d.get("src"):
+        b = None          # a carried door is held to its own source row, never to a piece of ours set around it
+    if b is None and not d.get("src"):
+        if HATCH_RE.search(f"{(bases.get(d.get('base')) or {}).get('edid') or ''} "
+                           f"{(bases.get(d.get('base')) or {}).get('model') or ''}"):
+            return None   # a hatch lies in a floor as its maker lays it, a whole door with no building round it
+        return "a door of ours in no building of its maker's: carry the building it was made for, or hang it as a maker hangs it"
+    if b is None:
+        own = own_leaf(d, bundles) if d.get("src") else None
+        def mdl(k):   # the same leaf made shut where its room was not carried (its maker's non-load twin) is itself
+            b = bases.get(k) or {}
+            return (str(b.get("model") or k).lower().replace("load", ""), re.sub(r"(?i)load", "", str(b.get("edid") or k)))
+        same = lambda a, c: mdl(a)[0] == mdl(c)[0] or mdl(a)[1] == mdl(c)[1]
+        if own and (not same(own["base"], d.get("base")) or abs(own["scale"] - float(d.get("scale") or 1.0)) > SEAT_SCALE):
+            name = (bases.get(own["base"]) or {}).get("edid") or own["base"]
+            return f"not its source door: its source row holds {name} at scale {own['scale']}"
+        return None
+    model = str((bases.get(b.get("base")) or {}).get("model") or "").lower()
+    rel, turn, ratio = _rel(d, b)
+    pair = source_pair(d, b, bundles)
+    places = ([pair] if pair else []) + maker_placements(bundles).get(model, [])
+    if not places:
+        return None       # a building model its makers never hang a door on is no building of a door
+    own = [pair] if pair else [p for p in places if p["frame"] == b.get("src")]
+    pool = own or places
+    if _matches(d, b, pool):
+        return None
+    best = min(pool, key=lambda p: float(np.linalg.norm(rel - np.asarray(p["rel"]))))
+    name = (bases.get(best["base"]) or {}).get("edid") or best["base"]
+    whose = "its building's source placement" if own else "any of its maker's placements of this building"
+    return (f"not as {whose} sets it: {best['frame']} holds {name} at {np.round(best['rel'], 1).tolist()}, turned "
+            f"{best['turn']:.3f}, ratio {best['ratio']:.3f}; this door is "
+            f"{(bases.get(d.get('base')) or {}).get('edid') or d.get('base')} at {np.round(rel, 1).tolist()}, turned "
+            f"{turn:.3f}, ratio {ratio:.3f} (restoredoor)")
+
+
 
 
 SEAT_ODD = 24.0          # a leaf this far (in its building's own units) from where its building's other copies hold it
 SEAT_ODD_RATIO = 0.08    # or at a scale ratio to its building this far from theirs, as a share of theirs
-SEAT_ODD_TURN = 0.3      # or turned this far from them (radians, either way round; the Singing House, seen right, is 0.24 off)
 SEAT_MIN_COPIES = 3      # a building model held by this many doors of one leaf has a seat to compare with
 
 
@@ -1353,38 +1540,6 @@ def building_seats(refs: list[dict], bases: dict) -> list[dict]:
         turn = (float((d.get("rot") or [0, 0, 0])[2]) - float((e.get("rot") or [0, 0, 0])[2])) % (2 * np.pi)
         out.append({"door": d, "piece": e, "key": (e.get("base"), d.get("base")), "rel": rel, "turn": turn,
                     "ratio": float(d.get("scale") or 1.0) / sc})
-    return out
-
-
-def odd_seats(refs: list[dict], bases: dict) -> list[str]:
-    """A building model's copies hold its door the same way: a leaf whose seat in its building differs from where the
-    building's other copies hold the same leaf (their median) is the odd one out. Its cure is the seat of a copy seen
-    right, exactly (place-doors, A wrong door)."""
-    seats = building_seats(refs, bases)
-    groups: dict = {}
-    for s_ in seats:
-        groups.setdefault(s_["key"], []).append(s_)
-    out = []
-    for key, g in groups.items():
-        if len(g) < SEAT_MIN_COPIES:
-            continue
-        med = np.median(np.array([s_["rel"] for s_ in g]), axis=0)
-        mratio = float(np.median([s_["ratio"] for s_ in g]))
-        # a leaf turned half round faces the same way through its opening: turns are compared over half a turn
-        mturn = float(np.angle(np.mean([np.exp(2j * s_["turn"]) for s_ in g]))) / 2.0
-        for s_ in g:
-            if shipped(s_["door"]):
-                continue        # carried as its own source set it: its maker's own copy
-            off = np.abs(s_["rel"] - med)
-            dturn = abs((s_["turn"] - mturn + np.pi / 2) % np.pi - np.pi / 2)
-            if off.max() > SEAT_ODD or abs(s_["ratio"] / mratio - 1.0) > SEAT_ODD_RATIO or dturn > SEAT_ODD_TURN:
-                d, e = s_["door"], s_["piece"]
-                name = (bases.get(d.get("base")) or {}).get("edid") or d.get("base")
-                pname = (bases.get(e.get("base")) or {}).get("edid") or e.get("base")
-                out.append(f"door {d['id']} ({name} in exterior to {(d.get('door') or {}).get('to_space') or '-'}): "
-                           f"odd seat in its {pname}: {', '.join(f'{v:.0f}' for v in s_['rel'] - med)} off, ratio "
-                           f"{s_['ratio']:.3f} against {mratio:.3f}, turned {dturn:.2f} from the {len(g)} copies' seat "
-                           f"(limit {SEAT_ODD:.0f}, {SEAT_ODD_RATIO}, {SEAT_ODD_TURN})")
     return out
 
 
@@ -1451,49 +1606,6 @@ def copies_seat(d: dict, refs: list[dict], bases: dict) -> dict | None:
     if np.abs(mine["rel"] - med).max() <= SEAT_ODD and abs(mine["ratio"] / mratio - 1.0) <= SEAT_ODD_RATIO:
         return mine["piece"]
     return None
-
-
-def makers_leaf_narrow(d: dict, refs: list[dict], bases: dict) -> bool:
-    """Whether the leaf its maker sets in this door's frame, where the maker sets it, stands narrower than the opening
-    by more than NARROW_MAX (King of the Murkmire's mud hut door in its round doorway, 28 narrower): a leaf of the same
-    kind that fills the opening is then the door's own, not a swap."""
-    fr = frame_of(d, refs, bases)
-    sl = source_leaf(fr) if fr else None
-    if sl is None or sl["base"] == d.get("base"):
-        return False
-    cand = dict(d, base=sl["base"], pos=list(sl["pos"]), rot=list(sl["rot"]), scale=sl["scale"])
-    b = with_catalogue([cand], bases)
-    m = measure(cand, [cand] + [r for r in refs if r is not d], b)
-    return bool(m and m.get("open_w") and m["open_w"] - m["width"] > NARROW_MAX)
-
-
-def makers_seat(d: dict, refs: list[dict], bases: dict, bundles: Path | None = None) -> bool:
-    """Whether a leaf stands where its maker set it: carried as its source set it, or in a frame its maker fills, at
-    the maker's pose (maker_fault finds nothing there)."""
-    if shipped(d, bundles):
-        return True
-    fr = frame_of(d, refs, bases)
-    return (fr is not None and source_leaf(fr) is not None) or entrance_seat(d, refs, bases) is not None
-
-
-def maker_fault(d: dict, refs: list[dict], bases: dict, bundles: Path | None = None) -> str | None:
-    """A building's door is the leaf its maker set in its frame, at the maker's place, turn and scale (place-doors):
-    a frame whose sources set a leaf in it, holding another leaf or the same one elsewhere, is a fault. A leaf carried
-    as its own source set it is its maker's and passes."""
-    if shipped(d, bundles):
-        return None
-    fr = frame_of(d, refs, bases)
-    sl = source_leaf(fr) if fr else None
-    if sl is None:
-        return None
-    dyaw = abs((float(sl["rot"][2]) - float((d.get("rot") or [0, 0, 0])[2]) + np.pi) % (2 * np.pi) - np.pi)
-    off = float(np.linalg.norm(np.subtract(sl["pos"], d["pos"])))
-    if sl["base"] == d.get("base") and off <= PAIR_POSE and dyaw <= 0.035 \
-            and abs(sl["scale"] - float(d.get("scale") or 1)) <= 0.03:
-        return None
-    name = (bases.get(sl["base"]) or {}).get("edid") or sl["base"]
-    return (f"not its maker's leaf: its frame {fr['id']} holds {name} at scale {sl['scale']} as its maker set it "
-            f"({sl['why']}); restoredoor")
 
 
 THROUGH_STEPS = (16.0, 48.0, 96.0)   # an empty frame's way through is read at these distances past each face
@@ -2274,7 +2386,6 @@ def main(argv=None) -> int:
         bad += len(fail)
         print(f"{pid}: {len(fail)} failing, {len(held)} owed to open fault rows", file=sys.stderr)
     return 1 if bad else 0
-
 
 
 # ---------- re-seating the doors of a changed surround ----------

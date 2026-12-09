@@ -1069,38 +1069,6 @@
      "SeekhatEldersHut"
     ],
     "why": "the record promises a guest's sleeping mat in the elders' hut (gives: free-bed x1, a mat in the elders' hut): the mat jal-veesa.LOOK112PLACE is that promise, a traveller's place beside the elders' own bed,, put back as promised in 7e94f9378"
-   },
-   {
-    "check": "doorfit",
-    "ids": [
-     "jal-veesa.7HQCY9YE4PXCX64BKS5TS8JQ33"
-    ],
-    "why": "looked at from where a player comes to it: the smithy hut door stands on its deck at the deck's height, its doorway's foot on the deck, nothing to climb",
-    "still": "/home/ubuntu/.argonia/state/accepted-stills/jal-veesa/ba4f90b84e64bb13.png"
-   },
-   {
-    "check": "doorfit",
-    "ids": [
-     "jal-veesa.KW6A8AR0SAXCJJA8DSTMEXNKQQ"
-    ],
-    "why": "looked at from its porch at eye height: the bunkhouse door fills its plank doorway between the frame's posts; the 128 is read across the posts",
-    "still": "/home/ubuntu/.argonia/state/accepted-stills/jal-veesa/c1d587022ec34194.png"
-   },
-   {
-    "check": "doorfit",
-    "ids": [
-     "jal-veesa.MFSTZXD2ETFP05RGHR25KX19F5"
-    ],
-    "why": "looked at from its porch at eye height: the dockmaster's door stands on the porch deck, the doorway's foot on it, nothing to climb",
-    "still": "/home/ubuntu/.argonia/state/accepted-stills/jal-veesa/a119812881a739a2.png"
-   },
-   {
-    "check": "doorfit",
-    "ids": [
-     "jal-veesa.QQ1RHE1BDVM3N6G97XP7DFY90J"
-    ],
-    "why": "looked at from the street at eye height: the general store door fills its plank doorway between the frame's posts and stands on the porch deck; the 173 is read across the posts and the 18 against the ground under the deck",
-    "still": "/home/ubuntu/.argonia/state/accepted-stills/jal-veesa/4661f9b9a4390468.png"
    }
   ],
   "sap": {

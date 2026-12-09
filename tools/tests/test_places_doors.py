@@ -111,78 +111,7 @@ def test_a_low_porch_roof_on_the_way_in_is_under_a_person():
     assert any(f.startswith("headroom 9") for f in doors.findings(m))
 
 
-def test_a_door_hidden_at_a_fifth_of_its_size_is_no_door_for_a_person():
-    """A door left at scale 0.2 (Helstrom): 36 units tall."""
-    refs = place()
-    refs[0]["scale"] = 0.2
-    assert "tall for a person" in found(refs)
-
-
 # ---------- the leaf against its opening (outline): the owner's cases ----------
-
-def test_a_square_leaf_in_a_round_arch_crosses_it_at_its_head_corners():
-    """(A) Helstrom film 0:44: a square-cornered plank leaf in a round timber arch, its top corners through the arch."""
-    refs = [door(), dict(piece("a1", "arch", "building"), pos=[50, 0, 0]), piece("f1", "floor")]
-    refs[1]["base"] = "arch_off"     # the arch's origin at its middle, as a kit's arch has it: no shared origin
-    got = found(refs)
-    assert "crosses its frame" in got and "head corner" in got, got
-    refs[0]["base"] = "round"                          # cured: the leaf made for a round arch
-    assert found(refs) == ""
-
-
-def test_a_round_leaf_in_a_square_opening_leaves_its_corners_open():
-    """(B) Helstrom film 0:43, F029: a round-topped leaf in a square recess, the recess showing above and beside."""
-    refs = [door("round"), piece("h1", "square", "building"), piece("f1", "floor")]
-    got = found(refs)
-    assert "smaller than its opening" in got and "head corner" in got, got
-
-
-def test_a_leaf_standing_forward_of_its_wall_is_proud():
-    """(B) the leaf's foot forward of the wall with a dark strip under it; a door forward of its wall."""
-    refs = [door(pos=(0, -44, 0)), piece("h1", "house", "building"), piece("f1", "floor")]
-    assert "proud of its wall" in found(refs)
-
-
-def test_a_leaf_far_smaller_than_its_arch_shows_open_air_round_it():
-    """(C) Helstrom film 1:15: a round-topped leaf in a much larger arch, open round its sides and top."""
-    refs = [door("round", pos=(30, 0, 0)), piece("a1", "bigarch", "building"), piece("f1", "floor")]
-    got = found(refs)
-    assert "smaller than its opening" in got, got
-
-
-def test_a_leaf_narrower_than_its_frame_shows_gaps_at_its_sides():
-    """A door narrower than its frame (MudHutLDoor02 98 wide in a 135 doorway)."""
-    refs = [door("narrow"), piece("h1", "house", "building"), piece("f1", "floor")]
-    got = found(refs)
-    assert "smaller than its opening" in got and "side" in got, got
-
-
-def test_an_inner_door_wider_than_its_lintel_crosses_it_and_is_read_inside_a_room():
-    """(D) inside the Stew Pot: a leaf wider than its opening under a lintel; the inside end of a pair is read the same."""
-    refs = [door("wide"), piece("h1", "house", "building"), piece("f1", "floor")]
-    got = found(refs, space="StewPot")
-    assert "crosses its frame" in got and "in StewPot" in got, got
-
-
-def test_a_door_in_thin_air_has_no_wall_round_it():
-    """Jal-Veesa, the owner in his game (F025): doors standing in thin air, in no wall or frame."""
-    refs = [door(), piece("f1", "floor")]
-    assert "in thin air" in found(refs)
-
-
-def test_ground_across_a_doorway_and_a_rock_before_it_are_faults():
-    """(E) Helstrom film 1:01: a doorway half buried sideways in a hillock; a door with no standing room before it."""
-    from tools.places.seat import Ground
-    cells = {c: [0.0] * (33 * 33) for c in ((0, 0), (-1, 0), (0, -1), (-1, -1))}
-    for c in ((0, 0), (0, -1)):        # a bank over the cells' west columns, x 0 to 32: across the leaf's left third
-        for row in range(33):
-            for col in range(0, 2):
-                cells[c][row * 33 + col] = 80.0
-    refs = [door(), piece("h1", "house", "building")]
-    got = found(refs, Ground(cells, {}))
-    assert "ground in its opening" in got, got
-    refs = [door(), piece("h1", "house", "building"), piece("f1", "floor"), piece("r1", "rock")]
-    assert "no standing room" in found(refs)
 
 
 def test_a_source_leaf_as_it_ships_is_never_ours_to_cure(monkeypatch):
@@ -625,36 +554,6 @@ def test_a_tower_entrances_own_door_on_its_back_wall_is_its_makers_leaf(monkeypa
     assert doors.own_door_of_frame({"id": "f", "base": "arch", "src": "S:F", "pos": [0, 0, 0], "rot": [0, 0, 0]}) is None
 
 
-def test_a_kept_door_reading_is_the_fresh_one_and_a_changed_neighbour_or_ground_reads_it_again(tmp_path, monkeypatch):
-    """A door's lines are kept by exactly what its reading can read (look/piecekeep.door_key): the same lines warm and
-    cold; a rock set before it, or ground raised across its doorway, reads it again."""
-    from tools.places import shape
-    from tools.places.look import piecekeep
-    from tools.places.seat import Ground
-    monkeypatch.setenv("ARGONIA_DRAFT_PIECES", str(tmp_path))
-    monkeypatch.delenv("ARGONIA_DRAFT_NOCACHE", raising=False)
-    monkeypatch.setattr(piecekeep, "_MK", {})
-    monkeypatch.setattr(piecekeep, "_BUNDLES", {})
-    monkeypatch.setattr(shape, "_index_key", lambda mk: "k-" + mk.replace("/", "_"))
-    flat = Ground({c: [0.0] * (33 * 33) for c in ((0, 0), (-1, 0), (0, -1), (-1, -1))}, {})
-    refs = [door(), piece("h1", "house", "building"), piece("f1", "floor")]
-
-    def both(rs, G):
-        whole = found(rs, G)
-        with piecekeep.kept():
-            cold, warm = found(rs, G), found(rs, G)
-        assert whole == cold == warm
-        return whole
-
-    assert both(refs, flat) == ""
-    assert list(tmp_path.rglob("door/*/*.json"))
-    assert "no standing room" in both(refs + [piece("r1", "rock")], flat)
-    bank = Ground({c: [0.0] * (33 * 33) for c in ((0, 0), (-1, 0), (0, -1), (-1, -1))}, {})
-    for c in ((0, 0), (0, -1)):
-        for row_ in range(33):
-            for col in range(0, 2):
-                bank.cells[c][row_ * 33 + col] = 80.0
-    assert "ground in its opening" in both([door(), piece("h1", "house", "building")], bank)
 def test_a_makers_door_at_another_size_than_its_source_is_read_against_it_in_proportion():
     """Helstrom's tower doors are Black Marsh's at 0.785 of their source's size: the source's reading is scaled."""
     ours = {"height": 292.0, "headroom": 96.0}
@@ -840,45 +739,6 @@ def test_an_empty_frame_set_against_a_wall_is_no_doorway(monkeypatch):
     assert not doors.opens_through(frame, refs, BASES)
 
 
-def test_headroom_alone_at_the_makers_seat_is_left_for_the_walk(monkeypatch):
-    d = dict(door(), src="S:d")
-    monkeypatch.setattr(doors, "read", lambda *a, **k: {"findings": ["headroom 96 on the way in, under a person's 128 "
-                                                                     "(limit 101)", "sunk 80"]})
-    monkeypatch.setattr(doors, "maker_fault", lambda *a, **k: None)
-    monkeypatch.setattr(doors, "empty_frames", lambda *a, **k: [])
-    monkeypatch.setattr(doors, "with_catalogue", lambda refs, bases: bases)
-    from tools.places.look import piecekeep
-    monkeypatch.setattr(piecekeep, "ON", [False])
-    monkeypatch.setattr(doors, "makers_seat", lambda *a, **k: True)
-    got = doors.faults([d], BASES)
-    assert not any("headroom" in f for f in got) and any("sunk 80" in f for f in got)
-    monkeypatch.setattr(doors, "makers_seat", lambda *a, **k: False)
-    assert any("headroom" in f for f in doors.faults([d], BASES))
-
-
-def test_a_makers_leaf_on_its_entrances_back_wall_is_read_against_the_inner_arch(monkeypatch):
-    """Helstrom's Sap House: Solitude's house door where Black Marsh sets it, on the dome tower entrance's back wall;
-    its head stands over the outer arch in front, which hides it exactly as the maker built it."""
-    d = dict(door(), pos=[0.0, 0.0, 0.0], scale=1.5692)
-    ent = dict(piece("e1", "bigarch", "building"), pos=[0.0, -178.0, 0.0])
-    monkeypatch.setattr(doors, "source_leaf", lambda f, ps=None: {"base": "door", "pos": [0.0, 0.0, 0.0],
-                                                                  "rot": [0, 0, 0], "scale": 1.5692})
-    bases = {**BASES, "bigarch": {"model": "t/bigarch.nif", "edid": "ArgoniaMudDomeTowerEntrance"}}
-    assert doors.entrance_seat(d, [d, ent], bases) is ent
-    monkeypatch.setattr(doors, "read", lambda *a, **k: {"findings": ["head 292 above the eave 150 by 142 (limit 93)",
-                                                                     "sunk 80"]})
-    monkeypatch.setattr(doors, "maker_fault", lambda *a, **k: None)
-    monkeypatch.setattr(doors, "empty_frames", lambda *a, **k: [])
-    monkeypatch.setattr(doors, "with_catalogue", lambda refs, bases: bases)
-    from tools.places.look import piecekeep
-    monkeypatch.setattr(piecekeep, "ON", [False])
-    got = doors.faults([d, ent], bases)
-    assert not any("above the eave" in f for f in got) and any("sunk 80" in f for f in got)
-    moved = dict(d, pos=[40.0, 0.0, 0.0])          # off its maker's seat: the eave reading stands
-    assert doors.entrance_seat(moved, [moved, ent], bases) is None
-    assert any("above the eave" in f for f in doors.faults([moved, ent], bases))
-
-
 # ---------- what a player sees at a door, whoever set it so ----------
 
 class _Flat:
@@ -933,69 +793,6 @@ def test_a_leaf_hanging_over_our_ground_is_never_excused_as_the_sources(monkeypa
     assert doors.read(d, [d], BASES, None, space="Inside")["findings"] == []     # a room's floor is the source's
 
 
-def test_the_ground_over_a_makers_leaf_on_its_entrances_back_wall_is_its_seat(monkeypatch):
-    """Black Marsh buries its house door's foot 50 to 90 under the dwelling entrance's edge: with our ground brought to
-    that edge, the ground in its opening and before it is the maker's seat (Helstrom's Zeexa-Num hut, walk 11174)."""
-    d = door()
-    monkeypatch.setattr(doors, "read", lambda *a, **k: {"findings": [
-        "ground in its opening: the ground rises 48 up the leaf (across its foot)",
-        "no standing room before it: the ground rises 45 where one stands before it",
-        "sunk: its foot 48 under the floor it is entered from (limit 24)", "proud of its wall: its face 40 out"]})
-    monkeypatch.setattr(doors, "maker_fault", lambda *a, **k: None)
-    monkeypatch.setattr(doors, "makers_seat", lambda *a, **k: True)
-    monkeypatch.setattr(doors, "empty_frames", lambda *a, **k: [])
-    monkeypatch.setattr(doors, "with_catalogue", lambda refs, bases: bases)
-    from tools.places.look import piecekeep
-    monkeypatch.setattr(piecekeep, "ON", [False])
-    monkeypatch.setattr(doors, "entrance_seat", lambda *a, **k: {"id": "e1"})
-    got = doors.faults([d], BASES)
-    assert len(got) == 1 and "proud" in got[0]
-    monkeypatch.setattr(doors, "entrance_seat", lambda *a, **k: None)
-    assert len(doors.faults([d], BASES)) == 4
-
-
-def test_a_leaf_that_fills_an_opening_its_makers_leaf_leaves_open_is_the_doors_own(monkeypatch):
-    d = dict(door(), base="wide")
-    monkeypatch.setattr(doors, "frame_of", lambda *a, **k: {"id": "f1"})
-    monkeypatch.setattr(doors, "source_leaf", lambda f, ps=None: {"base": "narrow", "pos": [0, 0, 0], "rot": [0, 0, 0], "scale": 1.0})
-    monkeypatch.setattr(doors, "measure", lambda c, *a, **k: {"width": 106, "open_w": 135})
-    assert doors.makers_leaf_narrow(d, [d], BASES)
-    monkeypatch.setattr(doors, "measure", lambda c, *a, **k: {"width": 122, "open_w": 134})
-    assert not doors.makers_leaf_narrow(d, [d], BASES)
-
-
-def test_a_door_held_unlike_its_buildings_other_copies_is_the_odd_one_out(monkeypatch):
-    """Helstrom's dwelling double door stood 30 higher in its entrance than its building's other copies hold it, its top
-    in the arch; the copies' seat is the cure (owner, walk of 2026-12-09)."""
-    monkeypatch.setattr(doors, "shipped", lambda d, b=None: False)
-    bases = {**BASES, "ent": {"model": "t/ent.nif", "edid": "MudDwellingEntrance"}}
-    refs = []
-    for k in range(4):
-        x = 1000.0 * k
-        refs.append(dict(piece(f"e{k}", "ent", "building"), pos=[x, 0.0, 0.0]))
-        dz = 30.0 if k == 3 else 0.0
-        refs.append(dict(door(), id=f"d{k}", pos=[x - 10.0, 5.0, -120.0 + dz]))
-    got = doors.odd_seats(refs, bases)
-    assert len(got) == 1 and got[0].startswith("door d3") and "odd seat" in got[0]
-    refs[-1]["pos"][2] = -120.0
-    assert doors.odd_seats(refs, bases) == []
-
-
-def test_a_reading_most_copies_of_a_building_share_is_its_shape_and_a_door_held_like_them_is_at_its_seat(monkeypatch):
-    """The dome tower entrance's house door reads crossing 36 at its sides in every copy, and the game shows it right
-    in three of them (Helstrom's Sap House, Root Talk House, Singing House): only an odd one out is a finding."""
-    monkeypatch.setattr(doors, "shipped", lambda d, b=None: False)
-    bases = {**BASES, "ent": {"model": "t/ent.nif", "edid": "MudDomeTowerEntrance"}}
-    refs = []
-    for k in range(4):
-        refs.append(dict(piece(f"e{k}", "ent", "building"), pos=[1000.0 * k, 0.0, 0.0]))
-        refs.append(dict(door(), id=f"d{k}", pos=[1000.0 * k, -170.0, -150.0]))
-    found = [f"door d{k} (Door in exterior to Inside): crosses its frame: 36 in from the leaf's edge (side 27)"
-             for k in range(3)] + ["door d3 (Door in exterior to Inside): in thin air: no frame or wall round the leaf"]
-    assert doors.model_shared(found, refs, bases) == [found[-1]]
-    assert doors.copies_seat(refs[1], refs, bases) is refs[0]
-    refs[-1]["pos"] = [3000.0, -100.0, -150.0]
-    assert doors.copies_seat(refs[-1], refs, bases) is None
 def test_a_trapdoor_on_edge_or_under_the_floor_is_named(tmp_path, monkeypatch):
     import numpy as np
     from tools.places import surfaces
@@ -1051,3 +848,63 @@ def test_an_arrival_off_its_rooms_floor_or_in_its_wall_is_named(tmp_path):
         got = doors.arrivals_in_rooms("p", tmp_path, scene=lambda sp, sc=sc: sc)
         assert bool(got) is bad
     mp.undo()
+
+
+# ---------- the one door rule: each door its building's source door at its source seat ----------
+
+def _seat_world(monkeypatch, door_base="L", leaf_rel=(0.0, -20.0, 0.0), turn=0.0, ratio=1.0):
+    """A building B (carried, its source placement F hangs leaf L at (0, -20, 0)) and one door; the maker's placements
+    stubbed so only the rule is tested."""
+    bases = {"L": {"edid": "LeafA", "model": "leafa.nif"}, "K": {"edid": "LeafB", "model": "leafb.nif"},
+             "B": {"edid": "Hut", "model": "hut.nif"}, "H": {"edid": "FarmTrapdoor", "model": "trapdoor.nif"},
+             "LS": {"edid": "LeafAShut", "model": "leafa.nif"}}
+    b = {"id": "b", "base": "B", "kind": "building", "pos": [100.0, 100.0, 0.0], "rot": [0, 0, 0], "scale": 2.0, "src": "F"}
+    d = {"id": "d", "base": door_base, "kind": "door", "pos": [100.0 + 2 * leaf_rel[0], 100.0 + 2 * leaf_rel[1],
+                                                              2 * leaf_rel[2]],
+         "rot": [0, 0, turn], "scale": 2.0 * ratio, "door": {"to_space": "room"}}
+    place = {"frame": "F", "leaf": "FL", "base": "L", "rel": [0.0, -20.0, 0.0], "turn": 0.0, "ratio": 1.0}
+    monkeypatch.setattr(doors, "maker_placements", lambda bundles=None: {"hut.nif": [place]})
+    monkeypatch.setattr(doors, "source_pair", lambda d, b, bundles=None: None)
+    monkeypatch.setattr(doors, "door_building", lambda d, refs, bases: b if d.get("base") != "H" else None)
+    monkeypatch.setattr(doors, "own_leaf", lambda d, bundles=None: None)
+    return [b, d], bases
+
+
+def test_a_door_at_its_source_seat_is_right_and_a_swap_or_a_shift_or_a_rescale_is_not(monkeypatch):
+    refs, bases = _seat_world(monkeypatch)
+    assert doors.seat_fault(refs[1], refs, bases) is None
+    refs, bases = _seat_world(monkeypatch, door_base="K")
+    assert "not as its building's source placement sets it" in doors.seat_fault(refs[1], refs, bases)
+    refs, bases = _seat_world(monkeypatch, leaf_rel=(0.0, -26.0, 0.0))
+    assert doors.seat_fault(refs[1], refs, bases)
+    refs, bases = _seat_world(monkeypatch, ratio=1.1)
+    assert doors.seat_fault(refs[1], refs, bases)
+    refs, bases = _seat_world(monkeypatch, turn=0.1)
+    assert doors.seat_fault(refs[1], refs, bases)
+
+
+def test_a_door_of_ours_in_no_building_fails_and_a_hatch_in_a_floor_does_not(monkeypatch):
+    refs, bases = _seat_world(monkeypatch)
+    monkeypatch.setattr(doors, "door_building", lambda d, refs, bases: None)
+    assert "no building of its maker's" in doors.seat_fault(refs[1], refs, bases)
+    refs[1]["base"] = "H"
+    assert doors.seat_fault(refs[1], refs, bases) is None
+
+
+def test_a_carried_door_keeps_its_source_rows_leaf_or_that_leaf_made_shut(monkeypatch):
+    refs, bases = _seat_world(monkeypatch)
+    monkeypatch.setattr(doors, "door_building", lambda d, refs, bases: None)
+    refs[1]["src"] = "FL"
+    refs[1]["scale"] = 1.0
+    monkeypatch.setattr(doors, "own_leaf", lambda d, bundles=None: {"base": "L", "scale": 1.0})
+    refs[1]["base"] = "K"
+    assert "not its source door" in doors.seat_fault(refs[1], refs, bases)
+    refs[1]["base"] = "LS"      # the same model made shut where its room was not carried
+    assert doors.seat_fault(refs[1], refs, bases) is None
+
+
+def test_a_building_whose_source_hangs_a_door_in_it_is_closed_without_one(monkeypatch):
+    refs, bases = _seat_world(monkeypatch)
+    assert doors.closed_buildings(refs, bases) == []
+    got = doors.closed_buildings(refs[:1], bases)
+    assert len(got) == 1 and "closed" in got[0] and "FL" in got[0]

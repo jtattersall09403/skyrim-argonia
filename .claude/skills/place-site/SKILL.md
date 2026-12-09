@@ -132,16 +132,19 @@ and walkway end against what it meets.
   a house the eye reads as buried). Raise it whole until its body and door read clear of the bank, with a yard
   before the door, or remove it where the design does not need it (`place-design`). The door check fails ground in a
   doorway and a door with no standing room before it (`place-doors`).
-- **A house seated as its maker seats it**: measure the maker's seating from its own uses (each use's height over
-  the ground under it: Black Marsh stands its mud dwelling's entrance 150 to 170 over its ground, so its own leaf's
-  sill meets the ground) and seat ours the same. A house sunk below it shows when its maker's leaf goes in: the
-  footing check reads ground over the sill. Raise the house whole by that much, its body, entrance, door, chimney,
-  windows and signs in one stroke (its plants, trees and loose furniture stay on the ground), then bring the ground up
-  to every foot now standing clear with the land brush: a mound at the foot's own low point, its radius no wider than
-  keeps it off the door's jambs, so the mound never climbs the sill. The footing check of the built land
-  (`tooling/check_my_place.sh`), not of the place files alone, says when every foot and sill is in; it reads a few
-  units differently, so it is run after the last mound and before landing. Never dig the porch down to the door, and
-  never cut the ground round a door that stands on its own entrance's raised plinth: a walker steps up onto the plinth.
+- **A house seated as its maker seats it**: read the maker's seat in the house's own units, never in game units: a
+  height over the ground divided by the piece's scale, ours by ours and the maker's by the maker's (Black Marsh's
+  mud dwellings stand at 1.4, ours at 0.83, so a raw height compares two houses of different sizes). Measure from one
+  datum on both, the entrance's origin, against the ground at its door. Black Marsh's mud dwelling entrance stands
+  on level ground with its front foot at the ground or up to 20 under it, its door's foot further under. Ours are
+  seated the same: the whole house (body, mound, entrance, door, its arrival set on the ground, chimney, windows,
+  signs, lights and whatever stands on it) sunk or raised in one stroke until the entrance's front foot meets level
+  ground along its whole width (`python3 -m tools.places.draft.doors` names a door left behind). The ground is
+  never heaped against a house to meet its foot: a heap reads as sand piled at the door. Ground is changed under a
+  house only where it may not stand lower (the waterline). After the stroke, every row seated on the ground nearby
+  takes the height its rule now gives (the draft check's `not seated` line), and `tooling/check_my_place.sh` runs
+  before landing. Never dig the porch down to the door, and never cut the ground round a door that stands on its own
+  entrance's raised plinth: a walker steps up onto the plinth.
 - After each change read `units --joints` again: every end that met before still meets.
 - A flag that faithfully copies the source's own arrangement and reads as built is accepted with what was seen, in
   `place.json` `draft.accepted` `[{unit, flag, why}]` (a probe fault in `draft.accepted_faults`, `place-look`).
