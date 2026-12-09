@@ -1862,10 +1862,19 @@ def generate_interior_navmesh(I: dict, S: dict, ids: Ids, work: Path) -> list[di
     it was: ramps over its stairs left islands in Helstrom's jail)."""
     rows = [r for r in S["refs"] if r["space"] == I["space"] and not r.get("disabled")
             and (r.get("kind") not in ("marker", "light", "door") or collision_box(r))]
-    verts, tris = recast_refs(rows, work, I["space"], ground=True, ramps=bool(I.get("made_new")))
-    if I.get("made_new") and tris:
-        verts, tris = reached_only(verts, tris, [d["door"]["to_pos"] for d in S["refs"] if (d.get("door") or {})
-                                                 .get("to_space") == I["space"] and d["door"].get("to_pos")])
+    arrivals = [d["door"]["to_pos"] for d in S["refs"] if (d.get("door") or {}).get("to_space") == I["space"]
+                and d["door"].get("to_pos")]
+
+    def geometry():
+        verts, tris = recast_refs(rows, work, I["space"], ground=True, ramps=bool(I.get("made_new")))
+        if I.get("made_new") and tris:
+            verts, tris = reached_only(verts, tris, arrivals)
+        return verts, tris
+    # a room's mesh kept by its own rows, its arrivals and every mesh and code it read (rowcache): a change in another
+    # room or outdoors reuses it whole; the shared test makes it afresh and compares (ARGONIA_ROWCACHE_VERIFY)
+    from tools.places.draft import rowcache
+    verts, tris = rowcache.cached(f"build-room-mesh/{I['space']}", geometry,
+                                  args=[rows, arrivals, bool(I.get("made_new"))], pickled=True)
     return [mesh_navm(I, ids, verts, tris)] if tris else []
 
 
