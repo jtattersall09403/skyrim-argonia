@@ -219,3 +219,21 @@ def test_the_script_log_is_read_for_a_backlog_before_a_script_driven_verdict():
     busy = L.papyrus(run=lambda cmd: "Suspended stack count is over our warning threshold\n"
                                        "[ (00012345)].ARG_Spawner.OnUpdate() - \"x.psc\" Line 10\n")
     assert "scripts backed up" in busy and "ARG_Spawner.OnUpdate" in busy
+
+
+def test_a_stand_on_a_raised_floor_or_in_a_hole_of_the_mesh_is_in_the_room():
+    """2026-12-09: stills in the Xanmeer's Runners' Room (the floor 148 over its walking mesh) and in the Seekhat
+    Elders' Hut (a hole of the mesh) were refused as outside the walls."""
+    from tools.places.look.mesh import Mesh
+    # a 400 by 400 floor at z 0 with a 40-wide hole in its middle (two squares of triangles round it)
+    V, T = [], []
+    def quad(x0, y0, x1, y1):
+        n = len(V)
+        V.extend([(x0, y0, 0), (x1, y0, 0), (x1, y1, 0), (x0, y1, 0)])
+        T.extend([(n, n + 1, n + 2), (n, n + 2, n + 3)])
+    quad(0, 0, 400, 180); quad(0, 220, 400, 400); quad(0, 180, 180, 220); quad(220, 180, 400, 220)
+    m = Mesh(V, T, [(-1, -1, -1)] * len(T))
+    assert L.inside_room(m, 200, 200, 0)          # in the hole round a table
+    assert L.inside_room(m, 100, 100, 148)        # on a floor 148 over the mesh
+    assert not L.inside_room(m, -40, 100, 0)      # beyond the wall: mesh on one side only
+    assert not L.inside_room(m, 100, 100, 500)    # far over it: another storey

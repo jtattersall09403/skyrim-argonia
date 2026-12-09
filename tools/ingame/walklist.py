@@ -436,6 +436,29 @@ def papyrus(run=None) -> str:
     return NP.papyrus(text).replace("after the new game", "now")
 
 
+ROOM_ABOVE = 300.0   # a stand on a built floor this far over the room's walking mesh is in the room (a raised floor)
+ROOM_HOLE = 200.0    # a hole in the mesh is a stand with the room's floor round it on every side within this
+
+
+def inside_room(mesh, x: float, y: float, z: float) -> bool:
+    """A stand in the room though on no triangle at its height: over the room's walking mesh within ROOM_ABOVE below
+    it (a floor the mesh lies under: the Xanmeer's Runners' Room stands 148 over its mesh), or in a hole of the mesh
+    (cut round a table) with the floor's triangles round it on all four sides within ROOM_HOLE. A console move onto a
+    door lands beyond the walls: mesh on one side of it only."""
+    import numpy as np
+    if not hasattr(mesh, "C"):
+        return False
+    under = [h for h in (mesh.tri_at(x, y, z - d)[1] for d in (0.0, ROOM_ABOVE / 2, ROOM_ABOVE)) if h is not None]
+    if any(z - ROOM_ABOVE - 1 <= h <= z + 48 for h in under):
+        return True
+    C = mesh.C[np.abs(mesh.C[:, 2] - z) <= 96]
+    if not len(C):
+        return False
+    dx, dy = C[:, 0] - x, C[:, 1] - y
+    near = np.hypot(dx, dy) <= ROOM_HOLE
+    return all(bool((near & m).any()) for m in (dx > 0, dx < 0, dy > 0, dy < 0))
+
+
 def outside_room(state: dict, name: str, place_of=None, mesh_of=None) -> str | None:
     """Why a still taken in one of our rooms cannot judge it: its stand is on no floor of the room (the room's built
     walking mesh, from the place files), so it was taken outside the room's walls, as a console move onto a door
@@ -454,7 +477,7 @@ def outside_room(state: dict, name: str, place_of=None, mesh_of=None) -> str | N
     if mesh is None:
         return None
     x, y, z = state["pos"][:3]
-    if mesh.tri_at(x, y, z)[0] >= 0:
+    if mesh.tri_at(x, y, z)[0] >= 0 or inside_room(mesh, x, y, z):
         return None
     return (f"still {name} stands outside the walls of {space} (on none of its floor at {round(x)},{round(y)},"
             f"{round(z)}): a console move onto a door ref lands there. Enter the room by its door "
