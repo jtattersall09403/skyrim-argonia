@@ -317,6 +317,10 @@ void Tick() {
 
 SKSEPluginLoad(const SKSE::LoadInterface* skse) {
   SKSE::Init(skse);
+  // the off switch, read at the game's start: C:/argonia/logs/hand-off present = no crosshair sink, no task queue,
+  // no actor scan and no state file (a reading of the game's memory with the hand plugin idle)
+  std::error_code ec;
+  if (fs::exists(DIR / "hand-off", ec)) return true;
   static Crosshair crosshair;
   if (auto* src = SKSE::GetCrosshairRefEventSource()) src->AddEventSink(&crosshair);
   std::thread([] {

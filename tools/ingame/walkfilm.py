@@ -778,6 +778,44 @@ def sheets(film: Path, out: Path | None = None, every: float = SHEET_EVERY, run=
     return got
 
 
+WALK_LOGS = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state")) / "walk-logs"
+GAME_LOGS = r"$env:USERPROFILE\Documents\My Games\Skyrim Special Edition"
+
+
+def repeats(text: str, top: int = 10) -> list[tuple[int, str]]:
+    """A log's most repeated lines, numbers and hex ids made alike so one error at many forms counts as one."""
+    import collections
+    import re
+    c = collections.Counter(re.sub(r"0x[0-9A-Fa-f]+|\b[0-9A-F]{6,8}\b|\d+", "#", ln.strip())[:200]
+                            for ln in text.splitlines() if ln.strip())
+    return [(n, ln) for ln, n in c.most_common(top) if n > 1]
+
+
+def keep_logs(session: str, run=None, get=None) -> dict:
+    """The session's game logs kept off the play machine when its walk stops: the Papyrus log, the SKSE log and
+    every plugin's log, copied under ~/.argonia/state/walk-logs/<session>/ (the files, never in the repository), with
+    summary.json beside them: each log's size and its most repeated lines, the evidence for the game's memory."""
+    import shutil
+    run = run or (lambda cmd: subprocess.run([str(RUN), "ps", cmd], capture_output=True, text=True).stdout)
+    get = get or (lambda src, dst: subprocess.run([str(RUN), "get", src, str(dst)], capture_output=True).returncode)
+    d = WALK_LOGS / session
+    d.mkdir(parents=True, exist_ok=True)
+    run(f'$z="C:\\argonia\\logs\\walk-logs.zip"; Remove-Item $z -EA SilentlyContinue; '
+        f'Compress-Archive -Force -DestinationPath $z -Path "{GAME_LOGS}\\Logs\\Script\\Papyrus.*.log",'
+        f'"{GAME_LOGS}\\SKSE\\*.log" -EA SilentlyContinue')
+    z = d / "walk-logs.zip"
+    if get("C:/argonia/logs/walk-logs.zip", z) != 0 or not z.exists():
+        return {"kept": False, "why": "the logs could not be fetched from the play machine"}
+    shutil.unpack_archive(str(z), str(d))
+    z.unlink()
+    summary = {}
+    for f in sorted(p for p in d.rglob("*.log")):
+        t = f.read_text(errors="replace")
+        summary[f.name] = {"bytes": f.stat().st_size, "lines": t.count("\n"), "repeats": repeats(t)}
+    (d / "summary.json").write_text(json.dumps(summary, indent=1))
+    return {"kept": True, "dir": str(d), "logs": len(summary)}
+
+
 def _wake(line: str) -> None:
     w = Path.home() / ".argonia" / "state" / "agent-wake-pending"
     w.parent.mkdir(parents=True, exist_ok=True)
@@ -1198,6 +1236,9 @@ def main(argv=None) -> int:
         t_video = remote_stop(w, FILMS / w)
         append(w, {"kind": "start", "t_video": t_video})
         quit_game()   # the walk's game is closed with its film: a deploy after it finds Data free
+        if is_session(w):   # the game's logs kept with the session: the evidence for what grew while it played
+            k = keep_logs(w.rstrip("bcdefghijklmnopqrstuvwxyz"))
+            print(f"walkfilm: the session's game logs {'kept in ' + k['dir'] if k['kept'] else 'not kept: ' + k['why']}")
         if is_session(w):   # the whole session's cut is a job of its own: the films reach the page by themselves
             base = w.rstrip("bcdefghijklmnopqrstuvwxyz")
             print(f"walkfilm: {w} fetched; its films are cut by the job {cut_job(base)} and go onto the page's folder")

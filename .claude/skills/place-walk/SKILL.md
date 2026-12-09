@@ -189,9 +189,13 @@ build VM, a timeout. Its work is saved as it goes and never held only in memory 
 - Then the game's memory is read, before any card: on a fresh new game with no console line typed, the game's
   private bytes (`infra/gpu-box/run.sh ps '$p=Get-Process SkyrimSE; "{0}`t{1:N2}" -f (Get-Date -Format
   HH:mm),($p.PagedMemorySize64/1GB)'`) every 10 minutes for 30 minutes standing still and 30 walking the place on
-  foot, once with the film recording and once with it stopped, each reading a row of
+  foot, once with the film recording and once with it stopped, and 20 minutes standing with the hand plugin idle
+  (`tools/ingame/hand_off.sh on`, the game started again, readings by `run.sh` alone; then `hand_off.sh off` and
+  the game started again before any card), each reading a row of
   `~/.argonia/state/walk-session/memory-<date>.tsv` (time, GB, what was done). The same reading is taken at every
-  save load and every hour of the session after, so the play that grows it shows by its rows.
+  save load and every hour of the session after, so the play that grows it shows by its rows. When the walk stops, `walkfilm stop`
+  keeps the session's Papyrus, SKSE and plugin logs under `~/.argonia/state/walk-logs/<session>/` with each log's
+  size and most repeated lines in its `summary.json`.
 
 The session is filmed whole: `python3 -m tools.ingame.walkfilm start --session` once the game is loaded, before the
 first move, and `walkfilm stop` at the end. The game is never closed inside a session: a fresh new game is taken from

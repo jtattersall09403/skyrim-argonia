@@ -70,3 +70,29 @@ def test_contact_sheets_give_each_frame_its_film_time(tmp_path, monkeypatch):
     assert got[1]["times_s"] == [36.0]
     assert len(got) == 2 and got[0]["times_s"][:3] == [0.0, 4.0, 8.0] and got[1]["times_s"][0] == 36.0
     assert json.loads((tmp_path / "sheets" / "sheets.json").read_text()) == got
+
+
+
+def test_the_walks_stop_keeps_the_game_logs_with_their_sizes_and_repeats(tmp_path, monkeypatch):
+    import zipfile
+    monkeypatch.setattr(W, "WALK_LOGS", tmp_path)
+    def get(src, dst):
+        with zipfile.ZipFile(dst, "w") as z:
+            z.writestr("Papyrus.0.log", "error: x 0x1A2B\nerror: x 0x3C4D\nok\n")
+            z.writestr("skse64.log", "loaded\n")
+        return 0
+    sent = []
+    k = W.keep_logs("session-x", run=lambda c: sent.append(c) or "", get=get)
+    s = json.loads((tmp_path / "session-x" / "summary.json").read_text())
+    assert k["kept"] and s["Papyrus.0.log"]["repeats"] == [[2, "error: x #"]] and "skse64.log" in s
+    assert "Papyrus.*.log" in sent[0] and "SKSE" in sent[0]
+    assert not list((tmp_path / "session-x").glob("*.zip"))
+    assert W.keep_logs("y", run=lambda c: "", get=lambda s, d: 1)["kept"] is False
+
+
+def test_the_hand_plugin_has_an_off_switch_read_at_start():
+    root = Path(W.__file__).resolve().parents[2]
+    src = (root / "skse/ArgoniaHandState/src/main.cpp").read_text()
+    load = src[src.index("SKSEPluginLoad"):]
+    assert 'fs::exists(DIR / "hand-off", ec)) return true;' in load
+    assert load.index("hand-off") < load.index("AddEventSink") < load.index("std::thread")
