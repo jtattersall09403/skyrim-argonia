@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# The update's new-game proof (tooling/update_play_machine.sh runs it once the game files are on the play machine):
+# a new game from the main menu, Argonian at the race menu the opening opens, Done by its key (R), then the proof read
+# from what the game wrote (tools/ingame/newgame_proof.py): ArgoniaNaming.log shows the name box closed and the race
+# menu hidden, and two of the hand plugin's states after Done show no menu open and the hour moving. The game is quit
+# after. Prints one plain line and always exits 0: the update reports it, never refused for it.
+#   tools/ingame/newgame_proof.sh
+set -uo pipefail
+here=$(cd "$(dirname "$0")/../.." && pwd); gpu=$here/infra/gpu-box; run="${HAND_RUN:-$gpu/run.sh}"
+py=${HAND_PY:-$HOME/.argonia/venv/bin/python}
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+quit() { "$run" ps 'Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | Stop-Process -Force; Start-Sleep 3' >/dev/null 2>&1; }
+hand() { "$here/tools/ingame/hand.sh" "$@" 2>/dev/null | tail -1; }
+state_of() { local still; still=$(hand "$1" -Settle "$2"); echo "${still%.jpg}.json"; }
+
+quit
+"$gpu/hand_plugin.sh" >/dev/null || { echo "A new game was not tried: the hand plugin could not be laid."; exit 0; }
+"$run" put "$gpu/stack.ps1" "$gpu/hand.ps1" C:/argonia/infra/ >/dev/null
+"$run" ps 'Remove-Item C:\argonia\logs\hand-cmd.txt, C:\argonia\logs\hand-state.json -EA SilentlyContinue; New-Item -ItemType Directory -Force C:\argonia\logs | Out-Null' >/dev/null
+if ! ARGONIA_KEEP=1 python3 "$gpu/stack.py" menu --world NewWorld --hand 2>&1 | grep -q "MAIN-MENU OK"; then
+  quit; echo "A new game was not tried: the game did not reach its main menu."; exit 0
+fi
+# the main menu takes letter keys: S from Continue to New, Enter, Enter for "Start a new game?"; the opening opens the
+# race, face and body screen on Nord, Argonian six entries up (W); R is Done
+hand ng-new -Keys S -Settle 2 >/dev/null
+hand ng-enter -Keys ENTER -Settle 2 >/dev/null
+hand ng-yes -Keys ENTER -Settle 25 >/dev/null
+hand ng-race -Keys 'W,W,W,W,W,W' -Settle 2 >/dev/null
+hand ng-done -Keys R -Settle 3 >/dev/null
+first=$(state_of ng-proof-1 1)
+later=$(state_of ng-proof-2 10)
+"$run" ps 'Get-Content "$env:USERPROFILE\Documents\My Games\Skyrim Special Edition\SKSE\ArgoniaNaming.log" -EA SilentlyContinue' > "$tmp/naming.log" 2>/dev/null
+quit
+cd "$here" && "$py" -m tools.ingame.newgame_proof "$tmp/naming.log" "$first" "$later"

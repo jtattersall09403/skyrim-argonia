@@ -298,6 +298,7 @@ people files in seconds (`stranger_faults`), so a lane meets it first.
 | 2026-12-06 | the game files check, its key, then the copy, each by hand | `tooling/update_play_machine.sh`, once, when the machine is free and a walk is next |
 | 2026-12-06 | (the update refused its own first run: the world file send asked for the places plugin to be on the machine already, and the update lays the places after it) | the same command; the send leaves the places check to the places step that follows it (PLACES_NEXT) |
 | 2026-12-06 | (the mod fetch wrote a mod's hash into mods/dependencies.json and left it uncommitted in the main tree, which stopped the test job) | the update commits what its fetch writes in the same step |
+| 2026-12-09, stands | **The update tries a new game**: once the game files are on the play machine, `tools/ingame/newgame_proof.sh` starts a new game, presses Done by its key at the race menu and reads ArgoniaNaming.log and two of the hand plugin's states (no menu open, the hour moving); its line goes in the update's summary, never refusing the update. | A new game's race menu stayed open, unseen and paused, after Done (F017), and the walk found it twice at its first card. | `tools/tests/test_newgame_proof.py` |
 
 ## Measured: the 48 hours to 2026-12-06 13:00
 

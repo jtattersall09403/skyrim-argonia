@@ -168,6 +168,8 @@ else
     while IFS= read -r l; do say "${l^}."; done <<<"$got"
     [ $rc = 0 ] || { say "The game started without one of our SKSE plugins (above): the update is not complete."; finish 1; }
   else say "Our SKSE plugins: the game was not started again (its start proof was done for this build)."; fi
+  # a new game, Done by its key at the race menu, and the game running on after it: reported, never refusing the update
+  say "$(bash "$repo/tools/ingame/newgame_proof.sh" 2>/dev/null | tail -1)"
   # every piece of work that reached main at or before this version is now on the play machine: its step is marked
   while IFS= read -r l; do say "$l"; done < <(cd "$repo" && python3 tooling/work_status.py deployed "$ready" 2>&1 | grep -E "^(deployed|landed with no commit)")
 fi

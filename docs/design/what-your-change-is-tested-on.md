@@ -171,6 +171,14 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 
 - A commit that cures a card (`Cures: <card>`) carries `Guard: ...` and `Skill: <skill file> - read whole and rewritten so the recipe prevents this: <what a follower now does differently>` lines (or `none - <why>`; never `Skill: none` for a red of the shared test, whose `Skill:` file is changed in the same commit); `make land` refuses one without.
 
+## Our SKSE plugins
+
+- A change to a plugin under `skse/` lands with its pure core tested (`bash skse/check.sh`, run by `make land`); the
+  plugin itself is compiled at the next update of the play machine. A plugin that steers the opening's menus
+  (`skse/ArgoniaNaming`) is proven at every update by the new-game proof (`tools/ingame/newgame_proof.sh`): a new
+  game, Done by its key, and the plugin's log and the game's state read after it; its one line is in the update's
+  summary ("A new game stays paused after Done" when it fails). The update is never refused for it.
+
 ## Reds found only after a change reached main, 2026-12-06
 
 Each became a sentence above the same day.
