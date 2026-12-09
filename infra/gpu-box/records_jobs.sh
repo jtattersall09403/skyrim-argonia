@@ -66,9 +66,20 @@ mkdir -p "$repo/out/gpu"
 stamp=$(cat "${srcs[@]}" "$here/records_jobs.ps1" | sha256sum | cut -c1-64)
 pex_fresh() { [ "$(cat "$repo/out/gpu/papyrus.stamp" 2>/dev/null)" = "$stamp" ] && ls "$repo"/out/gpu/papyrus/*.pex >/dev/null 2>&1; }
 [ "$stage" = papyrus ] && pex_fresh && { echo "papyrus: unchanged (${stamp:0:12}), compile skipped"; exit 0; }
+# a walk session open (its record has a step not judged: tooling/projection.py live_record) is never disturbed: nothing
+# is sent to the play machine while it lasts, and the compile is owed until it ends
+walk_live() {
+  local py; py=$(command -v "$HOME/.argonia/venv/bin/python" || command -v python3)
+  (cd "$repo" && "$py" -c 'import sys; sys.path.insert(0, "tooling"); import projection as P; sys.exit(0 if P.live_record(P.walk_record()) else 1)') 2>/dev/null
+}
+LIVE_RC=5   # refused for a live walk: the lane check reports it and does not fail
 # PAPYRUS_CHECK_ONLY=1: say whether the compiled scripts are of these sources, touching no machine (the lane check's
 # rule: a change to a script lands with its compile done, tooling/land_gate.py)
-[ "${PAPYRUS_CHECK_ONLY:-}" = 1 ] && { echo "papyrus: owed: the compiled scripts are not of these sources (${stamp:0:12}): infra/gpu-box/records_jobs.sh papyrus"; exit 1; }
+if [ "${PAPYRUS_CHECK_ONLY:-}" = 1 ]; then
+  walk_live && { echo "papyrus: owed: a walk is live: compile after it ends (infra/gpu-box/records_jobs.sh papyrus; ${stamp:0:12})"; exit $LIVE_RC; }
+  echo "papyrus: owed: the compiled scripts are not of these sources (${stamp:0:12}): infra/gpu-box/records_jobs.sh papyrus"; exit 1
+fi
+walk_live && { echo "papyrus: not compiled, nothing sent: a walk is live: compile after it ends" >&2; exit $LIVE_RC; }
 # the compiler is on the play machine: off, it is started here and stopped again when this compile alone started it;
 # never touched while the owner streams (exit 4)
 . "$here/stream_guard.sh"
@@ -82,6 +93,10 @@ case "$(stream_state)" in
      [ "$(stream_state)" != streaming ] || { echo "papyrus: not compiled: the owner is streaming on the play machine" >&2; exit 4; } ;;
 esac
 [ $started = 0 ] || trap '"$run" stop || true' EXIT
+# the game running there (a walk not yet recorded, a hand session): nothing is sent while it runs
+if [ $started = 0 ] && "$run" ps 'if (Get-Process SkyrimSE -EA SilentlyContinue) { "game running" }' 2>/dev/null | grep -q "game running"; then
+  echo "papyrus: not compiled, nothing sent: the game is running on the play machine (a walk is live): compile after it ends" >&2; exit $LIVE_RC
+fi
 
 "$run" ps 'New-Item -ItemType Directory -Force C:\argonia\infra,C:\argonia\records\in\papyrus,C:\argonia\records\in\skse | Out-Null'
 # SKSE's own script sources (its Papyrus functions: a potion's effects, a reference's inventory), from the staged mod,

@@ -117,6 +117,9 @@ def places_of(paths: list[str]) -> list[str]:
     return sorted(out)
 
 
+PAPYRUS_WALK_LIVE = 5   # records_jobs.sh papyrus: refused while a walk is live
+
+
 def scripts_changed(paths: list[str]) -> bool:
     """A change to a Papyrus source (or the compile script) whose compiled scripts the lane must bring."""
     return any(re.fullmatch(r"papyrus/(generated/)?[^/]+\.psc", p) or p == "infra/gpu-box/records_jobs.ps1" for p in paths)
@@ -447,9 +450,17 @@ def main(argv=None) -> int:
                   "cure each place the rule names in this change, or owe its findings in the place's owed list")
     if ok and scripts_changed(paths):
         # a changed script lands compiled: the compile is the lane's, never left for the shared test to find
-        ok = step("papyrus compiled", ["env", "PAPYRUS_CHECK_ONLY=1", "bash", "infra/gpu-box/records_jobs.sh", "papyrus"],
-                  "infra/gpu-box/records_jobs.sh papyrus (it starts the play machine when off and stops it after; "
-                  "refused while the owner streams), then make land again")
+        # while a walk is live the compile is refused (nothing is sent to the play machine): said, never a red of
+        # the lane; the compile is owed and runs once the walk ends
+        r = subprocess.run(["env", "PAPYRUS_CHECK_ONLY=1", "bash", "infra/gpu-box/records_jobs.sh", "papyrus"],
+                           cwd=REPO, capture_output=True, text=True)
+        if r.returncode == PAPYRUS_WALK_LIVE:
+            print(f"land gate: papyrus compiled: not now, {r.stdout.strip().removeprefix('papyrus: ')}; owed: "
+                  "run infra/gpu-box/records_jobs.sh papyrus once the walk ends")
+        else:
+            ok = step("papyrus compiled", ["env", "PAPYRUS_CHECK_ONLY=1", "bash", "infra/gpu-box/records_jobs.sh", "papyrus"],
+                      "infra/gpu-box/records_jobs.sh papyrus (it starts the play machine when off and stops it after; "
+                      "refused while the owner streams or a walk is live), then make land again")
     own = bool(a.base and not a.paths)   # a lane's check commits what its own steps write; a main-tree commit is told
     if ok and places_of(paths):   # the place files in canonical order (the draft check's round trip demands it)
         sys.path.insert(0, str(REPO / "tooling"))

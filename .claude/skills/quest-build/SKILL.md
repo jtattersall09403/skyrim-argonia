@@ -100,7 +100,7 @@ for a cast; `ARG_AliasEntryEffects`, on a trigger box's alias, for the player co
 with a Busy state that drops a second event while one runs, and no handler waits or loops unbounded without such a
 state (`tools/tests/test_papyrus_events.py`). After each update the new-game proof prints the Papyrus log's script
 backlog in the update's summary. Recompile only
-when a `.psc` changed (a new operation, a fix), and compile it in the same change that edits it: `make land` refuses a changed script that is not compiled. The compile step (`infra/gpu-box/records_jobs.sh papyrus`) starts the play machine when it is off and is refused while the owner streams. First `python3 tooling/papyrus_compile.py check` on the build VM: it
+when a `.psc` changed (a new operation, a fix), and compile it in the same change that edits it: `make land` refuses a changed script that is not compiled. The compile step (`infra/gpu-box/records_jobs.sh papyrus`) starts the play machine when it is off; it is refused, sending nothing, while the owner streams or a walk is live (an open walk session, or the game running there): then the compile is owed, `make land` says so without failing, and the compile is run once the walk ends. First `python3 tooling/papyrus_compile.py check` on the build VM: it
 compiles every script under `papyrus/` against the game's script sources in seconds and fails with the file, line
 and error, so a mistake is found before the play machine is used (the gate runs it as `tooling/tests/test_papyrus_compile.py`
 whenever `papyrus/` changes). A script that only declares our SKSE plugin's functions (`Function X() global native`,
