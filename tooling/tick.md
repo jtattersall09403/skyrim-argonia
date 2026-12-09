@@ -59,8 +59,8 @@ since the last tick about how a thing should be is checked the same way against 
 whether each new line sits in the skill that owns that part, whether that part is routed from its map (place-system,
 quest-system, place-npcs) and whether anything is now said twice or orphaned: the skills are one modular system,
 each part owned once and routed (.claude/skills/README.md; owner, 2026-12-09). Review too whether the system is
-creeping away from being treated as code (a skill doing two jobs, one thing said in two skills, a part no map routes, a
-section grown by patches, an interface line gone stale), from `python3 tooling/skill_lessons.py routes` and the
+drifting from that design (a skill doing two jobs, one thing said in two skills, a part no map routes, a section
+grown by patches, a stale line on what a skill relies on or passes on), from `python3 tooling/skill_lessons.py routes` and the
 window's skill diffs, and restructure where it has, in that tick, by the process agent: split, merge, rename or
 re-route, not only tweak. Say in the
 tick's reply the counts it printed and what was sent. `make land` refuses a cure of a class seen before whose Skill
