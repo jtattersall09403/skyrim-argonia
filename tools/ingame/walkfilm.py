@@ -15,7 +15,10 @@ English from the walker's own notes.
                                                          cured fault rows, or a place's cured rows and its dialogue)
     python3 -m tools.ingame.walkfilm checking <card> ...  more cards this turn checks (an ask:<slug>, item:118.N ...)
     python3 -m tools.ingame.walkfilm note "<text>"       a caption: what I am checking, what I see, what I conclude
-    python3 -m tools.ingame.walkfilm stop                stop, fetch the recording and cut the film
+    python3 -m tools.ingame.walkfilm stop                stop, fetch the recording and cut the film (a session's
+                                                         cut runs as its own job, film-cut-<session>, and puts its
+                                                         films in the page's folder; a session left uncut is cut by
+                                                         the next `start --session`)
     python3 -m tools.ingame.walkfilm cut <walk-id>       cut (again) from a fetched recording
     python3 -m tools.ingame.walkfilm index               each place's and quest's latest film
     python3 -m tools.ingame.walkfilm fault "<what>" [--blocking]   a fault met on the walk (the walk goes on)
@@ -667,6 +670,63 @@ def cut_time(sh: list[dict], x: float) -> float | None:
     return None
 
 
+PAGE = Path(os.environ.get("ARGONIA_PROJECTION_OUT", Path.home() / ".argonia" / "projection"))   # the dashboard's folder
+CUT_DONE = "cut.done"   # in a session's first part's folder: its films are cut and on the page
+
+
+def cut_job(walk: str, run=subprocess.Popen) -> str:
+    """A session's cut started as a job of its own, in the background, under the machine's memory admission: the
+    films (one per place and per quest, every part joined) are cut and copied into the page's film folder, and the
+    board is told which films changed. Nothing is left for the walker to run. Returns the job's name."""
+    name = f"film-cut-{walk}"
+    py = Path.home() / ".argonia" / "venv" / "bin" / "python"
+    py = str(py) if py.exists() else sys.executable
+    run([str(REPO / "tooling" / "job_guard.sh"), "run", name, "--", py, "-m", "tools.places.heavy_lock", "run",
+         "--kind", "film cut", "--world", "none", "--gb", "2", "--", py, "-m", "tools.ingame.walkfilm", "cut", walk,
+         "--publish"], cwd=str(REPO), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    return name
+
+
+def uncut_sessions(films: Path | None = None) -> list[str]:
+    """Sessions recorded and fetched (every part stopped) whose films were never cut: each is cut by its own job."""
+    films = films or FILMS
+    cur = CURRENT.read_text().strip() if CURRENT.exists() else ""
+    out = []
+    for d in sorted(films.glob("session-*")):
+        if not d.is_dir() or d.name[-1].isalpha() or "--" in d.name or (d / CUT_DONE).exists():
+            continue
+        parts = [d.name] + sorted(p.name for p in films.glob(f"{d.name}[b-z]") if p.is_dir())
+        if cur and cur.rstrip("bcdefghijklmnopqrstuvwxyz") == d.name:
+            continue   # still recording: cut when it stops
+        if any((films / w / "raw.mkv").exists() or (films / w / "seg").is_dir() for w in parts):
+            out.append(d.name)
+    return out
+
+
+def publish(walk: str, outs: list[Path], page: Path | None = None, wake=None) -> list[str]:
+    """The cut films copied into the page's film folder with the page's list of them (tooling/projection.py), and the
+    board and the lead told which films changed (the lead publishes the page). Returns the page's changed files."""
+    page = page or PAGE
+    subjects = [o.parent.name.split("--", 1)[1] for o in outs]
+    r = subprocess.run([sys.executable, str(REPO / "tooling" / "projection.py"), "--out", str(page), "--no-history"],
+                       cwd=str(REPO), capture_output=True, text=True)
+    files = [str(page / "film" / f"{k}.mp4") for k in subjects]
+    line = (f"films of {walk} cut and on the page's folder ({', '.join(subjects) or 'none'}): {' '.join(files)}"
+            + ("" if r.returncode == 0 else f"; the page was not remade ({(r.stderr or r.stdout).strip()[-160:]})"))
+    print(line)
+    (wake or _wake)(line)
+    board_poke(f"films changed: {', '.join(subjects)}")
+    (FILMS / walk / CUT_DONE).write_text(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + "\n")
+    return files
+
+
+def _wake(line: str) -> None:
+    w = Path.home() / ".argonia" / "state" / "agent-wake-pending"
+    w.parent.mkdir(parents=True, exist_ok=True)
+    with w.open("a") as h:
+        h.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} job film-cut: {line}\n")
+
+
 def session_parts(walk: str) -> list[str]:
     """A session's recordings in order: the first, then each part started again after the recorder stopped
     (<walk>b, <walk>c ...)."""
@@ -965,6 +1025,7 @@ def main(argv=None) -> int:
     c = sub.add_parser("cut")
     c.add_argument("walk")
     c.add_argument("--target-mib", type=float, default=TARGET_MIB)
+    c.add_argument("--publish", action="store_true", help="a session: copy its films into the page's folder after")
     a = ap.parse_args(argv)
     if a.cmd == "start":
         if a.session and a.resume:
@@ -984,6 +1045,8 @@ def main(argv=None) -> int:
         if not a.walk or not all(ch.isalnum() or ch in "-_" for ch in a.walk):
             raise SystemExit("walkfilm: a walk id is letters, digits, - and _ (or start --session)")
         if a.session:
+            for old in uncut_sessions():   # a session that ended without its cut (a crash, a stop cut off): cut now
+                print(f"walkfilm: {old} was never cut: the job {cut_job(old)} cuts it")
             room = disk_room()
             if room:
                 raise SystemExit(room)
@@ -1057,8 +1120,12 @@ def main(argv=None) -> int:
         t_video = remote_stop(w, FILMS / w)
         append(w, {"kind": "start", "t_video": t_video})
         quit_game()   # the walk's game is closed with its film: a deploy after it finds Data free
+        if is_session(w):   # the whole session's cut is a job of its own: the films reach the page by themselves
+            base = w.rstrip("bcdefghijklmnopqrstuvwxyz")
+            print(f"walkfilm: {w} fetched; its films are cut by the job {cut_job(base)} and go onto the page's folder")
+            return 0
         try:
-            cut_session(w.rstrip("bcdefghijklmnopqrstuvwxyz") if is_session(w) else w) if is_session(w) else cut(w)
+            cut(w)
         except subprocess.CalledProcessError as e:
             raise SystemExit(f"walkfilm: the recording of {w} was fetched but could not be cut ({e.cmd[0]} failed); "
                              f"run `walkfilm cut {w}` to try again")
@@ -1072,7 +1139,12 @@ def main(argv=None) -> int:
             raise SystemExit("walkfilm: no walk is recording")
         print(remote_status(w))
     else:
-        cut_session(a.walk, a.target_mib) if is_session(a.walk) else cut(a.walk, a.target_mib)
+        if is_session(a.walk):
+            outs = cut_session(a.walk, a.target_mib)
+            if a.publish:
+                publish(a.walk, outs)
+        else:
+            cut(a.walk, a.target_mib)
     return 0
 
 

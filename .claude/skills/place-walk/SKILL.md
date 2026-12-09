@@ -181,11 +181,13 @@ saying what is being checked, what is seen and what is concluded (no ids, file n
 written after its stills are read cold and says only what those frames show: the cure that was meant, a record or a
 check's pass is never a caption, and a frame that shows a fault has the fault said, whatever the walk set out to
 confirm. `walkfilm status` reads the recording's size and length on the play machine while it runs, and says whether
-sound is being captured. `walkfilm stop` ends it, fetches the recording and cuts it by its chapters into one film per
-place and per quest (a few seconds of each move with its still stretches dropped, each note held long enough to read,
-everything between them dropped, captions at the bottom, about 8 MiB each), with a chapter for each card begun in
-it. Each film replaces that place's or quest's last one (`walkfilm index` lists each one's latest); the progress
-dashboard and the Atlas's place details show it, with a download link, when they are next built.
+sound is being captured. `walkfilm stop` ends it and fetches the recording; that is the walker's last step. The
+cut then runs by itself as a job (`film-cut-<session>`, every part joined): one film per place and per quest (a few
+seconds of each move with its still stretches dropped, each note held long enough to read, everything between them
+dropped, captions at the bottom, about 8 MiB each), with a chapter for each card begun in it, each replacing that
+place's or quest's last one (`walkfilm index`), copied into the progress dashboard's film folder with the date it was
+filmed, and the lead woken with the films that changed to publish. A session left uncut (a crash, a stop cut off) is
+cut by the next `walkfilm start --session`. Nothing about the films is left for the walker to remember.
 
 The talk cards leave out every person who is always hostile: they need no dialogue and no check. One hostile by
 default who turns friendly on joining a faction is talked to in the friendly state only, joined first.
