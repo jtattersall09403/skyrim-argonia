@@ -495,10 +495,13 @@ def main(argv=None) -> int:
                   "python -m tools.questform.directions check <record>: a sending stage without `sends`, a journal "
                   "entry or a written teller's line (bookkeeping only; the directions themselves are checked by the "
                   "quest-review agent; docs/design/quest-form.md, Directions)")
-    # a place's talk store, or its scenes (a hearing's outcome is told in its talk: talk_names hearings)
+    # a place's talk store, or its scenes (a hearing's outcome is told in its talk: talk_names hearings),
     talk = sorted({p.split("/")[3] for p in paths if p.startswith("newworld/story/talk/") and p.count("/") >= 4}
                   | {p.split("/")[3][:-5] for p in paths if p.startswith("newworld/story/scenes/") and p.endswith(".yaml")
-                     and (REPO / "newworld/story/talk" / p.split("/")[3][:-5]).is_dir()})
+                     and (REPO / "newworld/story/talk" / p.split("/")[3][:-5]).is_dir()}
+                  # or its walk rows (a stand that asks someone a topic is checked against the talk)
+                  | {p.split("/")[2] for p in paths if p.startswith("newworld/places/") and p.endswith("/walk-faults.jsonl")
+                     and (REPO / "newworld/story/talk" / p.split("/")[2]).is_dir()})
     if ok and talk:
         ok = step(f"place talk ({len(talk)} places)",
                   [_py(), "-m", "tools.argonia_world.talk_check", *[a for t in talk for a in ("--place", t)]],

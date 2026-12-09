@@ -325,6 +325,11 @@ def check_place_store(place_id: str, root: Path | None = None) -> int:
     if not src.exists():
         return 0   # no people of its own: check_place_names says whether talk was written anyway
     people = {p["id"]: p for p in _json.loads(src.read_text())["people"]}
+    rows_f = root / "newworld/places" / place_id / "people.jsonl"
+    for ln in (rows_f.read_text().splitlines() if rows_f.exists() else []):
+        r = _json.loads(ln) if ln.strip() else {}
+        if r.get("id") in people:   # the factions the build gives them, which decide who says a shared answer
+            people[r["id"]] = {**people[r["id"]], "factions": [f["faction"] for f in r.get("faction_ranks") or []]}
     topics = set(_json.loads((root / "newworld/story/talk/topics.json").read_text()))
     refs = set()
     for f in (root / "newworld/places" / place_id).glob("formids*.json"):
@@ -357,7 +362,8 @@ def check_place_store(place_id: str, root: Path | None = None) -> int:
             bad += 1
             print(f"STORE {place_id} {pid} ({(p or {}).get('name')}): {'; '.join(why)}")
     from tools.argonia_world.talk_names import hearing_faults
-    for m in says_self(store, people) + standing_topics(place_id, store, root) + hearing_faults(place_id, root):
+    for m in (says_self(store, people) + standing_topics(place_id, store, root) + hearing_faults(place_id, root)
+              + walk_stand_faults(place_id, store, people, root) + long_answers(store)):
         bad += 1
         print(f"STORE {place_id} {m}")
     print(f"talk_check store {place_id}: {bad} problems")
@@ -365,9 +371,11 @@ def check_place_store(place_id: str, root: Path | None = None) -> int:
 
 
 def pool_members(pid: str, people: dict) -> list[dict]:
-    """Who says a shared answer: _place everyone of the place, _guard its guards, _household.<id> that household."""
-    if pid == "_place":
-        return list(people.values())
+    """Who says a shared answer: _place everyone of the place (its town faction and its guards), _guard its guards,
+    _household.<id> that household."""
+    if pid == "_place":   # Talk.cs: GetInFaction(town) OR GetInFaction(guard), by the factions people.jsonl gives
+        return [p for p in people.values() if "factions" not in p
+                or any(f.rsplit(".", 1)[-1] in ("town", "guard") for f in p["factions"])]
     if pid == "_guard":
         return [p for p in people.values() if p.get("role") == "guard"]
     if pid.startswith("_household."):
@@ -385,7 +393,7 @@ def dealt(store: Path, people: dict) -> dict[str, dict[str, list[tuple[str, str,
     out: dict = {}
     for pid, p in people.items():
         mine: dict = {}
-        for src in [pid, *[k for k in pools if p in pool_members(k, people)], "_place"]:
+        for src in [pid, *[k for k in pools + ["_place"] if p in pool_members(k, people)]]:
             got: dict = {}
             for t, *rest in files.get(src, []):
                 if rest:
@@ -474,6 +482,66 @@ def says_self(store: Path, people: dict) -> list[str]:
                 rest = re.sub(rf"\b(?:I am|I'm|my name is|call me)\s+{re.escape(name)}\b", "", text, flags=re.I)
                 if re.search(rf"\b{re.escape(name)}\b", rest):
                     out.append(f"{name}: {t} from {src} speaks of {name} by name, said by {name}")
+    return out
+
+
+MAX_RESPONSES = 8   # Talk.cs MaxResponses: no INFO of Skyrim.esm carries more (inspect responsecounts)
+PACK = 120          # QuestForm.Pack: sentences are packed into one response up to this many characters
+
+
+def responses(text: str) -> list[str]:
+    """A line as the builder splits it into responses (QuestForm.Pieces)."""
+    out: list[str] = []
+    for s in re.split(r"(?<=[.!?])\s+", text.strip()):
+        if out and len(out[-1]) + 1 + len(s) <= PACK:
+            out[-1] += " " + s
+        else:
+            out.append(s)
+    return out
+
+
+def long_answers(store: Path) -> list[str]:
+    """An answer (one file's rows of a topic and gate) the builder would make into more responses than any answer of
+    Skyrim's own: such an answer is offered in the game and never said."""
+    out = []
+    for f in sorted(store.glob("*.tsv")):
+        got: dict = {}
+        for ln in f.read_text().splitlines():
+            c = ln.split("\t")
+            if len(c) > 1 and not c[0].startswith("talk.greet-"):
+                got.setdefault((c[0], c[2] if len(c) > 2 else ""), []).extend(responses(c[1]))
+        out += [f"{f.stem} {t}{' if ' + g if g else ''}: {len(r)} responses, more than {MAX_RESPONSES}: shorten it"
+                for (t, g), r in got.items() if len(r) > MAX_RESPONSES]
+    return out
+
+STAND_ASK = re.compile(r"\bask (?:a|an|another|a third|any) (guard|townsperson|person)\s+'([^']+)'", re.I)
+
+
+def walk_stand_faults(place_id: str, store: Path, people: dict, root: Path) -> list[str]:
+    """Each walk row whose stand asks a kind of speaker a topic ("ask a guard 'Services'", "ask another townsperson
+    'Jeshun-Tal'") is one the talk gives: some person of that kind is dealt the topic, as the builder deals it (the
+    talk read-back holds the built plugin to the store, speakers and all). A stand the talk cannot meet is a walk that
+    fails in the game for a fault of the card, not of the place."""
+    f = root / "newworld/places" / place_id / "walk-faults.jsonl"
+    if not f.exists():
+        return []
+    import json as _json
+    prompts = {v.lower(): k for k, v in _json.loads((root / "newworld/story/talk/topics.json").read_text()).items()}
+    prompts |= {(p.get("name") or "").lower(): NAME_TOPIC + pid for pid, p in people.items() if p.get("name")}
+    given = dealt(store, people)
+    out = []
+    for ln in f.read_text().splitlines():
+        if not ln.strip():
+            continue
+        row = _json.loads(ln)
+        for kind, ask in STAND_ASK.findall(row.get("what") or ""):
+            topic = prompts.get(ask.lower())
+            if topic is None:
+                out.append(f"walk {row.get('id')}: its stand asks '{ask}', which is no topic of the place's talk")
+                continue
+            who = [pid for pid, p in people.items() if kind.lower() == "person" or (p.get("role") == "guard") == (kind.lower() == "guard")]
+            if not any(topic in given.get(pid, {}) for pid in who):
+                out.append(f"walk {row.get('id')}: its stand asks a {kind.lower()} '{ask}', and no {kind.lower()} of the place is given {topic}")
     return out
 
 

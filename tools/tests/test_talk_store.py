@@ -70,3 +70,22 @@ def test_a_hearing_outcome_is_told_two_ways_and_by_the_halls_guard(tmp_path, mon
     TN.write_hearings("p")
     assert TN.hearing_faults("p", root) == []
     assert TN.hearing_store("p")[0] == files   # written again, nothing changes
+
+
+def test_a_walk_stand_is_one_the_talk_gives_and_answers_stay_short(tmp_path):
+    from tools.argonia_world.talk_check import long_answers, walk_stand_faults
+    root = _root(tmp_path, "talk.self\tI am Ana. Bo cheats.\ntalk.news\tThe weir is low.\n")
+    (root / "newworld/story/talk/topics.json").write_text(json.dumps({"talk.self": "Yourself", "talk.services": "Services"}))
+    store = root / "newworld/story/talk/p"
+    (store / "_place.tsv").write_text("talk.services\tThe trader is in the cave.\n")
+    (root / "newworld/places/p/walk-faults.jsonl").write_text(json.dumps({"id": "F1", "what": "ask a guard 'Services': the cave"}) + "\n")
+    guard = {"id": "p.g", "name": "Gus", "role": "guard"}
+    # a guard of the guard faction is told the shared answer (Talk.cs: town OR guard)
+    people = {"p.a": {"id": "p.a", "name": "Ana", "factions": ["p.town"]}, "p.g": {**guard, "factions": ["p.guard"]}}
+    assert walk_stand_faults("p", store, people, root) == []
+    # one in neither faction is not: the stand cannot be met
+    people["p.g"] = {**guard, "factions": ["p.crime"]}
+    assert walk_stand_faults("p", store, people, root) == ["walk F1: its stand asks a guard 'Services', and no guard of the place is given talk.services"]
+    assert long_answers(store) == []
+    (store / "_place.tsv").write_text("".join(f"talk.services\t{'Word ' * 22}one.\n" for _ in range(9)))
+    assert long_answers(store) == ["_place talk.services: 9 responses, more than 8: shorten it"]

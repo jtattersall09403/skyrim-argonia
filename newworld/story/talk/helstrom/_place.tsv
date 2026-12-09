@@ -250,8 +250,9 @@ talk.name:helstrom.YFMTJK20VGQ52AK51GM46YJQYR	Poles-Upriver is the raft-master. 
 talk.name:helstrom.YFMTJK20VGQ52AK51GM46YJQYR	Nine till midnight she sits in the Boatmen's Lodge. She sleeps at Poles-Upriver's House.
 talk.name:helstrom.YZJDRDTCVBY1H416H6H5M1WW9T	Wethu-Zan, a boy of Dasheel-Ko's household, sorts the reed before it is woven. He spends most of his day at Dasheel-Ko's House.
 talk.name:helstrom.YZJDRDTCVBY1H416H6H5M1WW9T	Once the evening meal is over, he is out in the town till midnight.
-talk.services	Sleeps-Last lets beds and serves food at the Boatmen's Lodge, day and night. For a hot meal between noon and midnight, there is also the Stew Pot, where Leeshaa cooks.
-talk.services	Taleeka-Ma, a tree-minder, does healing in the Tree-Minders' Hall between eight and eight. Wujeel sells herbs and sap at his house from six until nine at night, but he shuts between noon and two.
-talk.services	Our trader is Weighs-Every-Coin, in the Market Cave between eight and eight. The smith, Meshu-Ka, opens the Market Smithy at seven and works until eight at night.
-talk.services	Cheeval-Xu calls the rootworm beneath the city tree from nine until seven, for 25 gold a ride to Jal-Veesa, Aroxhu, Gideon or Korydon. The raft-masters at the city landing take passengers from eight until eight.
-talk.services	By raft it is 20 gold to Julo, 25 to Gul-Tej or Stormhold, 30 to Truowa and 40 to Korydon.
+talk.services	Sleeps-Last keeps beds and food at the Boatmen's Lodge, day and night. Leeshaa cooks at the Stew Pot, noon to midnight.
+talk.services	Taleeka-Ma heals in the Tree-Minders' Hall, eight to eight. Wujeel sells herbs at his house, six until nine at night.
+talk.services	Weighs-Every-Coin trades in the Market Cave, eight to eight. Meshu-Ka the smith works the Market Smithy, seven to eight.
+talk.services	Cheeval-Xu calls the rootworm under the city tree, nine to seven: 25 gold to Jal-Veesa, Aroxhu, Gideon or Korydon.
+talk.services	Raft-masters at the city landing sail from eight to eight. It is 20 gold to Julo, 25 to Gul-Tej or Stormhold.
+talk.services	A raft to Truowa is 30 gold, and to Korydon 40.

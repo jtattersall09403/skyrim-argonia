@@ -44,7 +44,8 @@ person who is also in a quest's cast says nothing in their own talk that the que
    echo window, and `talk_place` assigns each told note of the place to its owner, spread over the people.
    `talk.place`, `talk.work` and `talk.directions` are written for a person only where they have something of their
    own to say. The rest of the place gives the **shared answer**: `newworld/story/talk/<place id>/_place.tsv`, one entry per
-   topic (no greetings), plain and short, said by anyone of the place's town faction who has no entry of their own.
+   topic (no greetings), plain and short, said by anyone of the place's town faction or its guards who has no entry of
+   their own and no pool's.
    A city's many people share **pools** as Skyrim's townsfolk do: `_<faction>.tsv` (`_guard`, `_household.<id>`, a
    faction of the place's `formids.json`), one entry per topic said by that faction's people who have none of their
    own; a pool member has their own greetings and `talk.self` and needs no sheet. A city gives its own lines to the
@@ -98,6 +99,16 @@ person who is also in a quest's cast says nothing in their own talk that the que
    travel fares, from `people.jsonl` services and the giver's work hours. It is the place's shared answer, and each
    giver has their own (their service first, then where the others are). Services take the traders, beds, food,
    healing and travel out of the shared Directions answer, which keeps the ways out, the head and the landmarks.
+   A city's services are many, so the shared answer gives each in a short clause (who, what, the building, the hours)
+   and stays inside the length every answer keeps (below).
+12. **An answer is at most eight responses.** The build makes each sentence a response, packing short ones together
+   up to 120 characters; no answer of Skyrim's own carries more than eight, and a longer one is offered in the game
+   and never said. A long answer is cut to its facts, never split across the menu; `talk_check` counts each answer
+   as the build splits it and the build refuses one over eight.
+13. **A walk asks only what the talk gives.** A walk row whose stand has the player ask someone a topic ("ask a
+   guard 'Services'", "ask another townsperson 'Jeshun-Tal'") names a kind of speaker the talk deals that topic to:
+   a guard has their own entry, the `_guard` pool's or the shared answer; a townsperson their own, their household's
+   or the shared answer. `talk_check` fails a stand no speaker of that kind can answer.
    They are lines like any other: the prose linter, echoes, gimmicks and the reader pass read them, so the where-by-hour
    clauses are said a different way by each speaker and in each answer, never one frame for all.
    `python3 -m tools.argonia_world.talk_names briefs --place P --out DIR` writes the briefs: one per heard person, and
@@ -150,7 +161,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
    INFO each) in the running quest `ARG_PlaceTalk` of `ArgoniaScenes.esp`, the plugin laid after
    `ArgoniaNWPlaces.esp` (the speakers are its people), gated GetIsReference to the person's placed ref
    (`actor:<person id>` of the place's `formids.json`); the shared answers of `_place.tsv` are gated GetInFaction to the
-   place's town faction (`fact:town`) and laid after every person's own entry of the topic, so a person's own answer
+   place's town faction (`fact:town`) OR its guard faction (`fact:guard`) and laid after every person's own entry of the topic, so a person's own answer
    is said first; a pool (`_<faction>.tsv`) is gated GetInFaction to its faction and laid between the two; greetings go in one Hello topic by `GetRelationshipRank` (below
    1 stranger, 1 or more friend). A person with no placed ref, or a topic outside `topics.json`, stops the build, and
    the written plugin is read back against the store to zero differences. `ARG_PlaceTalk` is Start Game Enabled, so the

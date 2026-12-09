@@ -96,11 +96,13 @@ static class Talk
         FormKey Key(string name) => new(mod.ModKey, ids.Take("questform", "talk:" + name));
         var rows = new List<(string topic, string person, FormKey who, List<string> lines, string gate)>();
         var names = new Dictionary<string, Dictionary<string, string>>();   // place -> person id -> the name the game shows
+        var guards = new Dictionary<string, FormKey>();   // place -> its guard faction: the place's guards tell its shared answers too
         foreach (var dir in Directory.GetDirectories(talkDir).OrderBy(d => d, StringComparer.Ordinal))
         {
             var place = Path.GetFileName(dir);
             names[place] = PeopleNames(talkDir, place);
             var fids = PlaceFormIds(Path.Combine(placesDir, place));
+            if (fids.TryGetValue(FormKeyOf("_guard"), out var gl)) guards[place] = new FormKey(ModKey.FromFileName(PlacesEsp), gl);
             foreach (var f in Directory.GetFiles(dir, "*.tsv").OrderBy(f => f, StringComparer.Ordinal))
             {
                 var person = Path.GetFileNameWithoutExtension(f);
@@ -183,8 +185,22 @@ static class Talk
                 if (!greet) info.Prompt = prompts[g.Key];
                 byte n = 1;
                 foreach (var piece in lines.SelectMany(QuestForm.Pieces)) info.Responses.Add(new DialogResponse { Text = piece, ResponseNumber = n++, Emotion = Emotion.Neutral });
+                // no INFO of Skyrim.esm carries more than eight responses (inspect responsecounts: one at eight, three at
+                // seven); the shared Services answers at nine were offered in the game and never said
+                if (info.Responses.Count > MaxResponses)
+                    throw new InvalidOperationException($"talk: {r.person} {g.Key}{(r.gate.Length > 0 ? " if " + r.gate : "")}: {info.Responses.Count} responses, more than the {MaxResponses} Skyrim's own answers ever carry: shorten it (talk_check --place counts them)");
                 // a person's own entry first, the place's shared one after it: the game says the first whose conditions hold
-                if (r.person.StartsWith('_')) { var f = new GetInFactionConditionData(); f.Faction.Link.SetTo(r.who); info.Conditions.Add(Cond(f, CompareOperator.EqualTo)); }
+                if (r.person.StartsWith('_'))
+                {   // a pool's answer: its faction; the place's shared answer: its town faction OR its guards' (a guard is asked
+                    // the way, the services and the people of the place like anyone of it, after the guards' own pool)
+                    var f = new GetInFactionConditionData(); f.Faction.Link.SetTo(r.who); var c = Cond(f, CompareOperator.EqualTo);
+                    info.Conditions.Add(c);
+                    if (r.person.StartsWith(Shared + ":") && guards.TryGetValue(r.person[(Shared.Length + 1)..], out var gk))
+                    {
+                        c.Flags = Mutagen.Bethesda.Skyrim.Condition.Flag.OR;
+                        var g2 = new GetInFactionConditionData(); g2.Faction.Link.SetTo(gk); info.Conditions.Add(Cond(g2, CompareOperator.EqualTo));
+                    }
+                }
                 else { var d = new GetIsReferenceConditionData(); d.Target.Link.SetTo(r.who); info.Conditions.Add(Cond(d, CompareOperator.EqualTo)); }
                 if (r.gate.Length > 0) info.Conditions.Add(Gate(mod, ids, mods, r.gate, $"{r.person} {g.Key}"));
                 if (g.Key.StartsWith(NameTopic))
@@ -418,6 +434,8 @@ static class Talk
     /// The place talk read back from a written plugin and compared with the store: every (topic, person, text) of the
     /// store is one response set of the quest gated to that person's ref, and nothing else; the differences, or none.
     public const string Shared = "_place";
+    /// The most responses one answer carries: Skyrim.esm's most (inspect responsecounts).
+    public const int MaxResponses = 8;
     /// A topic named for a person of the place: `talk.name:<person id>`, its prompt the person's name.
     public const string NameTopic = "talk.name:";
 
@@ -479,7 +497,8 @@ static class Talk
             foreach (var f in Directory.GetFiles(dir, "*.tsv"))
             {
                 var name = Path.GetFileNameWithoutExtension(f);
-                var who = new FormKey(ModKey.FromFileName(PlacesEsp), fids[FormKeyOf(name)]);
+                var who = new FormKey(ModKey.FromFileName(PlacesEsp), fids[FormKeyOf(name)]).ToString();
+                if (name == Shared && fids.TryGetValue(FormKeyOf("_guard"), out var gl)) who += "+" + new FormKey(ModKey.FromFileName(PlacesEsp), gl);
                 foreach (var g in File.ReadAllLines(f).Where(l => l.Trim().Length > 0).Select(Row).GroupBy(r => (r.topic, r.gate)))
                     if (g.Key.topic.StartsWith("talk.greet-")) foreach (var r in g) want.Add($"hello|{who}||{r.text}"); // a greeting a row
                     else want.Add($"{g.Key.topic}|{who}|{Want(g.Key.gate)}|{string.Join(" ", g.Select(r => r.text))}");
@@ -506,7 +525,7 @@ static class Talk
             {
                 var data = r.Conditions.Select(c => c.Data).ToList();
                 var who = data.OfType<IGetIsReferenceConditionDataGetter>().Select(d => d.Target.Link.FormKey)
-                    .Concat(data.OfType<IGetInFactionConditionDataGetter>().Where(d => d.RunOnType != Mutagen.Bethesda.Skyrim.Condition.RunOnType.Reference).Select(d => d.Faction.Link.FormKey)).Single();
+                    .Concat(data.OfType<IGetInFactionConditionDataGetter>().Where(d => d.RunOnType != Mutagen.Bethesda.Skyrim.Condition.RunOnType.Reference).Select(d => d.Faction.Link.FormKey)).Select(k => k.ToString()).Aggregate((a, b) => a + "+" + b);
                 var topic = t.Subtype == DialogTopic.SubtypeEnum.Hello ? "hello"
                     : byEdid.TryGetValue(t.EditorID!, out var named) ? named
                     : "talk." + Regex.Replace(t.EditorID!["ARG_Talk_".Length..], "(?<!^)([A-Z])", "-$1").ToLowerInvariant();

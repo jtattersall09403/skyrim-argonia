@@ -63,6 +63,28 @@ static class Inspect
                 Console.WriteLine($"DIAL {t.FormKey} in {m.ModKey} {t.EditorID} '{t.Name?.String}' {t.Subtype} infos={t.Responses.Count} conds={string.Join(",", t.Responses.SelectMany(r => r.Conditions).Select(c => c.Data.GetType().Name.Replace("ConditionData", "")).Distinct())}");
             return;
         }
+        if (what.StartsWith("infos:"))  // infos:<topic formkey>: each plugin's INFOs of the topic, conditions and first words
+        {
+            var tk = FormKey.Factory(what[6..]);
+            foreach (var m in mods) foreach (var t in m.EnumerateMajorRecords<IDialogTopicGetter>().Where(t => t.FormKey == tk))
+                foreach (var r in t.Responses)
+                    Console.WriteLine($"{m.ModKey} INFO {r.FormKey} n={r.Responses.Count} vmad={(r.VirtualMachineAdapter == null ? "-" : string.Join(",", r.VirtualMachineAdapter.Scripts.Select(x => x.Name)))} "
+                        + string.Join(" ", r.Conditions.Select(c => $"[{c.Data.GetType().Name.Replace("ConditionData", "")} {c.CompareOperator} {(c as IConditionFloatGetter)?.ComparisonValue}{(c.Flags.HasFlag(Condition.Flag.OR) ? " OR" : "")} {c.Data switch { IGetIsReferenceConditionDataGetter g => g.Target.Link.FormKey.ToString(), IGetInFactionConditionDataGetter g => g.Faction.Link.FormKey.ToString(), IGetStageConditionDataGetter g => g.Quest.Link.FormKey.ToString(), IGetStageDoneConditionDataGetter g => g.Quest.Link.FormKey + ":" + g.Stage, IGetGlobalValueConditionDataGetter g => g.Global.Link.FormKey.ToString(), _ => "" }}]"))
+                        + $" '{string.Concat((r.Responses.FirstOrDefault()?.Text.String ?? "").Take(50))}'");
+            return;
+        }
+        if (what == "responsecounts")  // per plugin: how many responses its INFOs carry (count of INFOs at each), and the most
+        {
+            foreach (var m in mods)
+            {
+                var n = m.EnumerateMajorRecords<IDialogTopicGetter>().SelectMany(t => t.Responses).Select(r => r.Responses.Count).ToList();
+                if (n.Count == 0) continue;
+                Console.WriteLine($"{m.ModKey}: {n.Count} INFOs, most {n.Max()}; " + string.Join(" ", n.GroupBy(x => x).OrderBy(g => g.Key).Select(g => $"{g.Key}:{g.Count()}")));
+                foreach (var (t, r) in m.EnumerateMajorRecords<IDialogTopicGetter>().SelectMany(t => t.Responses.Select(r => (t, r))).Where(x => x.r.Responses.Count > 8))
+                    Console.WriteLine($"  {r.Responses.Count} {r.FormKey} {t.EditorID} '{string.Concat((r.Responses[0].Text.String ?? "").Take(60))}'");
+            }
+            return;
+        }
         if (what.StartsWith("questcond:"))  // questcond:<quest editor id>[,...]: each plugin's quest dialogue conditions (who its lines reach)
         {
             var want = what[10..].Split(',').ToHashSet();
