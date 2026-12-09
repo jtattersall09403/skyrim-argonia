@@ -307,8 +307,8 @@ def test_a_look_at_work_made_counts_fixed_and_the_owners_act_is_no_item(tmp_path
               "category": "place"},
              {"k": 8, "item": "eight", "added": t - 100, "done": None, "state": "doing", "commit": "", "category": "place"}]
     c = P.curve(t, t, faults, items, pile_its=pits, roles={"faults": "place", "tail": "chain"})[-1]
-    # fixed: MN04 walked, ask a deployed and seen, item 7 (its row cured), row F002 cured
-    assert c["by"]["quest"]["fixed"] == 1 and c["by"]["ask"]["fixed"] == 2 and c["by"]["place"]["fixed"] == 2
+    # fixed: MN04 walked, ask a deployed and seen, item 7 (its row F002 cured is a check of it, no card of its own)
+    assert c["by"]["quest"]["fixed"] == 1 and c["by"]["ask"]["fixed"] == 2 and c["by"]["place"]["fixed"] == 1
     owed = sorted(g["id"] for g in P.gap(t, faults, items, pits) if g["category"] != "chain")
     assert owed == ["ask:b:landed", "ask:b:seen", "fault:pl:F001", "item:118.8"]   # MN05: its walk's fault open, being worked on
     cards = [x for x in P.board(t, faults, items, pits, []) if x["category"] != "chain"]

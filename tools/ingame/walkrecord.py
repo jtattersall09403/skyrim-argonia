@@ -114,13 +114,14 @@ def live(rec: dict | None) -> bool:
     return bool(rec) and any(s["state"] in OPEN for s in rec.get("steps") or [])
 
 
-def card_states(rec: dict | None) -> dict[str, str]:
+def card_states(rec: dict | None, alias: dict[str, str] | None = None) -> dict[str, str]:
     """Each card of a live session as the record has it now, the one truth the board reads while the walk runs:
     `in hand` (being checked), `todo`, `seen` (every step of it seen), `reopened` (any step reopened), `not judgeable`.
-    A quest's stages make one card: reopened if any stage was, in hand if any is, seen only when all are."""
+    A quest's stages make one card: reopened if any stage was, in hand if any is, seen only when all are. `alias`: a
+    walk row that is a check of another card counts as that card (projection.row_parent)."""
     out: dict[str, list[str]] = {}
     for s in (rec or {}).get("steps") or []:
-        out.setdefault(s["card"], []).append(s["state"])
+        out.setdefault((alias or {}).get(s["card"], s["card"]), []).append(s["state"])
     def one(states: list[str]) -> str:
         for k in ("reopened", "in hand"):
             if k in states:

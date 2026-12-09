@@ -705,6 +705,49 @@ def accept(place: str, fid: str, words: str, source: str, n: int | None = None, 
     return row
 
 
+NEW_CLASSES = ("stops-player", "very-broken")   # the owner's bar for new work: it stops a player going on, or it is
+# plainly visually broken (a door off its building, a thing sunk or hovering, people through walls, grey planes)
+LATER = REPO / "docs" / "later.jsonl"
+
+
+def belonging(card: str | None, new: str | None, later: bool, why: str | None) -> str | None:
+    """Why a row cannot be added as asked: every row belongs to the card whose work it checks, or is truly new of the
+    owner's two classes, or goes on the later list; never a card of its own by default."""
+    if card and card != "none":
+        return "--new and --later are for a row of no earlier card (--earlier none)" if new or later else None
+    if bool(new) == bool(later):
+        return ("a row of no earlier card is --new <stops-player|very-broken> (its own card) or --later (the later "
+                "list), with --why: anything a walk finds in work already delivered reopens that work's card (--earlier)")
+    if not (why or "").strip():
+        return "--new and --later need --why"
+    return None
+
+
+def place_row(place: str, fid: str, card: str | None, new: str | None, later: bool, why: str | None,
+              places: Path = PLACES, later_file: Path | None = None) -> dict:
+    """Where a row stands in the work: a check of its card (`card`), a new card of its own (`new`, the class and why),
+    or on the later list (`later`, outside the work: its row kept, and a line in docs/later.jsonl)."""
+    rows = read(place, places)
+    row = next(r for r in rows if r["id"] == fid)
+    for k in ("card", "new", "later"):
+        row.pop(k, None)
+    if card and card != "none" and not re.fullmatch(r"F\d+", card):
+        row["card"] = card
+    elif card and re.fullmatch(r"F\d+", card):
+        row["card"] = f"fault:{place}:{card}"
+    elif new:
+        row["new"] = {"class": new, "why": why.strip()}
+    else:
+        row["later"] = {"why": (why or "").strip(), "at": today()}
+        lf = later_file or LATER
+        lf.parent.mkdir(parents=True, exist_ok=True)
+        with lf.open("a") as h:
+            h.write(json.dumps({"place": place, "row": fid, "what": row.get("what", ""), "why": row["later"]["why"],
+                                "at": row["later"]["at"]}, ensure_ascii=False) + "\n")
+    write(place, rows, places)
+    return row
+
+
 def look_only(place: str, fid: str, why: str, places: Path = PLACES) -> dict:
     """An open row whose one step is the walk's look (a check that something shows in the game, nothing to fix before
     the walk): marked `look`, with why. The board counts it as waiting for its walk, never as still to fix."""
@@ -1085,9 +1128,15 @@ def main(argv: list[str]) -> int:
     a.add_argument("--forced", help="a block: the console command the walk passed it with, going on behind it")
     a.add_argument("--quest", help="the quest or proving-ground station whose walk found it (a quest fault)")
     a.add_argument("--origin", required=True, choices=ORIGINS)
-    a.add_argument("--earlier", required=True, help="the row or work-pile item (ask:<slug>, quest:<code>) this is a failed cure "
-                   "of, found first in the place's rows and the pile, or 'none' where nothing earlier exists: an earlier row is "
-                   "reopened with this still instead of a new row, an earlier item is named on the new row")
+    a.add_argument("--earlier", "--card", dest="earlier", required=True,
+                   help="the card whose work this checks: an earlier row (F012: reopened with this still, no new row) or a "
+                   "work-pile card (ask:<slug>, quest:<code>, item:<issue>.<k>, talk:<place>: the row is a check of it and "
+                   "reopens it, never a card of its own); 'none' only with --new or --later")
+    a.add_argument("--new", choices=NEW_CLASSES, help="with --earlier none: a truly new thing, of one of the owner's two "
+                   "classes (it stops a player going on, or it looks very visually broken): its own card")
+    a.add_argument("--later", action="store_true", help="with --earlier none: new but not of those classes: kept on the later "
+                   "list (docs/later.jsonl), outside the work and the lines")
+    a.add_argument("--why", help="with --new or --later: why")
     a.add_argument("--route-evidence", help="a file holding the route measurement (tools.places reach, probe --mesh) a fault of the "
                    "kind unreachable / blocked / no way to must carry; never judged by a walk in the game")
     a.add_argument("--origin-evidence", required=True, help="what shows it: the commit and the row it cured, or the earlier still")
@@ -1109,6 +1158,9 @@ def main(argv: list[str]) -> int:
     ac = sub.add_parser("accept", help="closed as it is on the owner's word (a one-off: no rulings row)")
     ac.add_argument("place"); ac.add_argument("id"); ac.add_argument("--words", required=True)
     ac.add_argument("--source", required=True); ac.add_argument("--still")
+    pl = sub.add_parser("belongs", help="say where an existing row stands: a check of its card, a new card, or the later list")
+    pl.add_argument("place"); pl.add_argument("id"); pl.add_argument("--card")
+    pl.add_argument("--new", choices=NEW_CLASSES); pl.add_argument("--later", action="store_true"); pl.add_argument("--why")
     lk = sub.add_parser("look", help="an open row whose one step is the walk's look: waits for its walk, nothing to fix")
     lk.add_argument("place"); lk.add_argument("id"); lk.add_argument("--why", required=True)
     ro = sub.add_parser("reopen", help="open a row again on a ruling, with no still")
@@ -1146,6 +1198,9 @@ def main(argv: list[str]) -> int:
     if o.verb == "add":
         if (o.still is None) != o.unseen:
             raise SystemExit("faults add: give --still, or --unseen for a fault no still shows yet")
+        why = belonging(o.earlier, o.new, o.later, o.why)
+        if why:
+            raise SystemExit(f"faults add: {why}")
         if o.earlier and o.earlier != "none" and re.fullmatch(r"F\d+", o.earlier):
             if o.still is None:
                 raise SystemExit(f"faults add: {o.earlier} is reopened with the still that shows the fault: give --still")
@@ -1153,15 +1208,14 @@ def main(argv: list[str]) -> int:
             print(f"{o.earlier} reopened (a failed cure of an earlier row, not a new one)")
             return
         row = add(o.place, None if o.unseen else o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also, route_evidence=o.route_evidence, forced=o.forced)
-        if o.earlier and o.earlier != "none":
-            rows = read(o.place)
-            next(r for r in rows if r["id"] == row["id"])["earlier"] = o.earlier
-            write(o.place, rows)
+        refound = row.pop("refound", False)
+        if not refound:   # a new row stands where the work says: a check of its card, new, or on the later list
+            place_row(o.place, row["id"], o.earlier, o.new, o.later, o.why)
         if o.quest:
             rows = read(o.place)
             next(r for r in rows if r["id"] == row["id"])["quest"] = o.quest
             write(o.place, rows)
-        print(f"{row['id']} " + ("opened again (the same fault as before, not a new one)" if row.pop("refound", False) else f"open: {row['name'] or 'unseen'}"))
+        print(f"{row['id']} " + ("opened again (the same fault as before, not a new one)" if refound else f"open: {row['name'] or 'unseen'}"))
     elif o.verb == "deployed":
         if o.from_machine:
             import tempfile
@@ -1176,6 +1230,13 @@ def main(argv: list[str]) -> int:
     elif o.verb == "accept":
         r = accept(o.place, o.id, o.words, o.source, int(o.still) if o.still else None)
         print(f"{r['id']}: accepted as it is on the owner's word")
+    elif o.verb == "belongs":
+        why = belonging(o.card or "none", o.new, o.later, o.why)
+        if why:
+            raise SystemExit(f"faults belongs: {why}")
+        r = place_row(o.place, o.id, o.card, o.new, o.later, o.why)
+        print(f"{r['id']}: " + (f"a check of {r['card']}" if r.get("card") else f"new ({r['new']['class']})" if r.get("new")
+                                else "on the later list"))
     elif o.verb == "look":
         r = look_only(o.place, o.id, o.why)
         print(f"{r['id']}: a look in the game only; waits for its walk")

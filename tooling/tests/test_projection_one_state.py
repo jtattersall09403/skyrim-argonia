@@ -56,12 +56,14 @@ def test_a_reopened_card_with_an_owner_is_never_not_started_and_one_without_stay
 
 def test_a_live_walk_is_never_shown_as_nothing_being_checked():
     st = P.assemble(NOW, CARDS, REC, RULES)                            # a session live, no card in hand
-    assert st["counts"]["checking"] == 0 and st["walk"]["live"]
-    assert st["walk"]["sentence"].startswith("A walk is running: 2 checked, 2 still to check; between cards")
+    assert st["counts"]["checking"] == 2 and st["walk"]["live"]        # F6 and MN1: the session's cards still to check
+    assert st["walk"]["sentence"].startswith("A walk is running: 2 checked, 2 still to check in this session; "
+                                             "between cards")
     assert st["walk"]["sentence"] in st["headline"]
     rec = {**REC, "steps": REC["steps"][:1] + [{"card": "fault:helstrom:F6", "state": "in hand"}]}
     st = P.assemble(NOW, CARDS, rec, RULES)
-    assert st["counts"]["checking"] == 1 and "now checking: fault:helstrom:F6" in st["walk"]["sentence"]
+    assert st["counts"]["checking"] == 1 and "now in hand: fault:helstrom:F6" in st["walk"]["sentence"]
+    assert st["counts"]["on_machine"] == 1                             # MN1, not in that session's record: waits
     assert P.assemble(NOW, CARDS, None, RULES)["walk"]["sentence"] == "No walk is running."
 
 
@@ -78,3 +80,37 @@ def test_the_closing_steps_are_only_those_truly_once_at_the_end_and_their_hours_
     import re
     assert any(k == "deploy" and re.search(rx, "tooling/update_play_machine.sh") for k, rx in P.JOB_KINDS)
     assert P.tail_hours({"lod": 7200, "gate": 1800, "deploy": 3600}) == 3.0   # landscape and test side by side, then the update
+
+
+def test_the_known_line_rises_only_by_rows_new_by_the_owners_bar():
+    """Owner, 2026-12-09: "the known line ... should only go up for genuinely new things that are genuinely really
+    broken"; a fault of delivered work reopens that work's card."""
+    t = NOW
+    pits = [{"id": f"ask:a:{s}", "card": "ask:a", "what": f"a {s}", "category": "ask", "added": t - 100,
+             "check": s != "landed", "needs": ["ask:a:landed"] if s != "landed" else [], "faults": {},
+             "done": t - 50 if s == "landed" else None} for s in ("landed", "seen")]
+    base = [{"place": "pl", "id": "F001", "what": "old", "events": [(t - 90, "open")]}]
+    known = lambda faults: P.curve(t, t, faults, [], pile_its=pits)[-1]["scope"]   # noqa: E731
+    k0 = known(base)
+    checks = [{"place": "pl", "id": "F002", "what": "listen", "card": "ask:a", "look": True, "events": [(t - 10, "open")]},
+              {"place": "pl", "id": "F003", "what": "again", "card": "fault:pl:F001", "events": [(t - 10, "open")]},
+              {"place": "pl", "id": "F004", "what": "a stall a little off", "later": {"why": "not broken"},
+               "events": [(t - 10, "open")]}]
+    assert known(base + checks) == k0                         # checks of cards and the later list add nothing
+    new = {"place": "pl", "id": "F005", "what": "a door off its house", "new": {"class": "very-broken", "why": "w"},
+           "events": [(t - 10, "open")]}
+    assert known(base + checks + [new]) == k0 + 1             # only a new row of the owner's bar adds a card
+    cards = {c["id"]: c for c in P.board(t, base + checks + [new], [], pits, [])}
+    assert cards["fault:pl:F001"]["reopened"] or cards["fault:pl:F001"]["state"] in ("not started", "doing")
+    assert "fault:pl:F002" not in cards and "fault:pl:F003" not in cards and "fault:pl:F004" not in cards
+
+
+def test_a_walk_row_must_say_where_it_belongs():
+    import sys as _s
+    _s.path.insert(0, str(Path(P.__file__).resolve().parents[1]))
+    from tools.ingame import faults as F
+    assert F.belonging("ask:a", None, False, None) is None
+    assert "reopens that work's card" in F.belonging("none", None, False, None)
+    assert F.belonging("none", "very-broken", False, "") == "--new and --later need --why"
+    assert F.belonging("none", None, True, "a stall a little off") is None
+    assert F.belonging("ask:a", "very-broken", False, "x")                # --new is for a row of no earlier card

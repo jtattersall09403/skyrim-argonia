@@ -26,12 +26,14 @@ def test_a_live_session_gives_exactly_its_counts():
         {"card": "fault:p:F10", "state": "reopened"}]}
     out = {c["id"]: c for c in P.with_session(cards + [card("quest:Q")], rec)}
     states = [out[c]["state"] for c in ("fault:p:F1", "fault:p:F2", "fault:p:F3", "fault:p:F4", "fault:p:F5", "quest:Q")]
-    assert states == ["done", "done", "doing", "checking", "queued", "queued"]
-    assert "still floating" in out["fault:p:F3"]["line"] and out["fault:p:F5"]["line"] == ON
+    # owner, 2026-12-09: "being checked in-game now ... should contain all of the items that are assigned to the walk
+    # that is currently underway"; the queued column only what this session will not check, with why
+    assert states == ["done", "done", "doing", "checking", "checking", "checking"]
+    assert "still floating" in out["fault:p:F3"]["line"] and "walker's hands" in out["fault:p:F4"]["line"]
     assert out["fault:p:F10"]["state"] == "done"           # closed on the owner's word: the ledger stands
-    assert out["fault:p:F7"]["state"] == "queued"          # on the machine, not in this session's record
+    assert out["fault:p:F7"]["state"] == "queued" and "not in this walk session" in out["fault:p:F7"]["line"]
     n = P.counts([{**c, "column": P.column(c)} for c in out.values()])
-    assert n["checking"] == 1 and n["fixing"] == 1
+    assert n["checking"] == 4 and n["fixing"] == 1 and n["on_machine"] == 2   # F4, F5, F6, Q; F7 and F8 wait
 
 
 def test_outside_a_live_session_the_board_is_the_ledgers_alone():

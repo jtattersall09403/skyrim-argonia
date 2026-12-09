@@ -797,11 +797,62 @@ def bottom_up(t: float, faults, worklog, items, jobs, stills, pile_its=(), roles
 OWED = ("open", "reopened")      # a fault row in these states still owes its fix
 
 
+def row_parent(r: dict) -> str | None:
+    """The card a walk row checks, or None for a row that is a card of its own (`new`, or an older row naming none):
+    its `card`; else the pile card or earlier row its `earlier` names; else its owner item. A row on the later list is
+    in no card ("later")."""
+    if r.get("later"):
+        return "later"
+    if r.get("new"):
+        return None
+    if r.get("card"):
+        return str(r["card"])
+    e = str(r.get("earlier") or "")
+    if re.fullmatch(r"F\d+", e):
+        return f"fault:{r.get('place')}:{e}"
+    if ":" in e:
+        return e
+    oi = str(r.get("owner_item") or "")
+    if re.fullmatch(r"\d+\.\d+", oi):
+        return f"item:{oi}"
+    return oi if ":" in oi else None
+
+
+def link_rows(faults, card_ids: set[str]) -> tuple[list[dict], list[dict]]:
+    """(the rows that are cards of their own, every row with `_parent` set where it checks another card). A row whose
+    parent is no card on the board stays its own card; a row on the later list is in neither. A child that is only a
+    look waiting for its walk (open, `look`) owes no fix: for its parent it reads as fixed and waiting."""
+    own, alln = [], []
+    up = {f"fault:{r.get('place')}:{r.get('id')}": row_parent(r) for r in faults}
+
+    def resolve(par):   # a row checking an earlier row checks what that row checks, up to the card it belongs to
+        seen = set()
+        while par and par.startswith("fault:") and up.get(par) and up[par] != "later" and up[par] in card_ids \
+                and par not in seen:
+            seen.add(par)
+            par = up[par]
+        return par
+    for r in faults:
+        par = resolve(row_parent(r))
+        if par == "later":
+            continue
+        if par and par in card_ids:
+            ev = [(a, "cured" if (st == "open" and r.get("look")) else st) for a, st in r["events"]]
+            r = {**r, "_parent": par, "events": ev}
+        else:
+            own.append(r)
+        alln.append(r)
+    return own, alln
+
+
 def owner_rows(faults) -> dict[str, list[dict]]:
-    """The fault rows of each owner item ('118.22'), from the rows' owner_item field."""
+    """The fault rows of each owner item ('118.22'): its rows by their parent (row_parent), or their owner_item."""
     by: dict[str, list[dict]] = {}
     for r in faults:
-        if r.get("owner_item"):
+        par = r.get("_parent") or ""
+        if par.startswith("item:"):
+            by.setdefault(par[5:], []).append(r)
+        elif r.get("owner_item") and not r.get("_parent"):
             by.setdefault(str(r["owner_item"]), []).append(r)
     return by
 
@@ -819,7 +870,8 @@ def pile_fixed(i: dict, t: float, done_at: dict, faults) -> bool:
 def linked_rows(steps: list[dict], faults) -> list[dict]:
     """The fault rows a pile card's steps name (a quest's walk faults by its code, in any case: rows say mn05)."""
     norm = lambda v: str(v or "").lower()   # noqa: E731
-    out = []
+    card = steps[0].get("card") or steps[0].get("id") if steps else None
+    out = [r for r in faults if card and r.get("_parent") == card]
     for i in steps:
         want = i.get("faults") or {}
         if want:
@@ -1037,7 +1089,7 @@ OWNERS = ROOT / "tooling" / "card_owners.json"
 def column(c: dict) -> str:
     """A card's one column, from its state and line (board, with_session, with_owners)."""
     if c["state"] == "queued":
-        return "on_machine" if c.get("line") == ON_MACHINE else "waiting_update"
+        return "on_machine" if str(c.get("line", "")).startswith(ON_MACHINE) else "waiting_update"
     return {"not started": "not_started", "doing": "fixing", "checking": "checking", "done": "done"}[c["state"]]
 
 
@@ -1072,11 +1124,11 @@ def walk_summary(rec: dict | None, cards: list[dict], updating: Path | None = No
         steps = rec["steps"]
         judged = sum(s["state"] in ("seen", "reopened", "not judgeable") for s in steps)
         left = sum(s["state"] in ("todo", "in hand") for s in steps)
-        hand = [c for c in cards if c["state"] == "checking"]
-        now = (f"now checking: {hand[0]['title']}." if hand else "between cards.")
+        hand = [c for c in cards if c["state"] == "checking" and "in the walker's hands" in str(c.get("line"))]
+        now = (f"now in hand: {hand[0]['title']}." if hand else "between cards.")
         return {"live": True, "session": rec["session"], "since": rec.get("started"), "judged": judged, "left": left,
                 "in_hand": [c["id"] for c in hand],
-                "sentence": f"A walk is running: {judged} checked, {left} still to check; {now}"}
+                "sentence": f"A walk is running: {judged} checked, {left} still to check in this session; {now}"}
     if updating.exists():
         return {"live": False, "sentence": "The play machine is being updated with the newest checked game files."}
     return {"live": False, "sentence": "No walk is running."}
@@ -1110,19 +1162,37 @@ def state(now: float, repo: Path = ROOT, stills_dir: Path = STILLS, rec: dict | 
                   recording=session_live(stills_dir, now) and not live_record(rec))
     made = subprocess.run(["git", "-C", str(repo), "rev-parse", "--short", "HEAD"], capture_output=True,
                           text=True).stdout.strip()
-    return assemble(now, cards, rec, rules, made)
+    on_board = {c["id"] for c in cards}
+    _, linked = link_rows(faults, on_board | {f"fault:{r['place']}:{r.get('id')}" for r in faults})
+    alias = {f"fault:{r['place']}:{r.get('id')}": r["_parent"] for r in linked
+             if r.get("_parent") in on_board}
+    return assemble(now, cards, rec, rules, made, alias)
 
 
-def assemble(now: float, cards: list[dict], rec: dict | None, rules=None, made: str = "") -> dict:
+LATER = ROOT / "docs" / "later.jsonl"
+LATER_URL = "https://github.com/jtattersall09403/skyrim-argonia/blob/main/docs/later.jsonl"
+
+
+def later_list(path: Path | None = None) -> dict:
+    """The later list: things a walk saw that are new but neither stop a player nor look very broken (faults add
+    --later), kept outside the work and its lines; the page shows their number and a link."""
+    p = path or LATER
+    n = sum(1 for ln in p.read_text().splitlines() if ln.strip()) if p.exists() else 0
+    return {"n": n, "url": LATER_URL}
+
+
+def assemble(now: float, cards: list[dict], rec: dict | None, rules=None, made: str = "",
+             alias: dict[str, str] | None = None) -> dict:
     """The one state from the ledgers' cards and the walk record: the session's verdicts and the owners applied,
     each card given its one column, and everything on the page counted from those columns."""
-    cards = with_owners(with_session(cards, rec), rules)
+    cards = with_owners(with_session(cards, rec, alias), rules)
     cards = [{**c, "column": column(c)} for c in cards]
     n = counts(cards)
     walk = walk_summary(rec, cards)
     return {"as_of": iso(now), "made_from": made, "columns": [{"key": k, "label": lab, "n": n[k]} for k, lab in COLUMNS],
             "counts": n, "headline": headline(n, walk), "walk": walk,
             "cards": [c for c in cards if c.get("category") != "chain"],
+            "later": later_list(),
             "last_steps": [c for c in cards if c.get("category") == "chain"],
             "point": {"t": iso(now), "scope": n["total"], "done": n["done"],
                       "fixed": n["waiting_update"] + n["on_machine"] + n["checking"]}}
@@ -1156,6 +1226,18 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
     as the chart counts them."""
     machine = machine or (lambda kind, x, t=None: False)
     done_at = {i["id"]: i["done"] for i in pits if "id" in i}
+    # a walk row is a check of the card whose work it checks, never a card of its own unless it is new by the owner's
+    # bar (faults add --new); its parent card reads it: reopened while it owes a fix, fixed and waiting once cured
+    ids = set(cards_of(pits)) | {f"item:{ISSUE}.{i['k']}" for i in items} | \
+        {f"fault:{r['place']}:{r.get('id')}" for r in faults}
+    own, faults = link_rows(faults, ids)
+    kids: dict[str, list] = {}
+    for r in faults:
+        if str(r.get("_parent", "")).startswith("fault:"):
+            # a child opened is its parent reopened: the parent's work was found wanting
+            kids.setdefault(r["_parent"], []).extend((a, "reopened" if st == "open" else st) for a, st in r["events"])
+    own = [{**r, "events": sorted(r["events"] + kids.get(f"fault:{r['place']}:{r.get('id')}", []), key=lambda e: e[0])}
+           if f"fault:{r['place']}:{r.get('id')}" in kids else r for r in own]
     rows = owner_rows(faults)
     last = {}
     for r in marks:
@@ -1235,7 +1317,7 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
             card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "not started",
                  "reopened: a fix did not hold in the game" if reopened else "nobody has it yet", reopened=reopened,
                  who=who and (who.get("by") or who.get("evidence")))
-    for r in faults:
+    for r in own:
         st = state_at(r["events"], t)
         if not st:
             continue
@@ -1287,17 +1369,20 @@ def live_record(rec: dict | None) -> bool:
     return bool(rec) and any(s.get("state") in ("todo", "in hand") for s in rec.get("steps") or [])
 
 
-def with_session(cards: list[dict], rec: dict | None) -> list[dict]:
+def with_session(cards: list[dict], rec: dict | None, alias: dict[str, str] | None = None) -> list[dict]:
     """The board as the live session has it at this moment, read from its record (the one place the walk writes
-    first): the card in hand is being checked now, the session's cards still to do wait on the machine for this
-    session, a card judged seen is done, a card reopened is being fixed. The ledgers say the same once the verdict
-    is committed; the record is never behind them. Outside a live session the board is the ledgers' alone."""
+    first): every card the session will check and has not yet judged is being checked in the game now (the one in
+    the walker's hands said so), a card judged seen is done, a card reopened is being fixed; a card on the play machine
+    that this session does not hold waits, with why. The ledgers say the same once each verdict is committed; where
+    the ledger has moved past the record (cured again, closed) it stands. Outside a live session the board is the
+    ledgers' alone. `alias`: a walk row checked in the session counts as the card it checks."""
     if not live_record(rec):
         return cards
     sys.path.insert(0, str(ROOT))
     from tools.ingame import walkrecord as WR
-    states = WR.card_states(rec)
-    words = {s["card"]: s.get("words") or "" for s in rec["steps"] if s.get("state") == "reopened"}
+    states = WR.card_states(rec, alias)
+    words = {(alias or {}).get(s["card"], s["card"]): s.get("words") or "" for s in rec["steps"]
+             if s.get("state") == "reopened"}
     out = []
     for c in cards:
         st = states.get(c["id"])
@@ -1306,14 +1391,17 @@ def with_session(cards: list[dict], rec: dict | None) -> list[dict]:
             out.append(c)
             continue
         if st == "in hand":
-            c = {**c, "state": "checking", "line": "being looked at in the game now"}
+            c = {**c, "state": "checking", "line": "in this walk session: in the walker's hands now"}
         elif st == "todo":
-            c = {**c, "state": "queued", "line": ON_MACHINE}
+            c = {**c, "state": "checking", "line": "in this walk session: still to check"}
         elif st == "seen":
             c = {**c, "state": "done", "line": "seen right in the game in this session"}
         elif st == "reopened":
             c = {**c, "state": "doing", "line": f"reopened in the game, being fixed: {words.get(c['id'], '')}"[:160],
                  "reopened": True}
+        elif st is None:
+            c = {**c, "state": "queued", "line": ON_MACHINE + "; not in this walk session (its fix came after the "
+                                                              "session began): for the next one"}
         out.append(c)
     return out
 

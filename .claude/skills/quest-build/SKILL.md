@@ -192,12 +192,12 @@ The walk is taken in first person (place-walk, "The camera"), and goes through t
    not judged (`walklist resume`); no stage judged is walked again for it. The verdict on what was seen is the
    walker's, by eye.
 
-The walk checks whether the quest was built as intended. Every fault of it, blocking or not, is written down and reopens the card it came from, never a new one; so does a cure that fails in the game or leaves its card's intent unmet. A new row only for something very clearly broken (it stops a player going on, or is plainly visually broken: a door off its doorway, a thing sunk or hovering, people clipping through each other or walls, an artefact such as grey planes on screen) that belongs to no older work; where it belongs to older work, that work is reopened.
+The walk checks whether the quest was built as intended. Every fault of it, blocking or not, is written down and reopens the card it came from (the quest's own card, `quest:<code>`, or the earlier row or ask it belongs to), never a new one; so does a cure that fails in the game or leaves its card's intent unmet.
 
 A fault the walk finds is a row of the in-game faults ledger, `python3 -m tools.ingame.faults add <place> ... --quest
 <code>`. It is closed only when both are true:
 
-Before a row is added, the earlier row or pile item it is a failed cure of is looked for first (the place's rows, `work_status.py list`): `faults add --earlier F0NN` reopens that row with the new still, `--earlier ask:<slug>` names the item on the new row (and the item is reopened with `work_status.py reopen`), `--earlier none` only where nothing earlier exists. A reopened row takes a still of the build that was walked, even from an older world file.
+Before a row is added, the card it belongs to is looked for first (the place's rows, `work_status.py list`): `faults add --earlier F0NN` reopens that row with the new still; `--earlier quest:<code>` (or `ask:<slug>`, `item:<issue>.<k>`) makes the row a check of that card, which it reopens, never a card of its own; `--earlier none` only with `--new stops-player|very-broken --why` (very clearly broken and of no earlier work) or `--later --why` (kept on the later list, outside the work), as place-walk sets out. A reopened row takes a still of the build that was walked, even from an older world file.
 
 1. its cure is seen in the game, from a still of a build that contains the cure (`faults state ... seen`);
 2. its class can no longer reach the next quest: the skill that owns the step where it could first have been

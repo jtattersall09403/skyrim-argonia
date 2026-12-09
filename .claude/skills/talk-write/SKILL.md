@@ -112,7 +112,9 @@ person who is also in a quest's cast says nothing in their own talk that the que
 13. **A walk asks only what the talk gives.** A walk row whose stand has the player ask someone a topic ("ask a
    guard 'Services'", "ask another townsperson 'Jeshun-Tal'") names a kind of speaker the talk deals that topic to:
    a guard has their own entry, the `_guard` pool's or the shared answer; a townsperson their own, their household's
-   or the shared answer. `talk_check` fails a stand no speaker of that kind can answer.
+   or the shared answer. `talk_check` fails a stand no speaker of that kind can answer. A walk row asking the walk to
+   hear rewritten talk or scenes is a check of the place's talk card (`faults add --earlier talk:<place>`), never a
+   card of its own.
    They are lines like any other: the prose linter, echoes, gimmicks and the reader pass read them, so the where-by-hour
    clauses are said a different way by each speaker and in each answer, never one frame for all.
    `python3 -m tools.argonia_world.talk_names briefs --place P --out DIR` writes the briefs: one per heard person, and

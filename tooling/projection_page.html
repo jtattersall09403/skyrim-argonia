@@ -73,6 +73,7 @@ details{margin-top:16px;color:var(--mute);font-size:14px}details p{max-width:90c
 <section class="band">
 <h2>Progress</h2>
 <p class="lede">Only work that our agents do and check for you is counted. New work turns up while work is finished; the finish is where the two lines meet, and the bars there show the range.</p>
+<p class="lede">Each card counts once: a fault a walk finds in work already delivered reopens that work's card and adds nothing, and only something new that stops a player going on or looks very broken adds a card. <span id="later"></span></p>
 <div class="fig" id="f1"><svg></svg><div class="tip"></div></div>
 <div class="key"><span><i style="border-color:var(--grey)"></i>Work known</span><span><i style="border-color:var(--ink);border-top-width:3px"></i>Done and seen in the game</span><span><i style="border-color:var(--fix);border-top-style:dashed"></i>Done, plus those fixed and not yet seen in the game</span><span><i style="border-color:var(--red);border-top-style:dotted;border-top-width:3px"></i>Done, carried forward</span><span><i style="border-color:var(--grey);border-top-style:dashed"></i>Work known, carried forward</span><span><b style="color:var(--grey)">&#9679;</b> The finish if no new work turned up</span></div>
 <p class="lede" id="catnote"></p>
@@ -237,6 +238,7 @@ function boardView(){
  const B=LB.cards.filter(c=>cat==='all'||c.category===cat);
  $('bhead').textContent=cat==='all'?LB.headline.split('. ')[0]+'.':LB.columns.map(k=>`${B.filter(c=>c.column===k.key).length} ${k.label.toLowerCase()}`).join(', ')+'.';
  $('bnow').textContent=`As of ${hm(T(LB.as_of))}: ${LB.walk.sentence}`;
+ {const L=LB.later||{n:0};$('later').innerHTML=L.n?`${L.n} other new thing${L.n>1?'s':''} the walks saw ${L.n>1?'are':'is'} kept <a href="${esc(L.url)}">on the later list</a>, outside this work.`:''}
  const card=c=>`<li class="card">${c.reopened?'<span class="re">reopened</span>':''}<div class="t" title="${esc(c.full||c.title)}">${esc(c.title)}</div>${c.where?`<div class="w">${esc(c.where)}</div>`:''}<div class="l">${esc(c.line)}${c.column==='done'&&c.at?' &middot; '+esc(fmtS(T(c.at))):''}</div></li>`;
  const col=(k,lab,C,show)=>{const all=OPEN[k],vis=all?C:C.slice(0,show);return `<div class="col ${CLS[k]||'ns'}"><h3><span>${lab}</span><b>${C.length}</b></h3><ul class="cards">${vis.map(card).join('')||`<li class="none">${k==='checking'&&LB.walk.live?esc(LB.walk.sentence):'None.'}</li>`}</ul>${C.length>show?`<button type="button" class="more" data-col="${k}" aria-expanded="${!!all}">${all?'Show fewer':'Show all '+C.length}</button>`:''}</div>`};
  $('board').innerHTML=LB.columns.map(k=>col(k.key,k.label,B.filter(c=>c.column===k.key),k.key==='done'?4:8)).join('');
