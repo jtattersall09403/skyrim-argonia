@@ -204,12 +204,17 @@ with builds and checks run beside his editing:
   judged by the main tree's built check; only the heavy caches no tree's files change (converted models and shapes,
   the asset catalogue, source bundles, the world's build) are links to the main tree's (`tools/places/outlink.py`,
   laid out on every run). Nothing of a lane's `out/` moves into the main tree's at landing.
-- **Commit the place files by path on the lane's branch**, in small steps, and leave the worktree clean.
+- **Commit the place files by path on the lane's branch**, in small steps, and leave the worktree clean. Every
+  tool writes a place's row files in the contract's canonical order; a script of your own writes them through
+  `tools.places.hands.write_rows` (or runs `python -m tools.places.canonical <place>` before committing), never by
+  appending lines.
 - **Build and check the place as your own work** (`python -m tools.places refresh <place_id>`) before landing a
   change that moves what the build reads: the built check of your tree is the place's proof, and nothing builds or
   checks it again at landing.
 - **Land with two commands**: `make land GATE_BASE=origin/main` in the worktree (the lane check: the guard, ruff, the
-  tests beside changed code, the changed place's draft check, data parses; it stamps the tree green), then
+  tests beside changed code, the changed place's draft check, data parses; what its own steps write from your files,
+  the form ids, the time log, the place files put in canonical order, the world tables and the tally, it commits by
+  path itself, and a reorder keeps the place's own check standing; it stamps the tree green), then
   `tooling/land.sh <worktree>` (seconds: rebase on `origin/main`, push, the studio's tree levelled, the worktree
   removed). A conflict is the only refusal; it names the files. Main is judged after, by the shared test's table (`tooling/ready_build.sh`).
 - **Every rebase merges the ledgers by their rows** (the red lessons, the work pile, the owner's items and asks, the

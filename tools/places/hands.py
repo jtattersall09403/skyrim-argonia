@@ -177,7 +177,7 @@ class Guard:
             elif isinstance(disk, dict):
                 rp.write_text(json.dumps(merge_dict(base, back, disk), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
             else:
-                rp.write_text(_dump_rows(merge(base, back, disk)), encoding="utf-8")
+                rp.write_text(_dump_rows(canonical_rows(rp, merge(base, back, disk))), encoding="utf-8")
 
 
 @contextlib.contextmanager
@@ -191,9 +191,27 @@ def beside_hands(root: Path):
         _active = prev
 
 
+PLACE_ROWS = ("clear", "land", "paths", "people", "quests", "walk", "paint")   # a place's own row files, by stem
+
+
+def canonical_rows(p: Path, rows: list) -> list:
+    """A place file's rows in the contract's canonical order (tools/places/edits.py canonical): a room's refs and a
+    place's row files sorted as the studio writes them, so no writer leaves a file the lane check must reorder.
+    Any other file's rows as given."""
+    p = Path(p)
+    room = p.name == "refs.jsonl" and p.parent.parent.name == "spaces"
+    own = p.suffix == ".jsonl" and p.stem in PLACE_ROWS and (p.parent / "place.json").exists()
+    if not (room or own) or not all(isinstance(r, dict) for r in rows):
+        return rows
+    from tools.places import edits
+    files = edits.canonical({"spaces": {"s": {"refs": list(rows)}}} if room else {p.stem: list(rows)})
+    return files["spaces"]["s"]["refs"] if room else files.get(p.stem, [])
+
+
 def write_rows(p: Path, rows: list) -> None:
+    rows = canonical_rows(p, rows)
     if _active is not None and _active.mine(p):
-        _active.write(p, rows, _dump_rows)
+        _active.write(p, rows, lambda r: _dump_rows(canonical_rows(p, r)))
         return
     Path(p).parent.mkdir(parents=True, exist_ok=True)
     Path(p).write_text(_dump_rows(rows))

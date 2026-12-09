@@ -30,11 +30,23 @@ def store() -> Path:
     return Path(os.environ.get("ARGONIA_STATE") or Path.home() / ".argonia" / "state") / "place-checked"
 
 
-def files_hash(place: str, root: Path = ROOT) -> str:
+def files_hash(place: str, root: Path = ROOT, by_bytes: bool = False) -> str:
+    """The place's checked files by content: a row file's rows in any order are the same files, so the lane check's
+    putting them in canonical order (which moves no row) never voids a stamp. `by_bytes`: as stamps were first kept."""
     sys.path.insert(0, str(root))
     from tools.places import build as B
-    files = B.checked_files(root / "newworld" / "places" / place)
+    pdir = root / "newworld" / "places" / place
+    files = B.checked_files(pdir)
+    if not by_bytes:
+        for rel in files:
+            if rel.endswith(".jsonl") and (pdir / rel).is_file():
+                rows = sorted(ln.strip() for ln in (pdir / rel).read_text(encoding="utf-8").splitlines() if ln.strip())
+                files[rel] = hashlib.sha256("\n".join(rows).encode()).hexdigest()
     return hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()[:20]
+
+
+def stamped(place: str, root: Path = ROOT) -> bool:
+    return any((store() / f"{place}.{files_hash(place, root, b)}").exists() for b in (False, True))
 
 
 def write(places: list[str], root: Path = ROOT) -> None:
@@ -87,7 +99,7 @@ def risky(base: str, root: Path = ROOT) -> list[str]:
 def check(base: str, root: Path = ROOT) -> list[str]:
     return [f"{p}: this change touches its doors, units, land or people: run `tooling/job_guard.sh run chk-{p} -- "
             f"tooling/check_my_place.sh {p}` on these files, then make land again"
-            for p in risky(base, root) if not (store() / f"{p}.{files_hash(p, root)}").exists()]
+            for p in risky(base, root) if not stamped(p, root)]
 
 
 def main(argv=None) -> int:

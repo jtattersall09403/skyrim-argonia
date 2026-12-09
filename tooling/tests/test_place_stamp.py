@@ -17,7 +17,7 @@ def test_a_risky_change_asks_for_its_places_check_until_its_stamp_is_of_these_fi
     sh = lambda c: subprocess.run(["bash", "-c", c], cwd=r, check=True, capture_output=True)   # noqa: E731
     sh(f"git init -q -b main && git add -A && {G} commit -qm base && git checkout -qb lane")
     monkeypatch.setenv("ARGONIA_STATE", str(tmp_path / "state"))
-    monkeypatch.setattr(S, "files_hash", lambda p, root=S.ROOT: (r / "newworld/places/helstrom/spaces/exterior/refs.jsonl").read_text())
+    monkeypatch.setattr(S, "files_hash", lambda p, root=S.ROOT, by_bytes=False: (r / "newworld/places/helstrom/spaces/exterior/refs.jsonl").read_text())
     (r / "newworld/places/helstrom/notes.md").write_text("y\n")
     sh(f"git add -A && {G} commit -qm notes")
     assert S.check("main", r) == []                               # not a door, unit, land or people row
@@ -41,7 +41,7 @@ def test_a_red_already_on_main_never_stops_another_lane_and_its_own_red_does(tmp
     """2026-12-08: a helper's Helstrom batch could not land for crates LOOK121/122 in walk 7H4P and the Phitt
     entrances 6EZ5AP3A/4SFCW5B5 floating, red on main and owned by another lane."""
     monkeypatch.setenv("ARGONIA_STATE", str(tmp_path / "state"))
-    monkeypatch.setattr(S, "files_hash", lambda p, root=S.ROOT: "h1")
+    monkeypatch.setattr(S, "files_hash", lambda p, root=S.ROOT, by_bytes=False: "h1")
     lane, main = tmp_path / "lane", tmp_path / "main"
     for root, lines in ((lane / "out/places/shards", ["helstrom.LOOK121 stands in walk 7H4P", "helstrom.6EZ5AP3A floats 40 over"]),
                         (main, ["helstrom.LOOK121 stands in walk 7H4P", "helstrom.6EZ5AP3A floats 40 over"])):

@@ -32,7 +32,8 @@ def _jsonl(p: Path) -> list[dict]:
 
 
 def _write_jsonl(p: Path, rows: list[dict]) -> None:
-    p.write_text("".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n" for r in rows))
+    from tools.places import hands
+    hands.write_rows(p, rows)   # in the place files' canonical order
 
 
 def beds_of(refs: list[dict], bases: dict) -> list[tuple[str, int]]:

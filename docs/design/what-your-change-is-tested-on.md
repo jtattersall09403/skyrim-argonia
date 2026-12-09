@@ -14,6 +14,10 @@ checked against the checks themselves (tools/tests/test_what_your_change_is_test
   inside the machine's memory admission: `python3 -m tools.places.heavy_lock run --kind <a name for it> -- <command>`.
   Outside it, it can push the whole machine into swap.
 
+- What `make land`'s own steps write from your files (form ids, the time log, place files put in canonical order, the
+  world tables, the block-shape tally) it commits by path itself; it never refuses for its own rewrite. Write place
+  rows through `tools.places.hands.write_rows` so nothing needs reordering.
+
 - Every place's promise list must still agree with what the quests, stations and places say. `make land` runs it on
   every change (about 4 seconds), whatever kind of file you touched.
 

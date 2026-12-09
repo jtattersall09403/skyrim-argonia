@@ -76,7 +76,8 @@ def _rows(f: Path) -> list[dict]:
 
 
 def _write(f: Path, rows: list[dict]) -> None:
-    f.write_text("".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n" for r in rows))
+    from tools.places import hands
+    hands.write_rows(f, rows)   # in the place files' canonical order
 
 
 def shift_files(pdir: Path, dx: float, dy: float, dz: float = 0.0) -> dict:

@@ -86,3 +86,24 @@ def test_the_draft_checks_key_is_the_place_and_the_place_tools_not_all_of_tools(
     assert G._draft_key("p", tmp_path) == k
     (tmp_path / "tools/places/t.py").write_text("x = 2\n"); git(tmp_path, "commit", "-qam", "the place tools")
     assert G._draft_key("p", tmp_path) != k
+
+
+def test_a_step_that_writes_from_the_lanes_own_files_commits_them_and_never_refuses(tmp_path, monkeypatch):
+    """hel-land27/30/38: a green check refused for files its own steps wrote (form ids, then canonical order)."""
+    import subprocess
+    import land_gate as LG
+    r = tmp_path / "r"
+    r.mkdir()
+    sh = lambda c: subprocess.run(["bash", "-c", c], cwd=r, check=True, capture_output=True, text=True).stdout   # noqa: E731
+    (r / "a.jsonl").write_text('{"id":"b"}\n{"id":"a"}\n')
+    sh("git init -q -b main && git add -A && git -c user.email=a@b -c user.name=a commit -qm base")
+    monkeypatch.setattr(LG, "REPO", r)
+    monkeypatch.setenv("GIT_AUTHOR_NAME", "a"); monkeypatch.setenv("GIT_AUTHOR_EMAIL", "a@b")
+    monkeypatch.setenv("GIT_COMMITTER_NAME", "a"); monkeypatch.setenv("GIT_COMMITTER_EMAIL", "a@b")
+    assert LG.commit_own(["a.jsonl"], "nothing") is False
+    (r / "a.jsonl").write_text('{"id":"a"}\n{"id":"b"}\n')
+    assert LG.commit_own(["a.jsonl"], "the place files in canonical order")
+    assert sh("git status --porcelain") == "" and "canonical order" in sh("git log -1 --format=%s")
+    src = (Path(LG.__file__)).read_text()
+    # every step that writes from the lane's own files commits them in a lane; none says "commit them ... make land again"
+    assert src.count("commit_own(") >= 4 and "then make land again\\n{r.stdout}" not in src

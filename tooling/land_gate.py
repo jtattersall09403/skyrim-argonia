@@ -166,6 +166,18 @@ def _git(*a: str) -> str:
     return subprocess.run(["git", "-C", str(REPO), *a], capture_output=True, text=True).stdout.strip()
 
 
+def commit_own(files: list[str], what: str) -> bool:
+    """A step that writes files from the lane's own (canonical order, the world tables, the tally) commits them by
+    path itself, so a green check is never refused for its own rewrite; False when there is nothing to commit."""
+    files = [f for f in files if _git("status", "--porcelain", "--", f)]
+    if not files:
+        return False
+    r = subprocess.run(["git", "-C", str(REPO), "commit", "-q", "-m", f"{what} (written by the lane check)\n\n"
+                        "Cards: none - written by the check, no card of the board", "--", *files])
+    print(f"land gate: committed {what}: {' '.join(files)}", flush=True)
+    return r.returncode == 0
+
+
 def ledgers() -> list[str]:
     """The append-only ledgers git merges by line or by row (.gitattributes merge=union or merge=jsonl-id)."""
     try:
@@ -427,10 +439,21 @@ def main(argv=None) -> int:
         ok = step("papyrus compiled", ["env", "PAPYRUS_CHECK_ONLY=1", "bash", "infra/gpu-box/records_jobs.sh", "papyrus"],
                   "infra/gpu-box/records_jobs.sh papyrus (it starts the play machine when off and stops it after; "
                   "refused while the owner streams), then make land again")
+    own = bool(a.base and not a.paths)   # a lane's check commits what its own steps write; a main-tree commit is told
     if ok and places_of(paths):   # the place files in canonical order (the draft check's round trip demands it)
+        sys.path.insert(0, str(REPO / "tooling"))
+        import place_stamp
+        before = {p: (place_stamp.files_hash(p, REPO), place_stamp.stamped(p, REPO)) for p in places_of(paths)}
         r = subprocess.run([_py(), "-m", "tools.places.canonical", *places_of(paths)], cwd=REPO, capture_output=True, text=True)
-        if r.returncode or r.stdout.strip():
-            print(f"land gate: place files put in canonical order: commit them by path, then make land again\n{r.stdout}{r.stderr}")
+        if r.returncode:
+            print(f"land gate: canonical order RED\n{r.stdout}{r.stderr}")
+            ok = False
+        elif r.stdout.strip() and own:
+            commit_own(r.stdout.split(), "the place files in canonical order")
+            # a reorder moves no row: the place's own check stands for the same rows (its stamp is carried)
+            place_stamp.write([p for p, (h, s) in before.items() if s and place_stamp.files_hash(p, REPO) == h], REPO)
+        elif r.stdout.strip():
+            print(f"land gate: place files put in canonical order: commit them by path, then commit again\n{r.stdout}")
             ok = False
     if ok and (REPO / "tools/newworld/refresh.py").exists() and tables_sources_changed(paths):
         # the world tables made from the lane's changed sources, by the tool (people or stock alone: stockdb load, a
@@ -445,8 +468,10 @@ def main(argv=None) -> int:
         if r.returncode:
             print(r.stderr[-1500:])
             ok = False
+        elif made and own:
+            commit_own(made, "the world tables remade from the lane's sources")
         elif made:
-            print(f"land gate: the world tables were remade from the lane's sources: commit them by path, then make land "
+            print(f"land gate: the world tables were remade from the lane's sources: commit them by path, then commit "
                   f"again: {' '.join(made)}")
             ok = False
     if ok and any(p.startswith(TALLY_SOURCES) for p in paths):
@@ -455,8 +480,10 @@ def main(argv=None) -> int:
         if r.returncode:
             print(f"land gate: tally RED\n{r.stdout[-1500:]}{r.stderr[-1500:]}")
             ok = False
+        elif _git("status", "--porcelain", "--", TALLY) and own:
+            commit_own([TALLY], "the block-shape tally remade from the lane's records")
         elif _git("status", "--porcelain", "--", TALLY):
-            print(f"land gate: the block-shape tally was remade from the lane's records: commit {TALLY} by path, then make land again")
+            print(f"land gate: the block-shape tally was remade from the lane's records: commit {TALLY} by path, then commit again")
             ok = False
     recs = directions_records(paths) if ok else []
     if recs:
