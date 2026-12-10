@@ -764,3 +764,34 @@ def test_the_cycle_is_said_and_a_stalled_queue_is_seen(tmp_path, monkeypatch):
     assert got and f"waits for the world that shared test pid {os.getpid()} reads" in got[0]
     assert HL.stalled(d, load=2.0, cores=4).startswith("queue stalled")
     assert HL.stalled(d, load=6.0, cores=4) == ""          # the machine is busy: waiting is not stalling
+
+
+def test_the_queue_of_1122_moves_with_the_shared_test_registered_by_the_old_format(tmp_path, monkeypatch):
+    """2026-12-10 11:22: the shared test of 10:20 was registered before the holder flag existed; the patch run (a writer)
+    waited for it and every lane's check waited "an older writer of the world waits and fits"."""
+    HL, d = _pool(tmp_path, monkeypatch)
+    me = os.getpid()
+    (d / "running" / "3-01796898076819867804-1").write_text(json.dumps(
+        {"kind": "shared test", "pid": me, "cwd": "/w/ready", "world": "read", "admission": "a82c3d60b555",
+         "fixed": 0.0, "est": 0.0, "t0": time.time() - 4000}))
+    (d / "running" / "1-01796901126689422655-2").write_text(json.dumps(
+        {"kind": "places draft check helstrom", "pid": me, "cwd": "/w/h", "world": "read", "est": 5.5 * HL.GB}))
+    w, we = _waiting(d, "1-01796902000000000000-3", "world rebuild", "write", 2.0)
+    for n, kind in (("1-01796902084290244889-4", "places draft check outpost-m13-m65"),
+                    ("1-01796902133690916834-5", "places draft check helstrom")):
+        t, e = _waiting(d, n, kind, "read")
+        q = _queue(HL, d)
+        assert HL.world_free(d, t, e, q)[0], kind
+    assert not HL.world_free(d, w, we, _queue(HL, d))[0]        # the writer still waits for the readers running
+
+
+def test_a_short_run_that_ended_well_is_measured(tmp_path, monkeypatch):
+    """`places rulings` runs a fraction of a second and was never recorded, so every run was charged all free memory."""
+    from tools.places import heavy_lock as HL
+    monkeypatch.setenv("ARGONIA_PLACES_LOCK_FILE", str(tmp_path / "h.lock"))
+    monkeypatch.delenv("ARGONIA_PLACES_NO_LOCK", raising=False)
+    monkeypatch.delenv("ARGONIA_HEAVY_HELD", raising=False)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.0)
+    with HL.heavy_lock("places rulings tiny"):
+        pass
+    assert HL.estimate(HL.lock_dir(), "places rulings tiny") is not None

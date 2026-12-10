@@ -320,7 +320,7 @@ def world_free(d: Path, ticket: Path, e: dict, q: list) -> tuple[bool, str]:
     w = next((r for m, r in running if m == "write"), None)
     if w:
         return False, f"the world is being written by {w['kind']} pid {w['pid']}"
-    if any(m == "read" and r.get("holds_children") for m, r in running):
+    if any(m == "read" and holds_children(r) for m, r in running):
         return True, ""
     for f2, e2 in q:
         if f2 == ticket:
@@ -330,6 +330,14 @@ def world_free(d: Path, ticket: Path, e: dict, q: list) -> tuple[bool, str]:
     return True, ""
 
 
+def holds_children(r: dict) -> bool:
+    """A running holder of many steps (`run --children`: the shared test's pass), by its flag, or, for an entry
+    written before the flag (2026-12-10 11:22: the pass of 10:20 lacked it), by holding the world with no memory of
+    its own (declared 0 GB: its steps queue for memory themselves)."""
+    return bool(r.get("holds_children")) or (r.get("fixed") is not None and float(r.get("fixed") or 0.0) == 0.0
+                                             and world_mode(r) == "read")
+
+
 CYCLE_S = 120.0   # a holder's own step waiting this long while a writer waits for that holder: a cycle, said loudly
 
 
@@ -337,7 +345,7 @@ def cycles(d: Path, q: list, now: float) -> list[str]:
     """A writer waits for the world a running holder reads while that holder's own step waits in the queue: neither can
     go on. Each such shape, one line."""
     out = []
-    readers = [r for _, r in _entries(d, "running") if world_mode(r) == "read"]
+    readers = [r for _, r in _entries(d, "running") if world_mode(r) == "read"]   # a holder among them is read by pid
     writers = [e for _, e in q if world_mode(e) == "write"]
     for f, e in q:
         h = holder_of(d, e)
@@ -712,8 +720,10 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
                             pass
             threading.Thread(target=sample, daemon=True).start()
         _depth += 1
+        completed = False
         try:
             yield
+            completed = True
         finally:
             _depth -= 1
             if granted:
@@ -738,8 +748,11 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
                 _held = None
                 print(f"heavy: done {kind} at {time.strftime('%H:%M:%S')} in {time.time() - t_run:.0f} s, peak "
                       f"{peak[0] / GB:.1f} GB", file=sys.stderr, flush=True)   # each heavy step's seconds in the log
-                if peak[0] > 0.2 * GB and fixed_gb is None:      # a run that stopped at once measures nothing
-                    record(lock_dir(), kind, peak[0])
+                # a run that ended well is measured, however small (a run of no measure is charged all the free memory:
+                # `places rulings`, a fraction of a second, was charged 7.8 to 8.6 GB each time); one that failed
+                # at once measures nothing
+                if fixed_gb is None and (peak[0] > 0.2 * GB or completed):
+                    record(lock_dir(), kind, max(peak[0], 0.05 * GB))
 
 
 
