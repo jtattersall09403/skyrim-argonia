@@ -252,4 +252,4 @@ def test_ready_means_the_updates_map_step_passes():
     s = (d / "ready_build.sh").read_text()
     assert 'bash tooling/map_check.sh "$repo"' in s
     m = (d / "map_check.sh").read_text()
-    assert "mapdata build --plugin \"$tmp\"" in m and "nwmap check" in m and "teleports.md" in m
+    assert "mapdata build --plugin \"$tmp\"" in m and "nwmap check" in m and 'cp -r "$plug/map" "$tmp/map"' in m

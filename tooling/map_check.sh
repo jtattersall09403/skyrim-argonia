@@ -13,7 +13,9 @@ py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
 export PATH="$HOME/.dotnet:$PATH" DOTNET_ROOT="${DOTNET_ROOT:-$HOME/.dotnet}"
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 for f in "$plug"/*; do [ "$(basename "$f")" = map ] || ln -s "$f" "$tmp/"; done
-mkdir -p "$tmp/map"; for f in "$plug"/map/*; do case "$(basename "$f")" in markers.json|teleports.json|teleports.md|locations.json|map.json) ;; *) ln -s "$f" "$tmp/map/";; esac; done
+# the map folder copied, never linked: the map data's build writes its files there (markers, teleports, locations,
+# the map's own fields, the LOD plan); a link wrote the LOD plan through to out/ once (2026-12-10 18:19)
+cp -r "$plug/map" "$tmp/map"
 "$py" -m tools.newworld.world.mapdata build --plugin "$tmp" >/dev/null || { echo "map check: the map data could not be made (above)"; exit 1; }
 mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o out/tools/ArgoniaPlugin tools/ArgoniaPlugin >/dev/null 2>&1
 res=$(dotnet out/tools/ArgoniaPlugin/ArgoniaPlugin.dll nwmap check "$esm" "$tmp/map" 2>&1)
