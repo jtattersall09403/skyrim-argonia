@@ -729,7 +729,8 @@ def publish(walk: str, outs: list[Path], page: Path | None = None, wake=None) ->
     line = (f"films of {walk} cut and on the page's folder ({', '.join(subjects) or 'none'}): {' '.join(files)}"
             + ("" if r.returncode == 0 else f"; the page was not remade ({(r.stderr or r.stdout).strip()[-160:]})")
             + (f"; contact sheets for an inspector each (no brief but the kind of place; its findings go onto the "
-               f"cards they belong to): {' '.join(sorted({str(Path(m).parent) for m in made}))}" if made else ""))
+               f"cards they belong to): {' '.join(sorted({str(Path(m).parent) for m in made}))}" if made else "")
+            + f"; once they are read, `python -m tools.ingame.walkfilm inspected {walk}` deletes the raw recording")
     print(line)
     (wake or _wake)(line)
     board_poke(f"films changed: {', '.join(subjects)}")
@@ -1061,7 +1062,40 @@ def assemble(d: Path) -> Path:
     lst.write_text("".join(f"file '{p.resolve()}'\n" for p in segs))
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
                     "-c", "copy", str(raw)], check=True)
+    drop_pieces(d)
     return raw
+
+
+def drop_pieces(d: Path) -> bool:
+    """The copied-off pieces deleted once raw.mkv holds them (the same film twice otherwise: 13 GB on 2026-12-10);
+    kept when raw.mkv is missing or smaller than nine tenths of them."""
+    import shutil
+    segs = sorted((d / "seg").glob("*.mkv"))
+    raw = d / "raw.mkv"
+    if not segs or not raw.exists() or raw.stat().st_size < 0.9 * sum(p.stat().st_size for p in segs):
+        return False
+    shutil.rmtree(d / "seg", ignore_errors=True)
+    return True
+
+
+INSPECTED = "inspected.done"   # in a session's first part's folder: every film's contact sheets read by an inspector
+
+
+def inspected(walk: str, films: Path | None = None) -> list[Path]:
+    """A cut session whose films the inspectors have read: its raw recordings deleted (a re-cut needs them, and after
+    the read none is owed). Returns what was deleted."""
+    import shutil
+    films = films or FILMS
+    if not (films / walk / CUT_DONE).exists():
+        raise SystemExit(f"walkfilm: {walk} is not cut yet; its raw recording stays until it is")
+    gone = []
+    for w in [walk] + sorted(p.name for p in films.glob(f"{walk}[b-z]") if p.is_dir()):
+        for f in (films / w / "raw.mkv", films / w / "seg"):
+            if f.exists():
+                shutil.rmtree(f) if f.is_dir() else f.unlink()
+                gone.append(f)
+    (films / walk / INSPECTED).write_text(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) + "\n")
+    return gone
 
 
 def remote_stop(walk: str, d: Path) -> float:
@@ -1140,6 +1174,7 @@ def main(argv=None) -> int:
     c.add_argument("--only", nargs="*", help="a session: cut these subjects alone (tribal-camp-m2-m68 quest-mn04)")
     sh = sub.add_parser("sheets", help="a film's contact sheets (a frame every 4 s, nine a sheet) for an inspector")
     sh.add_argument("film")
+    sub.add_parser("inspected", help="a cut session's films read by the inspectors: its raw recordings deleted").add_argument("walk")
     rs = sub.add_parser("restore", help="put a subject's earlier film back as its latest, from a copy of it")
     rs.add_argument("key"); rs.add_argument("walk"); rs.add_argument("file")
     a = ap.parse_args(argv)
@@ -1255,6 +1290,9 @@ def main(argv=None) -> int:
     elif a.cmd == "sheets":
         for x in sheets(Path(a.film)):
             print(x["sheet"], f"{x['times_s'][0]}-{x['times_s'][-1]} s")
+    elif a.cmd == "inspected":
+        gone = inspected(a.walk)
+        print(f"{a.walk}: inspected; {len(gone)} raw recording(s) deleted")
     elif a.cmd == "restore":
         e = restore(a.key, a.walk, Path(a.file))
         print(f"{a.key}: {e['walk']} of {e['made']}, {e['secs']} s, back as its latest film")

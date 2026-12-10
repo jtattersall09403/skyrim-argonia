@@ -712,6 +712,20 @@ def raw_walk_films(films: Path = None) -> list[tuple[Path, str]]:
         film = raw.parent / "film.mp4"
         if raw.parent.name != cur and film.is_file() and film.stat().st_mtime >= raw.stat().st_mtime:
             out.append((raw, "a walk's raw recording whose cut film exists"))
+    # a session's parts (session-X, session-Xb ...): the copied-off pieces once raw.mkv holds them, and every raw
+    # recording once the session is cut and its films read by the inspectors (cut.done and inspected.done in its first
+    # part's folder); the part recording now is never touched
+    for d in sorted(films.glob("session-*")) if films.is_dir() else []:
+        if not d.is_dir() or "--" in d.name or d.name == cur:
+            continue
+        first = films / d.name.rstrip("bcdefghijklmnopqrstuvwxyz")
+        segs = list((d / "seg").glob("*.mkv"))
+        read = (first / "cut.done").exists() and (first / "inspected.done").exists()
+        if (d / "seg").is_dir() and (read or (d / "raw.mkv").is_file() and
+                                     (d / "raw.mkv").stat().st_size >= 0.9 * sum(p.stat().st_size for p in segs)):
+            out.append((d / "seg", "a session part's pieces, held whole in its raw.mkv or read"))
+        if read and (d / "raw.mkv").is_file():
+            out.append((d / "raw.mkv", "a cut session's raw recording, its films read by the inspectors"))
     return out
 
 

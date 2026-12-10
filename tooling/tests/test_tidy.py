@@ -662,3 +662,20 @@ def test_pack_cut_keeps_the_models_our_still_copies_are_made_from(tmp_path, monk
     monkeypatch.setattr(still, "hides", lambda: {})
     assert "plants\\citssugarcaneingr.nif" in pack_cut.held_sources()
 
+
+
+def test_a_sessions_pieces_go_once_raw_holds_them_and_its_raw_once_cut_and_read(tmp_path):
+    """2026-12-10: 13 GB of walk film was each session twice (seg/ and raw.mkv), and no session's raw ever went."""
+    s = "session-20261209-0757"
+    write(tmp_path / s / "seg" / "a.mkv", "x" * 100)
+    write(tmp_path / s / "raw.mkv", "x" * 100)
+    write(tmp_path / (s + "b") / "seg" / "a.mkv", "x" * 100)          # raw not yet made: its pieces stay
+    write(tmp_path / "session-20261210-0308b" / "seg" / "a.mkv", "x")  # recording now
+    write(tmp_path / "current", "session-20261210-0308b\n")
+    got = [p for p, _ in tidy.raw_walk_films(tmp_path)]
+    assert got == [tmp_path / s / "seg"]
+    write(tmp_path / s / "cut.done", "t")
+    assert [p for p, _ in tidy.raw_walk_films(tmp_path)] == [tmp_path / s / "seg"]   # cut, not yet read
+    write(tmp_path / s / "inspected.done", "t")
+    got = [p for p, _ in tidy.raw_walk_films(tmp_path)]
+    assert set(got) == {tmp_path / s / "seg", tmp_path / s / "raw.mkv", tmp_path / (s + "b") / "seg"}

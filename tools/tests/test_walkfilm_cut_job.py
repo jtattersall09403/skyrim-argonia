@@ -96,3 +96,21 @@ def test_the_hand_plugin_has_an_off_switch_read_at_start():
     load = src[src.index("SKSEPluginLoad"):]
     assert 'fs::exists(DIR / "hand-off", ec)) return true;' in load
     assert load.index("hand-off") < load.index("AddEventSink") < load.index("std::thread")
+
+
+def test_pieces_go_once_raw_holds_them_and_raw_goes_when_the_session_is_read(tmp_path):
+    d = tmp_path / "session-x"
+    (d / "seg").mkdir(parents=True)
+    (d / "seg" / "1.mkv").write_bytes(b"x" * 100)
+    (d / "raw.mkv").write_bytes(b"x" * 50)
+    assert not W.drop_pieces(d) and (d / "seg").is_dir()     # raw short of its pieces: they stay
+    (d / "raw.mkv").write_bytes(b"x" * 100)
+    assert W.drop_pieces(d) and not (d / "seg").exists()
+    (tmp_path / "session-xb").mkdir()
+    (tmp_path / "session-xb" / "raw.mkv").write_bytes(b"x")
+    import pytest
+    with pytest.raises(SystemExit):
+        W.inspected("session-x", tmp_path)                    # not cut: nothing deleted
+    (d / W.CUT_DONE).write_text("t")
+    gone = W.inspected("session-x", tmp_path)
+    assert set(gone) == {d / "raw.mkv", tmp_path / "session-xb" / "raw.mkv"} and (d / W.INSPECTED).exists()
