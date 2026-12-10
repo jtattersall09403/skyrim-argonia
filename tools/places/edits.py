@@ -1205,7 +1205,29 @@ def load_place(root: Path, sources: Path | None = None) -> dict:
     return _load_all(Path(root), sources)
 
 
+_LAZY_BASE: dict = {}   # one place's files as last read in this run, by the stamp of every file it read
+
+
+def _stamp(root: Path) -> tuple:
+    """Every place file the lazy load reads, by name, size and time: a change to any reads them afresh."""
+    out = []
+    for f in sorted([root / "place.json", *(root / "spaces").glob("*/refs.jsonl"), *(root / "spaces").glob("*/space.json"),
+                     *(root / f"{k}.jsonl" for k in ("clear", "land", "paths", "walk", "paint"))]):
+        try:
+            st = f.stat()
+            out.append((str(f), st.st_size, st.st_mtime_ns))
+        except OSError:
+            out.append((str(f), None, None))
+    return tuple(out)
+
+
 def _load_lazy(root: Path, sources: Path | None) -> dict:
+    stamp = _stamp(root)
+    kept = _LAZY_BASE.get(str(root))
+    if kept and kept[0] == stamp:   # the same files read again in this run (a scene a door): a copy of the first read
+        base = copy.deepcopy(kept[1])
+        srcs = source_paths(root, base, sources)
+        return _lazy_rows(root, base, srcs)
     files = {"place": json.loads((root / "place.json").read_text()) if (root / "place.json").exists() else {},
              "spaces": {}}
     srcs = source_paths(root, files, sources)
@@ -1216,7 +1238,11 @@ def _load_lazy(root: Path, sources: Path | None) -> dict:
     for k in ("clear", "land", "paths", "walk", "paint"):
         files[k] = _jsonl(root / f"{k}.jsonl")
     base = canonical(files)
+    _LAZY_BASE[str(root)] = (stamp, copy.deepcopy(base))
+    return _lazy_rows(root, base, srcs)
 
+
+def _lazy_rows(root: Path, base: dict, srcs: dict) -> dict:
     def rows(k):
         def f():
             r = sorted(_jsonl(root / f"{k}.jsonl"), key=lambda r: r["id"])
