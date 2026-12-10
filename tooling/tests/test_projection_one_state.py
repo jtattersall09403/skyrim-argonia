@@ -65,6 +65,7 @@ def test_a_live_walk_is_never_shown_as_nothing_being_checked():
     assert st["counts"]["checking"] == 1 and "now in hand: fault:helstrom:F6" in st["walk"]["sentence"]
     assert st["counts"]["on_machine"] == 1                             # MN1, not in that session's record: waits
     assert P.assemble(NOW, CARDS, None, RULES)["walk"]["sentence"] == "No walk is running."
+    assert not str(P.PLAY_UPDATING).startswith(str(Path.home() / ".argonia"))   # never the machine's own flag (conftest)
 
 
 def test_the_page_draws_every_figure_from_the_one_state():
