@@ -96,8 +96,33 @@ as any change to the method; the quest skills carry it step by step, and their m
   friendly is within their reach. An enemy that waits at a spot is switched on by the player's arrival in a zone
   there, as Bethesda's ambush trigger enables its attackers when the player walks in. In a place full of friendly people, the enemy starts unhostile and turns on the
   player by his own line, because a person whose base is made hostile fights everyone near him.
-- **Things of ours** only where no world or base-game item serves, each on an item whose model reads as what it is
-  called; no new art, never a Nordic-specific model.
+- **A foe the place's record promises** is the quest's placement at a fixed `level`, and the place's stock source
+  marks that promise `by: record`, `delivered`, listing each `<quest id>/<ref>` in its why.
+- **A captive** is `held: true` in a cage or bonds: she stays on her spot through any fight. Her cage is Skyrim's
+  named cage door with the cage's own frame (so the Open prompt shows), set on the ground with its door in its own
+  doorway at the cage's origin and turn, and its lock always has a key, which the record names and places on the
+  person who carries it (with no key she opens it herself; the builder refuses a keyless cage lock). The cage door is
+  persistent in its own place (its row's flags: persistent), so the lock the quest gives it holds through a load or a
+  cell's reload; the builder refuses a lock on a reference that is temporary there. She speaks first from where she
+  stands, never walking up to the player. A captive the player frees leaves as her last line ends: the stage that
+  line sets fades to black, switches her off and, where the story has her next, switches that placement on, then
+  fades back (`onEnter: fadeToBlack`, `disableRef`, `enableRef`), as Skyrim's people who leave at the end of a talk
+  do; she never walks out of her cage, and the compiler refuses `freed`.
+- **A person the player comes back to** (a quest-giver waiting for a hand-in) carries `waits: {from, to, at}`: from
+  stage `from` to stage `to` she keeps within a few steps of `at` (her work spot, `<place>:ref:<id>`, or a ref of the
+  record) at any hour, whatever her routine says; her routine is her place's, unchanged in its people source, and
+  comes back after.
+- **A body to be found** is one the world already contains (an existing reference from the census's corpses) or a
+  person the quest places hostile and the player kills; a dead stranger the story needs is told, and what the player
+  examines is a thing at the spot (a satchel, a cut net, a note) to take or read.
+- **Containers and carried things:** a container carries its lock level, key and owner where the play needs them; a
+  person carries a thing to be pickpocketed (`carriedBy`). Where an owner means to give a container's contents, the
+  giving line's stage carries `giveOwnership` of it; without it, taking from an owned container is a theft the game
+  punishes. A thing made inside a container or on a person belongs to this quest alone, and the build fills it after
+  its holder.
+- **Things of ours** only where no world or base-game item serves, each a `template_item` on an item whose model
+  reads as what it is called (a lidded jar, a bucket, a necklace: `bash tools/ArgoniaPlugin/plugin.sh inspect
+  items:<regex>` finds one); no new art, never a Nordic-specific model.
 - **A loose thing** stays where it is seated (Don't Havok Settle on its reference, as Bethesda's placed quest pieces);
   a thing meant to fall says `falls: true`. It lies across what holds it (two logs, a board), never along one round
   crest, and clear of grass that would hide it.
@@ -118,7 +143,9 @@ as any change to the method; the quest skills carry it step by step, and their m
   Each placement has a first spot before the owner looks: the place draft's `quests` stage drafts a row for
   every placement at the place with no row, from its words on the place's rows and walking mesh, marked `drafted`
   with its `why` (place-studio.md, "Quest things"); a placement added or changed at a drafted place gets one the
-  same way, by that stage alone; the owner's rows are never changed. The quest compiler takes the row as the form's `at` (`tools/questform/compile.py` `spot_at`: its `pos`, its
+  same way, by that stage alone; the owner's rows are never changed. A placement anchored `near` an existing
+  reference takes an `at` measured with `bash tools/ArgoniaPlugin/plugin.sh inspect navnear:<x>:<y>:<z>`, `near:...`,
+  `cellrefs:<cell>`, `cellat:<cell>:<x>,<y>` or `cellgrid:...` (a person on navmesh, a thing on a modelled surface). The quest compiler takes the row as the form's `at` (`tools/questform/compile.py` `spot_at`: its `pos`, its
   heading `rot[2]` as `rz`, and its `space`: outdoors the worldspace the spot lies in and its numbers there
   (`tools/newworld/worldspaces.py` `exterior`: the mainland, or an isle at its offset; docs/design/worldspaces.md), the
   builder taking the cell holding the spot; a room's cell from the place's `formids.json`); a placement with no row has no `at`, and the form check

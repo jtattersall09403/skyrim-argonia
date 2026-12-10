@@ -144,14 +144,11 @@ general.md's table of dramatic jobs, not scripted.
    (`newworld/story/scenes/<place>.yaml`), each built as its own small quest by `tools.questform.scenes`
    (`docs/design/town-character.md`); they are not quest records. A quest that needs a scene of its own writes it
    here, as `scene` lines. A hall's hearings are a quarrel between two named people of the place over a thing, a
-   debt, a stall or a right, put to an elder who decides it (two or three speakers). Each is heard once in a game, in
-   the file's order, and only by a player in the hall: the first time the player comes into the hall within a
-   hearing's hours (every sitting of its elder there), the next one plays, its parties brought to their marks as he
-   comes in; two game days after one has played, the next plays the next time he comes in within its hours; after
-   the last, nothing more, and nobody waits in the hall for him. The first hearing names as `enter` the hall's door
-   from outside (every door of the room that leads out must lie in its box, which `scenes check` holds); no hearing
-   has a `start` or an hour of its own. Every hearing's first line waits for the player within 1000 of its speaker,
-   and its walk row says to come in by that door within its hours, and to come back two days later for the next.
+   debt, a stall or a right, put to an elder who decides it (two or three speakers), each heard once in a game, in
+   the file's order, only by a player in the hall (how the court plays them: blocks.md, the court). The first
+   hearing names as `enter` the hall's door from outside (every door of the room that leads out must lie in its box,
+   which `scenes check` holds); no hearing has a `start` or an hour of its own; each hearing's walk row says to come
+   in by that door within its elder's sittings, and to come back two days later for the next.
    Its lines, like every
    overheard scene's, are written for a listener who knows only the place (a quest's overheard scene: that quest and
    its journal) and pass the listener test (dialogue-write, "An overheard exchange is written for its listener", and
@@ -166,10 +163,9 @@ general.md's table of dramatic jobs, not scripted.
    `topic` named for the thing, what was `decided` (the hall guard tells it), and each party's `won`, `told` (the
    town's telling, said by everyone in the place, so it calls no one but the two parties by name: "the elder who
    judged it", "her household's stall") and `own` (their own). Its items are the game's or ours: the scenes load after no other mod. A hostile place, where nobody can be spoken to, may
-   still be heard: an overheard scene (`kind: overheard`, `while`, `within`) holds two of its people at a spot while
-   the quest sends the player there and plays when he comes near unseen (its scene starts only once he is in its
-   box over the spot, so it never runs while its speakers are indoors and unloaded); a fight ends it. Nothing in such a place is a
-   teller, a quest-giver or a rumour.
+   still be heard: an overheard scene (`kind: overheard`, `while`, `within`: two of its people at a spot while the
+   quest sends the player there, heard by a player who comes near unseen; blocks.md, an overheard scene). Nothing in
+   such a place is a teller, a quest-giver or a rumour.
 8. **Whoever the player expects to take the initiative leads.** One who sent for the player, one the player is
    brought before, a guard who stops them, one reacting to what the player carries or did: their line opens the
    exchange and the player's first prompt answers it. Go through the stages
@@ -208,42 +204,16 @@ general.md's table of dramatic jobs, not scripted.
     Objectives are imperatives with a full stop ("Speak to Wuleen-Sei in the barge's hold.").
 11. **Placements are measured from the world.** Every person, thing, door and marker the quest uses is a
     `placements` row: an existing reference by its form key from the census, or a new one with its base and its
-    anchor. A new one at a place of the new world is anchored `{place, rule, need, room?}`: `need` says in words
-    where it stands and what it stands by, and the record gives no position; the owner sets the exact spot in the
-    place studio's Quests layer, stored in the place's `quests.jsonl` (quests-on-a-world §4, "Where a quest's thing
-    stands"). Write `need` as a spot the place shows (a named room, a piece, a door, a person, "the far end"): the
-    place's `draft quests <place_id>` stage drafts the first spot from those words, and is run after a placement at a
-    drafted place is added or changed. A creature or foe the place's record promises is the quest's placement at a
-    fixed `level`, and the place's stock source marks that promise `by: record`, `delivered`, listing each
-    `<quest id>/<ref>` in its why. A new one anchored `near` an existing reference takes an `at` measured with
-    `bash tools/ArgoniaPlugin/plugin.sh inspect navnear:<x>:<y>:<z>`, `near:...`, `cellrefs:<cell>`,
-    `cellat:<cell>:<x>,<y>` or `cellgrid:...` (a person on navmesh, a thing on a modelled surface).
-    A body to be found is one the world already contains (an existing reference from the census's corpses) or a
-    person the quest places hostile and the player kills; a dead stranger the story needs is told, and what the
-    player examines is a thing at the spot (a satchel, a cut net, a note) to take or read. A new thing is a
-    `template_item` on an item whose model reads as what it is called (a lidded jar, a bucket, a
-    necklace; no Nordic-specific model: `inspect items:<regex>` finds one). A thing the player gathers from a growing
-    plant (a hank of moss, a root, a flower) is `picked: <the plant's TREE or FLOR key>`: the build places that plant,
-    named for the thing, and the player picks it by E, as Skyrim's quest plants are picked. A container carries its lock level,
-    key and owner where the play needs them; a person carries a thing to be pickpocketed (`carriedBy`). Where an owner
-    means to give a container's contents, the giving line's stage carries `giveOwnership` of it; without it, taking
-    from an owned container is a theft the game punishes. A thing made inside a container or on a person belongs to
-    this quest alone, and the build fills it after its holder. A loose thing stays exactly where it is seated (the
-    build marks it so); write `falls: true` only for a thing meant to drop or roll.
-    - **An enemy** the quest places is `enabled: false` until the stage that needs it, switched on by a line, a take
-      or the player's arrival in a zone at its spot, so it is absent from the game's start among friendly people, who
-      would fight it before the player comes. A person the player fights among friendly people starts unhostile and
-      turns on the player by his own line (`speaker_hostile`).
-    - **A captive** is `held: true` in a cage or bonds: she stays on her spot through any fight. Her cage is Skyrim's
-      named cage door with the cage's own frame (so the Open prompt shows), set on the ground with its door in its own
-      doorway at the cage's origin and turn, and its lock always has a key, which the record names and places on the person who carries it (with no key she opens it herself; the builder refuses a keyless cage lock). The cage door is persistent in its own place (its row's flags: persistent), so the lock the quest gives it holds through a load or a cell's reload; the builder refuses a lock on a reference that is temporary there. She speaks first from where she stands, never walking up to the player. A captive the player frees leaves as her last line ends: the stage that line sets fades to black, switches
-      her off and, where the story has her next, switches that placement on, then fades back (`onEnter:
-      fadeToBlack`, `disableRef`, `enableRef`), as Skyrim's people who leave at the end of a talk do; she never walks
-      out of her cage, and the compiler refuses `freed`.
-    - **A person the player comes back to** (a quest-giver waiting for a hand-in) carries `waits: {from, to, at}`:
-      from stage `from` to stage `to` she keeps within a few steps of `at` (her work spot, `<place>:ref:<id>`, or a
-      ref of the record) at any hour, whatever her routine says; her routine is her place's and comes back after.
-      Her routine still says the same in the place's people source: the wait holds her only while the quest needs her.
+    anchor. At a place of the new world the anchor is `{place, rule, need, room?}`: `need` says in words where it
+    stands and what it stands by, as a spot the place shows (a named room, a piece, a door, a person, "the far end"),
+    and the record gives no position; after adding or changing one at a drafted place, run the place's
+    `draft quests <place_id>` stage, which drafts its spot from those words for the owner to move. The writer decides
+    what each placement is and what the play needs of it: a foe the place's record promises, at a fixed `level`; a
+    body to be found; a thing of ours and the item it is made on; a thing picked from a plant; a container's lock, key
+    and owner, and the line that gives its contents; a thing carried to be pickpocketed; an enemy switched on at the
+    stage that needs it; a captive held in a cage whose key a named person carries, and how she leaves when freed; a
+    person who waits for the player to come back. How each is put on the world, and the fields that say it, are
+    quests-on-a-world §4 ("Edit the world lightly"); what each builds as is its block's row in blocks.md.
 12. **True of the built world.** Every place, person and thing the record or a line mentions is a placement or stands
     there in the census; a place is called what its building reads as; a person's work is work they are seen doing.
     A cut or a move is a search (§7 step 4).

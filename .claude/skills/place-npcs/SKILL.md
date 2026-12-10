@@ -25,7 +25,7 @@ parts 2 and 7 to 8 itself; the draft gives placeholder names until part 1 is don
 | 11 | A quest's use of them: speaking first, held, a scene, a death | `quest-write`; [blocks](../../../docs/design/blocks.md) | the quest form | the form check; the quest's walk |
 
 A captive a quest holds at the place is the place's only as far as her cage: the cage door and its lock are rows of
-the place's own files, never set only by a quest's override (quest-write, A captive).
+the place's own files, never set only by a quest's override (docs/design/quests-on-a-world.md §4, A captive).
 
 Every promise-list row shown by a `schedule` (a person at a stall, on a watch, asleep at an hour a quest sends
 the player) is delivered here: the person's routine puts them there at that hour, and the row turns `built` naming
