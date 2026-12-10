@@ -215,20 +215,6 @@
    "extrapolation": "the earlier list and the turtle-shell uses of EC S1 imply living turtles"
   },
   {
-   "kind": "elder-haj-mota",
-   "size_class": "giant",
-   "hostility": "defensive",
-   "habitat": "marsh",
-   "time": "any",
-   "group": [
-    1,
-    1
-   ],
-   "signature": false,
-   "asset": "mod",
-   "cite": "story/lore/topics/fauna-hazards.md#Apex and set-piece creatures"
-  },
-  {
    "kind": "mist-moth",
    "size_class": "insect",
    "hostility": "benign",

@@ -7,7 +7,8 @@ everything after it reads. A row is one of:
 
 - {"op": "swap", "from": SRC, "to": SRC}: every creature of base SRC (plugin:editor id) becomes the other record, in
   place: position, rotation, identity and form id kept; its band actor copied with the new record's own toughness;
-- {"op": "relabel", "kind": K, "hostile": true|false}: every creature of kind K counted hostile or calm, as its
+- {"op": "relabel", "kind": K, "hostile": true|false[, "base": SRC]}: every creature of kind K (of record SRC only,
+  when named) counted hostile or calm, as its
   author made it (a kind the plan called calm whose records attack);
 - {"op": "remove", "base": SRC}: every creature of that base taken out (ids freed, nothing put in its place);
 - {"op": "replace", "cells": [[cx, cy], ...]}: those cells placed again by today's rules (a place change's cells);
@@ -19,6 +20,8 @@ everything after it reads. A row is one of:
   are not on the list, so each spawner gets the markers Skyrim places beside its own (2,427 in Tamriel);
 - {"op": "swarm", "per": 4, "hist": 5, "ring": [3, 14], "cap": 12}: every torchbug spot of the wilds grown to a
   swarm of `per` spawners (a Hist's `hist`) within the night spawner's leash (tools/newworld/ecology/swarm.py);
+- {"op": "unhide"}: each small calm animal (its kind's bindings row gives `stands`) standing in grass taller than itself
+  moved to open ground of its habitat nearby, same identity and form id (tools/newworld/ecology/seen.py);
 - {"op": "thicken"}: the countryside's calm animals at the province's own density, each cell short of Skyrim's calm
   animals per cell of its like class times its habitat's ratio given groups of its region's own calm kinds
   (tools/newworld/ecology/thicken.py; docs/design/ecology.md, The countryside's density);
@@ -53,7 +56,7 @@ BASE = PLUGIN / "placed/ecology"
 OUT = PLUGIN / "ecology"
 PATCHES = REPO / "newworld/sources/ecology_patches.jsonl"
 SHARDS = ("", "critters", "harvest", "landing")     # the folders of cy*.jsonl rows, relative to the ecology folder
-OPS = ("swap", "remove", "replace", "landing", "approach", "swarm", "relabel", "thicken")
+OPS = ("swap", "remove", "replace", "landing", "approach", "swarm", "relabel", "unhide", "thicken")
 
 
 def rows(path: Path | None = None) -> list[dict]:
@@ -173,20 +176,23 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
     for r in pats:
         where, n = _cells(r), Counter()
         if r["op"] == "relabel":
+            def hit(kind, actor):
+                return kind == r["kind"] and (not r.get("base") or src_of(actor) == r["base"])
             for a in actors.values():
-                if a.get("kind") == r["kind"]:
+                if hit(a.get("kind"), a["name"]):
                     a["hostile"] = r["hostile"]
             for rel, lines in shards.items():
                 out = []
                 for ln in lines:
                     o = json.loads(ln) if ln and f'"kind": "{r["kind"]}"' in ln else None
-                    if o and o.get("hostile") != r["hostile"]:
+                    if o and "actor" in o and hit(o["kind"], o["actor"]) and o.get("hostile") != r["hostile"]:
                         o["hostile"] = r["hostile"]
                         ln = json.dumps(o, sort_keys=True)
                         n["relabelled"] += 1
                     out.append(ln)
                 shards[rel] = out
-            log(f"ecology patch: relabel {r['kind']} {'hostile' if r['hostile'] else 'calm'}: {n['relabelled']} creatures")
+            log(f"ecology patch: relabel {r['kind']}{' ' + r['base'] if r.get('base') else ''} "
+                f"{'hostile' if r['hostile'] else 'calm'}: {n['relabelled']} creatures")
         elif r["op"] == "swarm":
             from tools.newworld.ecology import swarm
             n.update(swarm.grow(shards, r, taken, Path(base).parents[1], ground, log))
@@ -194,6 +200,9 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
             from tools.newworld.ecology import approach
             for name, t in approach.lay(shards, actors, taken, Path(base).parents[1], log).items():
                 n.update({f"{name}:{k}": v for k, v in t.items()})
+        elif r["op"] == "unhide":
+            from tools.newworld.ecology import seen
+            n.update(seen.unhide(shards, actors, Path(base).parents[1], log))
         elif r["op"] == "thicken":
             from tools.newworld.ecology import thicken
             n.update({f"{k}:added": v for k, v in thicken.lay(shards, actors, taken, Path(base).parents[1], log,
@@ -320,10 +329,13 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
         from tools.newworld.ecology import approach
         gone = approach.hostile_gone(base)
 
-    relabelled = {r["kind"] for r in pats if r["op"] == "relabel"}
+    relabelled = [(r["kind"], r.get("base")) for r in pats if r["op"] == "relabel"]
+    if any(r["op"] == "unhide" for r in pats):     # a small calm kind's rows may have moved to open ground
+        from tools.newworld.ecology import seen
+        relabelled += [(k, None) for k in seen.stands()]
 
     def touched(o: dict) -> bool:
-        if tuple(o["cell"]) in replaced or (gone and gone(o)) or o.get("kind") in relabelled:
+        if tuple(o["cell"]) in replaced or (gone and gone(o)) or any(o.get("kind") == k and "actor" in o and (not b or src_of(o["actor"]) == b) for k, b in relabelled):
             return True
         s = src_of(o["actor"]) if "actor" in o else None
         return s in srcs and (srcs[s] is None or tuple(o["cell"]) in srcs[s])
@@ -362,6 +374,9 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
     for r in pats:
         if r["op"] == "swarm":
             faults += swarm.faults(Path(out), r, Path(out).parents[0])
+        if r["op"] == "unhide":
+            from tools.newworld.ecology import seen
+            faults += seen.faults(out, {a["name"]: a for a in json.loads((out / "actors.json").read_text())["actors"]})
         if r["op"] == "thicken":
             from tools.newworld.ecology import thicken
             acts = {a["name"]: a for a in json.loads((out / "actors.json").read_text())["actors"]}

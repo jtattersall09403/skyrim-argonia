@@ -172,20 +172,6 @@
    "extrapolation": "tide-flat biting midges, the salt-water cousin of the fleshfly baseline"
   },
   {
-   "kind": "great-sea-turtle",
-   "size_class": "giant",
-   "hostility": "benign",
-   "habitat": "water-salt",
-   "time": "day",
-   "group": [
-    1,
-    1
-   ],
-   "signature": true,
-   "asset": "bmv",
-   "extrapolation": "a vast old turtle of the shelf; the sea-going cousin of haj mota"
-  },
-  {
    "kind": "tuna",
    "size_class": "game",
    "hostility": "benign",

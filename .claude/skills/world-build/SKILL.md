@@ -54,7 +54,10 @@ bounded area:
   the province's own density: each cell short of Skyrim's calm animals per cell of its like class times its habitat's
   ratio is given groups of its region's own calm kinds, every creature kept, clear of roads and places
   (`tools/newworld/ecology/thicken.py`; docs/design/ecology.md, The countryside's density), and the stage's check fails
-  a region or habitat under nine tenths of its target; calm animals are the countryside's between places, a place itself is
+  a region or habitat under nine tenths of its target; a small calm kind stands where a walker sees it, on open ground of its habitat lower than itself
+  (`unhide` and `thicken`, `tools/newworld/ecology/seen.py`; its bindings row's measured `stands`), and the check
+  fails a region's small kind more than half hidden; every calm kind a region's plan gives is placed there at least
+  once (`thicken`); calm animals are the countryside's between places, a place itself is
   asked only for its insects and birds (`place-grounds`); `{"op": "approach", "places": "built"}`, the calm
   life round every built place's ways in and along the roads near it, at the surrounding country's density carried in as Skyrim's villages carry theirs (Skyrim's counts the floor), and no
   hostile near a way in (`tools/newworld/ecology/approach.py`; docs/design/ecology.md, Round a built place). The

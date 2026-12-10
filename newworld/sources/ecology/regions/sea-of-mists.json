@@ -185,20 +185,6 @@
    "signature": false,
    "asset": "mod",
    "cite": "extrapolation: a giant monitor lizard of the swamp edge"
-  },
-  {
-   "kind": "sea-otter",
-   "size_class": "small",
-   "hostility": "benign",
-   "habitat": "shore",
-   "time": "any",
-   "group": [
-    1,
-    3
-   ],
-   "signature": false,
-   "asset": "mod",
-   "cite": "extrapolation: otters on the coast"
   }
  ],
  "harvestables": [

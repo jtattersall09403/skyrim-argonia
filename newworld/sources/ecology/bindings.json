@@ -51,7 +51,12 @@
     1,
     1,
     1
-   ]
+   ],
+   "stands": {
+    "units": 14,
+    "record": "Tropical Skyrim -- Birds.esp:01BOSActorKingfisher",
+    "how": "kingfisher.nif top 35 x 0.40 (the wood pigeon 26), race height 1.0 (measured 2026-12-10): the smallest of the kind's records"
+   }
   },
   "sea-gull": {
    "dropped": "a flying bird is a critter, as Skyrim's are: Tropical Skyrim's bird actors walk on a chicken's skeleton and flutter through the land when they flee",
@@ -320,7 +325,12 @@
    "why": "HTBM swamp rat",
    "levels": [
     1
-   ]
+   ],
+   "stands": {
+    "units": 29,
+    "record": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMSwampRat",
+    "how": "SwampRat.nif top 57 x 0.50, race height 1.0 (measured 2026-12-10): the smallest of the kind's records"
+   }
   },
   "dragon-frog": {
    "records": [
@@ -350,7 +360,12 @@
     1,
     1,
     1
-   ]
+   ],
+   "stands": {
+    "units": 12,
+    "record": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMFrogGreen",
+    "how": "PoisonFrogGreen.nif top 16 x 0.75, race height 1.0 (measured 2026-12-10): the smallest of the kind's records"
+   }
   },
   "netch": {
    "records": [
@@ -376,7 +391,12 @@
     38,
     100,
     349
-   ]
+   ],
+   "stands": {
+    "units": 58,
+    "record": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleYoung",
+    "how": "Turtle.nif top 291 x its scale 0.20, race height 1.0 (measured 2026-12-10): the smallest of the kind's records"
+   }
   },
   "sea-turtle": {
    "records": [
@@ -529,14 +549,10 @@
   },
   "treant-grove-guardian": {
    "records": [
-    "Black Marsh.esm:0ForestGuardian",
-    "Black Marsh.esm:0GuardianNature",
     "Skyrim.esm:EncSprigganMatron"
    ],
-   "why": "forest guardians and spriggan matron",
+   "why": "forest guardians and spriggan matron; Black Marsh.esm's 0ForestGuardian and 0GuardianNature left out: their author made them Aggressive (relabelled hostile where placed)",
    "levels": [
-    7,
-    12,
     18
    ]
   },
@@ -702,7 +718,12 @@
     1,
     1,
     1
-   ]
+   ],
+   "stands": {
+    "units": 32,
+    "record": "Otters.esp:EncOtter",
+    "how": "Otter.nif top 53 x 0.60, race height 1.0 (measured 2026-12-10): the smallest of the kind's records"
+   }
   },
   "kagouti": {
    "records": [
@@ -957,7 +978,12 @@
     1,
     1,
     1
-   ]
+   ],
+   "stands": {
+    "units": 32,
+    "record": "Otters.esp:EncOtter",
+    "how": "Otter.nif top 53 x 0.60, race height 1.0 (measured 2026-12-10): the smallest of the kind's records"
+   }
   },
   "rootworm": {
    "records": [

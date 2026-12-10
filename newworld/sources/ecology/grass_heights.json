@@ -1,0 +1,377 @@
+{
+ "about": "Each grass (GRAS) our painted ground carries: its density, the top of its mesh (the max z of the NIF's drawn shapes, node transforms baked, as the load order resolves it) and its height range (GRAS DATA float at byte 16), so a blade stands between zmax and zmax x (1 + height_range) units. Measured 2026-12-10 by `python -m tools.newworld.ecology.grass measure` on the build VM; read by tools/newworld/ecology/grass.py. under_water: a grass of the sea or river bed (kelp, weed, algae, coral), whose blades stand under the surface and hide nothing a walker looks for there.",
+ "grasses": {
+  "DepthsOfSkyrim.esp:TBPRiverKelpGrass01": {
+   "density": 15,
+   "zmax": 273.7,
+   "height_range": 0.36,
+   "under_water": true
+  },
+  "DepthsOfSkyrim.esp:TBPSeaweed02Test": {
+   "density": 10,
+   "zmax": 222.3,
+   "height_range": 0.5,
+   "under_water": true
+  },
+  "DepthsOfSkyrim.esp:TBP_Algae01": {
+   "density": 12,
+   "zmax": 18.5,
+   "height_range": 0.2,
+   "under_water": true
+  },
+  "DepthsOfSkyrim.esp:TBP_coralsmall01": {
+   "density": 1,
+   "zmax": 183.6,
+   "height_range": 0.2,
+   "under_water": true
+  },
+  "Dragonborn.esm:DLC02VolcanicAshGrass01": {
+   "density": 60,
+   "zmax": 37.7,
+   "height_range": 0.35
+  },
+  "FlowerFields.esp:ESpIris01Leaves": {
+   "density": 100,
+   "zmax": 59.8,
+   "height_range": 0.5
+  },
+  "FlowerFields.esp:ESpLadysMantle01": {
+   "density": 100,
+   "zmax": 59.8,
+   "height_range": 0.5
+  },
+  "FlowerFields.esp:ESpLiverleaf01leaves": {
+   "density": 100,
+   "zmax": 59.8,
+   "height_range": 0.5
+  },
+  "FlowerFields.esp:ESpLiverleaf02AGblue": {
+   "density": 100,
+   "zmax": 59.8,
+   "height_range": 0.5
+  },
+  "FlowerFields.esp:ESpPacificbleedingheart01leaves": {
+   "density": 100,
+   "zmax": 59.8,
+   "height_range": 0.5
+  },
+  "FlowerFields.esp:ESpPasqueflower01red": {
+   "density": 100,
+   "zmax": 37.8,
+   "height_range": 0.5
+  },
+  "FlowerFields.esp:ESpPasqueflower01white": {
+   "density": 100,
+   "zmax": 37.8,
+   "height_range": 0.5
+  },
+  "FlowerFields.esp:ESpSiberianIris01": {
+   "density": 100,
+   "zmax": 59.8,
+   "height_range": 0.5
+  },
+  "FlowerFields.esp:ESpTulip02Orange1": {
+   "density": 100,
+   "zmax": 59.8,
+   "height_range": 1.0
+  },
+  "FlowerFields.esp:ESpTulip02Orange2": {
+   "density": 100,
+   "zmax": 59.8,
+   "height_range": 1.0
+  },
+  "FlowerFields.esp:ESpTulipOrange": {
+   "density": 100,
+   "zmax": 59.8,
+   "height_range": 1.0
+  },
+  "FlowerFields.esp:ESpTulipRed": {
+   "density": 100,
+   "zmax": 59.8,
+   "height_range": 1.0
+  },
+  "FlowerFields.esp:ESuClover02leaves": {
+   "density": 90,
+   "zmax": 59.8,
+   "height_range": 0.5
+  },
+  "FlowerFields.esp:ESuColumbine01Blue": {
+   "density": 100,
+   "zmax": 59.8,
+   "height_range": 0.5
+  },
+  "FlowerFields.esp:ESuColumbine01Red": {
+   "density": 100,
+   "zmax": 59.8,
+   "height_range": 0.5
+  },
+  "FlowerFields.esp:ESuHeather02": {
+   "density": 100,
+   "zmax": 65.8,
+   "height_range": 1.0
+  },
+  "FlowerFields.esp:ESuOxeyeDaisy01": {
+   "density": 100,
+   "zmax": 59.8,
+   "height_range": 1.0
+  },
+  "FlowerFields.esp:ESuPoppy02Red": {
+   "density": 100,
+   "zmax": 59.8,
+   "height_range": 0.5
+  },
+  "FlowerFields.esp:ESuWelshPoppy01Orange": {
+   "density": 100,
+   "zmax": 59.8,
+   "height_range": 0.5
+  },
+  "FlowerFields.esp:ESuWelshPoppy01Red": {
+   "density": 100,
+   "zmax": 59.8,
+   "height_range": 0.5
+  },
+  "King of the Murkmire.esp:ALPAGrassButtercup01": {
+   "density": 40,
+   "zmax": 59.8,
+   "height_range": 0.35
+  },
+  "King of the Murkmire.esp:ALPAGrassButtercup02": {
+   "density": 40,
+   "zmax": 65.8,
+   "height_range": 0.35
+  },
+  "King of the Murkmire.esp:ALPAGrassFern01": {
+   "density": 40,
+   "zmax": 59.8,
+   "height_range": 0.35
+  },
+  "King of the Murkmire.esp:ALPAGrassFern02": {
+   "density": 40,
+   "zmax": 30.9,
+   "height_range": 0.35
+  },
+  "King of the Murkmire.esp:ALPAGrassFern03": {
+   "density": 40,
+   "zmax": 59.8,
+   "height_range": 0.35
+  },
+  "King of the Murkmire.esp:ALPAGrassFern04": {
+   "density": 40,
+   "zmax": 59.8,
+   "height_range": 0.35
+  },
+  "King of the Murkmire.esp:ALPAGrassHeather02": {
+   "density": 40,
+   "zmax": 65.8,
+   "height_range": 0.35
+  },
+  "King of the Murkmire.esp:ALPAGrassLupin01": {
+   "density": 40,
+   "zmax": 59.8,
+   "height_range": 0.35
+  },
+  "King of the Murkmire.esp:ALPAGrassLupin02": {
+   "density": 40,
+   "zmax": 59.8,
+   "height_range": 0.35
+  },
+  "King of the Murkmire.esp:ALPAGrassMarsh01": {
+   "density": 40,
+   "zmax": 59.8,
+   "height_range": 0.35
+  },
+  "King of the Murkmire.esp:ALPAGrassMarsh02": {
+   "density": 40,
+   "zmax": 65.8,
+   "height_range": 0.35
+  },
+  "King of the Murkmire.esp:ALPAGrassNettles01": {
+   "density": 40,
+   "zmax": 59.8,
+   "height_range": 0.35
+  },
+  "King of the Murkmire.esp:ALPAGrassRams01": {
+   "density": 40,
+   "zmax": 59.8,
+   "height_range": 0.35
+  },
+  "King of the Murkmire.esp:ALPAGrassReeds01": {
+   "density": 40,
+   "zmax": 59.8,
+   "height_range": 0.35
+  },
+  "King of the Murkmire.esp:ALPAGrassReeds02": {
+   "density": 40,
+   "zmax": 65.8,
+   "height_range": 0.35
+  },
+  "King of the Murkmire.esp:ALPAGrassWildSaltrice01": {
+   "density": 40,
+   "zmax": 59.8,
+   "height_range": 0.35
+  },
+  "King of the Murkmire.esp:ALPAGrassWildSaltrice02": {
+   "density": 40,
+   "zmax": 65.8,
+   "height_range": 0.35
+  },
+  "King of the Murkmire.esp:ALPAGrassYarrow01": {
+   "density": 40,
+   "zmax": 59.8,
+   "height_range": 0.35
+  },
+  "Skyrim.esm:BeachGrass01": {
+   "density": 90,
+   "zmax": 55.1,
+   "height_range": 0.3
+  },
+  "Skyrim.esm:BeachGrass02": {
+   "density": 80,
+   "zmax": 36.5,
+   "height_range": 0.25
+  },
+  "Skyrim.esm:FallForestGrass01": {
+   "density": 65,
+   "zmax": 56.5,
+   "height_range": 0.35
+  },
+  "Skyrim.esm:FallForestGrass02": {
+   "density": 45,
+   "zmax": 30.9,
+   "height_range": 0.33
+  },
+  "Skyrim.esm:FernGrass01": {
+   "density": 37,
+   "zmax": 101.9,
+   "height_range": 0.33
+  },
+  "Skyrim.esm:FieldGrass01": {
+   "density": 64,
+   "zmax": 63.5,
+   "height_range": 0.38
+  },
+  "Skyrim.esm:FieldGrass02": {
+   "density": 20,
+   "zmax": 68.1,
+   "height_range": 0.3
+  },
+  "Skyrim.esm:ForestGrass01": {
+   "density": 25,
+   "zmax": 23.3,
+   "height_range": 0.3
+  },
+  "Skyrim.esm:ForestGrass02": {
+   "density": 5,
+   "zmax": 31.2,
+   "height_range": 0.3
+  },
+  "Skyrim.esm:FrozenMarshGrass01": {
+   "density": 60,
+   "zmax": 146.5,
+   "height_range": 0.3
+  },
+  "Skyrim.esm:ReachGrass01": {
+   "density": 30,
+   "zmax": 36.7,
+   "height_range": 0.35
+  },
+  "Skyrim.esm:ReachGrass02": {
+   "density": 30,
+   "zmax": 23.5,
+   "height_range": 0.35
+  },
+  "Skyrim.esm:RockGrass01": {
+   "density": 10,
+   "zmax": 5.9,
+   "height_range": 0.25
+  },
+  "Skyrim.esm:RockGrassWater01": {
+   "density": 20,
+   "zmax": 8.8,
+   "height_range": 0.25
+  },
+  "Skyrim.esm:TundraGrass01": {
+   "density": 4,
+   "zmax": 70.0,
+   "height_range": 0.3
+  },
+  "Skyrim.esm:TundraGrass03": {
+   "density": 3,
+   "zmax": 37.8,
+   "height_range": 0.2
+  },
+  "Skyrim.esm:TundraGrass04": {
+   "density": 5,
+   "zmax": 35.3,
+   "height_range": 0.2
+  },
+  "Skyrim.esm:VolcanicGrass02": {
+   "density": 45,
+   "zmax": 33.8,
+   "height_range": 0.3
+  },
+  "Skyrim.esm:WaterCoralGrass01": {
+   "density": 20,
+   "zmax": 86.1,
+   "height_range": 0.4,
+   "under_water": true
+  },
+  "Skyrim.esm:WaterKelpGrass01": {
+   "density": 5,
+   "zmax": 273.7,
+   "height_range": 0.36,
+   "under_water": true
+  },
+  "Skyrim.esm:WaterKelpGrass02": {
+   "density": 2,
+   "zmax": 93.9,
+   "height_range": 0.25,
+   "under_water": true
+  },
+  "Tropical Skyrim.esp:CattailGrass01": {
+   "density": 30,
+   "zmax": 98.7,
+   "height_range": 0.3
+  },
+  "Tropical Skyrim.esp:FernGrass01": {
+   "density": 37,
+   "zmax": 101.9,
+   "height_range": 0.33
+  },
+  "Tropical Skyrim.esp:ForestGrass01": {
+   "density": 25,
+   "zmax": 23.3,
+   "height_range": 0.3
+  },
+  "Tropical Skyrim.esp:ReachGrass01": {
+   "density": 30,
+   "zmax": 36.7,
+   "height_range": 0.35
+  },
+  "Tropical Skyrim.esp:RockGrass01": {
+   "density": 10,
+   "zmax": 5.9,
+   "height_range": 0.25
+  },
+  "Tropical Skyrim.esp:TropicalGrass01": {
+   "density": 5,
+   "zmax": 146.5,
+   "height_range": 0.3
+  },
+  "Tropical Skyrim.esp:TropicalGrassPlant01": {
+   "density": 5,
+   "zmax": 53.4,
+   "height_range": 1.0
+  },
+  "Tropical Skyrim.esp:TropicalGrassPlant02": {
+   "density": 3,
+   "zmax": 53.4,
+   "height_range": 1.0
+  },
+  "Tropical Skyrim.esp:TundraGrass01": {
+   "density": 4,
+   "zmax": 70.0,
+   "height_range": 0.3
+  }
+ }
+}

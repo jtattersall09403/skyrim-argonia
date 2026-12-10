@@ -1256,7 +1256,7 @@
     "extrapolation": "a small thing the region's named life or history would leave"
    },
    "creature": {
-    "kind": "great-sea-turtle",
+    "kind": "sea-turtle",
     "cite": "newworld/sources/ecology/regions/topal-bay.json"
    }
   },

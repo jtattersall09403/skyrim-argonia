@@ -315,6 +315,30 @@ fills each cell short of its target over the fixed base:
 - **The check** (`thicken.shortfall`, run by the patch stage's check) fails a region or a habitat whose calm animals fall under
   nine tenths of its target.
 
+## Seen, not only there
+
+A small calm animal stands where a walker's eye reaches it (owner, 2026-12-10: "couldn't find the benign animals").
+On 2026-12-10, 1,607 of the 1,716 small calm animals (marsh turtles, hist frogs, swamp rats, marsh birds, otters)
+stood in grass taller than themselves, so a walker passed them unseen.
+
+- **A small kind's height** is its smallest record's standing height, measured from its mesh times its scale, in its
+  bindings row (`stands`): the young marsh turtle 58 units (its author's scale 0.20 on a 291-unit mesh, kept), the
+  swamp rat 29, the green hist frog 12, the kingfisher 14, the otter 32.
+- **The grass at a sample** is the median blade the engine grows on its painted ground: each painted material's
+  grasses, weighted by opacity and density, each blade between its mesh's top and that times one plus its height
+  range (`newworld/sources/ecology/grass_heights.json`, measured from the meshes; `tools/newworld/ecology/grass.py`).
+  Marsh ground grows a median of 70 to 150 units.
+- **Open ground first.** A small kind's group is laid on the samples of its own habitat whose grass is lower than it
+  (the water's edge, mudflat, bare bank, a road's verge), and a cell with none takes none of it (`seen.prefer`, used
+  by `thicken`);
+  the patch row `unhide` moves each small animal of the fixed base that stands hidden to such ground within 250 m of
+  where it stood, in its own region, its identity and form id kept; one with none near stays.
+- **The check** (`seen.faults`, run by the patch stage's check) fails a region's small kind of which more than half
+  stands in grass taller than itself.
+
+With `unhide` and `thicken` over the fixed base (trial, 2026-12-10), 66 of 2,277 small calm animals stand in grass
+taller than themselves, against 1,607 of 1,716 before.
+
 ## Round a built place
 
 A traveller meets calm life where he arrives: at the place's arrival, at each threshold of its ways in
