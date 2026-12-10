@@ -199,10 +199,8 @@ def test_a_benign_kinds_actor_built_with_an_aggro_radius_fails(tmp_path):
                                    "1\t0\tF00001\t4100\t10\t5\t0\tK\tANW_Eco_ox\tNpc\n1\t0\tF00002\t4100\t10\t5\t0\tG\tANW_Eco_gava\tNpc\n")
     head = "edid\tkey\tlevel_kind\tlevel\tstats_template\tautocalc\taggression\taggro_radius\tai_template\tconfidence\trace\n"
     gava = "ANW_Eco_gava\tG\tfixed\t7\tFalse\tFalse\tAggressive\tTrue\tFalse\tBrave\tR:M.esp\n"   # a predator stays dangerous
-    deer, mods = "0CF89B:Skyrim.esm", "02027D:ArgoniaNewWorld.esm"
-    for ox, ok in ((f"Unaggressive\tFalse\tFalse\tBrave\t{mods}", True), (f"Unaggressive\tTrue\tFalse\tCowardly\t{deer}", True),
-                   (f"Unaggressive\tTrue\tFalse\tCowardly\t{mods}", False),   # the deer's ring on a race that does not flee
-                   (f"Unaggressive\tTrue\tFalse\tBrave\t{deer}", False), (f"Aggressive\tFalse\tFalse\tBrave\t{mods}", False)):
+    for ox, ok in (("Unaggressive\tFalse\tFalse\tBrave\tR", True), ("Unaggressive\tTrue\tFalse\tCowardly\tR", False),
+                   ("Unaggressive\tTrue\tFalse\tBrave\tR", False), ("Aggressive\tFalse\tFalse\tBrave\tR", False)):
         (d / "eco_npcs.tsv").write_text(head + f"ANW_Eco_ox\tK\tfixed\t7\tFalse\tFalse\t{ox}\n" + gava)
         rep = v.Report()
         v.ecology_rows(rep, tmp_path / "plugin", d)

@@ -61,9 +61,10 @@ LC = REPO / "out/newworld/landcover"
 DB = REPO / "newworld/story/data/db"
 SRC = REPO / "newworld/sources/ecology"
 # the shy prey that run from the player as Skyrim's deer, goats, hares and foxes do (built with Skyrim.esm's EncDeer AI
-# data, docs/design/ecology.md "Benign kinds"); every other benign kind ignores the player
-FLEES = frozenset({"marsh-deer", "mountain-goat", "fellrunner", "mudrunner", "hummingbird", "marsh-bird", "river-otter",
-                   "sea-otter", "tuna", "spitting-lizard"})
+# data, docs/design/ecology.md "Benign kinds"): the kinds whose bindings row's behaviour is `flees`, each with the
+# Skyrim animal it behaves like; every other benign kind stands and ignores the player, as Skyrim's cows and chickens
+FLEES = frozenset(k for k, v in json.loads((SRC / "bindings.json").read_text())["kinds"].items()
+                  if (v.get("behaviour") or {}).get("as") == "flees")
 HELD = REPO / "newworld/sources/terrain_held.json"
 PLUGIN = REPO / "out/newworld/plugin"
 MAGIC = REPO / "newworld/sources/magic/magic.json"

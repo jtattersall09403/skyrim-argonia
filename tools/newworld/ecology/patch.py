@@ -235,7 +235,21 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
         tally.append(dict(n))
     used = {json.loads(ln)["actor"] for lines in shards.values() for ln in lines if ln and '"actor"' in ln}
     actors = {k: v for k, v in actors.items() if k in used}
+    behave(actors)
     return {"shards": shards, "actors": actors, "tally": tally}
+
+
+def behave(actors: dict) -> None:
+    """Each calm actor behaves as its kind's bindings row says (`behaviour.as`): a shy kind flees as Skyrim's deer or
+    fox does, every other stands and ignores the player as Skyrim's cows do; the world writer reads the flag."""
+    from tools.newworld.ecology.place import FLEES
+    for a in actors.values():
+        if a.get("hostile") or not a.get("kind"):
+            continue
+        if a["kind"] in FLEES:
+            a["flees"] = True
+        else:
+            a.pop("flees", None)
 
 
 def apply(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print, ground=None) -> dict:

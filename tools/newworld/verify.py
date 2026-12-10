@@ -41,18 +41,16 @@ import traceback
 from collections import Counter
 from pathlib import Path
 
-# Skyrim.esm's races whose calm animals carry the flee ring (Unaggressive, Cowardly, aggro radius 0/0/1500), read from
-# its NPC_ records; the world writer gives the ring only on these (NewWorld.cs PreyRaces), as the race's behaviour flees
-PREY_RACES = {f"{i:06X}:SKYRIM.ESM" for i in (0x0CF89B, 0x0131ED, 0x109C7C, 0x06DC99, 0x0131FA, 0x104F45)}
 
-
-def reads_calm(b: dict) -> bool:
-    """A placed animal's base as the game reads it (eco_npcs.tsv row) never starts a fight with the player: Unaggressive,
-    its own AI data (no template's), and an aggro radius only on a Cowardly animal of a race Skyrim gives the flee ring;
-    on any other race the ring sends it off, or into a fight where its race cannot flee (a fellrunner at Helstrom's gate)."""
+def reads_calm(b: dict, flees: bool) -> bool:
+    """A placed calm animal's base as the game reads it (eco_npcs.tsv row) behaves as its kind's bindings row says:
+    Unaggressive with its own AI data (no template's); a shy kind (`flees`) Cowardly with the deer's ring, so it runs
+    as Skyrim's deer and foxes do; every other with no ring, so it stands and ignores the player as Skyrim's cows do
+    (the ring on a kind whose race cannot run turns it to fight: a fellrunner at Helstrom's gate)."""
     if b.get("aggression") != "Unaggressive" or b.get("ai_template") == "True":
         return False
-    return b.get("aggro_radius") != "True" or (b.get("confidence") == "Cowardly" and b.get("race", "").upper() in PREY_RACES)
+    ring = b.get("aggro_radius") == "True"
+    return (ring and b.get("confidence") == "Cowardly") if flees else not ring
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "out/newworld"
@@ -927,16 +925,15 @@ def ecology_rows(rep: Report, plugin: Path, d: Path) -> None:
     eco_npcs = [r for r in npcs.values() if r["level_kind"] != "fixed" or r["stats_template"] == "True"]
     rep.row("ecology", "no NPC_ of our file has a player-level multiplier or a stats template (band copies of mod actors included)",
             len(eco_npcs), not eco_npcs, ", ".join(r["edid"] for r in eco_npcs[:3]))
-    # the benign list stays benign: a kind actors.json marks not hostile is built Unaggressive with its own AI data and
-    # no aggro radius, but for shy prey of a race Skyrim gives the flee ring (PREY_RACES): on any other race the ring
-    # sends it off, or into a fight where its race cannot flee
-    calm = {a["name"] for a in actors if not a.get("hostile", True)}
+    # the benign list stays benign and behaves as its kind's bindings row says (reads_calm)
+    calm = {a["name"]: bool(a.get("flees")) for a in actors if not a.get("hostile", True)}
     angry = sorted({r["base_edid"] for f in sorted(eco.glob("cy*.jsonl")) for ln in f.read_text(encoding="utf-8").splitlines()
                     if ln for o in [json.loads(ln)] if o["actor"] in calm
                     for r in [got.get(o["fid"].upper())] if r is not None
-                    for b in [base_level.get(r["base"])] if b is not None and "aggression" in b and not reads_calm(b)})
-    rep.row("ecology", "every benign kind's actor is built Unaggressive, its own AI data, an aggro radius only on a Cowardly "
-            "animal of a race Skyrim gives the flee ring (deer, elk, fox, hare, goat, white stag)",
+                    for b in [base_level.get(r["base"])] if b is not None and "aggression" in b
+                    and not reads_calm(b, calm[o["actor"]])})
+    rep.row("ecology", "every benign kind's actor behaves as its kind's bindings row says: Unaggressive, its own AI data, "
+            "the deer's ring on a Cowardly shy kind and no ring on any other",
             len(angry), not angry, ", ".join(angry[:4]))
     band = [r for r in npcs.values() if r["edid"].startswith("ANW_Eco_")]
     rep.row("ecology", "ANW_Eco_ NPC_ records = actors of actors.json", len(band), len(band) == len(actors), f"{len(actors)} actors")
