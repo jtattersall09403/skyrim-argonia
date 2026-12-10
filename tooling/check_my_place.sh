@@ -2,19 +2,32 @@
 # Make the game files for the places your change touched, in your own tree, and run those places' checks on them:
 # the same checks, and the same table, as when the game files are made after a change reaches main.
 #
-#   tooling/job_guard.sh run <name> -- tooling/check_my_place.sh <place> [<place> ...]
+#   tooling/job_guard.sh run <name> -- tooling/check_my_place.sh [<place> ...] [--keep "<reason>"]
+#
+# The places are chosen by the change itself (tooling/place_set.py): those whose files changed against origin/main, plus
+# Helstrom and outpost m6 when shared build or check code changed; one named beyond them is dropped, said why.
 #
 # Run it in your own worktree (its out/ shares main's heavy caches by itself: tools/places/outlink.py). Helstrom takes
 # about 4 minutes to make and 1.5 minutes to check; a place whose files have not changed is not made again.
 # Prints one row a place: ok, or the red checks. Exit 0 only when every row is green.
 set -uo pipefail
-[ $# -ge 1 ] || { sed -n 2,9p "$0"; exit 2; }
+case "${1:-}" in -h|--help) sed -n 2,12p "$0"; exit 0 ;; esac
 # a run on inputs already judged gives that result again (tooling/same_inputs.sh)
 source "$(dirname "$0")/same_inputs.sh" "$0" "$@"
 py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
 # check_my_place.sh <place> --only seat,life,doors,glaze,floating: those rules alone over the place as it stands, every
 # red at once, in seconds (tools/places/draft/check.py scoped): the look after each hand change; no stamp
 if [ "${2:-}" = --only ]; then exec "$py" -m tools.places draft check "$1" --only "${3:?which rules}"; fi
+# the places are the ones this change owes (tooling/place_set.py: those whose files changed, plus the proving places when
+# shared build or check code changed); a place named beyond them is dropped with a line saying so, unless --keep
+# "<reason>"; with none owed, nothing is built
+keep=(); named=()
+while [ $# -gt 0 ]; do case "$1" in --keep) keep=(--keep "$2"); shift 2 ;; *) named+=("$1"); shift ;; esac; done
+mapfile -t places < <("$py" tooling/place_set.py "${named[@]}" "${keep[@]}")
+[ ${#places[@]} -gt 0 ] || { echo "check_my_place: this change owes no place's check (no place's files changed, no shared build or check code): nothing built"; exit 0; }
+set -- "${places[@]}"
+echo "check_my_place: checking ${places[*]}"
+t_start=$(date +%s)
 # the draft check first, as the lane check judges it (only faults this change made; kept by what it read, so `make
 # land` reuses it): its first red stops the run before minutes of building the game files
 for p in "$@"; do
@@ -29,6 +42,17 @@ if grep -qE "refresh: the build failed|ArgoniaPlacesBuild [a-z]+ failed" "$rout"
   echo "check_my_place: the places could not be built from these files (above): nothing checked, no stamp; fix the build, run again"
   rm -f "$rout"; exit 1
 fi
+# per place: its check's wall time and its wait for memory; the build's waits; the run's whole time
+"$py" - "$rout" "$t_start" "$@" <<'TIMES'
+import re, sys, time
+log = open(sys.argv[1], errors="replace").read()
+for p in sys.argv[3:]:
+    m = re.search(rf"^check {re.escape(p)}: .* in ([0-9.]+) s", log, re.M)
+    w = sum(float(x) for x in re.findall(rf"heavy: admitted place check {re.escape(p)} at \S+ after ([0-9.]+) s waiting", log))
+    print(f"  time {p}: checked in {m.group(1) if m else '?'} s, waited {w:.0f} s for memory")
+b = sum(float(x) for x in re.findall(r"heavy: admitted place build \w+ at \S+ after ([0-9.]+) s waiting", log))
+print(f"  time build: waited {b:.0f} s for memory; whole run so far {time.time() - float(sys.argv[2]):.0f} s")
+TIMES
 rm -f "$rout"
 echo "What your change was checked on:"
 "$py" -m tools.places.verdicts --commit "$(git rev-parse HEAD)" --places "$@"; rc=$?

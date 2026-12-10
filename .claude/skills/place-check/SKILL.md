@@ -135,8 +135,10 @@ module calls `heavy_lock` or its name is in `HEAVY_VERBS` (tools/places/__main__
     `handover` also needs the place's time log to have its phase markers (`place-system`, The time log), no blocker
     owed in a road or walk without its reason (`place-streets`), and no note the owner submitted still open past its
     answer time (`place-change`). A check stands for the files it was built from, by content: one another tree
-    built from identical files counts. Make the place and check it in your own worktree with `tooling/check_my_place.sh <place_id>`
-    (under job_guard): it prints the table the game files are judged on, and every row must be ok. When the game
+    built from identical files counts. Make the place and check it in your own worktree with `tooling/check_my_place.sh`
+    (under job_guard): the tool chooses the places from the change itself (those whose files changed, plus Helstrom and
+    outpost m6 when shared build or check code changed), drops any other place named with a line saying so, and prints
+    the table the game files are judged on, each place's check time and its wait for memory; every row must be ok. When the game
     files cannot be made from your files (a failed write, as when two rows share one form id), it says so, checks
     nothing and stamps nothing: cure the build first, then run it again. A red row of your own change ("NEW red of
     this change") is mended before anything else, so the lane check follows only a green one: run them as

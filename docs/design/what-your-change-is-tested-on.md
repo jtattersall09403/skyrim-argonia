@@ -157,7 +157,8 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 - A change to tools/places, or to a shared source every place's build reads (the stock tables and `scale.json`, the
   travel network, the people lookups, the world records), can change every place: each place's built check stops
   standing for its inputs. The lane proves it on one large place and one small (Helstrom and outpost m6, the
-  proving places): run `tooling/check_my_place.sh <place>` for each that `tooling/every_place_stamp.py` names first;
+  proving places): `tooling/check_my_place.sh` builds and checks exactly those two and the places whose own files
+  changed, chosen from the change by `tooling/place_set.py` (a place named beyond them is dropped, said why);
   `make land` runs it (seconds) and refuses the change until those two checks stand; the shared test builds and checks
   every place after the landing. A change to the checks' own code is judged against every place it makes stale. A table only a check reads goes in a file the build never reads
   (`newworld/sources/stock/reach.json`), so it makes nothing stale.

@@ -136,8 +136,8 @@ def test_a_red_run_shows_its_table_with_the_quests_rows(tmp_path):
 def test_the_agents_commands_parse_and_print_their_use():
     s = SH.parent / "check_my_place.sh"
     assert subprocess.run(["bash", "-n", str(s)]).returncode == 0
-    r = subprocess.run(["bash", str(s)], capture_output=True, text=True)
-    assert r.returncode == 2 and "check_my_place.sh <place>" in r.stdout
+    r = subprocess.run(["bash", str(s), "--help"], capture_output=True, text=True)
+    assert r.returncode == 0 and "check_my_place.sh [<place> ...]" in r.stdout
     q = (SH.parent / "check_my_quests.sh").read_text()
     assert "newworld/story/quests/formids.json" in q and "exit $rc" in q and "not committed" in q
 
