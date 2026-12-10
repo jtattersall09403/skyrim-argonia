@@ -76,7 +76,18 @@ way, with its JSON beside our plugin.
 ## How the glyphs were made
 
 Fal's Nano Banana 3 (`google/nano-banana-3`), the model Fal recommends for flat icon sets, at 1024 pixels: one black
-silhouette on white per type, from a written subject and one shared style line. A local script cut each to a mask,
-filled cut-outs too small to survive at 24 pixels, fitted it to the same box, and drew both of Skyrim's states
-from it with one rim width. Three rounds: 41 glyphs, then 14 and 4 redrawn after looking at the sheet at game
-size. 59 pictures in all, about 3.37 US dollars of Fal fees.
+silhouette on white per type, from a written subject and one shared style line. The Archwardens' post was made by
+its edit model (`google/nano-banana-3/edit`) from the stencil of the Archwardens' own banner. A script then cleaned
+each picture: it cut it to a black-and-white shape, removed specks, filled holes too small to show at 24 pixels,
+slimmed every part a little, fitted it to one box and drew both states with one thin edge. Nothing was redrawn by
+hand, and nothing is in vector form yet; tracing to vector is the first install step.
+
+Two rounds of review. Round 1: 59 pictures over three passes of my own. Round 2, after the lead's notes: 21 more,
+which gave every stone building its own silhouette (fort, keep, Imperial ruin, prison), set the city, town and
+village apart by shape, and drew the sunken ruins, the estates, the outlaw camps and the state's posts as the
+records describe them. 80 pictures in all, about 4.59 US dollars of Fal fees.
+
+**The two states, measured.** Skyrim's `<Type>Marker` (discovered) is a pale glyph with a dark edge;
+`<Type>MarkerUndiscovered` is a near-black glyph with a pale edge, laid over it. The undiscovered sprite's pale edge
+is 35 to 55 per cent of its painted area. City, town and settlement are all about 160 pixels tall at 4 times zoom:
+Skyrim sets them apart by silhouette, not by size. Ours use the same pair of states with a thinner edge.
