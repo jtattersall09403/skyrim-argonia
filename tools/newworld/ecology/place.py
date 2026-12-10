@@ -916,6 +916,49 @@ def summary(tally: Counter, expect: Counter, build_id: str) -> dict:
             "kinds_by_region": {k: sorted(v) for k, v in sorted(kinds.items())}}
 
 
+def row_faults(o: dict, cells: dict, acts: dict, foe: dict, g: dict, arr: dict, kinds: list) -> list[str]:
+    """One placed creature's own faults: its band its cell's, its actor's level its band's, a swimmer in its water
+    and a walker off water, roads, place pads and slopes. The check's test, and the one a patch op tries a spot by."""
+    out = []
+    cx, cy = o["cell"]
+    c = cells.get((cx // 2, cy // 2), {})
+    if c.get("danger_band_id") != o["band"]:
+        out.append(f"{o['id']}: band {o['band']} is not its cell's {c.get('danger_band_id')}")
+    if o["hostile"] and o["band"] == "D0":
+        out.append(f"{o['id']}: hostile in D0")
+    a = acts.get(o["actor"])
+    if not a or a["level"] != band_level(o["band"], o["size"], foe):
+        out.append(f"{o['id']}: its actor's level is not its band's")
+    sy, sx = int((g["origin_y"] - o["y"]) / SAMPLE), int((o["x"] - g["origin_x"]) / SAMPLE)
+    wet = bool(arr["flags"][sy, sx] & 1)
+    fl = int(arr["flags"][sy, sx])
+    if o["hab"].startswith("water"):
+        k = kinds[arr["kind"][sy, sx]] if arr["kind"][sy, sx] < len(kinds) else ""
+        ok = {"water-fresh": FRESH, "water-salt": SALT, "water-brackish": BRACKISH}[o["hab"]]
+        if not wet or k not in ok:
+            out.append(f"{o['id']}: a swimmer of {o['hab']} on {'land' if not wet else k}")
+    elif o["hab"] != "marsh" and (wet or fl & pad_flags(o) or arr["slope"][sy, sx] >= MAX_SLOPE):
+        out.append(f"{o['id']}: a walker on water, a road, a place pad or a slope")
+    return out
+
+
+class RowJudge:
+    """row_faults with its world read once, for a patch op trying spots (thicken, unhide)."""
+
+    def __init__(self, out: Path):
+        self.g = json.loads((out / "land/manifest.json").read_text())["grid"]
+        self.kinds = json.loads((LC / "legend.json").read_text())["kinds"]
+        self.arr = {k: np.load(LC / f"{k}.npy", mmap_mode="r") for k in ("flags", "kind", "slope")}
+        self.cells = {(c["x"], c["y"]): c for c in jsonl("cell")}
+        self.foe = {r["id"]: r["foe_level"] for r in jsonl("danger_band")}
+
+    def band(self, c: tuple):
+        return self.cells.get((c[0] // 2, c[1] // 2), {}).get("danger_band_id")
+
+    def __call__(self, o: dict, acts: dict) -> list[str]:
+        return row_faults(o, self.cells, acts, self.foe, self.g, self.arr, self.kinds)
+
+
 def check(out: Path) -> int:
     """Every actor on valid ground or water for its kind, in its cell's band caps, outside held cells, its id in the
     ecology range and given once; the band actors' levels as their band's; regions told apart; density against
@@ -956,24 +999,7 @@ def check(out: Path) -> int:
                 benign_region[o["region"]] += 1
                 benign_at[(cx, cy)] += 1
             (foes if o["hostile"] else prey).append((cx, cy, o["x"], o["y"]))
-            c = cells.get((cx // 2, cy // 2), {})
-            if c.get("danger_band_id") != o["band"]:
-                faults.append(f"{o['id']}: band {o['band']} is not its cell's {c.get('danger_band_id')}")
-            if o["hostile"] and o["band"] == "D0":
-                faults.append(f"{o['id']}: hostile in D0")
-            a = acts.get(o["actor"])
-            if not a or a["level"] != band_level(o["band"], o["size"], foe):
-                faults.append(f"{o['id']}: its actor's level is not its band's")
-            sy, sx = int((g["origin_y"] - o["y"]) / SAMPLE), int((o["x"] - g["origin_x"]) / SAMPLE)
-            wet = bool(arr["flags"][sy, sx] & 1)
-            fl = int(arr["flags"][sy, sx])
-            if o["hab"].startswith("water"):
-                k = kinds[arr["kind"][sy, sx]] if arr["kind"][sy, sx] < len(kinds) else ""
-                ok = {"water-fresh": FRESH, "water-salt": SALT, "water-brackish": BRACKISH}[o["hab"]]
-                if not wet or k not in ok:
-                    faults.append(f"{o['id']}: a swimmer of {o['hab']} on {'land' if not wet else k}")
-            elif o["hab"] != "marsh" and (wet or fl & pad_flags(o) or arr["slope"][sy, sx] >= MAX_SLOPE):
-                faults.append(f"{o['id']}: a walker on water, a road, a place pad or a slope")
+            faults += row_faults(o, cells, acts, foe, g, arr, kinds)
     for (cx, cy), k in per_cell.items():
         b = cells.get((cx // 2, cy // 2), {}).get("danger_band_id")
         if b and k > CAP[b]:

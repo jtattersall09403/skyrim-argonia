@@ -54,3 +54,21 @@ def test_neighbours_and_water_kinds():
     w = R.water_kinds([{"region_id": "a", "water_kind_id": "estuary", "area_m2": 30000.0},
                        {"region_id": "a", "water_kind_id": "pond", "area_m2": 100.0}])
     assert w == {"a": {"water-brackish"}}
+
+
+def test_a_region_below_d3_needs_no_giant_and_regions_apart_are_not_compared():
+    """2026-12-10: the owner dropped the giants of Kotherra's mangroves (all D0-D2, where no giant is drawn)."""
+    a = full("a")
+    a["creatures"] = [c for c in a["creatures"] if c["size_class"] != "giant"]
+    fails, _ = R.check({"a": a}, set(), BIND, {}, {}, {"a": 0.05})
+    assert not [f for f in fails if "giant" in f]
+    fails, _ = R.check({"a": a}, set(), BIND, {}, {}, {"a": 0.5})
+    assert "a: a giant 0 < 1" in fails
+    same = {"a": full("a"), "b": full("a")}
+    fails, _ = R.check(same, set(), BIND, {"a": set(), "b": set(), "c": {"a"}}, {})
+    assert not [f for f in fails if "overlap" in f]          # two regions that do not border
+
+
+def test_a_sea_needs_three_kinds_of_its_own():
+    fails, _ = R.check({"s": full("s"), "t": full("t")}, {"s"}, BIND, {"s": {"t"}, "t": {"s"}}, {})
+    assert not [f for f in fails if f.startswith("s: c")]

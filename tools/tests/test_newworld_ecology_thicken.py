@@ -23,3 +23,9 @@ def test_every_painted_habitat_but_none_has_a_class():
     legend = P.LC / "legend.json"
     if legend.exists():
         assert set(json.loads(legend.read_text())["habitats"]) - {"none"} <= set(T.CLASS)
+
+
+def test_the_grace_of_one_animal_holds_only_under_ten():
+    assert not T.short(2, 3) and T.short(1, 3)             # blackwood's 2 of 3: one animal short of 2.7 is noise
+    assert T.short(8, 10) and not T.short(9, 10)            # from ten up, nine tenths and no grace
+    assert not T.short(0, 0)

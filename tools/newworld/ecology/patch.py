@@ -400,10 +400,38 @@ def adopt(log=print) -> None:
     log(f"ecology base adopted: {BASE}")
 
 
+def lane(scratch: Path, log=print) -> int:
+    """The patch stage and every check it runs (rebuild.py's ecology-patch: the patch, the placer's, the harvest's,
+    the roster's), on this tree's rows, into a scratch plugin folder beside main's (each other entry a link to it), so
+    a lane proves its rows pass the stage before they land; main's game files are untouched."""
+    from tools.newworld.ecology import harvest, place, roster_check
+    import subprocess
+    common = subprocess.run(["git", "-C", str(REPO), "rev-parse", "--git-common-dir"], capture_output=True, text=True)
+    main = Path(REPO, common.stdout.strip()).resolve().parent if common.returncode == 0 else None
+    if main and not place.SHARDS.is_dir():   # the places a lane did not build stand as main's built them
+        place.SHARDS = main / "out/places/shards"
+    if scratch.exists():
+        shutil.rmtree(scratch)
+    scratch.mkdir(parents=True)
+    for e in PLUGIN.iterdir():
+        if e.name != "ecology":
+            (scratch / e.name).symlink_to(e.resolve())
+    land = any(r["op"] in ("landing", "swarm") for r in rows())
+    ground = world_ground() if land else None
+    apply(out=scratch / "ecology", log=log, ground=ground)
+    rc = {"patch": check(out=scratch / "ecology", log=log, ground=ground),
+          "placer": place.check(scratch), "harvest": harvest.check(scratch), "roster": roster_check.main([])}
+    log(f"ecology patch lane: {', '.join(f'{k} {"PASS" if v == 0 else "FAIL"}' for k, v in rc.items())} ({scratch})")
+    return 1 if any(rc.values()) else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="tools.newworld.ecology.patch")
-    ap.add_argument("step", choices=("adopt", "plan", "apply", "check"))
+    ap.add_argument("step", choices=("adopt", "plan", "apply", "check", "lane"))
+    ap.add_argument("--scratch", help="lane: the folder the patched plugin is written to (default ~/.argonia/scratch/eco-lane)")
     a = ap.parse_args(argv)
+    if a.step == "lane":
+        return lane(Path(a.scratch or Path.home() / ".argonia/scratch/eco-lane"))
     if a.step == "adopt":
         adopt()
         return 0

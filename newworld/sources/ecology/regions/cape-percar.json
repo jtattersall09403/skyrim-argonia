@@ -182,6 +182,35 @@
    "signature": false,
    "asset": "mod",
    "cite": "story/lore/topics/fauna-hazards.md#Flora"
+  },
+  {
+   "kind": "gnat-cloud",
+   "size_class": "insect",
+   "hostility": "defensive",
+   "habitat": "water-fresh",
+   "time": "night",
+   "group": [
+    6,
+    20
+   ],
+   "signature": false,
+   "asset": "effect-only",
+   "extrapolation": "midge clouds over the cape's shallow streams and swamp pools, as over Tulmek's; its fresh water is too shallow for a fish (2026-12-10)"
+  },
+  {
+   "kind": "rootworm",
+   "size_class": "giant",
+   "hostility": "defensive",
+   "habitat": "marsh",
+   "time": "any",
+   "group": [
+    1,
+    1
+   ],
+   "signature": false,
+   "asset": "mod",
+   "cite": "story/lore/topics/ecology-encounters-loot.md#Rootworm (translucent worm, travels the Hist root tunnels)",
+   "extrapolation": "the cape's giant: a rootworm of its deep marsh, as in Tulmek and Banujha beside it, in the D3 fifth of the cape where giants are drawn (2026-12-10)"
   }
  ],
  "harvestables": [

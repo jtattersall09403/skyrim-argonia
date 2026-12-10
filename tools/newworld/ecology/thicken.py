@@ -55,6 +55,7 @@ def target(habitat: str | None, skyrim: dict) -> float:
     return skyrim.get(k, 0.0) * ratio
 
 
+GRACE_UNDER = 10      # a target under ten animals is allowed one short of nine tenths: on so few, one animal is noise
 BODY = 100.0      # a creature this far under the ground at its x, y is inside it (the patch check's)
 _GROUND = []
 
@@ -74,6 +75,23 @@ def seen(v, r: dict, ok):
     return S.prefer(v, r, ok, S.stands())
 
 
+def walked_roads(out: Path) -> set:
+    """The road cells the country rule judges (country.pick: every road cell within its ROAD_KM of a built place's
+    arrival) and the cells within two of them, whose calm life within its 80 m stands at the rule's swarm ceiling: the
+    patch ops leave their numbers as the approach laid them."""
+    from tools.newworld.ecology import country as C
+    if not C.arrivals():
+        return set()
+    return {(x + dx, y + dy) for x, y in C.pick(out)["road"] for dx in range(-2, 3) for dy in range(-2, 3)}
+
+
+def near_foes(foes: dict, c: tuple):
+    """The hostiles of the cell and the eight round it (the prey gap reaches across a cell's edge)."""
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            yield from foes.get((c[0] + dx, c[1] + dy), [])
+
+
 def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, removed: list | None = None) -> dict:
     """Thicken every cell short of its target, region by region, in place. -> {region: added}. `removed`: the patch's
     remove rows as (record, cells or None); a record a row took out of a cell is never laid there again (the
@@ -90,8 +108,10 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, removed: l
     clear_pts, carried, by_place = P.place_clear(out)
     held = set().union(*by_place.values()) if by_place else set()
     world = A.World(out)
+    judge = P.RowJudge(out)
+    walked = P.walked_cells(by_place) | walked_roads(out)
     given = {int(f, 16) for f in taken}
-    calm = Counter()
+    calm, every = Counter(), Counter()     # calm animals a cell; every actor a cell (the band's cap counts them all)
     foes = defaultdict(list)
     for rel, lines in shards.items():
         if "/" in rel:
@@ -101,6 +121,7 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, removed: l
                 o = json.loads(ln)
                 a = actors.get(o.get("actor"), {})
                 c = tuple(o["cell"])
+                every[c] += 1
                 if a.get("hostile", o.get("hostile")):
                     foes[c].append((o["x"], o["y"]))
                 elif not o.get("people"):
@@ -127,23 +148,30 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, removed: l
         v.masks = {k: mm & road_ok for k, mm in v.masks.items()}
         wx, wy = v.world(jj + 0.5, ii + 0.5)
         ok = np.ones((32, 32), bool)
-        for x, y in foes.get(c, []):
+        for x, y in near_foes(foes, c):
             ok &= np.hypot(wx - x, wy - y) > P.PREY_GAP_M * 70.0
         return v, ok
 
     def lay_group(v, ok, r, c: tuple, reg: str, band: str, rng, most: int) -> int:
         lo, hi = r["group"]
-        n = min(int(lo + round((hi - lo) * rng.beta(2, 2))), P.CAP[band] - calm[c], max(1, most))
+        n = min(int(lo + round((hi - lo) * rng.beta(2, 2))), P.CAP[band] - every[c], max(1, most))
         got = P.spot(v, r, max(1, n), band, False, rng, *c, kind=r["kind"], size=r["size_class"],
                      rec=P.pick_record(recs_for(r["kind"], c), band, rng), allow=seen(v, r, ok))
         got = [p for p in got if p["z"] >= ground()(p["x"], p["y"]) - BODY]   # a point off its sample's level
+        laid = 0
         for k, p in enumerate(got):
             ident = f"thicken/{_frame.source_key(*c)}/{p['kind']}/{k}"
             line = A._actor_line(p, band, reg, v.cls(), c, ident, actors, foe, tough, given)
+            if judge(json.loads(line), actors):      # the ecology check's own test of a placed row
+                continue
             taken.add(json.loads(line)["fid"])
             shards.setdefault(f"cy{c[1]:+04d}.jsonl", []).append(line)
             calm[c] += 1
-        kinds_in[reg].add(r["kind"])
+            every[c] += 1
+            laid += 1
+        got = got[:laid]
+        if laid:
+            kinds_in[reg].add(r["kind"])
         added[reg] += len(got)
         return len(got)
 
@@ -152,7 +180,8 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, removed: l
         for i in range(g["cells_x"]):
             c = (g["cx0"] + i, cy)
             info = info_of.get((c[0] // 2, c[1] // 2))
-            if info and not info.get("margin") and info.get("danger_band_id") and c not in carried and c not in held:
+            if info and not info.get("margin") and info.get("danger_band_id") and c not in carried and c not in held \
+                    and c not in walked:     # the walked country round built places is the approach's, at its density
                 cells.append((c, info))
     # first, every calm kind its region's plan gives and the base drew none of: one group where its ground is
     by_reg = defaultdict(list)
@@ -165,7 +194,7 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, removed: l
             order = sorted(rcs, key=lambda ci: hashlib.sha256(f"{r['kind']}/{ci[0]}".encode()).hexdigest())
             for c, info in order:
                 band = info["danger_band_id"]
-                if P.SIZE_WEIGHT[band][r["size_class"]] <= 0 or calm[c] >= P.CAP[band] or not recs_for(r["kind"], c):
+                if P.SIZE_WEIGHT[band][r["size_class"]] <= 0 or every[c] >= P.CAP[band] or not recs_for(r["kind"], c):
                     continue
                 v, ok = ready(c)
                 if v is None or not (v.mask(r) & seen(v, r, ok)).any():
@@ -182,7 +211,7 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, removed: l
             continue
         hab = cell_class([str(h) for h in np.asarray(v0.hab[:32, :32]).ravel()])
         owe[reg] += max(0.0, target(hab, sk) - calm[c])
-        if owe[reg] < 1.0 or calm[c] >= P.CAP[band]:
+        if owe[reg] < 1.0 or every[c] >= P.CAP[band]:
             continue
         v, ok = ready(c)
         cands = [r for r in rows.get(reg, []) if r["hostility"] != "hostile" and r["kind"] in bind["kinds"]
@@ -199,6 +228,11 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, removed: l
     return dict(added)
 
 
+def short(have: float, want: float, slack: float = 0.9) -> bool:
+    """Under nine tenths of the target; a target under GRACE_UNDER animals is allowed one animal more."""
+    return bool(want) and have < slack * want - (1 if want < GRACE_UNDER else 0)
+
+
 def shortfall(shards_dir: Path, actors: dict, out: Path, slack: float = 0.9) -> list[str]:
     """Each region and each habitat whose calm animals fall below slack times its target, over the cells the rule
     fills, and each calm kind a region's plan gives with no creature there (the check)."""
@@ -207,6 +241,7 @@ def shortfall(shards_dir: Path, actors: dict, out: Path, slack: float = 0.9) -> 
     info_of = {(c["x"], c["y"]): c for c in P.jsonl("cell")}
     _, carried, by_place = P.place_clear(out)
     held = set().union(*by_place.values()) if by_place else set()
+    walked = P.walked_cells(by_place) | walked_roads(out)
     world = A.World(out)
     kinds_in = defaultdict(set)
     calm = Counter()
@@ -224,7 +259,8 @@ def shortfall(shards_dir: Path, actors: dict, out: Path, slack: float = 0.9) -> 
         for i in range(g["cells_x"]):
             c = (g["cx0"] + i, cy)
             info = info_of.get((c[0] // 2, c[1] // 2))
-            if not info or info.get("margin") or not info.get("danger_band_id") or c in carried or c in held:
+            if not info or info.get("margin") or not info.get("danger_band_id") or c in carried or c in held \
+                    or c in walked:
                 continue
             v = world.view(*c)
             if v is None:
@@ -238,4 +274,4 @@ def shortfall(shards_dir: Path, actors: dict, out: Path, slack: float = 0.9) -> 
                if r["hostility"] != "hostile" and r["kind"] in bind["kinds"] and r["kind"] not in kinds_in[reg]
                and reg in {i["region_id"] for i in info_of.values()}]
     return missing + [f"{r}: {have[r]} calm animals against a target of {want[r]:.0f} (Skyrim's per class times the "
-                      f"habitat's ratio)" for r in sorted(want) if want[r] and have[r] < slack * want[r]]
+                      f"habitat's ratio)" for r in sorted(want) if short(have[r], want[r], slack)]

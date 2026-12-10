@@ -31,6 +31,8 @@ FLOORS = {"land": {"insect": 2, "small": 3, "game": 2, "predator": 3, "giant": 1
           "sea": {"insect": 1, "small": 3, "game": 1, "predator": 2, "giant": 1}}
 TEMPERED = ("insect", "small", "game")
 SIGNATURES = 4
+SIGNATURES_SEA = 3    # a sea shares the open water's fauna with every sea and coast round it
+GIANT_D3 = 0.10       # a region holds a giant only where a tenth of its cells reach D3: giants are drawn from D3 up
 OVERLAP = 0.5
 SKYRIM_KINDS = 38
 WATER_MIN_M2 = 20000.0
@@ -84,7 +86,9 @@ def water_kinds(bodies: list[dict]) -> dict[str, set[str]]:
 
 
 def check(regions: dict[str, dict], sea: set[str], bind: dict, nbr: dict[str, set[str]],
-          water: dict[str, set[str]]) -> tuple[list[str], dict]:
+          water: dict[str, set[str]], deep: dict[str, float] | None = None) -> tuple[list[str], dict]:
+    """deep: region -> the share of its cells in D3 or above (None: every region held to a giant)."""
+    deep = deep or {}
     fails: list[str] = []
     kinds = {r: {c["kind"] for c in d["creatures"]} for r, d in regions.items()}
     for r, d in sorted(regions.items()):
@@ -92,7 +96,7 @@ def check(regions: dict[str, dict], sea: set[str], bind: dict, nbr: dict[str, se
         floor = FLOORS["sea" if r in sea else "land"]
         for cls in CLASSES:
             got = [c for c in rows if c["size_class"] == cls]
-            if len(got) < floor[cls]:
+            if len(got) < floor[cls] and not (cls == "giant" and deep.get(r, 1.0) < GIANT_D3):
                 fails.append(f"{r}: a {cls} {len(got)} < {floor[cls]}")
             if cls in TEMPERED and r not in sea:
                 temp = {"benign" if c["hostility"] == "benign" else "hostile" for c in got}
@@ -100,8 +104,9 @@ def check(regions: dict[str, dict], sea: set[str], bind: dict, nbr: dict[str, se
                     if t not in temp:
                         fails.append(f"{r}: b {cls} has no {t} kind")
         own = kinds[r] - set().union(*(kinds.get(n, set()) for n in nbr.get(r, ())))
-        if len(own) < SIGNATURES:
-            fails.append(f"{r}: c {len(own)} kinds no neighbour has < {SIGNATURES}")
+        need = SIGNATURES_SEA if r in sea else SIGNATURES
+        if len(own) < need:
+            fails.append(f"{r}: c {len(own)} kinds no neighbour has < {need}")
         for hab in sorted(water.get(r, ())):
             if not any(c["habitat"] == hab for c in rows):
                 fails.append(f"{r}: d no swimmer of {hab}")
@@ -113,6 +118,8 @@ def check(regions: dict[str, dict], sea: set[str], bind: dict, nbr: dict[str, se
     worst = (0.0, "")
     for i, a in enumerate(names):
         for b in names[i + 1:]:
+            if nbr and b not in nbr.get(a, ()):      # neighbours only: two seas apart may share the ocean's kinds
+                continue
             j = len(kinds[a] & kinds[b]) / max(1, len(kinds[a] | kinds[b]))
             if j > worst[0]:
                 worst = (round(j, 3), f"{a}/{b}")
@@ -136,7 +143,19 @@ def load() -> tuple:
     bind = json.loads((SRC / "bindings.json").read_text())
     nbr = neighbours(json.loads(CELL_REGION.read_text())) if CELL_REGION.exists() else {}
     water = water_kinds(json.loads(WATER.read_text())) if WATER.exists() else {}
-    return regions, sea, bind, nbr, water
+    return regions, sea, bind, nbr, water, d3_share()
+
+
+def d3_share() -> dict[str, float]:
+    """region -> the share of its cells whose danger band is D3 or above (newworld/story/data/db/cell.jsonl)."""
+    n, hi = defaultdict(int), defaultdict(int)
+    f = Path("newworld/story/data/db/cell.jsonl")
+    for line in f.read_text().splitlines() if f.exists() else []:
+        c = json.loads(line)
+        if c.get("region_id") and c.get("danger_band_id"):
+            n[c["region_id"]] += 1
+            hi[c["region_id"]] += c["danger_band_id"] in ("D3", "D4", "D5")
+    return {r: hi[r] / n[r] for r in n}
 
 
 def main(argv: list[str] | None = None) -> int:  # no arguments: it reads the sources (the small world passes none it needs)

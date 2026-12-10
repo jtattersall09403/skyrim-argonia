@@ -194,6 +194,15 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 
 - A commit that cures a card (`Cures: <card>`) carries `Guard: ...` and `Skill: <skill file> - read whole and rewritten so the recipe prevents this: <what a follower now does differently>` lines (or `none - <why>`; never `Skill: none` for a red of the shared test, whose `Skill:` file is changed in the same commit); `make land` refuses one without.
 
+## The world's creatures
+
+- A change to an ecology patch row, an op of `tools/newworld/ecology/` or a source the ecology reads (bindings,
+  region rows) lands only after `tooling/job_guard.sh run eco-lane -- ~/.argonia/venv/bin/python -m
+  tools.newworld.ecology.patch lane` prints all PASS: the ecology-patch stage and every check it runs (the patch,
+  the placer's, the harvest's, the roster's) over the lane's rows into a scratch plugin folder. A trial that counts
+  what was laid is no proof: the 2026-12-10 thickening went red in the stage on bands, caps and the roster after
+  its counts were right.
+
 ## Our SKSE plugins
 
 - A change to a plugin under `skse/` lands with its pure core tested (`bash skse/check.sh`, run by `make land`); the

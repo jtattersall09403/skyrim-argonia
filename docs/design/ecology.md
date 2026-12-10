@@ -12,7 +12,8 @@ The recipe for what lives in the new world between its places, and how the rebui
   first (`levels` gives their census levels, a relative order only), or dropped with its reason; each lore-backed
   hostile group of `npc_encounters.json` bound the same way. Never an invented record. Measured: 85 of 97 kinds
   bound to 209 records, 11 bound to critter spawners and swarms (below), the cave bat waiting on its spawner
-  (Skyrim's bat activator); no binding is a nearest fit (the roster test below); 38 of 39 people groups bound: the Naga, the tribal
+  (Skyrim's bat activator); no binding is a nearest fit (the roster test below); 38 of 39 people groups bound: the
+  Naga, the tribal
   Argonians and the undead to King of the Murkmire and Curse of Cipactli records, every bandit, raider, deserter,
   smuggler, pirate, salvager and slaver group to whole bandit-faction records of the Argonian, Dunmer, Imperial,
   Khajiit, Redguard, Orc, Breton and Bosmer of Skyrim, Dawnguard and Dragonborn (`tools/newworld/ecology/people.py`;
@@ -32,11 +33,14 @@ The recipe for what lives in the new world between its places, and how the rebui
 possible, rich and alive", and exits 1 on any failure. Per region:
 
 - a. Kinds per size class at least: land tiny (insects and critters) 2, small 3, game 2, predator 3, giant 1; sea
-  tiny 1, small 3, game 1, predator 2, giant 1.
+  tiny 1, small 3, game 1, predator 2, giant 1. A region with under a tenth of its cells in D3 or above holds no
+  giant: giants are drawn only from D3 (Kotherra's mangroves, Topal Bay, Aphon and Skeith).
 - b. On land, a benign and a hostile kind among the tiny, the small and the game (defensive counts as hostile: it
   fights back); predators and monsters are hostile by the lore.
-- c. At least 4 kinds no bordering region has (borders: 3 or more shared cell edges in `cell_region.json`), and no
-  two neighbouring regions sharing more than half their kinds (Jaccard, the stage's own bound).
+- c. At least 4 kinds no bordering region has, 3 for a sea, which shares the open water's fauna with every sea and
+  coast round it (borders: 3 or more shared cell edges in `cell_region.json`), and no two neighbouring regions
+  sharing more than half their kinds (Jaccard, the stage's own bound); two regions that do not border are not
+  compared.
 - d. Each water kind of the region (fresh, brackish, salt; 20,000 m2 or more in `water_classified.json`) has a
   swimmer of that water.
 - e. Every kind bound to a true model: records or a critter base; never dropped, never a `why` that says nearest or
@@ -94,12 +98,14 @@ hands its share to the next (`country_target`):
 1. Its class as Skyrim classed its cells: water (most samples water), shore (some water), mountain (rock habitats
    most), forest (canopy), open. Skyrim's density is measured where the player walks: the Tamriel cells that carry a
    navmesh (`skyrim_measures.json` `wild`; 5,585 cells). Per 100 such cells Skyrim holds benign creatures forest 41.5,
-   mountain 32.2, open 19.8, shore 51.6, water 7.9, and hostile ones forest 21.7, mountain 16.4, open 14.5, shore 32.5,
+  mountain 32.2, open 19.8, shore 51.6, water 7.9, and hostile ones forest 21.7, mountain 16.4, open 14.5, shore
+  32.5,
    water 12.3. A cell takes a Poisson draw of Skyrim's benign creatures for its class in every band (the high
    baseline of prey and small life), and of Skyrim's hostile ones times its band's factor: D0 none, D1 0.5, D2 1,
    D3 1.5, D4 2, D5 2.5.
 2. Groups are drawn until each number is met. A group's kind is drawn from the region's rows of that temper whose
-   ground the cell holds, signature rows twice as likely, weighted by the band's size weights: low bands mostly insects and small
+  ground the cell holds, signature rows twice as likely, weighted by the band's size weights: low bands mostly
+  insects and small
    animals, giants only from D3, predators and giants most of D5. Group size from the row's range, larger in high
    bands. A cell holds at most 4 (D0) to 18 (D5) actors.
 3. Ground by habitat: walkers on dry ground under 35 degrees, off road surfaces and place pads; marsh kinds on marsh
@@ -110,13 +116,16 @@ hands its share to the next (`country_target`):
    Torchbugs (place.py `torchbugs`): over and beside inland still water (pond, lake, green marsh, blackwater swamp)
    a cell holds 500 night torchbug spawners per km2 of it, less the torchbug spawners its draw already holds, each
    over the water or on dry ground within 20 m, four times as likely within 6 m of a tree; and every living Hist of
-   the wilds without one within 12 m gets a spot 4 to 12 m from its trunk. Every spot is a group of two spawners within 3 m, grown
+  the wilds without one within 12 m gets a spot 4 to 12 m from its trunk. Every spot is a group of two spawners
+  within 3 m, grown
    to a swarm (`swarm.py`, the patch row `swarm`): four spawners in all (twelve bugs), a wild Hist's five (fifteen),
    the added ones 3 to 14 m from the first, within the night spawner's 14 m leash, never bunched. Skyrim.esm, measured
-   2026-12-07: a torchbug spawner keeps three bugs, a median 3 within 14 m of one, its top ten spots 8.9 within 14 m and
+  2026-12-07: a torchbug spawner keeps three bugs, a median 3 within 14 m of one, its top ten spots 8.9 within 14 m
+  and
    12.1 within 21 m, at most 12 and 15; before the swarms 92.7% of ours held under 12 within 14 m (median 6), after
    them a median 12 within 14 m and 15 within 21 m. The owner wants large-ish groups (2026-12-07). Spots per km2 are
-   unchanged; a cell holds at most 12 spawners of still-water spots, a wild Hist's swarm its own (a Murkwood cell holds
+  unchanged; a cell holds at most 12 spawners of still-water spots, a wild Hist's swarm its own (a Murkwood cell
+  holds
    up to five Hists); a spot with no ground left in its leash, or only cells at that cap, keeps what it has and the
    check counts it. A swarm's added spawners count as their spot's one life and one spawner in the country's measures.
    Never a lone bug. Skyrim's spawner
@@ -157,7 +166,8 @@ hands its share to the next (`country_target`):
 
 6. Critters, the tiny life: Skyrim places insects, fish and birds as refs of critter spawner activators (ACTI with
    the `critterspawn` script: up to a few critters inside a leash, within the hours of its script), not as actors.
-   A lore kind that is such a creature binds to one base (`bindings.json`, `critter_kinds`: `critter`, its `function`, its `time`; the kind stays dropped as an actor in `kinds`):
+  A lore kind that is such a creature binds to one base (`bindings.json`, `critter_kinds`: `critter`, its
+  `function`, its `time`; the kind stays dropped as an actor in `kinds`):
    night kinds (torchbugs, moths, fire beetles) to a night-only insect spawner (20 to 23 h), day kinds to the bee,
    dragonfly or shallow-fish spawner (hours as the base runs), kinds of no hours to the swarm record that exists
    (Black Marsh's Flesh Flies, for gnat clouds, midges and flies; a fixed critter, so its kind's time is dropped).
@@ -169,8 +179,10 @@ hands its share to the next (`country_target`):
    ground: insects over their habitat or the water's surface, fish on water of their kind at the surface. No band
    thins them; at most 8 a cell. Every region whose lore lists such a kind has its spawners.
    They are written to `ecology/critters/cy<+NNN>.jsonl` (one REFR a line) and the world writer places each as a
-   REFR of its base, id in the ecology range. A spawner of a master is placed as the world's own copy of it (`ANW_CritterRain_<editor id>`), the
-   same in all but `bSpawnInPrecipitation` set: Skyrim's critterspawn starts nothing while the weather is rainy or snowy
+  REFR of its base, id in the ecology range. A spawner of a master is placed as the world's own copy of it
+  (`ANW_CritterRain_<editor id>`), the
+  same in all but `bSpawnInPrecipitation` set: Skyrim's critterspawn starts nothing while the weather is rainy or
+  snowy
    without it (its IsActiveTime), and Black Marsh rains 17 to 56% of the time by region (median 36%; where the places
    stand 43 to 56%) against Skyrim's usual 10% and its wettest, Falkreath, 55%. Skyrim's own spawners keep their
    weather. The read-back fails a spawner of ours without it, and every script property that does not bind
@@ -311,9 +323,14 @@ fills each cell short of its target over the fixed base:
   band's cap a cell. A region's shortfall runs on from cell to cell, so a cell with no ground for a kind hands its
   share to the next.
 - **Where never:** on a road's centre line, within 20 m of what a built place set or carried, in a cell whose ground a
-  place carries itself, or within 30 m of a hostile animal.
-- **The check** (`thicken.shortfall`, run by the patch stage's check) fails a region or a habitat whose calm animals fall under
-  nine tenths of its target.
+  place carries itself, within 30 m of a hostile animal (across a cell's edge too), past its band's cap of every
+  actor in the cell, or in the country round built places: the walked country (2 km) and the cells within two of the
+  road cells the country rule judges (6 km of an arrival), whose calm life within 80 m already stands at that rule's
+  ceiling of twice Skyrim's (The walked country, above); those keep the approach's numbers. Each spot is tried by the
+  ecology check's own test of a placed row (`place.row_faults`) and given the band actor of its cell.
+- **The check** (`thicken.shortfall`, run by the patch stage's check) fails a region or a habitat whose calm animals fall
+  under nine tenths of its target, outside that country; a target under ten animals is allowed one animal more, as on
+  so few one animal is noise; and a region with no creature of a calm kind its plan gives.
 
 ## Seen, not only there
 
@@ -331,8 +348,12 @@ stood in grass taller than themselves, so a walker passed them unseen.
 - **Open ground first.** A small kind's group is laid on the samples of its own habitat whose grass is lower than it
   (the water's edge, mudflat, bare bank, a road's verge), and a cell with none takes none of it (`seen.prefer`, used
   by `thicken`);
-  the patch row `unhide` moves each small animal of the fixed base that stands hidden to such ground within 250 m of
-  where it stood, in its own region, its identity and form id kept; one with none near stays.
+  the patch row `unhide` moves each small animal of the fixed base that stands hidden to such ground within 500 m of
+  where it stood, the nearest first, in its own region, its identity and form id kept, given the band actor of the
+  cell it lands in,
+  under that cell's cap and clear of hostiles; on the roads the country rule judges it moves only among them, so
+  their life stays as many; one in a built place's country stays; and a kind the walk promises at a travel spot
+  stays within the promise's reach; one with none near stays.
 - **The check** (`seen.faults`, run by the patch stage's check) fails a region's small kind of which more than half
   stands in grass taller than itself.
 
@@ -421,27 +442,39 @@ and brings every region to Skyrim's density for its classes. It writes `ecology/
 the LOD plan and the navmesh are not touched.
 
 - `newworld/sources/ecology/harvestables.json`: the kinds (each a list of real FLOR, TREE or ACTI records of Skyrim and its
-  DLC, King of the Murkmire and the Cipactli jungle; never a Nordic name), the lore map (each lore ingredient of the regions'
+  DLC, King of the Murkmire and the Cipactli jungle; never a Nordic name), the lore map (each lore ingredient of the
+  regions'
   tables is a kind, or a creature's drop with the reason), the class pools (Skyrim's own variety per class,
   `skyrim_bases_by_class_top`: barnacles, fish-egg nests and clams in the water; fungi, moss and roots on shore and in
-  forest) and the new records. `harvest_bases.json` lists every ingredient-bearing FLOR and TREE of the plugins we hold and
-  the two Nirnroot activators (`harvest.py catalogue` rewrites it from the game files); the check holds every kind to it.
+  forest) and the new records. `harvest_bases.json` lists every ingredient-bearing FLOR and TREE of the plugins we
+  hold and
+  the two Nirnroot activators (`harvest.py catalogue` rewrites it from the game files); the check holds every kind
+  to it.
 - New records, where no record of ours had the plant: Marshweed, Flower Buds yielding Dried Flower Buds, Rootland Mushroom,
-  and a Sugar Cane plant yielding Skyrim's Moon Sugar. Each is a FLOR or TREE copied from a mesh we hold under a Black Marsh
+  and a Sugar Cane plant yielding Skyrim's Moon Sugar. Each is a FLOR or TREE copied from a mesh we hold under a
+  Black Marsh
   name, yielding a new INGR (or Skyrim's) whose effects are existing ingredients' effects nearest the lore's
-  (ingredients-alchemy.md); the world writer makes them (`NewWorld.cs` `Harvest`). Of the lore's 53 harvestables 18 are
-  plants, fungi, eggs or shells and are bound; the other 35 are creature or daedra drops, taken from the creature, not placed.
+  (ingredients-alchemy.md); the world writer makes them (`NewWorld.cs` `Harvest`). Of the lore's 53 harvestables 18
+  are
+  plants, fungi, eggs or shells and are bound; the other 35 are creature or daedra drops, taken from the creature,
+  not placed.
   Kelp yields no ingredient in Skyrim, so none is placed.
 - Placement: a region's target is Skyrim's rate for each of its cells' classes (classed as the creatures are); what the flora
   stage placed counts toward it. Each bound lore plant gets at least 2 per 100 cells (never under 6), net of the flora
-  stage's, on the ground its lore row names, spread by that ground's area in each cell. The rest of the target is Skyrim's
-  variety for the cell's class, the region's lore plants twice as likely, in the cells short of their class's rate. Grounds:
-  the stage's masks (marsh, shore, canopy, bush, open, rock) and: a bank (dry within 6 m of water: Nirnroot), and a bed
-  0.5 to 10 m under fresh, salt or brackish water of its kind (clams, oysters, barnacles, pearl oysters, fish-egg nests; the
+  stage's, on the ground its lore row names, spread by that ground's area in each cell. The rest of the target is
+  Skyrim's
+  variety for the cell's class, the region's lore plants twice as likely, in the cells short of their class's rate.
+  Grounds:
+  the stage's masks (marsh, shore, canopy, bush, open, rock) and: a bank (dry within 6 m of water: Nirnroot), and a
+  bed
+  0.5 to 10 m under fresh, salt or brackish water of its kind (clams, oysters, barnacles, pearl oysters, fish-egg
+  nests; the
   bed stands at the ground height). No two within 128 units; at most 60 a cell; never a margin, held or landing cell.
 - The stage's check: every ref on ground of its habitat, in its region and cell, its base a record of the catalogue or ours,
-  its id in the ecology range and given once; every region at or over Skyrim's class density; every bound lore plant of the
-  region present at its quota; every lore ingredient bound or a drop. The readback (`verify.py`, part `ecology`) proves each
+  its id in the ecology range and given once; every region at or over Skyrim's class density; every bound lore plant
+  of the
+  region present at its quota; every lore ingredient bound or a drop. The readback (`verify.py`, part `ecology`)
+  proves each
   ref stands in the written file at its id, place, cell and base.
 
 Per region over the province's cells (`harvest.py run`): the flora stage's refs per 100 cells, the refs this stage adds,

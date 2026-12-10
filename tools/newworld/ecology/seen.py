@@ -18,7 +18,7 @@ import numpy as np
 
 from tools.newworld.ecology import grass as G, place as P, thicken as T
 
-UNHIDE_M = 250.0         # how far an animal may move to open ground: a few cells, within its own region
+UNHIDE_M = 500.0         # how far an animal may move to open ground, the nearest first, within its own region
 HIDDEN_MAX = 0.5         # a region's small kind fails when more than this share of it stands in grass taller than it
 
 
@@ -48,8 +48,9 @@ def prefer(v, r: dict, ok: np.ndarray, high: dict) -> np.ndarray:
 
 def unhide(shards: dict, actors: dict, out: Path, log=print) -> Counter:
     """Each calm animal of a small kind standing in grass taller than itself moved to open ground of its habitat within
-    UNHIDE_M, in a cell of its own region (the nearest first), clear of places and roads' centre lines; one with no
-    such ground stays."""
+    UNHIDE_M, in a cell of its own region (the nearest first) under its band's cap, clear of places, roads' centre
+    lines and the prey gap round hostiles, given the band actor of the cell it moves into and judged by the ecology
+    check's own test; one with no such ground stays."""
     from tools.newworld.ecology import approach as A
     high = stands()
     rows, _, _, _ = P.load_sources()
@@ -57,10 +58,37 @@ def unhide(shards: dict, actors: dict, out: Path, log=print) -> Counter:
     region_of = {(c["x"], c["y"]): c["region_id"] for c in P.jsonl("cell")}
     clear_pts, carried, by_place = P.place_clear(out)
     held = set().union(*by_place.values()) if by_place else set()
+    walked = T.walked_roads(out)          # the roads round built places stay at the country rule's ceiling
+    reach_w, spots = P.promises()        # a kind the walk promises at a travel spot stays within reach of it
+    land = P.landings(out)
+    promised = [(land[n], set(k)) for n, k in spots.items() if n in land]
     world = A.World(out)
+    judge = P.RowJudge(out)
     n = Counter()
     jj, ii = np.mgrid[0:32, 0:32]
     views = {}
+    every, foes = Counter(), defaultdict(list)
+    for rel, lines in shards.items():
+        if "/" not in rel:
+            for ln in lines:
+                if ln:
+                    o = json.loads(ln)
+                    every[tuple(o["cell"])] += 1
+                    if actors.get(o.get("actor"), {}).get("hostile", o.get("hostile")):
+                        foes[tuple(o["cell"])].append((o["x"], o["y"]))
+    foe = {r["id"]: r["foe_level"] for r in P.jsonl("danger_band")}
+    tough = P.toughness.load()
+
+    def rebanded(o: dict, c: tuple) -> dict:
+        """The row in cell c: the band actor of c's band for the same record (approach._actor_line's naming)."""
+        b = judge.band(c)
+        if b == o["band"]:
+            return dict(o, cell=list(c))
+        a = actors[o["actor"]]
+        p = {"rec": a["src"], "kind": o["kind"], "size": o["size"], "hostile": False, "people": False, "hab": o["hab"],
+             "x": o["x"], "y": o["y"], "z": o["z"], "rz": o.get("rz", 0.0)}
+        new = json.loads(A._actor_line(p, b, o["region"], o.get("cls"), c, o["id"], actors, foe, tough, set()))
+        return dict(o, band=b, actor=new["actor"], cell=list(c))
 
     def view(c):
         if c not in views:
@@ -87,6 +115,12 @@ def unhide(shards: dict, actors: dict, out: Path, log=print) -> Counter:
             if o is None or G.at(np.array([o["x"]]), np.array([o["y"]]))[0] < high[o["kind"]]:
                 keep.append(ln)
                 continue
+            if tuple(o["cell"]) in held:     # a built place's country keeps the approach's count (its own check)
+                keep.append(ln)
+                continue
+            if any(o["kind"] in k and math.hypot(o["x"] - xy[0], o["y"] - xy[1]) <= reach_w for xy, k in promised):
+                keep.append(ln)          # the walk's promise at a travel spot: it stays where the owner was told
+                continue
             u, r = high[o["kind"]], row_of.get((o.get("region"), o["kind"]))
             rng = np.random.default_rng((0x5EE, int(hashlib.sha256(o["id"].encode()).hexdigest()[:8], 16)))
             got, home = [], None
@@ -94,15 +128,22 @@ def unhide(shards: dict, actors: dict, out: Path, log=print) -> Counter:
                            for cy in range(math.floor((o["y"] - reach) / 4096), math.floor((o["y"] + reach) / 4096) + 1)},
                           key=lambda c: (c != tuple(o["cell"]), math.hypot((c[0] + .5) * 4096 - o["x"], (c[1] + .5) * 4096 - o["y"])))
             for c in near if r else []:
-                if c in carried or c in held or region_of.get((c[0] // 2, c[1] // 2)) != o.get("region"):
+                b = judge.band(c)
+                if c in carried or c in held or (c in walked and tuple(o["cell"]) not in walked) \
+                        or region_of.get((c[0] // 2, c[1] // 2)) != o.get("region") \
+                        or not b or every[c] >= P.CAP[b]:
                     continue
                 got_v = view(c)
                 if got_v is None:
                     continue
                 v, wx, wy = got_v
                 allow = (np.hypot(wx - o["x"], wy - o["y"]) <= reach) & open_to(v, u)
-                got = P.spot(v, r, 1, o["band"], False, rng, *c, kind=o["kind"], size=r["size_class"], rec="", allow=allow)
-                got = [g for g in got if g["z"] >= T.ground()(g["x"], g["y"]) - T.BODY]   # off its sample's level
+                for x, y in T.near_foes(foes, c):
+                    allow &= np.hypot(wx - x, wy - y) > P.PREY_GAP_M * 70.0
+                got = P.spot(v, r, 1, b, False, rng, *c, kind=o["kind"], size=r["size_class"], rec="", allow=allow)
+                got = [rebanded(dict(o, x=g["x"], y=g["y"], z=g["z"]), c) for g in got
+                       if g["z"] >= T.ground()(g["x"], g["y"]) - T.BODY]          # off its sample's level
+                got = [g for g in got if not judge(g, actors)]                     # the ecology check's own test
                 if got:
                     home = c
                     break
@@ -110,7 +151,9 @@ def unhide(shards: dict, actors: dict, out: Path, log=print) -> Counter:
                 n["stays"] += 1
                 keep.append(ln)
                 continue
-            o.update(x=got[0]["x"], y=got[0]["y"], z=got[0]["z"], cell=list(home))
+            every[tuple(o["cell"])] -= 1
+            every[home] += 1
+            o = got[0]
             n["moved"] += 1
             moved.append(o)
         shards[rel] = keep
