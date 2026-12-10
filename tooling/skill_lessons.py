@@ -128,7 +128,8 @@ def reading(hours: float = 3.0, cls: dict | None = None, all_rows: list[dict] | 
             state = f"lesson written: {skill}, {row.get('section', '')}".rstrip(", ")
         lessons.append({"class": c, "times": times, "rows": [f"{r['place']}:{r.get('id')}" for r in recent],
                         "state": state, "owner": row.get("owner"), "guard": row.get("guard", "none")})
-    unproven = [{"class": c, "skill": r.get("skill"), "section": r.get("section"), "walk": r.get("walk_step", "")}
+    unproven = [{"class": c, "skill": r.get("skill"), "section": r.get("section"), "walk": r.get("walk_step", ""),
+                 "failed": r.get("walk_failed", "")}
                 for c, r in sorted(cls.items()) if r.get("unproven")]
     lost = [x for x in lessons if x["state"].startswith("LESSON LOST") and not x["owner"]]
     return {"fixes": (fx or fixes)(hours), "lessons": lessons, "unproven": unproven, "lost_unassigned": lost}
@@ -146,7 +147,9 @@ def text(d: dict) -> str:
     out += [f"  {x['class']} ({x['times']}x; {', '.join(x['rows'][:4])}): {x['state']}"
             + (f" [owner: {x['owner']}]" if x["owner"] else "") for x in d["lessons"]]
     out.append(f"recipe sections not yet proven in the game: {len(d['unproven'])}")
-    out += [f"  {u['class']}: {u['skill']}, {u['section']} (proved by: {u['walk'] or 'the next walk of it'})" for u in d["unproven"]]
+    out += [f"  {u['class']}: {u['skill']}, {u['section']} (proved by: {u['walk'] or 'the next walk of it'})"
+            + (f" FAILED at the walk ({u['failed'][:160]}): the recipe is rewritten" if u.get("failed") else "")
+            for u in d["unproven"]]
     out.append(f"lessons lost and unassigned: {len(d['lost_unassigned'])}"
                + (" - give each to the lane that owns its skill this hour" if d["lost_unassigned"] else ""))
     return "\n".join(out)
