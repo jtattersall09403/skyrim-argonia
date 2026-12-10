@@ -697,6 +697,13 @@ def draft(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, r
                     and z != ext_door["pos"][2] and not (w is not None and z > w)):
                 return False
             return not any(geom.stands_in(r, bases, (q[0], q[1], z)) for r in near)
+        maker = (back.get("door") or {}).get("to_pos")
+        if maker and clear(maker[:2]):   # the maker's own arrival, carried with the building, where one can stand
+            h = stand_z(maker[:2])
+            arrival = [round(maker[0], 2), round(maker[1], 2), round(h if h is not None else maker[2], 2)]
+            back["door"] = {**back["door"], "to_pos": arrival}
+            ext_door["door"] = {**ext_door["door"], "arrival": arrival}
+            continue
         if not clear(p):
             d0 = math.dist(p, ext_door["pos"][:2]) or 1.0
             ux, uy = (p[0] - ext_door["pos"][0]) / d0, (p[1] - ext_door["pos"][1]) / d0
@@ -709,6 +716,9 @@ def draft(place_id: str, bundles: Path = io.BUNDLES, places: Path = io.PLACES, r
         out_yaw = math.atan2(p[0] - ext_door["pos"][0], p[1] - ext_door["pos"][1]) % (2 * math.pi)
         arrival = [round(p[0], 2), round(p[1], 2), round(h if h is not None else ext_door["pos"][2], 2)]
         back["door"] = {**back["door"], "to_pos": arrival, "to_rot": [0.0, 0.0, round(out_yaw, 5)]}
+        if maker:
+            back["arrival_kept"] = ("the maker's arrival stands off dry ground or in a placed thing here: set a step "
+                                    "out along the way from the door, facing away from it")
         ext_door["door"] = {**ext_door["door"], "arrival": arrival}
 
     if bridges:

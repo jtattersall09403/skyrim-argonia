@@ -75,7 +75,9 @@ cliff pieces (Tropical Skyrim's among them); bare stretched ground is a fault.
    ground and the source's walking mesh are carried for that part alone; the rest of the footprint stays ours.
 3. `draft wholesale <place_id> --offset <u> --rooms`: the source's rooms with their door pairs and arrivals, landing
    where the source landed them (`place-rooms`). The baseline carries every door leaf and its frame as the maker set
-   them, Nordic or not; only the pairs are ours ([place-doors](../place-doors/SKILL.md)).
+   them, Nordic or not; only the pairs are ours ([place-doors](../place-doors/SKILL.md)). Each way out lands on the
+   maker's own arrival, spot and turn, under the transform; only where that spot stands off dry ground or in a placed
+   thing is it set a step out along the way, facing away, with `arrival_kept` saying so (place-doors, The arrival).
 4. `draft wholesale <place_id> --offset <u> --walks <x,y>` (the hub: the place's middle or its landing): the source's
    walks carried as path rows.
 5. Set `place.json` `wholesale.navmesh` to `"source"`: the build writes the source's own walking mesh inside the
