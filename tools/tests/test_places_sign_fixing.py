@@ -183,3 +183,17 @@ def test_a_banner_the_palette_replaces_fails_where_the_place_hangs_the_palette_o
     assert len(got) == 1 and "banner b" in got[0]
     elsewhere = {"Hall": [{"id": "b", "base": "King of the Murkmire.esp:4B5B24"}]}
     assert signhang.palette_missed(elsewhere, palette) == []      # a place that hangs none of it keeps the maker's
+
+
+def test_a_sign_on_its_own_post_stands_clear_of_the_building_beside_it():
+    MODELS["post.nif"] = box(-5, 5, -5, 5, -20, 300)
+    BASES["post"] = {"edid": "01lightpost", "model": "post.nif"}
+    wall = row("p.HUT", "wall", [0, 0, 0], "building")
+
+    def post_set(x):
+        return [row("p.SIGNSAPPOST", "post", [x, 0, 0]),
+                row("p.SIGNSAPBEAM", "beam", [x + 4, 0, 280]),
+                row("p.SIGNSAPDISCA", "disc", [x + 50, 0, 275], "clutter")]
+    close = sh.sign_faults([wall, *post_set(6)], BASES, Flat())
+    assert any("stands" in f and "p.HUT" in f and "clear" in f for f in close)
+    assert not any("p.HUT" in f for f in sh.sign_faults([wall, *post_set(80)], BASES, Flat()))

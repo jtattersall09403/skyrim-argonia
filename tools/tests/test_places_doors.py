@@ -908,3 +908,14 @@ def test_a_building_whose_source_hangs_a_door_in_it_is_closed_without_one(monkey
     assert doors.closed_buildings(refs, bases) == []
     got = doors.closed_buildings(refs[:1], bases)
     assert len(got) == 1 and "closed" in got[0] and "FL" in got[0]
+
+
+def test_a_door_paired_through_kit_pieces_needs_the_makers_whole_arrangement_round_it():
+    bases = {"P": {"model": "pillar.nif"}}
+    d = {"id": "d", "base": "D", "kind": "door", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0], "scale": 1.0}
+    around = [("pillar.nif", [-120.0, 0.0, 0.0]), ("pillar.nif", [120.0, 0.0, 0.0])]
+    left = {"id": "l", "base": "P", "kind": "building", "pos": [-120.0, 0.0, 0.0]}
+    right = {"id": "r", "base": "P", "kind": "building", "pos": [120.0, 0.0, 0.0]}
+    assert doors._around_present(d, [d, left, right], bases, around)
+    far = dict(right, pos=[346.0, 0.0, 0.0])    # our pillars spaced unlike the maker's: the door between nothing
+    assert not doors._around_present(d, [d, left, far], bases, around)

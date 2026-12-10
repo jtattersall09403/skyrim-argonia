@@ -3637,6 +3637,14 @@
      "King of the Murkmire.esp:768312"
     ],
     "why": "the unpainted mask lies on the carving workbench's top, its origin over the bench's surface: the bench's collision box takes in everything laid on it, as Skyrim's own workbenches do"
+   },
+   {
+    "check": "doorfit",
+    "ids": [
+     "helstrom.TP78Z1NVDQ8JRJP893FR8G52S8"
+    ],
+    "why": "King of the Murkmire's Xanmeer door carries its own stone surround and stands whole at the foot of the temple's stair, as King of the Murkmire sets it at Ixtaxh-Tht; it hangs in no building piece of ours, so the rule's building test has nothing to read; set back where it gave its prompt before 2026-12-09",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/81d11389eb0fb7ba.png"
    }
   ],
   "accepted_faults": [
@@ -4734,7 +4742,8 @@
   "agent-20261209T105037",
   "agent-20261209T111443",
   "agent-20261209T135950",
-  "agent-20261209T142700"
+  "agent-20261209T142700",
+  "agent-20261210T055658"
  ],
  "wholesale": {
   "offset": 180.0,

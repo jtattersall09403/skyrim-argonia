@@ -1259,8 +1259,49 @@ def faults(refs: list[dict], bases: dict, ground=None, bundles: Path | None = No
             to = (d.get("door") or {}).get("to_space") or "-"
             out.append(f"door {d['id']} ({name} in {space} to {to}): {f}")
     out += closed_buildings(refs, bases, space, bundles)
+    if space == "exterior" and ground is not None:
+        out += steep_ways_out(refs, ground)
     if frames:
         out += empty_frames(refs, bases, space)
+    return out
+
+
+STEP_RISE = 32.0     # a step: the most the ground may climb in one metre (70 units) of a door's way out
+WAY_RISE = 64.0      # and in its first 3 m: two steps, a graded way's even slope
+WAY_OUT = 210.0      # the first 3 m out from a door's arrival, along the way from the door to it
+WAY_WIDTH = 80.0     # read either side of the way's middle as well
+
+
+def steep_ways_out(refs: list[dict], ground) -> list[str]:
+    """Every outside load door whose way out climbs more than a step in a metre, or more than two steps in all, within
+    its first 3 m: the ground in front of the arrival, along the line from the door through it, read at its middle
+    and either side."""
+    out = []
+    for d in refs:
+        a = (d.get("door") or {}).get("arrival")
+        if d.get("kind") != "door" or d.get("removed") or not a or not d.get("pos"):
+            continue
+        v = np.subtract(a[:2], d["pos"][:2])
+        if float(np.linalg.norm(v)) < 1:
+            continue
+        v = v / np.linalg.norm(v)
+        s = np.array([-v[1], v[0]])
+        under = ground.height(float(a[0]), float(a[1]))
+        if under is None or a[2] - under > WAY_RISE:
+            continue      # its arrival stands on a deck, a stair or a platform: the way out is that floor, not the land
+        hs = []
+        for t in np.arange(0.0, WAY_OUT + 1, 35.0):
+            got = [ground.height(*(np.asarray(a[:2]) + v * t + s * w)) for w in (-WAY_WIDTH, 0.0, WAY_WIDTH)]
+            got = [h for h in got if h is not None]
+            hs.append(max(got) if got else None)
+        known = [h for h in hs if h is not None]
+        worst = max((hs[i + 2] - hs[i] for i in range(len(hs) - 2) if hs[i] is not None and hs[i + 2] is not None),
+                    default=0.0)
+        rise = (max(known) - known[0]) if known else 0.0
+        if worst > STEP_RISE or rise > WAY_RISE:
+            out.append(f"door {d['id']}: its way out climbs {rise:.0f} in its first 3 m, {worst:.0f} in its steepest "
+                       f"metre (at most {WAY_RISE:.0f}, and a step of {STEP_RISE:.0f} in a metre): seat the building at the height its approach gives, or grade the way "
+                       f"(`look land <x,y> <x,y> --grade`), never a heap at the door")
     return out
 
 
@@ -1382,9 +1423,30 @@ def paired_building(d: dict, refs: list[dict], bases: dict, bundles: Path | None
         if float(np.linalg.norm(np.subtract(r["pos"], d["pos"]))) > PAIRED_REACH:
             break
         pool = places.get(str((bases.get(r.get("base")) or {}).get("model") or "").lower())
-        if pool and _matches(d, r, pool):
+        got = _matches(d, r, pool) if pool else None
+        if got and _around_present(d, refs, bases, got.get("around") or []):
             return r
     return None
+
+
+AROUND_REACH = 400.0   # the built pieces round a door in its maker's placement, all of which must stand round ours
+AROUND_TOL = 16.0
+
+
+def _around_present(d: dict, refs: list[dict], bases: dict, around: list) -> bool:
+    """Whether every built piece standing round the door in its maker's placement (a pillar pair, a wall either side)
+    stands round ours at the same place in the door's own axes: a door matched to one kit piece of an arrangement
+    that is not the maker's has no building."""
+    from tools.places import xform
+    Rd = np.asarray(xform.rotation(d.get("rot") or [0, 0, 0]), float)
+    sc = float(d.get("scale") or 1.0)
+    for model, rel in around:
+        at = np.asarray(d["pos"]) + Rd @ (np.asarray(rel) * sc)
+        if not any(str((bases.get(q.get("base")) or {}).get("model") or "").lower() == model and q.get("pos")
+                   and not q.get("removed") and float(np.linalg.norm(np.subtract(q["pos"], at))) <= AROUND_TOL * max(sc, 1.0)
+                   for q in refs if q is not d):
+            return False
+    return True
 
 
 def door_placements(base: str, bundles: Path | None = None) -> dict:
@@ -1407,6 +1469,12 @@ def door_placements(base: str, bundles: Path | None = None) -> dict:
         for sp in sps:
             doors_here = [r for r in sp.refs if r.get("base") == base and r.get("door") and r.get("pos")]
             for d in doors_here:
+                from tools.places import xform
+                Rd = np.asarray(xform.rotation(d.get("rot") or [0, 0, 0]), float)
+                around = [(str((b.bases.get(q.get("base")) or {}).get("model") or "").lower(),
+                           (Rd.T @ np.subtract(q["pos"], d["pos"])).tolist())
+                          for q in sp.refs if q is not d and q.get("kind") in BUILT and q.get("pos")
+                          and float(np.linalg.norm(np.subtract(q["pos"], d["pos"]))) <= AROUND_REACH]
                 for r in sp.refs:
                     if r is d or r.get("kind") not in BUILT or not r.get("pos") \
                             or float(np.linalg.norm(np.subtract(r["pos"], d["pos"]))) > PAIRED_REACH:
@@ -1414,7 +1482,8 @@ def door_placements(base: str, bundles: Path | None = None) -> dict:
                     rel, turn, ratio = _rel(d, r)
                     model = str((b.bases.get(r.get("base")) or {}).get("model") or "").lower()
                     out.setdefault(model, []).append({"frame": r["id"], "leaf": d["id"], "base": base,
-                                                      "rel": rel.tolist(), "turn": turn, "ratio": ratio})
+                                                      "rel": rel.tolist(), "turn": turn, "ratio": ratio,
+                                                      "around": around})
     _DOOR_PLACEMENTS[base] = out
     return out
 

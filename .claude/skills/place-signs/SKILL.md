@@ -156,7 +156,8 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
   rod or beam is hung again whole by `signhang --kind flat --rod` or `--kind banner`, never pushed off its rod.
 - Every sign is fixed to something by its real triangles, never by a box: a beam's inner end let into the wall or
   post, a rod let into the post's face, the cloth's top band resting on the rod's front, the ties over the rod and the
-  cloth, the discs on their ties, a sign's own post sunk in the ground. Where no wall or post is within reach, the
+  cloth, the discs on their ties, a sign's own post sunk in the ground, standing 24 clear of the building beside it
+  with what hangs from it (never a post in a wall, nor discs pressed flat against one). Where no wall or post is within reach, the
   sign stands on a post of ours from the palette, sunk, beside the door. A blade sign out over the street keeps its
   lowest edge 1.9 m over the ground under it. `draft check` reads all of it from the meshes (`signhang.sign_faults`),
   outside and in every room that holds a sign or banner of ours (a room's walls and floor are its surfaces; the

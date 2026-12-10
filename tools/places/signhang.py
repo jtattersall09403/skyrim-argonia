@@ -401,6 +401,7 @@ TOUCH = 3.0          # two meshes meet when their surfaces (sampled 2 apart) com
 WALL_SPAN = 128.0     # a static filed as clutter by its folder (a ship's partition wall) spanning this in two of its
                      # mesh's extents is a wall a sign hangs from, as a building piece is
 FLOAT = 30.0         # a sign farther than this from every surface hangs in the air
+POST_CLEAR = 24.0    # a sign on its own post: its post and what hangs from it this clear of a building beside it
 HEAD = 135.0         # a blade sign's lowest edge over the ground under it: a walker (128 tall) and a hand
 GROUND_CLEAR = 4.0   # a banner's sweep kept this far over the ground
 SIGN_PIECE = ("sign", "banner", "wallhanging")    # what says something: a sign, a banner, a woven disc
@@ -555,6 +556,19 @@ def sign_faults(refs: list[dict], bases: dict, ground, only: set[str] | None = N
         elif best > TOUCH:
             out.append(f"sign {names}: not fixed, its nearest surface {best:.0f} off ({by}): set its beam, rod or "
                        f"post into that surface")
+        if any(r["id"].endswith(("POST", "POLE")) for r in members):
+            # a sign on its own post stands clear of the buildings beside it: its post in no wall, its cloth or discs
+            # pressed against none
+            for r in members:
+                own_post = r["id"].endswith(("POST", "POLE"))
+                if not own_post and not _is_sign(r, bases.get(r.get("base")) or {}):
+                    continue
+                for s, sw, _, _ in near_solids(W[r["id"]], POST_CLEAR):
+                    if s.get("kind") == "building" and (d := _gap(W[r["id"]], sw)) < POST_CLEAR:
+                        out.append(f"sign {names}: its {'post stands' if own_post else 'hanging ' + r['id'] + ' stands'} "
+                                   f"{d:.0f} from {s['id']}, a building it does not hang by (a sign on its own post "
+                                   f"stands {POST_CLEAR:.0f} clear): set the post out from the wall")
+                        break
         if any(r["id"].endswith("BEAM") for r in members):
             hung = [r for r in members if not r["id"].endswith(("BEAM", "POST", "POLE"))]   # what hangs, not what stands
             low = min((ground_low(W[r["id"]]) for r in hung), default=math.inf)

@@ -147,6 +147,12 @@ and walkway end against what it meets.
   takes the height its rule now gives (the draft check's `not seated` line), and `tooling/check_my_place.sh` runs
   before landing. Never dig the porch down to the door, and never cut the ground round a door that stands on its own
   entrance's raised plinth: a walker steps up onto the plinth.
+  Then read each door's way out: the land in the first 3 m from its arrival climbs no more than a step (32) in a
+  metre and two steps (64) in all (the door check's `its way out climbs`). Where it climbs more, grade the way the
+  width of a path from the entrance's front foot up to the ground 7 m out (`look <place> land <x,y> <x,y> --grade
+  --width 200 --shoulder 128 --ends <z0>,<z1>`), or seat the house at the height its approach gives; a bank higher
+  than a land patch may raise takes steps (place-streets). A maker's house on falling ground set on our rising
+  ground is said so in the row's `why`.
 - After each change read `units --joints` again: every end that met before still meets.
 - A flag that faithfully copies the source's own arrangement and reads as built is accepted with what was seen, in
   `place.json` `draft.accepted` `[{unit, flag, why}]` (a probe fault in `draft.accepted_faults`, `place-look`).

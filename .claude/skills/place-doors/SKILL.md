@@ -42,7 +42,11 @@ Which maker: a mod's own use of a piece is the model; Black Marsh & Valenwood's 
 
 How to find a door's building and its maker's seat: the piece sharing the door's origin (a kit's snap: Skyrim's cages
 and jail doors, Baan Malur's SOMR frames); else the piece whose real triangles stand on both sides of the leaf across
-its width; else a building nearby on which a maker hangs this very door at this seat. No record or mesh links a door to
+its width; else a building nearby on which a maker hangs this very door at this seat, with every built piece that
+stands round the door in that placement (a pillar pair, a wall either side) standing round ours at the same place, so
+a door is never set against one kit piece of an arrangement that is not the maker's. A door that carries its own
+surround and stands in no building piece of ours (King of the Murkmire's Xanmeer door at a stair's foot) is accepted
+where it stands, with a still. No record or mesh links a door to
 its building in Skyrim or the mods (no linked ref, enable parent or door node does), so the check reads these. A door
 none of them settles is listed and looked at by hand, never guessed.
 
@@ -106,6 +110,7 @@ door runs `tooling/check_my_place.sh <place>` under `job_guard` before it lands.
 | `closed` | a carried building whose source placement hangs a door in it has nothing at that door's seat | that door at its source seat; shut where its room is not carried (rule 5) |
 | `stands empty` | a frame its sources fill stands without a leaf | its maker's leaf (rule 2 or 5) |
 | arrivals (`wedged`, `over no floor`, `step-out point`, `lands on an island`) | the door's arrival | set it a step into open floor, a body clear of the frame |
+| `its way out climbs` | the land in the first 3 m out from an outside door's arrival climbs more than a step (32) in a metre or two steps (64) in all | the building seated at the height its approach gives, or the way graded (place-site, A house seated as its maker seats it) |
 | the built `doors` check | a partner that does not lead back, a load door not persistent, no navmesh link | `draft add`, `place-rooms`, `place-streets` |
 
 No fit of a leaf against its opening (outline, gaps, proud or sunk, width, head, foot over the ground at the leaf) is a
