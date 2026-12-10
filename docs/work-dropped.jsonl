@@ -19,3 +19,6 @@
 {"item": "talk:tribal-camp-m2-m68:rewrite", "why": "owner, chat, 2026-12-07: always-hostile people need no dialogue; Karsh-Naal's disposition is hostile (place_danger.jsonl)", "at": "2026-12-07T23:02:32Z"}
 {"item": "talk:tribal-camp-m2-m68:built", "why": "owner, chat, 2026-12-07: always-hostile people need no dialogue; Karsh-Naal's disposition is hostile (place_danger.jsonl)", "at": "2026-12-07T23:02:34Z"}
 {"item": "talk:tribal-camp-m2-m68:seen", "why": "owner, chat, 2026-12-07: always-hostile people need no dialogue; Karsh-Naal's disposition is hostile (place_danger.jsonl)", "at": "2026-12-07T23:02:36Z"}
+{"item": "ask:helstrom-f103-blind-arch:landed", "why": "owner, chat, 2026-12-10: 'if you've lost this location then fine, forget about it'; lost (frames deleted, piece never identified)", "at": "2026-12-10T11:01:25Z"}
+{"item": "ask:helstrom-f103-blind-arch:deployed", "why": "owner, chat, 2026-12-10: 'if you've lost this location then fine, forget about it'; lost (frames deleted, piece never identified)", "at": "2026-12-10T11:01:25Z"}
+{"item": "ask:helstrom-f103-blind-arch:seen", "why": "owner, chat, 2026-12-10: 'if you've lost this location then fine, forget about it'; lost (frames deleted, piece never identified)", "at": "2026-12-10T11:01:25Z"}
