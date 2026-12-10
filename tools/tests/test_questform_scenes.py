@@ -270,3 +270,11 @@ def test_the_hall_box_covers_every_way_in(tmp_path):
 def test_a_hearing_starts_in_every_sitting_of_its_elder():
     assert scenes.runs({9, 10, 11, 15, 16, 17, 18, 19}) == [9, 12, 15, 20]
     assert scenes.runs({22, 23, 0, 1}) == scenes.window({22, 23, 0, 1})   # round midnight: one run
+
+
+def test_a_stop_counts_only_where_its_point_is_within_reach_of_the_spot():
+    # outpost-m13-m65's arrival-road (F020): Naa-wulm's evening work point stood 1,213 from the spot, inside the reach
+    # with its 256 radius added, so the scene was given hours the built start (each speaker within 1,024) never meets
+    person = {"routine": [{"start": 17, "hours": 3, "kind": "work", "at": {"space": "exterior", "pos": [1213.0, 0.0], "radius": 256}},
+                          {"start": 9, "hours": 2, "kind": "wander", "at": {"space": "exterior", "pos": [368.0, 0.0], "radius": 256}}]}
+    assert scenes.routine_hours(person, "exterior", [0.0, 0.0], {}) == {9, 10}

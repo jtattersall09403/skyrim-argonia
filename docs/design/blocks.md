@@ -219,7 +219,7 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   start again after the reset. The scene's actors end it on a death or a fight (DeathEnd, CombatEnd, DialoguePause, as
   Skyrim's town scenes). Each line is one phase with one dialogue action and no completion conditions, as in every
   town chat scene of Skyrim.esm: a phase with completion conditions waits until they are true, whatever was said, so
-  only a phase without them ends when its line is said and the scene holds no one past its lines' time; `scenes held
+  only a phase without them ends when its line is said and the scene holds no one past its lines' time (a heard scene's silent first phase alone waits, below); `scenes held
   <plugin>` names any built scene that breaks this. The reader reads the start
   back from the event aliases and the node, and the start stage's `play_scene` from the scene's flags.
 - **A hearing in a hall** (a place's scene of kind `hearing`; stations 36 and 37). A quarrel between two people of the

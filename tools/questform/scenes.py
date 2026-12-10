@@ -168,7 +168,8 @@ def routine_hours(person: dict, space: str = "exterior", spot=None, refs=None) -
     """The hours a person's routine has them awake in a space (outdoors unless another is named). A patrol stop walks
     its patrol chain, whose points are outdoors, whatever its `at` names: its hours are outdoor hours. Given the scene's
     `spot` (x, y) and the space's ref positions, a stop at a point (its `pos` or its `ref`) farther from the spot than
-    `REACH` and the stop's radius is somewhere else in the space: its hours do not count."""
+    `REACH` (the reach the scene's start reads: its speakers each within REACH of the spot) keeps them out of it at the
+    stop's own point: its hours do not count."""
     out: set[int] = set()
     for r in person.get("routine") or []:
         at = r.get("at") or {}
@@ -177,7 +178,7 @@ def routine_hours(person: dict, space: str = "exterior", spot=None, refs=None) -
             continue
         pt = at.get("pos") or (refs or {}).get(at.get("ref"))
         if spot and pt and r.get("kind") != "patrol" and \
-                ((pt[0] - spot[0]) ** 2 + (pt[1] - spot[1]) ** 2) ** 0.5 > REACH + (at.get("radius") or 0):
+                ((pt[0] - spot[0]) ** 2 + (pt[1] - spot[1]) ** 2) ** 0.5 > REACH:
             continue
         out |= {(r["start"] + i) % 24 for i in range(r["hours"])}
     return out
@@ -673,8 +674,9 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
 
 
 def held(esp: Path) -> list[str]:
-    """The editor ids of the built plugin's scenes with a phase that has completion conditions (CTDA after a phase's
-    NEXT, between its two HNAM markers)."""
+    """The editor ids of the built plugin's scenes with a line's phase that has completion conditions (CTDA after a
+    phase's NEXT, between its two HNAM markers). The first phase may hold them: a heard scene's silent first phase,
+    which waits for the player near (QuestForm.Scene) and says nothing."""
     d, out = Path(esp).read_bytes(), []
 
     def walk(off: int, end: int):
@@ -690,7 +692,7 @@ def held(esp: Path) -> list[str]:
             off += 24 + size
 
     for body in walk(0, len(d)):
-        o, edid, inside, after_next, bad = 0, "", False, False, False
+        o, edid, inside, after_next, bad, phase = 0, "", False, False, False, -1
         while o < len(body):
             t, n = body[o:o + 4], struct.unpack_from("<H", body, o + 4)[0]
             v = body[o + 6:o + 6 + n]
@@ -698,9 +700,10 @@ def held(esp: Path) -> list[str]:
                 edid = v.rstrip(b"\0").decode()
             elif t == b"HNAM":
                 inside, after_next = not inside, False
+                phase += inside
             elif t == b"NEXT" and inside:
                 after_next = True
-            elif t == b"CTDA" and inside and after_next:
+            elif t == b"CTDA" and inside and after_next and phase > 0:
                 bad = True
             elif t == b"ALID" and not inside:
                 break
