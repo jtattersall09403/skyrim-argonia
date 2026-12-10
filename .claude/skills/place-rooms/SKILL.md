@@ -69,7 +69,7 @@ is still there with its door pair.
   room below a hatch): Black Marsh North's pair, a `FarmBTrapdoor02` lying on clear floor above, and inside a
   `FarmBTrapdoor01` standing on the room's floor where the ceiling stands 232 over it (find the spot by casting the
   floor and ceiling over the room), so its trapdoor is in reach from the ladder's foot; the two paired both ways,
-  each `arrival` a step off its end on the floor it opens onto; no door stands in the room's wall (a carried room's
+  each `arrival` set by [place-doors](../place-doors/SKILL.md) (The arrival); no door stands in the room's wall (a carried room's
   way-in door and frame are taken out and the wall left whole). The studio may draw a trapdoor's mesh lying flat
   where the game stands it on edge: the door check reads each trapdoor we place by the game's own bounds, and fails
   one on edge or with its top under the floor at its spot.
@@ -168,9 +168,7 @@ A room fits the building it is behind, judged early, once its shell is chosen an
 - **Floors.** A two-storey building has its upper room above the ground floor and its cellar below, joined by
   stairs or a ladder laid without a gap, never by a trapdoor where the source has a stair.
 - **The door and the arrival.** The room's way in stands on the side of the room that matches the building's door
-  outside. Arriving, the player stands a step in with the door behind, facing down the room, nothing within a step;
-  leaving, the player stands a step out from the outside door, facing away from it, onto the yard
-  (`place-streets`, Doors and fronts). A room's north marker, where its source has one, turns its
+  outside; its arrivals both ways are [place-doors](../place-doors/SKILL.md)'s (The arrival). A room's north marker, where its source has one, turns its
   local map to match (the build carries it); a room added from another source or grown from a kit has one, turned
   so the map's north is the world's.
 - **Doors.** Both ends of every pair, the street's leaf and the room's, follow [place-doors](../place-doors/SKILL.md):

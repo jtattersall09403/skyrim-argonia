@@ -96,7 +96,7 @@ holds when a change of rooms, people, services or streets needs reading back.
 - The `add` stage places a new row and copies its room; over what stands it changes only what its row now says. A
   room it copied keeps every row as the hands left it (a row that newly drops or strips a piece takes that piece out;
   a row naming another cell or cut copies the room again; a row that newly leads into a room a hand added takes it on as it stands, only pairing its doors); a door's landing, heading and arrival set by
-  hand stay, and a spur path that stands stays (a line says where the stage would differ). It takes out only a row,
+  hand stay (what a carried arrival must be is [place-doors](../place-doors/SKILL.md)'s, The arrival), and a spur path that stands stays (a line says where the stage would differ). It takes out only a row,
   room or spur whose id proves it made it from a `draft.add` row that is gone, by name. A rerun with nothing new
   changes no byte.
 - `look <place> release <row id> [--space <space>] -m "<why>"` gives a row back to the stages. An owner's row is

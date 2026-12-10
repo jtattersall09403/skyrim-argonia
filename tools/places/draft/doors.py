@@ -2063,7 +2063,14 @@ def place_faults(place_id: str, places: Path | None = None, bundles: Path | None
             _POSED.clear()             # each space's clouds held only while it is read
     return out + name_faults(place_id, places) + arrival_faults(place_id, places, bundles) \
         + pair_faults(place_id, places, bundles) + written_back(place_id, places) + buried_hatches(place_id, places) \
-        + arrivals_in_rooms(place_id, places) + arrivals_outside(place_id, places, bundles)
+        + arrivals_in_rooms(place_id, places) + arrivals_outside(place_id, places, bundles) \
+        + _turns(place_id, places, bundles)
+
+
+def _turns(place_id: str, places: Path | None = None, bundles: Path | None = None) -> list[str]:
+    """Every carried arrival not its maker's (arrivals.turn_faults), over the place's rows."""
+    from tools.places.draft import arrivals, io
+    return arrivals.turn_faults(arrivals.rows_of((places or io.PLACES) / place_id), bundles)
 
 
 def arrivals_outside(place_id: str, places: Path | None = None, bundles: Path | None = None) -> list[str]:

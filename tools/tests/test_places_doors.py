@@ -949,3 +949,30 @@ def test_an_arrivals_facing_is_read_from_where_the_leaf_is_drawn(monkeypatch):
     assert arrivals.faults(rows)            # facing the drawn leaf 140 ahead, though away from the origin
     rows["out"]["door"]["to_rot"] = [0, 0, 3.14159]
     assert not arrivals.faults(rows)
+
+
+def _maker_world(monkeypatch, building_turn=0.0):
+    """A source door S at the origin, turned 0, whose maker's arrival stands 100 out along +Y facing 0; our copy of
+    S stands at (1000, 0) turned `building_turn`."""
+    from tools.places.draft import arrivals
+    src = {"id": "S", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0.0]}
+    monkeypatch.setattr(arrivals, "makers_arrivals", lambda bundles=None: {"S": [([0.0, 100.0, 0.0], 0.0)]})
+    monkeypatch.setattr(doors, "_src_index", lambda bundles=None: {"S": ("b", "room")})
+    monkeypatch.setattr(doors, "_source_space", lambda b, sp, bundles=None: ([src], {}, None))
+    to = {"id": "ours", "src": "S", "pos": [1000.0, 0.0, 0.0], "rot": [0, 0, building_turn], "space": "room"}
+    return arrivals, to
+
+
+def test_a_carried_arrival_is_its_makers_spot_and_turn_under_the_buildings_move(monkeypatch):
+    import math
+    arrivals, to = _maker_world(monkeypatch, building_turn=math.pi / 2)
+    # turned a quarter clockwise, the maker's +Y arrival lands at +X, facing a quarter turn round
+    ok = {"id": "out", "space": "exterior", "door": {"to_ref": "ours", "to_space": "room",
+                                                     "to_pos": [1100.0, 0.0, 0.0], "to_rot": [0, 0, math.pi / 2]}}
+    assert arrivals.turn_faults({"ours": to, "out": ok}) == []
+    turned = dict(ok, door=dict(ok["door"], to_rot=[0, 0, 0.0]))          # the turn zeroed
+    assert "turned 90 degrees" in arrivals.turn_faults({"ours": to, "out": turned})[0]
+    raw = dict(ok, door=dict(ok["door"], to_pos=[1000.0, 100.0, 0.0]))    # the building's turn not applied
+    assert "stands" in arrivals.turn_faults({"ours": to, "out": raw})[0]
+    kept = dict(raw, arrival_kept="the maker's spot stands in a wall of ours")
+    assert arrivals.turn_faults({"ours": to, "out": kept}) == []

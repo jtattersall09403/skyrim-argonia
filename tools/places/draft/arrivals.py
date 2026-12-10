@@ -93,3 +93,70 @@ def main(argv: list[str]) -> int:
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
+
+
+TURN_TOL = 5.0      # degrees: a carried arrival turned this far from its maker's is turned by us
+SPOT_TOL = 8.0      # units: an arrival this near its maker's spot (under the building's move) stands on it
+
+
+def makers_arrivals(bundles=None) -> dict:
+    """{source door id: [(to_pos, to_rot z)]}: every source load door's arrival, by the door it leads to."""
+    from tools.places.draft import doors
+    if "m" not in _MAKERS:
+        m: dict = {}
+        for did, hit in doors._src_index(bundles).items():
+            for x in doors._source_space(*hit, bundles)[0]:
+                dd = x.get("door") or {}
+                if x.get("id") == did and dd.get("to_ref") and dd.get("to_pos"):
+                    m.setdefault(dd["to_ref"], []).append((dd["to_pos"], float((dd.get("to_rot") or [0, 0, 0])[2])))
+        _MAKERS["m"] = m
+    return _MAKERS["m"]
+
+
+_MAKERS: dict = {}
+
+
+def makers_arrival_of(to: dict, bundles=None):
+    """The maker's arrival at door `to` (a row with its `src`) under the building's move: the source arrival at the
+    door's source, moved and turned as the door was from its source row; None where the maker set none."""
+    from tools.places.draft import doors
+    src = to.get("src")
+    got = makers_arrivals(bundles).get(src) if src else None
+    hit = doors._src_index(bundles).get(src) if src else None
+    if not got or not hit or not to.get("pos"):
+        return None
+    ts = next((x for x in doors._source_space(*hit, bundles)[0] if x.get("id") == src), None)
+    if ts is None:
+        return None
+    dz = float(to["rot"][2]) - float(ts["rot"][2])
+    c, s = math.cos(dz), math.sin(dz)
+    out = []
+    for tp, trot in got:
+        vx, vy = tp[0] - ts["pos"][0], tp[1] - ts["pos"][1]
+        out.append(([to["pos"][0] + c * vx + s * vy, to["pos"][1] - s * vx + c * vy, to["pos"][2] + tp[2] - ts["pos"][2]],
+                    (trot + dz) % (2 * math.pi)))
+    return out
+
+
+def turn_faults(rows: dict[str, dict], bundles=None) -> list[str]:
+    """Every carried arrival not its maker's: at the maker's spot but turned from the maker's turn, or moved off the
+    maker's spot; a row that keeps its own arrival says why in `arrival_kept` (the maker's own fails a check)."""
+    bad = []
+    for r in rows.values():
+        d = r.get("door") or {}
+        to = rows.get(d.get("to_ref") or "")
+        if not to or not d.get("to_pos") or r.get("arrival_kept"):
+            continue
+        mk = makers_arrival_of(to, bundles)
+        if not mk:
+            continue
+        spot, turn = min(mk, key=lambda m: math.hypot(m[0][0] - d["to_pos"][0], m[0][1] - d["to_pos"][1]))
+        far = math.hypot(spot[0] - d["to_pos"][0], spot[1] - d["to_pos"][1])
+        off_ = abs(((float((d.get("to_rot") or [0, 0, 0])[2]) - turn + math.pi) % (2 * math.pi)) - math.pi)
+        if far > SPOT_TOL:
+            bad.append(f"door {r['id']}: its arrival stands {far:.0f} from its maker's arrival into {d.get('to_space')}: "
+                       f"set it to the maker's spot and turn, or say in `arrival_kept` which check the maker's fails")
+        elif math.degrees(off_) > TURN_TOL:
+            bad.append(f"door {r['id']}: turned {math.degrees(off_):.0f} degrees from its maker's arrival into "
+                       f"{d.get('to_space')}: take the maker's turn")
+    return sorted(bad)

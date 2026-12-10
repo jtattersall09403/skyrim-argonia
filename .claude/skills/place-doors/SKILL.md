@@ -75,14 +75,8 @@ set just behind the leaf, turned with it, no wider than the leaves.
 
 - **The pair leads back.** Each door's partner leads to it; `draft add` pairs added doors both ways. A load door is
   persistent.
-- **An arrival on each side**, on the walking mesh, facing away from the door (within 60 degrees of the line out from
-  it), a body's half-width (20) clear of every wall, on the floor that holds the room's beds. Inside a room it stands
-  32 to 160 from the room's door and has 120 clear ahead at chest height, as Skyrim's towns' rooms do (35 to 144 from
-  the door, 126 or more clear ahead, measured over Whiterun, Solitude, Windhelm and Markarth). A room carried with its
-  maker's own arrival keeps it as designed. Rooms of one plan take one known-good arrival, copied from the walked
-  sister. Outside, the arrival has the same 120 clear ahead at a body's height, faces the way on from the door's leaf
-  (for a door whose leaf is drawn far from its origin, as King of the Murkmire's Xanmeer door, the line is read from
-  the leaf), and the land in the first 3 m out climbs no more than a step in a metre or two steps in all.
+- **An arrival on each side**, where one stands after passing through (the door's `to_pos` and `to_rot`, in the space
+  it leads to). See The arrival, below.
 - **Its prompt reaches the player.** From the eye over the arrival (110 over the feet) the line to the middle of the
   leaf passes through no other piece: a leaf behind a pillar, a beam or a wall gives no prompt.
 - **The name it shows.** A door into a room shows the room's name (`place-rooms`, Room names). A door out shows where
@@ -93,6 +87,34 @@ set just behind the leaf, turned with it, no wider than the leaves.
   the player there owns it, its turn and first view (`quest-build`).
 - **Its lock and key** are the room's, its map marker the building's. A shop's door is opened and shut by its
   keeper's day (`place-npcs`, A shop that works).
+
+## The arrival
+
+A carried door's arrival is part of its building, as its door is: the maker's own spot and turn, moved and turned with
+the building (`arrivals.makers_arrival_of` gives it: the source arrival at the door's source, under the move from the
+door's source row to ours). Every carry, copy, re-point and move keeps it so:
+
+- **Carried or re-pointed.** A door that leads into a room (a carried room, a copy, a rehouse) takes the maker's
+  arrival at that room's own door; a door that leads out takes the maker's arrival at the outside door, under the
+  building's move. Never a fresh point, never a turn of 0.
+- **The building moved, turned or sunk.** Its doors' arrivals move and turn with it by the same move (`look sink`,
+  `look move`).
+- **The maker's own fails a check** (it faces back at the door from where its leaf is now drawn, it stands in a
+  piece of ours, a body has no room there). Ours is set by the rule below and the row says which check the maker's
+  fails, in `arrival_kept`.
+- **An arrival we author** (an added door, a room no source door leads into, `arrival_kept`) is set by Skyrim's own
+  numbers, measured over Whiterun, Solitude, Windhelm and Markarth: into a room, 32 to 160 from the room's door (35
+  to 144 there), facing into the room within 60 degrees of the line out from the door's drawn leaf, 120 clear ahead
+  at a body's height (126 or more there), a body's half-width (20) clear of every wall, on the floor that holds the
+  room's beds; into the street, a step out from the leaf facing along the way on, 120 clear ahead, the land in its
+  first 3 m climbing no more than a step in a metre or two steps in all. Rooms of one plan take one known-good
+  arrival, copied from the walked sister.
+
+The draft check reads every arrival: `turned N degrees from its maker's arrival` and `stands N from its maker's
+arrival` (a carried one not the maker's, with no `arrival_kept`), `faces N degrees off the way out` (read from the
+drawn leaf), `faces a wall within 120`, `on stepping out the player faces`, `its arrival stands N from the room's door`,
+`its way out climbs`, and over no floor or wedged. Each changed arrival is looked at on the next walk through its
+door both ways.
 
 ## What a place change does to doors
 
