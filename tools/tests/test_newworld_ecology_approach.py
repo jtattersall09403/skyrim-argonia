@@ -69,17 +69,16 @@ def _plugin(tmp_path, rows):
     return pl
 
 
-def test_faults_a_place_with_no_calm_animal_near_its_arrival(tmp_path, monkeypatch):
+def test_a_place_asks_no_calm_animal_and_no_hostile_near_its_arrival(tmp_path, monkeypatch):
+    """The owner, 2026-12-10: "Calm animals - I never said I need to see them at each place!": a place with no calm
+    animal near its arrival passes; a hostile nearer than Skyrim's median fails."""
     places, shards = _place(tmp_path)
     monkeypatch.setattr(P, "SHARDS", shards)
     v = _villages(tmp_path)
-    near = {"actor": "calm", "x": 1000 + 50 * 70, "y": 1000}
-    assert A.faults(_plugin(tmp_path, [near]), places, v) == []
-    far = dict(near, x=1000 + 120 * 70)
-    got = A.faults(_plugin(tmp_path, [far]), places, v)
-    assert len(got) == 1 and "camp: the nearest calm animal 120 m" in got[0]
+    far = {"actor": "calm", "x": 1000 + 120 * 70, "y": 1000}
+    assert A.faults(_plugin(tmp_path, [far]), places, v) == []
     foe = {"actor": "foe", "x": 1000 + 30 * 70, "y": 1000}
-    got = A.faults(_plugin(tmp_path, [near, foe]), places, v)
+    got = A.faults(_plugin(tmp_path, [far, foe]), places, v)
     assert len(got) == 1 and "a hostile 30 m from its arrival" in got[0]
 
 
@@ -91,11 +90,18 @@ def test_a_place_outside_the_build_is_not_judged(tmp_path, monkeypatch):
     assert A.faults(pl, places, _villages(tmp_path)) == []
 
 
-def test_the_approach_rows_stand_on_carried_ground_and_off_the_pad_only():
-    ref = {"id": "approach/camp/0,0/marsh-rat/0", "cell": [1, 0], "x": 5000 + 30 * 70, "y": 100, "hostile": False}
+def test_inside_a_place_only_the_approach_rows_insects_and_birds_stand_and_off_the_pad():
+    """The owner, 2026-12-10: "there aren't supposed to be wild animals inside towns and cities"; insects and birds
+    yes. A place's approach lays insects and birds only, inside it and at its ways in."""
+    ref = {"id": "approach/camp/0,0/marsh-bird/0", "actor": "a", "kind": "marsh-bird", "size": "small", "cell": [1, 0],
+           "x": 5000 + 30 * 70, "y": 100, "hostile": False}
     assert P.clear_faults(ref, {(1, 0)}, {(1, 0)}, {(1, 0): [(5000.0, 100.0)]}) == []
     assert "under" in P.clear_faults(dict(ref, x=5000 + 5 * 70), {(1, 0)}, {(1, 0)}, {(1, 0): [(5000.0, 100.0)]})[0]
-    assert "carried" in P.clear_faults(dict(ref, id="0,0/marsh-rat/0"), {(1, 0)}, {(1, 0)}, {})[0]
+    assert "carried" in P.clear_faults(dict(ref, id="0,0/marsh-bird/0"), {(1, 0)}, {(1, 0)}, {})[0]
+    rat = dict(ref, id="approach/camp/0,0/marsh-rat/0", kind="marsh-rat")
+    assert "insects and birds only" in P.clear_faults(rat, {(1, 0)}, {(1, 0)}, {(1, 0): [(5000.0, 100.0)]})[0]
+    assert "insects and birds only" in P.clear_faults(dict(rat, cell=[9, 9]), set(), set(), {})[0]   # nor outside
+    assert P.clear_faults(dict(rat, kind="meganeura", size="insect"), {(1, 0)}, {(1, 0)}, {(1, 0): [(5000.0, 100.0)]}) == []
     assert P.pad_flags(ref) == 8 and P.pad_flags({"id": "0,0/x/0"}) == 10
 
 

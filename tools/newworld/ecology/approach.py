@@ -332,6 +332,9 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, places: Pa
                     ok &= np.hypot(wx - x, wy - y) > gap
             return ok
 
+        from tools.newworld.ecology import seen as S
+        high = S.stands()
+
         def add_group(centre_pts, metres, route=None, within=None) -> int:
             """One calm group on ground within metres of centre_pts (and of the route); -> members laid."""
             cands = []
@@ -342,11 +345,12 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, places: Pa
                 ok = allow(v, c, centre_pts, metres, route)
                 band = info["danger_band_id"]
                 for r in rows.get(info["region_id"], []):
-                    if r["hostility"] == "hostile":
-                        continue
+                    if r["hostility"] == "hostile" or not P.town_kind(r["kind"], r["size_class"]):
+                        continue          # a place's own wild life is its insects and birds, inside it and at its ways in
                     w = P.SIZE_WEIGHT[band][r["size_class"]] * (2 if r.get("signature") else 1)
-                    if w > 0 and (v.mask(r) & ok).any():
-                        cands.append((c, r, w, ok))
+                    seen_ok = S.prefer(v, r, ok, high)       # a small kind on open ground, where a walker sees it
+                    if w > 0 and (v.mask(r) & seen_ok).any():
+                        cands.append((c, r, w, seen_ok))
             if not cands:
                 return 0
             wts = np.array([w for _, _, w, _ in cands], float)
@@ -529,8 +533,8 @@ def hostile_gone(base: Path, places: Path = PLACES, villages: Path | None = None
 
 
 def faults(out: Path, places: Path = PLACES, villages: Path | None = None) -> list[str]:
-    """Each built place in this build's cells: a calm animal within Skyrim's median nearest calm animal of its
-    arrival, and no hostile within Skyrim's median nearest hostile of it."""
+    """Each built place in this build's cells: no hostile within Skyrim's median nearest hostile of its arrival. A
+    place asks no calm animal of its own (owner, 2026-12-10): the countryside's come from the regional rows."""
     d = out / "ecology"
     if not (d / "actors.json").exists() or not (out / "land/manifest.json").exists() or not Path(villages or VILLAGES).exists():
         return []
@@ -550,10 +554,6 @@ def faults(out: Path, places: Path = PLACES, villages: Path | None = None) -> li
         cx, cy = math.floor(x / CELL), math.floor(y / CELL)
         if not (g["cx0"] <= cx < g["cx0"] + g["cells_x"] and g["cy_bottom"] <= cy <= g["cy_top"]):
             continue
-        near = min((math.hypot(x - p, y - q) for p, q in calm), default=1e12) / U
-        if near > m["nearest_calm_m"] + P.CLEAR_SLACK_M:
-            res.append(f"{name}: the nearest calm animal {near:.0f} m from its arrival, beyond Skyrim's median "
-                       f"{m['nearest_calm_m']:g} m round its villages")
         foe = min((math.hypot(x - p, y - q) for p, q in foes), default=1e12) / U
         if foe < m["nearest_hostile_m"]:
             res.append(f"{name}: a hostile {foe:.0f} m from its arrival, nearer than Skyrim's median {m['nearest_hostile_m']:g} m")

@@ -57,15 +57,14 @@ bounded area:
   a region or habitat under nine tenths of its target; a small calm kind stands where a walker sees it, on open ground of its habitat lower than itself
   (`unhide` and `thicken`, `tools/newworld/ecology/seen.py`; its bindings row's measured `stands`), and the check
   fails a region's small kind more than half hidden; every calm kind a region's plan gives is placed there at least
-  once (`thicken`); calm animals are the countryside's between places, a place itself is
-  asked only for its insects and birds (`place-grounds`); `{"op": "approach", "places": "built"}`, the calm
-  life round every built place's ways in and along the roads near it, at the surrounding country's density carried in as Skyrim's villages carry theirs (Skyrim's counts the floor), and no
-  hostile near a way in (`tools/newworld/ecology/approach.py`; docs/design/ecology.md, Round a built place). The
+  once (`thicken`); `{"op": "approach", "places": "built"}`, a
+  built place's own wild life, its insects and birds only (no wild animal inside a town; its domestic animals are its
+  own files'), round its ways in and along the roads near it, at the surrounding country's density carried in as
+  Skyrim's villages carry theirs (Skyrim's counts the floor), and no hostile near a way in (`tools/newworld/ecology/approach.py`; docs/design/ecology.md, Round a built place). The
   approach row stands before the landing row, so its insects get their landing markers. It reads each built place's
   arrival, ways in, walks, own ground and own critters, so a place's change to those makes the stage stale; the
-  stage's check fails a built place with no calm animal within Skyrim's median distance of its arrival, or a hostile
-  nearer than Skyrim's. Calm animals are designed for the countryside between places, where the player walks the
-  roads; a place itself is asked only for its insects and birds (`place-grounds`). Every creature
+  stage's check fails a built place with a hostile nearer its arrival than Skyrim's median, an approach actor of any
+  kind but an insect or a bird, and any other wild creature on a place's carried ground. Every creature
   behaves as its author made it, as a carried building keeps what its maker gave it: the writer copies its record's
   aggression, confidence, assistance, ring, factions and packages and changes none of them; a kind the plan calls calm
   is bound only to records its authors made Unaggressive (an aggressive record left out and its copies swapped for a

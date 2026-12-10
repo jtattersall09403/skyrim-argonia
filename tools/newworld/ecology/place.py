@@ -1084,13 +1084,25 @@ def pad_flags(o: dict) -> int:
     return 8 if str(o["id"]).startswith("approach/") else 10
 
 
+# what of the wild may stand inside a place, on its own carried ground: its insects and birds (owner, 2026-12-10: "there
+# aren't supposed to be wild animals inside towns and cities"; "Insects and birds yes fine")
+TOWN_BIRDS = frozenset({"marsh-bird", "hummingbird"})
+
+
+def town_kind(kind: str, size: str) -> bool:
+    """A wild kind that may live inside a place: an insect or a bird."""
+    return size == "insect" or kind in TOWN_BIRDS
+
+
 def clear_faults(o: dict, held: set, carried: set, clear_pts: dict) -> list:
     """A ref in a held or landing cell must be benign, off a place's carried ground and CLEAR_M from what is built. The
-    approach rule's calm life (tools/newworld/ecology/approach.py, ids `approach/...`) stands on a place's carried
-    ground at the place's own heights, held to the same clearance."""
+    approach rule's calm life (tools/newworld/ecology/approach.py, ids `approach/...`) may stand on a place's carried
+    ground at the place's own heights only when it is an insect or a bird (town_kind), held to the same clearance."""
     cell = tuple(o["cell"])
+    if "actor" in o and str(o["id"]).startswith("approach/") and not town_kind(o.get("kind", ""), o.get("size", "")):
+        return [f"{o['id']}: a place's approach lays insects and birds only, not a {o.get('kind')}"]
     if cell in carried and not str(o["id"]).startswith("approach/"):
-        return [f"{o['id']}: on a place's carried ground"]
+        return [f"{o['id']}: a wild {o.get('kind')} inside a place, on its carried ground"]
     if cell not in held and cell not in carried:
         return []
     if o["hostile"]:

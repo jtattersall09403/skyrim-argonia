@@ -362,49 +362,37 @@ taller than themselves, against 1,607 of 1,716 before.
 
 ## Round a built place
 
-A traveller meets calm life where he arrives: at the place's arrival, at each threshold of its ways in
-(`approaches.json`) and along the roads that bring him. The ecology patch's `approach` row
-(`tools/newworld/ecology/approach.py`) lays it over the fixed base for every built place, at the numbers Skyrim keeps
-round its villages, measured by `python3 -m tools.newworld.ecology.country villages`
-(`newworld/sources/ecology/skyrim_villages.json`). Twelve villages and towns (Riverwood, Rorikstead, Dragon Bridge,
-Ivarstead, Karthwasten, Shor's Stone, Darkwater Crossing, Stonehills, Kynesgrove, Morthal, Dawnstar, Falkreath) are
-each the exterior doors of their named cells; the edge is the 90th percentile of the doors' distance from their mean.
-Wild calm animals are calm creatures that are not the village's own (chickens, cows, horses, dogs) or giants'.
+A place's own wild life is its insects and birds; there are no wild animals inside a town (owner, 2026-12-10: "there
+aren't supposed to be wild animals inside towns and cities? (Can be some domesticated of course if appropriate)";
+"Calm animals - I never said I need to see them at each place! Insects and birds yes fine"). A place's domestic
+animals are its own files' people and pieces, not the ecology's. The countryside's calm animals come from the
+regional rows and the `thicken` row (The countryside's density), never from a place.
+
+The ecology patch's `approach` row (`tools/newworld/ecology/approach.py`) lays a built place's insects and birds over
+the fixed base: at its arrival, at each threshold of its ways in (`approaches.json`) and along the roads that bring a
+traveller, at the numbers Skyrim keeps round its villages (`python3 -m tools.newworld.ecology.country villages`,
+`newworld/sources/ecology/skyrim_villages.json`; twelve villages and towns, each the exterior doors of its named
+cells, its edge the 90th percentile of the doors' distance from their mean):
 
 | Beyond a village's edge (Skyrim.esm) | Median | Fewest | Most |
 |---|---|---|---|
-| Wild calm animals within 100 m | 3.5 | 0 | 6 |
-| Wild calm animals within 200 m | 12.5 | 1 | 22 |
 | Critter spawners within 100 m | 6.5 | 2 | 16 |
 | Critter spawners within 200 m | 26.5 | 7 | 49 |
-| Nearest wild calm animal, m | 78 | 11 | 167 |
 | Nearest critter spawner, m | 20.5 | 5 | 53 |
 | Nearest hostile creature, m | 69 | 27 | 141 |
-| Calm animals a road cell within 600 m | 0.27 | 0.17 | 0.52 |
 | Critter spawners a road cell within 600 m | 0.30 | 0.04 | 0.57 |
 
-Skyrim's villages do not thin the life round them: over Skyrim's navmeshed country away from roads (57.9 calm animals
-and 104.5 critter spawners per km2), a village's 100 m ring holds 1.03 times the calm animals and 1.13 times the
-spawners a km2, its 200 m ring 1.29 and 1.54 times (medians); its road cells 1.34 times the country's calm animals a
-cell and 0.84 times its spawners. Black Marsh is lusher than Skyrim (owner, 2026-12-07), so the rule carries each
-place's own surroundings in, with Skyrim's counts only as the floor.
-
-For each built place the rule takes every hostile creature or roaming person from within 69 m of a way in; gives each
-way in, arrival first, a calm group within 78 m where none stands; then fills each ring round the ways in (100 m,
-then 200 m) to the surrounding country's own density (calm animals and critter spawners per km2 of land within 1 km
-of the ways in, every place's own cells left out) on the ring's open land (dry, 20 m from what the place built and
-from its walks), times Skyrim's village ratio for that ring, never under Skyrim's median counts (4 and 13 calm
-animals, 7 and 27 spawners); and brings the road cells its ways' routes cross within 600 m to the country's density a
-cell times Skyrim's road ratio, never under Skyrim's 0.27 calm animals and 0.30 spawners a road cell. Kinds come from
-the cell's own region list. The critter spawners a place set among its own
-outdoor things (`spaces/exterior/refs.jsonl`) count toward every number. Each thing is laid as the stage lays it: the
-cell's region rows and band, its record's band actor at a fixed level, a group round its first, on its habitat's
-ground; never on water, a road surface or a slope for a walker; 20 m (`CLEAR_M`) from everything the place built and
-from its walks; 8 m from a road; 30 m from a hostile; within the cell's caps. The landcover's place pad is a
-footprint guessed before the place was built and is not read; a place's own carried ground is, at the world's height
-plus its `land.jsonl` lift. The ecology check holds those rows (ids `approach/<place>/...`) to the same clearance on
-carried ground and off road surfaces, and the patch check fails a built place whose arrival has no calm animal within
-78 m, or a hostile within 69 m.
+For each built place the rule takes every hostile creature or roaming person from within 69 m of a way in, and fills
+each ring round the ways in (100 m, then 200 m) and the road cells its routes cross within 600 m with critter
+spawners and with its region's insect and bird kinds (`place.town_kind`), at the surrounding country's own density
+times Skyrim's village ratio, never under Skyrim's medians. A small kind stands on open ground lower than itself
+(Seen, not only there). Each thing is laid as the stage lays it: the cell's region rows and band, its record's band
+actor at a fixed level, a group round its first, on its habitat's ground; never on water, a road surface or a slope
+for a walker; 20 m (`CLEAR_M`) from everything the place built and from its walks; 8 m from a road; 30 m from a
+hostile; within the cell's caps. A place's own carried ground is read at the world's height plus its `land.jsonl`
+lift. The ecology check fails an `approach/<place>/...` actor of any kind but an insect or a bird, any other wild
+creature on a place's carried ground, and anything nearer what is built than 20 m; the patch check fails a built place
+with a hostile within 69 m of its arrival.
 
 The place's own files never place wildlife round its ways in (place-streets); its critters are its dressing (a Hist's
 torchbugs, a pool's), counted here.
