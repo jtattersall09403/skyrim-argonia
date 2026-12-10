@@ -25,6 +25,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from tools.game_units import say
 
 REPO = Path(__file__).resolve().parents[2]
 BODY = None            # set from reach.ACTOR_RADIUS on first use: a body's width, 41.2
@@ -190,13 +191,13 @@ def judge(place: str, spot: dict, ctx: dict | None = None) -> dict:
     st = ctx["_stand"]
     bad = []
     if d > body:
-        bad.append(f"off the walk: the nearest walking mesh is {d:.0f} away, over a body's {body:.1f}")
+        bad.append(f"off the walk: the nearest walking mesh is {say(d)} away, over a body's {say(body)}")
     elif tri is not None and st["main"] is not None and st["comp"].get(tri) != st["main"]:
         bad.append("cut off: its walking mesh is not joined to the place's main walk (reach says no)")
     shut, who = enclosed(st["pieces"], space, pos)
     if shut:
         bad.append("enclosed: every ray round it and overhead meets " + ", ".join(who[:3]))
-    return {"ok": not bad, "why": "; ".join(bad) or f"on the walk ({d:.0f} from its mesh), open"}
+    return {"ok": not bad, "why": "; ".join(bad) or f"on the walk ({say(d)} from its mesh), open"}
 
 
 def row_stands(r: dict) -> list[tuple[str, dict]]:

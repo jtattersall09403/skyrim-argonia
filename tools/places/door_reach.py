@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 from tools.places.variant import game_places
+from tools.game_units import say
 
 REPO = Path(__file__).resolve().parents[2]
 PLACES = REPO / "newworld" / "places"
@@ -94,10 +95,10 @@ def problems(refs: list[dict], known: dict[str, dict], rooms: set[str], ground=N
                 ft = under
         rise = a[2] - ft
         if abs(rise) > RISE:
-            bad.append(f"door {tail}: its arrival stands {rise:+.0f} from the door's foot (more than {RISE:.0f})")
+            bad.append(f"door {tail}: its arrival stands {say(rise, signed=True)} from the door's foot (more than {say(RISE)})")
         far = math.dist(a[:2], (mx, my))
         if far > NEAR:
-            bad.append(f"door {tail}: its arrival stands {far:.0f} from the door in plan (more than {NEAR:.0f})")
+            bad.append(f"door {tail}: its arrival stands {say(far)} from the door in plan (more than {say(NEAR)})")
     return bad
 
 

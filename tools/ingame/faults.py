@@ -589,6 +589,8 @@ def trial(place: str, fid: str, what: str, on: str, toggles: str, predict: str, 
     """One in-game trial of a fault's cause, its prediction written with it, as a row of the fault's trials file
     (newworld/places/<place>/walk-trials-<id>.md, beside its ledger row). The walker chooses each trial and reads each
     result; the file only holds them. Returns (the trial's number, a line to act on)."""
+    from tools.game_units import refuse
+    refuse(" ".join((what, predict, result)), "faults trial")
     if not any(r["id"] == fid for r in read(place, places)):
         raise SystemExit(f"faults: no row {fid} in {place}")
     if kind not in KINDS:
@@ -753,6 +755,8 @@ def add(place: str, n: int, what: str, tile: str | None = None, item: str | None
         doubt: str | None = None) -> dict:
     """forced: a block the walk passed by console (the command), so the walk went on behind it (place-walk, "A block
     on the way"); the row records it."""
+    from tools.game_units import refuse
+    refuse(f"{what} {doubt or ''}", "faults add")    # every distance with its unit, metres matching (tools/game_units.py)
     reach_evidence_needed(what, check, route_evidence)
     topics_needed(what, check, topics)
     doubt = doubt_needed(doubt, "fault") if n is not None else doubt
@@ -879,6 +883,8 @@ def note(place: str, fid: str, text: str, places: Path = PLACES) -> dict:
     added after any earlier note; it changes no state and is no event of the log."""
     if not text.strip():
         raise SystemExit("faults: note needs --text")
+    from tools.game_units import refuse
+    refuse(text, "faults note")
     rows = read(place, places)
     row = next((r for r in rows if r["id"] == fid), None)
     if row is None:

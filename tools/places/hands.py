@@ -12,6 +12,7 @@ import copy
 import json
 from pathlib import Path
 from tools.places.edits import expand
+from tools.game_units import say
 
 _active: "Guard | None" = None
 SKIP_PARTS = ("edits",)
@@ -316,7 +317,7 @@ def _would(old, new, fields) -> str:
         if a == b:
             continue
         if f == "pos" and isinstance(a, list) and isinstance(b, list) and len(a) == len(b) == 3:
-            said.append(f"moved it {math.dist(a, b):.0f} units (dz {b[2] - a[2]:+.0f})")
+            said.append(f"moved it {say(math.dist(a, b))} (dz {say(b[2] - a[2], signed=True)})")
         elif f == "rot":
             said.append("turned it")
         else:

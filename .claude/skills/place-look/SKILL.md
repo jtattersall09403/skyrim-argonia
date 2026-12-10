@@ -11,7 +11,8 @@ tool is `python -m tools.places look <place> <verb> [args]`; its contract is `do
 ## Which verb
 
 - **Measure for truth, look for judgement.** Whether a piece is held up, buried or floating is a number: `probe`.
-  Whether a place reads well, a street is open or a group of huts looks right is a picture.
+  Whether a place reads well, a street is open or a group of huts looks right is a picture. A measure is in game
+  units and is written down with its metres ([place-system](../place-system/SKILL.md), The working method).
 - **Name what to look at; the tool places the camera**: a structure (`b04`), a piece id or its last characters, a
   door by its room, a person, a quest spot id, a unit (`house.SeekhatEldersHut`, `dock.03`), or `x,y`.
 - **A source place by itself**: `look --source <source_id> <verb> [--ring <m>] [--centre x,y]` (overview, at,

@@ -28,6 +28,7 @@ import re
 import subprocess
 from datetime import datetime
 from pathlib import Path
+from tools.game_units import say
 
 REPO = Path(__file__).resolve().parents[2]
 ORIGINS = ("regression", "missed", "new-scope")
@@ -296,7 +297,7 @@ def propose(place: str, row: dict, rows: list[dict], places: Path, stills: Path,
             continue
         ds = [d for d in (in_view(spot, p, row.get("tile")) for p in c["pos"]) if d is not None]
         if ds:
-            hits.append((min(ds), c, f"{min(ds) / 70:.0f} m ahead, in view"))
+            hits.append((min(ds), c, f"{say(min(ds))} ahead, in view"))
     hits.sort(key=lambda h: h[0])
     for d, c, why in hits[:8]:
         cures = f", its commit cures {'/'.join(c['cures'])}" if c["cures"] else ""
@@ -309,10 +310,10 @@ def propose(place: str, row: dict, rows: list[dict], places: Path, stills: Path,
     if prevs:
         n0, d0 = prevs[0]
         listed = [f"{r['id']} {r['what'][:50]}" for r in rows if r.get("name") == n0]
-        ev.append(f"the previous walk has still {n0} {d0 / 70:.0f} m away, same heading; its rows: {'; '.join(listed) or 'none'}")
+        ev.append(f"the previous walk has still {n0} {say(d0)} away, same heading; its rows: {'; '.join(listed) or 'none'}")
         ev += [f"  inspector: {x}" for x in inspector_lines(n0, tables)[:4]]
     else:
-        ev.append(f"the previous walk has no still from this spot (within {NEAR_STILL / 70:.0f} m and {HEADING_TOL:.0f} degrees)")
+        ev.append(f"the previous walk has no still from this spot (within {say(NEAR_STILL)} and {HEADING_TOL:.0f} degrees)")
     if news:
         out = {"origin": "new-scope", "commit": None, "cures": None}
     elif hits:

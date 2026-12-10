@@ -38,6 +38,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from tools.game_units import say
 
 CALIBRATION = Path(__file__).with_name("footing_calibration.json")
 DOOR_SIDES = (-48.0, -24.0, 0.0, 24.0, 48.0)   # across a door's sill line: where the ground touching it is read
@@ -292,9 +293,9 @@ def door_threshold(p: dict, ground, floor_at=None) -> dict | None:
 def line(r: dict) -> str:
     where = f"at {r['at'][0]},{r['at'][1]}"
     if r["fault"] == "floats":
-        return (f"{r['id']}: floats: a foot of its mesh {r['by']:.0f} units ({r['by'] / 70:.1f} m) over the ground "
+        return (f"{r['id']}: floats: a foot of its mesh {say(r['by'])} over the ground "
                 f"{where}, nothing under it ({r['feet']} foot/feet; {r.get('model')})")
-    return (f"{r['id']}: door sunk: the ground {r['by']:.0f} units ({r['by'] / 70:.1f} m) over its sill {where} "
+    return (f"{r['id']}: door sunk: the ground {say(r['by'])} over its sill {where} "
             f"({r.get('model')})")
 
 

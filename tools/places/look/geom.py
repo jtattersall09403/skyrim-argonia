@@ -30,6 +30,7 @@ from tools.places.classify import (HANG_WORDS, HULL_WORDS, PART_WORDS, WALL_WORD
                                    STRUCTURAL_KINDS as STRUCTURAL, NO_SOLID_KINDS as NO_SOLID)  # noqa: F401  STRUCTURAL: scene.py
 from tools.places import shape  # noqa: E402  every geometric number comes from the piece's mesh
 from tools.places.classify import effect as _effect, hanging as _hanging, kind_of as _kind_of  # noqa: E402
+from tools.game_units import say
 GAME_MASTERS = ("skyrim.esm:", "update.esm:", "dawnguard.esm:", "hearthfires.esm:", "dragonborn.esm:")
 REACH = 160.0               # a supporter's top may rise this far past what rests on it (a post through a deck)
 
@@ -604,7 +605,7 @@ def faults(pieces: list[dict], ground, world=()) -> list[dict]:
         if sunk:
             out.append({"id": p["id"], "fault": "buried", "edid": p.get("edid"), "cluster": p.get("cluster"),
                         "over": g["over"], "z": g["low"],
-                        "why": f"its top is {g['gmin'] - top:.0f} units under the lowest ground under it: nobody can see it"})
+                        "why": f"its top is {say(g['gmin'] - top)} under the lowest ground under it: nobody can see it"})
             continue
         def end_held(e):
             r = end_report(e, ground, allp, p["id"], boxes)
@@ -616,7 +617,7 @@ def faults(pieces: list[dict], ground, world=()) -> list[dict]:
             sup = [i for i in g["on"]]
             out.append({"id": p["id"], "fault": "floats", "edid": p.get("edid"), "cluster": p.get("cluster"),
                         "over": g["over"], "z": g["low"], "on": sup[:4],
-                        "why": f"its lowest point is {g['over']:.0f} units ({g['over'] / UNITS_PER_M:.1f} m) over the ground"
+                        "why": f"its lowest point is {say(g['over'])} over the ground"
                         + (f", resting only on {len(sup)} piece(s) that do not reach the ground themselves" if sup else " with nothing under it")})
         if is_span(p):
             for e in end_lines(p):

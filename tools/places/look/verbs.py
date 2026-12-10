@@ -15,6 +15,7 @@ import numpy as np
 from tools.places.look import canopy, capture, draw, framing, geom, hands, room
 from tools.places import xform
 from tools.places.look.scene import LOOK_OUT
+from tools.game_units import say
 
 VIEWS = ("at", "orbit", "walk", "section", "overview", "along", "strip")
 PACE = 160.0   # a walk in a room ends this far short of its end, so its last frame shows where it arrived
@@ -548,7 +549,7 @@ def view(d, place, strokes, verb, args, keep=False, cam=None, space="exterior") 
         img, r = shot(cam)
         timing |= {"shot_ms": r["ms"], "draw_ms": r["draw_ms"]}
         if not plain:
-            img = draw.annotate_section(img, cam, sc, prof, crossed, faults, title + f" (slab {slab:.0f} u each side, looking {_facing(cam)})")
+            img = draw.annotate_section(img, cam, sc, prof, crossed, faults, title + f" (slab {say(slab)} each side, looking {_facing(cam)})")
         res = {"cam": cam, "img": img}
         if not keep:
             res = {"png": _save(img, _out(place, "section"), cam), "line": [A, B], "crossed": crossed}

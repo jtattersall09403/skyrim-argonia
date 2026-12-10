@@ -149,6 +149,14 @@ from the thing in front of it and devises its own checks.
 - Something that can vary (an event, a spawn, a line a person picks, a script that runs late while the game's
   scripts are backed up): tried again, and five times before it is called "never".
 - The hour and the person's schedule; the weather; a fresh game against a saved one.
+- A distance: the game and the tools give game units, written with their metres as the tool prints them, never
+  converted by eye ([place-system](../place-system/SKILL.md), The working method); a distance far larger or smaller
+  than the stills show is a misread unit until a tool's figure says otherwise.
+- An absence read from a list: a list holds only what it was made to hold. The game's loaded-actor list has no
+  critters made by spawners (bees, dragonflies, torchbugs and the like are activators that make their insects near
+  the player, by hour and weather), and a place's own critters and animals are rows of the place, not of the
+  ecology's tables. "Nothing here" of small life is judged by eye at the place's spawner spots and its own rows
+  (`wildlife <place>` reads both), in the hours and weather they fly, never from the actor list or the ecology alone.
 
 A fault seen only from a stand no player reaches is no fault: the row is closed `not-a-fault` with the stand's
 measurement. Three tools back the walker's doubt, never in its place: `walklist seen|reopen` refuses a still whose

@@ -10,6 +10,7 @@ import base64
 import re
 
 import numpy as np
+from tools.game_units import say
 
 NOTHING, LAND, WATER, OTHER, HELPER = 0, 1, 2, 3, 4
 # Every judgement's threshold, in one place (docs/design/agent-view.md, What a capture guarantees; proved by
@@ -124,7 +125,7 @@ def camera_inside(pos, pieces: list[dict], ground_z: float | None, room: bool = 
     under it and every building of its cluster, as a ship's hull, masts and rigging) is its floor, never a piece it
     is inside."""
     if ground_z is not None and pos[2] < ground_z - 2 and not room:
-        return f"the camera is under the ground ({ground_z - pos[2]:.0f} u under it)"
+        return f"the camera is under the ground ({say(ground_z - pos[2])} under it)"
     for p in pieces:
         if p.get("kind") not in SOLID_KINDS or helper_kind(p) or not p.get("model"):
             continue
@@ -358,9 +359,9 @@ def score(ids: np.ndarray, table: list, id0: int, subject: set[str], wide: dict 
             rid, c = max(close, key=lambda kv: kv[1])
             what = (names.get(rid) or {}).get('edid') or rid
             if mid.get(rid, 0) / nm > NEAR_SHARE:
-                why.append(f"{what} lies {near[rid]:.0f} u from the lens and covers {mid[rid] / nm:.0%} of the frame's centre")
+                why.append(f"{what} lies {say(near[rid])} from the lens and covers {mid[rid] / nm:.0%} of the frame's centre")
             else:
-                why.append(f"{what} lies {near[rid]:.0f} u from the lens and covers {c / n:.0%} of it")
+                why.append(f"{what} lies {say(near[rid])} from the lens and covers {c / n:.0%} of it")
     if subject and total and subj / n < MIN_FILL and occ and occ[0][1] > subj:
         o = res["occluders"][0]
         why.append(f"the subject fills {subj / n:.1%} of the frame and {o['edid'] or o['piece']} fills more ({o['share']:.0%})")

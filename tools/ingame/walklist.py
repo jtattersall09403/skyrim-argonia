@@ -503,6 +503,8 @@ def judge(card: str, verdict: str, still: str, what: str = "", also: list | None
         raise SystemExit("walklist: a step is judged seen, reopen or skip (not judgeable here, with --what why)")
     if verdict != "seen" and not what:
         raise SystemExit(f"walklist: {verdict} needs --what (what the still shows, or why it cannot be judged)")
+    from tools.game_units import refuse
+    refuse(f"{what} {doubt or ''}", "walklist")   # every distance with its unit, metres matching (tools/game_units.py)
     if verdict in ("seen", "reopen"):   # the walker's doubt of its own look, worked through (place-walk, "Before a verdict")
         from tools.ingame import faults as F
         doubt = F.doubt_needed(doubt, verdict)

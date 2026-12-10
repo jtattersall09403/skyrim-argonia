@@ -123,7 +123,8 @@ window reaches the world only in the cells a `flora_patches.jsonl` row names.
 
 A threshold, a profile or a limit comes from a measurement of Skyrim's own data (decision 0034), taken before the
 rule is written and kept with its number in `docs/research/` or `docs/design/`. A rule with no measurement behind
-it is not ready to build.
+it is not ready to build. Every distance and height in it, and in any finding or report, is in game units with
+its metres beside it ([place-system](../place-system/SKILL.md), The working method).
 
 - The reference ground is `out/newworld/terrain_ref/tamriel_h.npy`; `python3 -m tools.newworld.terrain_quality`
   and `python3 -m tools.newworld.terrain_character` measure Skyrim beside ours.

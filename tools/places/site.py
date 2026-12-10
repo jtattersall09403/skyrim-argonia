@@ -27,6 +27,7 @@ import json
 import math
 import sys
 from pathlib import Path
+from tools.game_units import say
 
 REPO = Path(__file__).resolve().parents[2]
 DB = REPO / "newworld" / "story" / "data" / "db"
@@ -80,12 +81,12 @@ def judge(me: dict, x: float, y: float, r: float, *, table: dict, navm: set | No
         near.append((d, p))
         keep = r + float(p.get("footprint_radius_m") or 40) * UNITS_PER_M + PLACE_GAP
         if d < keep:
-            faults.append(f"places: {p['id']} is {d:.0f} units ({d / UNITS_PER_M:.0f} m) away; keep {keep:.0f}")
+            faults.append(f"places: {p['id']} is {say(d)} away; keep {say(keep)}")
     near.sort(key=lambda q: q[0])
-    notes.append("places: nearest " + ", ".join(f"{p['id']} {d:.0f} u ({d / UNITS_PER_M:.0f} m)" for d, p in near[:3]))
+    notes.append("places: nearest " + ", ".join(f"{p['id']} {say(d)}" for d, p in near[:3]))
     best = min((seg_dist(x, y, a[0], a[1], b[0], b[1]) for line in roads for a, b in zip(line, line[1:])), default=None)
     if best is not None:
-        notes.append(f"road: the nearest {best:.0f} units ({best / UNITS_PER_M:.0f} m) from the centre"
+        notes.append(f"road: the nearest {say(best)} from the centre"
                      + (", crossing the footprint" if best <= r else ""))
     # ground samples every 128 units over the disc
     pts = [(x + i * 128.0, y + j * 128.0) for i in range(-int(r // 128), int(r // 128) + 1)
@@ -106,7 +107,7 @@ def judge(me: dict, x: float, y: float, r: float, *, table: dict, navm: set | No
                 break
     share = steep / max(1, len(hs))
     rel = max(hs.values()) - min(hs.values()) if hs else 0.0
-    notes.append(f"slope: relief {rel:.0f} units, {share:.0%} of the ground steeper than {STEEP_DEG:.0f} degrees")
+    notes.append(f"slope: relief {say(rel)}, {share:.0%} of the ground steeper than {STEEP_DEG:.0f} degrees")
     if share > STEEP_SHARE:
         faults.append(f"slope: {share:.0%} of the footprint is steeper than {STEEP_DEG:.0f} degrees")
     kinds: dict[str, int] = {}
@@ -120,7 +121,7 @@ def judge(me: dict, x: float, y: float, r: float, *, table: dict, navm: set | No
         if not e.get("hostile") or d > r + CREATURE_REACH or any(math.hypot(e["x"] - cx, e["y"] - cy) < 64
                                                                  for cx, cy in cleared):
             continue
-        what = f"hostile {e.get('kind') or e.get('actor')} {d:.0f} units from the centre at {e['x']:.0f},{e['y']:.0f}"
+        what = f"hostile {e.get('kind') or e.get('actor')} {say(d)} from the centre at {e['x']:.0f},{e['y']:.0f}"
         if d <= r + PLACE_GAP:
             faults.append(f"creatures: {what}, in the place (clear it in clear.jsonl, or site the place away)")
         else:

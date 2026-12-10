@@ -19,6 +19,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from tools.game_units import say
 
 STEP_RUN = 64.0   # the rise of a step is read over this much plan distance
 # a way counts only where a person fits: the walking collision of Skyrim's human skeleton is a capsule of radius 20.0
@@ -216,7 +217,7 @@ def answer(ctx: dict, frm: str, to: str, space: str = "exterior") -> tuple[int, 
     r = solve(ctx["navs"], pairs, ta, tb, pa, pb)
     if r["yes"]:
         rise, run = r["steep"]
-        text = f"yes {r['length']:.0f} units over {r['tris']} triangles, steepest step {rise:.0f} up in {run:.0f} units"
+        text = f"yes {say(r['length'])} over {r['tris']} triangles, steepest step {say(rise)} up in {say(run)}"
         wide = edge_widths(ctx["navs"])
         w, at = min((wide[(p, q)] for p, q in zip(r["path"], r["path"][1:]) if (p, q) in wide),
                     key=lambda x: x[0], default=(math.inf, pa))
@@ -227,7 +228,7 @@ def answer(ctx: dict, frm: str, to: str, space: str = "exterior") -> tuple[int, 
     cen = r["centres"]
     best = min(r["island"], key=lambda t: float(np.linalg.norm(cen[t] - np.asarray(pb))))
     d = float(np.linalg.norm(cen[best] - np.asarray(pb)))
-    return 1, (f"no: A is on an island of {len(r['island'])} triangles; the nearest it comes to B is {d:.0f} units off, "
+    return 1, (f"no: A is on an island of {len(r['island'])} triangles; the nearest it comes to B is {say(d)} off, "
                f"at {[round(float(x)) for x in cen[best]]}")
 
 

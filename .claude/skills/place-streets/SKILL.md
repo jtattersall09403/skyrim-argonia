@@ -263,7 +263,8 @@ What a hand must keep true for it:
 After the build: `look <place> probe --mesh` (islands, doors and street points off the main network, by the build
 check's own rule), `look <place> probe --mesh <a> <b>` (why two points do not join: the height step, the missing
 strip, the pieces there), any view with `--mesh`, `look <place> playwalk`. `units <place> --joints` names every span
-end that does not meet.
+end that does not meet. Their distances are game units, written with their metres
+([place-system](../place-system/SKILL.md), The working method).
 
 ## A failed check
 

@@ -31,6 +31,7 @@ import numpy as np
 
 from tools.places import build as B
 from tools.places.people import TRAVEL_STOP
+from tools.game_units import say
 
 SEAT_TOL = 8.0  # units: one VHGT step
 REPORT_MAX = 2000  # a check's findings kept in the shard's report: every one a fixer needs, not the first fifty
@@ -2204,7 +2205,7 @@ def check_jail(ctx) -> list[str]:
         if bed is None:
             bad.append(f"the Owing's mat {jail.get('bed')}: not a ref of ours in the plugin")
         elif math.dist(bed["pos"], inner["pos"]) > 256:
-            bad.append(f"the Owing's mat stands {math.dist(bed['pos'], inner['pos']):.0f} units from the work spot")
+            bad.append(f"the Owing's mat stands {say(math.dist(bed['pos'], inner['pos']))} from the work spot")
     for k in ("stolen",) + (() if owing else ("inventory",)):
         c = m["refs"].get(jail[k])
         if c is None:
@@ -2546,7 +2547,7 @@ def _parity_reverse(ctx, rows: dict, place: dict, every: dict) -> list[str]:
         drot = max(abs(math.remainder(a - b, 2 * math.pi)) for a, b in zip(rot, r.get("rot") or [0, 0, 0]))
         dsc = abs(float(p.get("scale") or 1.0) - float(r.get("scale") or 1.0))
         if d > 2.0 or drot > 0.01 or dsc > 0.01:
-            bad.append(f"{row.get('id')}: built {d:.0f} units, {math.degrees(drot):.1f} degrees or {dsc:.2f} in scale "
+            bad.append(f"{row.get('id')}: built {say(d)}, {math.degrees(drot):.1f} degrees or {dsc:.2f} in scale "
                        f"from where the studio draws it")
     return bad
 
@@ -2593,13 +2594,13 @@ def _parity_footing(ctx, built: dict, rows: dict) -> list[str]:
                 and r.get("base_type") not in ("LIGH",):
             over = _lowest_over(pieces[r["fk"]], g)
             if over is not None and over > FREE_TOL and not _rests(pieces[r["fk"]], pieces, r["fk"]):
-                bad.append(f"{row['id']}: seat free, its mesh's lowest foot {over:+.0f} units over the ground "
+                bad.append(f"{row['id']}: seat free, its mesh's lowest foot {say(over, signed=True)} over the ground "
                            f"with nothing under it")
         if r.get("base_type") == "DOOR" and not row.get("src") and not is_marker(r) and (r.get("door") or is_load_door(r)):
             big = [o for o in solids if o is not r and o.get("base_type") == "STAT"
                    and max(o["bounds"][3] - o["bounds"][0], o["bounds"][4] - o["bounds"][1]) * float(o.get("scale") or 1) >= 256]
             if not any(obb_contains(o, (x, y), pad=DOOR_REACH, z=False) for o in big):
-                bad.append(f"{row['id']}: an added door more than {DOOR_REACH:.0f} units from any building")
+                bad.append(f"{row['id']}: an added door more than {say(DOOR_REACH)} from any building")
     return bad
 
 

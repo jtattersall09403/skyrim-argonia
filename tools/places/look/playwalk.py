@@ -76,6 +76,7 @@ FURNITURE_RE = re.compile(r"bed|chair|bench|stool|table|throne|workbench|chest|b
                           r"enchant|cookingpot|spit|sitmarker|sleep", re.I)
 STALL_RE = re.compile(r"stall|market|merchant", re.I)
 from tools.places.classify import HULL_WORDS  # noqa: E402  the one classifier's list of ship and boat words
+from tools.game_units import say
 HIST_RE = re.compile(r"histtree|^hist\d", re.I)    # the Hist itself (its roots and glands are its dressing)
 
 
@@ -241,10 +242,10 @@ def plan_route(M, name: str, a: dict, b: dict) -> dict:
     ta, pa, offa = snap(M, a["pos"])
     tb, pb, offb = snap(M, b["pos"])
     if ta < 0:
-        return r | {"broken": {"why": f"{a['name']} is off the walkable mesh by {offa:.0f} u"}, "way": [], "tris": []}
+        return r | {"broken": {"why": f"{a['name']} is off the walkable mesh by {say(offa)}"}, "way": [], "tris": []}
     end, endp = tb, pb
     if tb < 0:
-        r["broken"] = {"why": f"{b['name']} is off the walkable mesh by {offb:.0f} u: walked to the nearest spot"}
+        r["broken"] = {"why": f"{b['name']} is off the walkable mesh by {say(offb)}: walked to the nearest spot"}
         d = np.hypot(M.C[:, 0] - b["pos"][0], M.C[:, 1] - b["pos"][1])
         d = np.where(M.lab == M.lab[ta], d, np.inf)
         end = int(np.argmin(d))
@@ -510,15 +511,15 @@ def classify(look: str, what: str, ev: dict, inside: bool = False) -> dict:
     if nr and nr.get("share", 0) > LENS and nr.get("dist", 1e9) < NEAR_LENS:
         # at a doorway the door itself filling the view ahead is the door one walked to, never a wall
         if "doorway" in what and look == "ahead" and nr.get("kind") in ("building", "static"):
-            return {"verdict": "failed", "fault": "place", "why": f"the door opens onto a wall: {nr.get('edid')} fills {nr['share']:.0%} of the view {nr['dist']:.0f} u ahead"}
+            return {"verdict": "failed", "fault": "place", "why": f"the door opens onto a wall: {nr.get('edid')} fills {nr['share']:.0%} of the view {say(nr['dist'])} ahead"}
         if nr.get("kind") == "building" and nr.get("top_over_eye") is not None and nr["top_over_eye"] < EAVES_OVER_EYE:
             return {"verdict": "failed", "fault": "place", "why": f"the top of {nr.get('edid')} is {nr['top_over_eye']} u over the eye, "
-                                                                  f"{nr['dist']:.0f} u off the way: a house sunk to its eaves?"}
+                                                                  f"{say(nr['dist'])} off the way: a house sunk to its eaves?"}
         if inside and nr.get("kind") in ("building", "static"):
             # in a room a look that meets the room's own wall close by (a side look in a hall, a dead end) saw the
             # wall: that is what is there, neither a failed capture nor a fault
-            return {"verdict": "wall", "fault": None, "why": f"{nr.get('edid')} is the wall {nr['dist']:.0f} u away"}
-        return {"verdict": "failed", "fault": "capture", "why": f"{nr.get('edid')} ({nr.get('kind')}) fills {nr['share']:.0%} of the lens {nr['dist']:.0f} u away"}
+            return {"verdict": "wall", "fault": None, "why": f"{nr.get('edid')} is the wall {say(nr['dist'])} away"}
+        return {"verdict": "failed", "fault": "capture", "why": f"{nr.get('edid')} ({nr.get('kind')}) fills {nr['share']:.0%} of the lens {say(nr['dist'])} away"}
     if look == "down" and "bridge middle" in what and ev.get("floor_below", 1.0) < 0.25:
         return {"verdict": "failed", "fault": "place", "why": "no floor under the bridge's middle: looking down shows the ground or water, not boards"}
     if inside and ev.get("void", 0) > 0.01:
@@ -1165,7 +1166,7 @@ def plan_lines(routes: list[dict], stale: dict | None) -> list[str]:
     for r in routes:
         n = len(r["stations"])
         new = sum("seen" not in s for s in r["stations"])
-        line = f"{r['name']}: {r.get('length', 0):.0f} u, {n} stations ({new} new)"
+        line = f"{r['name']}: {say(r.get('length', 0))}, {n} stations ({new} new)"
         if r.get("stops"):
             line += f", {len(r['stops'])} stops: " + ", ".join(r["stops"])
         if r.get("same_as"):
@@ -1466,7 +1467,7 @@ def _judge(sc, c, rr, by_id, lk, st, inside, ins, all_in):
 
 
 def table_text(r: dict, rows: list[dict], stale: bool) -> str:
-    head = [f"route {r['name']}: {r['from']} to {r['to']}, {r.get('length', 0):.0f} u" + ("  STALE MESH" if stale else "")]
+    head = [f"route {r['name']}: {r['from']} to {r['to']}, {say(r.get('length', 0))}" + ("  STALE MESH" if stale else "")]
     if r.get("broken"):
         head.append(f"CANNOT BE WALKED TO: {r['broken']['why']}")
     out = head + ["station  walked  heading  what  look  capture  fills (three biggest)  file"]

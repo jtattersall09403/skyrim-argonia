@@ -1415,6 +1415,9 @@ def main(argv=None) -> int:
         append(w, {"kind": "checking", "cards": a.cards})
         board_poke(f"walk {w} checking")
     elif a.cmd in ("note", "move"):
+        if a.cmd == "note":
+            from tools.game_units import refuse
+            refuse(a.text, "walkfilm note")   # a caption the owner reads: every distance with its unit and metres
         w = running()
         if not w:
             if a.cmd == "move":
@@ -1443,6 +1446,9 @@ def main(argv=None) -> int:
                                  f"({hit[0].get('text') or hit[0].get('card')}); it stays in the film")
             append(w, {"kind": "cut-out", "edge": "end"})
     elif a.cmd in ("fault", "forced", "end"):
+        if a.cmd == "fault":
+            from tools.game_units import refuse
+            refuse(a.text, "walkfilm fault")
         w = running()
         if not w:
             raise SystemExit("walkfilm: no walk is recording")

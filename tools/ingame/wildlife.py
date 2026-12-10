@@ -30,11 +30,12 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from tools.game_units import UNITS_PER_M, say  # Bethesda's scale, 70 units a metre
+
 REPO = Path(__file__).resolve().parents[2]
 PLACES = REPO / "newworld" / "places"
 ECOLOGY = REPO / "out" / "newworld" / "plugin" / "ecology"
 HAND = Path(__file__).with_name("hand.sh")
-UNITS_PER_M = 1 / 0.01428   # 70 units = 1 m (Skyrim's measure)
 COUNTRY_M = 600.0           # the place's country: within this of its arrival
 FLEE_M = 5.0                # a fleeing animal opens the distance by this much between two readings
 
@@ -132,7 +133,7 @@ def judge(states: list[dict], actors: dict, critters: dict, range_m: float, at_l
             continue
         how = behaviour([b.get(f) for b in by_fid], me)
         lines.append(f"  loaded {t.get('name') or '?'} {t['id']} race {t.get('race') or '?'} at "
-                     f"{math.dist(t['pos'][:2], me[0][:2]) / UNITS_PER_M:.0f} m, aggression {t.get('aggression', '?')}"
+                     f"{say(math.dist(t['pos'][:2], me[0][:2]))}, aggression {t.get('aggression', '?')}"
                      f"{', ' + actors[f]['kind'] + ' of the build' if f in actors else ''}: read {how}")
     dead = [p for p in states[0].get("people") or [] if p.get("dead") and math.dist(p["pos"][:2], me[0][:2]) <= reach]
     by_race = Counter(p.get("race") or p.get("name") or "?" for p in dead)

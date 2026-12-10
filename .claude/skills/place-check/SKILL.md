@@ -175,7 +175,8 @@ Every accepted finding is recorded only through `python -m tools.places accept`,
 Whether a reach failure is real is read from `python -m tools.places reach` and the island report, never from a walk in the game (`place-walk`, "Reaching a thing").
 
 Each failure's full list is in `out/places/shards/<place_id>/check_failures/<check>.txt`; `check <place_id> --reach
-[person]` says what is cut off from what. Mend it at its cause, by the skill that owns it:
+[person]` says what is cut off from what. Its distances are game units, written down with their metres
+([place-system](../place-system/SKILL.md), The working method). Mend it at its cause, by the skill that owns it:
 
 | Failure | Skill |
 |---|---|

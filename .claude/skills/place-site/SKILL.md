@@ -92,7 +92,8 @@ what hangs on it, named by the place's own room its door leads to (`house.Seekha
 rack, a stall); a Hist with its roots, glands and crown (`hist.01`). Trees, rocks and roots belong to the ground.
 The units table measures each on our ground (standing level against the ground under it, each foot against its leg,
 each door sill, each join) and flags each fault by name; `units <place_id> --joints` lists every stair, ramp, bridge
-and walkway end against what it meets.
+and walkway end against what it meets. Every height and distance it gives is in game units, written down with its
+metres ([place-system](../place-system/SKILL.md), The working method).
 
 - **Every leg on the ground, every door clear of it**: one measure seats every structure, carried or ours, alone or
   one piece of a unit, whatever its seat rule (`free` too): `python -m tools.places footing <place>` reads each
