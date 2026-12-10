@@ -1,5 +1,6 @@
 """The projection's calibration on synthetic estimate sequences, and its ledger readers on small fixtures."""
 import json
+import time
 import os
 import sys
 from pathlib import Path
@@ -564,3 +565,20 @@ def test_an_items_fix_marked_after_its_rows_were_opened_moves_it_to_waiting(monk
     assert cards["item:118.31"]["state"] == "queued"
     monkeypatch.setattr(P, "commit_time", lambda sha: NOW - 900)   # a fix before its rows were opened is no fix of them
     assert {c["id"]: c for c in P.board(NOW, rows, items, [], [])}["item:118.31"]["state"] != "queued"
+
+
+def test_an_item_the_walk_reopened_after_its_fix_counts_as_being_fixed(monkeypatch, tmp_path):
+    """2026-12-10: item:118.8 and item:118.43 read "being looked at in the game" though the walk had reopened both and
+    their fixes were in hand; still to fix read 1 with five things being fixed."""
+    j = tmp_path / "judged.jsonl"
+    at = lambda s: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - s))   # noqa: E731
+    j.write_text(json.dumps({"at": at(200), "card": "item:118.8", "verdict": "reopen", "what": "one way in of nine"}) + "\n")
+    v = P.walk_verdicts(j)
+    items = [{"k": 8, "item": "no wildlife", "added": NOW - 900, "done": None, "state": "doing", "commit": "abc1234",
+              "category": "place", "verdicts": v[8]}]
+    monkeypatch.setattr(P, "commit_time", lambda sha: NOW - 500)   # the fix before the reopening
+    marks = [{"item": "item:118.8", "state": "start", "by": "the wildlife agent", "evidence": "x", "at": at(100)}]
+    card = {c["id"]: c for c in P.board(NOW, [], items, [], marks)}["item:118.8"]
+    assert card["state"] == "doing" and card["reopened"]
+    monkeypatch.setattr(P, "commit_time", lambda sha: NOW - 50)    # a new fix after it: waits for its walk again
+    assert {c["id"]: c for c in P.board(NOW, [], items, [], marks)}["item:118.8"]["state"] == "queued"

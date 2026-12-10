@@ -45,6 +45,8 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
+import re
 import sys
 from pathlib import Path
 
@@ -193,6 +195,15 @@ def mark_deployed(commit: str, repo: Path = P.ROOT) -> tuple[list[str], list[str
 def reopen(item: str, why: str, redo: bool = False, repo: Path = P.ROOT) -> list[str]:
     """A cure that failed in game is the same work as before: its item's `seen` step opens again (and `landed` and
     `deployed` too with redo, when the cure must be made again), never a new item. `item` is ask:<slug> or a step id."""
+    if re.fullmatch(r"item:\d+\.\d+", item):
+        # an owner item has no steps of its own: its reopening is the walk's verdict on it, which the board reads
+        # (projection.walk_verdicts) as being fixed again until a fix lands after it
+        f = Path(os.environ.get("WALK_JUDGED", Path.home() / ".argonia" / "state" / "walklist-judged.jsonl"))
+        f.parent.mkdir(parents=True, exist_ok=True)
+        with f.open("a") as h:
+            h.write(json.dumps({"at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "card": item,
+                                "verdict": "reopen", "evidence": "work_status reopen", "what": why}) + "\n")
+        return [item]
     ids = {i["id"] for i in P.load_pile(repo)["items"]}
     base = item.rsplit(":", 1)[0] if item.rsplit(":", 1)[-1] in P.ASK_STEPS else item
     steps = ["seen"] + (["landed", "deployed"] if redo else [])

@@ -94,3 +94,14 @@ def test_start_takes_a_card_of_the_board_with_who_has_it(tmp_path, monkeypatch):
         W.mark("fault:pl:F999", "start", "", tmp_path, by="x")
     with pytest.raises(SystemExit):
         W.mark("ask:homes", "start", "", tmp_path)
+
+
+def test_an_owner_item_reopened_by_hand_is_a_walk_reopening(tmp_path, monkeypatch):
+    """2026-12-10: `reopen item:118.8` said "no step to open again", so a reopened item stayed "being looked at"."""
+    import json as _j
+    import work_status as W
+    j = tmp_path / "judged.jsonl"
+    monkeypatch.setenv("WALK_JUDGED", str(j))
+    assert W.reopen("item:118.8", "one way in of nine") == ["item:118.8"]
+    row = _j.loads(j.read_text())
+    assert row["card"] == "item:118.8" and row["verdict"] == "reopen"

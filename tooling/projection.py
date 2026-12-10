@@ -212,7 +212,35 @@ def load_items(repo: Path) -> list[dict]:
                 it["done"] = None
             if r.get("state") in ("merged", "dropped"):   # counted as the item it joined, or no longer work
                 items.pop(r["k"], None)
+    for k, got in walk_verdicts().items():   # the walk's verdicts on each item (walklist seen|reopen)
+        if k in items:
+            items[k]["verdicts"] = got
     return sorted(items.values(), key=lambda i: i["k"])
+
+
+JUDGED = Path(os.environ.get("WALK_JUDGED", Path.home() / ".argonia" / "state" / "walklist-judged.jsonl"))
+
+
+def walk_verdicts(path: Path | None = None) -> dict[int, list[tuple[float, str, str]]]:
+    """{item k: [(time, seen|reopen, what)]} of #ISSUE's items as the walk judged them (tools/ingame/walklist.py)."""
+    f = path or JUDGED
+    out: dict[int, list] = {}
+    for raw in f.read_text().splitlines() if f.exists() else []:
+        try:
+            r = json.loads(raw)
+        except ValueError:
+            continue
+        m = re.fullmatch(rf"item:{ISSUE}\.(\d+)", r.get("card", ""))
+        if m and r.get("verdict") in ("seen", "reopen") and r.get("at"):
+            out.setdefault(int(m.group(1)), []).append((ts(r["at"]), r["verdict"], r.get("what") or ""))
+    return out
+
+
+def walk_reopened(i: dict, t: float) -> tuple[float, str]:
+    """(time, what) of the walk's last verdict on the item at t when it was a reopening, else (0, "")."""
+    v = [x for x in i.get("verdicts", []) if x[0] <= t]
+    last = max(v, default=None)
+    return (last[0], last[2]) if last and last[1] == "reopen" else (0.0, "")
 
 
 JOB_KINDS = [
@@ -928,6 +956,9 @@ def item_fixed(i: dict, t: float, rows: dict) -> bool:
     if linked and not any(s in OWED for s in linked):
         return any(s in ("cured", "seen") for s in linked)
     fixed_at = commit_time(i.get("commit")) if i.get("commit") and i.get("state") == "doing" else None
+    ro, _ = walk_reopened(i, t)
+    if ro and (fixed_at is None or fixed_at <= ro):   # the walk reopened it after its last fix: being fixed again
+        return False
     if not linked:
         return bool(fixed_at is not None or (i.get("commit") and i.get("state") == "doing"))
     # a fix of the item recorded (its commit, marked when its `Cures:` landed) after its rows were last opened is its fix
@@ -1418,7 +1449,8 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
         # row of the item: faults add --earlier), reopens the item: said so, never "nobody has it yet"
         reopening = [r for r in linked if state_at(r["events"], t) == "reopened"
                      or (state_at(r["events"], t) == "open" and r.get("_parent") and r.get("origin"))]
-        reopened = bool(reopening)
+        ro, ro_what = walk_reopened(i, t)
+        reopened = bool(reopening) or bool(ro)
         title = i["item"]
         if i["done"] and i["done"] <= t:
             card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "done", "done", i["done"])
@@ -1437,7 +1469,7 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
             mk = [r for r in marks if ts(r["at"]) <= t]
             who = taken({cid}, mk, since) or (reopened and taken({cid}, mk, 0.0))   # the lane that last worked it
             why = (f"reopened by {reopening[-1]['place']} {reopening[-1].get('id')}: {short(reopening[-1].get('what', ''), 90)}"
-                   if reopening else "")
+                   if reopening else f"reopened in the game: {short(ro_what, 100)}" if ro else "")
             card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "not started",
                  why or "nobody has it yet", reopened=reopened,
                  who=who and (who.get("by") or who.get("evidence")))

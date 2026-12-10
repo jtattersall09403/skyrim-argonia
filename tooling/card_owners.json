@@ -3,6 +3,8 @@
  {"id": "^talk:", "owner": "the dialogue agent"},
  {"id": "^fault:(?P<place>[^:]+):", "owner": "the {place} place agent"},
  {"id": "^ask:helstrom-", "owner": "the Helstrom place agent"},
+ {"id": "^ask:outpost-|^ask:jal-veesa-|^ask:tribal-camp-", "owner": "the smaller places agent"},
+ {"id": "^ask:arrival-|^ask:.*-door", "owner": "the door agent"},
  {"id": "^ask:", "category": "quest", "owner": "the quest agent"},
  {"id": "^ask:", "category": "dialogue", "owner": "the dialogue agent"},
  {"id": "^ask:", "category": "tools", "owner": "the process lane"},
