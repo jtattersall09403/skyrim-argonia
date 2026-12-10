@@ -1702,6 +1702,30 @@ def vendor_day_problems(dump: dict, npcs: list[dict]) -> list[str]:
     return bad
 
 
+def market_owner_problems(dump: dict) -> list[str]:
+    """A room where two or more vendor factions trade is a market hall: public, and owned by the hall's own faction
+    with every seller in it, as Skyrim's shared halls (the Ragged Flagon, the Bee and Barb), never by one seller's
+    vendor faction, which makes every buyer that seller's guest."""
+    cells = {c["fk"]: c for c in dump.get("cells") or []}
+    vendors = {f["fk"] for f in dump.get("factions") or [] if f.get("vendor")}
+    trading: dict = {}
+    for f in dump.get("factions") or []:
+        cell = ((f.get("plvd") or {}) if f.get("vendor") else {}).get("cell")
+        if cell:
+            trading.setdefault(cell, []).append(f.get("edid"))
+    bad = []
+    for c, v in trading.items():
+        cell = cells.get(c)
+        if len(v) < 2 or not cell:
+            continue
+        if not cell.get("public"):
+            bad.append(f"room {cell.get('space')}: {len(v)} sellers trade here but it is not public: a market hall is public")
+        if cell.get("owner") in vendors:
+            bad.append(f"room {cell.get('space')}: {len(v)} sellers trade here but one seller's vendor faction owns it: a "
+                       f"market hall is owned by the hall's own faction (place-npcs, A shop that works)")
+    return bad
+
+
 def check_services(ctx) -> list[str]:
     bad = service_rows(ctx)
     m = mine(ctx)
@@ -1709,7 +1733,7 @@ def check_services(ctx) -> list[str]:
     classes = {c["fk"]: c for c in ctx["dump"]["classes"]}
     placed_npcs = {a["base"] for a in m["actors"].values()}
     npcs = [n for n in m["npcs"].values() if n["fk"] in placed_npcs]
-    bad += vendor_day_problems(ctx["dump"], npcs)
+    bad += vendor_day_problems(ctx["dump"], npcs) + market_owner_problems(ctx["dump"])
     for g in ctx["gives"]:
         k = g["give_kind_id"]
         if k in NOT_A_PLACE_SERVICE:

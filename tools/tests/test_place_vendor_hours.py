@@ -68,3 +68,17 @@ def test_a_general_goods_vendor_trades_everything_but_its_list():
     assert "empty" in vendor_day_problems(dump, [npc])[0]
     dump["factions"][0]["not_sell_buy"] = True
     assert not vendor_day_problems(dump, [npc])
+
+
+def test_a_market_hall_of_several_sellers_has_no_owner():
+    from tools.places.check import market_owner_problems
+    dump = {"cells": [{"fk": "c", "space": "Cave", "owner": "v1", "public": True}, {"fk": "s", "space": "Shop", "owner": "v3"}],
+            "factions": [{"fk": "v1", "edid": "A", "vendor": True, "plvd": {"cell": "c"}},
+                         {"fk": "v2", "edid": "B", "vendor": True, "plvd": {"cell": "c"}},
+                         {"fk": "v3", "edid": "C", "vendor": True, "plvd": {"cell": "s"}}]}
+    bad = market_owner_problems(dump)
+    assert len(bad) == 1 and "Cave" in bad[0]
+    dump["cells"][0]["owner"] = "hall"   # the hall's own faction
+    assert not market_owner_problems(dump)
+    dump["cells"][0]["public"] = False
+    assert "not public" in market_owner_problems(dump)[0]

@@ -340,7 +340,7 @@ def test_a_market_hall_of_several_households_is_public():
     folk = PEOPLE + [{"id": "p.m", "role": "resident", "home": "HouseA", "work": {"space": "Store"},
                       "services": [{"kind": "trader-blacksmith"}]}]
     rooms = doors.kinds(folk, HOUSEHOLDS, PERSONS | {"p.m": {"household_id": "h.a", "wealth": "W2"}})
-    assert rooms["Store"]["kind"] == "public" and doors.level(rooms["Store"]) is None
+    assert rooms["Store"]["kind"] == "public" and doors.level(rooms["Store"]) is None and rooms["Store"]["market"]
     assert doors.kinds(PEOPLE, HOUSEHOLDS, PERSONS)["Store"]["kind"] == "shop"   # one household's shop stays locked
 
 

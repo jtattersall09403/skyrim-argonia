@@ -60,6 +60,7 @@ def kinds(people: list[dict], households: dict[str, dict], persons: dict[str, di
                    and (r.get("role") in TRADERS or any(str(sv.get("kind", "")).startswith("trader") for sv in r.get("services") or []))}
         if room.get("kind") == "shop" and len(sellers) >= 2:
             room["kind"] = "public"
+            room["market"] = True   # the hall's own faction owns it, every seller in it; each owns their stall's goods
     for r in people:   # a shop's key is with every person who works it (Skyrim's), its trader's hands as well as its own
         room = out.get((r.get("work") or {}).get("space") or "")
         if room and room["kind"] == "shop" and r.get("role") != "guard" and r["id"] not in room["holders"]:

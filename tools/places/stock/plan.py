@@ -448,6 +448,18 @@ def lock_doors(P: dict, S: dict, people: dict, st, ids, out: dict, npc_of: dict,
             if room["household"]:
                 households_used.add(room["household"])
                 I["owner"] = ids(f"fact:household:{room['household']}")
+            elif room.get("market"):
+                # a market hall is the hall's own, as Skyrim's shared halls are (RiftenRaggedFlagonFaction owns the
+                # Ragged Flagon, RiftenBeeandBarbFaction the Bee and Barb, both public): a faction of ours whose
+                # members are every seller there, never one seller's vendor faction
+                fk = ids(f"fact:hall:{I['space']}")
+                if not any(f["fk"] == fk for f in people["factions"]):
+                    people["factions"].append({"fk": fk, "edid": f"ANP_{pid}_Household_{_edid(I['space'])}Hall",
+                                               "name": f"{I.get('name') or I['space']}"})
+                for h in room["holders"]:
+                    if h in npc_of and not any(f["faction"] == fk for f in npc_of[h]["factions"]):
+                        npc_of[h]["factions"].append({"faction": fk, "rank": 0})
+                I["owner"] = fk
             elif room.get("trader") in npc_of:
                 I["owner"] = next((f["faction"] for f in npc_of[room["trader"]]["factions"] if f["faction"] in vendor), None)
         I["public"] = room["kind"] == "public"
