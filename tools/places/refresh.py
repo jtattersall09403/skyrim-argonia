@@ -191,6 +191,9 @@ def plan_all(ids: list[str], pdir: Path, out: Path) -> int:
     for pid, pr in procs:
         text, _ = pr.communicate()
         print(text, end="", flush=True)
+        if pr.returncode:   # said again in one line, the failing place and its last words: the summary hides the trace
+            last = [ln.strip() for ln in text.splitlines() if ln.strip() and not ln.startswith(("heavy:", " "))][-3:]
+            print(f"refresh: {pid}'s plan failed (rc {pr.returncode}): {' | '.join(last)[-400:]}", flush=True)
         rc = rc or pr.returncode
     return rc
 

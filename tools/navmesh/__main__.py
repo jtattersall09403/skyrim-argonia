@@ -85,8 +85,23 @@ def current(plugin: Path, out: Path) -> tuple[str | None, str]:
 
 
 def build_tool() -> None:
-    subprocess.run(["dotnet", "build", str(NAV_PROJ), "-c", "Release", "-o", str(NAV_BIN.parent), "-nologo", "-v", "q"],
-                   check=True, env=DOTNET_ENV, capture_output=True)
+    """The walking-mesh tool built once: the plans made side by side (refresh.plan_all) each ask for it, so they wait
+    on one lock and a tool newer than its sources is not built again (2026-12-10: two plans' `dotnet build` of it at
+    once failed one of them, and the shared test went red with the error hidden); a failure says its error lines."""
+    import fcntl
+    NAV_BIN.parent.mkdir(parents=True, exist_ok=True)
+    with open(NAV_BIN.parent / ".build.lock", "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        srcs = [p for p in NAV_PROJ.rglob("*") if p.is_file() and p.suffix in (".cs", ".csproj")
+                and "/obj/" not in p.as_posix() and "/bin/" not in p.as_posix()]
+        if NAV_BIN.exists() and all(p.stat().st_mtime < NAV_BIN.stat().st_mtime for p in srcs):
+            return
+        r = subprocess.run(["dotnet", "build", str(NAV_PROJ), "-c", "Release", "-o", str(NAV_BIN.parent), "-nologo",
+                            "-v", "q"], env=DOTNET_ENV, capture_output=True, text=True)
+        if r.returncode:
+            errs = [ln for ln in (r.stdout + r.stderr).splitlines() if "error" in ln.lower()]
+            raise SystemExit("navmesh: the walking-mesh tool did not build\n" +
+                             "\n".join(errs[-20:] or [(r.stdout + r.stderr)[-2000:]]))
 
 
 def check(out: Path, cells: set | None = None) -> dict:

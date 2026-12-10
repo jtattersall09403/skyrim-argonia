@@ -131,7 +131,7 @@ if [ -n "$stale" ] || [ ! -f "$esp" ]; then
     failed=1
     awk '/^FAIL /{n=3} n>0{print; n--} /^[a-z0-9-]+: /{print} /problems?$/{print}' "$rout" | grep -vE "^heavy:" | head -40 >> "$KEY_DIR/refresh-failed.new" || true
     # only the places that failed, each with its red checks (a plan with problems, or checks short of all green)
-    why=$(awk '/^FAIL /{f = f (f ? ", " : "") $2 " " $3} /^check [a-z0-9-]+: [0-9]+\/[0-9]+ green/{split($3, n, "/"); if (n[1] < n[2]) print $2 " its checks failed: " f; f = ""} /^build [a-z0-9-]+: planned .* [1-9][0-9]* problems?$/{print $2 " its plan has problems (rows above)"}' "$rout")
+    why=$(awk '/^FAIL /{f = f (f ? ", " : "") $2 " " $3} /^check [a-z0-9-]+: [0-9]+\/[0-9]+ green/{split($3, n, "/"); if (n[1] < n[2]) print $2 " its checks failed: " f; f = ""} /^build [a-z0-9-]+: planned .* [1-9][0-9]* problems?$/{print $2 " its plan has problems (rows above)"} /^refresh: [a-z0-9-]+.s plan failed/{sub(/^refresh: /, ""); sub(/.s plan failed/, " its plan failed"); print}' "$rout")
     echo "$why" >> "$KEY_DIR/refresh-failed.new"
     while IFS= read -r w; do [ -n "$w" ] && red "refresh: $w"; done <<<"${why:-the refresh failed (above)}"
     redp="$redp $(awk '{sub(":", "", $1); print $1}' <<<"$why" | tr '\n' ' ')"   # red already: not checked again below
