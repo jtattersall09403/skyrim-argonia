@@ -1,0 +1,19 @@
+# The files the lane check and the agents' own checks run (make land, check_my_place, check_my_quests): a lane whose
+# branch predates a change to one of them on main rebases before checking; a change on main to any other tooling file
+# never sends a lane back, and leaves a check's kept result standing (tooling/same_inputs.sh).
+Makefile
+tooling/land_gate.py
+tooling/card_marks.py
+tooling/every_place_stamp.py
+tooling/place_stamp.py
+tooling/place_set.py
+tooling/ledgers.py
+tooling/red_lesson.py
+tooling/skill_lessons.py
+tooling/guards/no_assets.py
+tooling/git_merge_setup.sh
+tooling/check_my_place.sh
+tooling/check_my_quests.sh
+tooling/same_inputs.sh
+tooling/job_guard.sh
+tooling/worktree.sh

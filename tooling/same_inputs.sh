@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Sourced at the top of an agent's check command (check_my_place.sh, check_my_quests.sh): a run on inputs already
 # judged prints that run's result and exits with its code, never runs again. The inputs are the command and its
-# arguments, the tree's commit, every change not committed (tracked and untracked files, by content), and the ready
+# arguments, the committed files a check can read (by content), every change not committed (tracked and untracked files, by content), and the ready
 # version the check builds over (state/ready.json). A run stopped by a signal is not kept. `--again` runs it anyway.
 #   source tooling/same_inputs.sh "$0" "$@"     (in the command, before its work)
 if [ -z "${SAME_INPUTS_RUN:-}" ]; then
@@ -9,7 +9,10 @@ if [ -z "${SAME_INPUTS_RUN:-}" ]; then
   _si_again=; _si_args=(); for _a in "$@"; do [ "$_a" = --again ] && _si_again=1 || _si_args+=("$_a"); done
   _si_key=$( {
     echo "$(basename "$_si_script") ${_si_args[*]}"
-    git rev-parse HEAD
+    # the committed files a check can read, by content: never the docs' prose, the skills, or tooling the checks do not
+    # run, so a rebase over only those keeps the kept result (tooling/gate_files.txt lists the tooling the checks run)
+    git ls-tree -r HEAD | grep -vE $'\t(\.claude/|docs/.*\.md$|tooling/)' || true
+    git ls-tree -r HEAD -- $(grep -vE '^(#|$)' "$(git rev-parse --show-toplevel)/tooling/gate_files.txt" 2>/dev/null)
     git diff HEAD --binary
     git ls-files --others --exclude-standard -z | xargs -0 -r sha256sum
     cat "${ARGONIA_STATE:-$HOME/.argonia/state}/ready.json" 2>/dev/null | head -3

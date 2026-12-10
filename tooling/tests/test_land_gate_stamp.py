@@ -139,13 +139,46 @@ def test_a_lane_whose_tooling_is_behind_mains_is_told_to_rebase_first(tmp_path):
     r = tmp_path / "r"
     (r / "tooling").mkdir(parents=True)
     (r / "tooling/x.sh").write_text("a\n")
+    (r / "tooling/gate_files.txt").write_text("# the checks' files\ntooling/x.sh\n")
+    (r / "tooling/projection.py").write_text("a\n")
     git = "git -c user.email=a@b -c user.name=a"
     run = lambda c: subprocess.run(c, shell=True, cwd=r, check=True, capture_output=True)   # noqa: E731
     run(f"git init -q -b main && git add -A && {git} commit -qm base && git branch lane")
     (r / "tooling/x.sh").write_text("b\n")
+    (r / "tooling/projection.py").write_text("b\n")   # read by no check: never a reason to rebase
     (r / "tooling/tests").mkdir()
     (r / "tooling/tests/t.py").write_text("x\n")
     run(f"git add -A && {git} commit -qm tool && git checkout -q lane")
     assert G.tooling_behind("main", r) == ["tooling/x.sh"]
     run("git rebase -q main")
     assert G.tooling_behind("main", r) == []
+
+
+def test_a_rebase_over_files_no_check_reads_keeps_the_checks_kept_result(tmp_path):
+    """2026-12-10: Helstrom's landing 82 passed its place checks (50 minutes), then lost them to a rebase over
+    projection.py and other tooling no check reads."""
+    import subprocess
+    src = Path(__file__).resolve().parents[1] / "same_inputs.sh"
+    r = tmp_path / "r"
+    (r / "tooling").mkdir(parents=True)
+    (r / "tools").mkdir()
+    (r / "docs").mkdir()
+    (r / "tooling/gate_files.txt").write_text("tooling/check.sh\n")
+    (r / "tooling/check.sh").write_text('source "$(dirname "$0")/same_inputs.sh" "$0" "$@"\necho ran\n')
+    (r / "tooling/same_inputs.sh").write_text(src.read_text())
+    (r / "tooling/projection.py").write_text("a\n")
+    (r / "tools/build.py").write_text("a\n")
+    (r / "docs/x.md").write_text("a\n")
+    git = "git -c user.email=a@b -c user.name=a"
+    env = {**__import__("os").environ, "SAME_INPUTS_DIR": str(tmp_path / "kept"), "ARGONIA_STATE": str(tmp_path / "st")}
+    run = lambda c: subprocess.run(c, shell=True, cwd=r, check=True, capture_output=True, text=True, env=env)   # noqa: E731
+    run(f"git init -q -b main && git add -A && {git} commit -qm base")
+    key = lambda: run("bash tooling/check.sh").stdout.splitlines()[0]   # noqa: E731
+    k0 = key()
+    for f in ("tooling/projection.py", "docs/x.md"):
+        (r / f).write_text("b\n")
+        run(f"git add -A && {git} commit -qm other")
+        assert key() == k0                                   # read by no check: the kept result stands
+    (r / "tools/build.py").write_text("b\n")
+    run(f"git add -A && {git} commit -qm code")
+    assert key() != k0

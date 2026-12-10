@@ -402,15 +402,25 @@ def after_rebase(base: str) -> int:
     return rc
 
 
+GATE_FILES = REPO / "tooling" / "gate_files.txt"
+
+
+def gate_files(repo: Path = REPO) -> list[str]:
+    f = repo / "tooling" / "gate_files.txt"
+    return [x.strip() for x in f.read_text().splitlines() if x.strip() and not x.startswith("#")] if f.exists() else []
+
+
 def tooling_behind(base: str, repo: Path = REPO) -> list[str]:
-    """The gate's own tools main changed since this lane's branch point: a lane on older tooling runs the old checks
-    (a new flag crashed an old check_my_place), so it rebases first."""
+    """The files the checks themselves run (tooling/gate_files.txt) that main changed since this lane's branch point:
+    a lane on older check code runs the old checks (a new flag crashed an old check_my_place), so it rebases first.
+    Any other tooling change on main never sends a lane back."""
     mb = subprocess.run(["git", "-C", str(repo), "merge-base", "HEAD", base], capture_output=True, text=True).stdout.strip()
-    if not mb:
+    files = gate_files(repo)
+    if not mb or not files:
         return []
-    r = subprocess.run(["git", "-C", str(repo), "diff", "--name-only", mb, base, "--", "tooling/", "Makefile"],
+    r = subprocess.run(["git", "-C", str(repo), "diff", "--name-only", mb, base, "--", *files],
                        capture_output=True, text=True)
-    return [f for f in r.stdout.split() if not f.startswith("tooling/tests/")]
+    return r.stdout.split()
 
 
 def main(argv=None) -> int:
@@ -418,7 +428,15 @@ def main(argv=None) -> int:
     ap.add_argument("--base")
     ap.add_argument("paths", nargs="*")
     ap.add_argument("--holds", metavar="BASE", help="exit 0 when the last green lane check still stands over BASE")
+    ap.add_argument("--tooling-behind", metavar="BASE", help="exit 1, said why, when main changed a file the checks run "
+                    "since this lane began (check_my_place asks it in its first second)")
     a = ap.parse_args(argv)
+    if a.tooling_behind:
+        behind = tooling_behind(a.tooling_behind)
+        if behind:
+            print(f"rebase first: main changed what the checks run ({', '.join(behind[:4])}{' ...' if len(behind) > 4 else ''}): "
+                  f"`git rebase {a.tooling_behind}`, then run the check")
+        return 1 if behind else 0
     if a.holds:
         return after_rebase(a.holds)
     if a.base and not a.paths and (why := holds(a.base)):

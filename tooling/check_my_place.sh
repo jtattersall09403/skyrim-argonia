@@ -12,6 +12,8 @@
 # Prints one row a place: ok, or the red checks. Exit 0 only when every row is green.
 set -uo pipefail
 case "${1:-}" in -h|--help) sed -n 2,12p "$0"; exit 0 ;; esac
+# first, in a second: a lane whose check code is older than main's rebases before any long check
+python3 "$(dirname "$0")/land_gate.py" --tooling-behind origin/main || exit 1
 # a run on inputs already judged gives that result again (tooling/same_inputs.sh)
 source "$(dirname "$0")/same_inputs.sh" "$0" "$@"
 py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
