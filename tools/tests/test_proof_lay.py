@@ -115,3 +115,12 @@ def test_the_proof_lay_carries_the_tree_s_generic_scripts():
     assert "put \"$here/stack.ps1\" C:/argonia/infra/" in staged and "+stack:" in staged
     stack = (GPU / "stack.ps1").read_text()
     assert '$pex = @($pex | ? { $_.Name -notin $proofPex })' in stack
+
+
+def test_a_new_game_waits_for_the_main_menu_and_proves_it_is_new():
+    """walkready2, 2026-12-10: the menu's keys went before the plugin reported the main menu, Enter landed on Continue
+    and the walk began in the last save (day 4) while the start said it was a new game."""
+    w = (REPO / "tools/ingame/walk_ready.sh").read_text()
+    new = w[w.index("for try in 1 2; do"):w.index("menu_open()")]
+    assert new.index('field ng-wait menu') < new.index("hand ng-new -Keys S")
+    assert "float(sys.argv[1]) < 1" in new and "NEW GAME FAILED" in new

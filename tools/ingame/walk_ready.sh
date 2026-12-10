@@ -49,7 +49,14 @@ hand() { "$here/tools/ingame/hand.sh" "$@" >/dev/null; }
 if [ $new = 0 ]; then
   ARGONIA_KEEP=1 python3 "$gpu/stack.py" menu --world NewWorld --hand $proof --coc "$coc" | grep -E "OK|FAILED|STANDING|IN-WORLD|POPUP|CRASH" || true
 else
+  # one state field of a fresh still ('' when the plugin has not yet reported)
+  field() { "$HOME/.argonia/venv/bin/python" -c 'import json,sys; s=json.load(open(sys.argv[1])).get("state") or {}; v=s.get(sys.argv[2]); print("" if v is None else v)' "$("$here/tools/ingame/hand.sh" "$1" -Settle 1 2>/dev/null | tail -1 | sed 's/jpg$/json/')" "$2"; }
+  for try in 1 2; do
   ARGONIA_KEEP=1 python3 "$gpu/stack.py" menu --world NewWorld --hand $proof | grep -E "OK|FAILED|POPUP|CRASH" || true
+  # the menu's keys are pressed only once the plugin reports the main menu: a key sent before it is dropped, and the
+  # Enter after it then lands on Continue and loads the last save (walkready2, 2026-12-10: no state at ng-new, the
+  # game came up at day 4 in the Xanmeer)
+  for i in $(seq 1 30); do [ "$(field ng-wait menu)" = True ] && break; done
   # the main menu takes letter keys, never the arrows or the mouse: S moves from Continue to New (Enter on Continue
   # loads the last save, and a loaded save refuses every engine save after it); Enter, then Enter for "Start a new
   # game?"; the race menu opens at once (no cart ride) on Nord, and Argonian is six entries up (W); R is Done, Enter
@@ -57,6 +64,13 @@ else
   hand ng-new -Keys S -Settle 2
   hand ng-enter -Keys ENTER -Settle 2
   hand ng-yes -Keys ENTER -Settle 25
+  # a new game starts at a third of a day; more is a loaded save: the game is started again and the menu walked again
+  days=$(field ng-days days)
+  if "$HOME/.argonia/venv/bin/python" -c 'import sys; sys.exit(0 if sys.argv[1] and float(sys.argv[1]) < 1 else 1)' "$days"; then break; fi
+  echo "walk_ready: NEW GAME NOT STARTED: the game reads ${days:-no} days passed, a loaded save (try $try)" >&2
+  [ "$try" = 2 ] && { echo "walk_ready: NEW GAME FAILED twice; the walk is not in a new game" >&2; exit 1; }
+  "$run" ps 'Get-Process SkyrimSE, skse64_loader -EA SilentlyContinue | Stop-Process -Force; Start-Sleep 3' >/dev/null
+  done
   # a new game opens the race, face and body screen itself (ANW_TravelGive), Argonian six entries up (W), R is Done; with
   # the opening, Done closes it and the name is asked later by the opening's first speaker (ArgoniaNaming). A build
   # before that opened no menu: the console's showracemenu stands in for the opening's line, and the menu ends in
