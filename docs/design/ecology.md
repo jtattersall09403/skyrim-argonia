@@ -284,6 +284,37 @@ spots and six country spots (`proof_spots.json`, written by `country spots` from
 calm animal or spawner, or under Skyrim's lower quartile if that is more. The six spots of a kind fail together under
 Skyrim's median.
 
+## The countryside's density
+
+Black Marsh is lusher than Skyrim, so its countryside holds more calm animals than Skyrim's, cell by cell, by the
+cell's own climate and ecology (owner, 2026-12-10). The ecology patch's `thicken` row (`tools/newworld/ecology/thicken.py`)
+fills each cell short of its target over the fixed base:
+
+- **A cell's class is its land's habitat** as the landcover was painted, the majority of its samples, never whether
+  it holds water: a reed marsh is marsh.
+- **Its target** is Skyrim's calm animals per cell of the nearest like class (`skyrim_measures.json` `wild`: forest
+  0.41, shore 0.52, open 0.20, mountain 0.32, water 0.08) times the habitat's ratio:
+
+| Habitat | Like Skyrim class | Ratio | Why |
+|---|---|---|---|
+| rainforest floor, Hist grove | forest | 2.0 | dense tropical jungle: the most niches, the most cover and food |
+| mangrove fringe | shore | 2.0 | a mangrove is the richest edge between land and water |
+| cypress swamp, drowned forest, riverine forest | forest | 1.75 | swamp and riverbank forest: water, cover and food together |
+| reed marsh, swamp hummock | shore | 1.75 | open wetland: birds, frogs, turtles and rats in numbers |
+| beach shore, lake bed | shore | 1.5 | lake and sea shore: rich at the waterline, bare above it |
+| coastal grassland, dry hammock | open | 1.25 | open grass and wash: warmer and wetter than Skyrim's, little cover |
+| upland scrub, rocky outcrop, cliff face | mountain | 1.0 | upland and bare rock: as sparse as Skyrim's |
+| open still water, seabed | water | 1.25 | open water, by its own swimming kinds |
+
+- **What fills it:** groups of the region's own calm kinds whose ground the cell holds (the plan's rows, never a kind
+  the plan does not give the place), group sizes from the row's range, every creature already there kept, at most the
+  band's cap a cell. A region's shortfall runs on from cell to cell, so a cell with no ground for a kind hands its
+  share to the next.
+- **Where never:** on a road's centre line, within 20 m of what a built place set or carried, in a cell whose ground a
+  place carries itself, or within 30 m of a hostile animal.
+- **The check** (`thicken.shortfall`, run by the patch stage's check) fails a region whose calm animals fall under
+  nine tenths of its target.
+
 ## Round a built place
 
 A traveller meets calm life where he arrives: at the place's arrival, at each threshold of its ways in
