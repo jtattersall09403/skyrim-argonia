@@ -231,7 +231,7 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   `defaultStartSceneTrigScript` 47): an `enter` trigger, `ARG_AliasEntryEffects` on the box's alias, whose rows run
   each time the player comes in (On 10) and set 10(i+1)+1 while the court is at 10(i+1) and the hour is one of the
   hearing's hours (op 71, a mask of the day's hours: every sitting of its elder in the hall). That stage starts the
-  hearing's quest (`start_quest`), whose start stage moves its parties to their marks beside the spot (`move_to`:
+  hearing's quest (`start_quest`), whose start stage moves its parties to their marks beside the spot and its elder to her seat (the seat her sitting's stop in the hall names, else beside them), never left to a person's day (`move_to`:
   op 68 names the mark, op 72 moves the person, 80 units apart, and re-chooses her package), keeps them there (a
   wait, `waits`, until the hearing's stage 20) and plays its scene; its first line waits until the player is within
   1000 of its speaker (the silent first phase of an overheard scene, below), and the scene's end stops its quest (Stop Quest on End), so it holds nobody after.

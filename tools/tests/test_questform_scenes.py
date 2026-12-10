@@ -226,10 +226,11 @@ def test_a_hearing_plays_only_to_a_player_who_comes_into_the_hall_in_its_hours(t
     assert rules.check(form) == []
     assert form["quest"]["start"] == {"by": "start_quest", "stage": 0}
     moves = [r for r in form["stages"][0]["results"] if r["do"] == "move_to"]
-    assert [m["ref"] for m in moves] == ["person.scene.p.a", "person.scene.p.b"] and [m["side"] for m in moves] == [0, 1]
+    # the parties to their marks either side of the spot, then the elder (here with no seat of her own: beside them)
+    assert [m["ref"] for m in moves] == ["person.scene.p.a", "person.scene.p.b", "person.scene.p.c"] and [m["side"] for m in moves] == [0, 1, 2]
     assert form["stages"][0]["results"][-1] == {"do": "play_scene", "scene": form["lines"][0]["scene"], "stops": True}
     waits = {r["id"]: r.get("waits") for r in form["refs"] if r["kind"] == "person"}
-    assert waits["person.scene.p.a"]["from"] == 0 and waits["person.scene.p.c"] is None   # the elder sits by her own day
+    assert waits["person.scene.p.a"]["from"] == 0 and waits["person.scene.p.c"]["from"] == 0   # the elder too, never left to her day
     assert form["lines"][0]["player_within"] == scenes.HEARD_WITHIN
     court = scenes.court_form(doc, root)
     assert rules.check(court) == []
@@ -278,3 +279,14 @@ def test_a_stop_counts_only_where_its_point_is_within_reach_of_the_spot():
     person = {"routine": [{"start": 17, "hours": 3, "kind": "work", "at": {"space": "exterior", "pos": [1213.0, 0.0], "radius": 256}},
                           {"start": 9, "hours": 2, "kind": "wander", "at": {"space": "exterior", "pos": [368.0, 0.0], "radius": 256}}]}
     assert scenes.routine_hours(person, "exterior", [0.0, 0.0], {}) == {9, 10}
+
+
+def test_a_hearing_brings_every_speaker_its_elder_too():
+    # Helstrom F129: the feather load played with its elder still walking to the hall, heard with no judge
+    import yaml
+    doc = yaml.safe_load((Path(__file__).resolve().parents[2] / "newworld/story/scenes/helstrom.yaml").read_text())
+    h = next(x for x in scenes.hearings(doc) if x["id"] == "hearing-feather-load")
+    f = scenes.form_of(doc, h)
+    moved = {r["ref"]: r["to"] for r in f["stages"][0]["results"] if r.get("do") == "move_to"}
+    assert {ln["speaker"] for ln in f["lines"]} <= set(moved)
+    assert any(t.startswith("seat.scene.helstrom.hearing-feather-load.") for t in moved.values())

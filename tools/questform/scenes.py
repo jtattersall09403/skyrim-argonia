@@ -158,6 +158,12 @@ def faults(doc: dict, root: Path = REPO) -> list[str]:
     for h in hs:
         if (h.get("outcome") or {}).get("parties") and not hearing_hours(doc, h, root):
             out.append(f"{place}/{h['id']}: its elder never sits in the hall, so it has no hours to be heard in")
+        if (h.get("outcome") or {}).get("parties") and not h.get("while"):
+            f = form_of(doc, h, root)
+            moved = {r["ref"] for r in f["stages"][0]["results"] if r.get("do") == "move_to"}
+            if missing := [ln["speaker"] for ln in f["lines"] if ln["speaker"] not in moved]:
+                out.append(f"{place}/{h['id']}: {sorted(set(missing))} speak in it but are not brought to the hall as it "
+                           f"starts: a hearing moves every speaker, its elder too, to their marks")
     arrivals = [s for s in doc.get("scenes") or [] if s.get("kind") in ("arrival", "overheard")]
     if not arrivals:
         out.append(f"{place}: no arrival scene")
@@ -642,12 +648,28 @@ def form_of(doc: dict, s: dict, root: Path = REPO) -> dict:
         # are moved to their marks at the hearing's spot and kept there until it has played (a wait), its scene's first
         # line waits for the player near, its last line sets 20 (the outcome), and the scene's end stops the quest, so
         # it holds nobody after
+        # every speaker, its elder too, is moved to the hearing's spot as it starts: a person's day alone does not bring
+        # them in time (Helstrom F129: the elder still on his long walk to the hall, the hearing heard with no judge)
         parties = [p["person"] for p in (s.get("outcome") or {}).get("parties") or []]
         moves = []
         for k, pid in enumerate(p for p in speakers if p in parties):
             ref = next(r for r in refs if r["id"] == alias[pid])
             ref["waits"] = {"from": 0, "to": 0, "at": spot}
             moves.append({"do": "move_to", "ref": alias[pid], "to": spot, "side": k})
+        # the elder to his own seat in the hall (his sitting's stop there), else beside the parties, and kept there
+        people = people_rows(place, root)
+        for k, pid in enumerate((p for p in speakers if p not in parties), start=len(moves)):
+            seat = next((st["at"]["ref"] for st in (people.get(pid) or {}).get("routine") or []
+                         if (st.get("at") or {}).get("space") == s.get("space") and (st.get("at") or {}).get("ref")
+                         and st.get("kind") != "sleep"), None)
+            to, side = spot, k
+            if seat and f"ref:{seat}" in ids:
+                to, side = f"seat.scene.{place}.{sid}.{pid.split('.')[-1]}", 0
+                refs.append({"id": to, "kind": "marker", "enabled": True,
+                             "placement": {"base": {"kind": "existing_base", "id": SPOT_BASE},
+                                           "anchor": {"near": key(f"ref:{seat}"), "rule": "surface"}}})
+            next(r for r in refs if r["id"] == alias[pid])["waits"] = {"from": 0, "to": 0, "at": to}
+            moves.append({"do": "move_to", "ref": alias[pid], "to": to, "side": side})
         refs_o, res_o = outcome_rows(s, key, place)
         refs += refs_o
         names = {x["item"]: STOCK_NAMES[x["item"]] for x in res_o if x.get("item") in STOCK_NAMES}

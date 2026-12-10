@@ -145,7 +145,9 @@ general.md's table of dramatic jobs, not scripted.
    (`docs/design/town-character.md`); they are not quest records. A quest that needs a scene of its own writes it
    here, as `scene` lines. A hall's hearings are a quarrel between two named people of the place over a thing, a
    debt, a stall or a right, put to an elder who decides it (two or three speakers), each heard once in a game, in
-   the file's order, only by a player in the hall (how the court plays them: blocks.md, the court). The first
+   the file's order, only by a player in the hall (how the court plays them: blocks.md, the court). Each
+   hearing's elder has a sitting in the hall in her day, at her own seat (a stop whose `ref` is her bench or mat),
+   where the court brings her as the hearing starts. The first
    hearing names as `enter` the hall's door from outside (every door of the room that leads out must lie in its box,
    which `scenes check` holds); no hearing has a `start` or an hour of its own; each hearing's walk row says to come
    in by that door within its elder's sittings, and to come back two days later for the next.
