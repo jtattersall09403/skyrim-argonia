@@ -139,7 +139,8 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, removed: l
 
 
 def shortfall(shards_dir: Path, actors: dict, out: Path, slack: float = 0.9) -> list[str]:
-    """Each region whose calm animals fall below slack times its target, over the cells the rule fills (the check)."""
+    """Each region and each habitat whose calm animals fall below slack times its target, over the cells the rule
+    fills (the check)."""
     from tools.newworld.ecology import approach as A
     sk = rates()
     info_of = {(c["x"], c["y"]): c for c in P.jsonl("cell")}
@@ -166,7 +167,8 @@ def shortfall(shards_dir: Path, actors: dict, out: Path, slack: float = 0.9) -> 
             if v is None:
                 continue
             hab = cell_class([str(h) for h in np.asarray(v.hab[:32, :32]).ravel()])
-            want[info["region_id"]] += target(hab, sk)
-            have[info["region_id"]] += calm[c]
+            for key in (info["region_id"], f"habitat {hab}"):
+                want[key] += target(hab, sk)
+                have[key] += calm[c]
     return [f"{r}: {have[r]} calm animals against a target of {want[r]:.0f} (Skyrim's per class times the habitat's ratio)"
             for r in sorted(want) if want[r] and have[r] < slack * want[r]]

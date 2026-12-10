@@ -312,7 +312,7 @@ fills each cell short of its target over the fixed base:
   share to the next.
 - **Where never:** on a road's centre line, within 20 m of what a built place set or carried, in a cell whose ground a
   place carries itself, or within 30 m of a hostile animal.
-- **The check** (`thicken.shortfall`, run by the patch stage's check) fails a region whose calm animals fall under
+- **The check** (`thicken.shortfall`, run by the patch stage's check) fails a region or a habitat whose calm animals fall under
   nine tenths of its target.
 
 ## Round a built place
