@@ -83,6 +83,10 @@ def faults(rows: dict[str, dict]) -> list[str]:
 def main(argv: list[str]) -> int:
     from tools.places import variant
     from tools.places.draft import io
+    if argv[:1] == ["sync"]:
+        for pid in argv[1:]:
+            print(f"{pid}: {sync(io.PLACES / pid)} arrivals written from their room doors' ways out")
+        return 0
     places = argv or variant.game_places(io.PLACES)
     for pid in places:
         bad = faults(rows_of(io.PLACES / pid))
@@ -91,8 +95,6 @@ def main(argv: list[str]) -> int:
     return 0
 
 
-if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
 
 
 TURN_TOL = 5.0      # degrees: a carried arrival turned this far from its maker's is turned by us
@@ -160,3 +162,43 @@ def turn_faults(rows: dict[str, dict], bundles=None) -> list[str]:
             bad.append(f"door {r['id']}: turned {math.degrees(off_):.0f} degrees from its maker's arrival into "
                        f"{d.get('to_space')}: take the maker's turn")
     return sorted(bad)
+
+
+def derived_faults(rows: dict[str, dict]) -> list[str]:
+    """Every outside door whose `arrival` (where its walk starts) is not its room door's way out: the one value the
+    build lands one at is the room door's `to_pos`; the outside door's `arrival` is written from it by
+    `python -m tools.places.draft.arrivals sync <place>`, never by hand."""
+    bad = []
+    for r in rows.values():
+        d = r.get("door") or {}
+        to = rows.get(d.get("to_ref") or "")
+        way = ((to or {}).get("door") or {}).get("to_pos")
+        if r.get("space") == "exterior" and d.get("arrival") and way \
+                and math.hypot(way[0] - d["arrival"][0], way[1] - d["arrival"][1]) > SPOT_TOL:
+            bad.append(f"door {r['id']}: its arrival is not its room door's way out ({to['id']}): "
+                       f"`python -m tools.places.draft.arrivals sync {r.get('place', '<place>')}`")
+    return sorted(bad)
+
+
+def sync(pdir: Path) -> int:
+    """Write each outside door's `arrival` from its room door's way out: the one value, copied, never typed."""
+    rows = rows_of(pdir)
+    n = 0
+    for f in sorted(glob.glob(str(pdir / "spaces" / "exterior" / "refs.jsonl"))):
+        lines = open(f, encoding="utf-8").read().split("\n")
+        for k, ln in enumerate(lines):
+            if not ln.startswith("{"):
+                continue
+            r = json.loads(ln)
+            d = r.get("door") or {}
+            way = ((rows.get(d.get("to_ref") or "") or {}).get("door") or {}).get("to_pos")
+            if d.get("arrival") and way and d["arrival"] != way:
+                d["arrival"] = [round(float(v), 2) for v in way]
+                lines[k] = json.dumps(r, separators=(",", ":"), ensure_ascii=False)
+                n += 1
+        open(f, "w", encoding="utf-8").write("\n".join(lines))
+    return n
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

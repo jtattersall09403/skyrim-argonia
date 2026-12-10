@@ -1960,6 +1960,15 @@ def built_faults(ctx) -> list[str]:
             bad.append(f"door {rid}: its navmesh door link names {link[0]}, no navmesh of its own space")
         # the marker by this door (where one lands using the partner): on navmesh, out of every wall
         at = p["door"]["to_pos"]
+        prow = m["rows"].get(p["fk"]) or {}
+        want = prow.get("door") or {}
+        if want.get("to_pos"):   # the game lands one where the rows' way out says, turned as it says
+            far = math.dist(at[:2], want["to_pos"][:2])
+            turn = abs(((float((p["door"].get("to_rot") or [0, 0, 0])[2]) - float((want.get("to_rot") or [0, 0, 0])[2])
+                         + math.pi) % (2 * math.pi)) - math.pi)
+            if far > 8 or math.degrees(turn) > 5:
+                bad.append(f"door {prow.get('id', p['fk'])}: the game files land one {far:.0f} from its row's way out, "
+                           f"turned {math.degrees(turn):.0f} degrees from it: the build must read the row's way out")
         space = r["space"]
         on_id = (m["rows"].get(r["fk"], {}).get("seat") or {}).get("on")
         on_row = next((x for x in m["rows"].values() if x.get("id") == on_id), None) if on_id else None
@@ -2078,7 +2087,8 @@ def place_faults(place_id: str, places: Path | None = None, bundles: Path | None
 def _turns(place_id: str, places: Path | None = None, bundles: Path | None = None) -> list[str]:
     """Every carried arrival not its maker's (arrivals.turn_faults), over the place's rows."""
     from tools.places.draft import arrivals, io
-    return arrivals.turn_faults(arrivals.rows_of((places or io.PLACES) / place_id), bundles)
+    rows = arrivals.rows_of((places or io.PLACES) / place_id)
+    return arrivals.turn_faults(rows, bundles) + arrivals.derived_faults(rows)
 
 
 def arrivals_outside(place_id: str, places: Path | None = None, bundles: Path | None = None) -> list[str]:
@@ -2086,7 +2096,7 @@ def arrivals_outside(place_id: str, places: Path | None = None, bundles: Path | 
     (30 to 120 over its feet, 25 either side of its line): the player steps out facing a wall, a post or a cart."""
     from tools.places.draft import io
     pdir = (places or io.PLACES) / place_id
-    refs, bases, _ = place_inputs(place_id, places, bundles)
+    refs, bases, ground = place_inputs(place_id, places, bundles)
     bases = with_catalogue(refs, bases)
     by = {r["id"]: r for r in refs}
     clouds: dict = {}
@@ -2101,6 +2111,9 @@ def arrivals_outside(place_id: str, places: Path | None = None, bundles: Path | 
             at = np.asarray(dd["to_pos"], float)
             h = float((dd.get("to_rot") or [0, 0, 0])[2])
             fwd, door = np.array([np.sin(h), np.cos(h)]), by.get(dd.get("to_ref"))
+            under = ground.height(float(at[0]), float(at[1])) if ground is not None else None
+            if under is not None and at[2] - under > WAY_RISE:
+                continue      # out onto a deck (a ship's, a pier's): its masts and rails stand close by design
             side = np.array([-fwd[1], fwd[0]])
             for q in refs:
                 if q is door or not q.get("pos") or q.get("removed") or q.get("kind") in ("marker", "light", "actor", "plant") \

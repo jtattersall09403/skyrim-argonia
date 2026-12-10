@@ -60,9 +60,9 @@ building; a door set by row edit takes the seat computed from the maker's placem
 times the building's scale, the building's turn plus the maker's turn, the building's scale times the maker's ratio).
 Its pair, room, lock, owner, name and marker stay as our place files have them.
 
-**Its arrival moves with it.** A door that moves takes its arrival along by the same offset, set on the ground or
-floor there, a body clear of the frame's front. A step-out point inside an arch stands on an island of walking mesh
-and cuts off the rooms behind it.
+**Its way out moves with it.** A door that moves takes its room door's way out along by the same move (The arrival),
+on the ground or floor there, a body clear of the frame's front. A step-out point inside an arch stands on an island of
+walking mesh and cuts off the rooms behind it.
 
 **The building's ground.** The building is seated on the ground by `place-site`'s rule (moved whole with `look sink`
 or `look move`, its foot in level ground, never ground heaped at its door, its way out graded where the land climbs),
@@ -90,31 +90,38 @@ set just behind the leaf, turned with it, no wider than the leaves.
 
 ## The arrival
 
-A carried door's arrival is part of its building, as its door is: the maker's own spot and turn, moved and turned with
-the building (`arrivals.makers_arrival_of` gives it: the source arrival at the door's source, under the move from the
-door's source row to ours). Every carry, copy, re-point and move keeps it so:
+Where one comes out of a door is one value: the door's own way out, its `to_pos` and `to_rot`, in the space it leads
+to. The build lands the player there, turned as it says; every check, audit, still and walk reads that value. The
+outside door's `arrival` (where its walk and its walking-mesh spur start) is written from its room door's way out by
+`python -m tools.places.draft.arrivals sync <place>`, never typed by hand; the build reads `arrival` only for a door with
+no way out of its own.
 
-- **Carried or re-pointed.** A door that leads into a room (a carried room, a copy, a rehouse) takes the maker's
-  arrival at that room's own door; a door that leads out takes the maker's arrival at the outside door, under the
-  building's move. Never a fresh point, never a turn of 0.
-- **The building moved, turned or sunk.** Its doors' arrivals move and turn with it by the same move (`look sink`,
-  `look move`).
-- **The maker's own fails a check** (it faces back at the door from where its leaf is now drawn, it stands in a
-  piece of ours, a body has no room there). Ours is set by the rule below and the row says which check the maker's
-  fails, in `arrival_kept`.
-- **An arrival we author** (an added door, a room no source door leads into, `arrival_kept`) is set by Skyrim's own
+A carried door's way out is part of its building, as its door is: the maker's own spot and turn, moved and turned with
+the building (`arrivals.makers_arrival_of` gives it: the source arrival at the door's source, under the move from the
+door's source row to ours).
+
+- **Carried or re-pointed.** A door into a room (a carried room, a copy, a rehouse) takes the maker's way out at that
+  room's own door; a door out takes the maker's way out at the outside door, under the building's move. Never a
+  fresh point, never a turn of 0.
+- **The building moved, turned or sunk.** Its doors' ways out move and turn with it by the same move (`look sink`,
+  `look move`), then `arrivals sync`.
+- **The maker's own fails a check** (it faces back at the door from where its leaf is drawn, stands in a piece of
+  ours, in an arch, or more than 300 from its door, or a body has no room there). Ours is set by the rule below and
+  the row says which check the maker's fails, in `arrival_kept`.
+- **A way out we author** (an added door, a room no source door leads into, `arrival_kept`) is set by Skyrim's own
   numbers, measured over Whiterun, Solitude, Windhelm and Markarth: into a room, 32 to 160 from the room's door (35
   to 144 there), facing into the room within 60 degrees of the line out from the door's drawn leaf, 120 clear ahead
   at a body's height (126 or more there), a body's half-width (20) clear of every wall, on the floor that holds the
-  room's beds; into the street, a step out from the leaf facing along the way on, 120 clear ahead, the land in its
-  first 3 m climbing no more than a step in a metre or two steps in all. Rooms of one plan take one known-good
-  arrival, copied from the walked sister.
+  room's beds; into the street, a step out from the leaf facing along the way on, 120 clear ahead (a deck's masts and
+  rails apart), the land in its first 3 m climbing no more than a step in a metre or two steps in all. Rooms of one
+  plan take one known-good way out, copied from the walked sister.
 
-The draft check reads every arrival: `turned N degrees from its maker's arrival` and `stands N from its maker's
-arrival` (a carried one not the maker's, with no `arrival_kept`), `faces N degrees off the way out` (read from the
-drawn leaf), `faces a wall within 120`, `on stepping out the player faces`, `its arrival stands N from the room's door`,
-`its way out climbs`, and over no floor or wedged. Each changed arrival is looked at on the next walk through its
-door both ways.
+The draft check reads every way out: `turned N degrees from its maker's arrival` and `stands N from its maker's
+arrival` (a carried one not the maker's, with no `arrival_kept`), `its arrival is not its room door's way out` (the
+outside door's `arrival` not synced), `faces N degrees off the way out` (read from the drawn leaf), `faces a wall
+within 120`, `on stepping out the player faces`, `its arrival stands N from the room's door`, `its way out climbs`, and
+over no floor or wedged. The built check compares the game files with the rows: `the game files land one N from its
+row's way out`. Each changed way out is looked at on the next walk through its door both ways.
 
 ## What a place change does to doors
 

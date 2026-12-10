@@ -1458,10 +1458,11 @@ def pair_doors(S: dict) -> list[str]:
             else:
                 at = marker_by(y, x)
             arr = (y.get("door") or {}).get("arrival")
-            if arr is not None and len(arr) >= 3:   # the door one comes out of holds where one stands: it wins
+            if d.get("to_pos") is None and arr is not None and len(arr) >= 3:
+                # no way out of its own: the door one comes out of holds where one stands, facing away from it
                 at = {**at, "pos": [float(v) for v in arr[:3]]}
                 dx, dy = arr[0] - y["pos"][0], arr[1] - y["pos"][1]
-                if y["space"] == "exterior" and math.hypot(dx, dy) > 1:   # out of a house: a step out, facing away
+                if y["space"] == "exterior" and math.hypot(dx, dy) > 1:
                     at["rot"] = [0.0, 0.0, round(math.atan2(dx, dy) % (2 * math.pi), 5)]
             x["teleport"] = {"to": y["fk"], **at}
             x["persistent"] = True
