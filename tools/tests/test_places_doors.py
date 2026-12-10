@@ -937,3 +937,15 @@ def test_a_leaf_behind_a_pillar_from_its_arrival_gives_no_prompt(monkeypatch):
     assert doors.hidden_leaves([d, pillar], {})
     pillar["pos"] = [100.0, 400.0, 0.0]            # beside the way, not across it
     assert not doors.hidden_leaves([d, pillar], {})
+
+
+def test_an_arrivals_facing_is_read_from_where_the_leaf_is_drawn(monkeypatch):
+    from tools.places.draft import arrivals
+    door = {"id": "d", "base": "B", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0], "space": "room"}
+    monkeypatch.setattr(arrivals, "leaf_at", lambda d: [0.0, 270.0, 0.0])    # drawn 270 in front of its origin
+    rows = {"d": door, "out": {"id": "out", "space": "exterior", "pos": [0, 0, 0],
+                               "door": {"to_space": "room", "to_ref": "d", "to_pos": [0.0, 130.0, 0.0],
+                                        "to_rot": [0, 0, 0.0]}}}
+    assert arrivals.faults(rows)            # facing the drawn leaf 140 ahead, though away from the origin
+    rows["out"]["door"]["to_rot"] = [0, 0, 3.14159]
+    assert not arrivals.faults(rows)

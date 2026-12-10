@@ -43,6 +43,27 @@ def rows_of(pdir: Path) -> dict[str, dict]:
     return out
 
 
+_LEAF: dict = {}
+
+
+def leaf_at(door: dict) -> list:
+    """Where a door's leaf is drawn: the middle of its model's triangles as it stands (a leaf can be drawn far from its
+    origin, as King of the Murkmire's Xanmeer door, 270 in front of it); its origin where the model is not read."""
+    key = (door.get("id"), door.get("base"), tuple(door.get("pos") or ()), tuple(door.get("rot") or ()))
+    if key not in _LEAF:
+        got = None
+        try:
+            from tools.places.draft import doors, io
+            base = io.catalogue_bases({door.get("base")}).get(door.get("base")) or {}
+            pts = doors._pose_pts(door, base) if base.get("model") else None
+            if pts is not None and len(pts[0]):
+                got = [float(v) for v in pts[0].mean(0)]
+        except Exception:  # noqa: BLE001 - a model that cannot be read is judged at its origin
+            got = None
+        _LEAF[key] = got or list(door["pos"])
+    return _LEAF[key]
+
+
 def faults(rows: dict[str, dict]) -> list[str]:
     """One line per door whose arrival faces back at the door it leads to."""
     bad = []
@@ -51,7 +72,7 @@ def faults(rows: dict[str, dict]) -> list[str]:
         to = rows.get(d.get("to_ref") or "")
         if not to or not d.get("to_pos") or to["space"] != d.get("to_space", to["space"]):
             continue
-        a = off(to["pos"], d["to_pos"], float((d.get("to_rot") or [0, 0, 0])[2]))
+        a = off(leaf_at(to), d["to_pos"], float((d.get("to_rot") or [0, 0, 0])[2]))
         if a is not None and a > LIMIT:
             where = "out of" if d.get("to_space") == "exterior" else "into"
             bad.append(f"door {r['id']}: one stepping {where} {d.get('to_space')} at {d['to_ref']} faces {a:.0f} degrees "
