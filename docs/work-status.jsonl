@@ -351,3 +351,12 @@
 {"item": "ask:helstrom-f091-empty-stalls:landed", "state": "done", "evidence": "03b31e370: six stalls nobody kept removed, Chuxee's stall with goods and sign", "at": "2026-12-10T16:27:32Z"}
 {"item": "ask:outpost-m13-f024-pot-without-fire:landed", "state": "done", "evidence": "067a826a5, 27fb5599a: the pot hangs over a cook fire", "at": "2026-12-10T16:27:51Z"}
 {"item": "ask:helstrom-market-cave-a-market:landed", "state": "done", "evidence": "ff9e40a75, 03b31e370: the cave public, sellers' own sale line, stalls off the wall", "at": "2026-12-10T16:27:59Z"}
+{"item": "quest:MN05:deployed", "state": "done", "evidence": "the play machine updated with main at f677e9189", "at": "2026-12-10T19:55:37Z"}
+{"item": "ask:helstrom-market-cave:deployed", "state": "done", "evidence": "the play machine updated with main at f677e9189", "at": "2026-12-10T19:55:37Z"}
+{"item": "ask:captive-and-regard:deployed", "state": "done", "evidence": "the play machine updated with main at f677e9189", "at": "2026-12-10T19:55:37Z"}
+{"item": "ask:karsh-naal-arrival-scene:deployed", "state": "done", "evidence": "the play machine updated with main at f677e9189", "at": "2026-12-10T19:55:37Z"}
+{"item": "ask:xanmeer-hearings-variety:deployed", "state": "done", "evidence": "the play machine updated with main at f677e9189", "at": "2026-12-10T19:55:37Z"}
+{"item": "ask:helstrom-market-cave-a-market:deployed", "state": "done", "evidence": "the play machine updated with main at f677e9189", "at": "2026-12-10T19:55:37Z"}
+{"item": "ask:helstrom-f091-empty-stalls:deployed", "state": "done", "evidence": "the play machine updated with main at f677e9189", "at": "2026-12-10T19:55:37Z"}
+{"item": "ask:outpost-m13-f024-pot-without-fire:deployed", "state": "done", "evidence": "the play machine updated with main at f677e9189", "at": "2026-12-10T19:55:37Z"}
+{"item": "ask:arrival-turn-skill:deployed", "state": "done", "evidence": "the play machine updated with main at f677e9189", "at": "2026-12-10T19:55:37Z"}
