@@ -325,7 +325,9 @@ Then the full run:
   job: a place build or check, a database build and the shared test's pass declare that they read the world, a studio's
   look daemon that it reads none, and none of them is admitted while a rebuild writes; a rebuild is not admitted while
   any reads, and no reader is admitted after an older rebuild that waits and fits for memory. The shared test's pass is
-  admitted once for the world and its place builds and checks then queue for memory alone under its grant. A stage of
+  admitted once for the world and its place builds and checks then queue for memory alone under its grant: a step of
+  the pass goes past a waiting rebuild as soon as its memory fits, so a run that waits for the pass waits only for the
+  pass to end, and `heavy_lock status` says "queue cycle" only of a step that fits for memory and still waits. A stage of
   the installed mods (`python3 infra/gpu-box/stack.py stage`, and `stage --again <mods>` to lay a mod with a file
   missing whole again) is a writer too: it takes the world for writing itself, so it never runs while the shared test
   reads the staged plugins and models; it is started under `tooling/job_guard.sh`, and the mods are never thinned. Admitted,

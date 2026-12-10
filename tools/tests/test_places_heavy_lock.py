@@ -892,3 +892,28 @@ def test_a_waiter_declaring_its_peak_sorts_and_shows_by_it(tmp_path, monkeypatch
     src = (ROOT / "tools/places/heavy_lock.py").read_text()
     i = src.index('if a.cmd == "status":')
     assert "_fits_entry(d, e)" in src[i:i + 1200]
+
+
+def test_a_holders_step_short_of_memory_beside_a_waiting_writer_is_no_cycle_and_runs_as_memory_frees(tmp_path, monkeypatch):
+    """2026-12-10: the shared test read the world, a patch run waited for it, and two of the pass's place checks waited
+    for memory the pass's five running checks held; status said "queue cycle". It is none: the steps are admitted past
+    the writer as soon as their memory fits."""
+    HL, d = _pool(tmp_path, monkeypatch, mem_gb=12.0)
+    me = os.getpid()
+    (d / "running" / "3-0001-100").write_text(json.dumps({"kind": "shared test", "pid": me, "cwd": ".", "world": "read",
+                                                          "est": 0.0, "holds_children": True}))
+    (d / "running" / "3-0002-101").write_text(json.dumps({"kind": "place check jal-veesa", "pid": me, "cwd": ".",
+                                                          "world": "none", "est": 9.0 * HL.GB, "ancestors": [me]}))
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.0)
+    w, we = _waiting(d, "0-0003-200", "world rebuild", "write", 6.4)
+    old = int((time.time() - 900) * 1e9)
+    step = d / "queue" / f"3-{old:020d}-300"
+    step.write_text(json.dumps({"kind": "place check helstrom", "pid": me, "cwd": ".", "world": "none",
+                                "fixed": 4.3 * HL.GB, "ancestors": [me]}))
+    q = _queue(HL, d)
+    assert not HL._fits_entry(d, json.loads(step.read_text()))[0]
+    assert HL.cycles(d, q, time.time()) == []                          # waiting for memory, not a cycle
+    (d / "running" / "3-0002-101").unlink()                              # the running check ends: memory frees
+    q = _queue(HL, d)
+    assert HL.may_run(d, step, "place check helstrom", q, HL._fits_entry(d, json.loads(step.read_text()))[0], time.time())
+    assert not HL.may_run(d, w, "world rebuild", q, True, time.time())  # the writer still waits for the pass

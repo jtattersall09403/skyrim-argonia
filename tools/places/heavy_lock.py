@@ -420,15 +420,18 @@ CYCLE_S = 120.0   # a holder's own step waiting this long while a writer waits f
 
 
 def cycles(d: Path, q: list, now: float) -> list[str]:
-    """A writer waits for the world a running holder reads while that holder's own step waits in the queue: neither can
-    go on. Each such shape, one line."""
+    """A writer waits for the world a running holder reads while that holder's own step waits in the queue, fitting for
+    memory and still not admitted: neither can go on. Each such shape, one line. A step short of memory is no cycle:
+    a holder's step is admitted past the waiting writer as soon as its memory fits (may_run), which the running steps
+    free as they end (2026-12-10 20:4x: two such steps of the shared test read "queue cycle" while they waited only
+    for the memory five running checks held)."""
     out = []
     readers = [r for _, r in _entries(d, "running") if world_mode(r) == "read"]   # a holder among them is read by pid
     writers = [e for _, e in q if world_mode(e) == "write"]
     for f, e in q:
         h = holder_of(d, e)
         waited = now - int(f.name.split("-")[1]) / 1e9
-        if h and h in readers and writers and waited > CYCLE_S:
+        if h and h in readers and writers and waited > CYCLE_S and _fits_entry(d, e)[0]:
             out.append(f"queue cycle: {writers[0]['kind']} pid {writers[0]['pid']} waits for the world that "
                        f"{h['kind']} pid {h['pid']} reads, and its own step {e['kind']} pid {e['pid']} has waited "
                        f"{waited:.0f} s in the queue")
