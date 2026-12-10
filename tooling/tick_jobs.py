@@ -61,6 +61,16 @@ except Exception:
 m = open("/proc/meminfo").read()
 g = lambda k: int(re.search(rf"{k}:\s+(\d+)", m).group(1)) // 1024
 print(f"\nmemory available {g('MemAvailable')} MB, swap free {g('SwapFree')} of {g('SwapTotal')} MB, load {os.getloadavg()[0]:.1f}")
+try:   # the heavy queue: stalled (the oldest waiter past ten minutes with the processor idle) or in a cycle, said here
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from tools.places import heavy_lock as _HL
+    _d = _HL.lock_dir()
+    _q = _HL._entries(_d, "queue") if (_d / "queue").is_dir() else []
+    for _ln in [_HL.stalled(_d)] + (_HL.cycles(_d, _q, time.time()) if hasattr(_HL, "cycles") else []):
+        if _ln:
+            print(_ln.upper() if _ln.startswith("queue cycle") else _ln)
+except Exception as _e:   # the tick's other readings never wait on this one
+    print(f"heavy queue: not read ({_e})")
 vm = {k: int(v) for k, v in (ln.split() for ln in open("/proc/vmstat")) if k in ("pswpin", "pswpout")}
 time.sleep(1)
 vm2 = {k: int(v) for k, v in (ln.split() for ln in open("/proc/vmstat")) if k in ("pswpin", "pswpout")}

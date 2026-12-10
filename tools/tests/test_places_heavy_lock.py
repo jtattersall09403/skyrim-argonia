@@ -727,3 +727,40 @@ def test_a_ticket_gone_between_listing_and_reading_waits_for_nothing(tmp_path):
     assert H._fresh(t, _t.time())
     t.unlink()
     assert not H._fresh(t, _t.time())
+
+
+def test_a_holders_own_step_runs_past_a_writer_that_waits_for_that_holder(tmp_path, monkeypatch):
+    """2026-12-10 11:09: the world patch (a writer) queued behind the shared test (a reader holding the world for its
+    children); the test's own step (seed-forms ArgoniaScenes) then queued behind the writer: neither could go on, and
+    every lane's check waited behind the writer, 25 minutes. A holder's step is the holder: it runs when it fits."""
+    HL, d = _pool(tmp_path, monkeypatch)
+    (d / "running" / "3-0001-100").write_text(json.dumps({"kind": "shared test", "pid": os.getpid(), "cwd": ".", "world": "read",
+                                                          "est": 0.0, "holds_children": True}))
+    w, we = _waiting(d, "1-0002-200", "world rebuild", "write", 2.0)
+    (d / "queue" / "3-0003-300").write_text(json.dumps({"kind": "seed-forms ArgoniaScenes", "pid": os.getpid(), "cwd": ".",
+                                                        "world": "none", "ancestors": [299, os.getpid(), 1]}))
+    q = _queue(HL, d)
+    child = d / "queue" / "3-0003-300"
+    assert not HL.may_run(d, w, "world rebuild", q, True, time.time())          # the writer waits for the reader
+    assert HL.may_run(d, child, "seed-forms ArgoniaScenes", q, True, time.time())   # the reader's step goes on
+    assert not HL.may_run(d, child, "seed-forms ArgoniaScenes", q, False, time.time())   # memory still rules it
+    # a lane's place check is not barred by the writer while the long holder reads: it would wait the whole pass
+    lane, le = _waiting(d, "1-0004-400", "place check helstrom", "read")
+    assert HL.world_free(d, lane, le, _queue(HL, d))[0]
+    # once the holder has ended, the writer bars new readers and runs when the readers running end
+    (d / "running" / "3-0001-100").unlink()
+    assert not HL.world_free(d, lane, le, _queue(HL, d))[0]
+
+
+def test_the_cycle_is_said_and_a_stalled_queue_is_seen(tmp_path, monkeypatch):
+    HL, d = _pool(tmp_path, monkeypatch)
+    (d / "running" / "3-0001-100").write_text(json.dumps({"kind": "shared test", "pid": os.getpid(), "cwd": ".", "world": "read",
+                                                          "est": 0.0, "holds_children": True}))
+    _waiting(d, "1-0002-200", "world rebuild", "write", 2.0)
+    old = int((time.time() - 900) * 1e9)
+    (d / "queue" / f"3-{old:020d}-300").write_text(json.dumps({"kind": "seed-forms ArgoniaScenes", "pid": os.getpid(),
+                                                                "cwd": ".", "world": "none", "ancestors": [os.getpid()]}))
+    got = HL.cycles(d, _queue(HL, d), time.time())
+    assert got and f"waits for the world that shared test pid {os.getpid()} reads" in got[0]
+    assert HL.stalled(d, load=2.0, cores=4).startswith("queue stalled")
+    assert HL.stalled(d, load=6.0, cores=4) == ""          # the machine is busy: waiting is not stalling

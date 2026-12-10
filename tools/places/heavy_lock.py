@@ -284,9 +284,32 @@ def _fits_entry(d: Path, e: dict) -> tuple[bool, str]:
     return _fits(d, e["kind"], float(e["fixed"]), pid=e.get("pid"))
 
 
+def ancestors(pid: int) -> list[int]:
+    """The pids above a process up to init (read once, when it asks to be admitted)."""
+    out = []
+    while pid > 1 and len(out) < 64:
+        try:
+            with open(f"/proc/{pid}/stat") as f:
+                pid = int(f.read().rsplit(")", 1)[1].split()[1])
+        except (OSError, ValueError, IndexError):
+            break
+        out.append(pid)
+    return out
+
+
+def holder_of(d: Path, e: dict) -> dict | None:
+    """The running job this waiter was started inside (a --children holder's step): part of that holder."""
+    up = set(e.get("ancestors") or [])
+    return next((r for _, r in _entries(d, "running") if r.get("pid") in up), None) if up else None
+
+
 def world_free(d: Path, ticket: Path, e: dict, q: list) -> tuple[bool, str]:
     """Whether the world is free for this waiter now: a writer when no reader or writer runs; a reader when no writer
-    runs and no older writer waits that fits for memory."""
+    runs and no older writer waits that fits for memory, unless a holder of many steps (the shared test's pass, a
+    --children run) reads the world: the writer waits for that holder to end whatever arrives, so lanes' readers go on
+    meanwhile; once it has ended, the writer bars new readers and runs when the readers running end. Neither side
+    starves: the writer waits for at most that holder and the readers running after it; a reader waits for at most one
+    writer's run."""
     mode = world_mode(e)
     if mode == "none":
         return True, ""
@@ -297,12 +320,51 @@ def world_free(d: Path, ticket: Path, e: dict, q: list) -> tuple[bool, str]:
     w = next((r for m, r in running if m == "write"), None)
     if w:
         return False, f"the world is being written by {w['kind']} pid {w['pid']}"
+    if any(m == "read" and r.get("holds_children") for m, r in running):
+        return True, ""
     for f2, e2 in q:
         if f2 == ticket:
             break
         if world_mode(e2) == "write" and _fits_entry(d, e2)[0]:
             return False, f"an older writer of the world waits and fits: {e2['kind']} pid {e2['pid']}"
     return True, ""
+
+
+CYCLE_S = 120.0   # a holder's own step waiting this long while a writer waits for that holder: a cycle, said loudly
+
+
+def cycles(d: Path, q: list, now: float) -> list[str]:
+    """A writer waits for the world a running holder reads while that holder's own step waits in the queue: neither can
+    go on. Each such shape, one line."""
+    out = []
+    readers = [r for _, r in _entries(d, "running") if world_mode(r) == "read"]
+    writers = [e for _, e in q if world_mode(e) == "write"]
+    for f, e in q:
+        h = holder_of(d, e)
+        waited = now - int(f.name.split("-")[1]) / 1e9
+        if h and h in readers and writers and waited > CYCLE_S:
+            out.append(f"queue cycle: {writers[0]['kind']} pid {writers[0]['pid']} waits for the world that "
+                       f"{h['kind']} pid {h['pid']} reads, and its own step {e['kind']} pid {e['pid']} has waited "
+                       f"{waited:.0f} s in the queue")
+    return out
+
+
+STALL_S = 600.0   # the oldest waiter this long while the processor is idle: the queue is stalled, not the machine full
+
+
+def stalled(d: Path, now: float | None = None, load: float | None = None, cores: int | None = None) -> str:
+    """'queue stalled N s' when the oldest waiter has waited past STALL_S with the load under the cores, else ''."""
+    now = now or time.time()
+    q = _entries(d, "queue") if (d / "queue").is_dir() else []
+    if not q:
+        return ""
+    oldest = max(now - int(f.name.split("-")[1]) / 1e9 for f, _ in q)
+    load = os.getloadavg()[0] if load is None else load
+    cores = cores or os.cpu_count() or 1
+    if oldest > STALL_S and load < cores:
+        return (f"queue stalled {oldest:.0f} s: {len(q)} waiting, load {load:.1f} on {cores} cores "
+                f"(python3 -m tools.places.heavy_lock status)")
+    return ""
 
 
 def _admissible(d: Path, f: Path, e: dict, q: list) -> bool:
@@ -315,6 +377,9 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
     if not fits or not q:
         return False
     me = next((e for f, e in q if f == ticket), {"kind": kind})
+    if holder_of(d, me):
+        return True   # a running holder's own step is that holder: it runs when its memory fits, never queued behind
+                      # a writer that waits for the holder to end (2026-12-10: 25 minutes stalled in that shape)
     if not world_free(d, ticket, me, q)[0]:
         return False   # the world is not free for it: memory and the world are granted together or not at all
     if ticket.name.startswith("2-") and any(f.name.startswith("0-") for f, _ in q + _entries(d, "running")):
@@ -466,10 +531,11 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
     prio = {"1": "0", "2": "2", "3": "3"}.get(os.environ.get("ARGONIA_HEAVY_PRIORITY", ""), "1")
     name = f"{prio}-{time.time_ns():020d}-{os.getpid()}"
     me = {"kind": kind, "pid": os.getpid(), "cwd": os.getcwd(), "world": world, "admission": VERSION,
+          "ancestors": ancestors(os.getpid()), **({"holds_children": True} if os.environ.get(CHILDREN) == "1" else {}),
           **({"fixed": fixed} if fixed is not None else {})}
     ticket = d / "queue" / name
     ticket.write_text(json.dumps(me))
-    t0, said = time.time(), ""
+    t0, said, cycled = time.time(), "", False
     need = estimate(d, kind) if fixed is None else fixed
     if need is not None:
         # what the machine could give with every admitted job ended: a need above it would wait for ever
@@ -506,6 +572,15 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
                 rules = _rules()   # the rule as it stands on disk now: a waiter started under an older one follows it
                 ok, why = rules._fits(d, kind, pid=os.getpid()) if fixed is None else rules._fits(d, kind, fixed, pid=os.getpid())
                 why = (rules.world_free(d, ticket, me, q)[1] if hasattr(rules, "world_free") else "") or why
+                if world == "write" and not cycled and hasattr(rules, "cycles") and (cyc := rules.cycles(d, q, now)):
+                    cycled = True
+                    for c in cyc:
+                        print(f"heavy: {c}", file=sys.stderr, flush=True)
+                        try:
+                            with open(Path.home() / ".argonia" / "state" / "agent-wake-pending", "a") as h:
+                                h.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} job heavy_lock: {c}\n")
+                        except OSError:
+                            pass
                 if rules.may_run(d, ticket, kind, q, ok, now):
                     est = estimate(d, kind) if fixed is None else fixed
                     first = est is None
@@ -554,6 +629,7 @@ def record(d: Path, kind: str, peak: float) -> None:
 
 
 GRANT = "ARGONIA_WORLD_GRANT"   # set for the children of a job holding the world: their parent's grant covers them
+CHILDREN = "ARGONIA_HEAVY_CHILDREN"   # set by `run --children` for its own admission: a holder of many steps
 
 
 
@@ -715,6 +791,9 @@ def main(argv=None) -> int:
             state = "runs at its next poll" if may_run(d, f, e["kind"], q, ok, now) else (
                 why if not ok else wwhy if not wok else f"fits, but waits its turn behind {q[0][1]['kind']} pid {q[0][1]['pid']}")
             print(f"queue: {e['kind']} pid {e['pid']} (class {f.name[0]}, waited {waited:.0f} s): {state.split('; running:')[0]}")
+        for line in [stalled(d)] + cycles(d, q, now):
+            if line:
+                print(line)
         for k in sorted(k for k in estimates(d) if not k.startswith("_")):
             print(f"estimate {k}: {(estimate(d, k) or 0) / GB:.1f} GB (measured runs {estimates(d).get(k, [])})")
         return 0
@@ -726,7 +805,10 @@ def main(argv=None) -> int:
         print(heap_bound(d, a.kind))
         return 0
     cmd = a.command[1:] if a.command[:1] == ["--"] else a.command
+    if a.children:
+        os.environ[CHILDREN] = "1"
     with heavy_lock(a.kind, world=a.world, fixed_gb=a.gb):
+        os.environ.pop(CHILDREN, None)
         env = dict(os.environ) if a.children else {**os.environ, "ARGONIA_HEAVY_HELD": "1"}
         return subprocess.run(cmd, env=env).returncode
 
