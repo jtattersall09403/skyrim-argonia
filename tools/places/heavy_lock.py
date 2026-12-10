@@ -315,19 +315,70 @@ def world_free(d: Path, ticket: Path, e: dict, q: list) -> tuple[bool, str]:
         return True, ""
     running = [(world_mode(r), r) for f, r in _entries(d, "running")]
     if mode == "write":
-        busy = [r for m, r in running if m in ("read", "write")]
+        # a holder that has given way (paused, none of its own steps running) reads nothing now
+        busy = [r for m, r in running if m in ("read", "write") and not paused_idle(r, [x for _, x in running])]
         return (not busy, "" if not busy else f"the world is read by {busy[0]['kind']} pid {busy[0]['pid']}")
     w = next((r for m, r in running if m == "write"), None)
     if w:
         return False, f"the world is being written by {w['kind']} pid {w['pid']}"
-    if any(m == "read" and holds_children(r) for m, r in running):
-        return True, ""
+    if any(m == "read" and holds_children(r) and not r.get("paused") for m, r in running):
+        return True, ""   # (a holder that has given way bars new readers like any reader's end would: the writer is next)
     for f2, e2 in q:
         if f2 == ticket:
             break
         if world_mode(e2) == "write" and _fits_entry(d, e2)[0]:
             return False, f"an older writer of the world waits and fits: {e2['kind']} pid {e2['pid']}"
     return True, ""
+
+
+def paused_idle(r: dict, running: list[dict]) -> bool:
+    """A holder that gave way to a writer at a step boundary, with none of its own steps running."""
+    return bool(r.get("paused")) and not any(r.get("pid") in (x.get("ancestors") or []) for x in running)
+
+
+def _set_paused(f: Path, on: bool) -> None:
+    try:
+        e = json.loads(f.read_text())
+    except (OSError, ValueError):
+        return
+    if bool(e.get("paused")) == on:
+        return
+    e["paused"] = on
+    tmp = f.parent.parent / f"tmp-{f.name}"
+    tmp.write_text(json.dumps(e))
+    tmp.replace(f)
+
+
+def give_way(d: Path, wait=time.sleep) -> bool:
+    """At a step boundary of a holder of many steps (the shared test's pass): when a writer of the world waits and
+    fits for memory, the holder gives way: it is marked paused, so the writer runs once none of the holder's steps
+    run, and this step waits until the writer has ended, then unpauses. Returns whether it gave way: the pass then
+    judges again (ARGONIA_HEAVY_YIELD_AGAIN names the file that asks it), as what it read may have changed."""
+    up = set(ancestors(os.getpid()))
+    hf = next((f for f, r in _entries(d, "running") if r.get("pid") in up and holds_children(r)), None)
+    if hf is None:
+        return False
+    gave = False
+    while True:
+        with open(d / "admit.lock", "w") as m:
+            fcntl.flock(m, fcntl.LOCK_EX)
+            writers = [e for _, e in _entries(d, "queue") if world_mode(e) == "write" and _fits_entry(d, e)[0]] + \
+                      [e for _, e in _entries(d, "running") if world_mode(e) == "write"]
+            if not writers:
+                _set_paused(hf, False)
+                break
+            if not gave:
+                print(f"heavy: the pass gives way to {writers[0]['kind']} pid {writers[0]['pid']} at a step boundary",
+                      file=sys.stderr, flush=True)
+            _set_paused(hf, True)
+            gave = True
+        wait(2.0)
+    if gave and os.environ.get("ARGONIA_HEAVY_YIELD_AGAIN"):
+        try:
+            Path(os.environ["ARGONIA_HEAVY_YIELD_AGAIN"]).touch()
+        except OSError:
+            pass
+    return gave
 
 
 def holds_children(r: dict) -> bool:
@@ -691,6 +742,8 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
     mode = world or world_mode({"kind": kind})
     if os.environ.get(GRANT) in ("read", "write"):
         mode = "none"     # inside a job that holds the world: its grant covers this one
+        if _depth == 0 and os.environ.get(GRANT) == "read":
+            give_way(lock_dir())   # a step boundary: a writer that waits runs first
     with _mutex:
         peak, stop = [0.0], threading.Event()
         granted = False

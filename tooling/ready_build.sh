@@ -81,6 +81,8 @@ while :; do
   # class, as the update waits on it
   if [ -n "${READY_FINAL:-}" ]; then export ARGONIA_HEAVY_PRIORITY=1; cls=top
   else export ARGONIA_HEAVY_PRIORITY=3; cls=background; fi
+  # a writer of the world that waits is let in at the pass's next step; the pass then runs again over what it wrote
+  export ARGONIA_HEAVY_YIELD_AGAIN=$again
   echo "ready-build: class $cls"
   last=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$state/ready.json" 2>/dev/null || true)
   if [ "$head" = "$last" ]; then echo "ready-build: main at ${head:0:9} is already ready"

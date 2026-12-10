@@ -795,3 +795,30 @@ def test_a_short_run_that_ended_well_is_measured(tmp_path, monkeypatch):
     with HL.heavy_lock("places rulings tiny"):
         pass
     assert HL.estimate(HL.lock_dir(), "places rulings tiny") is not None
+
+
+def test_the_pass_gives_way_to_a_waiting_writer_at_a_step_boundary(tmp_path, monkeypatch):
+    """2026-12-10: a patch run of the world waited behind a pass of the shared test that had run 254 minutes. At its
+    next step the pass gives way: the writer runs, the step waits, the pass is asked to judge again."""
+    HL, d = _pool(tmp_path, monkeypatch)
+    me = os.getpid()
+    hold = d / "running" / "3-0001-1"
+    hold.write_text(json.dumps({"kind": "shared test", "pid": os.getppid(), "cwd": ".", "world": "read",
+                                "fixed": 0.0, "est": 0.0, "holds_children": True}))
+    monkeypatch.setattr(HL, "ancestors", lambda pid: [os.getppid(), 1] if pid == me else [])
+    w, we = _waiting(d, "1-0002-2", "world rebuild", "write", 2.0)
+    assert not HL.world_free(d, w, we, _queue(HL, d))[0]          # the pass reads
+    again = tmp_path / "again"
+    monkeypatch.setenv("ARGONIA_HEAVY_YIELD_AGAIN", str(again))
+    seen = []
+
+    def wait(_s):   # while the step waits: the pass is paused, the writer's world free, new lane readers barred
+        seen.append(HL.world_free(d, w, we, _queue(HL, d))[0])
+        lane, le = _waiting(d, "1-0003-3", "place check x", "read")
+        seen.append(HL.world_free(d, lane, le, _queue(HL, d))[0])
+        lane.unlink()
+        w.unlink()   # the writer ran and ended
+    assert HL.give_way(d, wait=wait)
+    assert seen == [True, False] and again.exists()
+    assert not json.loads(hold.read_text()).get("paused")          # resumed
+    assert not HL.give_way(d, wait=wait)                          # no writer: nothing to give way to
