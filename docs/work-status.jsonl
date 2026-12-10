@@ -347,3 +347,4 @@
 {"item": "quest:MN05:built", "state": "done", "evidence": "b58d6f1e2: MN05 film findings sorted: Varus Atrius off the crate to his own spot (F111, cured); F112, F113 plainly broken in Helstr", "at": "2026-12-10T11:18:12Z"}
 {"item": "fault:helstrom:F111", "state": "start", "by": "lane/door-fix18", "lane": "lane/door-fix18", "evidence": "named in a commit of lane/door-fix18", "at": "2026-12-10T12:16:45Z"}
 {"item": "ask:helstrom-market-cave:landed", "state": "done", "evidence": "6f200cce7: A market hall is public and the hall's own: the Market Cave was public but owned by Weighs-Every-Coin's vendor faction (", "at": "2026-12-10T12:47:20Z"}
+{"item": "ask:arrival-turn-skill:landed", "state": "done", "evidence": "8d0ec21fe: Arrivals as their maker's: every carried arrival its maker's spot and turn under the building's move; 22 set, the 13 who", "at": "2026-12-10T14:07:18Z"}
