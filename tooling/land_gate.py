@@ -259,6 +259,14 @@ def carry(base: str) -> tuple[list[str] | None, str]:
     if st.get("patch") != patch_id(base):
         return None, "the lane's own change differs from what the lane check passed"
     moved = [f for f in _git("diff", "--name-only", f"{st['main']}..{base}").split("\n") if f]
+    rules = sorted(set(moved) & set(gate_files()))
+    if rules:
+        # main changed the lane check's own rules (which tests a change reaches, what it refuses): the lane's own change
+        # is checked again under them, its quick part (2026-12-10: red-f3a5a7 landed checked by the rule before
+        # b05593f2b, "re-ran nothing"); a kept place check stands by content
+        own = [f for f in _git("diff", "--name-only", f"{base}...HEAD").split("\n") if f and (REPO / f).is_file()]
+        if own:
+            return own, f"main changed the lane check's own rules ({', '.join(rules[:3])}): the lane's change checked again under them"
     import fnmatch
     led = ledgers()   # a ledger's rows merge by line: other lanes' rows in it change nothing this lane's check judged
     hit = sorted(f for f in moved if any(f == i or (i.endswith("/") and f.startswith(i)) for i in st["inputs"])

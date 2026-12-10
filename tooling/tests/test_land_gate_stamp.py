@@ -198,3 +198,26 @@ def test_the_preflight_says_every_refusal_at_once(monkeypatch, capsys):
                                           "skill lessons", "cards named"]   # all said, not the first only
     sh = (Path(__file__).resolve().parents[1] / "check_my_place.sh").read_text()
     assert sh.index("--preflight origin/main") < sh.index("same_inputs.sh")   # before the long run
+
+
+def test_a_rebase_that_changes_the_lane_checks_own_rules_checks_the_lanes_change_again(tmp_path, monkeypatch):
+    """2026-12-10, red-f3a5a7: a lane checked before b05593f2b (draft/* also runs test_places_draft.py) rebased onto it
+    and landed "re-ran nothing": main had brought no file the lane's change reads, only the check's own rules."""
+    monkeypatch.setattr(G, "REPO", tmp_path)
+    (tmp_path / "tooling").mkdir(); (tmp_path / "tools/places/draft").mkdir(parents=True)
+    (tmp_path / "tooling/gate_files.txt").write_text("tooling/land_gate.py\n")
+    (tmp_path / "tooling/land_gate.py").write_text("rule 1\n")
+    (tmp_path / "tools/places/draft/doors.py").write_text("x = 1\n")
+    git(tmp_path, "init", "-q", "-b", "main"); git(tmp_path, "add", "-A"); git(tmp_path, "commit", "-qm", "b")
+    git(tmp_path, "branch", "base"); git(tmp_path, "checkout", "-qb", "lane")
+    (tmp_path / "tools/places/draft/doors.py").write_text("x = 2\n")
+    git(tmp_path, "commit", "-qam", "lane")
+    G.stamp_path().write_text(json.dumps({"patch": G.patch_id("base"), "main": git(tmp_path, "rev-parse", "base").strip(),
+                                          "inputs": G.inputs_of(["tools/places/draft/doors.py"], []), "at": "now"}))
+    git(tmp_path, "checkout", "-q", "base")
+    (tmp_path / "tooling/land_gate.py").write_text("rule 2\n")
+    git(tmp_path, "commit", "-qam", "the gate's rules"); git(tmp_path, "checkout", "-q", "lane")
+    subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t", "rebase", "-q", "base"],
+                   capture_output=True, env={"PATH": "/usr/bin:/bin", "HOME": str(tmp_path)})
+    files, why = G.carry("base")
+    assert files == ["tools/places/draft/doors.py"] and "own rules" in why
