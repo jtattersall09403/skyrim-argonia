@@ -3629,6 +3629,14 @@
      "helstrom.SIGNWARDENS1ROD"
     ],
     "why": "the Wardens' banner rod, let into its pole on open ground 2,500 units from the Hist's trunk, under the far edge of its crown; the outline shared is the crown's, overhead"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.RP23391",
+     "King of the Murkmire.esp:768312"
+    ],
+    "why": "the unpainted mask lies on the carving workbench's top, its origin over the bench's surface: the bench's collision box takes in everything laid on it, as Skyrim's own workbenches do"
    }
   ],
   "accepted_faults": [
