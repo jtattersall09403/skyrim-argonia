@@ -2098,27 +2098,35 @@ static class QuestForm
         // a scene whose end stops its quest (Stop Quest on End, as a town scene's): a hall's first hearing, so its quest holds
         // its speakers no longer once it has played (the elder it holds could start no other hearing)
         else if (b.Stops.Contains(sid)) sc.Flags = Mutagen.Bethesda.Skyrim.Scene.Flag.StopQuestOnEnd;
-        // an overheard scene (its first line waits for the player within `player_within`, as Skyrim's camp scenes wait,
-        // dunHaltedStreamCampQST 0A409D: GetDistance to the player on the speaker) ends when the speakers see him and
-        // fight: a hostile camp is heard only while it has not seen the player
+        // a scene heard by a player who comes near (an overheard scene, a hearing): its first phase says nothing and
+        // completes only when the player is within `player_within` of the first speaker, and the lines follow from the
+        // second phase, as Skyrim's camp scenes wait (dunHaltedStreamCaveScene, dunPinewatchBanditChatter01: an empty
+        // phase 0 whose completion conditions are GetDistance to the player on the speakers, the lines from phase 1).
+        // A phase's start conditions skip it when false, so a hold there lets the lines run unheard. An overheard
+        // scene ends when the speakers see him and fight: a hostile camp is heard only while it has not seen the player
         var within = sl.Count > 0 && sl[0].l.TryGetProperty("player_within", out var pw) ? pw.GetInt32() : 0;
         if (sl.Skip(1).Any(x => x.l.TryGetProperty("player_within", out _))) throw c.No("scene", $"{sid}: only a scene's first line waits for the player");
         var behave = town || within > 0 ? SceneActor.BehaviorFlag.DeathEnd | SceneActor.BehaviorFlag.CombatEnd | SceneActor.BehaviorFlag.DialoguePause
                           : SceneActor.BehaviorFlag.DeathEnd | SceneActor.BehaviorFlag.CombatPause | SceneActor.BehaviorFlag.DialoguePause;
+        var off = 0;
+        if (within > 0)
+        {
+            var first = b.Refs[S(sl[0].l, "speaker")];
+            var near = new GetDistanceConditionData { RunOnType = Mutagen.Bethesda.Skyrim.Condition.RunOnType.QuestAlias, RunOnTypeIndex = (int)first.Alias };
+            near.Target.Link.SetTo(Player);
+            var hold = new ScenePhase { Name = "wait for the player" };
+            hold.CompletionConditions.Add(Cond(near, CompareOperator.LessThanOrEqualTo, within));
+            sc.Phases.Add(hold);
+            off = 1;
+        }
         for (var i = 0; i < sl.Count; i++)
         {
             var (l, t) = sl[i];
             var who = b.Refs[S(l, "speaker")];
             if (!sc.Actors.Any(x => x.ID == who.Alias)) sc.Actors.Add(new SceneActor { ID = who.Alias, Flags = 0, BehaviorFlags = behave });
-            var ph = new ScenePhase { Name = $"line {i + 1}" };
-            if (i == 0 && within > 0)
-            {
-                var near = new GetDistanceConditionData { RunOnType = Mutagen.Bethesda.Skyrim.Condition.RunOnType.QuestAlias, RunOnTypeIndex = (int)who.Alias };
-                near.Target.Link.SetTo(Player);
-                ph.StartConditions.Add(Cond(near, CompareOperator.LessThanOrEqualTo, within));
-            }
-            sc.Phases.Add(ph);
-            var act = new SceneAction { Type = SceneAction.TypeEnum.Dialog, Name = S(l, "id"), ActorID = (int)who.Alias, Index = (uint)(i + 1), StartPhase = (uint)i, EndPhase = (uint)i };
+            sc.Phases.Add(new ScenePhase { Name = $"line {i + 1}" });
+            var at = (uint)(i + off);
+            var act = new SceneAction { Type = SceneAction.TypeEnum.Dialog, Name = S(l, "id"), ActorID = (int)who.Alias, Index = (uint)(i + 1), StartPhase = at, EndPhase = at };
             act.Topic.SetTo(t.FormKey);
             sc.Actions.Add(act);
             if (i < sl.Count - 1 && A(l, "results").Any()) throw c.No("scene", $"{S(l, "id")}: only a scene's last line has results");

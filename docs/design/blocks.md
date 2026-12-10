@@ -234,7 +234,7 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   hearing's quest (`start_quest`), whose start stage moves its parties to their marks beside the spot (`move_to`:
   op 68 names the mark, op 72 moves the person, 80 units apart, and re-chooses her package), keeps them there (a
   wait, `waits`, until the hearing's stage 20) and plays its scene; its first line waits until the player is within
-  1000 of its speaker (GetDistance), and the scene's end stops its quest (Stop Quest on End), so it holds nobody after.
+  1000 of its speaker (the silent first phase of an overheard scene, below), and the scene's end stops its quest (Stop Quest on End), so it holds nobody after.
   The hearing's stage 20 sets the court's 10(i+1)+5, which rests 48 game hours (a timer) before the next is next: a
   player who comes in two days on, in hours, hears the next one. After the last there is no timer and nothing more. A
   player who never comes in hears none, and nobody waits in the hall for him. Its last line sets stage 20, whose results are its outcome: things put into a
@@ -259,7 +259,10 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   starts at the `from` stage; a wait (`waits`, an alias sandbox within 128 of the spot) holds each speaker there at any
   hour; its scene starts only when the player comes into an entry box over the spot (an `enter` trigger, stage 5), so
   it never runs while its speakers are unloaded in another cell, where its lines would pass unheard; the scene's first
-  phase waits for the player within `within` (GetDistance on the speaker), each later phase is
+  phase is silent and completes only when the player is within `within` of the first speaker (its completion
+  condition, GetDistance to the player on the speaker's alias, as `dunHaltedStreamCaveScene` and
+  `dunPinewatchBanditChatter01` hold their lines from phase 1: a start condition skips its phase when false, so a hold
+  there lets the lines run unheard; the read-back refuses one), each later phase is
   one line, and its actors end it on a fight or a death, so a camp that sees the player is never heard; the last line,
   or the quest passing `to`, sets the quest's resting stage, where the wait ends and their routines take them back.
 - **A hearing that follows the main quest** (a hearing with `while`): its Story Manager node holds the quest's stage

@@ -861,23 +861,27 @@ static class QuestFormRead
                 if (sc.Actors.Any(x => x.BehaviorFlags != (SceneActor.BehaviorFlag.DeathEnd | SceneActor.BehaviorFlag.CombatEnd | SceneActor.BehaviorFlag.DialoguePause)))
                     throw No($"scene {sid}: a town scene's actor does not end on a death or a fight");
             }
-            // no phase has completion conditions (Skyrim's 264 of 271 Dialogue scenes): each phase ends when its line is said
-            if (sc.Phases.Any(ph => ph.CompletionConditions.Count > 0)) throw No($"scene {sid}: a phase with completion conditions");
+            // no phase skips on a start condition, and none but a first, silent hold phase has completion conditions
+            // (Skyrim's 264 of 271 Dialogue scenes): each line's phase ends when its line is said
+            if (sc.Phases.Any(ph => ph.StartConditions.Count > 0)) throw No($"scene {sid}: a phase with start conditions, skipped when they are false");
+            var held = sc.Phases.Count > 0 && sc.Phases[0].CompletionConditions.Count > 0 && !sc.Actions.Any(a => a.StartPhase == 0) ? 1 : 0;
+            if (sc.Phases.Skip(held).Any(ph => ph.CompletionConditions.Count > 0)) throw No($"scene {sid}: a line's phase with completion conditions");
             var acts = sc.Actions.OrderBy(a => a.StartPhase).ToList();
-            if (sc.Phases.Count != acts.Count || acts.Select((a, i) => a.StartPhase == i && a.EndPhase == i).Any(x => !x)) throw No($"scene {sid}: not one dialogue per phase in order");
+            if (sc.Phases.Count != acts.Count + held || acts.Select((a, i) => a.StartPhase == i + held && a.EndPhase == i + held).Any(x => !x)) throw No($"scene {sid}: not one dialogue per phase in order");
             var mine = lines.Where(l => (string?)l!["scene"] == sid).ToList();
             if (mine.Count != acts.Count) throw No($"scene {sid}: {acts.Count} actions, {mine.Count} lines");
             // the form's order is the scene's: each line where its action's phase puts it
             var first = lines.IndexOf(mine[0]);
             foreach (var l in mine) lines.Remove(l);
             foreach (var (a, k) in acts.Select((a, k) => (a, k))) lines.Insert(Math.Min(first + k, lines.Count), mine.Single(l => (string?)l!["id"] == a.Name).DeepClone());
-            // an overheard scene, or a hearing heard once: its first phase waits for the player near the speaker (QuestForm.Scene)
-            if (sc.Phases.Skip(1).Any(ph => ph.StartConditions.Count > 0)) throw No($"scene {sid}: a phase after the first waits on a condition");
-            if (sc.Phases.Count > 0 && sc.Phases[0].StartConditions is { Count: > 0 } sw)
+            // an overheard scene, or a hearing heard once: its silent first phase completes when the player is near the
+            // first speaker (QuestForm.Scene)
+            if (held == 1 && sc.Phases[0].CompletionConditions is { } sw)
             {
                 if (sw.Count != 1 || sw[0].Data is not IGetDistanceConditionDataGetter gd || gd.Target.Link.FormKey != QuestForm.Player
-                    || sw[0].CompareOperator != CompareOperator.LessThanOrEqualTo)
-                    throw No($"scene {sid}: its first phase waits on something other than the player near its speaker");
+                    || sw[0].CompareOperator != CompareOperator.LessThanOrEqualTo || gd.RunOnType != Mutagen.Bethesda.Skyrim.Condition.RunOnType.QuestAlias
+                    || gd.RunOnTypeIndex != acts[0].ActorID)
+                    throw No($"scene {sid}: its first phase waits on something other than the player near its first speaker");
                 if (sc.Actors.Any(x => x.BehaviorFlags != (SceneActor.BehaviorFlag.DeathEnd | SceneActor.BehaviorFlag.CombatEnd | SceneActor.BehaviorFlag.DialoguePause)))
                     throw No($"scene {sid}: an overheard scene's actor does not end on a death or a fight");
                 var fl = (JsonObject)lines.Single(l => (string?)l!["id"] == acts[0].Name)!;

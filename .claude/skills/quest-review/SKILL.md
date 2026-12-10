@@ -109,8 +109,9 @@ Play
    speaker asks have reply topics, and every offer the result that delivers it? Does any line refuse while it moves
    the quest? Stage by stage, who leads, and do they (quest-write rule 8)? Is each core exchange marked `core` and chained
    as rule 8a says?
-8b. Placements (quest-write rule 11): is every enemy off until its stage or the player's arrival, every captive
-   `held`, every freed one given `freed`, and every container whose contents are given carrying `giveOwnership`? Can every thing and person a stage needs be
+8b. Placements (quest-write rule 11; quests-on-a-world §4): is every enemy off until its stage or the player's
+   arrival, every captive `held` with her cage's key on a named person, every freed one leaving behind a fade as her
+   last line ends, and every container whose contents are given carrying `giveOwnership`? Can every thing and person a stage needs be
    found and reached on foot by a player who follows only the journal, the marker and the lines?
 9. Is every hand-in gated on the thing held, however it was got, and does a thing held early still move the quest?
 10. Does each check have its own fallback line (quest-write rule 9) that says what would change it, with no threshold

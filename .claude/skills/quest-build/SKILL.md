@@ -25,7 +25,7 @@ load order are; the seed and the deploy run under `tooling/job_guard.sh`.
 4. `make questform reach`: the gate's form check against `story/data/questform_owed.json` and every compiled quest
    walked to a completed ending. A quest that now fits leaves the owed list with `python3 -m tools.questform owed
    --write`.
-5. Read each form's enemies (a creature, or a person the player fights) against quest-write rule 11 (`speaker_hostile` among them) before it is built. The read-back's `away`, `switch-cause` and
+5. Read each form's enemies (a creature, or a person the player fights) against quests-on-a-world §4, "Enemies a quest places" (`speaker_hostile` among them) before it is built. The read-back's `away`, `switch-cause` and
    `death-hostile` rules refuse the rest.
 
 ## 2. Seed the plugin
@@ -53,7 +53,10 @@ a shape no walk has proven is reported, never refused.
 - **The places' scenes are built apart**: `bash tools/ArgoniaPlugin/plugin.sh scenes` seeds every place's town and
   arrival scenes into `out/ArgoniaScenes.esp` over the new world's load order (their speakers are
   `ArgoniaNWPlaces.esp`'s people, which loads after `Argonia.esp`), reads them back, compares them with their forms to
-  zero and checks them; their form ids stay in `newworld/story/scenes/formids.json`.
+  zero and checks them; their form ids stay in `newworld/story/scenes/formids.json`. A scene is built only in the
+  shapes Skyrim's own scenes use, which the read-back holds: one line a phase, no phase with start conditions (a false
+  one skips its phase, so its line plays unheard or not at all), and a wait for the player only as the completion
+  condition of a silent first phase.
   Two lanes can be given the same new id. After a rebase, a seed that stops on "form ids: X is held by both" is cured
   by taking main's file as it stands (`git show origin/main:<file>`). The lane's new ids are given again past main's
   by the next seed, which is then committed.
