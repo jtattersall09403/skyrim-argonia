@@ -49,7 +49,7 @@ PREY_RACES = {f"{i:06X}:SKYRIM.ESM" for i in (0x0CF89B, 0x0131ED, 0x109C7C, 0x06
 def reads_calm(b: dict) -> bool:
     """A placed animal's base as the game reads it (eco_npcs.tsv row) never starts a fight with the player: Unaggressive,
     its own AI data (no template's), and an aggro radius only on a Cowardly animal of a race Skyrim gives the flee ring;
-    on any other race the ring starts combat inside its radius whatever the confidence (a fellrunner at Helstrom's gate)."""
+    on any other race the ring sends it off, or into a fight where its race cannot flee (a fellrunner at Helstrom's gate)."""
     if b.get("aggression") != "Unaggressive" or b.get("ai_template") == "True":
         return False
     return b.get("aggro_radius") != "True" or (b.get("confidence") == "Cowardly" and b.get("race", "").upper() in PREY_RACES)
@@ -929,7 +929,7 @@ def ecology_rows(rep: Report, plugin: Path, d: Path) -> None:
             len(eco_npcs), not eco_npcs, ", ".join(r["edid"] for r in eco_npcs[:3]))
     # the benign list stays benign: a kind actors.json marks not hostile is built Unaggressive with its own AI data and
     # no aggro radius, but for shy prey of a race Skyrim gives the flee ring (PREY_RACES): on any other race the ring
-    # starts a fight inside its radius, whatever the confidence
+    # sends it off, or into a fight where its race cannot flee
     calm = {a["name"] for a in actors if not a.get("hostile", True)}
     angry = sorted({r["base_edid"] for f in sorted(eco.glob("cy*.jsonl")) for ln in f.read_text(encoding="utf-8").splitlines()
                     if ln for o in [json.loads(ln)] if o["actor"] in calm

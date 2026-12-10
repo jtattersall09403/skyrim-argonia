@@ -59,7 +59,8 @@ bounded area:
   nearer than Skyrim's. Calm animals are designed for the countryside between places, where the player walks the
   roads; a place itself is asked only for its insects and birds (`place-grounds`). A calm kind is built to read
   calm in the game: Unaggressive, its own AI data, and the deer's flee ring (0/0/1500) only on a race Skyrim gives it
-  (deer, elk, fox, hare, goat, white stag), since on any other race the ring starts a fight inside 21 m; the world's
+  (deer, elk, fox, hare, goat, white stag), since on any other race the ring sends the animal off or, where its race cannot flee, into a fight inside 21 m (a
+  fellrunner at Helstrom's gate); without it the animal stands and ignores the player; the world's
   read-back fails any calm actor otherwise (`tools/newworld/verify.py` `reads_calm`).
   A swap or remove may name `cells` to act there only; every row names `why` and `by`. Before it writes, the stage
   prints each row's count (swapped, removed; kept, added, removed per replaced cell); `python -m

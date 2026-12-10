@@ -558,8 +558,9 @@ static class NewWorld
                 n.AIData.AggroRadiusBehavior = false;
                 // shy prey keep their distance: Cowardly, so struck they run. The ring at 0/0/1500 that sends Skyrim's deer
                 // off at the player's approach is given only on the races Skyrim gives it to (deer, elk, fox, hare,
-                // goat, white stag: their behaviour flees); on any other race the ring starts a fight inside 21 m, as a
-                // mod's fellrunner did at Helstrom's gate, so it stays off and the animal ignores the player, as a cow does
+                // goat, white stag: their behaviour flees); on any other race the ring sends it off early (an otter
+                // bolts before it is seen) or, where its race cannot flee, into a fight inside 21 m (a fellrunner at
+                // Helstrom's gate), so it stays off and the animal ignores the player, as a cow does
                 if (a.TryGetProperty("flees", out var fl) && fl.GetBoolean())
                 {
                     n.AIData.Confidence = Confidence.Cowardly;
