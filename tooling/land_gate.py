@@ -402,6 +402,17 @@ def after_rebase(base: str) -> int:
     return rc
 
 
+def tooling_behind(base: str, repo: Path = REPO) -> list[str]:
+    """The gate's own tools main changed since this lane's branch point: a lane on older tooling runs the old checks
+    (a new flag crashed an old check_my_place), so it rebases first."""
+    mb = subprocess.run(["git", "-C", str(repo), "merge-base", "HEAD", base], capture_output=True, text=True).stdout.strip()
+    if not mb:
+        return []
+    r = subprocess.run(["git", "-C", str(repo), "diff", "--name-only", mb, base, "--", "tooling/", "Makefile"],
+                       capture_output=True, text=True)
+    return [f for f in r.stdout.split() if not f.startswith("tooling/tests/")]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--base")
@@ -414,6 +425,11 @@ def main(argv=None) -> int:
         restamp(json.loads(stamp_path().read_text()), a.base)   # the stamp names this tree, so land.sh lands it
         print(f"LAND GATE GREEN (stands: {why})")
         return 0
+    if a.base and (behind := tooling_behind(a.base)):
+        print(f"land gate: rebase first: tooling changed on main since this lane began ({', '.join(behind[:4])}"
+              f"{' ...' if len(behind) > 4 else ''}): `git rebase {a.base}`, then run the place check and make land again")
+        print("LAND GATE RED (tooling behind main)")
+        return 1
     paths = a.paths or changed(a.base)
     subprocess.run(["bash", str(REPO / "tooling/git_merge_setup.sh")], capture_output=True)   # every rebase merges by rows
     ok = True

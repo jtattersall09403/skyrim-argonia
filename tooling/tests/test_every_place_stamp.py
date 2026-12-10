@@ -70,3 +70,22 @@ def test_a_check_code_change_is_proved_on_the_places_check_my_place_checks(tmp_p
     monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, False, f"NOT CURRENT: {C.CHECK_CODE_CHANGED}: x"))
     got = eps.stale(tmp_path / "root", ready, paths=["tools/places/check.py"])
     assert sorted(b.split(":")[0] for b in got) == sorted(eps.PROVING)
+
+
+def test_the_gate_asks_for_exactly_the_places_check_my_place_checks(tmp_path, monkeypatch):
+    """One rule (2026-12-10): the lane check asks for the set place_set gives, the same function, never more."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import place_set
+    from tools.places import check as C, handover
+    ready = tmp_path / "ready"
+    for pid in ("helstrom", "outpost-m6-m66", "jal-veesa", "proving-ground"):
+        (ready / "out/places/shards" / pid).mkdir(parents=True)
+        (ready / "out/places/shards" / pid / "check.json").write_text("{}")
+        (tmp_path / "root/newworld/places" / pid).mkdir(parents=True)
+    monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, False, f"NOT CURRENT: {C.PLAN_CODE_CHANGED}"))
+    for paths in (["tools/places/check.py", "newworld/places/jal-veesa/people.jsonl"], ["tools/places/build.py"],
+                  ["newworld/places/jal-veesa/people.jsonl"]):
+        got = sorted(b.split(":")[0] for b in eps.stale(tmp_path / "root", ready, paths=paths))
+        assert got == place_set.needed(paths, tmp_path / "root") == eps.owed_places(paths, tmp_path / "root")

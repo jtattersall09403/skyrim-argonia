@@ -158,9 +158,12 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   standing for its inputs. The lane proves it on one large place and one small (Helstrom and outpost m6, the
   proving places): `tooling/check_my_place.sh` builds and checks exactly those two and the places whose own files
   changed, chosen from the change by `tooling/place_set.py` (a place named beyond them is dropped, said why);
-  `make land` runs it (seconds) and refuses the change until those two checks stand; the shared test builds and checks
-  every place after the landing. A change to the checks' own code is judged against every place it makes stale. A table only a check reads goes in a file the build never reads
-  (`newworld/sources/stock/reach.json`), so it makes nothing stale.
+  `make land` asks for exactly that set, by the same function (`every_place_stamp.owed_places`), and refuses the
+  change until those checks stand; every other place's check, the checks' own code changed or not, is made current by
+  the shared test after the landing, never asked of the lane. A table only a check reads goes in a file the build
+  never reads (`newworld/sources/stock/reach.json`), so it makes nothing stale.
+- `make land` first asks whether main changed the gate's own tools (`tooling/`, the Makefile) since the lane began:
+  then it says "rebase first" and stops, as a lane on older tooling runs the old checks.
 
 - A change to `tools/ArgoniaPlugin/shutdown.json` or `plugin/Argonia` is judged only on an `Argonia.esp` built from it:
   `bash tools/ArgoniaPlugin/plugin.sh seed` in your tree before `check_my_quests.sh`; the quest checks otherwise read

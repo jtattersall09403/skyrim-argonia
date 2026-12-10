@@ -36,6 +36,17 @@ def changes_check_code(paths: list[str]) -> bool:
     return any(p in CHECK_CODE or p.startswith("tools/places/footing") for p in paths)
 
 
+def owed_places(paths: list[str], root: Path = REPO) -> list[str]:
+    """The places a change's own check builds and checks, and the only ones the lane check asks to stand: every place
+    whose files changed, plus the proving places when the change touches what every place's build or check reads
+    (tooling/check_my_place.sh takes its places from here through place_set.py)."""
+    own = {p.split("/")[2] for p in paths if p.startswith("newworld/places/") and p.count("/") >= 3}
+    own = {p for p in own if (root / "newworld/places" / p).is_dir()}
+    if touches_shared(paths):
+        own |= set(PROVING)
+    return sorted(own)
+
+
 def stale(root: Path = REPO, ready: Path | None = None, paths: list[str] | None = None) -> list[str]:
     from tools.places import check as C, handover
     ready = ready or Path(os.environ.get("READY_TREE", Path.home() / ".argonia/wt/ready"))
@@ -43,15 +54,16 @@ def stale(root: Path = REPO, ready: Path | None = None, paths: list[str] | None 
     if not shards.is_dir():
         return []
     bad = []
+    owed = set(owed_places(paths, root)) if paths is not None else set(PROVING)   # the set check_my_place checks
     for sh in sorted(p for p in shards.iterdir() if (p / "check.json").exists() and "@" not in p.name):
         pid = sh.name
-        if not (root / "newworld/places" / pid).is_dir():
+        if not (root / "newworld/places" / pid).is_dir() or pid not in owed:
             continue
         out = root / "out" if (root / "out/places/shards" / pid / "check.json").exists() else ready / "out"
         _, ok, line = handover.current_check(root, out, pid)
-        if not ok and C.PLAN_CODE_CHANGED in line and pid in PROVING:
+        if not ok and C.PLAN_CODE_CHANGED in line:
             bad.append(f"{pid}: {line}")
-        elif not ok and C.CHECK_CODE_CHANGED in line and (paths is None or changes_check_code(paths)) and pid in PROVING:
+        elif not ok and C.CHECK_CODE_CHANGED in line and (paths is None or changes_check_code(paths)):
             # a check's code changed on main before this change (the shared test is checking every place again):
             # main's to make current, never a block on a lane that does not touch the checks
             bad.append(f"{pid}: {line}")

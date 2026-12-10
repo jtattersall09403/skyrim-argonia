@@ -130,3 +130,22 @@ def test_the_form_ids_its_own_runs_wrote_are_committed_even_when_listed_first(tm
     f.write_text('{"a": 1, "b": 2}\n')
     assert LG.commit_tool_written() == ["newworld/places/p/formids.json"]
     assert sh("git status --porcelain") == ""
+
+
+def test_a_lane_whose_tooling_is_behind_mains_is_told_to_rebase_first(tmp_path):
+    """2026-12-10: a lane branched before a tool change ran the old check_my_place with the new flag and crashed."""
+    import subprocess
+    import land_gate as G
+    r = tmp_path / "r"
+    (r / "tooling").mkdir(parents=True)
+    (r / "tooling/x.sh").write_text("a\n")
+    git = "git -c user.email=a@b -c user.name=a"
+    run = lambda c: subprocess.run(c, shell=True, cwd=r, check=True, capture_output=True)   # noqa: E731
+    run(f"git init -q -b main && git add -A && {git} commit -qm base && git branch lane")
+    (r / "tooling/x.sh").write_text("b\n")
+    (r / "tooling/tests").mkdir()
+    (r / "tooling/tests/t.py").write_text("x\n")
+    run(f"git add -A && {git} commit -qm tool && git checkout -q lane")
+    assert G.tooling_behind("main", r) == ["tooling/x.sh"]
+    run("git rebase -q main")
+    assert G.tooling_behind("main", r) == []

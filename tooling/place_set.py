@@ -29,11 +29,7 @@ def changed(base: str = "origin/main", root: Path = REPO) -> list[str]:
 
 
 def needed(paths: list[str], root: Path = REPO) -> list[str]:
-    own = {p.split("/")[2] for p in paths if p.startswith("newworld/places/") and p.count("/") >= 3}
-    own = {p for p in own if (root / "newworld/places" / p).is_dir()}
-    if E.touches_shared(paths):
-        own |= set(E.PROVING)
-    return sorted(own)
+    return E.owed_places(paths, root)   # one rule: the lane check asks for exactly these (every_place_stamp.stale)
 
 
 def choose(named: list[str], owed: list[str], keep: str | None = None) -> tuple[list[str], list[str]]:
