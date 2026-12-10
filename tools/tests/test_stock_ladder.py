@@ -15,7 +15,7 @@ from tools.places.stock import reach, split
 STOCK = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "stock"
 GOLD = "Skyrim.esm:00000F"
 GREATSWORD = "King of the Murkmire.esp:098EC3"   # the Saxhleel greatsword: copper-edged steel (bog-iron)
-FISHER = "outpost-m6-m66.1E488HDG6T5QBFE131SAZPE7BH"   # the eel-trapper at the weir
+FISHER = "jal-veesa.PT329S5J02ND56EMP6XQYX391H"   # Pezuul-Ja, eel and gar fisher of the weir channels
 
 
 @pytest.fixture(scope="module")
@@ -131,10 +131,10 @@ def test_the_region_and_the_place_class_flag_what_they_hold_none_of(w):
 
 def test_a_fisher_with_a_metal_greatsword_is_a_contradiction_unless_the_row_says_why(w):
     doc = {"possessions": [{"person": FISHER, "items": [{"item": GREATSWORD, "count": 1}]}]}
-    bad = reach.contradictions(w, "outpost-m6-m66", doc)
+    bad = reach.contradictions(w, "jal-veesa", doc)
     assert bad and bad[0]["kit"] == "fisher"
     doc["possessions"][0]["items"][0]["exception"] = "her late husband's sword, kept over the door"
-    assert reach.contradictions(w, "outpost-m6-m66", doc) == []
+    assert reach.contradictions(w, "jal-veesa", doc) == []
 
 
 def test_the_expected_mix_says_which_rule_gave_each_share(w):

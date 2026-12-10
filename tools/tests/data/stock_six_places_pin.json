@@ -3,15 +3,18 @@
   "flagged": [],
   "mix": {
    "by_material": {
-    "bog-iron": 47,
-    "bone": 35,
-    "scale": 31,
-    "hide": 20,
-    "flint": 10,
+    "bog-iron": 49,
+    "bone": 33,
+    "bronze": 2,
+    "chitin": 4,
+    "copper-steel": 3,
+    "flint": 9,
+    "hide": 22,
     "leather": 7,
-    "wood": 4,
-    "copper-steel": 2,
-    "saxhleel": 1
+    "masu-plate": 4,
+    "saxhleel": 1,
+    "scale": 33,
+    "wood": 6
    },
    "targets": [
     [
@@ -19,21 +22,21 @@
       "organic"
      ],
      43,
-     49
+     45
     ],
     [
      [
       "metal"
      ],
      39,
-     31
+     32
     ],
     [
      [
       "plate"
      ],
      9,
-     20
+     23
     ],
     [
      [
@@ -50,12 +53,12 @@
   "mix": {
    "by_material": {
     "bog-iron": 11,
-    "saxhleel": 10,
     "bone": 8,
-    "wood": 7,
+    "bonemold": 1,
     "flint": 5,
     "hide": 2,
-    "bonemold": 1
+    "saxhleel": 10,
+    "wood": 7
    },
    "targets": [
     [
@@ -87,12 +90,11 @@
   "flagged": [],
   "mix": {
    "by_material": {
-    "saxhleel": 6,
-    "bog-iron": 3,
-    "hide": 2,
-    "leather": 2,
-    "flint": 1,
-    "bone": 1
+    "bog-iron": 2,
+    "bone": 1,
+    "hide": 1,
+    "leather": 1,
+    "saxhleel": 3
    },
    "targets": [
     [
@@ -101,14 +103,14 @@
       "plate"
      ],
      71,
-     80
+     75
     ],
     [
      [
       "metal"
      ],
      24,
-     20
+     25
     ],
     [
      [
@@ -124,7 +126,7 @@
   "flagged": [],
   "mix": {
    "by_material": {
-    "bog-iron": 15
+    "bog-iron": 11
    },
    "targets": [
     [
@@ -156,12 +158,11 @@
   "flagged": [],
   "mix": {
    "by_material": {
-    "saxhleel": 4,
-    "bone": 3,
-    "wood": 3,
-    "hide": 2,
-    "leather": 2,
-    "flint": 1
+    "bone": 1,
+    "hide": 1,
+    "leather": 1,
+    "saxhleel": 2,
+    "wood": 2
    },
    "targets": [
     [
@@ -193,11 +194,10 @@
   "flagged": [],
   "mix": {
    "by_material": {
-    "flint": 5,
-    "bone": 4,
-    "hide": 4,
-    "leather": 2,
-    "wood": 1
+    "bone": 1,
+    "flint": 3,
+    "hide": 5,
+    "leather": 2
    },
    "targets": [
     [

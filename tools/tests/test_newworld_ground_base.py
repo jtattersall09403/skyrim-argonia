@@ -3,6 +3,7 @@ road, people or note change makes a base stage stale, a changed base output refu
 only by the owner's override; and a ground patch (tools/newworld/world/patches.py) rewrites only the cells it reaches,
 the rest of every row it writes the base's bytes."""
 import dataclasses
+import hashlib
 import json
 from pathlib import Path
 
@@ -17,7 +18,9 @@ BASE = tuple(dataclasses.replace(s, after=()) for s in R.STAGES if s.base)
 
 
 def test_the_base_is_the_provinces_ground():
-    assert {s.name for s in BASE} == {"scope", "regions", "terrain", "water", "land", "landcover", "cells", "paint"}
+    # the ground, the world's plants and its creatures (2026-12-06: 52a037979, 1438613ba)
+    assert {s.name for s in BASE} == {"scope", "regions", "terrain", "water", "land", "landcover", "cells", "paint",
+                                      "place", "ecology"}
     patch = {s.name: s for s in R.STAGES}["ground-patch"]
     assert not patch.base and R.PATCH_LAND in patch.writes
     # no stage but the base writes the base's outputs: a patch writes beside them
@@ -134,6 +137,11 @@ def _real_base(tmp_path: Path) -> R.Tree:
     (repo / "newworld/sources/world_origin.json").write_text('{"shift_cells": [0, 0]}\n')
     db.mkdir(parents=True)
     (db / "road.jsonl").write_text('{"id": "r1"}\n')
+    man = nw / "plugin/placed/flora/manifest.json"   # the plants' manifest carries its shards' digest, as built
+    h = hashlib.sha256()                               # (origin.apply's: the cy*.jsonl shards, north first)
+    for f in sorted(man.parent.glob("cy*.jsonl"), key=lambda p: -int(p.name[2:6])):
+        h.update(f.read_bytes())
+    man.write_text(json.dumps({**json.loads(man.read_text()), "shard_sha256": h.hexdigest()[:16]}))
     R.pin_base(tree)
     return tree
 
