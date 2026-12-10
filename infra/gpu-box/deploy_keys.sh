@@ -209,19 +209,8 @@ seal_pick() {
   echo "$d"
 }
 
-seal_verify() {
-  python3 - "$1" <<'PY'
-import hashlib, json, os, sys
-from pathlib import Path
-d = Path(sys.argv[1]); m = json.loads((d / "manifest.json").read_text())
-h = lambda p: hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "missing"
-skip = os.environ.get("SEAL_SKIP") or "\0"   # files a machine step of this lay remade (the bake's faces)
-bad = [r for r, s in m["files"].items() if not r.startswith(skip) and h(d / r) != s]
-bad += [f"{n} ({o['path']})" for n, o in m.get("outside", {}).items() if h(Path(o["path"])) != o["sha256"]]
-for b in bad:
-    print(f"checked game files {m['key']}: {b} is not the file checked", file=sys.stderr)
-sys.exit(1 if bad else 0)
-PY
+seal_verify() {   # the one test, shared with the shared test and the update (tooling/seal_whole.py)
+  python3 "$(dirname "${BASH_SOURCE[0]}")/../../tooling/seal_whole.py" "$1"
 }
 
 # A machine step of a deploy, resumable and loud (places_deploy.sh):

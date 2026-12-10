@@ -340,9 +340,9 @@ Then the full run:
   a base stage.
 - `run --patch <stage>` runs a patch stage over its output as it stands: the stage, the stages it waits for (the
   tools) and the stages that read what it writes (the read-back, the upload). The stages it reads from are left as
-  they are, stale or not. The one exception is a stale stage whose output the play machine's update makes again
-  from the places and checks the file against (`map`: `REMADE_ELSEWHERE` in `rebuild.py`): it runs with the patch
-  when it feeds a stage the run makes again (the world file). A stage's output is computed from every file
+  they are, stale or not. The one exception is a stale stage whose output the shared test checks the world file
+  against, made fresh from the places (`map`: `REMADE_ELSEWHERE` in `rebuild.py`): it runs with the patch when it
+  feeds a stage the run makes again (the world file), so the file carries today's markers. A stage's output is computed from every file
   and module its `reads` name in `rebuild.py`, and `rebuild.sh plan` names, for each stale stage, the inputs that
   changed (a change to `tools/newworld/teleports.py` makes `map` stale, as the landings and markers are computed
   there). The patch stages are those marked `patch` in
@@ -408,14 +408,14 @@ stale beyond this build. The order keeps every long job on a world file that can
    world file (of a built place's files, a change to the fields the world reads: [changes.md](changes.md)).
    Otherwise it names what is owed: land or wait for that lane, bring the tree level, rebuild.
    Nothing below starts on a world file that is not settled.
-4. **The play machine's copy.** `tooling/update_play_machine.sh` is the one command that puts work on the play machine; for the world file alone: `infra/gpu-box/run.sh up`, then `infra/gpu-box/lod.sh map`, then
-   `infra/gpu-box/lod.sh deploy`: it sends the world file with its map data and LOD plan, sets up the NewWorld profile
-   (`stack.ps1 -World NewWorld on`, which copies the world file into the game's Data folder) and reads back the
-   SHA-256 of the world file in that Data folder, failing unless it equals the game files'. A send alone leaves the
-   game's copy as it was, so `lod.sh deploy` is the whole deploy of a world-file-only change and its last line,
-   `DEPLOY OK`, is its proof: the hash of the file in the game's Data folder. Never under the owner's stream:
-   `infra/gpu-box/run.sh streaming` prints `streaming`, `idle` or `stopped` (read-only), and `lod.sh deploy` asks
-   the same guard first and refuses at once (exit 4) while a stream is live; run it again when the stream has ended.
+4. **The play machine's copy.** `tooling/update_play_machine.sh` is the one command that puts the world file on the
+   play machine, and nothing else writes the world file but this skill's runs. A run that wrote it starts the shared
+   test as it ends, which checks main against the new file (a ready mark is of the files its checks read); the update
+   sends the world file exactly as those checks read it, under the world's lock, or sends nothing when it was
+   rewritten since. Never make the map or apply anything to the world file by hand or on the play machine's side
+   (`lod.sh map`): a world file changed outside a run is one no check has read, and the places' copy refuses it. A map
+   marker the shared test finds off is owed, said first by the update: cure it with `run --patch` over the stage that
+   moved it, never by hand.
 5. **Each built place the run left stale**, before any LOD is built over it. The shared test does this itself on
    main: its next pass names each place the world moved under (`refresh --dry-run`), extracts its ground bundle
    again, runs its `clearance` stage, then builds and checks it; a pass the run interrupted at a step runs again

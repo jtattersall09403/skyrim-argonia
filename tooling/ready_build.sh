@@ -11,8 +11,13 @@
 # verdict on the commit it names. Its out/ is its own and made incrementally (its stage keys beside it, DEPLOY_KEY_DIR;
 # the heavy caches linked to the main tree's, tools/places/outlink.py). It makes the game files for what changed and
 # runs the full place and quest checks (infra/gpu-box/places_deploy.sh --preflight).
-# Passed: state/ready.json names the commit now ready to copy onto the play machine (tooling/update_play_machine.sh
-# copies the checked game files it names); whoever waits blocks on `job_guard.sh wait ready-build`. It wakes the lead
+# Its game files green (every place and quest row): state/copyable.json names the commit and its checked game files,
+# with what the pass owes beside them (a red's lesson, a unit test red, a map marker off): the update copies that and
+# says each owed thing loudly, never stopping for one. All of it green, owing nothing: state/ready.json names the commit
+# too, main is ready. A commit already marked is passed again when its checked game files no longer hold the files they
+# checked (the world file rewritten since): the mark is of those files, never of the commit alone.
+# READY_PIN=<commit> (the update): the pass judges that commit, never origin's moving tip, and leaves any change that
+# arrives meanwhile to the background job. Whoever waits blocks on `job_guard.sh wait ready-build`. It wakes the lead
 # only for the loop's full update: once, when nothing is being fixed and cards wait (tools/ingame/walklist.py).
 # Failed: one notice, and one wake line (the commit, the red rows, the log), once per new cause, as the job
 # `ready-build-red`, which nobody waits on, so a walker waiting on the run never takes the lead's wake; the last
@@ -24,7 +29,9 @@ tree=${READY_TREE:-$HOME/.argonia/wt/ready}
 again=$state/ready-build.again
 case "${1:-}" in -h|--help) sed -n 2,20p "$0"; exit 0 ;; --start|"") ;; *) echo "ready_build.sh: unknown argument $1 (--help)" >&2; exit 2 ;; esac
 if [ "${1:-}" = --start ]; then
-  if [ -f "$HOME/.argonia/jobs/ready-build.pid" ] && kill -0 "$(cat "$HOME/.argonia/jobs/ready-build.pid")" 2>/dev/null; then
+  # a pass running, the background job's or the update's own (state/ready-build.running): it runs once more after
+  if { [ -f "$HOME/.argonia/jobs/ready-build.pid" ] && kill -0 "$(cat "$HOME/.argonia/jobs/ready-build.pid")" 2>/dev/null; } \
+     || { [ -f "$state/ready-build.running" ] && kill -0 "$(cat "$state/ready-build.running")" 2>/dev/null; }; then
     mkdir -p "$state"; touch "$again"; exit 0
   fi
   exec env JOB_FIRST=1 "$repo/tooling/job_guard.sh" run ready-build -- "$repo/tooling/ready_build.sh"
@@ -62,18 +69,29 @@ with open(s / "agent-wake-pending", "a") as w:
 PY
 }
 
-# the test's own tree: made once, then set to origin/main's newest commit at each pass (its own out/ is kept)
+# the test's own tree: made once, then set to origin/main's newest commit at each pass, or to the update's pinned one
+# (its own out/ is kept)
+target=${READY_PIN:-origin/main}
 if [ -z "${READY_IN_TREE:-}" ]; then
   git -C "$repo" fetch -q origin 2>/dev/null || true
   [ -d "$tree/.git" ] || [ -f "$tree/.git" ] || git -C "$repo" worktree add -q --detach "$tree" origin/main || exit 1
   git -C "$tree" fetch -q origin 2>/dev/null || true
-  git -C "$tree" reset -q --hard origin/main || exit 1
+  git -C "$tree" reset -q --hard "$target" || exit 1
   exec env READY_IN_TREE=1 bash "$tree/tooling/ready_build.sh"
 fi
 cd "$tree" || exit 1
+mkdir -p "$state"; echo $$ > "$state/ready-build.running"
+trap 'rm -f "$state/ready-build.running"' EXIT
+# a mark stands only while its checked game files still hold what they checked (tooling/seal_whole.py)
+mark_whole() {
+  local b; b=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("build", ""))' "$state/ready.json" 2>/dev/null)
+  [ -n "$b" ] || return 1
+  local why; why=$(python3 "$tree/tooling/seal_whole.py" "$state/seals/$b" 2>&1) && return 0
+  sed 's/^/ready-build: /' <<<"$why"; return 1
+}
 export DEPLOY_KEY_DIR=$tree/out/deploy-keys
 while :; do
-  rm -f "$again"
+  [ -n "${READY_PIN:-}" ] || rm -f "$again"
   head=$(git rev-parse HEAD)
   # the shared test yields to the lanes: its run and all its jobs take the background class (memory only when no
   # lane's step waits, each of its steps served as work after BG_AGE_S, tools/places/heavy_lock.py class 3), since a
@@ -95,8 +113,10 @@ while :; do
       ledger_only=1
     fi
   fi
-  if [ "$head" = "$last" ]; then echo "ready-build: main at ${head:0:9} is already ready"
-  elif [ -n "$ledger_only" ]; then
+  whole=""; [ -n "$last" ] && mark_whole && whole=1
+  [ -n "$last" ] && [ -z "$whole" ] && echo "ready-build: the ready mark's checked game files no longer hold what they checked: a pass"
+  if [ "$head" = "$last" ] && [ -n "$whole" ]; then echo "ready-build: main at ${head:0:9} is already ready"
+  elif [ -n "$ledger_only" ] && [ -n "$whole" ]; then
     python3 - "$state/ready.json" "$head" "$last" <<'PY'
 import json, sys, time
 d = json.load(open(sys.argv[1]))
@@ -113,16 +133,26 @@ PY
     # checks then queue for memory alone under its grant; a world rebuild and it never run at once (heavy_lock.py)
     python3 -m tools.places.heavy_lock run --kind "shared test" --world read --gb 0 --children -- \
       bash infra/gpu-box/places_deploy.sh --preflight 2>&1 | tee "$log"; rc=$?
+    # what the pass owes that is no fault of the game files: main is not ready while any is owed, and the update copies
+    # the game files all the same and says each one first (owner, 2026-12-08: "no tool refuses an update")
+    owed=()
     # the unit tests the changes since the last ready commit reach, uncapped (a test red on main is in the table:
     # 2026-12-10, test_places_draft.py was red for hours while main read ready)
     if [ $rc = 0 ] && [ -n "$last" ] && [ -f tooling/land_gate.py ]; then
       upy=$HOME/.argonia/venv/bin/python; [ -x "$upy" ] || upy=python3
-      nice -n 19 "$upy" tooling/land_gate.py --tests-since "$last" 2>&1 | tee -a "$log"; rc=${PIPESTATUS[0]}
+      ut=$(mktemp); nice -n 19 "$upy" tooling/land_gate.py --tests-since "$last" 2>&1 | tee "$ut" | tee -a "$log"
+      [ "${PIPESTATUS[0]}" = 0 ] || owed+=("a unit test red: $(grep -m1 -E '^(FAILED|ERROR) |FAIL' "$ut" | cut -c1-200)")
+      rm -f "$ut"
     fi
-    # the play machine's update's own map check, against the world file the update copies (the main tree's): ready
-    # means the update's map step passes (2026-12-10: main read ready while the update failed on six markers)
+    # the map check against the world file the update sends (the main tree's): each marker found against expected
+    # (2026-12-10: main read ready while the update failed on six markers)
     if [ $rc = 0 ] && [ -f tooling/map_check.sh ]; then
-      bash tooling/map_check.sh "$repo" 2>&1 | tee -a "$log"; rc=${PIPESTATUS[0]}
+      mt=$(mktemp); bash tooling/map_check.sh "$repo" 2>&1 | tee "$mt" | tee -a "$log"
+      if [ "${PIPESTATUS[0]}" != 0 ]; then
+        while IFS= read -r l; do owed+=("the world map: $l"); done < <(grep -E 'FAIL|RED map' "$mt" | cut -c1-220 | head -6)
+        [ -n "$(grep -E 'FAIL|RED map' "$mt")" ] || owed+=("the world map: its check failed ($(tail -1 "$mt" | cut -c1-160))")
+      fi
+      rm -f "$mt"
     fi
     # a pass that gave way to a writer of the world read a world that changed under it: no verdict of it stands, red or
     # green; it runs again at once, and its refresh brings each place the world moved under level (refresh.bring_level)
@@ -146,31 +176,42 @@ PY
           || echo "ready-build: the red lessons ledger could not be committed (docs/red-lessons.jsonl)" | tee -a "$log"
       fi
       lessons=$("$rpy" tooling/red_lesson.py gate 2>&1) && lessons=""
+      while IFS= read -r l; do [ -n "$l" ] && owed+=("a red cured without its lesson in a skill: $l"); done <<<"$lessons"
     fi
     if [ $rc = 0 ]; then
       built=$(grep -oE "built from main [0-9a-f]+" "$log" | tail -1 | awk '{print $4}')
       key=$(grep -oE "build [0-9a-f]{16} checked at" "$log" | tail -1 | awk '{print $2}')
-      # "ready" only when the table inside those game files is green on every row, judged against them
-      if [ -n "$lessons" ]; then
-        # a red cured without its lesson holds "ready" back: the lane that cured it writes the lesson into its skill
-        echo "$lessons" | tee -a "$log"
-        note "lessons:$lessons" "main at ${head:0:9} is green, but reds were cured without their lesson in a skill (owner, chat, 2026-12-08: every red fixed updates a skill so it never happens again):
-${lessons}" "main at ${head:0:9} green, not ready: $(head -1 <<<"$lessons" | cut -c1-140)"
-        echo "ready-build: main at ${head:0:9} NOT ready: reds cured without their lesson (log $log)"
-      elif [ -z "$key" ] || ! python3 "$tree/tooling/ready_table.py" "$state/seals/$key" | tee -a "$log"; then
+      # the game files are copyable only when the table inside them is green on every row, judged against them
+      if [ -z "$key" ] || ! python3 "$tree/tooling/ready_table.py" "$state/seals/$key" | tee -a "$log"; then
         note "table:$key" "main at ${head:0:9} passed its checks but the table it was judged from is not all green (game files ${key:-none}): not ready; log $log" "main at ${head:0:9} red: its table is not all green; log $log"
         echo "ready-build: main at ${head:0:9} NOT ready: its table is not all green (log $log)"
       else
-      python3 - "$state/ready.json" "$(git rev-parse "${built:-$head}" 2>/dev/null || echo "$head")" "$key" "$(( SECONDS - t0 ))" "$state/seals/$key/verdicts.json" "$log" <<'PY'
-import json, sys, time
+      mark() {   # $1 the mark file; the owed lines after it
+        local f=$1; shift
+        python3 - "$f" "$(git rev-parse "${built:-$head}" 2>/dev/null || echo "$head")" "$key" "$(( SECONDS - t0 ))" "$state/seals/$key/verdicts.json" "$log" "$@" <<'PY'
+import json, os, sys, time
+tmp = sys.argv[1] + ".new"
 json.dump({"commit": sys.argv[2], "build": sys.argv[3], "seconds": int(sys.argv[4]),
-           "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "log": sys.argv[6],
-           "judged": json.load(open(sys.argv[5]))}, open(sys.argv[1], "w"), indent=1)
+           "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "log": sys.argv[6], "owed": sys.argv[7:],
+           "judged": json.load(open(sys.argv[5]))}, open(tmp, "w"), indent=1)
+os.replace(tmp, sys.argv[1])
 PY
+      }
+      mark "$state/copyable.json" "${owed[@]}"
+      echo "ready-build: main at ${head:0:9}: its game files are green and may be copied onto the play machine"
+      if [ ${#owed[@]} -gt 0 ]; then
+        # owed, main is not ready: the lane that owes it pays it (a lesson in its skill, the test, the map patch)
+        printf '%s\n' "${owed[@]}" | sed 's/^/ready-build: owed: /' | tee -a "$log"
+        note "owed:$(printf '%s\n' "${owed[@]}" | sed -E 's/[0-9]+ s\b//')" "main at ${head:0:9}'s game files are green, but it owes (the update copies it and says these first; owner, chat, 2026-12-08: every red fixed updates a skill so it never happens again):
+$(printf '%s\n' "${owed[@]}")" "main at ${head:0:9} game files green, not ready: $(cut -c1-140 <<<"${owed[0]}")"
+        echo "ready-build: main at ${head:0:9} NOT ready: it owes ${#owed[@]} (log $log)"
+      else
+      mark "$state/ready.json"
       rm -f "$state/ready-build.cause"
       echo "ready-build: main at ${head:0:9} is ready to copy onto the play machine ($(( SECONDS - t0 )) s)"
       # the loop's one wake: when nothing is being fixed and cards wait for an update, "a full update is ready"
       (cd "$tree" && "${HOME}/.argonia/venv/bin/python" -m tools.ingame.walklist wake-check 2>&1 | tail -1) || true
+      fi
       fi
     else
       # the run's one table of reds (places_deploy.sh: every step runs whatever an earlier one found) first
@@ -195,10 +236,12 @@ ${table}" "main at ${head:0:9} red: ${red:-$(head -1 <<<"$faults" | cut -c1-120)
     now_ready=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$state/ready.json" 2>/dev/null || true)
     b9=${built:-}; b9=${b9:0:9}   # the failure path never set `built` (set -u)
     if [ "$now_ready" = "$head" ] || { [ -n "$b9" ] && [ "${now_ready:0:9}" = "$b9" ]; }; then verdict=ready
-    elif [ $rc = 0 ]; then verdict="checks green, not ready"; else verdict=red; fi
+    elif [ $rc = 0 ]; then verdict="game files green, not ready"; else verdict=red; fi
     python3 "$tree/tooling/run_summary.py" "$log" "$head" "$(( $(date +%s) - SECONDS + t0 ))" "${verdict:-unknown}" 2>/dev/null || true
   fi
   [ -f "$again" ] || break
+  # the update's pinned pass leaves what arrived meanwhile to the background job, started as it ends
+  if [ -n "${READY_PIN:-}" ]; then rm -f "$state/ready-build.running"; trap - EXIT; rm -f "$again"; bash "$repo/tooling/ready_build.sh" --start >/dev/null 2>&1 & break; fi
   # changes arrived during the pass: the next pass judges the newest commit
   git fetch -q origin 2>/dev/null || true; git reset -q --hard origin/main || exit 1
   exec env READY_IN_TREE=1 bash "$tree/tooling/ready_build.sh"

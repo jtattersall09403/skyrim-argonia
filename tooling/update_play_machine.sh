@@ -7,15 +7,20 @@
 # The lead runs it once per turn of the loop, when nothing is being fixed and main is ready (tools/ingame/walklist.py
 # wakes it: "a full update is ready"), then one session walks every card on it. Main is kept ready by a background
 # job started whenever a change reaches main (tooling/ready_build.sh): it makes the game files for what changed and
-# checks them; this command builds nothing unless no version has ever been ready. In order:
+# checks them; this command builds nothing unless no version has ever been ready. It stops only for what would put a
+# broken or unchecked file on the play machine; anything else the checks owe (a lesson, a unit test, a map marker) is
+# said first in its summary, and the update goes on (owner, 2026-12-08: "no tool refuses an update"). In order:
 #   1. It refuses while the owner is watching the play machine (a connected Moonlight or DCV viewer).
-#   2. It takes the newest ready version, and says which changes on main are not in it yet.
+#   2. It takes main's newest commit and the game files checked from it, checking them first when they are not, and
+#      copies exactly that commit whatever reaches main meanwhile. Should main's newest commit fail a place or quest
+#      check, it copies the newest version whose game files passed, and says which changes are not in it.
 #   3. Our SKSE plugins, compiled on the play machine, packed and recorded on main, when their source differs from
 #      what the recorded pack was built from (infra/gpu-box/skse_source.py); then the mods and the game profile, when
 #      the mod list changed since the play machine's last update.
-#   4. The world file and its map, when the world file changed since the map was last made: the map made again on it (the
-#      map alone, never the far landscape), then the world file sent (lod.sh send: each file only when the machine's
-#      copy differs); the places' copy reads the world file back from the game's Data folder.
+#   4. The world file and its map, when the world file changed since the last update: sent exactly as the checks read it
+#      (its map is the one the world's rebuild applied; this command never writes the world file), only after the
+#      checked game files are found still to hold it, and under the world's lock, so no rebuild writes it meanwhile
+#      (lod.sh send: each file only when the machine's copy differs); the places' copy reads it back from Data.
 #   5. The places, quests, scenes, scripts and faces of the ready version (only files that differ), then the game is
 #      started and checked to reach its main menu, each of our SKSE plugins read from the game's SKSE log as loaded.
 #   6. The far landscape (LOD) is never built or copied here: it is made once at the very end.
@@ -29,16 +34,24 @@ gpu=$repo/infra/gpu-box
 state=${ARGONIA_STATE:-$HOME/.argonia/state}
 dry=0; [ "${1:-}" = --dry-run ] && dry=1
 case "${1:-}" in -h|--help) sed -n '2,/^set -uo/p' "$self" | sed '$d'; exit 0 ;; esac
-log=$(mktemp); summary=()
+log=$(mktemp); summary=(); owed=()
 say() { summary+=("$1"); }
-finish() { echo; echo "Summary:"; for s in "${summary[@]}"; do echo "  - $s"; done; rm -f "$log"
+# what the checks owe that is no fault of the files copied: said first, loudly, and never a reason to stop
+finish() { echo; echo "Summary:"
+  [ ${#owed[@]} = 0 ] || { echo "  OWED, said first and not stopping this update ($(( ${#owed[@]} )); main is not ready until each is paid):"
+    for s in "${owed[@]}"; do echo "    ! $s"; done; }
+  for s in "${summary[@]}"; do echo "  - $s"; done; rm -f "$log"
   if [ $dry = 0 ]; then rm -f "$state/play-machine-updating"; python3 "$repo/tooling/board_refresh.py" poke "update ended" || true; fi
   exit "$1"; }
 mods_key() { git show "${ready:-HEAD}:mods/dependencies.json" | sha256sum | cut -c1-16; }   # the ready commit's list
 world_key() { [ -f out/newworld/plugin/ArgoniaNewWorld.esm ] && sha256sum < out/newworld/plugin/ArgoniaNewWorld.esm | cut -c1-16; }
+# the commit and the game files the update copies: the newest whose game files passed (ready.json is the same mark with
+# nothing owed; before the first copyable mark, it alone)
+mark=$state/copyable.json; [ -f "$mark" ] || mark=$state/ready.json
+whole() { [ -n "${build:-}" ] && python3 "$repo/tooling/seal_whole.py" "$state/seals/$build"; }
 mods_moved() { [ "$(cat "$state/play-machine-mods.key" 2>/dev/null)" != "$(mods_key)" ]; }   # no record yet: sent once
 map_moved() { [ "$(cat "$state/play-machine-map.key" 2>/dev/null)" != "$(world_key)" ]; }
-ready_field() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$state/ready.json" "$1" 2>/dev/null; }
+ready_field() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$mark" "$1" 2>/dev/null; }
 
 # 1. the owner watching
 . "$gpu/stream_guard.sh"
@@ -57,31 +70,38 @@ if ! sr=$(python3 "$repo/tooling/stack_record.py" check 2>&1); then
   echo "$sr" | head -20
 fi
 
-# 2. a pass of the shared test on the exact commit copied: main's newest. A ready version of an earlier commit is never
-# copied: a pass running in the background ends first, then main's newest commit is checked at the top class
-ready=$(ready_field commit); build=$(ready_field build)
+# 2. the commit copied: main's newest, pinned as this update starts (a landing meanwhile changes nothing here), with
+# the game files checked from it; checked first, at the top class, when its mark is of another commit or its checked
+# game files no longer hold what they checked (the world file rewritten since)
+mark_read() { [ -f "$state/copyable.json" ] && mark=$state/copyable.json; ready=$(ready_field commit); build=$(ready_field build); }
+mark_read
 git fetch -q origin 2>/dev/null; tip=$(git rev-parse origin/main 2>/dev/null)
-if [ $dry = 0 ] && [ -n "$tip" ] && [ "$ready" != "$tip" ]; then
+if [ $dry = 0 ] && [ -n "$tip" ] && { [ "$ready" != "$tip" ] || ! whole 2>/dev/null; }; then
   while [ "$(cat "$HOME/.argonia/jobs/ready-build.state" 2>/dev/null)" = running ]; do
     "$repo/tooling/job_guard.sh" wait ready-build >/dev/null 2>&1 || true
   done
-  ready=$(ready_field commit)
-  if [ "$ready" != "$tip" ]; then
-    echo "== Checking main at ${tip:0:9}, the commit this update copies (the last ready version was ${ready:0:9})"
-    READY_FINAL=1 "$repo/tooling/ready_build.sh" | tee "$log"
-    ready=$(ready_field commit); build=$(ready_field build)
-    [ "$ready" = "$tip" ] || { say "Nothing changed on the play machine: main at ${tip:0:9} failed its checks (above; the notice names the faults)."; finish 1; }
+  mark_read
+  if [ "$ready" != "$tip" ] || ! whole 2>/dev/null; then
+    echo "== Checking main at ${tip:0:9}, the commit this update copies (the last version checked was ${ready:0:9})"
+    READY_FINAL=1 READY_PIN=$tip "$repo/tooling/ready_build.sh" | tee "$log"
+    mark_read
+    if [ "$ready" != "$tip" ]; then
+      # main's newest failed a place or quest check: the newest version that passed is copied, if its files are whole
+      whole 2>/dev/null || { say "Nothing changed on the play machine: main at ${tip:0:9} failed its place or quest checks (above; the notice names the faults), and no earlier checked version still holds its files."; finish 1; }
+      owed+=("main's newest commit ${tip:0:9} failed its place or quest checks (above): main at ${ready:0:9}, the newest that passed, is copied instead")
+    fi
   fi
-  build=$(ready_field build)
 elif [ $dry = 1 ] && [ -n "$tip" ] && [ "$ready" != "$tip" ]; then
   say "The ready version is main at ${ready:0:9}, not its newest commit ${tip:0:9}: the update would check ${tip:0:9} first and copy only that."
 fi
+# what the checks of the copied version owe, said first
+while IFS= read -r l; do [ -n "$l" ] && owed+=("$l"); done < <(python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1])).get("owed", [])))' "$mark" 2>/dev/null)
 if [ -z "$ready" ] || [ ! -d "$state/seals/$build" ]; then
   if [ $dry = 1 ]; then say "No version of main is ready yet: the update would make one first (about 5 to 15 minutes)."; ready=""
   else
     echo "== No version of main is ready yet: making one now"
     "$repo/tooling/ready_build.sh" | tee "$log"
-    ready=$(ready_field commit); build=$(ready_field build)
+    mark_read
     [ -n "$ready" ] || { say "Nothing changed on the play machine: main failed its checks (above; the notice names the faults)."; finish 1; }
   fi
 fi
@@ -92,7 +112,7 @@ if [ -n "$ready" ]; then
   # or judged against other game files, and nothing is copied
   if ! table=$(python3 "$repo/tooling/ready_table.py" "$state/seals/$build"); then
     while IFS= read -r l; do say "$l"; done <<<"$table"
-    say "Nothing changed on the play machine: the ready version's table is not all green against its own game files."; finish 1
+    say "Nothing changed on the play machine: the version's table is not all green against its own game files."; finish 1
   fi
   while IFS= read -r l; do say "$l"; done <<<"$table"
   if [ -n "$missing" ]; then
@@ -142,18 +162,23 @@ if mods_moved || [ -n "$skse_why" ]; then
   fi
 else say "Our SKSE plugins and the mods: unchanged since the play machine's last update."; fi
 
-# 4. the world map
-if [ -z "$(world_key)" ]; then say "World map: no world file on this machine; skipped."
+# 4. the world file and its map, sent as the checks read it: never written here (2026-12-10: the map step wrote the map
+# into it after the checks, and the places' copy then refused); found whole and sent under the world's lock, so a
+# rebuild waits for the send, and a file rewritten since the checks is never sent (path: the checked game files)
+if [ -z "$(world_key)" ]; then say "World file: none on this machine; skipped."
 elif map_moved; then
-  if [ $dry = 1 ]; then say "World map: the world file changed since the map was made; it would be made again and the world file sent."
+  if [ $dry = 1 ]; then say "World file: changed since the last update; it would be sent as the checks read it."
   else
-    echo "== The world map"
-    bash "$gpu/lod.sh" map-only || { say "The world map failed (above); the places were not copied."; finish 1; }
-    "$gpu/run.sh" up >/dev/null && PLACES_NEXT=1 bash "$gpu/lod.sh" send \
-      || { say "The world file could not be sent (above); the places were not copied."; finish 1; }
-    world_key > "$state/play-machine-map.key"; say "World map: made again for the new world file, and the world file sent."
+    echo "== The world file and its map"
+    "$gpu/run.sh" up >/dev/null || { say "The play machine could not be started; the world file and the places were not copied."; finish 1; }
+    python3 -m tools.places.heavy_lock run --kind "play machine update: the world file sent" --world read --gb 0 -- \
+      bash -c 'python3 "$1/tooling/seal_whole.py" "$2" || { echo "the world file changed since the checks read it: nothing sent" >&2; exit 3; }
+               PLACES_NEXT=1 bash "$1/infra/gpu-box/lod.sh" send' _ "$repo" "$state/seals/$build"; rc=$?
+    [ $rc = 3 ] && { say "Nothing more was copied: the world file was rewritten after the checks read it (above); the next update checks it first."; finish 1; }
+    [ $rc = 0 ] || { say "The world file could not be sent (above); the places were not copied."; finish 1; }
+    world_key > "$state/play-machine-map.key"; say "World file and its map: sent as the checks read them."
   fi
-else say "World map: current."; fi
+else say "World file: unchanged since the last update."; fi
 
 # 5. places, quests, scenes, scripts, faces; the game started
 if [ $dry = 1 ]; then
@@ -166,7 +191,7 @@ else
   bash "$gpu/places_deploy.sh" --seal="$build" 2>&1 | tee "$log" || { say "Copying stopped part way (above); run the update again: it carries on where it stopped."; finish 1; }
   say "Places, quests, scenes, scripts and faces of main at ${ready:0:9}: copied (only files that differ); the game reached its main menu."
   # what the play machine now holds, read by the board and the session's list (tooling/projection.py play_machine)
-  gf=$(python3 -c 'import json,sys; print((json.load(open(sys.argv[1])).get("judged") or {}).get("game_files", ""))' "$state/ready.json" 2>/dev/null)
+  gf=$(python3 -c 'import json,sys; print((json.load(open(sys.argv[1])).get("judged") or {}).get("game_files", ""))' "$mark" 2>/dev/null)
   printf '{"commit": "%s", "build": "%s", "game_files": "%s", "at": "%s"}\n' "$ready" "$build" "$gf" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$state/play-machine.json"
   # each of our SKSE plugins as the game loaded it, read from its SKSE log at the start proof (a start of its own when
   # the proof was done for this build already and the plugins were compiled again)

@@ -17,6 +17,8 @@ def repo_with_build(tmp_path):
     (repo / "infra/gpu-box").mkdir(parents=True)
     for f in ("places_deploy.sh", "deploy_keys.sh"):
         shutil.copy(GPU / f, repo / "infra/gpu-box" / f)
+    (repo / "tooling").mkdir()
+    shutil.copy(GPU.parents[1] / "tooling/seal_whole.py", repo / "tooling/seal_whole.py")
     out = repo / "out"
     (out / "places/plugin").mkdir(parents=True)
     (out / "places/plugin/ArgoniaNWPlaces.esp").write_bytes(b"places")

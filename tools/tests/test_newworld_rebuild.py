@@ -1381,3 +1381,15 @@ def test_a_patch_run_runs_a_stale_feeder_of_what_it_makes_again_but_never_its_ow
     st2 = st[:2] + (Stage("patch", "the patch, reading the map", reads=("out:up", "out:m"), writes=("out:p",), patch=True),) + st[3:]
     t2 = Tree(repo=tmp_path, stages=st2, py=sys.executable)
     assert R.patch_todo(t2, todo, "patch") == ["patch", "map", "esm"]   # the map as the patch's own input too
+
+
+def test_a_run_that_writes_the_world_file_starts_the_shared_test(monkeypatch, tmp_path):
+    """2026-12-10: a patch run rewrote the world file while main read ready; the update learnt it only at the copy."""
+    started = []
+    monkeypatch.setattr(R.subprocess, "Popen", lambda cmd, **k: started.append(cmd))
+    tree = type("T", (), {"stages": R.STAGES, "by_name": {s.name: s for s in R.STAGES}, "repo": tmp_path})()
+    R.world_moved(tree, {"ran": ["dressing"], "red": []})
+    assert not started
+    R.world_moved(tree, {"ran": ["border"], "red": []})
+    assert started and started[0][-1] == "--start" and started[0][1].endswith("tooling/ready_build.sh")
+    assert all(R.ESM in s.writes for s in R.STAGES if s.name in ("esm", "border"))

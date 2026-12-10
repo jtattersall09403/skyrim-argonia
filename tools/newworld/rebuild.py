@@ -1783,9 +1783,23 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
         tree.save_cache()
     doc = summary(tree, rows, done)
     print_summary(doc)
+    world_moved(tree, doc)
     if tree.regenerate_base and not doc["red"] and not doc["not_run"]:
         print(f"the owner asked for the province's ground to be made again: the new base is pinned ({pin_base(tree)})")
     return 1 if doc["red"] else 0
+
+
+def world_moved(tree: Tree, doc: dict) -> None:
+    """A run that wrote the world file starts the shared test at once: main's ready mark is of the checked game files,
+    which hold the world file they read, so the pass sees it rewritten and checks main again, and the play machine's
+    update never first learns it at the copy (2026-12-10: a patch run rewrote it while main read ready, and the update
+    sent it, then refused the places)."""
+    wrote = [n for n in (*doc["ran"], *doc["red"]) if ESM in tree.by_name[n].writes]
+    if not wrote or tree.stages is not STAGES:
+        return
+    print(f"the world file was written ({', '.join(wrote)}): the shared test checks main against it (tooling/ready_build.sh --start)")
+    subprocess.Popen(["bash", str(tree.repo / "tooling/ready_build.sh"), "--start"], cwd=tree.repo,
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
 
 
 TURN_POLL_S = 10.0

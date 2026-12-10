@@ -35,7 +35,7 @@ def git(cwd, env, cmd):
     subprocess.run(cmd, shell=True, cwd=cwd, env=env, check=True, capture_output=True)
 
 
-def run(tmp_path, ok, helstrom="green"):
+def run(tmp_path, ok, helstrom="green", files=None):
     repo, state = tmp_path / "repo", tmp_path / "state"
     state.mkdir()
     (repo / "infra/gpu-box").mkdir(parents=True)
@@ -47,8 +47,10 @@ def run(tmp_path, ok, helstrom="green"):
     (repo / "infra/gpu-box/places_deploy.sh").write_text(OUT + fake + "\n")
     (repo / ".gitignore").write_text("out/\n__pycache__/\n")
     (repo / "tooling").mkdir()
-    for f in ("ready_build.sh", "ready_table.py"):
+    for f in ("ready_build.sh", "ready_table.py", "seal_whole.py"):
         (repo / "tooling" / f).write_text((SH.parent / f).read_text())
+    for f, text in (files or {}).items():
+        (repo / f).write_text(text)
     (repo / "tools/places").mkdir(parents=True)
     (repo / "tools/__init__.py").write_text(""); (repo / "tools/places/__init__.py").write_text("")
     for f in ("verdicts.py", "plugin_places.py"):
@@ -253,3 +255,45 @@ def test_ready_means_the_updates_map_step_passes():
     assert 'bash tooling/map_check.sh "$repo"' in s
     m = (d / "map_check.sh").read_text()
     assert "mapdata build --plugin \"$tmp\"" in m and "nwmap check" in m and 'cp -r "$plug/map" "$tmp/map"' in m
+
+
+def _seal_the_world(state, world):
+    """The fake pass's checked game files, given the manifest a real one has: the world file hashed in place."""
+    import hashlib
+    d = state / "seals/a900000000000000"
+    (d / "manifest.json").write_text(json.dumps({"key": d.name, "files": {}, "outside": {
+        "world": {"path": str(world), "sha256": hashlib.sha256(world.read_bytes()).hexdigest()}}}))
+
+
+def test_a_mark_whose_world_file_was_rewritten_is_passed_again(tmp_path):
+    """2026-12-10: a patch run rewrote the world file after main was marked ready; the update's pass said "already
+    ready" and the copy then refused, the checks having read the world file before. The mark is of the checked files."""
+    r, state = run(tmp_path, True)
+    env = ENV(tmp_path, state, tmp_path / "repo")
+    world = tmp_path / "world.esm"; world.write_bytes(b"one")
+    _seal_the_world(state, world)
+    assert "is already ready" in again(tmp_path, env).stdout
+    world.write_bytes(b"two")
+    r2 = again(tmp_path, env)
+    assert "no longer hold what they checked" in r2.stdout and "making main at" in r2.stdout, r2.stdout
+
+
+def test_owed_things_leave_the_game_files_copyable_and_main_not_ready(tmp_path):
+    """A map marker off is owed: the game files are copyable (the update says it first), main is not ready."""
+    fail = "#!/bin/bash\necho 'FAIL marker helstrom-gate: the map data puts it at 1, 2, 3'\necho 'RED map: 1 marker'\nexit 1\n"
+    r, state = run(tmp_path, True, files={"tooling/map_check.sh": fail})
+    c = json.loads((state / "copyable.json").read_text())
+    assert c["build"] == "a900000000000000" and any("helstrom-gate" in o for o in c["owed"]), c
+    assert not (state / "ready.json").exists() and "NOT ready: it owes" in r.stdout, r.stdout
+
+
+def test_the_updates_pass_judges_the_pinned_commit_whatever_lands(tmp_path):
+    """2026-12-10: a landing during the update's pass moved the tip it was judged against and the update refused."""
+    r, state = run(tmp_path, True)
+    repo = tmp_path / "repo"; env = ENV(tmp_path, state, repo)
+    pin = subprocess.run(["git", "-C", str(repo), "rev-parse", "origin/main"], capture_output=True, text=True).stdout.strip()
+    git(repo, env, "git -c user.email=a@b -c user.name=a commit -qm two --allow-empty && git push -q origin main")
+    (state / "ready.json").unlink(); (state / "copyable.json").unlink()
+    r2 = subprocess.run(["bash", str(repo / "tooling/ready_build.sh")], cwd=repo, env={**env, "READY_PIN": pin},
+                        capture_output=True, text=True)
+    assert json.loads((state / "copyable.json").read_text())["commit"] == pin, r2.stdout + r2.stderr
