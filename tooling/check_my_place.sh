@@ -15,6 +15,12 @@ py=$HOME/.argonia/venv/bin/python; [ -x "$py" ] || py=python3
 # check_my_place.sh <place> --only seat,life,doors,glaze,floating: those rules alone over the place as it stands, every
 # red at once, in seconds (tools/places/draft/check.py scoped): the look after each hand change; no stamp
 if [ "${2:-}" = --only ]; then exec "$py" -m tools.places draft check "$1" --only "${3:?which rules}"; fi
+# the draft check first, as the lane check judges it (only faults this change made; kept by what it read, so `make
+# land` reuses it): its first red stops the run before minutes of building the game files
+for p in "$@"; do
+  "$py" -c 'import sys; sys.path.insert(0, "tooling"); import land_gate as G; sys.exit(0 if G.draft_check(sys.argv[1], "origin/main") else 1)' "$p" \
+    || { echo "check_my_place: $p's draft check is red (above): fix it first; nothing built, no stamp"; exit 1; }
+done
 # the same refresh the shared test runs for this change (only what the change made stale is made and checked again),
 # so the two can never disagree
 # a refresh whose build or plugin write failed checked nothing: its results would be of older files, never these

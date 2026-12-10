@@ -229,3 +229,10 @@ def test_the_shared_test_yields_to_the_lanes_unless_the_update_waits_on_it():
     assert 'if [ -n "${READY_FINAL:-}" ]; then export ARGONIA_HEAVY_PRIORITY=1; cls=top' in s
     assert 'else export ARGONIA_HEAVY_PRIORITY=3; cls=background; fi' in s
     assert 'fixing=$(' not in s
+
+
+def test_check_my_place_runs_the_draft_check_first_and_stops_at_its_red():
+    """hel-land72: 6 minutes of building and 4 of the built check before the gate's draft check found the fault."""
+    s = (SH.parent / "check_my_place.sh").read_text()
+    assert s.index("G.draft_check(") < s.index("tools.places refresh")
+    assert "nothing built, no stamp\"; exit 1" in s
