@@ -236,3 +236,11 @@ def test_check_my_place_runs_the_draft_check_first_and_stops_at_its_red():
     s = (SH.parent / "check_my_place.sh").read_text()
     assert s.index("G.draft_check(") < s.index("tools.places refresh")
     assert "nothing built, no stamp\"; exit 1" in s
+
+
+def test_a_pass_the_world_changed_under_gives_no_verdict_and_runs_again():
+    from pathlib import Path
+    s = (Path(__file__).resolve().parents[1] / "ready_build.sh").read_text()
+    assert 'export ARGONIA_HEAVY_YIELD_AGAIN=$yielded' in s
+    i = s.index('if [ -f "$yielded" ]; then')
+    assert 'touch "$again"; continue' in s[i:i + 400] and i < s.index("red_lesson.py record")

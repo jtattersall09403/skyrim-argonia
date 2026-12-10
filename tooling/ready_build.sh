@@ -82,7 +82,8 @@ while :; do
   if [ -n "${READY_FINAL:-}" ]; then export ARGONIA_HEAVY_PRIORITY=1; cls=top
   else export ARGONIA_HEAVY_PRIORITY=3; cls=background; fi
   # a writer of the world that waits is let in at the pass's next step; the pass then runs again over what it wrote
-  export ARGONIA_HEAVY_YIELD_AGAIN=$again
+  yielded=$state/ready-build.yielded; rm -f "$yielded"
+  export ARGONIA_HEAVY_YIELD_AGAIN=$yielded
   echo "ready-build: class $cls"
   last=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$state/ready.json" 2>/dev/null || true)
   if [ "$head" = "$last" ]; then echo "ready-build: main at ${head:0:9} is already ready"
@@ -100,6 +101,14 @@ while :; do
     if [ $rc = 0 ] && [ -n "$last" ] && [ -f tooling/land_gate.py ]; then
       upy=$HOME/.argonia/venv/bin/python; [ -x "$upy" ] || upy=python3
       nice -n 19 "$upy" tooling/land_gate.py --tests-since "$last" 2>&1 | tee -a "$log"; rc=${PIPESTATUS[0]}
+    fi
+    # a pass that gave way to a writer of the world read a world that changed under it: no verdict of it stands, red or
+    # green; it runs again at once, and its refresh brings each place the world moved under level (refresh.bring_level)
+    # before it builds and checks (2026-12-10: the ecology patch ran at a step boundary and the pass reported every
+    # place red, "the world changed", a cause outside its commit, until a person brought them level by hand)
+    if [ -f "$yielded" ]; then
+      echo "ready-build: the world changed under this pass (a writer ran at one of its steps): no verdict; running again" | tee -a "$log"
+      rm -f "$yielded"; touch "$again"; continue
     fi
     # every red of the run is a lesson owed to a skill (tooling/red_lesson.py): recorded, and a red gone green marked
     # main's own promise faults, so a lane's check holds back only the faults the lane brings (land_gate.py)

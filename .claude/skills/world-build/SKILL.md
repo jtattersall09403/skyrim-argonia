@@ -410,13 +410,15 @@ stale beyond this build. The order keeps every long job on a world file that can
    `DEPLOY OK`, is its proof: the hash of the file in the game's Data folder. Never under the owner's stream:
    `infra/gpu-box/run.sh streaming` prints `streaming`, `idle` or `stopped` (read-only), and `lod.sh deploy` asks
    the same guard first and refuses at once (exit 4) while a stream is live; run it again when the stream has ended.
-5. **Each built place the run left stale**, before any LOD is built over it.
-   `python3 -m tools.places worldparts <place_id>` says whether the world records under its ground bundle or its
-   build moved, and which; a place it calls current needs nothing. With the base fixed, only a world patch in the
-   place's cells, a re-scattered plant or a changed navmesh rule moves them. Refresh the stale ones together
-   (`python3 -m tools.places refresh <place_id> ...` under the job guard): it extracts each one's ground bundle
-   again and runs its `clearance` stage, then builds and checks them on one plugin (the skill `place-change`, After
-   a world rebuild). `python3 -m tools.places ground-check <place_id>` passes once step 4 has sent the world file.
+5. **Each built place the run left stale**, before any LOD is built over it. The shared test does this itself on
+   main: its next pass names each place the world moved under (`refresh --dry-run`), extracts its ground bundle
+   again, runs its `clearance` stage, then builds and checks it; a pass the run interrupted at a step runs again
+   with no verdict. By hand, in a lane: `python3 -m tools.places worldparts <place_id>` says whether the world
+   records under its ground bundle or its build moved, and which; a place it calls current needs nothing. With the
+   base fixed, only a world patch in the place's cells, a re-scattered plant or a changed navmesh rule moves them.
+   Refresh the stale ones together (`python3 -m tools.places refresh <place_id> ...` under the job guard): it
+   extracts each one's ground bundle again and runs its `clearance` stage, then builds and checks them on one plugin
+   (the skill `place-change`, After a world rebuild). `python3 -m tools.places ground-check <place_id>` passes once step 4 has sent the world file.
    Then `streets` and the refresh again where pieces or doors moved or the `streets` check names a point off the
    network. Commit the place files a stage changed.
 6. **The LOD**, and with it the deploy of the place layer and the stack: the skill `world-lod`, sections 4 to 8.
