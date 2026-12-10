@@ -872,7 +872,7 @@ static partial class QuestCheck
                             var qk = sc.Properties.OfType<IScriptObjectPropertyGetter>().FirstOrDefault(p => p.Name.Equals("myQuest", StringComparison.OrdinalIgnoreCase))?.Object.FormKey.ToString() ?? "";
                             var bd = o.Primitive?.Bounds ?? default;
                             m.Trigs.Add(new Trig { Ref = x, Quest = qk, Prereq = ints.Where(kv => kv.Key.Contains("prereq", StringComparison.OrdinalIgnoreCase)).Select(kv => kv.Value).FirstOrDefault(-1), Stage = ints.GetValueOrDefault("stage", -1),
-                                Zone = sc.Name.Equals("defaultSetStageTrigScript", StringComparison.OrdinalIgnoreCase), Hx = bd.X, Hy = bd.Y, Hz = bd.Z });
+                                Zone = sc.Name.Equals("defaultSetStageTrigScript", StringComparison.OrdinalIgnoreCase), Hx = bd.X / 2, Hy = bd.Y / 2, Hz = bd.Z / 2 });   // Mutagen's Bounds are the box's full sizes
                         }
                         break;
                     case IPlacedNpcGetter n:

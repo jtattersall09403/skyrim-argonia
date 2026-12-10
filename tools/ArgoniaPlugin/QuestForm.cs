@@ -100,11 +100,15 @@ static class QuestForm
     public const string TakeRefScript = "defaultSetStageOnPlayerAcquireItem";
     public const string TakeScript = "defaultSetStageOnPlayerAcquire", UseScript = "defaultSetStageAliasScript",
         ReadScript = "defaultSetStageOnCloseBook", DeathScript = "defaultSetStageOnDeathRefAlias";
-    // An arrival's trigger box: Skyrim.esm's defaultSetStageTRIG with vanilla's set-stage trigger script on the box, sized as
-    // the commonest of Skyrim.esm's (about 1,200 by 1,200 by 900 units; the bounds are half sizes)
+    // An arrival's trigger box: Skyrim.esm's defaultSetStageTRIG with vanilla's set-stage trigger script on the box,
+    // reaching ZoneHalf each way and ZoneHalfHeight up and down from its spot (1,200 by 1,200 by 900 units), so a player
+    // who comes near enough to hear or to be seen is inside it. The record stores the half sizes; Mutagen's Bounds are
+    // the full sizes, so Box() gives it twice the reach (a box given ZoneHalf as its Bounds reached half as far, and a
+    // walker came within 509 of Karsh-Naal's speakers without entering it)
     public const string ZoneScript = "defaultSetStageTrigScript";
     public static readonly FormKey ZoneBase = FormKey.Factory("033F50:Skyrim.esm");
     public const float ZoneHalf = 600, ZoneHalfHeight = 450;
+    public static P3Float Box() => new(2 * ZoneHalf, 2 * ZoneHalf, 2 * ZoneHalfHeight);
     // ARG_AliasEffects's On: the event its rows run on (its death when left out); a take, use or read with an `until`
     public const int AliasOnTake = 1, AliasOnActivate = 2, AliasOnRead = 3, AliasOnCast = 4, AliasOnYield = 5,
         AliasOnWake = 6, AliasOnTheft = 7, AliasOnTimer = 8, AliasOnOpen = 9, AliasOnEnter = 10;
@@ -2464,7 +2468,7 @@ static class QuestForm
                 for (var k = 0; k < hrs.Count; k += 2)
                     for (var hh = 0; hh < (hrs[k + 1] > hrs[k] ? hrs[k + 1] - hrs[k] : hrs[k + 1] + 24 - hrs[k]); hh++) mask |= 1 << ((hrs[k] + hh) % 24);
                 var ebox = Overrides.Placed(c.Mod, r.Placed) as PlacedObject ?? throw c.No("trigger", $"{id}: {r.Id} is not a placed object of ours");
-                ebox.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = new P3Float(ZoneHalf, ZoneHalf, ZoneHalfHeight), Color = System.Drawing.Color.FromArgb(0, 204, 76, 51), Unknown = 0.15f };
+                ebox.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = Box(), Color = System.Drawing.Color.FromArgb(0, 204, 76, 51), Unknown = 0.15f };
                 var ee = new ScriptEntry { Name = EntryScript };
                 ee.Properties.AddRange(Arrays([new Row(Op.IfStageDone, b.Q.FormKey, pre), new Row(Op.IfStageAtMost, b.Q.FormKey, pre),
                     new Row(Op.IfHourIn, FormKey.Null, mask), new Row(Op.SetStageIfRunning, b.Q.FormKey, sets)]));
@@ -2482,7 +2486,7 @@ static class QuestForm
                 if (t.TryGetProperty("until", out _)) throw c.No("trigger", $"{id}: an arrival has no until");
                 var box = Overrides.Placed(c.Mod, r.Placed) as PlacedObject ?? throw c.No("trigger", $"{id}: {r.Id} is not a placed object of ours");
                 if (box.VirtualMachineAdapter?.Scripts.Count > 0) throw c.No("trigger", $"{id}: {r.Id} is already the box of another arrival");
-                box.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = new P3Float(ZoneHalf, ZoneHalf, ZoneHalfHeight), Color = System.Drawing.Color.FromArgb(0, 204, 76, 51), Unknown = 0.15f };
+                box.Primitive = new PlacedPrimitive { Type = PlacedPrimitive.TypeEnum.Box, Bounds = Box(), Color = System.Drawing.Color.FromArgb(0, 204, 76, 51), Unknown = 0.15f };
                 box.VirtualMachineAdapter = new VirtualMachineAdapter();
                 box.VirtualMachineAdapter.Scripts.Add(QuestKit.Script(ZoneScript, QuestKit.Obj("myQuest", b.Q.FormKey), QuestKit.Int("stage", sets), QuestKit.Int("prereqStageOPT", pre)));
                 b.Labels.Add($"trigger={id}|{kind}|{r.Id}|{pre}|{sets}|");

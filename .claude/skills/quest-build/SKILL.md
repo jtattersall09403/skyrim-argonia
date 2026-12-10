@@ -56,7 +56,8 @@ a shape no walk has proven is reported, never refused.
   zero and checks them; their form ids stay in `newworld/story/scenes/formids.json`. A scene is built only in the
   shapes Skyrim's own scenes use, which the read-back holds: one line a phase, no phase with start conditions (a false
   one skips its phase, so its line plays unheard or not at all), and a wait for the player only as the completion
-  condition of a silent first phase.
+  condition of a silent first phase. Every trigger box (an arrival, an entry, an overheard scene's) is the builder's
+  one box (`QuestForm.Box`, reaching 600 each way and 450 up and down from its spot), which the read-back holds.
   Two lanes can be given the same new id. After a rebase, a seed that stops on "form ids: X is held by both" is cured
   by taking main's file as it stands (`git show origin/main:<file>`). The lane's new ids are given again past main's
   by the next seed, which is then committed.

@@ -56,6 +56,9 @@ static class QuestFormRead
             }
             catch (Bad e) { bad++; Console.WriteLine("FAIL " + e.Message); }
         }
+        // every trigger box of ours reaches as far as the form means (QuestForm.Box: Mutagen's Bounds are full sizes)
+        foreach (var o in mod.EnumerateMajorRecords<IPlacedObjectGetter>().Where(o => o.FormKey.ModKey == mod.ModKey && o.Base.FormKey == QuestForm.ZoneBase && o.Primitive != null))
+            if (o.Primitive!.Bounds != QuestForm.Box()) { bad++; Console.WriteLine($"FAIL questform-read {o.EditorID}: a trigger box of {o.Primitive.Bounds}, not {QuestForm.Box()}"); }
         // a quest of ours that runs our generic scripts but not as a form-built quest is a record the form cannot say
         foreach (var q in mod.Quests.Where(q => q.FormKey.ModKey == mod.ModKey && !formed.Contains(q) && q.EditorID != QuestForm.WatchId && !formed.Any(f => q.EditorID?.StartsWith(f.EditorID + "_Fight_") == true)))
             if (q.VirtualMachineAdapter?.Scripts.Any(s => s.Name.StartsWith("ARG_") && s.Name is QuestForm.StagesScript or QuestForm.AliasScript) == true)
