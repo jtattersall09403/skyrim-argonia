@@ -7,11 +7,11 @@ import sys
 import threading
 import time
 import types
+from pathlib import Path
 
 import pytest
 
 from tools.places import handover, timelog
-from tooling import gate
 
 
 @pytest.fixture
@@ -156,8 +156,11 @@ def test_handover_and_the_gate_leave_the_log_out(tmp_path):
     t0 = build.checked_files(d)
     (d / "timelog.jsonl").write_text("{}\n")
     assert build.checked_files(d) == t0
-    plan = gate.pick(["newworld/places/fen/timelog.jsonl"])
-    assert plan.inert == ["newworld/places/fen/timelog.jsonl"] and not plan.stages and not plan.tests
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tooling"))
+    import every_place_stamp
+    import land_gate
+    log = "newworld/places/fen/timelog.jsonl"   # the lane check owes no place's check, nor any test, for its log
+    assert not every_place_stamp.place_reads(log) and land_gate.places_of([log]) == [] and not land_gate.tests_for([log])
 
 
 def test_nothing_is_written_outside_an_open_pass_or_from_another_tree(pdir, monkeypatch):

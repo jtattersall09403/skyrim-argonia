@@ -78,5 +78,7 @@ def test_only_a_connected_viewer_is_the_owners_stream():
     """An agent's own traffic (stills and films over SSH) never reads as the owner streaming."""
     from pathlib import Path
     ps1 = (Path(__file__).resolve().parents[2] / "infra/gpu-box/stream-activity.ps1").read_text()
-    line = next(ln for ln in ps1.splitlines() if ln.strip().startswith("@{ streaming ="))
-    assert "outKbps -gt" not in line and "$clients.Count -gt 0" in line
+    # no connected viewer: never streaming, whatever the traffic; a viewer streams only while it is sent a picture
+    early = next(ln for ln in ps1.splitlines() if "$clients.Count -eq 0" in ln)
+    assert "streaming = $false" in early
+    assert ps1.index("$clients.Count -eq 0") < ps1.index("streaming = ($outKbps -gt")

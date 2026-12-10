@@ -91,20 +91,22 @@ def test_rebuild_starts_once_and_refuses_politely(env):
 
 
 def test_rebuild_waits_for_another_place_build(env):
-    lock = env / "heavy.lock"
-    lock.write_text("pid 1 cwd /x since 10:00:00")
-    # the holder is another process, as a place build is
-    holder = subprocess.Popen([sys.executable, "-c", "import fcntl, sys, time; f = open(sys.argv[1]); fcntl.flock(f, fcntl.LOCK_EX); "
-                               "print('held', flush=True); time.sleep(30)", str(lock)], stdout=subprocess.PIPE, text=True)
+    """A heavy job admitted by the machine's memory admission (tools/places/heavy_lock.py) holds the rebuild back."""
+    import json as _json
+    from tools.places import heavy_lock as HL
+    d = HL.lock_dir()
+    (d / "running").mkdir(parents=True, exist_ok=True)
+    holder = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
     try:
-        assert holder.stdout.readline().strip() == "held"
+        (d / "running" / f"1-0-{holder.pid}").write_text(_json.dumps({"kind": "place build", "pid": holder.pid,
+                                                                       "cwd": "/x", "est": 1.0}))
 
         async def body(c):
             r = await c.post("/api/place/fxplace/walkmesh/rebuild", json={})
             e = (await r.json())["error"]
-            assert r.status == 409 and "Another place build is running (since 10:00:00)" in e and "nothing has been lost" in e
-            d = await (await c.get("/api/place/fxplace/walkmesh")).json()
-            assert d["busy"].startswith("Another place build")
+            assert r.status == 409 and "heavy job(s) running" in e and "nothing has been lost" in e
+            d2 = await (await c.get("/api/place/fxplace/walkmesh")).json()
+            assert "heavy job(s) running" in d2["busy"]
         run(body)
     finally:
         holder.kill()

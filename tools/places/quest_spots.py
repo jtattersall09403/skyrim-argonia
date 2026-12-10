@@ -280,7 +280,7 @@ def payload(place_id: str, places: Path = PLACES, quests: Path = QUESTS, sources
                 "spot": have.get(sid) or (_person_spot(place_dir, person.get("id")) if person else None)})
     for r in spots:
         if r["id"] not in seen:
-            items.append({"id": r["id"], "quest": r.get("quest"), "ref": r.get("ref"), "name": r.get("ref"), "orphan": True,
+            items.append({"id": r["id"], "quest": r.get("quest"), "ref": r.get("ref"), "name": _words(r.get("ref")), "orphan": True,
                           "spot": r, "appears": {"words": "No quest record places this here any more: clear its spot."},
                           "gone": [], "space": r.get("space", "exterior"), "kind": "thing", "kind_word": "thing", "model": None})
     return {"place_id": place_id, "explorer": url, "items": items, "spots": spots}

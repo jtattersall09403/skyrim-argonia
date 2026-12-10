@@ -95,7 +95,11 @@ def closed_rows(repo: Path) -> list[dict]:
     """Rows whose every event a voided walk set aside: once known, they stay in the work known, closed (state `void`)
     from their first event. Only the progress chart counts them."""
     rows = []
-    for f in sorted((repo / "newworld" / "places").glob("*/walk-faults.jsonl")):
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from tools.places import variant   # the one lister of the place folders
+    for f in [d / "walk-faults.jsonl" for d in variant.place_folders(repo / "newworld" / "places")
+              if (d / "walk-faults.jsonl").exists()]:
         for line in f.read_text().splitlines():
             r = json.loads(line) if line.strip() else None
             log = (r or {}).get("log", [])

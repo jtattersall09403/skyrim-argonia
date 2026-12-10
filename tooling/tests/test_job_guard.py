@@ -231,7 +231,10 @@ def test_lane_jobs_run_at_low_priority_and_what_the_play_machine_waits_on_does_n
                   env={"JOB_GUARD_NO_SYSTEMD": "1", **env})
         assert r.returncode == 0, r.stderr
         assert guard(tmp_path, "wait", name, env={"JOB_GUARD_NO_SYSTEMD": "1"}).returncode == 0
-        assert (tmp_path / ".argonia/jobs" / f"{name}.log").read_text().strip().splitlines()[-1] == want, name
+        # nice adds to the niceness the test itself runs at (the whole suite run as a job is already niced)
+        base = __import__("os").nice(0)
+        assert (tmp_path / ".argonia/jobs" / f"{name}.log").read_text().strip().splitlines()[-1] == \
+            str(min(19, base + int(want))), name
 
 
 def test_waiting_on_a_name_it_never_started_is_refused_at_once(tmp_path):

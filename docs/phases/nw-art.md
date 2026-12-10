@@ -75,7 +75,7 @@ $28. Spent so far: about $2.33 (29 November's trials, $0.75; 30 November's upsca
 
 On the build VM, the main tree level with origin, no rebuild running:
 
-1. `tooling/lane_land.sh <worktree>` with the branch `art-stack` (its commits: the bell hooks re-authored in the place
+1. `tooling/land.sh <worktree>` with the branch `art-stack` (its commits: the bell hooks re-authored in the place
    research records and the story text that names them; the Root-Folk's culture line and four place records). Done:
    merged to main with today's rebuild at the new origin.
 2. A mod row is never committed to `mods/dependencies.json` without a real file id: `stack.py` reads every row's

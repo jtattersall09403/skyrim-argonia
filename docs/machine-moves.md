@@ -73,7 +73,7 @@ and by which reference. Nobody has to ask for it; it runs:
 |---|---|---|
 | Every session start | the SessionStart hook in `.claude/settings.json` | all of it, quietly; the bucket once a day |
 | A deliberate stop | `tooling/agent_stop.sh`, before the marker | all of it |
-| A lane lands | `tooling/lane_land.sh <worktree>` (a place lane: `tooling/place_land.sh`) | that lane's worktree and branch |
+| A lane lands | `tooling/land.sh <worktree>` (every lane, a place lane too) | that lane's worktree and branch |
 | Free disk under a tenth of the disk (DISK_FLOOR_GB) | `tooling/job_guard.sh run`, before the job starts | worktrees and disk, never the bucket |
 
 **The main tree is kept level by itself.** The main tree is the one the studio serves; `tooling/level_main.sh`
@@ -124,8 +124,8 @@ main tree and from every lane worktree. `mods/` (the mod cache) and every other 
 
 | Mechanism | What prevents it now |
 |---|---|
-| Nothing removed a lane's worktree when the lane ended: the Agent tool keeps a worktree that has changes, and landing was a hand rebase and push that stopped there. | `lane_land.sh` lands and removes in one command; the tidy removes any that is missed. |
-| A landed branch looked unlanded: the rebase gave its commits new ids, so `git cherry`, `git branch -d` and an ancestry test all said "not on main", and nobody dared delete it. | The tidy and `lane_land.sh` compare content, never ids (`disk.sh landed <worktree>`). |
+| Nothing removed a lane's worktree when the lane ended: the Agent tool keeps a worktree that has changes, and landing was a hand rebase and push that stopped there. | `land.sh` lands and removes in one command; the tidy removes any that is missed. |
+| A landed branch looked unlanded: the rebase gave its commits new ids, so `git cherry`, `git branch -d` and an ancestry test all said "not on main", and nobody dared delete it. | The tidy and `land.sh` compare content, never ids (`disk.sh landed <worktree>`). |
 | Lanes ended with uncommitted generated files (the record YAML and the records list a build rewrites: up to 339 changed and 259 untracked files in one worktree), so every old worktree looked like unfinished work. | Generated trees count as landed once main regenerated them; a lane leaves its worktree clean and committed before it returns (CLAUDE.md, the delivery agents' rules). |
 | The tidy ran only when someone asked, and archived to the bucket, which the owner's rule "delete, never archive" had since ruled out; so it was not run. | It deletes, and runs from the four triggers above. |
 | A session that died left its worktree locked. | A lock counts only while the process it names is alive. |

@@ -349,7 +349,8 @@ def apply_owed(found: list[str], rows: list[dict]) -> tuple[list[str], list[str]
 
 
 def drafted() -> list[str]:
-    return sorted(p.name for p in PLACES.iterdir() if (p / "spaces").is_dir() and "@" not in p.name)
+    from tools.places import variant   # the one lister of the game's places
+    return [p for p in variant.game_places(PLACES) if (PLACES / p / "spaces").is_dir()]
 
 
 def main(argv: list[str]) -> int:

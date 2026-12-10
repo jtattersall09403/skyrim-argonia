@@ -77,7 +77,7 @@ A phase name (nw-06 to nw-12) means the work is met in that phase, by the row po
 
 On the build VM, the main tree level with origin, no rebuild running:
 
-1. `tooling/lane_land.sh <worktree>` with the branch `magic-stack` (its commits: the six mod rows with their
+1. `tooling/land.sh <worktree>` with the branch `magic-stack` (its commits: the six mod rows with their
    plugins in load order, credits and AI-clause evidence; the research records' magic gives and the `communion`
    give kind; spell-groups). Each row's `check` says its plugin file names are read from the archive at the first
    fetch: correct a name there if the fetch shows another.

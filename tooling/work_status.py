@@ -59,7 +59,11 @@ def card_ids(repo: Path) -> set[str]:
     pile = P.load_pile(repo)
     ids = {i.get("card") for i in pile["items"]} - {None}
     ids |= {f"item:{P.ISSUE}.{i['k']}" for i in P.load_items(repo)}
-    for f in (repo / "newworld" / "places").glob("*/walk-faults.jsonl"):
+    if str(P.ROOT) not in sys.path:
+        sys.path.insert(0, str(P.ROOT))
+    from tools.places import variant   # the one lister of the place folders
+    for f in [d / "walk-faults.jsonl" for d in variant.place_folders(repo / "newworld" / "places")
+              if (d / "walk-faults.jsonl").exists()]:
         ids |= {f"fault:{f.parent.name}:{json.loads(x)['id']}" for x in f.read_text().splitlines() if x.strip()}
     return ids
 

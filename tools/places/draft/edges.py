@@ -201,8 +201,8 @@ def main(argv=None) -> int:
     args = list(argv if argv is not None else sys.argv[1:])
     base = "--baseline" in args
     args = [a for a in args if a != "--baseline"]
-    ids = args or sorted(
-        p.name for p in io.PLACES.iterdir() if (p / "paths.jsonl").exists() and "@" not in p.name)
+    from tools.places import variant   # the one lister of the game's places
+    ids = args or [p for p in variant.game_places(io.PLACES) if (io.PLACES / p / "paths.jsonl").exists()]
     for pid in ids:
         if base:
             print(json.dumps({"place": pid, "owed": baseline(pid)}))

@@ -2561,7 +2561,8 @@ def main(argv=None) -> int:
         return 0
     as_json = "--json" in args
     args = [a for a in args if a != "--json"]
-    ids = args or sorted(p.name for p in io.PLACES.iterdir() if (p / "place.json").exists() and "@" not in p.name)
+    from tools.places import variant   # the one lister of the game's places
+    ids = args or variant.game_places(io.PLACES)
     bad = 0
     for pid in ids:
         pdir = io.PLACES / pid

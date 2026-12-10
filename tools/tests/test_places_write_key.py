@@ -41,8 +41,9 @@ def test_a_lock_wait_is_counted(tmp_path, monkeypatch):
     d = heavy_lock.lock_dir()
     (d / "running").mkdir(parents=True)
     other = d / "running" / "x"
-    other.write_text(json.dumps({"kind": "new kind", "pid": os.getpid(), "cwd": "/", "est": 0, "alone": True}))
-    threading.Timer(0.4, other.unlink).start()      # an unmeasured kind runs alone, then ends
+    # a job charged more than the machine has free (a job charged nothing never holds another back), then it ends
+    other.write_text(json.dumps({"kind": "big kind", "pid": os.getpid(), "cwd": "/", "est": 512.0 * 2**30}))
+    threading.Timer(0.4, other.unlink).start()
     was = heavy_lock.WAITED
     with heavy_lock.heavy_lock():
         pass
@@ -82,20 +83,20 @@ def test_a_plan_is_shared_only_under_its_own_key(tmp_path, monkeypatch, capsys):
     other, mine = tmp_path / "other", tmp_path / "mine"
     src = other / "shards" / "p"
     src.mkdir(parents=True)
-    (src / "plan.json").write_text('{"refs": [1]}')
+    (src / "plan.json").write_text('{"refs": [{"id": "r1"}]}')
     (src / "world.json").write_text(json.dumps({"cells": [[0, 0]]}))
     (src / "problems.json").write_text('["a door with no way in"]')
     (src / "files.json").write_text("{}")
     monkeypatch.setattr(build, "shard_homes", lambda pid: [other])
     monkeypatch.setattr(build, "world_stamp", lambda pid, cells: {"key": "w"})
-    monkeypatch.setattr(build, "place_key", lambda pdir, wk, legacy=False, code=None: f"K:{wk}")
+    monkeypatch.setattr(build, "place_key", lambda pdir, wk, legacy=False, code=None, once=None: f"K:{wk}")
     (src / "key.txt").write_text("K:old")
     assert build.shared_shard("p", pdir, mine, False) is None                 # planned under another key: not taken
     (src / "key.txt").write_text("K:w")
     assert build.shared_shard("p", pdir, mine, True) is None                  # asked without a navmesh: another key
     assert build.shared_shard("p", pdir, mine, False) == src
     dst = mine / "shards" / "p"
-    assert (dst / "plan.json").read_text() == '{"refs": [1]}' and (dst / "key.txt").read_text() == "K:w"
+    assert (dst / "plan.json").read_text() == '{"refs": [{"id": "r1"}]}' and (dst / "key.txt").read_text() == "K:w"
     assert build.kept_problems("p", dst, keep_going=True)
     assert not build.kept_problems("p", dst, keep_going=False)
     assert "p: a door with no way in" in capsys.readouterr().out

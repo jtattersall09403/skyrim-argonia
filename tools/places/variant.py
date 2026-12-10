@@ -59,6 +59,12 @@ def game_places(places: Path | None = None) -> list[str]:
                   if (d / "place.json").exists() and not is_variant(d.name)) if root.is_dir() else []
 
 
+def place_folders(places: Path | None = None) -> list[Path]:
+    """Every place folder, a variant's never, whether or not it holds a draft yet (the board reads each one's ledgers)."""
+    root = Path(places or PLACES)
+    return sorted(d for d in root.iterdir() if d.is_dir() and not is_variant(d.name)) if root.is_dir() else []
+
+
 def variants_of(place_id: str, places: Path | None = None) -> list[str]:
     """The variant names held beside a place."""
     root = Path(places or PLACES)

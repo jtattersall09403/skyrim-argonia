@@ -258,8 +258,8 @@ def place_faults(place_id: str, places: Path = PLACES, out: Path = OUT, plugin: 
 
 
 def main(argv=None) -> int:
-    ids = (argv if argv is not None else sys.argv[1:]) or sorted(
-        p.name for p in PLACES.iterdir() if (p / "place.json").exists() and "@" not in p.name)
+    from tools.places import variant   # the one lister of the game's places
+    ids = (argv if argv is not None else sys.argv[1:]) or variant.game_places(PLACES)
     bad = 0
     for pid in ids:
         r = place_report(pid)
