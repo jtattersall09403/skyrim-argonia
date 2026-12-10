@@ -1,0 +1,82 @@
+# Map markers for Black Marsh: how Skyrim does it, and how ours would go in
+
+Draft design work for the owner's look ([nw-art](../../../phases/nw-art.md), row A24). Nothing here is in the game.
+The sheet itself (Skyrim's markers beside ours, at large size and at game size) is a private page on the build
+machine at `~/.argonia/scratch/map-markers/index.html`, because it shows Skyrim's own art. The table of every type
+is [table.md](table.md).
+
+## How Skyrim does it (measured, 2026-12-10)
+
+**The types.** A map marker is a placed reference with a type number. The type list is fixed in the game. The world
+map reads it as an index into one list in `interface/map.swf` (`Map.MapMarker.IconTypes`, read from the
+decompiled script). That list has 66 entries:
+
+- 0 to 34: the place types. Empty, City, Town, Settlement, Cave, Camp, Fort, Nordic ruin, Dwemer ruin, Shipwreck,
+  Grove, Landmark, Dragon lair, Farm, Wood mill, Mine, Imperial camp, Stormcloak camp, Doomstone, Wheat mill,
+  Smelter, Stable, Imperial tower, Clearing, Pass, Altar, Rock, Lighthouse, Orc stronghold, Giant camp, Shack,
+  Nordic tower, Nordic dwelling, Docks, Shrine.
+- 35 to 52: a castle and a capital marker for each of the nine holds (Riften, Windhelm, Whiterun, Solitude,
+  Markarth, Winterhold, Morthal, Falkreath, Dawnstar).
+- 53 to 59: Dragonborn's types. Miraak's temple, Raven Rock, the standing stones, Telvanni tower, to Skyrim, to
+  Solstheim, Castle Karstaag.
+- After them come markers that are not places: door, quest target, quest door, many quest targets, the player's own
+  marker and "you are here".
+
+**Where the art lives.** Each type is a vector symbol exported by name, `<Type>Marker` and
+`<Type>MarkerUndiscovered` (for example `NordicRuinMarker`). In the game's own files they are in
+`interface/map.swf` inside `Skyrim - Interface.bsa`. We play with SkyUI, and SkyUI moves them into its own
+`interface/skyui/mapmarkerart.swf`, so in our game that is the file to change. The compass draws its markers from
+one symbol in `interface/hudmenu.swf`, "Compass Marker": a clip of 152 frames, one frame per type, with the
+location frames (5 to 63) and the undiscovered frames (72 to 130) in two runs in the same order.
+
+**Size.** The menus are drawn on a 1280 by 720 stage and scaled to the screen. A city marker is about 27 by 41 stage
+pixels at rest (measured from the symbol at 4 times zoom: 110 by 163). A compass frame is about 41 by 34. The game
+scales both: the map by its zoom, the compass by distance. SkyUI has a base size in its script that size mods
+lower to 50 or 75 per cent. Our sheet tests each marker at 24 pixels on paper and dark map grounds, and at 18 on the
+compass strip.
+
+**The two states.** Both states share one silhouette. Discovered: a pale grey glyph with a dark rim, faded at
+rest, growing and turning solid when the pointer is on it. Undiscovered: the same glyph in near black with a pale
+rim, laid over the first. The rim is about 6 per cent of the glyph's height. Inner details (windows, doors) are
+holes that show the rim colour. One colour, no gradient, no texture.
+
+**How mods change them** (sources and links in [modding.md](modding.md); Nexus pages refused automated reading, so these
+facts come from search results and the framework's own page):
+
+- To re-draw a type, replace its two symbols in the art file with JPEXS FFDec (import an SVG or a shape). Atlas Map
+  Markers and the paper-map marker mods do this.
+- New types cannot be added by a plugin alone: the type is a number the menu looks up in its fixed list.
+- New types need SKSE. Map Marker Framework (Exit-9B, <https://github.com/Exit-9B/MapMarkerFramework>) reads
+  `Data/MapMarkers/<plugin>.json`: each icon points to a swf with exactly two exported sprites (discovered,
+  undiscovered) and a scale (it suggests 1.33 for towns, 0.67 for small places), and each marker reference is
+  given its icon. CoMAP (<https://www.nexusmods.com/skyrimspecialedition/mods/56123>) does the same with JSON
+  and no plugin. Neither is in our mod list today.
+
+## What our places use now
+
+`tools/newworld/world/mapdata.py:54` gives a type only to settlements: city to City, town to Town, village and hamlet
+to Settlement, outpost to Camp, lookout to Landmark. The built places: Helstrom (City), Jal-Veesa (Town), the three
+outposts (Camp). Karsh-Naal, a tribal camp, gets no world marker yet. The province's 259 places come in 31 kinds
+(`newworld/story/data/db/place_kind.jsonl`); 22 of those kinds have no marker type yet. The table gives each kind
+its type.
+
+## How the made icons would go in, once approved
+
+Two steps, both re-drawing only; no new types.
+
+1. The world map: open SkyUI's `mapmarkerart.swf` in JPEXS FFDec on the play machine, and replace the two symbols
+   of each type we re-draw with our vector glyph (each icon traced to SVG first). Ship the changed file as our own
+   interface file, as the retheme tool already ships our themed menus (`tools/ui_theme/retheme`).
+2. The compass: replace the matching frames of "Compass Marker" in `hudmenu.swf` the same way.
+
+Then `mapdata.py` gives each place kind its type from the table. Every place kind fits one of Skyrim's types, so
+no SKSE framework is needed. If we later want more types than Skyrim's list has room for, Map Marker Framework is the
+way, with its JSON beside our plugin.
+
+## How the glyphs were made
+
+Fal's Nano Banana 3 (`google/nano-banana-3`), the model Fal recommends for flat icon sets, at 1024 pixels: one black
+silhouette on white per type, from a written subject and one shared style line. A local script cut each to a mask,
+filled cut-outs too small to survive at 24 pixels, fitted it to the same box, and drew both of Skyrim's states
+from it with one rim width. Three rounds: 41 glyphs, then 14 and 4 redrawn after looking at the sheet at game
+size. 59 pictures in all, about 3.37 US dollars of Fal fees.
