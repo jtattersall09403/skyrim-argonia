@@ -114,3 +114,12 @@ def test_pieces_go_once_raw_holds_them_and_raw_goes_when_the_session_is_read(tmp
     (d / W.CUT_DONE).write_text("t")
     gone = W.inspected("session-x", tmp_path)
     assert set(gone) == {d / "raw.mkv", tmp_path / "session-xb" / "raw.mkv"} and (d / W.INSPECTED).exists()
+
+
+def test_inspected_never_touches_the_part_recording_now(tmp_path):
+    (tmp_path / "session-y").mkdir()
+    (tmp_path / "session-y" / W.CUT_DONE).write_text("t")
+    (tmp_path / "session-yb" / "seg").mkdir(parents=True)
+    (tmp_path / "session-yb" / "seg" / "1.mkv").write_bytes(b"x")
+    (tmp_path / "current").write_text("session-yb\n")
+    assert W.inspected("session-y", tmp_path) == [] and (tmp_path / "session-yb" / "seg" / "1.mkv").exists()

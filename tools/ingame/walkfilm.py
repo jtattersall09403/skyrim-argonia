@@ -1091,7 +1091,10 @@ def inspected(walk: str, films: Path | None = None) -> list[Path]:
     if not (films / walk / CUT_DONE).exists():
         raise SystemExit(f"walkfilm: {walk} is not cut yet; its raw recording stays until it is")
     gone = []
+    cur = (films / "current").read_text().strip() if (films / "current").exists() else ""
     for w in [walk] + sorted(p.name for p in films.glob(f"{walk}[b-z]") if p.is_dir()):
+        if w == cur:   # the part recording now: its pieces are still being copied off, and no cut holds them yet
+            continue
         for f in (films / w / "raw.mkv", films / w / "seg"):
             if f.exists():
                 shutil.rmtree(f) if f.is_dir() else f.unlink()
