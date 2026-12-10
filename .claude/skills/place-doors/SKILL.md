@@ -80,7 +80,9 @@ set just behind the leaf, turned with it, no wider than the leaves.
   32 to 160 from the room's door and has 120 clear ahead at chest height, as Skyrim's towns' rooms do (35 to 144 from
   the door, 126 or more clear ahead, measured over Whiterun, Solitude, Windhelm and Markarth). A room carried with its
   maker's own arrival keeps it as designed. Rooms of one plan take one known-good arrival, copied from the walked
-  sister. Outside, the land in the first 3 m out climbs no more than a step in a metre or two steps in all.
+  sister. Outside, the arrival has the same 120 clear ahead at a body's height, faces the way on from the door's leaf
+  (for a door whose leaf is drawn far from its origin, as King of the Murkmire's Xanmeer door, the line is read from
+  the leaf), and the land in the first 3 m out climbs no more than a step in a metre or two steps in all.
 - **Its prompt reaches the player.** From the eye over the arrival (110 over the feet) the line to the middle of the
   leaf passes through no other piece: a leaf behind a pillar, a beam or a wall gives no prompt.
 - **The name it shows.** A door into a room shows the room's name (`place-rooms`, Room names). A door out shows where

@@ -2063,7 +2063,47 @@ def place_faults(place_id: str, places: Path | None = None, bundles: Path | None
             _POSED.clear()             # each space's clouds held only while it is read
     return out + name_faults(place_id, places) + arrival_faults(place_id, places, bundles) \
         + pair_faults(place_id, places, bundles) + written_back(place_id, places) + buried_hatches(place_id, places) \
-        + arrivals_in_rooms(place_id, places)
+        + arrivals_in_rooms(place_id, places) + arrivals_outside(place_id, places, bundles)
+
+
+def arrivals_outside(place_id: str, places: Path | None = None, bundles: Path | None = None) -> list[str]:
+    """Every arrival out of a room into the street with a piece within CLEAR_AHEAD in front of it at a body's height
+    (30 to 120 over its feet, 25 either side of its line): the player steps out facing a wall, a post or a cart."""
+    from tools.places.draft import io
+    pdir = (places or io.PLACES) / place_id
+    refs, bases, _ = place_inputs(place_id, places, bundles)
+    bases = with_catalogue(refs, bases)
+    by = {r["id"]: r for r in refs}
+    clouds: dict = {}
+    out = []
+    for f in sorted((pdir / "spaces").glob("*/refs.jsonl")):
+        if f.parent.name == "exterior":
+            continue
+        for r in io.read_jsonl(f):
+            dd = r.get("door") or {}
+            if dd.get("to_space") != "exterior" or not dd.get("to_pos") or r.get("removed"):
+                continue
+            at = np.asarray(dd["to_pos"], float)
+            h = float((dd.get("to_rot") or [0, 0, 0])[2])
+            fwd, door = np.array([np.sin(h), np.cos(h)]), by.get(dd.get("to_ref"))
+            side = np.array([-fwd[1], fwd[0]])
+            for q in refs:
+                if q is door or not q.get("pos") or q.get("removed") or q.get("kind") in ("marker", "light", "actor", "plant") \
+                        or float(np.hypot(*np.subtract(q["pos"][:2], at[:2]))) > 800:
+                    continue
+                if q["id"] not in clouds:
+                    c = _pose_pts(q, bases.get(q.get("base")) or {})
+                    clouds[q["id"]] = c[0] if c is not None and len(c[0]) else None
+                Q = clouds[q["id"]]
+                if Q is None:
+                    continue
+                rel = Q[:, :2] - at[:2]
+                ahead, across, up = rel @ fwd, np.abs(rel @ side), Q[:, 2] - at[2]
+                if ((ahead > 5) & (ahead < CLEAR_AHEAD) & (across < 25) & (up > 30) & (up < 120)).any():
+                    out.append(f"door {r['id']} (out of {f.parent.name}): on stepping out the player faces {q['id']} "
+                               f"within {CLEAR_AHEAD:.0f}: turn the arrival toward the way on, or set it further out")
+                    break
+    return out
 
 
 HATCH_THIN = 30.0     # a door whose posed leaf is thinner than this in height lies flat: a hatch in a floor
