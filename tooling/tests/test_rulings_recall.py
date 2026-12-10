@@ -78,3 +78,18 @@ def test_a_row_without_its_source_is_refused_by_line(tmp_path):
     p.write_text('{"id": "A", "rule": "r", "words": "w", "source": "s"}\n{"id": "B", "rule": "r", "words": "w"}\n')
     with pytest.raises(SystemExit, match=r"index.jsonl:2 \(B\): no source"):
         rr.load(p)
+
+
+def test_a_ruling_that_orders_work_has_its_card(tmp_path, monkeypatch):
+    """2026-12-10: three faults and an ask the owner ordered fixed had no card, so the board read 'still to fix: 1'."""
+    RR = rr
+    md = tmp_path / "rulings.md"
+    md.write_text("")
+    rows = [{"id": "P-x", "rule": "Sort out the arrival turn in the skill", "words": "This has happened a lot. Sort it out",
+             "source": "chat, 2026-12-10", "orders": "ask:arrival-turn-skill", "status": "live"}]
+    assert any("--card P-x" in b for b in RR.audit(rows, md, known=set()))
+    assert RR.audit(rows, md, known={"arrival-turn-skill"}) == []
+    got = []
+    monkeypatch.setattr(RR, "asks", lambda path=None: set())
+    RR.card("P-x", rows, add=lambda *a: got.append(a))
+    assert got[0][0] == "arrival-turn-skill" and got[0][2] == ["landed", "deployed", "seen"]
