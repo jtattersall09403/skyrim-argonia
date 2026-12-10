@@ -1667,6 +1667,7 @@ def vendor_day_problems(dump: dict, npcs: list[dict]) -> list[str]:
     never wrap midnight (0 to 24 for a whole day), and at its opening hour the trader's running package stands in that
     place (a shop's room, or the stall's marker); a vendor faction with no place, or a trader elsewhere at the hour,
     never trades."""
+    from tools.places.people import SELLS_ALL_BUT_LIST
     facts = {f["fk"]: f for f in dump["factions"]}
     pk = {p["fk"]: p for p in dump["packages"]}
     space = {r["fk"]: r.get("space") for r in dump["refs"]}
@@ -1679,6 +1680,10 @@ def vendor_day_problems(dump: dict, npcs: list[dict]) -> list[str]:
                 continue
             who = f"{f.get('edid')}"
             plvd, hours = f.get("plvd"), f.get("vendor_hours") or [0, 0]
+            if str(f.get("list") or "").split(":")[-1] in SELLS_ALL_BUT_LIST and not f.get("not_sell_buy"):
+                bad.append(f"vendor {who}: list {f.get('list')} names what it does NOT trade (VendorItemsMisc, as every "
+                           f"general-goods vendor of Skyrim's) but its not-sell-buy flag is off: it trades only keys and "
+                           f"its side of the trade window is empty")
             if not plvd:
                 bad.append(f"vendor {who}: no place it trades (PLVD): the trader is never at his trade, so never trades")
                 continue

@@ -85,6 +85,11 @@ TRADE = {  # give -> (Job faction, vendor list FLST, merchant chest CONT copied)
     "trader-bookseller": ("051599", "10C42E", "10C430"),
     "fence": ("0806AA", "06CB48", "0C644F"),
 }
+# A vendor list that names what the vendor does NOT trade (VENV's not-sell-buy flag): VendorItemsMisc (VendorNoSale,
+# Key), the list of every general-goods vendor and fence of Skyrim.esm (Belethor, the Riverwood Trader, Bits and
+# Pieces, the caravans, the guild's fences), all of which carry the flag; without it such a vendor trades only keys
+# and shows an empty trade window. The other trades' lists name what they do trade.
+SELLS_ALL_BUT_LIST = {"06CB48"}
 JOB_INNKEEPER = "Skyrim.esm:05091B"
 JOB_MERCHANT = "Skyrim.esm:051596"  # JobMerchantFaction
 JOB_RENT_ROOM = "Skyrim.esm:09CC97"  # JobRentRoomFaction: rank -1 on a renting innkeeper
@@ -455,7 +460,8 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                 fk = ids(f"fact:vendor:{who}:{g}")
                 out["factions"].append({"fk": fk, "edid": f"ANP_{pid}_{_edid(who)}_{g}", "name": f"{p.get('name') or who} ({g})",
                                         "vendor": {"list": sk(flst), "chest": chest_ref, "start": start, "end": end,
-                                                   "stolen_only": g == "fence", "where": where}})
+                                                   "stolen_only": g == "fence", "not_sell_buy": flst in SELLS_ALL_BUT_LIST,
+                                                   "where": where}})
                 # vanilla's barter line (DialogueGeneric OfferServicesTopic) asks for JobMerchantFaction as well as the
                 # trade's own job faction, inside the vendor faction's hours (GetOffersServicesNow)
                 factions += [{"faction": fk, "rank": 0}, {"faction": sk(job), "rank": 0}]

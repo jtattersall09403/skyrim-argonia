@@ -268,14 +268,18 @@ hand.
 - **The vendor faction.** The Vendor flag; its hours from opening to closing, never across midnight (0 to 24 for a
   trade open all day); where it trades: the shop's cell for a shop (77 of Skyrim's), the stall's work marker with a
   radius of 256 for a stall (as Alvor's forge), near the trader for anyone else; its merchant chest in the place's
-  chest cell; the keeper in it at rank 0.
+  chest cell; the keeper in it at rank 0. Its vendor list (VEND) decides what shows on the trader's side of the trade
+  window as well as what they buy: a trade's own list names what it trades (VendorItemsBlacksmith, Apothecary,
+  Innkeeper ...), while VendorItemsMisc, the list of every general-goods vendor and fence of Skyrim's, names what it
+  does not, and goes with the not-sell-buy flag set, as Belethor's; without the flag a general trader sells only keys
+  and opens an empty window (`people.SELLS_ALL_BUT_LIST`).
 - **The barter line.** "What have you got for sale?" (DialogueGeneric's OfferServicesTopic) asks three things of the
   speaker: JobMerchantFaction, the trade's own job faction (JobBlacksmithFaction, JobApothecaryFaction,
   JobInnkeeperFaction ...), and GetOffersServicesNow, which holds only inside the vendor faction's hours and place. A
   vendor faction with no place, or hours that wrap, never trades; a keeper who is elsewhere at the hour does not
   trade either.
 - **The check.** The place check reads each field back from the built plugin and fails a shop that differs in kind:
-  a vendor faction with no place or with wrapping hours, a keeper whose package at opening stands outside the vendor
+  a vendor faction with no place or with wrapping hours, a general-goods list without its not-sell-buy flag, a keeper whose package at opening stands outside the vendor
   faction's place, a trader outside JobMerchantFaction or their job faction, a chest missing, a work package with no
   Unlock On Arrival, and a shop's way-in door with no lock or owner (`tools/places/check.py`: services, doors).
 

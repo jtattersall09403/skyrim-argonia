@@ -200,6 +200,7 @@ static class Dump
             // where and when it trades: VENV's hours and radius, PLVD's target (a cell, a ref, or a fallback's kind)
             ["vendor_hours"] = f.VendorValues is { } vv ? new[] { (int)vv.StartHour, (int)vv.EndHour } : null,
             ["vendor_radius"] = f.VendorValues is { } vr ? (int)vr.Radius : null,
+            ["not_sell_buy"] = f.VendorValues?.NotSellBuy,
             ["plvd"] = f.VendorLocation?.Target switch
             {
                 ILocationCellGetter lc => new Dictionary<string, object?> { ["cell"] = C.Key(lc.Link.FormKey) },

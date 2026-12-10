@@ -51,3 +51,20 @@ def test_the_check_reads_where_and_when_each_vendor_trades():
     dump["factions"][0]["vendor_hours"] = [8, 20]
     dump["refs"][0]["space"] = "Street"
     assert "package is in Street" in vendor_day_problems(dump, [npc])[0]
+
+
+def test_a_general_goods_vendor_trades_everything_but_its_list():
+    """VendorItemsMisc names what a vendor does NOT trade: every general-goods vendor and fence of Skyrim.esm carries
+    the not-sell-buy flag with it; without the flag the trader shows an empty trade window (Okeeh, 2026-12-10)."""
+    from tools.places.check import vendor_day_problems
+    from tools.places.people import SELLS_ALL_BUT_LIST, TRADE
+    assert TRADE["trader-general"][1] in SELLS_ALL_BUT_LIST and TRADE["fence"][1] in SELLS_ALL_BUT_LIST
+    assert TRADE["trader-blacksmith"][1] not in SELLS_ALL_BUT_LIST
+    dump = {"factions": [{"fk": "v", "edid": "V", "vendor": True, "plvd": {"cell": "c"}, "vendor_hours": [8, 20],
+                          "list": "Skyrim.esm:06CB48", "not_sell_buy": False}],
+            "packages": [{"fk": "w", "hour": 8, "minutes": 720, "location": "m"}],
+            "refs": [{"fk": "m", "space": "Shop"}], "cells": [{"fk": "c", "space": "Shop"}]}
+    npc = {"faction_keys": ["v"], "packages": ["w"]}
+    assert "empty" in vendor_day_problems(dump, [npc])[0]
+    dump["factions"][0]["not_sell_buy"] = True
+    assert not vendor_day_problems(dump, [npc])

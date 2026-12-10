@@ -219,7 +219,9 @@ static class People
                 fa.VendorValues = new VendorValues
                 {
                     StartHour = (ushort)v.GetProperty("start").GetInt32(), EndHour = (ushort)v.GetProperty("end").GetInt32(), Radius = 0,
-                    OnlyBuysStolenItems = v.GetProperty("stolen_only").GetBoolean(), NotSellBuy = false,
+                    OnlyBuysStolenItems = v.GetProperty("stolen_only").GetBoolean(),
+                    // the list is what it does NOT trade (VendorItemsMisc on a general-goods vendor, as Belethor's)
+                    NotSellBuy = v.TryGetProperty("not_sell_buy", out var nsb) && nsb.GetBoolean(),
                 };
                 fa.VendorBuySellList.SetTo(C.Fk(v.GetProperty("list").GetString()!));
                 fa.MerchantContainer.SetTo(C.Fk(v.GetProperty("chest").GetString()!));
