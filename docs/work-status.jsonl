@@ -339,3 +339,4 @@
 {"item": "quest:MN05:walked", "state": "done", "evidence": "seen right in the game, still 14258, also 14260", "at": "2026-12-10T07:20:36Z"}
 {"item": "fault:helstrom:F110", "state": "start", "by": "lane/door-fix18", "lane": "lane/door-fix18", "evidence": "named in a commit of lane/door-fix18", "at": "2026-12-10T09:31:53Z"}
 {"item": "item:118.8", "state": "start", "by": "calm-sight", "lane": "calm-sight", "evidence": "named in a commit of calm-sight", "at": "2026-12-10T09:48:00Z"}
+{"item": "item:118.8", "state": "start", "by": "the wildlife agent: small kinds in open ground; five absent kinds dropped from the plan", "evidence": "the wildlife agent: small kinds in open ground; five absent kinds dropped from the plan", "at": "2026-12-10T10:48:02Z"}
