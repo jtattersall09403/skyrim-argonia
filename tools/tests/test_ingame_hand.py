@@ -264,3 +264,12 @@ def test_a_menu_is_clicked_by_moving_its_own_cursor():
     a = src.index("elseif ($Mouse -like 'menu,*')")
     body = src[a:src.index("elseif ($Mouse -like 'wheel,*')")]
     assert "[Hand]::Move(-100, -100)" in body and "[Hand]::Click()" in body and "SetCursorPos" not in body
+
+
+def test_a_still_with_the_head_in_view_puts_first_person_back_and_is_taken_again_once():
+    """2026-12-10: after a dialogue and a barter closed, still 13845 read camera to head 1.6 (true first person 4.8) and
+    the player's own head filled the right of the view; `hand.sh first` put it back."""
+    src = HAND.read_text()
+    tail = src[src.index("camera sits inside the player's own head"):]
+    assert '"$0" first >&2 && exec env HAND_HEAD_RETRY=1 "$0" "$label-again"' in tail
+    assert 'if [ -z "${HAND_HEAD_RETRY:-}" ]' in src   # once, never a loop

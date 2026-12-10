@@ -73,4 +73,10 @@ if grep -q '"refused": "[^"]*still changing' "$dir/$n-$label.json" 2>/dev/null; 
   echo "UNSETTLED STILL: the scene was still changing after the wait; the last frame is kept as $dir/$n-$label-unsettled.jpg: look at it, and take it again if things are see-through" >&2
   echo "$dir/$n-$label-unsettled.jpg"; exit 0
 fi
+# the camera inside the player's own head (a dialogue or a barter menu closed leaves it there: still 13845, camera
+# to head 1.6, true first person 4.8): true first person put back and the still taken again once, where it stands
+if [ -z "${HAND_HEAD_RETRY:-}" ] && grep -q "camera sits inside the player's own head" "$dir/$n-$label.json" 2>/dev/null; then
+  echo "HEAD IN VIEW after $label: true first person put back (hand.sh first), the still taken again" >&2
+  "$0" first >&2 && exec env HAND_HEAD_RETRY=1 "$0" "$label-again"
+fi
 echo "$dir/$n-$label.jpg"
