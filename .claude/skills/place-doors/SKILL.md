@@ -39,6 +39,8 @@ building's seat on the ground leaves part of the door's foot underground, as its
    Malur's `DLC2RRDoorSTATIC`). It is never removed; a load door with no pair is refused by the build.
 
 Which maker: a mod's own use of a piece is the model; Black Marsh & Valenwood's only where no other held mod uses it.
+A maker's own room behind its door is kept as its maker built it, even where it reads odd for its outside (a plank
+shed for a ship's hold).
 
 How to find a door's building and its maker's seat: the piece sharing the door's origin (a kit's snap: Skyrim's cages
 and jail doors, Baan Malur's SOMR frames); else the piece whose real triangles stand on both sides of the leaf across
@@ -62,12 +64,9 @@ Its pair, room, lock, owner, name and marker stay as our place files have them.
 floor there, a body clear of the frame's front. A step-out point inside an arch stands on an island of walking mesh
 and cuts off the rooms behind it.
 
-**The building's ground.** The building is seated on the ground by `place-site`'s rule and the door goes with it. For
-an entrance whose foot must meet the ground (Helstrom's mud dwellings and dome towers), the ground is brought to the
-entrance's foot across its whole width as a local land patch (vertices raised under the foot line until no point of the
-foot stands over the ground; every vertex's copies in neighbouring cells given the same change, so no edge clashes),
-and what stood on that ground (clutter, posts, arrivals) is lifted by the same rise. Where the ground may not rise (the
-waterline), the building is lowered whole with its door.
+**The building's ground.** The building is seated on the ground by `place-site`'s rule (moved whole with `look sink`
+or `look move`, its foot in level ground, never ground heaped at its door, its way out graded where the land climbs),
+and the door goes with it.
 
 **Open panes.** A maker's leaf with open panes shows dark through them: Skyrim's `BlackPlane01` (Skyrim.esm:0F13C4)
 set just behind the leaf, turned with it, no wider than the leaves.
@@ -76,12 +75,20 @@ set just behind the leaf, turned with it, no wider than the leaves.
 
 - **The pair leads back.** Each door's partner leads to it; `draft add` pairs added doors both ways. A load door is
   persistent.
-- **An arrival on each side**, a step out from the door on the walking mesh, facing away from it, clear of every
-  piece, a body's width inside the room's shell, on the floor that holds the room's beds. Rooms of one plan take one
-  known-good arrival, copied from the walked sister. The check fails an arrival over no floor or with a wall within a
-  body's half-width at chest height.
+- **An arrival on each side**, on the walking mesh, facing away from the door (within 60 degrees of the line out from
+  it), a body's half-width (20) clear of every wall, on the floor that holds the room's beds. Inside a room it stands
+  32 to 160 from the room's door and has 120 clear ahead at chest height, as Skyrim's towns' rooms do (35 to 144 from
+  the door, 126 or more clear ahead, measured over Whiterun, Solitude, Windhelm and Markarth). A room carried with its
+  maker's own arrival keeps it as designed. Rooms of one plan take one known-good arrival, copied from the walked
+  sister. Outside, the land in the first 3 m out climbs no more than a step in a metre or two steps in all.
+- **Its prompt reaches the player.** From the eye over the arrival (110 over the feet) the line to the middle of the
+  leaf passes through no other piece: a leaf behind a pillar, a beam or a wall gives no prompt.
 - **The name it shows.** A door into a room shows the room's name (`place-rooms`, Room names). A door out shows where
-  it leads: the city's name for a city's rooms, "Argonia" elsewhere on the mainland, an isle's own on an isle.
+  it leads: the city's name for a city's rooms, "Argonia" elsewhere on the mainland, an isle's own on an isle. The game
+  reads that name from the location its destination door carries: a persistent reference carries its location (its
+  `XLRL`), so the city's outside doors carry the city's location; one with none reads the worldspace's name.
+- **Where a player wakes or starts** (a new game's first view, a bed's wake) is no door's arrival: the quest that puts
+  the player there owns it, its turn and first view (`quest-build`).
 - **Its lock and key** are the room's, its map marker the building's. A shop's door is opened and shut by its
   keeper's day (`place-npcs`, A shop that works).
 
@@ -110,6 +117,9 @@ door runs `tooling/check_my_place.sh <place>` under `job_guard` before it lands.
 | `closed` | a carried building whose source placement hangs a door in it has nothing at that door's seat | that door at its source seat; shut where its room is not carried (rule 5) |
 | `stands empty` | a frame its sources fill stands without a leaf | its maker's leaf (rule 2 or 5) |
 | arrivals (`wedged`, `over no floor`, `step-out point`, `lands on an island`) | the door's arrival | set it a step into open floor, a body clear of the frame |
+| `faces a wall within 120` | inside a room, the arrival looks into a wall at arm's length | turn the arrival within 60 degrees of the way out, or set it further in |
+| `its arrival stands N from the room's door` | inside a room, the arrival is under 32 or over 160 from the door it came in by | set it a step in from that door |
+| `its leaf is hidden from its approach` | the line from the eye over the arrival to the leaf crosses another piece | set the door at its maker's seat; a door paired through kit pieces stands only with the maker's whole arrangement round it |
 | `its way out climbs` | the land in the first 3 m out from an outside door's arrival climbs more than a step (32) in a metre or two steps (64) in all | the building seated at the height its approach gives, or the way graded (place-site, A house seated as its maker seats it) |
 | the built `doors` check | a partner that does not lead back, a load door not persistent, no navmesh link | `draft add`, `place-rooms`, `place-streets` |
 
@@ -123,7 +133,9 @@ An owner's studio edit that moved or swapped a door is listed for the lead, neve
 | Fault in the game | Recipe that prevents it | Caught by |
 |---|---|---|
 | a leaf wrong for its opening (crossing its arch, a gap round it, a round leaf in a square hole) | the building's own source door at its source seat (the rule); never a leaf chosen or fitted by us | `not as ... sets it`, `not its source door` |
-| a door or its arrival wrong (facing the door on landing, wedged at a wall, standing in the arch) | the arrival moves with its door; facing away; a body clear of walls and the frame | the arrivals findings; `python -m tools.places.draft.arrivals <place>` |
+| a door or its arrival wrong (facing the door on landing, a wall at arm's length, wedged, standing in the arch, landing under the door's foot) | the arrival moves with its door; facing away; 32 to 160 from the room's door; 120 clear ahead | the arrivals findings; `python -m tools.places.draft.arrivals <place>` |
+| a door that gives no prompt | the door at its maker's seat; nothing between the arrival's eye and the leaf | `its leaf is hidden from its approach` |
+| a door set against the wrong building | its building found by shared origin, its opening's triangles, or the maker's whole arrangement round it; a door none of these settles is looked at by hand | `not as ... sets it`, `a door of ours in no building of its maker's` |
 | the shared test red on doors after a landing | a change to this check is run on every place before it lands, each new finding cured in the same change | `python3 -m tools.places.draft.doors` (no place: all of them) |
 | a prompt naming the wrong place | each door's name from the room it leads to (place-rooms, Room names) | the built `doors` check's names |
 

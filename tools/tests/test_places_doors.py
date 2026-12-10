@@ -919,3 +919,21 @@ def test_a_door_paired_through_kit_pieces_needs_the_makers_whole_arrangement_rou
     assert doors._around_present(d, [d, left, right], bases, around)
     far = dict(right, pos=[346.0, 0.0, 0.0])    # our pillars spaced unlike the maker's: the door between nothing
     assert not doors._around_present(d, [d, left, far], bases, around)
+
+
+def test_a_leaf_behind_a_pillar_from_its_arrival_gives_no_prompt(monkeypatch):
+    from tools.places import signhang
+    leaf = np.array([[0.0, y, z] for y in (-50, 50) for z in (0, 200)])
+    d = {"id": "d", "base": "D", "kind": "door", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0],
+         "door": {"to_space": "room", "arrival": [200.0, 0.0, 0.0]}}
+    pillar = {"id": "p", "base": "P", "kind": "building", "pos": [100.0, 0.0, 0.0]}
+
+    def mesh(r, bases):
+        x, y = r["pos"][0], r["pos"][1]
+        c = np.array([[x - 10, y - 20, 0], [x - 10, y + 20, 0], [x - 10, y, 300]])
+        return np.array([c, c[[0, 2, 1]]])
+    monkeypatch.setattr(doors, "_pose_pts", lambda r, b: (leaf, None))
+    monkeypatch.setattr(signhang, "_mesh", mesh)
+    assert doors.hidden_leaves([d, pillar], {})
+    pillar["pos"] = [100.0, 400.0, 0.0]            # beside the way, not across it
+    assert not doors.hidden_leaves([d, pillar], {})

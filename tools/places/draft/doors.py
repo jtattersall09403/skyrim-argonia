@@ -1261,6 +1261,8 @@ def faults(refs: list[dict], bases: dict, ground=None, bundles: Path | None = No
     out += closed_buildings(refs, bases, space, bundles)
     if space == "exterior" and ground is not None:
         out += steep_ways_out(refs, ground)
+    if space == "exterior":
+        out += hidden_leaves(refs, bases)
     if frames:
         out += empty_frames(refs, bases, space)
     return out
@@ -1270,6 +1272,38 @@ STEP_RISE = 32.0     # a step: the most the ground may climb in one metre (70 un
 WAY_RISE = 64.0      # and in its first 3 m: two steps, a graded way's even slope
 WAY_OUT = 210.0      # the first 3 m out from a door's arrival, along the way from the door to it
 WAY_WIDTH = 80.0     # read either side of the way's middle as well
+
+
+EYE = 110.0          # the crosshair's height over a standing player's feet
+
+
+def hidden_leaves(refs: list[dict], bases: dict) -> list[str]:
+    """Every outside load door whose leaf the crosshair cannot reach from its own approach: the line from the eye over
+    its arrival to the middle of the leaf passes through another piece's real triangles (a pillar, a wall, a beam), so
+    the game gives no prompt and the door cannot be opened."""
+    from tools.places import signhang
+    out = []
+    solid = [r for r in refs if r.get("kind") in BUILT and r.get("pos") and not r.get("removed")]
+    for d in refs:
+        a = (d.get("door") or {}).get("arrival")
+        if d.get("kind") != "door" or d.get("removed") or not a or not d.get("pos"):
+            continue
+        got = _pose_pts(d, bases.get(d.get("base")) or {})
+        if got is None or not len(got[0]):
+            continue
+        mid = got[0].mean(0)
+        eye = np.asarray(a, float) + np.array([0.0, 0.0, EYE])
+        tip = mid + (eye - mid) / max(float(np.linalg.norm(eye - mid)), 1e-6) * 6.0   # just in front of the leaf
+        for r in solid:
+            if r is d or float(np.linalg.norm(np.subtract(r["pos"][:2], d["pos"][:2]))) > 1500:
+                continue
+            T = signhang._mesh(r, bases)
+            if T is not None and signhang._seg_hits(eye, tip, T):
+                name = (bases.get(r.get("base")) or {}).get("edid") or r.get("base")
+                out.append(f"door {d['id']}: its leaf is hidden from its approach behind {r['id']} ({name}): the "
+                           f"crosshair cannot reach it from its arrival, so the game gives no prompt")
+                break
+    return out
 
 
 def steep_ways_out(refs: list[dict], ground) -> list[str]:
@@ -2094,6 +2128,27 @@ def buried_hatches(place_id: str, places: Path | None = None, scene=None) -> lis
 
 
 BODY = 20.0          # a person's half-width: an arrival stands this clear of every wall at chest height
+CLEAR_AHEAD = 120.0  # clear in front of a room's arrival at chest height: Skyrim's towns' rooms leave 126 or more (5th
+                     # percentile of Whiterun's, Solitude's, Windhelm's and Markarth's, 2026-12-10)
+STEP_OUT = (32.0, 160.0)   # an arrival this far from the room's door it came in by: Skyrim's 35 to 144 (10th to 90th)
+
+
+def makers_arrival(r: dict, room_doors: list[dict], at, bundles: Path | None = None) -> bool:
+    """Whether a door's arrival into its room is its maker's own: the source door that leads to the room door's own
+    source ref sets the same point (within SEAT_POS)."""
+    to = next((x for x in room_doors if x.get("id") == (r.get("door") or {}).get("to_ref")), None)
+    src = (to or {}).get("src") or (to or {}).get("id")
+    if not src:
+        return False
+    if "arr" not in _SRC:
+        m: dict = {}
+        for did, hit in _src_index(bundles).items():
+            for x in _source_space(*hit, bundles)[0]:
+                dd = x.get("door") or {}
+                if x.get("id") == did and dd.get("to_ref") and dd.get("to_pos"):
+                    m.setdefault(dd["to_ref"], []).append(dd["to_pos"])
+        _SRC["arr"] = m
+    return any(float(np.linalg.norm(np.subtract(p_[:2], at[:2]))) <= SEAT_POS for p_ in _SRC["arr"].get(src, []))
 
 
 def arrivals_in_rooms(place_id: str, places: Path | None = None, scene=None) -> list[str]:
@@ -2123,6 +2178,7 @@ def arrivals_in_rooms(place_id: str, places: Path | None = None, scene=None) -> 
             ts = [t for p in sc.pieces if p.get("model") and p.get("kind") not in ("door", "clutter", "light", "actor")
                   for _, t in surfaces._shapes(p, sc.bases)]
             tris[sp] = np.concatenate(ts) if ts else None
+            tris[("refs", sp)] = [p for p in sc.pieces if p.get("kind") == "door"]
         T = tris[sp]
         if T is None:
             continue
@@ -2132,6 +2188,30 @@ def arrivals_in_rooms(place_id: str, places: Path | None = None, scene=None) -> 
             out.append(f"door {r['id']} (to {sp}): its arrival {at[0]:.0f},{at[1]:.0f},{at[2]:.0f} stands over no "
                        f"floor of the room: the player lands outside its shell")
             continue
+        rz = float((r["door"].get("to_rot") or [0, 0, 0])[2])
+        fwd = np.array([np.sin(rz), np.cos(rz), 0.0])
+        if ("rows", sp) not in tris:
+            f = pdir / "spaces" / sp / "refs.jsonl"
+            try:
+                composed = place_inputs(place_id, places, space=sp)[0]
+            except (OSError, ValueError, KeyError):   # a place with no source to compose its room from
+                composed = []
+            tris[("rows", sp)] = composed + (io.read_jsonl(f) if f.exists() else [])
+        if makers_arrival(r, tris[("rows", sp)], at):
+            continue      # the maker's own arrival into its own room, carried with the room: kept as designed
+        if surfaces._hits(at + np.array([0.0, 0.0, 100.0]), fwd, near, CLEAR_AHEAD):
+            out.append(f"door {r['id']} (to {sp}): on arriving the player faces a wall within {CLEAR_AHEAD:.0f} at "
+                       f"{at[0]:.0f},{at[1]:.0f} (Skyrim's rooms leave at least {CLEAR_AHEAD:.0f} clear ahead): turn "
+                       f"the arrival into the room or set it further in")
+        to = next((x for x in tris.get(("refs", sp)) or [] if x.get("id") == r["door"].get("to_ref")), None)
+        tp = to.get("pos") if to is not None else None
+        if tp is None and to is not None and to.get("m") is not None:
+            tp = [to["m"][0][3], to["m"][1][3], to["m"][2][3]]
+        if tp is not None:
+            step = float(np.hypot(*(at[:2] - np.asarray(tp[:2]))))
+            if not STEP_OUT[0] <= step <= STEP_OUT[1]:
+                out.append(f"door {r['id']} (to {sp}): its arrival stands {step:.0f} from the room's door (Skyrim's "
+                           f"stand {STEP_OUT[0]:.0f} to {STEP_OUT[1]:.0f} from it): set it a step in from that door")
         for h in (100.0,):
             for a in range(0, 360, 45):
                 d = np.array([np.sin(np.radians(a)), np.cos(np.radians(a)), 0.0])
