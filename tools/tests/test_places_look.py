@@ -1057,6 +1057,8 @@ def test_an_egg_rests_in_its_carrier_nest_whatever_the_nests_kind():
     assert {x["id"] for x in geom.faults([nest, egg], g) if x["fault"] == "floats"} == {"egg"}
     held = dict(egg, seat={"mode": "free", "carrier": "nest"})
     assert not [x for x in geom.faults([nest, held], g) if x["fault"] == "floats"]
+    listed = dict(egg, seat={"mode": "above", "carrier": ["rock", "nest"]})   # a seat may name several carriers
+    assert not [x for x in geom.faults([nest, listed], g) if x["fault"] == "floats"]
 
 
 def test_a_rod_let_into_its_carrier_wall_is_held_by_it():

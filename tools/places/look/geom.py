@@ -516,10 +516,11 @@ def grounding(pieces: list[dict], ground, boxes: dict | None = None, tol: float 
             if wall_fixed(p) or p.get("kind") == "door":   # a lantern, sconce, window, sign or door: held by the wall it is set in
                 on.update(B.ids[i] for i in B.touching(lo, hi))
             car = (p.get("seat") or {}).get("carrier")   # an egg in its nest, a cup on its tray: held by the carrier it
-            if car and car in by_id:                     # rests on, whatever its kind; a sign's rod or beam: by the
-                C = shape.posed(by_id[car])              # wall or post its mesh is let into
-                if shape.rests_on(S, C, tol, REACH) or shape.overlap(S, C):
-                    on.add(car)
+            for car in ([car] if isinstance(car, str) else car or []):   # rests on, whatever its kind (one id or a
+                if car in by_id:                         # list of them); a sign's rod or beam: by the wall or post
+                    C = shape.posed(by_id[car])          # its mesh is let into
+                    if shape.rests_on(S, C, tol, REACH) or shape.overlap(S, C):
+                        on.add(car)
             # a plant, a clutter piece or a rock is held only by a surface under its own foot (the rests_on test
             # above) or, hanging, by what its top hangs from: never by a box it merely sits inside (a Hist's, a hut's)
             on.discard(p["id"])
