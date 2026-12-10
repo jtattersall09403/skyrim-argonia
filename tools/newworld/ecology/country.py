@@ -192,7 +192,7 @@ def villages(o: dict) -> dict:
 
     def stat(f):
         a = np.array([f(p) for p in per.values()], dtype=float)
-        return {"median": float(np.median(a)), "min": float(a.min()), "max": float(a.max())}
+        return {"median": float(np.median(a)), "p25": float(np.percentile(a, 25)), "min": float(a.min()), "max": float(a.max())}
     return {"villages": per,
             "wild_calm": {f"{r:.0f}": stat(lambda p, r=r: p["wild_calm"][f"{r:.0f}"]) for r in RINGS_M},
             "critters": {f"{r:.0f}": stat(lambda p, r=r: p["critters"][f"{r:.0f}"]) for r in RINGS_M},

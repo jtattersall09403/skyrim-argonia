@@ -1911,13 +1911,14 @@ def check_wildlife(ctx) -> list[str]:
     from tools.newworld.ecology import approach
     pdir = Path(ctx.get("place_dir") or B.PLACES / ctx.get("place_id", ""))
     eco = ctx.get("eco_plugin")
-    out = rain_faults(ctx)
+    # the day critters a place sets among its own things are judged at once; the calm animals the ecology-patch stage
+    # lays wait for that stage to have run at the rule as it stands
+    out = rain_faults(ctx) + approach.critter_way_faults(pdir.name, pdir.parent, eco)
     if not approach.laid(pdir.name, Path(eco) / "ecology" if eco else None):
-        NOTES.append(f"wildlife: waiting for the ecology-patch stage to lay {pdir.name}'s ways in "
-                     f"(tools/newworld/rebuild.sh run --patch ecology-patch); not judged on an older world file")
+        NOTES.append(f"wildlife: waiting for the ecology-patch stage to lay {pdir.name}'s ways in at the rule as it "
+                     f"stands (tools/newworld/rebuild.sh run --patch ecology-patch); not judged on an older world file")
         return out
-    return out + approach.way_faults(pdir.name, pdir.parent, eco) + approach.walk_faults(pdir.name, pdir.parent, eco) \
-        + approach.critter_way_faults(pdir.name, pdir.parent, eco)
+    return out + approach.way_faults(pdir.name, pdir.parent, eco) + approach.walk_faults(pdir.name, pdir.parent, eco)
 
 
 def rain_faults(ctx) -> list[str]:

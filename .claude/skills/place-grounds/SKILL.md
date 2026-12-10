@@ -75,7 +75,10 @@ ground, or over a deck). `python -m tools.places check <place>`'s wildlife check
 farther than that from day life and names the first; night-only spawners count for nothing by day. Each way in of
 the place (its arrival and each road's threshold) has a day critter spawner of Skyrim's own within 20.5 m (Skyrim's
 median round its villages), the world's or the place's; the same check fails a way in without one, unless the place's
-`critters_owed.jsonl` holds it for its agent.
+`critters_owed.jsonl` holds it for its agent. Calm animals in sight of each way in (within 24.75 m) are the world's:
+the ecology patch lays them (`world-build`; `docs/design/ecology.md`, Round a built place), never a place row, and the
+wildlife check judges them once that stage has run at the rule as it stands. An animal is calm as the game reads its
+record, not by its kind's label: Unaggressive, its own AI data, and the flee ring only on a race Skyrim gives it.
 
 A pool the record's look promises that is not a Hist's (black mud, a still pond) is the same puddle outline with the
 water type that reads as it (Skyrim's `WaterPuddle`, `PuddleWater`, near black, for black mud), set by hand as an

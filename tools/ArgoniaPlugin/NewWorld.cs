@@ -508,6 +508,11 @@ static class NewWorld
         }
     }
 
+    // Skyrim.esm's races whose calm animals carry the flee ring (Unaggressive, Cowardly, aggro radius 0/0/1500), read
+    // from its NPC_ records: DeerRace, ElkRace, FoxRace, HareRace, GoatRace, WhiteStagRace (tools/newworld/verify.py PREY_RACES)
+    static readonly HashSet<FormKey> PreyRaces = new[] { 0x0CF89Bu, 0x0131EDu, 0x109C7Cu, 0x06DC99u, 0x0131FAu, 0x104F45u }
+        .Select(id => new FormKey(new ModKey("Skyrim", ModType.Master), id)).ToHashSet();
+
     // The ecology stage's actors (tools/newworld/ecology/place.py): <plugin dir>/ecology/actors.json names each band
     // actor (the record it copies, its band's fixed level and health), copied whole by ForeignCopy and then given the
     // band: a fixed level (never the player's: decision 0035), its stats its own (no template's), not unique,
@@ -551,12 +556,18 @@ static class NewWorld
                 cfg.TemplateFlags &= ~NpcConfiguration.TemplateFlag.AIData;
                 n.AIData.Aggression = Aggression.Unaggressive;
                 n.AIData.AggroRadiusBehavior = false;
-                // shy prey run from the player as Skyrim's deer do: EncDeer's own AI data (Cowardly, its ring at 0/0/1500)
+                // shy prey keep their distance: Cowardly, so struck they run. The ring at 0/0/1500 that sends Skyrim's deer
+                // off at the player's approach is given only on the races Skyrim gives it to (deer, elk, fox, hare,
+                // goat, white stag: their behaviour flees); on any other race the ring starts a fight inside 21 m, as a
+                // mod's fellrunner did at Helstrom's gate, so it stays off and the animal ignores the player, as a cow does
                 if (a.TryGetProperty("flees", out var fl) && fl.GetBoolean())
                 {
                     n.AIData.Confidence = Confidence.Cowardly;
-                    n.AIData.AggroRadiusBehavior = true;
-                    n.AIData.Warn = 0; n.AIData.WarnOrAttack = 0; n.AIData.Attack = 1500;
+                    if (PreyRaces.Contains(n.Race.FormKey))
+                    {
+                        n.AIData.AggroRadiusBehavior = true;
+                        n.AIData.Warn = 0; n.AIData.WarnOrAttack = 0; n.AIData.Attack = 1500;
+                    }
                 }
             }
             var hm = a.GetProperty("health_mult").GetDouble();
