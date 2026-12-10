@@ -2295,6 +2295,11 @@ static class QuestForm
         foreach (var cd in A(l, "conditions").Where(cd => S(cd, "is") == "stage_is")) p.Conditions.Add(Condition(c, b, cd));
         p.Conditions.Add(Cond(new IsInCombatConditionData(), CompareOperator.EqualTo, 0));
         p.Conditions.Add(Cond(new IsPlayerMovingIntoNewSpaceConditionData(), CompareOperator.EqualTo, 0));
+        // and only while the player is within its reach: a force-greet that is his package while it cannot greet (a
+        // held person who never walks up) stays pending, and the game refuses every save while one is pending and
+        // opens its talk wherever the player stands (Sesk, MN04: "You cannot save right now", her talk at 4,776 units)
+        var near = new GetDistanceConditionData(); near.Target.Link.SetTo(Player);
+        p.Conditions.Add(Cond(near, CompareOperator.LessThanOrEqualTo, reach));
         // no sight test: a cage's collision blocks sight through its bars, so a held person speaks first on nearness alone
         // (the reach above)
         ((PackageDataTopic)p.Data[7]).Topics.Clear();

@@ -58,6 +58,8 @@ a shape no walk has proven is reported, never refused.
   one skips its phase, so its line plays unheard or not at all), and a wait for the player only as the completion
   condition of a silent first phase. Every trigger box (an arrival, an entry, an overheard scene's) is the builder's
   one box (`QuestForm.Box`, reaching 600 each way and 450 up and down from its spot), which the read-back holds.
+  A package that opens a talk (a force-greet) is current only while the player is within its reach, which the
+  read-back holds for a held person: a force-greet left pending blocks every save and opens its talk from afar.
   Two lanes can be given the same new id. After a rebase, a seed that stops on "form ids: X is held by both" is cured
   by taking main's file as it stands (`git show origin/main:<file>`). The lane's new ids are given again past main's
   by the next seed, which is then committed.

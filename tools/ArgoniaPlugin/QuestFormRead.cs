@@ -257,6 +257,12 @@ static class QuestFormRead
                             if (fg.Data.TryGetValue(75, out var gd) && gd is IPackageDataLocationGetter gl && fg.Data.TryGetValue(62, out var trd) && trd is IPackageDataLocationGetter tl
                                 && gl.Location.Radius < tl.Location.Radius)
                                 throw No($"{a.Name} is held but her force-greet {fg.EditorID} walks her to within {gl.Location.Radius} of the player, out of her cage (Forcegreet Distance below its trigger's {tl.Location.Radius})");
+                        // and her force-greet is her package only while the player is within its reach (else it stays
+                        // pending, and the game refuses every save and opens her talk from afar)
+                        foreach (var fg in a.PackageData.Select(x => c.Recs.GetValueOrDefault(x.FormKey) as IPackageGetter).OfType<IPackageGetter>().Where(x => x.Data.ContainsKey(75)))
+                            if (!fg.Conditions.Any(cd => cd.Data is IGetDistanceConditionDataGetter gd2 && gd2.Target.Link.FormKey == QuestForm.Player
+                                && cd.CompareOperator == CompareOperator.LessThanOrEqualTo && ((IConditionFloatGetter)cd).ComparisonValue <= QuestForm.HeldReach))
+                                throw No($"{a.Name} is held but her force-greet {fg.EditorID} is not held to the player within {QuestForm.HeldReach}: it stays pending, and no save can be made");
                         j["held"] = true;
                     }
                     bas = new JsonObject { ["kind"] = "template_person", ["id"] = b.Template.FormKey.ToString() };
