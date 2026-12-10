@@ -47,8 +47,21 @@ def in_worktree(cmd, start):
                for seg in chain.split("&&")[:-1])
 
 
+# the session's shared scratchpad: every agent of the session is handed the one folder, so a sweep of it (its root, a
+# glob in it, a folder in it removed whole) deletes the others' work; a lane's scratch is its own folder outside it
+SCRATCHPAD = r"(?:/tmp/claude-\d+/s/\d+/scratchpad|\$\{?CLAUDE_SCRATCHPAD\}?|\$\{?SCRATCHPAD\}?)"
+SWEEPS = (START + r"rm\b(?=[^;&|\n]*(?:\s-[a-zA-Z]*[rR]|\s--recursive|\*))[^;&|\n]*" + SCRATCHPAD,
+          START + r"find\b[^;&|\n]*" + SCRATCHPAD + r"[^;&|\n]*\s-delete\b",
+          START + r"rsync\b[^;&|\n]*--delete[^;&|\n]*" + SCRATCHPAD)
+SWEEP_WHY = ("the session's scratchpad is shared by every agent of the session: a recursive or globbed delete there removes "
+             "their work. Keep a lane's scratch in ~/.argonia/scratch/<lane>/ and delete that folder at the lane's end "
+             "(`disk.sh tidy` sweeps what is left); in the scratchpad, delete only a file you named yourself")
+
+
 def reason(cmd):
     """Why a command is refused, or ''."""
+    if any(re.search(p, cmd, re.M) for p in SWEEPS):
+        return SWEEP_WHY
     for pat, why in RULES:
         for m in re.finditer(pat, cmd, re.M):
             if any(re.search(e, m.group(0)) for e in EXEMPT):

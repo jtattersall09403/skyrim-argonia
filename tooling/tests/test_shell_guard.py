@@ -56,3 +56,20 @@ def test_the_reset_refusal_names_why_and_the_safe_form():
 def test_worktree_or_override_allowed(cmd):
     assert run(cmd)[0] == 0
 
+
+
+@pytest.mark.parametrize("cmd", [
+    "rm -rf /tmp/claude-1000/s/690317789151/scratchpad/*", "rm -rf /tmp/claude-1000/s/690317789151/scratchpad",
+    "cd x && rm -r /tmp/claude-1000/s/690317789151/scratchpad/page", "rm /tmp/claude-1000/s/690317789151/scratchpad/*.png",
+    "find /tmp/claude-1000/s/690317789151/scratchpad -name '*.json' -delete",
+    "rsync -a --delete out/ /tmp/claude-1000/s/690317789151/scratchpad/", 'rm -rf "$CLAUDE_SCRATCHPAD"/*'])
+def test_a_sweep_of_the_shared_scratchpad_is_refused(cmd):
+    """2026-12-10: an agent's rm of everything in the session's scratchpad removed the others' files twice."""
+    code, err = run(cmd)
+    assert code == 2 and "~/.argonia/scratch/<lane>/" in err
+
+
+@pytest.mark.parametrize("cmd", [
+    "rm /tmp/claude-1000/s/690317789151/scratchpad/my-notes.txt", "rm -rf ~/.argonia/scratch/lane-proc"])
+def test_a_named_file_in_the_scratchpad_or_a_lanes_own_scratch_may_go(cmd):
+    assert run(cmd)[0] == 0

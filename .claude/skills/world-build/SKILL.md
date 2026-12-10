@@ -432,8 +432,8 @@ of the file a rebuild rewrites; after step 4 the file changes only by a rebuild.
   tree's `build/tests/`, never `out/tools/`: a worktree's `out/tools` is a link to the main tree's, and `out/tools` is
   the `tools` stage's own output. That stage keeps its binaries' digests in its record, so binaries another build
   wrote over make it stale and it builds them again before any stage uses them.
-- A lane's scratch is a folder of its own, deleted by name when the lane ends; a shared scratch folder is never
-  cleared with a glob. A tracked file a rehearsal rewrote is restored or committed before the lane returns.
+- A lane's scratch is a folder of its own, `~/.argonia/scratch/<lane>/`, deleted by name when the lane ends; the
+  session's shared scratchpad is never swept (the shell guard refuses a recursive or globbed delete there). A tracked file a rehearsal rewrote is restored or committed before the lane returns.
 - A lane ends committed and clean: `git commit -m "<message>" -- <paths>` on its branch, no uncommitted or
   untracked file. It lands itself: `make land GATE_BASE=origin/main` in the worktree, then `tooling/land.sh <worktree>`
   (rebase, push, the main tree brought level, the worktree and branch removed). `tooling/lane_commit.sh` is the main tree's command and

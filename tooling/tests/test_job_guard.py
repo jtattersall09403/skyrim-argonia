@@ -224,9 +224,11 @@ def test_no_pool_pick(tmp_path):
 
 def test_lane_jobs_run_at_low_priority_and_what_the_play_machine_waits_on_does_not(tmp_path):
     """2026-12-07: the shared test before an update ran 41 minutes beside five lane checks (it took 404 s alone)."""
-    for name, want in (("cmq-naming", "10"), ("ready-build", "0"), ("upm3", "0")):
+    # 2026-12-10: the film cut and the shared test (not its run for an update) take only idle cores: lane checks first
+    for name, want, env in (("cmq-naming", "10", {}), ("ready-build", "19", {}), ("ready-build", "0", {"READY_FINAL": "1"}),
+                            ("film-cut-session-x", "19", {}), ("upm3", "0", {})):
         r = guard(tmp_path, "run", name, "--", "bash", "-c", "ps -o ni= -p $$ | tr -d ' '",
-                  env={"JOB_GUARD_NO_SYSTEMD": "1"})
+                  env={"JOB_GUARD_NO_SYSTEMD": "1", **env})
         assert r.returncode == 0, r.stderr
         assert guard(tmp_path, "wait", name, env={"JOB_GUARD_NO_SYSTEMD": "1"}).returncode == 0
         assert (tmp_path / ".argonia/jobs" / f"{name}.log").read_text().strip().splitlines()[-1] == want, name

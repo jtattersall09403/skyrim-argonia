@@ -69,6 +69,11 @@ launch() {
   local lowc=(nice -n 10 ionice -c2 -n7)
   case "$name" in ready-build|update-play*|upm*) JOB_FIRST=1 ;; esac
   if [ -n "${JOB_FIRST:-}" ]; then low=(); lowc=(); fi
+  # the film cut and the shared test (but its run for an update, READY_FINAL) take only cores nobody else wants: a lane's
+  # check, which an agent waits on, gets the processor first (2026-12-10: load 12 on 4 cores, a lane check 59 minutes)
+  case "$name" in film-cut-*|ready-build) if [ -z "${READY_FINAL:-}" ]; then
+    low=(--property=OOMScoreAdjust=500 --property=Nice=19 --property=CPUWeight=1 --property=IOSchedulingClass=idle)
+    lowc=(nice -n 19 ionice -c3); fi ;; esac
   if [ -z "${JOB_GUARD_NO_SYSTEMD:-}" ] && command -v systemd-run >/dev/null && case $(systemctl --user is-system-running 2>/dev/null) in running|degraded|starting|initializing) true ;; *) false ;; esac; then
     local unit="jg-$name-$(date +%s)" env=() v
     for v in $(compgen -e); do [[ $v =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] && env+=(--setenv="$v"); done
