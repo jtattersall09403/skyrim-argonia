@@ -509,3 +509,5 @@
 {"t": "cmd", "place": "helstrom", "verb": "draft", "sub": "", "kind": "editing", "start": 1796858579.65, "end": 1796858848.62, "secs": 269.0, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796842365", "args": "check helstrom --no-build", "counts": {}}
 {"t": "pass", "at": 1796859402.68, "edge": "end", "what": "the film's findings: real faults recorded and cured", "pass": "p1796842365"}
 {"t": "pass", "at": 1796863281.81, "edge": "start", "what": "the two Helstrom way-in critters after the door lane", "id": "p1796863281", "tree": "/home/ubuntu/.argonia/wt/helstrom-narrow", "branch": "lane/helstrom-narrow"}
+{"t": "cmd", "place": "helstrom", "verb": "draft", "sub": "", "kind": "editing", "start": 1796863333.78, "end": 1796863365.72, "secs": 31.9, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796863281", "args": "check helstrom --only seat,floating,life", "counts": {}}
+{"t": "cmd", "place": "helstrom", "verb": "draft", "sub": "", "kind": "editing", "start": 1796863377.35, "end": 1796863445.8, "secs": 68.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796863281", "args": "check helstrom --only seat,floating,life", "counts": {}}
