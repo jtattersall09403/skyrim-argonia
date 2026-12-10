@@ -84,17 +84,19 @@ def ctx():
             "rent_offer": [{"fn": "GetInFaction", "run_on": "Subject", "op": "EqualTo", "value": 1.0, "faction": "Skyrim.esm:09CC97"},
                            {"fn": "GetActorValue", "run_on": "Subject", "op": "EqualTo", "value": 0.0, "actor_value": "Variable09"},
                            {"fn": "GetItemCount", "run_on": "Target", "op": "GreaterThanOrEqualTo", "value": "Skyrim.esm:09CC98", "item": "Skyrim.esm:00000F"}],
-            "npcs": [{"fk": k(10), "packages": [k(20), k(21)], "factions": ["ANP_t_CrimeFaction", "ANP_t_vendor", "JobMerchantFaction", "JobInnkeeperFaction", "JobRentRoomFaction"],
-                      "faction_keys": [k(30), k(31), "Skyrim.esm:051596", "Skyrim.esm:05091B", "Skyrim.esm:09CC97"], "class": "",
+            "npcs": [{"fk": k(10), "packages": [k(20), k(21)], "factions": ["ANP_t_CrimeFaction", "ANP_t_vendor", "ANP_ServiceTalkBarterFaction", "JobInnkeeperFaction", "JobRentRoomFaction"],
+                      "faction_keys": [k(30), k(31), "ArgoniaNWPlaces.esp:000F00", "Skyrim.esm:05091B", "Skyrim.esm:09CC97"], "class": "",
                       "faction_ranks": [{"faction": "Skyrim.esm:09CC97", "rank": -1}, {"faction": "Skyrim.esm:05091B", "rank": 0},
-                                        {"faction": "Skyrim.esm:051596", "rank": 0}],
+                                        {"faction": "ArgoniaNWPlaces.esp:000F00", "rank": 0}],
                       "voice": "Skyrim.esm:013AEE",
                       "scripts": [{"name": "RentRoomScript", "props": [{"name": "Bed", "type": "object", "value": k(6)},
                                                                       {"name": "WI", "type": "object", "value": "Skyrim.esm:035D64"}]}]}],
             "packages": [{"fk": k(20), "edid": "sleep", "location": k(4)},
                          {"fk": k(21), "edid": "work", "location": k(5), "hour": 8, "minutes": 720}],
             "factions": [{"fk": k(30), "vendor": False}, {"fk": k(31), "vendor": True, "chest": k(40), "plvd": {"ref": k(5)},
-                                                          "vendor_hours": [8, 20]}], "classes": []}
+                                                          "vendor_hours": [8, 20]}], "classes": [],
+            "topics": [{"fk": "ArgoniaNWPlaces.esp:000F03", "edid": "ANP_ServiceTalkOfferServicesTopic",
+                        "infos": [{"conditions": [{"fn": "GetInFaction"}, {"fn": "GetOffersServicesNow"}]}]}]}
     navs = {k(0x600, W): nav(k(0x600, W), "exterior", (0, 0), 1000, 1000, 3500, 3500, 800, doors=[(0, k(2))]),
             k(50): nav(k(50), "house", None, -200, -200, 600, 600, 0, doors=[(0, k(3))])}
     return {"place_id": "t", "faces_resolver": SimpleNamespace(ident=lambda p: "held"), "faces_full_head": lambda key: False,
@@ -614,7 +616,7 @@ def boat_ctx(what=None):
             "scripts": [{"name": "TIF_ARG_BoatTravel", "props": props}], "fragment": {"file": "TIF_ARG_BoatTravel", "on_end": "Fragment_0"}}
     short = {"fk": k(0x76), "prompt": info["prompt"], "text": ["That is 20 gold, and you do not have it."], "link_to": [],
              "conditions": [info["conditions"][0]], "scripts": []}
-    d["topics"] = [{"fk": k(0x71), "edid": "ANP_t_Boat_Truowa", "name": info["prompt"], "quest": k(0x73), "branch": k(0x74), "infos": [info, short]}]
+    d["topics"] = d.get("topics", []) + [{"fk": k(0x71), "edid": "ANP_t_Boat_Truowa", "name": info["prompt"], "quest": k(0x73), "branch": k(0x74), "infos": [info, short]}]
     c["routes"] = {"boat": [{"to_place_id": "truowa", "fare": 20}]}
     c["returns"] = {("boat", "truowa"): True, ("boat", "julo"): True, ("boat", "nowhere"): True}
     c["gives"].append({"give_kind_id": "boat-stop", "detail": "raft-masters at the landing"})
@@ -632,7 +634,7 @@ def boat_ctx(what=None):
     elif what == "wrong_marker":
         props[0]["value"] = julo
     elif what == "no_short_line":   # the ride's line alone: a player short of the fare sees no choice
-        d["topics"][0]["infos"].remove(short)
+        d["topics"][-1]["infos"].remove(short)
     elif what == "no_fragment":
         info["fragment"] = None
     elif what == "no_boatman":
@@ -1109,3 +1111,27 @@ def test_a_room_lit_from_no_template_fails():
                       {"space": "ANP_Hut", "grid": None, "lighting_template": None, "light_inherits": 0x1F, "ambient_own_min": 15}]}
     bad = room_light_problems(dump, {"ANP_Cave", "ANP_House", "ANP_Own", "ANP_Hut"})
     assert len(bad) == 1 and "ANP_Cave" in bad[0]
+
+
+def test_our_people_trade_on_our_own_sale_line_only():
+    from tools.places.check import barter_line_problems
+    dump = {"factions": [{"fk": "v", "vendor": True}],
+            "topics": [{"edid": "ANP_ServiceTalkOfferServicesTopic", "infos": [{"conditions": [{"fn": "GetOffersServicesNow"}]}]}]}
+    ok = {"edid": "T", "factions": ["ANP_ServiceTalkBarterFaction"], "faction_keys": ["v"]}
+    assert barter_line_problems(dump, [ok]) == []
+    assert "JobMerchantFaction" in barter_line_problems(dump, [dict(ok, factions=ok["factions"] + ["JobMerchantFaction"])])[0]
+    assert "not in" in barter_line_problems(dump, [dict(ok, factions=[])])[0]
+    assert "missing" in barter_line_problems(dict(dump, topics=[]), [ok])[0]
+
+
+def test_our_trainers_train_on_our_own_line_only():
+    from tools.places.check import barter_line_problems
+    line = {"conditions": [{"fn": "GetInFaction", "faction": "ArgoniaNWPlaces.esp:000F05"},
+                           {"fn": "GetInFaction", "faction": "Skyrim.esm:0E3A4B"}]}
+    dump = {"factions": [], "topics": [{"edid": "ANP_ServiceTalkOffersTrainingTopic", "infos": [line]}]}
+    ok = {"edid": "T", "factions": ["ANP_ServiceTalkTrainFaction", "JobTrainerAlchemyFaction"],
+          "faction_keys": ["ArgoniaNWPlaces.esp:000F05", "Skyrim.esm:0E3A4B"]}
+    assert barter_line_problems(dump, [ok]) == []
+    assert "JobTrainerFaction" in barter_line_problems(dump, [dict(ok, factions=ok["factions"] + ["JobTrainerFaction"],
+                                                                     faction_keys=ok["faction_keys"] + ["Skyrim.esm:0E3A49"])])[0]
+    assert "one training line" in barter_line_problems(dict(dump, topics=[]), [ok])[0]

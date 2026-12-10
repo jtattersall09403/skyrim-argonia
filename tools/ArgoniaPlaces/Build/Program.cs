@@ -12,7 +12,7 @@
 //   dialogue <out dir> <plugin path...> | dialtest <dir>   every topic and INFO as JSONL, game text never in the repo (Dialogue.cs)
 //   shopday <Data dir> <plugin...>   every vendor faction's day: hours, where it trades, its room, door and packages (ShopDay.cs)
 //   study <Data dir> <plugin...> | carriage <Skyrim.esm> | jail <Data dir> <faction...> | crime <Data dir>   override, travel-line and jail evidence (Study.cs)
-var need = args.FirstOrDefault() switch { "ownfurn" or "faces" => 3, "write" or "dump" or "world" or "source" or "doors" or "list" => 4, "study" or "carriage" or "links" or "jail" or "crime" or "flagtest" => 2, "evenings" => 4, "racelooks" => 3, "bodyfacts" => 3, "lightpairs" => 3, "unlockread" => 3, "shopday" => 3, "dialogue" => 3, "dialtest" => 2, "crimetalktest" => 3, _ => 0 };
+var need = args.FirstOrDefault() switch { "ownfurn" or "faces" => 3, "write" or "dump" or "world" or "source" or "doors" or "list" => 4, "study" or "carriage" or "links" or "jail" or "crime" or "flagtest" => 2, "evenings" => 4, "racelooks" => 3, "bodyfacts" => 3, "lightpairs" => 3, "unlockread" => 3, "shopday" => 3, "dialogue" => 3, "dialtest" => 2, "crimetalktest" => 3, "servicetalktest" => 3, _ => 0 };
 if (args.Length < need) return Usage();
 return (args.FirstOrDefault()) switch
 {
@@ -35,6 +35,7 @@ return (args.FirstOrDefault()) switch
     "world" => Read.World(args[1], args[2], args[3]),
     "dialogue" => Dialogue.Run(args[1], args[2..]),
     "dialtest" => Dialogue.Test(args[1]),
+    "servicetalktest" => ServiceTalk.Test(args[1], args[2]),
     "crimetalktest" => CrimeTalk.Test(args[1], args[2]),
     "linktest" => Write.LinkTest(),
     "flagtest" => Write.FlagTest(args[1]),

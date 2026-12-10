@@ -149,6 +149,11 @@ static class People
             if (jail.TryGetProperty("owing", out var ow) && ow.ValueKind == JsonValueKind.Object) OwingLine(ctx, crime.FormKey, ow);
             if (jail.TryGetProperty("resist", out var rs) && rs.ValueKind == JsonValueKind.Object) ResistLine(ctx, crime.FormKey, rs);
         }
+        // our traders' and trainers' own service lines (ServiceTalk), once per plugin when a place has either
+        var talkFactions = new[] { ServiceTalk.BarterFaction, ServiceTalk.TrainFaction }.Select(id => $"{mod.ModKey.FileName}:{id:X6}").ToHashSet();
+        if (people.TryGetProperty("npcs", out var allNpcs) && allNpcs.EnumerateArray().Any(n => n.TryGetProperty("factions", out var fs)
+                && fs.EnumerateArray().Any(f => talkFactions.Contains(f.GetProperty("faction").GetString()!))))
+            ServiceTalk.Frame(ctx, Cache, people.GetProperty("service_talk"));
         mod.Factions.Add(crime);
 
         // the merchant chests' cell: an interior no door reaches (vanilla keeps them in such cells or under floors)

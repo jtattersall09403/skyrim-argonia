@@ -24,9 +24,10 @@ level, no levelled lists: decision 0035) placed once as a persistent actor, with
                       list of that trade, VENC a merchant chest of ours in the place's chest cell, whose base is the
                       vanilla spouse/merchant chest of that trade with every levelled list flattened to fixed items;
                       a stocked place's chest holds its trader row's list and gold instead: tools/places/stock/plan.py)
-                      plus the vanilla Job faction of the trade;
+                      plus our barter faction (BARTER_TALK) and the trade's vanilla Job faction (none for general
+                      goods: JobMerchantFaction is never ours);
       trainer         a class of ours (the base's class with Teaches and the maximum training level) plus
-                      JobTrainerFaction and JobTrainer<Skill>Faction;
+                      our trainer faction (TRAIN_TALK) and JobTrainer<Skill>Faction;
       inn-room        the innkeeper's JobInnkeeperFaction and the rented bed: a bed ref of the place in
                       `room_bed`, owned by the innkeeper's vendor faction until rented (vanilla: the room's bed is
                       owned by the inn, and DialogueGeneric's rent-room line gives it to the player for a day);
@@ -65,7 +66,7 @@ GUARD_TALK = {"native": "ArgoniaNWPlaces.esp:000E00", "foreign": "ArgoniaNWPlace
 OUR_GO_TO_JAIL, OUR_RESIST = "ArgoniaNWPlaces.esp:000E0A", "ArgoniaNWPlaces.esp:000E0B"
 ARREST_TALK = Path(__file__).with_name("arrest_talk.json")
 JAIL_OUTFIT = "Skyrim.esm:028B60"  # BeggarOutfit: every vanilla hold crime faction's JOUT
-JOB_TRAINER = "Skyrim.esm:0E3A49"
+TRAIN_TALK = "ArgoniaNWPlaces.esp:000F05"  # our trainers' own training line's faction (ServiceTalk.cs); never JobTrainerFaction
 TRAINER_SKILL = {  # skill -> JobTrainer<Skill>Faction (Skyrim.esm)
     "Enchanting": "0E3A5B", "Restoration": "0E3A5A", "Illusion": "0E3A59", "Conjuration": "0E3A58", "Speech": "0E3A57",
     "Alchemy": "0E3A56", "Sneak": "0E3A55", "Lockpicking": "0E3A54", "Pickpocket": "0E3A53", "LightArmor": "0E3A52",
@@ -91,7 +92,9 @@ TRADE = {  # give -> (Job faction, vendor list FLST, merchant chest CONT copied)
 # and shows an empty trade window. The other trades' lists name what they do trade.
 SELLS_ALL_BUT_LIST = {"06CB48"}
 JOB_INNKEEPER = "Skyrim.esm:05091B"
-JOB_MERCHANT = "Skyrim.esm:051596"  # JobMerchantFaction
+BARTER_TALK = "ArgoniaNWPlaces.esp:000F00"  # our traders' own barter line's faction (ServiceTalk.cs)
+SERVICE_TALK = Path(__file__).resolve().parent / "service_talk.json"   # our sale line's words (ServiceTalk.cs)
+MERCHANT_JOB = "051596"   # JobMerchantFaction, the general trader's job in TRADE: never given to our people
 JOB_RENT_ROOM = "Skyrim.esm:09CC97"  # JobRentRoomFaction: rank -1 on a renting innkeeper
 RENT_VOICES = "Skyrim.esm:03B4A5"  # the form list of voice types vanilla's rent offer is spoken in
 RENT_WI = "Skyrim.esm:035D64"  # RentRoomScript's WI property, as on every vanilla innkeeper
@@ -154,7 +157,8 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
     # every voice of the place dealt together, by age and standing, so neighbours and households differ (voices.deal)
     from tools.places import voices
     place_voice = voices.deal(pid, [look_rows[p["id"]] for p in people if p["id"] in look_rows])
-    out = {"crime_faction": {"fk": ids("fact:crime"), "edid": f"ANP_{pid}_CrimeFaction", "name": f"{pid} crime"},
+    out = {"service_talk": json.loads(SERVICE_TALK.read_text()),
+           "crime_faction": {"fk": ids("fact:crime"), "edid": f"ANP_{pid}_CrimeFaction", "name": f"{pid} crime"},
            "factions": [], "classes": [], "containers": [], "npcs": [], "packages": [], "actors": [], "markers": [],
            "owned_beds": [], "chest_cell": None}
 
@@ -468,11 +472,13 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                                         "vendor": {"list": sk(flst), "chest": chest_ref, "start": start, "end": end,
                                                    "stolen_only": g == "fence", "not_sell_buy": flst in SELLS_ALL_BUT_LIST,
                                                    "where": where}})
-                # vanilla's barter line (DialogueGeneric OfferServicesTopic) asks for JobMerchantFaction as well as the
-                # trade's own job faction, inside the vendor faction's hours (GetOffersServicesNow)
-                factions += [{"faction": fk, "rank": 0}, {"faction": sk(job), "rank": 0}]
-                if not any(f["faction"] == JOB_MERCHANT for f in factions):
-                    factions.append({"faction": JOB_MERCHANT, "rank": 0})
+                # the barter line is our own (ServiceTalk.cs): one line, never Random, for our barter faction inside
+                # the vendor faction's hours (GetOffersServicesNow); never JobMerchantFaction, so no vanilla barter
+                # line (Random, shown in only some conversations) passes for our people; the trade's job faction
+                # stays for the trade's other vanilla lines
+                factions += [{"faction": fk, "rank": 0}] + ([{"faction": sk(job), "rank": 0}] if job != MERCHANT_JOB else [])
+                if not any(f["faction"] == BARTER_TALK for f in factions):
+                    factions.append({"faction": BARTER_TALK, "rank": 0})
                 gives.append(g)
             elif g == "trainer":
                 skill, level = sv.get("skill"), sv.get("level")
@@ -484,7 +490,9 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                 cls = {"fk": ids(f"clas:{who}"), "edid": f"ANP_{pid}_{_edid(who)}_Class", "teaches": skill,
                        "max_level": TRAINER_LEVEL.get(level, int(level) if str(level).isdigit() else 50)}
                 out["classes"].append(cls)
-                factions += [{"faction": JOB_TRAINER, "rank": 0}, {"faction": sk(TRAINER_SKILL[skill]), "rank": 0}]
+                # our own training line (ServiceTalk.cs): our trainer faction and the skill's faction, never
+                # JobTrainerFaction, so none of Skyrim's Random training lines passes for our people
+                factions += [{"faction": TRAIN_TALK, "rank": 0}, {"faction": sk(TRAINER_SKILL[skill]), "rank": 0}]
                 gives.append(g)
             elif g == "inn-room":
                 rb = by_id.get(sv.get("room_bed", "")) if sv.get("room_bed") else None
@@ -505,10 +513,11 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                               f"resident sleeps in (its beds {beds} are all residents')")
                 rb["persistent"] = True
                 rb["owner_inn_of"] = who  # owned by the innkeeper's vendor faction (set below)
-                # the vanilla innkeeper (Dagur, Faida): JobRentRoomFaction at rank -1, the Innkeeper and Merchant job
-                # factions, RentRoomScript(Bed = the room's bed ref, WI = WIRentRoom...) and a voice of form list 03B4A5
-                # (RentVoices: Male/Female Commoner and Argonian). The offer INFO 079B1A reads the faction.
-                for fa, rank in ((JOB_RENT_ROOM, -1), (JOB_INNKEEPER, 0), (JOB_MERCHANT, 0)):
+                # the vanilla innkeeper (Dagur, Faida): JobRentRoomFaction at rank -1, the Innkeeper job faction,
+                # RentRoomScript(Bed = the room's bed ref, WI = WIRentRoom...) and a voice of form list 03B4A5
+                # (RentVoices: Male/Female Commoner and Argonian). The offer INFO 079B1A reads JobRentRoomFaction only;
+                # the innkeeper's barter is our own line (BARTER_TALK), never vanilla's through JobMerchantFaction.
+                for fa, rank in ((JOB_RENT_ROOM, -1), (JOB_INNKEEPER, 0)):
                     if not any(f["faction"] == fa for f in factions):
                         factions.append({"faction": fa, "rank": rank})
                 scripts.append({"name": "RentRoomScript", "props": [{"name": "Bed", "type": "object", "value": rb["fk"]},

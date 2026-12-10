@@ -1841,9 +1841,10 @@ their own cell (interior), as vanilla files them.
    and each marker of a chain leads on to one marker only (a patrol point that names a ref another route already
    leads on from is a problem). Services by give (the place record's give at the service's `seq`; `give_kind_id` or `kind` is a copy): `trader-*` a
    vendor faction of ours (hours from the work stop, the vanilla vendor list, a merchant chest in the place's
-   chest cell) and the vanilla Job faction; `trainer` a class of ours that teaches (Journeyman 50, Expert 75,
-   Master 90; skill and level from `skill`/`level` or the give's detail) with JobTrainerFaction and
-   JobTrainer<Skill>Faction; `inn-room` JobInnkeeperFaction and the rented bed (`room_bed`, else a bed of the
+   chest cell), our barter faction (our own sale line, `ServiceTalk.cs`) and the trade's vanilla Job faction
+   (none for general goods); `trainer` a class of ours that teaches (Journeyman 50, Expert 75,
+   Master 90; skill and level from `skill`/`level` or the give's detail) with our trainer faction and
+   JobTrainer<Skill>Faction (our own training line, `ServiceTalk.cs`); `inn-room` JobInnkeeperFaction and the rented bed (`room_bed`, else a bed of the
    innkeeper's house, else of where they work, that no resident sleeps in) owned by the innkeeper's vendor
    faction. `faction_ranks` `<place>.crime` and `<place>.vendor.*` are made by the build; `<place>.town` is
    the place's town faction.

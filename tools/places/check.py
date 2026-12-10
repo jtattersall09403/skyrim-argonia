@@ -1435,7 +1435,9 @@ def check_clear(ctx) -> list[str]:
 
 
 RENT_ROOM_FACTION, RENT_WI = "Skyrim.esm:09CC97", "Skyrim.esm:035D64"
-RENT_INN_RANKS = {RENT_ROOM_FACTION: -1, "Skyrim.esm:05091B": 0, "Skyrim.esm:051596": 0}  # an innkeeper's factions, as Dagur's
+# an innkeeper's factions, as Dagur's but JobMerchantFaction: our barter line is our own (ServiceTalk.cs), and the
+# rent offer (079B1A) reads JobRentRoomFaction alone
+RENT_INN_RANKS = {RENT_ROOM_FACTION: -1, "Skyrim.esm:05091B": 0}
 _CMP = {"EqualTo": lambda a, b: a == b, "NotEqualTo": lambda a, b: a != b, "GreaterThan": lambda a, b: a > b,
         "GreaterThanOrEqualTo": lambda a, b: a >= b, "LessThan": lambda a, b: a < b, "LessThanOrEqualTo": lambda a, b: a <= b}
 
@@ -1726,6 +1728,47 @@ def market_owner_problems(dump: dict) -> list[str]:
     return bad
 
 
+BARTER_TALK = "ANP_ServiceTalkBarterFaction"
+TRAIN_TALK = "ANP_ServiceTalkTrainFaction"
+
+
+def barter_line_problems(dump: dict, npcs: list[dict]) -> list[str]:
+    """Our people's "What have you got for sale?" and "Can you train me ...?" are our own lines, the only ones that
+    pass for them: never Random, for our barter faction inside the vendor faction's hours and for our trainer faction
+    with the skill's faction (ServiceTalk.cs). Skyrim's own lines are Random and showed the sale topic in only some
+    conversations for our people, so none may pass for them: no person of ours in JobMerchantFaction or
+    JobTrainerFaction, every trader in our barter faction, every trainer in our trainer faction, and the lines built."""
+    facts = {f["fk"]: f for f in dump.get("factions") or []}
+    bad = []
+    for n in npcs:
+        vendor = any((facts.get(f) or {}).get("vendor") for f in n.get("faction_keys") or [])
+        if "JobMerchantFaction" in (n.get("factions") or []):
+            bad.append(f"{n.get('edid')}: in JobMerchantFaction: Skyrim's Random barter lines pass for them and show "
+                       f"the sale topic in only some conversations; our barter faction alone (people.py BARTER_TALK)")
+        if vendor and BARTER_TALK not in (n.get("factions") or []):
+            bad.append(f"{n.get('edid')}: a trader not in {BARTER_TALK}: our sale line never passes for them")
+        if "JobTrainerFaction" in (n.get("factions") or []):
+            bad.append(f"{n.get('edid')}: in JobTrainerFaction: Skyrim's Random training lines pass for them; our "
+                       f"trainer faction alone (people.py TRAIN_TALK)")
+        if TRAIN_TALK in (n.get("factions") or []):
+            skills = [k for e, k in zip(n.get("factions") or [], n.get("faction_keys") or [])
+                      if e.startswith("JobTrainer") and e != "JobTrainerFaction"]
+            topic = next((t for t in dump.get("topics") or [] if t.get("edid") == "ANP_ServiceTalkOffersTrainingTopic"), None)
+            mine = [i for i in (topic or {}).get("infos") or [] for c in i.get("conditions") or []
+                    if c.get("fn") == "GetInFaction" and c.get("faction") in skills]
+            if len(skills) != 1 or len(mine) != 1:
+                bad.append(f"{n.get('edid')}: a trainer without exactly one skill faction ({skills}) and one training "
+                           f"line of ours for it ({len(mine)})")
+    if any((facts.get(f) or {}).get("vendor") for n in npcs for f in n.get("faction_keys") or []):
+        topic = next((t for t in dump.get("topics") or [] if t.get("edid") == "ANP_ServiceTalkOfferServicesTopic"), None)
+        infos = (topic or {}).get("infos") or []
+        if not topic or len(infos) != 1:
+            bad.append("our sale topic ANP_ServiceTalkOfferServicesTopic is missing or has other than one line (ServiceTalk.cs)")
+        elif not any(c.get("fn") == "GetOffersServicesNow" for c in infos[0].get("conditions") or []):
+            bad.append("our sale line does not ask GetOffersServicesNow: it would show out of hours")
+    return bad
+
+
 def check_services(ctx) -> list[str]:
     bad = service_rows(ctx)
     m = mine(ctx)
@@ -1733,18 +1776,18 @@ def check_services(ctx) -> list[str]:
     classes = {c["fk"]: c for c in ctx["dump"]["classes"]}
     placed_npcs = {a["base"] for a in m["actors"].values()}
     npcs = [n for n in m["npcs"].values() if n["fk"] in placed_npcs]
-    bad += vendor_day_problems(ctx["dump"], npcs) + market_owner_problems(ctx["dump"])
+    bad += vendor_day_problems(ctx["dump"], npcs) + market_owner_problems(ctx["dump"]) + barter_line_problems(ctx["dump"], npcs)
     for g in ctx["gives"]:
         k = g["give_kind_id"]
         if k in NOT_A_PLACE_SERVICE:
             continue
         ok = False
         if k in TRADE_JOB:
-            # vanilla's barter line needs JobMerchantFaction beside the trade's own job faction
-            ok = any(TRADE_JOB[k] in n["factions"] and "JobMerchantFaction" in n["factions"]
+            # our own barter line (ServiceTalk.cs) asks for our barter faction; a vendor faction with its chest
+            ok = any(BARTER_TALK in n["factions"]
                      and any(facts.get(f, {}).get("vendor") and facts[f].get("chest") for f in n["faction_keys"]) for n in npcs)
         elif k == "trainer":
-            ok = any("JobTrainerFaction" in n["factions"] and classes.get(n["class"], {}).get("teaches") for n in npcs)
+            ok = any(TRAIN_TALK in n["factions"] and classes.get(n["class"], {}).get("teaches") for n in npcs)
         elif k == "inn-room":
             tried = [inn_room_problems(n, m, facts, ctx["dump"]) for n in npcs if "JobInnkeeperFaction" in n["factions"]]
             ok = any(not t for t in tried)
