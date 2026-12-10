@@ -76,10 +76,13 @@ def test_a_place_asks_no_calm_animal_and_no_hostile_near_its_arrival(tmp_path, m
     monkeypatch.setattr(P, "SHARDS", shards)
     v = _villages(tmp_path)
     far = {"actor": "calm", "x": 1000 + 120 * 70, "y": 1000}
-    assert A.faults(_plugin(tmp_path, [far]), places, v) == []
+    arrival = lambda got: [g for g in got if "arrival" in g]          # noqa: E731  (its walks are judged apart)
+    assert arrival(A.faults(_plugin(tmp_path, [far]), places, v)) == []
     foe = {"actor": "foe", "x": 1000 + 30 * 70, "y": 1000}
-    got = A.faults(_plugin(tmp_path, [far, foe]), places, v)
+    got = arrival(A.faults(_plugin(tmp_path, [far, foe]), places, v))
     assert len(got) == 1 and "a hostile 30 m from its arrival" in got[0]
+    # the place check's small life runs in the stage's check: a walk with no life near it fails here too
+    assert any("points of its walks have no calm animal or day critter" in g for g in A.faults(_plugin(tmp_path, [far]), places, v))
 
 
 def test_a_place_outside_the_build_is_not_judged(tmp_path, monkeypatch):

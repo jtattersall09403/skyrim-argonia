@@ -63,8 +63,10 @@ bounded area:
   Skyrim's villages carry theirs (Skyrim's counts the floor), and no hostile near a way in (`tools/newworld/ecology/approach.py`; docs/design/ecology.md, Round a built place). The
   approach row stands before the landing row, so its insects get their landing markers. It reads each built place's
   arrival, ways in, walks, own ground and own critters, so a place's change to those makes the stage stale; the
-  stage's check fails a built place with a hostile nearer its arrival than Skyrim's median, an approach actor of any
-  kind but an insect or a bird, and any other wild creature on a place's carried ground. Every creature
+  stage's check fails a built place with a hostile nearer its arrival than Skyrim's median, or a point of its walks or
+  a way in without a day insect or bird near (the place check's own small-life test, run here over the world being
+  made, so a row that thins a place's life fails in the lane), an approach actor of any kind but an insect or a bird,
+  and any other wild creature on a place's carried ground. Every creature
   behaves as its author made it, as a carried building keeps what its maker gave it: the writer copies its record's
   aggression, confidence, assistance, ring, factions and packages and changes none of them; a kind the plan calls calm
   is bound only to records its authors made Unaggressive (an aggressive record left out and its copies swapped for a

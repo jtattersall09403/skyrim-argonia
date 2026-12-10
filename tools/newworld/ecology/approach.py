@@ -533,8 +533,9 @@ def hostile_gone(base: Path, places: Path = PLACES, villages: Path | None = None
 
 
 def faults(out: Path, places: Path = PLACES, villages: Path | None = None) -> list[str]:
-    """Each built place in this build's cells: no hostile within Skyrim's median nearest hostile of its arrival. A
-    place asks no calm animal of its own (owner, 2026-12-10): the countryside's come from the regional rows."""
+    """Each built place in this build's cells: no hostile within Skyrim's median nearest hostile of its arrival, and
+    the place check's small life (day insects and birds along its walks and at its ways in: walk_faults,
+    critter_way_faults). A place asks no calm animal of its own (owner, 2026-12-10)."""
     d = out / "ecology"
     if not (d / "actors.json").exists() or not (out / "land/manifest.json").exists() or not Path(villages or VILLAGES).exists():
         return []
@@ -557,6 +558,9 @@ def faults(out: Path, places: Path = PLACES, villages: Path | None = None) -> li
         foe = min((math.hypot(x - p, y - q) for p, q in foes), default=1e12) / U
         if foe < m["nearest_hostile_m"]:
             res.append(f"{name}: a hostile {foe:.0f} m from its arrival, nearer than Skyrim's median {m['nearest_hostile_m']:g} m")
+        # the place's own check of its small life (tools/places/check.py check_wildlife), run here over this world so
+        # the stage fails what the shared test would: day life along every walk and at every way in
+        res += walk_faults(name, places, out, villages) + critter_way_faults(name, places, out, villages)
     return res
 
 
