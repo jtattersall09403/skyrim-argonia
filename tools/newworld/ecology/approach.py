@@ -515,7 +515,6 @@ def _actor_line(p: dict, band: str, reg: str, cl: str, c: tuple, ident: str, act
     if name not in actors:
         actors[name] = {"name": name, "src": src, "band": band, "level": lvl, "edid_suffix": P.edid_suffix(name, band),
                         "health_mult": P.BAND_HEALTH[band], "kind": p["kind"], "size": p["size"], "hostile": False,
-                        **({"flees": True} if p["kind"] in P.FLEES else {}),
                         "damage_bonus": P.toughness.bonus(src, p["size"], band, tough)}
     p.update(actor=name, region=reg, band=band, cell=list(c), cls=cl, id=ident, fid=f"{P.fid_of(ident, given):06X}")
     return json.dumps(p, sort_keys=True)

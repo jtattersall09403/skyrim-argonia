@@ -41,6 +41,7 @@ def test_ecology_rows(tmp_path):
     (d / "ecology.tsv").write_text("cx\\tcy\\tfid\\tx\\ty\\tz\\trz\\tbase\\tbase_edid\\tsig\n".replace("\\t", "\t")
                                    + "1\t0\tF00001\t4100.5\t10\t5\t0\tK\tANW_Eco_x\tNpc\n")
     (d / "eco_npcs.tsv").write_text("edid\tkey\tlevel_kind\tlevel\tstats_template\tautocalc\nANW_Eco_x\tK\tfixed\t7\tFalse\tFalse\n")
+    (eco / "eco_authored.tsv").write_text("edid\taggression\n")   # the writer's record of each author's behaviour
     rep = v.Report()
     v.ecology_rows(rep, tmp_path / "plugin", d)
     assert all(r["result"] == "PASS" for r in rep.rows), rep.md()
@@ -188,23 +189,24 @@ def test_cover_rows_count_every_worldspace_and_scenery_clean():
     assert not v.cover_rows(H, cells)[1][2]
 
 
-def test_a_benign_kinds_actor_built_with_an_aggro_radius_fails(tmp_path):
+def test_a_creature_built_unlike_its_authors_record_fails(tmp_path):
     eco, d = tmp_path / "plugin/ecology", tmp_path / "dump"
     eco.mkdir(parents=True)
     d.mkdir()
-    (eco / "actors.json").write_text('{"actors":[{"name":"ox","level":7,"hostile":false},{"name":"gava","level":7,"hostile":true}]}')
-    (eco / "cy+001.jsonl").write_text('{"actor":"ox","fid":"F00001","x":4100.0,"y":10.0,"z":5.0}\n'
-                                      '{"actor":"gava","fid":"F00002","x":4100.0,"y":10.0,"z":5.0}\n')
-    (d / "ecology.tsv").write_text("cx\tcy\tfid\tx\ty\tz\trz\tbase\tbase_edid\tsig\n"
-                                   "1\t0\tF00001\t4100\t10\t5\t0\tK\tANW_Eco_ox\tNpc\n1\t0\tF00002\t4100\t10\t5\t0\tG\tANW_Eco_gava\tNpc\n")
-    head = "edid\tkey\tlevel_kind\tlevel\tstats_template\tautocalc\taggression\taggro_radius\tai_template\tconfidence\trace\n"
-    gava = "ANW_Eco_gava\tG\tfixed\t7\tFalse\tFalse\tAggressive\tTrue\tFalse\tBrave\tR:M.esp\n"   # a predator stays dangerous
-    for ox, ok in (("Unaggressive\tFalse\tFalse\tBrave\tR", True), ("Unaggressive\tTrue\tFalse\tCowardly\tR", False),
-                   ("Unaggressive\tTrue\tFalse\tBrave\tR", False), ("Aggressive\tFalse\tFalse\tBrave\tR", False)):
-        (d / "eco_npcs.tsv").write_text(head + f"ANW_Eco_ox\tK\tfixed\t7\tFalse\tFalse\t{ox}\n" + gava)
+    (eco / "actors.json").write_text('{"actors":[{"name":"ox","level":7,"hostile":false}]}')
+    (eco / "cy+001.jsonl").write_text('{"actor":"ox","fid":"F00001","x":4100.0,"y":10.0,"z":5.0}\n')
+    (d / "ecology.tsv").write_text("cx\tcy\tfid\tx\ty\tz\trz\tbase\tbase_edid\tsig\n1\t0\tF00001\t4100\t10\t5\t0\tK\tANW_Eco_ox\tNpc\n")
+    (eco / "eco_authored.tsv").write_text("edid\taggression\tconfidence\tassistance\taggro_radius\twarn\twarn_or_attack\tattack\t"
+                                         "ai_template\toverride\nANW_Eco_ox\tUnaggressive\tCautious\tHelpsNobody\tTrue\t0\t500\t250\tFalse\t\n")
+    head = ("edid\tkey\tlevel_kind\tlevel\tstats_template\tautocalc\taggression\taggro_radius\tai_template\tconfidence\trace\t"
+            "assistance\twarn\twarn_or_attack\tattack\n")
+    for ox, ok in (("Unaggressive\tTrue\tFalse\tCautious\tR\tHelpsNobody\t0\t500\t250", True),      # as its author made it
+                   ("Unaggressive\tTrue\tFalse\tCowardly\tR\tHelpsNobody\t0\t0\t1500", False),     # the deer's ring put on
+                   ("Unaggressive\tFalse\tFalse\tCautious\tR\tHelpsNobody\t0\t500\t250", False)):  # its ring taken off
+        (d / "eco_npcs.tsv").write_text(head + f"ANW_Eco_ox\tK\tfixed\t7\tFalse\tFalse\t{ox}\n")
         rep = v.Report()
         v.ecology_rows(rep, tmp_path / "plugin", d)
-        row = next(r for r in rep.rows if "benign kind" in r["requirement"])
+        row = next(r for r in rep.rows if "as its author made it" in r["requirement"])
         assert (row["result"] == "PASS") == ok, rep.md()
 
 

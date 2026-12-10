@@ -57,12 +57,14 @@ bounded area:
   arrival, ways in, walks, own ground and own critters, so a place's change to those makes the stage stale; the
   stage's check fails a built place with no calm animal within Skyrim's median distance of its arrival, or a hostile
   nearer than Skyrim's. Calm animals are designed for the countryside between places, where the player walks the
-  roads; a place itself is asked only for its insects and birds (`place-grounds`). Each calm kind
-  behaves as the Skyrim animal its bindings row names (`behaviour`: `as` and `like`): a shy kind `flees` as Skyrim's
-  deer and foxes do (Cowardly, the deer's ring at 0/0/1500: seen, then away when the player is close), every other
-  `stands` and ignores the player as Skyrim's cows and chickens do; a kind whose race cannot run is never given the
-  ring, which turns it to fight (the fellrunner stands). The patch stage sets each actor's flag from its row, and the
-  world's read-back fails a calm copy that behaves otherwise (`tools/newworld/verify.py` `reads_calm`).
+  roads; a place itself is asked only for its insects and birds (`place-grounds`). Every creature
+  behaves as its author made it, as a carried building keeps what its maker gave it: the writer copies its record's
+  aggression, confidence, assistance, ring, factions and packages and changes none of them; a kind the plan calls calm
+  is bound only to records its authors made Unaggressive (an aggressive record left out and its copies swapped for a
+  calm record of the same animal), a kind whose records all attack is hostile (`relabel`), and any other behaviour is a
+  `behaviour.override` in the kind's bindings row with its `why`; read each author's record before binding a kind, and
+  the world's read-back fails a copy unlike its author's without an override (`verify.py` `behaves_as_authored`;
+  docs/design/ecology.md, Behaviour as its author made it).
   A swap or remove may name `cells` to act there only; every row names `why` and `by`. Before it writes, the stage
   prints each row's count (swapped, removed; kept, added, removed per replaced cell); `python -m
   tools.newworld.ecology.patch plan` prints the same without writing. With no rows the patched ecology is the base

@@ -89,7 +89,7 @@
   {
    "kind": "goliath-grouper",
    "size_class": "game",
-   "hostility": "benign",
+   "hostility": "hostile",
    "habitat": "water-salt",
    "time": "day",
    "group": [

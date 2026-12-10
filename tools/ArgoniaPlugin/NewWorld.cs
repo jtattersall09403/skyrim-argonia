@@ -518,6 +518,7 @@ static class NewWorld
         var dir = Path.Combine(plugDir, "ecology");
         var aj = Path.Combine(dir, "actors.json");
         if (!File.Exists(aj)) return res;
+        var authored = new List<string> { "edid\taggression\tconfidence\tassistance\taggro_radius\twarn\twarn_or_attack\tattack\tai_template\toverride" };
         var actor = new Dictionary<string, FormKey>();
         var dmg = new Dictionary<int, FormKey>();
         foreach (var a in JsonDocument.Parse(File.ReadAllText(aj)).RootElement.GetProperty("actors").EnumerateArray())
@@ -542,22 +543,24 @@ static class NewWorld
             cfg.TemplateFlags &= ~NpcConfiguration.TemplateFlag.Stats;
             cfg.Flags &= ~(NpcConfiguration.Flag.Unique | NpcConfiguration.Flag.Essential | NpcConfiguration.Flag.Protected | NpcConfiguration.Flag.AutoCalcStats
                            | NpcConfiguration.Flag.Summonable);   // a placed body stays and is searched; a summoned one vanishes
-            // a benign or defensive kind's copy never starts a fight, whatever its source's temper (a mod's "aggressive"
-            // mudcrab or a spriggan standing for a calm kind): its own AI data, unaggressive and with no aggro radius
-            // (the warn-then-attack ring a mod's turtle, spike-ox or swamp rat carried, which the game counts as hostile
-            // to the player), as Skyrim's chickens and cows; it still fights back when struck
-            if (a.TryGetProperty("hostile", out var ho) && !ho.GetBoolean())
+            // each creature behaves as its author made it (its record as it stands in the load order): its aggression,
+            // confidence, assistance, aggro ring, factions, packages and combat style are copied whole and changed only
+            // by an override its kind's bindings row gives with its reason (`behaviour.override`, set on the actor as
+            // `ai` by the ecology patch); eco_authored.tsv keeps the author's values for the read-back to compare
+            var ad = src.AIData;
+            authored.Add($"{n.EditorID}\t{ad.Aggression}\t{ad.Confidence}\t{ad.Assistance}\t{ad.AggroRadiusBehavior}\t{ad.Warn}\t{ad.WarnOrAttack}\t{ad.Attack}\t{!src.Template.IsNull && src.Configuration.TemplateFlags.HasFlag(NpcConfiguration.TemplateFlag.AIData)}\t{(a.TryGetProperty("ai", out var ov0) ? ov0.GetRawText() : "")}");
+            if (a.TryGetProperty("ai", out var ov))
             {
                 cfg.TemplateFlags &= ~NpcConfiguration.TemplateFlag.AIData;
-                n.AIData.Aggression = Aggression.Unaggressive;
-                n.AIData.AggroRadiusBehavior = false;
-                // shy prey run from the player as Skyrim's deer and foxes do: EncDeer's own AI data (Cowardly, its
-                // ring at 0/0/1500), for the kinds whose bindings row says `flees` (the patch stage sets the flag)
-                if (a.TryGetProperty("flees", out var fl) && fl.GetBoolean())
+                if (ov.TryGetProperty("aggression", out var ag)) n.AIData.Aggression = Enum.Parse<Aggression>(ag.GetString()!);
+                if (ov.TryGetProperty("confidence", out var co)) n.AIData.Confidence = Enum.Parse<Confidence>(co.GetString()!);
+                if (ov.TryGetProperty("ring", out var rg))
                 {
-                    n.AIData.Confidence = Confidence.Cowardly;
-                    n.AIData.AggroRadiusBehavior = true;
-                    n.AIData.Warn = 0; n.AIData.WarnOrAttack = 0; n.AIData.Attack = 1500;
+                    n.AIData.AggroRadiusBehavior = rg.ValueKind == JsonValueKind.Array;
+                    if (rg.ValueKind == JsonValueKind.Array)
+                    {
+                        n.AIData.Warn = rg[0].GetUInt32(); n.AIData.WarnOrAttack = rg[1].GetUInt32(); n.AIData.Attack = rg[2].GetUInt32();
+                    }
                 }
             }
             var hm = a.GetProperty("health_mult").GetDouble();
@@ -626,6 +629,7 @@ static class NewWorld
             mod.Npcs.Add(n);
             actor[name] = n.FormKey;
         }
+        File.WriteAllLines(Path.Combine(dir, "eco_authored.tsv"), authored);
         foreach (var f in Directory.EnumerateFiles(dir, "cy*.jsonl").Order())
             foreach (var line in File.ReadAllLines(f))
             {

@@ -4,16 +4,12 @@
   "mudcrab": {
    "records": [
     "Skyrim.esm:EncMudcrabMedium",
-    "Skyrim.esm:EncMudcrabLarge",
-    "ccBGSSSE001-Fish.esm:ccBGSSSE001_EncMudcrabMediumAggressive",
-    "ccBGSSSE001-Fish.esm:ccBGSSSE001_EncMudcrabLargeAggressive"
+    "Skyrim.esm:EncMudcrabLarge"
    ],
-   "why": "vanilla and Fish mudcrabs",
+   "why": "vanilla and Fish mudcrabs; the Fish mudcrabs left out: their author made them Aggressive",
    "levels": [
     1,
-    2,
-    9,
-    13
+    2
    ]
   },
   "burglar-crab": {
@@ -55,11 +51,7 @@
     1,
     1,
     1
-   ],
-   "behaviour": {
-    "as": "flees",
-    "like": "Skyrim.esm:EncHare (a small shy thing, off at 29 m)"
-   }
+   ]
   },
   "sea-gull": {
    "dropped": "a flying bird is a critter, as Skyrim's are: Tropical Skyrim's bird actors walk on a chicken's skeleton and flutter through the land when they flee",
@@ -180,31 +172,23 @@
   "guar": {
    "records": [
     "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBantamGuar",
-    "King of the Murkmire.esp:ALPAGwar01",
-    "King of the Murkmire.esp:ALPAGwar02",
-    "King of the Murkmire.esp:ALPAGwar03",
     "King of the Murkmire.esp:ALPAGwarWild01"
    ],
-   "why": "guar herd animals",
+   "why": "guar herd animals; KotM's ALPAGwar01-03 left out: their author made them Aggressive",
    "levels": [
     1,
-    1000,
-    1000,
-    1000,
     1000
    ]
   },
   "lizard-steed-wild": {
    "records": [
     "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMDuckbillBaby",
-    "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMDuckbill",
-    "King of the Murkmire.esp:ALPAGwar01Mount"
+    "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMDuckbill"
    ],
-   "why": "HTBM scalehorse (duckbill) and mount guar",
+   "why": "HTBM scalehorse (duckbill) and mount guar; KotM's mount guar left out: its author made it Aggressive",
    "levels": [
     1,
-    1,
-    1000
+    1
    ]
   },
   "crocodile": {
@@ -272,11 +256,7 @@
     3,
     2000,
     2800
-   ],
-   "behaviour": {
-    "as": "flees",
-    "like": "Skyrim.esm:EncFox"
-   }
+   ]
   },
   "alit": {
    "records": [
@@ -309,11 +289,7 @@
    "why": "vanilla deer; no marsh deer model",
    "levels": [
     1
-   ],
-   "behaviour": {
-    "as": "flees",
-    "like": "Skyrim.esm:EncDeer"
-   }
+   ]
   },
   "wild-boar": {
    "records": [
@@ -335,11 +311,7 @@
    "why": "vanilla wild goat",
    "levels": [
     1
-   ],
-   "behaviour": {
-    "as": "flees",
-    "like": "Skyrim.esm:EncGoatWild"
-   }
+   ]
   },
   "marsh-rat": {
    "records": [
@@ -614,11 +586,7 @@
    "why": "the lore's fellrunner is a fast feathered runner: HTBM's gallimimus",
    "levels": [
     2
-   ],
-   "behaviour": {
-    "as": "stands",
-    "like": "Skyrim.esm:EncCow (a grazer: HTBM's gallimimus race has no flight, so the deer's ring turned it to fight at Helstrom's gate)"
-   }
+   ]
   },
   "swamp-jelly": {
    "records": [
@@ -734,11 +702,7 @@
     1,
     1,
     1
-   ],
-   "behaviour": {
-    "as": "flees",
-    "like": "Skyrim.esm:EncFox (seen, then away by the water when the player is close)"
-   }
+   ]
   },
   "kagouti": {
    "records": [
@@ -838,7 +802,7 @@
     "GoliathGrouper.esp:EncGoliathGrouperRed",
     "GoliathGrouper.esp:EncGoliathGrouperYellow"
    ],
-   "why": "Skinwalker21's goliath groupers (Nexus 49523), five colours",
+   "why": "Skinwalker21's goliath groupers (Nexus 49523), five colours; hostile as its author made it (VeryAggressive)",
    "levels": [
     20,
     20,
@@ -858,11 +822,7 @@
     1,
     1,
     1
-   ],
-   "behaviour": {
-    "as": "flees",
-    "like": "Skyrim.esm:EncFox (a shy swimmer)"
-   }
+   ]
   },
   "shroom-beetle": {
    "records": [
@@ -893,11 +853,7 @@
    "why": "Mihail's hummingbirds (Nexus 78759), the base record",
    "levels": [
     1
-   ],
-   "behaviour": {
-    "as": "flees",
-    "like": "Skyrim.esm:EncHare (a small shy thing, off at 29 m)"
-   }
+   ]
   },
   "anglerfish": {
    "records": [
@@ -1001,11 +957,7 @@
     1,
     1,
     1
-   ],
-   "behaviour": {
-    "as": "flees",
-    "like": "Skyrim.esm:EncFox (seen, then away by the water when the player is close)"
-   }
+   ]
   },
   "rootworm": {
    "records": [
@@ -1034,11 +986,7 @@
    "why": "Curse of Cipactli's mudrunner",
    "levels": [
     1
-   ],
-   "behaviour": {
-    "as": "flees",
-    "like": "Skyrim.esm:EncFox"
-   }
+   ]
   }
  },
  "npc_groups": {

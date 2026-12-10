@@ -42,15 +42,26 @@ from collections import Counter
 from pathlib import Path
 
 
-def reads_calm(b: dict, flees: bool) -> bool:
-    """A placed calm animal's base as the game reads it (eco_npcs.tsv row) behaves as its kind's bindings row says:
-    Unaggressive with its own AI data (no template's); a shy kind (`flees`) Cowardly with the deer's ring, so it runs
-    as Skyrim's deer and foxes do; every other with no ring, so it stands and ignores the player as Skyrim's cows do
-    (the ring on a kind whose race cannot run turns it to fight: a fellrunner at Helstrom's gate)."""
-    if b.get("aggression") != "Unaggressive" or b.get("ai_template") == "True":
-        return False
-    ring = b.get("aggro_radius") == "True"
-    return (ring and b.get("confidence") == "Cowardly") if flees else not ring
+def behaves_as_authored(b: dict, auth: dict) -> list[str]:
+    """How a built creature's behaviour (eco_npcs.tsv row) differs from its author's record (eco_authored.tsv row) with
+    its kind's override applied (`override`, JSON of aggression, confidence, ring): [] when it behaves as authored."""
+    import json as _j
+    want = {k: auth[k] for k in ("aggression", "confidence", "assistance", "aggro_radius", "warn", "warn_or_attack", "attack")}
+    ov = _j.loads(auth["override"]) if auth.get("override") else {}
+    if ov:
+        want.update({k: ov[k] for k in ("aggression", "confidence") if k in ov})
+        if "ring" in ov:
+            r = ov["ring"]
+            want["aggro_radius"] = str(isinstance(r, list))
+            if isinstance(r, list):
+                want.update(warn=str(r[0]), warn_or_attack=str(r[1]), attack=str(r[2]))
+    elif auth.get("ai_template") == "True":
+        return []     # the author's AI comes from a template the copy keeps
+    if want.get("aggro_radius") != "True":
+        for k in ("warn", "warn_or_attack", "attack"):
+            want.pop(k, None)
+    return [f"{k} {b.get(k)} (authored {want[k]})" for k in want if b.get(k) != want[k]]
+
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "out/newworld"
@@ -925,16 +936,14 @@ def ecology_rows(rep: Report, plugin: Path, d: Path) -> None:
     eco_npcs = [r for r in npcs.values() if r["level_kind"] != "fixed" or r["stats_template"] == "True"]
     rep.row("ecology", "no NPC_ of our file has a player-level multiplier or a stats template (band copies of mod actors included)",
             len(eco_npcs), not eco_npcs, ", ".join(r["edid"] for r in eco_npcs[:3]))
-    # the benign list stays benign and behaves as its kind's bindings row says (reads_calm)
-    calm = {a["name"]: bool(a.get("flees")) for a in actors if not a.get("hostile", True)}
-    angry = sorted({r["base_edid"] for f in sorted(eco.glob("cy*.jsonl")) for ln in f.read_text(encoding="utf-8").splitlines()
-                    if ln for o in [json.loads(ln)] if o["actor"] in calm
-                    for r in [got.get(o["fid"].upper())] if r is not None
-                    for b in [base_level.get(r["base"])] if b is not None and "aggression" in b
-                    and not reads_calm(b, calm[o["actor"]])})
-    rep.row("ecology", "every benign kind's actor behaves as its kind's bindings row says: Unaggressive, its own AI data, "
-            "the deer's ring on a Cowardly shy kind and no ring on any other",
-            len(angry), not angry, ", ".join(angry[:4]))
+    # every creature behaves as its author made it, changed only by its kind's override row (behaves_as_authored)
+    auth_f = eco / "eco_authored.tsv"
+    auth = {r["edid"]: r for r in csv.DictReader(auth_f.open(encoding="utf-8"), delimiter="\t")} if auth_f.exists() else {}
+    off = sorted(f"{r['edid']}: {'; '.join(d)}" for r in npcs.values() if r["edid"] in auth
+                 for d in [behaves_as_authored(r, auth[r["edid"]])] if d)
+    rep.row("ecology", "every creature behaves as its author made it, changed only by its kind's override row "
+            "(bindings.json behaviour.override)", len(off), auth_f.exists() and not off, ", ".join(off[:4]) or
+            ("" if auth_f.exists() else "no eco_authored.tsv beside the actors"))
     band = [r for r in npcs.values() if r["edid"].startswith("ANW_Eco_")]
     rep.row("ecology", "ANW_Eco_ NPC_ records = actors of actors.json", len(band), len(band) == len(actors), f"{len(actors)} actors")
     out = [fid for fid in got if not 0xF00000 <= int(fid, 16) <= 0xFDFFFF]

@@ -219,17 +219,26 @@ Murkmire's giant snakes (a snake skeleton under the ice wraith's behaviour, so t
 Cipactli's serpent; Black Marsh's swamp wyvern and centipede (body meshes no laid mod holds); Curse of Cipactli's shine
 (an unskinned body) for Skyrim's wisp.
 
-## Benign kinds
+## Behaviour as its author made it
 
-A benign kind never starts a fight and fights back when struck. The world writer gives its copy one of two tempers,
-each Skyrim.esm's own for the like animal (`FLEES` in `place.py`):
+Every creature behaves as its author made it, as a carried building keeps what its maker gave it (owner, 2026-12-10:
+"Should behavior be what the mod creator authored for it? ... check what the mod author's behavior was and then make
+that choice intentionally, not unintentionally"). Its copy keeps the record's aggression, confidence, assistance, aggro
+ring, factions, packages and combat style as the record stands in the load order; the world writer adds and changes
+none of them. So an otter flees at its author's 14 m, a mudcrab bites inside Skyrim's 7 m, a fellrunner inside HTBM's
+3.5 m.
 
-| Temper | Kinds | As Skyrim's | AI data |
-|---|---|---|---|
-| Flees as the player nears | marsh-deer, mountain-goat, fellrunner, mudrunner, hummingbird, marsh-bird, river-otter, sea-otter, tuna, spitting-lizard | deer, goat, hare, fox | Unaggressive, Cowardly, aggro radius on at 0 / 0 / 1500 (EncDeer) |
-| Ignores the player | spike-ox, marsh-turtle, sea-turtle, great-sea-turtle, haj-mota, elder-haj-mota, mudcrab, burglar-crab, giant-spider-crab, dragon-frog, hist-frog, death-hopper, marsh-rat, wild-boar, marsh-giant, guar, netch, swamp-jelly, giant-snail, lizard-steed-wild and every other benign kind | chicken, cow | Unaggressive, the source's confidence, no aggro radius |
-
-The game's hostile reading counts a fleeing kind's ring as hostile; a walk tells the two apart by what the animal does.
+- **A kind's temper is its records'.** A kind the plan calls calm is bound only to records its authors made
+  Unaggressive; an aggressive record of the same animal is left out of the binding and its placed copies swapped for a
+  calm record of the same animal (`swap` rows: KotM's ALPAGwar guars to its ALPAGwarWild01, the Fish mudcrabs to
+  Skyrim's). A kind whose every record attacks is hostile, in the plan's rows and by a `relabel` row over the fixed
+  base (the goliath grouper), placed by the rules for hostiles ("if author made it attack then we could just have it
+  attack too", owner, 2026-12-10).
+- **An override is a row a reader can see.** Where the plan needs other behaviour than the author's, the kind's
+  bindings row says so (`behaviour.override`: aggression, confidence, ring, with its `why`); the patch stage puts it
+  on the actor as `ai` and the writer applies only that. No kind carries one today.
+- **The check.** The writer keeps each author's values beside the actors (`eco_authored.tsv`); the world's read-back
+  fails a copy that differs from them without an override (`tools/newworld/verify.py` `behaves_as_authored`).
 
 ## The walked country
 

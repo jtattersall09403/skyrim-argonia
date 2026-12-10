@@ -7,6 +7,8 @@ everything after it reads. A row is one of:
 
 - {"op": "swap", "from": SRC, "to": SRC}: every creature of base SRC (plugin:editor id) becomes the other record, in
   place: position, rotation, identity and form id kept; its band actor copied with the new record's own toughness;
+- {"op": "relabel", "kind": K, "hostile": true|false}: every creature of kind K counted hostile or calm, as its
+  author made it (a kind the plan called calm whose records attack);
 - {"op": "remove", "base": SRC}: every creature of that base taken out (ids freed, nothing put in its place);
 - {"op": "replace", "cells": [[cx, cy], ...]}: those cells placed again by today's rules (a place change's cells);
   a thing the rules put where the base had it keeps its form id, a new one takes a free one;
@@ -48,7 +50,7 @@ BASE = PLUGIN / "placed/ecology"
 OUT = PLUGIN / "ecology"
 PATCHES = REPO / "newworld/sources/ecology_patches.jsonl"
 SHARDS = ("", "critters", "harvest", "landing")     # the folders of cy*.jsonl rows, relative to the ecology folder
-OPS = ("swap", "remove", "replace", "landing", "approach", "swarm")
+OPS = ("swap", "remove", "replace", "landing", "approach", "swarm", "relabel")
 
 
 def rows(path: Path | None = None) -> list[dict]:
@@ -68,6 +70,8 @@ def rows(path: Path | None = None) -> list[dict]:
             raise SystemExit(f"{p.name} row {n}: a remove names its base")
         if r["op"] == "landing" and not (r.get("marker") and r.get("spawners") and r.get("per")):
             raise SystemExit(f"{p.name} row {n}: a landing names its marker, spawners and per")
+        if r["op"] == "relabel" and not (r.get("kind") and isinstance(r.get("hostile"), bool)):
+            raise SystemExit(f"{p.name} row {n}: a relabel names its kind and hostile true or false")
         if r["op"] == "replace" and not r.get("cells"):
             raise SystemExit(f"{p.name} row {n}: a replace names its cells")
         out.append(r)
@@ -165,7 +169,22 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
     tally = []
     for r in pats:
         where, n = _cells(r), Counter()
-        if r["op"] == "swarm":
+        if r["op"] == "relabel":
+            for a in actors.values():
+                if a.get("kind") == r["kind"]:
+                    a["hostile"] = r["hostile"]
+            for rel, lines in shards.items():
+                out = []
+                for ln in lines:
+                    o = json.loads(ln) if ln and f'"kind": "{r["kind"]}"' in ln else None
+                    if o and o.get("hostile") != r["hostile"]:
+                        o["hostile"] = r["hostile"]
+                        ln = json.dumps(o, sort_keys=True)
+                        n["relabelled"] += 1
+                    out.append(ln)
+                shards[rel] = out
+            log(f"ecology patch: relabel {r['kind']} {'hostile' if r['hostile'] else 'calm'}: {n['relabelled']} creatures")
+        elif r["op"] == "swarm":
             from tools.newworld.ecology import swarm
             n.update(swarm.grow(shards, r, taken, Path(base).parents[1], ground, log))
         elif r["op"] == "approach":
@@ -240,16 +259,17 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
 
 
 def behave(actors: dict) -> None:
-    """Each calm actor behaves as its kind's bindings row says (`behaviour.as`): a shy kind flees as Skyrim's deer or
-    fox does, every other stands and ignores the player as Skyrim's cows do; the world writer reads the flag."""
-    from tools.newworld.ecology.place import FLEES
+    """Each creature behaves as its author made it: its kind's bindings row may override that (`behaviour.override`:
+    aggression, confidence, ring, with its `why`), which the world writer applies as the actor's `ai`; nothing else
+    changes a creature's behaviour."""
+    from tools.newworld.ecology import place as _P
+    kinds = json.loads((_P.SRC / "bindings.json").read_text())["kinds"]
     for a in actors.values():
-        if a.get("hostile") or not a.get("kind"):
-            continue
-        if a["kind"] in FLEES:
-            a["flees"] = True
-        else:
-            a.pop("flees", None)
+        a.pop("flees", None)
+        a.pop("ai", None)
+        ov = (kinds.get(a.get("kind")) or {}).get("behaviour", {}).get("override")
+        if ov:
+            a["ai"] = ov
 
 
 def apply(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print, ground=None) -> dict:
@@ -293,8 +313,10 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
         from tools.newworld.ecology import approach
         gone = approach.hostile_gone(base)
 
+    relabelled = {r["kind"] for r in pats if r["op"] == "relabel"}
+
     def touched(o: dict) -> bool:
-        if tuple(o["cell"]) in replaced or (gone and gone(o)):
+        if tuple(o["cell"]) in replaced or (gone and gone(o)) or o.get("kind") in relabelled:
             return True
         s = src_of(o["actor"]) if "actor" in o else None
         return s in srcs and (srcs[s] is None or tuple(o["cell"]) in srcs[s])

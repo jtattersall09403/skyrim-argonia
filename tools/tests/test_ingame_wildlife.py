@@ -7,12 +7,15 @@ def eco(tmp_path):
     e = tmp_path / "ecology"
     (e / "critters").mkdir(parents=True)
     (e / "actors.json").write_text(json.dumps({"actors": [
-        {"name": "ox", "hostile": False}, {"name": "deer", "hostile": False, "flees": True}, {"name": "gava", "hostile": True}]}))
+        {"name": "ox", "hostile": False}, {"name": "deer", "hostile": False, "src": "Skyrim.esm:EncDeer", "band": "D1"}, {"name": "gava", "hostile": True}]}))
     rows = [{"actor": "ox", "fid": "F00001", "kind": "spike-ox", "x": 100, "y": 0},
             {"actor": "deer", "fid": "F00002", "kind": "marsh-deer", "x": 300, "y": 0},
             {"actor": "gava", "fid": "F00003", "kind": "kotu-gava", "x": 200, "y": 0},
             {"actor": "ox", "fid": "F00009", "kind": "spike-ox", "x": 90000, "y": 0}]   # out of range
     (e / "cy+000.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    # the writer's record of each author's behaviour: the deer Cowardly with its ring, so it flees
+    (e / "eco_authored.tsv").write_text("edid\taggression\tconfidence\tassistance\taggro_radius\twarn\twarn_or_attack\tattack\t"
+                                       "ai_template\toverride\nANW_Eco_EncDeer_D1\tUnaggressive\tCowardly\tHelpsAllies\tTrue\t0\t0\t1500\tFalse\t\n")
     (e / "critters/cy+000.jsonl").write_text(json.dumps({"fid": "F00010", "kind": "dragonfly", "base": "B", "x": 50, "y": 0}) + "\n")
     return e
 

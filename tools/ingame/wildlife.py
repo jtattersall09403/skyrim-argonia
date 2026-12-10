@@ -61,11 +61,21 @@ def placed(spot: tuple[float, float], range_m: float, eco: Path = ECOLOGY) -> tu
             for ln in f.read_text(encoding="utf-8").splitlines():
                 if ln:
                     yield json.loads(ln)
+    # a calm animal flees when its author made it Cowardly with an aggro ring (eco_authored.tsv, the writer's record of
+    # each author's behaviour; an override row's ring wins), else it stands and ignores the player
+    auth = {}
+    if (eco / "eco_authored.tsv").exists():
+        import csv
+        for r in csv.DictReader((eco / "eco_authored.tsv").open(encoding="utf-8"), delimiter="\t"):
+            ov = json.loads(r["override"]) if r.get("override") else {}
+            ring = isinstance(ov["ring"], list) if "ring" in ov else r["aggro_radius"] == "True"
+            auth[r["edid"]] = ring and ov.get("confidence", r["confidence"]) == "Cowardly"
     actors = {}
     for o in rows("cy*.jsonl"):
         if near(o):
             a = temper.get(o["actor"], {})
-            actors[o["fid"].upper()] = {**o, "hostile": a.get("hostile", o.get("hostile", True)), "flees": bool(a.get("flees"))}
+            flees = auth.get(f"ANW_Eco_{a.get('src', ':').split(':', 1)[1]}_{a.get('edid_suffix') or a.get('band', '')}", False)
+            actors[o["fid"].upper()] = {**o, "hostile": a.get("hostile", o.get("hostile", True)), "flees": flees}
     critters = {o["fid"].upper(): o for o in rows("critters/cy*.jsonl") if near(o)}
     return actors, critters
 
