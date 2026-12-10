@@ -1378,3 +1378,6 @@ def test_a_patch_run_runs_a_stale_feeder_of_what_it_makes_again_but_never_its_ow
     todo = ["base", "up", "patch", "map", "esm", "lod", "navmesh"]
     got = R.patch_todo(t, todo, "patch")
     assert got == ["patch", "map", "esm"]   # the map, which the update makes again, runs; other feeders, inputs, the base never
+    st2 = st[:2] + (Stage("patch", "the patch, reading the map", reads=("out:up", "out:m"), writes=("out:p",), patch=True),) + st[3:]
+    t2 = Tree(repo=tmp_path, stages=st2, py=sys.executable)
+    assert R.patch_todo(t2, todo, "patch") == ["patch", "map", "esm"]   # the map as the patch's own input too

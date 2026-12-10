@@ -1693,7 +1693,9 @@ def patch_todo(tree: Tree, todo: list[str], patch: str) -> list[str]:
     for n in order(tree.stages):
         if any(d in down for d in reads[n]):
             down.add(n)
-    feeds = {d for n in down for d in reads[n]} - up
+    # a stage the update makes again runs when stale and read by the run, even as the patch's own input (the
+    # ecology patch reads the map too): the file must hold what the update will check it against
+    feeds = {d for n in down for d in reads[n]}
     feeds = {f for f in feeds if f in todo and f in REMADE_ELSEWHERE}
     return [n for n in todo if n in down or n in feeds or n in tree.by_name[patch].after]
 
