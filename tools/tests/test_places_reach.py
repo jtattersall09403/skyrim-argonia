@@ -72,3 +72,20 @@ def test_a_strip_narrower_than_a_body_is_no_way():
     w = R.edge_widths(narrow)
     assert min(x[0] for x in w.values()) < 2 * R.ACTOR_RADIUS
     assert R.solve(strip(64), {}, ("m", 0), ("m", 4), fit=R.ACTOR_RADIUS)["yes"]
+
+
+def test_reach_reads_built_game_files_or_says_why_it_cannot(tmp_path):
+    """2026-12-10: reach run in a tree that had not built the place died with a stack trace, so the walker saw no
+    verdict: it now reads main's checked game files, or says what is missing."""
+    from tools.places import reach as Rch
+    own, ready = tmp_path / "own", tmp_path / "ready"
+    out, said = Rch.built_out("p", None, own, ready)
+    assert out is None and "no built p" in said
+    for d in (ready,):
+        (d / "shards/p").mkdir(parents=True)
+        (d / "shards/p/plan.json").write_text("{}")
+        (d / "plugin").mkdir()
+        (d / "plugin/ArgoniaNWPlaces.esp").write_text("x")
+    out, said = Rch.built_out("p", None, own, ready)
+    assert out == ready and "main's checked game files" in said
+    assert Rch.built_out("p", tmp_path / "nowhere", own, ready)[0] is None

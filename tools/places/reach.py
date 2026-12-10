@@ -231,6 +231,24 @@ def answer(ctx: dict, frm: str, to: str, space: str = "exterior") -> tuple[int, 
                f"at {[round(float(x)) for x in cen[best]]}")
 
 
+READY_OUT = Path.home() / ".argonia" / "wt" / "ready" / "out" / "places"   # the shared test's checked game files of main
+
+
+def built_out(place: str, given: Path | None, own: Path, ready: Path | None = None) -> tuple[Path | None, str]:
+    """The built game files to read: --out when given; else this tree's own when it built the place; else main's
+    checked ones (the shared test's), said so; else none, said why."""
+    def built(d: Path) -> bool:
+        return (d / "shards" / place / "plan.json").is_file() and (d / "plugin" / "ArgoniaNWPlaces.esp").is_file()
+    if given is not None:
+        return (given, "") if built(given) else (None, f"{given} holds no built {place} (shards/{place}/plan.json and the plugin)")
+    if built(own):
+        return own, ""
+    ready = ready or READY_OUT
+    if built(ready):
+        return ready, f"this tree has not built {place}: read main's checked game files ({ready})"
+    return None, f"no built {place} here or in main's checked game files: build it (tooling/check_my_place.sh) or give --out"
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places reach", description=__doc__.split("\n\n")[0])
     ap.add_argument("place")
@@ -240,7 +258,18 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--out")
     o = ap.parse_args(argv)
     from tools.places import check as C
-    ctx = C.load(o.place, Path(o.out) if o.out else C.B.OUT)
+    out, said = built_out(o.place, Path(o.out) if o.out else None, C.B.OUT)
+    if out is None:
+        print(f"reach: {said}")
+        return 2
+    if said:
+        print(f"reach: {said}")
+    try:
+        ctx = C.load(o.place, out)
+    except (OSError, SystemExit, RuntimeError, ValueError) as e:
+        print(f"reach: the built game files in {out} could not be read ({str(e).strip()[-200:]}): build the place "
+              f"(tooling/check_my_place.sh) or give --out the folder of a built one")
+        return 2
     rc, text = answer(ctx, o.frm, o.to, o.space)
     print(text)
     return rc
