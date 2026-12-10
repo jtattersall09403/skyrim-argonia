@@ -4,17 +4,17 @@
   "mix": {
    "by_material": {
     "bog-iron": 49,
+    "scale": 33,
     "bone": 33,
-    "bronze": 2,
+    "hide": 22,
+    "flint": 9,
+    "leather": 7,
+    "wood": 6,
+    "masu-plate": 4,
     "chitin": 4,
     "copper-steel": 3,
-    "flint": 9,
-    "hide": 22,
-    "leather": 7,
-    "masu-plate": 4,
-    "saxhleel": 1,
-    "scale": 33,
-    "wood": 6
+    "bronze": 2,
+    "saxhleel": 1
    },
    "targets": [
     [
