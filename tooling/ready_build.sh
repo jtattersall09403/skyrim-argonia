@@ -119,6 +119,11 @@ PY
       upy=$HOME/.argonia/venv/bin/python; [ -x "$upy" ] || upy=python3
       nice -n 19 "$upy" tooling/land_gate.py --tests-since "$last" 2>&1 | tee -a "$log"; rc=${PIPESTATUS[0]}
     fi
+    # the play machine's update's own map check, against the world file the update copies (the main tree's): ready
+    # means the update's map step passes (2026-12-10: main read ready while the update failed on six markers)
+    if [ $rc = 0 ] && [ -f tooling/map_check.sh ]; then
+      bash tooling/map_check.sh "$repo" 2>&1 | tee -a "$log"; rc=${PIPESTATUS[0]}
+    fi
     # a pass that gave way to a writer of the world read a world that changed under it: no verdict of it stands, red or
     # green; it runs again at once, and its refresh brings each place the world moved under level (refresh.bring_level)
     # before it builds and checks (2026-12-10: the ecology patch ran at a step boundary and the pass reported every

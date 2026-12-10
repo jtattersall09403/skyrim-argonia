@@ -339,8 +339,12 @@ Then the full run:
 - `run --to <stage>` runs only what that stage needs. `run --force <stage>` runs a current stage again; it refuses
   a base stage.
 - `run --patch <stage>` runs a patch stage over its output as it stands: the stage, the stages it waits for (the
-  tools) and the stages that read what it writes (the read-back, the upload). The stages before it are left as they
-  are, stale or not, so their changes do not reach the file. The patch stages are those marked `patch` in
+  tools) and the stages that read what it writes (the read-back, the upload). The stages it reads from are left as
+  they are, stale or not. A stale stage that is no input of the patch but feeds a stage the run makes again (the
+  `map` stage feeding the world file) runs too, never the fixed base: a stage's output is computed from every file
+  and module its `reads` name in `rebuild.py`, and `rebuild.sh plan` names, for each stale stage, the inputs that
+  changed (a change to `tools/newworld/teleports.py` makes `map` stale, as the landings and markers are computed
+  there). The patch stages are those marked `patch` in
   `rebuild.py`: `border`, which lists each worldspace's border region in its cells and gives each worldspace the
   blank map cloud (docs/design/worldspaces.md, Borders in the cells, The world map's cloud). The small world takes the same flag (`rebuild.sh small run --patch border`) and proves the
   stage's code first, as for any run. A change to a patch stage's own code is shipped this way, without waiting for a

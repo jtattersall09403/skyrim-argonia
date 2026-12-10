@@ -1360,3 +1360,20 @@ def test_a_lanes_tool_in_its_own_tree_is_not_waited_for(tmp_path):
     (proc / "cwd").unlink()
     (proc / "cwd").symlink_to(R.REPO)
     assert R.in_main_tree(proc)
+
+
+def test_a_patch_run_runs_a_stale_feeder_of_what_it_makes_again_but_never_its_own_inputs(tmp_path):
+    """2026-12-10: a patch run (ecology-patch) made the world file again while the map stage feeding it was stale (a
+    landing rule had changed): the file took the old markers and the update's own map check failed on them."""
+    st = (
+        Stage("base", "the fixed base", reads=("src:b",), writes=("out:base",), base=True),
+        Stage("up", "an input of the patch", reads=("src:u",), writes=("out:up",)),
+        Stage("patch", "the patch", reads=("out:up",), writes=("out:p",), patch=True),
+        Stage("map", "feeds the file", reads=("out:base",), writes=("out:m",)),
+        Stage("esm", "the file", reads=("out:p", "out:m"), writes=("out:esm",)),
+        Stage("lod", "reads the map alone", reads=("out:m",), writes=("out:l",)),
+    )
+    t = Tree(repo=tmp_path, stages=st, py=sys.executable)
+    todo = ["base", "up", "patch", "map", "esm", "lod"]
+    got = R.patch_todo(t, todo, "patch")
+    assert got == ["patch", "map", "esm"]        # the map that feeds the file runs; the patch's own input and the base never

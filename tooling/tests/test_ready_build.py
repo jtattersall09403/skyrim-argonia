@@ -244,3 +244,12 @@ def test_a_pass_the_world_changed_under_gives_no_verdict_and_runs_again():
     assert 'export ARGONIA_HEAVY_YIELD_AGAIN=$yielded' in s
     i = s.index('if [ -f "$yielded" ]; then')
     assert 'touch "$again"; continue' in s[i:i + 400] and i < s.index("red_lesson.py record")
+
+
+def test_ready_means_the_updates_map_step_passes():
+    from pathlib import Path
+    d = Path(__file__).resolve().parents[1]
+    s = (d / "ready_build.sh").read_text()
+    assert 'bash tooling/map_check.sh "$repo"' in s
+    m = (d / "map_check.sh").read_text()
+    assert "mapdata build --plugin \"$tmp\"" in m and "nwmap check" in m and "teleports.md" in m

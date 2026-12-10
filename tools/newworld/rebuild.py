@@ -1674,13 +1674,22 @@ def take_lock(pidf: Path) -> str | None:
 
 def patch_todo(tree: Tree, todo: list[str], patch: str) -> list[str]:
     """A patch stage's run: the patch, the stages it waits for (the tools) and the stages that read what it writes,
-    those of them not current; never a stage it reads from, so what is stale before it stays as it is."""
+    those of them not current; never a stage it reads from, so what is stale before it stays as it is. A stale stage
+    that is no input of the patch but feeds a stage the run makes again (the map feeding the world file) runs too,
+    unless it is the fixed base: else the stage would write its stale output into the file (2026-12-10: a patch run
+    wrote map markers made before a landing rule changed, and the update's own map check failed on them)."""
     reads = deps(tree.stages, waits=False)
+    up = {patch}
+    for n in reversed(order(tree.stages)):
+        if n in up:
+            up |= set(reads[n])
     down = {patch}
     for n in order(tree.stages):
         if any(d in down for d in reads[n]):
             down.add(n)
-    return [n for n in todo if n in down or n in tree.by_name[patch].after]
+    feeds = {d for n in down for d in reads[n]} - up
+    feeds = {f for f in feeds if f in todo and not tree.by_name[f].base}
+    return [n for n in todo if n in down or n in feeds or n in tree.by_name[patch].after]
 
 
 def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float | None = None, check_first: bool = True,
