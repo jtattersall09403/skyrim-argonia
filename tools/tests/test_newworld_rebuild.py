@@ -1370,10 +1370,11 @@ def test_a_patch_run_runs_a_stale_feeder_of_what_it_makes_again_but_never_its_ow
         Stage("up", "an input of the patch", reads=("src:u",), writes=("out:up",)),
         Stage("patch", "the patch", reads=("out:up",), writes=("out:p",), patch=True),
         Stage("map", "feeds the file", reads=("out:base",), writes=("out:m",)),
-        Stage("esm", "the file", reads=("out:p", "out:m"), writes=("out:esm",)),
+        Stage("esm", "the file", reads=("out:p", "out:m", "out:n"), writes=("out:esm",)),
         Stage("lod", "reads the map alone", reads=("out:m",), writes=("out:l",)),
+        Stage("navmesh", "another stale feeder", reads=("src:n",), writes=("out:n",)),
     )
     t = Tree(repo=tmp_path, stages=st, py=sys.executable)
-    todo = ["base", "up", "patch", "map", "esm", "lod"]
+    todo = ["base", "up", "patch", "map", "esm", "lod", "navmesh"]
     got = R.patch_todo(t, todo, "patch")
-    assert got == ["patch", "map", "esm"]        # the map that feeds the file runs; the patch's own input and the base never
+    assert got == ["patch", "map", "esm"]   # the map, which the update makes again, runs; other feeders, inputs, the base never

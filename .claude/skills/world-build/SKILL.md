@@ -340,8 +340,9 @@ Then the full run:
   a base stage.
 - `run --patch <stage>` runs a patch stage over its output as it stands: the stage, the stages it waits for (the
   tools) and the stages that read what it writes (the read-back, the upload). The stages it reads from are left as
-  they are, stale or not. A stale stage that is no input of the patch but feeds a stage the run makes again (the
-  `map` stage feeding the world file) runs too, never the fixed base: a stage's output is computed from every file
+  they are, stale or not. The one exception is a stale stage whose output the play machine's update makes again
+  from the places and checks the file against (`map`: `REMADE_ELSEWHERE` in `rebuild.py`): it runs with the patch
+  when it feeds a stage the run makes again (the world file). A stage's output is computed from every file
   and module its `reads` name in `rebuild.py`, and `rebuild.sh plan` names, for each stale stage, the inputs that
   changed (a change to `tools/newworld/teleports.py` makes `map` stale, as the landings and markers are computed
   there). The patch stages are those marked `patch` in

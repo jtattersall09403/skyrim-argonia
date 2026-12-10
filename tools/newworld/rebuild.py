@@ -1672,11 +1672,17 @@ def take_lock(pidf: Path) -> str | None:
         mine.unlink(missing_ok=True)
 
 
+# stages whose output the play machine's update makes again from the places as they stand (lod.sh map-only: the map
+# markers and teleports) and checks the world file against: the file must hold their current output, so a patch run
+# that writes the file runs them when stale; every other stale feeder is left as it is, as for any patch run
+REMADE_ELSEWHERE = ("map",)
+
+
 def patch_todo(tree: Tree, todo: list[str], patch: str) -> list[str]:
     """A patch stage's run: the patch, the stages it waits for (the tools) and the stages that read what it writes,
     those of them not current; never a stage it reads from, so what is stale before it stays as it is. A stale stage
-    that is no input of the patch but feeds a stage the run makes again (the map feeding the world file) runs too,
-    unless it is the fixed base: else the stage would write its stale output into the file (2026-12-10: a patch run
+    of REMADE_ELSEWHERE that feeds a stage the run makes again (the map feeding the world file) runs too: else the file
+    would hold output the update makes afresh and checks it against (2026-12-10: a patch run
     wrote map markers made before a landing rule changed, and the update's own map check failed on them)."""
     reads = deps(tree.stages, waits=False)
     up = {patch}
@@ -1688,7 +1694,7 @@ def patch_todo(tree: Tree, todo: list[str], patch: str) -> list[str]:
         if any(d in down for d in reads[n]):
             down.add(n)
     feeds = {d for n in down for d in reads[n]} - up
-    feeds = {f for f in feeds if f in todo and not tree.by_name[f].base}
+    feeds = {f for f in feeds if f in todo and f in REMADE_ELSEWHERE}
     return [n for n in todo if n in down or n in feeds or n in tree.by_name[patch].after]
 
 
