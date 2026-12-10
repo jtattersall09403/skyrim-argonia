@@ -404,7 +404,7 @@ static class People
                 var baseClass = Resolve<IClassGetter>(ctx, C.Key(src.Class.FormKey));
                 var cl = (Class)baseClass.Duplicate(C.Fk(ck));
                 cl.EditorID = c.GetProperty("edid").GetString();
-                cl.Teaches = Enum.Parse<Skill>(c.GetProperty("teaches").GetString()!);
+                cl.Teaches = ServiceTalk.Teaches(c.GetProperty("teaches").GetString()!);   // the game's skill order
                 cl.MaxTrainingLevel = (byte)c.GetProperty("max_level").GetInt32();
                 mod.Classes.Add(cl);
                 o.Class.SetTo(cl.FormKey);

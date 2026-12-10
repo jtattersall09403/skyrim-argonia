@@ -1730,6 +1730,7 @@ def market_owner_problems(dump: dict) -> list[str]:
 
 BARTER_TALK = "ANP_ServiceTalkBarterFaction"
 TRAIN_TALK = "ANP_ServiceTalkTrainFaction"
+SKILL_ALIAS = {"Marksman": "Archery", "Speechcraft": "Speech", "Lockpick": "Lockpicking"}   # JobTrainer<X>Faction -> skill
 
 
 def barter_line_problems(dump: dict, npcs: list[dict]) -> list[str]:
@@ -1739,6 +1740,7 @@ def barter_line_problems(dump: dict, npcs: list[dict]) -> list[str]:
     conversations for our people, so none may pass for them: no person of ours in JobMerchantFaction or
     JobTrainerFaction, every trader in our barter faction, every trainer in our trainer faction, and the lines built."""
     facts = {f["fk"]: f for f in dump.get("factions") or []}
+    classes = {c["fk"]: c for c in dump.get("classes") or []}
     bad = []
     for n in npcs:
         vendor = any((facts.get(f) or {}).get("vendor") for f in n.get("faction_keys") or [])
@@ -1759,6 +1761,12 @@ def barter_line_problems(dump: dict, npcs: list[dict]) -> list[str]:
             if len(skills) != 1 or len(mine) != 1:
                 bad.append(f"{n.get('edid')}: a trainer without exactly one skill faction ({skills}) and one training "
                            f"line of ours for it ({len(mine)})")
+            taught = (classes.get(n.get("class")) or {}).get("teaches")
+            want = [e[len("JobTrainer"):-len("Faction")] for e in n.get("factions") or []
+                    if e.startswith("JobTrainer") and e.endswith("Faction") and e != "JobTrainerFaction"]
+            if want and SKILL_ALIAS.get(want[0], want[0]) != taught:
+                bad.append(f"{n.get('edid')}: trains {want[0]} by line but the class teaches {taught} (the menu trains "
+                           f"the class's skill: ServiceTalk.Teaches writes it in the game's skill order)")
     if any((facts.get(f) or {}).get("vendor") for n in npcs for f in n.get("faction_keys") or []):
         topic = next((t for t in dump.get("topics") or [] if t.get("edid") == "ANP_ServiceTalkOfferServicesTopic"), None)
         infos = (topic or {}).get("infos") or []

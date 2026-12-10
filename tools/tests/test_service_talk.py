@@ -39,4 +39,15 @@ def test_one_sale_line_of_ours_for_our_traders(tmp_path):
         assert [c["args"][0] for c in i["conditions"]][0] == "ANP_ServiceTalkTrainFaction"
         assert "Random" not in (i["flags"] or "") and len(i["conditions"]) == 2   # the skill's own JobTrainer<Skill>Faction
         assert [x["text"] for x in i["responses"]] == [words["train_answer"]]
+        assert i["prompt"] and i["prompt"].startswith(words["train_prompt"].split("{")[0])   # our words, never "Empty"
     assert len({i["conditions"][1]["args"][0] for i in train}) == len(train)
+
+
+@pytest.mark.skipif(not SKYRIM.exists() or not (Path.home() / ".dotnet/dotnet").exists(), reason="needs Skyrim.esm and dotnet (the build VM)")
+def test_a_class_teaches_in_the_games_skill_order():
+    """Skyrim's trainer classes read 0 (One-handed) to 17 (Enchanting); ours are written the same (ServiceTalk.Teaches),
+    never as the skill's actor value number (Smithing 10, which the game teaches as Alchemy)."""
+    build.build_tool()
+    r = subprocess.run(["dotnet", str(build.TOOL), "classtest"], env=build.DOTNET_ENV, capture_output=True, text=True, timeout=900)
+    raw = {e: int(t) for e, t, _m in (x.split("\t") for x in r.stdout.splitlines() if x.count("\t") == 2)}
+    assert raw["TrainerSmithingExpert"] == 4 and raw["TrainerAlchemyExpert"] == 10 and raw["TrainerEnchantingMaster"] == 17

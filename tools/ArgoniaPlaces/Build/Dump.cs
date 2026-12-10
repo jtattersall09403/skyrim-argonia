@@ -217,7 +217,7 @@ static class Dump
                 _ => null,
             },
         }).ToList();
-        var classes = mod.Classes.Select(c => new Dictionary<string, object?> { ["fk"] = C.Key(c.FormKey), ["edid"] = c.EditorID, ["teaches"] = c.Teaches?.ToString(), ["max_level"] = c.MaxTrainingLevel }).ToList();
+        var classes = mod.Classes.Select(c => new Dictionary<string, object?> { ["fk"] = C.Key(c.FormKey), ["edid"] = c.EditorID, ["teaches"] = ServiceTalk.TeachesName(c.Teaches), ["max_level"] = c.MaxTrainingLevel }).ToList();
         // anything levelled against the player that our records reach (decision 0035): levelled lists in an inventory, an
         // outfit, a death item, a spell list or a placed container; a level that follows the player; a template that scales
         var levelled = new List<string>();

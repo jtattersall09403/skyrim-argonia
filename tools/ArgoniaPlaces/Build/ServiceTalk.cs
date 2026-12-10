@@ -73,15 +73,17 @@ static class ServiceTalk
             Emotion = emo?.Emotion ?? Emotion.Happy, EmotionValue = emo?.EmotionValue ?? 0 });
         t.Responses.Add(info);
         mod.DialogTopics.Add(t);
-        Training(mod, cache, q, W("train_answer"));
+        Training(mod, cache, q, words);
     }
 
     /// Our trainers' "Can you train me ...?": our copy of Skyrim's training topic, one line per skill, never Random,
     /// for our trainer faction and the skill's own JobTrainer<Skill>Faction, with the vanilla line's prompt for the
     /// skill and our answer. Our trainers are never in JobTrainerFaction, so none of Skyrim's Random training lines
     /// passes for them.
-    static void Training(SkyrimMod mod, ILinkCache cache, Quest q, string answer)
+    static void Training(SkyrimMod mod, ILinkCache cache, Quest q, System.Text.Json.JsonElement words)
     {
+        string answer = words.GetProperty("train_answer").GetString()!, ask = words.GetProperty("train_prompt").GetString()!;
+        var names = words.GetProperty("skill_names");
         mod.Factions.Add(new Faction(Ours(mod, TrainFaction), C.Rel)
             { EditorID = "ANP_ServiceTalkTrainFaction", Name = new TranslatedString(Language.English, "our trainers") });
         if (!cache.TryResolve<IDialogTopicGetter>("OffersTrainingTopic", out var vt))
@@ -91,6 +93,8 @@ static class ServiceTalk
         mod.DialogBranches.Add(b);
         var t = (DialogTopic)vt.Duplicate(Ours(mod, TrainTopicId));
         t.EditorID = "ANP_ServiceTalkOffersTrainingTopic"; t.Quest.SetTo(q.FormKey); t.Branch.SetTo(b.FormKey);
+        // our words: Skyrim's prompts are localized strings that a plugin of ours does not carry (they read "Empty")
+        t.Name = new TranslatedString(Language.English, words.GetProperty("train_topic").GetString()!);
         t.Responses.Clear();
         var jobTrainer = cache.Resolve<IFactionGetter>("JobTrainerFaction").FormKey;
         // each skill Skyrim trains: its JobTrainer<Skill>Faction, read off every line that asks for JobTrainerFaction
@@ -120,6 +124,9 @@ static class ServiceTalk
             info.Flags = new DialogResponseFlags { Flags = 0 };
             info.PreviousDialog.Clear();
             info.ResponseData.Clear();   // our words, never a shared vanilla line
+            var key = skill.Replace("JobTrainer", "").Replace("Faction", "");
+            info.Prompt = new TranslatedString(Language.English, ask.Replace("{skill}",
+                names.TryGetProperty(key, out var nm) ? nm.GetString()! : throw new InvalidDataException($"service talk: no words for {key}")));
             info.Responses.Clear();
             info.Responses.Add(new DialogResponse { Text = new TranslatedString(Language.English, answer), ResponseNumber = 1, Emotion = Emotion.Neutral });
             t.Responses.Add(info);
@@ -139,5 +146,25 @@ static class ServiceTalk
         var path = Path.Combine(dir, "ArgoniaNWPlaces.esp");
         mod.WriteToBinary(path, new BinaryWriteParameters { MastersListOrdering = new MastersListOrderingByLoadOrder(Write.Masters.Select(m => ModKey.FromFileName(m))) });
         return Dialogue.Run(dir, new[] { path });
+    }
+
+    /// A class's Teaches as the game reads it: the skill's place in Skyrim's skill list from One-handed (0) to
+    /// Enchanting (17), never the skill's actor value number (Mutagen's Skill enum is the actor value: Smithing 10,
+    /// which the game reads as Alchemy, the eleventh skill).
+    public static readonly string[] SkillOrder = { "OneHanded", "TwoHanded", "Archery", "Block", "Smithing", "HeavyArmor",
+        "LightArmor", "Pickpocket", "Lockpicking", "Sneak", "Alchemy", "Speech", "Alteration", "Conjuration", "Destruction",
+        "Illusion", "Restoration", "Enchanting" };
+    public static Skill Teaches(string skill) => (Skill)Array.IndexOf(SkillOrder, skill) is var s && (int)s >= 0 ? s
+        : throw new InvalidDataException($"class teaches: no skill {skill}");
+    public static string? TeachesName(Skill? t) => t is { } s && (int)s >= 0 && (int)s < SkillOrder.Length ? SkillOrder[(int)s] : null;
+
+    /// classtest: Skyrim's trainer classes, each its edid and the raw Teaches byte (as the game reads it), one per line,
+    /// for the test that our classes are written in the same numbering (tools/tests/test_service_talk.py).
+    public static int ClassTest()
+    {
+        foreach (var c in People.Cache.PriorityOrder.WinningOverrides<IClassGetter>())
+            if (c.FormKey.ModKey.FileName == "Skyrim.esm" && (c.EditorID ?? "").Contains("Trainer") && c.Teaches is { } t)
+                Console.WriteLine($"{c.EditorID}\t{(int)t}\t{c.MaxTrainingLevel}");
+        return 0;
     }
 }

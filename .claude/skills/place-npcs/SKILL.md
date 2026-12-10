@@ -243,7 +243,8 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
   hours as A shop that works (below) gives them, its list the vanilla vendor list of the trade (VEND), its merchant
   chest a chest of ours in the place's chest cell (VENC: the trader row's list and gold from `place-stock`), and the
   trade's vanilla Job faction beside it (none for general goods), with our barter faction. A trainer is a class of
-  ours with Teaches, our trainer faction and the skill's JobTrainer<Skill>Faction; an innkeeper is JobInnkeeperFaction with the rented bed owned by the inn's vendor faction until rented.
+  ours with Teaches (the skill's place in the game's list, One-handed 0 to Enchanting 17, never its actor value),
+  our trainer faction and the skill's JobTrainer<Skill>Faction; an innkeeper is JobInnkeeperFaction with the rented bed owned by the inn's vendor faction until rented.
 - **Read back each service from the built plugin** before hand-over: `python -m tools.places check <place> --only
   services` names a service-giver without the faction, the hours, the chest or the bed; in the game the walk speaks
   to each at their hours and opens the menu five times: the sale or service topic shows every time (`place-walk`).
@@ -282,7 +283,8 @@ hand.
   Bruma's and Solstheim's people have theirs: our quest's copies of Skyrim's services and training topics, in our
   words (`tools/places/service_talk.json`), never Random. The sale line is one line for our barter faction and
   GetOffersServicesNow (true only inside the vendor faction's hours and place), carrying the vanilla line's barter
-  fragment; the training lines are one per skill, for our trainer faction and the skill's JobTrainer<Skill>Faction.
+  fragment; the training lines are one per skill, for our trainer faction and the skill's JobTrainer<Skill>Faction,
+  each with its prompt in our words (Skyrim's localized prompts read "Empty" from a plugin of ours).
   Our people are never in JobMerchantFaction or JobTrainerFaction, so none of Skyrim's barter or training lines
   passes for them: those are Random, the engine picks one per conversation, and for our people it showed the topic
   in only some conversations. Each trader keeps the trade's own job faction for the trade's other lines. A vendor

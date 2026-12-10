@@ -2,5 +2,30 @@
  "about": "Our traders' and trainers' own service lines (tools/ArgoniaPlaces/Build/ServiceTalk.cs): the player's question and the answer, our words",
  "prompt": "What do you have for sale?",
  "answer": "Have a look.",
- "train_answer": "I can teach you a little."
+ "train_answer": "I can teach you a little.",
+ "train_topic": "Can you train me?",
+ "train_prompt": "Can you train me in {skill}?",
+ "skill_names": {
+  "OneHanded": "one-handed weapons",
+  "TwoHanded": "two-handed weapons",
+  "Marksman": "archery",
+  "Archery": "archery",
+  "Block": "blocking",
+  "Smithing": "smithing",
+  "HeavyArmor": "heavy armour",
+  "LightArmor": "light armour",
+  "Pickpocket": "pickpocketing",
+  "Lockpicking": "lockpicking",
+  "Lockpick": "lockpicking",
+  "Sneak": "sneaking",
+  "Alchemy": "alchemy",
+  "Speechcraft": "speech",
+  "Speech": "speech",
+  "Alteration": "Alteration",
+  "Conjuration": "Conjuration",
+  "Destruction": "Destruction",
+  "Illusion": "Illusion",
+  "Restoration": "Restoration",
+  "Enchanting": "enchanting"
+ }
 }

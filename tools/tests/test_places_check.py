@@ -1128,10 +1128,24 @@ def test_our_trainers_train_on_our_own_line_only():
     from tools.places.check import barter_line_problems
     line = {"conditions": [{"fn": "GetInFaction", "faction": "ArgoniaNWPlaces.esp:000F05"},
                            {"fn": "GetInFaction", "faction": "Skyrim.esm:0E3A4B"}]}
-    dump = {"factions": [], "topics": [{"edid": "ANP_ServiceTalkOffersTrainingTopic", "infos": [line]}]}
-    ok = {"edid": "T", "factions": ["ANP_ServiceTalkTrainFaction", "JobTrainerAlchemyFaction"],
+    dump = {"factions": [], "classes": [{"fk": "c", "teaches": "Alchemy"}],
+            "topics": [{"edid": "ANP_ServiceTalkOffersTrainingTopic", "infos": [line]}]}
+    ok = {"edid": "T", "class": "c", "factions": ["ANP_ServiceTalkTrainFaction", "JobTrainerAlchemyFaction"],
           "faction_keys": ["ArgoniaNWPlaces.esp:000F05", "Skyrim.esm:0E3A4B"]}
     assert barter_line_problems(dump, [ok]) == []
     assert "JobTrainerFaction" in barter_line_problems(dump, [dict(ok, factions=ok["factions"] + ["JobTrainerFaction"],
                                                                      faction_keys=ok["faction_keys"] + ["Skyrim.esm:0E3A49"])])[0]
     assert "one training line" in barter_line_problems(dict(dump, topics=[]), [ok])[0]
+
+
+def test_a_trainer_s_class_teaches_the_skill_of_its_line():
+    from tools.places.check import barter_line_problems
+    line = {"conditions": [{"fn": "GetInFaction", "faction": "ArgoniaNWPlaces.esp:000F05"},
+                           {"fn": "GetInFaction", "faction": "Skyrim.esm:0E3A50"}]}
+    dump = {"factions": [], "classes": [{"fk": "c", "teaches": "Smithing"}],
+            "topics": [{"edid": "ANP_ServiceTalkOffersTrainingTopic", "infos": [line]}]}
+    smith = {"edid": "T", "class": "c", "factions": ["ANP_ServiceTalkTrainFaction", "JobTrainerSmithingFaction"],
+             "faction_keys": ["ArgoniaNWPlaces.esp:000F05", "Skyrim.esm:0E3A50"]}
+    assert barter_line_problems(dump, [smith]) == []
+    dump["classes"][0]["teaches"] = "Alchemy"
+    assert "class teaches Alchemy" in barter_line_problems(dump, [smith])[0]
