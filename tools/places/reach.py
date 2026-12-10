@@ -212,7 +212,7 @@ def answer(ctx: dict, frm: str, to: str, space: str = "exterior") -> tuple[int, 
             return 2, f"no walking mesh: the room {s_} has none, so its people cannot move and followers cannot enter"
         if t is None:
             return 2, f"off the mesh: the {what} point {[round(x) for x in p]} stands on no walking mesh"
-    pairs = C.door_pairs(ctx)
+    pairs = ctx["pairs"] if "pairs" in ctx else C.door_pairs(ctx)
     r = solve(ctx["navs"], pairs, ta, tb, pa, pb)
     if r["yes"]:
         rise, run = r["steep"]
@@ -249,6 +249,23 @@ def built_out(place: str, given: Path | None, own: Path, ready: Path | None = No
     return None, f"no built {place} here or in main's checked game files: build it (tooling/check_my_place.sh) or give --out"
 
 
+def room_ctx(place: str, out: Path, room: str, navs_of=None) -> dict | None:
+    """What a reach inside one room needs, and only that: the place's plan (its refs and rooms) and the walking mesh of
+    that room's cell, read from the built plugin's navmeshes. None when no room of the place has that name."""
+    import json
+    from tools.places import check as C
+    plan = json.loads((out / "shards" / place / "plan.json").read_text())
+    rooms = {i["fk"]: i["edid"] for i in plan.get("interiors") or [] if i.get("fk") and i.get("edid")}
+    want = next((fk for fk, e in rooms.items() if e == room), None) or \
+        next((fk for fk, e in rooms.items() if e.endswith(room)), None)
+    if want is None:
+        return None
+    navs = {k: n for k, n in (navs_of or C.plugin_navs)(out / "plugin" / C.B.PLUGIN).items() if n.space == want}
+    for n in navs.values():
+        n.space = rooms[want]
+    return {"place_id": place, "plan": plan, "navs": navs, "pairs": {}}
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m tools.places reach", description=__doc__.split("\n\n")[0])
     ap.add_argument("place")
@@ -257,6 +274,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--space", default="exterior")
     ap.add_argument("--out")
     o = ap.parse_args(argv)
+    import time
+    t0 = time.time()
     from tools.places import check as C
     out, said = built_out(o.place, Path(o.out) if o.out else None, C.B.OUT)
     if out is None:
@@ -264,6 +283,13 @@ def main(argv: list[str]) -> int:
         return 2
     if said:
         print(f"reach: {said}")
+    # a reach inside one room reads that room's cell and its walking mesh only (seconds), never the whole place
+    room = room_ctx(o.place, out, o.space) if o.space != "exterior" else None
+    if room is not None:
+        rc, text = answer(room, o.frm, o.to, o.space)
+        print(text)
+        print(f"reach: {time.time() - t0:.1f} s (the room {o.space} alone)")
+        return rc
     try:
         ctx = C.load(o.place, out)
     except (OSError, SystemExit, RuntimeError, ValueError) as e:
@@ -272,6 +298,7 @@ def main(argv: list[str]) -> int:
         return 2
     rc, text = answer(ctx, o.frm, o.to, o.space)
     print(text)
+    print(f"reach: {time.time() - t0:.1f} s (the whole place)")
     return rc
 
 

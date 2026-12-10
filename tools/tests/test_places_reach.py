@@ -89,3 +89,19 @@ def test_reach_reads_built_game_files_or_says_why_it_cannot(tmp_path):
     out, said = Rch.built_out("p", None, own, ready)
     assert out == ready and "main's checked game files" in said
     assert Rch.built_out("p", tmp_path / "nowhere", own, ready)[0] is None
+
+
+def test_a_reach_in_one_room_reads_that_rooms_mesh_alone(tmp_path):
+    """2026-12-10: reach --space <room> loaded the whole built Helstrom (13,811 refs) for 28 minutes; it reads the
+    room's cell and its walking mesh only."""
+    import json
+    from types import SimpleNamespace
+    from tools.places import reach as Rch
+    (tmp_path / "shards/p").mkdir(parents=True)
+    (tmp_path / "shards/p/plan.json").write_text(json.dumps({"refs": [], "interiors": [
+        {"fk": "P.esp:000001", "edid": "ANP_01Ship"}, {"fk": "P.esp:000002", "edid": "ANP_01Hut"}]}))
+    navs = {"a": SimpleNamespace(space="P.esp:000001"), "b": SimpleNamespace(space="P.esp:000002"),
+            "c": SimpleNamespace(space="exterior")}
+    ctx = Rch.room_ctx("p", tmp_path, "01Ship", navs_of=lambda esp: navs)
+    assert list(ctx["navs"]) == ["a"] and ctx["navs"]["a"].space == "ANP_01Ship" and ctx["pairs"] == {}
+    assert Rch.room_ctx("p", tmp_path, "NoSuchRoom", navs_of=lambda esp: navs) is None
