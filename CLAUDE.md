@@ -28,7 +28,7 @@ collection xyf1u3 + FreeClimb, with our storyline, quests and factions built in 
 - Never update the pinned runtime outside a decision ([0002](docs/decisions/0002-one-pinned-skyrim-runtime.md)); never bypass DRM or ownership checks.
 - Never hand the owner an in-game check an agent can do: every check in the game is first tried by an agent's hand-driven walk in the loop's session, and only feel, sound balance or taste goes to him, said so plainly (owner, 2026-12-03: "Plan to use it to do as many of my walk checks as possible as well please").
 - Never tell the owner that something was not checked in game: that is by design, not news (owner, #108, 2026-11-29).
-- Never a scripted or bulk still-taking run in any in-game check; walks and re-checks are hand-driven by an agent throughout (owner, 2026-12-04).
+- Never a scripted or bulk still-taking run in any in-game check; walks and re-checks are hand-driven by an agent throughout, which questions its own observation before any verdict and, once sure of a fault, runs in-game trials for its root cause while the game is up (owner, 2026-12-04, 2026-12-10).
 - Never leave the build VM (on demand, 8 to 10 hours a day) running idle; the play machine is the g4dn.xlarge on demand and stops itself when idle ([0039](docs/decisions/0039-the-play-machine-is-a-g4dn-on-demand.md)).
 
 ## How we build
