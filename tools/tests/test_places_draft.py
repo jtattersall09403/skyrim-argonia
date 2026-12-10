@@ -393,3 +393,16 @@ def test_a_door_or_hatch_we_add_may_be_nordic():
     assert check.added_nordic("S:3", {"nordic": True, "edid": "NordPost"}, {}) == " from outside the source place"
     assert pcheck.is_door_or_hatch("DOOR", "RiftenDoor02", None) and pcheck.is_door_or_hatch("STAT", "x", "a/TrapHatch.nif")
     assert not pcheck.is_door_or_hatch("STAT", "NordPost", "architecture/whiterun/post.nif")
+
+
+def test_two_quest_people_never_stand_inside_each_other():
+    # MN05: Keel-Raa and his two blades packed into one another in the Boatmen's Lodge
+    from tools.places.draft.check import quest_body_faults
+    rows = [{"id": "q/npc.a", "ref": "npc.a", "space": "01Ship", "pos": [0, 0, 0]},
+            {"id": "q/npc.b", "ref": "npc.b", "space": "01Ship", "pos": [30, 0, 0]},
+            {"id": "q/thing.c", "ref": "thing.c", "space": "01Ship", "pos": [10, 0, 0]},
+            {"id": "r/npc.a", "ref": "npc.a", "space": "01Ship", "pos": [0, 0, 0]}]
+    bad = quest_body_faults(rows)
+    assert len(bad) == 2 and all("npc.b" in b for b in bad)   # a's two quests' spots are one body; the thing is no body
+    rows[1]["pos"] = [80, 0, 0]
+    assert quest_body_faults(rows) == []
