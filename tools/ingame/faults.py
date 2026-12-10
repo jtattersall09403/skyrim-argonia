@@ -60,6 +60,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from tools.ingame import fault_origin as FO
@@ -342,7 +343,7 @@ def deploy_of(plugin: str, place: str, deploys: Path | None = None, files: list[
 
 
 # files of a place folder no build reads: a change to them never sets a still aside
-NOT_BUILT = ("STATE", "timelog", "walk-faults.jsonl", "walks.jsonl", "rulings.jsonl", "ledger.jsonl", "promises.jsonl",
+NOT_BUILT = ("STATE", "timelog", "walk-faults.jsonl", "walk-trials-", "walks.jsonl", "rulings.jsonl", "ledger.jsonl", "promises.jsonl",
              "edits/")
 OWED = re.compile(r"[a-z]+_owed\.jsonl?")   # a draft check's list of owed findings (doors, scales, torchbugs): no build reads it
 NEAR =4096.0   # one cell: a change this near a still's spot may show in it
@@ -561,6 +562,74 @@ UNREACHABLE = re.compile(r"unreachable|not reachable|cannot reach|can'?t reach|c
                          r"no route|no path|cut off|can'?t get (to|in|up|down|past)|cannot get (to|in|up|down|past)", re.I)
 
 
+def doubt_needed(doubt: str | None, verdict: str) -> str:
+    """Every verdict carries the walker's doubt of its own look: the ways it could be observing the thing wrongly that
+    would reverse the verdict, each with the simple check done (a list read end to end, two more angles and nearer, the
+    event tried again, five tries before "never", the console toggles in force named and the look repeated without them,
+    the hour and the person's schedule, a fresh game against a saved one), or "none: <why>" (place-walk, "Before a
+    verdict")."""
+    d = (doubt or "").strip()
+    if len(d) < 20 or (d.lower().startswith("none") and not re.match(r"none\s*[:\-\u2013\u2014]\s*\S.{8,}", d, re.I)):
+        raise SystemExit(f"faults: a {verdict} carries --doubt: the ways this look could be wrong (that would reverse it) "
+                         "and the check done for each, or 'none: <why>' (place-walk, \"Before a verdict\")")
+    return d
+
+
+def trials_path(place: str, fid: str, places: Path = PLACES) -> Path:
+    return places / place / f"walk-trials-{fid}.md"
+
+
+TRIAL_HEAD = ("| n | at | trial | on | toggles in force | predicted | result | still |\n"
+              "|---|---|---|---|---|---|---|---|\n")
+
+
+def trial(place: str, fid: str, what: str, on: str, toggles: str, predict: str, result: str, still: str,
+          places: Path = PLACES, now=None) -> tuple[int, str]:
+    """One in-game trial of a fault's cause, its prediction written with it, as a row of the fault's trials file
+    (newworld/places/<place>/walk-trials-<id>.md, beside its ledger row). The walker chooses each trial and reads each
+    result; the file only holds them. Returns (the trial's number, a line to act on)."""
+    if not any(r["id"] == fid for r in read(place, places)):
+        raise SystemExit(f"faults: no row {fid} in {place}")
+    for k, v in (("--what", what), ("--on", on), ("--toggles", toggles), ("--predict", predict), ("--result", result)):
+        if not (v or "").strip():
+            raise SystemExit(f"faults trial: {k} is needed (a trial is its prediction, written before, and its result)")
+    if UNREACHABLE.search(result):   # a way on foot is never judged in the game: the trial says what the game did
+        raise SystemExit("faults trial: a result of 'cannot reach / blocked' is settled by `python -m tools.places reach`, "
+                         "never by a trial in the game; write what the game did instead")
+    p = trials_path(place, fid, places)
+    first = not p.exists()
+    if first:
+        p.write_text(f"# Trials of {place} {fid}\n\n" + TRIAL_HEAD)
+    n = sum(1 for ln in p.read_text().splitlines() if re.match(r"\| \d+ \|", ln)) + 1
+    at = (now or (lambda: time.strftime("%Y-%m-%d %H:%M", time.gmtime())))()
+    cell = lambda x: str(x).replace("|", "/").replace("\n", " ").strip()   # noqa: E731
+    with p.open("a") as h:
+        h.write("| " + " | ".join(cell(x) for x in (n, at, what, on, toggles, predict, result, still)) + " |\n")
+    say = (f"trials open on {place} {fid}: tell the fault's owning agent (it may send trials back while the game is up)"
+           if first else f"trial {n} written")
+    return n, say
+
+
+def trials_close(place: str, fid: str, how: str, why: str, proven_by: int | None = None, opposite: int | None = None,
+                 places: Path = PLACES) -> str:
+    """The trials ended: a cause proven by a trial whose prediction came true with its opposite tried, or not found
+    (two rounds with no new information and no untried idea), with what is ruled out."""
+    p = trials_path(place, fid, places)
+    if not p.exists():
+        raise SystemExit(f"faults: {place} {fid} has no trials")
+    nums = [int(m.group(1)) for m in re.finditer(r"^\| (\d+) \|", p.read_text(), re.M)]
+    if how == "proven" and not (proven_by in nums and opposite in nums and proven_by != opposite):
+        raise SystemExit("faults trial --close proven: --proven-by <n> (its prediction came true) and --opposite <m> (the "
+                         "opposite tried) name two different trials of this fault")
+    if not (why or "").strip():
+        raise SystemExit("faults trial --close: --why (the cause, or what is ruled out)")
+    line = (f"cause proven by trial {proven_by}, its opposite trial {opposite}: {why}" if how == "proven"
+            else f"cause not found: ruled out {why}")
+    with p.open("a") as h:
+        h.write(f"\n**Closed {time.strftime('%Y-%m-%d %H:%M', time.gmtime())}**: {line}\n")
+    return f"{place} {fid}: {line} (tell the lead in a few words)"
+
+
 TOPIC_ABSENT = re.compile(r"\b(no|without|missing|lacks?|lost|absent|never (shows|offers|gives))\b.{0,50}"
                           r"(topic|barter|for sale|sale line|trade window|services? (option|line|topic))|"
                           r"(topic|barter|for sale\??|sale line|services? (option|line|topic))\W{0,3}.{0,30}"
@@ -597,11 +666,13 @@ def reach_evidence_needed(what: str, check: str | None, evidence_file: str | Non
 def add(place: str, n: int, what: str, tile: str | None = None, item: str | None = None, check: str | None = None,
         places: Path = PLACES, stills: Path = STILLS, origin: str | None = None, evidence: str | None = None,
         out: Path | None = None, also: list | None = None, route_evidence: str | None = None,
-        forced: str | None = None, fclass: str | None = None, topics: str | None = None) -> dict:
+        forced: str | None = None, fclass: str | None = None, topics: str | None = None,
+        doubt: str | None = None) -> dict:
     """forced: a block the walk passed by console (the command), so the walk went on behind it (place-walk, "A block
     on the way"); the row records it."""
     reach_evidence_needed(what, check, route_evidence)
     topics_needed(what, check, topics)
+    doubt = doubt_needed(doubt, "fault") if n is not None else doubt
     fclass = fault_class(fclass)
     if origin not in ORIGINS or not evidence:
         raise SystemExit(f"faults: add needs --origin ({'|'.join(ORIGINS)}) and --origin-evidence")
@@ -640,6 +711,8 @@ def add(place: str, n: int, what: str, tile: str | None = None, item: str | None
         row["forced"] = forced
     if topics:
         row["topics"] = topics
+    if doubt:
+        row["doubt"] = doubt
     if fclass:
         row["class"] = fclass
     write(place, rows + [row], places)
@@ -665,7 +738,9 @@ def fault_class(c: str | None) -> str | None:
 
 def move(place: str, fid: str, to: str, note: str | None = None, n: int | None = None, what: str | None = None,
          places: Path = PLACES, stills: Path = STILLS, out: Path | None = None, also: list | None = None,
-         cure: str | None = None, forced: str | None = None) -> dict:
+         cure: str | None = None, forced: str | None = None, doubt: str | None = None) -> dict:
+    if to in ("seen", "reopen", "not-a-fault"):
+        doubt = doubt_needed(doubt, {"seen": "seen", "reopen": "reopening", "not-a-fault": "not-a-fault"}[to])
     if forced and to == "seen":
         raise SystemExit(f"faults: {fid} is not seen through a forcing ({forced}): a row is seen only on a look reached "
                          "with nothing forced past a block")
@@ -673,7 +748,7 @@ def move(place: str, fid: str, to: str, note: str | None = None, n: int | None =
     row = next((r for r in rows if r["id"] == fid), None)
     if row is None:
         raise SystemExit(f"faults: no row {fid} in {place}")
-    ev: dict = {"at": today(), "state": "reopened" if to == "reopen" else to}
+    ev: dict = {"at": today(), "state": "reopened" if to == "reopen" else to, **({"doubt": doubt} if doubt else {})}
     if to in ("seen", "reopen"):
         if n is None:
             raise SystemExit(f"faults: {to} needs --still")
@@ -1225,6 +1300,7 @@ def main(argv: list[str]) -> int:
     a.add_argument("--later", action="store_true", help="with --earlier none: new but not of those classes: kept on the later "
                    "list (docs/later.jsonl), outside the work and the lines")
     a.add_argument("--why", help="with --new or --later: why")
+    a.add_argument("--doubt", help="the ways this look could be wrong (that would reverse the verdict) and the check done for each, or 'none: <why>'")
     a.add_argument("--topics", help="a person's whole topic list (`hand.sh topics`, filled): a fault saying a topic, sale "
                    "or barter is missing must carry it")
     a.add_argument("--route-evidence", help="a file holding the route measurement (tools.places reach, probe --mesh) a fault of the "
@@ -1241,6 +1317,13 @@ def main(argv: list[str]) -> int:
     s.add_argument("place"); s.add_argument("id"); s.add_argument("to", choices=("cured", "seen", "reopen", "not-a-fault"))
     s.add_argument("--note"); s.add_argument("--why"); s.add_argument("--still"); s.add_argument("--what")
     s.add_argument("--forced", help="the console command this look needed past a block (a forced look is never seen)")
+    s.add_argument("--doubt", help="the ways this look could be wrong (that would reverse the verdict) and the check done for each, or 'none: <why>'")
+    tr = sub.add_parser("trial", help="one in-game trial of a fault's cause, with its prediction, into the fault's trials file")
+    tr.add_argument("place"); tr.add_argument("id"); tr.add_argument("--what"); tr.add_argument("--on")
+    tr.add_argument("--toggles", help="the console toggles in force (tgm, tdetect, tcl, sneaking ...), each on or off")
+    tr.add_argument("--predict", help="what the walker expects, written before the trial"); tr.add_argument("--result")
+    tr.add_argument("--still"); tr.add_argument("--close", choices=("proven", "not-found"))
+    tr.add_argument("--proven-by", type=int); tr.add_argument("--opposite", type=int); tr.add_argument("--why")
     s.add_argument("--cure", help="cured: the commit the cure landed in (default: this tree's HEAD)")
     s.add_argument("--also", action="append", help="another still from another stand (repeat for each)")
     nt = sub.add_parser("note", help="a free note on a row, kept in its note (never in its log)")
@@ -1294,14 +1377,14 @@ def main(argv: list[str]) -> int:
         if o.earlier and o.earlier != "none" and re.fullmatch(r"F\d+", o.earlier):
             if o.still is None:
                 raise SystemExit(f"faults add: {o.earlier} is reopened with the still that shows the fault: give --still")
-            move(o.place, o.earlier, "reopen", None, o.still, o.what, also=o.also, forced=o.forced)
+            move(o.place, o.earlier, "reopen", None, o.still, o.what, also=o.also, forced=o.forced, doubt=o.doubt)
             print(f"{o.earlier} reopened (a failed cure of an earlier row, not a new one)")
             _say_bad(o.place, check_stands(o.place, o.earlier))
             return
         if not o.fclass and not (o.earlier and re.fullmatch(r"F\d+", o.earlier)):
             raise SystemExit("faults add: --class names the fault's kind (python3 tooling/skill_lessons.py classes), or "
                              "`new: <a few words>`: the tick reads a kind seen twice against the skill that should stop it")
-        row = add(o.place, None if o.unseen else o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also, route_evidence=o.route_evidence, forced=o.forced, fclass=o.fclass, topics=o.topics)
+        row = add(o.place, None if o.unseen else o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also, route_evidence=o.route_evidence, forced=o.forced, fclass=o.fclass, topics=o.topics, doubt=o.doubt)
         refound = row.pop("refound", False)
         if not refound:   # a new row stands where the work says: a check of its card, new, or on the later list
             place_row(o.place, row["id"], o.earlier, o.new, o.later, o.why)
@@ -1320,10 +1403,16 @@ def main(argv: list[str]) -> int:
     elif o.verb == "list":
         print(table([x for x in read(o.place) if not o.state or x["state"] == o.state]))
     elif o.verb == "state":
-        row = move(o.place, o.id, o.to, o.note or o.why, o.still, o.what, also=o.also, cure=o.cure, forced=o.forced)
+        row = move(o.place, o.id, o.to, o.note or o.why, o.still, o.what, also=o.also, cure=o.cure, forced=o.forced,
+                   doubt=o.doubt)
         print(f"{row['id']} {row['state']}")
         if o.to == "reopen":
             _say_bad(o.place, check_stands(o.place, o.id))
+    elif o.verb == "trial":
+        if o.close:
+            print(trials_close(o.place, o.id, o.close, o.why, o.proven_by, o.opposite))
+        else:
+            print(trial(o.place, o.id, o.what, o.on, o.toggles, o.predict, o.result, o.still or "")[1])
     elif o.verb == "accept":
         r = accept(o.place, o.id, o.words, o.source, int(o.still) if o.still else None)
         print(f"{r['id']}: accepted as it is on the owner's word")

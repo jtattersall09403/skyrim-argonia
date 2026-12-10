@@ -381,9 +381,11 @@ def poke(why: str) -> None:
     subprocess.run([sys.executable, str(REPO / "tooling" / "board_refresh.py"), "poke", why], capture_output=True)
 
 
-def ledger(card: str, verdict: str, still: str, what: str, also, run=subprocess.run, status: Path | None = None) -> str:
+def ledger(card: str, verdict: str, still: str, what: str, also, run=subprocess.run, status: Path | None = None,
+           doubt: str = "") -> str:
     """The verdict in the card's own ledger, once: a verdict already there (the same still) is not written again."""
     evidence = f"still {still}" + (f", also {', '.join(map(str, also))}" if also else "")
+    doubted = f" (could the look be wrong: {doubt})" if doubt else ""
     if card.startswith("fault:"):
         from tools.ingame import faults as F
         _, place, fid = card.split(":", 2)
@@ -395,7 +397,7 @@ def ledger(card: str, verdict: str, still: str, what: str, also, run=subprocess.
                 str(last.get("still")) == str(still).split("-")[0].lstrip("0") and \
                 (verdict == "seen" or "what" not in last or (last.get("what") or "") == (what or "")):
             return f"{card} {row['state']} (already in its ledger)"
-        r = F.move(place, fid, verdict, None, still, what or None, also=also)
+        r = F.move(place, fid, verdict, None, still, what or None, also=also, doubt=doubt)
         return f"{card} {r['state']}"
     if card.startswith("item:"):
         rows = [json.loads(x) for x in JUDGED.read_text().splitlines() if x.strip()] if JUDGED.exists() else []
@@ -403,7 +405,8 @@ def ledger(card: str, verdict: str, still: str, what: str, also, run=subprocess.
             JUDGED.parent.mkdir(parents=True, exist_ok=True)
             with JUDGED.open("a") as h:
                 h.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "card": card,
-                                    "verdict": verdict, "evidence": evidence, "what": what}) + "\n")
+                                    "verdict": verdict, "evidence": evidence, "what": what,
+                                    **({"doubt": doubt} if doubt else {})}) + "\n")
                 h.flush()
                 os.fsync(h.fileno())
         return f"{card} {verdict}: recorded for the lead to confirm on issue {card.split(':')[1].split('.')[0]}"
@@ -411,8 +414,8 @@ def ledger(card: str, verdict: str, still: str, what: str, also, run=subprocess.
     if not item:
         raise SystemExit(f"walklist: {card} has no check step in the pile")
     # a reopening opens the card's check step again, its evidence starting "reopened" (the board reads it so)
-    state, ev = (("done", f"seen right in the game, {evidence}") if verdict == "seen" else
-                 ("open", f"reopened: in the game, {evidence}: {what}"))
+    state, ev = (("done", f"seen right in the game, {evidence}{doubted}") if verdict == "seen" else
+                 ("open", f"reopened: in the game, {evidence}: {what}{doubted}"))
     if marked(item, state, ev, status):
         return f"{card} {verdict} (already in work status)"
     r = run([sys.executable, str(REPO / "tooling" / "work_status.py"), "done" if state == "done" else "open", item,
@@ -492,7 +495,7 @@ def _room_mesh(place: str, space: str):
 
 
 def judge(card: str, verdict: str, still: str, what: str = "", also: list | None = None, stage: int | None = None,
-          run=subprocess.run) -> str:
+          run=subprocess.run, doubt: str | None = None) -> str:
     """One step judged: its still on the build VM, its verdict in its ledger, then the record. A quest is judged stage
     by stage in order; its card's verdict goes to its ledger with its last stage."""
     from tools.ingame import walkrecord as R
@@ -500,6 +503,9 @@ def judge(card: str, verdict: str, still: str, what: str = "", also: list | None
         raise SystemExit("walklist: a step is judged seen, reopen or skip (not judgeable here, with --what why)")
     if verdict != "seen" and not what:
         raise SystemExit(f"walklist: {verdict} needs --what (what the still shows, or why it cannot be judged)")
+    if verdict in ("seen", "reopen"):   # the walker's doubt of its own look, worked through (place-walk, "Before a verdict")
+        from tools.ingame import faults as F
+        doubt = F.doubt_needed(doubt, verdict)
     R_, rec = record()
     s = R.step_of(rec, card, stage)
     state = {"seen": "seen", "reopen": "reopened", "skip": "not judgeable"}[verdict]
@@ -527,13 +533,13 @@ def judge(card: str, verdict: str, still: str, what: str = "", also: list | None
     said = f"{card} not judgeable here: {what}"
     if verdict != "skip":
         if s.get("stage") is None:
-            said = ledger(card, verdict, still, what, also, run)
+            said = ledger(card, verdict, still, what, also, run, doubt=doubt or "")
         elif s.get("last_stage"):
             stages = [x for x in rec["steps"] if x["card"] == card and x is not s]
             bad = [x for x in stages if x["state"] != "seen"] + ([s] if verdict == "reopen" else [])
-            said = (ledger(card, "seen", still, "", also, run) if not bad else
+            said = (ledger(card, "seen", still, "", also, run, doubt=doubt or "") if not bad else
                     ledger(card, "reopen", still, "; ".join(f"stage {x['stage']}: {x.get('words') or what}"
-                                                             for x in bad), also, run))
+                                                             for x in bad), also, run, doubt=doubt or ""))
         else:
             said = f"{card} stage {s['stage']} {verdict}"
     R.crash("after-ledger")
@@ -682,6 +688,8 @@ def main(argv=None) -> int:
     ap.add_argument("card", nargs="?")
     ap.add_argument("--still"); ap.add_argument("--what", default=""); ap.add_argument("--also", action="append")
     ap.add_argument("--stage", type=int, help="a quest's stage (its steps are its stages, in order)")
+    ap.add_argument("--doubt", default=None, help="seen or reopen: the ways this look could be wrong (that would reverse "
+                    "the verdict) and the check done for each, or 'none: <why>'")
     ap.add_argument("--blocked-by", help="skip: the card whose fault stops this one being judged; judge it later")
     a = ap.parse_args(argv)
     if a.verb == "list":
@@ -711,7 +719,7 @@ def main(argv=None) -> int:
         if not a.card or (a.verb != "skip" and not a.still):
             ap.error(f"{a.verb} <card> --still N [--stage N]")
         what = f"blocked by {a.blocked_by}" + (f": {a.what}" if a.what else "") if a.blocked_by else a.what
-        print(judge(a.card, a.verb, a.still, what, a.also, a.stage))
+        print(judge(a.card, a.verb, a.still, what, a.also, a.stage, doubt=a.doubt))
         R, rec = record()
         print(R.next_text(rec))
     elif a.verb == "papyrus":

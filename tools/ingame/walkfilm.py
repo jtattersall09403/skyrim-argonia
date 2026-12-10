@@ -1074,6 +1074,8 @@ def drop_pieces(d: Path) -> bool:
     raw = d / "raw.mkv"
     if not segs or not raw.exists() or raw.stat().st_size < 0.9 * sum(p.stat().st_size for p in segs):
         return False
+    if CURRENT.exists() and CURRENT.read_text().strip() == d.name:   # still recording: its pieces say what is fetched
+        return False
     shutil.rmtree(d / "seg", ignore_errors=True)
     return True
 

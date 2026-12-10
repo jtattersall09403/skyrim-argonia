@@ -121,57 +121,74 @@ something that needs it (the player's body or gear, the view through a door or i
 The walk is the walker's reasoning, step by step, never a route followed on rails. At each step it asks what it is
 looking at and whether the look is fair, and it acts on the answer at once, in the game, without handing back.
 
-Before a thing is recorded as a fault, the walker doubts the look:
+### Before a verdict
 
-- Is the subject in frame, whole, with what it rests on? Is the camera inside something, clipped by a wall or a
-  roof, or pressed against the player?
-- Is it standing where a player stands, on the floor or the ground the player walks, and did it arrive as a player
-  arrives?
-- Did its own handling set the state it is judging: a console move, a console hour, a person held still, a quest or
-  a scene started by console?
+Every verdict, a fault or a "good and done", is reached by one loop. The walker asks: is there any way I might be
+observing or measuring this wrongly that would reverse my judgement? If no, the verdict stands. If yes, it asks what
+simple thing would check it, does that check (or those checks), and judges again; a judgement that changed goes round
+the loop again, until the walker is confident the thing is either done or a fault. The ways considered and the check
+done for each are the verdict's `--doubt` (`faults add`, `faults state`, `walklist seen|reopen`; "none: <why>" where
+no way could reverse it); a verdict without one is refused. The usual ways and their checks:
 
-While it checks one card, the walker reads the whole frame, not only the card's subject. A plain fault in view (a
-building hovering clear of the ground, a door's foot below its entrance, a thing sunk or floating) that belongs to
-work already on a card is written at once against that card (`faults add --earlier <card>`); it is new only by the
-owner's bar (stops a player, or plainly broken), else on the later list. Before it closes a place, the walker reads
-its own stills of that place again as a stranger, the whole frame of each, and writes what it missed the same way.
+- Part of the thing out of view: a list read end to end (`hand.sh topics` for a person's dialogue: "Talking to a
+  person"); a thing seen from two more angles about 90 degrees apart, and nearer.
+- The camera: inside something, clipped by a wall or a roof, pressed against the player, or standing where no player
+  stands (a stored stand is where an earlier camera stood, never proof that a player can stand there; a console move
+  onto a door's ref puts the player outside the room's walls, where they read bare). The walker looks round, takes a
+  step, moves to where a player walks and looks again; a room is entered by its door, its arrival or `look <place> in
+  <room> stand <thing>`, and the last steps walked.
+- Its own handling set the state it judges: a console move, a console hour, a person held still (AI off, `tai`), a
+  quest or scene started by console. The judgement is repeated as a player reaches it: by the door or its arrival,
+  by waiting instead of setting the hour, with the person's AI on where his routine has him, the quest started as a
+  player starts it, the scene's start crossed on foot.
+- The console toggles in force (`tgm`, `tdetect`, `tcl`, sneaking): each is named, and the judgement repeated with it
+  off wherever it could matter (a person who will not talk or trade, a scene that will not start, a guard who does
+  not react); an overheard scene in a hostile place is listened to with `tdetect` on, or the people fight instead of
+  talking, and the note says so.
+- Something that can vary (an event, a spawn, a line a person picks, a script that runs late while the game's
+  scripts are backed up): tried again, and five times before it is called "never".
+- The hour and the person's schedule; the weather; a fresh game against a saved one.
 
-Then it tries another way: another vantage (another side, nearer, lower, from above), another way in (by the door,
-the last steps walked), another way of reaching the state (waiting instead of setting the hour, the person's AI on,
-another person of the same kind, the quest started as a player starts it, a second try once the game's scripts have
-caught up). A fault is recorded only when it survives those tries, and its row says what was tried. Something that
-seems not to have worked is first suspected of being the walker's own doing, tested live, and either cleared or
-recorded; only what needs another agent's change goes back to the lead.
+A fault seen only from a stand no player reaches is no fault: the row is closed `not-a-fault` with the stand's
+measurement. Three tools back the walker's doubt, never in its place: `walklist seen|reopen` refuses a still whose
+stand is on none of a room's floor; `python3 -m tools.ingame.stand_check <place> [<row>]` measures each stand of a row
+against the place's walking mesh and the pieces round it, and `faults retakes` prints a failing stand as "stand not a
+player's" for the walker to find a real one (`look <place> stand --for <thing>`, then `faults more`); `python3 -m
+tools.ingame.walklist papyrus` reads the tail of the game's script log for a backlog.
 
-The shapes this takes, each found on a walk:
+While it checks one card, the walker reads the whole frame, not only the card's subject. A plain fault in view that
+belongs to work already on a card is written at once against that card (`faults add --earlier <card>`); it is new only
+by the owner's bar (stops a player, or plainly broken), else on the later list. Before it closes a place, the walker
+reads its own stills of that place again as a stranger, the whole frame of each, and writes what it missed the same
+way.
 
-- A console move can land where no player stands. A move onto a door's ref puts the player outside the room's
-  walls, where the walls read bare and the room empty: a room is entered by its door, its arrival or `look <place>
-  in <room> stand <thing>`, and the last steps walked.
-- A person held still by console (AI off, `tai`) stays put but speaks no picked line: a person is spoken to with his
-  AI on, where his routine has him.
-- A state that a routine or an arrival makes (a shop's door open by day, a keeper at the counter) may differ when the
-  hour is set by console from when it is reached by waiting; where it reads wrong, the walker tries the other way
-  before recording it, and records it when it is wrong both ways.
-- What scripts drive (a quest stage, a scene, a spawner, a service, a door a script unlocks) can lag while the game's
-  scripts are backed up: the walker waits by play and tries again before judging.
-- A quest or a scene started by console is not one started by play: aliases a console start leaves empty, or a
-  hearing judged from a console arrival that never crossed its start, are the start's doing until the quest is
-  started, or the scene's start crossed, as a player does it.
-- An overheard scene in a hostile place (a camp whose people attack on sight) is listened to with the walker set
-  undetected by console first (`tdetect`), or the people fight instead of talking; the walker says so in its note.
-- A stored stand is where an earlier walker's camera stood, never proof that a player can stand there. On arriving by
-  console the walker looks round and takes a step; where the view is of thin slabs, see-through faces, rods with
-  nothing round them or the world's underside, it is standing inside something (a cliff's one-sided inside reads as
-  shells of rock), and it moves to where a player walks before judging. A fault seen only from a stand no player
-  reaches is no fault: the row is closed `not-a-fault` with the stand's measurement.
+### Trials of a fault's cause
 
-Three tools back this up, second to the walker's own doubt and never in its place: `walklist seen|reopen` refuses a
-still whose stand is on none of a room's floor; `python3 -m tools.ingame.stand_check <place> [<row>]` measures each
-stand of a row against the place's walking mesh and the pieces round it (off the walk by more than a body, cut off
-from the main walk, or closed on every side and overhead by a piece), and `faults retakes` prints a failing stand as
-"stand not a player's" instead of a move, for the walker to find a real one (`look <place> stand --for <thing>`, then
-`faults more`); and `python3 -m tools.ingame.walklist papyrus` reads the tail of the game's script log for a backlog.
+Once a fault is sure, the walker asks which trials in the game would show its cause, and runs them while the game is
+up, so the owning agent's next cure is the right one rather than a round of fixes and walks. Each trial is written
+before it is run, with what it predicts, and its result after:
+`python3 -m tools.ingame.faults trial <place> <id> --what "<the trial>" --on "<whom or what>" --toggles "<tgm, tdetect,
+tcl, sneaking: each on or off>" --predict "<expected>" --result "<what the game did>" --still N`. The rows go to the
+fault's trials file (`newworld/places/<place>/walk-trials-<id>.md`). At its first row the walker tells the fault's
+owning agent the trials are open; that agent may send trials back while the game is up.
+
+The walker reasons each next trial from the last result, and the set is thorough, never one inconclusive try and on:
+
+- ours or Skyrim's: the same act on a vanilla thing or person of the same kind (a control);
+- the person or the place: another person of the same kind, here and elsewhere;
+- this game or any game: a fresh game against the saved one;
+- once or always: the act repeated;
+- each condition involved, its live value read (`sv`, `getav`, `getfactionrank`, `getstage`, the package and the hour)
+  rather than assumed.
+
+A trial says what the game did, never that a way on foot is missing: that is `reach`'s ("Reaching a thing").
+
+The trials end when a cause is proven, by a trial whose prediction came true and whose opposite was tried
+(`faults trial <place> <id> --close proven --proven-by N --opposite M --why "<the cause>"`); or when two rounds in a row
+give no new information and neither the walker nor the owning agent has an untried idea (`--close not-found --why
+"<what is ruled out>"`). About 30 minutes of game time is spent on a fault's trials, longer only for a fault that
+stops a player or where the lead says so. The lead is told in a few words at each proven or abandoned cause. The
+owning agent starts its cure from the trials file, and its Cures commit names it (`Trials: <file>`).
 
 ## Reaching a thing
 

@@ -8,7 +8,8 @@ import pytest
 from tools.ingame import fault_origin as FO
 from tools.ingame import faults as F
 
-O = {"origin": "missed", "evidence": "the previous walk did not look here"}
+O = {"origin": "missed", "evidence": "the previous walk did not look here", "doubt": "seen from two more angles and nearer: the same"}
+DOUBT = O["doubt"]
 
 
 PLUGIN, WORLD = b"the places plugin", b"the world file"
@@ -59,14 +60,14 @@ def test_states_and_list(env):
     places, stills = env
     F.add("town", 1, "a", places=places, stills=stills, **O)
     with pytest.raises(SystemExit):
-        F.move("town", "F001", "seen", n=5, places=places, stills=stills)   # only a cured row is seen
+        F.move("town", "F001", "seen", n=5, places=places, stills=stills, doubt=DOUBT)   # only a cured row is seen
     with pytest.raises(SystemExit):
-        F.move("town", "F001", "cured", places=places, stills=stills)        # cured needs a note
-    F.move("town", "F001", "cured", "moved it", places=places, stills=stills)
-    assert F.move("town", "F001", "seen", n=5, places=places, stills=stills)["state"] == "seen"
-    F.move("town", "F001", "reopen", n=5, what="still there", places=places, stills=stills)
+        F.move("town", "F001", "cured", places=places, stills=stills, doubt=DOUBT)        # cured needs a note
+    F.move("town", "F001", "cured", "moved it", places=places, stills=stills, doubt=DOUBT)
+    assert F.move("town", "F001", "seen", n=5, places=places, stills=stills, doubt=DOUBT)["state"] == "seen"
+    F.move("town", "F001", "reopen", n=5, what="still there", places=places, stills=stills, doubt=DOUBT)
     F.add("town", 2, "b", places=places, stills=stills, **O)
-    F.move("town", "F002", "not-a-fault", "a real shrine", places=places, stills=stills)
+    F.move("town", "F002", "not-a-fault", "a real shrine", places=places, stills=stills, doubt=DOUBT)
     rows = F.read("town", places)
     assert [r["state"] for r in rows] == ["reopened", "not-a-fault"] and len(rows[0]["log"]) == 4
     assert "F001  reopened    missed" in F.table(rows)
@@ -76,7 +77,7 @@ def test_retakes_walk_order_and_rooms(env):
     places, stills = env
     for n in (1, 2, 3, 4):
         F.add("town", n, f"f{n}", places=places, stills=stills, **O)
-        F.move("town", f"F{n:03d}", "cured", "done", places=places, stills=stills)
+        F.move("town", f"F{n:03d}", "cured", "done", places=places, stills=stills, doubt=DOUBT)
     lines = F.retakes("town", places)
     assert [ln.split()[1] for ln in lines] == ["retake-town-F001", "retake-town-F003", "retake-town-F002",
                                               "retake-town-F004"]
@@ -97,8 +98,8 @@ def test_retakes_of_a_name_with_no_place_folder_is_refused_not_empty(env):
 def test_tally_by_session(env):
     places, stills = env
     F.add("town", 1, "a", places=places, stills=stills, **O)
-    F.move("town", "F001", "cured", "x", places=places, stills=stills)
-    F.move("town", "F001", "seen", n=5, places=places, stills=stills)
+    F.move("town", "F001", "cured", "x", places=places, stills=stills, doubt=DOUBT)
+    F.move("town", "F001", "seen", n=5, places=places, stills=stills, doubt=DOUBT)
     t = F.tally(places)
     assert "town: 1 rows; open 0, cured 0, seen 1" in t
     assert "walk 2026-12-03: open 1" in t and "walk 2026-12-04: seen 1" in t
@@ -110,7 +111,7 @@ def test_add_needs_an_origin(env):
         F.add("town", 1, "a", places=places, stills=stills)
     with pytest.raises(SystemExit):
         F.add("town", 1, "a", places=places, stills=stills, origin="guess", evidence="x")
-    r = F.add("town", 1, "a", places=places, stills=stills, origin="new-scope", evidence="ruling 2026-12-03")
+    r = F.add("town", 1, "a", places=places, stills=stills, origin="new-scope", evidence="ruling 2026-12-03", doubt=DOUBT)
     assert r["origin"]["kind"] == "new-scope"
     F.set_origin("town", "F001", "missed", "the earlier still shows it", places=places)
     assert F.read("town", places)[0]["origin"]["kind"] == "missed"
@@ -171,12 +172,12 @@ def test_void_walk_keeps_judgements_of_cures_in_the_build(env, monkeypatch):
     places, stills = env
     for i, n in enumerate((1, 3), 1):
         F.add("town", n, f"f{n}", places=places, stills=stills, **O)
-        F.move("town", f"F{i:03d}", "cured", "done", places=places, stills=stills)
+        F.move("town", f"F{i:03d}", "cured", "done", places=places, stills=stills, doubt=DOUBT)
     rows = F.read("town", places)
     rows[0]["log"][1]["at"], rows[1]["log"][1]["at"] = "2026-12-03T12:00:00Z", "2026-12-03T13:00:00Z"
     F.write("town", rows, places)
-    F.move("town", "F001", "seen", n=5, places=places, stills=stills)
-    F.move("town", "F002", "reopen", n=5, what="still", places=places, stills=stills)
+    F.move("town", "F001", "seen", n=5, places=places, stills=stills, doubt=DOUBT)
+    F.move("town", "F002", "reopen", n=5, what="still", places=places, stills=stills, doubt=DOUBT)
     F.add("town", 5, "new", places=places, stills=stills, **O)
     monkeypatch.setattr(F, "in_build", lambda sha, build, repo=None: sha == "early")
     out = F.void_walk("2026-12-04", "old plugin", build="b", places=places,
@@ -197,8 +198,8 @@ def test_churn_verdicts():
 def test_churn_counts_only_proven_walks(env):
     places, stills = env
     F.add("town", 1, "a", places=places, stills=stills, **O)
-    F.move("town", "F001", "cured", "x", places=places, stills=stills)
-    F.move("town", "F001", "seen", n=5, places=places, stills=stills)
+    F.move("town", "F001", "cured", "x", places=places, stills=stills, doubt=DOUBT)
+    F.move("town", "F001", "seen", n=5, places=places, stills=stills, doubt=DOUBT)
     rs = F.read("town", places)
     rs[0]["log"][1]["at"] = "2026-12-03T12:00:00Z"
     F.write("town", rs, places)
@@ -249,18 +250,18 @@ def test_a_still_with_a_wrong_or_missing_stamp_is_refused(env):
             F.add("town", n, "x", places=places, stills=stills, **O)
     assert F.read("town", places) == []
     F.add("town", 1, "a", places=places, stills=stills, **O)
-    F.move("town", "F001", "cured", "moved", places=places, stills=stills)
+    F.move("town", "F001", "cured", "moved", places=places, stills=stills, doubt=DOUBT)
     for n in (6, 7, 8):
         for to in ("seen", "reopen"):
             if (n, to) == (8, "reopen"):
                 continue
             with pytest.raises(SystemExit):
-                F.move("town", "F001", to, n=n, what="w", places=places, stills=stills)
+                F.move("town", "F001", to, n=n, what="w", places=places, stills=stills, doubt=DOUBT)
     assert F.read("town", places)[0]["state"] == "cured"
     # a failed cure seen on an older world file reopens its own row (no duplicate row for the same fault)
-    assert F.move("town", "F001", "reopen", n=8, what="w", places=places, stills=stills)["state"] == "reopened"
-    F.move("town", "F001", "cured", "again", places=places, stills=stills)
-    assert F.move("town", "F001", "seen", n=9, places=places, stills=stills)["state"] == "seen"   # a room needs no world hash
+    assert F.move("town", "F001", "reopen", n=8, what="w", places=places, stills=stills, doubt=DOUBT)["state"] == "reopened"
+    F.move("town", "F001", "cured", "again", places=places, stills=stills, doubt=DOUBT)
+    assert F.move("town", "F001", "seen", n=9, places=places, stills=stills, doubt=DOUBT)["state"] == "seen"   # a room needs no world hash
 
 
 def test_the_bench_plugin_counts_only_for_its_own_place(env, tmp_path):
@@ -299,24 +300,24 @@ def test_a_row_keeps_every_stand_it_was_judged_from(env):
     with pytest.raises(SystemExit):   # an extra stand of another build is refused like the first
         _still(stills, 6, "old", [0.0, 0.0, 10.0], stamp={"plugin": "0" * 64, "world": "0" * 64})
         F.add("town", 2, "b", places=places, stills=stills, also=[6], **O)
-    F.move("town", "F001", "cured", "moved it", places=places, stills=stills)
+    F.move("town", "F001", "cured", "moved it", places=places, stills=stills, doubt=DOUBT)
     lines = F.retakes("town", places)
     assert sorted(ln.split()[1] for ln in lines if "retake-" in ln) == ["retake-town-F001", "retake-town-F001-b", "retake-town-F001-c"]
-    ev = F.move("town", "F001", "seen", n=5, also=[3], places=places, stills=stills)["log"][-1]
+    ev = F.move("town", "F001", "seen", n=5, also=[3], places=places, stills=stills, doubt=DOUBT)["log"][-1]
     assert ev["also"][0]["still"] == 3
 
 
 def test_a_ruling_reopens_a_row_with_no_still_and_seen_still_needs_one(env):
     places, stills = env
     F.add("town", 1, "a", places=places, stills=stills, **O)
-    F.move("town", "F001", "not-a-fault", "a real shrine", places=places, stills=stills)
+    F.move("town", "F001", "not-a-fault", "a real shrine", places=places, stills=stills, doubt=DOUBT)
     origin = F.read("town", places)[0]["origin"]
     r = F.reopen_by_ruling("town", "F001", "the owner saw it (2026-12-04)", places=places)
     assert r["state"] == "open" and r["origin"] == origin and r["log"][-1]["note"].startswith("the owner")
     with pytest.raises(SystemExit):
         F.reopen_by_ruling("town", "F001", " ", places=places)
     with pytest.raises(SystemExit):
-        F.move("town", "F001", "seen", places=places, stills=stills)   # a seen still is still needed
+        F.move("town", "F001", "seen", places=places, stills=stills, doubt=DOUBT)   # a seen still is still needed
 
 
 def test_a_still_of_an_earlier_build_stands_while_the_place_is_unchanged(env, tmp_path, monkeypatch):
@@ -335,10 +336,10 @@ def test_a_still_of_an_earlier_build_stands_while_the_place_is_unchanged(env, tm
     # still of a later build (a re-check, unlike a fault, is refused on the old build)
     r = F.add("town", 9, "b", places=places, stills=stills, **O)
     assert r["walked_on"] == {"commit": "abc1234", "plugin": H(old)}
-    F.move("town", r["id"], "cured", "cured it", places=places, stills=stills)
+    F.move("town", r["id"], "cured", "cured it", places=places, stills=stills, doubt=DOUBT)
     with pytest.raises(SystemExit, match="changed near it since"):
-        F.move("town", r["id"], "seen", n=9, places=places, stills=stills)
-    assert F.move("town", r["id"], "seen", n=1, places=places, stills=stills)["state"] == "seen"
+        F.move("town", r["id"], "seen", n=9, places=places, stills=stills, doubt=DOUBT)
+    assert F.move("town", r["id"], "seen", n=1, places=places, stills=stills, doubt=DOUBT)["state"] == "seen"
     _still(stills, 10, "unknown", [0.0, 0.0, 10.0], stamp={"plugin": H(b"no bench made this"), "world": H(WORLD)})
     with pytest.raises(SystemExit, match="no bench build"):
         F.add("town", 10, "c", places=places, stills=stills, **O)
@@ -387,7 +388,7 @@ def test_more_stands_for_a_row_and_open_rows_are_retaken(env):
     places, stills = env
     F.add("town", 1, "a crate twice", places=places, stills=stills, **O)         # open: retaken too
     F.add("town", 2, "ruled fine", places=places, stills=stills, **O)
-    F.move("town", "F002", "not-a-fault", "the tent's own poles", places=places, stills=stills)
+    F.move("town", "F002", "not-a-fault", "the tent's own poles", places=places, stills=stills, doubt=DOUBT)
     with pytest.raises(SystemExit):
         F.more("town", "F001", [], places=places)
     F.more("town", "F001", ["200,0@270,5", "0,200@180,5,18"], places=places, ground=lambda x, y: 7.0)
@@ -486,14 +487,14 @@ def test_a_seen_still_counts_when_the_build_it_was_taken_on_holds_the_cure(env, 
     monkeypatch.setattr(F, "DEPLOYS", led)
     monkeypatch.setattr(F, "stands", lambda c, p, s, repo=None: False)   # the place's files moved since, elsewhere
     r = F.add("town", 1, "a fault", places=places, stills=stills, **O)
-    F.move("town", r["id"], "cured", "cured it", places=places, stills=stills, cure="curecommit")
+    F.move("town", r["id"], "cured", "cured it", places=places, stills=stills, cure="curecommit", doubt=DOUBT)
     assert F.read("town", places)[0]["log"][-1]["cure"] == "curecommit"
     _still(stills, 11, "after", [0.0, 0.0, 10.0], stamp={"plugin": H(old), "world": H(WORLD)})
     monkeypatch.setattr(F, "holds", lambda commit, cure, repo=None: False)
     with pytest.raises(SystemExit, match="newer fix"):   # the machine's build lacks the cure: it waits for the next update
-        F.move("town", r["id"], "seen", n=11, places=places, stills=stills)
+        F.move("town", r["id"], "seen", n=11, places=places, stills=stills, doubt=DOUBT)
     monkeypatch.setattr(F, "holds", lambda commit, cure, repo=None: (commit, cure) == ("deploycommit", "curecommit"))
-    got = F.move("town", r["id"], "seen", n=11, places=places, stills=stills)
+    got = F.move("town", r["id"], "seen", n=11, places=places, stills=stills, doubt=DOUBT)
     assert got["state"] == "seen" and got["log"][-1]["built_from"] == "deploycommit"
 
 
@@ -505,10 +506,10 @@ def test_a_seen_still_counts_by_the_proof_plugin_it_stamps(env, tmp_path, monkey
     monkeypatch.setenv("ARGONIA_PROOF_KEPT", str(kept))
     monkeypatch.setattr(F, "stands", lambda c, p, s, repo=None: False)
     r = F.add("town", 1, "a builder fault", places=places, stills=stills, **O)
-    F.move("town", r["id"], "cured", "the builder's cure, commit curecommit", places=places, stills=stills, cure="curecommit")
+    F.move("town", r["id"], "cured", "the builder's cure, commit curecommit", places=places, stills=stills, cure="curecommit", doubt=DOUBT)
     _still(stills, 12, "proof", [0.0, 0.0, 10.0], stamp={"plugin": H(b"another"), "world": H(WORLD), "proof": H(b"proof")})
     monkeypatch.setattr(F, "holds", lambda commit, cure, repo=None: commit == "proofcommit")
-    assert F.move("town", r["id"], "seen", n=12, places=places, stills=stills)["log"][-1]["built_from"] == "proofcommit"
+    assert F.move("town", r["id"], "seen", n=12, places=places, stills=stills, doubt=DOUBT)["log"][-1]["built_from"] == "proofcommit"
 
 
 def test_the_cure_is_read_from_a_cured_rows_note_where_it_names_a_commit():
@@ -552,8 +553,8 @@ def test_teach_closes_a_seen_quest_fault(env, tmp_path):
     rows = F.read("town", places)
     rows[0]["quest"] = "MN05"
     F.write("town", rows, places)
-    F.move("town", "F001", "cured", "condition dropped", places=places, stills=stills)
-    F.move("town", "F001", "seen", n=5, places=places, stills=stills)
+    F.move("town", "F001", "cured", "condition dropped", places=places, stills=stills, doubt=DOUBT)
+    F.move("town", "F001", "seen", n=5, places=places, stills=stills, doubt=DOUBT)
     assert [r["id"] for _, r in F.untaught(places)] == ["F001"]
     with pytest.raises(SystemExit):
         F.teach("town", "F001", "skill/SKILL.md", places=places, repo=repo)   # a check, a block or why none
@@ -587,10 +588,10 @@ def test_a_block_forced_past_is_recorded_and_never_seen_through_a_forcing(env):
     places, stills = env
     r = F.add("town", 1, "the hall door will not open", places=places, stills=stills, forced="unlock", **O)
     assert r["forced"] == "unlock"
-    F.move("town", "F001", "cured", "the door's lock fixed", places=places, stills=stills)
+    F.move("town", "F001", "cured", "the door's lock fixed", places=places, stills=stills, doubt=DOUBT)
     with pytest.raises(SystemExit):
-        F.move("town", "F001", "seen", n=5, places=places, stills=stills, forced="unlock")
-    assert F.move("town", "F001", "seen", n=5, places=places, stills=stills)["state"] == "seen"
+        F.move("town", "F001", "seen", n=5, places=places, stills=stills, forced="unlock", doubt=DOUBT)
+    assert F.move("town", "F001", "seen", n=5, places=places, stills=stills, doubt=DOUBT)["state"] == "seen"
 
 
 def test_a_log_entry_with_no_state_is_refused_and_a_note_goes_in_the_row(env):
@@ -617,8 +618,8 @@ def test_a_planned_stand_in_a_room_keeps_its_cell_and_the_walkers_stand_is_what_
     assert r["spot"]["cell"] == "ANP_StewPot 1B0153FE" and r["spot"]["worldspace"] == ""
     assert "-Console 'coc ANP_StewPot' -Cmd 'pos=5.0,6.0,167.0" in F.retakes("town", places)[0]
     F.add("town", 1, "a disc on its rim", places=places, stills=stills, **O)
-    F.move("town", "F002", "cured", "done", places=places, stills=stills)
-    row = F.move("town", "F002", "reopen", None, 3, "still on its rim", places=places, stills=stills)   # judged from 3
+    F.move("town", "F002", "cured", "done", places=places, stills=stills, doubt=DOUBT)
+    row = F.move("town", "F002", "reopen", None, 3, "still on its rim", places=places, stills=stills, doubt=DOUBT)   # judged from 3
     assert row["spot"]["pos"] == [0.0, 0.0, 10.0] and row["log"][-1]["spot"]["pos"] == [100.0, 0.0, 10.0]
     assert "pos=100.0,0.0,170.0" in [ln for ln in F.retakes("town", places) if "F002" in ln][0]   # starts there next
 
@@ -696,17 +697,17 @@ def test_a_look_waiting_for_its_walk_is_seen(env):
     places, stills = env
     F.add("town", None, "read the hatch in the game", places=places, stills=stills, origin="new-scope",
           evidence="the hatch made")
-    assert F.move("town", "F001", "seen", n=1, places=places, stills=stills)["state"] == "seen"
+    assert F.move("town", "F001", "seen", n=1, places=places, stills=stills, doubt=DOUBT)["state"] == "seen"
 
 
 def test_a_reopening_is_withdrawn_by_a_seen_of_the_same_session_and_never_by_another(env):
     places, stills = env
     F.add("town", 1, "a fault", places=places, stills=stills, **O)
-    F.move("town", "F001", "cured", "cured it", places=places, stills=stills)
-    F.move("town", "F001", "reopen", None, 3, "seen from outside the room", places=places, stills=stills)
+    F.move("town", "F001", "cured", "cured it", places=places, stills=stills, doubt=DOUBT)
+    F.move("town", "F001", "reopen", None, 3, "seen from outside the room", places=places, stills=stills, doubt=DOUBT)
     with pytest.raises(SystemExit, match="only a cured row"):              # another session's still
-        F.move("town", "F001", "seen", n=5, places=places, stills=stills)
-    assert F.move("town", "F001", "seen", n=1, places=places, stills=stills)["state"] == "seen"
+        F.move("town", "F001", "seen", n=5, places=places, stills=stills, doubt=DOUBT)
+    assert F.move("town", "F001", "seen", n=1, places=places, stills=stills, doubt=DOUBT)["state"] == "seen"
 
 
 def test_a_row_found_in_the_records_has_no_spot_and_every_reader_takes_it(env):
@@ -746,3 +747,27 @@ def test_a_missing_topic_or_barter_needs_the_whole_list_read(env, tmp_path):
     r = F.add("town", 1, "Meshu-Ka has no barter option", places=places, stills=stills, topics=rec["record"], **O)
     assert r["topics"] == rec["record"]
     assert F.add("town", 3, "a disc on its rim", places=places, stills=stills, **O)["id"] == "F002"
+
+
+def test_a_verdict_carries_the_walkers_doubt_and_trials_hold_their_predictions(env):
+    """2026-12-10, the owner: every fault or 'good and done' first asks whether the look could be wrong and checks it;
+    a sure fault gets trials of its cause, each with its prediction, until a cause is proven or no new idea is left."""
+    places, stills = env
+    for d in (None, "", "none", "looked"):
+        with pytest.raises(SystemExit, match="doubt"):
+            F.add("town", 1, "a disc on its rim", places=places, stills=stills, origin="missed", evidence="x", doubt=d)
+    r = F.add("town", 1, "a disc on its rim", places=places, stills=stills, **O)
+    assert r["doubt"] == DOUBT
+    kw = dict(what="barter asked", on="Meshu-Ka", toggles="tgm on, tdetect off", predict="barter shown",
+              result="no barter", still="13778", places=places)
+    n, say = F.trial("town", r["id"], **kw)
+    assert n == 1 and "trials open" in say
+    with pytest.raises(SystemExit):
+        F.trial("town", r["id"], **{**kw, "predict": ""})          # a trial without its prediction
+    with pytest.raises(SystemExit):
+        F.trial("town", r["id"], **{**kw, "result": "the stall cannot be reached"})
+    assert F.trial("town", r["id"], **{**kw, "on": "a vanilla trader", "result": "barter shown"})[0] == 2
+    with pytest.raises(SystemExit):
+        F.trials_close("town", r["id"], "proven", "the vendor faction", proven_by=1, opposite=1, places=places)
+    line = F.trials_close("town", r["id"], "proven", "the vendor faction", proven_by=1, opposite=2, places=places)
+    assert "proven by trial 1" in line and "Closed" in F.trials_path("town", r["id"], places).read_text()

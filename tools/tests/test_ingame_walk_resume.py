@@ -29,7 +29,7 @@ def world(tmp_path, monkeypatch):
             return [{"id": k, "state": "cured", "log": [{"state": "cured"}] + v} for k, v in json.loads(led.read_text()).items()]
 
         @staticmethod
-        def move(place, fid, to, note, still, what, also=None):
+        def move(place, fid, to, note, still, what, also=None, doubt=None):
             d = json.loads(led.read_text())
             d[fid].append({"state": "seen" if to == "seen" else "reopened", "still": int(still),
                            **({"what": what} if to == "reopen" else {})})
@@ -47,6 +47,8 @@ def world(tmp_path, monkeypatch):
         monkeypatch.setattr(F, k, getattr(FakeFaults, k))
     monkeypatch.setattr(F, "STILLS", FakeFaults.STILLS)
     ws = []
+    judge = L.judge   # every verdict here carries the walker's doubt worked through (place-walk, "Before a verdict")
+    monkeypatch.setattr(L, "judge", lambda *a, **k: judge(*a, **{"doubt": "two more angles and nearer: the same", **k}))
     monkeypatch.setattr(L, "ledger_run", None, raising=False)
     monkeypatch.setattr(L, "film_event", lambda ev: None)
     monkeypatch.setattr(L, "film_sync", lambda: None)
@@ -185,7 +187,7 @@ def test_the_film_s_closed_pieces_are_copied_off_as_they_close_and_joined_by_the
                     "-c:v", "libx264", "-g", "15", "-f", "segment", "-segment_time", "2", "-reset_timestamps", "1",
                     str(seg / "s1_%04d.mkv")], check=True)
     raw = W.assemble(tmp_path / "s1")
-    assert len(list(seg.glob("*.mkv"))) == 3 and abs(W.probe_secs(raw) - 6.0) < 0.5
+    assert abs(W.probe_secs(raw) - 6.0) < 0.5 and not seg.exists()   # the pieces go once raw.mkv holds them
 
 
 def test_a_save_is_made_at_each_place_arrival_and_quest_stage_and_offered_on_resume(world, monkeypatch):
@@ -232,3 +234,12 @@ def test_a_card_blocked_by_another_is_said_so_and_judged_once_unblocked(world):
     assert s["state"] == "not judgeable" and s["blocked_by"] == "fault:town:F001"
     L.judge("item:118.9", "seen", "5")
     assert R.step_of(R.read(), "item:118.9")["state"] == "seen"
+
+
+def test_a_verdict_without_the_walkers_doubt_is_refused(world):
+    """2026-12-10, the owner: before a fault or a 'good and done', ask whether the look could be wrong and check."""
+    L.session()
+    with pytest.raises(SystemExit, match="doubt"):
+        L.judge("fault:town:F001", "seen", "1", doubt="")
+    with pytest.raises(SystemExit, match="doubt"):
+        L.judge("fault:town:F001", "seen", "1", doubt="none")

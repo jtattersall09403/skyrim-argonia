@@ -41,7 +41,8 @@ def cure_commits(base: str, cwd: Path) -> list[dict]:
         get = lambda k: next((m.group(1).strip() for m in re.finditer(rf"^\s*{k}:\s*(.+)$", body, re.M)), None)   # noqa: E731
         cards = [c for m in re.finditer(r"^\s*Cures:\s*(.+)$", body, re.M) for c in CARD.findall(m.group(1))]
         if cards:
-            rows.append({"sha": sha, "cards": cards, "guard": get("Guard"), "skill": get("Skill"), "came_from": get("Came-from")})
+            rows.append({"sha": sha, "cards": cards, "guard": get("Guard"), "skill": get("Skill"), "came_from": get("Came-from"),
+                         "trials": get("Trials")})
     return rows
 
 
@@ -81,6 +82,13 @@ def guard_faults(base: str, cwd: Path) -> list[str]:
         if not r["guard"] or (r["guard"].lower().startswith("none") and not re.match(r"none\s+[-\u2013\u2014]\s+\S", r["guard"], re.I)):
             bad.append(f"{short} cures {', '.join(r['cards'])}: add `Guard: <what in a tool now stops or catches a "
                        "repeat, and its test's name>` or `Guard: none - <why>`")
+        # a walked fault whose cause was tried in the game is cured from its trials file, named in the commit
+        for c in r["cards"]:
+            m = re.fullmatch(r"fault:([a-z0-9-]+):(F\d+)", c)
+            tf = f"newworld/places/{m.group(1)}/walk-trials-{m.group(2)}.md" if m else ""
+            if tf and (cwd / tf).exists() and tf not in (r.get("trials") or ""):
+                bad.append(f"{short} cures {c}: its cause was tried in the game; start the cure from {tf} and name it "
+                           f"in the commit (`Trials: {tf}`)")
         sk = r["skill"] or ""
         reds = [c for c in r["cards"] if c.startswith("red-")]
         if not sk or (sk.lower().startswith("none") and not re.match(r"none\s+[-\u2013\u2014]\s+\S", sk, re.I)):

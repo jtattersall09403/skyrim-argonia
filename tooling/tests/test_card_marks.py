@@ -156,3 +156,15 @@ def test_a_walk_row_added_with_the_work_it_checks_is_born_fixed_at_the_landing(t
     assert rows["F077"]["look"] and "born with its fix" in rows["F077"]["note"]
     assert not rows["F078"].get("look") and not rows["F079"].get("look") and not rows["F039"].get("look")
     assert CM.mark("origin/main", r) == []   # once
+
+
+def test_a_cure_of_a_fault_with_trials_names_its_trials_file(tmp_path):
+    """2026-12-10, the owner: the walk runs trials of a fault's cause in the game so the next cure is the right one."""
+    r = repo(tmp_path)
+    (r / "newworld/places/helstrom/walk-trials-F039.md").write_text("| 1 | ... |\n")
+    sh(r, f"git add -A && {G} commit -q -m 'trials' && {G} commit -q --allow-empty -m 'the frame' "
+          "-m 'Cures: fault:helstrom:F039' -m 'Guard: none - a one-off' -m 'Skill: none - nothing to teach'")
+    assert any("Trials: newworld/places/helstrom/walk-trials-F039.md" in b for b in CM.check("origin/main", r))
+    sh(r, f"{G} commit -q --amend --allow-empty -m 'the frame' -m 'Cures: fault:helstrom:F039' -m 'Guard: none - a one-off' "
+          "-m 'Skill: none - nothing to teach' -m 'Trials: newworld/places/helstrom/walk-trials-F039.md'")
+    assert CM.check("origin/main", r) == []
