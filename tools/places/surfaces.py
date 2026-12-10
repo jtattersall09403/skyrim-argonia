@@ -13,6 +13,7 @@ by the piece's own matrix (scale and every rotation)."""
 from __future__ import annotations
 
 import math
+import functools
 import re
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -45,7 +46,6 @@ def _structural(p: dict) -> bool:
 def _shapes(p: dict, cat: dict):
     """(diffuse, world triangles (n,3,3)) per shape of a piece, or nothing when its mesh is not held."""
     from tools.places import assets
-    from tools.places.assets import glb
     b = cat.get(p.get("base") or "") or {}
     # the base's own swap of the model's textures (a "Beige" partition draws its panels in the glaze) is read by
     # its key always, as the studio draws it
@@ -54,8 +54,16 @@ def _shapes(p: dict, cat: dict):
     if not path or not Path(path).exists():
         return
     diff = {m["shape"]: m.get("diffuse") or "" for m in meta.get("materials") or []}
-    j, buf = glb.read(Path(path).read_bytes())
+    j, buf = _glb(str(path), Path(path).stat().st_mtime_ns)
     yield from _posed(j, buf, np.array(p["m"], float), diff)
+
+
+@functools.lru_cache(maxsize=512)
+def _glb(path: str, mtime_ns: int) -> tuple:
+    """A model's glb read once a run (the glazes' rule read each piece's model again: 50,137 reads on Helstrom); a
+    run does not change the model cache it reads."""
+    from tools.places.assets import glb
+    return glb.read(Path(path).read_bytes())
 
 
 def _posed(j: dict, buf: bytes, M: np.ndarray, diff: dict):

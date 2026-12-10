@@ -1198,10 +1198,12 @@ class _LazyFiles(dict):
         return copy.deepcopy(dict(self), memo)
 
 
-def load_place(root: Path, sources: Path | None = None) -> dict:
-    """The place files, with the place's people and stock sources when they exist."""
+def load_place(root: Path, sources: Path | None = None, share: bool = False) -> dict:
+    """The place files, with the place's people and stock sources when they exist. `share`: a reader that changes
+    nothing it is given (a scene: it copies the rows it works on) takes the run's one read of the files as it is,
+    never a copy of it (a Helstrom draft check built 150 scenes, each a 1.4 s copy of the whole place)."""
     if PEOPLE_LAZY:
-        return _load_lazy(Path(root), sources)
+        return _load_lazy(Path(root), sources, share)
     return _load_all(Path(root), sources)
 
 
@@ -1221,11 +1223,11 @@ def _stamp(root: Path) -> tuple:
     return tuple(out)
 
 
-def _load_lazy(root: Path, sources: Path | None) -> dict:
+def _load_lazy(root: Path, sources: Path | None, share: bool = False) -> dict:
     stamp = _stamp(root)
     kept = _LAZY_BASE.get(str(root))
     if kept and kept[0] == stamp:   # the same files read again in this run (a scene a door): a copy of the first read
-        base = copy.deepcopy(kept[1])
+        base = kept[1] if share else copy.deepcopy(kept[1])
         srcs = source_paths(root, base, sources)
         return _lazy_rows(root, base, srcs)
     files = {"place": json.loads((root / "place.json").read_text()) if (root / "place.json").exists() else {},

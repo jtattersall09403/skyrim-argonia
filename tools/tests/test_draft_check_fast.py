@@ -39,3 +39,28 @@ def test_check_my_place_passes_a_scoped_run_through():
     from pathlib import Path
     s = (Path(__file__).resolve().parents[2] / "tooling/check_my_place.sh").read_text()
     assert 'draft check "$1" --only' in s
+
+
+def test_a_read_only_run_parses_each_bundle_once_and_scenes_share_the_place_read(tmp_path, monkeypatch):
+    """2026-12-10: a Helstrom draft check parsed bundles 1,397 times and deep-copied the whole place for each of 150
+    scenes (235 s uncached; 143 s after, the same findings)."""
+    from tools.places import edits
+    from tools.places.draft import check as Ck, io
+    calls = []
+    monkeypatch.setattr(io, "_load", lambda bdir: calls.append(bdir) or object())
+    b = tmp_path / "b"
+    b.mkdir()
+    (b / "bundle.json").write_text("{}")
+    assert Ck._read_only(lambda: [io.load("b", tmp_path), io.load("b", tmp_path)])[0] is not None
+    assert len(calls) == 1 and not io.READ_ONLY and not io._LOADED          # once in the run, cleared after it
+    io.load("b", tmp_path); io.load("b", tmp_path)
+    assert len(calls) == 3                                                   # outside a read-only run: every time
+    p = tmp_path / "pl"
+    (p / "spaces/exterior").mkdir(parents=True)
+    (p / "place.json").write_text('{"source_id": "s"}')
+    (p / "spaces/exterior/refs.jsonl").write_text('{"id": "a", "pos": [0, 0, 0]}\n')
+    monkeypatch.setattr(edits, "PEOPLE_LAZY", True)
+    first = edits.load_place(p)
+    shared = edits.load_place(p, share=True)
+    again = edits.load_place(p, share=True)
+    assert shared["spaces"] is again["spaces"] and first["spaces"] is not shared["spaces"]

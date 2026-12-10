@@ -197,12 +197,13 @@ class Scene:
                  state: str | None = None):
         self.place_id, self.space = place_id, space
         out = data_out()
-        self.files = edits.load_place(places / place_id)
-        if ops:
-            self.files = edits.apply(self.files, ops, edits.bundle_source(out / "bundles"))
         # a quest state (states.jsonl): the refs it switches off are not in the scene, as the game shows it then
         from tools.places import states as quest_states
         st = quest_states.find(quest_states.load(places / place_id), state) if (places / place_id / "states.jsonl").exists() else None
+        # the run's one read of the files, shared, when nothing here changes them (the scene copies the rows it uses)
+        self.files = edits.load_place(places / place_id, share=not ops and st is None)
+        if ops:
+            self.files = edits.apply(self.files, ops, edits.bundle_source(out / "bundles"))
         if st is not None:
             named = quest_states.named_parents(quest_states.load(places / place_id))
             for sp in self.files["spaces"].values():

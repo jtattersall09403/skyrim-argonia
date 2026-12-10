@@ -908,13 +908,23 @@ def unsettled(ctx: dict, pdir: Path) -> list[str]:
 def phases(place_id: str, no_build: bool = False, fast=None, built=None) -> tuple[list[str], str]:
     """The draft check in two phases: first everything that needs no build (the place files, the source and ground
     bundles: ledger, promises, plan, seats, lights, sap, paths, people, round trip), in seconds; the build and its
-    checks (minutes) only when the first phase is clean. Returns the faults and the phase they came from."""
-    fast = fast or (lambda p: check(p) + round_trip(p))
+    checks (minutes) only when the first phase is clean. Returns the faults and the phase they came from. The first
+    phase changes no bundle: each is parsed once for the run (io.READ_ONLY)."""
+    fast = fast or (lambda p: _read_only(lambda: check(p) + round_trip(p)))
     built = built or build_check
     bad = fast(place_id)
     if bad or no_build:
         return bad, "fast"
     return built(place_id), "build"
+
+
+def _read_only(fn):
+    io.READ_ONLY = True
+    try:
+        return fn()
+    finally:
+        io.READ_ONLY = False
+        io._LOADED.clear()
 
 
 SCOPES = ("seat", "life", "doors", "glaze", "floating")   # `draft check <place> --only a,b`: each in seconds

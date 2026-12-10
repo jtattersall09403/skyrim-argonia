@@ -53,10 +53,23 @@ class Bundle:
         return hashlib.sha256(blob.encode()).hexdigest()[:16]
 
 
+READ_ONLY = False   # set by a reader that changes no bundle it loads (the draft check): one parse a bundle a run
+_LOADED: dict = {}
+
+
 def load(bundle_id: str, root: Path = BUNDLES) -> Bundle:
     bdir = root / bundle_id
     if not (bdir / "bundle.json").exists():
         raise FileNotFoundError(f"bundle {bundle_id} not found under {root}")
+    if READ_ONLY:   # the same bundle asked again in a read-only run: its first load (a Helstrom check asked 1,397 times)
+        key = (str(bdir), (bdir / "bundle.json").stat().st_mtime_ns)
+        if key not in _LOADED:
+            _LOADED[key] = _load(bdir)
+        return _LOADED[key]
+    return _load(bdir)
+
+
+def _load(bdir: Path) -> Bundle:
     parsed = _parsed(bdir)
     meta, bases, npcs, spaces = parsed
     b = Bundle(bdir, meta, bases, npcs)

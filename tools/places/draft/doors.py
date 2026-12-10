@@ -935,11 +935,19 @@ def _built_index_build(bundles: Path | None = None) -> dict:
     return ix
 
 
+_SRC_BUNDLE: dict = {}
+
+
 def _source_space(bid: str, space: str, bundles: Path | None):
     from tools.places.draft import io
     key = (bid, space)
     if key not in _SRC:
-        b = io.load(bid, bundles or io.BUNDLES)
+        # one parse of a bundle for all its spaces (a Helstrom check asked 4,794 times, each space's parse the whole
+        # bundle again)
+        bk = (bid, str(bundles or io.BUNDLES))
+        if bk not in _SRC_BUNDLE:
+            _SRC_BUNDLE[bk] = io.load(bid, bundles or io.BUNDLES)
+        b = _SRC_BUNDLE[bk]
         refs = b.spaces[space].refs if space in b.spaces else []
         g = None
         if space == "exterior":
@@ -2547,6 +2555,7 @@ def cache_verify(bundles: Path | None = None) -> list[str]:
                               ("doors-built-index", _built_index_build, _built_index)):
         _PAIRS.clear()
         _SRC.clear()
+        _SRC_BUNDLE.clear()
         if build(bundles) != kept(bundles):
             bad.append(f"doors cache: {name} differs from a fresh reading of the bundles: its kept results dropped")
             shutil.rmtree(rowcache.root() / name, ignore_errors=True)
