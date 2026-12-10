@@ -19,6 +19,8 @@ import numpy as np
 from tools.newworld.ecology import grass as G, place as P, thicken as T
 
 UNHIDE_M = 500.0         # how far an animal may move to open ground, the nearest first, within its own region
+COUNTRY_MIN = 5         # a place's country is judged for a kind it holds at least this many of
+OPEN_MIN = 0.05         # and whose cells hold this share of ground open to the kind's height
 HIDDEN_MAX = 0.5         # a region's small kind fails when more than this share of it stands in grass taller than it
 
 
@@ -57,7 +59,7 @@ def unhide(shards: dict, actors: dict, out: Path, log=print) -> Counter:
     row_of = {(reg, r["kind"]): r for reg, rs in rows.items() for r in rs}
     region_of = {(c["x"], c["y"]): c["region_id"] for c in P.jsonl("cell")}
     clear_pts, carried, by_place = P.place_clear(out)
-    held = set().union(*by_place.values()) if by_place else set()
+    place_of = {c: name for name, cs in by_place.items() for c in cs}
     walked = T.walked_roads(out)          # the roads round built places stay at the country rule's ceiling
     reach_w, spots = P.promises()        # a kind the walk promises at a travel spot stays within reach of it
     land = P.landings(out)
@@ -115,9 +117,6 @@ def unhide(shards: dict, actors: dict, out: Path, log=print) -> Counter:
             if o is None or G.at(np.array([o["x"]]), np.array([o["y"]]))[0] < high[o["kind"]]:
                 keep.append(ln)
                 continue
-            if tuple(o["cell"]) in held:     # a built place's country keeps the approach's count (its own check)
-                keep.append(ln)
-                continue
             if any(o["kind"] in k and math.hypot(o["x"] - xy[0], o["y"] - xy[1]) <= reach_w for xy, k in promised):
                 keep.append(ln)          # the walk's promise at a travel spot: it stays where the owner was told
                 continue
@@ -129,9 +128,12 @@ def unhide(shards: dict, actors: dict, out: Path, log=print) -> Counter:
                           key=lambda c: (c != tuple(o["cell"]), math.hypot((c[0] + .5) * 4096 - o["x"], (c[1] + .5) * 4096 - o["y"])))
             for c in near if r else []:
                 b = judge.band(c)
-                if c in carried or c in held or (c in walked and tuple(o["cell"]) not in walked) \
+                own = c == tuple(o["cell"])
+                home_place = place_of.get(tuple(o["cell"]))   # in a place's country it moves only within that country,
+                # so the place's country count stands; on the roads the country rule judges, only among them
+                if c in carried or place_of.get(c) != home_place or (c in walked and tuple(o["cell"]) not in walked) \
                         or region_of.get((c[0] // 2, c[1] // 2)) != o.get("region") \
-                        or not b or every[c] >= P.CAP[b]:
+                        or not b or (every[c] >= P.CAP[b] and not own):
                     continue
                 got_v = view(c)
                 if got_v is None:
@@ -165,8 +167,11 @@ def unhide(shards: dict, actors: dict, out: Path, log=print) -> Counter:
 
 
 def faults(shards_dir: Path, actors: dict) -> list[str]:
-    """Each region's small calm kind of which more than HIDDEN_MAX stands in grass taller than itself (the check)."""
+    """Each region's small calm kind, and each built place's country's, of which more than HIDDEN_MAX stands in grass
+    taller than itself (the check)."""
     high = stands()
+    _, _, by_place = P.place_clear(Path(shards_dir).parent)
+    country = {c: f"{name}'s country" for name, cs in by_place.items() for c in cs}   # where a walker arrives
     seen, hid = Counter(), Counter()
     for f in sorted(Path(shards_dir).glob("cy*.jsonl")):
         pts = defaultdict(list)
@@ -175,14 +180,27 @@ def faults(shards_dir: Path, actors: dict) -> list[str]:
                 o = json.loads(ln)
                 if o.get("kind") in high and not actors.get(o.get("actor"), {}).get("hostile"):
                     pts[(o["region"], o["kind"])].append((o["x"], o["y"]))
+                    if tuple(o["cell"]) in country:
+                        pts[(country[tuple(o["cell"])], o["kind"])].append((o["x"], o["y"]))
         for key, xy in pts.items():
             a = np.array(xy)
             h = G.at(a[:, 0], a[:, 1]) >= high[key[1]]
             seen[key] += len(a)
             hid[key] += int(h.sum())
+    def judged(key) -> bool:
+        """A region's kind always; a place's country's when it holds COUNTRY_MIN of the kind and its cells hold
+        OPEN_MIN of open ground for the kind's height (a country of tall grass all through has nowhere to show it)."""
+        name, k = key
+        if not name.endswith("'s country"):
+            return True
+        if seen[key] < COUNTRY_MIN:
+            return False
+        cs = [c for c, n in country.items() if n == name]
+        g = np.concatenate([x.ravel() for x in (G.cell(*c) for c in cs) if x is not None]) if cs else np.zeros(0)
+        return bool(len(g)) and float((g < high[k]).mean()) >= OPEN_MIN
     return [f"{reg}: {hid[(reg, k)]} of {seen[(reg, k)]} {k} stand in grass taller than themselves "
             f"(over {HIDDEN_MAX:.0%}: a walker cannot see them)" for reg, k in sorted(seen)
-            if hid[(reg, k)] > HIDDEN_MAX * seen[(reg, k)]]
+            if hid[(reg, k)] > HIDDEN_MAX * seen[(reg, k)] and judged((reg, k))]
 
 
 def tally(shards_dir: Path) -> dict:

@@ -338,9 +338,11 @@ A small calm animal stands where a walker's eye reaches it (owner, 2026-12-10: "
 On 2026-12-10, 1,607 of the 1,716 small calm animals (marsh turtles, hist frogs, swamp rats, marsh birds, otters)
 stood in grass taller than themselves, so a walker passed them unseen.
 
-- **A small kind's height** is its smallest record's standing height, measured from its mesh times its scale, in its
-  bindings row (`stands`): the young marsh turtle 58 units (its author's scale 0.20 on a 291-unit mesh, kept), the
-  swamp rat 29, the green hist frog 12, the kingfisher 14, the otter 32.
+- **Every calm walking kind's height** is its smallest record's standing height, in its bindings row (`stands`):
+  measured from the mesh times the scale where read so (the young marsh turtle 58 units, its author's scale 0.20 on a
+  291-unit mesh, kept; the swamp rat 29; the green hist frog 12; the kingfisher 14; the otter 32), else the record's
+  bounds top times its scale (the young spike-ox 78, the frog-toad 20). A kind taller than the grass where it stands
+  needs no move.
 - **The grass at a sample** is the median blade the engine grows on its painted ground: each painted material's
   grasses, weighted by opacity and density, each blade between its mesh's top and that times one plus its height
   range (`newworld/sources/ecology/grass_heights.json`, measured from the meshes; `tools/newworld/ecology/grass.py`).
@@ -354,8 +356,11 @@ stood in grass taller than themselves, so a walker passed them unseen.
   under that cell's cap and clear of hostiles; on the roads the country rule judges it moves only among them, so
   their life stays as many; one in a built place's country stays; and a kind the walk promises at a travel spot
   stays within the promise's reach; one with none near stays.
-- **The check** (`seen.faults`, run by the patch stage's check) fails a region's small kind of which more than half
-  stands in grass taller than itself.
+- **The check** (`seen.faults`, run by the patch stage's check) fails a region's calm kind, and each built place's
+  country's (where a walker arrives), of which more than half stands in grass taller than itself. In a place's
+  country `unhide` moves a hidden animal only within that country, so the place's country count stands. A place's
+  country is judged for a kind it holds at least five of, where a twentieth of its ground is open to the kind's
+  height: a country of tall grass all through (the proving ground's, 0.5% open) has nowhere to show a frog.
 
 With `unhide` and `thicken` over the fixed base (trial, 2026-12-10), 66 of 2,277 small calm animals stand in grass
 taller than themselves, against 1,607 of 1,716 before.

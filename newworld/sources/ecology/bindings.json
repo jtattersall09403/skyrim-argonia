@@ -19,7 +19,12 @@
    "why": "the Fishing mudcrab that carries a pot as its shell: the burglar crab's habit of carrying what it finds",
    "levels": [
     13
-   ]
+   ],
+   "stands": {
+    "units": 84.0,
+    "record": "ccBGSSSE001-Fish.esm:ccBGSSSE001_EncMudcrabLargeFlamingPot",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "king-crab": {
    "records": [
@@ -183,7 +188,12 @@
    "levels": [
     1,
     1000
-   ]
+   ],
+   "stands": {
+    "units": 45.5,
+    "record": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMBantamGuar",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "lizard-steed-wild": {
    "records": [
@@ -194,7 +204,12 @@
    "levels": [
     1,
     1
-   ]
+   ],
+   "stands": {
+    "units": 56.0,
+    "record": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMDuckbillBaby",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "crocodile": {
    "records": [
@@ -261,7 +276,12 @@
     3,
     2000,
     2800
-   ]
+   ],
+   "stands": {
+    "units": 32.7,
+    "record": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMLizard",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "alit": {
    "records": [
@@ -294,7 +314,12 @@
    "why": "vanilla deer; no marsh deer model",
    "levels": [
     1
-   ]
+   ],
+   "stands": {
+    "units": 179.0,
+    "record": "Skyrim.esm:EncDeer",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "wild-boar": {
    "records": [
@@ -307,7 +332,12 @@
     2,
     7,
     7
-   ]
+   ],
+   "stands": {
+    "units": 141.0,
+    "record": "Dragonborn.esm:DLC2EncBoar01",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "mountain-goat": {
    "records": [
@@ -316,7 +346,12 @@
    "why": "vanilla wild goat",
    "levels": [
     1
-   ]
+   ],
+   "stands": {
+    "units": 78.0,
+    "record": "Skyrim.esm:EncGoatWild",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "marsh-rat": {
    "records": [
@@ -345,7 +380,12 @@
     1,
     1,
     1
-   ]
+   ],
+   "stands": {
+    "units": 19.5,
+    "record": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMFrogBlue",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "hist-frog": {
    "records": [
@@ -378,7 +418,12 @@
     25,
     36,
     40
-   ]
+   ],
+   "stands": {
+    "units": 216.0,
+    "record": "Dragonborn.esm:DLC2EncNetchCalf",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "marsh-turtle": {
    "records": [
@@ -536,7 +581,12 @@
    "why": "the largest armoured turtle, HTBM's male turtle: the lore's haj mota grown old",
    "levels": [
     500
-   ]
+   ],
+   "stands": {
+    "units": 271.6,
+    "record": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTurtleMale",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "marsh-giant": {
    "records": [
@@ -554,7 +604,12 @@
    "why": "forest guardians and spriggan matron; Black Marsh.esm's 0ForestGuardian and 0GuardianNature left out: their author made them Aggressive (relabelled hostile where placed)",
    "levels": [
     18
-   ]
+   ],
+   "stands": {
+    "units": 192.5,
+    "record": "Skyrim.esm:EncSprigganMatron",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "miregaunt": {
    "records": [
@@ -602,7 +657,12 @@
    "why": "the lore's fellrunner is a fast feathered runner: HTBM's gallimimus",
    "levels": [
     2
-   ]
+   ],
+   "stands": {
+    "units": 78.0,
+    "record": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMGallimimus",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "swamp-jelly": {
    "records": [
@@ -734,7 +794,12 @@
    "levels": [
     1000,
     1000
-   ]
+   ],
+   "stands": {
+    "units": 109.2,
+    "record": "mihailkagouti.esp:mihailkagouti",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "death-hopper": {
    "records": [
@@ -745,7 +810,12 @@
    "levels": [
     1,
     1
-   ]
+   ],
+   "stands": {
+    "units": 19.5,
+    "record": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMFrogToad",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "lamia": {
    "records": [
@@ -813,7 +883,12 @@
    "levels": [
     1000,
     1000
-   ]
+   ],
+   "stands": {
+    "units": 448.0,
+    "record": "Spider Crabs.esp:EncKingSpiderCrab",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "goliath-grouper": {
    "records": [
@@ -874,7 +949,12 @@
    "why": "Mihail's hummingbirds (Nexus 78759), the base record",
    "levels": [
     1
-   ]
+   ],
+   "stands": {
+    "units": 198.0,
+    "record": "mihailhummingbird.esp:mihailhummingbird",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "anglerfish": {
    "records": [
@@ -918,7 +998,12 @@
     1,
     5,
     15
-   ]
+   ],
+   "stands": {
+    "units": 100.0,
+    "record": "King of the Murkmire.esp:ArgoniaEncSnailBase",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "swamp-leech": {
    "records": [
@@ -992,7 +1077,12 @@
    "why": "Curse of Cipactli's rootworm, the lore's translucent travelling worm",
    "levels": [
     20
-   ]
+   ],
+   "stands": {
+    "units": 360.0,
+    "record": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMRootworm2",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "spike-ox": {
    "records": [
@@ -1003,7 +1093,12 @@
    "levels": [
     2,
     38
-   ]
+   ],
+   "stands": {
+    "units": 78.0,
+    "record": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMTrikeBaby",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   },
   "mudrunner": {
    "records": [
@@ -1012,7 +1107,12 @@
    "why": "Curse of Cipactli's mudrunner",
    "levels": [
     1
-   ]
+   ],
+   "stands": {
+    "units": 89.5,
+    "record": "Here There Be Monsters - Curse of Cipactli.esp:CIPHTBMMudRunner",
+    "how": "its smallest record's bounds top times its scale (OBND x NAM6), read 2026-12-10"
+   }
   }
  },
  "npc_groups": {
