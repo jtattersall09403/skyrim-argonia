@@ -164,13 +164,17 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
   source's own hangings in it are its maker's and are not judged; a wall-sized static its maker filed as clutter, as a
   ship's partition wall, is a wall like any other):
   a set whose pieces do not meet, a set touching nothing ("not fixed" within 30 units, "in the air" beyond), a
-  blade sign under a walker's head, and a cloth into the ground or through a solid each fail; a finding waiting on a
-  call outside the place is owed in its `signs_owed.jsonl` with why.
+  set held up by anything but its mount (a beam or arm with neither end let into a post, beam or wall; a rod across a
+  pole's top meeting no pole; a disc or board touching the post in place of the bar: `signhang.mount_faults`), a
+  blade sign under a walker's head, and a cloth into the ground or through a solid each fail; a banner's cloth
+  resting on the pedestal, wall or stand it is mounted on is right, and a set carried from its source, or standing
+  where the piece it replaced stood, hangs as the source hung it. A finding waiting on a call outside the place is
+  owed in its `signs_owed.jsonl` with why.
 - A flat hanging's rod is a hand longer than its cloth is wide (`signhang` scales the rod to fit), so the ties go over
   the rod and not past its ends.
 - A place's banners are one family of cloth (all hide, all woven reed, all one faction's dyed cloth), and a crest
   that reads near-black or mostly see-through at a distance (Incaendo's 01, 03, 05 and 11) is not used.
-- Every sign and banner is hung by `python -m tools.places signhang <place> <key> --kind
+- Every sign and banner is hung by its mount, by `python -m tools.places signhang <place> <key> --kind
   disc|banner|flat|walldisc [--rod] --on <post or wall> --at x,y,z --facing deg --tag <T> --why "<why>" --out
   ops.json`, then `look <place> op ops.json`, looked at and committed. `--on` names the piece it hangs from; `--at`
   is a point on that piece's surface (x, y) and the height of the beam's top (z), about 2.9 m over the ground so the
@@ -190,7 +194,11 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
   - `walldisc`: the woven disc is laid flat on a wall or a post, its painted face out and its picture upright, its
     centre at z (about 1.6 m up), 71 cm across by default. Use it under a low eave, beside the door the walk comes to.
   To find `--at`, cast along the wall's outward line beside the door, off the door's line and the walk; `--facing` is
-  the heading the door itself looks out on, so the sign hangs on the door's own wall.
+  the heading the door itself looks out on, so the sign hangs on the door's own wall. A disc's faces look along its
+  beam, so the beam reaches across the walker's line for the walker to see a face. Where the post is shorter than
+  the beam's height (a stall's corner post ends under its canopy), the sign stands on a pole of its own beside the
+  stall or door (`CypressStockadeWoodbeam04` upright) and hangs from that. A hanging is never copied by offsets from
+  another one: `signhang` reads this post's triangles, and the set is looked at from the walking side.
 - A building rescaled or moved whole leaves the signs on its walls where they were: hang each again by `signhang` on
   the building as it now stands, and read the sign faults after.
 - A sign on its own post (a board sign's post and arm) stands beside the door with its upright by the building

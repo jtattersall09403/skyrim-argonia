@@ -1,0 +1,203 @@
+{
+ "save_id": "agent-20261210T230912",
+ "place_id": "helstrom",
+ "name": "the stall's disc hung by signhang from its own post",
+ "at": "2026-12-10T23:09:12Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCHUXEESTALLBEAM",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -82068.0,
+     71288.68,
+     382.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.SIGNCHUXEESTALLPOST"
+    },
+    "why": "the general trader's disc of Zhasa-Lok's household stall: its beam let into the sign's post by the stall's front corner, the discs hanging under its outer end, facing the square's walk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-10T23:09:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCHUXEESTALLDISCA",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "clutter",
+    "pos": [
+     -82022.03,
+     71275.54,
+     340.75
+    ],
+    "rot": [
+     4.71239,
+     1.5708,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the general trader's disc of Zhasa-Lok's household stall: its beam let into the sign's post by the stall's front corner, the discs hanging under its outer end, facing the square's walk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-10T23:09:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCHUXEESTALLDISCB",
+    "base": "ArgoniaOwn.esp:00D213",
+    "kind": "clutter",
+    "pos": [
+     -82113.97,
+     71275.54,
+     340.75
+    ],
+    "rot": [
+     4.71239,
+     4.71239,
+     0.0
+    ],
+    "scale": 1.69,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the general trader's disc of Zhasa-Lok's household stall: its beam let into the sign's post by the stall's front corner, the discs hanging under its outer end, facing the square's walk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-10T23:09:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCHUXEESTALLTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -82068.0,
+     71290.94,
+     378.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the general trader's disc of Zhasa-Lok's household stall: its beam let into the sign's post by the stall's front corner, the discs hanging under its outer end, facing the square's walk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-10T23:09:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCHUXEESTALLTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -82068.0,
+     71260.14,
+     378.2
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.14159
+    ],
+    "scale": 0.9,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the general trader's disc of Zhasa-Lok's household stall: its beam let into the sign's post by the stall's front corner, the discs hanging under its outer end, facing the square's walk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 5,
+   "stroke": 1,
+   "at": "2026-12-10T23:09:12Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNCHUXEESTALLCHIME",
+    "base": "ArgonianLakeHouse.esl:00002D",
+    "kind": "clutter",
+    "pos": [
+     -82068.82,
+     71316.23,
+     365.35
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     1.5708
+    ],
+    "scale": 0.15,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the general trader's disc of Zhasa-Lok's household stall: its beam let into the sign's post by the stall's front corner, the discs hanging under its outer end, facing the square's walk",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 6,
+   "stroke": 1,
+   "at": "2026-12-10T23:09:12Z"
+  }
+ ]
+}

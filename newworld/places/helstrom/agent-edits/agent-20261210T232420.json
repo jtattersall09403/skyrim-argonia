@@ -1,0 +1,139 @@
+{
+ "save_id": "agent-20261210T232420",
+ "place_id": "helstrom",
+ "name": "the hall banner on a rod let into its rock",
+ "at": "2026-12-10T23:24:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHALLLROD",
+    "base": "King of the Murkmire.esp:05557C",
+    "kind": "static",
+    "pos": [
+     -70956.63,
+     53766.06,
+     529.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.57792
+    ],
+    "scale": 0.536,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0,
+     "carrier": "helstrom.HD819ZSCJS8P22TGW3NYCEE2VV"
+    },
+    "why": "the Sisei-Xul's banner beside the mouth of the Tree-Minders' Hall: on a rod let into the rock of the mouth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-10T23:24:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHALLLBANNER",
+    "base": "ArgoniaOwn.esp:00D015",
+    "kind": "clutter",
+    "pos": [
+     -70953.32,
+     53764.52,
+     528.41
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.57792
+    ],
+    "scale": 0.6,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner beside the mouth of the Tree-Minders' Hall: on a rod let into the rock of the mouth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-10T23:24:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHALLLTIEA",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -70939.26,
+     53783.76,
+     535.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.57792
+    ],
+    "scale": 0.253,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner beside the mouth of the Tree-Minders' Hall: on a rod let into the rock of the mouth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-10T23:24:20Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.SIGNHALLLTIEB",
+    "base": "Skyrim.esm:05AD42",
+    "kind": "clutter",
+    "pos": [
+     -70959.02,
+     53741.37,
+     535.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     3.57792
+    ],
+    "scale": 0.253,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the Sisei-Xul's banner beside the mouth of the Tree-Minders' Hall: on a rod let into the rock of the mouth",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-10T23:24:20Z"
+  }
+ ]
+}

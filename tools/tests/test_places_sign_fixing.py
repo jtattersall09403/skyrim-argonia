@@ -197,3 +197,24 @@ def test_a_sign_on_its_own_post_stands_clear_of_the_building_beside_it():
     close = sh.sign_faults([wall, *post_set(6)], BASES, Flat())
     assert any("stands" in f and "p.HUT" in f and "clear" in f for f in close)
     assert not any("p.HUT" in f for f in sh.sign_faults([wall, *post_set(80)], BASES, Flat()))
+
+
+def test_a_disc_pressed_on_the_wall_with_its_beam_in_the_air_fails_by_its_mount():
+    """The disc touches the wall, so the set reads fixed; but its beam's end is in the air and the disc hangs by its
+    face (Chuxee's stall sign, 2026-12-10)."""
+    refs = [row("p.WALL", "wall", [0, 0, 0], "building"), row("p.SIGNSMITHBEAM", "beam", [4, 0, 300]),
+            row("p.SIGNSMITHDISCA", "disc", [2.5, 0, 295], "clutter")]
+    got = " ".join(sh.sign_faults(refs, BASES, Flat()))
+    assert "neither end let into" in got and "SIGNSMITHDISCA lies against p.WALL" in got
+
+
+def test_a_banner_resting_on_its_pedestal_and_a_set_as_the_source_hung_it_pass_the_mount():
+    ped = row("p.PED", "stall", [0, 60, 0], "static")
+    rod = row("p.SIGNXROD", "beam", [-30, 0, 245])
+    pole = row("p.SIGNXPOLE", "stall", [0, 0, 0], "static")
+    ban = row("p.SIGNXBANNER", "ban", [0, 0, 300], "clutter")
+    got = sh.mount_faults([rod, pole, ban], {r["id"]: sh._mesh(r, BASES) for r in (rod, pole, ban)}, BASES,
+                          lambda w, reach: [(ped, sh._mesh(ped, BASES), None, None)], [rod, pole, ban, ped])
+    assert got == []
+    carried = [dict(r, src="Black Marsh.esm:000001") for r in (rod, ban)]
+    assert sh.mount_faults(carried, {r["id"]: sh._mesh(r, BASES) for r in carried}, BASES, lambda w, reach: [], carried) == []

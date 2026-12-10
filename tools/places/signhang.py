@@ -569,6 +569,8 @@ def sign_faults(refs: list[dict], bases: dict, ground, only: set[str] | None = N
                                    f"{d:.0f} from {s['id']}, a building it does not hang by (a sign on its own post "
                                    f"stands {POST_CLEAR:.0f} clear): set the post out from the wall")
                         break
+        if best <= TOUCH:                              # fixed to something: by its mount, never by its face
+            out += [f"sign {names}: {x}" for x in mount_faults(members, W, bases, near_solids, live)]
         if any(r["id"].endswith("BEAM") for r in members):
             hung = [r for r in members if not r["id"].endswith(("BEAM", "POST", "POLE"))]   # what hangs, not what stands
             low = min((ground_low(W[r["id"]]) for r in hung), default=math.inf)
@@ -609,6 +611,68 @@ def sign_faults(refs: list[dict], bases: dict, ground, only: set[str] | None = N
                            f"hang by")
                 break
     _BOX.clear()
+    return out
+
+
+MOUNT = ("BEAM", "ROD", "ARM")   # the piece a hung sign is fixed by: its mount end is let into a post, beam or wall
+MOUNT_END = 20.0                 # the mount's end: its last 20 units, where a beam let 3 cm into a post meets its surface
+
+
+def _ends(w: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """A long piece's two end faces (its points within MOUNT_END of each end of its long axis, read by the spread of
+    its real points) and that axis."""
+    P = w.reshape(-1, 3)
+    c = P.mean(axis=0)
+    axis = np.linalg.svd(P - c)[2][0]
+    t = (P - c) @ axis
+    return P[t <= t.min() + MOUNT_END], P[t >= t.max() - MOUNT_END], axis
+
+
+def mount_faults(members: list[dict], W: dict, bases: dict, near_solids, refs: list[dict] | None = None) -> list[str]:
+    """A sign hangs by its mount, read from the real triangles: the beam or arm of its set reaching out from a post or
+    wall has one end let into (or touching) it, a rod laid across a pole's top meets the pole along its length, and the
+    disc or board it carries does not touch the post in place of the bar (a disc pressed against its post hangs by its
+    face, the mount's end left in the air); a banner's cloth may rest on the pedestal, wall or stand it is mounted on,
+    and a set carried from its source or standing where the piece it replaced stood hangs as the source hung it. A set
+    with no mount (a disc laid on a wall,
+    a banner laid flat) hangs by its back and is read by the rest of `sign_faults`."""
+    from scipy.spatial import cKDTree
+    mounts = [r for r in members if r["id"].endswith(MOUNT)]
+    if not mounts or any(r.get("src") or r.get("swapped_src") for r in members):
+        return []                                      # a source's own sitting, or a swap standing where it stood
+    out = []
+    by_id = {r["id"]: r for r in refs or []}
+    for m in mounts:
+        a, b, _ = _ends(W[m["id"]])
+        best, by = math.inf, None
+        # what it may be let into: the place's solids, the set's own post or pole, and the piece it is seated on
+        targets = list(near_solids(W[m["id"]], FLOAT))
+        targets += [(r, W[r["id"]], None, None) for r in members if r["id"].endswith(("POST", "POLE"))]
+        car = by_id.get((m.get("seat") or {}).get("carrier"))
+        if car is not None and (cw := _mesh(car, bases)) is not None:
+            targets.append((car, cw, None, None))
+        for s, sw, _, _ in targets:
+            if m["id"].endswith("ROD"):                # a crossbar laid across a pole's top: met anywhere along it
+                if (d := _gap(W[m["id"]], sw)) < best:
+                    best, by = d, s["id"]
+                continue
+            tree = cKDTree(_cloud(sw, 2.0))            # a beam or arm reaching out: met by its end
+            for end in (a, b):
+                if (d := float(tree.query(end)[0].min())) < best:
+                    best, by = d, s["id"]
+        if best > TOUCH:
+            out.append(f"its {m['id'][-4:].lstrip('.')} {m['id']} has neither end let into a post, beam or wall "
+                       f"(nearest end {'none within ' + str(round(FLOAT)) if by is None else str(round(best)) + ' off ' + by}): "
+                       f"hang it by `signhang` so the mount's end meets the post")
+    for r in members:
+        b = bases.get(r.get("base")) or {}
+        if r["id"].endswith(MOUNT + ("TIEA", "TIEB", "CHIME", "POST", "POLE")) or not _is_sign(r, b) or is_banner(b):
+            continue                                   # a banner's cloth may rest on what it is mounted on
+        for s, sw, _, _ in near_solids(W[r["id"]], TOUCH):
+            if (d := _gap(W[r["id"]], sw)) <= 1.0:
+                out.append(f"its {r['id']} lies against {s['id']} ({d:.1f} off): a sign hangs clear below its mount, "
+                           f"never by its face on the post")
+                break
     return out
 
 
