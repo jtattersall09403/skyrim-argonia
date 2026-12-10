@@ -23,8 +23,10 @@ def test_the_guards_of_a_hostile_built_place_are_aggressive():
             assert all(p.get("aggression") == "aggressive" for p in ppl if p.get("role") == "guard"), d.name
     camp = {p["name"]: p.get("aggression") for p in rows(REPO / "newworld/places/tribal-camp-m2-m68/people.jsonl")}
     assert camp["Jeeta-Sakka"] == camp["Mazh-Teel"] == "aggressive"
-    workers = {p["name"]: p for p in rows(REPO / "newworld/places/tribal-camp-m2-m68/people.jsonl") if p.get("fights") is False}
-    assert set(workers) == {"Hesseth", "Vuxalt"} and all(p.get("aggression") is None for p in workers.values())
+    # Karsh-Naal is hostile all through (owner, chat, 2026-12-08): its workers Hesseth and Vuxalt fight with their
+    # knives as every member of Skyrim's bandit camps does, and nobody there stays out of the fight
+    assert camp["Hesseth"] == camp["Vuxalt"] == "aggressive"
+    assert not [p["name"] for p in rows(REPO / "newworld/places/tribal-camp-m2-m68/people.jsonl") if p.get("fights") is False]
 
 
 def test_the_build_carries_aggression_to_the_record():

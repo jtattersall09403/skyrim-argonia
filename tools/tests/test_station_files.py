@@ -45,6 +45,10 @@ def faults(text: str) -> list[str]:
                 out.append(f"line {ln}: 'step' needs a number")
             else:
                 steps.append([w[1], 0])
+        elif w[0] == "eye":
+            # a step the walker judges by eye (expect.h): a step number and its words, nothing the recorder reads
+            if len(w) < 3 or not _num(w[1]):
+                out.append(f"line {ln}: 'eye' needs a step number and its words")
         elif w[0] == "settle":
             if len(w) != 2 or not _num(w[1]) or int(w[1]) <= 0:
                 out.append(f"line {ln}: 'settle' needs a number of seconds")
@@ -69,6 +73,8 @@ def test_the_parser_refuses_what_the_recorder_refuses():
     assert faults("station pg99 Q t\nstep 1 x\nwhen stage Q < 10\n") == ["line 3: 'stage' is malformed",
                                                                   "step 1 has no 'when'"]
     assert faults("station pg99 Q t\nstep 1 x\nwhen done Q 10\nexpect items player 1:A.esp >= 1\n") == []
+    assert faults("station pg99 Q t\nstep 1 x\nwhen done Q 10\neye 2 she lies down\n") == []
+    assert faults("station pg99 Q t\nstep 1 x\nwhen done Q 10\neye she lies down\n") == ["line 4: 'eye' needs a step number and its words"]
 
 
 def test_every_station_file_parses():

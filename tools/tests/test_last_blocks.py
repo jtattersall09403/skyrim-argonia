@@ -96,7 +96,10 @@ def test_the_first_theft_starts_the_quest_and_sleep_brings_the_visitor_who_speak
     g.do(f"take #{ref(f, 'salt')} unseen")
     assert 10 in done(g, f) and not g._on(v)
     out = g.do("sleep")
-    assert g._on(v) and "speaks" in out and 30 in done(g, f)
+    # the visitor's opening moves no stage and leads into its answer, which closes the station (a280fe53c)
+    assert g._on(v) and "speaks" in out and 20 in done(g, f) and 40 not in done(g, f)
+    g.do("say 1")                     # the menu is open on the opening: its answer is picked there
+    assert 40 in done(g, f)
 
 
 def test_a_defence_comes_when_its_hour_has_passed():
@@ -132,7 +135,8 @@ def test_only_a_potion_the_player_made_is_handed_in():
 def test_a_raider_and_his_camp_stand_together():
     f = station("pg31")
     assert [x for x in rules.check(f) if x[0] != "not-placed"] == []
-    assert {r["id"]: r.get("allies") for r in f["refs"]} == {"person.pg31.keeper": ["pg31.camp"],
+    # its people (the station's arrival box, a marker, stands with no one)
+    assert {r["id"]: r.get("allies") for r in f["refs"] if r["kind"] == "person"} == {"person.pg31.keeper": ["pg31.camp"],
                                                             "person.pg31.raider": ["pg31.camp"]}
     assert "ref.allies" in proven.form_shapes(f)
     bad = json.loads(json.dumps(f))

@@ -21,7 +21,10 @@ def test_a_new_person_never_takes_the_template_s_packages():
 
 def test_a_new_person_sandboxes_where_it_is_placed():
     assert 'StayPackage = "DefaultSandboxEditorLocation512"' in CS
-    assert "n.Packages.Add(new FormLink<IPackageGetter>(stay.FormKey));" in _person()
+    # a new person sandboxes at its spot (a held one stands there on our Ignore Combat copy of the stay)
+    body = _person()
+    assert "var stayKey = held ? HeldStay(c, stay) : stay.FormKey;" in body
+    assert "n.Packages.Add(new FormLink<IPackageGetter>(stayKey));" in body
 
 
 def test_the_readback_refuses_a_person_that_would_leave():

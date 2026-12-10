@@ -8,7 +8,11 @@ description: Take Argonia's quest records into the game - compile every form, ch
 Before this: the written lines checked against their intents ([dialogue-write](../dialogue-write/SKILL.md) section 6). After this: quest-playtest on the built
 plugin, then the owner's walk. The path is in [quest-system](../quest-system/SKILL.md); how a form becomes records is
 [quest-form](../../../docs/design/quest-form.md) "How a form becomes records". No quest has a builder or a script of
-its own: what goes wrong in a build is fixed in the record, or reported to the builder's lane. Sections 1 to 5 run on the build VM, the machine the agents work on, where the game data and the staged
+its own: what goes wrong in a build is fixed in the record, or reported to the builder's lane. A change to the builder
+(`tools/ArgoniaPlugin/QuestForm*.cs`), to a proving-ground station or the recorder's file grammar, or to a place's
+people that a ruling sets, carries the tests that read them in the same commit: `pytest -q tools/tests -k "questform or
+station or last_blocks or hostile"` runs them, and a test that guards the old behaviour is brought level with the new
+in that commit, never left for the shared test to find. Sections 1 to 5 run on the build VM, the machine the agents work on, where the game data and the staged
 load order are; the seed and the deploy run under `tooling/job_guard.sh`.
 
 ## 1. The forms, as one game
