@@ -843,3 +843,18 @@ def test_a_light_kind_never_measured_is_charged_what_it_declares(tmp_path, monke
     assert json.loads(run.read_text())["est"] == 0.2 * HL.GB
     run.unlink()
     assert HL.LIGHT_GB["rulings"] == 0.2
+
+
+def test_a_writer_short_of_memory_bars_new_readers_once_it_has_waited_its_pass_time(tmp_path, monkeypatch):
+    """2026-12-10 13:50: the ecology patch waited for 6.5 GB while lane checks came and went: it never fitted, so it
+    barred nobody, and the readers took the memory each one freed."""
+    HL, d = _pool(tmp_path, monkeypatch, mem_gb=8.0)
+    _running(d, "1-0000-9", "place check helstrom", "read", 3.0)   # a reader holding what the writer lacks
+    old = int((time.time() - 300) * 1e9)
+    w, we = _waiting(d, f"0-{old:020d}-1", "world rebuild", "write", 6.5)
+    r, re_ = _waiting(d, f"1-{int(time.time() * 1e9):020d}-2", "place check x", "read")
+    assert not HL._fits_entry(d, we)[0]                       # short of memory
+    assert not HL.world_free(d, r, re_, _queue(HL, d))[0]     # passed its time: the reader waits for it
+    young = int((time.time() - 10) * 1e9)
+    (d / "queue" / f"0-{old:020d}-1").rename(d / "queue" / f"0-{young:020d}-1")
+    assert HL.world_free(d, r, re_, _queue(HL, d))[0]         # a writer just come bars no one it cannot serve yet

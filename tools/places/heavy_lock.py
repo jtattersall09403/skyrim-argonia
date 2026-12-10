@@ -328,6 +328,13 @@ def world_free(d: Path, ticket: Path, e: dict, q: list) -> tuple[bool, str]:
             break
         if world_mode(e2) == "write" and _fits_entry(d, e2)[0]:
             return False, f"an older writer of the world waits and fits: {e2['kind']} pid {e2['pid']}"
+        # a writer short of memory that has waited past its pass time bars new readers too: the readers running hold
+        # the memory it needs, and new ones would take what they free (2026-12-10 13:50: the patch run waited for
+        # 6.5 GB while lane checks came and went, the world never free and the memory never enough)
+        waited = time.time() - int(f2.name.split("-")[1]) / 1e9
+        if world_mode(e2) == "write" and waited > PASS_HEAD_S.get(f2.name[0], 600.0) and fits_once_readers_end(d, e2):
+            return False, (f"an older writer of the world has waited {waited:.0f} s for memory: {e2['kind']} pid "
+                           f"{e2['pid']}; readers wait until it has run")
     return True, ""
 
 
@@ -424,6 +431,15 @@ def stalled(d: Path, now: float | None = None, load: float | None = None, cores:
         return (f"queue stalled {oldest:.0f} s: {len(q)} waiting, load {load:.1f} on {cores} cores "
                 f"(python3 -m tools.places.heavy_lock status)")
     return ""
+
+
+def fits_once_readers_end(d: Path, e: dict) -> bool:
+    """Whether a writer would fit for memory once the readers of the world running now have ended (what anything else
+    holds, a look daemon's scene, stays held): only then is barring new readers any use to it."""
+    running = _entries(d, "running")
+    need = float(e.get("fixed") or estimate(d, e.get("kind", "")) or 0.0)
+    freed = sum(charge(r) for _, r in running if world_mode(r) == "read")
+    return need <= _free(running) + freed
 
 
 def _admissible(d: Path, f: Path, e: dict, q: list) -> bool:
