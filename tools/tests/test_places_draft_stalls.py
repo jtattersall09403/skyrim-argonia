@@ -13,12 +13,15 @@ IDLE = {"id": "p.I", "name": "Idle", "services": [],
 
 def test_a_stall_is_kept_and_stocked():
     goods = {"id": "p.G", "base": "bread", "pos": [10.0, 80.0, 100.0]}
-    assert stalls.faults({"exterior": [STALL, goods]}, BASES, [SELLER]) == []
-    assert "bare" in stalls.faults({"exterior": [STALL]}, BASES, [SELLER])[0]
+    sign = {"id": "p.SIGNSTALL", "base": "x", "pos": [120.0, -140.0, 200.0]}
+    assert stalls.faults({"exterior": [STALL, goods, sign]}, BASES, [SELLER]) == []
+    assert "no trade sign" in stalls.faults({"exterior": [STALL, goods]}, BASES, [SELLER])[0]
+    assert "bare" in stalls.faults({"exterior": [STALL, sign]}, BASES, [SELLER])[0]
     assert "no one keeps it" in stalls.faults({"exterior": [STALL, goods]}, BASES, [IDLE])[0]
 
 
 def test_a_prop_on_show_counts_as_goods():
     bases = {**BASES, "book": {"edid": "HighPolyBasicBook07", "type": "STAT", "kind": "clutter"}}
     prop = {"id": "p.B", "base": "book", "pos": [0.0, 60.0, 76.0]}
-    assert stalls.faults({"exterior": [STALL, prop]}, bases, [SELLER]) == []
+    sign = {"id": "p.SIGNSTALL", "base": "x", "pos": [120.0, -140.0, 200.0]}
+    assert stalls.faults({"exterior": [STALL, prop, sign]}, bases, [SELLER]) == []

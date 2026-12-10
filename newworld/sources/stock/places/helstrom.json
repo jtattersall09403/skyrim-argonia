@@ -5630,9 +5630,24 @@
      "item": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
      "count": 6,
      "why": "trogfish cooked at home and sold cold (made here)"
+    },
+    {
+     "item": "Skyrim.esm:07E8C8",
+     "count": 8,
+     "why": "marsh-bird eggs the household gathers for its baking, sold by the dozen (made here)"
+    },
+    {
+     "item": "Skyrim.esm:023D6F",
+     "count": 6,
+     "why": "more eggs of the marsh birds (made here)"
+    },
+    {
+     "item": "Skyrim.esm:07E8B7",
+     "count": 5,
+     "why": "swamp fungal pods Zhasa-Lok brings in with the lumberries (made here)"
     }
    ],
-   "why": "Chuxee minds her household's stall on the Market Cave Square and weighs out what Zhasa-Lok's house bakes and cooks (person backstory p058); a household stall's small gold, T1 food only",
+   "why": "Chuxee minds her household's stall on the Market Cave Square and weighs out what Zhasa-Lok's house bakes and cooks (person backstory p058); a household stall's small gold, T1 food and what the household gathers for it",
    "cites": [
     "person:helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D",
     "place_wealth:helstrom",

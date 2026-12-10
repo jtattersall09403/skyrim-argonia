@@ -6,7 +6,8 @@ Marise, Grelka): the stall, its goods and its keeper by day are one thing.
 `faults(spaces, bases, folk)`: for each stall (a market stand, a market stall, a counter set piece) in any space, the
 service-givers (a person with a service: a trader, an innkeeper) whose work stop of the day stands within KEEP of the
 stall in the same space; a stall with none fails ("no one keeps it"), and a kept stall with no item (a food, a potion,
-an ingredient, a weapon, armour, a book, a misc item) within its footprint fails ("bare").
+an ingredient, a weapon, armour, a book, a misc item) within its footprint fails ("bare"), and so does a kept stall
+of ours in the open with no trade sign (a row named SIGN) within SIGN.
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ ITEM = {"ALCH", "INGR", "MISC", "WEAP", "ARMO", "BOOK", "AMMO", "SLGM", "SCRL", 
         "Ingestible", "Ingredient", "MiscItem", "Weapon", "Armor", "Book", "Ammunition", "SoulGem", "Scroll", "Key"}  # a source's
 KEEP = 400.0      # a keeper's work stop this near the stall's origin
 REACH = 160.0     # an item this near the stall's origin, across, lies on it
+SIGN = 700.0      # a kept stall's trade sign this near it (10 m: the streets check's A6 reach)
 HIGH = 260.0      # and no higher over its origin than this
 
 
@@ -73,4 +75,8 @@ def faults(spaces: dict[str, list[dict]], bases: dict, folk: list[dict]) -> list
             if not on:
                 out.append(f"stall {st['id']} in {space}: kept by {', '.join(who)} but bare (no goods within "
                            f"{REACH:.0f}): lay the seller's goods on it (place-stock)")
+            if space == "exterior" and _ours(st) and not any("SIGN" in r["id"] and r.get("pos")
+                                                             and math.dist(r["pos"][:2], st["pos"][:2]) <= SIGN for r in rows):
+                out.append(f"stall {st['id']}: kept by {', '.join(who)} with no trade sign within {SIGN:.0f}: hang the "
+                           f"trade's mark from the palette by it (place-signs)")
     return out

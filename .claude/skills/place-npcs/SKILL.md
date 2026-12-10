@@ -276,8 +276,8 @@ hand.
   and opens an empty window (`people.SELLS_ALL_BUT_LIST`).
 - **A stall.** A stall in the open is a trader's, as each of Whiterun's and Riften's market stalls is: its keeper's
   work stop stands at it in the trade's hours (the vendor faction trades there), her goods lie on
-  its shelves and counter (`place-stock`, Goods on show), and the design table gives it its row (`place-design`). A
-  stall no one keeps is not placed.
+  its shelves and counter (`place-stock`, Goods on show), its trade's mark hangs by it (`place-signs`), and the
+  design table gives it its row (`place-design`). A stall no one keeps is not placed.
 - **The barter line.** Our traders' sale line and our trainers' training lines are our own (`ServiceTalk.cs`), as
   Bruma's and Solstheim's people have theirs: our quest's copies of Skyrim's services and training topics, in our
   words (`tools/places/service_talk.json`), never Random. The sale line is one line for our barter faction and

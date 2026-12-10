@@ -2705,14 +2705,6 @@
    {
     "check": "overlap",
     "ids": [
-     "helstrom.RPSGE1004",
-     "helstrom.RPSGE1020"
-    ],
-    "why": "Mat-Keepers' House: the cook pot hangs over the middle of its campfire. Still 0191, the plan from above, shows the pot inside the ring of fire stones."
-   },
-   {
-    "check": "overlap",
-    "ids": [
      "helstrom.6S0M50ADSQBDQX7WQTQKMZK04E",
      "helstrom.LOOK791PLACE"
     ],
@@ -3652,6 +3644,30 @@
      "helstrom.TP78Z1NVDQ8JRJP893FR8G52S8"
     ],
     "why": "the Xanmeer's stone door stands against the pyramid's face, where the check's box test of a building misses the pyramid's sloping steps; looked at from the south-east (at, 2026-12-02); set back there 2026-12-10 (F110)"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.COOKFIRESHIPGALLEYFIRE",
+     "helstrom.DZ16WVDNRWQN5F83QYDVS9YM8G"
+    ],
+    "why": "the cook pot hangs on its stand's hook over the burner's flame, the flame licking up round it, as a cook fire is laid (place-light, A cook fire); laid by fires.cook_fire and read by the fire rule"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.COOKFIRESTEWPOTFIRE",
+     "helstrom.RP18152"
+    ],
+    "why": "the cook pot hangs on its stand's hook over the burner's flame, the flame licking up round it, as a cook fire is laid (place-light, A cook fire); laid by fires.cook_fire and read by the fire rule"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "helstrom.COOKFIREMATKEEPERSFIRE",
+     "helstrom.RPSGE1020"
+    ],
+    "why": "the cook pot hangs on its stand's hook over the burner's flame, the flame licking up round it, as a cook fire is laid (place-light, A cook fire); laid by fires.cook_fire and read by the fire rule"
    }
   ],
   "accepted_faults": [
@@ -4750,7 +4766,8 @@
   "agent-20261209T111443",
   "agent-20261209T135950",
   "agent-20261209T142700",
-  "agent-20261210T055658"
+  "agent-20261210T055658",
+  "agent-20261210T150804"
  ],
  "wholesale": {
   "offset": 180.0,
