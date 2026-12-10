@@ -95,6 +95,12 @@ while :; do
     # checks then queue for memory alone under its grant; a world rebuild and it never run at once (heavy_lock.py)
     python3 -m tools.places.heavy_lock run --kind "shared test" --world read --gb 0 --children -- \
       bash infra/gpu-box/places_deploy.sh --preflight 2>&1 | tee "$log"; rc=$?
+    # the unit tests the changes since the last ready commit reach, uncapped (a test red on main is in the table:
+    # 2026-12-10, test_places_draft.py was red for hours while main read ready)
+    if [ $rc = 0 ] && [ -n "$last" ] && [ -f tooling/land_gate.py ]; then
+      upy=$HOME/.argonia/venv/bin/python; [ -x "$upy" ] || upy=python3
+      nice -n 19 "$upy" tooling/land_gate.py --tests-since "$last" 2>&1 | tee -a "$log"; rc=${PIPESTATUS[0]}
+    fi
     # every red of the run is a lesson owed to a skill (tooling/red_lesson.py): recorded, and a red gone green marked
     # main's own promise faults, so a lane's check holds back only the faults the lane brings (land_gate.py)
     "${HOME}/.argonia/venv/bin/python" -c 'import json; from tools.places import promises_all; print(json.dumps(promises_all.all_faults()))' \

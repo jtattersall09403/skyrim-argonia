@@ -243,6 +243,13 @@ def walk_reopened(i: dict, t: float) -> tuple[float, str]:
     return (last[0], last[2]) if last and last[1] == "reopen" else (0.0, "")
 
 
+def walk_seen(i: dict, t: float) -> float:
+    """The time of the walk's last verdict on the item at t when it was `seen`, else 0."""
+    v = [x for x in i.get("verdicts", []) if x[0] <= t]
+    last = max(v, default=None)
+    return last[0] if last and last[1] == "seen" else 0.0
+
+
 JOB_KINDS = [
     ("landing", r"tooling/land\.sh"), ("bench", r"bench_deploy\.sh"), ("rebuild", r"tools/newworld/rebuild\.sh"),
     ("lod", r"gpu-box/lod\.sh"), ("skse", r"skse_build"), ("quest", r"quest_build|tools\.questbuild|questform build|plugin\.sh (quests|pg-test)"), ("scenes", r"plugin\.sh scenes"),
@@ -1455,6 +1462,11 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
         title = i["item"]
         if i["done"] and i["done"] <= t:
             card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "done", "done", i["done"])
+        elif (sv := walk_seen(i, t)) and sv >= ((commit_time(i["commit"]) or 0.0) if i.get("commit") else 0.0) and not any(
+                e[0] > sv and e[1] in OWED for r in linked for e in r["events"] if e[0] <= t):
+            # the walk saw it right after its last fix: done; the lead confirms it on its issue
+            card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "done",
+                 "seen right in the game by the walk; confirmed on its issue by the lead", sv)
         elif linked and all(state_at(r["events"], t) in ("seen", "not-a-fault", "accepted", "void") for r in linked):
             # every fault row of it judged in the game: nothing left to look at; the lead confirms it on its issue
             card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "done",

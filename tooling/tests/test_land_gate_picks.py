@@ -8,7 +8,8 @@ import land_gate as g  # noqa: E402
 
 def test_the_draft_checks_check_py_picks_its_own_tests_not_every_check_test():
     got = g.tests_for(["tools/places/draft/check.py"])
-    assert got and all("draft_check" in t for t in got)
+    # its own tests, and the draft package's own test (which imports it), never every check test
+    assert got and all("draft_check" in t or t == "tools/tests/test_places_draft.py" for t in got)
     assert "tools/tests/test_talk_check.py" not in got and "tools/tests/test_places_check.py" not in got
 
 
@@ -60,3 +61,23 @@ def test_a_changed_script_picks_the_tests_that_run_it():
 def test_a_changed_tool_data_file_picks_the_tests_that_read_it():
     """The quest form's schema gained result words; the paper playtest's test reads it and holds its handling level."""
     assert "tools/tests/test_playtest.py" in g.tests_for(["tools/questform/schema.json"])
+
+
+def test_a_package_module_picks_the_packages_own_test_through_its_caller():
+    """2026-12-10: draft/doors.py changed and test_places_draft.py (which reaches it through draft.check) was not run;
+    it stayed red on main unseen."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import land_gate as G
+    assert "tools/tests/test_places_draft.py" in G.tests_for(["tools/places/draft/doors.py"])
+
+
+def test_the_shared_test_runs_every_unit_test_the_changes_reach():
+    """2026-12-10: main read ready for hours with test_places_draft.py red; the shared test ran no unit test."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import land_gate as G
+    many = ["tools/places/build.py", "tools/places/draft/doors.py", "tools/places/check.py", "tooling/projection.py"]
+    assert len(G.tests_for(many, cap=10_000)) > G.MAX_TESTS >= len(G.tests_for(many))
+    sh = (Path(__file__).resolve().parents[1] / "ready_build.sh").read_text()
+    assert 'tooling/land_gate.py --tests-since "$last"' in sh

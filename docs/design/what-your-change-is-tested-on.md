@@ -219,3 +219,5 @@ Each became a sentence above the same day.
 | 2026-12-08 | Jal-Veesa and Teel-Fen **services** (1 each): a communion's reworded detail left behind in the people file | A person or work stop | yes, now in `make land` |
 | 2026-12-09 | every place's check stale: a check-only table added to `scale.json`, a build input of every place | A change to tools/places or a shared source | yes, now in `make land` (`tooling/every_place_stamp.py`) |
 | 2026-12-09 | **still copies**: the mod pack's cut (tooling/pack_cut.py, run by the tidy) took the held models our still copies are made from, which no plugin names | A room, a source piece or a sign | no: a machine step, now kept by the cut (`held_sources`) and named by `still build` as `restage <row>` |
+
+- The tests beside a changed module are its own (named for it and importing it) and its package's own test (`test_<parent>_<package>.py`) when that test imports it or a module of the package that calls it; the shared test after the landing runs every unit test the changes reach, uncapped, and a red there is a row of its table.

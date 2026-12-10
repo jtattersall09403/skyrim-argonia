@@ -64,7 +64,7 @@ def imports(test: str, module: str) -> bool:
     return dotted in text or re.search(rf"from {re.escape(pkg)} import [^\n]*\b{re.escape(name)}\b", text) is not None
 
 
-def tests_for(paths: list[str]) -> list[str]:
+def tests_for(paths: list[str], cap: int | None = None) -> list[str]:
     picked = [p for p in paths if Path(p).name.startswith("test_") and p.endswith(".py")
               and not p.startswith(SKIP_TESTS)]
     mods = {p for p in paths if p.endswith(".py") and p.startswith(("tools/", "tooling/"))
@@ -77,6 +77,16 @@ def tests_for(paths: list[str]) -> list[str]:
         # a name shared by many modules (check, io, build) is the module only when the test imports it: the draft
         # check's check.py once picked every test_*_check.py (ten files, minutes) for a one-row change
         picked += [t for t in named if imports(t, m)]
+        # a package's own test (test_<parent>_<package>.py: test_places_draft.py for tools/places/draft/) when it imports
+        # the module or a module of the package that calls it, one level (2026-12-10: a change to draft/doors.py never
+        # ran test_places_draft.py, which reaches it through draft.check, and it stayed red on main unseen)
+        pkg = Path(m).parent
+        own = {f"test_{pkg.parent.name}_{pkg.name}", f"test_{pkg.name}"}
+        callers = [c.as_posix() for c in sorted((REPO / pkg).glob("*.py")) if c.name != Path(m).name and
+                   re.search(rf"\bimport [^\n]*\b{re.escape(s)}\b|\bfrom \.{re.escape(s)} import|\b{re.escape(s)}\.\w+\(",
+                             c.read_text(errors="ignore"))]
+        callers = [str(Path(c).relative_to(REPO)) for c in callers]
+        picked += [t for t in pool if Path(t).stem in own and (imports(t, m) or any(imports(t, c) for c in callers))]
         # a test that runs the module as a file (copies it into a repo of its own, as test_land.py does land_gate.py)
         picked += [t for t in pool if t not in named and f"{Path(m).name}" in (REPO / t).read_text(errors="ignore")
                    and Path(m).parent.name in ("tooling",)]
@@ -90,7 +100,7 @@ def tests_for(paths: list[str]) -> list[str]:
     # schema gained two result words and test_playtest.py, which reads the schema, was never picked)
     for df in sorted(p for p in paths if p.endswith(".json") and p.startswith("tools/")):
         picked += [t for t in pool if df in (REPO / t).read_text(errors="ignore")]
-    return list(dict.fromkeys(picked))[:MAX_TESTS]
+    return list(dict.fromkeys(picked))[:MAX_TESTS if cap is None else cap]
 
 
 # a place's files no draft check reads: its edits, its append-only logs (merged by union, read by projection.py) and its
@@ -471,6 +481,8 @@ def main(argv=None) -> int:
     ap.add_argument("--holds", metavar="BASE", help="exit 0 when the last green lane check still stands over BASE")
     ap.add_argument("--preflight", nargs="?", const="", metavar="BASE", help="only what can be refused without building, "
                     "all at once (check_my_place asks it before its long run)")
+    ap.add_argument("--tests-since", metavar="COMMIT", help="the shared test's step: every test the changes since COMMIT "
+                    "reach, uncapped; each red said as `  RED unit test <file>`")
     ap.add_argument("--tooling-behind", metavar="BASE", help="exit 1, said why, when main changed a file the checks run "
                     "since this lane began (check_my_place asks it in its first second)")
     a = ap.parse_args(argv)
@@ -486,6 +498,19 @@ def main(argv=None) -> int:
         restamp(json.loads(stamp_path().read_text()), a.base)   # the stamp names this tree, so land.sh lands it
         print(f"LAND GATE GREEN (stands: {why})")
         return 0
+    if a.tests_since:
+        paths = subprocess.run(["git", "-C", str(REPO), "diff", "--name-only", f"{a.tests_since}..HEAD"],
+                               capture_output=True, text=True).stdout.split()
+        tests = [t for t in tests_for(paths, cap=10_000) if (REPO / t).exists()]
+        print(f"unit tests the changes since {a.tests_since[:9]} reach: {len(tests)}")
+        red = []
+        for t in tests:
+            r = subprocess.run([_py(), "-m", "pytest", "-q", "-p", "no:cacheprovider", "-m", "not deploy", t], cwd=REPO,
+                               capture_output=True, text=True)
+            if r.returncode not in (0, 5):
+                red.append(t)
+                print(f"  RED unit test {t}: " + " | ".join(ln for ln in r.stdout.splitlines() if ln.startswith("FAILED"))[:300])
+        return 1 if red else 0
     if a.preflight is not None:
         red = preflight(a.preflight or None)
         print(f"land gate preflight: {'RED: ' + ', '.join(red) if red else 'ok'}")

@@ -589,3 +589,16 @@ def test_an_item_the_walk_reopened_after_its_fix_counts_as_being_fixed(monkeypat
     assert {c["id"]: c for c in P.board(NOW, rows, items, [], marks)}["item:118.8"]["state"] == "doing"
     rows[0]["events"].append((NOW - 50, "cured"))   # a row cured after the reopening: its fix
     assert {c["id"]: c for c in P.board(NOW, rows, items, [], marks)}["item:118.8"]["state"] == "queued"
+
+
+def test_an_item_the_walk_saw_right_after_its_fix_is_done(monkeypatch, tmp_path):
+    """2026-12-10: item:118.10 had the walk's 'seen' (07:37) yet read 'on the play machine; waits for its walk'."""
+    j = tmp_path / "judged.jsonl"
+    at = lambda s: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(NOW - s))   # noqa: E731
+    j.write_text(json.dumps({"at": at(100), "card": "item:118.10", "verdict": "seen"}) + "\n")
+    items = [{"k": 10, "item": "x", "added": NOW - 900, "done": None, "state": "doing", "commit": "abc1234",
+              "category": "place", "verdicts": P.walk_verdicts(j)[10]}]
+    monkeypatch.setattr(P, "commit_time", lambda sha: NOW - 500)
+    assert {c["id"]: c for c in P.board(NOW, [], items, [], [])}["item:118.10"]["state"] == "done"
+    monkeypatch.setattr(P, "commit_time", lambda sha: NOW - 50)    # a fix after the look: waits for its walk again
+    assert {c["id"]: c for c in P.board(NOW, [], items, [], [])}["item:118.10"]["state"] != "done"
