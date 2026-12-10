@@ -1028,11 +1028,11 @@ def test_a_near_piece_fails_the_capture_only_across_the_frames_centre_or_burying
     across = base.copy()
     across[:, 13:15] = 18     # the same wall across the frame's centre
     got = capture.score(across, table, 16, {"s"}, wide, names, near={"wall": 72.0}, **room)
-    assert got["capture"] == "failed" and "HallSide lies 72 u from the lens" in got["why"] and "centre" in got["why"]
+    assert got["capture"] == "failed" and "HallSide lies 72 units (1.0 m) from the lens" in got["why"] and "centre" in got["why"]
     leaf = base.copy()
     leaf[0:30, 0:14] = 19     # a leaf at the lens over 45% of the frame, reaching the centre
     got = capture.score(leaf, table, 16, {"s"}, wide, names, near={"leaf": 0.0}, **room)
-    assert got["capture"] == "failed" and "01tROPICAL2 lies 0 u from the lens" in got["why"]
+    assert got["capture"] == "failed" and "01tROPICAL2 lies 0 units (0.00 m) from the lens" in got["why"]
     edge = base.copy()
     edge[:, 0:10] = 19        # a piece 30 u away over a third of the frame, all at its edge: the lens is buried
     got = capture.score(edge, table, 16, {"s"}, wide, names, near={"leaf": 30.0}, **room)
