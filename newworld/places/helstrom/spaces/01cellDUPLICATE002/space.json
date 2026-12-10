@@ -4,5 +4,7 @@
  "name": "The Market Cave",
  "door_from": "helstrom.1TS7A5V3QWCH5CNQ90WDJE5874",
  "parent": "exterior",
- "room": null
+ "room": null,
+ "light": "Skyrim.esm:05C734",
+ "light_why": "the source cell names no lighting template and sets its six ambient directions to full white, so the cave read near-white in the game (F096); it takes the Ragged Flagon's and the Ratway's template (Skyrim.esm:05C734), Skyrim's own lit cave where people trade"
 }

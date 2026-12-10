@@ -79,6 +79,10 @@ static class Dump
                 ["location"] = c.Location.IsNull ? null : C.Key(c.Location.FormKey),
                 ["owner"] = c.Owner.IsNull ? null : C.Key(c.Owner.FormKey), ["public"] = (c.Flags & Cell.Flag.PublicArea) != 0,
                 ["lock_list"] = c.LockList.IsNull ? null : C.Key(c.LockList.FormKey),
+                // its light: the template it inherits from, and which fields it inherits (a field inherited from no
+                // template falls back to the cell's own, and a source's placeholder white reads as a blown-out room)
+                ["lighting_template"] = c.LightingTemplate.IsNull ? null : C.Key(c.LightingTemplate.FormKey),
+                ["light_inherits"] = c.Lighting is { } cl ? (int)cl.Inherits : 0,
                 ["lock_members"] = c.LockList.IsNull ? null : (mod.FormLists.FirstOrDefault(f => f.FormKey == c.LockList.FormKey)?.Items
                     ?? (cache.TryResolve<IFormListGetter>(c.LockList.FormKey, out var lfl) ? lfl.Items : null))?.Select(i => C.Key(i.FormKey)).ToList() });
         }

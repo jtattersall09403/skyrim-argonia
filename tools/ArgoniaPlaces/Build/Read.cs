@@ -81,7 +81,7 @@ static class Read
         IEnumerable<IMajorRecordGetter> recs = kind switch
         {
             "npc" => m.Npcs, "door" => m.Doors, "furn" => m.Furniture, "cont" => m.Containers, "acti" => m.Activators,
-            "stat" => m.Statics, "pack" => m.Packages, "fact" => m.Factions, "flst" => m.FormLists, "clas" => m.Classes,
+            "stat" => m.Statics, "pack" => m.Packages, "fact" => m.Factions, "flst" => m.FormLists, "clas" => m.Classes, "vtyp" => m.VoiceTypes,
             _ => throw new ArgumentException(kind),
         };
         var rows = recs.Where(r => r.FormKey.ModKey == m.ModKey).Select(r =>
@@ -93,6 +93,7 @@ static class Read
                 d["template_flags"] = (int)n.Configuration.TemplateFlags; d["packages"] = n.Packages.Count; d["factions"] = n.Factions.Select(f => C.Key(f.Faction.FormKey)).ToList();
                 d["level"] = n.Configuration.Level is INpcLevelGetter l ? l.Level : -1;
             }
+            if (r is IVoiceTypeGetter vt) d["flags"] = vt.Flags.ToString();
             if (r is IPackageGetter pk)
             {
                 d["template"] = C.Key(pk.PackageTemplate.FormKey); d["hour"] = pk.ScheduleHour; d["minutes"] = pk.ScheduleDurationInMinutes;

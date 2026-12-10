@@ -1858,6 +1858,23 @@ def copied_room_expected(I: dict, place_dir: Path, plan: dict, refs: list[dict] 
     return want, copy_of
 
 
+AMBIENT_INHERIT = 1   # CellLighting.Inherit.AmbientColor: the room's six ambient directions come from its template
+
+
+def room_light_problems(dump: dict, spaces: set) -> list[str]:
+    """A room inherits its ambient light from a lighting template, as every Skyrim interior does, never from none: a cell
+    that inherits with no template falls back to its own fields, and a source's placeholder white reads in the game as
+    a blown-out room."""
+    bad = []
+    for c in dump.get("cells") or []:
+        if c.get("space") not in spaces or c.get("grid") is not None:
+            continue
+        if not c.get("lighting_template") and int(c.get("light_inherits") or 0) & AMBIENT_INHERIT:
+            bad.append(f"room {c['space']}: inherits its ambient light from no lighting template; give its space.json "
+                       f'"light" a template of a room of its kind (place-rooms, Light)')
+    return bad
+
+
 def check_rooms(ctx) -> list[str]:
     """Every copied room is built whole: its built refs and lights are the source cell's kept room as the bundle holds
     it (every plugin of the source's load order, the winner per ref), one line per room that is not, naming what is
@@ -1868,7 +1885,7 @@ def check_rooms(ctx) -> list[str]:
         row = m["rows"].get(fk) or {}
         if row.get("space") not in (None, "exterior") and row.get("src"):
             built.setdefault(row["space"], {})[row["src"]] = r
-    bad = []
+    bad = room_light_problems(ctx["dump"], {"ANP_" + I["space"] for I in plan.get("interiors", [])})
     for I in plan.get("interiors", []):
         got = copied_room_expected(I, Path(ctx.get("place_dir") or B.PLACES / ctx.get("place_id", "")), plan,
                                    (ctx.get("room_refs") or {}).get(I.get("copy_of")))

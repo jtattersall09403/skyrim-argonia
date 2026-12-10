@@ -186,9 +186,11 @@ A room is a cell, and its cell carries settings the player feels at once:
 - **Light.** The cell's lighting template and its own ambient, directional light and fog. A carried room keeps its
   source's (the build copies the cell), but never the sky: the build clears ShowSky, UseSkyLighting and the sky
   region of every room, since a carried hut's thatch and gaps let the sun and a sky hole in, unless its `space.json` says
-  `"sky": true` (a roofless ruin, as the Labyrinthian maze). A room added from another source keeps its own source's. A room grown new
-  takes the template of a source room of the same kind and light (a lit house, a dark cave, a ruin) from what we
-  hold, never none and never one colour for ambient and fog alike: Skyrim's own interiors use one house template
+  `"sky": true` (a roofless ruin, as the Labyrinthian maze). A room added from another source keeps its own source's. A room grown new,
+  and a carried room whose source names no template (its ambient then falls back to the cell's own fields, often a
+  placeholder white that reads in the game as a blown-out room), takes the template of a room of the same kind and
+  light from what we hold (a lit house, a dark cave, a lived-in cave where people trade as the Ragged Flagon's
+  `Skyrim.esm:05C734`, a ruin) in its `space.json` `"light"`, never none and never one colour for ambient and fog alike: Skyrim's own interiors use one house template
   for most homes and a cave or a ruin template for dungeons, with directional light low (median 80 of 255 in the
   63 vanilla interiors we hold) so the room's own lights do the work. A room's daylight has a cause the player sees (a
   window, a door left open); a room with no window takes no sun streak and no leaf shadow: its template's directional light is low and casts no pattern, and every light has its fixture in

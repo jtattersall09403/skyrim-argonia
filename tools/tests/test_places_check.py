@@ -1098,3 +1098,12 @@ def test_fare_short_problems_fail_a_shared_or_comma_and_line():
     assert any("b: says the same" in x for x in got)
     assert any("c: two clauses" in x for x in got)
     assert any("d: the fare-short line does not name the fare" in x for x in got)
+
+
+def test_a_room_lit_from_no_template_fails():
+    from tools.places.check import room_light_problems
+    dump = {"cells": [{"space": "ANP_Cave", "grid": None, "lighting_template": None, "light_inherits": 0x7FF},
+                      {"space": "ANP_House", "grid": None, "lighting_template": "Skyrim.esm:068B3E", "light_inherits": 0x7FF},
+                      {"space": "ANP_Own", "grid": None, "lighting_template": None, "light_inherits": 0}]}
+    bad = room_light_problems(dump, {"ANP_Cave", "ANP_House", "ANP_Own"})
+    assert len(bad) == 1 and "ANP_Cave" in bad[0]
