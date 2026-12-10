@@ -515,3 +515,4 @@
 {"t": "cmd", "place": "helstrom", "verb": "draft", "sub": "", "kind": "editing", "start": 1796864194.31, "end": 1796864469.98, "secs": 275.7, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796863281", "args": "check helstrom --no-build", "counts": {}}
 {"t": "cmd", "place": "helstrom", "verb": "refresh", "sub": "", "kind": "other", "start": 1796864768.44, "end": 1796865180.41, "secs": 412.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796863281", "args": "helstrom", "counts": {"refs": 13863, "dotnet_s": 32, "checks_green": 24, "checks": 24}}
 {"t": "cmd", "place": "helstrom", "verb": "draft", "sub": "", "kind": "editing", "start": 1796865238.9, "end": 1796865825.97, "secs": 587.1, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796863281", "args": "check helstrom --no-build", "counts": {}}
+{"t": "pass", "at": 1796865846.07, "edge": "end", "what": "the two Helstrom way-in critters after the door lane", "pass": "p1796863281"}
