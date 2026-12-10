@@ -48,7 +48,8 @@ world_key() { [ -f out/newworld/plugin/ArgoniaNewWorld.esm ] && sha256sum < out/
 # the commit and the game files the update copies: the newest whose game files passed (ready.json is the same mark with
 # nothing owed; before the first copyable mark, it alone)
 mark=$state/copyable.json; [ -f "$mark" ] || mark=$state/ready.json
-whole() { [ -n "${build:-}" ] && python3 "$repo/tooling/seal_whole.py" "$state/seals/$build"; }
+# whole: the checked game files still hold what they checked, but the faces an update baked into them (SEAL_SKIP)
+whole() { [ -n "${build:-}" ] && SEAL_SKIP=derived/argonia-faces/ python3 "$repo/tooling/seal_whole.py" "$state/seals/$build"; }
 mods_moved() { [ "$(cat "$state/play-machine-mods.key" 2>/dev/null)" != "$(mods_key)" ]; }   # no record yet: sent once
 map_moved() { [ "$(cat "$state/play-machine-map.key" 2>/dev/null)" != "$(world_key)" ]; }
 ready_field() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))[sys.argv[2]])' "$mark" "$1" 2>/dev/null; }
@@ -172,7 +173,7 @@ elif map_moved; then
     echo "== The world file and its map"
     "$gpu/run.sh" up >/dev/null || { say "The play machine could not be started; the world file and the places were not copied."; finish 1; }
     python3 -m tools.places.heavy_lock run --kind "play machine update: the world file sent" --world read --gb 0 -- \
-      bash -c 'python3 "$1/tooling/seal_whole.py" "$2" || { echo "the world file changed since the checks read it: nothing sent" >&2; exit 3; }
+      bash -c 'SEAL_SKIP=derived/argonia-faces/ python3 "$1/tooling/seal_whole.py" "$2" || { echo "the world file changed since the checks read it: nothing sent" >&2; exit 3; }
                PLACES_NEXT=1 bash "$1/infra/gpu-box/lod.sh" send' _ "$repo" "$state/seals/$build"; rc=$?
     [ $rc = 3 ] && { say "Nothing more was copied: the world file was rewritten after the checks read it (above); the next update checks it first."; finish 1; }
     [ $rc = 0 ] || { say "The world file could not be sent (above); the places were not copied."; finish 1; }

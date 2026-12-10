@@ -274,9 +274,13 @@ def long_lived(kind) -> bool:
     return any(str(kind or "") == k or str(kind or "").startswith(k + " ") for k in LONG_LIVED)
 
 
-def _need(d: Path, kind: str) -> float:
-    """A waiter's need for the queue's order: a kind never measured sorts as needing the whole machine."""
-    est = estimate(d, kind)
+def _need(d: Path, e: dict) -> float:
+    """A waiter's need for the queue's order: the peak it declared (the shared test's 0 GB holder of the world, a
+    rebuild's largest stage), else its kind's measure; a kind never measured, declaring none, sorts as needing the whole
+    machine (2026-12-10: the shared test, declaring 0 GB, sorted and showed as never measured)."""
+    if e.get("fixed") is not None:
+        return float(e["fixed"])
+    est = estimate(d, e.get("kind", ""))
     return est if est is not None else float("inf")
 
 
@@ -494,11 +498,12 @@ def may_run(d: Path, ticket: Path, kind: str, q: list, fits: bool, now: float) -
     # them, run as they fit, or the reader could never finish
     if world_free(d, q[0][0], q[0][1], q)[0] and now - int(ht) / 1e9 > PASS_HEAD_S.get(hp, 600.0):
         return False   # the head has been passed long enough: memory freed now waits for it
-    mine = _need(d, kind)
+    me = next((e for f, e in q if f == ticket), {"kind": kind})
+    mine = _need(d, me)
     for f, e in q[1:]:
         if f == ticket:
             return True
-        if _need(d, e["kind"]) <= mine and _admissible(d, f, e, q):
+        if _need(d, e) <= mine and _admissible(d, f, e, q):
             return False   # a smaller (or as small) waiter ahead runs first
     return True
 
@@ -896,7 +901,7 @@ def main(argv=None) -> int:
         q = _entries(d, "queue") if (d / "queue").is_dir() else []
         now = time.time()
         for f, e in q:
-            ok, why = _fits(d, e["kind"])
+            ok, why = _fits_entry(d, e)
             waited = now - int(f.name.split("-")[1]) / 1e9
             wok, wwhy = world_free(d, f, e, q)
             state = "runs at its next poll" if may_run(d, f, e["kind"], q, ok, now) else (

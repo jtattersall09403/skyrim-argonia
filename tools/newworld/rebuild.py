@@ -1767,13 +1767,25 @@ def run(tree: Tree, to: str | None = None, force: tuple = (), budget_gb: float |
             # one admission (tools/places/heavy_lock.py) grants the run its memory and the world alone together, in
             # turn by age with every reader; it holds nothing while it waits. Held, a file of its own that moved meanwhile
             # gives both back for another turn.
-            with admitted(tree, need):
+            writes, reads = split_world(todo)
+            with admitted(tree, need, "write" if writes else "read"):
                 if check_first and tree.stages is STAGES and differ(tree, todo):
                     print("turn: main moved under the run's files as it was admitted: given back, its turn again")
                     continue
                 budget = budget_gb if budget_gb is not None else max(mem_available_gb() - RESERVE_GB, need, 1.0)
                 print(f"run: {len(todo)} stages ({', '.join(n for n in names if n in todo)}); side by side within {budget:.1f} GB")
-                done = Run(tree, todo, budget).go(force)
+                done = Run(tree, writes or reads, budget).go(force)
+            if writes and reads:
+                # the world written: the read-back and the upload hold it as readers, the run's own lock (run.pid) keeping
+                # every other writer out until they end
+                if any(r["result"] in ("red", "not run") for r in done.values()):
+                    done.update({n: {"stage": n, "result": "not run", "line": "a stage before it was red", "seconds": 0}
+                                 for n in reads})
+                else:
+                    rneed = max((tree.by_name[n].gb for n in reads), default=0.0)
+                    with admitted(tree, rneed, "read"):
+                        print(f"run: {len(reads)} stages ({', '.join(reads)}) read the world file as written, beside its readers")
+                        done.update(Run(tree, reads, budget).go(force))
             break
         else:
             print("preflight red: nothing was run (no turn came)")
@@ -1846,8 +1858,24 @@ def wait_turn(tree: Tree, poll: float = TURN_POLL_S, level=None, todo: list | No
         time.sleep(poll)
 
 
+# the stages that read the finished world file and write nothing a place build or check reads (the read-back's reports,
+# the bucket's copy): run after the stages that write it, under a reader's grant, so the place builds and the walk's
+# steps run beside them (2026-12-10: a read-back held the world as a writer for 19 minutes while the walk waited)
+READS_WORLD_ONLY = ("readback", "upload")
+
+
+def split_world(todo: list[str]) -> tuple[list[str], list[str]]:
+    """The run's stages that write the world (under the writer's grant) and the trailing ones that only read it."""
+    tail = []
+    for n in reversed(todo):
+        if n not in READS_WORLD_ONLY:
+            break
+        tail.insert(0, n)
+    return todo[:len(todo) - len(tail)], tail
+
+
 @contextlib.contextmanager
-def admitted(tree: Tree, need_gb: float):
+def admitted(tree: Tree, need_gb: float, world: str = "write"):
     """The run on the main tree's out/ admitted once (tools/places/heavy_lock.py): its largest stale stage's measured
     peak and the world alone, granted together, in turn by age with the place builds and checks that read the world,
     held to the end; the jobs it starts are the run and never queue behind it. The small world and tests run
@@ -1857,7 +1885,7 @@ def admitted(tree: Tree, need_gb: float):
         return
     from tools.places.heavy_lock import heavy_lock
     os.environ.setdefault("ARGONIA_HEAVY_PRIORITY", "1")   # what the play machine's update waits on: the queue's front
-    with heavy_lock("world rebuild", world="write", fixed_gb=need_gb):
+    with heavy_lock("world rebuild" if world == "write" else "world read-back", world=world, fixed_gb=need_gb):
         old = os.environ.get("ARGONIA_HEAVY_HELD")
         os.environ["ARGONIA_HEAVY_HELD"] = "1"
         WORLD_HELD[0] = True

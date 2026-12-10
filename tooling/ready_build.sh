@@ -86,7 +86,8 @@ trap 'rm -f "$state/ready-build.running"' EXIT
 mark_whole() {
   local b; b=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("build", ""))' "$state/ready.json" 2>/dev/null)
   [ -n "$b" ] || return 1
-  local why; why=$(python3 "$tree/tooling/seal_whole.py" "$state/seals/$b" 2>&1) && return 0
+  # the faces an update bakes into them are its own (places_deploy.sh: SEAL_SKIP); everything else must be as checked
+  local why; why=$(SEAL_SKIP=derived/argonia-faces/ python3 "$tree/tooling/seal_whole.py" "$state/seals/$b" 2>&1) && return 0
   sed 's/^/ready-build: /' <<<"$why"; return 1
 }
 export DEPLOY_KEY_DIR=$tree/out/deploy-keys

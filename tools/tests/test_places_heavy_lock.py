@@ -873,3 +873,22 @@ def test_a_small_job_is_admitted_against_what_is_held_with_swap_behind_it(tmp_pa
     assert not HL._fits(d, "big step")[0]                            # a large one still waits for the owed growth
     monkeypatch.setenv("ARGONIA_HEAVY_SWAP_GB", "4")                  # too little swap behind the growth: it waits
     assert not HL._fits(d, "small step")[0]
+
+
+def test_a_waiter_declaring_its_peak_sorts_and_shows_by_it(tmp_path, monkeypatch):
+    """2026-12-10 20:06: the shared test, queued with its declared 0 GB, sorted as needing the whole machine and the
+    status said "shared test was never measured ... its family's largest measured peak (9.1 GB)"."""
+    from tools.places import heavy_lock as HL
+    for s in ("queue", "running"):
+        (tmp_path / s).mkdir()
+    HL.record(tmp_path, "shared test helstrom", 9.1 * HL.GB)
+    assert HL._need(tmp_path, {"kind": "shared test", "fixed": 0.0}) == 0.0
+    assert HL._need(tmp_path, {"kind": "shared test"}) == float("inf")
+    monkeypatch.setattr(HL, "_alive", lambda pid: True)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.0)
+    monkeypatch.setattr(HL, "mem_available", lambda: 9.7 * HL.GB)
+    ok, why = HL._fits_entry(tmp_path, {"kind": "shared test", "fixed": 0.0, "pid": 5})
+    assert ok and "never measured" not in why
+    src = (ROOT / "tools/places/heavy_lock.py").read_text()
+    i = src.index('if a.cmd == "status":')
+    assert "_fits_entry(d, e)" in src[i:i + 1200]

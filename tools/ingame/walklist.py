@@ -692,6 +692,10 @@ def main(argv=None) -> int:
                     "the verdict) and the check done for each, or 'none: <why>'")
     ap.add_argument("--blocked-by", help="skip: the card whose fault stops this one being judged; judge it later")
     a = ap.parse_args(argv)
+    # the play machine is on the meter while a walk runs: every heavy job a step starts on the build VM (a place's world
+    # build for a still) takes the admission's top class, as the update does, unless its caller set one (the shared test's
+    # wake-check keeps its background class; 2026-12-10 20:06: the walk's first step waited ten minutes behind lane work)
+    os.environ.setdefault("ARGONIA_HEAVY_PRIORITY", "1")
     if a.verb == "list":
         print(text(gather()))
     elif a.verb == "json":

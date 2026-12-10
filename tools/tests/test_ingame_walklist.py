@@ -237,3 +237,18 @@ def test_a_stand_on_a_raised_floor_or_in_a_hole_of_the_mesh_is_in_the_room():
     assert L.inside_room(m, 100, 100, 148)        # on a floor 148 over the mesh
     assert not L.inside_room(m, -40, 100, 0)      # beyond the wall: mesh on one side only
     assert not L.inside_room(m, 100, 100, 500)    # far over it: another storey
+
+
+def test_a_walks_heavy_steps_take_the_top_class_unless_the_caller_set_one(monkeypatch):
+    """2026-12-10 20:06: the walk's first step (a place's world build) waited ten minutes behind lane work while the
+    play machine ran on the meter."""
+    from tools.ingame import walklist as W
+    monkeypatch.delenv("ARGONIA_HEAVY_PRIORITY", raising=False)
+    monkeypatch.setattr(W, "gather", lambda: [])
+    monkeypatch.setattr(W, "text", lambda g: "")
+    W.main(["list"])
+    import os
+    assert os.environ["ARGONIA_HEAVY_PRIORITY"] == "1"
+    monkeypatch.setenv("ARGONIA_HEAVY_PRIORITY", "3")
+    W.main(["list"])
+    assert os.environ["ARGONIA_HEAVY_PRIORITY"] == "3"

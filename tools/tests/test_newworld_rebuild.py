@@ -1393,3 +1393,14 @@ def test_a_run_that_writes_the_world_file_starts_the_shared_test(monkeypatch, tm
     R.world_moved(tree, {"ran": ["border"], "red": []})
     assert started and started[0][-1] == "--start" and started[0][1].endswith("tooling/ready_build.sh")
     assert all(R.ESM in s.writes for s in R.STAGES if s.name in ("esm", "border"))
+
+
+def test_the_read_back_and_upload_hold_the_world_as_readers():
+    """2026-12-10 20:06: a patch run's read-back held the world as a writer for 19 minutes while the walk's steps waited."""
+    assert R.split_world(["tools", "border", "readback", "upload"]) == (["tools", "border"], ["readback", "upload"])
+    assert R.split_world(["readback", "upload"]) == ([], ["readback", "upload"])
+    assert R.split_world(["esm", "border"]) == (["esm", "border"], [])
+    stages = {s.name: s for s in R.STAGES}
+    assert all(R.ESM not in stages[n].writes for n in R.READS_WORLD_ONLY)
+    src = inspect.getsource(R.run)
+    assert 'admitted(tree, need, "write" if writes else "read")' in src and 'admitted(tree, rneed, "read")' in src

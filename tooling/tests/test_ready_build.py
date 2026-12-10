@@ -297,3 +297,17 @@ def test_the_updates_pass_judges_the_pinned_commit_whatever_lands(tmp_path):
     r2 = subprocess.run(["bash", str(repo / "tooling/ready_build.sh")], cwd=repo, env={**env, "READY_PIN": pin},
                         capture_output=True, text=True)
     assert json.loads((state / "copyable.json").read_text())["commit"] == pin, r2.stdout + r2.stderr
+
+
+def test_faces_an_update_baked_never_void_the_mark(tmp_path):
+    """2026-12-10 20:02: after the update baked eight faces into the checked game files, the shared test found
+    "derived/argonia-faces/stamps.json is not the file checked" and ran a whole pass for nothing."""
+    import hashlib
+    r, state = run(tmp_path, True)
+    env = ENV(tmp_path, state, tmp_path / "repo")
+    d = state / "seals/a900000000000000"; f = d / "derived/argonia-faces/stamps.json"
+    f.parent.mkdir(parents=True); f.write_text("one")
+    (d / "manifest.json").write_text(json.dumps({"key": d.name, "outside": {}, "files": {
+        "derived/argonia-faces/stamps.json": hashlib.sha256(b"one").hexdigest()}}))
+    f.write_text("baked")
+    assert "is already ready" in again(tmp_path, env).stdout
