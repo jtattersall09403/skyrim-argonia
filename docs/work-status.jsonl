@@ -350,3 +350,4 @@
 {"item": "ask:arrival-turn-skill:landed", "state": "done", "evidence": "8d0ec21fe: Arrivals as their maker's: every carried arrival its maker's spot and turn under the building's move; 22 set, the 13 who", "at": "2026-12-10T14:07:18Z"}
 {"item": "ask:helstrom-f091-empty-stalls:landed", "state": "done", "evidence": "03b31e370: six stalls nobody kept removed, Chuxee's stall with goods and sign", "at": "2026-12-10T16:27:32Z"}
 {"item": "ask:outpost-m13-f024-pot-without-fire:landed", "state": "done", "evidence": "067a826a5, 27fb5599a: the pot hangs over a cook fire", "at": "2026-12-10T16:27:51Z"}
+{"item": "ask:helstrom-market-cave-a-market:landed", "state": "done", "evidence": "ff9e40a75, 03b31e370: the cave public, sellers' own sale line, stalls off the wall", "at": "2026-12-10T16:27:59Z"}
