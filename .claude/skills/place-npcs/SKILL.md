@@ -263,7 +263,8 @@ hand.
   faction with every seller in it, as Skyrim's shared halls are (the Ragged Flagon, the Bee and Barb), never by one
   seller: each seller owns only the goods of their own stall.
 - **The keeper's day.** One work package from the trade's opening hour for all its hours (8 to 20 for most), its
-  place a marker or the counter inside the shop with a small radius, Unlock On Arrival set (and Unlock doors at
+  place a marker or the counter inside the shop with a small radius, on the shop floor a buyer walks to from the door
+  (`python -m tools.places reach <place> --from <door> --to <spot>`: no squeeze), Unlock On Arrival set (and Unlock doors at
   package start, as the Markarth general store's). The keeper may sleep in the shop (Belethor) or come in from home
   (Arcadia, Angeline); breakfast before opening, dinner after closing. The door opens when the keeper arrives and
   locks again when the last one on the Lock List leaves or goes to bed.
