@@ -689,7 +689,7 @@ def cut_job(walk: str, run=subprocess.run) -> str:
     py = Path.home() / ".argonia" / "venv" / "bin" / "python"
     py = str(py) if py.exists() else sys.executable
     run([str(REPO / "tooling" / "job_guard.sh"), "run", name, "--", py, "-m", "tools.places.heavy_lock", "run",
-         "--kind", "film cut", "--world", "none", "--gb", "2", "--", py, "-m", "tools.ingame.walkfilm", "cut", walk,
+         "--kind", "film cut", "--world", "none", "--", py, "-m", "tools.ingame.walkfilm", "cut", walk,
          "--publish"], cwd=str(REPO), capture_output=True, text=True)
     # waited for: job_guard returns once the job's own unit runs; a child left running dies with the caller's unit
     # when the stop itself ran as a job (2026-12-09: the 17:32 session's cut never started)

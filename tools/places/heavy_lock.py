@@ -77,6 +77,22 @@ def mem_available() -> float:
 
 
 
+def swap_free() -> float:
+    if os.environ.get("ARGONIA_HEAVY_SWAP_GB"):                      # tests
+        return float(os.environ["ARGONIA_HEAVY_SWAP_GB"]) * GB
+    for ln in Path("/proc/meminfo").read_text().splitlines():
+        if ln.startswith("SwapFree:"):
+            return int(ln.split()[1]) * 1024
+    return 0.0
+
+
+# a small job is admitted against what is held now (memory available less the reserve), not what running jobs may yet
+# grow to: the growth it could meet is less than the swap behind it, so it pages, never kills (2026-12-10 14:50: 3.7 GB
+# promised to running jobs' peaks lay idle while a 2.1 GB step and smaller ones waited, 8 GB of swap, 0.9 used)
+SMALL_GB = float(os.environ.get("ARGONIA_HEAVY_SMALL_GB", "1.5"))
+SWAP_FLOOR_GB = 3.0   # the swap kept free behind a small job admitted this way
+
+
 def tree_swap(pid: int) -> float:
     """Swapped-out bytes of a process and all its descendants: pages it will fault back into memory."""
     kids: dict[int, list[int]] = {}
@@ -532,6 +548,10 @@ def _fits(d: Path, kind: str, fixed: float | None = None, pid: int | None = None
     owed = sum(max(0.0, charge(e) - tree_rss(e["pid"])) for _, e in running)
     avail = mem_available()
     free = avail - owed - RESERVE
+    if est > free and est <= SMALL_GB * GB and est <= avail - RESERVE and swap_free() - owed >= SWAP_FLOOR_GB * GB:
+        return True, (f"{kind} needs {est / GB:.1f} GB: small, admitted against what is held (available "
+                      f"{avail / GB:.1f} GB, reserve {RESERVE / GB:.1f}); the {owed / GB:.1f} GB running jobs may yet grow "
+                      f"by has the swap behind it")
     return est <= free, (f"{kind} needs {est / GB:.1f} GB, free {free / GB:.1f} GB (available {avail / GB:.1f}, still "
                          f"owed to running jobs {owed / GB:.1f}, reserve {RESERVE / GB:.1f}); running: {names}")
 

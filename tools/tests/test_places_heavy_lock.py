@@ -288,6 +288,7 @@ def test_admission_is_memory_alone_swap_traffic_never_holds_work(tmp_path, monke
     assert not hasattr(HL, "swap_in_rate")
     assert HL._fits(d, "build_db")[0]                      # 4.0 - 1.0 owed - 1.0 reserve = 2.0 free
     monkeypatch.setattr(HL, "mem_available", lambda: 2.5 * HL.GB)
+    monkeypatch.setenv("ARGONIA_HEAVY_SWAP_GB", "0")        # no swap behind the owed growth: a small job waits too
     assert not HL._fits(d, "build_db")[0]                  # 0.5 free
 
 def test_a_draft_runs_inside_the_lock():
@@ -858,3 +859,17 @@ def test_a_writer_short_of_memory_bars_new_readers_once_it_has_waited_its_pass_t
     young = int((time.time() - 10) * 1e9)
     (d / "queue" / f"0-{old:020d}-1").rename(d / "queue" / f"0-{young:020d}-1")
     assert HL.world_free(d, r, re_, _queue(HL, d))[0]         # a writer just come bars no one it cannot serve yet
+
+
+def test_a_small_job_is_admitted_against_what_is_held_with_swap_behind_it(tmp_path, monkeypatch):
+    """2026-12-10 14:50: 3.7 GB promised to running jobs' peaks lay idle while small steps waited, 8 GB of swap free."""
+    HL, d = _pool(tmp_path, monkeypatch, mem_gb=4.0)
+    _running(d, "1-0001-1", "place check helstrom", "read", 4.4)     # charged 4.4, holding nothing yet (tree_rss 0)
+    HL.record(d, "small step", 1.0 * HL.GB)
+    HL.record(d, "big step", 2.5 * HL.GB)
+    monkeypatch.setenv("ARGONIA_HEAVY_SWAP_GB", "8")
+    ok, why = HL._fits(d, "small step")
+    assert ok and "small, admitted against what is held" in why    # 4.0 available - 1.0 reserve >= 1.15
+    assert not HL._fits(d, "big step")[0]                            # a large one still waits for the owed growth
+    monkeypatch.setenv("ARGONIA_HEAVY_SWAP_GB", "4")                  # too little swap behind the growth: it waits
+    assert not HL._fits(d, "small step")[0]
