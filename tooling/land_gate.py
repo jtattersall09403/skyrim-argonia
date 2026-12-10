@@ -411,6 +411,7 @@ def main(argv=None) -> int:
     if a.holds:
         return after_rebase(a.holds)
     if a.base and not a.paths and (why := holds(a.base)):
+        restamp(json.loads(stamp_path().read_text()), a.base)   # the stamp names this tree, so land.sh lands it
         print(f"LAND GATE GREEN (stands: {why})")
         return 0
     paths = a.paths or changed(a.base)

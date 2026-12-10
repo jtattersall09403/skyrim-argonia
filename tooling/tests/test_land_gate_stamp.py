@@ -30,6 +30,8 @@ def test_a_green_gate_stands_until_main_changes_what_it_read(tmp_path, monkeypat
     git(tmp_path, "commit", "-qam", "main moved elsewhere"); git(tmp_path, "checkout", "-q", "lane")
     git(tmp_path, "rebase", "-q", "base")
     assert G.holds("base")                                  # rebased, its own change the same, main touched nothing read
+    assert G.main(["--base", "base"]) == 0                  # a gate that stands names the rebased tree, as land.sh asks
+    assert json.loads(G.stamp_path().read_text())["tree"] == git(tmp_path, "rev-parse", "HEAD^{tree}").strip()
     git(tmp_path, "checkout", "-q", "base"); (tmp_path / "tools/a.py").write_text("x = 1\n\n\n\nz = 2\n")
     git(tmp_path, "commit", "-qam", "main changed the lane's file"); git(tmp_path, "checkout", "-q", "lane")
     git(tmp_path, "rebase", "-q", "base")
