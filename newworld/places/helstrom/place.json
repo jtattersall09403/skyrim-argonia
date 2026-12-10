@@ -3645,6 +3645,13 @@
     ],
     "why": "King of the Murkmire's Xanmeer door carries its own stone surround and stands whole at the foot of the temple's stair, as King of the Murkmire sets it at Ixtaxh-Tht; it hangs in no building piece of ours, so the rule's building test has nothing to read; set back where it gave its prompt before 2026-12-09",
     "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/81d11389eb0fb7ba.png"
+   },
+   {
+    "check": "parity",
+    "ids": [
+     "helstrom.TP78Z1NVDQ8JRJP893FR8G52S8"
+    ],
+    "why": "the Xanmeer's stone door stands against the pyramid's face, where the check's box test of a building misses the pyramid's sloping steps; looked at from the south-east (at, 2026-12-02); set back there 2026-12-10 (F110)"
    }
   ],
   "accepted_faults": [
