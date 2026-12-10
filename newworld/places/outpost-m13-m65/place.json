@@ -826,6 +826,14 @@
     ],
     "why": "the Baan Malur dock piling is used whole as the cook's tall sign post (#108 item 37), so it stands at 1 to carry the mark 3.3 m up; at its docks' 0.41 it would be a knee-high bollard; seen from the jetty it reads as a mooring post",
     "still": "/home/ubuntu/.argonia/state/accepted-stills/outpost-m13-m65/22a82dd413c59801.png"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "outpost-m13-m65.COOKFIREHOLDFIRE",
+     "outpost-m13-m65.LOOK037PLACE"
+    ],
+    "why": "the cook fire's flame rises into the base of the pot hung over it on its stand, as every cook fire's does (fires.cook_fire, F024); seen in the studio from the south"
    }
   ],
   "accepted": [
