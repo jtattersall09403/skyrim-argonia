@@ -81,10 +81,10 @@ static class Read
         IEnumerable<IMajorRecordGetter> recs = kind switch
         {
             "npc" => m.Npcs, "door" => m.Doors, "furn" => m.Furniture, "cont" => m.Containers, "acti" => m.Activators,
-            "stat" => m.Statics, "pack" => m.Packages, "fact" => m.Factions, "flst" => m.FormLists, "clas" => m.Classes, "vtyp" => m.VoiceTypes,
+            "stat" => m.Statics, "pack" => m.Packages, "fact" => m.Factions, "flst" => m.FormLists, "clas" => m.Classes, "vtyp" => m.VoiceTypes, "qust" => m.Quests,
             _ => throw new ArgumentException(kind),
         };
-        var rows = recs.Where(r => r.FormKey.ModKey == m.ModKey).Select(r =>
+        var rows = recs.Where(r => kind == "qust" || r.FormKey.ModKey == m.ModKey).Select(r =>
         {
             var d = new Dictionary<string, object?> { ["fk"] = C.Key(r.FormKey), ["edid"] = r.EditorID, ["model"] = C.Model(r) };
             if (r is INpcGetter n)
@@ -94,6 +94,9 @@ static class Read
                 d["level"] = n.Configuration.Level is INpcLevelGetter l ? l.Level : -1;
             }
             if (r is IVoiceTypeGetter vt) d["flags"] = vt.Flags.ToString();
+            if (r is IFormListGetter fl) d["items"] = fl.Items.Select(i => C.Key(i.FormKey)).ToList();
+            if (r is IQuestGetter q)
+                d["dialogue_conditions"] = q.DialogConditions.Select(c => $"{c.Data.GetType().Name.Replace("BinaryOverlay", "").Replace("ConditionData", "")} {c.CompareOperator} {(c as IConditionFloatGetter)?.ComparisonValue} {(c.Flags.HasFlag(Condition.Flag.OR) ? "OR" : "")} {(c.Data is IGetIsVoiceTypeConditionDataGetter g ? C.Key(g.VoiceTypeOrList.Link.FormKey) : "")}").ToList();
             if (r is IPackageGetter pk)
             {
                 d["template"] = C.Key(pk.PackageTemplate.FormKey); d["hour"] = pk.ScheduleHour; d["minutes"] = pk.ScheduleDurationInMinutes;
