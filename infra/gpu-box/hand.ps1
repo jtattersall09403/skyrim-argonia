@@ -88,12 +88,16 @@ function TypeText($t) {
 function State { try { Get-Content "$Logs\hand-state.json" -Raw -EA Stop | ConvertFrom-Json } catch { $null } }
 if ($Type) { TypeText $Type }
 if ($Console) {
-  Press 'TILDE'; Start-Sleep -Milliseconds 400
+  # opened only when the plugin says it is closed: a console left open (-KeepConsole) was closed by a blind press and
+  # the line typed into the game (autorun, the clock moved, a dialogue started)
+  $st0 = State; if (-not ($st0 -and $st0.console)) { Press 'TILDE'; Start-Sleep -Milliseconds 400 }
   # the game's console has no clear command ('clr' and 'cls' answer "not found"): such a line is dropped, and a console
   # read is the last lines of its history
   foreach ($line in $Console -split '\|') {
     if ($line.Trim() -in @('clr', 'cls', 'clear')) { Write-Host "hand: '$($line.Trim())' is no console command in this game; dropped"; continue }
-    TypeText $line.Trim(); Start-Sleep -Milliseconds 200; Press 'ENTER'; Start-Sleep -Milliseconds 500 }
+    # typed in lower case: the console reads either, and a capital is a shifted key some mods bind (Shift+O opened
+    # Open Animation Replacer's window over the console and every key after it went astray)
+    TypeText $line.Trim().ToLowerInvariant(); Start-Sleep -Milliseconds 200; Press 'ENTER'; Start-Sleep -Milliseconds 500 }
   # closed only when the plugin says it is still open: a coc's load closes it by itself, and a blind second press
   # opened it again over every later still (the game paused under it)
   if (-not $KeepConsole) {

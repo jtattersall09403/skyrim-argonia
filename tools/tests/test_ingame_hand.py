@@ -273,3 +273,13 @@ def test_a_still_with_the_head_in_view_puts_first_person_back_and_is_taken_again
     tail = src[src.index("camera sits inside the player's own head"):]
     assert '"$0" first >&2 && exec env HAND_HEAD_RETRY=1 "$0" "$label-again"' in tail
     assert 'if [ -z "${HAND_HEAD_RETRY:-}" ]' in src   # once, never a loop
+
+
+def test_console_lines_are_typed_in_lower_case_into_a_console_opened_only_when_closed():
+    """2026-12-10: a capital O opened Open Animation Replacer's window over the console (startstate's
+    'player.modav OneHanded 5' not taken); a console left open by -KeepConsole was closed by the next -Console and the
+    line typed into the game."""
+    ps = (REPO / "infra/gpu-box/hand.ps1").read_text()
+    block = ps[ps.index("if ($Console) {"):ps.index("if ($Mouse -eq 'click')")]
+    assert "TypeText $line.Trim().ToLowerInvariant()" in block
+    assert "if (-not ($st0 -and $st0.console)) { Press 'TILDE'" in block
