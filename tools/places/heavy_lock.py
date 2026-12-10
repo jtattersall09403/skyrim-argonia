@@ -578,7 +578,8 @@ def _rules():
             return _RULES.get("mod") or sys.modules[__name__]
     return _RULES["mod"]
 
-def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | None = None) -> Path:
+def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | None = None,
+            declared: float | None = None) -> Path:
     """Wait to be admitted, memory and the world together; return the running entry (the job counts as running while it
     exists). With wait False, admitted now or BlockingIOError."""
     global WAITED
@@ -588,6 +589,10 @@ def acquire(kind: str, wait: bool = True, world: str = "read", fixed: float | No
     # 0: what the play machine or the landing waits on; 1: work; 2: a measurement, which never goes ahead of work;
     # 3: the background (the shared test while cards are being fixed): memory only when no other job waits, never aged
     prio = {"1": "0", "2": "2", "3": "3"}.get(os.environ.get("ARGONIA_HEAVY_PRIORITY", ""), "1")
+    if fixed is None and declared is not None and estimate(d, kind) is None:
+        # a light kind never measured is charged what its caller declares, never its family's largest peak (a
+        # fraction-of-a-second audit waited 21 minutes for 7.6 GB); its run is measured all the same
+        fixed = declared
     name = f"{prio}-{time.time_ns():020d}-{os.getpid()}"
     me = {"kind": kind, "pid": os.getpid(), "cwd": os.getcwd(), "world": world, "admission": VERSION,
           "ancestors": ancestors(os.getpid()), **({"holds_children": True} if os.environ.get(CHILDREN) == "1" else {}),
@@ -732,7 +737,7 @@ def settle() -> None:
 
 @contextmanager
 def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: bool = True, world: str | None = None,
-               fixed_gb: float | None = None):
+               fixed_gb: float | None = None, declared_gb: float | None = None):
     """Admitted for memory and the world together. `world`: what the job does to the world (none, read, write; by default
     by its kind, world_mode); `fixed_gb`: the peak it declares instead of its kind's measure (never recorded)."""
     global _depth, _held
@@ -749,7 +754,8 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
         granted = False
         if _depth == 0:
             t_ask = time.time()
-            _held = acquire(kind, wait, mode, None if fixed_gb is None else fixed_gb * GB)
+            _held = acquire(kind, wait, mode, None if fixed_gb is None else fixed_gb * GB,
+                            None if declared_gb is None else declared_gb * GB)
             waited_s = time.time() - t_ask
             if mode in ("read", "write"):
                 os.environ[GRANT] = mode
@@ -809,6 +815,9 @@ def heavy_lock(kind: str = "place build", expect_gb: float | None = None, wait: 
 
 
 
+LIGHT_GB = {"rulings": 0.2}   # verbs that read a few small files: what each declares until its runs are measured
+
+
 def heavy_main(verb: str):
     """A heavy `python -m tools.places <verb>` entry point runs inside the admission whoever calls it (its command line,
     or another tool calling its main in process): its kind is the verb and the places it names, so each place keeps
@@ -818,7 +827,7 @@ def heavy_main(verb: str):
         def main(argv=None, *a, **k):
             args = [x for x in (sys.argv[1:] if argv is None else argv) if not str(x).startswith("-") and "/" not in str(x)]
             kind = " ".join(["places", verb, *map(str, args[:2])])
-            with heavy_lock(kind):
+            with heavy_lock(kind, declared_gb=LIGHT_GB.get(verb)):
                 return f(argv, *a, **k)
         main.__wrapped__ = f
         main.__doc__ = f.__doc__

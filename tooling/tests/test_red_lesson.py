@@ -130,4 +130,4 @@ def test_the_shared_test_records_its_reds_and_holds_ready_while_a_cured_red_has_
     rec, gate, ready = s.index("red_lesson.py record"), s.index("red_lesson.py gate"), s.index("is ready to copy onto")
     assert rec < gate < s.index('if [ -n "$lessons" ]; then') < ready
     lg = (Path(__file__).resolve().parents[1] / "land_gate.py").read_text()
-    assert '"tooling/red_lesson.py", "branch", a.base' in lg
+    assert '"tooling/red_lesson.py", "branch", base' in lg

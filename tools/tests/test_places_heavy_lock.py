@@ -822,3 +822,24 @@ def test_the_pass_gives_way_to_a_waiting_writer_at_a_step_boundary(tmp_path, mon
     assert seen == [True, False] and again.exists()
     assert not json.loads(hold.read_text()).get("paused")          # resumed
     assert not HL.give_way(d, wait=wait)                          # no writer: nothing to give way to
+
+
+def test_a_light_kind_never_measured_is_charged_what_it_declares(tmp_path, monkeypatch):
+    """2026-12-10: `places rulings` (a fraction of a second) waited 21 minutes in landing 85 for its family's 7.6 GB."""
+    from tools.places import heavy_lock as HL
+    monkeypatch.setenv("ARGONIA_PLACES_LOCK_FILE", str(tmp_path / "h.lock"))
+    monkeypatch.delenv("ARGONIA_PLACES_NO_LOCK", raising=False)
+    monkeypatch.delenv("ARGONIA_HEAVY_HELD", raising=False)
+    monkeypatch.setattr(HL, "tree_rss", lambda pid: 0.0)
+    d = HL.lock_dir()
+    (d / "running").mkdir(parents=True, exist_ok=True)
+    (d / "running" / "1-0-1").write_text(json.dumps({"kind": "places draft check helstrom", "pid": os.getpid(),
+                                                      "cwd": ".", "est": 1.0 * HL.GB}))
+    HL.record(d, "places rulings big", 64.0 * HL.GB)   # its family's largest: more than any machine has free
+    import pytest
+    with pytest.raises(BlockingIOError):
+        HL.acquire("places rulings x", wait=False)                 # undeclared: waits for the family's peak
+    run = HL.acquire("places rulings x", wait=False, declared=0.2 * HL.GB)
+    assert json.loads(run.read_text())["est"] == 0.2 * HL.GB
+    run.unlink()
+    assert HL.LIGHT_GB["rulings"] == 0.2
