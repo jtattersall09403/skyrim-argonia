@@ -1859,17 +1859,19 @@ def copied_room_expected(I: dict, place_dir: Path, plan: dict, refs: list[dict] 
 
 
 AMBIENT_INHERIT = 1   # CellLighting.Inherit.AmbientColor: the room's six ambient directions come from its template
+PLACEHOLDER_WHITE = 200   # own ambient this bright on every side is a source's unfilled placeholder, never a room's light
 
 
 def room_light_problems(dump: dict, spaces: set) -> list[str]:
-    """A room inherits its ambient light from a lighting template, as every Skyrim interior does, never from none: a cell
-    that inherits with no template falls back to its own fields, and a source's placeholder white reads in the game as
-    a blown-out room."""
+    """A room that inherits its ambient light inherits it from a lighting template, never from none: a cell that inherits
+    with no template falls back to its own six ambient directions, and where those are a source's placeholder white
+    the room reads in the game as blown out (Helstrom's Market Cave). Rooms whose own ambient is a real light pass."""
     bad = []
     for c in dump.get("cells") or []:
         if c.get("space") not in spaces or c.get("grid") is not None:
             continue
-        if not c.get("lighting_template") and int(c.get("light_inherits") or 0) & AMBIENT_INHERIT:
+        if not c.get("lighting_template") and int(c.get("light_inherits") or 0) & AMBIENT_INHERIT \
+                and (c.get("ambient_own_min") or 0) >= PLACEHOLDER_WHITE:
             bad.append(f"room {c['space']}: inherits its ambient light from no lighting template; give its space.json "
                        f'"light" a template of a room of its kind (place-rooms, Light)')
     return bad

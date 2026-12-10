@@ -1102,8 +1102,10 @@ def test_fare_short_problems_fail_a_shared_or_comma_and_line():
 
 def test_a_room_lit_from_no_template_fails():
     from tools.places.check import room_light_problems
-    dump = {"cells": [{"space": "ANP_Cave", "grid": None, "lighting_template": None, "light_inherits": 0x7FF},
-                      {"space": "ANP_House", "grid": None, "lighting_template": "Skyrim.esm:068B3E", "light_inherits": 0x7FF},
-                      {"space": "ANP_Own", "grid": None, "lighting_template": None, "light_inherits": 0}]}
-    bad = room_light_problems(dump, {"ANP_Cave", "ANP_House", "ANP_Own"})
+    dump = {"cells": [{"space": "ANP_Cave", "grid": None, "lighting_template": None, "light_inherits": 0x7FF, "ambient_own_min": 255},
+                      {"space": "ANP_House", "grid": None, "lighting_template": "Skyrim.esm:068B3E", "light_inherits": 0x7FF,
+                       "ambient_own_min": 255},
+                      {"space": "ANP_Own", "grid": None, "lighting_template": None, "light_inherits": 0, "ambient_own_min": 255},
+                      {"space": "ANP_Hut", "grid": None, "lighting_template": None, "light_inherits": 0x1F, "ambient_own_min": 15}]}
+    bad = room_light_problems(dump, {"ANP_Cave", "ANP_House", "ANP_Own", "ANP_Hut"})
     assert len(bad) == 1 and "ANP_Cave" in bad[0]

@@ -83,6 +83,10 @@ static class Dump
                 // template falls back to the cell's own, and a source's placeholder white reads as a blown-out room)
                 ["lighting_template"] = c.LightingTemplate.IsNull ? null : C.Key(c.LightingTemplate.FormKey),
                 ["light_inherits"] = c.Lighting is { } cl ? (int)cl.Inherits : 0,
+                // the dimmest of its own six ambient directions (0-255): what an inherit from no template falls back to
+                ["ambient_own_min"] = c.Lighting?.AmbientColors is { } ac
+                    ? new[] { ac.DirectionalXPlus, ac.DirectionalXMinus, ac.DirectionalYPlus, ac.DirectionalYMinus, ac.DirectionalZPlus, ac.DirectionalZMinus }
+                        .Min(x => (x.R + x.G + x.B) / 3) : (int?)null,
                 ["lock_members"] = c.LockList.IsNull ? null : (mod.FormLists.FirstOrDefault(f => f.FormKey == c.LockList.FormKey)?.Items
                     ?? (cache.TryResolve<IFormListGetter>(c.LockList.FormKey, out var lfl) ? lfl.Items : null))?.Select(i => C.Key(i.FormKey)).ToList() });
         }
