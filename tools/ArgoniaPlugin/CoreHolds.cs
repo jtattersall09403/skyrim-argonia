@@ -119,14 +119,17 @@ public static class CoreHolds
 
     static void Hold(DialogResponses info, int says, FormKey who, FormKey q, int n)
     {
+        // the pair goes in front of the line's own conditions: a line's own last condition may carry OR (Skyrim's
+        // spell trader lines end "JobSpellFaction OR JobCourtWizardFaction OR"), and anything added after it would
+        // join that OR block and pass the line for everyone; in front, the pair closes on its own AND
         var d = new GetStageConditionData(); d.Quest.Link.SetTo(q);
+        info.Conditions.Insert(0, new ConditionFloat { Data = d, CompareOperator = CompareOperator.NotEqualTo, ComparisonValue = n });
         if (says == 2)
         {
             // a pool's answer: shut for this person only (GetIsReference(who) == 0 OR GetStage(q) != n)
             var r = new GetIsReferenceConditionData(); r.Target.Link.SetTo(who);
-            info.Conditions.Add(new ConditionFloat { Data = r, CompareOperator = CompareOperator.EqualTo, ComparisonValue = 0, Flags = Condition.Flag.OR });
+            info.Conditions.Insert(0, new ConditionFloat { Data = r, CompareOperator = CompareOperator.EqualTo, ComparisonValue = 0, Flags = Condition.Flag.OR });
         }
-        info.Conditions.Add(new ConditionFloat { Data = d, CompareOperator = CompareOperator.NotEqualTo, ComparisonValue = n });
     }
 
     /// Adds the holds to every player-chosen response (a topic in a Top-level branch) a held person can say at a core
@@ -290,11 +293,19 @@ public static class CoreHolds
              "refs":[{"id":"npc.b","placement":{"base":{"kind":"template_person","id":"000007:Skyrim.esm"}}}],
              "lines":[{"speaker":"npc.b","first_stage":40,"last_stage":40,"core":true}]}
             """).RootElement;
+        // a line whose own last condition carries OR (as Skyrim's spell trader lines end): the holds must not join it
+        var tail = new GetIsReferenceConditionData(); tail.Target.Link.SetTo(bo);
+        place.Conditions.Add(new ConditionFloat { Data = tail, CompareOperator = CompareOperator.EqualTo, ComparisonValue = 1, Flags = Condition.Flag.OR });
         var n = Apply(mod, [], [("fixture", form), ("placed", placedForm)]);
         static int[] Holds(DialogResponses i) => [.. i.Conditions.Where(c => c.Data is GetStageConditionData && c.CompareOperator == CompareOperator.NotEqualTo).Select(c => (int)((ConditionFloat)c).ComparisonValue)];
         Check(n == 2, $"two other INFOs held (got {n})");
-        Check(Holds(place).SequenceEqual([10, 20]), "the person's place talk is held at the core stages 10 and 20, and not at 30");
-        Check(Holds(placeHeld).SequenceEqual([40]), "a person the quest places, found by its alias, has their place talk held at its core stage 40");
+        Check(Holds(place).Order().SequenceEqual([10, 20]), "the person's place talk is held at the core stages 10 and 20, and not at 30");
+        Check(place.Conditions[^1].Flags.HasFlag(Condition.Flag.OR)
+              && place.Conditions.Take(place.Conditions.Count - 2).All(c => c.Data is GetStageConditionData),
+              "the holds stand in front of the line's own conditions, so a trailing OR of its own joins nothing of ours");
+        Check(place.Conditions[^1].Data is GetIsReferenceConditionData && place.Conditions[^2].Data is GetIsReferenceConditionData,
+              "the line's own two conditions stay last and together");
+        Check(Holds(placeHeld).Order().SequenceEqual([40]), "a person the quest places, found by its alias, has their place talk held at its core stage 40");
         Check(Holds(own).Length == 0, "the quest's own line is never held by its own window");
         Check(Holds(bos).Length == 0, "another person's talk is not held");
         Check(Holds(forced).Length == 0, "a line that is not player-chosen (a Blocking branch) is not held");
