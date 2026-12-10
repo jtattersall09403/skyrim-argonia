@@ -345,3 +345,4 @@
 {"item": "quest:MN05:dialogue", "state": "done", "evidence": "b58d6f1e2: MN05 film findings sorted: Varus Atrius off the crate to his own spot (F111, cured); F112, F113 plainly broken in Helstr", "at": "2026-12-10T11:18:12Z"}
 {"item": "quest:MN05:intents", "state": "done", "evidence": "b58d6f1e2: MN05 film findings sorted: Varus Atrius off the crate to his own spot (F111, cured); F112, F113 plainly broken in Helstr", "at": "2026-12-10T11:18:12Z"}
 {"item": "quest:MN05:built", "state": "done", "evidence": "b58d6f1e2: MN05 film findings sorted: Varus Atrius off the crate to his own spot (F111, cured); F112, F113 plainly broken in Helstr", "at": "2026-12-10T11:18:12Z"}
+{"item": "fault:helstrom:F111", "state": "start", "by": "lane/door-fix18", "lane": "lane/door-fix18", "evidence": "named in a commit of lane/door-fix18", "at": "2026-12-10T12:16:45Z"}
