@@ -7,7 +7,8 @@ Marise, Grelka): the stall, its goods and its keeper by day are one thing.
 service-givers (a person with a service: a trader, an innkeeper) whose work stop of the day stands within KEEP of the
 stall in the same space; a stall with none fails ("no one keeps it"), and a kept stall with no item (a food, a potion,
 an ingredient, a weapon, armour, a book, a misc item) within its footprint fails ("bare"), and so does a kept stall
-of ours in the open with no trade sign (a row named SIGN) within SIGN.
+of ours in the open with no trade sign (a row named SIGN) within SIGN; and a keeper whose day takes them from the
+stall inside its trading hours (`away`).
 """
 from __future__ import annotations
 
@@ -50,6 +51,28 @@ def keepers(stall: dict, space: str, folk: list[dict], at_pos) -> list[str]:
     return out
 
 
+def away(stall: dict, space: str, folk: list[dict], at_pos) -> list[str]:
+    """A keeper's day that takes them from the stall inside its trading hours (from their first hour at it to their
+    last): a scene's spot, a walk or a meal between two shifts leaves the stall unkept and the buyer without a seller."""
+    out = []
+    for p in folk:
+        if not p.get("services"):
+            continue
+        stops = p.get("routine") or []
+        at = [s for s in stops if s.get("kind") == "work" and (s.get("at") or {}).get("space", "exterior") == space
+              and (pos := at_pos(s["at"])) is not None and math.dist(pos[:2], stall["pos"][:2]) <= KEEP]
+        if not at:
+            continue
+        first, last = min(s["start"] for s in at), max(s["start"] + s["hours"] for s in at)
+        for s in stops:
+            if s in at or not (first <= s["start"] < last):
+                continue
+            out.append(f"{p.get('name') or p['id']} leaves it at {s['start']}:00 for {s.get('kind')} "
+                       f"({(s.get('why') or (s.get('at') or {}).get('space') or '')[:60]}) inside its hours {first} to "
+                       f"{last}: a keeper keeps the stall all its trading hours (a scene meets them after closing)")
+    return out
+
+
 def faults(spaces: dict[str, list[dict]], bases: dict, folk: list[dict]) -> list[str]:
     out = []
     for space, rows in spaces.items():
@@ -65,6 +88,7 @@ def faults(spaces: dict[str, list[dict]], bases: dict, folk: list[dict]) -> list
                       or (bases.get(r.get("base")) or {}).get("kind") == "clutter")]   # a thing on show, a prop book among them
         for st in stalls(rows, bases):
             who = keepers(st, space, folk, at_pos)
+            out += [f"stall {st['id']}: {x}" for x in away(st, space, folk, at_pos)]
             if not who:
                 if _ours(st) or space == "exterior":
                     out.append(f"stall {st['id']} in {space}: no one keeps it (no service-giver's work stop within "

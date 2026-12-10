@@ -25,3 +25,15 @@ def test_a_prop_on_show_counts_as_goods():
     prop = {"id": "p.B", "base": "book", "pos": [0.0, 60.0, 76.0]}
     sign = {"id": "p.SIGNSTALL", "base": "x", "pos": [120.0, -140.0, 200.0]}
     assert stalls.faults({"exterior": [STALL, prop, sign]}, bases, [SELLER]) == []
+
+
+def test_a_keeper_keeps_the_stall_all_its_hours():
+    goods = {"id": "p.G", "base": "bread", "pos": [10.0, 80.0, 100.0]}
+    sign = {"id": "p.SIGNSTALL", "base": "x", "pos": [120.0, -140.0, 200.0]}
+    at = {"space": "exterior", "ref": "p.STALL", "radius": 128}
+    split = dict(SELLER, routine=[{"start": 8, "hours": 2, "kind": "work", "at": at},
+                                  {"start": 10, "hours": 1, "kind": "wander", "at": {"space": "exterior", "pos": [20000.0, 0.0]},
+                                   "why": "the town scene plays here"},
+                                  {"start": 11, "hours": 7, "kind": "work", "at": at}])
+    bad = stalls.faults({"exterior": [STALL, goods, sign]}, BASES, [split])
+    assert len(bad) == 1 and "leaves it at 10:00" in bad[0]
