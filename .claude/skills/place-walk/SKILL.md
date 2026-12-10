@@ -171,7 +171,14 @@ before it is run, with what it predicts, and its result after:
 `python3 -m tools.ingame.faults trial <place> <id> --what "<the trial>" --on "<whom or what>" --toggles "<tgm, tdetect,
 tcl, sneaking: each on or off>" --predict "<expected>" --result "<what the game did>" --still N`. The rows go to the
 fault's trials file (`newworld/places/<place>/walk-trials-<id>.md`). At its first row the walker tells the fault's
-owning agent the trials are open; that agent may send trials back while the game is up.
+owning agent the trials are open, and that agent starts at once from the files side (place-change, "Walk faults";
+quest-system, "How the skills learn"): the two keep the one file, each row a live trial (`--kind live`, the default) or
+a reading of the files (`--kind files`: no still or toggles), each with its prediction or question and its result.
+
+Some causes no trial in the game can show. To form a prediction, or to know what the game should hold before a trial,
+the walker also reads, and never edits: the place's files, the built records (the plugin dumps and the read-back
+tools), the tools' code and the skills. A dialogue's audio, say, is read in its topic's info stack before a day is
+spent on trials of its conditions. It changes nothing in the repo but its ledger rows.
 
 The walker reasons each next trial from the last result, and the set is thorough, never one inconclusive try and on.
 The kinds below are examples to consider, with whatever else the fault's own situation suggests, case by case:
@@ -197,11 +204,13 @@ moved thing back and deletes every placed one, and a still from the fault's stan
 console move stands in that game: the walker saves nothing over it, loads the walk's last clean save or starts a
 fresh game before going on, and `faults` refuses any verdict while a move is not restored.
 
-The trials end when a cause is proven, by a trial whose prediction came true and whose opposite was tried
-(`faults trial <place> <id> --close proven --proven-by N --opposite M --why "<the cause>"`); or when two rounds in a row
-give no new information and neither the walker nor the owning agent has an untried idea (`--close not-found --why
-"<what is ruled out>"`). About 30 minutes of game time is spent on a fault's trials, longer only for a fault that
-stops a player or where the lead says so. The lead is told in a few words at each proven or abandoned cause. The
+The trials end when a cause is proven, by a live trial whose prediction came true, with its opposite tried or a
+files reading that shows the mechanism (`faults trial <place> <id> --close proven --proven-by N --opposite M --why
+"<the cause>"`); when the game can show no more and the cause is for the files side (`--close files-side --why "<what
+the game ruled out>"`: the walker goes on, and the owning agent's cure names the live trial the next walk runs to
+prove it); or when two rounds in a row give no new information and neither the walker nor the owning agent has an
+untried idea (`--close not-found --why "<what is ruled out>"`). About 30 minutes of game time is spent on a fault's trials, longer only for a fault that
+stops a player or where the lead says so. The lead is told in a few words at each close. The
 owning agent starts its cure from the trials file, and its Cures commit names it (`Trials: <file>`).
 
 ## Reaching a thing

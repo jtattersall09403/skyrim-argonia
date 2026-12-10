@@ -179,6 +179,15 @@ the most used here first), a brush (soft round, hard round, scatter, eraser) wit
 pen pressure widening and strengthening the mark. Each stroke is a `paint.add` op, undone and saved like every edit;
 the land in the studio and in `look` captures shows it as the build will lay it.
 
+## Walk faults
+
+A walk fault of the place comes with its trials file once the walker opens trials on it
+(`newworld/places/<place>/walk-trials-<id>.md`, place-walk "Trials of a fault's cause"). On "trials open" the place's
+agent starts at once from the files side, while the game is up: it reads the built records and the code that made
+the thing, writes each reading into the same file (`faults trial ... --kind files`), sends the walker predictions to
+test live and takes its results as they come. The cure starts from that file and its commit names it (`Trials:
+<file>`); a cause closed `files-side` is cured with the live trial the next walk runs to prove it named in the commit.
+
 ## Finishing a change
 
 `look <place> commit` seats again every door whose surround the session changed (a shell or doorway swapped, added,

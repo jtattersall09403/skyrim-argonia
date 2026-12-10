@@ -579,18 +579,23 @@ def trials_path(place: str, fid: str, places: Path = PLACES) -> Path:
     return places / place / f"walk-trials-{fid}.md"
 
 
-TRIAL_HEAD = ("| n | at | trial | on | toggles in force | predicted | result | still |\n"
-              "|---|---|---|---|---|---|---|---|\n")
+TRIAL_HEAD = ("| n | at | kind | trial or reading | on | toggles in force | predicted or asked | result | still |\n"
+              "|---|---|---|---|---|---|---|---|---|\n")
+KINDS = ("live", "files")   # a trial in the running game, or a reading of the place's files, the built records or the code
 
 
 def trial(place: str, fid: str, what: str, on: str, toggles: str, predict: str, result: str, still: str,
-          places: Path = PLACES, now=None) -> tuple[int, str]:
+          places: Path = PLACES, now=None, kind: str = "live") -> tuple[int, str]:
     """One in-game trial of a fault's cause, its prediction written with it, as a row of the fault's trials file
     (newworld/places/<place>/walk-trials-<id>.md, beside its ledger row). The walker chooses each trial and reads each
     result; the file only holds them. Returns (the trial's number, a line to act on)."""
     if not any(r["id"] == fid for r in read(place, places)):
         raise SystemExit(f"faults: no row {fid} in {place}")
-    for k, v in (("--what", what), ("--on", on), ("--toggles", toggles), ("--predict", predict), ("--result", result)):
+    if kind not in KINDS:
+        raise SystemExit("faults trial: --kind live (in the running game) or files (a reading of the files, records or code)")
+    need = (("--what", what), ("--on", on), ("--predict", predict), ("--result", result)) + \
+        ((("--toggles", toggles),) if kind == "live" else ())
+    for k, v in need:
         if not (v or "").strip():
             raise SystemExit(f"faults trial: {k} is needed (a trial is its prediction, written before, and its result)")
     if UNREACHABLE.search(result):   # a way on foot is never judged in the game: the trial says what the game did
@@ -604,7 +609,7 @@ def trial(place: str, fid: str, what: str, on: str, toggles: str, predict: str, 
     at = (now or (lambda: time.strftime("%Y-%m-%d %H:%M", time.gmtime())))()
     cell = lambda x: str(x).replace("|", "/").replace("\n", " ").strip()   # noqa: E731
     with p.open("a") as h:
-        h.write("| " + " | ".join(cell(x) for x in (n, at, what, on, toggles, predict, result, still)) + " |\n")
+        h.write("| " + " | ".join(cell(x) for x in (n, at, kind, what, on, toggles or "", predict, result, still)) + " |\n")
     say = (f"trials open on {place} {fid}: tell the fault's owning agent (it may send trials back while the game is up)"
            if first else f"trial {n} written")
     return n, say
@@ -612,19 +617,22 @@ def trial(place: str, fid: str, what: str, on: str, toggles: str, predict: str, 
 
 def trials_close(place: str, fid: str, how: str, why: str, proven_by: int | None = None, opposite: int | None = None,
                  places: Path = PLACES) -> str:
-    """The trials ended: a cause proven by a trial whose prediction came true with its opposite tried, or not found
-    (two rounds with no new information and no untried idea), with what is ruled out."""
+    """The trials ended: `proven` by a live trial whose prediction came true, with its opposite tried or a files reading
+    that shows the mechanism; `not-found` (two rounds with no new information and no untried idea) with what is ruled
+    out; or `files-side`: the game can show no more, and the fault passes to its owning agent with what the game ruled
+    out, the walker going on."""
     p = trials_path(place, fid, places)
     if not p.exists():
         raise SystemExit(f"faults: {place} {fid} has no trials")
-    nums = [int(m.group(1)) for m in re.finditer(r"^\| (\d+) \|", p.read_text(), re.M)]
-    if how == "proven" and not (proven_by in nums and opposite in nums and proven_by != opposite):
-        raise SystemExit("faults trial --close proven: --proven-by <n> (its prediction came true) and --opposite <m> (the "
-                         "opposite tried) name two different trials of this fault")
+    kinds = {int(m.group(1)): m.group(2) for m in re.finditer(r"^\| (\d+) \| [^|]+ \| (live|files) \|", p.read_text(), re.M)}
+    if how == "proven" and not (kinds.get(proven_by) == "live" and opposite in kinds and proven_by != opposite):
+        raise SystemExit("faults trial --close proven: --proven-by <n> names a live trial whose prediction came true, and "
+                         "--opposite <m> another row of this fault: its opposite tried, or a files reading showing the mechanism")
     if not (why or "").strip():
         raise SystemExit("faults trial --close: --why (the cause, or what is ruled out)")
-    line = (f"cause proven by trial {proven_by}, its opposite trial {opposite}: {why}" if how == "proven"
-            else f"cause not found: ruled out {why}")
+    line = {"proven": f"cause proven by trial {proven_by}, with row {opposite}: {why}",
+            "not-found": f"cause not found: ruled out {why}",
+            "files-side": f"passed to the owning agent's files side; the game ruled out {why}"}[how]
     with p.open("a") as h:
         h.write(f"\n**Closed {time.strftime('%Y-%m-%d %H:%M', time.gmtime())}**: {line}\n")
     return f"{place} {fid}: {line} (tell the lead in a few words)"
@@ -1399,7 +1407,9 @@ def main(argv: list[str]) -> int:
     tr.add_argument("place"); tr.add_argument("id"); tr.add_argument("--what"); tr.add_argument("--on")
     tr.add_argument("--toggles", help="the console toggles in force (tgm, tdetect, tcl, sneaking ...), each on or off")
     tr.add_argument("--predict", help="what the walker expects, written before the trial"); tr.add_argument("--result")
-    tr.add_argument("--still"); tr.add_argument("--close", choices=("proven", "not-found"))
+    tr.add_argument("--still"); tr.add_argument("--close", choices=("proven", "not-found", "files-side"))
+    tr.add_argument("--kind", choices=KINDS, default="live", help="live: in the running game; files: a reading of the "
+                    "place's files, the built records or the code (no still, no toggles)")
     tr.add_argument("--proven-by", type=int); tr.add_argument("--opposite", type=int); tr.add_argument("--why")
     tr.add_argument("--move", metavar="REF", help="a visual fault: the ref a trial will move by console (before the first move)")
     tr.add_argument("--placed", metavar="REF", help="a visual fault: a ref a trial placed (deleted at the restore)")
@@ -1512,7 +1522,7 @@ def main(argv: list[str]) -> int:
         if o.close:
             print(trials_close(o.place, o.id, o.close, o.why, o.proven_by, o.opposite))
         else:
-            print(trial(o.place, o.id, o.what, o.on, o.toggles, o.predict, o.result, o.still or "")[1])
+            print(trial(o.place, o.id, o.what, o.on, o.toggles, o.predict, o.result, o.still or "", kind=o.kind)[1])
     elif o.verb == "accept":
         r = accept(o.place, o.id, o.words, o.source, int(o.still) if o.still else None)
         print(f"{r['id']}: accepted as it is on the owner's word")

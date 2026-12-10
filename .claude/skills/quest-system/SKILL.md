@@ -165,7 +165,9 @@ has cleared it. Then the class of the fault is written into the step where it co
 principle file for a design fault, quest-write for the record, quest-review for what a reader must ask,
 dialogue-write for a wording fault, place-story for a spot, quest-build for a build fault), by rewriting the section
 it belongs in, so each rule is stated once, in the skill that owns the step, as plain recipe. A walk's fault closes
-as quest-build "The agent's walk" says.
+as quest-build "The agent's walk" says. A quest fault the walker opens trials on is worked from both sides at once, as
+place-change "Walk faults" says for a place: the quest agent reads the built quest and the code that made it into the
+same trials file and sends the walker predictions to test live.
 
 Each walk's lessons go the same way, into the skill that owns the step. When a skill has grown past one job, it is split into sub-skills this map routes to, and the lesson goes into the sub-skill that owns the step; a skill is never lengthened by appending.
 

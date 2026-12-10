@@ -769,8 +769,14 @@ def test_a_verdict_carries_the_walkers_doubt_and_trials_hold_their_predictions(e
     assert F.trial("town", r["id"], **{**kw, "on": "a vanilla trader", "result": "barter shown"})[0] == 2
     with pytest.raises(SystemExit):
         F.trials_close("town", r["id"], "proven", "the vendor faction", proven_by=1, opposite=1, places=places)
-    line = F.trials_close("town", r["id"], "proven", "the vendor faction", proven_by=1, opposite=2, places=places)
+    # a files reading joins the same file: no still, no toggles, its question and what the records hold
+    assert F.trial("town", r["id"], "the vendor faction's list read in the dump", "ArgoniaNWPlaces.esp", "",
+                   "the list is empty", "it holds 40 items", "", places=places, kind="files")[0] == 3
+    with pytest.raises(SystemExit):   # a files reading never proves a cause alone
+        F.trials_close("town", r["id"], "proven", "the vendor faction", proven_by=3, opposite=1, places=places)
+    line = F.trials_close("town", r["id"], "proven", "the vendor faction", proven_by=1, opposite=3, places=places)
     assert "proven by trial 1" in line and "Closed" in F.trials_path("town", r["id"], places).read_text()
+    assert "files side" in F.trials_close("town", r["id"], "files-side", "the toggles and the hour", places=places)
 
 
 def test_a_visual_faults_console_moves_are_kept_restored_and_block_verdicts_until_then(env):
