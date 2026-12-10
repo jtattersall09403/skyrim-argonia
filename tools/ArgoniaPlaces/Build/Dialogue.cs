@@ -39,6 +39,8 @@ static class Dialogue
                             plugin = m.ModKey.FileName.String, topic, info = i.FormKey.ToString(), infoEdid = i.EditorID,
                             prompt = S(i.Prompt), flags = i.Flags?.Flags.ToString(),
                             shared = i.ResponseData.IsNull ? null : Ed(i.ResponseData.FormKey),
+                            previous = i.PreviousDialog.IsNull ? null : i.PreviousDialog.FormKey.ToString(),
+                            reset_hours = i.Flags?.ResetHours, favor = i.FavorLevel.ToString(), script = i.VirtualMachineAdapter?.ScriptFragments != null,
                             conditions = i.Conditions.Select(c => Cond(c, Ed)).ToList(),
                             responses = i.Responses.Select(r => new { n = r.ResponseNumber, text = S(r.Text), emotion = r.Emotion.ToString() }).ToList(),
                         }));
