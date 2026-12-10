@@ -36,10 +36,10 @@ def test_a_check_made_stale_by_mains_code_never_blocks_a_lane_that_does_not_touc
         (ready / "out/places/shards" / pid).mkdir(parents=True)
         (ready / "out/places/shards" / pid / "check.json").write_text("{}")
         (tmp_path / "root/newworld/places" / pid).mkdir(parents=True)
-    monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, False, f"NOT CURRENT: {C.CHECK_CODE_CHANGED}: people"))
+    monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, root.name == "ready", f"NOT CURRENT: {C.CHECK_CODE_CHANGED}: people"))
     assert eps.stale(tmp_path / "root", ready, paths=["tools/places/finalise.py"]) == []
     assert eps.stale(tmp_path / "root", ready, paths=["tools/places/check.py"]) != []
-    monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, False, f"NOT CURRENT: {C.PLAN_CODE_CHANGED}"))
+    monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, root.name == "ready", f"NOT CURRENT: {C.PLAN_CODE_CHANGED}"))
     assert eps.stale(tmp_path / "root", ready, paths=["tools/places/finalise.py"]) != []   # the build's own code: still judged
 
 
@@ -52,7 +52,7 @@ def test_a_builder_code_change_is_proved_on_one_large_and_one_small_place(tmp_pa
         (ready / "out/places/shards" / pid).mkdir(parents=True)
         (ready / "out/places/shards" / pid / "check.json").write_text("{}")
         (tmp_path / "root/newworld/places" / pid).mkdir(parents=True)
-    monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, False, f"NOT CURRENT: {C.PLAN_CODE_CHANGED}"))
+    monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, root.name == "ready", f"NOT CURRENT: {C.PLAN_CODE_CHANGED}"))
     got = eps.stale(tmp_path / "root", ready, paths=["tools/places/build.py"])
     assert sorted(b.split(":")[0] for b in got) == ["helstrom", "outpost-m6-m66"]   # jal-veesa: the shared test's
 
@@ -67,7 +67,7 @@ def test_a_check_code_change_is_proved_on_the_places_check_my_place_checks(tmp_p
         (ready / "out/places/shards" / pid).mkdir(parents=True)
         (ready / "out/places/shards" / pid / "check.json").write_text("{}")
         (tmp_path / "root/newworld/places" / pid).mkdir(parents=True)
-    monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, False, f"NOT CURRENT: {C.CHECK_CODE_CHANGED}: x"))
+    monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, root.name == "ready", f"NOT CURRENT: {C.CHECK_CODE_CHANGED}: x"))
     got = eps.stale(tmp_path / "root", ready, paths=["tools/places/check.py"])
     assert sorted(b.split(":")[0] for b in got) == sorted(eps.PROVING)
 
@@ -84,7 +84,7 @@ def test_the_gate_asks_for_exactly_the_places_check_my_place_checks(tmp_path, mo
         (ready / "out/places/shards" / pid).mkdir(parents=True)
         (ready / "out/places/shards" / pid / "check.json").write_text("{}")
         (tmp_path / "root/newworld/places" / pid).mkdir(parents=True)
-    monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, False, f"NOT CURRENT: {C.PLAN_CODE_CHANGED}"))
+    monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, root.name == "ready", f"NOT CURRENT: {C.PLAN_CODE_CHANGED}"))
     for paths in (["tools/places/check.py", "newworld/places/jal-veesa/people.jsonl"], ["tools/places/build.py"],
                   ["newworld/places/jal-veesa/people.jsonl"]):
         got = sorted(b.split(":")[0] for b in eps.stale(tmp_path / "root", ready, paths=paths))
@@ -103,3 +103,17 @@ def test_a_places_notes_owe_no_check(tmp_path):
     assert eps.owed_places(notes + ["newworld/places/helstrom/spaces/exterior/refs.jsonl"], tmp_path) == ["helstrom"]
     assert eps.place_reads("newworld/places/helstrom/promises.jsonl") and eps.place_reads("newworld/places/helstrom/rulings.jsonl")
     assert G.places_of(["newworld/places/helstrom/walk-trials-F110.md"]) == []
+
+
+def test_a_check_not_current_on_main_itself_is_mains_to_make_current(tmp_path, monkeypatch):
+    """2026-12-10: after the world file changed, every lane touching tools/places was refused for outpost m6's check,
+    which was not current on main either: the shared test's to make current, not the lane's."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from tools.places import check as C, handover
+    ready = tmp_path / "ready"
+    (ready / "out/places/shards/outpost-m6-m66").mkdir(parents=True)
+    (ready / "out/places/shards/outpost-m6-m66/check.json").write_text("{}")
+    (tmp_path / "root/newworld/places/outpost-m6-m66").mkdir(parents=True)
+    monkeypatch.setattr(handover, "current_check", lambda root, out, pid: (None, False, f"NOT CURRENT: {C.PLAN_CODE_CHANGED}"))
+    assert eps.stale(tmp_path / "root", ready, paths=["tools/places/heavy_lock.py"]) == []

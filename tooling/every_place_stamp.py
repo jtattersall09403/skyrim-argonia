@@ -73,6 +73,10 @@ def stale(root: Path = REPO, ready: Path | None = None, paths: list[str] | None 
             continue
         out = root / "out" if (root / "out/places/shards" / pid / "check.json").exists() else ready / "out"
         _, ok, line = handover.current_check(root, out, pid)
+        if not ok and out == ready / "out" and root != ready and not handover.current_check(ready, ready / "out", pid)[1]:
+            # not current on main itself either (the world file changed under every place, main's code moved): main's
+            # to make current (the shared test runs it again), never a block on this lane
+            continue
         if not ok and C.PLAN_CODE_CHANGED in line:
             bad.append(f"{pid}: {line}")
         elif not ok and C.CHECK_CODE_CHANGED in line and (paths is None or changes_check_code(paths)):
