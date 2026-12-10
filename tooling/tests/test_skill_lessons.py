@@ -62,3 +62,25 @@ def test_the_skills_are_one_routed_system(tmp_path):
     assert "place-rooms: names a skill that does not exist (`place-doors`)" in bad
     assert "place-rooms: routes to place-rooms, 'No such part', which has no such section" in bad
     assert not any("Room names" in b for b in bad)
+
+
+def test_a_lesson_in_any_skill_the_class_names_counts_and_a_no_fault_row_is_no_sighting():
+    """2026-12-10: 'person stop or stock red' read LESSON LOST though place-npcs (its second skill) was rewritten for
+    it; 'door or arrival wrong' counted helstrom F108, judged no fault, as a sighting."""
+    cls = {"c": {"class": "c", "times": 2, "skill": "place-people, place-npcs", "section": "A shop that works"}}
+    rows = [_row("a", "F1", "c", 1), _row("b", "F2", "c", 2)]
+    d = S.reading(3, cls, rows, NOW, changed=lambda skill, t: skill == "place-npcs", fx=lambda h: [])
+    assert d["lessons"][0]["state"].startswith("lesson written")
+    d = S.reading(3, cls, [_row("a", "F1", "c", 30, state="cured"), _row("b", "F2", "c", 1, state="not-a-fault")], NOW,
+                  changed=lambda skill, t: False, fx=lambda h: [])
+    assert d["lessons"] == []
+
+
+def test_a_skill_line_naming_a_skill_that_no_longer_exists_is_listed(tmp_path):
+    (tmp_path / ".claude/skills/place-npcs").mkdir(parents=True)
+    (tmp_path / ".claude/skills/place-npcs/SKILL.md").write_text("x")
+    assert S.skill_gone(".claude/skills/place-routines/SKILL.md - read whole", tmp_path) == ".claude/skills/place-routines/SKILL.md"
+    assert S.skill_gone(".claude/skills/place-npcs/SKILL.md - read whole", tmp_path) == ""
+    d = {"fixes": [{"sha": "79a31dee0", "cures": "fault:helstrom:F039", "skill": "(no Skill line)", "gone": ""}],
+         "lessons": [], "unproven": [], "lost_unassigned": []}
+    assert "no Skill line: name the skill" in S.text(d)

@@ -75,6 +75,16 @@ def skill_changed_since(skill: str, t: float, repo: Path = REPO) -> bool:
     return bool(out) and float(out) > t
 
 
+NO_FAULT = ("not-a-fault", "accepted")
+
+
+def skill_gone(skill: str, repo: Path = REPO) -> str:
+    """The skill file a Skill line names when it no longer exists (merged or renamed since): its lesson must be found
+    in the skill that took its part; '' when the file stands or the line names no file."""
+    m = re.match(r"\s*(\.claude/skills/[\w-]+/SKILL\.md)", skill)
+    return m.group(1) if m and not (repo / m.group(1)).exists() else ""
+
+
 def fixes(hours: float, repo: Path = REPO) -> list[dict]:
     out = _git("log", f"--since={hours}.hours", "--format=%h%x00%B%x01", "HEAD", repo=repo)
     got = []
@@ -86,7 +96,7 @@ def fixes(hours: float, repo: Path = REPO) -> list[dict]:
         if not cures:
             continue
         skill = (re.findall(r"^Skill:\s*(.+)$", body, re.M) or ["(no Skill line)"])[0]
-        got.append({"sha": sha, "cures": cures[0].strip(), "skill": skill.strip()})
+        got.append({"sha": sha, "cures": cures[0].strip(), "skill": skill.strip(), "gone": skill_gone(skill, repo)})
     return got
 
 
@@ -98,7 +108,8 @@ def reading(hours: float = 3.0, cls: dict | None = None, all_rows: list[dict] | 
     since = now - hours * 3600
     seen: dict[str, list[dict]] = {}
     for r in all_rows:
-        if r.get("class"):
+        # a row judged no fault (or an accepted finding) is no sighting of its class
+        if r.get("class") and r.get("state") not in NO_FAULT:
             seen.setdefault(r["class"], []).append(r)
     lessons = []
     for c, rs in sorted(seen.items()):
@@ -109,12 +120,10 @@ def reading(hours: float = 3.0, cls: dict | None = None, all_rows: list[dict] | 
         row = cls.get(c) or {}
         skill = row.get("skill") or ""
         last = max(first_seen(r) for r in rs)
-        earlier = [first_seen(r) for r in rs if first_seen(r) < last]
-        before = max(earlier) if earlier else 0.0
         if not skill:
             state = "LESSON LOST: no skill owns this class"
-        elif not changed(skill.split(",")[0].strip(), before or last - 1):
-            state = f"LESSON LOST: {skill} did not change after the class was seen before (the line failed or is missing)"
+        elif not any(changed(k.strip(), last) for k in skill.split(",") if k.strip()):   # any skill it names, since the newest sighting
+            state = f"LESSON LOST: {skill} did not change since the class was last seen (the line failed or is missing; a cure's Skill line counts once it lands)"
         else:
             state = f"lesson written: {skill}, {row.get('section', '')}".rstrip(", ")
         lessons.append({"class": c, "times": times, "rows": [f"{r['place']}:{r.get('id')}" for r in recent],
@@ -128,6 +137,11 @@ def reading(hours: float = 3.0, cls: dict | None = None, all_rows: list[dict] | 
 def text(d: dict) -> str:
     out = [f"fixes on main: {len(d['fixes'])}"]
     out += [f"  {f['sha']} {f['cures'][:60]}: Skill: {f['skill'][:120]}" for f in d["fixes"]]
+    owed = [f for f in d["fixes"] if f["skill"] == "(no Skill line)" or f.get("gone")]
+    out.append(f"fixes whose lesson cannot be found from their Skill line: {len(owed)}")
+    out += [f"  {f['sha']} {f['cures'][:60]}: " + (f"names {f['gone']}, which no longer exists: find the lesson in the "
+            "skill that took its part" if f.get("gone") else "no Skill line: name the skill that holds its lesson")
+            for f in owed]
     out.append(f"classes seen twice or more, with a row now: {len(d['lessons'])}")
     out += [f"  {x['class']} ({x['times']}x; {', '.join(x['rows'][:4])}): {x['state']}"
             + (f" [owner: {x['owner']}]" if x["owner"] else "") for x in d["lessons"]]
