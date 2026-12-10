@@ -40,3 +40,12 @@ def test_a_copied_container_always_has_a_name():
     read = (Path(__file__).resolve().parents[1] / "ArgoniaPlugin/QuestFormRead.cs").read_text()
     assert "!DefaultContainerName(c, baseKey, shown)" in read
     assert 'return "Container";' in CS
+
+
+def test_the_readback_reads_a_line_after_another_quest_s_holds():
+    # CoreHolds puts another quest's holds in front of a line's own conditions (a vanilla line ending in OR); the
+    # read-back of Vosh-Leera's MN02 to MN04 lines refused them as "not the speaker and the stage window"
+    rd = (Path(__file__).resolve().parents[1] / "ArgoniaPlugin/QuestFormRead.cs").read_text()
+    assert "conds = [.. conds.Skip(lead), .. conds.Take(lead)];" in rd
+    hold = (Path(__file__).resolve().parents[1] / "ArgoniaPlugin/CoreHolds.cs").read_text()
+    assert "info.Conditions.Insert(0," in hold

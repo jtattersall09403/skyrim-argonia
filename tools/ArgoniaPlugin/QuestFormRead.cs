@@ -797,6 +797,14 @@ static class QuestFormRead
                 lrows = [.. lrows.Where(r => !(r.Op == 24 && heard.Contains(r.What)))];
                 var text = string.Join(" ", info.Responses.Select(r => r.Text.String));
                 var conds = info.Conditions.ToList();
+                // another quest's core-exchange holds (CoreHolds.Hold) stand in front of the line's own conditions:
+                // GetStage(that quest) != n, and for a pool's answer a GetIsReference == 0 OR before it; read after them
+                var lead = 0;
+                while (lead < conds.Count && ((conds[lead].Data is IGetStageConditionDataGetter hs && hs.Quest.Link.FormKey != q.FormKey && conds[lead].CompareOperator == CompareOperator.NotEqualTo)
+                    || (conds[lead].Data is IGetIsReferenceConditionDataGetter && (conds[lead].Flags & Mutagen.Bethesda.Skyrim.Condition.Flag.OR) != 0 && conds[lead].CompareOperator == CompareOperator.EqualTo
+                        && lead + 1 < conds.Count && conds[lead + 1].Data is IGetStageConditionDataGetter hs2 && hs2.Quest.Link.FormKey != q.FormKey)))
+                    lead++;
+                conds = [.. conds.Skip(lead), .. conds.Take(lead)];
                 if (conds.Count < 3 || conds[0].Data is not IGetIsReferenceConditionDataGetter sp || conds[1].Data is not IGetStageConditionDataGetter g1 || conds[2].Data is not IGetStageConditionDataGetter g2
                     || g1.Quest.Link.FormKey != q.FormKey || g2.Quest.Link.FormKey != q.FormKey || conds[1].CompareOperator != CompareOperator.GreaterThanOrEqualTo || conds[2].CompareOperator != CompareOperator.LessThanOrEqualTo)
                     throw No($"line {id}: its first conditions are not the speaker and the stage window");

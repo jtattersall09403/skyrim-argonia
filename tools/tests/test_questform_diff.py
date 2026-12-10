@@ -215,3 +215,10 @@ def test_an_empty_read_back_is_not_a_pass(tmp_path):
     (tmp_path / "d").mkdir()
     (tmp_path / "b").mkdir()
     assert D.main(tmp_path / "d", tmp_path / "b") == 2
+
+
+def test_a_built_form_not_read_back_is_reported_not_a_crash(tmp_path):
+    from tools.questform import diff as D
+    designed = tmp_path / "d.json"
+    designed.write_text('{"quest": {"id": "quest.x"}, "stages": [], "refs": [], "lines": []}')
+    assert D.diff(designed, tmp_path / "missing.json") == ["quest.x: designed only (no built form: not read back, see the read-back's FAIL)"]

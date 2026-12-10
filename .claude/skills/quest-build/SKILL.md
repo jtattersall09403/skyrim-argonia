@@ -12,7 +12,10 @@ its own: what goes wrong in a build is fixed in the record, or reported to the b
 (`tools/ArgoniaPlugin/QuestForm*.cs`), to a proving-ground station or the recorder's file grammar, or to a place's
 people that a ruling sets, carries the tests that read them in the same commit: `pytest -q tools/tests -k "questform or
 station or last_blocks or hostile"` runs them, and a test that guards the old behaviour is brought level with the new
-in that commit, never left for the shared test to find. Sections 1 to 5 run on the build VM, the machine the agents work on, where the game data and the staged
+in that commit, never left for the shared test to find. A change to which conditions the builder writes on a line, or
+in what order (the core holds, a service's conditions), is proven on a built plugin before it lands:
+`tooling/check_my_quests.sh` builds every quest over this tree's places and scenes, reads each back and compares it
+with its design, and fails a line the read-back cannot read. Sections 1 to 5 run on the build VM, the machine the agents work on, where the game data and the staged
 load order are; the seed and the deploy run under `tooling/job_guard.sh`.
 
 ## 1. The forms, as one game

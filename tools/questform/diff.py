@@ -39,7 +39,8 @@ POS_UNITS = 1.0           # an existing ref's designed and built positions agree
 
 def _load(p) -> dict[str, dict]:
     p = Path(p)
-    files = sorted(p.glob("*.json")) if p.is_dir() else [p]
+    # a built form the read-back refused is no file: it is reported as not read back, never a crash
+    files = sorted(p.glob("*.json")) if p.is_dir() else [p] if p.exists() else []
     out = {}
     for f in files:
         d = json.loads(f.read_text(encoding="utf-8"))
@@ -258,7 +259,7 @@ def diff(designed, built, res: Resolver | None = None) -> list[str]:
         pos = {r["placement"]["existing"]: r["at"] for f in ds.values() for r in f["refs"]
                if "existing" in r["placement"] and r.get("at")}
         res = Resolver(positions=pos)
-    out = [f"{q}: designed only (no built form)" for q in sorted(set(ds) - set(bs))]
+    out = [f"{q}: designed only (no built form: not read back, see the read-back's FAIL)" for q in sorted(set(ds) - set(bs))]
     out += [f"{q}: built only (no designed form)" for q in sorted(set(bs) - set(ds))]
     for q in sorted(set(ds) & set(bs)):
         out += diff_form(ds[q], bs[q], res)
