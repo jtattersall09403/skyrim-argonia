@@ -91,6 +91,22 @@ GROUPS = {"plugin": "esm", "land": "esm", "textures": "esm", "water": "esm", "re
           "start": "esm", "deploy": "deploy", "places": "places", "music": "esm", "location": "esm", "worldspaces": "esm"}
 
 
+LIST_N = 12   # a failing row names this many of its items (with ids and positions), then the count of the rest
+
+
+def listed(items, n: int = LIST_N) -> str:
+    """What a failing row holds, said: its first n items and the count of the rest (the owner, 2026-12-10: "This check
+    should be made to record what is there")."""
+    items = [str(x) for x in items]
+    return ", ".join(items[:n]) + (f" (+{len(items) - n} more)" if len(items) > n else "")
+
+
+def failing_lines(text: str) -> list[str]:
+    """The lines of a sub-check's output that name a fault (FAIL, missing, not ...), for a row's detail."""
+    return [ln.strip() for ln in text.splitlines() if ln.strip() and any(w in ln.lower() for w in
+            ("fail", "missing", "not ", "no ", "lacks"))]
+
+
 class Report:
     def __init__(self):
         self.rows: list[dict] = []
@@ -562,7 +578,8 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
         for req, v, ok, det in region_rows(H, intent, plan, w.get("edid")):
             rep.row("atmosphere", req, v, ok, det)
         nreg = [k for k, c in cells.items() if not c["region"]]
-        rep.row("atmosphere", "every cell links a region", f"{len(cells) - len(nreg)}/{len(cells)}", not nreg)
+        rep.row("atmosphere", "every cell links a region", f"{len(cells) - len(nreg)}/{len(cells)}", not nreg,
+                f"cells with no region: {listed(f'{k[0]},{k[1]}' if isinstance(k, tuple) else k for k in sorted(nreg))}" if nreg else "")
         from tools.newworld import atmosphere  # our weathers read back: fields, region lists, climate, distinct, warm
         for req, v, ok, det in atmosphere.rows(plugin):
             rep.row("atmosphere", req, v, ok, det)
@@ -621,8 +638,12 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
         c = jload(cj)
         p = c.get("province", {})
         s = p.get("seams", {})
+        bad_seams = [f"mismatched at {round(a[0])},{round(a[1])} side {a[2]}" for a in s.get("first_mismatched") or []] + \
+                    [f"unmatched at {round(a[0])},{round(a[1])} side {a[2]}" for a in s.get("first_unmatched") or []]
         rep.row("navmesh", "0 seam faults", s.get("mismatched", 0) + s.get("unmatched_segments", 0),
-                s.get("mismatched", 0) + s.get("unmatched_segments", 0) == 0)
+                s.get("mismatched", 0) + s.get("unmatched_segments", 0) == 0,
+                (listed(bad_seams) + (f" (of {s.get('mismatched', 0) + s.get('unmatched_segments', 0)})" if bad_seams else ""))
+                if s.get("mismatched", 0) + s.get("unmatched_segments", 0) else "")
         # the collision of everything placed reached the voxeliser, and the mesh is cut where the tall things stand
         pl = c.get("placed") or {}
         rep.row("navmesh", "placed objects fed to the navmesh = the shards' collidable refs, above zero",
@@ -639,8 +660,10 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
         rep.row("navmesh", "connectivity: main landmass share >= 0.99", share, (share or 0) >= 0.99,
                 f"{comp.get('islands')} islands ({comp.get('islands_m2')} m2) apart; {comp.get('cut_off_on_a_main_landmass')} pieces cut off")
         pa = p.get("paths", {})
+        no_way = [f"{r.get('from')} to {r.get('to')} ({r.get('straight_m')} m)" for r in pa.get("list") or [] if not r.get("ok")]
         rep.row("navmesh", f"settlement-pair paths ({PATHS_MIN})", f"{pa.get('ok')}/{pa.get('pairs')}",
-                (pa.get("pairs") or 0) >= PATHS_MIN and pa.get("ok") == pa.get("pairs"))
+                (pa.get("pairs") or 0) >= PATHS_MIN and pa.get("ok") == pa.get("pairs"),
+                f"no path: {listed(no_way)}" if no_way else "")
 
     @section(rep, "lod", want)
     def _lod():
@@ -653,7 +676,8 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
             return
         p = subprocess.run([sys.executable, "-m", "tools.newworld.world.mapdata", "check", str(listing), "--plugin", str(plugin)],
                            cwd=REPO, capture_output=True, text=True)
-        rep.row("lod", "terrain LOD files expected/found per level", p.stdout.strip().replace("\n", "; "), p.returncode == 0)
+        rep.row("lod", "terrain LOD files expected/found per level", p.stdout.strip().replace("\n", "; "), p.returncode == 0,
+                listed(failing_lines(p.stdout + p.stderr)) if p.returncode else "")
         # walk 5 (trees and rocks popping in from nothing): every large base planned for LOD has it in DynDOLOD's output
         logs = OUT / "lod/logs"
         if not (logs / "LODGen_SSE_Export_ArgoniaBlackMarsh.txt").exists() or not (plugin / "map/lodplan.json").exists():
@@ -662,7 +686,7 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
             p = subprocess.run([sys.executable, "-m", "tools.newworld.world.lodplan", "coverage", str(logs), "--plugin", str(plugin)],
                                cwd=REPO, capture_output=True, text=True)
             rep.row("lod", "every large placed base planned for LOD has it", p.stdout.strip().splitlines()[-1] if p.stdout.strip() else p.stderr[-200:],
-                    p.returncode == 0)
+                    p.returncode == 0, listed(failing_lines(p.stdout + p.stderr)) if p.returncode else "")
 
     @section(rep, "map", want)
     def _map():
@@ -684,17 +708,22 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
     @section(rep, "start", want)
     def _start():
         m = H.get("marker")
-        rep.row("start", "`coc ArgoniaNWStart` names one cell", H.get("start_cells"), H.get("start_cells") == 1)
+        holds = [f"{w.get('edid')} ({(w.get('named') or []).count('ArgoniaNWStart')})" for w in H.get("worlds") or []
+                 if "ArgoniaNWStart" in (w.get("named") or [])]
+        rep.row("start", "`coc ArgoniaNWStart` names one cell", H.get("start_cells"), H.get("start_cells") == 1,
+                "" if H.get("start_cells") == 1 else f"worldspaces naming it: {listed(holds) or 'none'}")
         if not m:
             rep.fail("start", "start marker on dry ground", "ArgoniaNWStartMarker not in the ESM")
             return
         ok = m["ground"] > m["water"] and m["ground"] <= m["pos"][2] <= m["ground"] + 64
         rep.row("start", "start marker on dry ground, within 64 units above it", f"z {m['pos'][2]:.0f}, ground {m['ground']:.0f}", ok,
-                f"cell {m['cell']}")
+                f"cell {m['cell']}" + ("" if ok else f", at {', '.join(str(round(float(x))) for x in m['pos'])}"))
         # a temporary marker is not loaded at a new game: MQ101's GetFormFromFile finds nothing and the player goes to
         # the main card's start in the barge hold
         rep.row("start", "start marker persistent in the world's persistent cell (a new game's MoveTo reaches it)",
-                m.get("persistent"), m.get("persistent") is True)
+                m.get("persistent"), m.get("persistent") is True,
+                "" if m.get("persistent") is True else f"the marker in cell {m.get('cell')} at "
+                f"{', '.join(str(round(float(x))) for x in m.get('pos') or [])}")
 
     @section(rep, "deploy", want)
     def _deploy():
@@ -798,7 +827,7 @@ def place_rows(rep: Report, natural: list[dict], out: Path, plugin: Path) -> Non
         return (edid or "").lower(), MESHES.sub("", (model or "").replace("/", "\\")).lower()
     by_edid = {em(b["edid"], b["model"]): b for b in bases}
     Pa = P.Palette(P.World())
-    rows, unmapped = [], 0
+    rows, unmapped, unmapped_at = [], 0, []
     signs = {k.lower() for k in sign_bases(plugin)}    # the signposts' own records: their stage's check judges them
     for r in natural:
         e = (r["edid"] or "").lower()
@@ -807,13 +836,16 @@ def place_rows(rep: Report, natural: list[dict], out: Path, plugin: Path) -> Non
         b = by_key.get(r["base"].lower()) or by_edid.get(em(re.sub(r"^anw_[a-z0-9]+_", "", e), r["model"]))  # ForeignCopy: ANW_<initials>_<edid>
         if b is None:
             unmapped += 1
+            unmapped_at.append(f"{r.get('edid') or r['base']} in cell {r.get('cx')},{r.get('cy')} at "
+                               f"{round(float(r['x']))},{round(float(r['y']))},{round(float(r['z']))}")
             continue
         db = b["db_id"]
         cls = Pa.class_of.get(db, "road_dressing")
         pos = [float(r["x"]), float(r["y"]), float(r["z"])]
         rows.append({"base": b["ref"], "key": b["key"], "db": db, "cls": cls, "cell": [int(r["cx"]), int(r["cy"])],
                      "pos": pos, "rot": [float(r["rx"]), float(r["ry"]), float(r["rz"])], "scale": float(r["scale"]), "model": b["model"]})
-    rep.row("refs", "every placed ref maps to a catalogued base", unmapped, unmapped == 0)
+    rep.row("refs", "every placed ref maps to a catalogued base", unmapped, unmapped == 0,
+            f"not catalogued: {listed(unmapped_at)}" if unmapped_at else "")
     rows = edit_rows(rep, natural, rows)
     # a base the edits seat by its own mesh (placed_edits.jsonl seat rows) sits by that rule, not by its catalogued
     # sink window: the edits check judges it, so the seating row here leaves it out
@@ -847,7 +879,30 @@ def place_rows(rep: Report, natural: list[dict], out: Path, plugin: Path) -> Non
         ("regional variety: distinct bases in every region >= 10", min(v["distinct_bases_per_region"].values()),
          min(v["distinct_bases_per_region"].values()) >= 10),
     ]:
-        rep.row("refs", req, val, ok)
+        rep.row("refs", req, val, ok, "" if ok else refs_detail(c, req, v))
+
+
+REFS_AT = {"no refs on roads": "refs_on_road_surface", "no trees in flowing water": "trees_in_flowing_water",
+           "trees in standing water only per habitat rule": "trees_in_standing_water_against_rule",
+           "rocks: no open underside above ground": "rocks_with_open_underside_above_ground",
+           "cliffs no taller than their hill": "cliffs_taller_than_their_hill",
+           "no two refs closer than 1 m": "pairs_closer_than_1m"}
+
+
+def refs_detail(c: dict, req: str, v: dict) -> str:
+    """What a failing refs row holds: the refs the placement check names, the worst seat, the cells over the cap or
+    the regions short of variety."""
+    if req in REFS_AT:
+        return listed(c.get(f"{REFS_AT[req]}_at") or []) + (f" (of {c.get(REFS_AT[req])})" if c.get(f"{REFS_AT[req]}_at") else "")
+    if req.startswith("seating error"):
+        return f"worst: {c.get('seating_worst')}"
+    if req.startswith("regional variety: Jaccard"):
+        return f"the closest pair of regions: {v.get('jaccard_max_pair')}"
+    if req.startswith("regional variety: distinct"):
+        return "regions under 10: " + listed(f"{k} {n}" for k, n in sorted(v["distinct_bases_per_region"].items()) if n < 10)
+    if req.startswith("refs per cell"):
+        return "cells over the cap: " + listed(c.get("refs_per_cell_over") or [])
+    return ""
 
 
 def sign_bases(plugin: Path) -> dict[str, dict]:

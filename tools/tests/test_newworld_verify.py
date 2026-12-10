@@ -256,3 +256,18 @@ def test_landing_markers_read_back_apart_from_the_actors(tmp_path):
     rep = v.Report()
     v.ecology_rows(rep, tmp_path / "plugin", d)
     assert any(r["result"] != "PASS" for r in rep.rows if "landing marker" in r["requirement"]), rep.md()
+
+
+def test_a_failing_row_says_what_is_there():
+    """The owner, 2026-12-10: "This check should be made to record what is there": a failing read-back row names its
+    items (refs, cells, pairs, with ids and positions), capped with a count of the rest."""
+    from tools.newworld import verify as V
+    assert V.listed(range(3)) == "0, 1, 2"
+    assert V.listed(range(20)).endswith("(+8 more)") and V.listed(range(20)).startswith("0, 1")
+    c = {"refs_on_road_surface": 2, "refs_on_road_surface_at": ["Skyrim.esm:1 at 1,2,3", "Skyrim.esm:2 at 4,5,6"],
+         "seating_worst": "x at [1, 2, 3]"}
+    v = {"jaccard_max_pair": "a|b", "distinct_bases_per_region": {"a": 4, "b": 30}}
+    assert V.refs_detail(c, "no refs on roads", v) == "Skyrim.esm:1 at 1,2,3, Skyrim.esm:2 at 4,5,6 (of 2)"
+    assert V.refs_detail(c, "regional variety: distinct bases in every region >= 10", v) == "regions under 10: a 4"
+    assert "a|b" in V.refs_detail(c, "regional variety: Jaccard max <= 0.5", v)
+    assert V.failing_lines("level 4: ok\nlevel 8: 3 missing\n") == ["level 8: 3 missing"]

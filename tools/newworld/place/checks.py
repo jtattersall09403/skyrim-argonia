@@ -66,8 +66,14 @@ def run(folder=None, refs=None) -> int:
         if not ok:
             fails.append(name)
 
+    def where(name, idx):
+        """The first refs a hard check names, with their record and position, for the read-back's row."""
+        res[f"{name}_at"] = [f"{refs[int(i)]['db']} at {round(xs[int(i)])},{round(ys[int(i)])},{round(zs[int(i)])}"
+                             for i in list(idx)[:12]]
+
     clear = R.clear(xs, ys)
     hard("refs_on_road_surface", int((clear < 0).sum()), (clear < 0).sum() == 0)
+    where("refs_on_road_surface", np.flatnonzero(clear < 0))
     trees = np.isin(cls, P.TREES)
     res["trees_within_2m_of_road_edge"] = int((trees & (clear < 2.0)).sum())
     g = W.ground(xs, ys); depth = -g / P.UPM
@@ -75,20 +81,23 @@ def run(folder=None, refs=None) -> int:
     flows = Pa.kind_flows[kind]
     wet = trees & (depth > 0.05)
     hard("trees_in_flowing_water", int((wet & flows).sum()), (wet & flows).sum() == 0)
+    where("trees_in_flowing_water", np.flatnonzero(wet & flows))
     habs = W.legend["habitats"]
-    bad_still, by_hab = 0, Counter()
+    bad_still, by_hab, still_at = 0, Counter(), []
     for i in np.flatnonzero(wet & ~flows):
         fam = Pa.fam[Pa.base[refs[i]["db"]]["flora_family_id"]]
         by_hab[habs[hab[i]]] += 1
         if habs[hab[i]] not in P.TREE_IN_WATER or depth[i] > (fam.get("standing_water_max_m") or 0) + 0.05:
             bad_still += 1
+            still_at.append(i)
     res["trees_in_standing_water"] = {"count": int(wet.sum() - (wet & flows).sum()), "by_habitat": dict(by_hab),
                                       "share_of_trees": round(float(wet.sum()) / max(1, trees.sum()), 4)}
     hard("trees_in_standing_water_against_rule", bad_still, bad_still == 0)
+    where("trees_in_standing_water_against_rule", still_at)
     # seating: the trunk's sink against the base's measured window, under either triangulation
     t1, t2 = W.tri_grounds(xs, ys)
     err_max, err_at, n_seat = 0.0, None, 0
-    hover, rock_n = 0, 0
+    hover, rock_n, hover_at = 0, 0, []
     prof = seat_audit.Profiles()
     for i, r in enumerate(refs):
         b = Pa.base.get(r["db"])
@@ -103,6 +112,7 @@ def run(folder=None, refs=None) -> int:
             ob = rec[src[i]]["obnd"]
             if P.underside_gap(W, xs[i], ys[i], zs[i], ob, sc[i], r["rot"]) > 0.5:  # the shard's rounding (0.1 unit, 1e-5 rad)
                 hover += 1
+                hover_at.append(i)
             continue
         if r.get("seated"):      # lowered off a float by its mesh (step 7 or a seat row): the audit judges it
             continue
@@ -120,9 +130,12 @@ def run(folder=None, refs=None) -> int:
     res["seating_checked"] = n_seat
     res["seating_worst"] = err_at
     hard("rocks_with_open_underside_above_ground", hover, hover == 0)
-    tall = sum(1 for i, r in enumerate(refs) if cls[i] == "cliff" and P.overtop(W, xs[i], ys[i], zs[i], rec[src[i]]["obnd"], sc[i])
-               > max(P.OVERTOP_MIN_M * P.UPM, P.OVERTOP_SHARE * (rec[src[i]]["obnd"][5] - rec[src[i]]["obnd"][2]) * sc[i]) + 0.5)
+    where("rocks_with_open_underside_above_ground", hover_at)
+    tall_at = [i for i, r in enumerate(refs) if cls[i] == "cliff" and P.overtop(W, xs[i], ys[i], zs[i], rec[src[i]]["obnd"], sc[i])
+               > max(P.OVERTOP_MIN_M * P.UPM, P.OVERTOP_SHARE * (rec[src[i]]["obnd"][5] - rec[src[i]]["obnd"][2]) * sc[i]) + 0.5]
+    tall = len(tall_at)
     hard("cliffs_taller_than_their_hill", tall, tall == 0)
+    where("cliffs_taller_than_their_hill", tall_at)
     res["rocks_checked"] = rock_n
     # cliff open sides
     within, total = 0, 0
@@ -146,6 +159,8 @@ def run(folder=None, refs=None) -> int:
     tree = cKDTree(np.column_stack([xs, ys]))
     pairs = tree.query_pairs(P.MIN_SPACING_M * P.UPM - 1e-6, output_type="ndarray")
     hard("pairs_closer_than_1m", int(len(pairs)), len(pairs) == 0)
+    res["pairs_closer_than_1m_at"] = [f"{refs[int(a)]['db']} and {refs[int(b)]['db']} at {round(xs[int(a)])},{round(ys[int(a)])}"
+                                      for a, b in list(pairs)[:12]]
     # masters: a base outside them is copied by the writer (ForeignCopy); the ESM read-back (newworld check) counts
     # links into any other plugin. Here: every base names its record (plugin:editor id) and is a placeable type.
     copied = Counter(b["plugin"] for b in bases if b["copied"])
