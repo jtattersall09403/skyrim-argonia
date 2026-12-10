@@ -96,6 +96,10 @@ def test_a_built_place_keeps_landings_out_of_its_buildings_and_on_its_patched_gr
     (p / "map" / "teleports.json").write_text(json.dumps(doc))
     assert any("keep-out" in b for b in tp.check(p, built))
     assert not any("keep-out" in b for b in tp.check(p, None))
+    # a critter spawner (an activator with no body) beside the landing is no keep-out (2026-12-10: bees by the arrival)
+    bees = {"kind": "activator", "pos": [cx + 230, cy, 40.0], "seat": {"mode": "above", "dz": 60.0}}
+    (built / "helstrom" / "spaces" / "exterior" / "refs.jsonl").write_text(json.dumps(bees) + "\n")
+    assert not any("keep-out" in b for b in tp.check(p, built))
 
 
 def test_a_places_own_arrival_point_is_its_landing(tmp_path, monkeypatch):

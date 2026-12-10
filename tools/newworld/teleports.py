@@ -116,6 +116,9 @@ def _add(acc: dict, x: float, y: float, rad: float) -> None:
             acc.setdefault((cx, cy), []).append((x, y, rad))
 
 
+BODILESS = ("activator", "light", "sound", "marker")   # a place's row of these with no measured foot holds no body
+
+
 def refs_by_cell(plugin: Path, places: Path | None = PLACES, world: bool = True) -> dict[tuple[int, int], np.ndarray]:
     """Keep-out circles (x, y, radius) per cell: every placed object of the world (refs/<producer>/cy*.jsonl, CLEAR
     round it) and of each built place's exterior (newworld/places/<id>/spaces/exterior/refs.jsonl, written into
@@ -135,6 +138,8 @@ def refs_by_cell(plugin: Path, places: Path | None = PLACES, world: bool = True)
                     continue
                 r = json.loads(ln)
                 foot = (r.get("seat") or {}).get("foot")
+                if not foot and r.get("kind") in BODILESS:   # a critter spawner, a light, a sound: nothing to stand in
+                    continue
                 far = max(math.hypot(a, b) for a in foot[0::2] for b in foot[1::2]) * float(r.get("scale") or 1) if foot else 0.0
                 _add(acc, r["pos"][0], r["pos"][1], far + CLEAR)
     return {k: np.asarray(v, float) for k, v in acc.items()}
