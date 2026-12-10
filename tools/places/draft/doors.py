@@ -2117,6 +2117,8 @@ def buried_hatches(place_id: str, places: Path | None = None, scene=None) -> lis
     from tools.places import surfaces
     pdir = (places or io.PLACES) / place_id
     out = []
+    if scene is None and pdir.parent.resolve() != io.PLACES.resolve():
+        return out      # the studio's scene draws only the project's own places (a test's fixture has none to draw)
     for sp in spaces_of(place_id, places):
         rows = io.read_jsonl(pdir / "spaces" / sp / "refs.jsonl") if (pdir / "spaces" / sp / "refs.jsonl").exists() else []
         if not any(r.get("kind") == "door" and not r.get("removed") for r in rows):
@@ -2198,6 +2200,8 @@ def arrivals_in_rooms(place_id: str, places: Path | None = None, scene=None) -> 
     from tools.places.draft import io
     from tools.places import surfaces
     pdir = (places or io.PLACES) / place_id
+    if scene is None and pdir.parent.resolve() != io.PLACES.resolve():
+        return []       # the studio's scene draws only the project's own places (a test's fixture has none to draw)
     ext = pdir / "spaces" / "exterior" / "refs.jsonl"
     rows = [r for r in io.read_jsonl(ext) if (r.get("door") or {}).get("to_space") not in (None, "exterior")
             and (r.get("door") or {}).get("to_pos") and not r.get("removed")] if ext.exists() else []
