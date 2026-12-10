@@ -596,20 +596,36 @@ def save(name: str, run=None, step: dict | None = None) -> str:
     return f"save {name} listed (its still: {r.stdout.strip().splitlines()[-1] if r.stdout.strip() else 'none'}); read the console's answer in it"
 
 
+GAME_START_S = 900   # the one start routine (walk_ready.sh), measured 5 to 9 minutes from a stopped machine
+
+
+def _act(cmd: list, timeout: float | None = None) -> int:
+    try:
+        return subprocess.run(cmd, cwd=REPO, timeout=timeout).returncode
+    except subprocess.TimeoutExpired:
+        return 124
+
+
 def resume(probe=None, act=None) -> list[str]:
-    """Whatever is down is started (the play machine, the game, the film), then the record says what is next."""
+    """Whatever is down is started (the play machine, the game, the film), then the record says what is next. The game,
+    when down, is started by the one start routine (walk_ready.sh, never --keep: there is no game to keep), within
+    GAME_START_S; past it, or failed, resume stops with one plain line (2026-12-10 22:19: with the game down it hung 13
+    minutes, the first-person step nesting itself)."""
     joined = join()
     R_, rec = record()
     probe = probe or machine_probe
-    act = act or (lambda cmd: subprocess.run(cmd, cwd=REPO).returncode)
+    act = act or _act
     done = [f"joined the session: {', '.join(joined)}"] if joined else []
     state = probe()
     if state["machine"] != "up":
         done.append("the play machine started")
         act([str(REPO / "infra" / "gpu-box" / "run.sh"), "up"])
     if not state["game"]:
-        done.append("the game started (a game on this build is kept; else a new game)")
-        act(["bash", str(REPO / "tools" / "ingame" / "walk_ready.sh"), "--keep"])
+        rc = act(["bash", str(REPO / "tools" / "ingame" / "walk_ready.sh")], timeout=GAME_START_S)
+        if rc:
+            raise SystemExit(f"walklist resume: the game did not start (walk_ready.sh {'ran past ' + str(GAME_START_S // 60) + ' minutes' if rc == 124 else 'failed, exit ' + str(rc)}, its lines above); "
+                             "start it by hand with tools/ingame/walk_ready.sh, then run walklist resume again")
+        done.append("the game started (it was down: the one start routine, into the world)")
     if not state["recording"]:
         done.append("the film's next part started")
         act([sys.executable, "-m", "tools.ingame.walkfilm", "start", "--session", "--continue"])

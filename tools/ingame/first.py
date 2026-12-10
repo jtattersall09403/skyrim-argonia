@@ -11,6 +11,7 @@ still is refused as not in true first person.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -19,6 +20,7 @@ from tools.ingame.state import view
 
 HAND = Path(__file__).with_name("hand.sh")
 TRIES = 4
+MOVE_TIMEOUT_S = 300   # one still's move: hand_move.ps1 waits up to 240 s for the desktop; past this the game is not answering
 
 
 def verdict(side: dict) -> str:
@@ -33,7 +35,12 @@ def verdict(side: dict) -> str:
 
 def main(hand=None) -> int:
     def send(n: int) -> dict:
-        r = subprocess.run(["bash", str(HAND), f"first-{n}", "-Cmd", "view=first", "-Wait"], capture_output=True, text=True)
+        # its stills never call this step again (hand.sh's head-in-view retry is spent): it is that retry's cure
+        try:
+            r = subprocess.run(["bash", str(HAND), f"first-{n}", "-Cmd", "view=first", "-Wait"], capture_output=True,
+                               text=True, env={**os.environ, "HAND_HEAD_RETRY": "1"}, timeout=MOVE_TIMEOUT_S)
+        except subprocess.TimeoutExpired:
+            raise SystemExit(f"hand.sh first: the game did not answer a move in {MOVE_TIMEOUT_S} s: is it running?")
         out = r.stdout.strip().splitlines()
         if r.returncode or not out or not out[-1].endswith(".jpg"):
             raise SystemExit(f"hand.sh first: the move failed: {(r.stderr or r.stdout).strip()[-300:]}")

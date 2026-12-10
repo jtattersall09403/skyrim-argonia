@@ -154,12 +154,40 @@ def test_a_quest_is_judged_in_its_stage_order_and_nothing_judged_is_done_again(w
 
 def test_resume_starts_what_is_down_and_says_the_next_step(world):
     acts = []
-    out = L.resume(probe=lambda: {"machine": "down", "game": False, "recording": False}, act=acts.append)
-    assert [a[-1] for a in acts] == ["up", "--keep", "--continue"]
+    act = lambda cmd, timeout=None: acts.append((cmd, timeout)) or 0
+    out = L.resume(probe=lambda: {"machine": "down", "game": False, "recording": False}, act=act)
+    assert [c[-1] for c, _ in acts] == ["up", str(L.REPO / "tools/ingame/walk_ready.sh"), "--continue"]
+    assert acts[1][1] == L.GAME_START_S          # the one start routine, within its own time, never --keep
     assert "Next: step 1, fault:town:F001" in out[-1] and "coc x" in out[-1]
     acts.clear()
-    L.resume(probe=lambda: {"machine": "up", "game": True, "recording": True}, act=acts.append)
+    L.resume(probe=lambda: {"machine": "up", "game": True, "recording": True}, act=act)
     assert acts == []
+
+
+def test_resume_with_the_game_down_fails_in_one_plain_line_when_the_start_does(world):
+    """2026-12-10 22:19: resume with the game down hung 13 minutes, the first-person step nesting itself."""
+    import pytest
+    for rc, said in ((124, "ran past 15 minutes"), (3, "failed, exit 3")):
+        with pytest.raises(SystemExit, match=said):
+            L.resume(probe=lambda: {"machine": "up", "game": False, "recording": True}, act=lambda cmd, timeout=None: rc)
+
+
+def test_the_first_person_steps_stills_never_call_it_again(monkeypatch, tmp_path):
+    """hand.sh's head-in-view retry calls `hand.sh first`; that step's own stills run with the retry spent, so it can
+    never nest itself."""
+    from tools.ingame import first as F
+    sh = (L.REPO / "tools/ingame/hand.sh").read_text()
+    assert 'HAND_HEAD_RETRY=1 "$0" first' in sh
+    seen = []
+
+    def run(cmd, **k):
+        seen.append((k.get("env") or {}).get("HAND_HEAD_RETRY"))
+        raise F.subprocess.TimeoutExpired(cmd, k.get("timeout"))
+    monkeypatch.setattr(F.subprocess, "run", run)
+    import pytest
+    with pytest.raises(SystemExit, match="did not answer"):
+        F.main()
+    assert seen == ["1"]
 
 
 def test_a_quest_with_a_stage_reopened_is_reopened_once_at_its_last_stage(world):

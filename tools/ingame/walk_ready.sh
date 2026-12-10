@@ -27,7 +27,8 @@ if [ $keep = 1 ]; then
 fi
 if [ $keep = 1 ]; then
   running=0; [ -n "$("$run" ps 'if (Get-Process SkyrimSE -EA SilentlyContinue) { "yes" }' | tr -d '\r')" ] && running=1
-  side=$("$here/tools/ingame/hand.sh" clear -Settle 1 2>/dev/null | tail -1 | sed 's/jpg$/json/') || side=
+  # a still only of a running game: with the game down there is nothing to read, and the start below follows
+  side=; [ $running = 1 ] && { side=$("$here/tools/ingame/hand.sh" clear -Settle 1 2>/dev/null | tail -1 | sed 's/jpg$/json/') || side=; }
   if why=$(python3 "$here/tools/ingame/keep_check.py" $running "${side:-/nonexistent}" "$here/out/places/plugin/ArgoniaNWPlaces.esp" $new $([ -n "$proof" ] && echo 1 || echo 0)); then
     echo "kept: the running game on build $why (no new game)"
     "$here/tools/ingame/hand.sh" first

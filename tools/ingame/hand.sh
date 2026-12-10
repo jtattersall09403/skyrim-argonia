@@ -79,6 +79,8 @@ fi
 # to head 1.6, true first person 4.8): true first person put back and the still taken again once, where it stands
 if [ -z "${HAND_HEAD_RETRY:-}" ] && grep -q "camera sits inside the player's own head" "$dir/$n-$label.json" 2>/dev/null; then
   echo "HEAD IN VIEW after $label: true first person put back (hand.sh first), the still taken again" >&2
-  "$0" first >&2 && exec env HAND_HEAD_RETRY=1 "$0" "$label-again"
+  # the first-person step's own stills never call it again (2026-12-10 22:19: with the game down it nested itself five
+  # deep for 13 minutes): it runs with the retry already spent
+  HAND_HEAD_RETRY=1 "$0" first >&2 && exec env HAND_HEAD_RETRY=1 "$0" "$label-again"
 fi
 echo "$dir/$n-$label.jpg"
