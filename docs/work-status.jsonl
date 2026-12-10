@@ -341,3 +341,7 @@
 {"item": "item:118.8", "state": "start", "by": "calm-sight", "lane": "calm-sight", "evidence": "named in a commit of calm-sight", "at": "2026-12-10T09:48:00Z"}
 {"item": "item:118.8", "state": "start", "by": "the wildlife agent: small kinds in open ground; five absent kinds dropped from the plan", "evidence": "the wildlife agent: small kinds in open ground; five absent kinds dropped from the plan", "at": "2026-12-10T10:48:02Z"}
 {"item": "item:118.43", "state": "start", "by": "the Helstrom agent: our own trade and training lines (landing 82)", "evidence": "the Helstrom agent: our own trade and training lines (landing 82)", "at": "2026-12-10T10:48:29Z"}
+{"item": "quest:MN05:fit", "state": "done", "evidence": "b58d6f1e2: MN05 film findings sorted: Varus Atrius off the crate to his own spot (F111, cured); F112, F113 plainly broken in Helstr", "at": "2026-12-10T11:18:12Z"}
+{"item": "quest:MN05:dialogue", "state": "done", "evidence": "b58d6f1e2: MN05 film findings sorted: Varus Atrius off the crate to his own spot (F111, cured); F112, F113 plainly broken in Helstr", "at": "2026-12-10T11:18:12Z"}
+{"item": "quest:MN05:intents", "state": "done", "evidence": "b58d6f1e2: MN05 film findings sorted: Varus Atrius off the crate to his own spot (F111, cured); F112, F113 plainly broken in Helstr", "at": "2026-12-10T11:18:12Z"}
+{"item": "quest:MN05:built", "state": "done", "evidence": "b58d6f1e2: MN05 film findings sorted: Varus Atrius off the crate to his own spot (F111, cured); F112, F113 plainly broken in Helstr", "at": "2026-12-10T11:18:12Z"}
