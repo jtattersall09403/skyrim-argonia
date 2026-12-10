@@ -1580,6 +1580,54 @@ def stand(sc, args, inside: bool = False) -> dict:
 
 
 # ---------- hands ----------
+FIXED_TOUCH = 10.0   # a row whose real triangles come this near a moved piece's touches it
+FIXED_LIFT = 12.0    # and whose lowest point stands this far over the ground is held by it, not standing on the land
+FIXED_REACH = 1500.0
+
+
+def fixed_to(sc, rows: list[dict]) -> list[dict]:
+    """The rows held by these (a light on its fixture, a sign or a banner with its rod and ties, a window, a pot on a
+    porch, a door in its opening): every other exterior row whose real triangles touch theirs and whose lowest point
+    stands clear of the ground, and every door whose building is among them; again over what that adds."""
+    import numpy as np
+    from scipy.spatial import cKDTree
+    from tools.places.draft import doors as D
+    allrows = sc.files["spaces"]["exterior"]["refs"]
+    bases = D.with_catalogue(allrows, sc.bases)
+    have = {r["id"] for r in rows}
+    got: list[dict] = []
+    todo = list(rows)
+    while todo:
+        cloud = [c[0] for c in (D._pose_pts(r, bases.get(r.get("base")) or {}) for r in todo) if c is not None and len(c[0])]
+        if not cloud:
+            break
+        T = cKDTree(np.concatenate(cloud))
+        centre = np.mean([r["pos"][:2] for r in todo], axis=0)
+        new = []
+        for r in allrows:
+            if r["id"] in have or not r.get("pos") or r.get("removed") \
+                    or float(np.hypot(*np.subtract(r["pos"][:2], centre))) > FIXED_REACH:
+                continue
+            if r.get("kind") == "door":
+                b = D.door_building(r, allrows, bases)
+                if b is not None and b["id"] in have:
+                    new.append(r)
+                continue
+            c = D._pose_pts(r, bases.get(r.get("base")) or {})
+            Q = c[0] if c is not None and len(c[0]) else np.asarray([r["pos"]], float)
+            if float(T.query(Q, k=1)[0].min()) > FIXED_TOUCH:
+                continue
+            low = Q[int(np.argmin(Q[:, 2]))]
+            gz = sc.ground.height(float(low[0]), float(low[1])) if sc.ground is not None else None
+            if gz is None or low[2] > gz + FIXED_LIFT:
+                new.append(r)
+        for r in new:
+            have.add(r["id"])
+        got += new
+        todo = [r for r in new if r.get("kind") != "door"]
+    return got
+
+
 def _rows(sc, th):
     rows = {r["id"]: r for r in sc.files["spaces"]["exterior"]["refs"]} if sc.space == "exterior" else sc.refs
     return [rows[p["id"]] for p in th["pieces"] if p["id"] in rows]
@@ -1674,6 +1722,8 @@ def _hand(sc, verb, args, sess) -> list[dict]:
     rows = _rows(sc, th)
     if not rows:
         raise ValueError(f"{pos[0]} has no pieces to act on")
+    if verb in ("move", "sink") and sc.space == "exterior" and not o.get("piece"):
+        rows += fixed_to(sc, rows)   # a building moves whole with every row hung on it and every door in it
     ids = {r["id"] for r in rows}   # a piece seated on one of these moves with it: its own dz stays
     if verb == "move":
         dx, dy, dz = (float(v) for v in pos[1:4])

@@ -125,9 +125,11 @@ and walkway end against what it meets.
 - **A road or causeway over ground too steep to walk**: grade its bed along the course you lay by hand, `look <place>
   land <x,y> <x,y> [...] --grade --width <w> --shoulder <s> [--ends <z0>,<z1>] --why "<why>"` (level across, an even
   grade end to end, shoulders blended back to the ground; `place-streets`), never a row of round brush dabs.
-- **A unit too high or too low**: sink or move it whole (`look sink <unit> [u | --until-feet-buried]`, `look move
-  <unit> dx dy dz`); a house's body never moves without its deck, nor its frames without their leaves
-  ([place-doors](../place-doors/SKILL.md)). Seat by sinking: nothing is stretched to reach the ground.
+- **A unit too high or too low**: sink or move it whole with the tool, never by editing rows (`look sink <unit> [u |
+  --until-feet-buried]`, `look move <unit> dx dy dz`). The tool takes with it every row held by the building, found
+  from the real triangles (a light on its fixture, a sign or banner with its rod, a window, a pot on its porch), and
+  every door standing in it; what stands on the land beside it stays. Seat by sinking: nothing is stretched to reach
+  the ground.
 - **A building half in a bank**: judged at eye height from the street, never from a section alone (a section passes
   a house the eye reads as buried). Raise it whole until its body and door read clear of the bank, with a yard
   before the door, or remove it where the design does not need it (`place-design`). The door check fails ground in a
@@ -137,8 +139,8 @@ and walkway end against what it meets.
   mud dwellings stand at 1.4, ours at 0.83, so a raw height compares two houses of different sizes). Measure from one
   datum on both, the entrance's origin, against the ground at its door. Black Marsh's mud dwelling entrance stands
   on level ground with its front foot at the ground or up to 20 under it, its door's foot further under. Ours are
-  seated the same: the whole house (body, mound, entrance, door, its arrival set on the ground, chimney, windows,
-  signs, lights and whatever stands on it) sunk or raised in one stroke until the entrance's front foot meets level
+  seated the same: the whole house sunk or raised in one stroke with `look sink` or `look move` (above), its door's
+  arrival then set on the ground, until the entrance's front foot meets level
   ground along its whole width (`python3 -m tools.places.draft.doors` names a door left behind). The ground is
   never heaped against a house to meet its foot: a heap reads as sand piled at the door. Ground is changed under a
   house only where it may not stand lower (the waterline). After the stroke, every row seated on the ground nearby
