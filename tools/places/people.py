@@ -237,8 +237,14 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
         return at
 
     walked: dict = {}
+    heights: dict = {}   # each spot's height measured once a plan (the same stop is asked by several packages)
 
     def stand_z(x, y):
+        if (x, y) not in heights:
+            heights[(x, y)] = _stand_z(x, y)
+        return heights[(x, y)]
+
+    def _stand_z(x, y):
         """A 2-D stop's height: the deck of the walked piece under it (a pier, a walkway: jail.stand, the pieces'
         whole footprints), else the built land."""
         if "things" not in walked:
