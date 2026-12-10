@@ -182,3 +182,19 @@ def test_a_rebase_over_files_no_check_reads_keeps_the_checks_kept_result(tmp_pat
     (r / "tools/build.py").write_text("b\n")
     run(f"git add -A && {git} commit -qm code")
     assert key() != k0
+
+
+def test_the_preflight_says_every_refusal_at_once(monkeypatch, capsys):
+    """2026-12-10: Helstrom's landing 83 ran 37 minutes before "rebase first", and 84 was then refused "cards named":
+    each refusal needed no build, and the second was learned only after the first was cured."""
+    import land_gate as G
+    monkeypatch.setattr(G, "tooling_behind", lambda base: ["tooling/land_gate.py"])
+    asked = []
+    monkeypatch.setattr(G, "step", lambda name, cmd, cure, budget=None: asked.append(name) or name != "ledgers one row a key")
+    assert G.preflight("origin/main") == ["rebase first", "ledgers one row a key"]   # each asked whatever came before
+    assert set(asked) >= {"no-assets guard", "ledgers one row a key", "red lesson", "skill lessons", "cards named"}
+    monkeypatch.setattr(G, "step", lambda name, cmd, cure, budget=None: False)
+    assert G.preflight("origin/main") == ["rebase first", "no-assets guard", "ledgers one row a key", "red lesson",
+                                          "skill lessons", "cards named"]   # all said, not the first only
+    sh = (Path(__file__).resolve().parents[1] / "check_my_place.sh").read_text()
+    assert sh.index("--preflight origin/main") < sh.index("same_inputs.sh")   # before the long run

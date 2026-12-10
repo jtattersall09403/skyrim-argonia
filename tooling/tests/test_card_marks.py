@@ -74,7 +74,7 @@ def test_land_marks_in_the_same_push_and_the_lane_check_holds_the_rule():
     land = (Path(__file__).resolve().parents[1] / "land.sh").read_text()
     assert "card_marks.py mark origin/main" in land and land.index("card_marks.py mark") < land.index("push -q origin HEAD:main")
     gate = (Path(__file__).resolve().parents[1] / "land_gate.py").read_text()
-    assert '"tooling/card_marks.py", "check", a.base' in gate
+    assert '"tooling/card_marks.py", "check", base' in gate and "def preflight" in gate
 
 
 def test_a_change_that_names_no_card_says_so_in_one_line(tmp_path):

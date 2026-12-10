@@ -372,6 +372,40 @@ def draft_check(pid: str, base: str | None) -> bool:
     return False
 
 
+def preflight(base: str | None) -> list[str]:
+    """Everything the lane check can refuse without building or testing, asked all at once in its first seconds and
+    every refusal said, not the first only: the checks' own code behind main's, the no-assets guard, the ledgers,
+    the commits' trailers (Cures, Guard, Skill, Trials, Cards; a red's lesson; a class's skill line). check_my_place
+    asks it before its long run. Returns the names of the refusals."""
+    red = []
+    if base and (behind := tooling_behind(base)):
+        print(f"land gate: rebase first: main changed what the checks run ({', '.join(behind[:4])}"
+              f"{' ...' if len(behind) > 4 else ''}): `git rebase {base}`; a check already run keeps its result over it")
+        red.append("rebase first")
+    steps = [("no-assets guard", ["python3", "tooling/guards/no_assets.py", "--tree"],
+              "remove the game or mod file it names from the commit (git rm --cached <file>)", True),
+             ("ledgers one row a key", [_py(), "tooling/ledgers.py", "check"],
+              "python3 tooling/ledgers.py single <the file it names>, read what it kept, commit it by path", True)]
+    if base:
+        steps += [("red lesson", [_py(), "tooling/red_lesson.py", "branch", base],
+                   "write how to prevent that red into the skill it belongs to (.claude/skills/), as clean recipe, in "
+                   "this branch", (REPO / "tooling/red_lesson.py").exists()),
+                  ("skill lessons", [_py(), "tooling/skill_lessons.py", "gate", base],
+                   "name in the commit's Skill line the skill this change rewrote for the class",
+                   (REPO / "tooling/skill_lessons.py").exists()),
+                  ("cards named", [_py(), "tooling/card_marks.py", "check", base],
+                   "add to a commit message `Cures: <card>` with its Guard, Skill (and Trials) lines, or `Open: <card> - "
+                   "<why>`, or `Cards: none - <why>` (git commit --amend, or a fixup in this branch)",
+                   (REPO / "tooling/card_marks.py").exists())]
+    for name, cmd, cure, there in steps:
+        if there and not step(name, cmd, cure):
+            red.append(name)
+    return red
+
+
+PREFLIGHT = ("no-assets guard", "ledgers one row a key", "red lesson", "skill lessons", "cards named")
+
+
 def step(name: str, cmd: list[str], cure: str, budget: int | None = None) -> bool:
     """Run one step; a step past its budget is stopped and passes with a line saying so (never a refusal)."""
     t = time.time()
@@ -435,6 +469,8 @@ def main(argv=None) -> int:
     ap.add_argument("--base")
     ap.add_argument("paths", nargs="*")
     ap.add_argument("--holds", metavar="BASE", help="exit 0 when the last green lane check still stands over BASE")
+    ap.add_argument("--preflight", nargs="?", const="", metavar="BASE", help="only what can be refused without building, "
+                    "all at once (check_my_place asks it before its long run)")
     ap.add_argument("--tooling-behind", metavar="BASE", help="exit 1, said why, when main changed a file the checks run "
                     "since this lane began (check_my_place asks it in its first second)")
     a = ap.parse_args(argv)
@@ -450,12 +486,15 @@ def main(argv=None) -> int:
         restamp(json.loads(stamp_path().read_text()), a.base)   # the stamp names this tree, so land.sh lands it
         print(f"LAND GATE GREEN (stands: {why})")
         return 0
-    if a.base and (behind := tooling_behind(a.base)):
-        print(f"land gate: rebase first: tooling changed on main since this lane began ({', '.join(behind[:4])}"
-              f"{' ...' if len(behind) > 4 else ''}): `git rebase {a.base}`, then run the place check and make land again")
-        print("LAND GATE RED (tooling behind main)")
-        return 1
+    if a.preflight is not None:
+        red = preflight(a.preflight or None)
+        print(f"land gate preflight: {'RED: ' + ', '.join(red) if red else 'ok'}")
+        return 1 if red else 0
     paths = a.paths or changed(a.base)
+    red = preflight(a.base)   # every refusal that needs no build, all at once, before anything long
+    if red:
+        print(f"LAND GATE RED (preflight: {', '.join(red)})")
+        return 1
     subprocess.run(["bash", str(REPO / "tooling/git_merge_setup.sh")], capture_output=True)   # every rebase merges by rows
     ok = True
     if a.base and (REPO / "tooling/place_stamp.py").exists():
@@ -463,8 +502,7 @@ def main(argv=None) -> int:
         # on these very files (by content, in canonical form), so a lane with its check owed learns it before anything long
         ok = step("place's own check run", [_py(), "tooling/place_stamp.py", "check", a.base],
                   "run tooling/check_my_place.sh <place> in this worktree (it stamps the files it passed on), then make land")
-    ok = ok and step("no-assets guard", ["python3", "tooling/guards/no_assets.py", "--tree"],
-              "remove the game or mod file it names from the commit (git rm --cached <file>)")
+    # the no-assets guard, the ledgers and the commits' trailers were asked in the preflight
     py = [p for p in paths if p.endswith(".py")]
     ruff = Path.home() / ".argonia" / "venv" / "bin" / "ruff"
     if ok and py:
@@ -482,29 +520,10 @@ def main(argv=None) -> int:
                                     "sys.exit(0 if G.skse_compiled() else 1)"],
                   "infra/gpu-box/skse_build.sh build in this lane (it starts the play machine; refused while a walk is "
                   "live: compile after it ends), then make land again")
-    if ok:
-        # every ledger one row a key, no conflict marker: a rebase merged by lines doubles a row both sides wrote
-        ok = step("ledgers one row a key", [_py(), "tooling/ledgers.py", "check"],
-                  "python3 tooling/ledgers.py single <the file it names>, read what it kept, commit it by path")
-    if ok and a.base and (REPO / "tooling/red_lesson.py").exists():
-        # a lane that cures a red the shared test reported brings the skill that prevents it (tooling/red_lesson.py)
-        ok = step("red lesson", [_py(), "tooling/red_lesson.py", "branch", a.base],
-                  "write how to prevent that red into the skill it belongs to (.claude/skills/), as clean recipe, in "
-                  "this branch; then make land again")
     if ok and any(p in BANNER_SOURCES for p in paths):
         # a banner made or changed lands with its emblem shown on its cloth, as the shared test reads it
         ok = step("banners check", [_py(), "-m", "tools.newart.banners", "check"],
                   "python -m tools.newart.banners check, and cure what it names by the skill banner-make")
-    if ok and a.base and (REPO / "tooling/skill_lessons.py").exists():
-        # a cure of a fault whose kind was seen before carries the lesson: its Skill line names the skill it rewrote
-        ok = step("skill lessons", [_py(), "tooling/skill_lessons.py", "gate", a.base],
-                  "rewrite the skill that owns the fault's class (python3 tooling/skill_lessons.py classes) so a follower "
-                  "cannot make it again, in this change, and name it in the commit's Skill line")
-    if ok and a.base and (REPO / "tooling/card_marks.py").exists():
-        # a branch that started cards names each: `Cures: <card>` (marked when it reaches main) or `Open: <card> - why`
-        ok = step("cards named", [_py(), "tooling/card_marks.py", "check", a.base],
-                  "add to a commit message `Cures: <card>` for each card this change fixes, or `Open: <card> - <why>`; "
-                  "then make land again")
     if ok and (REPO / "tooling/every_place_stamp.py").exists():
         # a change to an input every place's built check stands on lands with those checks made again, or with the
         # input kept out of the stamp (a check-only table): else the shared test goes red on every place at once

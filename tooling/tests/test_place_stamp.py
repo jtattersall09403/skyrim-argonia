@@ -84,7 +84,7 @@ def test_the_stamp_stands_over_the_canonical_rewrite_and_a_rebase_that_touches_n
 def test_the_place_check_refusal_runs_first_in_the_lane_check():
     gate = (Path(__file__).resolve().parents[1] / "land_gate.py").read_text()
     main = gate[gate.index("def main("):]
-    assert main.index("place's own check run") < main.index('"no-assets guard"') < main.index("tests (")
+    assert main.index("preflight(a.base)") < main.index("place's own check run") < main.index("tests (")
 
 
 def test_a_refusal_says_which_file_and_row_changed_since_the_check_that_passed(tmp_path, monkeypatch):
