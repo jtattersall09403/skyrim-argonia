@@ -109,3 +109,16 @@ def test_a_stand_keeps_clear_of_a_fires_stones(monkeypatch):
     assert any("patrol point 0" in b for b in bad) and not any("patrol point 1" in b for b in bad)
     assert any("work spot" in b and "from its stones" in b for b in bad)
     assert not any("npc.g" in b for b in bad)
+
+
+def test_a_room_fails_a_pot_with_no_fire_or_sat_in_its_fire():
+    bases = {**BASES, "camp": {"edid": "Campfire01Burning", "model": "campfire01burning.nif",
+                               "bounds": [[-140, -196, -97], [140, 140, 267]]}}
+    laid = fires.cook_fire("p", "1", (0.0, 0.0), 0.0, 0.0, BASES, "pot")
+    assert fires.faults(laid, bases, None, room="R") == []                       # the recipe's cook fire, in a room
+    alone = [row("p.POT", "pot", (500, 500, 0), "furniture")]
+    assert "its fire is none" in fires.faults(alone, bases, None, room="R")[0]
+    sat = [row("p.CAMP", "camp", (0, 0, 0)), row("p.POT", "pot", (0, -60, 1), "furniture")]
+    assert "sits in its fire" in fires.faults(sat, bases, None, room="R")[0]
+    carried = [row("Skyrim.esm:000123", "pot", (500, 500, 0), "furniture")]   # a maker's pot hangs as he hung it
+    assert fires.faults(carried, bases, None, room="R") == []

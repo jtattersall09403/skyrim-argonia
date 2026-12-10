@@ -69,7 +69,9 @@ Measured from Skyrim (183 buildings in 11 settlements) and six Morrowind towns; 
    and spells (`place-stock`, Traders' lists). A name promises what a player finds: a place called a market has
    several sellers at its stalls, each stall dressed for what it sells; a hall, a smithy or an exchange holds the
    people and the goods its name says. Who sells, and what, is chosen by `place-stock`'s rule, among people the place
-   already has, in the stalls and counters the building already shows.
+   already has, in the stalls and counters the building already shows. Every stall in the open is a row of the
+   design (its keeper, her hours, what is on it), as Skyrim's market stalls are each a trader's; a stall no one
+   keeps is not placed, never laid as a prop (`draft check`: `stalls.faults`).
 5. **A room behind every door.** Every building has a door into a room of its own. A shell the streets do not need is
    removed; or it becomes what honestly needs no room (an open shed, a lean-to with its work in view); or it becomes
    a home, a store or a workshop of a named household.

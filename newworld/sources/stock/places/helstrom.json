@@ -1220,6 +1220,30 @@
    ],
    "why": "the Carvers' Hall's finest piece on show on Fuleeka's counter, an amulet of ebony and amethyst a tier over the city's open goods (T3), in plain view and watched from the counter: take it and it is stolen (place-stock, Loose things)",
    "owner_faction": "helstrom.household.01ArgonianHouseinside.16"
+  },
+  {
+   "id": "helstrom.STALLGOODSBEX1",
+   "space": "01cellDUPLICATE002",
+   "item": "King of the Murkmire.esp:05AC98",
+   "count": 1,
+   "owner_person": "helstrom.C27961WTY6QXSFMPVKFY3T2FPH",
+   "why": "on Bexeeh-Tul's stall in the Market Cave, for sale by its keeper by day: owned by the keeper, so taking it is stealing"
+  },
+  {
+   "id": "helstrom.STALLGOODSBEX2",
+   "space": "01cellDUPLICATE002",
+   "item": "King of the Murkmire.esp:05AC99",
+   "count": 1,
+   "owner_person": "helstrom.C27961WTY6QXSFMPVKFY3T2FPH",
+   "why": "on Bexeeh-Tul's stall in the Market Cave, for sale by its keeper by day: owned by the keeper, so taking it is stealing"
+  },
+  {
+   "id": "helstrom.STALLGOODSBEX3",
+   "space": "01cellDUPLICATE002",
+   "item": "King of the Murkmire.esp:05AC9A",
+   "count": 1,
+   "owner_person": "helstrom.C27961WTY6QXSFMPVKFY3T2FPH",
+   "why": "on Bexeeh-Tul's stall in the Market Cave, for sale by its keeper by day: owned by the keeper, so taking it is stealing"
   }
  ],
  "possessions": [
@@ -5605,6 +5629,38 @@
     }
    ],
    "why": "the grave-singer's stall in the Market Cave (place_give:helstrom/38): the grave-singers' tomes of Conjuration, Illusion and the marsh's lightning to Expert, gold at the scale's spell seller's figure times the capital's band"
+  },
+  {
+   "person": "helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D",
+   "give_seq": null,
+   "gold": 300,
+   "items": [
+    {
+     "item": "King of the Murkmire.esp:005C43",
+     "count": 12,
+     "why": "saltrice flatbread baked in Zhasa-Lok's house: the household's cakes, as the held foods have them (made here)"
+    },
+    {
+     "item": "Skyrim.esm:065C97",
+     "count": 6,
+     "why": "a plainer loaf from the same oven (made here)"
+    },
+    {
+     "item": "King of the Murkmire.esp:005C40",
+     "count": 6,
+     "why": "saltrice noodles for the pot (made here)"
+    },
+    {
+     "item": "Here There Be Monsters - Curse of Cipactli.esp:800BD9",
+     "count": 6,
+     "why": "trogfish cooked at home and sold cold (made here)"
+    }
+   ],
+   "why": "Chuxee minds her household's stall on the Market Cave Square and weighs out what Zhasa-Lok's house bakes and cooks (person backstory p058); a household stall's small gold, T1 food only",
+   "cites": [
+    "person:helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D",
+    "place_wealth:helstrom"
+   ]
   }
  ],
  "deliveries": [],

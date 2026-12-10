@@ -183,6 +183,10 @@ tools at a bench. Each lies on a ref or at a position, with an owner where peopl
 - Gear follows who runs the place: the guards' issue row is chosen by the place's holder (`guard_issue`, above),
   and a body's members wear its own gear where its page gives one (a warden's scale, a council elder's fine robe at
   their wealth band); everyone else wears their own.
+- **Goods on show.** A kept stall's or counter's goods lie on its shelves and counter, each from its keeper's own
+  trader row, laid by its mesh so it rests as its shape rests (`tools.places.rest.rest_pose`), with a loose row
+  owned by the keeper (`owner_person`), so taking one is stealing. Goods lie only where a seller keeps the stall in
+  its hours; a stall no one keeps carries nothing and is not placed (`place-design`).
 - What lies open in a street is the open tier. A place of band P3 or above shows one to three fine things owned and
   in plain view (a case, a rack, a mantel) at one tier above its open tier, in reach to steal and watched by a person
   or a lock; a source's display of such things stays where it fits that place.

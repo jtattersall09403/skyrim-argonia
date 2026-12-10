@@ -24,11 +24,11 @@ from pathlib import Path
 
 import numpy as np
 
-HEARTH = re.compile(r"burner|campfire01land|firepit|fire ?pit|hearth|stone ?ring|firering|brazier|firepot|fireplace", re.I)
-BURNING = re.compile(r"campfire01landburning", re.I)          # a hearth that carries its own flame
+HEARTH = re.compile(r"burner|campfire01land|campfire01burning|firepit|fire ?pit|hearth|stone ?ring|firering|brazier|firepot|fireplace", re.I)
+BURNING = re.compile(r"campfire01(land)?burning", re.I)       # a hearth that carries its own flame
 FLAME = re.compile(r"^fxfire", re.I)
 CAMP_LIGHT = re.compile(r"^lightcampfire", re.I)
-FORGE = re.compile(r"forge|smelter|oven|kiln", re.I)                 # a fire of its own, a light or embers by it is its
+FORGE = re.compile(r"forge|smelter|(?<![a-z])oven|kiln", re.I)     # a fire of its own, a light or embers by it is its
 SPIT = re.compile(r"cookingstand|cookingspit", re.I)
 POT = re.compile(r"cookingpot|cookpot", re.I)
 LAMP = re.compile(r"lamp|lantern|sconce|torch|candle|chandelier", re.I)   # a flame in its fixture is a lamp's
@@ -104,8 +104,13 @@ def _world(r: dict, bases: dict):
     return (T.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]).reshape(-1, 3, 3)
 
 
-def faults(refs: list[dict], bases: dict, G) -> list[str]:
+def faults(refs: list[dict], bases: dict, G, room: str | None = None) -> list[str]:
+    """The fire faults of one space: the exterior on its ground G, or a room (`room`: its id, G None), where the floor
+    is the room's own and only what cooks, smiths and burns is read."""
     from tools.places.draft import bare
+    if room is not None:
+        return cook_faults([r for r in refs if r.get("pos") and r.get("base") and not r.get("removed")], bases,
+                           f" in {room}")
     live = [r for r in refs if r.get("pos") and r.get("base") and not r.get("removed")]
     lamps = [r for r in live if r.get("kind") != "light" and LAMP.search(_edid(r, bases))]   # a fixture, never the light it carries
     flames = [r for r in live if is_flame(r, bases)
@@ -163,17 +168,35 @@ def faults(refs: list[dict], bases: dict, G) -> list[str]:
         if not any(math.dist(r["pos"][:2], f["pos"][:2]) <= REACH for f in owners):
             out.append(f"fire {r['id']}: a camp fire's {'light' if CAMP_LIGHT.search(e) else 'embers'} with no flame "
                        f"within {REACH:.0f}")
+    return out + cook_faults(live, bases)
+
+
+def cook_faults(live: list[dict], bases: dict, where: str = "") -> list[str]:
+    """What cooks with no fire to cook on: a pot or a spit whose fire is more than POT_REACH away, or that
+    sits in its fire (its origin less than SPIT_UP over the fire's base) instead of hanging over it. Read on what we lay (a row whose id is the
+    place's own), never on a carried room's pieces, which hang as their maker hung them."""
+    hearths = [r for r in live if HEARTH.search(_edid(r, bases))]
+    flames = [r for r in live if is_flame(r, bases)]
+    fires = flames + [r for r in hearths if BURNING.search(_edid(r, bases))]
+    out = []
     for r in live:
+        if ".esp:" in r["id"] or ".esm:" in r["id"] or ".esl:" in r["id"]:
+            continue
         e = _edid(r, bases)
         if not (SPIT.search(e) or POT.search(e)):
             continue
         c = middle(r, bases)
-        d = min((math.dist(c[:2], middle(f, bases)[:2] if f in hearths else np.asarray(f["pos"][:2], float))
-                 for f in fires), default=math.inf)
+        near = min(fires, key=lambda f: math.dist(c[:2], middle(f, bases)[:2] if f in hearths else np.asarray(f["pos"][:2], float)),
+                   default=None)
+        d = math.inf if near is None else math.dist(c[:2], middle(near, bases)[:2] if near in hearths
+                                                     else np.asarray(near["pos"][:2], float))
+        kind = "spit" if SPIT.search(e) else "pot"
         if d > POT_REACH:
-            kind = "spit" if SPIT.search(e) else "pot"
-            out.append(f"{kind} {r['id']}: its fire is {'none' if d == math.inf else f'{d:.0f} units'} away "
+            out.append(f"{kind} {r['id']}{where}: its fire is {'none' if d == math.inf else f'{d:.0f} units'} away "
                        f"(within {POT_REACH:.0f})")
+        elif POT.search(e) and near in hearths and r["pos"][2] - near["pos"][2] < SPIT_UP:
+            out.append(f"pot {r['id']}{where}: sits in its fire {near['id']} ({r['pos'][2] - near['pos'][2]:.0f} over its "
+                       f"base), not hung over it on a stand's hook (cook_fire)")
     return out
 
 

@@ -274,6 +274,10 @@ hand.
   Innkeeper ...), while VendorItemsMisc, the list of every general-goods vendor and fence of Skyrim's, names what it
   does not, and goes with the not-sell-buy flag set, as Belethor's; without the flag a general trader sells only keys
   and opens an empty window (`people.SELLS_ALL_BUT_LIST`).
+- **A stall.** A stall in the open is a trader's, as each of Whiterun's and Riften's market stalls is: its keeper's
+  work stop stands at it in the trade's hours (the vendor faction trades there), her goods lie on
+  its shelves and counter (`place-stock`, Goods on show), and the design table gives it its row (`place-design`). A
+  stall no one keeps is not placed.
 - **The barter line.** Our traders' sale line and our trainers' training lines are our own (`ServiceTalk.cs`), as
   Bruma's and Solstheim's people have theirs: our quest's copies of Skyrim's services and training topics, in our
   words (`tools/places/service_talk.json`), never Random. The sale line is one line for our barter faction and
@@ -287,8 +291,9 @@ hand.
   a vendor faction with no place or with wrapping hours, a general-goods list without its not-sell-buy flag, a keeper whose package at opening stands outside the vendor
   faction's place, a person of ours in JobMerchantFaction or JobTrainerFaction, a trader outside our barter faction or
   a trainer outside our trainer faction, our sale line missing or not one line, a trainer's skill with no line of ours,
-  a chest missing, a work package with no
-  Unlock On Arrival, and a shop's way-in door with no lock or owner (`tools/places/check.py`: services, doors).
+  a chest missing, a work package with no Unlock On Arrival, and a shop's way-in door with no lock or owner
+  (`tools/places/check.py`: services, doors). `draft check` fails a stall with no service-giver's work stop at it
+  and a kept stall with nothing on it (`tools/places/draft/stalls.py`), before anything is built.
 
 ## Indoors by kind of place
 

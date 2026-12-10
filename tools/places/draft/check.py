@@ -482,6 +482,14 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     # its pot and spit over it (tools/places/draft/fires.py); every banner hung clear of its post (signhang.faults)
     from tools.places.draft import fires
     bad += fires.faults(refs, bases, G)
+    built_spaces = _spaces_as_built(pdir, src, bundles, refs)
+    for room, rrefs in built_spaces.items():   # what cooks and smiths in each room
+        if room != "exterior":
+            bases.update(io.catalogue_bases({r["base"] for r in rrefs if r.get("base")} - set(bases)))
+            bad += fires.faults(rrefs, bases, None, room=room)
+    # 15d. every stall someone's: a service-giver at it by day and goods on it (tools/places/draft/stalls.py)
+    from tools.places.draft import stalls
+    bad += stalls.faults(built_spaces, bases, io.read_jsonl(pdir / "people.jsonl"))
     from tools.places import signhang
     bad += signhang.faults(refs, bases)
     # 15a. every sign and banner fixed to a wall, post or the ground by its real triangles, a blade sign clear of a
@@ -491,7 +499,7 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     from tools.places import rest
     bad += rest.place_faults(place_id, places)
     # 15b. no banner the palette replaces left hanging where the place hangs its palette banner (a missed swap)
-    bad += signhang.palette_missed(_spaces_as_built(pdir, src, bundles, refs))
+    bad += signhang.palette_missed(built_spaces)
 
     # what the people rows read of the place: its beds, its venues' room, its rooms' source names
     beds_total = 0

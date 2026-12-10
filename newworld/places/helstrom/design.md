@@ -129,6 +129,14 @@ Of the 46 buildings, 19 are homes and the rest are the city's trades and public 
 | 40 | The Egg House | where gathered eggs are warmed and watched before they go to the egg pool at the Hist | Jeenaxi, the egg-tender, from 8 to 20 | shut to outsiders, behind an Expert lock | the only door in the city shut to a stranger |
 | 42 | The Causeway Watch | the levy's post on the causeway | Ruweel-Ta of the day watch from 15 to 21 and Hulun-Kesh of the night watch from 3 to 9 | all hours | a guard post, never locked, with weapon racks, and on the wall a notice of who may pass and on whose word |
 
+### The stalls in the open
+
+Every stall in the open has its keeper and hours here; a stall no one keeps is not placed. The market's own three stalls are inside the Market Cave (No. 22).
+
+| Stall | Where | Who keeps it | Open | What is on it |
+|---|---|---|---|---|
+| Zhasa-Lok's household stall | the Market Cave Square's south edge, under the bank, its front to the square | Chuxee, the household's stall-hand, from 8 to 10, 11 to 13 and 14 to 18 | while she is at it | the household's flatbread, loaves, noodles and cooked trogfish, hers to sell |
+
 ### The buildings that worked in the source
 
 | No. | Building | What it is |
