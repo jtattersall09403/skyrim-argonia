@@ -268,13 +268,15 @@ the row records, and the next look at that row starts there.
 4. **Each room**: the cold look from three views (the door, the far corner, the hearth or counter close up), as
    `place-look` (The cold look) says.
 
-5. **Its wildlife**: with the world laid on the bench (`stack.ps1 -Bench <place plugin> -BenchWorld <world file>`),
-   `python3 -m tools.ingame.wildlife <place>` at the arrival and `python3 -m tools.ingame.wildlife <place> --spot
-   country` in its country. Each takes three stills 20 s of play apart and reads the animals and critter spawners
-   within 80 m against what the ecology build placed there: each animal's base, race, aggression and whether it
-   flees, ignores or attacks. It fails when the benign animals read are under half of those placed, when a benign
-   animal attacks the player, or when a placed critter spawner is absent or disabled. A fleeing kind reads hostile
-   and in combat while it runs; its growing distance, and the stills, show it running away.
+5. **Its wildlife**: at the place, its insects and birds by day: `python3 -m tools.ingame.wildlife <place>` at the
+   arrival reads the critter spawners within 80 m against what the place and the ecology placed there; it fails when
+   a placed spawner is absent or disabled. Calm animals are the countryside's between places, never asked of a place:
+   `python3 -m tools.ingame.wildlife <place> --spot country` reads them on the roads out, each animal's base, race,
+   aggression and whether it flees, ignores or attacks, and fails when the benign animals read are under half of
+   those placed or a benign animal attacks the player. A fleeing kind reads hostile and in combat while it runs; its
+   growing distance, and the stills, show it running away.
+   A fault whose cause resists while the game is up is reasoned through live: the walker tries every reading and act
+   it can think of in the game before handing it back.
 
 **A thing is judged in 3D, from as many stands as its shape needs; the walker decides how many.** A flat sign or
 banner read face on needs one still. Anything with depth (a post meeting the ground, a piece through another, a fire

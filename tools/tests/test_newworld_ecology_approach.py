@@ -65,7 +65,7 @@ def _plugin(tmp_path, rows):
     (pl / "land/manifest.json").write_text(json.dumps({"grid": {"cx0": -5, "cells_x": 10, "cy_bottom": -5, "cy_top": 5}}))
     (pl / "ecology/actors.json").write_text(json.dumps({"actors": [{"name": "calm", "hostile": False},
                                                                    {"name": "foe", "hostile": True}]}))
-    (pl / "ecology/cy+000.jsonl").write_text("".join(json.dumps(dict({"sight_m": 78.0}, **r, id="approach/camp/0,0/x/0")) + "\n" for r in rows))
+    (pl / "ecology/cy+000.jsonl").write_text("".join(json.dumps(dict(r, id="approach/camp/0,0/x/0")) + "\n" for r in rows))
     return pl
 
 
@@ -200,25 +200,3 @@ def test_each_way_in_has_a_day_critter_within_skyrims_median(tmp_path, monkeypat
         json.dumps({"x": 1500, "y": 1100, "time": "day", "base": "Skyrim.esm:critterSpawnInsects_Bees"}) + "\n"
         + json.dumps({"x": 1000, "y": 1100, "time": "day", "base": "Skyrim.esm:critterSpawnInsects_Bees"}) + "\n")
     assert "names no finding now" in A.critter_way_faults("camp", places, pl, v)[0]
-
-
-def test_a_calm_animal_in_sight_of_each_way_in_is_the_nearer_quarter_of_skyrims_villages():
-    """Each way in is given calm animals within the nearest calm animal of the nearer quarter of Skyrim's villages (their
-    25th percentile, in sight of the arrival), not the median a village keeps one (78 m, out of sight)."""
-    import json as _j
-    from pathlib import Path as _P
-    m = A.measures()
-    v = _j.loads(_P(A.VILLAGES).read_text())
-    a = np.array([x["nearest_calm_m"] for x in v["villages"].values()], dtype=float)
-    assert m["sight_calm_m"] == np.percentile(a, 25) < m["nearest_calm_m"]
-    assert abs(m["sight_calm_m"] - 24.75) < 0.01
-
-
-def test_rows_laid_at_another_in_sight_distance_wait_for_the_stage(tmp_path):
-    """A world file whose approach rows were laid at an older distance is not judged at the new one: the place's
-    wildlife check waits for the ecology-patch stage to lay them again."""
-    v = _villages(tmp_path)
-    pl = _plugin(tmp_path, [{"actor": "calm", "x": 0, "y": 0, "sight_m": 40.0}])
-    assert not A.laid("camp", pl / "ecology", v)
-    pl = _plugin(tmp_path, [{"actor": "calm", "x": 0, "y": 0}])
-    assert A.laid("camp", pl / "ecology", v)

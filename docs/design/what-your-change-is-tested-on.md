@@ -104,11 +104,10 @@ itself, so nothing needs copying. Helstrom takes about 4 minutes to make and 1.5
   at its ways in, seat and civic buildings, another faction on its own hall, a trade's sign at that trade), and shows
   its name alone under the crosshair (**owners**): `python -m tools.places owners <place>` shows it in seconds, before
   any build; a finding the check met the day it landed is in the place's `owners_owed.jsonl` until it is cured.
-- Every way in (the arrival and each threshold of approaches.json) has a calm animal within Skyrim's 78 m
-  (**wildlife**), laid by the world's ecology patch from the place's arrival, ways, walks and what it built: a new or
-  moved way in, or a new place, is red here until `tools/newworld/rebuild.sh run --patch ecology-patch` has run in the
-  main tree after it lands (the lead's, under the job guard). Every critter spawner the place set stands as the
-  world's copy that spawns in rain (the place's build takes it by itself once the world file holds it).
+- Every way in (the arrival and each threshold of approaches.json) has a day critter spawner (insects or birds) within
+  20.5 m, and every point of the place's walks day life within 78 m, the place's own rows or the world's (**wildlife**);
+  calm animals are the countryside's between places and never asked of a place. Every critter spawner the place set
+  stands as the world's copy that spawns in rain (the place's build takes it by itself once the world file holds it).
 
 - A piece placed as its still copy is made from its held model on every update; the model must stay staged. The mod
   pack's cut keeps every model `newworld/sources/own/still_models.json` names; `python -m tools.newart.still build`

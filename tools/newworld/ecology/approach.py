@@ -12,8 +12,8 @@ A place's ways in are its arrival and the threshold of each way of approaches.js
 those ways. For each built place:
 
 1. Every hostile creature or roaming person within Skyrim's median nearest hostile of a way in is taken out.
-2. Each way in, arrival first, with no calm animal in sight of it (within the nearest calm animal of the nearer quarter
-   of Skyrim's villages: their 25th percentile, 24.75 m) gets a group of the region's calm kinds within that distance.
+2. Each way in, arrival first, with no calm animal within Skyrim's median nearest calm animal gets a group of the
+   region's calm kinds within that distance.
 3. Calm groups are added until each ring round the ways in (100 m, then 200 m) holds the surrounding country's own
    density (calm animals and critter spawners per km2 of land within LOCAL_M, the places' own cells left out) on its
    open land (dry, CLEAR_M from what the place built and from its walks), times how much Skyrim's villages thicken their
@@ -62,8 +62,6 @@ def measures(path: Path | None = None) -> dict:
     return {"rings": {float(r): (math.ceil(v["wild_calm"][r]["median"]), math.ceil(v["critters"][r]["median"]))
                       for r in v["wild_calm"]},
             "nearest_calm_m": v["nearest_calm_m"]["median"],
-            # in sight of the arrival: the nearer quarter of Skyrim's villages hold a calm animal this near their edge
-            "sight_calm_m": v["nearest_calm_m"].get("p25", v["nearest_calm_m"]["median"]),
             "nearest_critter_m": (v.get("nearest_critter_m") or {}).get("median"),
             "nearest_hostile_m": v["nearest_hostile_m"]["median"],
             "road_calm": v["road_calm_a_cell"]["median"], "road_critters": v["road_critters_a_cell"]["median"],
@@ -362,7 +360,6 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, places: Pa
             for p in got:
                 ident = f"approach/{name}/{_frame.source_key(*c)}/{p['kind']}/{t['ordinal']}"
                 t["ordinal"] += 1
-                p["sight_m"] = m["sight_calm_m"]   # the in-sight distance this row was laid at: laid() reads it
                 line = _actor_line(p, band, reg, v.cls(), c, ident, actors, foe, tough, given)
                 taken.add(json.loads(line)["fid"])
                 shards.setdefault(f"cy{c[1]:+04d}.jsonl", []).append(line)
@@ -407,8 +404,8 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, places: Pa
             return sum(1 for x, y in ps if near_ways(centre_pts, x, y, metres))
         # 2. a calm group near every way in
         for w in pts:
-            if not count(calm_pts, [w], m["sight_calm_m"]):
-                t["calm"] += add_group([w], m["sight_calm_m"])
+            if not count(calm_pts, [w], m["nearest_calm_m"]):
+                t["calm"] += add_group([w], m["nearest_calm_m"])
         # 3. the rings round the ways in, nearer first: the surrounding country's own density carried in, as Skyrim's
         # villages carry theirs, on the open land of each ring; never under Skyrim's own counts
         dens = local_density(world, pts, animals, crits, hostile, placed_cells)
@@ -555,32 +552,26 @@ def faults(out: Path, places: Path = PLACES, villages: Path | None = None) -> li
         if not (g["cx0"] <= cx < g["cx0"] + g["cells_x"] and g["cy_bottom"] <= cy <= g["cy_top"]):
             continue
         near = min((math.hypot(x - p, y - q) for p, q in calm), default=1e12) / U
-        if near > m["sight_calm_m"] + P.CLEAR_SLACK_M:
-            res.append(f"{name}: the nearest calm animal {near:.0f} m from its arrival, beyond the {m['sight_calm_m']:g} m "
-                       f"the nearer quarter of Skyrim's villages keep one: not in sight of the arrival")
+        if near > m["nearest_calm_m"] + P.CLEAR_SLACK_M:
+            res.append(f"{name}: the nearest calm animal {near:.0f} m from its arrival, beyond Skyrim's median "
+                       f"{m['nearest_calm_m']:g} m round its villages")
         foe = min((math.hypot(x - p, y - q) for p, q in foes), default=1e12) / U
         if foe < m["nearest_hostile_m"]:
             res.append(f"{name}: a hostile {foe:.0f} m from its arrival, nearer than Skyrim's median {m['nearest_hostile_m']:g} m")
     return res
 
 
-def laid(name: str, ecology: Path | None = None, villages: Path | None = None) -> bool:
-    """Whether the world's ecology as built holds the approach rule's rows of this place, laid at the rule's in-sight
-    distance as it stands: a world file made before the rule ran for it (a new place, the rule not yet run, or run at
-    another distance) is not judged by the place's wildlife check, which waits for the ecology-patch stage."""
+def laid(name: str, ecology: Path | None = None) -> bool:
+    """Whether the world's ecology as built holds the approach rule's rows of this place: a world file made before the
+    rule ran for it (a new place, or the rule not yet run) is not judged by the place's wildlife check, which waits."""
     d = Path(ecology or Path(P.PLUGIN) / "ecology")
-    tag, at = f'"approach/{name}/', f'"sight_m": {measures(villages)["sight_calm_m"]}'
-    for f in sorted(d.glob("cy*.jsonl")):
-        for ln in f.read_text().splitlines():
-            if tag in ln and at in ln:
-                return True
-    return False
+    tag = f'"approach/{name}/'
+    return any(tag in f.read_text() for f in [*sorted(d.glob("cy*.jsonl")), *sorted((d / "critters").glob("cy*.jsonl"))])
 
 
 def way_faults(name: str, places: Path = PLACES, plugin: Path | None = None, villages: Path | None = None) -> list[str]:
     """One built place's ways in against the world's ecology as built (out/newworld/plugin/ecology): each way in has a
-    calm animal in sight of it: within the nearest calm animal of the nearer quarter of Skyrim's villages (their 25th
-    percentile, 24.75 m). A place drafted or moved since the
+    calm animal within Skyrim's median nearest calm animal round its villages. A place drafted or moved since the
     `ecology-patch` stage last ran fails here until that stage runs."""
     d = Path(plugin or P.PLUGIN) / "ecology"
     if not (d / "actors.json").exists() or not (places / name / "arrival.json").exists() or not Path(villages or VILLAGES).exists():
@@ -589,21 +580,21 @@ def way_faults(name: str, places: Path = PLACES, plugin: Path | None = None, vil
     acts = {a["name"]: a for a in json.loads((d / "actors.json").read_text())["actors"]}
     pts, _ = ways(name, places)
     # a thing lies anywhere in the 1.8 m sample the rule chose, so the check allows the ecology check's slack
-    reach = (m["sight_calm_m"] + P.CLEAR_SLACK_M) * U
-    if not laid(name, d, villages):
+    reach = (m["nearest_calm_m"] + P.CLEAR_SLACK_M) * U
+    if not laid(name, d):
         return []
     calm = []
     for f in sorted(d.glob("cy*.jsonl")):
         for ln in f.read_text().splitlines():
             if ln and '"hostile": false' in ln:
                 o = json.loads(ln)
-                if not acts.get(o["actor"], {}).get("hostile", True) and near_ways(pts, o["x"], o["y"], m["sight_calm_m"] + P.CLEAR_SLACK_M):
+                if not acts.get(o["actor"], {}).get("hostile", True) and near_ways(pts, o["x"], o["y"], m["nearest_calm_m"] + P.CLEAR_SLACK_M):
                     calm.append((o["x"], o["y"]))
     out = []
     for i, (x, y) in enumerate(pts):
         if not any(math.hypot(x - a, y - b) <= reach for a, b in calm):
             what = "its arrival" if i == 0 else f"its way in at {x:.0f},{y:.0f}"
-            out.append(f"no calm animal within {m['sight_calm_m']:g} m of {what} (the nearer quarter of Skyrim's villages: in sight of the arrival): "
+            out.append(f"no calm animal within {m['nearest_calm_m']:g} m of {what} (Skyrim's median round its villages): "
                        f"the ecology-patch stage has not laid this place's ways in (tools/newworld/rebuild.sh run --patch ecology-patch)")
     return out
 

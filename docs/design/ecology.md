@@ -292,7 +292,7 @@ Wild calm animals are calm creatures that are not the village's own (chickens, c
 | Wild calm animals within 200 m | 12.5 | 1 | 22 |
 | Critter spawners within 100 m | 6.5 | 2 | 16 |
 | Critter spawners within 200 m | 26.5 | 7 | 49 |
-| Nearest wild calm animal, m (25th percentile 24.75) | 78 | 11 | 167 |
+| Nearest wild calm animal, m | 78 | 11 | 167 |
 | Nearest critter spawner, m | 20.5 | 5 | 53 |
 | Nearest hostile creature, m | 69 | 27 | 141 |
 | Calm animals a road cell within 600 m | 0.27 | 0.17 | 0.52 |
@@ -305,7 +305,7 @@ cell and 0.84 times its spawners. Black Marsh is lusher than Skyrim (owner, 2026
 place's own surroundings in, with Skyrim's counts only as the floor.
 
 For each built place the rule takes every hostile creature or roaming person from within 69 m of a way in; gives each
-way in, arrival first, a calm group in sight of it where none stands: within 24.75 m, the nearest calm animal of the nearer quarter of Skyrim's villages (their 25th percentile; the median 78 m is out of sight of the arrival); then fills each ring round the ways in (100 m,
+way in, arrival first, a calm group within 78 m where none stands; then fills each ring round the ways in (100 m,
 then 200 m) to the surrounding country's own density (calm animals and critter spawners per km2 of land within 1 km
 of the ways in, every place's own cells left out) on the ring's open land (dry, 20 m from what the place built and
 from its walks), times Skyrim's village ratio for that ring, never under Skyrim's median counts (4 and 13 calm
