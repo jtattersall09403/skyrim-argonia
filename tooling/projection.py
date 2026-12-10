@@ -1975,6 +1975,17 @@ def walk_films(out: Path, stills: Path = STILLS) -> list[dict]:
              **e, "file": f"film/{e['file']}"} for p, e in got.items()]
 
 
+def showcase_film(out: Path, stills: Path = STILLS) -> dict | None:
+    """The latest showcase film (walkfilm start --showcase) as the page plays and saves it: its init and parts copied
+    under out, paths relative to the page; None when there is none."""
+    sys.path.insert(0, str(ROOT))
+    from tools.ingame import walkfilm
+    got = walkfilm.copy_showcase(out, stills / "walkfilm")
+    if not got:
+        return None
+    return {**got, "init": f"film/{got['init']}", "parts": [f"film/{q}" for q in got["parts"]]}
+
+
 BATCH_MIB = 60   # a publish call carries at most 64 MiB
 
 
@@ -2061,6 +2072,7 @@ def main(argv=None) -> int:
         out.mkdir(parents=True, exist_ok=True)
         d["stills"] = place_stills(out / "stills")
         d["films"] = walk_films(out / "film")
+        d["showcase"] = showcase_film(out / "film")
         (out / "index.html").write_text(render(d))
         write_board(out, d["state"])
         for old in out.glob("pp-files-*.json"):

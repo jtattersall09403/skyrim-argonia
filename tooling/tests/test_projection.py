@@ -602,3 +602,10 @@ def test_an_item_the_walk_saw_right_after_its_fix_is_done(monkeypatch, tmp_path)
     assert {c["id"]: c for c in P.board(NOW, [], items, [], [])}["item:118.10"]["state"] == "done"
     monkeypatch.setattr(P, "commit_time", lambda sha: NOW - 50)    # a fix after the look: waits for its walk again
     assert {c["id"]: c for c in P.board(NOW, [], items, [], [])}["item:118.10"]["state"] != "done"
+
+
+def test_the_showcase_plays_its_parts_as_one_film_and_saves_them_as_one_file():
+    page = P.PAGE.read_text()
+    assert 'id="showcase"' in page and "MediaSource" in page and 'filename:"argonia-showcase.mp4"' in page
+    assert "new Blob(bufs" in page
+    assert 'd["showcase"] = showcase_film(out / "film")' in (Path(P.__file__)).read_text()

@@ -13,6 +13,9 @@ English from the walker's own notes.
                                                          the turn checks show as "being checked in the game now" on
                                                          the dashboard until stop (default: a quest's card and its
                                                          cured fault rows, or a place's cured rows and its dialogue)
+    python3 -m tools.ingame.walkfilm start <id> --showcase    a showcase film for the owner, not a walk: the screen whole
+                                                         at 1920x1080, 30 fps, cut at 1080p, kept whole on the build VM
+                                                         and put on the page in parts it plays and saves as one film
     python3 -m tools.ingame.walkfilm checking <card> ...  more cards this turn checks (an ask:<slug>, item:118.N ...)
     python3 -m tools.ingame.walkfilm note "<text>"       a caption: what I am checking, what I see, what I conclude
     python3 -m tools.ingame.walkfilm stop                stop, fetch the recording and cut the film (a session's
@@ -84,6 +87,11 @@ TARGET_MIB = 8.0      # seven places' films in one publish call (64 MiB) with ro
 HEIGHT = 540          # reads on a phone; a quarter of 720p's bits per frame saved
 MAX_KBPS, MIN_KBPS = 1200, 150   # under 300 the picture drops to SMALL_HEIGHT to stay clean
 SMALL_HEIGHT = 432
+# the showcase film (start --showcase): the owner's own film to keep, never cut down to fit a page
+SHOW_FPS = 30
+SHOW_CRF = 18          # x264 slow at crf 18: no loss a viewer sees at 1080p
+SHOW_AUDIO_KBPS = 160  # stereo AAC
+SHOW_PART_MIB = 28     # each part of the page's copy, under the artifact's 32 MiB a file
 AUDIO_KBPS = 48       # mono AAC: 48 kbit/s x 60 s / 8 / 1024 = 0.35 MiB a minute of film
 FREEZE_NOISE, FREEZE_SECS = 0.02, 0.6   # a stretch this still for this long is idle
 KEEP_STILL = 0.4      # seconds of a still stretch kept so the cut does not jump mid-motion
@@ -390,13 +398,13 @@ def has_audio(p: Path) -> bool:
     return bool(r.stdout.strip())
 
 
-def graph(sh: list[dict], audio: bool, height: int = HEIGHT) -> str:
+def graph(sh: list[dict], audio: bool, height: int = HEIGHT, fps: int = 15) -> str:
     """The filter graph: one pass that keeps the frames inside a shot (its sound by the same times, so it stays in
     step) and restamps them back to back, then scales and captions. One select, never a trim per shot: a trim per
     shot buffers the whole recording once for each shot. A walk with no captioned shot gets no subtitles filter
     (an empty captions file stops ffmpeg)."""
     keep = "+".join(f"between(t,{s['a']},{s['b']})" for s in sh)
-    v = f"[0:v]select='{keep}',setpts=N/FRAME_RATE/TB,scale=-2:{height},fps=15"
+    v = f"[0:v]select='{keep}',setpts=N/FRAME_RATE/TB,scale=-2:{height},fps={fps}"
     style = "FontName=DejaVu Sans,FontSize=14,BorderStyle=3,Outline=1,Shadow=0,BackColour=&H80000000,MarginV=18"
     v += (f",subtitles=captions.srt:force_style='{style}'" if any(s["caption"] for s in sh) else "") + "[o]"
     return v + (f";[0:a]aselect='{keep}',asetpts=N/SR/TB[ca]" if audio else "")
@@ -411,6 +419,95 @@ def render(raw: Path, sh: list[dict], kbps: int, out: Path) -> None:
                     graph(sh, audio, HEIGHT if kbps >= 300 else SMALL_HEIGHT), "-map", "[o]", *sound, "-c:v", "libx264", "-preset", "slow",
                     "-b:v", f"{kbps}k", "-maxrate", f"{int(kbps * 1.3)}k", "-bufsize", f"{kbps * 2}k",
                     "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out.resolve())], cwd=work, check=True)
+
+
+def render_showcase(raw: Path, sh: list[dict], out: Path) -> None:
+    """The showcase film whole: 1080p, 30 fps, H.264 high profile at constant quality (no size target), stereo sound,
+    the walk films' captions (their size is relative to the frame, so they read the same at 1080p); a key frame every
+    two seconds, where the page's parts may split."""
+    work = out.parent
+    (work / "captions.srt").write_text(srt(sh))
+    audio = has_audio(raw)
+    sound = ["-map", "[ca]", "-c:a", "aac", "-ac", "2", "-b:a", f"{SHOW_AUDIO_KBPS}k"] if audio else ["-an"]
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(raw.resolve()), "-filter_complex",
+                    graph(sh, audio, 1080, SHOW_FPS), "-map", "[o]", *sound, "-c:v", "libx264", "-preset", "slow",
+                    "-crf", str(SHOW_CRF), "-profile:v", "high", "-g", str(SHOW_FPS * 2), "-pix_fmt", "yuv420p",
+                    "-movflags", "+faststart", str(out.resolve())], cwd=work, check=True)
+
+
+def showcase_parts(film: Path, out: Path, part_mib: float = SHOW_PART_MIB) -> dict:
+    """The film as one initialisation file and numbered parts (fragmented MP4, no re-encode), each under the
+    artifact's limit, in out/: played in order by the page as one film, and joined end to end (init, then each part)
+    they are the film itself as one playable file. {init, parts, secs, mib}."""
+    import shutil
+    secs = probe_secs(film)
+    mib = film.stat().st_size / 2 ** 20
+    span = max(2.0, part_mib / max(mib / secs, 1e-6) * 0.9)
+    for _ in range(4):
+        shutil.rmtree(out, ignore_errors=True)
+        out.mkdir(parents=True)
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(film.resolve()), "-c", "copy",
+                        "-f", "hls", "-hls_segment_type", "fmp4", "-hls_time", f"{span:.1f}", "-hls_playlist_type", "vod",
+                        "-hls_fmp4_init_filename", "init.mp4", "-hls_segment_filename", str(out / "part-%03d.mp4"),
+                        str(out / "film.m3u8")], check=True)
+        parts = sorted(out.glob("part-*.mp4"))
+        if parts and max(q.stat().st_size for q in parts) <= part_mib * 2 ** 20 * 1.12:
+            break
+        span *= 0.7
+    else:
+        raise SystemExit(f"walkfilm: the showcase's parts stay over {part_mib} MiB")
+    (out / "film.m3u8").unlink()
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=level", "-of",
+                        "csv=p=0", str(film)], capture_output=True, text=True)
+    level = int((r.stdout.strip() or "40").split(",")[0])
+    codecs = f'video/mp4; codecs="avc1.6400{level:02x}' + (',mp4a.40.2"' if has_audio(film) else '"')
+    return {"init": "init.mp4", "parts": [q.name for q in parts], "secs": round(secs, 1), "mib": round(mib, 1),
+            "codecs": codecs}
+
+
+def is_showcase(events: list[dict]) -> bool:
+    return any(e.get("kind") == "start" and e.get("showcase") for e in events)
+
+
+def cut_showcase(walk: str, events: list[dict]) -> Path:
+    """The showcase film: every shot the walker's moves and notes keep, nothing cut to fit; film.mp4 whole beside the
+    recording (the file to send the owner), and its parts for the page under showcase/."""
+    d = FILMS / walk
+    t0 = next(e["t_video"] for e in reversed(events) if e.get("kind") == "start" and "t_video" in e)
+    raw = d / "raw.mkv"
+    sh = drop_spans(drop_still(shots(events, t0, probe_secs(raw)), freezes(raw)),
+                    [(a - t0, b - t0) for a, b in cut_outs(events)])
+    if not sh:
+        raise SystemExit("walkfilm: nothing logged to cut")
+    out, part = d / "film.mp4", d / "film.part.mp4"
+    render_showcase(raw, sh, part)
+    probe_secs(part)
+    part.replace(out)
+    man = {"walk": walk, "made": time.strftime("%Y-%m-%d %H:%M", time.gmtime(log_path(walk).stat().st_mtime)),
+           "whole": str(out), "sound": has_audio(out), "shots": len(sh),
+           **showcase_parts(out, FILMS / "showcase" / walk)}
+    (FILMS / "showcase" / walk / "film.json").write_text(json.dumps(man, indent=1))
+    (FILMS / "showcase" / "latest").write_text(walk)
+    print(f"{out} {man['mib']} MiB, {man['secs']} s, {len(sh)} shots, 1080p {SHOW_FPS} fps; the page's copy in "
+          f"{len(man['parts'])} parts under {FILMS / 'showcase' / walk}")
+    return out
+
+
+def copy_showcase(out: Path, films: Path | None = None) -> dict | None:
+    """The latest showcase's init and parts copied to out/showcase/ for the page; its manifest, files relative to out."""
+    import shutil
+    films = films or FILMS
+    latest = films / "showcase" / "latest"
+    if not latest.exists():
+        return None
+    src = films / "showcase" / latest.read_text().strip()
+    man = json.loads((src / "film.json").read_text())
+    dst = out / "showcase"
+    shutil.rmtree(dst, ignore_errors=True)
+    dst.mkdir(parents=True)
+    for f in [man["init"], *man["parts"]]:
+        shutil.copy2(src / f, dst / f)
+    return {**man, "init": f"showcase/{man['init']}", "parts": [f"showcase/{q}" for q in man["parts"]]}
 
 
 def probe_secs(p: Path) -> float:
@@ -585,6 +682,8 @@ def join(films: Path, entry: dict) -> Path:
 def cut(walk: str, target_mib: float = TARGET_MIB) -> Path:
     d = FILMS / walk
     events = [json.loads(x) for x in log_path(walk).read_text().splitlines() if x.strip()]
+    if is_showcase(events):
+        return cut_showcase(walk, events)
     t0 = next(e["t_video"] for e in reversed(events) if e.get("kind") == "start" and "t_video" in e)
     raw = d / "raw.mkv"
     sh = drop_spans(drop_still(shots(events, t0, probe_secs(raw)), freezes(raw)),
@@ -1050,23 +1149,25 @@ def key(films: Path | None = None) -> str:
 
 # --- the recording on the play machine ----------------------------------------------------------------------------
 
-def remote_start(walk: str) -> None:
+def remote_start(walk: str, showcase: bool = False) -> None:
     # ddagrab of the game's screen, scaled to 720p at 15 fps, written as Matroska so a hard stop still leaves a
     # playable file; NVENC where a one-frame test encode works (the listed
     # encoder can still refuse an old driver), else x264 at its lightest so the game keeps its frame rate
     ps = (f"New-Item -ItemType Directory -Force {REMOTE} | Out-Null; $ff='{FF}'; "
           f"& $ff -hide_banner -loglevel quiet -f lavfi -i nullsrc=s=256x256 -frames:v 1 -c:v h264_nvenc -f null - 2>$null; "
-          f"$enc = if ($LASTEXITCODE -eq 0) {{ '-c:v h264_nvenc -preset p1 -b:v 6M' }} "
-          "else { '-c:v libx264 -preset ultrafast -crf 26' }; "
+          + ("$enc = if ($LASTEXITCODE -eq 0) { '-c:v h264_nvenc -preset p4 -rc vbr -cq 19 -b:v 0 -maxrate 40M -bufsize 80M' } "
+             "else { '-c:v libx264 -preset ultrafast -crf 18' }; " if showcase else
+             "$enc = if ($LASTEXITCODE -eq 0) { '-c:v h264_nvenc -preset p1 -b:v 6M' } "
+             "else { '-c:v libx264 -preset ultrafast -crf 26' }; ") +
           # the sound: the first dshow audio device that hears what the machine plays, else none (said in .audio)
           f"$devs = & $ff -hide_banner -list_devices true -f dshow -i dummy 2>&1 | Select-String '\"(.+)\" \\(audio\\)' | "
           "ForEach-Object { $_.Matches[0].Groups[1].Value }; "
           f"$mix = $devs | Where-Object {{ $d = $_; @({', '.join(repr(n) for n in STEREO_MIX)}) | Where-Object {{ $d -like \"*$_*\" }} }} | Select-Object -First 1; "
           f"$snd = if ($mix) {{ \"-f dshow -i audio=`\"$mix`\" \" }} else {{ '' }}; "
-          f"$sc = if ($mix) {{ '-c:a aac -b:a 96k' }} else {{ '' }}; "
+          f"$sc = if ($mix) {{ '-c:a aac -b:a {SHOW_AUDIO_KBPS if showcase else 96}k' }} else {{ '' }}; "
           f"$(if ($mix) {{ \"sound: $mix\" }} else {{ \"silent: no capture device hears the game (devices: $($devs -join ', '))\" }}) | Set-Content {REMOTE}/{walk}.audio; "
-          f"$a = \"-hide_banner -loglevel error -y -f lavfi -i ddagrab=output_idx=0:draw_mouse=0:framerate=15,hwdownload,format=bgra "
-          f"$snd-map 0:v $(if ($mix) {{ '-map 1:a' }}) -vf scale=-2:720,format=yuv420p $enc -g {GOP} $sc "
+          f"$a = \"-hide_banner -loglevel error -y -f lavfi -i ddagrab=output_idx=0:draw_mouse=0:framerate={SHOW_FPS if showcase else 15},hwdownload,format=bgra "
+          f"$snd-map 0:v $(if ($mix) {{ '-map 1:a' }}) -vf {'format=yuv420p' if showcase else 'scale=-2:720,format=yuv420p'} $enc -g {GOP * 2 if showcase else GOP} $sc "
           # short segments, each closed in turn and listed in the csv as it closes: a crash loses only the open one
           f"-f segment -segment_time {SEGMENT_SECS} -segment_format matroska -reset_timestamps 1 "
           f"-segment_list {REMOTE}/{walk}.csv -segment_list_type csv -segment_list_flags +live {REMOTE}/{walk}_%04d.mkv\"; "
@@ -1208,6 +1309,7 @@ def main(argv=None) -> int:
     st = sub.add_parser("start")
     st.add_argument("walk", nargs="?", help="the walk's id; a session's is made from the time when left out")
     st.add_argument("--session", action="store_true", help="one film for the whole session, cut by its chapters")
+    st.add_argument("--showcase", action="store_true", help="the owner's showcase film: 1080p, 30 fps, kept whole")
     mk = sub.add_parser("mark")
     mk.add_argument("place", nargs="?"); mk.add_argument("--quest")
     st.add_argument("--place", help="the place filmed, when the walk id is not <place>-<n>; for a quest, where it starts")
@@ -1275,6 +1377,14 @@ def main(argv=None) -> int:
                 R.write(rec)
             board_poke(f"session {a.walk} started")
             print(f"walkfilm: recording the session {a.walk}; begin each card with tools/ingame/walklist.py begin")
+            return 0
+        if a.showcase:
+            append(a.walk, {"kind": "start", "showcase": True, "cards": a.cards or []})
+            remote_start(a.walk, showcase=True)
+            CURRENT.write_text(a.walk)
+            board_poke(f"showcase {a.walk} started")
+            print(f"walkfilm: recording the showcase {a.walk} at 1920x1080, {SHOW_FPS} fps; `walkfilm note` and "
+                  "`cut-out` as on a walk, `walkfilm stop` at the end")
             return 0
         if a.quest:
             quest = quest_for_start(a.quest)

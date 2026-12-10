@@ -272,3 +272,41 @@ def test_a_cut_out_span_holding_a_fault_is_refused_and_kept(tmp_path, monkeypatc
     assert wf.main(["cut-out", "start", "a long console fix"]) == 0
     assert wf.main(["cut-out", "end"]) == 0
     assert len(wf.cut_outs(wf.walk_logs("w-1"))) == 1
+
+
+def test_a_showcase_records_the_whole_screen_at_30_fps(monkeypatch):
+    """Owner, 2026-12-10: "I need the showcase film to be high definition as well." The walk films' settings stay."""
+    sent = []
+    monkeypatch.setattr(wf.subprocess, "run", lambda cmd, **k: sent.append(cmd[-1]))
+    wf.remote_start("show-1", showcase=True)
+    wf.remote_start("walk-1")
+    show, walk = sent
+    assert "framerate=30" in show and "scale=-2:720" not in show and "-crf 18" in show and "160k" in show
+    assert "framerate=15" in walk and "scale=-2:720" in walk and "-crf 26" in walk
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
+def test_a_showcase_is_cut_at_1080p_and_its_parts_join_into_the_film(tmp_path, monkeypatch):
+    monkeypatch.setattr(wf, "FILMS", tmp_path)
+    d = tmp_path / "show-1"; d.mkdir()
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=1920x1080:r=30:d=8", "-f", "lavfi", "-i",
+                    "sine=d=8", "-c:v", "libx264", "-preset", "ultrafast", "-c:a", "aac", str(d / "raw.mkv")], check=True)
+    evs = [ev("start", 0, showcase=True), *[ev("move", k, label="m") for k in range(0, 8, 2)],
+           ev("note", 3, text="The heart of the town."), ev("start", 8, t_video=1000.0)]
+    wf.log_path("show-1").write_text("".join(json.dumps(e) + "\n" for e in evs))
+    monkeypatch.setattr(wf, "freezes", lambda raw: [])
+    wf.cut("show-1")
+    film = d / "film.mp4"
+    got = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                          "stream=height,r_frame_rate,profile", "-of", "csv=p=0", str(film)], capture_output=True, text=True).stdout
+    assert "1080" in got and "30/1" in got and "High" in got
+    man = json.loads((tmp_path / "showcase/show-1/film.json").read_text())
+    assert man["whole"] == str(film) and man["codecs"].startswith('video/mp4; codecs="avc1.64')
+    parts = wf.showcase_parts(film, tmp_path / "small", part_mib=film.stat().st_size / 2 ** 20 / 2.5)
+    assert len(parts["parts"]) > 1
+    joined = tmp_path / "joined.mp4"
+    joined.write_bytes(b"".join((tmp_path / "small" / f).read_bytes() for f in [parts["init"], *parts["parts"]]))
+    assert subprocess.run(["ffmpeg", "-v", "error", "-i", str(joined), "-f", "null", "-"]).returncode == 0
+    assert abs(wf.probe_secs(joined) - wf.probe_secs(film)) < 0.2
+    page = wf.copy_showcase(tmp_path / "out", tmp_path)
+    assert page["init"] == "showcase/init.mp4" and (tmp_path / "out" / page["parts"][0]).exists()
