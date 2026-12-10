@@ -127,6 +127,9 @@ if [ -n "$stale" ] || [ ! -f "$esp" ]; then
       # killed (a signal), not failed: nothing to remember, the next run makes it again
       echo "places deploy: the refresh was stopped by a signal (rc $rrc): run again" >&2; rm -f "$rout"; exit 1
     fi
+    # clear rows the pass's clearance changed are the place agent's to commit (tools/places/refresh.owe_clearance):
+    # each a red row of its place, whatever the refresh's code
+    while IFS= read -r w; do [ -n "$w" ] && red "$w"; done < <(sed -n 's/^refresh: \([a-z0-9-]*: the world moved under it: clearance rows changed.*\)/\1/p' "$rout")
     [ "$rrc" != 0 ] || { rm -f "$rout"; break; }
     failed=1
     awk '/^FAIL /{n=3} n>0{print; n--} /^[a-z0-9-]+: /{print} /problems?$/{print}' "$rout" | grep -vE "^heavy:" | head -40 >> "$KEY_DIR/refresh-failed.new" || true

@@ -119,7 +119,9 @@ cells, plants placed again, a navmesh rule), in the order of skill `world-build`
 whose ground the world moved under has its ground bundle extracted again and its `clearance` stage run. The stage
 remakes its own rows and lets go every other clear row (an agent's or another step's, never the owner's) whose plant
 the world no longer places within 64 units, naming each; the place's own carried copy of a moved plant stays where
-the hand put it. Commit the clear rows it changed. Then read the checks: a plant the world now puts in a building, a
+the hand put it. Commit the clear rows it changed. When the shared test brought the place level on main, its
+changed rows come to the place's agent as a patch (`~/.argonia/state/clearance-owed/<place>-<time>.patch`, the place's
+red row "the world moved under it: clearance rows changed"): apply it in the place's lane, read the checks, commit. Then read the checks: a plant the world now puts in a building, a
 walk or a doorway that the stage does not catch shows in the `clear`, `streets`, `doors` or `navmesh` check, and gets
 its clear row by hand. A built plan of a place the world moved under that the refresh did not name is left out of
 the plugin's write and named, until that place is refreshed. After edits of single placed

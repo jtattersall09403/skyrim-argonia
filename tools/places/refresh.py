@@ -92,6 +92,32 @@ def owed_mark(pid: str) -> Path:
     return Path(B.OUT) / "refresh-owed" / pid
 
 
+def owe_clearance(pid: str, repo: Path | None = None, state: Path | None = None) -> Path | None:
+    """In the shared test's pass (READY_IN_TREE), clear rows the clearance stage changed are no commit of the pass's:
+    they are written as a patch for the place's agent, said as the place's red row and woken to the lead, never
+    dropped when the pass's tree is reset to main. Returns the patch, or None when nothing changed (or in a lane,
+    whose agent commits its own)."""
+    if os.environ.get("READY_IN_TREE") != "1":
+        return None
+    import subprocess
+    import time
+    repo = repo or B.PLACES.parent.parent
+    diff = subprocess.run(["git", "-C", str(repo), "diff", "--", f"newworld/places/{pid}"], capture_output=True,
+                          text=True).stdout
+    if not diff.strip():
+        return None
+    state = state or Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state"))
+    out = state / "clearance-owed" / f"{pid}-{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}.patch"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(diff)
+    line = f"refresh: {pid}: the world moved under it: clearance rows changed, owed to its place agent: {out}"
+    print(line, flush=True)
+    with open(state / "agent-wake-pending", "a") as h:
+        h.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} job ready-build: {pid}: the world moved under it: "
+                f"clearance rows changed, owed to its place agent: {out}\n")
+    return out
+
+
 def bring_level(ids: list[str]) -> tuple[int, list[str]]:
     """The bring-level steps of a place the world moved under (skill place-change, After a world rebuild): its ground
     bundle extracted again, then the clearance stage, which remakes its own clear rows over the world's new plants
@@ -109,6 +135,7 @@ def bring_level(ids: list[str]) -> tuple[int, list[str]]:
         rc = extract.main(["--ground", pid]) or draft.main(["clearance", pid, "--whole"])
         if not rc:
             mark.unlink()
+            owe_clearance(pid)
         if rc:
             print(f"refresh {pid}: bringing it level failed (rc {rc}); nothing built", file=sys.stderr)
             return rc, done

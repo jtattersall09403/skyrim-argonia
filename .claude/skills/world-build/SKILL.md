@@ -412,7 +412,8 @@ stale beyond this build. The order keeps every long job on a world file that can
 5. **Each built place the run left stale**, before any LOD is built over it. The shared test does this itself on
    main: its next pass names each place the world moved under (`refresh --dry-run`), extracts its ground bundle
    again, runs its `clearance` stage, then builds and checks it; a pass the run interrupted at a step runs again
-   with no verdict. By hand, in a lane: `python3 -m tools.places worldparts <place_id>` says whether the world
+   with no verdict. Clear rows the pass's clearance changed are not its to commit: they are written as a patch under
+   `~/.argonia/state/clearance-owed/`, shown as that place's red row and woken to the lead, for the place's agent. By hand, in a lane: `python3 -m tools.places worldparts <place_id>` says whether the world
    records under its ground bundle or its build moved, and which; a place it calls current needs nothing. With the
    base fixed, only a world patch in the place's cells, a re-scattered plant or a changed navmesh rule moves them.
    Refresh the stale ones together (`python3 -m tools.places refresh <place_id> ...` under the job guard): it
