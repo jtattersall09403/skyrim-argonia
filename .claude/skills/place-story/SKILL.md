@@ -15,11 +15,23 @@ sight-tested at eye level from where the player comes (`look <place> at <spot> -
 Every quest placement at the place gets a first spot without being asked: the `quests` stage
 (`python3 -m tools.places draft quests <place_id>`, or `quest-draft <place_id>`) drafts a row in
 `quests.jsonl` from the placement's words on the place's rows and walking mesh. The owner's rows (no `drafted`) are
-never changed. Read its `unresolved` list and look at each spot (`look at <spot id>`); move a first spot by hand onto the thing the
-words name (a guard at the fire, the key holder at the door) and commit it. Judge each spot as a player who comes by the way the quest sends
-him: he sees the thing from there at eye height, walks to it and gets its prompt; nothing hides it (reeds, a wall,
-a crowd of pieces) and nothing stands between (`look <place> at <spot> --stand x,y` from the way in). A quest thing with no spot
-after the stage matches nothing in the place: give the place the thing the words describe, or fix the words.
+never changed. Read its `unresolved` list and look at each spot (`look at <spot id>`); move a first spot by hand onto
+the thing the words name (a guard at the fire, the key holder at the door) and commit it.
+
+A spot is chosen on open floor:
+
+- a quest person stands on the walking mesh (`python -m tools.places reach <place> --from <the way in> --to x,y,z`
+  answers yes), with nothing of a piece within a body of them: never inside a crate, a table, a bench or a wall
+  however low, and a body's width (50) and a step from every other person's spot, so two people who stand together
+  stand side by side, never in one another;
+- a quest thing rests on the surface it names (a crate's top, a shelf, the floor) within that surface's footprint.
+
+Judge each spot as a player who comes by the way the quest sends him: he sees the thing from there at eye height,
+walks to it and gets its prompt; nothing hides it (reeds, a wall, a crowd of pieces) and nothing stands between
+(`look <place> at <spot> --stand x,y` from the way in). A quest thing with no spot after the stage matches nothing
+in the place: give the place the thing the words describe, or fix the words. The place's draft check fails two quest
+people's spots within a body's width of each other, and the quest check's placecheck fails a quest person whose body
+meets a piece's own triangles or another person.
 
 In the studio every quest thing and quest person is drawn on the Quests layer whatever the quest state (faint where
 the state shown has it out of the world), labelled in plain words with what it is for. The owner moves one by tapping it

@@ -655,9 +655,31 @@ def _people_rows(place_id: str, places: Path, bundles: Path, pdir: Path, place: 
         bad += stranger_faults(place_id, folk)
         from tools.places import owners       # each sign on what its owner runs; an owed row a cure made stale fails here
         bad += owners.apply_owed(owners.faults(place_id, places), owners.owed_rows(pdir))[0]
+    bad += quest_body_faults(io.read_jsonl(pdir / "quests.jsonl"))
     from tools.places.draft import fires
     bad += fires.stand_faults(refs, bases, fires.stands_of(refs, bases, io.read_jsonl(pdir / "people.jsonl"),
                                                             io.read_jsonl(pdir / "quests.jsonl")))
+    return bad
+
+
+BODY_WIDTH = 50.0   # a standing person's width (PlaceCheck.BodyWidth): two quest people nearer stand inside each other
+
+
+def quest_body_faults(rows: list[dict]) -> list[str]:
+    """Two quest people's spots in one space within a body's width of each other, on one floor: they stand inside each
+    other (MN05's Keel-Raa and his two blades). Whether a spot stands inside a piece is the quest check's placecheck,
+    on the pieces' own triangles."""
+    people = [r for r in rows if str(r.get("ref", "")).startswith(("npc.", "person.")) and r.get("pos")]
+    bad = []
+    for i, a in enumerate(people):
+        for b in people[i + 1:]:
+            if a.get("ref") == b.get("ref") or (a.get("space") or "exterior") != (b.get("space") or "exterior") \
+                    or abs(a["pos"][2] - b["pos"][2]) > 100:   # one person's spot in several quests is one body
+                continue
+            d = ((a["pos"][0] - b["pos"][0]) ** 2 + (a["pos"][1] - b["pos"][1]) ** 2) ** 0.5
+            if d < BODY_WIDTH:
+                bad.append(f"quest spots: {a['id']} stands {d:.0f} from {b['id']}, inside their body: set each a body's "
+                           f"width ({BODY_WIDTH:.0f}) apart on open floor (place-story, Quest things get first spots)")
     return bad
 
 

@@ -7,7 +7,8 @@ using Noggog;
 // interiors), read from the built ESP against the load order's winners. Exit 1 on any failure.
 //   Actors: the winning navmesh under the feet (fail over 40 above it, below it by more than the 1-unit rounding, or no
 //   triangle within 150 horizontally); the body (fail if a static's or furniture's mesh within 200 units,
-//   whose bounding box holds the actor, crosses a 40-wide column 30 to 110 above the feet: inside a wall or a table).
+//   whose bounding box holds any of the actor's column, crosses a 40-wide column 30 to 110 above the feet: inside a wall,
+//   a table or a low crate), and another person (fail within BodyWidth of another placed, enabled actor).
 //   An actor under the water with no navmesh swims; an actor with no navmesh within 150 who is not aggressive stands
 //   where the host has none (the quest builder's rule: they will not walk) and is checked on its floor instead.
 //   WARN (not a failure): no floor (land, a model's mesh, water) within 40 under the feet: a navmesh over nothing. Settle
@@ -529,7 +530,13 @@ static class PlaceCheck
                         if (moveTo is { } m) warn += $"; settle moves it to the nearest proven floor {m.X:F0},{m.Y:F0},{m.Z:F0} ({Dist2(m, p):F0} off)";
                     }
                 }
-                // the body: a static's or furniture's mesh within 200 whose box holds the actor, crossing its column
+                // another person's body: an actor standing within a body's width (BodyWidth) of another placed, enabled
+                // one is inside them when both stand (MN05's Keel-Raa and his two blades, packed into one another)
+                foreach (var lo in refsIn.In[space].Values)
+                    if (!lo.Obj && lo.Placed && (lo.Flags & 0x800) == 0 && lo.Key != key && (r.MajorRecordFlagsRaw & 0x800) == 0
+                        && MathF.Abs(lo.Z - p.Z) < 100 && MathF.Sqrt((lo.X - p.X) * (lo.X - p.X) + (lo.Y - p.Y) * (lo.Y - p.Y)) < BodyWidth)
+                        fail = (fail == null ? "" : fail + "; ") + $"within {BodyWidth} of person {lo.Key.IDString()}:{lo.Key.ModKey}, inside their body";
+                // the body: a static's or furniture's mesh within 200 whose box holds any of the actor's column, crossing it
                 foreach (var lo in refsIn.In[space].Values)
                 {
                     if (!lo.Obj || !lo.Placed || (lo.Flags & 0x800) != 0 || Dist2(new P3Float(lo.X, lo.Y, lo.Z), p) > 200) continue;
@@ -538,8 +545,14 @@ static class PlaceCheck
                     if (Surface.Base(o.Base.FormKey) is not { } bs || bs.Model is not { } model || bs.ObjectBounds is not { } ob) continue;
                     var s = o.Scale ?? 1; var rot = Surface.RefRot(op.Rotation);
                     var inv = new[] { rot[0], rot[3], rot[6], rot[1], rot[4], rot[7], rot[2], rot[5], rot[8] };
-                    var d = Surface.Mul(inv, new P3Float(p.X - op.Position.X, p.Y - op.Position.Y, p.Z + 60 - op.Position.Z), 1 / s);
-                    if (d.X < ob.First.X || d.X > ob.Second.X || d.Y < ob.First.Y || d.Y > ob.Second.Y || d.Z < ob.First.Z || d.Z > ob.Second.Z) continue;
+                    // the box holds the body anywhere up its column (30, 60 or 110 up): a low crate or table under the
+                    // waist holds the foot of the column alone (Varus Atrius stood in MN05's long crate)
+                    bool Holds(float up)
+                    {
+                        var d = Surface.Mul(inv, new P3Float(p.X - op.Position.X, p.Y - op.Position.Y, p.Z + up - op.Position.Z), 1 / s);
+                        return d.X >= ob.First.X && d.X <= ob.Second.X && d.Y >= ob.First.Y && d.Y <= ob.Second.Y && d.Z >= ob.First.Z && d.Z <= ob.Second.Z;
+                    }
+                    if (!Holds(30) && !Holds(60) && !Holds(110)) continue;
                     if (Surface.Mesh(assets, model) is { } tris && Body(tris, rot, op.Position, s, p))
                         fail = (fail == null ? "" : fail + "; ") + $"body inside {bs.EditorID} ({o.FormKey.IDString()}:{o.FormKey.ModKey})";
                 }
@@ -669,6 +682,9 @@ static class PlaceCheck
         }
         return best;
     }
+
+    // A standing person's width: two closer than this stand inside each other (a body's half-width is 20 to 25)
+    public const float BodyWidth = 50;
 
     // Whether a model's triangles cross an actor's body at the feet p: a vertical segment 30..110 up and horizontal
     // segments 40 wide at 40, 80 and 110 up (below 30 is the floor, steps and the slope the actor stands on).

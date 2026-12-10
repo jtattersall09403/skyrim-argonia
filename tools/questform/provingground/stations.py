@@ -1996,7 +1996,10 @@ def _draft_spots() -> None:
     from tools.places import quest_spots
     d = tl.REPO / "newworld/places" / PLACE
     d.mkdir(parents=True, exist_ok=True)
-    have = {r["id"] for r in quest_spots.read(d)}
+    rows = quest_spots.read(d)
+    have = {r["id"] for r in rows}
+    people = [r["pos"] for r in rows if str(r.get("ref", "")).startswith(("npc.", "person.")) and r.get("pos")
+              and (r.get("space") or "exterior") == "exterior"]
     new = []
     for st in STATIONS:
         for f in build(st):
@@ -2006,8 +2009,14 @@ def _draft_spots() -> None:
                 if sid in have or not at or at.get("interior") or r["id"] in f.inside:
                     continue
                 have.add(sid)
+                pos = [round(at["x"], 1), round(at["y"], 1), round(at["z"], 1)]
+                if r["id"].startswith("person."):
+                    # two people never share a post's point: each stands a body's width and a step from the others
+                    while any(((pos[0] - q[0]) ** 2 + (pos[1] - q[1]) ** 2) ** 0.5 < 80 for q in people):
+                        pos[0] += 80
+                    people.append(pos)
                 new.append({"id": sid, "quest": f.qid, "ref": r["id"], "space": "exterior",
-                            "pos": [round(at["x"], 1), round(at["y"], 1), round(at["z"], 1)], "rot": [0, 0, 0],
+                            "pos": pos, "rot": [0, 0, 0],
                             "drafted": True, "why": f"station {st['post']} ({st['title']}): its post's spot in posts.json"})
     if new:
         with (d / quest_spots.FILE).open("a", encoding="utf-8") as fh:
