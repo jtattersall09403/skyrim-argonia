@@ -154,8 +154,38 @@ def record(sha: str, out: Path, log: Path | None, root: Path = Path(".")) -> lis
     for r in rows:
         if r["state"] == "owed" and r["key"] not in now and reached.get(r.get("family", "place")) and not r.get("green_sha"):
             r["green_sha"] = sha
+    for r in rows:   # a cure that brought its lesson closes here, in this pass's own ledger write
+        if r["state"] == "owed" and r.get("green_sha"):
+            lesson = lesson_of(r)
+            if lesson:
+                r["state"] = "closed"
+                r["lesson"] = {**lesson, "at": time.strftime("%Y-%m-%d %H:%M"), "by": "the shared test, from the cure's trailers"}
+                print(f"red lesson: {r['id']} closed by its cure's own lines ({lesson.get('skill') or lesson.get('tool_test')}, "
+                      f"{lesson['commit'][:9]})")
     save(rows)
     return rows
+
+
+def lesson_of(r: dict) -> dict | None:
+    """The lesson a cure brought in its own commit, read from its lines: a commit between the red and its green naming
+    `Cures: <the red>` whose `Skill:` names a skill file that commit changed (the lane check already refused it
+    without one, linted its lines as recipe and recorded its length): a shared-test red always teaches a skill, never
+    a test alone. None when no such commit: the lesson stays owed (and main not ready)."""
+    if not r.get("green_sha") or not r.get("last_red_sha"):
+        return None
+    log = _git("log", "--format=%H%x00%B%x01", f"{r['last_red_sha']}..{r['green_sha']}")
+    for chunk in log.split("\x01"):
+        if "\x00" not in chunk:
+            continue
+        sha, body = chunk.strip().split("\x00", 1)
+        if not re.search(rf"^\s*Cures:.*\b{re.escape(r['id'])}\b", body, re.M):
+            continue
+        files = set(_git("show", "--name-only", "--format=", sha).splitlines())
+        sk = re.search(r"^\s*Skill:\s*(\S+)", body, re.M)
+        if sk and sk.group(1).rstrip(":,") in files and sk.group(1).startswith(SKILLS):
+            path = sk.group(1).rstrip(":,")
+            return {"commit": sha, "skill": path, "section": section_of(sha, path)}
+    return None
 
 
 # ---- the rule ------------------------------------------------------------------------------------------------

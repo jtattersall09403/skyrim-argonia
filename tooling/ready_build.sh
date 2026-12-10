@@ -86,7 +86,24 @@ while :; do
   export ARGONIA_HEAVY_YIELD_AGAIN=$yielded
   echo "ready-build: class $cls"
   last=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["commit"])' "$state/ready.json" 2>/dev/null || true)
+  # commits since the ready one that touch only ledgers (the red lessons, the work status, the progress history) move
+  # nothing a pass judges: the ready mark is carried to the new tip, no pass run
+  ledger_only=""
+  if [ -n "$last" ] && [ "$head" != "$last" ] && git cat-file -e "$last^{commit}" 2>/dev/null; then
+    moved=$(git diff --name-only "$last" "$head")
+    if [ -n "$moved" ] && ! grep -qvE '^docs/(red-lessons|work-status|asks|owner-items)\.jsonl$|^docs/projection-history|^newworld/places/[^/]+/(walk-faults\.jsonl|walk-trials-[^/]*\.md|timelog\.jsonl)$' <<<"$moved"; then
+      ledger_only=1
+    fi
+  fi
   if [ "$head" = "$last" ]; then echo "ready-build: main at ${head:0:9} is already ready"
+  elif [ -n "$ledger_only" ]; then
+    python3 - "$state/ready.json" "$head" "$last" <<'PY'
+import json, sys, time
+d = json.load(open(sys.argv[1]))
+d.update(commit=sys.argv[2], carried_from=sys.argv[3], at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+json.dump(d, open(sys.argv[1], "w"), indent=1)
+PY
+    echo "ready-build: main at ${head:0:9} is ready: only ledgers moved since ${last:0:9}, its mark carried forward"
   else
     # each run keeps its own log, named for the commit it judged; the newest eight are kept
     logs=$HOME/.argonia/jobs/ready-build-runs; mkdir -p "$logs"; log=$logs/ready-build-${head:0:9}.log; t0=$SECONDS

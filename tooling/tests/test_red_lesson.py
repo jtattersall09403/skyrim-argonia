@@ -131,3 +131,38 @@ def test_the_shared_test_records_its_reds_and_holds_ready_while_a_cured_red_has_
     assert rec < gate < s.index('if [ -n "$lessons" ]; then') < ready
     lg = (Path(__file__).resolve().parents[1] / "land_gate.py").read_text()
     assert '"tooling/red_lesson.py", "branch", base' in lg
+
+
+def test_the_pass_that_finds_a_red_green_closes_it_from_its_cures_own_lines(repo, tmp_path):
+    """2026-12-10 (red-52f446, red-aaefd7): the cure carried `Cures:` and its `Skill:`, yet the pass said "NOT ready:
+    cured without its lesson" until a person closed it and another whole pass ran."""
+    out = tmp_path / "out"
+    places(out, {"people": ["helstrom.P1: ANP_helstrom_P1_home is not reachable from the stop before"]})
+    red_at = git(repo, "rev-parse", "HEAD")
+    rid = R.record(red_at, out, None, root=tmp_path)[0]["id"]
+    sk = repo / ".claude/skills/place-npcs/SKILL.md"
+    sk.parent.mkdir(parents=True)
+    sk.write_text("# People\n\n## A day\n\nA stop on the walk.\n")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "cure", "-m", f"Cures: {rid}\nGuard: x, test_x\n"
+        "Skill: .claude/skills/place-npcs/SKILL.md - read whole and rewritten so the recipe prevents this: a stop")
+    green_at = git(repo, "rev-parse", "HEAD")
+    places(out, {"people": []})
+    R.record(green_at, out, None, root=tmp_path)
+    row = R.load()[0]
+    assert row["state"] == "closed" and row["lesson"]["skill"] == ".claude/skills/place-npcs/SKILL.md"
+    assert R.gate() == 0
+    # a cure that names no skill it changed stays owed: main not ready
+    places(out, {"people": ["helstrom.P2: ANP_helstrom_P2_home is not reachable from the stop before"]})
+    R.record(green_at, out, None, root=tmp_path)
+    (repo / "b.txt").write_text("b")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "cure again", "-m", f"Cures: {rid}\nGuard: x, test_x\nSkill: none - nothing")
+    places(out, {"people": []})
+    R.record(git(repo, "rev-parse", "HEAD"), out, None, root=tmp_path)
+    assert R.load()[0]["state"] == "owed" and R.gate() == 1
+
+
+def test_a_ledger_only_commit_carries_the_ready_mark():
+    s = (Path(__file__).resolve().parents[1] / "ready_build.sh").read_text()
+    assert "its mark carried forward" in s and "docs/(red-lessons|work-status" in s
