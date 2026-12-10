@@ -22,6 +22,11 @@ English from the walker's own notes.
     python3 -m tools.ingame.walkfilm cut <walk-id>       cut (again) from a fetched recording
     python3 -m tools.ingame.walkfilm index               each place's and quest's latest film
     python3 -m tools.ingame.walkfilm fault "<what>" [--blocking]   a fault met on the walk (the walk goes on)
+    python3 -m tools.ingame.walkfilm cut-out start "<why>"   a span the owner need not watch begins (the camera pressed
+                                                         against a trunk or a wall, a long console fix); `cut-out end`
+                                                         ends it, and the cut leaves it out of the film and its captions,
+                                                         the stills staying on disk; a span holding a fault (`fault`, a
+                                                         card reopened) is refused: a fault's footage is never cut
     python3 -m tools.ingame.walkfilm forced "<console line>" --why "<the block>" --state "<the state it set>"
                                                          a block passed by console, so the walk goes on from that state
     python3 -m tools.ingame.walkfilm end                 the quest's last stage reached
@@ -267,6 +272,56 @@ def parse_freezes(log: str) -> list[tuple[float, float]]:
             a = None
     if a is not None:
         out.append((a, float("inf")))
+    return out
+
+
+def faulted(e: dict) -> bool:
+    """A fault met on the walk: its footage is the owner's evidence and is never cut out."""
+    return e.get("kind") == "fault" or (e.get("kind") == "judged" and e.get("verdict") == "reopen")
+
+
+def cut_outs(events: list[dict]) -> list[tuple[float, float]]:
+    """The spans the walker marked to leave out (`cut-out start` to `cut-out end`), in the log's clock; a span voided
+    (a fault met inside it) or never ended is kept in the film."""
+    out, a = [], None
+    for e in sorted(events, key=lambda e: e["t"]):
+        if e.get("kind") != "cut-out":
+            continue
+        if e.get("edge") == "start":
+            a = e["t"]
+        elif e.get("edge") == "end" and a is not None:
+            out.append((a, e["t"]))
+            a = None
+        elif e.get("edge") == "void":
+            a = None
+    return out
+
+
+def open_cut_out(events: list[dict]) -> dict | None:
+    """The cut-out span begun and not yet ended or voided, or None."""
+    last = [e for e in events if e.get("kind") == "cut-out"]
+    return last[-1] if last and last[-1].get("edge") == "start" else None
+
+
+def drop_spans(sh: list[dict], spans: list[tuple[float, float]]) -> list[dict]:
+    """Shots without the spans marked to leave out (in the recording's seconds): a shot that runs into one keeps what
+    lies outside it, with its caption; what is left under half a second goes. The captions are made from these shots,
+    so they stay in step with the picture."""
+    out = []
+    for s in sh:
+        pieces = [(s["a"], s["b"])]
+        for fa, fb in spans:
+            nxt = []
+            for a, b in pieces:
+                if fb <= a or fa >= b:
+                    nxt.append((a, b))
+                    continue
+                if fa > a:
+                    nxt.append((a, fa))
+                if fb < b:
+                    nxt.append((fb, b))
+            pieces = nxt
+        out += [{**s, "a": round(a, 3), "b": round(b, 3)} for a, b in pieces if b - a >= 0.5]
     return out
 
 
@@ -532,7 +587,8 @@ def cut(walk: str, target_mib: float = TARGET_MIB) -> Path:
     events = [json.loads(x) for x in log_path(walk).read_text().splitlines() if x.strip()]
     t0 = next(e["t_video"] for e in reversed(events) if e.get("kind") == "start" and "t_video" in e)
     raw = d / "raw.mkv"
-    sh = drop_still(shots(events, t0, probe_secs(raw)), freezes(raw))
+    sh = drop_spans(drop_still(shots(events, t0, probe_secs(raw)), freezes(raw)),
+                    [(a - t0, b - t0) for a, b in cut_outs(events)])
     sound = has_audio(raw)
     sh, kbps = fit(sh, target_mib, AUDIO_KBPS if sound else 0)
     if not sh:
@@ -883,7 +939,8 @@ def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None, conca
         tagged = []
         for n, p in enumerate(parts):
             evs = subject_events(p["events"] + [e for e in events if e.get("auto")], chs, key)
-            tagged += [{**x, "part": n} for x in drop_still(shots(evs, p["t0"], p["secs"]), p["still"])]
+            spans = [(a - p["t0"], b - p["t0"]) for a, b in cut_outs(p["events"])]
+            tagged += [{**x, "part": n} for x in drop_spans(drop_still(shots(evs, p["t0"], p["secs"]), p["still"]), spans)]
         sh, kbps = fit(tagged, target_mib, AUDIO_KBPS if sound else 0)
         if not sh:
             continue
@@ -1165,6 +1222,8 @@ def main(argv=None) -> int:
     sub.add_parser("move").add_argument("label")       # hand.sh's own log line
     sub.add_parser("stop")
     sub.add_parser("status")
+    co = sub.add_parser("cut-out")
+    co.add_argument("edge", choices=("start", "end")); co.add_argument("why", nargs="?", default="")
     fa = sub.add_parser("fault")
     fa.add_argument("text"); fa.add_argument("--blocking", action="store_true")
     fo = sub.add_parser("forced")
@@ -1252,6 +1311,27 @@ def main(argv=None) -> int:
                 return 0
             raise SystemExit("walkfilm: no walk is recording")
         append(w, {"kind": "note", "text": a.text.strip()} if a.cmd == "note" else {"kind": "move", "label": a.label})
+    elif a.cmd == "cut-out":
+        w = running()
+        if not w:
+            raise SystemExit("walkfilm: no walk is recording")
+        evs = walk_logs(w)
+        here = open_cut_out(evs)
+        if a.edge == "start":
+            if here:
+                raise SystemExit("walkfilm: a cut-out span is already open: `walkfilm cut-out end` first")
+            if not a.why.strip():
+                raise SystemExit('walkfilm: say why the span is left out: walkfilm cut-out start "<why>"')
+            append(w, {"kind": "cut-out", "edge": "start", "why": a.why.strip()})
+        else:
+            if not here:
+                raise SystemExit("walkfilm: no cut-out span is open")
+            hit = [e for e in evs if e["t"] >= here["t"] and faulted(e)]
+            if hit:
+                append(w, {"kind": "cut-out", "edge": "void", "why": "a fault was met inside it"})
+                raise SystemExit("walkfilm: refused: the span holds a fault's footage, which is never cut "
+                                 f"({hit[0].get('text') or hit[0].get('card')}); it stays in the film")
+            append(w, {"kind": "cut-out", "edge": "end"})
     elif a.cmd in ("fault", "forced", "end"):
         w = running()
         if not w:

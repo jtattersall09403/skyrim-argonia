@@ -243,3 +243,32 @@ def test_a_turn_names_the_cards_it_checks(tmp_path, monkeypatch):
     monkeypatch.setattr(wf, "running", lambda: "helstrom-9")
     wf.main(["checking", "fault:helstrom:F001"])
     assert events[-1] == ("helstrom-9", {"kind": "checking", "cards": ["fault:helstrom:F001"]})
+
+
+def test_a_span_marked_cut_out_leaves_the_film_and_its_captions(tmp_path, monkeypatch):
+    """Owner, 2026-12-10: films are for him to watch and follow; no footage pressed against a trunk or a wall. The
+    walker marks the span; the cut leaves it out and the captions stay in step with what is left."""
+    events = [ev("note", 10, text="The gate."), ev("cut-out", 20, edge="start", why="camera in a trunk"),
+              ev("move", 25, label="w"), ev("note", 30, text="Still in the trunk."), ev("cut-out", 60, edge="end"),
+              ev("note", 70, text="The market.")]
+    spans = [(a - 1000.0, b - 1000.0) for a, b in wf.cut_outs(events)]
+    assert spans == [(20.0, 60.0)]
+    sh = wf.drop_spans(wf.shots(events, 1000.0, 200.0), spans)
+    assert [s["caption"] for s in sh] == ["The gate.", "The market."]
+    assert all(s["b"] <= 20.0 or s["a"] >= 60.0 for s in sh)
+    assert "Still in the trunk" not in wf.srt(sh)
+
+
+def test_a_cut_out_span_holding_a_fault_is_refused_and_kept(tmp_path, monkeypatch):
+    """A fault's own footage is never cut: the span is voided and stays in the film."""
+    monkeypatch.setattr(wf, "FILMS", tmp_path)
+    monkeypatch.setattr(wf, "running", lambda: "w-1")
+    monkeypatch.setattr(wf, "board_poke", lambda *a: None)
+    assert wf.main(["cut-out", "start", "camera against a wall"]) == 0
+    wf.append("w-1", {"kind": "judged", "card": "helstrom", "verdict": "reopen", "still": "s1"})
+    with pytest.raises(SystemExit, match="never cut"):
+        wf.main(["cut-out", "end"])
+    assert wf.cut_outs(wf.walk_logs("w-1")) == []
+    assert wf.main(["cut-out", "start", "a long console fix"]) == 0
+    assert wf.main(["cut-out", "end"]) == 0
+    assert len(wf.cut_outs(wf.walk_logs("w-1"))) == 1
