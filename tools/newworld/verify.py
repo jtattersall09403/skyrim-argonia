@@ -678,7 +678,8 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
         for mod, args, req in (("tools.newworld.world.mapdata", ["checkmap"], "pan box covers the whole province"),
                                ("tools.newworld.teleports", ["check"], "every teleport lands on land above water in its own cell")):
             p = subprocess.run([sys.executable, "-m", mod, *args, "--plugin", str(plugin)], cwd=REPO, capture_output=True, text=True)
-            rep.row("map", req, (p.stdout.strip().splitlines() or [p.stderr[-200:]])[0], p.returncode == 0)
+            lines = p.stdout.strip().splitlines() or [p.stderr[-200:]]
+            rep.row("map", req, lines[0], p.returncode == 0, "; ".join(x.strip() for x in lines[1:6]))   # each fault, told
 
     @section(rep, "start", want)
     def _start():
@@ -930,7 +931,8 @@ def ecology_rows(rep: Report, plugin: Path, d: Path) -> None:
                 ex.append(f"{fid} base {r['base_edid']}")
     rep.row("ecology", "every shard actor stands as an ACHR under its own form id, within 1 unit of its place",
             f"{n - miss - moved}/{n}", n > 0 and not miss and not moved, "; ".join(ex[:4]) if miss or moved else "")
-    rep.row("ecology", "every shard actor stands in the cell holding its x,y", f"{n - wrong}/{n}", not wrong)
+    rep.row("ecology", "every shard actor stands in the cell holding its x,y", f"{n - wrong}/{n}", not wrong,
+            "; ".join(e for e in ex if " in cell " in e)[:600])
     rep.row("ecology", "every actor's base NPC_ has the fixed level of actors.json (no player-level multiplier, no stats template)",
             f"{n - bad_lvl}/{n}", not bad_lvl, "; ".join(ex[:4]) if bad_lvl else "")
     eco_npcs = [r for r in npcs.values() if r["level_kind"] != "fixed" or r["stats_template"] == "True"]
@@ -1001,13 +1003,15 @@ def harvest_rows(rep: Report, eco: Path, rows_all: dict) -> None:
                 ex.append(f"{fid} moved")
             if (int(r["cx"]), int(r["cy"])) != (math.floor(o["x"] / 4096), math.floor(o["y"] / 4096)):
                 wrong += 1
+                ex.append(f"{fid} in cell {r['cx']},{r['cy']}")
             want = o["base"].split(":", 1)[1]
             if not r["base_edid"].endswith(want):       # a copied base is `ANW_<plugin initials>_<edid>`
                 base += 1
                 ex.append(f"{fid} base {r['base_edid']} not {want}")
     rep.row("ecology", "every harvestable shard ref stands as a REFR under its own form id, within 1 unit of its place, on the base its shard names",
             f"{n - miss - moved - base}/{n}", not miss and not moved and not base, "; ".join(ex[:4]))
-    rep.row("ecology", "every harvestable stands in the cell holding its x,y", f"{n - wrong}/{n}", not wrong)
+    rep.row("ecology", "every harvestable stands in the cell holding its x,y", f"{n - wrong}/{n}", not wrong,
+            "; ".join(e for e in ex if " in cell " in e)[:600])
 
 
 def critter_rows(rep: Report, eco: Path, crit: dict) -> None:

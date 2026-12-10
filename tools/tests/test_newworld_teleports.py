@@ -94,7 +94,9 @@ def test_a_built_place_keeps_landings_out_of_its_buildings_and_on_its_patched_gr
            "teleports": [{"kind": "place", "id": "helstrom", "coc": "ANWHelstrom", "cell": [-8, -148], "place_cell": [-8, -148],
                           "x": cx + 200, "y": cy, "z": 100.0, "own_cell": True}]}
     (p / "map" / "teleports.json").write_text(json.dumps(doc))
-    assert any("keep-out" in b for b in tp.check(p, built))
+    got = [b for b in tp.check(p, built) if "keep-out" in b]
+    assert got and "helstrom's None" not in got[0] and "newworld/places/helstrom/spaces/exterior/refs.jsonl" in got[0] \
+        and "units off, keep-out" in got[0] and "lands at (" in got[0]            # what stands there, told in full
     assert not any("keep-out" in b for b in tp.check(p, None))
     # a critter spawner (an activator with no body) beside the landing is no keep-out (2026-12-10: bees by the arrival)
     bees = {"kind": "activator", "pos": [cx + 230, cy, 40.0], "seat": {"mode": "above", "dz": 60.0}}

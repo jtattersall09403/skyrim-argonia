@@ -119,6 +119,39 @@ def _add(acc: dict, x: float, y: float, rad: float) -> None:
 BODILESS = ("activator", "light", "sound", "marker")   # a place's row of these with no measured foot holds no body
 
 
+def keepout_things(plugin: Path, places: Path | None, x: float, y: float) -> list[str]:
+    """What stands with (x, y) inside its keep-out, each told in full: the place or world file that laid it, its id,
+    base, kind and how far off, against its keep-out radius (the same reading as refs_by_cell)."""
+    out = []
+    cell = (int(x // su.CELL_UNITS), int(y // su.CELL_UNITS))
+    for f in glob.glob(str(plugin / "refs" / "*" / f"cy{cell[1]:+04d}.jsonl")):
+        with open(f) as fh:
+            for ln in fh:
+                r = json.loads(ln)
+                rx, ry = r.get("x", r.get("pos", [0, 0])[0]), r.get("y", r.get("pos", [0, 0])[1])
+                d = math.hypot(rx - x, ry - y)
+                if d < CLEAR:
+                    out.append(f"world ref {r.get('id') or r.get('fid')} base {r.get('base') or r.get('edid')} "
+                               f"(laid by the world's {Path(f).parent.name} producer) {d:.0f} units off, keep-out {CLEAR:.0f}")
+    for p in variant.game_places(places) if places else []:
+        f = Path(places) / p / "spaces" / "exterior" / "refs.jsonl"
+        if not f.exists():
+            continue
+        for ln in f.read_text().splitlines():
+            if not ln.strip():
+                continue
+            r = json.loads(ln)
+            foot = (r.get("seat") or {}).get("foot")
+            if not foot and r.get("kind") in BODILESS:
+                continue
+            far = max(math.hypot(a, b) for a in foot[0::2] for b in foot[1::2]) * float(r.get("scale") or 1) if foot else 0.0
+            d = math.hypot(r["pos"][0] - x, r["pos"][1] - y)
+            if d < far + CLEAR:
+                out.append(f"{p}'s {r.get('kind') or 'piece'} {r.get('id')} base {r.get('base')} (newworld/places/{p}/spaces/exterior/"
+                           f"refs.jsonl) {d:.0f} units off, keep-out {far + CLEAR:.0f}")
+    return out
+
+
 def refs_by_cell(plugin: Path, places: Path | None = PLACES, world: bool = True) -> dict[tuple[int, int], np.ndarray]:
     """Keep-out circles (x, y, radius) per cell: every placed object of the world (refs/<producer>/cy*.jsonl, CLEAR
     round it) and of each built place's exterior (newworld/places/<id>/spaces/exterior/refs.jsonl, written into
@@ -442,7 +475,8 @@ def check(plugin: Path, built: Path | None = PLACES) -> list[str]:
             bad.append(f"{t['id']}: lands outside its own cell {t['place_cell']}, which has dry land")
         pts = refs.get(tuple(cell))
         if pts is not None and len(pts) and (np.hypot(pts[:, 0] - t["x"], pts[:, 1] - t["y"]) < pts[:, 2]).any():
-            bad.append(f"{t['id']}: inside a placed object's keep-out (a world ref, or a built place's building)")
+            bad.append(f"{t['id']}: lands at ({t['x']:.0f}, {t['y']:.0f}) in cell {cell}, inside a placed object's keep-out: "
+                       + "; ".join(keepout_things(plugin, built, t["x"], t["y"])))
     return bad
 
 
