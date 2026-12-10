@@ -636,7 +636,7 @@ def test_the_shared_test_takes_the_background_class_unless_the_update_waits_on_i
     assert 'export ARGONIA_HEAVY_PRIORITY=3' in s and "READY_FINAL" in s
     assert "export ARGONIA_HEAVY_PRIORITY=${ARGONIA_HEAVY_PRIORITY:-1}" in (ROOT / "infra/gpu-box/places_deploy.sh").read_text()
     u = (ROOT / "tooling/update_play_machine.sh").read_text()
-    assert 'READY_FINAL=1 "$repo/tooling/ready_build.sh"' in u and '[ "$ready" != "$tip" ]' in u
+    assert 'READY_FINAL=1 READY_PIN=$tip "$repo/tooling/ready_build.sh"' in u and '[ "$ready" != "$tip" ]' in u
 
 
 def test_a_step_lowered_by_a_new_memory_program_is_charged_from_its_new_runs(tmp_path, monkeypatch):

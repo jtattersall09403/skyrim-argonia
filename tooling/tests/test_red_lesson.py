@@ -128,7 +128,8 @@ def test_a_branch_that_names_a_red_must_bring_a_skill(repo):
 def test_the_shared_test_records_its_reds_and_holds_ready_while_a_cured_red_has_no_lesson():
     s = (Path(__file__).resolve().parents[1] / "ready_build.sh").read_text()
     rec, gate, ready = s.index("red_lesson.py record"), s.index("red_lesson.py gate"), s.index("is ready to copy onto")
-    assert rec < gate < s.index('if [ -n "$lessons" ]; then') < ready
+    owes = s.index('owed+=("a red cured without its lesson in a skill: $l")')
+    assert rec < gate < owes < s.index('if [ ${#owed[@]} -gt 0 ]; then') < s.index('mark "$state/ready.json"') < ready
     lg = (Path(__file__).resolve().parents[1] / "land_gate.py").read_text()
     assert '"tooling/red_lesson.py", "branch", base' in lg
 
