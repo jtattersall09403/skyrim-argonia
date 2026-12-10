@@ -89,3 +89,17 @@ def test_the_gate_asks_for_exactly_the_places_check_my_place_checks(tmp_path, mo
                   ["newworld/places/jal-veesa/people.jsonl"]):
         got = sorted(b.split(":")[0] for b in eps.stale(tmp_path / "root", ready, paths=paths))
         assert got == place_set.needed(paths, tmp_path / "root") == eps.owed_places(paths, tmp_path / "root")
+
+
+def test_a_places_notes_owe_no_check(tmp_path):
+    """2026-12-10: a commit of six walk-trials files and the later list ran four places' draft checks for 35 minutes."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import land_gate as G
+    (tmp_path / "newworld/places/helstrom").mkdir(parents=True)
+    notes = ["newworld/places/helstrom/walk-trials-F110.md", "newworld/places/helstrom/walk-faults.jsonl",
+             "newworld/places/helstrom/timelog.jsonl", "newworld/places/helstrom/STATE.md", "docs/later.jsonl"]
+    assert eps.owed_places(notes, tmp_path) == []
+    assert eps.owed_places(notes + ["newworld/places/helstrom/spaces/exterior/refs.jsonl"], tmp_path) == ["helstrom"]
+    assert eps.place_reads("newworld/places/helstrom/promises.jsonl") and eps.place_reads("newworld/places/helstrom/rulings.jsonl")
+    assert G.places_of(["newworld/places/helstrom/walk-trials-F110.md"]) == []

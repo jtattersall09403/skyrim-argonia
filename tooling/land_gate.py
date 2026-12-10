@@ -108,10 +108,17 @@ def places_of(paths: list[str]) -> list[str]:
     except ImportError:   # a tree without the place tools has no built checks to owe lists to
         OWED_LISTS = {}
     skip = set(LOGS) | set(OWED_LISTS.values())
+    sys.path.insert(0, str(REPO / "tooling"))
+    try:
+        from every_place_stamp import place_reads   # one list of a place's notes for every gate (owed_places reads it too)
+    except ImportError:   # a tree without it (a test's own repo): every place file counts
+        def place_reads(p: str) -> bool:
+            return True
     out = set()
     for p in paths:
         parts = p.split("/")
         if p.startswith("newworld/places/") and len(parts) > 3 and "@" not in parts[2] and parts[3] not in skip \
+                and place_reads(p) \
                 and (REPO / "newworld/places" / parts[2] / "place.json").exists():
             out.add(parts[2])
     return sorted(out)

@@ -14,6 +14,7 @@ code or a shared source, so a place already stale on main never blocks an unrela
 from __future__ import annotations
 
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -36,11 +37,22 @@ def changes_check_code(paths: list[str]) -> bool:
     return any(p in CHECK_CODE or p.startswith("tools/places/footing") for p in paths)
 
 
+# a place folder's notes: the walk's ledgers and trials, the time log, the owner's saves, prose; no build or check reads
+# them, so a change to them owes no place's check (their data is parsed by the lane check all the same)
+NOTES = re.compile(r"^(edits/|timelog|walk-faults\.jsonl$|walks\.jsonl$|walk-trials-|STATE|ledger\.jsonl$)|\.md$")
+
+
+def place_reads(path: str) -> bool:
+    """Whether a file under newworld/places/<place>/ is read by the place's build or its checks (not one of its notes)."""
+    parts = path.split("/")
+    return len(parts) > 3 and not NOTES.search("/".join(parts[3:]))
+
+
 def owed_places(paths: list[str], root: Path = REPO) -> list[str]:
     """The places a change's own check builds and checks, and the only ones the lane check asks to stand: every place
     whose files changed, plus the proving places when the change touches what every place's build or check reads
     (tooling/check_my_place.sh takes its places from here through place_set.py)."""
-    own = {p.split("/")[2] for p in paths if p.startswith("newworld/places/") and p.count("/") >= 3}
+    own = {p.split("/")[2] for p in paths if p.startswith("newworld/places/") and p.count("/") >= 3 and place_reads(p)}
     own = {p for p in own if (root / "newworld/places" / p).is_dir()}
     if touches_shared(paths):
         own |= set(PROVING)
