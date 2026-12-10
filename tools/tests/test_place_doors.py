@@ -342,3 +342,11 @@ def test_a_market_hall_of_several_households_is_public():
     rooms = doors.kinds(folk, HOUSEHOLDS, PERSONS | {"p.m": {"household_id": "h.a", "wealth": "W2"}})
     assert rooms["Store"]["kind"] == "public" and doors.level(rooms["Store"]) is None
     assert doors.kinds(PEOPLE, HOUSEHOLDS, PERSONS)["Store"]["kind"] == "shop"   # one household's shop stays locked
+
+
+def test_a_room_entered_from_inside_another_is_locked_on_the_door_back_to_it():
+    refs = [{"id": "h", "space": "Home", "door": {"to_space": "Market"}},
+            {"id": "b", "space": "Home", "door": {"to_space": "BackRoom"}},
+            {"id": "s", "space": "Shop", "door": {"to_space": "exterior"}}]
+    assert [d["id"] for d in doors.way_in(refs, "Home", "Market")] == ["h"]   # the hatch's pair, not its back room
+    assert [d["id"] for d in doors.way_in(refs, "Shop")] == ["s"]

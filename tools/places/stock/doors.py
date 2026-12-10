@@ -90,6 +90,8 @@ def level(room: dict) -> str | None:
     return HOME_LEVEL.get(room.get("wealth") or "W2")
 
 
-def way_in(refs: list[dict], space: str) -> list[dict]:
-    """The doors of a room that lead outside (the inner side of its way in, where Skyrim keeps the lock)."""
-    return [r for r in refs if r.get("space") == space and ((r.get("door") or {}).get("to_space") == "exterior")]
+def way_in(refs: list[dict], space: str, parent: str = "exterior") -> list[dict]:
+    """The doors of a room that lead out to where it is entered from (the inner side of its way in, where Skyrim keeps
+    the lock): the street for a house, the room it opens off for a room entered from inside another (a home below a
+    market's hatch)."""
+    return [r for r in refs if r.get("space") == space and ((r.get("door") or {}).get("to_space") == parent)]

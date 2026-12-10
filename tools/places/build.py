@@ -1369,6 +1369,7 @@ def plan_spaces(P: dict, ids: Ids, tmp: Path, named: set | None = None, start: d
                           "name": sp.get("name") or src.get("name") or sid, "copy": {"plugin": plugin, "cell": src.get("fk")} if plugin else None,
                           "copy_of": sp.get("copy_of"), "room": sp.get("room"), "music": sp.get("music"),
                           "light": sp.get("light"), "sky": sp.get("sky") is True, "owner": sp.get("owner"), "room_mesh": room and room["mesh"],
+                          "parent": sp.get("parent") or "exterior",
                           "src_navmesh": list(dict.fromkeys(n["fk"] for n in src.get("navmesh", []))),
                           "src_plugins": src_plugins, "fk_of_src": fk_of_src})
         if isinstance(sp.get("cut"), dict) and sp["cut"].get("empty"):

@@ -462,13 +462,13 @@ def lock_doors(P: dict, S: dict, people: dict, st, ids, out: dict, npc_of: dict,
             n = sum(1 for J in S.get("interiors") or [] if J.get("lock_list")) + 1
             I["lock_list"] = {"fk": ids(f"flst:lock:{I['space']}"), "edid": f"ANP_{pid}_LockList{n:03d}",
                               "members": [npc_of[h]["fk"] for h in holders]}
-            for d in doors.way_in(S["refs"], I["space"]):
+            for d in doors.way_in(S["refs"], I["space"], I.get("parent") or "exterior"):
                 if not d.get("owner"):
                     d["owner"] = I["owner"]
                 d["persistent"] = True
         if lvl is None or not holders:
             continue
-        for d in doors.way_in(S["refs"], I["space"]):
+        for d in doors.way_in(S["refs"], I["space"], I.get("parent") or "exterior"):
             if d.get("lock"):
                 continue
             kfk = ids(f"keym:door:{I['space']}")

@@ -74,7 +74,8 @@ is still there with its door pair.
   where the game stands it on edge: the door check reads each trapdoor we place by the game's own bounds, and fails
   one on edge or with its top under the floor at its spot.
 - Rooms are kept as Skyrim keeps its towns' (`docs/research/skyrim/routines-and-locks.md`), by the build from who
-  lives and works in each: a home is owned by its household and private, its way-in door locked on the inner side by
+  lives and works in each: a home is owned by its household and private, its way-in door (the door out to the street, or
+  for a room entered from inside another, as a home below a market's hatch, the door back to that room) locked on the inner side by
   the household's richest member (W1 and W2 Novice, W3 Apprentice, W4 Adept, W5 Expert); a shop is built as
   `place-npcs`, A shop that works, says; an inn, a spell-trader's hall and a room only guards live in are public
   and open, but a spell-trader who works in their own household's home keeps it a private home; every member or
