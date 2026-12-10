@@ -771,3 +771,24 @@ def test_a_verdict_carries_the_walkers_doubt_and_trials_hold_their_predictions(e
         F.trials_close("town", r["id"], "proven", "the vendor faction", proven_by=1, opposite=1, places=places)
     line = F.trials_close("town", r["id"], "proven", "the vendor faction", proven_by=1, opposite=2, places=places)
     assert "proven by trial 1" in line and "Closed" in F.trials_path("town", r["id"], places).read_text()
+
+
+def test_a_visual_faults_console_moves_are_kept_restored_and_block_verdicts_until_then(env):
+    """2026-12-10, the owner: a visual fault's trials may move things by console to find a seating that looks right,
+    and must be able to reset."""
+    places, stills = env
+    r = F.add("town", 1, "a disc on its rim", places=places, stills=stills, **O)
+    mv = stills / F.MOVES
+    with pytest.raises(SystemExit):   # the originals are read before the first move
+        F.trial_move("town", r["id"], "1C0123AB", "ANP_Room", "", moves=mv, places=places)
+    F.trial_move("town", r["id"], "1C0123AB", "ANP_Room", "10,20,-5.5@0,0,90*1.0", moves=mv, places=places)
+    F.trial_move("town", r["id"], "FF000801", "ANP_Room", "", placed=True, moves=mv, places=places)
+    lines = F.restore_lines("town", r["id"], mv)
+    assert lines[0].startswith("prid 1C0123AB|setpos x 10|setpos y 20|setpos z -5.5|setangle x 0")
+    assert "setscale 1.0" in lines[0] and lines[1] == "prid FF000801|disable|markfordelete"
+    with pytest.raises(SystemExit, match="console move"):   # no verdict while a move stands
+        F.add("town", 2, "a second thing", places=places, stills=stills, **O)
+    with pytest.raises(SystemExit):
+        F.restored("town", r["id"], "carried on", mv)
+    assert F.restored("town", r["id"], "fresh-game", mv) == 2 and F.restore_lines("town", r["id"], mv) == []
+    assert F.add("town", 2, "a second thing", places=places, stills=stills, **O)["id"] == "F002"

@@ -630,6 +630,81 @@ def trials_close(place: str, fid: str, how: str, why: str, proven_by: int | None
     return f"{place} {fid}: {line} (tell the lead in a few words)"
 
 
+MOVES = "trial-moves.jsonl"   # beside the stills: console moves made by a visual fault's trials in the running game
+
+
+def _moves(moves: Path | None = None) -> list[dict]:
+    m = moves or STILLS / MOVES
+    return [json.loads(x) for x in m.read_text().splitlines() if x.strip()] if m.exists() else []
+
+
+def trial_move(place: str, fid: str, ref: str, cell: str, orig: str, placed: bool = False,
+               moves: Path | None = None, places: Path = PLACES) -> str:
+    """A thing a visual fault's trial will move, turn, scale, sink or swap by console, its original values
+    (`getpos`/`getangle`/`getscale` read before the first move: "x,y,z@ax,ay,az*scale"), or a thing it placed
+    (`placed`: deleted at the restore). Written before the move; the restore replays it."""
+    if not any(r["id"] == fid for r in read(place, places)):
+        raise SystemExit(f"faults: no row {fid} in {place}")
+    if not placed and not re.fullmatch(r"-?[\d.]+,-?[\d.]+,-?[\d.]+@-?[\d.]+,-?[\d.]+,-?[\d.]+\*[\d.]+", orig or ""):
+        raise SystemExit("faults trial --move: --orig is the thing's getpos x,y,z, getangle x,y,z and getscale, read "
+                         "before the first move: 'x,y,z@ax,ay,az*scale'")
+    m = moves or STILLS / MOVES
+    m.parent.mkdir(parents=True, exist_ok=True)
+    with m.open("a") as h:
+        h.write(json.dumps({"place": place, "id": fid, "ref": ref, "cell": cell, "orig": orig, "placed": placed,
+                            "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}) + "\n")
+    return f"{ref} in {cell}: {'placed, deleted at the restore' if placed else 'original ' + orig + ' kept for the restore'}"
+
+
+def restore_lines(place: str, fid: str, moves: Path | None = None) -> list[str]:
+    """The console lines that put back every thing this fault's trials moved and delete what they placed."""
+    out = []
+    for mv in _moves(moves):
+        if mv["place"] != place or mv["id"] != fid or mv.get("restored"):
+            continue
+        if mv["placed"]:
+            out.append(f"prid {mv['ref']}|disable|markfordelete")
+            continue
+        pos, rest = mv["orig"].split("@")
+        ang, scale = rest.split("*")
+        (x, y, z), (ax, ay, az) = pos.split(","), ang.split(",")
+        out.append(f"prid {mv['ref']}|setpos x {x}|setpos y {y}|setpos z {z}|setangle x {ax}|setangle y {ay}|"
+                   f"setangle z {az}|setscale {scale}|disable|enable")
+    return list(dict.fromkeys(out))
+
+
+def restored(place: str, fid: str, then: str, moves: Path | None = None) -> int:
+    """The fault's moves marked restored, with what the walk did next (the last clean save loaded, or a fresh game):
+    nothing judged in a game a move touched stands until then."""
+    if then not in ("last-clean-save", "fresh-game"):
+        raise SystemExit("faults trial --restore: --then last-clean-save|fresh-game (after a console move the walk "
+                         "goes on only from a save before it or a fresh game)")
+    m = moves or STILLS / MOVES
+    rows = _moves(m)
+    n = 0
+    for mv in rows:
+        if mv["place"] == place and mv["id"] == fid and not mv.get("restored"):
+            mv["restored"], mv["then"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), then
+            n += 1
+    m.write_text("".join(json.dumps(x) + "\n" for x in rows))
+    return n
+
+
+def unrestored_in(cell: str | None, moves: Path | None = None) -> list[dict]:
+    return [mv for mv in _moves(moves) if not mv.get("restored") and (cell is None or mv["cell"] == cell)]
+
+
+def moves_clear(spot: dict, verdict: str, moves: Path | None = None) -> None:
+    """No verdict is taken in a game where a visual fault's trial moved something and it is not restored, with the walk
+    gone on from its last clean save or a fresh game."""
+    left = unrestored_in(None, moves)
+    if left:
+        mv = left[0]
+        raise SystemExit(f"faults: no {verdict} while a trial's console move stands ({mv['ref']} in {mv['cell']}, "
+                         f"{mv['place']} {mv['id']}): `faults trial {mv['place']} {mv['id']} --restore --then "
+                         "last-clean-save|fresh-game`, the still that proves it, then the save loaded or a fresh game")
+
+
 TOPIC_ABSENT = re.compile(r"\b(no|without|missing|lacks?|lost|absent|never (shows|offers|gives))\b.{0,50}"
                           r"(topic|barter|for sale|sale line|trade window|services? (option|line|topic))|"
                           r"(topic|barter|for sale\??|sale line|services? (option|line|topic))\W{0,3}.{0,30}"
@@ -701,6 +776,7 @@ def add(place: str, n: int, what: str, tile: str | None = None, item: str | None
         write(place, rows + [row], places)
         return row
     name, spot = still(n, stills)
+    moves_clear(spot, "fault", stills / MOVES)
     st = prove_build(place, name, spot["worldspace"], stills, out, spot, seen_on=True)
     row = {"id": f"F{len(rows) + 1:03d}", "state": "open", "what": what, "still": int(name.split("-")[0]), "name": name, "tile": tile,
            "spot": spot, "also": extra_stills(place, also, stills, out, seen_on=True), "owner_item": item, "check": check,
@@ -753,6 +829,7 @@ def move(place: str, fid: str, to: str, note: str | None = None, n: int | None =
         if n is None:
             raise SystemExit(f"faults: {to} needs --still")
         name, spot = still(n, stills)
+        moves_clear(spot, to, stills / MOVES)
         st = prove_build(place, name, spot["worldspace"], stills, out, spot,
                          cure=cure_of(row) if to == "seen" else None, reopen=to == "reopen")
         if row.get("walked_on") and (st.get("plugin") or "").lower() == row["walked_on"]["plugin"]:
@@ -1324,6 +1401,11 @@ def main(argv: list[str]) -> int:
     tr.add_argument("--predict", help="what the walker expects, written before the trial"); tr.add_argument("--result")
     tr.add_argument("--still"); tr.add_argument("--close", choices=("proven", "not-found"))
     tr.add_argument("--proven-by", type=int); tr.add_argument("--opposite", type=int); tr.add_argument("--why")
+    tr.add_argument("--move", metavar="REF", help="a visual fault: the ref a trial will move by console (before the first move)")
+    tr.add_argument("--placed", metavar="REF", help="a visual fault: a ref a trial placed (deleted at the restore)")
+    tr.add_argument("--cell", help="with --move/--placed: the cell it stands in"); tr.add_argument("--orig")
+    tr.add_argument("--restore", action="store_true", help="every moved thing put back and every placed thing deleted")
+    tr.add_argument("--then", help="with --restore: last-clean-save or fresh-game, how the walk goes on")
     s.add_argument("--cure", help="cured: the commit the cure landed in (default: this tree's HEAD)")
     s.add_argument("--also", action="append", help="another still from another stand (repeat for each)")
     nt = sub.add_parser("note", help="a free note on a row, kept in its note (never in its log)")
@@ -1409,6 +1491,24 @@ def main(argv: list[str]) -> int:
         if o.to == "reopen":
             _say_bad(o.place, check_stands(o.place, o.id))
     elif o.verb == "trial":
+        if o.move or o.placed:
+            if not o.cell:
+                raise SystemExit("faults trial --move/--placed: --cell (the cell the thing stands in)")
+            print(trial_move(o.place, o.id, o.move or o.placed, o.cell, o.orig or "", placed=bool(o.placed)))
+            return
+        if o.restore:
+            if o.then not in ("last-clean-save", "fresh-game"):
+                raise SystemExit("faults trial --restore: --then last-clean-save|fresh-game")
+            lines = restore_lines(o.place, o.id)
+            for ln in lines:
+                r = subprocess.run([str(REPO / "tools/ingame/hand.sh"), f"restore-{o.id}", "-Console", ln],
+                                   capture_output=True, text=True)
+                if r.returncode:
+                    raise SystemExit(f"faults trial --restore: hand.sh refused ({(r.stderr or r.stdout).strip()[-200:]})")
+            n = restored(o.place, o.id, o.then or "")
+            print(f"{n} move(s) put back; take a still from the fault's stand to prove it, then go on from "
+                  f"{'the last clean save' if o.then == 'last-clean-save' else 'a fresh game'}")
+            return
         if o.close:
             print(trials_close(o.place, o.id, o.close, o.why, o.proven_by, o.opposite))
         else:

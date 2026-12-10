@@ -128,10 +128,11 @@ observing or measuring this wrongly that would reverse my judgement? If no, the 
 simple thing would check it, does that check (or those checks), and judges again; a judgement that changed goes round
 the loop again, until the walker is confident the thing is either done or a fault. The ways considered and the check
 done for each are the verdict's `--doubt` (`faults add`, `faults state`, `walklist seen|reopen`; "none: <why>" where
-no way could reverse it); a verdict without one is refused. The usual ways and their checks:
+no way could reverse it); a verdict without one is refused. The ways below are examples only: the walker reasons
+from the thing in front of it and devises its own checks.
 
 - Part of the thing out of view: a list read end to end (`hand.sh topics` for a person's dialogue: "Talking to a
-  person"); a thing seen from two more angles about 90 degrees apart, and nearer.
+  person"); a thing seen from two more angles about 90 degrees apart, nearer and further.
 - The camera: inside something, clipped by a wall or a roof, pressed against the player, or standing where no player
   stands (a stored stand is where an earlier camera stood, never proof that a player can stand there; a console move
   onto a door's ref puts the player outside the room's walls, where they read bare). The walker looks round, takes a
@@ -172,7 +173,8 @@ tcl, sneaking: each on or off>" --predict "<expected>" --result "<what the game 
 fault's trials file (`newworld/places/<place>/walk-trials-<id>.md`). At its first row the walker tells the fault's
 owning agent the trials are open; that agent may send trials back while the game is up.
 
-The walker reasons each next trial from the last result, and the set is thorough, never one inconclusive try and on:
+The walker reasons each next trial from the last result, and the set is thorough, never one inconclusive try and on.
+The kinds below are examples to consider, with whatever else the fault's own situation suggests, case by case:
 
 - ours or Skyrim's: the same act on a vanilla thing or person of the same kind (a control);
 - the person or the place: another person of the same kind, here and elsewhere;
@@ -182,6 +184,18 @@ The walker reasons each next trial from the last result, and the set is thorough
   rather than assumed.
 
 A trial says what the game did, never that a way on foot is missing: that is `reach`'s ("Reaching a thing").
+
+A visual fault's trials may also move, turn, scale, sink or swap the thing by console (`setpos`, `setangle`,
+`setscale`, `disable`/`enable`, `placeatme` of an alternative), for about ten minutes a fault, to find a seating that
+looks right. Before the first move the thing's `getpos`, `getangle` and `getscale` are written down (`faults trial
+<place> <id> --move <ref> --cell <cell> --orig "x,y,z@ax,ay,az*scale"`; a thing placed is `--placed <ref>`); each
+seating tried is a trial row with its values, a still from the fault's stand and one more. The seating that looks
+right goes to the owning agent as proposed values in the place's own units, which it applies in the place files by
+the place skills and confirms by the studio look; a door, or anything of a carried building, is never moved apart
+from its building. Afterwards `faults trial <place> <id> --restore --then last-clean-save|fresh-game` puts every
+moved thing back and deletes every placed one, and a still from the fault's stand proves it. Nothing judged after a
+console move stands in that game: the walker saves nothing over it, loads the walk's last clean save or starts a
+fresh game before going on, and `faults` refuses any verdict while a move is not restored.
 
 The trials end when a cause is proven, by a trial whose prediction came true and whose opposite was tried
 (`faults trial <place> <id> --close proven --proven-by N --opposite M --why "<the cause>"`); or when two rounds in a row
