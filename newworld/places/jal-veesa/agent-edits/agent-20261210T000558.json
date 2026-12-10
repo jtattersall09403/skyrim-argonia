@@ -1,0 +1,118 @@
+{
+ "save_id": "agent-20261210T000558",
+ "place_id": "jal-veesa",
+ "name": "the north-east way in's bees onto reachable ground; the rootworm stop's dragonflies on open ground below the Hist's deck, out of its walkway (navmesh and overlap checks)",
+ "at": "2026-12-10T00:05:58Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK001JXPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -83221.0,
+     174887.0,
+     893.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    }
+   },
+   "after": {
+    "pos": [
+     -83450.0,
+     174900.0,
+     893.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-10T00:05:58Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "exterior",
+   "id": "jal-veesa.LOOK004JXPLACE",
+   "call": "fault",
+   "before": {
+    "id": "jal-veesa.LOOK004JXPLACE",
+    "base": "Skyrim.esm:0DBB2B",
+    "kind": "activator",
+    "pos": [
+     -88650.0,
+     174450.0,
+     1282.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "the wildlife check's way-in rule: a day critter of Skyrim's within 20.5 m of the way in at -88854,174498, the rootworm stop on the Hist's deck (dragonflies over the deck by the sap pool)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-10T00:05:58Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "exterior",
+   "call": "fault",
+   "ref": {
+    "id": "jal-veesa.LOOK005JXPLACE",
+    "base": "Skyrim.esm:0DBB2B",
+    "kind": "activator",
+    "pos": [
+     -87654.0,
+     174498.0,
+     581.15
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "above",
+     "dz": 60.0
+    },
+    "why": "the wildlife check's way-in rule: a day critter of Skyrim's within 20.5 m of the way in at -88854,174498, the rootworm stop on the Hist's deck (dragonflies on the open ground below it, on the walking mesh)",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-10T00:05:58Z"
+  }
+ ]
+}
