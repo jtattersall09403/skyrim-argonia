@@ -427,6 +427,34 @@ HANG_REACH, HANG_BELOW, HANG_ABOVE = 40.0, 20.0, 60.0
 HANG_UNDER_CROWN = 240.0   # a thing hung on a rope from a tree's limb: the limb may be this far over its top
 
 
+def _holds_near(T, x: float, y: float, z0: float, z1: float) -> bool:
+    """Whether the posed piece has a surface point within HANG_REACH across of (x, y), between z0 and z1. An upright
+    piece (turned about z, scaled evenly: nearly every piece) is asked in its own frame: the point taken into the
+    model, its cloud never posed (the same answer; 246 asks on Helstrom posed 38 s of clouds); any other is posed."""
+    M, mod = T.M, T._mod
+    A2 = M[:2, :2]
+    s = float(np.hypot(A2[0, 0], A2[1, 0]))
+    upright = not T.tilted and s > 1e-9 and abs(float(np.hypot(A2[0, 1], A2[1, 1])) - s) < 1e-6 * s \
+        and abs(float(A2[:, 0] @ A2[:, 1])) < 1e-6 * s * s
+    if not upright or not len(mod.cols):
+        P = T.P
+        if not len(P):
+            return False
+        d = np.hypot(P[:, 0] - x, P[:, 1] - y)
+        return bool(((d <= HANG_REACH) & (P[:, 2] >= z0) & (P[:, 2] <= z1)).any())
+    Pl = mod.P
+    q = np.linalg.solve(A2, np.array([x - M[0, 3], y - M[1, 3]]))
+    a22, tz = float(M[2, 2]), float(M[2, 3])
+    lz0, lz1 = sorted(((z0 - tz) / a22, (z1 - tz) / a22)) if abs(a22) > 1e-12 else (-np.inf, np.inf)
+    zs = Pl[:, 2]
+    m = (zs >= lz0) & (zs <= lz1)
+    if not m.any():
+        return False
+    sub = Pl[m]
+    r = HANG_REACH / s
+    return bool(((sub[:, 0] - q[0]) ** 2 + (sub[:, 1] - q[1]) ** 2 <= r * r).any())
+
+
 def hung_from(S, B: "Boxes") -> list[str]:
     """What a hanging piece's top hangs from, on the meshes: a piece with a surface point within HANG_REACH across of
     its hang point and from HANG_BELOW under to HANG_ABOVE over it (a limb, a beam, an eave, a hook). A roof's box round
@@ -441,12 +469,8 @@ def hung_from(S, B: "Boxes") -> list[str]:
                     and B.lo[i, 2] <= z <= B.hi[i, 2]:
                 out.append(B.ids[i])
             continue
-        P = T.P
-        if not len(P):
-            continue
-        d = np.hypot(P[:, 0] - x, P[:, 1] - y)
         top = z + (HANG_UNDER_CROWN if B.tree[i] else HANG_ABOVE)   # under a tree's limbs a rope may be long
-        if ((d <= HANG_REACH) & (P[:, 2] >= z - HANG_BELOW) & (P[:, 2] <= top)).any():
+        if _holds_near(T, x, y, z - HANG_BELOW, top):
             out.append(B.ids[i])
     return out
 

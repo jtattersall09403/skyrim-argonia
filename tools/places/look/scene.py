@@ -201,13 +201,13 @@ class Scene:
         from tools.places import states as quest_states
         st = quest_states.find(quest_states.load(places / place_id), state) if (places / place_id / "states.jsonl").exists() else None
         # the run's one read of the files, shared, when nothing here changes them (the scene copies the rows it uses)
-        self.files = edits.load_place(places / place_id, share=not ops and st is None)
+        self.files = edits.load_place(places / place_id, share=not ops)
         if ops:
             self.files = edits.apply(self.files, ops, edits.bundle_source(out / "bundles"))
-        if st is not None:
+        if st is not None:   # new space entries for this scene: the shared read itself is never changed
             named = quest_states.named_parents(quest_states.load(places / place_id))
-            for sp in self.files["spaces"].values():
-                sp["refs"] = [r for r in sp["refs"] if quest_states.enabled(r, st, named)]
+            self.files["spaces"] = {k: {**sp, "refs": [r for r in sp["refs"] if quest_states.enabled(r, st, named)]}
+                                    for k, sp in self.files["spaces"].items()}
         self.state = (st or {}).get("id")
         st = _static(place_id, self.files["place"]["source_id"], out)
         self.bases, self.footprints = st["bases"], st["footprints"]

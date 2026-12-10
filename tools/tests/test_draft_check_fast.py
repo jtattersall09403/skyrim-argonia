@@ -64,3 +64,25 @@ def test_a_read_only_run_parses_each_bundle_once_and_scenes_share_the_place_read
     shared = edits.load_place(p, share=True)
     again = edits.load_place(p, share=True)
     assert shared["spaces"] is again["spaces"] and first["spaces"] is not shared["spaces"]
+
+
+def test_a_hang_asked_in_the_models_frame_answers_as_the_posed_cloud():
+    """hung_from asks an upright piece in its own frame (no cloud posed): the same answer as the posed cloud."""
+    import numpy as np
+    from types import SimpleNamespace
+    from tools.places.look import geom
+    rng = np.random.default_rng(3)
+    for _ in range(200):
+        P = rng.uniform(-300, 300, (400, 3)).astype(np.float32)
+        a, sc = rng.uniform(0, 6.3), rng.uniform(0.5, 2.0)
+        M = np.eye(4)
+        M[:2, :2] = sc * np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
+        M[2, 2] = sc
+        M[:3, 3] = rng.uniform(-1000, 1000, 3)
+        mod = SimpleNamespace(P=P, cols=np.ones((1, 6)))
+        world = P.astype(float) @ M[:3, :3].T + M[:3, 3]
+        T = SimpleNamespace(M=M, _mod=mod, tilted=False, P=world)
+        x, y, z = world[rng.integers(len(world))] + rng.uniform(-40, 40, 3)
+        d = np.hypot(world[:, 0] - x, world[:, 1] - y)
+        want = bool(((d <= geom.HANG_REACH) & (world[:, 2] >= z - 20) & (world[:, 2] <= z + 30)).any())
+        assert geom._holds_near(T, x, y, z - 20, z + 30) == want
