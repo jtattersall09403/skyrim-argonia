@@ -953,12 +953,13 @@ def item_fixed(i: dict, t: float, rows: dict) -> bool:
     reopened); one with no fault rows, when a fix of it is recorded (its commit) and it was not withdrawn."""
     rs = rows.get(f"{ISSUE}.{i.get('k')}", [])
     linked = [s for s in (state_at(r["events"], t) for r in rs) if s]
-    if linked and not any(s in OWED for s in linked):
-        return any(s in ("cured", "seen") for s in linked)
     fixed_at = commit_time(i.get("commit")) if i.get("commit") and i.get("state") == "doing" else None
     ro, _ = walk_reopened(i, t)
-    if ro and (fixed_at is None or fixed_at <= ro):   # the walk reopened it after its last fix: being fixed again
-        return False
+    if ro and (fixed_at is None or fixed_at <= ro) and not any(
+            e[0] > ro and e[1] == "cured" for r in rs for e in r["events"] if e[0] <= t):
+        return False   # the walk reopened it after its last fix (its commit or a row cured since): being fixed again
+    if linked and not any(s in OWED for s in linked):
+        return any(s in ("cured", "seen") for s in linked)
     if not linked:
         return bool(fixed_at is not None or (i.get("commit") and i.get("state") == "doing"))
     # a fix of the item recorded (its commit, marked when its `Cures:` landed) after its rows were last opened is its fix

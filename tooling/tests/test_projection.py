@@ -582,3 +582,10 @@ def test_an_item_the_walk_reopened_after_its_fix_counts_as_being_fixed(monkeypat
     assert card["state"] == "doing" and card["reopened"]
     monkeypatch.setattr(P, "commit_time", lambda sha: NOW - 50)    # a new fix after it: waits for its walk again
     assert {c["id"]: c for c in P.board(NOW, [], items, [], marks)}["item:118.8"]["state"] == "queued"
+    # with fault rows of its own, all cured before the reopening: still being fixed
+    monkeypatch.setattr(P, "commit_time", lambda sha: NOW - 500)
+    rows = [{"place": "pl", "id": "F001", "what": "w", "owner_item": "118.8", "log": [],
+             "events": [(NOW - 800, "open"), (NOW - 600, "cured")]}]
+    assert {c["id"]: c for c in P.board(NOW, rows, items, [], marks)}["item:118.8"]["state"] == "doing"
+    rows[0]["events"].append((NOW - 50, "cured"))   # a row cured after the reopening: its fix
+    assert {c["id"]: c for c in P.board(NOW, rows, items, [], marks)}["item:118.8"]["state"] == "queued"
