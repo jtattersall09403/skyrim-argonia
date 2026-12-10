@@ -48,7 +48,7 @@ def test_b01_hits(row):
     assert hits("B01-personification", row)
 
 
-@pytest.mark.parametrize("ban_id", ["B01-personification", "B08-american-english"])
+@pytest.mark.parametrize("ban_id", ["B01-personification", "B08-american-english", "B27-names-as-saying"])
 def test_examples_in_bans_yaml(ban_id):
     ban = BANS[ban_id]
     # the subject-act detector needs a determiner before the subject, so bad lines without one are for review
@@ -74,3 +74,22 @@ def test_a_topic_id_is_never_read_as_line_text(tmp_path, capsys, monkeypatch):
     assert lint.main() == 1
     out = capsys.readouterr().out
     assert "1: " not in out and "2: B24" in out
+
+
+@pytest.mark.parametrize("row", ["An Argonian woman named Okeeh is watching me.", "My name is Neeshal, and I work at the rack.",
+                                 "That is my name, yes.", "Families ask for him by name.", "At that trial, I give them their names.",
+                                 "The secrets of naming are in my care.", "I put their names on my roll.", "Leave my name out.",
+                                 "Every hatchling is brought to me on its naming day.", "The name is on the door."])
+def test_b27_spares_a_name_held(row):
+    assert not hits("B27-names-as-saying", row)
+
+
+@pytest.mark.parametrize("row", ["Then name them to me one at a time.", "Every skill that you name will rise.", "I named my five skills to Okeeh.",
+                                 "She named me Toh-Wo.", "I will not name a daughter to a seller of cures.", "Before I name it, I want to be sure.",
+                                 "She will not name a sum.", "Never-Writes-Twice read the map and named the tooth-shaped crag."])
+def test_b27_fails_the_verb_in_game_text(row, tmp_path, capsys):
+    import sys as _s
+    f = tmp_path / "lines.txt"
+    f.write_text(row + "\n")
+    _s.argv = ["lint.py", str(f), "--race", "argonian"]
+    assert lint.main() == 1 and "B27-names-as-saying" in capsys.readouterr().out

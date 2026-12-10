@@ -768,7 +768,7 @@ stages:
 - id: 92
   place: outpost-m6-m66
   journal: text.journal.mn03.92
-  journalText: "Heem-Jasa is dead, and her young tree has no minder now. I took a note from the hide. It names Karsh-Naal Camp as where the jars go, and that is where I go next."
+  journalText: "Heem-Jasa is dead, and her young tree has no minder now. I took a note from the hide. Whoever wrote it sends the jars to Karsh-Naal Camp, and that is where I go next."
   ending: complete
   endingId: e-no-minder
   information:

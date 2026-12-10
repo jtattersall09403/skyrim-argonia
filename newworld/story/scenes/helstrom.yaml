@@ -175,20 +175,15 @@ scenes:
   - - helstrom.S0DK76G100XS52WQZDVVYBTVE2
     - Salve again, then. Next time, coin.
 - id: town-10
-  heard: '5e4112987c16'
+  heard: '0b42c7031eaa'
   kind: town
   near: ref:helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM
   cites: person_note:helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ/relationships
   lines:
-  - - helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ
-    - Wait, Meesha-Rul, there are more eggs to come out. I want you to lay them in the basket yourself.
-  - - helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097
-    - There are many today. I can carry them to the market myself, or find someone to help me.
-  - - helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ
-    - No. I have been poling from colony to colony since first light, and I will not see these cracked by careless hands.
-      I trust you with them and no one else.
-  - - helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097
-    - Then give them here. I will line the basket well, and I will name my price at the market once.
+  - [helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ, 'Wait, Meesha-Rul, I have more eggs to unload. I gathered them at the nesting colonies, and I want you to pack them into your basket yourself.']
+  - [helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097, 'There are many today. I can carry them all to the market and sell them for you, or find someone to help me carry them.']
+  - [helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ, 'No help. I have poled from colony to colony since first light. I will not see these eggs cracked by careless hands, so I trust you with them and no one else.']
+  - [helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097, Then give them here. I will line the basket well and sell them for a fair price at the market.]
 - id: town-11
   heard: '2d51033e8453'
   kind: town
@@ -945,14 +940,14 @@ scenes:
       told: Neeshal has to sell his bones to Fuleeka first now. The snare-minders get the rest.
       own: The snare-minders were good buyers. Now Fuleeka picks over my bones first and pays me what she must. Ask her where she was when she owed me last season.
 - id: hearing-favour
-  heard: '7b9561d7c5e0'
+  heard: '1fdf3e38d673'
   kind: hearing
   space: HelstromXanmeer
   near: ref:helstrom.XANSPEAKERSPOT
   cites: person_note:helstrom.FSF6529VRX65YHFS9SDR8JD794/relationships
   lines:
   - - helstrom.FSF6529VRX65YHFS9SDR8JD794
-    - Elder Ooxa-Leet, when the market stalls were given out, Elder Hixee-Ra spoke for me, so I owe her a favour. I want to pay it in coin, but she will not name a sum.
+    - Elder Ooxa-Leet, when the market stalls were given out, Elder Hixee-Ra spoke for me, so I owe her a favour. I want to pay it in coin, but she will not tell me how much.
   - - helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
     - A favour is paid in kind, not in coin. Weighs-Every-Coin has the best feathers in the market. I will take ten of her best plumes.
   - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51

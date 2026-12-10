@@ -127,7 +127,9 @@ def record_hits(text: str) -> tuple[list[str], list[str]]:
         if b.get("max_per_file") is not None:
             got = got if len(got) > b["max_per_file"] else []
         for m, tier in got:
-            (warn if b.get("severity") == "warn" or tier == "soft" else hard).append(f"{b['id']}: {m!r}")
+            # B27 fails only in the game's text: in a record it is a warning
+            soft = b.get("severity") == "warn" or tier == "soft" or b["id"].startswith("B27")
+            (warn if soft else hard).append(f"{b['id']}: {m!r}")
     return hard, warn
 
 

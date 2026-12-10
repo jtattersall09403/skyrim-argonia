@@ -363,7 +363,7 @@ def check_place_store(place_id: str, root: Path | None = None) -> int:
             print(f"STORE {place_id} {pid} ({(p or {}).get('name')}): {'; '.join(why)}")
     from tools.argonia_world.talk_names import hearing_faults
     for m in (says_self(store, people) + standing_topics(place_id, store, root) + hearing_faults(place_id, root)
-              + walk_stand_faults(place_id, store, people, root) + long_answers(store)):
+              + walk_stand_faults(place_id, store, people, root) + long_answers(store) + names_as_saying(store)):
         bad += 1
         print(f"STORE {place_id} {m}")
     print(f"talk_check store {place_id}: {bad} problems")
@@ -513,6 +513,27 @@ def long_answers(store: Path) -> list[str]:
         out += [f"{f.stem} {t}{' if ' + g if g else ''}: {len(r)} responses, more than {MAX_RESPONSES}: shorten it"
                 for (t, g), r in got.items() if len(r) > MAX_RESPONSES]
     return out
+
+def names_as_saying(store: Path) -> list[str]:
+    """A line of the game's talk that uses "name" as the verb of telling, choosing or pointing out (B27, which fails in
+    the game's text): put the sentence another way, whole (dialogue-write, owner-bar "Writing")."""
+    import importlib.util
+    import yaml as _yaml
+    d = Path(__file__).resolve().parents[2] / ".claude/skills/dialogue-write"
+    spec = importlib.util.spec_from_file_location("dlint", d / "lint.py")
+    lint = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, str(d))
+    spec.loader.exec_module(lint)
+    ban = next(b for b in _yaml.safe_load((d / "bans.yaml").read_text()) if b["id"].startswith("B27"))
+    out = []
+    for f in sorted(store.glob("*.tsv")):
+        for ln in f.read_text().splitlines():
+            c = ln.split("\t")
+            if len(c) > 1:
+                out += [f"{f.stem} {c[0]}: names as a verb ({m!r}): put the sentence another way, whole (B27)"
+                        for m, _t in lint.matches(ban, c[1])]
+    return out
+
 
 STAND_ASK = re.compile(r"\bask (?:a|an|another|a third|any) (guard|townsperson|person)\s+'([^']+)'", re.I)
 

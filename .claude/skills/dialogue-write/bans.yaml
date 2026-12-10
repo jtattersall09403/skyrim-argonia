@@ -369,23 +369,30 @@
   detect: (?i)\b(?:months?|weeks?)\b(?:\s+[\w'-]+){0,3}?\s+(?:owed?|owes|owing|debt)\b|\b(?:owed?|owes|owing|debt|(?<!-)nushmeekos?|assessed)\b(?:\s+(?!ago\b|last\b)[\w'-]+){0,3}?\s+(?:months?|weeks?)\b(?!\s+ago)|\b(?:months?|weeks?|years?)(?:'|\s+of)\s+(?:owed\s+|the\s+)?(?:work|labou?r|owing)\b|\byears?\s+(?:owed|still\s+owe)\b
 - id: B27-names-as-saying
   rule: >-
-    "Names", "named" and "naming" are not the verb for every kind of telling ("names the fault", "the villain is
-    named", "named in the record"). Say it another way and vary the way: says which, tells you who, points to, lists,
-    shows, gives, calls it, introduces, mentions, identifies. A character having a name is fine; the fault is the
-    verb. A warning, counted.
+    "Name", "names", "named" and "naming" are never the verb of telling, choosing, pointing out or appointing ("Sesk
+    named Cuts-the-Old-Knot", "name your own five", "the note names the camp", "she named her price"). The sentence is
+    put another way, whole, saying what happened in plain words: who told whom what, about whom, and why it matters
+    ("Sesk told you who leads them, a woman called Cuts-the-Old-Knot"); never a synonym dropped into the same slot. A
+    person or thing having a name is the noun and stays ("a woman named Okeeh", "my name is Neeshal", "they named me
+    for the way I weigh their coin"). Fails in the game's text; a warning in records and in what the owner reads.
   bad:
     - The note names the fault.
     - The villain is named in the second scene.
     - She is naming the antagonist.
-    - The tax is named in the ledger.
+    - They drain the trees and seal them, and Sesk named Cuts-the-Old-Knot.
+    - Or name your own five.
+    - Hums-the-Long-Note knows the keystone, and named her price.
+    - It names Karsh-Naal Camp as where the jars go.
+    - I name you a full Chainbreaker.
   good:
-    - The note says which part is faulty.
-    - The second scene tells you who the villain is.
+    - Sesk told you who leads them, a woman called Cuts-the-Old-Knot.
+    - Or tell me five skills of your own choosing.
+    - Hums-the-Long-Note knows the keystone, and she told me what she wants for it.
     - Her name is Tsaxi-Rei.
     - The names the tribes use differ.
     - A boatman named Aweeta waits there.
-  detect: (?<!\b[Tt]he\s)(?<!\b[Tt]hese\s)(?<!\b[Tt]hose\s)(?<!\b[Tt]heir\s)(?<!\b[Ii]ts\s)(?<!\b[Hh]is\s)(?<!\b[Hh]er\s)(?<!\b[Oo]ur\s)(?<!\b[Mm]y\s)(?<!\b[Yy]our\s)(?<!\b[Rr]eal\s)(?<!\b[Tt]rue\s)(?<!\b[Oo]f\s)(?<!\b[Aa]nd\s)(?<!\b[Ww]ith\s)(?<!\b[Aa]ll\s)(?<!\b[Ww]hose\s)(?<!\b[Tt]wo\s)(?<!\b[Tt]hree\s)(?<!\b[Mm]any\s)\b(?:[Nn]ames|[Nn]aming)\s+(?:the|a|an|which|who|what|where|whether|how|each|every|its|his|her|their|this|that|those|these|all|both|one|no|any)\b|\b(?:is|are|was|were|be|been|being)\s+named\b(?!\s+(?:[A-Z]|after\b|for\b))|\bnamed\s+(?:in|as|at|on)\b
-  severity: warn
+    - They named me for the way in which I weigh their coin.
+  detect: '(?<!\b[Tt]he\s)(?<!\b[Tt]hese\s)(?<!\b[Tt]hose\s)(?<!\b[Tt]heir\s)(?<!\b[Ii]ts\s)(?<!\b[Hh]is\s)(?<!\b[Hh]er\s)(?<!\b[Oo]ur\s)(?<!\b[Mm]y\s)(?<!\b[Yy]our\s)(?<!\b[Rr]eal\s)(?<!\b[Tt]rue\s)(?<!\b[Oo]f\s)(?<!\b[Aa]nd\s)(?<!\b[Ww]ith\s)(?<!\b[Aa]ll\s)(?<!\b[Ww]hose\s)(?<!\b[Tt]wo\s)(?<!\b[Tt]hree\s)(?<!\b[Mm]any\s)(?<!\b[Aa]\s)(?<!\b[Nn]o\s)(?<!\b[Tt]hat\s)(?<!\b[Tt]his\s)(?<!\b[Ss]ame\s)(?<!\b[Bb]irth\s)(?<!\b[Gg]ood\s)(?<!\b[Nn]ew\s)(?<!\b[Bb]ad\s)\b(?:[Nn]ames|[Nn]aming|[Nn]ame)\s+(?:(?:the|a|an|which|who|what|where|whether|how|each|every|its|his|her|their|this|that|those|these|all|both|one|no|any|me|you|him|us|them|it|my|your|our|five|four|three|two|six)\b|(?=[A-Z]))|\b(?:is|are|was|were|be|been|being)\s+named\b(?!\s+(?:[A-Z]|after\b|for\b))|\bnamed\s+(?:in|as|at|on)\b|\b(?:I|[Yy]ou|[Hh]e|[Ss]he|[Ww]e|[Tt]hey|[Ii]t|[A-Z][\w''-]+|and|have|has|had)\s+named\s+(?:(?:the|a|an|which|who|what|where|whether|how|each|every|its|his|her|their|this|that|those|these|all|both|one|no|any|me|you|him|us|them|it|my|your|our|five|four|three|two|six)\b|(?=[A-Z]))(?!\w*\s+(?:for|after)\b)|\b(?:I|you|we|they)\s+name\b|\b(?:to|will|would|could|can|cannot|must|should|shall|did|do|not|never|I''ll)\s+name\b'
 - id: B28-process-words
   scope: owner-facing
   rule: >-

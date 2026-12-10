@@ -963,8 +963,8 @@ stages:
 - id: 37
   place: outpost-m13-m65
   journal: text.journal.mn01.37
-  journalText: "I told Okeeh my trade was none of hers to name, so she asked me for the five things I do best. I need
-    to name five skills to her, one at a time."
+  journalText: "I would not take any of the trades Okeeh offered, so she asked me for the five things I do best. I need
+    to tell her five skills, one at a time."
   objectives:
   - id: pick
     text: text.objective.mn01.pick
@@ -1000,7 +1000,7 @@ stages:
 - id: 40
   place: outpost-m13-m65
   journal: text.journal.mn01.40
-  journalText: "I named my five skills to Okeeh. Then we heard the bar lift from the hold's door, and Okeeh told me I
+  journalText: "I told Okeeh my five skills. Then we heard the bar lift from the hold's door, and Okeeh told me I
     can go out onto the landing now, where the gang-master waits."
   onEnter:
   - setDoorAccess:
@@ -1460,7 +1460,7 @@ topics:
     Checks: nothing."
   new: true
 - id: topic.mn01-trade-own
-  label: None of those. I'll name my own five.
+  label: None of those. I'll choose my own five.
   person: npc.mn.okeeh
   core: true
   stages:

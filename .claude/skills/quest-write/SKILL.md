@@ -336,8 +336,9 @@ The sections are those of [quest-record.md](quest-record.md) §2.
 9. **Endings**: two or more, each with its outcome table ([principles/choices.md](principles/choices.md)): what the
    player gains and loses in play, who pays and where the player sees it, and the record's `world` and `rewards`
    actions that build each row; fixed rewards.
-10. **Journal text** is each stage's `journalText` in the record, its one home; a rewrite from the journal brief is
-    written back there. With it, each shown stage's `information` (§3a). `python3 -m tools.questform.directions check
+10. **Journal text** is each stage's `journalText` in the record, its one home; it is worded by dialogue-write from
+    the journal brief, under its voice rules, the owner's writing rules and its lint, and a rewrite is written back
+    there. With it, each shown stage's `information` (§3a). `python3 -m tools.questform.directions check
     <record>` passes (its bookkeeping: `sends`, a journal entry and every teller's line written).
 10b. **Terms**: the quest's `terms` (§3a step 5).
 11. **Topics**, per person and stage window, in the order the player meets them:

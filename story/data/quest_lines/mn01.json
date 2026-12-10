@@ -37,7 +37,7 @@
     "variant": "main",
     "prompt": "What do you mean, my trade?",
     "lines": [
-     "What you did before, you will be good at here. Your five come easier from today, each school of magic with its first spell. Or name your own five.",
+     "What you did before, you will be good at here. Your five come easier from today, each school of magic with its first spell. Or tell me five skills of your own choosing.",
      "A warrior: One-Handed, Two-Handed, Block, Heavy Armour, Smithing. A hunter: Archery, Sneak, Light Armour, Alchemy, One-Handed.",
      "A thief: Sneak, Lockpicking, Pickpocket, Speech, Light Armour. A battlemage: Destruction, Alteration, Conjuration, One-Handed, Heavy Armour.",
      "A healer: Restoration, Alchemy, Illusion, Alteration, Speech. A nightblade: Illusion, Sneak, One-Handed, Destruction, Light Armour."
@@ -135,10 +135,10 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "None of those. I'll name my own five.",
+    "prompt": "None of those. I'll choose my own five.",
     "lines": [
-     "Then name them to me one at a time, until you have five. Once you have named five, tell me so.",
-     "Any skill will do, Enchanting as much as Archery. Every skill that you name will rise by five from today.",
+     "Then tell me them one at a time, until you have five. Once you have told me all five, say so.",
+     "Any skill will do, Enchanting as much as Archery. Every skill you choose will rise by five from today.",
      "I will not take the same one twice."
     ],
     "facts": []
