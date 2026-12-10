@@ -561,6 +561,26 @@ UNREACHABLE = re.compile(r"unreachable|not reachable|cannot reach|can'?t reach|c
                          r"no route|no path|cut off|can'?t get (to|in|up|down|past)|cannot get (to|in|up|down|past)", re.I)
 
 
+TOPIC_ABSENT = re.compile(r"\b(no|without|missing|lacks?|lost|absent|never (shows|offers|gives))\b.{0,50}"
+                          r"(topic|barter|for sale|sale line|trade window|services? (option|line|topic))|"
+                          r"(topic|barter|for sale\??|sale line|services? (option|line|topic))\W{0,3}.{0,30}"
+                          r"\b(missing|absent|not (there|shown|offered|in the list))", re.I)
+
+
+def topics_needed(what: str, check: str | None, record: str | None) -> None:
+    """A fault that says a person's topic, sale or barter is missing is recorded only with the whole topic list read
+    (`hand.sh topics`): the list shows three or four topics either side of the selection, and a top cut off is no
+    evidence that a topic is absent."""
+    if not TOPIC_ABSENT.search(f"{what} {check or ''}"):
+        return
+    from tools.ingame.topics import complete
+    why = complete(record)
+    if why:
+        raise SystemExit(f"faults: this fault says a topic, sale or barter is missing; the whole list is read first: "
+                         f"`tools/ingame/hand.sh topics <label>` with the person under the crosshair, its stills read top "
+                         f"to bottom into `topics fill`, and the record given as --topics <record> ({why})")
+
+
 def reach_evidence_needed(what: str, check: str | None, evidence_file: str | None) -> None:
     """A fault of the kind "cannot reach / blocked / no way to" is recorded only with the route measurement attached
     (`python -m tools.places reach`, probe --mesh, playwalk or the navmesh reader): whether a way exists on foot is never
@@ -577,10 +597,11 @@ def reach_evidence_needed(what: str, check: str | None, evidence_file: str | Non
 def add(place: str, n: int, what: str, tile: str | None = None, item: str | None = None, check: str | None = None,
         places: Path = PLACES, stills: Path = STILLS, origin: str | None = None, evidence: str | None = None,
         out: Path | None = None, also: list | None = None, route_evidence: str | None = None,
-        forced: str | None = None, fclass: str | None = None) -> dict:
+        forced: str | None = None, fclass: str | None = None, topics: str | None = None) -> dict:
     """forced: a block the walk passed by console (the command), so the walk went on behind it (place-walk, "A block
     on the way"); the row records it."""
     reach_evidence_needed(what, check, route_evidence)
+    topics_needed(what, check, topics)
     fclass = fault_class(fclass)
     if origin not in ORIGINS or not evidence:
         raise SystemExit(f"faults: add needs --origin ({'|'.join(ORIGINS)}) and --origin-evidence")
@@ -617,6 +638,8 @@ def add(place: str, n: int, what: str, tile: str | None = None, item: str | None
         row["walked_on"] = {"commit": st["walked_on"], "plugin": (st.get("plugin") or "").lower()}
     if forced:
         row["forced"] = forced
+    if topics:
+        row["topics"] = topics
     if fclass:
         row["class"] = fclass
     write(place, rows + [row], places)
@@ -1202,6 +1225,8 @@ def main(argv: list[str]) -> int:
     a.add_argument("--later", action="store_true", help="with --earlier none: new but not of those classes: kept on the later "
                    "list (docs/later.jsonl), outside the work and the lines")
     a.add_argument("--why", help="with --new or --later: why")
+    a.add_argument("--topics", help="a person's whole topic list (`hand.sh topics`, filled): a fault saying a topic, sale "
+                   "or barter is missing must carry it")
     a.add_argument("--route-evidence", help="a file holding the route measurement (tools.places reach, probe --mesh) a fault of the "
                    "kind unreachable / blocked / no way to must carry; never judged by a walk in the game")
     a.add_argument("--origin-evidence", required=True, help="what shows it: the commit and the row it cured, or the earlier still")
@@ -1276,7 +1301,7 @@ def main(argv: list[str]) -> int:
         if not o.fclass and not (o.earlier and re.fullmatch(r"F\d+", o.earlier)):
             raise SystemExit("faults add: --class names the fault's kind (python3 tooling/skill_lessons.py classes), or "
                              "`new: <a few words>`: the tick reads a kind seen twice against the skill that should stop it")
-        row = add(o.place, None if o.unseen else o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also, route_evidence=o.route_evidence, forced=o.forced, fclass=o.fclass)
+        row = add(o.place, None if o.unseen else o.still, o.what, o.tile, o.owner_item, o.check, origin=o.origin, evidence=o.origin_evidence, also=o.also, route_evidence=o.route_evidence, forced=o.forced, fclass=o.fclass, topics=o.topics)
         refound = row.pop("refound", False)
         if not refound:   # a new row stands where the work says: a check of its card, new, or on the later list
             place_row(o.place, row["id"], o.earlier, o.new, o.later, o.why)

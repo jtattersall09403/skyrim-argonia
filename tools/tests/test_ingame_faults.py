@@ -720,3 +720,29 @@ def test_a_row_found_in_the_records_has_no_spot_and_every_reader_takes_it(env):
     assert r["spot"] is None and F.spot_of(r) == {}
     rows = F.read("town", places)
     assert FO.rounds(rows) and len(F.order(rows)) == 2
+
+
+def test_a_missing_topic_or_barter_needs_the_whole_list_read(env, tmp_path):
+    """2026-12-10: "no sale line" was reported from a still whose list was cut off at the top; the owner: the walk reads
+    the whole topic list."""
+    from tools.ingame import topics as T
+    places, stills = env
+    for what in ("Meshu-Ka has no barter option", "no 'What have you got for sale?' topic", "the sale line is missing"):
+        with pytest.raises(SystemExit):
+            F.add("town", 1, what, places=places, stills=stills, **O)
+    shots = {}
+
+    def hand(label, *args):
+        p = tmp_path / f"{label}.jpg"
+        p.write_text("x")
+        shots[label] = args
+        return str(p), {"menu": label.endswith(("-open", "-close")) and label.endswith("-open"), "prompt": "Meshu-Ka"}
+    rec = T.read_list("mk", steps=3, hand=hand, out=tmp_path / "mk.json")
+    assert shots["mk-top"][1] == ",".join(["W"] * T.PUSH) and shots["mk-bottom"][1] == ",".join(["S"] * T.PUSH)
+    assert len(rec["steps"]) == 3 and rec["person"] == "Meshu-Ka"
+    with pytest.raises(SystemExit):   # read, but its topics not yet written
+        F.add("town", 1, "Meshu-Ka has no barter option", places=places, stills=stills, topics=rec["record"], **O)
+    T.fill(tmp_path / "mk.json", ["This place", "Your work", "Directions"])
+    r = F.add("town", 1, "Meshu-Ka has no barter option", places=places, stills=stills, topics=rec["record"], **O)
+    assert r["topics"] == rec["record"]
+    assert F.add("town", 3, "a disc on its rim", places=places, stills=stills, **O)["id"] == "F002"

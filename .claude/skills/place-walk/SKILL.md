@@ -281,12 +281,24 @@ on or hangs from, its fault. The lead reads the inspector's tables against the t
 missed or invented is named. The walk sheet (agent-walks.md, The walk sheet) holds one row per item with its stills
 and tables.
 
-## Talk is not walked
+## Talking to a person
 
 A walk never hears a place's people to judge their lines. Each dialogue shape (a greeting, a topic, a pool, a
 speaks-first opening, a service) is proven in the game once; every person's talk is then reviewed off the game, as
 talk-write's loop says: what the built plugin deals each person, read against who they are, where they stand and
 what the player knows, by readers and by `talk_check --place` and questcheck's vanilla-talk check.
+
+What a walk does check in dialogue (a topic offered, a sale or a barter, a service, a quest's line) it checks on the
+whole topic list, never on one still: the game shows only three or four topics either side of the selection, so a
+still with the list's top or bottom cut off says nothing of what is there. With the person under the crosshair, his
+AI on where his routine has him, `tools/ingame/hand.sh topics <label>` is the one act: it opens the dialogue (E),
+pushes the selection to the top (the list never wraps, so W held past the top leaves it there), takes a still, steps
+down one topic at a time with a still at each, pushes to the bottom for a last still, and closes the dialogue (Tab,
+twice where a subtitle shows). The walker reads the stills in order and writes every topic, top to bottom, with
+`python -m tools.ingame.topics fill <record> "<topic>" ...`; a list longer than the steps taken is read again with
+`--steps` raised until the last step's still matches the bottom one. A topic, a sale or a barter is called absent only
+from that record: `faults add` refuses such a row without `--topics <record>`, whose top and bottom stills and
+written topics it reads.
 
 ## Faults back to the place
 
