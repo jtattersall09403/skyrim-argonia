@@ -56,6 +56,7 @@ BASE = PLUGIN / "placed/ecology"
 OUT = PLUGIN / "ecology"
 PATCHES = REPO / "newworld/sources/ecology_patches.jsonl"
 SHARDS = ("", "critters", "harvest", "landing")     # the folders of cy*.jsonl rows, relative to the ecology folder
+BODY = 100.0      # a creature this far under the ground at its x, y is inside it
 OPS = ("swap", "remove", "replace", "landing", "approach", "swarm", "relabel", "unhide", "thicken")
 
 
@@ -355,6 +356,8 @@ def check(base: Path | None = None, out: Path | None = None, patches: Path | Non
             fids.add(o["fid"])
             if "actor" in o and o["actor"] not in names:
                 faults.append(f"{o['id']}: actor {o['actor']} not in actors.json")
+            if ground and "actor" in o and "z" in o and o["z"] < float(ground(o["x"], o["y"])) - BODY:
+                faults.append(f"{o['id']}: {o.get('kind')} at z {o['z']:.0f}, more than a body under the ground there")
     for g in sorted((out / "landing").glob("cy*.jsonl")) if not (base / "landing").exists() else []:
         for ln in g.read_text().splitlines():
             if ln:

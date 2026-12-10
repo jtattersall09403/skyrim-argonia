@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from tools.newworld.ecology import grass as G, place as P
+from tools.newworld.ecology import grass as G, place as P, thicken as T
 
 UNHIDE_M = 250.0         # how far an animal may move to open ground: a few cells, within its own region
 HIDDEN_MAX = 0.5         # a region's small kind fails when more than this share of it stands in grass taller than it
@@ -102,6 +102,7 @@ def unhide(shards: dict, actors: dict, out: Path, log=print) -> Counter:
                 v, wx, wy = got_v
                 allow = (np.hypot(wx - o["x"], wy - o["y"]) <= reach) & open_to(v, u)
                 got = P.spot(v, r, 1, o["band"], False, rng, *c, kind=o["kind"], size=r["size_class"], rec="", allow=allow)
+                got = [g for g in got if g["z"] >= T.ground()(g["x"], g["y"]) - T.BODY]   # off its sample's level
                 if got:
                     home = c
                     break

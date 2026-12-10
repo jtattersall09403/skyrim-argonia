@@ -169,3 +169,18 @@ def test_a_swarm_grows_each_spot_within_the_leash_and_keeps_the_base():
     for o in got[2:]:
         d = ((o["x"] - 2000) ** 2 + (o["y"] - 2000) ** 2) ** 0.5 / 70
         assert 3 <= d <= 14.01 and o["why"] == "swarm" and o["spot"] == first["id"] and o["spot_why"] == "still"
+
+
+def test_a_creature_more_than_a_body_under_the_ground_fails_the_check(tmp_path):
+    """2026-12-10: a thickened meganeura stood at z 60 where the ground was 281 (a point off its sample's level)."""
+    b = _base(tmp_path)
+    rows = [json.loads(ln) for ln in (b / "cy+000.jsonl").read_text().splitlines()]
+    for r in rows:
+        r.update(y=0.0, z=0.0)
+    (b / "cy+000.jsonl").write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
+    pat = tmp_path / "p.jsonl"
+    pat.write_text("")
+    out = tmp_path / "out"
+    E.apply(b, out, pat, log=lambda *_: None)
+    assert E.check(b, out, pat, log=lambda *_: None, ground=lambda x, y: 50.0) == 0
+    assert E.check(b, out, pat, log=lambda *_: None, ground=lambda x, y: 250.0) == 1

@@ -55,6 +55,18 @@ def target(habitat: str | None, skyrim: dict) -> float:
     return skyrim.get(k, 0.0) * ratio
 
 
+BODY = 100.0      # a creature this far under the ground at its x, y is inside it (the patch check's)
+_GROUND = []
+
+
+def ground():
+    """The world's ground height at (x, y), read once (patch.world_ground)."""
+    if not _GROUND:
+        from tools.newworld.ecology.patch import world_ground
+        _GROUND.append(world_ground())
+    return _GROUND[0]
+
+
 def seen(v, r: dict, ok):
     """Where a group may stand: within `ok`, on its kind's open ground first (seen.py: a small kind out of grass taller
     than itself)."""
@@ -124,6 +136,7 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, removed: l
         n = min(int(lo + round((hi - lo) * rng.beta(2, 2))), P.CAP[band] - calm[c], max(1, most))
         got = P.spot(v, r, max(1, n), band, False, rng, *c, kind=r["kind"], size=r["size_class"],
                      rec=P.pick_record(recs_for(r["kind"], c), band, rng), allow=seen(v, r, ok))
+        got = [p for p in got if p["z"] >= ground()(p["x"], p["y"]) - BODY]   # a point off its sample's level
         for k, p in enumerate(got):
             ident = f"thicken/{_frame.source_key(*c)}/{p['kind']}/{k}"
             line = A._actor_line(p, band, reg, v.cls(), c, ident, actors, foe, tough, given)
