@@ -788,7 +788,7 @@ scenes:
       own: "My hides smell of hide again, not of moss. Lieshu's racks stand down on the bank now. The traders pay me full price for a clean hide."
     - person: helstrom.2XGAS6151RPSP9V039WAPCAVWE
       won: false
-      told: "Lieshu lost her hearing against Ruzeel-Ai. She had to move her drying racks down to the bank. Her herbs dry slowly there, so the herb stall has fewer to sell."
+      told: "Lieshu lost her case against Ruzeel-Ai at the elders' sitting. She had to move her drying racks down to the bank. Her herbs dry slowly there, so the herb stall has fewer to sell."
       own: Half of what I gather rots on the bank before it dries. Ruzeel-Ai has her clean hides. Wujeel's shelves are going bare.
 - id: hearing-balm
   heard: '6cd800598428'
@@ -817,11 +817,11 @@ scenes:
     parties:
     - person: helstrom.P47W625FPEBNNT468NCZNW8Q41
       won: true
-      told: Ajum-Teel won the balm hearing. He still sells at his own price. He sells a cure for the swamp's fevers now as well.
+      told: Ajum-Teel won the quarrel over balm before the elders. He still sells at his own price. He sells a cure for the swamp's fevers now as well.
       own: "Hixee-Ra left the choice to the buyers. The raft crews chose my balm. Wujeel can sell his salve as he likes. You will find my fever cure on the stall at a fair price."
     - person: helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
       won: false
-      told: Wujeel lost the balm hearing to Ajum-Teel. The raft crews buy the cheaper balm, so Wujeel makes less of his salve.
+      told: Wujeel lost the quarrel over balm to Ajum-Teel before the elders. The raft crews buy the cheaper balm, so Wujeel makes less of his salve.
       own: "Hixee-Ra says the buyer must choose. But a raft crew chooses by the coin in its purse. I make less salve now, because few will pay for good work."
 - id: hearing-offerings
   heard: 'b9a37d767e2b'

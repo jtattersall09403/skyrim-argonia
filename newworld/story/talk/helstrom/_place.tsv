@@ -23,7 +23,7 @@ talk.name:helstrom.2XC26VFV49CVC6MMG24SW81Z5N	Before work and after dark, try Ta
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu gathers herbs and roots in the swamp for Wujeel's stall.	!stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Most of the day she is at Wujeel's House, apart from one hour around the middle of the morning when she is out.	!stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	In the late evening she leaves again and stays away past midnight.	!stage:ARG_SC_Helstrom_HearingRacks:20
-talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu lost her hearing against Ruzeel-Ai. She had to move her drying racks down to the bank. Her herbs dry slowly there, so the herb stall has fewer to sell.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu lost her case against Ruzeel-Ai at the elders' sitting. She had to move her drying racks down to the bank. Her herbs dry slowly there, so the herb stall has fewer to sell.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu gathers herbs and roots in the swamp for Wujeel's stall.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Most of the day she is at Wujeel's House, apart from one hour around the middle of the morning when she is out.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	In the late evening she leaves again and stays away past midnight.	stage:ARG_SC_Helstrom_HearingRacks:20
@@ -94,7 +94,7 @@ talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	After that she is at Poles-Upriver
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Wujeel, the sap-seller, lives at Wujeel's House. He sells sap and herbs there and teaches alchemy.	!stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	His shop opens at eight. At noon he shuts it for the Xanmeer, then trades again from two to eight in the evening.	!stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	He works at his alchemy table out in the open before eight in the morning and for an hour after he shuts the shop. The table stands south-east of the South Gate. From ten until midnight he is at the Boatmen's Lodge.	!stage:ARG_SC_Helstrom_HearingBalm:20
-talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Wujeel lost the balm hearing to Ajum-Teel. The raft crews buy the cheaper balm, so Wujeel makes less of his salve.	stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Wujeel lost the quarrel over balm to Ajum-Teel before the elders. The raft crews buy the cheaper balm, so Wujeel makes less of his salve.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Wujeel, the sap-seller, lives at Wujeel's House. He sells sap and herbs there and teaches alchemy.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	His shop opens at eight. At noon he shuts it for the Xanmeer, then trades again from two to eight in the evening.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	He works at his alchemy table out in the open before eight in the morning and for an hour after he shuts the shop. The table stands south-east of the South Gate. From ten until midnight he is at the Boatmen's Lodge.	stage:ARG_SC_Helstrom_HearingBalm:20
@@ -183,7 +183,7 @@ talk.name:helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD	For the rest of the day she is out
 talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	Ajum-Teel is the apothecary at the Balm House. He boils scale balm and fleshfly emollient and sells both in his shop.	!stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	He shuts the shop around midday to go to the Xanmeer, then opens it again until evening.	!stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	After the shop is shut he stops an hour in the sap-seller's yard. He sleeps in Ajum-Teel's House.	!stage:ARG_SC_Helstrom_HearingBalm:20
-talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	Ajum-Teel won the balm hearing. He still sells at his own price. He sells a cure for the swamp's fevers now as well.	stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	Ajum-Teel won the quarrel over balm before the elders. He still sells at his own price. He sells a cure for the swamp's fevers now as well.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	Ajum-Teel is the apothecary at the Balm House. He boils scale balm and fleshfly emollient and sells both in his shop.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	He shuts the shop around midday to go to the Xanmeer, then opens it again until evening.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	After the shop is shut he stops an hour in the sap-seller's yard. He sleeps in Ajum-Teel's House.	stage:ARG_SC_Helstrom_HearingBalm:20
