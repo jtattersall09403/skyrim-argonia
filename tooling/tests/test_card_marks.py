@@ -102,7 +102,8 @@ def test_a_cure_names_its_guard_and_its_skill_and_a_red_always_a_skill_changed_w
     (r / ".claude/skills/place-doors").mkdir(parents=True)
     (r / ".claude/skills/place-doors/SKILL.md").write_text("a line\n")
     sh(r, f"git add -A && {G} commit -q --amend -m 'red' -m 'Cures: red-abc123' -m 'Guard: tools/x.py x, test_x' "
-          "-m 'Skill: .claude/skills/place-doors/SKILL.md: a raised door takes its mesh link'")
+          "-m 'Skill: .claude/skills/place-doors/SKILL.md: a raised door takes its mesh link' "
+          "-m 'Caused-by: no skill step - the skill is new'")
     assert CM.check("origin/main", r) == []
 
 
@@ -129,7 +130,8 @@ def test_a_named_skill_is_changed_in_the_commit_its_changed_lines_read_as_recipe
     sh(r, "git push -q origin lane/x:main && git fetch -q origin")
     (r / ".claude/skills/s/SKILL.md").write_text("# S\n\nA door stands in its frame. Fixed 2026-12-08 for F039 (#118).\n")
     sh(r, f"git add -A && {G} commit -qm 'door' -m 'Cures: fault:helstrom:F039' -m 'Guard: none - x' "
-          "-m 'Skill: .claude/skills/s/SKILL.md - read whole and rewritten so the recipe prevents this: a raised door keeps its frame'")
+          "-m 'Skill: .claude/skills/s/SKILL.md - read whole and rewritten so the recipe prevents this: a raised door keeps its frame' "
+          "-m 'Caused-by: .claude/skills/s/SKILL.md - \"A door stands in its frame.\"'")
     bad = CM.check("origin/main", r)
     assert any("a date" in b for b in bad) and any("a fault id" in b for b in bad) and any("issue number" in b for b in bad)
     (r / ".claude/skills/s/SKILL.md").write_text("# S\n\nA door stands in its frame; a raised door takes its frame with it.\n")
@@ -178,3 +180,29 @@ def test_a_skill_line_naming_a_skill_that_does_not_exist_is_refused(tmp_path):
           "-m 'Skill: .claude/skills/place-routines/SKILL.md - read whole and rewritten so the recipe prevents this: y'")
     bad = CM.check("origin/main", r)
     assert any("names a skill that does not exist" in b for b in bad), bad
+
+
+def test_a_cure_says_which_step_of_its_skill_caused_the_fault_and_rewrites_it_there(tmp_path):
+    """Owner, chat, 2026-12-11: "We must do this every time we find one of our skills causing a fault": the step that
+    produced the fault is named and rewritten where it stands, never only new recipe added beside it."""
+    r = repo(tmp_path)
+    (r / ".claude/skills/s").mkdir(parents=True)
+    (r / ".claude/skills/s/SKILL.md").write_text("# S\n\n## Fires\n\nA camp fire goes by every hall.\n")
+    sh(r, f"git add -A && {G} commit -qm skill")
+    sh(r, "git push -q origin lane/x:main && git fetch -q origin")
+    sk = "-m 'Skill: .claude/skills/s/SKILL.md - read whole and rewritten so the recipe prevents this: fires go outdoors'"
+    (r / ".claude/skills/s/SKILL.md").write_text("# S\n\n## Fires\n\nA camp fire goes by every hall.\n\nA hold has no camp fire.\n")
+    sh(r, f"git add -A && {G} commit -qm fire -m 'Cures: fault:helstrom:F039' -m 'Guard: none - x' {sk}")
+    assert any("Caused-by" in b for b in CM.check("origin/main", r))                  # no step named
+    sh(r, f"{G} commit -q --amend -m fire -m 'Cures: fault:helstrom:F039' -m 'Guard: none - x' {sk} "
+          "-m 'Caused-by: .claude/skills/s/SKILL.md - \"A camp fire goes by every hall.\"'")
+    assert any("only gains lines" in b for b in CM.check("origin/main", r))           # additions only
+    (r / ".claude/skills/s/SKILL.md").write_text("# S\n\n## Fires\n\nA camp fire goes by an outdoor hall, never in a hold.\n")
+    sh(r, f"git add -A && {G} commit -q --amend --no-edit")
+    assert CM.check("origin/main", r) == []                                           # the step rewritten where it stands
+    sh(r, f"{G} commit -q --amend -m fire -m 'Cures: fault:helstrom:F039' -m 'Guard: none - x' {sk} "
+          "-m 'Caused-by: .claude/skills/s/SKILL.md - \"A fire goes in the hold.\"'")
+    assert any("is not in" in b for b in CM.check("origin/main", r))                  # a step the skill never said
+    sh(r, f"{G} commit -q --amend -m fire -m 'Cures: fault:helstrom:F039' -m 'Guard: none - x' {sk} "
+          "-m 'Caused-by: .claude/skills/s/SKILL.md - ## Fires'")
+    assert CM.check("origin/main", r) == []                                           # by its heading

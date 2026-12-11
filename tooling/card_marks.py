@@ -42,7 +42,7 @@ def cure_commits(base: str, cwd: Path) -> list[dict]:
         cards = [c for m in re.finditer(r"^\s*Cures:\s*(.+)$", body, re.M) for c in CARD.findall(m.group(1))]
         if cards:
             rows.append({"sha": sha, "cards": cards, "guard": get("Guard"), "skill": get("Skill"), "came_from": get("Came-from"),
-                         "trials": get("Trials")})
+                         "trials": get("Trials"), "caused_by": get("Caused-by")})
     return rows
 
 
@@ -109,10 +109,41 @@ def guard_faults(base: str, cwd: Path) -> list[str]:
             elif path not in files:
                 bad.append(f"{short}: its Skill: {path} is not changed in that commit (read it whole and rewrite its recipe)")
             else:
-                added = [ln[1:] for ln in _git("show", "--format=", "-U0", r["sha"], "--", path, cwd=cwd).splitlines()
-                         if ln.startswith("+") and not ln.startswith("+++")]
+                diff = _git("show", "--format=", "-U0", r["sha"], "--", path, cwd=cwd).splitlines()
+                added = [ln[1:] for ln in diff if ln.startswith("+") and not ln.startswith("+++")]
+                removed = [ln[1:] for ln in diff if ln.startswith("-") and not ln.startswith("---")]
                 bad += [f"{short}: {path} reads as history, not a clean recipe: {h}" for h in skill_lint(added)]
+                bad += caused_by_faults(short, r.get("caused_by"), path, removed,
+                                        _git("show", f"{r['sha']}^:{path}", cwd=cwd))
     return bad
+
+
+def caused_by_faults(short: str, cb: str | None, skill: str, removed: list[str], before: str) -> list[str]:
+    """A cure that teaches a skill says which step of it produced the fault, and rewrites that step: changed or
+    removed text, never only new lines beside it (owner, chat, 2026-12-11: "We must do this every time we find one of
+    our skills causing a fault")."""
+    form = (f"add `Caused-by: {skill} - <the step that produced the fault, quoted or by its heading>` or "
+            "`Caused-by: no skill step - <why>`")
+    if not cb:
+        return [f"{short}: {form}"]
+    if re.match(r"no skill step\s+[-\u2013\u2014]\s+\S", cb, re.I):
+        return []
+    path, _, step = cb.partition(" - ")
+    path, step = path.strip(), step.strip()
+    if not step:
+        return [f"{short}: {form}"]
+    if path != skill:
+        return [f"{short}: its Caused-by: names {path}, its Skill: {skill}; the step that caused the fault is rewritten "
+                "in the skill the commit changes"]
+    if not removed:
+        return [f"{short}: {skill} only gains lines; rewrite the step that produced the fault ({step[:80]}) where it "
+                "stands, changing or removing its text, not only adding new recipe beside it"]
+    quoted = [q for q in re.findall(r"[\"`\u201c](.{6,}?)[\"`\u201d]", step)] or [step.lstrip("#").strip()]
+    flat = lambda t: " ".join(t.split()).lower()   # noqa: E731
+    if not any(flat(q) in flat(before) for q in quoted):
+        return [f"{short}: its Caused-by: step ({step[:80]}) is not in {skill} before the commit; quote its words or "
+                "its heading as they stood"]
+    return []
 
 
 def _git(*a: str, cwd: Path = ROOT) -> str:
@@ -249,7 +280,8 @@ def ledger_rows(base: str, cwd: Path = ROOT) -> list[str]:
             lines = skill_lines(c["sha"], sk.split()[0].rstrip(":,"), cwd) if sk and not sk.lower().startswith("none") else None
             rows.append({"id": f"cure-{card}-{c['sha'][:9]}", "kind": "cure", "state": "cure", "skill_lines": lines,
                          "key": f"cure: {card} {c['sha'][:9]}", "card": card, "cure": c["sha"][:9],
-                         "guard": c["guard"], "skill": c["skill"], "came_from": c["came_from"], "at": at})
+                         "guard": c["guard"], "skill": c["skill"], "caused_by": c.get("caused_by"),
+                         "came_from": c["came_from"], "at": at})
             done.append(card)
     if done:
         f.parent.mkdir(parents=True, exist_ok=True)

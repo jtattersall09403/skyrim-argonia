@@ -111,6 +111,8 @@ def cure_rows(since: float, path: Path = LESSONS) -> list[dict]:
         if r.get("kind") != "cure" or r.get("accepted"):
             continue
         none = [k for k in ("guard", "skill") if str(r.get(k) or "none").strip().lower().startswith("none")]
+        if "caused_by" in r and not r["caused_by"] and not str(r.get("skill") or "none").lower().startswith("none"):
+            none.append("caused_by")   # a skill taught with no step of it named as the fault's cause
         if none:
             out.append({**r, "none": none})
     return out

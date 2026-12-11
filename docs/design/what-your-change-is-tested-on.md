@@ -192,7 +192,7 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 
 - A change to a place's doors, units, land or people rows lands only after `tooling/check_my_place.sh <place>` has passed on exactly those files (it stamps them; `make land` reads the stamp).
 
-- A commit that cures a card (`Cures: <card>`) carries `Guard: ...` and `Skill: <skill file> - read whole and rewritten so the recipe prevents this: <what a follower now does differently>` lines (or `none - <why>`; never `Skill: none` for a red of the shared test, whose `Skill:` file is changed in the same commit); `make land` refuses one without.
+- A commit that cures a card (`Cures: <card>`) carries `Guard: ...` and `Skill: <skill file> - read whole and rewritten so the recipe prevents this: <what a follower now does differently>` lines (or `none - <why>`; never `Skill: none` for a red of the shared test, whose `Skill:` file is changed in the same commit); a commit whose `Skill:` names a file also carries `Caused-by: <that skill file> - <the step that produced the fault, its words quoted or its heading>` (or `Caused-by: no skill step - <why>`), and that file's diff changes or removes text, so the step that caused the fault is rewritten where it stands, never only added to; `make land` refuses one without.
 
 ## The world's creatures
 
