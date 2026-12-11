@@ -105,15 +105,29 @@ def talkers(place: str, places: Path = PLACES, talk: Path = TALK) -> tuple[list[
     return keep, left
 
 
-def fault_stands(place: str, fid: str, places: Path = PLACES) -> list[str]:
+_RETAKES: dict = {}
+
+
+def _retakes(place: str, places: Path) -> list[str]:
+    """A place's retake lines once per listing, from the ledger as it stands: the listing measures no stand (each stand
+    is judged when its row is added, judged or begun, `begin` below), so it never loads a place's game files
+    (2026-12-10: every fault card judged every stand of its place twice, loading each place's checks, and the listing
+    grew past 12 GB on a 15 GB machine)."""
     from tools.ingame import faults as F
-    return [ln for ln in F.retakes(place, places) if re.search(rf"retake-{re.escape(place)}-{fid}(-[b-z])? ", ln)]
+    p = places / place / "walk-faults.jsonl"
+    key = (str(places), place, p.stat().st_mtime_ns if p.exists() else 0)
+    if key not in _RETAKES:
+        _RETAKES[key] = F.retakes(place, places, judge=False)
+    return _RETAKES[key]
+
+
+def fault_stands(place: str, fid: str, places: Path = PLACES) -> list[str]:
+    return [ln for ln in _retakes(place, places) if re.search(rf"retake-{re.escape(place)}-{fid}(-[b-z])? ", ln)]
 
 
 def walk_index(place: str, fid: str, places: Path = PLACES) -> int:
     """Where a row's first stand falls in its place's walking order (the fault ledger's retakes)."""
-    from tools.ingame import faults as F
-    lines = F.retakes(place, places)
+    lines = _retakes(place, places)
     return next((n for n, ln in enumerate(lines) if re.search(rf"retake-{re.escape(place)}-{fid}(-[b-z])? ", ln)), len(lines))
 
 
@@ -338,6 +352,10 @@ def begin(card: str, stage: int | None = None) -> dict:
                          (x.get("place"), x.get("quest")) == (s.get("place"), s.get("quest")) for x in rec["steps"])
     R.mark(rec, s, "in hand")
     poke(f"in hand {card}")   # the board shows the card in hand at once
+    m = re.fullmatch(r"fault:([\w-]+):(F\d+)", card)
+    if m:   # the card's own stands judged now, its place's checks loaded once for it (never in the listing)
+        from tools.ingame import faults as F
+        F._say_bad(m.group(1), F.check_stands(m.group(1), m.group(2)))
     if first_here or s.get("stage") is not None:   # a save at each place arrival and each quest stage boundary
         name = f"{rec['session']}_{s['n']:03d}".replace("-", "_")
         try:

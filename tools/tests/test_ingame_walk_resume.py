@@ -25,7 +25,15 @@ def world(tmp_path, monkeypatch):
         STILLS = tmp_path / "stills"
 
         @staticmethod
-        def read(place):
+        def check_stands(place, fid=None, places=None):
+            return []
+
+        @staticmethod
+        def _say_bad(place, bad):
+            pass
+
+        @staticmethod
+        def read(place, places=None):
             return [{"id": k, "state": "cured", "log": [{"state": "cured"}] + v} for k, v in json.loads(led.read_text()).items()]
 
         @staticmethod

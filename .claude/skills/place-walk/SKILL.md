@@ -186,8 +186,9 @@ from the thing in front of it and devises its own checks.
 A fault seen only from a stand no player reaches is no fault: the row is closed `not-a-fault` with the stand's
 measurement. Three tools back the walker's doubt, never in its place: `walklist seen|reopen` refuses a still whose
 stand is on none of a room's floor; `python3 -m tools.ingame.stand_check <place> [<row>]` measures each stand of a row
-against the place's walking mesh and the pieces round it, and `faults retakes` prints a failing stand as "stand not a
-player's" for the walker to find a real one (`look <place> stand --for <thing>`, then `faults more`); `python3 -m
+against the place's walking mesh and the pieces round it (a card's stands are measured at its `walklist begin` and when
+its row is added or judged; the session's list only reads those marks, in seconds), and `faults retakes` prints a
+failing stand as "stand not a player's" for the walker to find a real one (`look <place> stand --for <thing>`, then `faults more`); `python3 -m
 tools.ingame.walklist papyrus` reads the tail of the game's script log for a backlog.
 
 While it checks one card, the walker reads the whole frame, not only the card's subject. A plain fault in view that

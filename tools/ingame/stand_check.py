@@ -34,6 +34,7 @@ RAY = 1200.0           # a ray that meets nothing this far is open
 HEIGHTS = (10.0, 40.0, 90.0)
 STEP_DEG = 10
 _CTX: dict = {}
+_SHARED: dict = {}     # check.load's place-independent reads (the plugin's dump, its navmeshes), read once a run
 
 
 def _body() -> float:
@@ -49,14 +50,16 @@ def context(place: str) -> dict:
             main = Path(subprocess.run(["git", "-C", str(REPO), "rev-parse", "--path-format=absolute", "--git-common-dir"],
                                        capture_output=True, text=True).stdout.strip() or REPO / ".git").parent
             out = main / "out" / "places"
-        ctx = C.load(place, out)
+        # the place's plan and walking mesh, the plugin's dump and navmeshes read once and shared between places; only
+        # what a stand is judged by is kept (the stock's records and the rest are let go)
+        ctx = C.load(place, out, _SHARED)
         comp = C.components(ctx["navs"], C.door_pairs(ctx))
         sizes: dict = {}
         for c in comp.values():
             sizes[c] = sizes.get(c, 0) + 1
-        ctx["_stand"] = {"comp": comp, "main": max(sizes, key=sizes.get) if sizes else None,
-                         "pieces": _pieces(place, ctx)}
-        _CTX[place] = ctx
+        _CTX[place] = {"plan": ctx["plan"], "navs": ctx["navs"],
+                       "_stand": {"comp": comp, "main": max(sizes, key=sizes.get) if sizes else None,
+                                  "pieces": _pieces(place, ctx)}}
     return _CTX[place]
 
 

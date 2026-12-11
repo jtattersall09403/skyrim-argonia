@@ -252,3 +252,31 @@ def test_a_walks_heavy_steps_take_the_top_class_unless_the_caller_set_one(monkey
     monkeypatch.setenv("ARGONIA_HEAVY_PRIORITY", "3")
     W.main(["list"])
     assert os.environ["ARGONIA_HEAVY_PRIORITY"] == "3"
+
+
+def test_listing_every_fault_card_of_the_real_ledgers_measures_no_stand_in_seconds(monkeypatch):
+    """2026-12-10: every fault card judged every stand of its place twice, each judgement loading the place's game
+    files; the listing grew past 12 GB on a 15 GB machine and never finished. The listing reads the stands' marks as
+    the ledgers hold them: no stand is judged, every card of every real ledger listed in seconds."""
+    import time
+    import tracemalloc
+    from tools.ingame import faults as F, stand_check as SC
+    from tools.ingame import walklist as W
+    monkeypatch.setattr(SC, "judge", lambda *a, **k: (_ for _ in ()).throw(AssertionError("a stand judged")))
+    W._RETAKES.clear()
+    cards = [(p.parent.name, r["id"]) for p in sorted(F.PLACES.glob("*/walk-faults.jsonl"))
+             for r in F.read(p.parent.name) if r["state"] in F.RETAKEN]
+    tracemalloc.start()
+    t = time.time()
+    for place, fid in cards:
+        W.fault_card(place, fid)
+    secs, peak = time.time() - t, tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    assert cards and secs < 20 and peak < 300 * 2 ** 20, (len(cards), secs, peak)
+
+
+def test_begin_judges_the_cards_own_stands(monkeypatch):
+    from pathlib import Path
+    s = (Path(__file__).resolve().parents[2] / "tools/ingame/walklist.py").read_text()
+    i = s.index("def begin(")
+    assert "F.check_stands(m.group(1), m.group(2))" in s[i:i + 4000]

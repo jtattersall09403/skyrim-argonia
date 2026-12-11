@@ -1331,10 +1331,13 @@ def retake_stands(place: str, places: Path = PLACES) -> list[dict]:
     return out
 
 
-def retakes(place: str, places: Path = PLACES) -> list[str]:
-    """The stands as hand.sh calls, the list a walking agent starts from: it makes each move by hand and looks at each still before the next."""
+def retakes(place: str, places: Path = PLACES, judge: bool = True) -> list[str]:
+    """The stands as hand.sh calls, the list a walking agent starts from: it makes each move by hand and looks at each still before the next.
+    judge=False reads the stands' marks as the ledger holds them (each written when its row was added, judged, moved or
+    begun) and measures nothing: what a listing of every card uses, in seconds."""
     lines = []
-    check_stands(place, places=places)
+    if judge:
+        check_stands(place, places=places)
     marks = {r["id"]: (r.get("stand_check") or {}).get("stands") or {} for r in read(place, places)}
     for st in retake_stands(place, places):
         m = marks.get(st["row"].split("-")[0], {}).get(st["label"].rsplit(f"{place}-", 1)[-1]) or {}
