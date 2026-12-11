@@ -490,8 +490,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   the journal's completed list (Block Test is there; Stats count 2). Directions are Morrowind's: a route by real
   landmarks taken from the world (follow the shore, swim to the island, take the path north, on your left a ...),
   varied by person and context; no paces anywhere, and a compass point only as a broad brushstroke, alone only for
-  something close (2026-12-06). "My friend" at most once or twice a person, and friendly address only where the
-  person's standing with the player warrants it. The backstab is Dark Souls': stand behind someone, locked on or not,
+  something close (2026-12-06). Address words are said only in greetings (2026-12-11, below). The backstab is Dark Souls': stand behind someone, locked on or not,
   and a normal attack does Rim Parry's backstab and execution. Our own music plays, and the main menu plays the Black
   Marsh Overture (2026-12-02). Walk checks: ticked checks stay where they are as the record; add the fewest checks
   that prove the change; the owner reports problems in the session.
@@ -1966,3 +1965,26 @@ The owner, in session.
 - **An explanation carries every step; a debt is bought, never days** (owner, chat, 2026-12-11): "\"fix a number of days\" is nonsensical, it doesn't actually explain it"; "too condensed, once again. And the concept of \"buying days\" makes no sense - you can buy debt though." His wording of the Owing and of a bought debt is the approved explanation in story/lore/topics/labour-and-bondage.md §7; a line explaining either carries every step (owner-bar, "An Owing is a sentence of days"); the explain-back test of text-review checks it.
 - **Comma and "and", length rules and the Owing's wording** (owner, chat, 2026-12-11): comma and "and": "it should definitely never be used more than once across a person's whole set of dialogue lines. And it shouldn't be used at all for most people." Length: "Fix the rules that push sentences short, whilst keeping the spirit ... get rid of the 12 word median restriction; longer than 150 characters is fine for a sentence ... we can split sentences across multiple display sequences". "Days of labour": "I do quite like the 'days of labour' phrase ... it will feel weird if *everyone* uses it all the time." Days "on" a thing: "I don't like the construction of the days being figuratively 'on' something like a roof or 'the nets'." The Owing's job: "it's of the wronged party's choosing." Each is one rule in story/design/owner-bar.md (B42, the length bullet, "An Owing is a sentence of days", B75).
 - **Dialogue is iterated with the owner on its own branch** (owner, chat, 2026-12-11): "we are doing this outside of the game work by the way, separate this as a different branch of work, don't let it block the game work - you and I will iterate the dialogue separately then put it in later". The rule: the work lives on branch `dialogue-iteration` (worktree ~/wt/dialogue-iteration), never landed on main until he says; main's lines go to the play machine as they stand.
+
+## 2026-12-11: how people speak: contractions, literal words, terms in full, address in greetings, answers to the prompt (chat)
+
+- "I want contractions! We shouldn't have a rule against that. Almost everyone should use contractions, except in very
+  formal settings or for particularly highbrow characters like daedra or gods." Almost everyone speaks with
+  contractions. A speaker who uses full forms is marked `register: formal` on their cast row. Such a speaker is a
+  daedra, a god, a highbrow person, or anyone in a very formal setting. A person with no contraction in their whole set
+  who is not marked formal is a warning in the linter.
+- "Let's have a rule that everybody should use literal meanings for everything (could make an exception for a very
+  small number of special characters in the province who are deliberately authored to talk in odd figures of speech
+  or something). But most people should use literal meanings, like the Morrowind models. So he doesn't 'take' names,
+  he writes them on something." Every speaker says the literal thing. The few people authored to speak in figures
+  are marked so in their record. A reader is asked which words of a line are not meant literally.
+- "The reader also will never know what 'the roll' is by itself, it should be 'work roll' or explained more fully."
+  A term a newcomer cannot know is said in full, or explained, where it first comes up in that person's talk.
+- "addresses like 'outlander' or any others should only be in the greeting, not in each topic". Address words such as
+  outlander, stranger, friend and traveller are said only in a greeting, never in a topic's answer. This replaces the
+  earlier rule of 2026-11-08 that allowed "my friend" once or twice a person.
+- "Fails overuse of 'nobody' rule again." The word "nobody" (and "no one") is counted per person and per place, in the
+  same way as a comma followed by "and".
+- "Your judgment of these doesn't seem to have taken into account what the declared on-screen topic is that the player
+  will select before hearing these responses." An answer answers the topic the player picked on screen. Every writer,
+  reader and judge is given that prompt, and judges the whole answer against it.
