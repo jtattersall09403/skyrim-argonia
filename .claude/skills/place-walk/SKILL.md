@@ -102,6 +102,31 @@ no brief but the kind of place; its findings, with their film times, go to the o
 never new cards by themselves, and onto the later list where no card holds them and no player is stopped. A session left uncut (a crash, a stop cut off) is
 cut by the next `walkfilm start --session`. Nothing about the films is left for the walker to remember.
 
+### A film the owner can follow
+
+The walker films for a viewer who knows nothing of the project, and applies these rules while filming:
+- Every console move, `coc`, `setpos`, a wait, a weather or hour change and every fix for a camera stuck in a wall
+  is wrapped in `walkfilm cut-out start "<why>"` and `cut-out end`. A cut-out never covers a fault. The cut-out
+  ends only when the view is settled: the cell loaded, true first person (`hand.sh first`), no console text, pointer,
+  menu or message box on screen.
+- Each card or shot opens on a settled, framed view of its own place, taken from a few paces off. Then comes the
+  approach on foot, at a walk and at eye height. The act comes last.
+- After every move the walker reads the still. A frame pressed on a trunk, post, wall or door leaf, or taken at
+  plank or ankle height, is stepped back from and framed again inside a cut-out, before anything the film keeps.
+- A door is filmed from a few paces back with its frame in view, then through it. The lens is never on the leaf.
+- Every kept second has a caption saying what is being looked at. A note is written at each new view, and a
+  caption names only what the frame shows.
+- Distances in notes and captions are written as `python3 -m tools.game_units <units>` prints them: units with
+  their metres beside them.
+- The free camera is never used. A wide or high view is reached on foot, or by a console move to a spot a player
+  can stand on, and taken in first person.
+- `walk_ready.sh --new-game` already turns god mode on, so the walker never types `tgm` after it: a second `tgm`
+  turns it off.
+- A showcase for the owner (`walkfilm start <id> --showcase`, 1080p at 30 fps) follows the same rules. Its shot list
+  gives each shot's place, hour and weather (set by console inside a cut-out), and each caption sits beside the line
+  of the place record it comes from. A wrongly hung sign, a known fault or a fight is never framed. An `inspector`
+  with no brief reads the cut, and the walker recuts by its list.
+
 The talk cards leave out every person who is always hostile: they need no dialogue and no check. One hostile by
 default who turns friendly on joining a faction is talked to in the friendly state only, joined first.
 
