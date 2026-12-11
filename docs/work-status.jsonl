@@ -425,3 +425,10 @@
 {"item": "ask:walk-film-narration:landed", "state": "done", "evidence": "fb7385c06: Showcase film: eye-check of the planned cut, fit verdict in film.json, menus named by the hand plugin, menu pointer park", "at": "2026-12-11T19:18:24Z"}
 {"item": "ask:spike-ox-renamed:seen", "state": "done", "evidence": "owner, chat, 2026-12-11: 'no need to walk this'", "at": "2026-12-11T19:59:50Z"}
 {"item": "ask:spike-ox-renamed:landed", "state": "done", "evidence": "77745b86c: Face bake keeps only people: actors whose race lacks FaceGen Head are left out; the shared test makes the bake's copy dr", "at": "2026-12-11T20:22:37Z"}
+{"item": "ask:walk-film-narration:deployed", "state": "done", "evidence": "the play machine updated with main at 3ba7fa2ee", "at": "2026-12-11T21:39:46Z"}
+{"item": "ask:market-cave-light-and-wares:deployed", "state": "done", "evidence": "the play machine updated with main at 3ba7fa2ee", "at": "2026-12-11T21:39:46Z"}
+{"item": "ask:dialogue-every-line-reviewed:deployed", "state": "done", "evidence": "the play machine updated with main at 3ba7fa2ee", "at": "2026-12-11T21:39:46Z"}
+{"item": "ask:spike-ox-renamed:deployed", "state": "done", "evidence": "the play machine updated with main at 3ba7fa2ee", "at": "2026-12-11T21:39:46Z"}
+{"item": "ask:barge-hold-cook-fire:deployed", "state": "done", "evidence": "the play machine updated with main at 3ba7fa2ee", "at": "2026-12-11T21:39:47Z"}
+{"item": "ask:barter-preview-model:deployed", "state": "done", "evidence": "the play machine updated with main at 3ba7fa2ee", "at": "2026-12-11T21:39:47Z"}
+{"item": "ask:owing-table-and-numbers:deployed", "state": "done", "evidence": "the play machine updated with main at 3ba7fa2ee", "at": "2026-12-11T21:39:47Z"}
