@@ -313,7 +313,10 @@ Hand-driven means every look and every verdict is the walker's own, one at a tim
 mechanics between two looks carry no judgement, so they go in one call: getting to a stand (the console move, the
 settle, the facing, the wait for the cell) and the stills of that one stand from its planned headings are
 `tools/ingame/hand.sh stand <label> --at '<console line to the spot>' --face <deg>[,<deg>...]` (at most four
-headings). The walker then reads those stills, reasons, and decides the next stand from what it saw. A call never
+headings). The walker then reads those stills and judges the stills themselves first: whether each shows its subject
+whole, from an angle and distance that can settle the question, with nothing in the way; where one does not, the next
+call is a better stand on the same subject, as many times as it takes, before any verdict on the thing. Only then does
+it reason about the thing and decide the next stand from what it saw. A call never
 spans two verdicts: never two stands, never a list of stands, never a loop; `hand.sh stand` refuses a second `coc` or
 `player.setpos` group. A thing that needs a second direction 90 degrees round is a second stand, so a second call,
 made after the first stand's stills are read.
