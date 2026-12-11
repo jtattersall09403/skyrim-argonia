@@ -150,7 +150,8 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
         G = Ground.load(grd.path)
         G.apply_patches(land)
     S = src.ground
-    refs = io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl")
+    # a removed row (the editor's {id, src, removed}: the source piece kept out) stands for nothing a check reads
+    refs = [r for r in io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl") if not r.get("removed")]
     # a piece placed by hand from another plugin is known by its catalogue base (a bedroll is a bed), as the stages know it
     bases.update(io.catalogue_bases({r["base"] for r in refs if r.get("base")} - set(bases)))
     ledger = io.read_jsonl(pdir / "ledger.jsonl")
@@ -938,7 +939,7 @@ def scoped(place_id: str, names: set[str], bundles: Path = io.BUNDLES, places: P
     pdir = places / place_id
     place = json.loads((pdir / "place.json").read_text())
     out: list[str] = []
-    refs = io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl")
+    refs = [r for r in io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl") if not r.get("removed")]
     G = grd = bases = None
     if names & {"seat", "floating", "life"}:
         src = io.load(f"src.{place['source_id']}", bundles)
