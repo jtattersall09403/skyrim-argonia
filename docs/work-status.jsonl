@@ -400,3 +400,4 @@
 {"item": "fault:helstrom:F129", "state": "start", "by": "helstrom", "evidence": "helstrom", "at": "2026-12-11T10:17:56Z", "lane": "lane/helstrom-ledger"}
 {"item": "fault:helstrom:F114", "state": "start", "by": "lane/helstrom-fires", "lane": "lane/helstrom-fires", "evidence": "named in a commit of lane/helstrom-fires", "at": "2026-12-11T10:20:14Z"}
 {"item": "ask:walk-film-narration:deployed", "state": "done", "evidence": "the play machine updated with main at cc81fe176", "at": "2026-12-11T11:57:33Z"}
+{"item": "ask:market-cave-light-and-wares", "state": "start", "by": "lane/rulings-one", "lane": "lane/rulings-one", "evidence": "named in a commit of lane/rulings-one", "at": "2026-12-11T12:42:09Z"}
