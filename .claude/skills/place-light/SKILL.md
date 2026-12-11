@@ -70,17 +70,18 @@ A fire is one set, laid and checked whole (`tools/places/draft/fires.py`):
   (`fires.stand_faults`, in `draft check`).
 - **The light and the embers.** The light at the flame's measured pair offset (`light_pairs.json`), the embers'
   sound at the flame. A fire pit's light or embers with nothing burning is no fire.
-- **A cook fire.** Anything we lay that cooks (a pot, a spit, a cooking stand), indoors or out, hangs over a fire
-  lit in its working hours: the cooking stand with its stones (`CookingStand01WithStoneArgonian`) on the hearth's
-  rim, its hook within 40 units of the fire's middle at the flame's height + 20, the pot on the hook, never set down
-  in the fire or on the floor beside it: the pot and the stand share their origin and turn. `fires.cook_fire` lays
-  the whole set at a spot (indoors on the room's floor, outdoors on the ground), keeping the pot's own row; the
-  `stations` stage lays it for a cook pot it adds outdoors.
+- **A cook fire.** Anything we lay that cooks (a pot, a spit, a cooking stand), indoors or out, is laid as King of
+  the Murkmire lays its own cook fires: the burner on the floor, the flame on the burner's own origin (never off it,
+  where it spills past the rim), and the cooking stand with its stones standing on the same floor about 98 units
+  from the burner's origin, turned to face it, the pot on the stand's origin, where its model hangs from the hook over
+  the flame. A stand is never set on the burner's rim with its feet in the air. `fires.cook_fire` lays the whole set
+  at a spot (indoors on the room's floor, outdoors on the ground), keeping the pot's own row; the `stations` stage
+  lays it for a cook pot it adds outdoors.
 - **Under it.** Bare ground (Bare ground, below), never deck planks: a fire on a deck stands on a clay or stone
   hearth piece.
 
 `draft check` fails, in the grounds and in every room, a flame with no hearth base within 64 units, a flame on
-planks with no hearth piece under it, a pot or spit of ours more than 60 units from its fire's middle or sat in its
-fire (less than 20 over the fire's base), a fire with nothing under it (its base more than 24 units over the ground
-or a deck), a camp fire's light or embers with no flame beside it, and a standing lamp (a brazier)
+planks with no hearth piece under it, a pot or spit of ours with no hearth within 130 units or standing more than
+8 units over or under its hearth's floor, a flame of ours off its burner's origin, a fire with nothing under it (its
+base more than 24 units over the ground or a deck), a camp fire's light or embers with no flame beside it, and a standing lamp (a brazier)
 with a foot on nothing, by its real triangles. A lamp's own flame is tested by the lamp's feet, not as a fire.

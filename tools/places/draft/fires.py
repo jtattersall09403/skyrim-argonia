@@ -4,15 +4,15 @@ on every place by the draft check.
 A fire is a base that reads as a hearth (a ring of stones, the burner ALPAFurnWoodBurner01, or Bethesda's
 Campfire01LandBurning, which carries its own rocks, logs and flame); on a base with no flame of its own, the flame
 effect FXfireWithEmbersLogs01 FLAME_UP above the base; the light at the measured pair offset from the flame
-(light_pairs.json); the embers' sound at the flame; and for a cook fire the cooking stand with its stones, its hook
-within SPIT_REACH of the fire's middle at the flame's height + SPIT_UP (on the burner's rim), the pot on the hook (the
-pot and the stand share their origin and turn: the pot's model hangs where the stand's hook is). All on bare ground
+(light_pairs.json); the embers' sound at the flame; and for a cook fire, as King of the Murkmire lays its own, the
+burner's flame on the burner's origin and the cooking stand with its stones on the same floor STAND_OFF from that
+origin, turned to face it, the pot on the stand's origin (the pot's model hangs where the stand's hook is). All on bare ground
 (draft bare), never on deck planks: on a deck the fire stands on a hearth piece.
 
 The check (`faults`), on every flame but a lamp's own (a lamp, lantern, sconce or torch within LAMP_REACH): a flame
 with no hearth base within REACH; a camp fire's light or embers with no flame, lamp or forge within REACH; a standing lamp (a brazier) with a foot on
-nothing, by its real triangles; a flame on planks with no hearth under it; a pot or a
-spit whose fire is more than POT_REACH away; a fire with nothing under it (its base more than AIR over the ground or
+nothing, by its real triangles; a flame on planks with no hearth under it; what cooks laid otherwise than the maker
+lays it (`cook_faults`); a fire with nothing under it (its base more than AIR over the ground or
 any deck under it).
 """
 from __future__ import annotations
@@ -36,11 +36,11 @@ STANDING = re.compile(r"brazier|cavelamp|firepot|firebowl", re.I)   # a lamp tha
 FOOT = 8.0            # a standing lamp's foot this far over what is under it stands in the air
 LAMP_REACH = 16.0     # a flame this near a lamp's origin is that lamp's own, not a camp fire
 REACH = 64.0          # a flame's hearth base within this (its mesh's middle, across)
-POT_REACH = 60.0      # a pot's or a spit's hook within this of its fire's middle
 AIR = 24.0            # a fire's base this far over whatever is under it stands in the air
 FLAME_UP = 46.0       # the flame effect over a base with none (measured on the held cook fires: burner 58, flame 104)
-SPIT_REACH = 40.0
-SPIT_UP = 20.0
+STAND_OFF = 98.0      # a cooking stand's origin this far from its burner's origin, on the floor beside it, its +Y toward
+                      # the burner, its pot on the same origin (measured on King of the Murkmire's own cook fires: 97 to
+                      # 114 units, 0 to 1 unit of height, in every Helstrom house that has one)
 STAND_CLEAR = 56.0    # a person's stand (a marker, a patrol point, a work or quest spot) this far from a fire's stones
                       # at least (0.8 m): nearer, the game stands them in the logs (a cook in the spit, a watch at the fire)
 
@@ -172,64 +172,67 @@ def faults(refs: list[dict], bases: dict, G, room: str | None = None) -> list[st
 
 
 def cook_faults(live: list[dict], bases: dict, where: str = "") -> list[str]:
-    """What cooks with no fire to cook on: a pot or a spit whose fire is more than POT_REACH away, or that
-    sits in its fire (its origin less than SPIT_UP over the fire's base) instead of hanging over it. Read on what we lay (a row whose id is the
-    place's own), never on a carried room's pieces, which hang as their maker hung them."""
+    """What cooks, laid as the makers lay it, read on what we lay (a row whose id is the place's own; a carried room's
+    pieces hang as their maker hung them): a stand or pot stands on the floor beside a hearth (its origin within 8 of
+    the hearth's height and between 70 and 130 of its origin, its +Y toward it); a stand or pot with no hearth that
+    near, or standing above it (on its rim, its feet in the air), fails; a flame of ours over a burner stands on the
+    burner's origin, never off it with its fire spilling past the rim."""
     hearths = [r for r in live if HEARTH.search(_edid(r, bases))]
-    flames = [r for r in live if is_flame(r, bases)]
-    fires = flames + [r for r in hearths if BURNING.search(_edid(r, bases))]
     out = []
     for r in live:
-        if ".esp:" in r["id"] or ".esm:" in r["id"] or ".esl:" in r["id"]:
+        if any(t in r["id"] for t in (".esp:", ".esm:", ".esl:")):
             continue
         e = _edid(r, bases)
+        if is_flame(r, bases):
+            hb = min((h for h in hearths if "burner" in _edid(h, bases).lower()),
+                     key=lambda h: math.dist(h["pos"][:2], r["pos"][:2]), default=None)
+            if hb is not None and math.dist(hb["pos"][:2], r["pos"][:2]) < REACH and math.dist(hb["pos"][:2], r["pos"][:2]) > 12:
+                out.append(f"fire {r['id']}{where}: {math.dist(hb['pos'][:2], r['pos'][:2]):.0f} off its burner "
+                           f"{hb['id']}'s origin: its flame spills past the rim (cook_fire sets it on the origin)")
+            continue
         if not (SPIT.search(e) or POT.search(e)):
             continue
-        c = middle(r, bases)
-        near = min(fires, key=lambda f: math.dist(c[:2], middle(f, bases)[:2] if f in hearths else np.asarray(f["pos"][:2], float)),
-                   default=None)
-        d = math.inf if near is None else math.dist(c[:2], middle(near, bases)[:2] if near in hearths
-                                                     else np.asarray(near["pos"][:2], float))
         kind = "spit" if SPIT.search(e) else "pot"
-        if d > POT_REACH:
-            out.append(f"{kind} {r['id']}{where}: its fire is {'none' if d == math.inf else f'{d:.0f} units'} away "
-                       f"(within {POT_REACH:.0f})")
-        elif POT.search(e) and near in hearths and r["pos"][2] - near["pos"][2] < SPIT_UP:
-            out.append(f"pot {r['id']}{where}: sits in its fire {near['id']} ({r['pos'][2] - near['pos'][2]:.0f} over its "
-                       f"base), not hung over it on a stand's hook (cook_fire)")
+        best = min(hearths, key=lambda h: math.dist(h["pos"][:2], r["pos"][:2]), default=None)
+        d = math.inf if best is None else math.dist(best["pos"][:2], r["pos"][:2])
+        if best is None or d > 130:
+            out.append(f"{kind} {r['id']}{where}: no hearth beside it ({'none' if best is None else f'{d:.0f} units'}; "
+                       f"a stand stands {STAND_OFF:.0f} from its burner)")
+            continue
+        dz = r["pos"][2] - best["pos"][2]
+        if abs(dz) > 8:
+            out.append(f"{kind} {r['id']}{where}: stands {dz:.0f} {'over' if dz > 0 else 'under'} its hearth {best['id']}'s "
+                       f"floor (its feet {'in the air' if dz > 0 else 'in the ground'}): a stand stands on the floor beside "
+                       f"the hearth")
+        elif d < 70:
+            out.append(f"{kind} {r['id']}{where}: {d:.0f} from its hearth {best['id']}, inside it (a stand stands "
+                       f"{STAND_OFF:.0f} from the burner, on the floor)")
     return out
 
 
 def cook_fire(place_id: str, tag: str, at, ground_z: float, heading: float, bases: dict, pot_base: str) -> list[dict]:
-    """The rows of one cook fire at `at` (x, y) on ground `ground_z`: the burner, the flame FLAME_UP over it, its light
-    at the pair offset, the embers, the cooking stand with its hook over the fire at the flame's height + SPIT_UP, and
-    the pot (pot_base) on the hook. `heading`: the stand's turn (radians, the game's Z angle). `bases`: model bounds by
-    key for the burner and the stand."""
-    from tools.places import xform
+    """The rows of one cook fire as King of the Murkmire lays its own: the burner's origin at `at` (x, y) on the floor
+    `ground_z`, the flame FLAME_UP over that origin, its light at the pair offset, the embers, and the cooking stand
+    standing on the same floor STAND_OFF out along `heading` (radians, the game's Z angle), turned to face the burner,
+    the pot (pot_base) on the stand's origin, where its model hangs from the hook over the flame."""
     x, y = float(at[0]), float(at[1])
 
     def row(part: str, base: str, kind: str, pos, rot=(0.0, 0.0, 0.0)) -> dict:
         return {"id": f"{place_id}.COOKFIRE{tag}{part}", "base": base, "kind": kind,
                 "pos": [round(float(v), 2) for v in pos], "rot": [round(float(a) % (2 * math.pi), 5) for a in rot],
                 "scale": 1.0, "layer": "place", "flags": [], "seat": {"mode": "free", "dz": 0.0},
-                "why": "the cook fire: a hearth, its flame, light and embers, the stand over it with the pot on its hook",
+                "why": "the cook fire: a hearth, its flame, light and embers, the stand beside it with the pot on its hook",
                 "tier": "AGENT_INVENTED"}
-    bb = (bases.get(BURNER) or {}).get("bounds") or [[-26.5, -26.5, 0.2], [62.5, 26.4, 65.1]]
-    bc = [(bb[0][i] + bb[1][i]) / 2 for i in range(2)]
-    rows = [row("HEARTH", BURNER, "clutter", (x - bc[0], y - bc[1], ground_z))]
+    rows = [row("HEARTH", BURNER, "clutter", (x, y, ground_z), (0.0, 0.0, heading))]
     fz = ground_z + FLAME_UP
     rows.append(row("FIRE", FIRE, "static", (x, y, fz)))
     pair = light_pair(FIRE)
     if pair:
         rows.append(row("LIGHT", pair[0], "light", (x + pair[1][0], y + pair[1][1], fz + pair[1][2])))
     rows.append(row("EMBERS", EMBERS, "sound", (x, y, fz)))
-    sb = (bases.get(STAND) or {}).get("bounds") or [[-16.2, 28.7, 0.0], [26.1, 64.0, 67.2]]
-    hook = [(sb[0][0] + sb[1][0]) / 2, (sb[0][1] + sb[1][1]) / 2, 0.0]
-    R = xform.rotation([0.0, 0.0, heading])
-    off = [sum(R[i][k] * hook[k] for k in range(3)) for i in range(3)]
-    sp = (x - off[0], y - off[1], fz + SPIT_UP)
-    rows.append(row("STAND", STAND, "clutter", sp, (0.0, 0.0, heading)))
-    rows.append(row("POT", pot_base, "furniture", sp, (0.0, 0.0, heading)))
+    sp = (x + STAND_OFF * math.sin(heading), y + STAND_OFF * math.cos(heading), ground_z)
+    rows.append(row("STAND", STAND, "clutter", sp, (0.0, 0.0, heading + math.pi)))
+    rows.append(row("POT", pot_base, "furniture", sp, (0.0, 0.0, heading + math.pi)))
     return rows
 
 
