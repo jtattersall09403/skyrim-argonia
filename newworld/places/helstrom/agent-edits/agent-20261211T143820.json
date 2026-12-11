@@ -1,0 +1,182 @@
+{
+ "save_id": "agent-20261211T143820",
+ "place_id": "helstrom",
+ "name": "the Spark tome off the candlestick, the bow clear of the arrows, the hatch lantern down on the floor, each by its mesh",
+ "at": "2026-12-11T14:38:20Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK021JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     205.0,
+     670.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     205.0,
+     670.0,
+     -951.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-11T14:38:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK011JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -408.0,
+     875.0,
+     -945.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -408.0,
+     875.0,
+     -950.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 2,
+   "stroke": 1,
+   "at": "2026-12-11T14:38:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK013JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -408.0,
+     975.0,
+     -944.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -408.0,
+     975.0,
+     -949.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 3,
+   "stroke": 1,
+   "at": "2026-12-11T14:38:20Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK160PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -205.0,
+     795.0,
+     -1023.99
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -193.0,
+     795.0,
+     -1015.5
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "above",
+     "dz": 8.49
+    }
+   },
+   "n": 4,
+   "stroke": 1,
+   "at": "2026-12-11T14:38:20Z"
+  }
+ ]
+}
