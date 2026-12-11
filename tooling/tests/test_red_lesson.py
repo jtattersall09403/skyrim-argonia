@@ -189,3 +189,28 @@ def test_a_cure_that_landed_before_its_lines_gets_its_row_by_the_tool(repo):
     assert R.cure_after("item:118.22", sha, "x (tools/tests/test_x.py)", ".claude/skills/s/SKILL.md (abc)", cwd=repo) == 0
     rows = R.load()
     assert rows[-1]["card"] == "item:118.22" and rows[-1]["kind"] == "cure" and rows[-1]["after_the_fact"]
+
+
+def test_a_cure_row_is_amended_by_the_tool_with_its_why_and_what_stood_before(repo):
+    """2026-12-11: five cure rows were corrected by hand (37d8bcc3e): a wrong commit, a guard found later."""
+    (repo / "tools/tests").mkdir(parents=True)
+    (repo / "tools/tests/test_x.py").write_text("")
+    (repo / ".claude/skills/s").mkdir(parents=True)
+    (repo / ".claude/skills/s/SKILL.md").write_text("x")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "cure")
+    sha = git(repo, "rev-parse", "HEAD")
+    git(repo, "update-ref", "refs/remotes/origin/main", sha)
+    (repo / "docs").mkdir(exist_ok=True)
+    (repo / "docs/red-lessons.jsonl").write_text(json.dumps(
+        {"id": "cure-x", "key": "cure: fault:p:F1 deadbeef", "kind": "cure", "card": "fault:p:F1", "cure": "deadbeef", "guard": "none - later",
+         "skill": ".claude/skills/s/SKILL.md"}) + "\n")
+    with pytest.raises(SystemExit, match="not on origin/main"):
+        R.amend("cure-x", "the real commit", cure="0000000", cwd=repo)
+    with pytest.raises(SystemExit, match="names the test"):
+        R.amend("cure-x", "found", guard="a check somewhere", cwd=repo)
+    R.amend("cure-x", "the real commit and the guard found later", cure=sha[:9],
+            guard="the x check (tools/tests/test_x.py)", cwd=repo)
+    r = R.load()[0]
+    assert r["cure"] == sha[:9] and r["amended"][0]["before"] == {"cure": "deadbeef", "guard": "none - later"}
+    assert R.cure_problems(r["cure"], r["guard"], r["skill"], repo) == []

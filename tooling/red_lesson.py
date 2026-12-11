@@ -294,6 +294,14 @@ def main(argv=None) -> int:
     p.add_argument("--cure", required=True, help="the commit that cured it, on origin/main")
     p.add_argument("--guard", required=True, help="what in a tool now stops or catches a repeat, naming its test file")
     p.add_argument("--skill", required=True, help="the skill file that holds the recipe, and the commit that wrote it")
+    p = sub.add_parser("amend", help="correct a cure row (a wrong commit, a guard found later), with its why")
+    p.add_argument("what")
+    p.add_argument("--why", required=True)
+    p.add_argument("--cure")
+    p.add_argument("--guard")
+    p.add_argument("--skill")
+    p = sub.add_parser("check", help="each cure row's fields against the ledger's rules")
+    p.add_argument("what", nargs="*")
     p = sub.add_parser("branch")
     p.add_argument("base")
     a = ap.parse_args(argv)
@@ -335,7 +343,63 @@ def main(argv=None) -> int:
         return 0
     if a.cmd == "cure":
         return cure_after(a.card, a.cure, a.guard, a.skill)
+    if a.cmd == "amend":
+        return amend(a.what, a.why, a.cure, a.guard, a.skill)
+    if a.cmd == "check":
+        rows = [r for r in load() if r.get("kind") == "cure" and (not a.what or r["id"] in a.what)]
+        n = 0
+        for r in rows:
+            bad = cure_problems(str(r.get("cure") or ""), str(r.get("guard") or ""), str(r.get("skill") or ""))
+            if bad:
+                n += 1
+                print(f"{r['id']}: " + "; ".join(bad))
+        print(f"cure rows checked: {len(rows)}, failing: {n}")
+        return 1 if n else 0
     return branch(a.base)
+
+
+def cure_problems(sha: str, guard: str, skill: str, cwd: Path | None = None) -> list[str]:
+    """What a cure row's fields fail of the ledger's rules: the cure on origin/main, the guard naming the test file that
+    proves it (or `none - <why>`), the skill a file that exists (or `none - <why>`)."""
+    cwd = cwd or Path.cwd()
+    git = lambda *x: subprocess.run(["git", "-C", str(cwd), *x], capture_output=True, text=True)
+    bad = []
+    if git("merge-base", "--is-ancestor", sha, "origin/main").returncode:
+        bad.append(f"{sha} is not on origin/main")
+    if not re.match(r"none\s+[-\u2013\u2014]\s+\S", guard.strip(), re.I):
+        tests = re.findall(r"[\w./-]*tests?/test_[\w]+\.py", guard)
+        if not tests or not all((cwd / t).exists() for t in tests):
+            bad.append("the guard names the test that proves it, by its file (tools/tests/test_x.py), and that file "
+                       "exists (or `none - <why>`)")
+    if not re.match(r"none\s+[-\u2013\u2014]\s+\S", skill.strip(), re.I):
+        sk = skill.split()[0].rstrip(":,") if skill.strip() else ""
+        if not sk or not (cwd / sk).exists():
+            bad.append(f"{sk or 'the skill'} is no file: name the skill that holds the recipe (or `none - <why>`)")
+    return bad
+
+
+def amend(row_id: str, why: str, cure: str | None = None, guard: str | None = None, skill: str | None = None,
+          cwd: Path | None = None) -> int:
+    """A cure row corrected by the tool (a wrong commit, a guard found later), never by hand: the new fields pass the
+    same rules as a new row, and the row keeps each change with its why and what stood before."""
+    if not why.strip() or not (cure or guard or skill):
+        raise SystemExit("red_lesson: amend <row id> --why \"<why>\" and at least one of --cure, --guard, --skill")
+    rows = load()
+    r = find(rows, row_id)
+    if r.get("kind") != "cure":
+        raise SystemExit(f"red_lesson: {r['id']} is no cure row")
+    new = {"cure": cure or r.get("cure", ""), "guard": guard or r.get("guard", ""), "skill": skill or r.get("skill", "")}
+    bad = cure_problems(new["cure"], new["guard"], new["skill"], cwd)
+    if bad:
+        raise SystemExit("red_lesson: " + "; ".join(bad))
+    before = {k: r.get(k) for k in ("cure", "guard", "skill") if (k == "cure" and cure) or (k == "guard" and guard)
+              or (k == "skill" and skill)}
+    r.update({k: v for k, v in new.items() if k in before})
+    r.setdefault("amended", []).append({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "why": why.strip(),
+                                        "before": before})
+    save(rows)
+    print(f"{r['id']}: amended ({', '.join(before)})")
+    return 0
 
 
 def cure_after(card: str, sha: str, guard: str, skill: str, cwd: Path | None = None) -> int:
