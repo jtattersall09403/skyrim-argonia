@@ -92,9 +92,9 @@ written after its stills are read cold and says only what those frames show: the
 check's pass is never a caption, and a frame that shows a fault has the fault said, whatever the walk set out to
 confirm. `walkfilm status` reads the recording's size and length on the play machine while it runs, and says whether
 sound is being captured. `walkfilm stop` ends it and fetches the recording; that is the walker's last step. The
-cut then runs by itself as a job (`film-cut-<session>`, every part joined): one film per place and per quest (a few
-seconds of each move with its still stretches dropped, each note held long enough to read, everything between them
-dropped, captions at the bottom, about 8 MiB each), with a chapter for each card begun in it, each replacing that
+cut then runs by itself as a job (`film-cut-<session>`, every part joined): one film per place and per quest (each
+note's view held long enough to read its caption and at most 12 s, everything else dropped, captions at the bottom,
+about 8 MiB each), with a chapter for each card begun in it, each replacing that
 place's or quest's last one (`walkfilm index`), copied into the progress dashboard's film folder with the date it was
 filmed, and the lead woken with the films that changed to publish and each film's contact sheets (a frame every
 four seconds, nine to a sheet: `walkfilm sheets <film>`). The lead gives each place's sheets to an `inspector` with
@@ -104,18 +104,23 @@ cut by the next `walkfilm start --session`. Nothing about the films is left for 
 
 ### A film the owner can follow
 
-The walker films for a viewer who knows nothing of the project, and applies these rules while filming:
-- Every console move, `coc`, `setpos`, a wait, a weather or hour change and every fix for a camera stuck in a wall
-  is wrapped in `walkfilm cut-out start "<why>"` and `cut-out end`. A cut-out never covers a fault. The cut-out
-  ends only when the view is settled: the cell loaded, true first person (`hand.sh first`), no console text, pointer,
-  menu or message box on screen.
-- Each card or shot opens on a settled, framed view of its own place, taken from a few paces off. Then comes the
-  approach on foot, at a walk and at eye height. The act comes last.
-- After every move the walker reads the still. A frame pressed on a trunk, post, wall or door leaf, or taken at
-  plank or ankle height, is stepped back from and framed again inside a cut-out, before anything the film keeps.
-- A door is filmed from a few paces back with its frame in view, then through it. The lens is never on the leaf.
-- Every kept second has a caption saying what is being looked at. A note is written at each new view, and a
-  caption names only what the frame shows.
+The film keeps only what the walker captions: each `walkfilm note` keeps its view, from a second before the note for
+as long as its caption takes to read and at most 12 s; every second with no caption falls out of the film, so
+travel, waiting, loading and fumbling never reach it. Every console use of the walk's tools (`hand.sh -Console`,
+the console key, and every tool that goes through `hand.sh`: doors, waits, `walk_ready.sh`) is left out by the cut
+itself, from the move to a settle after it. `walkfilm stop` prints what the cut kept and dropped (seconds kept,
+captions, seconds dropped with no caption, console uses cut out) and writes it into the film's `film.json`. So the
+walker, filming for a viewer who knows nothing of the project:
+- Writes a note at each view it wants kept, only once the view is settled and framed: the cell loaded, true first
+  person, nothing pressed on the lens. A view it does not want in the film it does not caption.
+- Opens each card or shot on a framed view of its own place, taken from a few paces off, captioned; then the
+  approach on foot, at a walk and at eye height, captioned again; the act last.
+- Reads the still after every move. A frame pressed on a trunk, post, wall or door leaf, or taken at plank or ankle
+  height, is stepped back from and framed again before it is captioned; no tool finds such a frame reliably, so the
+  walker's eye and the inspector's read of the cut are what keep it out.
+- Films a door from a few paces back with its frame in view, then through it. The lens is never on the leaf.
+- Captions name only what the frame shows. A span the walker wants out that is captioned (a mistake said aloud) is
+  marked `walkfilm cut-out start "<why>"` and `cut-out end`; a cut-out never covers a fault.
 - Distances in notes and captions are written as `python3 -m tools.game_units <units>` prints them: units with
   their metres beside them.
 - The free camera is never used. A wide or high view is reached on foot, or by a console move to a spot a player

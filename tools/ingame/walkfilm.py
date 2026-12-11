@@ -83,6 +83,8 @@ READ_RATE = 20.0      # characters a second a quick reader reads (the film can b
 MIN_CAPTION = 2.5     # seconds, the shortest a caption stays up
 MOVE_SHOT = 3.0       # seconds kept from the start of each hand move (the move itself; its settling wait is cut)
 LEAD = 1.0            # seconds of footage before a note's moment
+CAPTION_MAX = 12.0    # the most a caption's shot keeps: a long hold on one line is trimmed to its start
+CONSOLE_SETTLE = 1.5  # seconds after a console move ends before its frames are the game's again
 TARGET_MIB = 8.0      # seven places' films in one publish call (64 MiB) with room for the page and its stills
 HEIGHT = 540          # reads on a phone; a quarter of 720p's bits per frame saved
 MAX_KBPS, MIN_KBPS = 1200, 150   # under 300 the picture drops to SMALL_HEIGHT to stay clean
@@ -237,15 +239,14 @@ def caption_secs(text: str) -> float:
 
 
 def shots(events: list[dict], t0: float, duration: float) -> list[dict]:
-    """The film's shots in order: each hand move a short uncaptioned shot from its start, each note a shot long enough
-    to read its caption. A shot never reuses footage: it starts no earlier than the last one ended, so every note keeps
-    its whole reading time in a shot of its own. Idle spans between them are dropped."""
+    """The film's shots in order: each note a shot long enough to read its caption, at most CAPTION_MAX; nothing else.
+    A second with no caption is not in the film: what the walker wants kept, it says, and travel, waiting and fumbling
+    fall out by themselves (owner, 2026-12-10: a film the owner can follow). A shot never reuses footage: it starts no
+    earlier than the last one ended, so every note keeps its whole reading time in a shot of its own."""
     out, end = [], 0.0
     for e in sorted(events, key=lambda e: e["t"]):
         if e.get("kind") == "note":
-            want, length, cap = e["t"] - t0 - LEAD, caption_secs(e["text"]), e["text"]
-        elif e.get("kind") == "move":
-            want, length, cap = e["t"] - t0, MOVE_SHOT, None
+            want, length, cap = e["t"] - t0 - LEAD, min(caption_secs(e["text"]), CAPTION_MAX), e["text"]
         else:
             continue
         if cap is None and out and out[-1]["caption"] is None and want <= out[-1]["b"] + 0.01:
@@ -289,9 +290,12 @@ def faulted(e: dict) -> bool:
 
 
 def cut_outs(events: list[dict]) -> list[tuple[float, float]]:
-    """The spans the walker marked to leave out (`cut-out start` to `cut-out end`), in the log's clock; a span voided
-    (a fault met inside it) or never ended is kept in the film."""
-    out, a = [], None
+    """The spans left out of the film, in the log's clock: each console use of the walk's tools, from the move that opens
+    the console to CONSOLE_SETTLE after it ends (hand.sh logs both, a move's `console` flag and its `move-end`), with no
+    mark of the walker's; and the spans the walker marked (`cut-out start` to `cut-out end`), a span voided (a fault met
+    inside it) or never ended kept in the film."""
+    out = console_spans(events)
+    a = None
     for e in sorted(events, key=lambda e: e["t"]):
         if e.get("kind") != "cut-out":
             continue
@@ -303,6 +307,31 @@ def cut_outs(events: list[dict]) -> list[tuple[float, float]]:
         elif e.get("edge") == "void":
             a = None
     return out
+
+
+def console_spans(events: list[dict]) -> list[tuple[float, float]]:
+    """Each console move's span: from its start to its end (`move-end` of the same label, else the next event) and the
+    settle after it."""
+    evs = sorted(events, key=lambda e: e["t"])
+    out = []
+    for i, e in enumerate(evs):
+        if e.get("kind") != "move" or not e.get("console"):
+            continue
+        end = next((x["t"] for x in evs[i + 1:] if x.get("kind") == "move-end" and x.get("label") == e.get("label")),
+                   None) or next((x["t"] for x in evs[i + 1:]), e["t"])
+        out.append((e["t"], end + CONSOLE_SETTLE))
+    return out
+
+
+def film_numbers(events: list[dict], t0: float, duration: float, sh: list[dict], pressed: list | None = None) -> dict:
+    """What a cut kept and dropped, for its stop line and film.json (the board reads it)."""
+    kept = sum(s["b"] - s["a"] for s in sh)
+    cons = console_spans(events)
+    marks = [x for x in cut_outs(events) if x not in cons]
+    return {"recorded_s": round(duration, 1), "kept_s": round(kept, 1), "captions": sum(1 for s in sh if s["caption"]),
+            "dropped_uncaptioned_s": round(max(0.0, duration - kept), 1),
+            "console_cut_outs": len(cons), "console_s": round(sum(b - a for a, b in cons), 1),
+            "marked_cut_outs": len(marks), "pressed_dropped": pressed or []}
 
 
 def open_cut_out(events: list[dict]) -> dict | None:
@@ -686,10 +715,12 @@ def cut(walk: str, target_mib: float = TARGET_MIB) -> Path:
         return cut_showcase(walk, events)
     t0 = next(e["t_video"] for e in reversed(events) if e.get("kind") == "start" and "t_video" in e)
     raw = d / "raw.mkv"
-    sh = drop_spans(drop_still(shots(events, t0, probe_secs(raw)), freezes(raw)),
+    dur = probe_secs(raw)
+    sh = drop_spans(drop_still(shots(events, t0, dur), freezes(raw)),
                     [(a - t0, b - t0) for a, b in cut_outs(events)])
     sound = has_audio(raw)
     sh, kbps = fit(sh, target_mib, AUDIO_KBPS if sound else 0)
+    nums = film_numbers(events, t0, dur, sh)
     if not sh:
         raise SystemExit("walkfilm: nothing logged to cut")
     out, part = d / "film.mp4", d / "film.part.mp4"   # written whole under another name, then renamed
@@ -704,7 +735,10 @@ def cut(walk: str, target_mib: float = TARGET_MIB) -> Path:
     made = time.strftime("%Y-%m-%d %H:%M", time.gmtime(log_path(walk).stat().st_mtime))
     secs = round(sum(s["b"] - s["a"] for s in sh), 1)
     (d / "film.json").write_text(json.dumps({"walk": walk, "made": made, "kbps": kbps, "secs": secs, "sound": sound,
-                                             "shots": sh}, indent=1))
+                                             "numbers": nums, "shots": sh}, indent=1))
+    print(f"walkfilm: kept {nums['kept_s']} s of {nums['recorded_s']} s in {nums['captions']} captions; dropped "
+          f"{nums['dropped_uncaptioned_s']} s with no caption; {nums['console_cut_outs']} console uses cut out "
+          f"({nums['console_s']} s), {nums['marked_cut_outs']} marked spans")
     mib = round(out.stat().st_size / 2 ** 20, 2)
     key = subject_of(walk, events)
     named = [e["place"] for e in events if e.get("kind") == "start" and e.get("place")]

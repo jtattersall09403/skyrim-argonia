@@ -31,7 +31,14 @@ here=$(cd "$(dirname "$0")/../.." && pwd); run="${HAND_RUN:-$here/infra/gpu-box/
 label=$1; shift
 # a walk being filmed (tools/ingame/walkfilm.py) gets this move in its log, so the cut keeps it
 wf=${ARGONIA_STILLS:-$HOME/.argonia/state/ingame-check}/walkfilm
-[ -s "$wf/current" ] && printf '{"t": %s, "kind": "move", "label": "%s"}\n' "$(date +%s.%3N)" "${label//\"/}" \
+# a move that opens the console says so, and every move logs its end: the cut leaves each console use out by itself,
+# to a settle after its end (walkfilm console_spans), with no mark of the walker's
+con=false; case " $* " in *" -Console "*|*" -KeepConsole "*|*TILDE*) con=true ;; esac
+if [ -s "$wf/current" ]; then
+  wlog="$wf/$(cat "$wf/current")/log.jsonl"
+  trap 'printf '"'"'{"t": %s, "kind": "move-end", "label": "%s"}\n'"'"' "$(date +%s.%3N)" "${label//\"/}" >> "$wlog" 2>/dev/null || true' EXIT
+fi
+[ -s "$wf/current" ] && printf '{"t": %s, "kind": "move", "label": "%s", "console": %s}\n' "$(date +%s.%3N)" "${label//\"/}" "$con" \
   >> "$wf/$(cat "$wf/current")/log.jsonl" || true
 # One remote call a move (infra/gpu-box/hand_move.ps1): the stream check (a person connected, Sunshine or DCV client,
 # not the traffic test: this tool's own stills trip that), the desktop job running hand.ps1, the still and its side

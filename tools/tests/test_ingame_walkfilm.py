@@ -17,22 +17,44 @@ def test_caption_reading_time():
     assert wf.caption_secs("x" * 100) == 5.0
 
 
-def test_shots_drop_idle_and_never_reuse_footage():
+def test_only_captioned_seconds_are_in_the_film_and_footage_never_reused():
+    """2026-12-11: 279 s of a 402 s walk film carried no caption. A second with no caption is not in the film."""
     long = "The door opens onto the street and the arrival faces the market, as the plan says."
     evs = [ev("move", 10), ev("note", 11, text=long), ev("note", 12, text="Fine."), ev("move", 200)]
     sh = wf.shots(evs, 1000.0, 300.0)
-    assert [s["caption"] for s in sh] == [None, long, "Fine.", None]
+    assert [s["caption"] for s in sh] == [long, "Fine."]
     for p, q in zip(sh, sh[1:]):
         assert q["a"] >= p["b"] - 1e-6            # footage runs forward only
-    assert sh[1]["b"] - sh[1]["a"] == pytest.approx(wf.caption_secs(long))
-    assert sh[2]["b"] - sh[2]["a"] == wf.MIN_CAPTION          # its whole reading time though it came a second after the first
-    assert sum(s["b"] - s["a"] for s in sh) < 25   # the 180 s idle gap is gone
+    assert sh[0]["b"] - sh[0]["a"] == pytest.approx(wf.caption_secs(long))
+    assert sh[1]["b"] - sh[1]["a"] == pytest.approx(wf.MIN_CAPTION)   # its whole reading time though it came a second after the first
+    assert all(s["caption"] for s in sh)
 
 
-def test_moves_together_are_one_shot_and_end_is_clipped():
-    sh = wf.shots([ev("move", 1), ev("move", 3), ev("note", 59, text="Last look.")], 1000.0, 60.0)
-    assert sh[0] == {"a": 1.0, "b": 6.0, "caption": None}
+def test_a_long_caption_is_held_at_most_its_cap_and_the_end_is_clipped():
+    sh = wf.shots([ev("note", 5, text="x" * 600), ev("note", 59, text="Last look.")], 1000.0, 60.0)
+    assert sh[0]["b"] - sh[0]["a"] == wf.CAPTION_MAX
     assert sh[-1]["b"] == 60.0 and sh[-1]["b"] - sh[-1]["a"] == wf.MIN_CAPTION
+
+
+def test_each_console_move_is_cut_out_by_itself_to_a_settle_after_its_end():
+    """The walker marked 57 spans by hand on 2026-12-11 and console text still showed for 20 s: hand.sh says which
+    moves open the console and when each ends, and the cut leaves them out with no mark."""
+    evs = [ev("note", 0, text="Here."), ev("move", 10, label="mv", console=True), ev("move-end", 14, label="mv"),
+           ev("move", 20, label="look", console=False), ev("move-end", 22, label="look")]
+    assert wf.cut_outs(evs) == [(1010.0, 1014.0 + wf.CONSOLE_SETTLE)]
+    sh = wf.drop_spans([{"a": 8.0, "b": 18.0, "caption": "c"}], [(a - 1000.0, b - 1000.0) for a, b in wf.cut_outs(evs)])
+    assert sh == [{"a": 8.0, "b": 10.0, "caption": "c"}, {"a": 15.5, "b": 18.0, "caption": "c"}]
+    s = (wf.Path(wf.__file__).with_name("hand.sh")).read_text()
+    assert '"console": %s' in s and '"kind": "move-end"' in s and "-Console" in s
+
+
+def test_the_cut_says_its_numbers_and_files_them():
+    evs = [ev("note", 0, text="Here."), ev("move", 10, label="mv", console=True), ev("move-end", 14, label="mv")]
+    sh = wf.shots(evs, 1000.0, 100.0)
+    n = wf.film_numbers(evs, 1000.0, 100.0, sh)
+    assert n["captions"] == 1 and n["console_cut_outs"] == 1 and n["dropped_uncaptioned_s"] == pytest.approx(100 - n["kept_s"])
+    src = wf.Path(wf.__file__).read_text()
+    assert '"numbers": nums' in src and "dropped" in src
 
 
 def test_fit_keeps_the_first_part_of_a_long_walk():
@@ -291,8 +313,8 @@ def test_a_showcase_is_cut_at_1080p_and_its_parts_join_into_the_film(tmp_path, m
     d = tmp_path / "show-1"; d.mkdir()
     subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=1920x1080:r=30:d=8", "-f", "lavfi", "-i",
                     "sine=d=8", "-c:v", "libx264", "-preset", "ultrafast", "-c:a", "aac", str(d / "raw.mkv")], check=True)
-    evs = [ev("start", 0, showcase=True), *[ev("move", k, label="m") for k in range(0, 8, 2)],
-           ev("note", 3, text="The heart of the town."), ev("start", 8, t_video=1000.0)]
+    evs = [ev("start", 0, showcase=True), *[ev("note", k, text="The heart of the town, its square and its Hist.")
+                                             for k in range(1, 8, 2)], ev("start", 8, t_video=1000.0)]
     wf.log_path("show-1").write_text("".join(json.dumps(e) + "\n" for e in evs))
     monkeypatch.setattr(wf, "freezes", lambda raw: [])
     wf.cut("show-1")
