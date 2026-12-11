@@ -468,7 +468,7 @@
     "prompt": "What is the Owing?",
     "lines": [
      "Here in the marsh, nobody locks a criminal in a cell. The elders judge the case and decide on the severity of the punishment. They sentence the criminal to work for the wronged party, for a set number of days, on a job of their choosing. Once the work is done, their debt is paid, and the matter is forgotten.",
-     "The wronged household can sell the debt on to a broker in the city of Stormhold. I buy it from that broker. Then the sentence is owed to me instead of the household. My cutters work off those days on the reed beds, cutting for the mat-makers of Stormhold.",
+     "The wronged household can sell the debt on to a broker in the city of Stormhold. I buy it from that broker. Then the sentence is owed to me instead of the household. My cutters work off those days cutting reed for the mat-makers of Stormhold.",
      "I bought your debt as well. Now your name is struck from my roll. The loss is mine, not yours."
     ],
     "facts": []
@@ -622,7 +622,7 @@
     "prompt": "Who are you?",
     "lines": [
      "I am the gang-master of Ashgate Landing, a Dunmer from the city of Stormhold.",
-     "My trade is the Owing. Every cutter on this landing works off a sentence on the reed. I answer for the gang."
+     "My trade is the Owing. Every cutter on this landing cuts reed for my gang until his days are served. I answer for the gang."
     ],
     "facts": []
    }
@@ -670,7 +670,7 @@
     "lines": [
      "My name is Hara-Jeel. I fell into debt in the city of Stormhold. There the Vicecanon's court sentenced me to pay it off with three hundred days. I spend every one of them cutting reed.",
      "I came up on the barge beside you, so I know no more of you than you do of me.",
-     "The Vicecanon's court in Stormhold sentenced me for that debt. The man I owed then sold it to a broker. A Dunmer bought it from that broker, so my three hundred days are owed to him now. He runs this gang. I work them off here on the reed. He says when a cutter's days are done.",
+     "The Vicecanon's court in Stormhold sentenced me for that debt. The man I owed then sold it to a broker. A Dunmer bought it from that broker, so my three hundred days are owed to him now. He runs this gang. I work them off cutting reed for him here. He says when a cutter's days are done.",
      "I want only to see my days done. Until then I cut where I am told."
     ],
     "facts": []

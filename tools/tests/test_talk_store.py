@@ -90,7 +90,7 @@ def test_a_walk_stand_is_one_the_talk_gives_and_answers_stay_short(tmp_path):
     assert walk_stand_faults("p", store, people, root) == ["walk F1: its stand asks a guard 'Services', and no guard of the place is given talk.services"]
     assert long_answers(store) == []
     (store / "_place.tsv").write_text("".join(f"talk.services\t{'Word ' * 22}one.\n" for _ in range(9)))
-    assert long_answers(store) == ["_place talk.services: 9 responses, more than 8: shorten it"]
+    assert long_answers(store) == ["_place talk.services: 9 responses, more than 8: split it into a second topic; never drop a fact a player needs"]
 
 
 def test_a_partys_line_that_speaks_of_the_hearing_to_come_is_gated_before_it(tmp_path):

@@ -889,7 +889,7 @@ scenes:
     - person: helstrom.NJMSPRDE0S07463DPEQBAYTKY4
       won: false
       told: "Tsiraxi lost the river bend to Jeelixus at the elders' sitting. She pleaded that a woman of her house is under an Owing and earns nothing until her days are served. The elder made her pay Jeelixus thirty gold all the same, for the mornings that she fished there."
-      own: "Kassa-Weel of my house is under the elders' sentence. She bends her back at the landing for a trader. Until her last day is done, not a coin of hers comes to us. Ooxa-Leet told me that is no concern of Jeelixus. It is my concern, because my children eat from that bend. Well, Jeelixus has his gold."
+      own: "I am Tsiraxi. I fish the river from my own raft. Kassa-Weel of my house owes sixty days of labour for a harm she did. A trader bought her debt, so now she hauls loads at the landing for that trader. Until her last day is done, not a coin of hers comes to us. Ooxa-Leet told me that is no concern of Jeelixus. It is my concern, because my children eat from that bend. Well, Jeelixus has his gold."
 - id: hearing-bones
   heard: '2c0489d6613e'
   kind: hearing

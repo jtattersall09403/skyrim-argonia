@@ -107,8 +107,9 @@ person who is also in a quest's cast says nothing in their own talk that the que
    and stays inside the length every answer keeps (below).
 12. **An answer is at most eight responses.** The build makes each sentence a response, packing short ones together
    up to 120 characters; no answer of Skyrim's own carries more than eight, and a longer one is offered in the game
-   and never said. A long answer is cut to its facts, never split across the menu; `talk_check` counts each answer
-   as the build splits it and the build refuses one over eight.
+   and never said. A longer answer is split into a second topic, or its facts go to the person they belong to (fares
+   to the operator's own lines); a fact a player needs is never dropped to fit a count. `talk_check` counts each
+   answer as the build splits it and the build refuses one over eight.
 13. **A walk asks only what the talk gives.** A walk row whose stand has the player ask someone a topic ("ask a
    guard 'Services'", "ask another townsperson 'Jeshun-Tal'") names a kind of speaker the talk deals that topic to:
    a guard has their own entry, the `_guard` pool's or the shared answer; a townsperson their own, their household's

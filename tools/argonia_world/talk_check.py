@@ -528,7 +528,7 @@ def long_answers(store: Path) -> list[str]:
             c = ln.split("\t")
             if len(c) > 1 and not c[0].startswith("talk.greet-"):
                 got.setdefault((c[0], c[2] if len(c) > 2 else ""), []).extend(responses(c[1]))
-        out += [f"{f.stem} {t}{' if ' + g if g else ''}: {len(r)} responses, more than {MAX_RESPONSES}: shorten it"
+        out += [f"{f.stem} {t}{' if ' + g if g else ''}: {len(r)} responses, more than {MAX_RESPONSES}: split it into a second topic; never drop a fact a player needs"
                 for (t, g), r in got.items() if len(r) > MAX_RESPONSES]
     return out
 

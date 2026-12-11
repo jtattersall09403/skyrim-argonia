@@ -169,7 +169,24 @@ def test_explain_inline_rows(tmp_path, tree):
 
 def test_sample_seeded(tmp_path, tree):
     from tools.dialogue_review import sample
-    ls = [{"id": f"i{n}", "store": "talk", "speaker": "s", "topic": "greet", "text": f"A debt {n}."} for n in range(20)]
-    a = sample.pick(ls, 1, ["debt 3."])
-    assert a == sample.pick(ls, 1, ["debt 3."]) and not any("debt 3." in l["text"] for _, l in a)
+    ls = [{"id": f"i{n}", "store": "talk", "speaker": "s", "topic": "talk.greet-friend",
+           "text": f"The elders gave a sentence of {n} days of labour."} for n in range(20)]
+    a = sample.pick(ls, 1, ["of 3 days"])
+    assert a == sample.pick(ls, 1, ["of 3 days"]) and not any("of 3 days" in l["text"] for _, l in a)
     assert sum(k == "owing" for k, _ in a) == 8
+
+
+def test_sample_classes():
+    from tools.dialogue_review import sample
+    q = lambda i, st, topic, text: {"id": i, "store": st, "speaker": "npc.x", "topic": topic, "text": text}
+    prompt = q("f.json#/t/infos[0]/prompt", "quest_lines", "topic.mn01-where", "Where is the debt of days?")
+    obj = q("q.yaml#stages[0]/objectives[0]/objectiveText", "quest", "stage 10 objective", "Go west by the road.")
+    journal = q("q.yaml#stages[0]/journalText", "quest", "stage 10", "An Owing of ten days of labour.")
+    line = q("f.json#/t/infos[0]/lines[0]", "quest_lines", "topic.mn01-where", "Walk the west road.")
+    owing = q("a.tsv:1", "talk", "talk.work", "She is under an Owing.")
+    assert not sample.spoken(prompt) and not sample.spoken(journal) and not sample.spoken(obj)
+    assert not sample.is_direction(obj) and not sample.is_direction(prompt) and sample.is_direction(line)
+    got = sample.pick([prompt, obj, journal, line, owing], 1, [])
+    assert [(k, l["id"]) for k, l in got if k == "owing"] == [("owing", "a.tsv:1")]
+    assert prompt["id"] not in [l["id"] for _, l in got]
+    assert ("direction", obj["id"]) not in [(k, l["id"]) for k, l in got]

@@ -799,10 +799,11 @@
     Work is said as a person working (mending his roof, hauling her nets, cutting reed for him), never as days spent,
     put or served "on" a thing ("he spends them on the roof, the nets or the weir").
   bad:
+    - Every cutter on this landing works off a sentence on the reed.
     - The criminal spends them on the roof, the nets or the weir of the man that he wronged.
     - He spent forty days on the nets.
   good:
     - He mends the roof and hauls the nets of the man he wronged.
     - She works on the estate.
     - You owe twenty days of labour on the estate.
-  detect: '(?i)\bdays?\b[^.]{0,40}?\b(?:spend|spends|spent|spending|serve|serves|served|serving|put|puts)\b[^.]{0,30}?\bon\s+(?:the|his|her|their|its|my|your|our)\b|\b(?:spend|spends|spent|spending|serve|serves|served|serving|put|puts)\b[^.]{0,30}?\bdays?\b[^.]{0,20}?\bon\s+(?:the|his|her|their|its|my|your|our)\b|\b(?:spend|spends|spent|spending|serve|serves|served|serving)\s+(?:them|it)\s+on\s+(?:the|his|her|their|its|my|your|our)\b'
+  detect: '(?i)\bdays?\b[^.]{0,40}?\b(?:spend|spends|spent|spending|serve|serves|served|serving|put|puts)\b[^.]{0,30}?\bon\s+(?:the|his|her|their|its|my|your|our)\b|\b(?:spend|spends|spent|spending|serve|serves|served|serving|put|puts)\b[^.]{0,30}?\bdays?\b[^.]{0,20}?\bon\s+(?:the|his|her|their|its|my|your|our)\b|\b(?:spend|spends|spent|spending|serve|serves|served|serving)\s+(?:them|it)\s+on\s+(?:the|his|her|their|its|my|your|our)\b|(?<!most )(?<!some )(?<!these )(?<!many )\b(?:sentences?|days?|owing|debts?)\b(?:\s+\w+){0,3}?\s+on\s+(?:the|his|her|their|its|my|your|our)\s+(?:reed|reeds|roof|nets?|weirs?|walks?|beds?|reed\s+beds|fields?|salt\s+pans?|boats?|rafts?)\b'
