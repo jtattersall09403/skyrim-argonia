@@ -844,3 +844,4 @@
 {"t": "cmd", "place": "helstrom", "verb": "refresh", "sub": "", "kind": "other", "start": 1797032658.21, "end": 1797033144.91, "secs": 486.7, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797029088", "args": "helstrom outpost-m6-m66", "counts": {"dotnet_s": 23}}
 {"t": "phase", "at": 1797033216.42, "name": "land", "note": "", "pass": "p1797029088"}
 {"t": "cmd", "place": "helstrom", "verb": "draft", "sub": "", "kind": "editing", "start": 1797033245.59, "end": 1797033376.63, "secs": 131.0, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797029088", "args": "check helstrom --no-build", "counts": {}}
+{"t": "pass", "at": 1797033386.77, "edge": "end", "what": "F137: move sabre off the counter candles; probe crosses; skill step", "pass": "p1797029088"}
