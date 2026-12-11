@@ -165,14 +165,6 @@
   ],
   "accepted_checks": [
    {
-    "check": "overlap",
-    "ids": [
-     "outpost-m6-m66.TF26FIRE",
-     "outpost-m6-m66.TF29POT"
-    ],
-    "why": "the cook pot hangs on its stand's hook over the burner's flame, the flame licking up round it, as a cook fire is laid (place-dressing, A camp fire); seen from all four sides with the stand on the burner's rim (orbit 045225201-0001)"
-   },
-   {
     "check": "footing",
     "ids": [
      "outpost-m6-m66.TF91SAPPOT"

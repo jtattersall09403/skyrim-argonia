@@ -3646,30 +3646,6 @@
     "why": "the Xanmeer's stone door stands against the pyramid's face, where the check's box test of a building misses the pyramid's sloping steps; looked at from the south-east (at, 2026-12-02); set back there 2026-12-10 (F110)"
    },
    {
-    "check": "overlap",
-    "ids": [
-     "helstrom.COOKFIRESHIPGALLEYFIRE",
-     "helstrom.DZ16WVDNRWQN5F83QYDVS9YM8G"
-    ],
-    "why": "the cook pot hangs on its stand's hook over the burner's flame, the flame licking up round it, as a cook fire is laid (place-light, A cook fire); laid by fires.cook_fire and read by the fire rule"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.COOKFIRESTEWPOTFIRE",
-     "helstrom.RP18152"
-    ],
-    "why": "the cook pot hangs on its stand's hook over the burner's flame, the flame licking up round it, as a cook fire is laid (place-light, A cook fire); laid by fires.cook_fire and read by the fire rule"
-   },
-   {
-    "check": "overlap",
-    "ids": [
-     "helstrom.COOKFIREMATKEEPERSFIRE",
-     "helstrom.RPSGE1020"
-    ],
-    "why": "the cook pot hangs on its stand's hook over the burner's flame, the flame licking up round it, as a cook fire is laid (place-light, A cook fire); laid by fires.cook_fire and read by the fire rule"
-   },
-   {
     "check": "footing",
     "ids": [
      "helstrom.SIGNHALLLBANNER"
