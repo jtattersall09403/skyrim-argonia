@@ -245,7 +245,52 @@ def drawable(head: dict) -> list[dict]:
     return solid or shapes
 
 
-SWAP_VERSION = 4   # bump when how a swap is drawn changes: part of a swapped variant's cache key only
+SWAP_VERSION = 5   # bump when how a swap is drawn changes: part of a swapped variant's cache key only
+GEOMETRY = ("BSTriShape", "NiTriShape", "NiTriStrips", "BSLODTriShape", "BSSubIndexTriShape", "BSMeshLODTriShape",
+            "BSDynamicTriShape")   # the blocks a record's 3D index counts, in file order
+
+
+def geometry_names(raw: bytes) -> list[str | None]:
+    """The names of the NIF's geometry blocks in file order: a shape's place here is its 3D index, as the game counts
+    it when it applies a record's alternate textures (proved by the mangrove trial, Helstrom walk-trials-F131.md)."""
+    import struct
+    from tools.navmesh.nif import Nif
+    n = Nif(raw)
+    b, o = raw, raw.index(b"\n") + 1 + 13 + 4
+    for _ in range(3):
+        o += 1 + b[o]
+    if n.bsver >= 103:
+        o += 1 + b[o]
+    ntypes = struct.unpack_from("<H", b, o)[0]
+    o += 2
+    for _ in range(ntypes):
+        o += 4 + struct.unpack_from("<I", b, o)[0]
+    o += 6 * len(n.types)          # each block's type index (2 bytes) and size (4 bytes)
+    nstr = struct.unpack_from("<I", b, o)[0]
+    o += 8
+    strings = []
+    for _ in range(nstr):
+        k = struct.unpack_from("<I", b, o)[0]
+        strings.append(b[o + 4:o + 4 + k].decode("latin-1"))
+        o += 4 + k
+    out = []
+    for i, t in enumerate(n.types):
+        if t in GEOMETRY:
+            si = n.i32(n.offsets[i])
+            out.append(strings[si] if 0 <= si < len(strings) else None)
+    return out
+
+
+def index_of_names(names: list[str | None]) -> dict[tuple[str, int], int]:
+    """(name, its n-th occurrence) -> 3D index, so a dumped shape (known by its name and its order among shapes of
+    that name) finds its place in the file."""
+    seen: dict[str, int] = {}
+    out = {}
+    for ix, nm in enumerate(names):
+        k = nm or ""
+        out[(k, seen.get(k, 0))] = ix
+        seen[k] = seen.get(k, 0) + 1
+    return out
 
 
 def swapped(shapes: list[dict], swap: list[dict] | None) -> list[dict]:
@@ -253,18 +298,25 @@ def swapped(shapes: list[dict], swap: list[dict] | None) -> list[dict]:
     swap's texture set (its diffuse and normal map in place of the NIF's); a shape swapped to the engine's hardcoded
     NullTextureSet (`null: true`, a set with no textures, which mods use to take a shape away) is not drawn; a shape
     whose set is absent from every plugin (`textures` null, not the null set) keeps the mesh's own textures. A shape
-    is matched by its 3D name; where the NIF has two shapes of one name, by the swap's 3D index (the shape's place
-    among the NIF's shapes) as well."""
+    is matched as the game matches it, by the swap's 3D index (`index3d`: its place among the geometry blocks of the
+    mesh the game loads), whatever its name, so a swap on the wrong shape shows here as in the game; by its 3D name
+    only where the swap gives no index."""
     if not swap:
         return shapes
     named: dict[str, list[dict]] = {}
+    by_ix: dict[int, dict] = {}
     for s in shapes:
         named.setdefault(s["name"] or "", []).append(s)
+        if s.get("index3d") is not None:
+            by_ix[s["index3d"]] = s
     gone, retex = set(), {}
     for a in swap:
-        cands = named.get(a.get("shape") or "", [])
-        if len(cands) > 1:
-            cands = [s for s in cands if s.get("order") == a.get("index")] or cands
+        if a.get("index") is not None and by_ix:
+            cands = [by_ix[a["index"]]] if a["index"] in by_ix else []
+        else:
+            cands = named.get(a.get("shape") or "", [])
+            if len(cands) > 1:   # two shapes of one name and no 3D indices read: the dump's order tells them apart
+                cands = [s for s in cands if s.get("order") == a.get("index")] or cands
         for s in cands:
             if a.get("textures"):
                 retex[id(s)] = [a["textures"].get("diffuse") or "", a["textures"].get("normal") or ""]
@@ -273,11 +325,18 @@ def swapped(shapes: list[dict], swap: list[dict] | None) -> list[dict]:
     return [dict(s, tex=retex[id(s)] + list(s["tex"][2:])) if id(s) in retex else s for s in shapes if id(s) not in gone]
 
 
-def build(head: dict, level: int = 0, swap: list[dict] | None = None, held=None) -> tuple[bytes, dict]:
+def build(head: dict, level: int = 0, swap: list[dict] | None = None, held=None,
+          index_of: dict | None = None) -> tuple[bytes, dict]:
     """`held(data path) -> bool`: whether the profile holds a texture; a swapped texture it does not hold is not
-    applied (the shape keeps its own) and is listed in the meta's `swap_missing`."""
+    applied (the shape keeps its own) and is listed in the meta's `swap_missing`. `index_of`: each geometry block's
+    3D index in the mesh (index_of_names), by which a swap is matched to its shape."""
+    nth: dict[str, int] = {}
     for i, s in enumerate(head["shapes"]):
         s.setdefault("order", i)
+        if index_of is not None:
+            k = s.get("name") or ""
+            s["index3d"] = index_of.get((k, nth.get(k, 0)))
+            nth[k] = nth.get(k, 0) + 1
     missing = []
     if swap and held is not None:
         keep = []
