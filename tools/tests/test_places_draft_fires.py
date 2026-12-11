@@ -33,7 +33,8 @@ def test_the_cook_fire_is_laid_whole_and_passes_its_own_check(monkeypatch):
     rows = fires.cook_fire("p", "1", (1000.0, 2000.0), 0.0, 0.7, BASES, "pot")
     by = {r["id"].split("COOKFIRE1")[1]: r for r in rows}
     assert set(by) == {"HEARTH", "FIRE", "LIGHT", "EMBERS", "STAND", "POT"}
-    assert by["FIRE"]["pos"][2] == fires.FLAME_UP and by["FIRE"]["pos"][:2] == by["HEARTH"]["pos"][:2]   # on its origin
+    assert by["FIRE"]["pos"][2] == fires.FIRE_UP and by["FIRE"]["pos"][:2] == by["HEARTH"]["pos"][:2]   # on its origin
+    assert (by["HEARTH"]["scale"], by["FIRE"]["scale"]) == (fires.BURNER_SCALE, fires.FIRE_SCALE)   # the maker's scales
     assert by["STAND"]["pos"][2] == by["HEARTH"]["pos"][2] == 0.0                     # the stand on the floor beside it
     assert abs(math.dist(by["STAND"]["pos"][:2], (1000.0, 2000.0)) - fires.STAND_OFF) < 0.01
     assert by["POT"]["pos"] == by["STAND"]["pos"] and by["POT"]["rot"] == by["STAND"]["rot"]   # on the stand's origin
@@ -109,7 +110,7 @@ def test_a_stand_keeps_clear_of_a_fires_stones(monkeypatch):
     assert not any("npc.g" in b for b in bad)
 
 
-def test_a_room_fails_a_stand_on_its_burners_rim_a_pot_with_no_hearth_and_a_flame_off_its_burner():
+def test_a_room_fails_a_stand_on_its_burners_rim_and_a_pot_with_no_hearth():
     """As King of the Murkmire lays its cook fires: the stand on the floor about 98 from the burner's origin, the flame on
     that origin (the Stew Pot's stand stood on the rim, 66 over the floor, its feet in the air: 2026-12-10)."""
     bases = dict(BASES)
@@ -119,7 +120,27 @@ def test_a_room_fails_a_stand_on_its_burners_rim_a_pot_with_no_hearth_and_a_flam
     assert "no hearth beside it" in fires.faults(alone, bases, None, room="R")[0]
     rim = [row("p.B", fires.BURNER, (0, 0, 0)), row("p.POT", "pot", (0, 98, 66), "furniture")]
     assert "stands 66 over its hearth" in fires.faults(rim, bases, None, room="R")[0]
-    off = [row("p.B", fires.BURNER, (0, 0, 0)), row("p.F", fires.FIRE, (18, 0, 46), "static")]
-    assert "18 off its burner" in fires.faults(off, bases, None, room="R")[0]
     carried = [row("Skyrim.esm:000123", "pot", (500, 500, 0), "furniture")]   # a maker's pot hangs as he hung it
     assert fires.faults(carried, bases, None, room="R") == []
+
+
+def _disc(r, z, n=24):
+    return np.array([[[0, 0, z], [r * math.cos(a), r * math.sin(a), z], [r * math.cos(a + 2 * math.pi / n),
+                                                                          r * math.sin(a + 2 * math.pi / n), z]]
+                     for a in np.linspace(0, 2 * math.pi, n, endpoint=False)], float)
+
+
+def test_a_flames_ember_bed_lies_in_its_hearth(monkeypatch):
+    """The Stew Pot's flame at scale 1 on a burner at 1: its ember disc, 184 across, hung past the 125-unit bowl
+    (walk 2026-12-11, still 15808); the Causeway Watch's disc floated in the oven's arch. A bowl 60 round at 40 high,
+    a bed 90 round at the flame's foot: past the rim; 40 round: in the bowl; the same 40 hung 30 over it: floating."""
+    def tris(m, wood=False):
+        return {"burner.nif": _disc(60, 40), "fx.nif": _disc(90, 0), "small.nif": _disc(40, 0)}.get(m)
+    monkeypatch.setattr("tools.places.look.outline.model_tris", tris)
+    bases = dict(BASES, small={"edid": "FXfireWithEmbersLogs01", "model": "small.nif"})
+    burner = row("p.B", fires.BURNER, (0, 0, 0))
+    wide = fires.faults([burner, row("p.F", fires.FIRE, (0, 0, 41), "static")], bases, None, room="R")
+    assert any("past its hearth p.B's outline" in b for b in wide)
+    assert fires.faults([burner, row("p.F", "small", (0, 0, 41), "static")], bases, None, room="R") == []
+    high = fires.faults([burner, row("p.F", "small", (0, 0, 70), "static")], bases, None, room="R")
+    assert any("floats 30 units over" in b for b in high)

@@ -18,6 +18,8 @@ from tools.places.draft import io
 
 def canonicalise(place_id: str, places: Path = io.PLACES) -> list[str]:
     pdir = places / place_id
+    if not (pdir / "place.json").is_file():   # never a place made from a mistyped name or a flag (`--help`)
+        raise SystemExit(f"canonical: no place {place_id!r} (no {pdir / 'place.json'})")
     with tempfile.TemporaryDirectory() as tmp:
         td = Path(tmp) / "places" / place_id
         edits.write_place(td, edits.load_place(pdir))

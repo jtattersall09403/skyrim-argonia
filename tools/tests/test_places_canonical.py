@@ -53,3 +53,13 @@ def test_a_reorder_moves_no_row_so_the_places_own_check_stands(tmp_path, monkeyp
     assert S.stamped("outpost-m6-m66", tmp_path)          # put back in order by the lane check: it still stands
     f.write_text(f.read_text() + lines[0].replace('"id":"', '"id":"zz', 1) + "\n")
     assert not S.stamped("outpost-m6-m66", tmp_path)      # a row more: the place's check is owed again
+
+
+def test_a_name_that_is_no_place_is_refused_and_nothing_is_made(tmp_path):
+    """`canonical --help` once wrote a place folder named `--help` with a place.json of its own."""
+    import pytest
+
+    from tools.places import canonical
+    with pytest.raises(SystemExit):
+        canonical.canonicalise("--help", tmp_path)
+    assert not (tmp_path / "--help").exists()

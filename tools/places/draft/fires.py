@@ -5,14 +5,14 @@ A fire is a base that reads as a hearth (a ring of stones, the burner ALPAFurnWo
 Campfire01LandBurning, which carries its own rocks, logs and flame); on a base with no flame of its own, the flame
 effect FXfireWithEmbersLogs01 FLAME_UP above the base; the light at the measured pair offset from the flame
 (light_pairs.json); the embers' sound at the flame; and for a cook fire, as King of the Murkmire lays its own, the
-burner's flame on the burner's origin and the cooking stand with its stones on the same floor STAND_OFF from that
+burner at 1.1 with its flame at 0.49 on the burner's origin, its ember bed in the bowl, and the cooking stand with its stones on the same floor STAND_OFF from that
 origin, turned to face it, the pot on the stand's origin (the pot's model hangs where the stand's hook is). All on bare ground
 (draft bare), never on deck planks: on a deck the fire stands on a hearth piece.
 
 The check (`faults`), on every flame but a lamp's own (a lamp, lantern, sconce or torch within LAMP_REACH): a flame
 with no hearth base within REACH; a camp fire's light or embers with no flame, lamp or forge within REACH; a standing lamp (a brazier) with a foot on
 nothing, by its real triangles; a flame on planks with no hearth under it; what cooks laid otherwise than the maker
-lays it (`cook_faults`); a fire with nothing under it (its base more than AIR over the ground or
+lays it, a flame's ember bed past its hearth's rim or floating over it among them (`cook_faults`); a fire with nothing under it (its base more than AIR over the ground or
 any deck under it).
 """
 from __future__ import annotations
@@ -41,6 +41,17 @@ FLAME_UP = 46.0       # the flame effect over a base with none (measured on the 
 STAND_OFF = 98.0      # a cooking stand's origin this far from its burner's origin, on the floor beside it, its +Y toward
                       # the burner, its pot on the same origin (measured on King of the Murkmire's own cook fires: 97 to
                       # 114 units, 0 to 1 unit of height, in every Helstrom house that has one)
+# a cook fire's burner and flame at the maker's scales and height (King of the Murkmire's own, measured on the burners
+# of Helstrom's carried houses: burner 1.1 with FXfireWithEmbersLogs01 at 0.49, its origin 45 over the burner's, in six
+# houses; 1.2 with 0.58 at 49, 1.3 with 0.6 at 51): at scale 1 the flame's ember disc is 184 across and hangs past
+# the bowl's 125-unit rim
+BURNER_SCALE, FIRE_SCALE, FIRE_UP = 1.1, 0.49, 45.0
+BED = 40.0            # a flame model's ember bed: its triangles within this of its lowest point, in its own units
+BED_GAP = 6.0         # a bed's middle gap over the hearth's triangles under it, at most: the maker's beds lie 0.4 to 3.7
+                      # over their burner's bowl or oven's floor (seven fires measured), a floating one 8 to 20
+BED_PAST = 0.085      # the share of a bed's points past its hearth's outline, at most: a few spark quads of the maker's
+                      # own lie past it (1 to 5 in a hundred over nine of his burners and ovens), a disc too big for its
+                      # bowl puts 12 to 20 in a hundred past the rim
 STAND_CLEAR = 56.0    # a person's stand (a marker, a patrol point, a work or quest spot) this far from a fire's stones
                       # at least (0.8 m): nearer, the game stands them in the logs (a cook in the spit, a watch at the fire)
 
@@ -175,8 +186,8 @@ def cook_faults(live: list[dict], bases: dict, where: str = "") -> list[str]:
     """What cooks, laid as the makers lay it, read on what we lay (a row whose id is the place's own; a carried room's
     pieces hang as their maker hung them): a stand or pot stands on the floor beside a hearth (its origin within 8 of
     the hearth's height and between 70 and 130 of its origin, its +Y toward it); a stand or pot with no hearth that
-    near, or standing above it (on its rim, its feet in the air), fails; a flame of ours over a burner stands on the
-    burner's origin, never off it with its fire spilling past the rim."""
+    near, or standing above it (on its rim, its feet in the air), fails; a flame of ours by a hearth lays its ember bed
+    in it (bed_faults), never past the rim nor floating."""
     hearths = [r for r in live if HEARTH.search(_edid(r, bases))]
     out = []
     for r in live:
@@ -184,11 +195,9 @@ def cook_faults(live: list[dict], bases: dict, where: str = "") -> list[str]:
             continue
         e = _edid(r, bases)
         if is_flame(r, bases):
-            hb = min((h for h in hearths if "burner" in _edid(h, bases).lower()),
-                     key=lambda h: math.dist(h["pos"][:2], r["pos"][:2]), default=None)
-            if hb is not None and math.dist(hb["pos"][:2], r["pos"][:2]) < REACH and math.dist(hb["pos"][:2], r["pos"][:2]) > 12:
-                out.append(f"fire {r['id']}{where}: {math.dist(hb['pos'][:2], r['pos'][:2]):.0f} off its burner "
-                           f"{hb['id']}'s origin: its flame spills past the rim (cook_fire sets it on the origin)")
+            hb = min(hearths, key=lambda h: math.dist(h["pos"][:2], r["pos"][:2]), default=None)
+            if hb is not None and math.dist(hb["pos"][:2], r["pos"][:2]) <= 130:
+                out += bed_faults(r, hb, bases, where)
             continue
         if not (SPIT.search(e) or POT.search(e)):
             continue
@@ -210,9 +219,58 @@ def cook_faults(live: list[dict], bases: dict, where: str = "") -> list[str]:
     return out
 
 
+def _bed(r: dict, bases: dict):
+    """The world points of a flame's ember bed (the densest band of its model's lowest BED), or None."""
+    from tools.places import xform
+    from tools.places.look.outline import model_tris
+    T = model_tris((bases.get(r.get("base")) or {}).get("model"))
+    if T is None or not len(T):
+        return None
+    P = T.reshape(-1, 3)
+    # the disc is where most of the model's points lie low down: the 5-unit band holding most points of its lowest
+    # BED, and BED / 4 either side of it (a spark's quad below or beside it is no part of the bed)
+    low = P[P[:, 2] <= P[:, 2].min() + BED]
+    z = np.floor(low[:, 2] / 5.0) * 5.0
+    vals, n = np.unique(z, return_counts=True)
+    mid = float(vals[int(np.argmax(n))]) + 2.5
+    P = P[np.abs(P[:, 2] - mid) <= BED / 4]
+    P = P[np.unique(np.round(P[:, :2] / 3.0), axis=0, return_index=True)[1]]   # each spot of the disc once
+    m = np.asarray(xform.matrix(r["pos"], r.get("rot") or [0, 0, 0], r.get("scale", 1.0)), float)
+    return P @ m[:3, :3].T + m[:3, 3]
+
+
+def bed_faults(f: dict, h: dict, bases: dict, where: str = "") -> list[str]:
+    """A flame's ember bed lies in its hearth, by both meshes' real triangles: no more than BED_PAST of the bed's points
+    beyond the hearth's outline in plan (past a burner's rim or a ring's stones), and the bed's middle gap down to the hearth's triangles
+    under it at most BED_GAP (a disc floating in an oven's arch fails)."""
+    from tools.places.signhang import _ray_mesh
+    B, H = _bed(f, bases), _world(h, bases)
+    if B is None or H is None:
+        return []
+    P = H.reshape(-1, 3)
+    c = P[:, :2].mean(axis=0)
+    ang = lambda q: (np.degrees(np.arctan2(q[:, 1] - c[1], q[:, 0] - c[0])) // 10).astype(int) % 36
+    reach = np.zeros(36)
+    np.maximum.at(reach, ang(P), np.hypot(P[:, 0] - c[0], P[:, 1] - c[1]))
+    reach = np.maximum(reach, np.maximum(np.roll(reach, 1), np.roll(reach, -1)))   # the outline between two bins
+    rb = np.hypot(B[:, 0] - c[0], B[:, 1] - c[1])
+    past = rb - reach[ang(B)]
+    out = []
+    if (past > 1.0).mean() > BED_PAST:
+        out.append(f"fire {f['id']}{where}: its ember bed reaches {past.max():.0f} units past its hearth {h['id']}'s "
+                   f"outline ({int((past > 1.0).sum())} of {len(B)} points): it hangs in the air past the rim "
+                   f"(cook_fire lays the maker's burner {BURNER_SCALE:g} and flame {FIRE_SCALE:g})")
+    gaps = [g for g in (_ray_mesh(np.array([x, y, z + 1.0]), np.array([0.0, 0.0, -1.0]), H) for x, y, z in B)
+            if g is not None]
+    if gaps and float(np.median(gaps)) - 1.0 > BED_GAP:
+        out.append(f"fire {f['id']}{where}: its ember bed floats {float(np.median(gaps)) - 1.0:.0f} units over its "
+                   f"hearth {h['id']} (the maker's lie within {BED_GAP:g}): set it on the hearth's floor")
+    return out
+
+
 def cook_fire(place_id: str, tag: str, at, ground_z: float, heading: float, bases: dict, pot_base: str) -> list[dict]:
-    """The rows of one cook fire as King of the Murkmire lays its own: the burner's origin at `at` (x, y) on the floor
-    `ground_z`, the flame FLAME_UP over that origin, its light at the pair offset, the embers, and the cooking stand
+    """The rows of one cook fire as King of the Murkmire lays its own: the burner (BURNER_SCALE) with its origin at
+    `at` (x, y) on the floor `ground_z`, the flame (FIRE_SCALE) FIRE_UP over that origin, its light at the pair offset, the embers, and the cooking stand
     standing on the same floor STAND_OFF out along `heading` (radians, the game's Z angle), turned to face the burner,
     the pot (pot_base) on the stand's origin, where its model hangs from the hook over the flame."""
     x, y = float(at[0]), float(at[1])
@@ -224,8 +282,10 @@ def cook_fire(place_id: str, tag: str, at, ground_z: float, heading: float, base
                 "why": "the cook fire: a hearth, its flame, light and embers, the stand beside it with the pot on its hook",
                 "tier": "AGENT_INVENTED"}
     rows = [row("HEARTH", BURNER, "clutter", (x, y, ground_z), (0.0, 0.0, heading))]
-    fz = ground_z + FLAME_UP
+    rows[0]["scale"] = BURNER_SCALE
+    fz = ground_z + FIRE_UP
     rows.append(row("FIRE", FIRE, "static", (x, y, fz)))
+    rows[-1]["scale"] = FIRE_SCALE
     pair = light_pair(FIRE)
     if pair:
         rows.append(row("LIGHT", pair[0], "light", (x + pair[1][0], y + pair[1][1], fz + pair[1][2])))

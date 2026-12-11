@@ -60,10 +60,16 @@ parent, the amber pool on the healthy tree's.
 
 A fire is one set, laid and checked whole (`tools/places/draft/fires.py`):
 
-- **The hearth.** A base that reads as a hearth: a ring of stones, the burner `ALPAFurnWoodBurner01`, or Bethesda's
-  `Campfire01LandBurning` or `Campfire01Burning`, which carry their own rocks, logs and flame.
-- **The flame.** On a base with no flame of its own, the flame effect `FXfireWithEmbersLogs01` 46 units over the
-  base, at its middle.
+- **The hearth.** A base that reads as a hearth: a ring of stones, the burner `ALPAFurnWoodBurner01`, the oven
+  `ALPAFurnWoodBurner02`, or Bethesda's `Campfire01LandBurning` or `Campfire01Burning`, which carry their own rocks,
+  logs and flame.
+- **The flame in its hearth.** A flame model carries an ember disc at its foot, and the disc lies in its hearth: on
+  the burner's bowl or the oven's floor, never wider than the hearth and never floating over it. Take the flame's
+  scale, place and height from the maker's own fires on the same hearth, measured from the built game files, never
+  from a flame at scale 1. King of the Murkmire's: on a burner at 1.1, `FXfireWithEmbersLogs01` at 0.49 on the
+  burner's origin, 45 units over it (at 1.2, 0.58 and 49); in an oven, the flame on the oven's floor inside its mouth
+  (`FXfireWithEmbersLogs01` at 0.7, 51 units in front of the oven's origin and 77 over it), the wood stacked beside
+  the oven, never in its mouth. On a ring with no flame of its own, the flame at its middle, its disc inside the stones.
 - **Stands clear of it.** Every spot a person takes by a fire (a warm-hands or sitting marker, a watch's patrol
   point, a work or routine spot, a quest person's spot) stands 56 units (0.8 m) clear of the hearth's stones and
   logs, measured from its real triangles, never inside the ring; nearer, the game stands them in the fire
@@ -71,17 +77,20 @@ A fire is one set, laid and checked whole (`tools/places/draft/fires.py`):
 - **The light and the embers.** The light at the flame's measured pair offset (`light_pairs.json`), the embers'
   sound at the flame. A fire pit's light or embers with nothing burning is no fire.
 - **A cook fire.** Anything we lay that cooks (a pot, a spit, a cooking stand), indoors or out, is laid as King of
-  the Murkmire lays its own cook fires: the burner on the floor, the flame on the burner's own origin (never off it,
-  where it spills past the rim), and the cooking stand with its stones standing on the same floor about 98 units
-  from the burner's origin, turned to face it, the pot on the stand's origin, where its model hangs from the hook over
-  the flame. A stand is never set on the burner's rim with its feet in the air. `fires.cook_fire` lays the whole set
-  at a spot (indoors on the room's floor, outdoors on the ground), keeping the pot's own row; the `stations` stage
-  lays it for a cook pot it adds outdoors.
+  the Murkmire lays its own cook fires: the burner at 1.1 on the floor, its flame at 0.49 on the burner's origin,
+  and the cooking stand with its stones standing on the same floor about 98 units from the burner's origin, turned to
+  face it, the pot on the stand's origin, where its model hangs from the hook over the flame. A stand is never set on
+  the burner's rim with its feet in the air. `fires.cook_fire` lays the whole set at a spot (indoors on the room's
+  floor, outdoors on the ground), keeping the pot's own row; the `stations` stage lays it for a cook pot it adds
+  outdoors. Look at each from standing height in the studio as a stranger would: nothing hangs in the air.
 - **Under it.** Bare ground (Bare ground, below), never deck planks: a fire on a deck stands on a clay or stone
   hearth piece.
 
 `draft check` fails, in the grounds and in every room, a flame with no hearth base within 64 units, a flame on
 planks with no hearth piece under it, a pot or spit of ours with no hearth within 130 units or standing more than
-8 units over or under its hearth's floor, a flame of ours off its burner's origin, a fire with nothing under it (its
-base more than 24 units over the ground or a deck), a camp fire's light or embers with no flame beside it, and a standing lamp (a brazier)
-with a foot on nothing, by its real triangles. A lamp's own flame is tested by the lamp's feet, not as a fire.
+8 units over or under its hearth's floor, a flame of ours whose ember bed, by both meshes' real triangles, reaches
+past its hearth's outline (more than 8.5 of its points in a hundred: the maker's own put at most 5 past, spark quads)
+or floats more than 6 units over the hearth's triangles under it (the maker's lie within 4), a fire with nothing
+under it (its base more than 24 units over the ground or a deck), a camp fire's light or embers with no flame
+beside it, and a standing lamp (a brazier) with a foot on nothing, by its real triangles. A lamp's own flame is
+tested by the lamp's feet, not as a fire.
