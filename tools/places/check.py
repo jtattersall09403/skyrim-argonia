@@ -590,6 +590,7 @@ def check_plugin(ctx) -> list[str]:
         bad.append(f"not mastered on {B.WORLD}: masters {d['masters']}")
     if ctx.get("esp"):
         bad += own_texture_paths(ctx["plan"].get("own") or [], ctx["esp"])
+        bad += copy_textures_cleared(ctx["plan"].get("own") or [], ctx["esp"])
         bad += own_model_paths(ctx["plan"].get("own") or [], ctx["esp"])
         bad += refs_absent(ctx["plan"].get("refs") or [], ctx["esp"])
         bad += own_models_unloadable(ctx["plan"].get("own") or [])
@@ -630,6 +631,50 @@ def own_texture_paths(own: list[dict], esp) -> list[str]:
             exp = texture_rel(r[field]) if r.get(field) else None
             if (rec.zstr(sig) or None) != exp:
                 bad.append(f"texture set {edid}: {sig} is {rec.zstr(sig)!r}, the plan asked {exp!r}")
+    return bad
+
+
+def mods_rows(data: bytes) -> list[tuple[str, int, int]]:
+    """A record's alternate textures (MODS) as (shape, 3D index, texture set form id)."""
+    import struct
+    n, o, out = struct.unpack_from("<I", data, 0)[0], 4, []
+    for _ in range(n):
+        ln = struct.unpack_from("<I", data, o)[0]
+        name = data[o + 4:o + 4 + ln].decode("cp1252", "replace")
+        o += 4 + ln
+        tx, ix = struct.unpack_from("<Ii", data, o)
+        o += 8
+        out.append((name, ix, tx))
+    return out
+
+
+def copy_textures_cleared(own: list[dict], esp, maker=None) -> list[str]:
+    """Each copy of a carried base (a plan row with `copy` and `clear`), read back from the built plugin: a row of its
+    alternate textures may name our clear set only where the maker's own row names no texture set; a real set of the
+    maker's taken for the clear one draws the shape flat, with no texture (F031: the 13 reindexed copies drew flat
+    black, every row cleared). `maker(copy key) -> alternate texture rows` reads the catalogue."""
+    want = {r["edid"]: r for r in own if r.get("kind") == "static" and r.get("copy") and r.get("clear")}
+    if not want:
+        return []
+    from tools.argonia_world.esm import Plugin
+    if maker is None:
+        from tools.places.draft import io
+
+        def maker(k):
+            return (io.catalogue_bases({k}).get(k) or {}).get("alt_tex") or []
+    pl = Plugin.read(esp, {"STAT", "MSTT", "FURN", "TXST"})
+    clear_ids = {r.formid for r in pl.records("TXST") if (r.edid or "").startswith("ArgoniaClearTextureSet")}
+    bad = []
+    for r in pl.records():
+        row = want.get(r.edid or "")
+        if row is None or r.sig == "TXST":
+            continue
+        null = {a.get("shape") for a in maker(row["copy"]) if not a.get("textures") or a.get("null_set")}
+        for d in r.all("MODS"):
+            for name, ix, tx in mods_rows(d):
+                if tx in clear_ids and name not in null:
+                    bad.append(f"copy {r.edid} (of {row['copy']}): shape {name} #{ix} names our clear set where its "
+                               f"maker names a texture set: it draws with no texture")
     return bad
 
 

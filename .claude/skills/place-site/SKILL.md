@@ -88,8 +88,11 @@ cliff pieces (Tropical Skyrim's among them); bare stretched ground is a fault.
    another order (snow bark on a tree's branch cards as white planes, mud on a fire's burning logs). Cure every one
    before anything else with `python -m tools.places.own_bases moved --write`: a copy of the maker's record with each
    swap moved to its shape's place in the shipped mesh (`tools/places/reindex.json`), which the build stands in for
-   every carried ref of it. The maker's row stays as it is; a piece is never removed or swapped out for its look. The
-   draft check fails a place with a moved swap.
+   every carried ref of it, each row keeping the maker's own texture set (copied into our plugin with the record) and
+   only a row that names no set taking our clear set. The maker's row stays as it is; a piece is never removed or
+   swapped out for its look. The draft check fails a place with a moved swap, and the build's read-back (the plugin
+   check) fails a copy whose row names our clear set where its maker names a texture set, which draws the shape flat
+   with no texture: build the place and read that check before calling the piece drawn right.
 7. Commit the place files by path and look: `look <place> overview`, `survey`, sections across the edge band. The
    place should read at once as its source on our land.
 

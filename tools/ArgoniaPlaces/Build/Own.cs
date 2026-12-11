@@ -49,8 +49,17 @@ static class Own
                     if (r.TryGetProperty("clear", out var cl))
                     {
                         var clear = C.Fk(cl.GetString()!);
+                        // only a row naming no texture set, or one no plugin holds, takes the clear set: a set in the
+                        // maker's own plugin (not a master of ours) is real and is copied in by Localize below (F031:
+                        // every row of the 13 reindexed copies took the clear set and drew flat black)
+                        bool Held(FormKey k)
+                        {
+                            if (Cache.TryResolve<ITextureSetGetter>(k, out _)) return true;
+                            try { return ctx.Fc.Plugin(k.ModKey.FileName).TextureSets.Any(t => t.FormKey == k); }
+                            catch (Exception) { return false; }
+                        }
                         foreach (var a in model?.AlternateTextures ?? new())
-                            if (a.NewTexture.IsNull || !Cache.TryResolve<ITextureSetGetter>(a.NewTexture.FormKey, out _))
+                            if (a.NewTexture.IsNull || !Held(a.NewTexture.FormKey))
                                 a.NewTexture.SetTo(clear);
                     }
                     if (r.TryGetProperty("reindex", out var ri))   // the maker's rows to their shapes' places in the mesh the game loads

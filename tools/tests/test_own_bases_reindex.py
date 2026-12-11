@@ -41,3 +41,29 @@ def test_every_reindex_lands_each_row_on_its_shape_in_the_shipped_mesh():
             pytest.skip(f"{st['copy']}: its mesh is not on this machine")
         moved = O.moved_shapes(st["copy"], row["model"], O.alt_tex(st["copy"], row.get("alt_tex")), lambda m: b)
         assert moved == [], moved
+
+
+def test_a_copys_row_names_the_clear_set_only_where_its_maker_names_none(monkeypatch):
+    """F031: every row of the reindexed copies took our clear set (the writer resolved the maker's sets against our
+    masters only) and the shapes drew flat black; the read-back fails a cleared row whose maker names a real set."""
+    import struct
+    from types import SimpleNamespace
+
+    from tools.places import check
+
+    def mods(rows):
+        b = struct.pack("<I", len(rows))
+        for name, ix, tx in rows:
+            b += struct.pack("<I", len(name)) + name.encode() + struct.pack("<Ii", tx, ix)
+        return b
+    clear = SimpleNamespace(sig="TXST", formid=7, edid="ArgoniaClearTextureSet_P", all=lambda s: [])
+    copy = SimpleNamespace(sig="STAT", formid=9, edid="ArgoniaRockShipped_P",
+                           all=lambda s: [mods([("Decal", 0, 7), ("L1_Rocks:0", 2, 7), ("L1_Rocks:1", 3, 8)])])
+    pl = SimpleNamespace(records=lambda sig=None: [r for r in (clear, copy) if sig is None or r.sig == sig])
+    monkeypatch.setattr("tools.argonia_world.esm.Plugin.read", lambda esp, sigs=None: pl)
+    maker = {"K": [{"shape": "Decal", "index": 0, "null_set": True, "textures": None},
+                   {"shape": "L1_Rocks:0", "index": 1, "textures": {"diffuse": "cave08.dds"}},
+                   {"shape": "L1_Rocks:1", "index": 2, "textures": {"diffuse": "cave08.dds"}}]}
+    own = [{"kind": "static", "copy": "K", "clear": "c", "edid": "ArgoniaRockShipped_P"}]
+    bad = check.copy_textures_cleared(own, "x.esp", maker=lambda k: maker[k])
+    assert len(bad) == 1 and "L1_Rocks:0 #2 names our clear set" in bad[0]
