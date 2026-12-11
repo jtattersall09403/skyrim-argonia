@@ -417,3 +417,4 @@
 {"item": "ask:barter-preview-model:landed", "state": "done", "evidence": "9b35049b2: Argonian Light Armor shows its model in the barter menu and on the ground: the maker's own ground mesh by override", "at": "2026-12-11T17:12:43Z"}
 {"item": "ask:dialogue-every-line-reviewed:landed", "state": "done", "evidence": "c9916d4cb: Dialogue: every line re-read against the completed writing rules; term frames varied; rewrites applied", "at": "2026-12-11T17:21:57Z"}
 {"item": "ask:owing-table-and-numbers", "state": "start", "by": "dialogue agent (successor)", "evidence": "dialogue agent (successor)", "at": "2026-12-11T17:23:14Z"}
+{"item": "ask:owing-table-and-numbers:landed", "state": "done", "evidence": "28ff56068: The Owing said as a sentence: the sentence table (labour \u00a77), every Owing line rewritten in the speaker's own words, the", "at": "2026-12-11T17:36:14Z"}
