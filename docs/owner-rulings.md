@@ -1988,3 +1988,4 @@ The owner, in session.
 - "Your judgment of these doesn't seem to have taken into account what the declared on-screen topic is that the player
   will select before hearing these responses." An answer answers the topic the player picked on screen. Every writer,
   reader and judge is given that prompt, and judges the whole answer against it.
+- **A line keeps its Morrowind model** (owner, chat, 2026-12-11): "When the lines first get written we need to keep the Morrowind anchor line so rewrites can use it." The rule: the model's reference is saved in the store's `.models.jsonl` sidecar; rewrites are given the model text and the brief's facts (dialogue-write section 5).
