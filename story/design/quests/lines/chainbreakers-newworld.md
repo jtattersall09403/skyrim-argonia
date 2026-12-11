@@ -157,8 +157,8 @@ history most proudly is the one who tells their enemy where its houses stand.
 **The rumours.** Across the province people work in the fields, at the salt pans, in the mines and on the landings
 for an Owing. The owner asked for many of them, each with a story of their own. When a player asks a worker about
 the work, the worker tells that story. Some are working off a fair debt: a thief at Tenmal who stole a boat and has
-two months left, a Jal-Veesa net-mender who broke a weir. Many are not: a Surkina woman whose three months became
-nine when her hut was charged for her own meals of rice, a Coldbrine digger who was born owing his father's days, a
+sixty days left, a Jal-Veesa net-mender who broke a weir. Many are not: a Surkina woman whose ninety days became
+two hundred and seventy when her hut was charged for her own meals of rice, a Coldbrine digger who was born owing his father's days, a
 Stormhold delver sold twice in one season. Each of the second kind ends with a rumour. "There are people who take
 rolls and burn them. They call themselves Chainbreakers. They hang two lamps where they live. A herder at Saltmeadow
 Farm says they freed his cousin."

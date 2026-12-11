@@ -34,7 +34,7 @@ remembers, lets go, and survives.
   honestly (C/X, faith; state §9; labour §4).
 - **The Owing.** There are no courts above the tribe except Gideon's working courthouse and the
   Vicecanons' magistracy in the northern cities, and the only prisons are ruins, the Rose among them, so wrongs
-  are paid in owed labour (X, labour §1, §3; state §2.2, §4).
+  are paid in labour, a sentence counted in days (X, labour §1, §3; state §2.2, §4).
   The Owing is humane where it works. Elsewhere it has drifted into bondage that can be sold, extended and inherited, mostly under
   the ex-Archein families. It is not universal (X, labour §2–3; frame §5).
 - **Lukiul against Wild Ones.** Assimilated, mixed and urban Argonians argue with the un-assimilated interior
@@ -101,14 +101,14 @@ remembers, lets go, and survives.
   the state's customs regime at the recognised ports, chiefly Archon and Stormhold (X, state §1, §4). Tribal ground is spoken-first: there a written document is a foreign object, and the Agaceph's books and
   Hutan-Tzel's runes are the exceptions.
 - **Law is arbitration, witnessed and then forgotten.** Disputes go to the tree-minder or to an arbitrator both
-  sides choose (C, `regions/murkmire.md`; culture). The award is an apology and days of work, counted in
-  nushmeekos. When the work is done, by custom nobody may mention it again (X, labour §2). The old ku-vastei
+  sides choose (C, `regions/murkmire.md`; culture). The award is an apology and a sentence of labour counted
+  in days (nushmeekos), its length set by the table in labour §7. When the work is done, by custom nobody may mention it again (X, labour §2). The old ku-vastei
   arbiters are almost gone (C/X, state §2.4).
 - **Trade has three tiers.** Septims in the cities, ports, roads and border; barter in tools, salt, sap, hide,
   craft and owed labour in the villages, where a root-herald negotiates reciprocity, not price; nothing in the
   deep interior, where value is food, tools, safe passage and information (X, register §7; that no Argonian
   mint exists is project-original).
-- **Debt is owed work.** Where the Owing has drifted, it is assessed by those who hold the crossing, the estate or
+- **Debt is paid in labour.** Where the Owing has drifted, it is assessed by those who hold the crossing, the estate or
   the hiring office. The ledgers are the ex-Archein families', the ones who "changed only their letterhead". In Gideon an
   Owing has a filing number (X, labour §2–3). **The ledger is the collaborator's tool**, and that is its meaning
   when it appears.
@@ -155,7 +155,7 @@ names its place and its source.
 | rolls, registers, filing numbers, records | Gideon's courthouse and archives; the Toh-Reel-Ka and the state's customs; the opening's prisoner work roll (frame §6); the Keepers of the Shell's egg records at the Hatching Pools, with star signs (C, `regions/shadowfen.md`) | grave-stakes; the naheesh's recitation; what the tree-minder and egg-tenders know of their own clutch |
 | clerks, officials, offices | Gideon, Archon's harbour authority, Stormhold's working offices, the customs regime at the recognised ports (state §1, §4) | the village offices of §3; a mutually chosen arbitrator |
 | permits, licences, passes, papers | the recognised ports' customs, Archon's charters, Lilmoth's lapsed rule on licensed foreigners (state §4) | a toll paid at the crossing; a root-herald's word; reciprocity |
-| fines and coin payment | the coin tier: cities, ports, roads (register §7) | owed work, barter, a gift of tools or food |
+| fines and coin payment | the coin tier: cities, ports, roads (register §7) | a sentence of labour, barter, a gift of tools or food |
 | prisons and cells | ruins (the Stormhold prison, White Rose) and the Rose (C/X, `topics/prisons.md`; state §4) | the Owing |
 | guild halls, robed mages, temples with priests in residence | foreign institutions only, where they are (magic-practice §2; guilds §7) | a neighbour with a knack; the travelling Nisswo |
 | stone building as new work | the Xit-Xaht, who "never stopped building in stone" (C, `tribes.md`); foreign foundations (culture) | mud, stilt and root, made to be replaced |

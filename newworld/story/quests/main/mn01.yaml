@@ -137,7 +137,7 @@ facts:
     Loriasel, in Black Marsh.
   from: t2
 - id: fact.mn01.owing
-  claim: 'The Owing is the marsh''s sentence: days of owed work in place of a cell. The gang is here to serve its days
+  claim: 'The Owing is the marsh''s sentence: a sentence of days of labour in place of a cell. The gang is here to serve its days
     cutting reed.'
   from: t1
 - id: fact.mn01.locked
@@ -354,7 +354,7 @@ clues:
   supports:
   - c1
 shapeData:
-  bond: the Owing, days of work owed in place of a cell (labour-and-bondage)
+  bond: the Owing, a sentence of days of labour in place of a cell (labour-and-bondage)
   holder: Dralin Uveran, the gang-master, who keeps the roll
   release: an order from a root-herald that he cannot refuse
   cost: Dralin pays for a cutter and then loses it, and is sour about it; the player owes a stranger for their freedom
@@ -1179,7 +1179,7 @@ stages:
 - id: 90
   place: outpost-m13-m65
   journal: text.journal.mn01.90
-  journalText: "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. This morning Vosh-Leera, the root-herald of Jal-Veesa, brought him an order. On that order he struck my name from his roll, so I owe no days of work. She will have work for me if I bring her some Sithis' beard, a grey moss that hangs on the woven weir at Reed-Sill Weir. I need to gather it there first. I take the road north-east out of the landing and go on past the first signpost. Where the road meets the creek, I turn down the lane by the weir's lantern posts. Crocodiles lie under the weir. Then I must take the moss to Vosh-Leera's house in Jal-Veesa. I go back to the road and on to the signpost for Jal-Veesa. Dralin says I will see the town's Hist rising above the walkways before any house comes into sight. Jal-Veesa is built round that tree."
+  journalText: "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. This morning Vosh-Leera, the root-herald of Jal-Veesa, brought him an order. On that order he struck my name from his roll, so my sentence is ended. She will have work for me if I bring her some Sithis' beard, a grey moss that hangs on the woven weir at Reed-Sill Weir. I need to gather it there first. I take the road north-east out of the landing and go on past the first signpost. Where the road meets the creek, I turn down the lane by the weir's lantern posts. Crocodiles lie under the weir. Then I must take the moss to Vosh-Leera's house in Jal-Veesa. I go back to the road and on to the signpost for Jal-Veesa. Dralin says I will see the town's Hist rising above the walkways before any house comes into sight. Jal-Veesa is built round that tree."
   learns:
   - fact.mn01.struck
   - fact.mn01.go-to-vosh
@@ -1267,7 +1267,7 @@ terms:
   ask: topic.mn01-where
 - term: the Owing
   meets: 31, topic.mn01-where
-  told: 'topic.mn01-where: days of owed work in place of a cell'
+  told: 'topic.mn01-where: a sentence of days of labour in place of a cell'
   ask: topic.mn-owing
 - term: Dralin Uveran
   meets: 20, the trade answers (topic.mn01-trade-warrior and the rest), or 37, topic.mn01-five on the own-five path
@@ -1320,7 +1320,7 @@ topics:
   essential: true
   intent: 'Okeeh. Tells: "You''re in the hold of the work barge, moored at Ashgate Landing, a reed-cutters'' camp on the
     river west of Loriasel. This is Black Marsh, the Argonians'' country." The barge brought this gang up from the sea to
-    serve the Owing: days of owed work given by the marsh in place of a cell, served here cutting reed for the mat-makers
+    serve the Owing: a sentence of labour given by the marsh in place of a cell, served here cutting reed for the mat-makers
     of Stormhold. She is Okeeh, the gang''s cook. The gang-master, a Dunmer named Dralin Uveran, keeps the roll out on
     the landing. Checks: nothing. Does: nothing.'
   uses:
@@ -1904,7 +1904,7 @@ topics:
   - 90
   essential: false
   intent: 'Okeeh (and, by his own row, Dralin from stage 90). Tells: the Owing is the marsh''s sentence. Black Marsh''s
-    own towns keep no jails; a debtor, a thief or a stranger who broke the peace is given days of owed work instead, and
+    own towns keep no jails; a debtor, a thief or a stranger who broke the peace is sentenced to labour instead, and
     a broker sells those days to a gang-master like Dralin, who feeds the gang and works them until the days are served.
     Most of this gang owe two or three hundred days. Nobody counts a stranger''s days kindly. Checks: nothing. Does: nothing.'
   uses:
@@ -1916,7 +1916,7 @@ topics:
   stages:
   - 90
   essential: false
-  intent: 'Dralin. Tells: days of work owed instead of a cell; he buys them from the broker at Stormhold and his cutters
+  intent: 'Dralin. Tells: a sentence of labour instead of a cell; he buys them from the broker at Stormhold and his cutters
     work them off on the reed beds. The player''s days were bought and are gone now, and that is his loss, not theirs.
     Checks: nothing. Does: nothing.'
   uses:

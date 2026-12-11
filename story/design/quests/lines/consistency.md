@@ -32,8 +32,8 @@ city bounty set in a faction line can always be paid at the city's guard post, s
 
 **The Owing.** The marsh's sentence: a counted number of days of owed work in place of a cell. An arbiter both
 sides choose sets it, and native places have no jail. In the north and east it has drifted. Whoever holds the
-crossing or the estate sets the days, the Archwardens set and sell Owings at their crossings, and House Ulvarys buys
-them. There is no court outside Gideon. The worst sentence is a long Owing, twenty years, never one for life. Gideon
+crossing or the estate sets the sentence, the Archwardens set and sell Owings at their crossings, and House Ulvarys buys
+them. There is no court outside Gideon. The worst sentence is a long Owing, about seven thousand days (some twenty years' labour), never one for life (the table in `story/lore/topics/labour-and-bondage.md` §7). Gideon
 alone keeps a rope.
 
 ## 2. What every line holds

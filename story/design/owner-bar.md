@@ -470,14 +470,7 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   been done or that you're leaving something 'still open' you must explain why; in general I do not want you to
   leave anything 'open' because it just means I have to come back and tell you to do it anyway!" Do the thing; where
   it truly cannot be done now, say exactly what stops it. [not a line rule]
-- **A debt of work is counted in days** (owner, session, 2026-12-05): "'Months owed' should always be days owed;
-  months sounds silly, it's not granular enough." The Owing, and any debt of work, is counted in days, in every line,
-  record and document: "a hundred days", "seven days more", "the days they still owe"; a nushmeeko is one
-  day of owed work. A number is said the way a person would say it, rounded (a hundred days), exact only where the
-  exactness matters to the speaker, and given at all only where it is needed; people's debts stay in
-  proportion to each other, and Black Marsh counts few things. How long ago something happened, or
-  how long a person has worked, may still be told in years. The prose linter's B26 fails a line that counts a debt in
-  months, weeks or years. [B26]
+- **An Owing is a sentence of days, said as people say it** (owner, session, 2026-12-05; chat, 2026-12-11): "'Months owed' should always be days owed; months sounds silly, it's not granular enough." And of "set me days of work", "owes days of work" and "did a wrong": "still sounds weird!", clunky and forced; his model: "The steward sentenced me to twenty days of labour on the estate to pay off my debt. That is my Owing. But every day I worked my debt grew - to pay for my food, my lodging. In all these years I have not reached the end of those twenty days." An Owing, and any debt of labour, is counted in days, never months, weeks or years; how long ago something happened, or how long a person has worked, may still be told in years. In speech a person is sentenced to a number of days of labour, for a named person, household or estate, to pay off a debt or make good a harm, and names the harm in plain words (a holed boat, a stolen net); "days of work", "owed work", "set me days" and "did a wrong" are never lifted into a line as a phrase. The number comes from the sentence table in `story/lore/topics/labour-and-bondage.md` §7, chosen for that person's own misdeed, in words, rounded as a person would say it, and given only where it is needed; no one number and no one telling of a misdeed is used by more than two speakers. [B26]
 - **An answer comes a line or two at a time** (owner, session, 2026-12-05): "the Morrowind dialogue UI was very
   different, so it could fit a lot more text on screen at once … for ours, you would need to split a big chunk or wall
   of text out … 1 or 2 lines that come up at a time, like how Skyrim does it". An answer is written as Morrowind's

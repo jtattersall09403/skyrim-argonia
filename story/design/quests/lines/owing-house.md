@@ -4,8 +4,8 @@ House Ulvarys is a Dunmer merchant family of Thorn that buys Owings and works th
 cannot be joined and gives no quests. It is the enemy of [the Chainbreakers](chainbreakers-newworld.md), and this
 page is its background. In speech its people are "House Ulvarys".
 
-**Words.** *The Owing*: the marsh's sentence, days of owed work in place of a cell. *A work roll*: the sheet that
-names a person under an Owing, the days set on them and who has bought them. *The great roll*: Aldyne Ulvarys's
+**Words.** *The Owing*: the marsh's sentence, a number of days of labour in place of a cell (lengths: `story/lore/topics/labour-and-bondage.md` §7). *A work roll*: the sheet that
+names a person under an Owing, the length of their sentence in days and who has bought them. *The great roll*: Aldyne Ulvarys's
 own book of every Owing her family has bought. *Catchers*: the family's hired fighters, who bring back people who
 run. *The Archwardens*: the wardens of the ruling party, the Xeech-Leel, whose garrisons man the old Imperial forts,
 roads and tolls.

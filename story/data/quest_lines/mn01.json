@@ -7,7 +7,7 @@
     "prompt": "Where am I?",
     "lines": [
      "This is the hold of the work barge, at Ashgate Landing, a reed camp on the river west of Loriasel, in Black Marsh, the Argonians' country.",
-     "This gang came up from the sea to work off their Owing. That is how wrongdoing is paid for here. Nobody is put in a cell. Each of them owes so many days of labour instead. Theirs will be spent cutting reed for the mat-makers of the city of Stormhold.",
+     "This gang came up from the sea to work off their Owing. Here a thief or a debtor pays with his hands, never with time in a cell. These ones pay by cutting reed for the mat-makers of the city of Stormhold.",
      "I am Okeeh, the gang's cook. Dralin Uveran, the Dunmer gang-master, is out on the landing. He has the roll with him, the list of every worker in the gang and the days each one owes."
     ],
     "facts": [
@@ -400,7 +400,7 @@
     "variant": "main",
     "prompt": "What is the Owing?",
     "lines": [
-     "Black Marsh has no jails in its own towns. A debtor, a thief or a stranger who broke the peace is given days of owed work instead.",
+     "Black Marsh has no jails in its own towns. A debtor, a thief or a stranger who broke the peace works for the one he wronged until the harm is paid for.",
      "A broker sells those days to a gang-master, such as Dralin Uveran, who feeds the gang and works it until the days are served.",
      "Most of this gang owe two or three hundred days. They will cut reed here to pay them.",
      "A stranger who breaks the peace is given more days than a local would be, because they have no kin here to speak up for them."
@@ -467,7 +467,7 @@
     "variant": "main",
     "prompt": "What is the Owing?",
     "lines": [
-     "Here in the marsh, nobody locks a criminal in a cell. He owes days of work instead.",
+     "Here in the marsh, nobody locks a criminal in a cell. The elders give him so many days of labour for the one he wronged, and when the days are done, so is the matter.",
      "I buy those days from the broker in the city of Stormhold. My cutters then work them off on the reed beds.",
      "I paid for your days as well. Now they are gone. The loss is mine, not yours."
     ],
@@ -622,7 +622,7 @@
     "prompt": "Who are you?",
     "lines": [
      "I am the gang-master of Ashgate Landing, a Dunmer from the city of Stormhold.",
-     "My trade is the Owing. A thief or a debtor in this marsh is not jailed. He pays with his labour, so many days of it. Every cutter on this landing is working off his days for me, on the reed."
+     "My trade is the Owing. A thief or a debtor in this marsh is not jailed. He is sentenced to labour. I buy the sentence. Every cutter on this landing is serving one for me, on the reed."
     ],
     "facts": []
    }
@@ -668,9 +668,9 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "My name is Hara-Jeel. I fell into debt in the city of Stormhold. To clear it I owe three hundred days of work. I spend every one of them cutting reed.",
+     "My name is Hara-Jeel. I fell into debt in the city of Stormhold. There I was sentenced to three hundred days of labour to pay it off. I spend every one of them cutting reed.",
      "I came up on the barge beside you, so I know no more of you than you do of me.",
-     "A Dunmer paid a broker for our days of work. Now he runs this gang. He says when a cutter's days are done.",
+     "A Dunmer paid a broker for our sentences. Now he runs this gang. He says when a cutter's sentence is served.",
      "I want only to see my days done. Until then I cut where I am told."
     ],
     "facts": []

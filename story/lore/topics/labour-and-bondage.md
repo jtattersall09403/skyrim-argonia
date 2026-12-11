@@ -67,12 +67,12 @@ Reasoning, and why this is the least inventive answer:
   a count of days of work.
 - The unit is already named. **Nushmeeko** is the canon month of "hard thankless
   work; the whole tribe labours" (Lore:Argonian calendar). So the sentence is
-  counted in *nushmeekos*, one nushmeeko being one thankless day of work owed,
+  counted in *nushmeekos*, one nushmeeko being one thankless day of labour,
   and the idiom writes itself. An Owing is always counted in days, never in
   months, weeks or years (owner, 2026-12-05).
 
-**In practice**: the arbitrator assesses what was lost, converts it into days of
-labour, and the debtor works it off — repairing what they broke, hauling for the
+**In practice**: the arbitrator assesses what was lost, sentences the debtor to so many days of
+labour (the table in §7), and the debtor works it off — repairing what they broke, hauling for the
 household they injured, cutting boardwalk, dredging channel, staking graves. Then
 it is over, and by custom nobody may mention it again. Where it works, it is a
 better institution than a prison and Argonians will say so, at length, to any
@@ -202,8 +202,8 @@ owner ruled the first three points on 2026-11-10 (`docs/owner-rulings.md`).
   cells of their own, and a sentence that stores a person in stone is the practice
   that post-Duskfall believers renounced (`CANON_DERIVED`, from *shunatei*).
 - **The sentence is the Owing.** `OWNER_STATED` A person caught breaking the law
-  pays what the harm is worth, or works it off: a season of labour for the
-  household or the place they wronged, then set free with the matter closed. The
+  pays what the harm is worth, or works it off: a sentence of days of labour
+  for the household or the place they wronged (§7's lower bands), then set free with the matter closed. The
   four drifts of §2 do not apply to a stranger's short sentence; they belong to
   long Owings that are sold on and grow.
 - **Whoever resists arrest is fought to the death.** `OWNER_STATED` The guards
@@ -232,6 +232,38 @@ owner ruled the first three points on 2026-11-10 (`docs/owner-rulings.md`).
   Gideon's Governor's Mansion and courthouse, Archon's East Empire Company
   halls, Soulrest's ex-Imperial civil office. They follow the Empire's habit
   and keep its cells (`docs/design/law.md` lists every place).
+
+## 7. How long an Owing is: the sentence table `EXTRAPOLATED`
+
+An arbitrator sets the sentence from what was lost, so lengths cluster by the harm, and a writer of a line about an
+Owing takes the band for that person's own case, then their own number inside it and their own misdeed in plain words
+(a holed boat, a burned store, a stolen catch). No one number and no one telling of a misdeed is used by more than two
+speakers (owner, chat, 2026-12-11). The numbers are said as people say them: in words, rounded ("forty days", "near
+three hundred"), and a speaker says "sentenced to so many days of labour on the estate", "given so many days for it",
+"so many days left", never "set me days of work".
+
+| Band | Days | Misdeeds, in ordinary words | Who usually sets it | Owed to |
+| --- | --- | --- | --- | --- |
+| Small | two to fifteen | a torn net, a broken pot, an insult before the assembly, a pig let into a garden | the household's elder or the tree-minder | the household wronged |
+| Middling | twenty to sixty | stolen catch or tools, a brawl that lays someone up, a weir broken, a stranger's theft in a native place (§6) | the tree-minder or an arbitrator both sides chose | the household or the place wronged |
+| Grave | eighty to a hundred and fifty | a boat taken or holed, a store burned, a crippling injury, a season's debt of goods unpaid | an arbitrator; in the drifted north and east, the holder of the crossing or estate | the household, or the estate that lent |
+| Heavy | two hundred to four hundred | a death by carelessness, theft from a Hist's grove, a large debt bought up by a broker | the naheesh or an assembly; in the drifted lands a broker, an Archwarden or a steward | the wronged family, or whoever bought the debt |
+| Gravest | up to about seven thousand (some twenty years' labour), never for life | a killing, a betrayal of the tribe | the naheesh or the assembly, or a Vicecanon in the northern cities | the dead person's household |
+
+**Fixed already, and fitting the table:** the Blackrose estate's boat-hand, a hundred days for a holed estate boat, still working it
+eleven years on (bc01, grave band, drifted); the MN01 reed-cutter, three hundred days for a debt at Stormhold, bought by the
+gang-master, and the Ashgate gang's two or three hundred days each (MN01, heavy band, sold on); the Tenmal boat thief with
+sixty days left, and the Surkina woman whose ninety days became two hundred and seventy
+(`story/design/quests/lines/chainbreakers-newworld.md` §6); Helstrom's porter, sixty days on a ruling of the naheesh for a harm to
+another household (middling band; what she did is hers to tell); the Eelskins' leader, put under
+an Owing for life on a framed murder, which the table forbids and which is the wrong the Lamps line turns on; the
+Owings House Ulvarys buys at the crossings, grown past paying (`story/design/quests/lines/owing-house.md`).
+
+**How a drifted Owing grows** (§2, the third drift). Each day's food, the sleeping place, the tools broken or worn, the
+days lost to sickness, a spoiled load and the price of the debtor's sale are charged against the sentence, as days
+added. A drifted Owing commonly grows by half again to three times its length, and some never end: the owner's own
+example, a man sentenced to twenty days on an estate whose debt grew with every day's food and lodging, has not
+reached the end of them in years. A short Owing in a native place does not drift; the long ones bought and sold do.
 
 `AGENT_INVENTED` flags: the *name* "the Owing", the counting in nushmeekos, and
 the four drifts are ours. The components — penal labour for privileges, owed

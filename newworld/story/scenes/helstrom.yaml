@@ -611,7 +611,7 @@ scenes:
   - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
     - "Then sell as many as you can today, while strangers are still let in. I have a hide to scrape. None of your visitors will scrape it for me."
 - id: town-39
-  heard: '3e21ee30c69a'
+  heard: 'b24f386c3721'
   kind: town
   near: ref:helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T
   cites: place_note:helstrom/idea
@@ -619,7 +619,7 @@ scenes:
   - [helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF, 'Rest your load on my bench, Kassa-Weel. A stranger bought a depth-stick from me this morning, and now my neighbours say I let that stranger into the city.']
   - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, "Your neighbours want to know which of the naheesh, the elders of the assembly, vouched for that stranger. No stranger may stay in the city without one. I saw the stranger at the landing, but nobody there could say who had vouched."]
   - [helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF, I only sold them a stick. I never asked whose word had let them in until the coin was in my hand.]
-  - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, "Be glad a stick is all you sold. Weighs-Every-Coin, the trader in the Market Cave, bought the days of work that I owe, so I carry his loads until those days are worked off. I cannot afford trouble over a stranger."]
+  - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, "Be glad a stick is all you sold. Weighs-Every-Coin, the trader in the Market Cave, paid for my sentence, so I carry his loads until the sixty days are served. I cannot afford trouble over a stranger."]
   - [helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF, 'I never lost sleep over a sale before. Tonight I will lie awake, wondering which of the naheesh spoke for that stranger.']
   - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, 'Lie awake if you must, but let me take up my load again now. Weighs-Every-Coin is waiting for it.']
 - id: town-40
@@ -635,7 +635,7 @@ scenes:
   - [helstrom.BW3NCY7HAY3B814SESJG6NG0ZW, "Perhaps the pilgrims mean no harm. But the old families of the city side with Ooxa-Leet. So do the levy, who fight for Helstrom when it is threatened. I find that I lean towards them as well."]
   - [helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B, 'Lean whichever way you like, Huzeel-Tan. Arguing will not catch me any fish, so I am going back to the river while the trodh, the river fish, are thick there.']
 - id: town-41
-  heard: '6c870268a5a9'
+  heard: '6103c516ead0'
   kind: town
   near: ref:helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T
   cites: place_note:helstrom/idea
@@ -645,7 +645,7 @@ scenes:
   - [helstrom.D7F5JD4W07GZEZDYM8XD4CW34H, 'Did the stranger not tell them whose word had let them in?']
   - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, 'If they did, I did not hear it over the shouting. Whoever vouched for them will have to answer for anything that stranger does here.']
   - [helstrom.D7F5JD4W07GZEZDYM8XD4CW34H, Then I am glad it was not my word. My mother asks at once who spoke for any guest who comes near our hides.]
-  - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, Your mother is wise. I once wronged a household. The naheesh made me work off the debt by carrying loads. I would not answer for a stranger as well.]
+  - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, "Your mother is wise. I once harmed a household. The naheesh sentenced me to labour for them. I pay it off by carrying loads. I would not answer for a stranger as well."]
 - id: town-42
   heard: '9b720349bcb2'
   kind: town
@@ -857,7 +857,7 @@ scenes:
       told: "Meeja-Tsoi lost the quarrel over the offerings to Kuxeesh. Her stand sells no feathers now. The elder who judged it is one of his lodgers."
       own: "Ooxa-Leet takes her meals at Kuxeesh's fire. Yet she sat in judgement on his quarrel. My stand has no feathers now. Buy them from him and count your change."
 - id: hearing-river-bend
-  heard: 'a5baf0ae2e72'
+  heard: '5b75d4c2cfb9'
   kind: hearing
   space: HelstromXanmeer
   near: ref:helstrom.XANSPEAKERSPOT
@@ -866,7 +866,7 @@ scenes:
   - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
     - Elder, Tsiraxi has set her raft at the river bend before dawn again, in the place where my net goes. That bend has been my family's fishing place since my father's time.
   - - helstrom.NJMSPRDE0S07463DPEQBAYTKY4
-    - "Elder, Kassa-Weel of my household is under an Owing. The assembly set her days of work for the harm she did to another family. She brings home nothing until the last of those days is worked. So the dawn catch at the bend is what we eat."
+    - "Elder, Kassa-Weel of my household is under an Owing. The assembly sentenced her to sixty days of labour for the harm she did to another family. She brings home nothing until the last of them is served. So the dawn catch at the bend is what we eat."
   - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
     - "Kassa-Weel's days are hers to work. They are not her household's. They give none of you the right to take another family's water."
   - - helstrom.NJMSPRDE0S07463DPEQBAYTKY4

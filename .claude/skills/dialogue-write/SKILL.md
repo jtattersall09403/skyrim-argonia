@@ -277,10 +277,15 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 - No text macros: Skyrim prints `[player]`, `[player race]` and the like as written. Address the player by a word the
   speaker would use; where the address changes with the player's race, write a variant line for that race (it is built
   as its own line, gated on the player's race).
-- **A person's first topic reply (never a greeting) says who they are** in a clause and glosses each of our words (nushmeeko, the Hist, an
-  Owing) the first time this player can meet it; the first person a new player meets also says where they are.
+- **A person's first topic reply (never a greeting) says who they are** in a clause and glosses each of our words (the Hist, an Owing told
+  as the sentence it is, never as 'days of work') the first time this player can meet it; the first person a new player meets also says where they are.
 - **Only the names the player already has**: lines, prompts and journal call a person, group or place by the name
   the player has been given ("the cutters" until someone gives their name).
+- **A line about an Owing is that person's own sentence**: take the band for their case from the sentence table
+  (`story/lore/topics/labour-and-bondage.md` §7), then their own number in words and their own misdeed in plain
+  words, and say it as a sentence is said ("the steward sentenced me to twenty days of labour on the estate to pay
+  off my debt"); a drifted one says what was charged against it (food, lodging, tools) and how it grew. No number
+  or telling of a misdeed already used by two other speakers (owner-bar, "An Owing is a sentence of days").
 - **A line that points to a topic uses that topic's words** ("ask me who cut the tree" points to "Who cut the tree?").
 - **A line places its speaker only as the player sees them**: no room, wall or building the placement lacks.
 - **A line shared by several routes or endings** says only what is true of all of them; after an ending each person
