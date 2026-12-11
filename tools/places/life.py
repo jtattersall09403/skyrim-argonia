@@ -414,7 +414,10 @@ def day_walk_faults(P: dict) -> tuple[list[str], list[str]]:
             d = math.dist(a, b) * DETOUR
             need = d / WALK - given
             if need > LATE:
-                serves = bool(p.get("services")) and s.get("kind") == "work"
+                post = p.get("work") or {}                 # their trading place: the post a buyer comes to
+                serves = bool(p.get("services")) and s.get("kind") == "work" and (s.get("at") or {}).get("space", "exterior") \
+                    == post.get("space", "exterior") and (post.get("space", "exterior") != "exterior" or stop_xy(P, post) is None
+                                                          or math.dist(stop_xy(P, post), b) <= NEAR)
                 (out if serves or (s.get("kind") == "work" and SITTING.search(s.get("why") or "")) else notes).append(
                     f"day {p.get('name') or p['id']}: {prev['start']}:00 {prev.get('kind')} to {s['start']}:00 "
                            f"{s.get('kind')} ({(s.get('why') or (s.get('at') or {}).get('space') or '')[:50]}) is "
