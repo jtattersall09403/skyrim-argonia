@@ -124,7 +124,11 @@ script a test compiles that calls it. Our SKSE plugin that steers a game menu fo
 opening's race menu) decides each act in its pure core (`core/*.h`, tested by `skse/check.sh`) and logs every act to
 its SKSE log, so the walk reads what it did. A menu it closes is closed the game's way: a modal box over it (the
 "Finish and name your character?" box) is closed by force first, the menu itself on the box's close event, and a
-menu still open on the next UI frame is closed by force; the walk's log then shows the menu's hide. Then `tooling/job_guard.sh run papyrus -- bash
+menu still open on the next UI frame is closed by force; the walk's log then shows the menu's hide. Every act a
+key can take is taken by the key too, through the menu's own input to the game's box, never only by the click the
+menu's movie handles (Done by R as by the button). The update of the play machine proves it: it starts a new game,
+presses Done by its key and reads the plugin's log (the box closed, the menu hidden) and the game's state (no menu
+open, the hour moving). Then `tooling/job_guard.sh run papyrus -- bash
 infra/gpu-box/records_jobs.sh papyrus`, which compiles on the play machine with the Creation Kit's compiler and skips
 an unchanged set; the compiler can exit 0 having written nothing, so the step fails unless every `.psc` has its own
 non-empty `.pex`. A changed script reaches the game only in a new game: an instance already in a save runs its old
