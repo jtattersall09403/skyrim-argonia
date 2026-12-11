@@ -25,15 +25,41 @@ def test_only_captioned_seconds_are_in_the_film_and_footage_never_reused():
     assert [s["caption"] for s in sh] == [long, "Fine."]
     for p, q in zip(sh, sh[1:]):
         assert q["a"] >= p["b"] - 1e-6            # footage runs forward only
-    assert sh[0]["b"] - sh[0]["a"] == pytest.approx(wf.caption_secs(long))
-    assert sh[1]["b"] - sh[1]["a"] == pytest.approx(wf.MIN_CAPTION)   # its whole reading time though it came a second after the first
+    assert sh[0]["b"] - sh[0]["a"] == pytest.approx(wf.caption_secs(long))   # its reading time, though the next came a second after
+    assert sh[1]["b"] == pytest.approx(12 + wf.SHOT_TAIL)                     # the last runs its tail
     assert all(s["caption"] for s in sh)
 
 
-def test_a_long_caption_is_held_at_most_its_cap_and_the_end_is_clipped():
-    sh = wf.shots([ev("note", 5, text="x" * 600), ev("note", 59, text="Last look.")], 1000.0, 60.0)
-    assert sh[0]["b"] - sh[0]["a"] == wf.CAPTION_MAX
-    assert sh[-1]["b"] == 60.0 and sh[-1]["b"] - sh[-1]["a"] == wf.MIN_CAPTION
+def test_a_shot_runs_from_its_caption_to_the_next_so_the_approach_is_in_it():
+    """2026-12-11 walk 3: the cut kept 12 s after each caption and the walk to the thing, after a 4 to 5 s hold, fell
+    outside it: every kept second a still view. A caption opens a shot that lasts until the walker's next caption."""
+    evs = [ev("note", 5, text="The Feather Exchange. We go in by its door."), ev("move", 8, label="fe-a"),
+           ev("move", 30, label="fe-b"), ev("note", 59, text="Inside the door.")]
+    sh = wf.shots(evs, 1000.0, 120.0)
+    assert sh[0]["a"] == pytest.approx(4.0) and sh[0]["b"] == pytest.approx(58.0)     # the approach is in it
+    assert sh[-1]["b"] == pytest.approx(59 + wf.SHOT_TAIL)
+    rep = wf.shot_report(sh, [(4.0, 58.0)])
+    assert rep[0]["fail"] and not rep[0]["long"]          # it says an approach and nothing moved
+    assert not wf.shot_report(sh, [])[0]["fail"]
+
+
+def test_a_menu_the_stills_show_is_cut_unless_its_caption_asks_for_it():
+    evs = [ev("note", 0, text="Ishaxa at her counter."), ev("move", 10, label="talk"), ev("move-end", 14, label="talk"),
+           ev("move", 15, label="close"), ev("move-end", 16, label="close"), ev("note", 30, text="Out.")]
+    states = {"talk": {"menu": True}, "close": {"menu": False}}
+    spans = wf.menu_spans(evs, state_of=lambda e: states.get(e["label"]))
+    assert spans == [(1010.0, 1014.0 + wf.CONSOLE_SETTLE)]
+    import tools.ingame.walkfilm as W
+    orig = W.menu_spans
+    try:
+        W.menu_spans = lambda events, stills=None: spans
+        sh = wf.shots(evs, 1000.0, 60.0)
+        assert (10.0, 15.5) in wf.left_out(evs, 1000.0, sh)
+        evs[0]["menu"] = True                              # `note --menu`: a conversation kept on purpose
+        sh = wf.shots(evs, 1000.0, 60.0)
+        assert sh[0].get("menu") and (10.0, 15.5) not in wf.left_out(evs, 1000.0, sh)
+    finally:
+        W.menu_spans = orig
 
 
 def test_each_console_move_is_cut_out_by_itself_to_a_settle_after_its_end():
@@ -84,7 +110,7 @@ def test_cut_a_synthetic_recording(tmp_path, monkeypatch):
     out = wf.cut("w1", target_mib=2)
     secs = wf.probe_secs(out)
     meta = json.loads((d / "film.json").read_text())
-    assert secs == pytest.approx(meta["secs"], abs=0.3) and 4.5 < secs < 9.5   # the test card barely moves: its move shot is cut as still
+    assert secs == pytest.approx(meta["secs"], abs=0.3) and 30 < secs < 37   # each caption's shot runs to the next
     assert meta["sound"] and wf.has_audio(out)                 # the sound is cut with the picture
     assert not (d / "film.part.mp4").exists()                  # written whole, then renamed
     assert json.loads((tmp_path / "index.json").read_text())["w1"]["walk"] == "w1"

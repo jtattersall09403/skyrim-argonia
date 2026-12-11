@@ -93,7 +93,7 @@ check's pass is never a caption, and a frame that shows a fault has the fault sa
 confirm. `walkfilm status` reads the recording's size and length on the play machine while it runs, and says whether
 sound is being captured. `walkfilm stop` ends it and fetches the recording; that is the walker's last step. The
 cut then runs by itself as a job (`film-cut-<session>`, every part joined): one film per place and per quest (each
-note's view held long enough to read its caption and at most 12 s, everything else dropped, captions at the bottom,
+caption's shot kept from its note to the next, everything uncaptioned dropped, captions at the bottom,
 about 8 MiB each), with a chapter for each card begun in it, each replacing that
 place's or quest's last one (`walkfilm index`), copied into the progress dashboard's film folder with the date it was
 filmed, and the lead woken with the films that changed to publish and each film's contact sheets (a frame every
@@ -104,23 +104,29 @@ cut by the next `walkfilm start --session`. Nothing about the films is left for 
 
 ### A film the owner can follow
 
-The film keeps only what the walker captions: each `walkfilm note` keeps its view, from a second before the note for
-as long as its caption takes to read and at most 12 s; every second with no caption falls out of the film, so
-travel, waiting, loading and fumbling never reach it. Every console use of the walk's tools (`hand.sh -Console`,
-the console key, and every tool that goes through `hand.sh`: doors, waits, `walk_ready.sh`) is left out by the cut
-itself, from the move to a settle after it. `walkfilm stop` prints what the cut kept and dropped (seconds kept,
-captions, seconds dropped with no caption, console uses cut out) and writes it into the film's `film.json`. So the
-walker, filming for a viewer who knows nothing of the project:
-- Writes a note at each view it wants kept, only once the view is settled and framed: the cell loaded, true first
-  person, nothing pressed on the lens. A view it does not want in the film it does not caption.
-- Opens each card or shot on a framed view of its own place, taken from a few paces off, captioned; then the
-  approach on foot, at a walk and at eye height, captioned again; the act last.
+A caption opens a shot: each `walkfilm note` keeps the film from a second before it until the walker's next note
+(or the next card; the last runs 12 s past its note), with the caption on screen throughout, and every second with
+no caption falls out of the film. Inside a shot the cut leaves out by itself every console use of the walk's tools
+(`hand.sh -Console`, the console key, and every tool that goes through `hand.sh`: doors, waits, `walk_ready.sh`) to a
+settle after it, every menu the moves' stills show (a dialogue, a trade window, the console), and every span marked
+`walkfilm cut-out start "<why>"` to `cut-out end`. A note made with `--menu` keeps the menus its shot opens, for a
+conversation or a trade window shown on purpose. `walkfilm stop` prints each shot's seconds kept and seconds the
+view moves, says a shot over 60 s (caption again where the view changes), fails a shot whose caption says an
+approach and whose view barely moves, and writes all of it into the film's `film.json`. So the walker, filming for a
+viewer who knows nothing of the project:
+- Writes a note at each view it wants in the film, once the view is settled and framed: the cell loaded, true first
+  person, nothing pressed on the lens; then does on camera what the note says, and writes the next note when the view
+  changes to the next thing. A stretch it does not want in the film it does not caption, or marks as a cut-out.
+- Opens each card on a framed view of its own place from a few paces off, captioned; walks the approach on foot,
+  holding the movement key (`hand.sh <label> -Keys 'W:3'`) and turning by the mouse, never by a console jump, so the
+  film shows the walk; the act last. A position set by console (`pos=`, `coc`) is a jump the film cannot show as a
+  walk: it brings the walker to a few paces off, captioned only once the view is framed.
 - Reads the still after every move. A frame pressed on a trunk, post, wall or door leaf, or taken at plank or ankle
   height, is stepped back from and framed again before it is captioned; no tool finds such a frame reliably, so the
   walker's eye and the inspector's read of the cut are what keep it out.
 - Films a door from a few paces back with its frame in view, then through it. The lens is never on the leaf.
-- Captions name only what the frame shows. A span the walker wants out that is captioned (a mistake said aloud) is
-  marked `walkfilm cut-out start "<why>"` and `cut-out end`; a cut-out never covers a fault.
+- Captions name only what the frame shows. A caption said by mistake is taken out with its span as a cut-out; a
+  cut-out never covers a fault.
 - Distances in notes and captions are written as `python3 -m tools.game_units <units>` prints them: units with
   their metres beside them.
 - The free camera is never used. A wide or high view is reached on foot, or by a console move to a spot a player
@@ -128,9 +134,11 @@ walker, filming for a viewer who knows nothing of the project:
 - `walk_ready.sh --new-game` already turns god mode on, so the walker never types `tgm` after it: a second `tgm`
   turns it off.
 - A showcase for the owner (`walkfilm start <id> --showcase`, 1080p at 30 fps) follows the same rules. Its shot list
-  gives each shot's place, hour and weather (set by console inside a cut-out), and each caption sits beside the line
-  of the place record it comes from. A wrongly hung sign, a known fault or a fight is never framed. An `inspector`
-  with no brief reads the cut, and the walker recuts by its list.
+  gives each shot's place, hour and weather (set by console inside a cut-out), what is played in it (a conversation
+  whole, a trade with its wares on screen, walking, sneaking, a fight), and each caption sits beside the line of the
+  place record or quest it comes from; a shot that shows a menu on purpose is captioned with `--menu`. A wrongly hung
+  sign or a known fault is never framed. An `inspector` with no brief reads the cut, and the walker recuts by its
+  list.
 
 The talk cards leave out every person who is always hostile: they need no dialogue and no check. One hostile by
 default who turns friendly on joining a faction is talked to in the friendly state only, joined first.

@@ -66,6 +66,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -83,7 +84,9 @@ READ_RATE = 20.0      # characters a second a quick reader reads (the film can b
 MIN_CAPTION = 2.5     # seconds, the shortest a caption stays up
 MOVE_SHOT = 3.0       # seconds kept from the start of each hand move (the move itself; its settling wait is cut)
 LEAD = 1.0            # seconds of footage before a note's moment
-CAPTION_MAX = 12.0    # the most a caption's shot keeps: a long hold on one line is trimmed to its start
+SHOT_TAIL = 12.0      # the last note's shot runs this long past it
+SHOT_LONG = 60.0      # a shot longer than this is said at the cut (never trimmed by itself)
+APPROACH_MOVING_S = 3.0   # an approach shows at least this many seconds of a moving view
 CONSOLE_SETTLE = 1.5  # seconds after a console move ends before its frames are the game's again
 CLOSE_MOVE = 3.0      # seconds a move that closes the console takes to its still (measured: 2.5 to 3.0 s)
 TARGET_MIB = 8.0      # seven places' films in one publish call (64 MiB) with room for the page and its stills
@@ -240,28 +243,89 @@ def caption_secs(text: str) -> float:
 
 
 def shots(events: list[dict], t0: float, duration: float) -> list[dict]:
-    """The film's shots in order: each note a shot long enough to read its caption, at most CAPTION_MAX; nothing else.
-    A second with no caption is not in the film: what the walker wants kept, it says, and travel, waiting and fumbling
-    fall out by themselves (owner, 2026-12-10: a film the owner can follow). A shot never reuses footage: it starts no
-    earlier than the last one ended, so every note keeps its whole reading time in a shot of its own."""
+    """The film's shots in order: each note opens a shot that runs, with its caption on screen, until the walker's next
+    note (or a new card or chapter; the last runs SHOT_TAIL past its note). What the walker does after a caption, the
+    approach on foot, the look round, the act, is in the shot; the console uses, menus and marked spans inside it are cut
+    out after (cut_outs, menu_spans), and a second with no caption is never in the film. A shot never reuses footage.
+    A note flagged `menu` (`walkfilm note --menu`) keeps the menus its shot opens: a conversation, a trade window."""
+    evs = sorted(events, key=lambda e: e["t"])
     out, end = [], 0.0
-    for e in sorted(events, key=lambda e: e["t"]):
-        if e.get("kind") == "note":
-            want, length, cap = e["t"] - t0 - LEAD, min(caption_secs(e["text"]), CAPTION_MAX), e["text"]
-        else:
+    gone = cut_outs(events)
+    for i, e in enumerate(evs):
+        if e.get("kind") != "note" or any(a <= e["t"] < b for a, b in gone):   # a note said inside a cut-out goes with it
             continue
-        if cap is None and out and out[-1]["caption"] is None and want <= out[-1]["b"] + 0.01:
-            out[-1]["b"] = end = round(max(out[-1]["b"], min(duration, want + length)), 3)
-            continue                             # two moves running together are one shot
-        a = max(want, end, 0.0)
-        if a + length > duration:               # past the recording's end: take the last stretch there is
-            a = max(0.0, duration - length, end if cap is None else 0.0)
-        b = min(duration, a + length)
+        nxt = next((x["t"] for x in evs[i + 1:] if x.get("kind") in ("note", "card", "mark", "end")), None)
+        a = max(e["t"] - t0 - LEAD, end, 0.0)
+        b = min(duration, (nxt - t0 - LEAD) if nxt is not None else e["t"] - t0 + SHOT_TAIL)
+        b = max(b, min(duration, a + caption_secs(e["text"])))   # at least its reading time
         if b - a < 0.5:
             continue
-        out.append({"a": round(a, 3), "b": round(b, 3), "caption": cap})
+        out.append({"a": round(a, 3), "b": round(b, 3), "caption": e["text"], **({"menu": True} if e.get("menu") else {})})
         end = b
     return out
+
+
+def sidecar_state(label: str, t: float, stills: Path | None = None, within: float = 30.0) -> dict | None:
+    """The game state a move's still recorded (its sidecar beside the still: menu, pointer, console), the one taken
+    soonest after the move began."""
+    import datetime
+    best = None
+    for f in (stills or STILLS).glob(f"*-{label}.json"):
+        try:
+            d = json.loads(f.read_text())
+            tk = datetime.datetime.strptime(d["taken"][:19], "%Y-%m-%dT%H:%M:%S").replace(
+                tzinfo=datetime.timezone.utc).timestamp()
+        except (OSError, ValueError, KeyError):
+            continue
+        if 0 <= tk - t <= within and (best is None or tk < best[0]):
+            best = (tk, d.get("state") or {})
+    return best[1] if best else None
+
+
+def menu_spans(events: list[dict], stills: Path | None = None, state_of=None) -> list[tuple[float, float]]:
+    """The spans a menu or the console (with its mouse pointer) is on screen, read from each move's still: from the first move
+    whose still shows one to the end of the last move in a row that still shows one, and a settle after."""
+    state_of = state_of or (lambda e: sidecar_state(str(e.get("label", "")), e["t"], stills))
+    evs = sorted(events, key=lambda e: e["t"])
+    ends = {}
+    for e in evs:
+        if e.get("kind") == "move-end":
+            ends.setdefault(e.get("label"), []).append(e["t"])
+    out, a, last = [], None, None
+    for e in evs:
+        if e.get("kind") != "move":
+            continue
+        st = state_of(e) or {}
+        shown = bool(st.get("menu") or st.get("console"))   # `pointer` is the crosshair's target, not the mouse
+        end = next((t for t in ends.get(e.get("label"), []) if t >= e["t"]), e["t"])
+        if shown:
+            a = e["t"] if a is None else a
+            last = end
+        elif a is not None:
+            out.append((a, last + CONSOLE_SETTLE))
+            a = None
+    if a is not None:
+        out.append((a, last + CONSOLE_SETTLE))
+    return out
+
+
+APPROACH = re.compile(r"\b(walk|walks|walking|approach|approaches|step|steps|closer|nearer|towards?|go(es)? (in|up)|"
+                      r"come[s]? (in|up)|in by|through)\b", re.I)
+
+
+def shot_report(sh: list[dict], still: list[tuple[float, float]]) -> list[dict]:
+    """Per shot: seconds kept, seconds moving (not in a still stretch of the frame), and a failure where the caption
+    says an approach and nothing moves; a shot longer than SHOT_LONG is said, never trimmed by itself."""
+    rep = []
+    for n, s in enumerate(sh, 1):
+        length = s["b"] - s["a"]
+        frozen = sum(max(0.0, min(s["b"], fb) - max(s["a"], fa)) for fa, fb in still)
+        moving = max(0.0, length - frozen)
+        says = bool(APPROACH.search(s["caption"] or ""))
+        rep.append({"shot": n, "kept_s": round(length, 1), "moving_s": round(moving, 1),
+                    "fail": "its caption says an approach and the view barely moves (walk it on foot)" if says and moving < APPROACH_MOVING_S else "",
+                    "long": f"runs {length:.0f} s: caption again where the view changes, or cut it out" if length > SHOT_LONG else ""})
+    return rep
 
 
 def freezes(raw: Path) -> list[tuple[float, float]]:
@@ -330,6 +394,17 @@ def console_spans(events: list[dict]) -> list[tuple[float, float]]:
                    None) or next((x["t"] for x in evs[i + 1:]), e["t"])
         out.append((e["t"], end + CONSOLE_SETTLE))
     return out
+
+
+def left_out(events: list[dict], t0: float, sh: list[dict], stills: Path | None = None) -> list[tuple[float, float]]:
+    """Every span cut out of the shots, in the recording's seconds: console uses and marked spans, and the menus,
+    pointer and console the stills show, but for a menu inside a shot whose note asked for it (`note --menu`)."""
+    spans = [(a - t0, b - t0) for a, b in cut_outs(events)]
+    for a, b in menu_spans(events, stills):
+        a, b = a - t0, b - t0
+        if not any(s.get("menu") and a < s["b"] and b > s["a"] for s in sh):
+            spans.append((a, b))
+    return spans
 
 
 def film_numbers(events: list[dict], t0: float, duration: float, sh: list[dict], pressed: list | None = None) -> dict:
@@ -513,8 +588,8 @@ def cut_showcase(walk: str, events: list[dict]) -> Path:
     d = FILMS / walk
     t0 = next(e["t_video"] for e in reversed(events) if e.get("kind") == "start" and "t_video" in e)
     raw = d / "raw.mkv"
-    sh = drop_spans(drop_still(shots(events, t0, probe_secs(raw)), freezes(raw)),
-                    [(a - t0, b - t0) for a, b in cut_outs(events)])
+    sh0 = shots(events, t0, probe_secs(raw))
+    sh = drop_spans(drop_still(sh0, freezes(raw)), left_out(events, t0, sh0))
     if not sh:
         raise SystemExit("walkfilm: nothing logged to cut")
     out, part = d / "film.mp4", d / "film.part.mp4"
@@ -725,11 +800,16 @@ def cut(walk: str, target_mib: float = TARGET_MIB) -> Path:
     t0 = next(e["t_video"] for e in reversed(events) if e.get("kind") == "start" and "t_video" in e)
     raw = d / "raw.mkv"
     dur = probe_secs(raw)
-    sh = drop_spans(drop_still(shots(events, t0, dur), freezes(raw)),
-                    [(a - t0, b - t0) for a, b in cut_outs(events)])
+    still = freezes(raw)
+    sh0 = shots(events, t0, dur)
+    sh = drop_spans(drop_still(sh0, still), left_out(events, t0, sh0))
     sound = has_audio(raw)
     sh, kbps = fit(sh, target_mib, AUDIO_KBPS if sound else 0)
     nums = film_numbers(events, t0, dur, sh)
+    nums["shots"] = shot_report(sh, still)
+    for r in nums["shots"]:
+        print(f"  shot {r['shot']}: kept {r['kept_s']} s, moving {r['moving_s']} s"
+              + (f"; FAIL: {r['fail']}" if r["fail"] else "") + (f"; LONG: {r['long']}" if r["long"] else ""))
     if not sh:
         raise SystemExit("walkfilm: nothing logged to cut")
     out, part = d / "film.mp4", d / "film.part.mp4"   # written whole under another name, then renamed
@@ -1081,8 +1161,8 @@ def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None, conca
         tagged = []
         for n, p in enumerate(parts):
             evs = subject_events(p["events"] + [e for e in events if e.get("auto")], chs, key)
-            spans = [(a - p["t0"], b - p["t0"]) for a, b in cut_outs(p["events"])]
-            tagged += [{**x, "part": n} for x in drop_spans(drop_still(shots(evs, p["t0"], p["secs"]), p["still"]), spans)]
+            sh0 = shots(evs, p["t0"], p["secs"])
+            tagged += [{**x, "part": n} for x in drop_spans(drop_still(sh0, p["still"]), left_out(p["events"], p["t0"], sh0))]
         sh, kbps = fit(tagged, target_mib, AUDIO_KBPS if sound else 0)
         if not sh:
             continue
@@ -1363,7 +1443,9 @@ def main(argv=None) -> int:
                     "fault:<place>:<Fid>, talk:<place>); default: the quest's or the place's, from the ledgers")
     sub.add_parser("checking").add_argument("cards", nargs="+")
     sub.add_parser("index")
-    sub.add_parser("note").add_argument("text")
+    nt = sub.add_parser("note")
+    nt.add_argument("text")
+    nt.add_argument("--menu", action="store_true", help="the shot keeps the menus it opens (a conversation, a trade)")
     sub.add_parser("move").add_argument("label")       # hand.sh's own log line
     sub.add_parser("stop")
     sub.add_parser("status")
@@ -1466,7 +1548,8 @@ def main(argv=None) -> int:
             if a.cmd == "move":
                 return 0
             raise SystemExit("walkfilm: no walk is recording")
-        append(w, {"kind": "note", "text": a.text.strip()} if a.cmd == "note" else {"kind": "move", "label": a.label})
+        append(w, {"kind": "note", "text": a.text.strip(), **({"menu": True} if getattr(a, "menu", False) else {})}
+               if a.cmd == "note" else {"kind": "move", "label": a.label})
     elif a.cmd == "cut-out":
         w = running()
         if not w:
