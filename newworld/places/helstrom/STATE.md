@@ -27,21 +27,21 @@
 - Walls faced in every room, door surrounds included; F055 (sawhorse, drum), F065 (Xanmeer banners), F078 (shops
   open at the hour: Unlock doors at package start), F087 (arrivals on floors), the Market Cave's three sellers and
   the T5/S5 restock landed at c0ef49ea4; F077 hatch swapped to Black Marsh North's farm pair, cause unproven.
-- 2026-12-09 film and walk: rule 41 (no two people on one point; folded with the shared-seat rule), 41 stops given
-  spots; traders' vendor factions now name where they trade (PLVD: none of ours did, all 145 of Skyrim's do) and
-  never wrap midnight; "A shop that works" in place-routines; 14 day critter spawners beside the walks (876 of 2422
-  walk points had none within 78 m); F090 not a fault (the film caught the hall loading; still 11188 shows it whole).
+- 2026-12-09: rule 41 (no two people on one point); vendor factions name where they trade, never wrap midnight;
+  14 day critter spawners beside the walks; F090 not a fault (still 11188).
 ## Open, reported to the lead
 - Timed hearings never start (chance-based starts): the builder's agent owes an hour window.
 - Training answers "nothing more I can teach": USSEP's catch-all lines and Teaches written as the skill index.
 - Arrest uses the Orc "Code of Malacath" line (ask:guards-no-jarl).
+## 2026-12-11 walk cures (landed or landing)
+- F108: keepers' stops on the floor a buyer reaches (Ishaxa, Dasheel-Ko, Meeja-Tsoi, Leeshaa, Paxu-Lei); the
+  services check fails a stop off the mesh, behind a squeeze, or with a chair in a pinned ring. F034: cook fires at
+  the maker's scales (burner 1.1, flame 0.49), the bed rule by real triangles; Causeway oven fire on its floor.
+- Not faults, measured: arrivals into the Feather Exchange, houses 2 and 16 are the maker's (3.1, 3.7, 4.5 m clear);
+  the Lodge's auto-load door is walked into from the quay (z 77); Meshu-Ka's forge 1,217 by foot, body-wide.
 ## Owed at the next walk
-- A shop that opens at its hour and trades, at the Feather Exchange first: Ishaxa's package at 09:30 (she stood
-  5k from her home at 09:38 on a walkable way, reach yes 13215), the door, Barter; then the cave's three.
-- F077: does the farm hatch draw in the Market Cave, and does the farm ladder give its prompt.
-- XSGMEE and 11GR3E from inside, 8G52S8, the Xanmeer hearing at its hour, three Tally chests, the trainers' and a
-  trader's menus by E, the balm hearing at 13, a night still at the Hist for its torchbugs, the mat-keepers' stall,
-  porch floors for grass; Nesh-Deeka's topics told two ways; Ah-Meesei's own kit at the Boatmen's Lodge.
+- Each keeper at the new spot, talked to from the floor; the cook fires from standing height; XSGMEE, 11GR3E,
+  8G52S8, the hearings, the Tally chests, the trainers' menus, the Hist's torchbugs at night.
 ## Decisions
 - Sunk houses: the bank in front was the fault, so the ground is cut. Raising the arch front alone bared the
   dome's foot (the arch and the dome are separate structures).
