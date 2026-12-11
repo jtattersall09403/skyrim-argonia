@@ -63,7 +63,18 @@ def sources(root: Path = ROOT) -> list[Path]:
         out.append(root / SPELLS)
     out += record_files(root)
     out += sorted((root / PLAYTESTS).glob("*/*/grade.md"))
+    out += dialogue_sources(root)
     return [p.relative_to(root) for p in out]
+
+
+def dialogue_sources(root: Path = ROOT) -> list[Path]:
+    """What the Dialogue page reads: the talk, quest-line and scene stores, the topics' prompts and the people."""
+    out = sorted((root / "newworld/story/talk").glob("*/*.tsv")) + sorted((root / "newworld/story/scenes").glob("*.yaml"))
+    out += sorted((root / "story/data/quest_lines").glob("*.json"))
+    out += [p for p in (root / "newworld/story/talk/topics.json", root / "newworld/story/data/db/person.jsonl",
+                        root / "newworld/story/data/db/place.jsonl") if p.exists()]
+    out += sorted(p for p in (root / "newworld/places").glob("*/people.jsonl") if "@" not in p.parent.name)
+    return out
 
 
 def record_files(root: Path = ROOT) -> list[Path]:
@@ -80,6 +91,9 @@ def sources_hash(root: Path = ROOT) -> str:
     h = hashlib.sha256()
     for rel in sources(root):
         h.update(str(rel).encode() + b"\0" + STAMP.sub(b"", (root / rel).read_bytes()) + b"\0")
+    from tools.newworld.dialogue_explorer import TRIAL
+    if root == ROOT and TRIAL.exists():   # the rewrite trial's manifest, kept off main: its rows are shown on the page
+        h.update(b"trial\0" + TRIAL.read_bytes())
     return h.hexdigest()[:16]
 
 
@@ -701,6 +715,8 @@ def generate(root: Path = ROOT, out: Path = OUT) -> dict:
         body = {"id": d["id"], "title": d["title"], "kind": d["kind"], "path": d["path"],
                 "blocks": [{k: v for k, v in b.items() if k != "_raw"} for b in d["blocks"]]}
         (out / "data" / f"doc-{d['id']}.json").write_text(json.dumps(body, ensure_ascii=False, separators=(",", ":")))
+    from tools.newworld import dialogue_explorer
+    catalog["dialogue"] = dialogue_explorer.write(dialogue_explorer.build(root), out, version)["totals"]
     (out / "data" / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")))
     shutil.copy(PAGE, out / "index.html")
     return catalog

@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Argonia Story Explorer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -117,6 +118,7 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 /* action bar, sheets. The note bar sits fixed just under the header (its top set from the header's height), never
    at the bottom: Chrome on Android puts its own selection toolbar beside the words and its "touch to search" bar
    along the bottom of the screen, and neither reaches the strip under our header. */
+.act[hidden]{display:none}
 .act{position:fixed;left:0;right:0;top:var(--act-top,64px);z-index:20;display:flex;justify-content:center;pointer-events:none;
   padding:6px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
 .act button{pointer-events:auto;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:12px 20px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer;min-height:48px}
@@ -172,13 +174,64 @@ mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 2p
 .beat details{font-size:.95rem;margin:.4em 0}.beat summary{font-family:var(--sans);font-weight:600;font-size:.88rem;color:var(--accent);cursor:pointer;min-height:32px}
 .beat .gapn{color:var(--warn);font-weight:700}
 @media (prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(24px);opacity:.6}}}
+/* the Dialogue page: a person's topic menu and their answers as the game's subtitles; overheard scenes as a script */
+.dlhead{display:flex;flex-direction:column;gap:6px}
+.dlmeta{display:flex;flex-wrap:wrap;gap:6px}
+.dlmenu{background:#16171b;color:#efece4;border-radius:14px;padding:6px 0;border:1px solid #2b2c31}
+.dlmenu h3{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#a9a59a;margin:10px 16px 4px;font-weight:700}
+.dlt{border-top:1px solid #26272c}
+.dlt:first-of-type{border-top:0}
+.dlt>summary{list-style:none;cursor:pointer;padding:10px 16px;display:flex;gap:10px;align-items:center;min-height:44px}
+.dlt>summary::-webkit-details-marker{display:none}
+.dlt>summary .pr{flex:1;font-size:1.02rem;font-weight:600;color:#efece4}
+.dlt>summary:hover .pr,.dlt[open]>summary .pr{color:#ffd98a}
+.dlt>summary .cond{display:block;font-size:.78rem;font-weight:500;color:#a9a59a}
+.dlt.flagged>summary{box-shadow:inset 4px 0 0 #ff8a4c}
+.dlt .rwp{color:#ff8a4c;border-color:#ff8a4c}
+.dlbody{padding:4px 12px 14px;display:flex;flex-direction:column;gap:8px}
+.subrow{display:flex;gap:6px;align-items:flex-start}
+.subrow .blk{flex:1;margin:0;padding:8px 12px;background:rgba(0,0,0,.55);border-radius:8px;color:#fff;font-family:var(--sans);font-size:1.02rem;line-height:1.5;text-align:center;text-shadow:0 1px 2px #000;cursor:text}
+.subrow .blk.active{background:rgba(52,81,209,.45)}
+.subrow .blk.noted::before{left:-6px}
+.subrow .n{font:600 .72rem var(--mono);color:#8d897f;min-width:1.6em;padding-top:11px;text-align:right}
+.alt-or{text-align:center;font-size:.75rem;color:#8d897f;letter-spacing:.06em;text-transform:uppercase}
+.th{display:flex;gap:2px;flex:none}
+.th button{background:transparent;border:1px solid #3a3b41;color:#cfcbc0;border-radius:8px;width:34px;height:34px;cursor:pointer;display:grid;place-items:center;padding:0}
+.th button[aria-pressed=true].up{background:#18794e;border-color:#18794e;color:#fff}
+.th button[aria-pressed=true].down{background:#b4540a;border-color:#b4540a;color:#fff}
+.th svg{width:16px;height:16px;fill:currentColor}
+.dlact{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 0 2px 2.2em}
+.dlact .notebtn{background:#22232a;color:#efece4;border-color:#3a3b41}
+.dlact .msg{color:#a9a59a}
+.you{font-size:.85rem;color:#a9a59a;padding:0 2.2em;font-style:italic}
+.trialgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:6px}
+.trialcol{border:1px solid #3a3b41;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.trialcol h4{margin:0;font-size:.82rem;color:#ffd98a}
+.trialcol .mod{font-size:.75rem;color:#a9a59a}
+.trialcol .trialch{outline:2px solid #ff8a4c}
+.script{display:flex;flex-direction:column;gap:2px}
+.sline{display:grid;grid-template-columns:minmax(6.5em,9em) 1fr auto;gap:10px;align-items:start;padding:6px 0;border-bottom:1px solid var(--line)}
+.sline .who{font-weight:700;font-size:.9rem;text-decoration:none;color:var(--accent);padding-top:3px}
+.sline .blk{font-family:var(--serif);margin:0}
+.sline .th button{border-color:var(--line);color:var(--muted)}
+@media (max-width:600px){.sline{grid-template-columns:1fr auto}.sline .who{grid-column:1/-1;padding:0}}
+.jr{border-left:3px solid var(--line);padding-left:12px;display:flex;flex-direction:column;gap:8px}
+.jr{margin:0;width:100%;max-width:none}
+.jr>.subrow>.blk{background:var(--paper);color:var(--ink);text-shadow:none;text-align:left;font-family:var(--serif);font-style:italic;border:1px solid var(--line)}
+.jr>.subrow .th button{border-color:var(--line);color:var(--muted)}
+.jr .obj{font-size:.92rem}
+.stg{font:700 .82rem var(--sans);color:var(--muted);letter-spacing:.04em}
+.rwbar{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:4;align-self:center}
+.rwbar .banner{box-shadow:0 6px 20px rgba(0,0,0,.18);border-color:#ff8a4c}
+.sk{font-size:.8rem;font-weight:700;color:var(--muted)}
+@media (max-width:600px){.rwbar .banner{padding:6px 8px;gap:6px;flex-wrap:nowrap}.rwbar .banner span{font-size:.78rem}.rwbar .btn{min-height:36px;padding:6px 9px;font-size:.85rem}}
 </style>
 
 <header class="bar"><div class="bar-in">
   <a class="brand" href="#home">Argonia Story Explorer<small>The new world's story and quests</small></a>
   <nav class="nav" aria-label="Sections">
     <a href="#home" data-nav="home">Lines</a><a href="#quests" data-nav="quests">Quests</a>
-    <a href="#people" data-nav="people">People</a><a href="#places" data-nav="places">Places</a><a href="#map" data-nav="map">Map</a><a href="#world" data-nav="world">World</a><a href="#d-spell-groups" data-nav="spells" id="navSpells" hidden>Spells by use</a>
+    <a href="#people" data-nav="people">People</a><a href="#places" data-nav="places">Places</a><a href="#dl" data-nav="dl">Dialogue</a><a href="#map" data-nav="map">Map</a><a href="#world" data-nav="world">World</a><a href="#d-spell-groups" data-nav="spells" id="navSpells" hidden>Spells by use</a>
   </nav>
   <button class="tray-btn" id="trayBtn" type="button">Notes<b id="trayCount">0</b></button>
 </div></header>
@@ -432,6 +485,7 @@ async function route() {
     else if (h === "people" || h === "places") html = viewPeople(h);
     else if (h === "world") html = viewWorld();
     else if (h === "map" || h.startsWith("map-")) html = viewMap();
+    else if (h === "dl" || h.startsWith("dl-")) html = await viewDl(h);
     else if (h === "notes") { html = viewHome(); setTimeout(openTray); }
     else if (h.startsWith("q-")) { const [hid, at] = h.slice(2).split("/s-"); html = await viewQuest(hid); if (at) pendingStage = at; }
     else if (h.startsWith("d-")) html = await viewDoc(h.slice(2));
@@ -450,6 +504,7 @@ async function route() {
     $("#inq").onclick = e => { F.inQuests = !F.inQuests; e.target.setAttribute("aria-pressed", F.inQuests); fillPeople(); }; }
   if ($("#toc")) $("#toc").onchange = e => { const el = document.querySelector(`[data-block="${CSS.escape(e.target.value)}"]`); if (el) el.scrollIntoView({block: "start"}); };
   if ($("#map")) wireMap(h.startsWith("map-") ? h.slice(4) : "");
+  if (h === "dl" || h.startsWith("dl-")) wireDl(h);
   xray(); readMemory(h); paintHighlights();
   if (pendingJump) { const el = document.querySelector(`[data-block="${CSS.escape(pendingJump)}"]`); pendingJump = null; if (el) { el.scrollIntoView({block: "center"}); el.classList.add("active"); } }
   /* #q-<quest>/s-<stage> (the place studio's links): the quest, scrolled to that stage's beat */
@@ -476,11 +531,14 @@ document.addEventListener("selectionchange", () => {
   const t = blk ? {item: blk.dataset.item, field: blk.dataset.field, block: blk.dataset.block}
     : lk ? {item: lk.dataset.link, field: "link", block: null, label: lk.dataset.label, kind: "link"}
     : {item: CUR.item, field: head ? head.textContent.trim() : "page", block: null, label: CUR.label};
+  if (blk && blk.dataset.dl) { const r = sel.getRangeAt(0), pre = document.createRange(); pre.selectNodeContents(blk); pre.setEnd(r.startContainer, r.startOffset);
+    const st = pre.toString().length; t.dl = dlCtx(blk.dataset.dl, rowArg(blk.dataset.row), st, st + sel.toString().length); t.label = dlLabel(t.dl); }
   showAct({...t, quote: quote.slice(0, 1200), view: location.hash || "#home", fromSel: true}, "Note on the highlighted words");
 });
 document.addEventListener("click", e => {
   const xr = e.target.closest("[data-xr]"); if (xr) { openXray(xr.dataset.xr); return; }
   const whole = e.target.closest("[data-whole]");
+  if (whole && whole.dataset.dlans) { const dl = dlCtx(whole.dataset.dlans, 0); openComposer({item: whole.dataset.dlans, field: "the whole answer", block: null, quote: dl.rows.join("\n"), label: dlLabel(dl), kind: "text", view: location.hash, dl: {...dl, row: null}}); return; }
   if (whole) { openComposer({item: whole.dataset.whole, field: whole.dataset.field || "whole", block: null, quote: whole.dataset.quote || "", label: whole.dataset.label, kind: whole.dataset.kind || null, view: location.hash || "#home"}); return; }
   const hl = e.target.closest(".hl"); if (hl && !(getSelection() && !getSelection().isCollapsed)) { openComposer(null, hl.dataset.note); return; }
   const jump = e.target.closest("[data-jump]"); if (jump) pendingJump = jump.dataset.jump;
@@ -495,13 +553,14 @@ document.addEventListener("click", e => {
     const rowName = /stage/i.test(head[0] || "") ? `Stage ${cellsT[0]}` : cellsT[0];
     showAct({item: blk.dataset.item, field: `${blk.dataset.field} / ${rowName}`, block: blk.dataset.block, quote: cellsT.join(" | ").slice(0, 1200)}, `Add a note on ${rowName.length > 28 ? "this row" : rowName}`); return; }
   blk.classList.add("active");
+  if (blk.dataset.dl) { const dl = dlCtx(blk.dataset.dl, rowArg(blk.dataset.row)); showAct({item: blk.dataset.item, field: blk.dataset.field, block: blk.dataset.block, quote: blk.innerText.trim(), view: location.hash, dl, label: dlLabel(dl)}, "Note on this line"); return; }
   showAct({item: blk.dataset.item, field: blk.dataset.field, block: blk.dataset.block, quote: blk.innerText.trim().slice(0, 1200), view: location.hash || "#home"}, "Note on this paragraph");
 });
 actBtn.addEventListener("click", () => { if (target) openComposer(target); });
 document.querySelectorAll("[data-react]").forEach(b => b.addEventListener("click", () => {
   if (!target) return; const a = {...target, label: target.label || itemLabel(target.item)};
   drafts.push({id: "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), item: a.item, label: a.label, field: a.field, block: a.block,
-    quote: a.quote, note: `Reaction: ${b.dataset.react}.`, version: CAT.version, at: new Date().toISOString(), view: a.view || location.hash || "#home", kind: "reaction", _dirty: true});
+    quote: a.quote, note: `Reaction: ${b.dataset.react}.`, version: CAT.version, at: new Date().toISOString(), view: a.view || location.hash || "#home", kind: "reaction", ...(a.dl ? {dl: a.dl} : {}), _dirty: true});
   saveDrafts(); clearActive(); getSelection()?.removeAllRanges(); paintHighlights(); toast(`Your reaction "${b.dataset.react}" is in the tray.`);
 }));
 
@@ -528,7 +587,7 @@ function openComposer(t, editId) {
     const note = ta.value.trim(); if (!note) { ta.focus(); return; }
     if (ex) { ex.note = note; ex._dirty = true; }
     else drafts.push({id: "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), item: a.item, label: a.label, field: a.field,
-      block: a.block, quote: a.quote, note, version: CAT.version, at: new Date().toISOString(), view: a.view || location.hash || "#home", kind: a.kind || "text", _dirty: true});
+      block: a.block, quote: a.quote, note, version: CAT.version, at: new Date().toISOString(), view: a.view || location.hash || "#home", kind: a.kind || "text", ...(a.dl ? {dl: a.dl} : {}), _dirty: true});
     saveDrafts(); closeSheet(); clearActive(); getSelection()?.removeAllRanges(); paintHighlights(); toast(ex ? "The note is saved." : "The note is in the tray.");
     if (a.block) document.querySelector(`[data-block="${CSS.escape(a.block)}"]`)?.classList.add("noted");
     if (editId) openTray();
@@ -563,7 +622,7 @@ function openTray(msg) {
     const id = "b" + new Date().toISOString().replace(/[^0-9]/g, "").slice(0, 14) + Math.random().toString(36).slice(2, 5);
     try {
       await db.collection("batches").doc(id).set({status: "submitted", submittedAt: new Date().toISOString(), dataVersion: CAT.version,
-        notes: drafts.map(d => ({id: d.id, kind: d.kind || "text", item: d.item, label: d.label, field: d.field, block: d.block || null, view: d.view || null, quote: d.quote || "", note: d.note, version: d.version, reply: null}))});
+        notes: drafts.map(d => ({id: d.id, kind: d.kind || "text", item: d.item, label: d.label, field: d.field, block: d.block || null, view: d.view || null, quote: d.quote || "", note: d.note, version: d.version, dl: d.dl || null, reply: null}))});
       const now = Date.now(), sent = drafts.map(d => d.id); drafts = []; for (const i of sent) gone[i] = now; saveLocal();
       for (const i of sent) { try { await db.collection("drafts").doc(i).set({by: uid, updatedAt: now, deleted: true}); } catch (e) { queueSync(); } }
       openTray("The batch is submitted and is waiting for an agent.");
@@ -792,6 +851,233 @@ addEventListener("scroll", () => {
   $("#readbar").style.width = (f * 100).toFixed(1) + "%";
   clearTimeout(scrollT); scrollT = setTimeout(() => { const m = readMem(); if (m[memDoc] && f > (m[memDoc].progress || 0)) { m[memDoc].progress = f; writeMem(m); } }, 400);
 }, {passive: true});
+
+
+/* ---------- the Dialogue page ---------- */
+let DLX = null; const DLP = {}, DLQ = {}; const DA = {}, DSC = {};
+let DF = {q: "", mode: "place", onlyRw: false}, RWI = -1;
+async function dlIndex() { if (!DLX) DLX = await (await fetch("data/dialogue/index.json")).json(); return DLX; }
+const dslug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+async function dlPlace(id) {
+  if (!DLP[id]) { DLP[id] = await (await fetch(`data/dialogue/place-${dslug(id)}.json`)).json(); Object.assign(DA, DLP[id].answers); Object.assign(DSC, DLP[id].scenes); }
+  return DLP[id];
+}
+async function dlQuest(code) {
+  const c = code.toLowerCase();
+  if (!DLQ[c]) { DLQ[c] = await (await fetch(`data/dialogue/quest-${c}.json`)).json(); Object.assign(DA, DLQ[c].answers); Object.assign(DSC, DLQ[c].scenes); }
+  return DLQ[c];
+}
+const SP = id => (DLX && DLX.speakers[id]) || {id, name: id};
+const placeName = id => ((DLX && DLX.places.find(p => p.id === id)) || {}).name || id;
+const nf = n => Number(n).toLocaleString("en-GB");
+const ROLE = {guard: "Guard", merchant: "Trader", apothecary: "Apothecary", "spell-trader": "Spell trader", innkeeper: "Innkeeper", smith: "Smith", boatman: "Boatman", trainer: "Trainer", resident: ""};
+function whoLine(sp) {
+  const race = sp.race ? sp.race.replace(/^Dark ?Elf$/, "Dunmer") : "";
+  return [sp.trade ? sp.trade[0].toUpperCase() + sp.trade.slice(1) : ROLE[sp.role] || "", [sp.sex, race].filter(Boolean).join(" ").replace(/^./, c => c.toUpperCase())].filter(Boolean).join(". ").replace(/\.\. /g, ". ");
+}
+/* a journal stage, a scene or an answer: everything a note needs to find where it came from */
+function dlFind(key) {
+  if (DA[key]) return {kind: "answer", a: DA[key]};
+  if (DSC[key]) return {kind: "scene", s: DSC[key]};
+  const m = /^journal:([A-Z]+\d+):(\d+)$/.exec(key);
+  if (m) { const q = DLQ[m[1].toLowerCase()]; const st = q && q.quest.steps.find(x => String(x.stage) === m[2]); if (st) return {kind: "journal", q: q.quest, st}; }
+  return null;
+}
+function dlCtx(key, row, start, end) {
+  const f = dlFind(key), base = {answer: key, row: row ? row : null, start: start ?? null, end: end ?? null, dataVersion: DLX.version};
+  if (!f) return base;
+  if (f.kind === "answer") { const a = f.a, sp = SP(a.speaker), r = row === "p" ? a.promptRow : row ? a.rows[row - 1] : null;
+    return {...base, speaker: a.speaker, speakerName: sp.name, place: sp.place, placeName: placeName(sp.place), quest: a.quest || null, topic: a.topic, prompt: a.prompt,
+      condition: a.cond || "", rows: a.rows.map(x => x.text), rowId: r ? r.id : null, file: r ? (r.file || a.file) : a.file, line: r ? r.line : (a.rows[0] || {}).line, store: a.store}; }
+  if (f.kind === "scene") { const s = f.s, r = row ? s.rows[row - 1] : null;
+    return {...base, speaker: r ? r.speaker : null, speakerName: r ? r.name : s.speakers.map(x => SP(x).name).join(", "), place: s.place, placeName: placeName(s.place), quest: null,
+      topic: s.key, prompt: `Overheard: ${s.title}`, condition: s.where, rows: s.rows.map(x => `${x.name}: ${x.text}`), rowId: r ? r.id : null, file: s.file, line: r ? r.line : (s.rows[0] || {}).line, store: "scene"}; }
+  const st = f.st, j = st.journal;
+  return {...base, speaker: null, speakerName: "The journal", place: f.q.place, placeName: placeName(f.q.place), quest: f.q.code, topic: `stage ${st.stage}`, prompt: `Journal, stage ${st.stage}`,
+    condition: "", rows: [j ? j.text : "", ...st.objectives.map(o => "Objective: " + o.text)], rowId: j ? j.id : null, file: f.q.file, line: j ? j.line : null, store: "quest"};
+}
+const rowArg = v => v === "p" ? "p" : +v;
+const dlLabel = c => `Dialogue: ${c.speakerName || ""}, ${c.prompt || ""}${c.row === "p" ? ", the prompt" : c.row ? `, line ${c.row}` : ""}`;
+const TH = {up: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h4V9H2v12zm20-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6C6.2 8 6 8.5 6 9v10a2 2 0 0 0 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2z"/></svg>`,
+  down: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 3h-4v12h4V3zM2 14a2 2 0 0 0 2 2h6.3l-1 4.6v.3c0 .4.2.8.4 1.1l1.1 1L17.4 16.4c.4-.4.6-.9.6-1.4V5a2 2 0 0 0-2-2H7c-.8 0-1.5.5-1.8 1.2l-3 7.1c-.1.2-.2.5-.2.7v2z"/></svg>`};
+const thumbKey = (key, row) => `${key}|${row || 0}`;
+function thumbOf(key, row) { const d = drafts.find(x => x.kind === "reaction" && x.dl && thumbKey(x.dl.answer, x.dl.row) === thumbKey(key, row) && /^Reaction: Thumbs/.test(x.note)); return d ? (/up/.test(d.note) ? "up" : "down") : ""; }
+function thumbs(key, row, what) { const t = thumbOf(key, row);
+  return `<span class="th" role="group" aria-label="Thumbs for ${esc(what)}"><button type="button" class="up" data-thumb="up" data-tk="${esc(key)}" data-tr="${row || 0}" aria-pressed="${t === "up"}" aria-label="Thumbs up for ${esc(what)}" title="Thumbs up">${TH.up}</button><button type="button" class="down" data-thumb="down" data-tk="${esc(key)}" data-tr="${row || 0}" aria-pressed="${t === "down"}" aria-label="Thumbs down for ${esc(what)}" title="Thumbs down">${TH.down}</button></span>`; }
+function rowHtml(key, r, i) {
+  return `<div class="subrow"><span class="n" aria-hidden="true">${i + 1}</span><div class="blk" data-dl="${esc(key)}" data-row="${i + 1}" data-block="${esc(r.id)}" data-item="${esc(key)}" data-field="Line ${i + 1}">${esc(r.text)}</div>${thumbs(key, i + 1, `line ${i + 1}`)}</div>`;
+}
+function trialHtml(a) {
+  if (!a.trial) return "";
+  const cols = a.trial.map(t => { let rows = a.rows.map(r => r.text), ch = new Set();
+    if (t.row) { const k = a.rows.findIndex(r => r.id === t.row); if (k >= 0) { rows[k] = t.text; ch.add(k); } }
+    else { rows = t.text.split(/\n\s*\n/); rows.forEach((x, k) => ch.add(k)); }
+    return `<div class="trialcol"><h4>${esc(t.label)} · ${t.status === "rewritten" ? "rewritten" : "on trial"}</h4>${rows.map((x, k) => `<div class="subrow"><div class="blk${ch.has(k) ? " trialch" : ""}" style="cursor:default">${esc(x).replace(/\n\n/g, "<br><br>")}</div></div>`).join("")}
+      ${t.models && t.models.length ? `<span class="mod">Modelled on Morrowind lines ${t.models.map(esc).join(", ")} (their numbers only).</span>` : ""}</div>`; });
+  return `<p class="you" style="padding:0">This topic is in the rewrite trial. The answer as it stands is on the left; each trial text beside it shows its changed line outlined.</p>
+    <div class="trialgrid"><div class="trialcol"><h4>As it stands</h4>${a.rows.map(r => `<div class="subrow"><div class="blk" style="cursor:default">${esc(r.text)}</div></div>`).join("")}</div>${cols.join("")}</div>`;
+}
+function answerHtml(a, open) {
+  const flag = a.flag ? `<span class="pill rwp">${a.flag === "rewritten" ? "Rewritten" : "Being rewritten"}</span>` : "";
+  const qs = a.quest ? `<a class="chip" href="#dl-q-${a.quest.toLowerCase()}" style="background:#26272c;color:#efece4">${esc(a.quest)}</a>` : "";
+  const body = a.alt
+    ? a.rows.map((r, i) => (i ? `<div class="alt-or">or</div>` : "") + rowHtml(a.id, r, i)).join("")
+    : a.rows.map((r, i) => rowHtml(a.id, r, i)).join("");
+  return `<details class="dlt${a.flag ? " flagged" : ""}" data-ans="${esc(a.id)}"${open ? " open" : ""}><summary><span class="pr">${esc(a.prompt)}<span class="cond">${esc([a.alt && a.rows.length > 1 ? `The game picks one of these ${a.rows.length}` : a.rows.length > 1 ? `${a.rows.length} lines, shown one after another` : "", a.cond].filter(Boolean).join(" · "))}</span></span>${flag}${qs}</summary>
+    <div class="dlbody">${a.promptRow ? `<div class="you">You say this. It is the prompt the menu shows.</div><div class="subrow"><span class="n">0</span><div class="blk" data-dl="${esc(a.id)}" data-row="p" data-block="${esc(a.promptRow.id)}" data-item="${esc(a.id)}" data-field="The prompt" style="background:rgba(52,81,209,.35)">${esc(a.promptRow.text)}</div></div>` : ""}
+      ${body}
+      <div class="dlact"><span class="msg">The whole answer:</span>${thumbs(a.id, 0, "the whole answer")}<button class="notebtn" type="button" data-whole="1" data-dlans="${esc(a.id)}">Comment on the whole answer</button>${a.gives && a.gives.length ? `<span class="msg">Gives: ${esc(a.gives.join(", "))}</span>` : ""}</div>
+      ${trialHtml(a)}</div></details>`;
+}
+function rwBar(always) {
+  if (!DLX || !DLX.flagged.length || (!always && RWI < 0)) return "";
+  return `<div class="rwbar"><div class="banner"><span><b>${DLX.flagged.length}</b> topics are in the rewrite trial${RWI >= 0 && location.hash === DLX.flagged[RWI].href ? `. This is ${RWI + 1} of them` : ""}.</span>
+    <button class="btn" type="button" data-rw="-1">Previous</button><button class="btn" type="button" data-rw="1">Next</button><a class="btn" href="#dl-rw" style="text-decoration:none;color:inherit">List them</a></div></div>`;
+}
+function dlTotals() { const t = DLX.totals, s = t.store;
+  return `This page holds all ${nf(t.page)} lines the game files are made from, the same number the dialogue stores hold (${nf(t.storeAll)}): ${nf(s.talk || 0)} lines of everyday talk, ${nf(s.quest_lines || 0)} of quest talk with the player's prompts, ${nf(s.scene || 0)} from overheard scenes and their outcomes, and ${nf(s.quest || 0)} journal entries and objectives. They make ${nf(t.answers)} answers from ${nf(t.speakers)} speakers and ${nf(t.scenes)} scenes.`; }
+async function viewDl(h) {
+  await dlIndex(); setNav("dl");
+  const [path, sub] = h.split("/");
+  const fi = DLX.flagged.findIndex(f => f.href === "#" + h); if (fi >= 0) RWI = fi; else if (path === "dl") RWI = -1;
+  if (path === "dl") return dlHome();
+  if (path === "dl-rw") return dlRw();
+  if (path.startsWith("dl-pl-")) return dlPlaceView(path.slice(6));
+  if (path.startsWith("dl-p-")) return dlPerson(path.slice(5), sub);
+  if (path.startsWith("dl-q-")) return dlQuestView(path.slice(5), sub);
+  if (path.startsWith("dl-sc-")) return dlScene(path.slice(6));
+  return notFound();
+}
+function dlHome() {
+  CUR = {item: "dl", label: "Dialogue"};
+  const main = DLX.quests.filter(q => q.group === "main"), other = DLX.quests.filter(q => q.group !== "main");
+  return `<div class="read"><p class="eyebrow">Dialogue explorer</p><h1>Dialogue</h1>
+    <p class="lede">Every line the people of the new world say, as the game shows it. Open a person to see their topics as the dialogue menu lists them, and tap a topic to read the answer one line at a time. Talk you overhear, such as the hearings at the assembly, reads as a script.</p></div>
+    <p class="msg">${dlTotals()} Data version ${esc(DLX.version)}, made on ${esc(DLX.generated)}.</p>
+    <p class="msg">Select any words in a line to leave a note on them. Tap a line to note the whole line. Each line and each whole answer has a thumbs up and a thumbs down.</p>
+    <div class="tools"><input type="search" id="dlq" placeholder="Search for a person by name" value="${esc(DF.q)}" aria-label="Search for a person"><button class="btn" type="button" id="dlfts">Search the words of every line</button></div>
+    <div id="dlhits"></div>
+    <div class="seg" role="group" aria-label="Ways in"><button type="button" data-dlm="place" aria-pressed="${DF.mode === "place"}">By place</button><button type="button" data-dlm="quest" aria-pressed="${DF.mode === "quest"}">By quest</button><a class="btn" href="#dl-rw" style="text-decoration:none;color:inherit;min-height:36px;padding:6px 12px;border-radius:999px">Being rewritten (${DLX.flagged.length})</a></div>
+    ${DF.mode === "place" ? `<div class="grid">${DLX.places.map(p => { const n = p.groups.reduce((k, g) => k + g.speakers.length, 0);
+      return `<a class="card" href="#dl-pl-${esc(p.id)}"><span class="eyebrow">${n} speakers · ${p.scenes.length} overheard scenes</span><b>${esc(p.name)}</b><p>${esc(p.groups.map(g => g.title).slice(0, 4).join(", "))}</p></a>`; }).join("")}</div>`
+    : `<section class="wrap" style="gap:8px"><h2>The main quest, in order</h2><div class="list">${main.map(q => `<a class="li" href="#dl-q-${q.code.toLowerCase()}"><span class="id">${q.code}</span><span class="t">${esc(q.title)}<span class="sub">${q.people.length ? `${new Set(q.people).size} people to talk to, at ${esc(placeName(q.place))}` : "Journal entries only so far"}</span></span></a>`).join("")}</div></section>
+      ${other.length ? `<section class="wrap" style="gap:8px"><h2>Other quests</h2><div class="list">${other.map(q => `<a class="li" href="#dl-q-${q.code.toLowerCase()}"><span class="id">${q.code}</span><span class="t">${esc(q.title)}</span></a>`).join("")}</div></section>` : ""}`}
+    ${rwBar(true)}`;
+}
+function fillDlSearch() {
+  const t = DF.q.trim().toLowerCase(), out = $("#dlhits"); if (!out) return;
+  if (!t) { out.innerHTML = ""; return; }
+  const rows = Object.values(DLX.speakers).filter(s => (s.name + " " + (s.trade || "")).toLowerCase().includes(t)).sort((a, b) => a.name.localeCompare(b.name));
+  out.innerHTML = rows.length ? `<div class="list">${rows.slice(0, 60).map(s => `<a class="li" href="#dl-p-${esc(s.id)}"><span class="t">${esc(s.name)}<span class="sub">${esc(whoLine(s))} · ${esc(placeName(s.place))}</span></span><span class="msg">${s.n} topics</span></a>`).join("")}</div>`
+    : `<p class="empty">No one by that name. Try "Search the words of every line".</p>`;
+}
+async function dlFullText() {
+  const t = DF.q.trim().toLowerCase(), out = $("#dlhits");
+  if (t.length < 3) { out.innerHTML = `<p class="msg">Type at least three letters first.</p>`; return; }
+  out.innerHTML = `<p class="msg">Reading every place's lines.</p>`;
+  await Promise.all(DLX.places.map(p => dlPlace(p.id)));
+  const hits = [];
+  for (const a of Object.values(DA)) a.rows.forEach((r, i) => { const k = r.text.toLowerCase().indexOf(t); if (k >= 0) hits.push({href: `#dl-p-${a.speaker}/${a.id}`, who: SP(a.speaker).name, what: a.prompt, s: r.text, k}); });
+  for (const s of Object.values(DSC)) s.rows.forEach(r => { const k = r.text.toLowerCase().indexOf(t); if (k >= 0) hits.push({href: `#dl-sc-${s.id}`, who: r.name, what: `Overheard: ${s.title}`, s: r.text, k}); });
+  const snip = h => esc(h.s.slice(Math.max(0, h.k - 60), h.k)) + "<mark>" + esc(h.s.substr(h.k, t.length)) + "</mark>" + esc(h.s.slice(h.k + t.length, h.k + t.length + 90));
+  out.innerHTML = hits.length ? `<p class="msg">${hits.length > 200 ? `There are ${hits.length} matches. These are the first 200.` : hits.length === 1 ? "There is one match." : `There are ${hits.length} matches.`}</p>` + hits.slice(0, 200).map(h => `<div class="fhit"><a href="${esc(h.href)}"><b>${esc(h.who)}</b> <span class="msg">${esc(h.what)}</span><div class="s">…${snip(h)}…</div></a></div>`).join("") : `<p class="empty">No line holds these words.</p>`;
+}
+async function dlPlaceView(id) {
+  const p = DLX.places.find(x => x.id === id); if (!p) return notFound();
+  await dlPlace(id); CUR = {item: `dl-pl-${id}`, label: `Dialogue in ${p.name}`};
+  const kinds = {hearing: "Hearings at the assembly", arrival: "Arrivals", town: "Talk in the streets"};
+  const sc = p.scenes.map(s => DLX.scenes[s]);
+  const person = s => { const sp = SP(s), fl = DLX.flagged.filter(f => f.href.startsWith(`#dl-p-${s}/`)).length;
+    return `<a class="li" href="#dl-p-${esc(s)}"><span class="t">${esc(sp.name)}<span class="sub">${esc(whoLine(sp))}</span></span>${fl ? `<span class="pill rwp" style="color:var(--new)">${fl} being rewritten</span>` : ""}<span class="msg">${sp.n} topics${sp.scenes.length ? `, ${sp.scenes.length} overheard` : ""}</span></a>`; };
+  return `<div class="read"><p class="eyebrow"><a href="#dl">Dialogue</a> · place</p><h1>${esc(p.name)}</h1>
+    <p class="lede">The people here are grouped as a visitor meets them: the answers anyone gives, the officials and elders, the traders and those who give a service, the guards, then each household under the name of its head.</p></div>
+    <div class="tools"><select id="dlgrp" aria-label="Jump to a group"><option value="">Jump to a group</option>${p.groups.map((g, i) => `<option value="g${i}">${esc(g.title)}</option>`).join("")}${sc.length ? `<option value="gsc">Overheard here</option>` : ""}</select></div>
+    ${p.groups.map((g, i) => `<section class="wrap" style="gap:6px" id="g${i}"><h2>${esc(g.title)}</h2>${g.why ? `<p class="msg" style="margin:0">${esc(g.why)}</p>` : ""}<div class="list">${g.speakers.map(person).join("")}</div></section>`).join("")}
+    ${sc.length ? `<section class="wrap" style="gap:6px" id="gsc"><h2>Overheard here</h2>${Object.entries(kinds).map(([k, t]) => { const l = sc.filter(s => s.kind === k); return l.length ? `<h3 class="sk">${t}</h3><div class="list">${l.map(s => `<a class="li" href="#dl-sc-${s.id}"><span class="t">${esc(s.title)}<span class="sub">${esc(s.speakers.map(x => SP(x).name).join(", "))}</span></span></a>`).join("")}</div>` : ""; }).join("")}</section>` : ""}
+    ${rwBar()}`;
+}
+async function dlPerson(id, open) {
+  const sp = DLX.speakers[id]; if (!sp) return notFound();
+  await dlPlace(sp.place); CUR = {item: `dl-p-${id}`, label: `Dialogue: ${sp.name}`};
+  const ans = (DLP[sp.place] ? Object.values(DLP[sp.place].answers) : []).filter(a => a.speaker === id);
+  const order = Object.fromEntries((DLP[sp.place] && Object.keys(DLP[sp.place].answers) || []).map((k, i) => [k, i]));
+  const shown = DF.onlyRw ? ans.filter(a => a.flag) : ans;
+  const greet = shown.filter(a => a.kind === "greeting"), rest = shown.filter(a => a.kind !== "greeting");
+  const byQ = {}; rest.forEach(a => (byQ[a.quest || ""] ||= []).push(a));
+  const shared = sp.shared ? [] : DLX.places.find(p => p.id === sp.place)?.groups.find(g => g.title === "Answers anyone here gives")?.speakers.filter(s => { const o = SP(s); return o.shared === "place" || (o.shared === "guard" && sp.role === "guard") || (o.shared === "household" && o.household === sp.household); }) || [];
+  return `<div class="read dlhead"><p class="eyebrow"><a href="#dl">Dialogue</a> · <a href="#dl-pl-${esc(sp.place)}">${esc(placeName(sp.place))}</a></p><h1>${esc(sp.name)}</h1>
+    <p class="lede">${esc(whoLine(sp)) || "A speaker of the quests."}</p>
+    <div class="dlmeta">${(sp.quests || []).map(q => `<a class="chip" href="#dl-q-${q.toLowerCase()}">${esc(q)}</a>`).join("")}${sp.scenes.map(s => `<a class="chip" href="#dl-sc-${s}">Overheard: ${esc(DLX.scenes[s].title)}</a>`).join("")}</div></div>
+    ${shared.length ? `<p class="msg">${esc(sp.name)} also gives the shared answers listed under ${shared.map(s => `<a href="#dl-p-${esc(s)}">${esc(SP(s).name)}</a>`).join(" and ")}.</p>` : ""}
+    <div class="seg"><button type="button" id="dlonly" aria-pressed="${DF.onlyRw}">Only topics being rewritten</button><button type="button" id="dlall">Open every topic</button></div>
+    <div class="dlmenu" role="list">${greet.length ? `<h3>Greetings</h3>${greet.map(a => answerHtml(a, a.id === open)).join("")}` : ""}
+      ${Object.entries(byQ).map(([q, l]) => `<h3>${q ? `${esc(q)}: ${esc((DLX.quests.find(x => x.code === q) || {}).title || "")}` : "Topics"}</h3>${l.sort((a, b) => order[a.id] - order[b.id]).map(a => answerHtml(a, a.id === open)).join("")}`).join("")}
+      ${!shown.length ? `<p class="you" style="padding:12px 16px">${DF.onlyRw ? "None of this person's topics is in the rewrite trial." : "This person has no topics of their own."}</p>` : ""}</div>
+    ${rwBar()}`;
+}
+async function dlScene(id) {
+  const meta = DLX.scenes[id]; if (!meta) return notFound();
+  await dlPlace(meta.place); const s = DSC[id]; CUR = {item: `dl-sc-${id}`, label: `Overheard: ${s.title}`};
+  const KIND = {hearing: "A hearing at the assembly", arrival: "An arrival", town: "Talk in the street"};
+  return `<div class="read"><p class="eyebrow"><a href="#dl">Dialogue</a> · <a href="#dl-pl-${esc(s.place)}">${esc(placeName(s.place))}</a> · overheard</p><h1>${esc(s.title)}</h1>
+    <p class="lede">${esc(KIND[s.kind] || "Overheard talk")}. ${esc(s.where)}. You overhear this as you pass; nobody speaks to you.</p></div>
+    <div class="dlmeta"><span class="msg">Present:</span>${s.speakers.map(x => `<a class="chip" href="#dl-p-${esc(x)}">${esc(SP(x).name)}</a>`).join("")}</div>
+    ${s.flag ? `<p class="msg"><span class="pill rwp" style="color:var(--new)">Being rewritten</span></p>` : ""}
+    <div class="script">${s.rows.map((r, i) => `<div class="sline"><a class="who" href="#dl-p-${esc(r.speaker)}">${esc(r.name)}</a><div class="blk" data-dl="${esc(id)}" data-row="${i + 1}" data-block="${esc(r.id)}" data-item="${esc(id)}" data-field="Line ${i + 1}">${esc(r.text)}</div>${thumbs(id, i + 1, `line ${i + 1}`)}</div>`).join("")}</div>
+    ${s.notes.length ? `<section class="wrap" style="gap:6px"><h2>What comes of it</h2>${s.notes.map(n => `<div class="fact"><h3>${esc(n.label)}</h3><p style="margin:0">${esc(n.text)}</p></div>`).join("")}</section>` : ""}
+    <div class="row">${thumbs(id, 0, "the whole scene")}<button class="notebtn" type="button" data-whole="1" data-dlans="${esc(id)}">Comment on the whole scene</button></div>
+    ${s.trial ? `<div class="dlmenu" style="padding:12px">${trialHtml({...s, rows: s.rows})}</div>` : ""}
+    ${rwBar()}`;
+}
+async function dlQuestView(code, at) {
+  const q0 = DLX.quests.find(q => q.code.toLowerCase() === code); if (!q0) return notFound();
+  const d = await dlQuest(code), q = d.quest; CUR = {item: `dl-q-${code}`, label: `Dialogue: ${q.code} ${q.title}`};
+  const all = DLX.quests, i = all.indexOf(q0);
+  const step = st => { const key = `journal:${q.code}:${st.stage}`, j = st.journal;
+    return `<section class="wrap jr" style="gap:8px" id="st-${st.stage}"><span class="stg">STAGE ${esc(st.stage)}</span>
+      ${j ? `<div class="subrow" style="align-items:flex-start"><div class="blk" data-dl="${esc(key)}" data-row="1" data-block="${esc(j.id)}" data-item="${esc(key)}" data-field="Journal">${esc(j.text)}</div>${thumbs(key, 1, "the journal entry")}</div>` : ""}
+      ${st.objectives.map(o => `<div class="obj"><b>Objective:</b> ${esc(o.text)}</div>`).join("")}
+      ${st.trial ? `<div class="dlmenu" style="padding:12px">${trialHtml({rows: [j], trial: st.trial})}</div>` : ""}
+      ${st.meet.map(m => { const sp = SP(m.speaker); return `<div class="dlmenu"><h3><a href="#dl-p-${esc(m.speaker)}" style="color:#ffd98a">${esc(sp.name)}</a>${sp.trade ? ` · ${esc(sp.trade)}` : ""}</h3>${m.answers.map(a => answerHtml(DA[a], false)).join("")}</div>`; }).join("")}</section>`; };
+  return `<div class="read"><p class="eyebrow"><a href="#dl">Dialogue</a> · ${esc(q.code)} · ${esc(placeName(q.place))}</p><h1>${esc(q.title)}</h1>
+    <p class="lede">The quest stage by stage: the journal entry and objectives the player reads, then the people met at that stage with the topics this quest gives them, in the order the stages reach them.</p></div>
+    <div class="tools">${i > 0 ? `<a class="chip" href="#dl-q-${all[i - 1].code.toLowerCase()}">← ${all[i - 1].code}</a>` : ""}${i < all.length - 1 ? `<a class="chip" href="#dl-q-${all[i + 1].code.toLowerCase()}">${all[i + 1].code} →</a>` : ""}<a class="chip" href="#q-${hashId(q.code)}">Read the quest's story</a></div>
+    ${q.steps.map(step).join("")}
+    ${q.scenes.length ? `<section class="wrap" style="gap:6px"><h2>Overheard at ${esc(placeName(q.place))}</h2><div class="list">${q.scenes.map(s => `<a class="li" href="#dl-sc-${s}"><span class="t">${esc(DLX.scenes[s].title)}</span></a>`).join("")}</div></section>` : ""}
+    ${rwBar()}`;
+}
+function dlRw() {
+  CUR = {item: "dl-rw", label: "Dialogue being rewritten"};
+  return `<div class="read"><p class="eyebrow"><a href="#dl">Dialogue</a></p><h1>Being rewritten</h1>
+    <p class="lede">These topics are in the rewrite trial or have been rewritten. Open one to see the answer as it stands beside each trial text. The Morrowind lines each trial text was modelled on are given by their numbers only.</p></div>
+    <div class="list">${DLX.flagged.map((f, i) => `<a class="li" href="${esc(f.href)}" data-rwi="${i}"><span class="id">${i + 1}</span><span class="t">${esc(f.who)}<span class="sub">${esc(f.prompt)}</span></span><span class="pill rwp" style="color:var(--new)">${f.flag === "rewritten" ? "Rewritten" : "On trial"}</span></a>`).join("") || `<p class="empty">Nothing is in the trial.</p>`}</div>`;
+}
+function wireDl(h) {
+  const q = $("#dlq"); if (q) { q.oninput = e => { DF.q = e.target.value; fillDlSearch(); }; fillDlSearch(); $("#dlfts").onclick = dlFullText; }
+  document.querySelectorAll("[data-dlm]").forEach(b => b.onclick = () => { DF.mode = b.dataset.dlm; route(); });
+  const g = $("#dlgrp"); if (g) g.onchange = e => { const el = document.getElementById(e.target.value); if (el) el.scrollIntoView({block: "start"}); };
+  const o = $("#dlonly"); if (o) o.onclick = () => { DF.onlyRw = !DF.onlyRw; route(); };
+  const al = $("#dlall"); if (al) al.onclick = () => { const ds = [...document.querySelectorAll("details.dlt")], open = ds.some(d => !d.open); ds.forEach(d => d.open = open); al.textContent = open ? "Close every topic" : "Open every topic"; };
+  document.querySelectorAll("[data-rwi]").forEach(a => a.onclick = () => { RWI = +a.dataset.rwi; });
+  const idx = DLX.flagged.findIndex(f => f.href === "#" + h); if (idx >= 0) RWI = idx;
+  document.querySelectorAll("[data-rw]").forEach(b => b.onclick = () => { const n = DLX.flagged.length; RWI = ((RWI < 0 ? (+b.dataset.rw > 0 ? -1 : 0) : RWI) + +b.dataset.rw + n) % n; location.hash = DLX.flagged[RWI].href; });
+  for (const d of drafts) if (d.dl) { const el = document.querySelector(`details.dlt[data-ans="${CSS.escape(d.dl.answer)}"]`); if (el) el.open = true; }
+  const [, sub] = h.split("/");
+  if (sub) { const el = document.querySelector(`details.dlt[data-ans="${CSS.escape(sub)}"]`) || document.getElementById(`st-${sub}`); if (el) { if (el.tagName === "DETAILS") el.open = true; setTimeout(() => el.scrollIntoView({block: "start"}), 30); } }
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-thumb]"); if (!b) return;
+  e.stopImmediatePropagation();
+  const key = b.dataset.tk, row = +b.dataset.tr || null, up = b.dataset.thumb === "up";
+  const dl = dlCtx(key, row), was = thumbOf(key, row);
+  drafts = drafts.filter(x => { const same = x.kind === "reaction" && x.dl && thumbKey(x.dl.answer, x.dl.row) === thumbKey(key, row) && /^Reaction: Thumbs/.test(x.note); if (same) gone[x.id] = Date.now(); return !same; });
+  if (was !== (up ? "up" : "down")) drafts.push({id: "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), item: key, label: dlLabel(dl), field: row ? `Line ${row}` : "the whole answer",
+    block: row ? (dl.rowId || null) : null, quote: row ? dl.rows[row - 1] || "" : dl.rows.join("\n"), note: `Reaction: Thumbs ${up ? "up" : "down"}.`, version: CAT.version, at: new Date().toISOString(), view: location.hash, kind: "reaction", dl, _dirty: true});
+  saveDrafts();
+  const grp = b.parentElement, now = thumbOf(key, row);
+  grp.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.thumb === now));
+  toast(now ? `Thumbs ${now} is in the tray.` : "The thumbs is taken back.");
+}, true);
 
 /* ---------- start ---------- */
 paintCount();

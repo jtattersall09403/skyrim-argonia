@@ -5,7 +5,12 @@
       (a <figure>, or a table row with a label), both derived from the page's own headings and labels so they stay the
       same when a later round is published; ids already on the page are kept.
   python3 -m tools.newworld.page_notes pages
-      lists the pages that take notes (note_pages.json) and the one read that finds their submitted batches.
+      lists the pages that take notes (the story explorer, its Dialogue page among it, and note_pages.json) and the one
+      read that finds their submitted batches.
+  python3 -m tools.newworld.page_notes show <batch.json> [--root <tree>]
+      prints each note of a batch (a db_query answer saved to a file, one batch or a list of them): for a note made on
+      the Dialogue page, the speaker, place, quest, prompt, row, the words selected with their offsets, the whole answer
+      as it stood, the store file and line, and whether that row's text has changed since.
 
 The notes live in the artifact's own database (collections drafts, batches, draftReplies), apart from the page's
 html, so a republish never loses them. The pick-up and the answers follow the skill story-feedback."""
@@ -91,18 +96,84 @@ def inject(html: str, page: str, round_: str, search: str = "") -> str:
     return html[:at] + f"<script>{widget}</script>" + html[at:]
 
 
+def _batches(d) -> list[dict]:
+    if isinstance(d, list):
+        return [b for x in d for b in _batches(x)]
+    if isinstance(d, dict) and "notes" in d:
+        return [d]
+    if isinstance(d, dict):
+        for k in ("docs", "results", "documents", "items"):
+            if k in d:
+                return [{**(x.get("data") or x), "id": x.get("id")} for x in d[k]]
+    return []
+
+
+def show(d, root: Path) -> str:
+    """Each note in plain lines; a Dialogue note with its whole context and a check of the row against the tree."""
+    import sys
+    sys.path.insert(0, str(root))
+    from tools.dialogue_review.store import read_text
+    out = []
+    for b in _batches(d):
+        out.append(f"batch {b.get('id', '?')}  status {b.get('status')}  submitted {b.get('submittedAt', '?')}  "
+                   f"data {b.get('dataVersion', '?')}  {len(b.get('notes') or [])} notes")
+        for n in b.get("notes") or []:
+            dl = n.get("dl")
+            out.append(f"- [{n.get('kind', 'text')}] {n.get('note')}")
+            if not dl:
+                out.append(f"    on {n.get('label')} / {n.get('field')}  block {n.get('block')}  quote: {n.get('quote', '')[:200]}")
+                continue
+            row = dl.get("row")
+            out.append(f"    speaker {dl.get('speakerName')} ({dl.get('speaker')}), {dl.get('placeName')} ({dl.get('place')})"
+                       + (f", quest {dl['quest']}" if dl.get("quest") else ""))
+            out.append(f"    topic {dl.get('topic')}, prompt \"{dl.get('prompt')}\""
+                       + (f", {dl['condition']}" if dl.get("condition") else ""))
+            where = "the prompt" if row == "p" else f"line {row} of {len(dl.get('rows') or [])}" if row else "the whole answer"
+            out.append(f"    on {where}; answer {dl.get('answer')}; store {dl.get('store')}; file {dl.get('file')}:{dl.get('line')}"
+                       f"; page data {dl.get('dataVersion')}")
+            if dl.get("start") is not None:
+                out.append(f"    selected \"{n.get('quote')}\" at characters {dl['start']} to {dl['end']} of the line")
+            for i, t in enumerate(dl.get("rows") or [], 1):
+                out.append(f"    {'>' if i == row else ' '} {i}. {t}")
+            rid = dl.get("rowId")
+            if rid and row not in (None, "p"):
+                try:
+                    now = read_text(root, rid)
+                except (OSError, KeyError, IndexError, ValueError):
+                    now = None
+                was = (dl.get("rows") or [None])[row - 1] if isinstance(row, int) else None
+                if now is None:
+                    out.append(f"    row {rid}: not found in the tree now (search for the quote)")
+                elif was is not None and now.split(": ", 1)[-1] != was.split(": ", 1)[-1] and now != was:
+                    out.append(f"    row {rid} has changed since: now \"{now}\"")
+                else:
+                    out.append(f"    row {rid}: unchanged in the tree")
+            if n.get("reply"):
+                out.append(f"    reply: {n['reply']}")
+    return "\n".join(out)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="page_notes")
     sub = ap.add_subparsers(dest="cmd", required=True)
     i = sub.add_parser("inject")
     i.add_argument("src"), i.add_argument("dst"), i.add_argument("--page", required=True), i.add_argument("--round", default=""), i.add_argument("--search", default="")
     sub.add_parser("pages")
+    sh = sub.add_parser("show")
+    sh.add_argument("batch"), sh.add_argument("--root", default=str(HERE.parents[1]))
     a = ap.parse_args(argv)
+    if a.cmd == "show":
+        print(show(json.loads(Path(a.batch).read_text()), Path(a.root)))
+        return 0
     if a.cmd == "inject":
         Path(a.dst).write_text(inject(Path(a.src).read_text(), a.page, a.round, a.search))
         return 0
     reg = json.loads(REGISTRY.read_text())
     print("Pages that take the owner's notes. For each, read the waiting batches with the artifacts database tool:")
+    ex = json.loads((HERE / "story_explorer.json").read_text())
+    print(f"- The story explorer and its Dialogue page (explorer): {ex.get('url')}  ->  db_query slug={ex.get('url', '').rsplit('/', 1)[-1]} "
+          "collection=batches where status == submitted; save the answer and run `page_notes show <file>` for each "
+          "Dialogue note's speaker, topic, row and file line  (answer by story-feedback)")
     for p in reg["pages"]:
         print(f"- {p['name']} ({p['page']}): slug {p['slug']}  ->  db_query slug={p['slug']} collection=batches "
               f"where status == submitted  (answer by story-feedback)")
