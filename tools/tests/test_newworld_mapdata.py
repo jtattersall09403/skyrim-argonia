@@ -101,3 +101,15 @@ def test_a_marker_stands_at_the_places_designed_arrival(tmp_path):
     (tmp_path / "town" / "arrival.json").write_text(json.dumps({"x": 10.0, "y": 20.0, "face": [10.0, 900.0], "why": "gate"}))
     assert mapdata.marker_xy({"id": "town", "world_x": 1.0, "world_y": 2.0}, tmp_path) == (10.0, 20.0)
     assert mapdata.marker_xy({"id": "other", "world_x": 1.0, "world_y": 2.0}, tmp_path) == (1.0, 2.0)
+
+
+def test_every_place_has_a_map_marker_type_the_plugin_can_parse():
+    import json
+    rows = [json.loads(ln) for ln in (mapdata.DB / "place.jsonl").read_text().splitlines() if ln.strip()]
+    kinds = {json.loads(ln)["id"] for ln in (mapdata.DB / "place_kind.jsonl").read_text().splitlines() if ln.strip()}
+    assert kinds <= set(mapdata.MARKER_TYPE), sorted(kinds - set(mapdata.MARKER_TYPE))
+    assert set(mapdata.MARKER_TYPE.values()) | set(mapdata.MARKER_TYPE_OF.values()) <= mapdata.MARKER_TYPES
+    ids = {p["id"] for p in rows}
+    assert set(mapdata.MARKER_TYPE_OF) <= ids, sorted(set(mapdata.MARKER_TYPE_OF) - ids)
+    assert all(mapdata.marker_type(p) in mapdata.MARKER_TYPES for p in rows)
+    assert mapdata.marker_type({"id": "outpost-2-m68", "place_kind_id": "outpost"}) == "Docks"

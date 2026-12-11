@@ -1,8 +1,8 @@
 """The new world's map and LOD inputs (nw-02 step 11), from the current land build; the LOD stage's off-game checks.
 
     python3 -m tools.newworld.world.mapdata build [--plugin out/newworld/plugin]
-        -> <plugin>/map/markers.json  one map marker per settlement of place.jsonl (family "settlement" in
-                                       place_kind.jsonl): name, kind -> MapMarker type, x, y, z on the limited land
+        -> <plugin>/map/markers.json  one map marker per place of place.jsonl: name, kind, its
+                                       MapMarker type (marker_type), x, y, z on the limited land
                                        (or the water surface), discovered only for the start place
            <plugin>/map/map.json      the WRLD's map fields: the camera's pan box over the whole province (the
                                        scope less its margin, out/newworld/scope_cells.json and margin_cells.json:
@@ -50,9 +50,38 @@ LEVELS = (4, 8, 16, 32)
 SCOPE = REPO / "out/newworld"  # scope_cells.json, margin_cells.json (tools/newworld/tiles.py scope)
 MAP_MARGIN = 3  # cells the pan box keeps inside the built cells: Tamriel's least (south: box -40, LAND to -43)
 TAMRIEL_BOX = (70, 55)  # Tamriel's MNAM box NW(-30,15) SE(40,-40), measured in Skyrim.esm
-# place kind -> MapMarker type (Mutagen MapMarker.Types; the vanilla icons: city, town, settlement, camp, landmark)
+# Every place has a map marker. Its type (a Mutagen MapMarker.MarkerType name) is its kind's, as Skyrim.esm gives the
+# same sort of place (measured 2026-12-11, docs/research/new-art/map-markers/assignment.md): towns and villages of a
+# few houses Town, a lone farm or estate Settlement, bandit and Forsworn camps Camp, forts and keeps Fort, watchtowers
+# and beacons ImperialTower, cabins and abandoned lodges Shack, peaks and monuments Landmark, landings Docks. Types
+# Skyrim keeps for one place of its own carry a sort of ruin it has no type for (TelMithryn: Velothi ruins).
 MARKER_TYPE = {"city": "City", "town": "Town", "village": "Settlement", "hamlet": "Settlement",
-               "outpost": "Camp", "belvedere": "Landmark"}
+               "outpost": "Camp", "belvedere": "Landmark", "tribal-camp": "Camp", "outlaw-camp": "Camp",
+               "fort": "Fort", "keep": "Fort", "prison": "Fort", "imperial-ruin": "ImperialTower",
+               "velothi-ruin": "TelMithryn", "kothringi-ruin": "NordicTower", "lilmothiit-ruin": "NordicDwelling",
+               "ayleid-ruin": "DwemerRuin", "abandoned-village": "Shack", "homestead": "Shack",
+               "sunken-ruin": "NordicRuins", "shipwreck": "Shipwreck", "cave": "Cave", "landmark": "Landmark",
+               "peak": "Landmark", "farm": "Farm", "estate": "Settlement", "logging-camp": "WoodMill", "mine": "Mine",
+               "quarry": "Mine", "lighthouse": "Lighthouse", "ferry": "Docks", "station": "Docks"}
+# A place whose record says it is another sort than its kind's usual one takes that sort's type (the why beside it).
+MARKER_TYPE_OF = {
+    "outpost-2-m68": "Docks",          # Ranvos Landing: a ferry stage and wayhouse
+    "outpost-m14-m89": "Docks",        # Ukeel Station: a marsh landing, the fishers' trading station
+    "imperial-ruin-14-m109": "Fort",   # Fort Sallowmoth: a ruined Imperial fort, not a tower
+    "imperial-ruin-22-m105": "Fort",   # Fort Lowmoth: a burnt Imperial fort
+    "imperial-ruin-m23-m103": "Fort",  # Wrackmoth: a ruined fort on the cape
+    "proving-ground": "Clearing",      # a clearing with one hut, the quests' proving ground
+}
+MARKER_TYPES = {"City", "Town", "Settlement", "Cave", "Camp", "Fort", "NordicRuins", "DwemerRuin", "Shipwreck",
+                "Landmark", "Farm", "WoodMill", "Mine", "Docks", "Shack", "NordicTower", "NordicDwelling",
+                "ImperialTower", "TelMithryn", "Lighthouse", "Clearing"}   # the names NewWorldMap.cs parses
+
+
+def marker_type(p: dict) -> str:
+    """A place's map marker type: its own where its record sets it apart, else its kind's."""
+    return MARKER_TYPE_OF.get(p["id"]) or MARKER_TYPE[p["place_kind_id"]]
+
+
 # A place's location (docs/design/blocks.md, "A place's location") keyed as Skyrim.esm keys its own (measured by
 # ArgoniaPlugin `locationstudy`): WhiterunLocation LocTypeCity + LocTypeHabitation, RiverwoodLocation LocTypeTown +
 # LocTypeHabitation, HalfmoonMillLocation LocTypeSettlement + LocTypeHabitation + LocTypeLumberMill,
@@ -272,14 +301,11 @@ def build(plugin: Path, scope_dir: Path = None) -> dict:
     scope_dir = scope_dir or SCOPE
     g, man = grid(plugin)
     h = np.load(plugin / "land" / "limited.npy", mmap_mode="r")
-    kinds = {json.loads(ln)["id"]: json.loads(ln) for ln in (DB / "place_kind.jsonl").read_text().splitlines() if ln.strip()}
     markers = []
     for ln in (DB / "place.jsonl").read_text().splitlines():
         if not ln.strip():
             continue
         p = json.loads(ln)
-        if kinds.get(p["place_kind_id"], {}).get("family") != "settlement":
-            continue
         wx, wy = marker_xy(p)
         col = round((wx - g.origin_x) / su.VERTEX_SPACING_UNITS)
         row = round((g.origin_y - wy) / su.VERTEX_SPACING_UNITS)
@@ -289,11 +315,11 @@ def build(plugin: Path, scope_dir: Path = None) -> dict:
         y = g.origin_y - row * su.VERTEX_SPACING_UNITS
         z = marker_z(h, row, col, g.water)
         markers.append({"place": p["id"], "name": p["name"], "kind": p["place_kind_id"],
-                        "type": MARKER_TYPE[p["place_kind_id"]], "x": x, "y": y, "z": z,
+                        "type": marker_type(p), "x": x, "y": y, "z": z,
                         "cell": [int(x // su.CELL_UNITS), int(y // su.CELL_UNITS)],
                         "discovered": p["id"] == START_PLACE})
     if sum(m["discovered"] for m in markers) != 1:
-        raise ValueError(f"start place {START_PLACE} is not one settlement marker")
+        raise ValueError(f"start place {START_PLACE} is not one marker")
     # the land: cells with any sample above the water
     dry = np.asarray(h[: g.cells_y * 32 + 1, : g.cells_x * 32 + 1]) > g.water
     q = su.QUADS_PER_CELL
