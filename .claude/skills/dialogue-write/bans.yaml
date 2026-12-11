@@ -402,11 +402,12 @@
     - I carry loads up from the rafts, and the houses pay me by the load.
     - My name is Gaxeel-Oru, and I fish the river.
     - Mind you walk on the planks, stranger, and we will have no trouble.
+    - The elders give him forty days of labour, and when the days are done, so is the matter.
   good:
     - I carry loads up from the rafts. The houses pay me by the load.
     - I sell fish, rope and mats.
     - Walk west and cross the bridge.
-  detect: ',\s+and\s+(?:I|you|he|she|it|we|they|the|a|an|my|his|her|their|our|its|this|that|there|[A-Z][\w''-]+)\s+[a-z]\w*'
+  detect: ',\s+and\s+(?:(?:I|you|he|she|it|we|they|the|a|an|my|his|her|their|our|its|this|that|there|[A-Z][\w''-]+)\s+[a-z]\w*|(?:when|if|now|once(?!\s+more))\s+\w+)'
 - id: B28-process-words
   scope: owner-facing
   rule: >-

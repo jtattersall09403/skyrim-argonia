@@ -494,13 +494,13 @@ scenes:
   - - helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD
     - "He lets me redo a bad knot. I will be quick about it, so I will still finish first."
 - id: town-31
-  heard: 'b8f809443dd1'
+  heard: '23718b118de5'
   kind: town
   near: ref:helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T
   cites: person_note:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H/relationships
   lines:
   - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
-    - Lieshu, smell this hide. I scraped it clean this morning, and now it stinks of your drying herbs.
+    - Lieshu, smell this hide. I scraped it clean this morning. Now it stinks of your drying herbs.
   - - helstrom.2XGAS6151RPSP9V039WAPCAVWE
     - It smells of a dead beast, as every hide does. My roots have done nothing to it.
   - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
@@ -611,15 +611,15 @@ scenes:
   - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
     - "Then sell as many as you can today, while strangers are still let in. I have a hide to scrape. None of your visitors will scrape it for me."
 - id: town-39
-  heard: 'b24f386c3721'
+  heard: '56aa455fbaf4'
   kind: town
   near: ref:helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T
   cites: place_note:helstrom/idea
   lines:
-  - [helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF, 'Rest your load on my bench, Kassa-Weel. A stranger bought a depth-stick from me this morning, and now my neighbours say I let that stranger into the city.']
+  - [helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF, 'Rest your load on my bench, Kassa-Weel. A stranger bought a depth-stick from me this morning. Now my neighbours say I let that stranger into the city.']
   - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, "Your neighbours want to know which of the naheesh, the elders of the assembly, vouched for that stranger. No stranger may stay in the city without one. I saw the stranger at the landing, but nobody there could say who had vouched."]
   - [helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF, I only sold them a stick. I never asked whose word had let them in until the coin was in my hand.]
-  - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, "Be glad a stick is all you sold. Weighs-Every-Coin, the trader in the Market Cave, paid for my sentence, so I carry his loads until the sixty days are served. I cannot afford trouble over a stranger."]
+  - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, "Be glad a stick is all you sold. Weighs-Every-Coin, the trader in the Market Cave, paid the household I harmed for my sixty days. Now I owe that labour to him, so I carry his loads until the days are served. I cannot afford trouble over a stranger."]
   - [helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF, 'I never lost sleep over a sale before. Tonight I will lie awake, wondering which of the naheesh spoke for that stranger.']
   - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, 'Lie awake if you must, but let me take up my load again now. Weighs-Every-Coin is waiting for it.']
 - id: town-40

@@ -95,7 +95,7 @@
     "variant": "main",
     "prompt": "I was a battlemage.",
     "lines": [
-     "So you are a mage with a blade, and now you will be cutting reed. Sludge, Lesser Swift Swim and Conjure Mudcrab are yours.",
+     "So you are a mage with a blade. Now you will be cutting reed. Sludge, Lesser Swift Swim and Conjure Mudcrab are yours.",
      "Now the bar is gone from the door. Up on the landing you will find Dralin Uveran, the Dunmer in charge of this gang."
     ],
     "facts": []
@@ -467,7 +467,7 @@
     "variant": "main",
     "prompt": "What is the Owing?",
     "lines": [
-     "Here in the marsh, nobody locks a criminal in a cell. The elders give him so many days of labour for the one he wronged, and when the days are done, so is the matter.",
+     "Here in the marsh, nobody locks a criminal in a cell. The elders give him so many days of labour for the one he wronged. When the days are done, so is the matter.",
      "I buy those days from the broker in the city of Stormhold. My cutters then work them off on the reed beds.",
      "I paid for your days as well. Now they are gone. The loss is mine, not yours."
     ],
@@ -622,7 +622,7 @@
     "prompt": "Who are you?",
     "lines": [
      "I am the gang-master of Ashgate Landing, a Dunmer from the city of Stormhold.",
-     "My trade is the Owing. A thief or a debtor in this marsh is not jailed. He is sentenced to labour. I buy the sentence. Every cutter on this landing is serving one for me, on the reed."
+     "My trade is the Owing. A thief or a debtor in this marsh is not jailed. He is sentenced to labour. I pay a broker for the days of that sentence. Then the man owes those days to me. Every cutter on this landing is serving his on the reed."
     ],
     "facts": []
    }
@@ -670,7 +670,7 @@
     "lines": [
      "My name is Hara-Jeel. I fell into debt in the city of Stormhold. There I was sentenced to three hundred days of labour to pay it off. I spend every one of them cutting reed.",
      "I came up on the barge beside you, so I know no more of you than you do of me.",
-     "A Dunmer paid a broker for our sentences. Now he runs this gang. He says when a cutter's sentence is served.",
+     "A Dunmer paid a broker for our sentences. Now we owe our days to him. He runs this gang. He says when a cutter's sentence is served.",
      "I want only to see my days done. Until then I cut where I am told."
     ],
     "facts": []
