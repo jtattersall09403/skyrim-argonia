@@ -3602,6 +3602,24 @@
    "never": false
   },
   {
+   "id": "Dragonborn.esm:03CD8E",
+   "form_key": "03CD8E:Dragonborn.esm",
+   "plugin": "Dragonborn.esm",
+   "edid": "DLC2TernFeathers",
+   "name": null,
+   "record": "INGR",
+   "item_kind_id": "ingredient",
+   "value": 15,
+   "material": null,
+   "material_id": null,
+   "power_kind": null,
+   "power": null,
+   "stock_tier_id": "T1",
+   "enchanted": false,
+   "significant": false,
+   "never": false
+  },
+  {
    "id": "EastEmpireCompanyArmor.esp:000801",
    "form_key": "000801:EastEmpireCompanyArmor.esp",
    "plugin": "EastEmpireCompanyArmor.esp",

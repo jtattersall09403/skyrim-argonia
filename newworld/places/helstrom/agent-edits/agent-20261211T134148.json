@@ -1,0 +1,3103 @@
+{
+ "save_id": "agent-20261211T134148",
+ "place_id": "helstrom",
+ "name": "The Market Cave's three stalls show what their keepers sell: the source's display statics (Nordic, Orcish and Daedric blades, two racks of Skyrim's artefacts and Nordic armour, Elder Scroll racks, food on the spell stall) taken out, each keeper's own goods laid as real items settled on the counters by their meshes",
+ "at": "2026-12-11T13:41:48Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:207703",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:207703",
+    "edid": null,
+    "base": "Black Marsh.esm:2076F7",
+    "kind": "clutter",
+    "pos": [
+     -114.379234,
+     1381.7598,
+     -1024.0791
+    ],
+    "rot": [
+     0,
+     0,
+     2.0000052
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:207703",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:207704",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:207704",
+    "edid": null,
+    "base": "Skyrim.esm:036BB1",
+    "kind": "static",
+    "pos": [
+     -144.13264,
+     1282.3884,
+     -952.66644
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:207704",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:207705",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:207705",
+    "edid": null,
+    "base": "Skyrim.esm:0E49B8",
+    "kind": "static",
+    "pos": [
+     -155.9934,
+     1186.5205,
+     -953.74274
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:207705",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 3,
+   "stroke": 3,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:207706",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:207706",
+    "edid": null,
+    "base": "Skyrim.esm:0777C4",
+    "kind": "static",
+    "pos": [
+     -173.75955,
+     1230.5244,
+     -953.7428
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:207706",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 4,
+   "stroke": 4,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:207707",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:207707",
+    "edid": null,
+    "base": "Skyrim.esm:088CB2",
+    "kind": "static",
+    "pos": [
+     -182.17151,
+     1165.8796,
+     -933.58777
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:207707",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 5,
+   "stroke": 5,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:207708",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:207708",
+    "edid": null,
+    "base": "Skyrim.esm:0A3116",
+    "kind": "static",
+    "pos": [
+     -345.81516,
+     1210.814,
+     -953.74274
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:207708",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 6,
+   "stroke": 6,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:207709",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:207709",
+    "edid": null,
+    "base": "Skyrim.esm:029705",
+    "kind": "static",
+    "pos": [
+     -304.12137,
+     1329.5043,
+     -949.991
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:207709",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 7,
+   "stroke": 7,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:20770A",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:20770A",
+    "edid": null,
+    "base": "Skyrim.esm:02970C",
+    "kind": "static",
+    "pos": [
+     -310.65213,
+     1335.0082,
+     -1002.5413
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20770A",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 8,
+   "stroke": 8,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:20770B",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:20770B",
+    "edid": null,
+    "base": "Skyrim.esm:0C4E33",
+    "kind": "static",
+    "pos": [
+     -340.41684,
+     1353.8218,
+     -928.2518
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20770B",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 9,
+   "stroke": 9,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:20770C",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:20770C",
+    "edid": null,
+    "base": "Skyrim.esm:0C4E33",
+    "kind": "static",
+    "pos": [
+     -170.27615,
+     1181.8573,
+     -915.76385
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20770C",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 10,
+   "stroke": 10,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:20770D",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:20770D",
+    "edid": null,
+    "base": "Skyrim.esm:10C6FD",
+    "kind": "static",
+    "pos": [
+     -168.88745,
+     1209.5839,
+     -915.76385
+    ],
+    "rot": [
+     0.39999998,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:20770D",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 11,
+   "stroke": 11,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:2076F9",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:2076F9",
+    "edid": null,
+    "base": "Black Marsh.esm:2076F8",
+    "kind": "clutter",
+    "pos": [
+     -380.39096,
+     1139.0912,
+     -1019.5007
+    ],
+    "rot": [
+     0,
+     0,
+     5.083189
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2076F9",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 12,
+   "stroke": 12,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:2076ED",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:2076ED",
+    "edid": null,
+    "base": "Black Marsh.esm:16B74A",
+    "kind": "static",
+    "pos": [
+     155.57808,
+     514.4398,
+     -953.74274
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2076ED",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 13,
+   "stroke": 13,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:2076EC",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:2076EC",
+    "edid": null,
+    "base": "Black Marsh.esm:16B74A",
+    "kind": "static",
+    "pos": [
+     217.75488,
+     521.89215,
+     -953.74274
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2076EC",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 14,
+   "stroke": 14,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:2076EE",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:2076EE",
+    "edid": null,
+    "base": "Black Marsh.esm:1C40C2",
+    "kind": "static",
+    "pos": [
+     84.60403,
+     507.98804,
+     -953.74274
+    ],
+    "rot": [
+     0,
+     0,
+     5.483187
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2076EE",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 15,
+   "stroke": 15,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:2076F3",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:2076F3",
+    "edid": null,
+    "base": "Black Marsh.esm:0A53BF",
+    "kind": "static",
+    "pos": [
+     61.60286,
+     672.1516,
+     -953.7428
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2076F3",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 16,
+   "stroke": 16,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:2076F0",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:2076F0",
+    "edid": null,
+    "base": "Black Marsh.esm:1C4061",
+    "kind": "static",
+    "pos": [
+     150.49307,
+     673.9669,
+     -953.74274
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2076F0",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 17,
+   "stroke": 17,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:2076EF",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:2076EF",
+    "edid": null,
+    "base": "Black Marsh.esm:1C405A",
+    "kind": "static",
+    "pos": [
+     200.36731,
+     695.0079,
+     -953.74274
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2076EF",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 18,
+   "stroke": 18,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:2076FD",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:2076FD",
+    "edid": null,
+    "base": "Black Marsh.esm:2076F6",
+    "kind": "clutter",
+    "pos": [
+     -405.00543,
+     957.3456,
+     -953.74274
+    ],
+    "rot": [
+     0,
+     0,
+     2.2000024
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2076FD",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 19,
+   "stroke": 19,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:2076FB",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:2076FB",
+    "edid": null,
+    "base": "Black Marsh.esm:2076F6",
+    "kind": "clutter",
+    "pos": [
+     -221.55199,
+     805.8812,
+     -953.74274
+    ],
+    "rot": [
+     0,
+     0,
+     1.2
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2076FB",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 20,
+   "stroke": 20,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:2076FC",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:2076FC",
+    "edid": null,
+    "base": "Black Marsh.esm:2076F6",
+    "kind": "clutter",
+    "pos": [
+     -382.6798,
+     839.5536,
+     -953.74274
+    ],
+    "rot": [
+     0,
+     0,
+     1.2000026
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:2076FC",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 21,
+   "stroke": 21,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:207700",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:207700",
+    "edid": null,
+    "base": "Skyrim.esm:0ED03A",
+    "kind": "clutter",
+    "pos": [
+     -403.4953,
+     879.1332,
+     -949.99756
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:207700",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 22,
+   "stroke": 22,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:207701",
+   "call": "fault",
+   "before": {
+    "id": "Black Marsh.esm:207701",
+    "edid": null,
+    "base": "Skyrim.esm:0ED03A",
+    "kind": "clutter",
+    "pos": [
+     -403.4953,
+     916.4572,
+     -949.99756
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "layer": "place",
+    "flags": [],
+    "src": "Black Marsh.esm:207701",
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 23,
+   "stroke": 23,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.EKANEESHTOME1",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.EKANEESHTOME1",
+    "base": "Skyrim.esm:015417",
+    "kind": "clutter",
+    "pos": [
+     60.0,
+     668.0,
+     -951.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.3
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "src": null,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a tome of the grave-singers' Conjuration laid on Ekaneesh's stall, to say what she sells",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 24,
+   "stroke": 24,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.EKANEESHTOME2",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.EKANEESHTOME2",
+    "base": "Skyrim.esm:015418",
+    "kind": "clutter",
+    "pos": [
+     110.0,
+     664.0,
+     -951.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     -0.2
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "src": null,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a tome of Illusion, the hush of the final song, on her stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 25,
+   "stroke": 25,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.remove",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.EKANEESHTOME3",
+   "call": "fault",
+   "before": {
+    "id": "helstrom.EKANEESHTOME3",
+    "base": "Skyrim.esm:015406",
+    "kind": "clutter",
+    "pos": [
+     160.0,
+     668.0,
+     -951.6
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.15
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "src": null,
+    "seat": {
+     "mode": "free"
+    },
+    "why": "a tome of the marsh's lightning on her stall",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 26,
+   "stroke": 26,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:2076FF",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -235.24356,
+     861.208,
+     -951.90234
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     149.756,
+     505.208,
+     -951.902
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 27,
+   "stroke": 27,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:2076FE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -226.44797,
+     843.4196,
+     -947.32983
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     184.552,
+     505.42,
+     -947.33
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 28,
+   "stroke": 28,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:207702",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -407.89197,
+     776.41516,
+     -950.18976
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     220.108,
+     505.415,
+     -950.19
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 29,
+   "stroke": 29,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK003JFPLACE",
+    "base": "Black Marsh North.esp:03E3F9",
+    "kind": "clutter",
+    "pos": [
+     -165.0,
+     1200.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Bexeeh-Tul's forge stall: on show from what he sells, an Argonian sword of the city's pattern",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 30,
+   "stroke": 30,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK004JFPLACE",
+    "base": "King of the Murkmire.esp:098EC5",
+    "kind": "clutter",
+    "pos": [
+     -145.0,
+     1120.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Bexeeh-Tul's forge stall: on show from what he sells, a Saxhleel sabre of the smithy's make",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 31,
+   "stroke": 31,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK005JFPLACE",
+    "base": "King of the Murkmire.esp:098EC6",
+    "kind": "clutter",
+    "pos": [
+     -150.0,
+     1250.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Bexeeh-Tul's forge stall: on show from what he sells, a Saxhleel axe of the smithy's make",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 32,
+   "stroke": 32,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK006JFPLACE",
+    "base": "King of the Murkmire.esp:098EC4",
+    "kind": "clutter",
+    "pos": [
+     -180.0,
+     1150.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Bexeeh-Tul's forge stall: on show from what he sells, a Saxhleel mace of the smithy's make",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 33,
+   "stroke": 33,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK007JFPLACE",
+    "base": "King of the Murkmire.esp:05AC99",
+    "kind": "clutter",
+    "pos": [
+     -178.0,
+     1065.0,
+     -905.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Bexeeh-Tul's forge stall: on show from what he sells, the Reel-ka bracers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 34,
+   "stroke": 34,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK008JFPLACE",
+    "base": "King of the Murkmire.esp:05AC98",
+    "kind": "clutter",
+    "pos": [
+     -335.0,
+     1110.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Bexeeh-Tul's forge stall: on show from what he sells, the Reel-ka cuirass",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 35,
+   "stroke": 35,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK009JFPLACE",
+    "base": "King of the Murkmire.esp:05AC9A",
+    "kind": "clutter",
+    "pos": [
+     -335.0,
+     1175.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Bexeeh-Tul's forge stall: on show from what he sells, the Reel-ka boots",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 36,
+   "stroke": 36,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK010JFPLACE",
+    "base": "1AncArgArm.esp:000802",
+    "kind": "clutter",
+    "pos": [
+     -335.0,
+     1250.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Bexeeh-Tul's forge stall: on show from what he sells, the old bronze gauntlets refitted at the smithy",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 37,
+   "stroke": 37,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK011JFPLACE",
+    "base": "King of the Murkmire.esp:098ECB",
+    "kind": "clutter",
+    "pos": [
+     -408.0,
+     900.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Weighs-Every-Coin's stall: on show from what he sells, a Saxhleel bow of marsh wood",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 38,
+   "stroke": 38,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK012JFPLACE",
+    "base": "PrvtI_ArgonianWeapons.esp:00082D",
+    "kind": "clutter",
+    "pos": [
+     -408.0,
+     800.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Weighs-Every-Coin's stall: on show from what he sells, a bone knife from the city's carvers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 39,
+   "stroke": 39,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK013JFPLACE",
+    "base": "Skyrim.esm:01397D",
+    "kind": "clutter",
+    "pos": [
+     -408.0,
+     975.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Weighs-Every-Coin's stall: on show from what he sells, arrows fletched with Murkwood feathers",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 40,
+   "stroke": 40,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK014JFPLACE",
+    "base": "Skyrim.esm:0E7ED0",
+    "kind": "clutter",
+    "pos": [
+     -235.0,
+     945.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Weighs-Every-Coin's stall: on show from what he sells, Murkwood feathers, the stall's own trade",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 41,
+   "stroke": 41,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK015JFPLACE",
+    "base": "Skyrim.esm:07E8C8",
+    "kind": "clutter",
+    "pos": [
+     -235.0,
+     915.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Weighs-Every-Coin's stall: on show from what he sells, marsh-bird eggs",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 42,
+   "stroke": 42,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK016JFPLACE",
+    "base": "Skyrim.esm:023D6F",
+    "kind": "clutter",
+    "pos": [
+     -235.0,
+     885.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Weighs-Every-Coin's stall: on show from what he sells, marsh-bird eggs",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 43,
+   "stroke": 43,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK017JFPLACE",
+    "base": "Skyrim.esm:106E18",
+    "kind": "clutter",
+    "pos": [
+     -235.0,
+     845.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Weighs-Every-Coin's stall: on show from what he sells, river fish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 44,
+   "stroke": 44,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK018JFPLACE",
+    "base": "Skyrim.esm:065C9F",
+    "kind": "clutter",
+    "pos": [
+     -235.0,
+     805.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Weighs-Every-Coin's stall: on show from what he sells, river fish",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 45,
+   "stroke": 45,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK019JFPLACE",
+    "base": "Skyrim.esm:09E2AA",
+    "kind": "clutter",
+    "pos": [
+     60.0,
+     670.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Ekaneesh's stall: on show from what he sells, a Conjuration tome",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 46,
+   "stroke": 46,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK020JFPLACE",
+    "base": "Skyrim.esm:0A2711",
+    "kind": "clutter",
+    "pos": [
+     110.0,
+     670.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Ekaneesh's stall: on show from what he sells, an Illusion tome",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 47,
+   "stroke": 47,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK021JFPLACE",
+    "base": "Skyrim.esm:09CD53",
+    "kind": "clutter",
+    "pos": [
+     160.0,
+     670.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Ekaneesh's stall: on show from what he sells, a Destruction tome",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 48,
+   "stroke": 48,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.add",
+   "space": "01cellDUPLICATE002",
+   "call": "fault",
+   "ref": {
+    "id": "helstrom.LOOK022JFPLACE",
+    "base": "Skyrim.esm:02E4E2",
+    "kind": "clutter",
+    "pos": [
+     85.0,
+     505.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "layer": "place",
+    "flags": [],
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    },
+    "why": "Ekaneesh's stall: on show from what he sells, a petty soul gem for the dead's call",
+    "tier": "AGENT_INVENTED"
+   },
+   "n": 49,
+   "stroke": 49,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK003JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -165.0,
+     1200.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -165.0,
+     1200.0,
+     -951.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 50,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK004JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -145.0,
+     1120.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -141.0,
+     1120.0,
+     -952.23
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 51,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK005JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -150.0,
+     1250.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -150.0,
+     1250.0,
+     -951.81
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 52,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK006JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -180.0,
+     1150.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -180.0,
+     1150.0,
+     -949.84
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 53,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK010JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -335.0,
+     1250.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -335.0,
+     1250.0,
+     -927.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 54,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK011JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -408.0,
+     900.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -408.0,
+     900.0,
+     -950.59
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 55,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK012JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -408.0,
+     800.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -404.0,
+     800.0,
+     -952.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 56,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK013JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -408.0,
+     975.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -408.0,
+     975.0,
+     -949.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 57,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK014JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -235.0,
+     945.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -231.08,
+     945.78,
+     -946.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 58,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK015JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -235.0,
+     915.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -235.0,
+     915.0,
+     -948.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 59,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK016JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -235.0,
+     885.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -235.0,
+     885.0,
+     -948.68
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 60,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK017JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -235.0,
+     845.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -231.0,
+     845.0,
+     -953.07
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 61,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK018JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -235.0,
+     805.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -229.34,
+     810.66,
+     -952.61
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 62,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK019JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     60.0,
+     670.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     60.0,
+     670.0,
+     -951.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 63,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK020JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     110.0,
+     670.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     110.0,
+     670.0,
+     -951.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 64,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK021JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     160.0,
+     670.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     160.0,
+     670.0,
+     -951.82
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 65,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:2076FF",
+   "call": "fault",
+   "before": {
+    "pos": [
+     149.756,
+     505.208,
+     -951.902
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     149.756,
+     505.208,
+     -950.492
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 66,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:2076FE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     184.552,
+     505.42,
+     -947.33
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     184.552,
+     505.42,
+     -925.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 67,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:207702",
+   "call": "fault",
+   "before": {
+    "pos": [
+     220.108,
+     505.415,
+     -950.19
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     220.108,
+     505.415,
+     -951.32
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 68,
+   "stroke": 50,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK010JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -335.0,
+     1250.0,
+     -927.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -335.0,
+     1250.0,
+     -947.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 69,
+   "stroke": 51,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:2076FE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     184.552,
+     505.42,
+     -925.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     229.552,
+     510.42,
+     -947.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 70,
+   "stroke": 52,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK007JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -178.0,
+     1065.0,
+     -905.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -178.0,
+     1065.0,
+     -915.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 71,
+   "stroke": 53,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK008JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -335.0,
+     1110.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -335.0,
+     1110.0,
+     -946.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 72,
+   "stroke": 53,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK009JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -335.0,
+     1175.0,
+     -945.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -335.0,
+     1175.0,
+     -952.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 73,
+   "stroke": 53,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK010JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -335.0,
+     1250.0,
+     -947.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -335.0,
+     1250.0,
+     -927.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 74,
+   "stroke": 53,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "Black Marsh.esm:2076FE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     229.552,
+     510.42,
+     -947.0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     229.552,
+     510.42,
+     -950.35
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "scale": 1,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 75,
+   "stroke": 53,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK008JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -335.0,
+     1110.0,
+     -946.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -338.0,
+     1120.0,
+     -946.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 76,
+   "stroke": 54,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK009JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -335.0,
+     1175.0,
+     -952.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -338.0,
+     1180.0,
+     -952.64
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 77,
+   "stroke": 55,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK010JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -335.0,
+     1250.0,
+     -927.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -345.0,
+     1082.0,
+     -942.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 78,
+   "stroke": 56,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK003JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -165.0,
+     1200.0,
+     -951.73
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -165.0,
+     1200.0,
+     -953.0
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 79,
+   "stroke": 57,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK007JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -178.0,
+     1065.0,
+     -915.18
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -178.0,
+     1065.0,
+     -915.76
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 80,
+   "stroke": 57,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK010JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -345.0,
+     1082.0,
+     -942.9
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -345.0,
+     1082.0,
+     -953.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 81,
+   "stroke": 57,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK012JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -404.0,
+     800.0,
+     -952.42
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -404.0,
+     800.0,
+     -952.95
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 82,
+   "stroke": 57,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK013JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -408.0,
+     975.0,
+     -949.65
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -408.0,
+     975.0,
+     -952.21
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 83,
+   "stroke": 57,
+   "at": "2026-12-11T13:41:48Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK014JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -231.08,
+     945.78,
+     -946.31
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -231.08,
+     945.78,
+     -947.83
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 84,
+   "stroke": 57,
+   "at": "2026-12-11T13:41:48Z"
+  }
+ ]
+}

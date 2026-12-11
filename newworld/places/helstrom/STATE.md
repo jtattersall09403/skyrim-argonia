@@ -27,21 +27,21 @@
 - Walls faced in every room, door surrounds included; F055 (sawhorse, drum), F065 (Xanmeer banners), F078 (shops
   open at the hour: Unlock doors at package start), F087 (arrivals on floors), the Market Cave's three sellers and
   the T5/S5 restock landed at c0ef49ea4; F077 hatch swapped to Black Marsh North's farm pair, cause unproven.
-- 2026-12-09: rule 41 (no two people on one point); vendor factions name where they trade, never wrap midnight;
-  14 day critter spawners beside the walks; F090 not a fault (still 11188).
 ## Open, reported to the lead
 - Timed hearings never start (chance-based starts): the builder's agent owes an hour window.
-- Training answers "nothing more I can teach": USSEP's catch-all lines and Teaches written as the skill index.
 - Arrest uses the Orc "Code of Malacath" line (ask:guards-no-jarl).
 ## 2026-12-11 walk cures (landed or landing)
 - F108: keepers' stops on the floor a buyer reaches (Ishaxa, Dasheel-Ko, Meeja-Tsoi, Leeshaa, Paxu-Lei); the
   services check fails a stop off the mesh, behind a squeeze, or with a chair in a pinned ring. F034: cook fires at
   the maker's scales (burner 1.1, flame 0.49), the bed rule by real triangles; Causeway oven fire on its floor.
-- Not faults, measured: arrivals into the Feather Exchange, houses 2 and 16 are the maker's (3.1, 3.7, 4.5 m clear);
-  the Lodge's auto-load door is walked into from the quay (z 77); Meshu-Ka's forge 1,217 by foot, body-wide.
+## 2026-12-11 Market Cave (card ask:market-cave-light-and-wares, F135, F096)
+- Wares: the stall moved for F112 left its source display statics in the air. All gear statics, two racks and the
+  Elder Scroll racks are out; 19 real goods from each keeper's list are settled and owned; Ishaxa's bench is real.
+- Light: 7 ceiling WRFireLightNS (768, fade 3) out; one measured light per chandelier; candles and torches at
+  256, fade 1. Guards: riders 15f, displays 15g, lit_spots 15h. Sword trial in game: rests. Cuirass: walker's test.
 ## Owed at the next walk
 - Each keeper at the new spot, talked to from the floor; the cook fires from standing height; XSGMEE, 11GR3E,
-  8G52S8, the hearings, the Tally chests, the trainers' menus, the Hist's torchbugs at night.
+  8G52S8, the hearings, the Tally chests, the trainers' menus, the Hist's torchbugs at night; the cave's light.
 ## Decisions
 - Sunk houses: the bank in front was the fault, so the ground is cut. Raising the arch front alone bared the
   dome's foot (the arch and the dome are separate structures).
