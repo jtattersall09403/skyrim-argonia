@@ -1,9 +1,9 @@
 ---
 name: story-feedback
-description: Pick up the owner's note batches from the story explorer page, act on each note through the quest skills, and write the answer back per note. Use at session start, and whenever the owner says he has submitted notes on the story. Also how to regenerate and republish the explorer after a story change.
+description: Pick up the owner's note batches from the story explorer and from the design pages that take notes (the main menu and interface, the map markers), act on each note through the skill that owns its subject, and write the answer back per note. Use at session start, and whenever the owner says he has submitted notes on a page. Also how to regenerate and republish the explorer after a story change, and how a design page is given notes.
 ---
 
-# Story feedback
+# Story feedback and page notes
 
 The story explorer is a private page of the new world's story: the main quest's plot, every faction's story, every
 quest written out on its own, the people, places, the province digest and the spells by use. The owner selects a passage, or taps a paragraph, a table row
@@ -57,6 +57,30 @@ notes; `story-explorer-drafts-gone`, removals by id and time) and merges the two
    note's `reply` filled (what changed and where, in plain sentences, or why nothing did), `status: "actioned"`
    and a one-line batch `reply`. A note not yet done keeps `reply` saying what is owed, and the batch stays
    `picked up`.
+
+## Design pages
+
+The private design pages in `tools/newworld/note_pages.json` take notes the same way: drafts, batches and draft
+replies in the artifact's own database, apart from the page's html, so a new round of the page never loses a note.
+`python3 -m tools.newworld.page_notes pages` lists them with each one's slug. A batch carries `page` (the page key)
+and `round` (the round the page showed), and each note one of three anchors:
+
+- `kind: text`: `quote` (the words he selected) and `section` (the slug of the heading above them); search for the
+  quote in the page's current round.
+- `kind: image`: `image` (the picture's id: its file name, or its card and place, never a character offset) and
+  `x`, `y`, `w`, `h` as fractions of the picture (`w` and `h` 0 for a spot), with `label`.
+- `kind: card`: `card` (a figure's or a table row's id) and `label`: the whole option.
+
+Pick up and answer exactly as for the explorer, above, with the artifacts database tools: `db_query` with the page's
+slug, collection `batches`, where `status` is `submitted`; mark it picked up with `db_write` (`update`, `ifVersion`);
+act on each note through the skill or lane that owns that design (the design lane for the menu and interface, the
+map-marker lane for the markers), never by putting anything into the game; write each `reply` and the batch's
+`status` back in one `update`. The page shows each answer beside its note.
+
+A design page is given notes by `python3 -m tools.newworld.page_notes inject <page> <out> --page <key> --round <r>`
+(the widget `tools/newworld/page_notes.js`, ids on every picture and card), then declared with the `db` and `user`
+capabilities and republished as a new version of the same artifact. A new round is injected the same way; picture
+ids come from the file names and labels, so notes stay pinned.
 
 ## After the story changes
 
