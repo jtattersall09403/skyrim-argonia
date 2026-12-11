@@ -9,9 +9,9 @@ def corpus(tmp_path):
     g = tmp_path / "dialogue/morrowind/groups"
     g.mkdir(parents=True)
     row = lambda i, rs, band, topic, t: f"{i} | line | {rs} | any | plain | {band} | topic:{topic} | {t}\n"
-    (g / "trade-and-service.txt").write_text(HEAD + row("mw1", "argonian/female", "disp:None", "job", "I sell reed mats and rope at my stall.")
-                                             + row("mw2", "dunmer/male", "disp:None", "job", "I sell reed mats and rope at my stall."), encoding="utf-8")
-    (g / "place-and-directions.txt").write_text(HEAD + row("mw1", "argonian/male", "disp:None", "dir", "Go to the bridge, then turn left until the shrine."), encoding="utf-8")
+    (g / "trade-and-service.txt").write_text(HEAD + row("mw1", "argonian/female", "disp:None", "my trade", "I sell reed mats and rope at my stall.")
+                                             + row("mw2", "dunmer/male", "disp:None", "my trade", "I sell reed mats and rope at my stall."), encoding="utf-8")
+    (g / "place-and-directions.txt").write_text(HEAD + row("mw1", "argonian/male", "disp:None", "specific place", "Go to the bridge, then turn left until the shrine."), encoding="utf-8")
     (g / "greetings-argonian.txt").write_text(HEAD + row("mw9", "argonian/male", "disp:None", "Hello", "Be well, traveller."), encoding="utf-8")
     (g / "quest-arcs.txt").write_text(HEAD + row("mw3", "dunmer/male", "disp:None", "q", "The court will judge the thief and set a fine or labour.")
                                       + row("mw4", "dunmer/male", "disp:None", "q", "The judge has no mercy for crime."), encoding="utf-8")
@@ -59,3 +59,19 @@ def test_finds_file_shape_and_save_models_accepts(tmp_path, monkeypatch):
     (tmp_path / "tree/talk").mkdir(parents=True)
     steps.save_models(out, tmp_path / "tree")
     assert json.loads((tmp_path / "tree/talk/a.models.jsonl").read_text().splitlines()[0])["model"] == "mw1"
+
+
+def test_self_topic_prefers_self_introduction_over_town_description(tmp_path):
+    g = tmp_path / "dialogue/morrowind/groups"
+    g.mkdir(parents=True)
+    row = lambda i, topic, t: f"{i} | line | dunmer/male | any | plain | disp:None | topic:{topic} | {t}\n"
+    (g / "trade-and-service.txt").write_text(
+        HEAD + row("mw10", "specific place", "Balmora is a town of canals and bridges, with a market and a guild hall.")
+        + row("mw11", "my trade", "I am Verel, a trader. I run the stall by the bridge and sell mats and rope."), encoding="utf-8")
+    (g / "place-and-directions.txt").write_text(
+        HEAD + row("mw12", "specific place", "This town has a market, a guild hall and a bridge near the stall."), encoding="utf-8")
+    a = [{"id": "u9", "race": "dunmer", "sex": "male", "topic": "topic.mn01-x-who", "prompt": "Who are you?",
+          "rows": ["I am Dralin, a gang boss. I run the reed gang by the bridge and the market stall."]}]
+    tags, _ = find_close.run(a, tmp_path, tmp_path / "out")
+    close = [r["id"] for r in tags["u9"]["rows"] if r["tag"] == "close"]
+    assert close and close[0] == "mw11" and "mw10" not in close and "mw12" not in close

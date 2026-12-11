@@ -104,6 +104,58 @@ def purpose_groups(topic, race, kind=""):
     return prim, sec
 
 
+# A topic's kind weighs first. Each kind lists the corpus rows' own topics it matches (`topics`), the shape a row's text
+# must have where the kind has one (`shape`), and the groups searched. A kind with no corpus counterpart
+# (corpus=False: owing, explain, hearing, name of a person) can only draw related rows, never close ones.
+SELF_SHAPE = re.compile(r"^\W*(i am|i'm|im|my name is|my name's|name's|call me|i'll tell you who)\b", re.I)
+ROUTE_SHAPE = re.compile(r"\b(go|head|follow|turn|find|past|across|inside|upstairs|north|south|east|west|left|right)\b", re.I)
+KINDS = {
+    "self": {"match": r"talk\.self|\bwho\b|yourself|who are you", "topics": r"my trade|background|duties|greetings|hello",
+             "shape": SELF_SHAPE, "groups": ["trade-and-service.txt", "quest-arcs.txt", "topics-general.txt"]},
+    "work": {"match": r"work|job|trade|duties|business", "topics": r"my trade|duties|jobs|business|services|orders|freelance|life as",
+             "shape": None, "groups": ["trade-and-service.txt", "quest-arcs.txt"]},
+    "services": {"match": r"service|barter|shop|sell|buy|stall|train", "topics": r"services|my trade|trade goods|silt strider",
+                 "shape": None, "groups": ["trade-and-service.txt"]},
+    "news": {"match": r"news|rumou?r|advice|gossip", "topics": r"rumou?rs|advice|secret",
+             "shape": None, "groups": ["rumours-and-advice.txt"]},
+    "place": {"match": r"talk\.place|this place|\b(camp|village|town|city|settlement)\b", "topics": r"specific place",
+              "shape": None, "groups": ["place-and-directions.txt"]},
+    "directions": {"match": r"direction|where|find|route|way to", "topics": r"specific place|someone in particular|who to talk to",
+                   "shape": ROUTE_SHAPE, "groups": ["place-and-directions.txt"]},
+    "name": {"match": r"talk\.name|name", "corpus": False},
+    "owing": {"match": r"owing|sentence|debt|court", "corpus": False},
+    "hearing": {"match": r"hearing|scene", "corpus": False},
+    "explain": {"match": r"^what is|^what are|explain", "corpus": False},
+}
+KIND_ORDER = ["hearing", "self", "owing", "news", "services", "work", "directions", "place", "name", "explain"]
+
+
+def kind_of(a):
+    """The answer's kind from its topic id, its on-screen prompt and its own kind field; None when unknown."""
+    t = str(a.get("topic", "")).lower()
+    pr = (a.get("prompt") or "").lower()
+    if "greet" in t or str(a.get("kind", "")).lower() in KINDS:
+        return str(a.get("kind", "")).lower() if str(a.get("kind", "")).lower() in KINDS else None
+    for k in KIND_ORDER:
+        m = re.compile(KINDS[k]["match"], re.I)
+        if m.search(t) or m.search(pr):
+            return k
+    return None
+
+
+def kind_fit(kind, r):
+    """Score of a row against the answer's kind, or None when the row is not of that kind."""
+    k = KINDS[kind]
+    topic_ok = bool(re.search(k["topics"], r["topic"], re.I))
+    shape = k.get("shape")
+    shape_ok = bool(shape and shape.search(r["text"]))
+    if kind == "self":
+        return (3.0 + (1.0 if topic_ok else 0.0)) if shape_ok else None
+    if not topic_ok:
+        return None
+    return 3.0 + (1.0 if shape_ok else 0.0)
+
+
 def speaker_of(a):
     rs = a.get("speaker")
     race, sex = a.get("race"), a.get("sex")
@@ -134,6 +186,11 @@ def query_of(a):
 def close_rows(a, index, bm):
     race, sex, _ = speaker_of(a)
     prim, sec = purpose_groups(a.get("topic", ""), race, a.get("kind", ""))
+    kind = kind_of(a)
+    if kind and KINDS[kind].get("corpus", True):
+        prim, sec = KINDS[kind]["groups"], []
+    elif kind:
+        return []
     q, text = query_of(a)
     ceil = bm.ceiling(q)
     isdir = "place-and-directions.txt" in prim
@@ -145,6 +202,11 @@ def close_rows(a, index, bm):
             pur = 0.5
         else:
             continue
+        kf = 0.0
+        if kind:
+            kf = kind_fit(kind, r)
+            if kf is None:
+                continue
         spk = 0.0
         if r["rs"].startswith(race):
             spk += 1.0
@@ -154,7 +216,7 @@ def close_rows(a, index, bm):
             spk += 0.5
         lex = 3.0 * min(1.0, bm.score(q, r) / ceil * 2)
         route = 0.5 if isdir and abs(legs(text) - legs(r["text"])) <= 1 else 0.0
-        out.append((pur + spk + lex + route, lex, r))
+        out.append((pur + spk + lex + route + kf, lex, r))
     out.sort(key=lambda x: -x[0])
     return out
 
