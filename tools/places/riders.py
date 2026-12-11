@@ -122,6 +122,9 @@ def place_faults(place_id: str, places: Path | None = None, carry: bool = False)
                 else:
                     rows.append({"id": rid, "src": rid, "pos": pos, "why": why})
             rj.write_text("".join(json.dumps(r, separators=(",", ":")) + "\n" for r in rows))
+    if carry and bad:
+        from tools.places.canonical import canonicalise
+        canonicalise(place_id, places)   # the rows written as the studio writes them
     return bad
 
 
