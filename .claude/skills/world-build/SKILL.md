@@ -441,7 +441,10 @@ stale beyond this build. The order keeps every long job on a world file that can
    and the marker plugin (section 3) together against it: a marker held by either is present. A marker neither holds
    is listed as `owed:` to the marker plugin, never a fault, and `plugin.sh markers` writes it. The plugin's own faults
    fail: written over another world file (its key), a record that is not a worldspace, a cell or a map marker, an
-   override that is not the world file's own record, and a marker in both files. A marker the built map data holds
+   override that is not the world file's own record, and a marker in both files. The update carries the marker plugin
+   with the places' game files: the shared test builds it from its YAML (`plugin.sh markers-esp`), puts it into the
+   checked game files only when `plugin.sh markers --check` passes against the world file it sends, and the copy lays
+   it at `ours/newworld/ArgoniaMapMarkers.esp`, straight after the world file (stack.ps1). A marker the built map data holds
    and the world file lacks or has wrong is a fault, said first by the update: cure it with `run --patch` over the
    stage that moved it, never by hand.
 5. **Each built place the run left stale**, before any LOD is built over it. The shared test does this itself on

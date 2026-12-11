@@ -124,6 +124,9 @@ markers() {  # plugin.sh markers [--check]
 case "${1:-}" in
   build) build ;;
   markers) markers "$@" ;;
+  markers-esp)   # the marker plugin built from its YAML alone, for the places deploy to check and send (nothing rewritten)
+    mkdir -p out && "${spriggit[@]}" deserialize -i plugin/ArgoniaMapMarkers -o out/ArgoniaMapMarkers.esp "${spr[@]}" >/dev/null \
+      && echo "markers-esp: out/ArgoniaMapMarkers.esp built from plugin/ArgoniaMapMarkers" ;;
   seq) tool seq "$2" "$3" ;;   # seq <esp> <out.seq>: a plugin's SEQ file (Seq.cs), its start-game quests
   check)
     build

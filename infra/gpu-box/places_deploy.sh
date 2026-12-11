@@ -88,7 +88,7 @@ PY
   echo "places deploy: shipping the checked game files $lay_key (main ${seal_commit:0:9}), its files checked in $(( SECONDS - t )) s"
   from_seal=1; stg=$seal
   esp=$seal/places/plugin/ArgoniaNWPlaces.esp; seq=$seal/places/plugin/SEQ/ArgoniaNWPlaces.seq
-  argonia=$seal/Argonia.esp; scenes=$seal/ArgoniaScenes.esp; scenes_seq=$seal/SEQ/ArgoniaScenes.seq
+  argonia=$seal/Argonia.esp; markers=$seal/ArgoniaMapMarkers.esp; scenes=$seal/ArgoniaScenes.esp; scenes_seq=$seal/SEQ/ArgoniaScenes.seq
   quests=$seal/ArgoniaQuests.esp; quests_seq=$seal/SEQ/ArgoniaQuests.seq
   pex=("$seal"/scripts/*.pex)
   export ARGONIA_DERIVED=$seal/derived
@@ -214,6 +214,14 @@ if [ -f "$argonia" ] && key_fresh argonia "$argonia_key"; then echo "argonia: so
   else red "Argonia.esp: plugin.sh build failed (above)$( [ -f "$argonia" ] && echo ": the steps below read the last one built")"; fi
 fi
 step "Argonia.esp"
+# the world map's marker plugin (plugin/ArgoniaMapMarkers, laid after the world file): built from its YAML, and sent only
+# when it is keyed to the world file this update sends and owes no marker (plugin.sh markers --check)
+markers=out/ArgoniaMapMarkers.esp
+if [ -d plugin/ArgoniaMapMarkers ]; then
+  bash tools/ArgoniaPlugin/plugin.sh markers-esp || red "ArgoniaMapMarkers.esp: plugin.sh markers-esp failed (above)"
+  bash tools/ArgoniaPlugin/plugin.sh markers --check \
+    || red "ArgoniaMapMarkers.esp: plugin.sh markers --check failed (above): its key is not the world file's sha256, or a marker is owed"
+fi
 # of the place tools, only the files the last green scenes build imported (traced): a change to the look daemon or the
 # admission made the scenes again on every landing (2026-12-08: 420 to 770 s a run)
 mapfile -t scenes_places < <(traced scenes tools/places)
@@ -390,7 +398,7 @@ fi
 reds_out || exit 1
 # the game files this update carries: every machine step below is stamped with it, so a rerun of the same build starts at the
 # first step not done, and any change of what is copied copies it all again
-lay_key=$(input_key "$esm" "$esp" "$argonia" "$scenes" "$scenes_seq" "$seq" "$quests" "$quests_seq" "${pex[@]}" "$fc_dir/bake.json" "$fc_dir/stamps.json" \
+lay_key=$(input_key "$esm" "$esp" "$argonia" "$markers" "$scenes" "$scenes_seq" "$seq" "$quests" "$quests_seq" "${pex[@]}" "$fc_dir/bake.json" "$fc_dir/stamps.json" \
   -- infra/gpu-box tools/places/hist_states.py tools/newart mcm)
 if [ $preflight = 1 ]; then
   # the checked game files: only a green game files check writes one, of exactly the files it built and checked
@@ -412,7 +420,7 @@ if [ $preflight = 1 ]; then
   fi
   seal_make "$lay_key" "$built_from" "$checks" places/plugin/ArgoniaNWPlaces.esp="$esp" \
     places/plugin/build.json="$(dirname "$esp")/build.json" places/plugin/SEQ/ArgoniaNWPlaces.seq="$seq" \
-    Argonia.esp="$argonia" faces.json="$stg/faces.json" verdicts.json="$stg/verdicts.json" ArgoniaScenes.esp="$scenes" SEQ/ArgoniaScenes.seq="$scenes_seq" ArgoniaQuests.esp="$quests" SEQ/ArgoniaQuests.seq="$quests_seq" \
+    Argonia.esp="$argonia" ArgoniaMapMarkers.esp="$markers" faces.json="$stg/faces.json" verdicts.json="$stg/verdicts.json" ArgoniaScenes.esp="$scenes" SEQ/ArgoniaScenes.seq="$scenes_seq" ArgoniaQuests.esp="$quests" SEQ/ArgoniaQuests.seq="$quests_seq" \
     "${ps[@]}" "${ds[@]}" "world@$esm" || { echo "places game-files check: the checked game files could not be written" >&2; exit 1; }
   echo "PLACES GAME FILES CHECK OK: build $lay_key checked at $SEAL_DIR/$lay_key (built from main ${built_from:0:9}${gen:+; its form ids committed after}); nothing sent"; exit 0
 fi
@@ -462,6 +470,7 @@ echo "clock: the machine is $(( ${mt:-0} - (t0 + t1) / 2 )) ms ahead of the buil
 put_plugins() {
   "$run" ps 'New-Item -ItemType Directory -Force C:\argonia\ours\newworld\SEQ, C:\argonia\ours\scripts, C:\argonia\infra | Out-Null' &&
   "$run" put "$esp" C:/argonia/ours/newworld/ArgoniaNWPlaces.esp &&
+  { [ ! -f "$markers" ] || "$run" put "$markers" C:/argonia/ours/newworld/ArgoniaMapMarkers.esp; } &&   # after the world file (stack.ps1)
   "$run" put "$scenes" C:/argonia/ours/newworld/ArgoniaScenes.esp &&   # laid after the places plugin by stack.ps1
   { [ ! -f "$argonia" ] || "$run" put "$argonia" C:/argonia/ours/Argonia.esp; } &&   # the plugin the quests and scenes name (stack.ps1 OursPlugins)   # laid after the places plugin by stack.ps1
   "$run" ps 'Remove-Item C:\argonia\ours\newworld\SEQ\*.seq -Force -EA SilentlyContinue' &&

@@ -30,3 +30,14 @@ def test_scan_reads_the_marker_only_in_the_persistent_cell(tmp_path):
     assert S.scan(p)["marker"] == {"persistent": True, "in_persistent_cell": True}
     p.write_bytes(hdr + world(marker(0)))
     assert S.scan(p)["marker"]["persistent"] is False
+
+
+def test_the_marker_plugin_is_laid_straight_after_the_world_file_in_both_lists():
+    """84877a5b3's ArgoniaMapMarkers.esp overrides the world file's worldspaces and their persistent cells: it must load
+    after ArgoniaNewWorld.esm and before the places, in stack.ps1 and in this check's copy of its list."""
+    from pathlib import Path
+    from tools.newworld import start_check as S
+    names = [n for n, _ in S.OURS["NewWorld"]]
+    assert names.index("ArgoniaMapMarkers.esp") == names.index("ArgoniaNewWorld.esm") + 1
+    ps = (Path(S.__file__).resolve().parents[2] / "infra/gpu-box/stack.ps1").read_text()
+    assert ps.index("'ArgoniaNewWorld.esm'") < ps.index("'ArgoniaMapMarkers.esp'") < ps.index("'ArgoniaNWPlaces.esp'")

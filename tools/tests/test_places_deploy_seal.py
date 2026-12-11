@@ -315,3 +315,13 @@ def test_the_world_form_ids_the_check_gives_are_its_own_files():
     rx = re.search(r"SEAL_GENERATED='([^']+)'", s).group(1)
     assert re.match(rx, "newworld/sources/world_formids.json") and not re.match(rx, "newworld/sources/other.json")
 
+
+
+def test_the_marker_plugin_is_checked_against_the_world_file_sealed_keyed_and_sent():
+    """The marker plugin goes onto the play machine only when `plugin.sh markers --check` passes (keyed to the world
+    file this update sends), inside the game files' key and the checked game files, sent to ours/newworld."""
+    s = (GPU / "places_deploy.sh").read_text()
+    assert "plugin.sh markers-esp" in s and "plugin.sh markers --check" in s
+    assert 'input_key "$esm" "$esp" "$argonia" "$markers"' in s and 'ArgoniaMapMarkers.esp="$markers"' in s
+    assert '"$run" put "$markers" C:/argonia/ours/newworld/ArgoniaMapMarkers.esp' in s
+    assert "markers=$seal/ArgoniaMapMarkers.esp" in s

@@ -42,6 +42,8 @@ $Installed = if ($World -eq 'Argonia') { "$Mo2\installed.json" } else { "$Mo2\in
 # our own plugins this profile lays last, in order (Argonia.esp; the new world's master after it)
 $OursPlugins = @(@{ name = 'Argonia.esp'; src = "$Root\ours\Argonia.esp" })
 if ($World -eq 'NewWorld') { $OursPlugins += @{ name = 'ArgoniaNewWorld.esm'; src = "$Root\ours\newworld\ArgoniaNewWorld.esm" } }
+# the world map's markers the world file lacks (plugin.sh markers), straight after it
+if ($World -eq 'NewWorld' -and (Test-Path "$Root\ours\newworld\ArgoniaMapMarkers.esp")) { $OursPlugins += @{ name = 'ArgoniaMapMarkers.esp'; src = "$Root\ours\newworld\ArgoniaMapMarkers.esp" } }
 # the place layer (places_deploy.sh): Helstrom and the other built places, an ESP over the world ESM, last
 if ($World -eq 'NewWorld') { $OursPlugins += @{ name = 'ArgoniaNWPlaces.esp'; src = "$Root\ours\newworld\ArgoniaNWPlaces.esp" } }
 # the places' town and arrival scenes (plugin.sh scenes): their speakers are the places plugin's people, so after it

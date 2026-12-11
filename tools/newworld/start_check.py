@@ -22,6 +22,7 @@ NW_MARKER, NW_GIVE = 0x802, 0x090000
 PERSISTENT = 0x400
 # stack.ps1 $OursPlugins: (name, path under out/) per card, laid after the profile's plugins
 OURS = {"NewWorld": [("Argonia.esp", "Argonia.esp"), ("ArgoniaNewWorld.esm", "newworld/plugin/ArgoniaNewWorld.esm"),
+                     ("ArgoniaMapMarkers.esp", "ArgoniaMapMarkers.esp"),   # the world map's markers (plugin.sh markers)
                      ("ArgoniaNWPlaces.esp", "places/plugin/ArgoniaNWPlaces.esp"),
                      ("ArgoniaScenes.esp", "ArgoniaScenes.esp"),    # built by the places deploy over its places plugin
                      ("ArgoniaQuests.esp", "ArgoniaQuests.esp")]}   # and the new world's quests (plugin.sh quests)
@@ -108,7 +109,7 @@ def card(profile: str, out: Path, stack: Path, game: Path) -> tuple[str, list[st
     for name, rel in OURS[profile]:
         order.append(name)
         paths[name] = out / rel if (out / rel).exists() else None
-    faults = [f"{n}: not found" for n, p in paths.items() if p is None and n not in ("ArgoniaNWPlaces.esp", "ArgoniaScenes.esp", "ArgoniaQuests.esp")]
+    faults = [f"{n}: not found" for n, p in paths.items() if p is None and n not in ("ArgoniaNWPlaces.esp", "ArgoniaScenes.esp", "ArgoniaQuests.esp", "ArgoniaMapMarkers.esp")]
     winner, facts = None, {}
     for name in order:
         if paths.get(name) is None:
