@@ -995,6 +995,5 @@ def test_an_auto_load_door_no_walker_s_feet_reach_fails_unless_another_door_serv
     assert "no walked surface" in D.autoload_unreached(auto, {"n": deck}, refs)
     low = {**auto, "pos": [0.0, 0.0, 70.0]}                        # its box from 70: a walker's feet at 75 are in it
     assert D.autoload_unreached(low, {"n": deck}, {**refs, "A": low}) is None
-    ship = {"fk": "S", "space": "exterior", "door": {"to_ref": "R"}}   # the ship's own door, and the room leads to it
-    refs2 = {"A": auto, "S": ship, "R": {**room, "door": {"to_ref": "S"}}}
-    assert D.autoload_unreached(auto, {"n": deck}, refs2) is None
+    ship = {"fk": "S", "space": "exterior", "door": {"to_ref": "R"}}   # the ship's own door into the same room
+    assert D.autoload_unreached(auto, {"n": deck}, {**refs, "S": ship}) is None

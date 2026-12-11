@@ -2610,10 +2610,9 @@
     "check": "doors",
     "ids": [
      "helstrom.PQWZQVN6QW2ZV1GSDP19XSGMEE",
-     "helstrom.3XJKCGK4SXX2H7N6GHQ3C7PMMM",
-     "helstrom.LODGESHIPDOOR"
+     "helstrom.3XJKCGK4SXX2H7N6GHQ3C7PMMM"
     ],
-    "why": "the Boatmen's Lodge's way out lands on its dock beside the gangway: the dock runs under the ship's box at that end, but the landing is on the dock's planks, clear of the hull (dock top 158, no ship surface there); the kit door beside it (rule 6) lands one at the same spot"
+    "why": "the Boatmen's Lodge's way out lands on its dock beside the gangway: the dock runs under the ship's box at that end, but the landing is on the dock's planks, clear of the hull (dock top 158, no ship surface there)"
    },
    {
     "check": "overlap",
@@ -3661,6 +3660,14 @@
      "helstrom.3XJKCGK4SXX2H7N6GHQ3C7PMMM"
     ],
     "why": "the ship kit's own load door stands on the deck over the cabin's carved door, inside the hull's box as the ship's own door does (place-doors rule 6, rulings lodge-ship-door; seen in the game on 2026-12-10, F062)"
+   },
+   {
+    "check": "doors",
+    "ids": [
+     "helstrom.LODGESHIPDOOR",
+     "helstrom.3XJKCGK4SXX2H7N6GHQ3C7PMMM"
+    ],
+    "why": "the ship kit's door beside the maker's (rule 6) lands one where his does, on the dock's planks beside the gangway under the ship's box, clear of the hull (dock top 158)"
    }
   ],
   "accepted_faults": [

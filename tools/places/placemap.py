@@ -649,7 +649,8 @@ PORCH_SPREAD = 30.0   # degrees: a model's doored copies (two at least) must agr
 
 
 def porches(posed, doors: list[dict], model_of: dict) -> list[dict]:
-    """Every house's way in, doored or not: a building model whose doored copies in the place agree on the side their
+    """Every house's way in, doored or not: a building model whose doored copies (two or more buildings, each counted
+    once) agree on the side their
     door's arrival lies (in the model's own frame) has that side as its front, and every copy of it, a door on it or
     not, has a porch there: {ref, model, at (the front's point where the arrival lies), dir (outward), door (the door's
     id, or None for a porch the source left with no door)}. A doorless porch is what a player still reads as a way in."""
@@ -664,8 +665,8 @@ def porches(posed, doors: list[dict], model_of: dict) -> list[dict]:
     door_of: dict[str, str] = {}
     for d in doors:
         r = by.get(d.get("structure") or "")
-        if r is None or not d.get("arrival"):
-            continue
+        if r is None or not d.get("arrival") or r["id"] in door_of:
+            continue   # one front a building: two doors on one copy (a maker's door and a kit door beside it) are one
         door_of[r["id"]] = d["id"]
         seen.setdefault(model_of.get(r["base"]) or "", []).append(local(r, d["arrival"][0], d["arrival"][1]))
     fronts = {}

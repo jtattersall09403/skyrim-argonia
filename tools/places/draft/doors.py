@@ -1949,7 +1949,9 @@ def built_faults(ctx) -> list[str]:
         rid = m["rows"].get(r["fk"], {}).get("id", r["fk"])
         p = refs.get(d["to_ref"])
         if p is None or not p.get("door") or p["door"]["to_ref"] != r["fk"]:
-            if not (served_by_another(r, p, refs) and autoload_box(r)):
+            serves = (m["rows"].get(r["fk"]) or {}).get("serves")
+            led = (m["rows"].get(p["door"]["to_ref"]) or {}).get("id") if p and p.get("door") else None
+            if not (serves and serves == led):   # rule 6: the kit door leads in; the room leads out by the maker's door
                 bad.append(f"door {rid}: its partner {d['to_ref']} does not lead back")
             continue
         if not r.get("persistent"):
@@ -2031,13 +2033,12 @@ def _tri_centres(n):
 
 
 def served_by_another(r: dict, p: dict | None, refs: dict) -> bool:
-    """The room an auto-load door leads into is served by another door of the same space: its room door leads back to
-    that door, which leads in (the maker's door kept where it cannot be used, a working door of the building's kit
-    beside it: place-doors, A maker's door no one can use)."""
-    if not p or not p.get("door"):
+    """The room an auto-load door leads into is served by another door of the same space that leads into it too (the
+    maker's door kept where it cannot be used, a working door of the building's kit beside it: place-doors rule 6)."""
+    if not p:
         return False
-    q = refs.get(p["door"]["to_ref"])
-    return bool(q and q is not r and q.get("space") == r.get("space") and (q.get("door") or {}).get("to_ref") == p["fk"])
+    return any(q is not r and q.get("space") == r.get("space") and (q.get("door") or {}).get("to_ref") == p["fk"]
+               for q in refs.values())
 
 
 def place_inputs(place_id: str, places: Path | None = None, bundles: Path | None = None, space: str = "exterior"):
@@ -2501,9 +2502,7 @@ def pair_faults(place_id: str, places: Path | None = None, bundles: Path | None 
         back = next((q for q in rooms[sp] if q.get("id") == d.get("to_ref") or
                      (q.get("door") or {}).get("to_ref") == r["id"]), None)
         to = (back.get("door") or {}).get("to_ref") if back else None
-        stand_in = any(q.get("id") == to and q.get("serves") == r["id"]
-                       for q in io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl")) if to else False
-        if back is None or (to != r["id"] and not stand_in):   # rule 6: the room leads out by the kit door beside it
+        if back is None or (to != r["id"] and r.get("serves") != to):   # rule 6: the room leads out by the maker's door
             out.append(f"door {r['id']} (in exterior to {sp}): our room's door does not lead back to it")
     return out
 

@@ -117,3 +117,14 @@ def test_a_designed_threshold_on_the_road_is_its_way_in():
     placemap.at_thresholds(w, side, [[7000.0, 300.0]])
     assert w[0]["at"] == [7000.0, 300.0]
 
+
+
+def test_two_doors_on_one_building_give_its_model_no_front_for_other_copies():
+    """The Boatmen's Lodge ship has the maker's auto-load door and the kit's door beside it (F134): one building, so
+    the ship's model has no agreed front and a second ship of that model elsewhere gets no porch to reach."""
+    from tools.places import placemap as PM
+    ship = {"id": "s1", "base": "ship", "kind": "building", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0], "scale": 1}
+    other = {"id": "s2", "base": "ship", "kind": "building", "pos": [5000.0, 0.0, 0.0], "rot": [0, 0, 0], "scale": 1}
+    doors = [{"id": "d1", "structure": "s1", "arrival": [0.0, 300.0]}, {"id": "d2", "structure": "s1", "arrival": [10.0, 300.0]}]
+    got = PM.porches([(ship, None, None), (other, None, None)], doors, {"ship": "ship.nif"})
+    assert [p["ref"] for p in got] == ["s1"]
