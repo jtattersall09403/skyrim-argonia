@@ -39,19 +39,52 @@ static class Own
                 ctx.Mod.TextureSets.Add(ts);
                 continue;
             }
-            if (kind == "static")   // a copy of a static whose alternate textures that resolve to nothing take `clear`
+            if (kind == "static")   // a copy of a static, a moveable static or a furniture: its alternate textures that resolve to nothing take `clear`, moved to their shapes' places (`reindex`), `swaps` set
             {
-                var src = C.Fk(r.GetProperty("copy").GetString()!);   // a mod's static, read from its own plugin
-                var st = (Static)ctx.Fc.Plugin(src.ModKey.FileName).Statics.First(x => x.FormKey == src).Duplicate(fk);
-                st.EditorID = r.GetProperty("edid").GetString();
-                if (r.TryGetProperty("clear", out var cl))
+                var src = C.Fk(r.GetProperty("copy").GetString()!);   // a mod's record, read from its own plugin; a master's as the load order's winner has it
+                var plug = ctx.Fc.Plugin(src.ModKey.FileName);
+                var edid = r.GetProperty("edid").GetString();
+                Model? Fix(Model? model)
                 {
-                    var clear = C.Fk(cl.GetString()!);
-                    foreach (var a in st.Model?.AlternateTextures ?? new())
-                        if (a.NewTexture.IsNull || !Cache.TryResolve<ITextureSetGetter>(a.NewTexture.FormKey, out _))
-                            a.NewTexture.SetTo(clear);
+                    if (r.TryGetProperty("clear", out var cl))
+                    {
+                        var clear = C.Fk(cl.GetString()!);
+                        foreach (var a in model?.AlternateTextures ?? new())
+                            if (a.NewTexture.IsNull || !Cache.TryResolve<ITextureSetGetter>(a.NewTexture.FormKey, out _))
+                                a.NewTexture.SetTo(clear);
+                    }
+                    if (r.TryGetProperty("reindex", out var ri))   // the maker's rows to their shapes' places in the mesh the game loads
+                        foreach (var w in ri.EnumerateArray())
+                        {
+                            var (name, from, to) = (w[0].GetString()!, w[1].GetInt32(), w[2].GetInt32());
+                            foreach (var a in model?.AlternateTextures ?? new())
+                                if (a.Name == name && a.Index == from) a.Index = to;
+                        }
+                    return r.TryGetProperty("swaps", out var sw) ? Swap(model, sw) : model;
                 }
-                if (r.TryGetProperty("swaps", out var sw)) st.Model = Swap(st.Model, sw);
+                var mw = Cache.TryResolve<IMoveableStaticGetter>(src, out var m1) ? m1 : plug.MoveableStatics.FirstOrDefault(x => x.FormKey == src);
+                if (mw != null)
+                {
+                    var ms = (MoveableStatic)mw.Duplicate(fk);
+                    ms.EditorID = edid;
+                    ms.Model = Fix(ms.Model);
+                    ctx.Localize(ms);
+                    ctx.Mod.MoveableStatics.Add(ms);
+                    continue;
+                }
+                var fw = Cache.TryResolve<IFurnitureGetter>(src, out var f1) ? f1 : plug.Furniture.FirstOrDefault(x => x.FormKey == src);
+                if (fw != null)
+                {
+                    var fu = (Furniture)fw.Duplicate(fk);
+                    fu.EditorID = edid;
+                    fu.Model = Fix(fu.Model);
+                    ctx.Localize(fu);
+                    ctx.Mod.Furniture.Add(fu);
+                    continue;
+                }
+                var st = (Static)(Cache.TryResolve<IStaticGetter>(src, out var sw0) ? sw0 : plug.Statics.First(x => x.FormKey == src)).Duplicate(fk);
+                st.EditorID = edid;
+                st.Model = Fix(st.Model);
                 if (r.TryGetProperty("material", out var mt))   // a weathered twin: the directional material, at its angle
                 {
                     st.Material.SetTo(C.Fk(mt.GetString()!));

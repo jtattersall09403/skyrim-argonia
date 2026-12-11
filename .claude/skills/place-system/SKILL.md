@@ -99,6 +99,7 @@ Which skill for a common job:
 | A post or leg short of our ground | `place-site` (mounds, sinks) |
 | A site that is unfit (margin band, too near a place, under water, steep) | `place-plan` (`site`), then `place-site` (`shift`) |
 | A source thing that makes no sense for our place | `place-adapt` |
+| A carried piece drawn wrong in the game while its record is right (white planes in a crown, mud on a fire's logs) | `place-site` (Lay the baseline, step 6: texture swaps on the mesh we ship) |
 | A building or room the story needs | `place-adapt`, then `place-rooms` |
 | A ruin, cave run, hall or chamber no source cell holds as it is (made new from a kit, or a carried room grown) | `place-rooms` (when to make one), then `place-kit-rooms` |
 | A door: its leaf against its frame, a gap or a crossing, a door in thin air, a door given a room, swapped, moved or scaled; its pair, arrival or the name it shows | `place-doors` |

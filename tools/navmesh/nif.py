@@ -66,8 +66,11 @@ class Nif:
         o += 4 * nblocks
         nstr, _ = struct.unpack_from("<II", b, o)
         o += 8
+        self.strings = []
         for _ in range(nstr):
-            o += 4 + struct.unpack_from("<I", b, o)[0]
+            n = struct.unpack_from("<I", b, o)[0]
+            self.strings.append(b[o + 4:o + 4 + n].decode("latin-1"))
+            o += 4 + n
         ngroups = struct.unpack_from("<I", b, o)[0]
         o += 4 + 4 * ngroups
         self.offsets = []
@@ -75,6 +78,19 @@ class Nif:
             self.offsets.append(o)
             o += s
         self.sizes = sizes
+
+    GEOMETRY = ("BSTriShape", "NiTriShape", "NiTriStrips", "BSLODTriShape", "BSSubIndexTriShape", "BSMeshLODTriShape",
+                "BSDynamicTriShape")
+
+    def shapes(self) -> list:
+        """The names of the geometry blocks in file order: a shape's place here is its 3D index, which a record's
+        alternate textures (MODS) name with the shape."""
+        out = []
+        for i, t in enumerate(self.types):
+            if t in self.GEOMETRY:
+                si = self.i32(self.offsets[i])
+                out.append(self.strings[si] if 0 <= si < len(self.strings) else None)
+        return out
 
     def u32(self, o):
         return struct.unpack_from("<I", self.b, o)[0]

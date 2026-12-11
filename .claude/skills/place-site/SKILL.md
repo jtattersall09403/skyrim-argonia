@@ -82,7 +82,15 @@ cliff pieces (Tropical Skyrim's among them); bare stretched ground is a fault.
    walks carried as path rows.
 5. Set `place.json` `wholesale.navmesh` to `"source"`: the build writes the source's own walking mesh inside the
    footprint (`place-streets`).
-6. Commit the place files by path and look: `look <place> overview`, `survey`, sections across the edge band. The
+6. Each carried piece drawn as its maker drew it, on the mesh we ship: `python -m tools.places.own_bases moved
+   <place>` lists each texture swap (a record's alternate texture: a shape's name and its place among the mesh's
+   shapes, its 3D index) that lands on another shape because a mod of ours ships the piece's mesh with its shapes in
+   another order (snow bark on a tree's branch cards as white planes, mud on a fire's burning logs). Cure every one
+   before anything else with `python -m tools.places.own_bases moved --write`: a copy of the maker's record with each
+   swap moved to its shape's place in the shipped mesh (`tools/places/reindex.json`), which the build stands in for
+   every carried ref of it. The maker's row stays as it is; a piece is never removed or swapped out for its look. The
+   draft check fails a place with a moved swap.
+7. Commit the place files by path and look: `look <place> overview`, `survey`, sections across the edge band. The
    place should read at once as its source on our land.
 
 ## 4. Fit it to our ground by hand

@@ -446,6 +446,15 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
             bad.append(f"{r['id']} places a levelled base {r['base']}")
     bad += nordic_in_copies(pdir, src, bases, bundles)
     bad += light_checks(pdir, place, src, bases, refs)
+    # 13b. no carried base's texture swap lands on another shape in the mesh the game loads (F131: a mod of ours ships
+    # the mesh with its shapes in another order); cured by `python -m tools.places.own_bases moved --write`
+    from tools.places import own_bases
+    try:
+        moved = own_bases.moved_audit([place_id])
+    except (OSError, ValueError) as e:   # no asset stack on this machine: the shared test reads it where there is one
+        moved = []
+        print(f"draft check: texture swaps not read ({e})")
+    bad += [f"texture swap: {m} (python -m tools.places.own_bases moved --write)" for m in moved]
 
     # 14. no world plant left standing in what we placed or on a street (the build's clear check)
     from tools.places.draft import clear as clearmod

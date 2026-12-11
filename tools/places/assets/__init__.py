@@ -131,15 +131,6 @@ def stale(meta: dict) -> bool:
     return any(x.get("emissive") for x in meta.get("materials") or []) and meta.get("emit") != _mesh.EMIT_VERSION
 
 
-def _indices(raw: bytes) -> dict | None:
-    """The mesh's geometry blocks' 3D indices, read from the file the load order gives the game (the resolver's: the
-    same file `own_bases.moved` reads), or None where the header cannot be read."""
-    try:
-        return _mesh.index_of_names(_mesh.geometry_names(raw))
-    except Exception:  # noqa: BLE001 - an unread header matches swaps by name, as before
-        return None
-
-
 def mesh_info(model: str, level: int = 0, bounds=None, alt: str | None = None) -> dict:
     """`alt`: a base key whose alternate textures (swap_of) make its own variant of the model, kept under the swap's
     identity (the model's bytes and the swap), so bases sharing a model and a swap share one file and bases sharing
@@ -167,8 +158,7 @@ def mesh_info(model: str, level: int = 0, bounds=None, alt: str | None = None) -
         else:
             try:
                 raw = resolver().read(k) if raw is None else raw
-                data, meta = _glb_as_is(raw) if raw[:4] == b"glTF" else _mesh.build(
-                    _mesh.dump(raw, cache.root()), level, swap, held, _indices(raw) if swap else None)
+                data, meta = _glb_as_is(raw) if raw[:4] == b"glTF" else _mesh.build(_mesh.dump(raw, cache.root()), level, swap, held)
             except _mesh.NotNow as e:  # not the mesh's fault: a placeholder for now, under a name no later call reads
                 data, meta = _mesh.placeholder(bounds, str(e))
                 meta["retry"] = True

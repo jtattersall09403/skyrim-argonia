@@ -267,7 +267,9 @@ def _make_code_key() -> str:
                      Path(__file__).with_name("arrest_talk.json"), Path(__file__).parent / "draft" / "srcnav.py", world / "roadpaint.py", world / "texture.py",
                      world / "groundtex.py", ROOT / "newworld" / "sources" / "ground_textures.json",
                      ROOT / "newworld" / "sources" / "travel" / "fare_short.json",
-                     Path(__file__).with_name("identities.py"), ROOT / "newworld" / "sources" / "people" / "lookups.json"]
+                     Path(__file__).with_name("identities.py"), ROOT / "newworld" / "sources" / "people" / "lookups.json",
+                     # our own bases and the copies that stand in for carried ones (plan_own): a change re-plans
+                     Path(__file__).with_name("own_bases.py"), Path(__file__).with_name("reindex.json")]
                     + list(TOOL_PROJ.glob("*.cs"))):
         if p.exists():
             h.update(p.name.encode() + (_build_src() if p == Path(__file__) else p.read_bytes()))

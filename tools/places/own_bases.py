@@ -213,6 +213,25 @@ STATICS[MUD_FACING_B] = {"edid": "ArgoniaMudFacing02", "copy": "King of the Murk
                          "model": "argonia/stockades/stockadescaffoldtop0sided01b.nif",
                          "bounds": [[-125, -131, -8], [123, 131, 4]],
                          "swaps": [["StockadeScaffoldTop0Sided01B:1", 0, MUD_CRACKED]]}
+# A carried static drawn by a mesh another mod of ours overwrites, with the shapes in another order: the maker's
+# alternate textures name a shape and its place among the mesh's shapes (its 3D index), and the game puts the texture
+# on the shape at that place. Ours is a copy whose rows take each named shape's place in the mesh the game loads
+# (`reindex`: [shape, the maker's 3D index, the shipped one], read from both meshes' shape lists). Black Marsh's white
+# mangrove (01MANGROVEwhite, a giant white tree by Helstrom's Xanmeer at scale 8) names its own mesh's bark shapes
+# BSX_1 to BSX_4 and TundraDriftWood01 at 6 to 10; GKB Green Trees ships the same file with those at 1 to 5 and the
+# branch cards at 6 to 10, so the maker's snow bark lay over the branch cards as white planes in the crown (F131).
+MANGROVE_WHITE = f"{PLUGIN}:000A2B"
+STATICS[MANGROVE_WHITE] = {"edid": "ArgoniaMangroveWhite", "copy": "Black Marsh.esm:1B32E2",
+                           "reindex": [["BSX_1", 6, 1], ["BSX_2", 7, 2], ["TundraDriftWood01", 8, 3], ["BSX_3", 9, 4],
+                                       ["BSX_4", 10, 5],
+                                       ["TundraDriftWood01:0 - L1_TundraDriftWood01:0", 0, 6]]}
+# The same for every other carried base whose swaps land on another shape in the shipped mesh: one copy each, its
+# `reindex` read from the shipped mesh by `python -m tools.places.own_bases moved --write` into reindex.json (the
+# draft check fails a place with a moved swap and names this command).
+REINDEX_FILE = Path(__file__).resolve().parent / "reindex.json"
+for _k, _r in (json.loads(REINDEX_FILE.read_text()) if REINDEX_FILE.exists() else {}).items():
+    # the maker's rows that name no texture set (the engine's NullTextureSet) take our clear set, as the dead Hist's do
+    STATICS[_r["key"]] = {"edid": _r["edid"], "copy": _k, "reindex": _r["reindex"], "clear": CLEAR_TXST}
 REPLACES = {s["copy"]: k for k, s in STATICS.items() if not s.get("own")}
 
 
@@ -488,17 +507,40 @@ def _swap_rows(st: dict) -> list[dict]:
 
 
 def alt_tex(key: str, alt: list[dict] | None) -> list[dict] | None:
-    """A base's alternate textures as the game will draw them with our plugin: a replaced base's rows that resolve to
-    no texture set take our clear set, and its swaps take their sets."""
+    """A base's alternate textures as the game will draw them with our plugin: a replaced base's rows take their shape's
+    place in the shipped mesh (`reindex`), those that resolve to no texture set take our clear set, and its swaps take
+    their sets."""
     if key not in REPLACES:
         return alt
     st = STATICS[REPLACES[key]]
-    t = TEXTURE_SETS[st["clear"]]
-    rows = [a if a.get("textures") else {**a, "txst": st["clear"], "edid": t["edid"],
-                                         "textures": {"diffuse": t["diffuse"], "normal": None}} for a in alt or []]
+    moved = {(sh, a): b for sh, a, b in st.get("reindex") or []}
+    rows = [{**a, "index": moved.get((a.get("shape"), a.get("index")), a.get("index"))} for a in alt or []]
+    if st.get("clear"):
+        t = TEXTURE_SETS[st["clear"]]
+        rows = [a if a.get("textures") else {**a, "txst": st["clear"], "edid": t["edid"],
+                                             "textures": {"diffuse": t["diffuse"], "normal": None}} for a in rows]
     swaps = _swap_rows(st)
     have = {(x["shape"], x["index"]) for x in swaps}
     return [a for a in rows if (a.get("shape"), a.get("index")) not in have] + swaps
+
+
+def moved_shapes(key: str, model: str, rows: list[dict] | None, read) -> list[str]:
+    """Each alternate texture of base `key` (its rows as our plugin draws them: `alt_tex`) whose named shape stands at
+    another 3D index in `model`, the mesh the game loads (`read(model) -> bytes`): the texture lands on another shape
+    there (F131: the white mangrove's snow bark on its branch cards)."""
+    from tools.navmesh.nif import Nif
+    b = read(model)
+    if not b:
+        return []
+    sh = Nif(b).shapes()
+    out = []
+    for a in rows or []:
+        name, ix = a.get("shape"), a.get("index")
+        here = sh[ix] if ix is not None and ix < len(sh) else None
+        if name and here != name and name in sh:
+            out.append(f"{key}: its texture for {name!r} (3D index {ix}) lands on {here!r}; that shape is at "
+                       f"{sh.index(name)} in {model}")
+    return out
 
 
 def is_own(key: str) -> bool:
@@ -625,6 +667,7 @@ def plan_own(refs: list[dict], ids, place_id: str) -> list[dict]:
         fk[k] = ids(f"stat:own:{k}")
         out.append({"kind": "static", "fk": fk[k], "edid": f"{s['edid']}_{tag}", "copy": s["copy"]}
                    | ({"clear": fk[s["clear"]]} if s.get("clear") else {})
+                   | ({"reindex": s["reindex"]} if s.get("reindex") else {})
                    | ({"swaps": [[sh, ix, fk[t]] for sh, ix, t in s["swaps"]]} if s.get("swaps") else {}))
     for k in [u for u in used if u in ACTIVATORS]:
         a = ACTIVATORS[k]
@@ -714,3 +757,79 @@ def texture_files_missing() -> list[str]:
     r = default()
     return sorted({p for t in TEXTURE_SETS.values() for p in (t["diffuse"], t.get("normal")) if p
                    and not p.startswith("textures/argonia/") and r.where(norm(p, "textures")) is None})
+
+
+def moved_audit(places: list[str] | None = None) -> list[str]:
+    """`python -m tools.places.own_bases moved [place ...]`: every base a place uses whose texture swaps, as our plugin
+    draws them, land on another shape in the mesh the game loads (moved_shapes), with the places that use it."""
+    import glob
+    from tools.places.assets.resolve import default
+    from tools.places.draft import io
+    r = default()
+    used: dict = {}
+    for f in sorted(glob.glob(str(io.PLACES / "*" / "spaces" / "*" / "refs.jsonl"))):
+        pid = Path(f).parents[2].name
+        if places and pid not in places:
+            continue
+        for ln in open(f, encoding="utf-8"):
+            row = json.loads(ln) if ln.strip() else {}
+            if row.get("base") and not row.get("removed"):
+                used.setdefault(row["base"], set()).add(pid)
+    rows = io.catalogue_bases(set(used))
+    out = []
+    for k in sorted(used):
+        b = rows.get(k) or {}
+        if b.get("alt_tex") and b.get("model"):
+            for m in moved_shapes(k, b["model"], alt_tex(k, b["alt_tex"]),
+                                  lambda p: r.read("meshes\\" + p.replace("/", "\\"))):
+                out.append(f"{', '.join(sorted(used[k]))}: {m}")
+    return out
+
+
+def write_reindex() -> int:
+    """Each carried base of every place whose swaps land on another shape in the shipped mesh gets a copy in
+    reindex.json: its swaps moved to their named shapes' places there (a key of ours kept once given). Returns how
+    many bases it holds."""
+    import glob
+    from tools.navmesh.nif import Nif
+    from tools.places.assets.resolve import default
+    from tools.places.draft import io
+    r = default()
+    have = json.loads(REINDEX_FILE.read_text()) if REINDEX_FILE.exists() else {}
+    used = {json.loads(ln).get("base") for f in glob.glob(str(io.PLACES / "*" / "spaces" / "*" / "refs.jsonl"))
+            for ln in open(f, encoding="utf-8") if ln.strip()} - {None}
+    rows = io.catalogue_bases(used)
+    taken = {int(k.rsplit(":", 1)[1], 16) for k in STATICS} | {int(v["key"].rsplit(":", 1)[1], 16) for v in have.values()}
+    for k in sorted(used):
+        b = rows.get(k) or {}
+        if not (b.get("alt_tex") and b.get("model")) or (k in REPLACES and k not in have) or is_own(k):
+            continue
+        data = r.read("meshes\\" + b["model"].replace("/", "\\"))
+        if not data:
+            continue
+        sh = Nif(data).shapes()
+        moves = [[a["shape"], a["index"], sh.index(a["shape"])] for a in b["alt_tex"]
+                 if a.get("shape") in sh and (a["index"] >= len(sh) or sh[a["index"]] != a["shape"])]
+        if not moves:
+            have.pop(k, None)
+            continue
+        key = have.get(k, {}).get("key")
+        if not key:
+            n = next(i for i in range(0xB00, 0xFFF) if i not in taken)
+            taken.add(n)
+            key = f"{PLUGIN}:{n:06X}"
+        stem = "".join(c for c in str(b.get("edid") or "Static") if c.isalnum())
+        have[k] = {"key": key, "edid": f"{stem if stem.startswith('Argonia') else 'Argonia' + stem}Shipped",
+                   "reindex": moves}
+    REINDEX_FILE.write_text(json.dumps(dict(sorted(have.items())), indent=1) + "\n")
+    return len(have)
+
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1:2] == ["moved"] and "--write" in sys.argv:
+        print(f"reindex.json: {write_reindex()} carried bases drawn by a copy with their swaps on their shapes")
+    elif sys.argv[1:2] == ["moved"]:
+        got = moved_audit(sys.argv[2:])
+        print("\n".join(got) or "none")
+        print(f"{len(got)} texture swaps land on another shape")
