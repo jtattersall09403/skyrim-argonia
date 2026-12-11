@@ -82,7 +82,13 @@ def duty_skills() -> tuple[list[str], list[str], list[str]]:
 def duty_churn() -> tuple[list[str], list[str], list[str]]:
     rc, out = run([PY, "-m", "tools.ingame.faults", "churn"])
     lines = out.splitlines()
-    bad = [ln.strip() for ln in lines if re.search(r": (churning|circling)$", ln.strip())]
+    # a round's verdict is owed only for each place's latest round with cures: older rounds are history
+    rounds: dict[str, tuple[str, str]] = {}
+    for ln in lines:
+        m = re.match(r"\s*([a-z0-9-]+)\s+(\d{4}-\d\d-\d\d)\s.*cures\s+(\d+)", ln)
+        if m and int(m.group(3)) > 0 and m.group(2) >= rounds.get(m.group(1), ("", ""))[0]:
+            rounds[m.group(1)] = (m.group(2), ln.strip())
+    bad = [ln for _, ln in rounds.values() if re.search(r": (churning|circling)$", ln)]
     bad += [ln.strip() for ln in lines if re.search(r"untaught|cured (two|three|\d) times", ln)]
     return lines, bad, []
 

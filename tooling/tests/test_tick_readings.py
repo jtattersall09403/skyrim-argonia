@@ -50,3 +50,17 @@ def test_a_cure_row_with_none_not_accepted_is_owed_by_name(tmp_path):
         {"id": "cure-c", "kind": "cure", "card": "fault:helstrom:F3", "cure": "abc1234567", "guard": "t", "skill": "s"})) + "\n")
     rows = T.cure_rows(0.0, p)
     assert [r["id"] for r in rows] == ["cure-a"] and rows[0]["none"] == ["skill"]
+
+
+def test_churn_owes_only_each_places_latest_round_with_cures(monkeypatch):
+    out = "\n".join([
+        "helstrom             2026-12-07  found  2 (regression 1); cures  3, seen 40, reopened 10; hold 80%, net +28: circling",
+        "helstrom             2026-12-11  found  2 (regression 0); cures 16, seen  1, reopened  2; hold 33%, net -3: build not proven",
+        "jal-veesa            2026-12-04  found  3 (regression 0); cures 19, seen  5, reopened  6; hold 45%, net -4: churning",
+        "jal-veesa            2026-12-10  found  1 (regression 0); cures  0, seen  2, reopened  0; hold -, net -1: churning",
+        "outpost-m6-m66       F001 cured 2 times and open again: next order MEASURE THE CAUSE FIRST"])
+    monkeypatch.setattr(T, "run", lambda argv, timeout=300: (0, out))
+    lines, owed, _ = T.duty_churn()
+    assert not any("helstrom" in o for o in owed)              # its latest round is not churning
+    assert any("jal-veesa" in o and "2026-12-04" in o for o in owed)   # the latest round with cures
+    assert any("F001 cured 2 times" in o for o in owed)

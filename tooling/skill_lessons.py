@@ -22,6 +22,9 @@ The reading, for the last hours and anything still open from before:
     accept); a first-time class counts as much as one seen before.
 A lesson lost or owed with no `owner` is unassigned: the tick gives it to the lane that owns the skill that hour.
 
+    python3 tooling/skill_lessons.py one-off fault:<place>:<id> --why "<why>"
+                                                          a fault no recipe could have prevented (a mod's own file, a
+                                                          walk check, a duplicate): no lesson owed; the why on the row
     python3 tooling/skill_lessons.py rename OLD NEW       a skill renamed or merged: OLD's references in the cure rows
                                                           (docs/red-lessons.jsonl) rewritten to NEW, the pair kept in
                                                           tooling/skill_renames.json so a commit naming OLD resolves
@@ -107,6 +110,20 @@ def skill_gone(skill: str, repo: Path = REPO) -> str:
     return m.group(1) if m and not (repo / m.group(1)).exists() else ""
 
 
+def one_off(card: str, why: str, places: Path | None = None) -> None:
+    """A fault row marked as needing no lesson, with the why read on the row."""
+    m = re.fullmatch(r"fault:([a-z0-9-]+):(F\d+)", card)
+    if not m or not why.strip():
+        raise SystemExit("skill_lessons: one-off fault:<place>:<id> --why \"<why>\"")
+    f = (places or PLACES) / m.group(1) / "walk-faults.jsonl"
+    rows = [json.loads(x) for x in f.read_text().splitlines() if x.strip()]
+    hit = [r for r in rows if r.get("id") == m.group(2)]
+    if not hit:
+        raise SystemExit(f"skill_lessons: no row {card}")
+    hit[0]["one_off"] = why.strip()
+    f.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+
+
 def rename(old: str, new: str, lessons: Path | None = None, table: Path | None = None, repo: Path = REPO) -> int:
     """OLD renamed or merged into NEW: the pair kept, and every cure row's reference to OLD rewritten."""
     if not (repo / ".claude" / "skills" / new / "SKILL.md").exists():
@@ -182,7 +199,7 @@ def reading(hours: float = 3.0, cls: dict | None = None, all_rows: list[dict] | 
 OWED_STATES = ("open", "reopened", "cured")
 
 
-def lessons_owed(cls: dict, all_rows: list[dict], cures: list[dict] | None = None) -> list[dict]:
+def lessons_owed(cls: dict, all_rows: list[dict], cures: list[dict] | None = None, changed=None) -> list[dict]:
     """Each fault row whose lesson has no owning skill yet, from the moment it has a row (no threshold of sightings:
     a first-time class is owed as much as one seen before), until its class names the skill that owns it or its
     cure's `Skill: none` was accepted at a tick."""
@@ -190,13 +207,22 @@ def lessons_owed(cls: dict, all_rows: list[dict], cures: list[dict] | None = Non
         p = REPO / "docs" / "red-lessons.jsonl"
         cures = [json.loads(x) for x in p.read_text().splitlines() if x.strip()] if p.exists() else []
     accepted = {c.get("card") for c in cures if c.get("kind") == "cure" and c.get("accepted")}
+    changed = changed or skill_changed_since
     out = []
     for r in all_rows:
         if r.get("state") not in OWED_STATES:
             continue
         card = f"fault:{r['place']}:{r.get('id')}"
         row = cls.get(r.get("class") or "") or {}
-        if row.get("skill") or card in accepted:
+        if card in accepted or r.get("one_off"):
+            continue
+        lo = r.get("lesson_owed") or {}
+        if lo:   # read and found silent or weak: owed by its lane until that skill changes after it was read
+            if not changed(lo["skill"], _ts(lo.get("at"))):
+                out.append({"row": card, "class": r.get("class") or "(no class)", "what": (r.get("what") or "")[:90],
+                            "owner": lo.get("owner"), "skill": lo["skill"], "rewrite": lo.get("rewrite", "")})
+            continue
+        if row.get("skill"):
             continue
         out.append({"row": card, "class": r.get("class") or "(no class)", "what": (r.get("what") or "")[:90],
                     "owner": row.get("owner")})
@@ -218,8 +244,9 @@ def text(d: dict) -> str:
     out += [f"  {u['class']}: {u['skill']}, {u['section']} (proved by: {u['walk'] or 'the next walk of it'})"
             + (f" FAILED at the walk ({u['failed'][:160]}): the recipe is rewritten" if u.get("failed") else "")
             for u in d["unproven"]]
-    out.append(f"lessons owed (a row whose class names no owning skill): {len(d.get('owed', []))}")
-    out += [f"  lesson owed: {o['row']} ({o['class']}: {o['what']}), owner skill not set"
+    out.append(f"lessons owed (a row whose class names no owning skill, or its skill read and found silent or weak): {len(d.get('owed', []))}")
+    out += [f"  lesson owed: {o['row']} ({o['class']}: {o['what']}), "
+            + (f"{o['skill']} to be rewritten: {o.get('rewrite', '')[:120]}" if o.get("skill") else "owner skill not set")
             + (f" [owner: {o['owner']}]" if o["owner"] else "") for o in d.get("owed", [])]
     out.append(f"lessons lost and unassigned: {len(d['lost_unassigned'])}"
                + (" - give each to the lane that owns its skill this hour" if d["lost_unassigned"] else ""))
@@ -296,7 +323,8 @@ def routes(skills: Path | None = None) -> list[str]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", choices=("report", "gate", "classes", "routes", "rename"))
+    ap.add_argument("verb", choices=("report", "gate", "classes", "routes", "rename", "one-off"))
+    ap.add_argument("--why", default="")
     ap.add_argument("base", nargs="?")
     ap.add_argument("new", nargs="?")
     ap.add_argument("--hours", type=float, default=3.0)
@@ -305,6 +333,10 @@ def main(argv=None) -> int:
     if a.verb == "classes":
         for c, r in sorted(classes().items()):
             print(f"{c}: {r.get('skill') or 'none'} ({r.get('verdict', '')[:80]})")
+        return 0
+    if a.verb == "one-off":
+        one_off(a.base or "", a.why)
+        print(f"{a.base}: no lesson owed ({a.why})")
         return 0
     if a.verb == "rename":
         if not a.base or not a.new:

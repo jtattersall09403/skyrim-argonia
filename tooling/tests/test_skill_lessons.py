@@ -111,3 +111,21 @@ def test_a_renamed_skill_is_followed_and_its_old_references_rewritten(tmp_path):
     assert ".claude/skills/place-npcs/SKILL.md" in les.read_text()
     t = S.renames(table)
     assert S.renamed(".claude/skills/place-routines/SKILL.md - x", t) == ".claude/skills/place-npcs/SKILL.md - x"
+
+
+def test_a_one_off_owes_no_lesson(tmp_path):
+    (tmp_path / "helstrom").mkdir()
+    (tmp_path / "helstrom/walk-faults.jsonl").write_text('{"id": "F140", "state": "open", "what": "x"}\n')
+    S.one_off("fault:helstrom:F140", "the mod's own mesh, nothing of ours", tmp_path)
+    rows = S.rows(tmp_path)
+    assert rows[0]["one_off"] and S.lessons_owed({}, rows, cures=[]) == []
+
+
+def test_a_row_read_and_found_weak_is_owed_by_its_lane_until_its_skill_changes():
+    r = _row("tribal-camp-m2-m68", "F023", "fire or light wrong", 1)
+    r["lesson_owed"] = {"skill": "place-light", "owner": "Helstrom agent", "at": "2026-12-11T09:00:00Z",
+                        "rewrite": "a spot the player acts at is lit at dusk"}
+    cls = {"fire or light wrong": {"class": "fire or light wrong", "skill": "place-light"}}
+    got = S.lessons_owed(cls, [r], cures=[], changed=lambda s, t: False)
+    assert got and got[0]["owner"] == "Helstrom agent" and got[0]["skill"] == "place-light"
+    assert S.lessons_owed(cls, [r], cures=[], changed=lambda s, t: True) == []
