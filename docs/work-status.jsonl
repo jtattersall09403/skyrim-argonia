@@ -424,3 +424,4 @@
 {"item": "ask:owing-table-and-numbers:landed", "state": "done", "evidence": "1d31ee3eb: Owing lines never 'on the reed'; Tsiraxi's hearing line said in full; no fact dropped to fit eight responses; the owner'", "at": "2026-12-11T18:54:44Z"}
 {"item": "ask:walk-film-narration:landed", "state": "done", "evidence": "fb7385c06: Showcase film: eye-check of the planned cut, fit verdict in film.json, menus named by the hand plugin, menu pointer park", "at": "2026-12-11T19:18:24Z"}
 {"item": "ask:spike-ox-renamed:seen", "state": "done", "evidence": "owner, chat, 2026-12-11: 'no need to walk this'", "at": "2026-12-11T19:59:50Z"}
+{"item": "ask:spike-ox-renamed:landed", "state": "done", "evidence": "77745b86c: Face bake keeps only people: actors whose race lacks FaceGen Head are left out; the shared test makes the bake's copy dr", "at": "2026-12-11T20:22:37Z"}
