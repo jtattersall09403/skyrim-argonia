@@ -271,8 +271,12 @@ hand.
   place a marker, the counter or the station the trade works at (an enchanter, a lab, a forge) with a small radius
   (a counter lean marker of their own behind the counter, facing the room a buyer comes in from: the draft check
   fails a keeper's marker with a solid within a body's length in front of it at chest height),
-  on the floor a buyer walks to from the door, the station with it (`python -m tools.places reach <place> --from
-  <door> --to <spot>`: no squeeze; a carried cave's rock is read by reach, never by eye), Unlock On Arrival set (and Unlock doors at
+  on the floor a buyer walks to from the door, the station with it. A marker the keeper stands on lies on the
+  room's walking mesh, never in a bench, a table or a wall: the game stands a person whose mark is off the mesh on
+  the nearest mesh instead, wherever that is, behind a partition as readily as beside the counter. Read the spot
+  with `python -m tools.places reach <place> --from <the door's arrival> --to <spot> --space <room>`: yes with no
+  strip under a body (a carried cave's rock is read by reach, never by eye). The services check fails a work stop
+  more than a body's width off the mesh and one no body-wide way reaches from a door's arrival. Unlock On Arrival set (and Unlock doors at
   package start, as the Markarth general store's). The keeper may sleep in the shop (Belethor) or come in from home
   (Arcadia, Angeline); breakfast before opening, dinner after closing. The door opens when the keeper arrives and
   locks again when the last one on the Lock List leaves or goes to bed.

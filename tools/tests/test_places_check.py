@@ -1149,3 +1149,37 @@ def test_a_trainer_s_class_teaches_the_skill_of_its_line():
     assert barter_line_problems(dump, [smith]) == []
     dump["classes"][0]["teaches"] = "Alchemy"
     assert "class teaches Alchemy" in barter_line_problems(dump, [smith])[0]
+
+
+def _room_nav(width):
+    """A room's mesh: a floor west of x 0, a strip `width` wide and 64 long, a floor east of x 64 (reach's strip)."""
+    h = width / 2
+    n = object.__new__(C.Nav)
+    n.fk, n.space, n.cell = k(0x900), "ANP_Shop", None
+    n.verts = np.array([[-200, -200, 0], [0, -h, 0], [0, h, 0], [-200, 200, 0],
+                        [64, -h, 0], [64, h, 0], [264, -200, 0], [264, 200, 0]], float)
+    n.tri = np.array([[0, 1, 2], [0, 2, 3], [1, 4, 5], [1, 5, 2], [4, 6, 7], [4, 7, 5]])
+    n.edge = np.array([[-1, 3, 1], [0, -1, -1], [-1, 3, 5], [2, -1, 0], [-1, 5, -1], [4, -1, 2]])
+    n.flags, n.links, n.doors = np.zeros(6, int), [], []
+    return n
+
+
+def _shop_ctx(width, stop, notes=()):
+    npc = {"fk": k(0x901), "name": "Ishaxa", "factions": [C.BARTER_TALK], "packages": [k(0x902)]}
+    dump = {"refs": [{"fk": k(0x903), "space": "ANP_Shop", "pos": list(stop), "base_type": "STAT"}],
+            "packages": [{"fk": k(0x902), "edid": "ANP_x_work1", "location": k(0x903)}]}
+    plan = {"refs": [{"door": {"to_space": "Shop", "to_pos": [-150.0, 0.0, 0.0]}}], "notes": list(notes)}
+    return {"dump": dump, "navs": {k(0x900): _room_nav(width)}, "plan": plan}, [npc]
+
+
+def test_a_traders_work_stop_off_the_mesh_or_behind_a_squeeze_fails():
+    # F108: a mark 72 units off the mesh (the game stands her on the nearest mesh instead), and one behind a 14 strip
+    ctx, npcs = _shop_ctx(64, (150, 280, 0))
+    assert any("off the walking mesh" in b for b in C.work_stop_problems(ctx, npcs))
+    ctx, npcs = _shop_ctx(14, (150, 0, 0))
+    assert any("no way a body wide" in b for b in C.work_stop_problems(ctx, npcs))
+    ctx, npcs = _shop_ctx(64, (150, 0, 0))
+    assert C.work_stop_problems(ctx, npcs) == []
+    # a mesh the build generated stands back from the solids: its 14 strip is 46 on the floor, a body passes
+    ctx, npcs = _shop_ctx(14, (150, 0, 0), ["interior Shop: the source has no navmesh over the kept room; generated (6 triangles)"])
+    assert C.work_stop_problems(ctx, npcs) == []

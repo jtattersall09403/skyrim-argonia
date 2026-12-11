@@ -1778,6 +1778,80 @@ def barter_line_problems(dump: dict, npcs: list[dict]) -> list[str]:
     return bad
 
 
+WORK_STOP_FAR = 512.0   # how far round an off-mesh work stop the mesh the game stands the person on is looked for
+
+
+def work_stop_problems(ctx, npcs: list[dict]) -> list[str]:
+    """A service-giver at work stands where a buyer comes to them. Each work package's stop of a person in our barter
+    or trainer faction: a marker stop (a person stands on the point itself) lies within a body's width
+    (2 x reach.ACTOR_RADIUS) of the walking mesh in plan at its own level, for the game stands a person whose point is
+    off the mesh on the nearest mesh instead, wherever that is (Ishaxa, F108: a mark 72 units off the mesh in her
+    bench, stood on in the game 107 units away behind a strip); a furniture stop is entered from the mesh beside it
+    (the stop lookup, STOP_PLAN_TOL). In a room, a body-wide way runs on the built mesh from a door's arrival into the
+    room to that triangle (reach.solve with fit; on a mesh the build generated, the body less the mesh's own
+    erosion), so the buyer can walk up to them and talk."""
+    from tools.places import reach as R
+    dump, navs = ctx["dump"], ctx["navs"]
+    refs = {r["fk"]: r for r in dump["refs"]}
+    pk = {p["fk"]: p for p in dump["packages"]}
+    idx = nav_index(ctx)
+    spaces = {n.space for n in navs.values()}
+    arrivals: dict = defaultdict(list)   # {mesh space: [arrival point]}
+    for r in (ctx.get("plan") or {}).get("refs") or []:
+        d = r.get("door")
+        if isinstance(d, dict) and d.get("to_space") and d.get("to_pos"):
+            arrivals[R.mesh_space(d["to_space"], spaces)].append(list(d["to_pos"][:3]))
+    # a room whose mesh the build generated (its notes say so) stands OBJECT_AGENT_RADIUS back from every solid, so a
+    # strip of it is that much wider on each side on the floor; a carried source mesh runs to the solids
+    from tools.navmesh.params import OBJECT_AGENT_RADIUS
+    made = {R.mesh_space(m.group(1), spaces) for m in (re.match(r"interior (\S+): .*; generated \(", x)
+                                                         for x in (ctx.get("plan") or {}).get("notes") or []) if m}
+    bad = []
+    for n in npcs:
+        if BARTER_TALK not in n.get("factions", []) and TRAIN_TALK not in n.get("factions", []):
+            continue
+        for k in n.get("packages") or []:
+            p = pk.get(k)
+            if not p or "_work" not in (p.get("edid") or "") or p.get("location") not in refs:
+                continue
+            at = refs[p["location"]]
+            space, pos = at["space"], at["pos"]
+            tol = STOP_PLAN_TOL if at.get("base_type") == "FURN" else 2 * R.ACTOR_RADIUS
+            hit, best = None, math.inf
+            for nv in idx.around(space, pos, tol):
+                t, sc = nv.near(pos, tol, STOP_LEVEL)
+                if t >= 0 and sc < best:
+                    hit, best = (nv.fk, t), sc
+            who = f"{n.get('name') or n['fk']}: {p['edid']} stop {[round(v) for v in pos[:3]]} in {space}"
+            if hit is None:
+                near = min(((nv.near(pos, WORK_STOP_FAR, STOP_Z_TOL), nv) for nv in idx.around(space, pos, WORK_STOP_FAR)),
+                           key=lambda x: x[0][1], default=((-1, math.inf), None))
+                (t, sc), nv = near
+                where = ""
+                if t >= 0:
+                    v = np.asarray(nv.verts, float).reshape(-1, 3)[np.asarray(nv.tri[t], int)].mean(axis=0)
+                    where = (f"; the game stands them on the mesh instead, the nearest of it {round(sc)} units off, by "
+                             f"{[round(float(x)) for x in v[:2]]}")
+                bad.append(f"{who} is off the walking mesh (more than {tol:g} units from it){where}: "
+                           f"set the stop on the floor where a buyer reaches them")
+                continue
+            if space == "exterior" or not arrivals.get(space):
+                continue
+            room = {kk: nv for kk, nv in navs.items() if nv.space == space}
+            ok = False
+            for a in arrivals[space]:
+                ta = idx.at(space, a)
+                fit = max(R.ACTOR_RADIUS - OBJECT_AGENT_RADIUS, 0.0) if space in made else R.ACTOR_RADIUS
+                if ta and R.solve(room, {}, ta, hit, a, pos, fit=fit)["yes"]:
+                    ok = True
+                    break
+            if not ok:
+                bad.append(f"{who}: no way a body wide ({2 * R.ACTOR_RADIUS:g} units) runs on the room's walking mesh from "
+                           f"its door's arrival to the stop (python -m tools.places reach to see the strip): a buyer "
+                           f"cannot walk up to them")
+    return bad
+
+
 def check_services(ctx) -> list[str]:
     bad = service_rows(ctx)
     m = mine(ctx)
@@ -1786,6 +1860,7 @@ def check_services(ctx) -> list[str]:
     placed_npcs = {a["base"] for a in m["actors"].values()}
     npcs = [n for n in m["npcs"].values() if n["fk"] in placed_npcs]
     bad += vendor_day_problems(ctx["dump"], npcs) + market_owner_problems(ctx["dump"]) + barter_line_problems(ctx["dump"], npcs)
+    bad += work_stop_problems(ctx, npcs)
     for g in ctx["gives"]:
         k = g["give_kind_id"]
         if k in NOT_A_PLACE_SERVICE:
