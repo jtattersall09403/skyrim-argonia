@@ -419,3 +419,4 @@
 {"item": "ask:owing-table-and-numbers", "state": "start", "by": "dialogue agent (successor)", "evidence": "dialogue agent (successor)", "at": "2026-12-11T17:23:14Z"}
 {"item": "ask:owing-table-and-numbers:landed", "state": "done", "evidence": "1275851f4", "at": "2026-12-11T17:41:19Z"}
 {"item": "ask:owing-table-and-numbers:landed", "state": "done", "evidence": "28ff56068: The Owing said as a sentence: the sentence table (labour \u00a77), every Owing line rewritten in the speaker's own words, the", "at": "2026-12-11T17:36:14Z"}
+{"item": "ask:owing-table-and-numbers:landed", "state": "done", "evidence": "8a3dd8ddc: Owing lines say the work itself; one misdeed told once; no rule on a number's reuse (owner, chat, 2026-12-11)", "at": "2026-12-11T18:04:48Z"}
