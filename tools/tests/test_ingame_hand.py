@@ -303,3 +303,19 @@ def test_stand_refuses_two_stands_or_a_list(tmp_path):
         r = call(tmp_path, run, "stand", "s", "--at", at, "--face", face)
         assert r.returncode == 2 and "refused" in r.stderr
     assert "desktop" not in log.read_text()
+
+
+def test_a_filmed_move_that_leaves_a_menu_open_parks_its_pointer(tmp_path):
+    """showcase-20261211b: the game's own menu pointer stood over talk and wares in 20 of 70 frames (the recorder
+    never draws the Windows cursor): a filmed move whose still shows a menu open pushes it into the corner."""
+    st = tmp_path / "st"
+    (st / "walkfilm" / "w1").mkdir(parents=True)
+    (st / "walkfilm" / "current").write_text("w1")
+    for menu, parks in ((True, True), (False, False)):
+        run, log = fake_run(tmp_path, answer={"state": {**GOOD, "menu": menu}, "wait": "settled"})
+        log.write_text("")
+        env = dict(os.environ, HAND_RUN=str(run), HAND_DIR=str(tmp_path / "shots"), HAND_PY=sys.executable,
+                   ARGONIA_STILLS=str(st))
+        r = subprocess.run(["bash", str(HAND), "talk", "-Keys", "E"], env=env, capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+        assert ("-Mouse 'park'" in log.read_text()) is parks

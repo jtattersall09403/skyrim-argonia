@@ -10,6 +10,8 @@
 #                                        'menu,x,y' clicks pixel x,y of an open menu (the journal, the settings pages):
 #                                        a menu's cursor moves only by the mouse's own movement, so it is pushed to the
 #                                        top-left corner and moved from there by x,y
+#                                        'park' pushes a menu's cursor into the bottom-right corner, off what the
+#                                        menu shows (a filmed walk parks it after every move that leaves a menu open)
 #                                        'wheel,10' scrolls 10 notches in (first person), 'wheel,-10' out
 #   hand.ps1 -Type 'Check'               type text (a name box)
 #   hand.ps1 -Cmd 'pos=x,y,z|drop=1|angle=ax,az|view=first' -Wait   (with -Console 'coc <cell>' first: into that room, then the stand)
@@ -119,6 +121,7 @@ elseif ($Mouse -like 'menu,*') {
   $x = [int]$p[1]; $y = [int]$p[2]
   while ($x -gt 0 -or $y -gt 0) { $mx = [math]::Min($x, 40); $my = [math]::Min($y, 40); [Hand]::Move($mx, $my); $x -= $mx; $y -= $my; Start-Sleep -Milliseconds 5 }
   Start-Sleep -Milliseconds 150; [Hand]::Click() }
+elseif ($Mouse -eq 'park') { for ($i = 0; $i -lt 60; $i++) { [Hand]::Move(100, 100); Start-Sleep -Milliseconds 5 } }
 elseif ($Mouse -like 'wheel,*') { $n = [int]($Mouse -split ',')[1]; for ($i = 0; $i -lt [math]::Abs($n); $i++) { [Hand]::Wheel([math]::Sign($n) * 120); Start-Sleep -Milliseconds 40 } }
 elseif ($Mouse) { $dx, $dy = $Mouse -split ','; for ($i = 0; $i -lt 10; $i++) { [Hand]::Move([int]$dx / 10, [int]$dy / 10); Start-Sleep -Milliseconds 15 } }
 $waited = 'no'

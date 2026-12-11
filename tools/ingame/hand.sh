@@ -43,6 +43,8 @@ if [ "${1:-}" = stand ]; then
   exit 0
 fi
 [ "${1:-}" = door ] && [ $# -ge 3 ] && { [ "$2" = --by-play ] || [ "${2#-}" = "$2" ]; } && { shift; exec "$(dirname "$0")/door.sh" "$@"; }   # hand.sh door: a door used as a player does
+# a still whose state shows a game menu open and the console closed
+park_needed() { grep -q '"menu": true' "$1" 2>/dev/null && ! grep -q '"console": true' "$1" 2>/dev/null; }
 here=$(cd "$(dirname "$0")/../.." && pwd); run="${HAND_RUN:-$here/infra/gpu-box/run.sh}"
 label=$1; shift
 # a walk being filmed (tools/ingame/walkfilm.py) gets this move in its log, so the cut keeps it
@@ -105,5 +107,10 @@ if [ -z "${HAND_HEAD_RETRY:-}" ] && grep -q "camera sits inside the player's own
   # the first-person step's own stills never call it again (2026-12-10 22:19: with the game down it nested itself five
   # deep for 13 minutes): it runs with the retry already spent
   HAND_HEAD_RETRY=1 "$0" first >&2 && exec env HAND_HEAD_RETRY=1 "$0" "$label-again"
+fi
+# a filmed walk with a game menu left open (talk, trade, a book): the menu's own pointer is pushed into the corner, so
+# the film never shows it over what the menu says (the recorder never draws the Windows cursor: ddagrab draw_mouse=0)
+if [ -s "$wf/current" ] && [ "${label%-park}" = "$label" ] && park_needed "$dir/$n-$label.json"; then
+  "$0" "$label-park" -Mouse park >/dev/null 2>&1 || echo "hand.sh: the menu pointer could not be parked" >&2
 fi
 echo "$dir/$n-$label.jpg"

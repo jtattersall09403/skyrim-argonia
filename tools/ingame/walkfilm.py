@@ -269,7 +269,8 @@ def shots(events: list[dict], t0: float, duration: float) -> list[dict]:
         if b - a < 0.5:
             continue
         out.append({"a": round(a, 3), "b": round(b, 3), "caption": e["text"], "check": f"{n}" + (f" {check}" if check else ""),
-                    **({"menu": True} if e.get("menu") else {}), **({"look": True} if e.get("look") else {})})
+                    **({"menu": True} if e.get("menu") else {}), **({"look": True} if e.get("look") else {}),
+                    **({"shows": e["shows"]} if e.get("shows") else {})})
         end = b
     return out
 
@@ -620,20 +621,149 @@ def showcase_parts(film: Path, out: Path, part_mib: float = SHOW_PART_MIB) -> di
             "codecs": codecs}
 
 
+FRAMECHECK_EVERY = 2.0   # seconds of kept footage between frames the eye-check reads (the recut of showcase-20261211b)
+FRAMECHECK_GRID = (4, 6)
+
+
+def frame_samples(sh: list[dict], every: float = FRAMECHECK_EVERY) -> list[dict]:
+    """A frame every `every` seconds of each kept shot, numbered, with its time in the recording: what the eye-check
+    reads. No image measure tells a lens pressed on a wall or a body from a close, dark or busy view (on the 70 frames
+    of showcase-20261211b the best of edge, flat-colour, block-spread and sharpness measures was right on 71 %, the
+    base rate 69 %), so an inspector's eye decides and the cut drops what it marks."""
+    out = []
+    for i, s in enumerate(sh):
+        t = s["a"]
+        while t < s["b"]:
+            out.append({"id": len(out), "shot": i, "t": round(t, 2)})
+            t += every
+    return out
+
+
+def drop_marked(sh: list[dict], samples: list[dict], bad: set[int]) -> tuple[list[dict], list[str]]:
+    """The shots without the spans round each frame the eye-check marked (to halfway to its neighbours); a piece left
+    under 1.5 s goes. A caption whose every piece went is folded into the next caption kept, so the story still
+    follows; the captions folded are returned."""
+    by: dict = {}
+    for x in samples:
+        by.setdefault(x["shot"], []).append(x)
+    out, folded, carry = [], [], ""
+    for i, s in enumerate(sh):
+        xs = by.get(i, [])
+        pieces, cur = [], None
+        for j, x in enumerate(xs):
+            a = s["a"] if j == 0 else (xs[j - 1]["t"] + x["t"]) / 2
+            b = s["b"] if j == len(xs) - 1 else (x["t"] + xs[j + 1]["t"]) / 2
+            if x["id"] in bad:
+                pieces, cur = pieces + ([cur] if cur else []), None
+            else:
+                cur = [cur[0], b] if cur else [a, b]
+        pieces += [cur] if cur else []
+        cut_into = any(x["id"] in bad for x in xs)
+        pieces = [q for q in pieces if q[1] - q[0] >= (1.5 if cut_into else 0.5)]
+        cap = s["caption"]
+        if not pieces:
+            if cap and not any(o["caption"] == cap or (cap in (o["caption"] or "")) for o in out[-3:]) and cap not in carry:
+                carry, folded = (carry + " " + cap).strip(), folded + [cap]
+            continue
+        if carry and cap and carry not in cap:
+            cap = carry + " " + cap
+        carry = ""
+        out += [{**s, "a": round(a, 3), "b": round(b, 3), "caption": cap} for a, b in pieces]
+    return out, folded
+
+
+def framecheck_sheets(walk: str, sh: list[dict], out: Path | None = None) -> list[Path]:
+    """The eye-check's numbered contact sheets of a showcase's planned cut (24 frames a sheet) and samples.json."""
+    from PIL import Image, ImageDraw
+    out = out or FILMS / walk / "framecheck"
+    out.mkdir(parents=True, exist_ok=True)
+    samples = frame_samples(sh)
+    (out / "samples.json").write_text(json.dumps(samples))
+    raw = FILMS / walk / "raw.mkv"
+    cols, rows = FRAMECHECK_GRID
+    sheets_made = []
+    for p in range(0, len(samples), cols * rows):
+        sheet = Image.new("RGB", (480 * cols, 270 * rows))
+        for k, x in enumerate(samples[p:p + cols * rows]):
+            f = out / f"{x['id']:04d}.jpg"
+            if not f.exists():
+                subprocess.run(["ffmpeg", "-v", "error", "-ss", str(x["t"]), "-i", str(raw), "-frames:v", "1", "-vf",
+                                "scale=480:270", "-y", str(f)], check=True)
+            im = Image.open(f)
+            d = ImageDraw.Draw(im)
+            d.rectangle((0, 0, 56, 20), fill=(0, 0, 0))
+            d.text((4, 4), f"{x['id']:04d}", fill=(255, 255, 0))
+            sheet.paste(im, ((k % cols) * 480, (k // cols) * 270))
+        sheets_made.append(out / f"sheet-{p // (cols * rows):02d}.jpg")
+        sheet.save(sheets_made[-1], quality=78)
+    return sheets_made
+
+
+def read_marks(d: Path) -> tuple[list[dict], set[int]] | None:
+    """The eye-check's samples and the numbers it marked (framecheck/bad.txt: '<number> <why>' a line), or None when
+    no eye-check was done."""
+    if not (d / "samples.json").exists() or not (d / "bad.txt").exists():
+        return None
+    bad = {int(ln.split()[0]) for ln in (d / "bad.txt").read_text().splitlines() if ln.strip()[:1].isdigit()}
+    return json.loads((d / "samples.json").read_text()), bad
+
+
+def menu_named(events: list[dict], shot: dict, t0: float, state_of=None) -> set[str] | None:
+    """The game menus the stills of a shot's moves show open (the hand plugin's `menus`)."""
+    state_of = state_of or (lambda e: sidecar_state(str(e.get("label", "")), e["t"]))
+    got: set[str] = set()
+    read = False
+    for e in events:
+        if e.get("kind") == "move" and shot["a"] <= e["t"] - t0 <= shot["b"]:
+            st = state_of(e) or {}
+            read = read or "menus" in st
+            got |= set(st.get("menus") or [])
+    return got if read else None   # no still reports menus (a hand plugin built before it did): the walker's eye
+
+
+SHOWS = {"barter": "BarterMenu", "training": "Training Menu", "talk": "Dialogue Menu", "book": "Book Menu",
+         "container": "ContainerMenu"}
+
+
+def film_verdict(sh: list[dict], report: list[dict], marks, events: list[dict], t0: float, state_of=None) -> dict:
+    """Whether a showcase is fit to show, and why not: no eye-check read, a shot failing its report, a shot said to
+    show a menu (`note --shows barter`) whose stills show another."""
+    why = []
+    if marks is None:
+        why.append("no eye-check: run `walkfilm framecheck <walk>`, have an inspector mark framecheck/bad.txt, cut again")
+    why += [f"shot {r['shot']}: {r['fail']}" for r in report if r["fail"]]
+    for n, s in enumerate(sh, 1):
+        want = SHOWS.get(s.get("shows") or "")
+        if want:
+            seen = menu_named(events, s, t0, state_of)
+            if seen is not None and want not in seen:
+                why.append(f"shot {n} says it shows {s['shows']} and its stills show {sorted(seen) or 'no menu'}: retake it")
+    return {"fit": not why, "unfit": why}
+
+
 def is_showcase(events: list[dict]) -> bool:
     return any(e.get("kind") == "start" and e.get("showcase") for e in events)
 
 
-def cut_showcase(walk: str, events: list[dict]) -> Path:
+def cut_showcase(walk: str, events: list[dict], plan_only: bool = False):
     """The showcase film: every shot the walker's moves and notes keep, nothing cut to fit; film.mp4 whole beside the
     recording (the file to send the owner), and its parts for the page under showcase/."""
     d = FILMS / walk
     t0 = next(e["t_video"] for e in reversed(events) if e.get("kind") == "start" and "t_video" in e)
     raw = d / "raw.mkv"
     sh0 = shots(events, t0, probe_secs(raw))
-    sh = cut_shots(events, t0, sh0, freezes(raw))
+    still = freezes(raw)
+    sh = cut_shots(events, t0, sh0, still)
     if not sh:
         raise SystemExit("walkfilm: nothing logged to cut")
+    if plan_only:
+        return framecheck_sheets(walk, sh)
+    marks = read_marks(d / "framecheck")
+    folded: list[str] = []
+    planned = len(sh)
+    if marks:
+        sh, folded = drop_marked(sh, *marks)
+    report = shot_report(sh, still)
     out, part = d / "film.mp4", d / "film.part.mp4"
     render_showcase(raw, sh, part)
     probe_secs(part)
@@ -641,8 +771,15 @@ def cut_showcase(walk: str, events: list[dict]) -> Path:
     man = {"walk": walk, "made": time.strftime("%Y-%m-%d %H:%M", time.gmtime(log_path(walk).stat().st_mtime)),
            "whole": str(out), "sound": has_audio(out), "shots": len(sh),
            **showcase_parts(out, FILMS / "showcase" / walk)}
+    kept = sum(s["b"] - s["a"] for s in sh)
+    moving = kept - sum(max(0.0, min(s["b"], fb) - max(s["a"], fa)) for s in sh for fa, fb in still)
+    man.update({"kept_s": round(kept, 1), "moving_s": round(moving, 1),
+                "pieces_planned": planned, "framecheck_marked": len(marks[1]) if marks else None,
+                "captions_folded": folded, **film_verdict(sh, report, marks, events, t0)})
     (FILMS / "showcase" / walk / "film.json").write_text(json.dumps(man, indent=1))
     (FILMS / "showcase" / "latest").write_text(walk)
+    for w_ in man["unfit"]:
+        print(f"NOT FIT: {w_}")
     print(f"{out} {man['mib']} MiB, {man['secs']} s, {len(sh)} shots, 1080p {SHOW_FPS} fps; the page's copy in "
           f"{len(man['parts'])} parts under {FILMS / 'showcase' / walk}")
     return out
@@ -1493,6 +1630,7 @@ def main(argv=None) -> int:
     nt = sub.add_parser("note")
     nt.add_argument("text")
     nt.add_argument("--menu", action="store_true", help="the shot keeps the menus it opens (a conversation, a trade)")
+    nt.add_argument("--shows", choices=sorted(SHOWS), help="the shot shows this menu: the cut checks its stills do")
     nt.add_argument("--look", action="store_true", help="a still view on the thing under check: held LOOK_HOLD s past reading")
     sub.add_parser("move").add_argument("label")       # hand.sh's own log line
     sub.add_parser("stop")
@@ -1511,6 +1649,7 @@ def main(argv=None) -> int:
     c.add_argument("--target-mib", type=float, default=TARGET_MIB)
     c.add_argument("--publish", action="store_true", help="a session: copy its films into the page's folder after")
     c.add_argument("--only", nargs="*", help="a session: cut these subjects alone (tribal-camp-m2-m68 quest-mn04)")
+    sub.add_parser("framecheck", help="a showcase's planned cut as numbered sheets for the eye-check").add_argument("walk")
     sh = sub.add_parser("sheets", help="a film's contact sheets (a frame every 4 s, nine a sheet) for an inspector")
     sh.add_argument("film")
     sub.add_parser("inspected", help="a cut session's films read by the inspectors: its raw recordings deleted").add_argument("walk")
@@ -1597,6 +1736,7 @@ def main(argv=None) -> int:
                 return 0
             raise SystemExit("walkfilm: no walk is recording")
         append(w, {"kind": "note", "text": a.text.strip(), **({"menu": True} if getattr(a, "menu", False) else {}),
+                   **({"shows": a.shows, "menu": True} if getattr(a, "shows", None) else {}),
                    **({"look": True} if getattr(a, "look", False) else {})}
                if a.cmd == "note" else {"kind": "move", "label": a.label})
     elif a.cmd == "cut-out":
@@ -1663,6 +1803,12 @@ def main(argv=None) -> int:
         for place, e in sorted(load_index().items()):
             print(f"{place}: {e['walk']}{' (%d parts)' % len(parts_of(e)) if len(parts_of(e)) > 1 else ''} {e['made']} {e['secs']} s {e['shots']} shots {e['mib']} MiB"
                   f"{'' if e.get('sound') else ' silent'}")
+    elif a.cmd == "framecheck":
+        evs = walk_logs(a.walk)
+        for p in cut_showcase(a.walk, evs, plan_only=True):
+            print(p)
+        print(f"mark each number whose lens is on a wall, a body or the ground, one '<number> <why>' a line, in "
+              f"{FILMS / a.walk / 'framecheck' / 'bad.txt'}; then `walkfilm cut {a.walk}`")
     elif a.cmd == "sheets":
         for x in sheets(Path(a.film)):
             print(x["sheet"], f"{x['times_s'][0]}-{x['times_s'][-1]} s")

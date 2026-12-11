@@ -149,8 +149,16 @@ viewer who knows nothing of the project:
   gives each shot's place, hour and weather (set by console inside a cut-out), what is played in it (a conversation
   whole, a trade with its wares on screen, walking, sneaking, a fight), and each caption sits beside the line of the
   place record or quest it comes from; a still view on the thing under check is captioned with `--look`. A wrongly hung
-  sign or a known fault is never framed. An `inspector` with no brief reads the cut, and the walker recuts by its
-  list.
+  sign or a known fault is never framed. Menus stay in the film; a shot that shows one is captioned with
+  `note --shows barter|training|talk|book|container`, and the cut checks the stills of its moves show that menu (the
+  hand plugin's `menus` once its build reports them; until then the walker reads the menu on its still): a training window captioned as buying is retaken. A filmed move that leaves a menu open has
+  its pointer pushed into the corner by `hand.sh` itself. Before the film is cut, `walkfilm framecheck <walk>` puts
+  the planned cut on numbered sheets (a frame every 2 s); an `inspector` with no brief marks each frame whose lens is
+  on a wall, a body or the ground into `framecheck/bad.txt`, and `walkfilm cut <walk>` drops those spans, folds a
+  caption left with no footage into the next, and writes into `film.json` the seconds kept and moving, the pieces
+  planned and the frames marked, and `fit` with every reason it is not (no eye-check read, a shot failing its report,
+  a menu not shown). A film is shown to the owner only when `fit` is true; an inspector reading the cut a frame every
+  8 s is the last look.
 
 The talk cards leave out every person who is always hostile: they need no dialogue and no check. One hostile by
 default who turns friendly on joining a faction is talked to in the friendly state only, joined first.
