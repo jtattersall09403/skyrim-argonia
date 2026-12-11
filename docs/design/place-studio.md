@@ -382,7 +382,7 @@ edits; the renames are committed by path as one commit.
 ## Stock: people, goods and what a place holds
 
 Building a place includes what is in it (nw-03, Stocking). Nothing is random and nothing is levelled (decision 0035).
-Set dressing (food, crockery, cheap clutter, furniture) stays as the source has it. Everything significant is
+A carried room's set dressing (food, crockery, cheap clutter, furniture) is kept where it fits our place; dressing that does not fit the setting goes, and what is on show at a trader's stand is that trader's own goods (owner, 2026-12-11). Everything significant is
 authored, each thing with its reason; what the source held of that kind is taken out. The order of work on a place
 is the one the map `place-system` states: research (`place-research`), the draft (`place-plan` to `place-look`), who
 each person is (`place-people`), what the place holds (`place-stock`), build and check (`place-check`), the owner's

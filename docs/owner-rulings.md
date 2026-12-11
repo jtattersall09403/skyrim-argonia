@@ -555,7 +555,7 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   notes for the agent in the studio, about the place or about selected things; the Atlas opens inside the studio from
   the built page, its place map being the studio's own code copied in each time the Atlas is rebuilt (2026-11-29).
 - 2026-11-10 (in session, later): stocking is part of nw-03 (building Helstrom "in its entirety"), as its own
-  skill `place-stock`. Set dressing stays as the source has it; anything more significant is authored on purpose
+  skill `place-stock`. Set dressing is kept where it fits our place, and what does not fit goes (owner, 2026-12-11: "Just because something comes with the source doesn't mean we have to keep it"); a trader's wares on show are their own goods; anything more significant is authored on purpose
   from who owns it, what and where the container is, and the place's record; no random loot, nothing levelled.
   Value, level and strength are derived on one fixed scale (danger of the ground, the place's facts, the owner,
   security, effort, provenance; cities are safe ground with costly things hard to steal). Every promise of the
