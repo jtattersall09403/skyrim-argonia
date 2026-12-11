@@ -241,6 +241,7 @@ def hand_holds(p: dict, t: dict) -> bool:
 def faults(ext: list[dict], bases: dict, none=()) -> list[str]:
     """A living Hist without its sap pool (unless place.json `sap.none` lists it), and a stage pool whose Hist is
     gone."""
+    ext = [r for r in ext if not r.get("removed") and r.get("base")]   # a removed row (the editor's {id, src, removed})
     pools = [r for r in ext if r.get("base") in POOLS]
     hists = [t for t in ext if living(bases.get(t["base"]))]
     skip = {n.get("on") if isinstance(n, dict) else n for n in none or ()}

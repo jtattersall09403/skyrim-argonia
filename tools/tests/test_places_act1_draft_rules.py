@@ -228,3 +228,9 @@ def test_a_door_and_its_own_frame_stand_in_each_other_by_design():
     assert C.overlap_pairs([door, wall]) == []
     assert C.overlap_pairs([door, {**wall, "pos": [0.0, 0.0, 0.0]}])     # a door in a house's middle still faults
     assert C.overlap_pairs([crate, pillar])
+
+
+def test_the_sap_check_reads_past_a_removed_row():
+    """2026-12-11: the editor's removed row ({id, src, removed}) has no base, and the sap check died on it."""
+    from tools.places.draft import sap
+    assert sap.faults([{"id": "p.X", "src": "M.esp:000001", "removed": True}], {}) == []
