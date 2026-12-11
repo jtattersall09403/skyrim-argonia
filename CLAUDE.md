@@ -17,7 +17,7 @@ collection xyf1u3 + FreeClimb, with our storyline, quests and factions built in 
 - Read the owner inbox (`tooling/owner_inbox.py --unread`) and his items (`--items`); an owner reply is split into items and acknowledged on its issue before anything else.
 - Read [skill-fixes](docs/skill-fixes.md): lessons owed to the skills once the owner verifies a fix.
 - Read the owner's studio notes (`python -m tools.places notes`); each is answered with a change and closed with `notes done`.
-- Read the story explorer's submitted note batches and answer them by the skill `story-feedback`.
+- Read the owner's submitted note batches on the story explorer and on the design pages (`python3 -m tools.newworld.page_notes pages`), and answer them by the skill `story-feedback`.
 
 ## Never
 
