@@ -170,9 +170,10 @@ def test_a_session_is_refused_without_room_for_its_film(tmp_path, monkeypatch):
 def _raw(tmp_path, name, mb, first, **start):
     d = tmp_path / name
     d.mkdir()
-    (d / "raw.mkv").write_bytes(b"x" * int(mb * 1e6))
-    (d / "log.jsonl").write_text(json.dumps({"t": 0, "kind": "start", **first, **start}) + "\n"
-                                 + json.dumps({"t": 6000, "kind": "note"}) + "\n")
+    with (d / "raw.mkv").open("wb") as f:   # sparse: only the size is read
+        f.truncate(int(mb * 1e6))
+    (d / "log.jsonl").write_text(json.dumps({"t": 100, "kind": "start", **first, **start}) + "\n"
+                                 + json.dumps({"t": 6100, "kind": "note"}) + "\n")
 
 
 def test_a_showcase_recording_never_raises_a_sessions_rate(tmp_path):

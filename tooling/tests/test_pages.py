@@ -30,5 +30,5 @@ def test_the_landing_gate_picks_few_tests_and_stops_at_its_budget(monkeypatch, c
     many = [f"tools/places/m{i}.py" for i in range(200)] + ["ruff.toml", "tools/__init__.py", "Makefile"]
     assert len(land_gate.tests_for(many)) <= land_gate.MAX_TESTS
     assert land_gate.tests_for(["ruff.toml", "tools/__init__.py", "Makefile", "tooling/tests/conftest.py"]) == []
-    assert land_gate.step("tests", ["sleep", "5"], "x", budget=1) is True
+    assert land_gate.step("tests", ["sleep", "5"], "x", budget=1) is False   # cut off is red, never passed
     assert "budget" in capsys.readouterr().out
