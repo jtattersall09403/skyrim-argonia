@@ -290,8 +290,11 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
    `tools/places/service_talk.json`), never Random: the sale line one line for our barter faction and
    GetOffersServicesNow (true only inside the vendor faction's hours and place), the training lines one per skill.
    Our people are never in JobMerchantFaction or JobTrainerFaction. Their own Services lines (talk.services) name the
-   post and the hours the record has: when the day or the post changes, the line is rewritten by the talk lane in the
-   same change, or the day gives way (`docs/design/consistency.md`).
+   post and the hours their vendor faction trades: the work stops in the room they sell from, never the work after
+   it elsewhere (a smith selling 8 to 20 and at the yard forge 20 to 21 says "until eight at night"). When the day,
+   the post or the line changes, the line and the day agree in the same change, or the day gives way
+   (`docs/design/consistency.md`); `python -m tools.places.services_match <place>` reads both from the files in
+   seconds, and the lane check runs it on every change to a people file or a talk file.
 7. **The checks, last.** `python -m tools.places check <place> --only services` reads each field back from the built
    plugin and fails: a service-giver without the faction, hours, chest or bed; a vendor faction with no place or with
    wrapping hours; a general list without its not-sell-buy flag; a keeper whose package at opening stands outside the

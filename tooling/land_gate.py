@@ -682,8 +682,10 @@ def main(argv=None) -> int:
                   "python -m tools.newworld.prose_lint --base <base> lists each field and ban: rewrite that field whole "
                   "(text-review skill)")
     if ok and any(p == "newworld/story/data/db/place_give.jsonl" or p.endswith("/people.jsonl")
+                  or (p.startswith("newworld/story/talk/") and p.endswith(".tsv"))
                   or (p.startswith("newworld/sources/research/") and p.endswith(".json")) for p in paths):
-        # a person's service copies the record's give word for word: a reworded give leaves the copy behind
+        # a person's service copies the record's give word for word: a reworded give leaves the copy behind; a
+        # trader's own Services line says the hours their day trades (a talk rewrite never makes the game files)
         ok = step("services match the record (every place)", [_py(), "-m", "tools.places.services_match"],
                   "python -m tools.places draft people <place> reads each person's services from the record again")
     if ok and any(p.startswith("story/data/sick-hist-") or p.endswith("/states.jsonl") for p in paths):
