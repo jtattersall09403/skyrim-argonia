@@ -183,7 +183,6 @@ def set_report(root: pathlib.Path) -> tuple[dict, list[str]]:
     bans = [b for b in _bans() if b.get("scope") == "set"]
     counts: dict[str, dict[str, int]] = {b["id"]: {} for b in bans}
     groups: dict[str, dict[str, set]] = {}
-    seen: dict[str, set] = {}
     for group, speaker, text in speaker_lines(root):
         groups.setdefault(group, {}).setdefault(speaker, set())
         for b in bans:
