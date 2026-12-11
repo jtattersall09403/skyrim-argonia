@@ -3668,6 +3668,14 @@
      "helstrom.RPSGE1020"
     ],
     "why": "the cook pot hangs on its stand's hook over the burner's flame, the flame licking up round it, as a cook fire is laid (place-light, A cook fire); laid by fires.cook_fire and read by the fire rule"
+   },
+   {
+    "check": "footing",
+    "ids": [
+     "helstrom.SIGNHALLLBANNER"
+    ],
+    "why": "the Sisei-Xul's banner hangs from its rod let into the rock at the Tree-Minders' Hall's mouth: a cloth hanging, its foot over the slope below by design (signhang flat --rod; the sign check reads its rod in the rock)",
+    "still": "/home/ubuntu/.argonia/state/accepted-stills/helstrom/bcf01a5f62c105ea.png"
    }
   ],
   "accepted_faults": [
