@@ -3,21 +3,21 @@ talk.greet-stranger	The jars are late, so there is little sap out today.
 talk.greet-friend	You look healthy today. An apothecary likes to see that. What is on your mind?
 talk.greet-friend	Ah, Lieshu brought in a good gathering. Have a look at it.
 talk.self	I am Wujeel, an apothecary. I was born to the Root-Folk, the Argonians of this heartland.
-talk.self	I lead my household. My sister Lieshu gathers the herbs and roots that I sell at my stall. Tsoonu-Ba carries my jars of sap in from the trees.
-talk.place	To us the Hist, our sacred trees, come before everything. The city tree and the tree-minders who serve it matter more than any office.
-talk.place	Our holy month is Hist-Tsoko. In that month the tribes crowd into this city for the Root Talk. They come to learn what the Hist, all of them together, are minded to do.
+talk.self	I lead my household. Lieshu gathers the herbs and roots that I sell at my stall. Tsoonu-Ba carries my jars of sap in from the trees.
+talk.place	Nothing in this city comes before the Hist. We worship those trees above everything. The city tree and the tree-minders who serve it matter more to us than any office.
+talk.place	Our holy month is Hist-Tsoko. In that month the tribes crowd into this city for the Root Talk. They come to hear the Hist of every tribe speak as one and to learn what the Hist want of them.
 talk.place	Sithis is honoured openly here, as everywhere in the marsh. At the end of a lane by the water stands an unlocked hut. Any Nisswo, one of the wandering priests of Sithis, may use it on the way through.
 talk.place	The Nine, who are gods of the Empire, have no temple among us.
 talk.work	From my stall I sell swamp herbs and Hist-sap. Sap is dear in Helstrom, because the tree-minders let very little of it be taken.
-talk.work	I buy the best of Jaxuul-Em's jars and price them as they deserve. With the Root Talk near, I have ordered more jars than Yeelu can fire.
+talk.work	I buy only the best of Jaxuul-Em's jars, so I charge my buyers a good price for them. With the Root Talk near, I have ordered more jars than Yeelu can fire.
 talk.work	I have a bench behind the stall. I take apprentices at it, if they can pay me for the teaching.
 talk.news	Ajum-Teel sells a scale balm for half the price of my salve. It does only half the good. I tell this to all who ask me.
 talk.directions	My alchemy table is south-east of the South Gate, past Cheeval-Xu's House.
-talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu is my sister. She gathers the herbs and roots that I sell at my stall.	!stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu gathers the herbs and roots that I sell at my stall.	!stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Most days she sits in my house, drying them. She leaves it for only an hour, halfway through the morning.	!stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	When we have eaten in the evening, she goes off again and is not back before midnight.	!stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu lost her case against Ruzeel-Ai at the elders' sitting. She had to move her drying racks down to the bank. Her herbs dry slowly there, so the herb stall has fewer to sell.	stage:ARG_SC_Helstrom_HearingRacks:20
-talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu is my sister. She gathers the herbs and roots that I sell at my stall.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu gathers the herbs and roots that I sell at my stall.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Most days she sits in my house, drying them. She leaves it for only an hour, halfway through the morning.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	When we have eaten in the evening, she goes off again and is not back before midnight.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Yes, I am the sap-seller. I sell sap and herbs at my house and teach alchemy there.	!stage:ARG_SC_Helstrom_HearingBalm:20

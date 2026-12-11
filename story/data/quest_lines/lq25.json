@@ -59,7 +59,7 @@
     "prompt": null,
     "lines": [
      "So the bucket went to Sells-Dear. Every trader takes her boat now, and no trader hires a raft of this crew. Mine does not go out.",
-     "I blame my own mouth as much as I blame you. I told you the whole of it. I should have said nothing. The crew are owed nothing better, because we dumped the offal and we drew the beast."
+     "I blame my own mouth as much as I blame you. I told you the whole of it. I should have said nothing. Still, the crew deserve no better than this. We dumped the offal in the shallows ourselves It was our offal that drew the beast in."
     ],
     "facts": [
      "fact.lq25.crew-baited"
@@ -74,7 +74,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "The crew eat this week. I know that Wuleen-Taza paid you not to speak of the bucket. I owe this week's meals to you and to her coin.",
+     "Our rafts are back on the water, so the crew will eat this week. I know that Wuleen-Taza paid you to say nothing about the bucket. We have you and her coin to thank for our meals.",
      "I am grateful. Even so, it troubles me. We drew that crocodile in with our own trick and lost a raft to it. Now we carry on as if it never happened. Sells-Dear has heard nothing of the bucket, so far as I know.",
      "I hope she never hears of it."
     ],
@@ -168,8 +168,8 @@
     "prompt": null,
     "lines": [
      "Every trader will come to me now. The rafts will go unhired. The rafters fed a crocodile with their own scraps. I still laugh when I think of it.",
-     "I will tell you what I did not tell the crew. For a year I sold below cost on the landing side. I lost coin every week to starve the rafters out of their trade. Now I need not. I will charge what a crossing is worth.",
-     "I was not the only one playing a dirty game on this landing. I only played it where the traders could see the price. Wuleen-Taza will have to find other work. She will find none on my boat."
+     "I will tell you what I did not tell the crew. For a year I charged travellers less for a crossing on my boat than it cost me to carry them. I lost coin every week so that the rafters would lose every traveller to me and go hungry. Now I need not do it. I will charge what a crossing is worth.",
+     "The rafters cheated with their bucket of offal. I cheated as well, by cutting my prices. The difference is that every trader on the landing could see what I charged. Wuleen-Taza will have to find other work. She will not find it on my boat."
     ],
     "facts": []
    }

@@ -5,22 +5,21 @@ talk.greet-friend	Welcome back to the lodge.
 talk.greet-friend	There you are. The hearth is warm, if you want it.
 talk.self	Raft crews eat and sleep at my lodge. So do the few outsiders who come. I am Sleeps-Last, the innkeeper who runs it.
 talk.self	Each night I am the last one awake there, so the crews gave me this name.
-talk.place	Helstrom follows more of the old ways than any city in the province. The state's seat is lodged here, but people mostly ignore it.
-talk.place	The naheesh are the elders of the tribes. They sit in an assembly with the tree-minders and decide things by agreement. They meet each morning in the hall of the old Xanmeer.
+talk.place	Helstrom keeps the old ways closer than any other city. The Xeech-Leel govern the province from here. Few people mind them.
+talk.place	The naheesh are the elders of the tribes. With the tree-minders, who keep the city's Hist, they decide the city's matters. Nothing is settled until all agree. They meet each morning in the old Xanmeer, the great stepped temple of stone.
 talk.place	The hall is open from eight until eight. The elders sit on the stone benches. Nobody sits on the throne.
-talk.place	At ten each morning and at four each afternoon, anyone with a matter for the elders stands on the speaker's mat before them. Anyone may listen.
-talk.place	The Xeech-Leel's council meets in open session on the same benches.
+talk.place	At ten each morning and at four each afternoon, anyone with a matter for the elders stands on the speaker's mat before them. Anyone may come in to listen, to the elders or to the council of the Xeech-Leel, which meets on the same benches.
 talk.work	I cook for whoever sleeps at the lodge. They pay me for their beds as well. If you need food or a place to sleep, I can give you both.
-talk.work	Poles-Upriver, the raft-master, is an old friend. When the boatmen quarrel, she and I settle it between us.
+talk.work	Poles-Upriver, the raft-master, has been close to me for years. When the boatmen quarrel, she and I settle it between us.
 talk.work	Meshu-Ka the smith eats at my hearth most evenings. I always set a place for him.
-talk.directions	Poles-Upriver works by the dock. Start at the South Gate and head south-east. You pass Cheeval-Xu's House first, then Wujeel's alchemy table.
-talk.directions	Beyond them you pass a hut, and then you come to the dock. The rafts leave from there, if you mean to go by water.
+talk.directions	Poles-Upriver works down by the dock. From the South Gate, walk south-east. First you pass Cheeval-Xu's House, then Wujeel's alchemy table.
+talk.directions	After those you pass a hut. The dock is the next place that you reach. The rafts leave from there, if you mean to travel by water.
 talk.news	The boatmen who stay with me say the river fork is running high this season. Take care at the water.
 talk.news	If you are a stranger here, sleep at the lodge. The boatmen say that is safer than sleeping in the alleys.
-talk.name:helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F	My lodge is the ship at the end of the pier. I sleep aboard her, so come for a bed whenever it suits you.
-talk.name:helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS	Meshu-Ka is a good friend of mine. By day he stands at his anvil in the Market Smithy.
+talk.name:helstrom.8A62J4KYJ8DA3F58WKMRY3Y79F	The Boatmen's Lodge is the ship tied up at the end of the pier. I sleep aboard her, so come for a bed at whatever hour suits you.
+talk.name:helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS	Meshu-Ka and I have known each other well for years. By day he stands at his anvil in the Market Smithy.
 talk.name:helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS	Late in the evening he comes over to my lodge and sits until near midnight.
-talk.name:helstrom.YFMTJK20VGQ52AK51GM46YJQYR	She is an old friend of mine. I know of no better raft-master on this water.
+talk.name:helstrom.YFMTJK20VGQ52AK51GM46YJQYR	I have known her for years. I know of no better raft-master on this water.
 talk.name:helstrom.YFMTJK20VGQ52AK51GM46YJQYR	In daylight you will find her by the rafts at the city landing. From nine at night she sits in my lodge until midnight.
 talk.services	The doors of the Boatmen's Lodge are never shut. I rent out beds there and cook hot meals.
-talk.services	My beds cost more than the mats Kuxeesh rents out at the Pilgrims' Rest. He only takes lodgers between eleven and four.
+talk.services	Kuxeesh runs the Pilgrims' Rest. He rents out sleeping mats there for less than I charge for a bed. He only takes lodgers between eleven and four.

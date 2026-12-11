@@ -1,17 +1,17 @@
 talk.greet-stranger	Come close, traveller. I can listen while the fish smokes.
-talk.greet-friend	You came back to my fire. That is good. Sit, friend.
-talk.self	I am Mizeera. I dry and smoke fish here in Jal-Veesa. Jeshun-Tal and I are partners, under one roof.
+talk.greet-friend	So you have come back to my fire. Sit down by it, friend. Warm yourself while we talk.
+talk.self	I am Mizeera. I dry and smoke fish here in Jal-Veesa. Jeshun-Tal is my partner. We live together in his house by the north road.
 talk.work	I hang the fish on the racks to dry. Then I smoke it over my fire.
 talk.work	You can buy food from me, or cook your own in the pot at the racks.
-talk.news	Dried fish is good enough for rope-makers and Stormhold buyers, but the people of this town eat at my fire.
-talk.directions	My fire is here in the Jetty Market. The Weir-Warden's House stands just north of it. For the south road, follow the market lane down below the market. The road begins there.
+talk.news	The rope-makers and the buyers from Stormhold are happy enough with dried fish. The people of this town would rather eat my smoked fish, hot from my fire.
+talk.directions	My fire is down here by the Jetty Market. The Weir-Warden's House stands just north of it. For the south road, follow the market lane on down past the Jetty Market. The road starts where that lane ends, below the market.
 talk.place	You are in the market of Jal-Veesa. This town lies on the northern road, west of Stormhold. Here in the market I smoke the fish.
 talk.name:jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC	Jeshun-Tal is my partner. Our house is the one by the north road, where he works all day, selling spells and taking the trap fees.
-talk.name:jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC	After dark he goes walking. Close to midnight he meets the night watch as her round begins.
+talk.name:jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC	After dark he goes walking. Close to midnight he hands the watch over to Neexa-Sul. She guards the town for the levy through the night.
 talk.name:jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV	My stall is beside the fish racks, where the lane runs down toward the jetty.
 talk.name:jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV	I sell smoked fish at it from eight in the morning until six. Then I eat at home with Jeshun-Tal and walk out until midnight.
-talk.name:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF	Sells-Dry-Fish trades from the Jetty Market. In the morning she plants herself beside my racks and cries her dried fish at the Stormhold buyers.
-talk.name:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF	At noon she goes back to her market.
+talk.name:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF	Sells-Dry-Fish trades from the Jetty Market. In the morning she stands beside my racks. She calls out to the buyers from Stormhold to come and buy her dried fish.
+talk.name:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF	At noon she goes back to her stall in the Jetty Market.
 talk.name:jal-veesa.PT329S5J02ND56EMP6XQYX391H	He brings his eels to my stall in the early afternoon.
 talk.name:jal-veesa.PT329S5J02ND56EMP6XQYX391H	The rest of the day he is out at the channels. For his meals and for the night he goes back to the Dockmaster's House.
 talk.services	My smoked fish is for sale at my stall by the racks where the fish dry, on the lane to the jetty, from eight until six.

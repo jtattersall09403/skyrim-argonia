@@ -6,13 +6,13 @@ talk.self	You are speaking to Ooxa-Leet, a naheesh. The naheesh are the elders w
 talk.self	The secrets of naming are in my care. I live in the house of Kuxeesh, who lodges the pilgrims.
 talk.work	The young of this city face a trial to show that they are grown. At that trial, I give them their names.
 talk.work	I do not speak of the naming secrets to strangers.
-talk.work	From nine until noon, and again from three until eight, I sit on my bench in the Xanmeer's hall. An Owing is a debt paid in days of labour, and whoever asks about one will hear the law from me.
+talk.work	From nine until noon, and again from three until eight, I sit on my bench in the Xanmeer's hall. When one of us has harmed another, the assembly turns the harm into an Owing. The one who did the harm then owes so many days of labour to the one who suffered it. Ask me if you want the law of it.
 talk.place	The Xeech-Leel have made Helstrom the seat of their government over Black Marsh. They sit here because the tribes gather in this city for the Root Talk. At that gathering the elders of every tribe speak our history aloud.
 talk.place	Their council sits in the open on the Xanmeer's benches. This city's own matters are still settled by its assembly, by agreement.
 talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra and I both sit in the assembly. We seldom agree on anything that comes before it.	!stage:ARG_SC_Helstrom_HearingFavour:20
-talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Mornings she is in the Xanmeer, afternoons in the Root Talk House. Her bed is at Weighs-Every-Coin's House, though her evenings go by at Nolu-Jeel's.	!stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	In the mornings she sits in the Xanmeer. In the afternoons she is at the Root Talk House. She sleeps at Weighs-Every-Coin's House, but she spends her evenings at Nolu-Jeel's House.	!stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Weighs-Every-Coin had an old favour to pay back to Hixee-Ra. She paid it in feathers, ten of the finest in her stock. Hixee-Ra has them now.	stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra and I both sit in the assembly. We seldom agree on anything that comes before it.	stage:ARG_SC_Helstrom_HearingFavour:20
-talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Mornings she is in the Xanmeer, afternoons in the Root Talk House. Her bed is at Weighs-Every-Coin's House, though her evenings go by at Nolu-Jeel's.	stage:ARG_SC_Helstrom_HearingFavour:20
-talk.name:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51	You speak to her now. Most of the day I am with the assembly at the Xanmeer.
-talk.name:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51	Around midday I go to the Levy's Post for a few hours. I take my evening meal at home, then sit with Zhasa-Lok's household until late.
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	In the mornings she sits in the Xanmeer. In the afternoons she is at the Root Talk House. She sleeps at Weighs-Every-Coin's House, but she spends her evenings at Nolu-Jeel's House.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51	You are speaking to her now. Most of the day I sit with the assembly at the Xanmeer.
+talk.name:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51	Around midday I spend a few hours at the Levy's Post, the guardhouse of the city's watch. I take my evening meal at home. Then I sit with Zhasa-Lok's household until late.

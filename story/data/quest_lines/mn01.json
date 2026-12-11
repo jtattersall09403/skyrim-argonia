@@ -7,8 +7,8 @@
     "prompt": "Where am I?",
     "lines": [
      "This is the hold of the work barge, at Ashgate Landing, a reed camp on the river west of Loriasel, in Black Marsh, the Argonians' country.",
-     "This gang came up from the sea to serve the Owing, days of work owed in place of a cell. We cut reed for the mat-makers of the city of Stormhold.",
-     "I am Okeeh, the gang's cook. Dralin Uveran, the Dunmer gang-master, is out on the landing with the roll."
+     "This gang came up from the sea to work off their Owing. That is how wrongdoing is paid for here. Nobody is put in a cell. Each of them owes so many days of labour instead. Theirs will be spent cutting reed for the mat-makers of the city of Stormhold.",
+     "I am Okeeh, the gang's cook. Dralin Uveran, the Dunmer gang-master, is out on the landing. He has the roll with him, the list of every worker in the gang and the days each one owes."
     ],
     "facts": [
      "fact.mn01.where",
@@ -37,7 +37,7 @@
     "variant": "main",
     "prompt": "What do you mean, my trade?",
     "lines": [
-     "What you did before, you will be good at here. Your five come easier from today, each school of magic with its first spell. Or tell me five skills of your own choosing.",
+     "Whatever trade you followed before, you will be good at it here. Tell me which trade it was. From today, the five skills of that trade will come more easily to you. You will also know the first spell of each school of magic. Or, if you would rather, tell me five skills of your own choosing.",
      "A warrior: One-Handed, Two-Handed, Block, Heavy Armour, Smithing. A hunter: Archery, Sneak, Light Armour, Alchemy, One-Handed.",
      "A thief: Sneak, Lockpicking, Pickpocket, Speech, Light Armour. A battlemage: Destruction, Alteration, Conjuration, One-Handed, Heavy Armour.",
      "A healer: Restoration, Alchemy, Illusion, Alteration, Speech. A nightblade: Illusion, Sneak, One-Handed, Destruction, Light Armour."
@@ -347,7 +347,7 @@
     "variant": "main",
     "prompt": "Lockpicking.",
     "lines": [
-     "Stubborn latches will give way to you now that you have Lockpicking."
+     "Now that you have Lockpicking, you will get even stubborn latches open."
     ],
     "facts": []
    }
@@ -403,7 +403,7 @@
      "Black Marsh has no jails in its own towns. A debtor, a thief or a stranger who broke the peace is given days of owed work instead.",
      "A broker sells those days to a gang-master, such as Dralin Uveran, who feeds the gang and works it until the days are served.",
      "Most of this gang owe two or three hundred days. They will cut reed here to pay them.",
-     "Nobody counts a stranger's days kindly, because a stranger has no kin here to speak for them."
+     "A stranger who breaks the peace is given more days than a local would be, because they have no kin here to speak up for them."
     ],
     "facts": [
      "fact.mn01.owing"
@@ -418,7 +418,7 @@
     "variant": "main",
     "prompt": "What is a Hist?",
     "lines": [
-     "A Hist is a great thinking tree of Black Marsh, tall as a tower, with pale grey bark and roots that stand out of the water.",
+     "A Hist is a tree of Black Marsh, but it thinks, as you and I do. You will know one when you see it. It grows as tall as a tower, with pale grey bark and roots that stand up out of the water.",
      "Our eggs lie in a pool at its foot. Argonians build every village round one. If a village's tree dies, no egg in its pools will hatch again.",
      "I licked my tree's sap on my naming day, as every hatchling does. That sap shaped me for life. My own tree is far south. I still dream of it.",
      "All the Hist are joined at the root, so what one knows the others can know. An Argonian who lays a hand on the bark can hear them."
@@ -518,10 +518,10 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "You, off the barge. I am Dralin Uveran, gang-master. I struck you from my roll this morning, on the order of Vosh-Leera, root-herald of Jal-Veesa.",
+     "You, off the barge. I am Dralin Uveran, gang-master. This morning I struck you from my roll, because Vosh-Leera of Jal-Veesa ordered it. She is the town's root-herald, the one who speaks to outsiders for its elders.",
      "She will have work for you if you bring her Sithis' beard, a grey moss that grows on Reed-Sill Weir. Take the road north-east out of the landing. Nothing branches off at the first signpost, so go on past it. Where the road meets the creek, a lane turns off for the weir. You will see the weir's lantern posts from the road. There are crocodiles in the water under the weir, so watch yourself.",
-     "Her house is in Jal-Veesa. Go back to the road from the weir and on to the next signpost, a short way past the lane. Follow the arm marked Jal-Veesa. Look out for the town's Hist, the great tree at its heart. You will see it above the walks before any house. Her orders come from the town's elders and its Hist, so I could not refuse her.",
-     "Dead cutters left a flint warhammer for two hands, a flint sword for one, a bow and knife and a tome of Sparks, a lightning spell. Take one, or none."
+     "Her house is in Jal-Veesa. From the weir, go back up to the road and carry on to the next signpost, a short way past the lane. Take its arm marked Jal-Veesa. Before you see a single house, you will see their sacred tree standing over the walkways at the town's heart. They call it the Hist. Her orders come from the town's elders and from that tree, so I could not refuse her.",
+     "Cutters of mine who died left their weapons with me. There is a flint warhammer that takes both hands. There is a flint sword for one hand. There is a bow that comes with a knife. The last is a spell tome that teaches Sparks, which throws lightning. Take one of them, or none."
     ],
     "facts": [
      "fact.mn01.struck",
@@ -608,7 +608,7 @@
     "prompt": "I will manage without.",
     "lines": [
      "Suit yourself. It all goes back, then.",
-     "Follow the road east and you will reach the weir."
+     "Walk the road north-east out of the landing until it meets the creek. Turn down the lane there when you see the weir's lantern posts."
     ],
     "facts": []
    }
@@ -622,7 +622,7 @@
     "prompt": "Who are you?",
     "lines": [
      "I am the gang-master of Ashgate Landing, a Dunmer from the city of Stormhold.",
-     "I buy Owing days. The marsh has no prisons. A debtor here pays with his labour instead. My cutters do that work on the reed."
+     "My trade is the Owing. A thief or a debtor in this marsh is not jailed. He pays with his labour, so many days of it. Every cutter on this landing is working off his days for me, on the reed."
     ],
     "facts": []
    }
@@ -652,7 +652,7 @@
     "prompt": "What is Sithis' beard?",
     "lines": [
      "It is moss, long and grey. You find it hanging off the woven fences at Reed-Sill Weir. The weir-wardens camp there, where the road from the landing meets the creek.",
-     "The tree-minders, who tend the Hist, use it for something. I do not know why Vosh-Leera wants it.",
+     "The tree-minders have some use for it. As far as I understand them, they are priests of the Hist, the tree that the people here worship. I never asked them what the use is. I do not know why Vosh-Leera wants it either.",
      "The wardens throw their offal under the weir. Crocodiles live down there. Kill them if you like, or shoot them from the log walk along the top. Otherwise stay where they cannot see you."
     ],
     "facts": [
@@ -670,7 +670,7 @@
     "lines": [
      "My name is Hara-Jeel. I fell into debt in the city of Stormhold. To clear it I owe three hundred days of work. I spend every one of them cutting reed.",
      "I came up on the barge beside you, so I know no more of you than you do of me.",
-     "The Dunmer who bought our days runs this gang. He says when a cutter's days are done.",
+     "A Dunmer paid a broker for our days of work. Now he runs this gang. He says when a cutter's days are done.",
      "I want only to see my days done. Until then I cut where I am told."
     ],
     "facts": []
@@ -684,7 +684,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "That is a good name. I will shout it across the barge at every meal, so you know the pot is ready.",
+     "That is a good name. At mealtimes on the barge I will call you by it when the pot is ready.",
      "Every gang has a fighter, a hunter, a thief and someone who knows a poultice. What were you?"
     ],
     "facts": []

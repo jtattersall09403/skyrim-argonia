@@ -1,16 +1,16 @@
 talk.greet-stranger	Good day. I am Jeshun-Tal. The fish weirs here in Jal-Veesa are in my care.
 talk.greet-friend	We are honoured that you return. Please, tell me what you need.
-talk.self	Jeshun-Tal, weir-warden. I sell spells as well. Mizeera, my partner, shares my house, but the running of it falls to me.
+talk.self	I am Jeshun-Tal, the weir-warden. I sell spells as well. My partner Mizeera shares my house with me, but I am the head of the household.
 talk.place	We of Jal-Veesa live by trading and by guarding. We sell reed mats, rope, boats and dried fish to Stormhold. There are also the fees from the fish traps on our creeks.
-talk.place	Our warriors guard the ruins of Gemin, Nenria and Loriasel against looters. The traders of Stormhold's halls pay us in goods for it.
+talk.place	Our warriors guard the ruins of Gemin, Nenria and Loriasel against looters. The merchants of Stormhold pay us in goods for that work.
 talk.work	I tend the weirs on the creeks. Anyone who sets a fish trap there owes a fee on it. Collecting the fees is my work too.
-talk.work	By day I sell spells at my house. I sell the simple spells of Water and Cure, nothing a master would teach.
+talk.work	By day I sell spells at my house. They are simple spells of two kinds. Some help you in the water. The others cure sickness. A master would teach you more than I can.
 talk.directions	I live in the Weir-Warden's House, where the north road comes into the town. Go south from my door to reach the market by the jetty. The shrine by the Hist lies to the west.
 talk.directions	The south road starts from the market lane, below the Jetty Market.
 talk.name:jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC	Yes, that is my name. I sell my spells and take the trap fees in my house, from nine in the morning until eight at night.
-talk.name:jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC	My meals and my bed are there too. Late in the evening I walk about. Near midnight I give the town into the care of the night watch.
-talk.name:jal-veesa.PT329S5J02ND56EMP6XQYX391H	Pezuul-Ja sets traps in the weir channels. He pays me the fee on each of them, but not gladly.
+talk.name:jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC	I eat and sleep there too. Late in the evening I walk about the town. Near midnight I meet the levy's night guard, who looks after the town until morning.
+talk.name:jal-veesa.PT329S5J02ND56EMP6XQYX391H	Pezuul-Ja sets traps in the weir channels. He pays me the fee on each trap. Every time he pays it, he tells me that the fee is too high.
 talk.name:jal-veesa.PT329S5J02ND56EMP6XQYX391H	He lives in the Dockmaster's House. After noon you may see him carrying eels to Mizeera's stall.
 talk.services	I sell Water and Cure spells for beginners. Come to my house by the north road between nine and eight.
 talk.services	Mizeera has smoked fish at her stall by the fish racks. For the rootworm, go to Weeltul at the Hist's sap pool.
-talk.name:jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV	We share a house, she and I. You will find her smoking fish at her stall by the racks, on the lane to the jetty, from eight until six. At night she comes home to me.
+talk.name:jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV	Mizeera and I share a house. You will find her smoking fish at her stall by the racks, on the lane to the jetty, from eight until six. She eats her supper with me at home. Late at night she comes back there to sleep.

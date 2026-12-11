@@ -4,11 +4,11 @@ talk.greet-friend	Mind the awls on the bench. Leave them where they lie, please.
 talk.greet-friend	You may stay while I carve.
 talk.self	My name is Fuleeka. Xaleet-Ur is my son. Nobody in his house has seen more years than I have. I carve needles and awls from bone.
 talk.work	A needle is small, light work. I make it thin enough for the finest lacing and strong enough not to snap.
-talk.work	I sell my needles by the handful. There is not one among them that I am ashamed of.
+talk.work	I sell my needles by the handful. I am proud of every needle that I make.
 talk.work	At the Carvers' Hall I also sell rings and necklaces of silver and gold. I do not make them. The rafts carry them in.
 talk.work	Come to the hall in the morning. I sell there until the middle of the afternoon.
 talk.news	Neeshal the tanner sells the bones from his hides to the snare-minders. So now I must buy my bone at the market.
-talk.news	He knew full well that I needed that bone. I have not forgiven him for it, nor do I mean to.
+talk.news	He knew full well that I needed that bone. I have not forgiven him for it. I never will.
 talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	The tanner, Neeshal? He lets the snare-minders have the bones off his hides, so now I must buy my bone at the market.	!stage:ARG_SC_Helstrom_HearingBones:20
 talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	If you still want him, try the Hide House before three. Later in the day he is usually at Meshu-Ka's House.	!stage:ARG_SC_Helstrom_HearingBones:20
 talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	The first pick of his bones is mine now, so my needles are good again. I pay his price. I pay it on the day.	stage:ARG_SC_Helstrom_HearingBones:20

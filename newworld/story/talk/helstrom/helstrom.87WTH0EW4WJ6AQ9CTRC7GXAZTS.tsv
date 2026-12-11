@@ -1,12 +1,12 @@
 talk.greet-stranger	I lead the day watch here. Whatever your business with it is, bring it to me.
 talk.greet-stranger	New faces come to me first. That makes you my business.
 talk.greet-friend	You. Good. I have time to talk.
-talk.greet-friend	No quarrels among the guards today.
-talk.self	Tzalun. I lead the day watch of the levy. No one who serves in it is older than I am.
-talk.self	When guards of the levy quarrel, I settle it before the naheesh hear of it.
+talk.greet-friend	None of my guards has quarrelled today. It has been a quiet day for me.
+talk.self	My name is Tzalun. The levy is the band of guards who watch over Helstrom's streets. I lead its day watch. I am the oldest of all who serve in it.
+talk.self	When two of my guards quarrel, I settle the matter between them myself. I settle it quickly, so that the naheesh, the elders of the tribes who run this city, never hear of it.
 talk.work	If you ask, I will teach you to fight with a blade in one hand. You will learn as much as a seasoned guard knows.
 talk.work	Come to the Levy's Post in the afternoon if you want a lesson. In the evening I am out on the patrol. I have no time to teach then.
 talk.name:helstrom.87WTH0EW4WJ6AQ9CTRC7GXAZTS	I lead the day watch through the streets, from nine until three.
 talk.name:helstrom.87WTH0EW4WJ6AQ9CTRC7GXAZTS	After that I am at the Levy's Post, where I teach the one-handed blade. Between seven and nine at night I take the patrol out once more.
-talk.services	I teach the use of a blade in one hand, if you pay. I stand outside the Levy's Post from nine in the morning until seven at night.
+talk.services	I teach the use of a blade in one hand to anyone who pays me for the lesson. I stand outside the Levy's Post from nine in the morning until seven at night.
 talk.services	Meshu-Ka the smith sells blades at the Market Smithy, if you need one of your own.

@@ -403,8 +403,7 @@ stages:
 - id: 35
   place: shipwreck-36-m82
   journal: text.journal.mn11.35
-  journalText: The wounded scout is dead. I should search her. Never-Writes-Twice, in the Runners' Room of Helstrom's
-    Xanmeer, will want the marker stone. Arorha's boat is still on the beach where I landed.
+  journalText: "The wounded scout is dead. I should search her. Never-Writes-Twice will want the marker stone, so I must carry it back to Helstrom. She is in the Runners' Room of the Xanmeer there. Arorha's boat is still on the beach where I landed."
   objectives:
   - id: report35
     text: text.objective.mn11.report35
@@ -435,10 +434,7 @@ stages:
 - id: 40
   place: helstrom
   journal: text.journal.mn11.40
-  journalText: The wounded scout, Tah-Leesh, told me what her leader, Cuts-the-Old-Knot, says. Whoever serves the
-    Toh-Reel-Ka, my order, should ask what moans in the cellar of Fort Chalkmoth. She did not know what it meant.
-    Never-Writes-Twice, in the Runners' Room of Helstrom's Xanmeer, will want the marker stone. Arorha's boat is still
-    on the beach where I landed.
+  journalText: "The wounded scout, Tah-Leesh, told me what her leader, Cuts-the-Old-Knot, says. Whoever serves the Toh-Reel-Ka, my order, should ask what moans in the cellar of Fort Chalkmoth. She did not know what it meant. The marker stone goes to Never-Writes-Twice. I will find her in Helstrom, at the Xanmeer, in the Runners' Room. Arorha's boat still lies on the beach where I came ashore."
   objectives:
   - id: report40
     text: text.objective.mn11.report40

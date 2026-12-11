@@ -1,5 +1,5 @@
-talk.directions	One, two: the Docks lie east-north-east of here, about four hundred paces, past Lilmoth Dock. That is where the real money is, buyer. Hereguard Plantation is west-north-west, about two hundred and sixty paces. Good trade.
-talk.self	I am Tseeta. This is the first stall you meet from the dock, because I chose the north side for it. I sell the village's surplus: fish, roots and small goods. Buy something and I will tell you more.
+talk.directions	The Docks are a long way east-north-east of here, beyond Lilmoth Dock. That is where the real money is made, buyer. Hereguard Plantation lies the other way, west-north-west. It is nearer than the Docks.
+talk.self	I am Tseeta. Anyone who comes up from the dock reaches my stall before any other, because I set it on the north side. I sell the village's surplus: fish, roots and small goods. Buy something and I will tell you more.
 talk.services	Food and small goods, buyer. Fish, roots, whatever the village has over. Show me your purse and I will show you the best of it.
-talk.someone	Okeeh-Jas keeps the other stall, twenty paces south of here. Watch him smile while he undersells me, buyer. Then count your change. Good trade.
-talk.trade	I sell before the light goes, buyer. Everyone here keeps the fish in barrels fifty paces north-north-west of here. I am the one who carries it to you.
+talk.someone	Okeeh-Jas runs the other stall, just south of mine. Watch him smile while he undersells me. Then count your change.
+talk.trade	I sell while it is light. The whole village stores its fish in barrels a short way north-north-west of here. I am the one who carries it from the barrels to you.

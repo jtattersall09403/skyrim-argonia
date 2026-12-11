@@ -215,9 +215,7 @@ stages:
 - id: 10
   place: sunken-ruin-23-m112
   journal: text.journal.mn19.10
-  journalText: "Beyond the guardian's hall lies the Root, where the roots of every Hist meet, and the Eye of Argonia
-    sits among them. Used where it sits, it heals every tree; lifted, it parts them for good. What I do with it is mine
-    to decide."
+  journalText: "Beyond the guardian's hall lies the Root, where the roots of every Hist meet. The Eye of Argonia sits among those roots. If I use it where it sits, it will heal every tree. If I lift it, the trees will part for good. What I do with it is mine to decide."
   onEnter:
   - disableRef: npc.mn.cuts-the-old-knot
   objectives:
@@ -328,7 +326,7 @@ stages:
 - id: 30
   place: sunken-ruin-23-m112
   journal: text.journal.mn19.30
-  journalText: "I left the Eye where it sits and used it there. Every tree in the marsh healed while I watched. Cuts-the-Old-Knot died of it in the guardian's hall. She had drunk the sap, which carried the Eye's power through her. When the Kings' Gate closed, I had the three stones back. I should bring them to Never-Writes-Twice in the Runners' Room of Helstrom's Xanmeer."
+  journalText: "I left the Eye where it sits and used it there. Every tree in the marsh healed while I watched. Cuts-the-Old-Knot died of it in the guardian's hall. She had drunk the sap, which carried the Eye's power through her. When the Kings' Gate closed, I had the three stones back. They belong with Never-Writes-Twice. I should take them to Helstrom, where she waits in the Runners' Room at the Xanmeer."
   onEnter:
   - endingScene: use
     messages:
@@ -391,7 +389,7 @@ stages:
 - id: 31
   place: sunken-ruin-23-m112
   journal: text.journal.mn19.31
-  journalText: "Every tree of the marsh healed when I used the Eye where it sits. The order's dreamers will see through the trees again. As the Kings' Gate closed, the three stones came back into my hands. Never-Writes-Twice wants them back in the Runners' Room of Helstrom's Xanmeer."
+  journalText: "Every tree of the marsh healed when I used the Eye where it sits. The order's dreamers will see through the trees again. As the Kings' Gate closed, the three stones came back into my hands. Never-Writes-Twice wants them returned. The Xanmeer at Helstrom is where I go, to the Runners' Room."
   onEnter:
   - endingScene: use
     messages:
@@ -453,7 +451,7 @@ stages:
 - id: 40
   place: sunken-ruin-23-m112
   journal: text.journal.mn19.40
-  journalText: "When I lifted the Eye of Argonia from its plinth, the trees parted. About three in ten of them died while I watched. The dreamers will see nothing now. The Unbound will open the cellar. They count me a Knot-Breaker now. It is their highest rank, given to one who has broken the old knot that tied every tree to every other. Every member and friend of the Toh-Reel-Ka will attack me. No Hist will give me its blessing again. The Eye is mine."
+  journalText: "When I lifted the Eye of Argonia from its plinth, the trees parted. About three in ten of them died while I watched. The dreamers will see nothing now. The Unbound will open the cellar. They count me a Knot-Breaker now. It is their highest rank, given to one who has broken the old knot that tied every tree to every other. Every member and friend of the Toh-Reel-Ka will attack me. No Hist will give me its blessing again. I carry the Eye of Argonia away with me."
   onEnter:
   - endingScene: take
     messages:

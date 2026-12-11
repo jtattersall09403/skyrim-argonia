@@ -1,10 +1,10 @@
-talk.place	You are in Helstrom. The Argonians who live here call themselves the Root-Folk. The city stands where the river forks, deep in a forest of Hist. To our people, those great trees are the holiest things of all.
+talk.place	You are in Helstrom. The Argonians who live here call themselves the Root-Folk. The city stands where the river forks, deep in a forest of Hist. The Hist are great trees. Our people worship them as sacred.
 talk.place	You are an outsider here, so tread carefully.
-talk.directions	Three roads go out of Helstrom. The South Gate road starts, as you would think, at the South Gate. The Xanmeer is the hall where the elders sit. You take the Xanmeer Way out past the stepped ruin. For the East Causeway, go out beside the Raftwrights' House.
-talk.name:helstrom.041MSR40K1Q7QSE19P9WVQ8YEK	Dru-Kaleel? He is an old envoy. The Xeech-Leel's council sits in this city and governs the province. It sends him out to talk with the tribes of the interior.
+talk.directions	There are three roads out of Helstrom. You reach the first through the South Gate. The second is the Xanmeer Way. You take it out past the Xanmeer, the old stepped ruin where the elders sit. For the third, the East Causeway, you leave the city beside the Raftwrights' House.
+talk.name:helstrom.041MSR40K1Q7QSE19P9WVQ8YEK	Dru-Kaleel? He is an old envoy. The Xeech-Leel are the party who rule Black Marsh. Their council meets here in Helstrom. The elders of that council send Dru-Kaleel out to talk with the tribes of the deep swamp.
 talk.name:helstrom.041MSR40K1Q7QSE19P9WVQ8YEK	After his morning meal he walks to the Xanmeer and stays there until late in the afternoon.
 talk.name:helstrom.041MSR40K1Q7QSE19P9WVQ8YEK	The rest of the day and all of the night he spends at Beelum-Sah's House.
-talk.name:helstrom.1B0D0R0NB8YGKTRA0FBDG63D36	Aleesh-Ta boils sap. Her days pass over the boiling pots in the Sap House.
+talk.name:helstrom.1B0D0R0NB8YGKTRA0FBDG63D36	Aleesh-Ta boils sap. She spends her days at the boiling pots in the Sap House.
 talk.name:helstrom.1B0D0R0NB8YGKTRA0FBDG63D36	She is at Jaxuul-Em's House early in the morning and again from nightfall on. Between work and her meal she takes an hour's stroll.
 talk.name:helstrom.1X5VCA76VVSKZ77C7XSYFY05YG	Epeela is an elder of the Xeech-Leel council and the mother of Dasheel-Ko.
 talk.name:helstrom.1X5VCA76VVSKZ77C7XSYFY05YG	Mornings she spends with the council in the Xanmeer, save for an hour when she steps outside.
@@ -40,7 +40,7 @@ talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Jeelixus is a young one who fishes
 talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Until mid-morning he stays indoors at Poles-Upriver's House. He goes out before noon and fishes for trodh all afternoon.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Back home for his evening meal, he heads out again until bedtime.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.6TM1KF73XG3CFP2A0MCDVDHH8E	Paxu-Lei is our young scale-groomer. She sells balms and combs as well, over at the Scale-Groomer's Hut.
-talk.name:helstrom.6TM1KF73XG3CFP2A0MCDVDHH8E	The hut opens at nine and shuts at six in the evening. At other hours look in Nolu-Jeel's House; she lives there.
+talk.name:helstrom.6TM1KF73XG3CFP2A0MCDVDHH8E	The hut opens at nine in the morning and shuts at six in the evening. At other hours look in Nolu-Jeel's House. She lives there.
 talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	Neeshal, partner of the smith Meshu-Ka, tans hides at the Hide House until about three. He steps outside now and then.	!stage:ARG_SC_Helstrom_HearingBones:20
 talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	From three he is at Meshu-Ka's House. Late in the evening he takes a walk through the streets, then goes to bed at Meshu-Ka's House.	!stage:ARG_SC_Helstrom_HearingBones:20
 talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	Neeshal has to sell his bones to Fuleeka first now. The snare-minders get the rest.	stage:ARG_SC_Helstrom_HearingBones:20
@@ -48,7 +48,7 @@ talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	Neeshal, partner of the smith Mesh
 talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	From three he is at Meshu-Ka's House. Late in the evening he takes a walk through the streets, then goes to bed at Meshu-Ka's House.	stage:ARG_SC_Helstrom_HearingBones:20
 talk.name:helstrom.70XB8VD8S4A3J2CHESHXF26B2C	Ask for Nesh-Deeka in the Xanmeer, from dawn until six. No runner leaves until she has told them which town needs the elders' message.
 talk.name:helstrom.70XB8VD8S4A3J2CHESHXF26B2C	Then she heads to Nesh-Deeka's House. Near ten, before bed, her neighbours often stop her for a word by the bench at the landing.
-talk.name:helstrom.74BRDR7G71970VP71SNFA60T7F	Soorka is old and sits among the elders on the council of the Xeech-Leel.
+talk.name:helstrom.74BRDR7G71970VP71SNFA60T7F	Soorka is old. She sits among the elders on the council of the Xeech-Leel, the party who rule Black Marsh from this city.
 talk.name:helstrom.74BRDR7G71970VP71SNFA60T7F	With the other elders she is in the Xanmeer, eight to five. Jaxuul-Em's House is her home.
 talk.name:helstrom.79KD1MDRY5KH2ER77056CDDDZK	Ooleesha, the mother of Gaxeel-Oru, is old and mends nets.
 talk.name:helstrom.79KD1MDRY5KH2ER77056CDDDZK	She is in the Net Loft from seven in the morning to five. Home is Gaxeel-Oru's House, though after supper she sits an hour at Zhasa-Lok's House.
@@ -83,12 +83,12 @@ talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Weighs-Every-Coin had an old favou
 talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra is a naheesh, one of the old elders who sit in the assembly that runs Helstrom.	stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	At eight she goes down to the landing. At nine she joins the assembly in the Xanmeer and sits until two.	stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	From two she is in the Root Talk House until six. Weighs-Every-Coin's House is her home, but her evenings pass at Nolu-Jeel's House.	stage:ARG_SC_Helstrom_HearingFavour:20
-talk.name:helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF	Oleeka-Tsun, the old carver of depth sticks, works in the Carvers' Hall from one in the afternoon till seven.
+talk.name:helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF	Oleeka-Tsun is an old carver of depth sticks. Visitors who do not know the city's pools buy them to test how deep the water is before they wade in. She works in the Carvers' Hall from one in the afternoon until seven.
 talk.name:helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF	She lives at Nolu-Jeel's House and does not stir from it before eleven. Around noon she walks the streets, and again after supper.
 talk.name:helstrom.AADTD3DNC5VXN4R7TWAZXV034D	Saxeena is a young woman who mends the plank walks between the districts. Look for her where she lives, at Meshu-Ka's House.
 talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta unloads the rafts at the landing and carries the goods to the households. Her hours down there run from seven to three.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	After that she is at Poles-Upriver's House, where her kin are.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
-talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta lost her quarrel with Deetsa-Hul over a load of feathers. It was heard before the elders in the Xanmeer. Shuxeeta did the carrying, but Deetsa-Hul got the fee.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta lost her quarrel with Deetsa-Hul over a load of feathers. The elders heard the case in the Xanmeer, the great seat of the assembly at the head of the main street. Shuxeeta did the carrying, but Deetsa-Hul got the fee.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta unloads the rafts at the landing and carries the goods to the households. Her hours down there run from seven to three.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	After that she is at Poles-Upriver's House, where her kin are.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Wujeel, the sap-seller, lives at Wujeel's House. He sells sap and herbs there and teaches alchemy.	!stage:ARG_SC_Helstrom_HearingBalm:20
@@ -128,7 +128,7 @@ talk.name:helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097	Meesha-Rul, Kehluk-Aa's partner, c
 talk.name:helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097	She comes home to Kehluk-Aa's House at eight in the evening. She stays there until it is time to go out again.
 talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	Weighs-Every-Coin trades from a stall in the Market Cave. Feathers, sap and eggs change hands there, along with fish from the river. She is at the stall from eight in the morning to eight at night.	!stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	She eats at home, in Weighs-Every-Coin's House. Then she sits in the Boatmen's Lodge till midnight and goes home to sleep.	!stage:ARG_SC_Helstrom_HearingFavour:20
-talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	Weighs-Every-Coin owed Hixee-Ra a favour. She wanted to pay it in coin. The elder made her pay with ten of her best feathers instead.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	Weighs-Every-Coin owed Elder Hixee-Ra a favour, because Hixee-Ra spoke for her when the market stalls were given out. The trader wanted to pay her back in coin. The elder who judged it ruled against her. So Weighs-Every-Coin had to give Hixee-Ra ten of her best feathers instead.	stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	Weighs-Every-Coin trades from a stall in the Market Cave. Feathers, sap and eggs change hands there, along with fish from the river. She is at the stall from eight in the morning to eight at night.	stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	She eats at home, in Weighs-Every-Coin's House. Then she sits in the Boatmen's Lodge till midnight and goes home to sleep.	stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.GB97J7STHRZRTTP72ZHG4RN4BE	Taxeel-Wan lives in Cheeval-Xu's House. He is young and earns his living by fishing. He also takes his turns in the levy, the people who stand watch for the city.
@@ -165,19 +165,19 @@ talk.name:helstrom.K4PGMQRCH4TMQD9YTKRX4889CV	At night he could be anywhere on h
 talk.name:helstrom.KF9XW7089ABBAK7Q4EFG3DH3QH	Ketsu-Lan is a grown daughter of Beelum-Sah. She carries feathers to the market and the dyers.
 talk.name:helstrom.KF9XW7089ABBAK7Q4EFG3DH3QH	She lives in the Trappers' House. I have never known her to be anywhere else.
 talk.name:helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D	Chuxee minds her household's stall at the market and weighs out the cakes. Most of the day she is in Zhasa-Lok's House, her home.
-talk.name:helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D	Mid-morning she spends an hour at the city tree, the great Hist by the landing. She goes again after midday.
+talk.name:helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D	Mid-morning she goes down to the Hist by the landing and spends an hour at the tree. She goes back to it after midday.
 talk.name:helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D	She spends her evenings at Nesh-Deeka's House.
 talk.name:helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R	Vexaa is Xaleet-Ur's youngest, a child who minds the curing frames for Neeshal the tanner. She does not set foot outside Xaleet-Ur's House.
 talk.name:helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1	Jaxuul-Em carries sap in clay jars. His young daughter Yeelu is the potter who fires those jars for him.
-talk.name:helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1	She is at the Pottery in the morning and again in the later afternoon. Around midday she leaves for a while. I have never found out where she goes.
+talk.name:helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1	She is at the Pottery in the morning and again in the later afternoon. Around midday she goes off for a while, so do not look for her there then.
 talk.name:helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1	Evenings and nights she spends in Jaxuul-Em's House.
 talk.name:helstrom.N5M9Z77098EVAF6MHVEAQXHJYN	Pessa-Kur twists the rope for the raft lashings. She is Hameel-Jo's partner and lives in his house.
 talk.name:helstrom.N5M9Z77098EVAF6MHVEAQXHJYN	After breakfast she goes to the Raftwrights' Tower. She stays there at her rope until supper.
 talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Tsiraxi fishes the fork of the river from a raft that carries only her. She lives in Cheeval-Xu's House.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
-talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	She is in that house until noon. She is back there from supper until morning. In the afternoons she goes out somewhere that she tells no one about.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
-talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Tsiraxi lost the river bend to Jeelixus at the elders' sitting. Her household already owes days of work, because one of them did a wrong. We call that debt an Owing. The elder made her pay Jeelixus all the same.	stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	She stays in that house until noon. In the afternoon she goes out. She comes back for supper and sleeps there until morning.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Tsiraxi lost the river bend to Jeelixus at the elders' sitting. She pleaded that a woman of her house is working unpaid for another family, to make up for some harm that she did them. The elder made her pay Jeelixus thirty gold all the same, for the mornings that she fished there.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Tsiraxi fishes the fork of the river from a raft that carries only her. She lives in Cheeval-Xu's House.	stage:ARG_SC_Helstrom_HearingRiverBend:20
-talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	She is in that house until noon. She is back there from supper until morning. In the afternoons she goes out somewhere that she tells no one about.	stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	She stays in that house until noon. In the afternoon she goes out. She comes back for supper and sleeps there until morning.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD	Rilsa-Wen is a raft-hand, a daughter of Hameel-Jo. She sleeps at the Raftwrights' House and comes back there to eat, morning and evening.
 talk.name:helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD	For the rest of the day she is outside, working or wandering. Mealtimes at the house are your best chance.
 talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	Ajum-Teel is the apothecary at the Balm House. He boils scale balm and fleshfly emollient and sells both in his shop.	!stage:ARG_SC_Helstrom_HearingBalm:20
@@ -196,9 +196,9 @@ talk.name:helstrom.QX0K55RYNW76K37N2DWEGSDHEP	Heetaxi caulks roofs and rafts wit
 talk.name:helstrom.QX0K55RYNW76K37N2DWEGSDHEP	Go to that house at whatever hour suits you. He will be there.
 talk.name:helstrom.QY05QVJ1PT6FY6VJ6Z8NSQH3AZ	Aweeta is not long out of the egg, but she boils pitch for the Raftwrights' House. She works there and sleeps there.
 talk.name:helstrom.QY05QVJ1PT6FY6VJ6Z8NSQH3AZ	Once supper is over she goes to the Levy's Post for two hours.
-talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	Kassa-Weel is a porter paying off an Owing. That is a debt of work, counted in days, which the elders set for a wrong done.
+talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	Kassa-Weel is a porter at the landing. She did some harm to another family once. The elders gave her an Owing for it. That is a number of days she must work for that family in payment. She earns nothing for herself until the last of those days is worked.
 talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	By day she stays at Cheeval-Xu's House, apart from an hour around midday.
-talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	From evening until past midnight she goes out. Where she goes, I could not tell you.
+talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	In the evening she leaves the house. She does not come back until past midnight.
 talk.name:helstrom.RRR4CMCSQPTR9F46FDDSWE8QA1	Gaxeel-Oru fishes the river and heads a big household. From seven in the morning until three he casts his nets from the landing.
 talk.name:helstrom.RRR4CMCSQPTR9F46FDDSWE8QA1	Before and after that, look for him at Gaxeel-Oru's House.
 talk.name:helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS	Meshu-Ka is a smith of the Root-Folk, the people of this Hist forest. He teaches smithing too.
@@ -211,9 +211,9 @@ talk.name:helstrom.S0DK76G100XS52WQZDVVYBTVE2	At seven in the morning he is in W
 talk.name:helstrom.T6GST0YXKCQPYBXWZ0JP71REBA	Zeexa-Num is an old woman who catches frogs. She lives alone in Zeexa-Num's Hut and does not leave it.
 talk.name:helstrom.TDZHH1CN4V2FMYTSJEQZWC3W5P	Zhasa-Lok gathers lumberries. The people of his household bake them into cakes.
 talk.name:helstrom.TDZHH1CN4V2FMYTSJEQZWC3W5P	If you want him, go to Zhasa-Lok's House. He seldom leaves it.
-talk.name:helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8	Hameel-Jo builds rafts. He spends nine until six in the Raftwrights' Tower. When he comes out, he carries on with his work outdoors until eight.
+talk.name:helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8	Hameel-Jo builds rafts. He works in the Raftwrights' Tower from nine until six. When he comes out, he carries on with his work outdoors until eight.
 talk.name:helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8	Then he heads to Hameel-Jo's House for supper and bed.
-talk.name:helstrom.TQRTJ0F942RQNR31D17MBB4J60	Tsaxi-Rei is a courier who rides the rootworm. He is at the Xanmeer from nine until noon.
+talk.name:helstrom.TQRTJ0F942RQNR31D17MBB4J60	Tsaxi-Rei is a courier. He travels by rootworm, a huge worm that swallows its riders and carries them through tunnels under the marsh. He is at the Xanmeer from nine until noon.
 talk.name:helstrom.TQRTJ0F942RQNR31D17MBB4J60	In the early afternoon he could be anywhere in the city. At four he goes back to the Xanmeer until seven.
 talk.name:helstrom.TQRTJ0F942RQNR31D17MBB4J60	At night, try Weighs-Every-Coin's House, where he lives.
 talk.name:helstrom.V5Y1EKPHX5PAP9G9GECDA0AHFT	Tseeja-Num shapes the stones that sink the fishers' nets.
@@ -221,7 +221,7 @@ talk.name:helstrom.V5Y1EKPHX5PAP9G9GECDA0AHFT	He works at home in Gaxeel-Oru's H
 talk.name:helstrom.V7CK5843EKQS34ZEHS9HJ39CHN	Taleeka-Ma is a healer and a tree-minder. She also sells spell books of Restoration and Alteration.
 talk.name:helstrom.V7CK5843EKQS34ZEHS9HJ39CHN	She works in the Tree-Minders' Hall from morning until eight in the evening.
 talk.name:helstrom.V7CK5843EKQS34ZEHS9HJ39CHN	Nine to ten in the evening she sits at the Boatmen's Lodge. Early in the morning and late at night she is at Taleeka-Ma's House.
-talk.name:helstrom.V8XSN0ZJXPXDQZ7YC5R2EQYRBK	Gathe-Ru cooks for the council of the Xeech-Leel. Whoever governs the province still has to eat. Her kitchen and her bed are both in the Council House, so you need not look anywhere else.
+talk.name:helstrom.V8XSN0ZJXPXDQZ7YC5R2EQYRBK	Gathe-Ru cooks for the council of the Xeech-Leel. The Xeech-Leel rule the province from this city. Her kitchen and her bed are both in the Council House, so you need not look for her anywhere else.
 talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	Kuxeesh is a river fisher. He also lets sleeping mats to pilgrims at the Pilgrims' Rest, where he is from eleven until four.	!stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	Mornings and early evenings he is often out by the great cypress, on the walk. From eight in the evening until early morning he is at Kuxeesh's House.	!stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	Kuxeesh won the offerings hearing. He sells the pilgrims their feathers at his door now. People point out that the elder who judged it lodges with him.	stage:ARG_SC_Helstrom_HearingOfferings:20

@@ -1,14 +1,14 @@
 talk.greet-stranger	Hello! I have jars to carry, but I can stop for a moment.
-talk.greet-stranger	These jars are full of sap. They are so heavy!
-talk.greet-friend	It is you! I have carried jars since dawn.
+talk.greet-stranger	These jars are full of sap. They are very heavy.
+talk.greet-friend	Oh, it is you. I have been carrying jars since dawn.
 talk.greet-friend	I hoped you would come by. I am not too busy for you.
-talk.self	Tsoonu-Ba, that is me! I am the youngest of my father's children. My father is Jaxuul-Em. I carry sap jars for Wujeel, who sells sap and herbs.
-talk.self	I bring the coin back from the stall on a knotted cord. My father trusts me with it. I have never lost a piece!
+talk.self	Tsoonu-Ba, that is me. I am the youngest of my father's children. My father is Jaxuul-Em. I carry sap jars for Wujeel, who sells sap and herbs.
+talk.self	I bring the coin back from the stall on a knotted cord. My father trusts me with it. I have never lost any of it.
 talk.work	I carry the jars from the sap trees to Wujeel's stall, two at a time so that none falls.
 talk.work	Wujeel pays me in salve as often as in coin. The salve is good for cracked hands, so I do not mind.
 talk.directions	Wujeel's alchemy table is south-east of the South Gate. On the way you go by Cheeval-Xu's House and then the Tree-Minders' Hall. After the hall, you will see the table.
-talk.news	Wujeel's jars are heavier this season. The sap trees near the square are running well, and every jar comes back full.
-talk.name:helstrom.S0DK76G100XS52WQZDVVYBTVE2	I fetch the sap jars for Wujeel! First thing in the morning I go to his yard.
+talk.news	The sap trees near the square are running well this season. When I carry the jars back to Wujeel, every one of them is full. That is why they are heavier than before.
+talk.name:helstrom.S0DK76G100XS52WQZDVVYBTVE2	I fetch the sap jars for Wujeel. First thing in the morning I go to his yard.
 talk.name:helstrom.S0DK76G100XS52WQZDVVYBTVE2	After that I stay in my father's house for most of the day. When it gets late I go out until midnight.
-talk.name:helstrom.XZ2V2NQ5YES9X1SP8SQ8P072SH	He is my father!
+talk.name:helstrom.XZ2V2NQ5YES9X1SP8SQ8P072SH	He is my father.
 talk.name:helstrom.XZ2V2NQ5YES9X1SP8SQ8P072SH	He works at the Sap House through the afternoon. Before that and after, he is at home.

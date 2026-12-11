@@ -2,16 +2,16 @@ talk.greet-stranger	That rack has wet hides on it. I would rather you did not br
 talk.greet-stranger	Yes? I have a hide half done.
 talk.greet-friend	This leather came in today. Come and look at it.
 talk.greet-friend	Ah, you. I have one strap left to finish. Say what you came to say while I cut it.
-talk.self	Neeshal, tanner. You will find me at the rack by the market smithy. The smith there, Meshu-Ka, is my partner. I cut the straps for his fittings.
+talk.self	My name is Neeshal. I am a tanner. You will find me at the rack by the market smithy. The smith there, Meshu-Ka, is my partner. I cut the straps for the fittings that he makes.
 talk.work	Xaleet-Ur cures the hides. Once they are cured, they are brought to me to be tanned. Vexaa minds the curing frames for me.
-talk.work	I sell the bones from my hides to the snare-minders, who set the city's traps. Fuleeka carves needles from bone. She has not forgiven me for selling them to the snare-minders.
+talk.work	I sell the bones from my hides to the snare-minders, who set the city's traps. Fuleeka carves needles from bone. She has not forgiven me for selling those bones to the snare-minders instead of to her.
 talk.news	The levy, our tribal guard, brings in hides from its hunts. Those hides are better than any that the traders bring.
 talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	I tan hides at the Hide House. I start at eight. I stop at about three. A few times in between, I go out for air.	!stage:ARG_SC_Helstrom_HearingBones:20
 talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	After three I am at home with my partner, in Meshu-Ka's House. I take a short walk before I sleep.	!stage:ARG_SC_Helstrom_HearingBones:20
 talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	The snare-minders were good buyers. Now Fuleeka picks over my bones first and pays me what she must. Ask her where she was when she owed me last season.	stage:ARG_SC_Helstrom_HearingBones:20
 talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	I tan hides at the Hide House. I start at eight. I stop at about three. A few times in between, I go out for air.	stage:ARG_SC_Helstrom_HearingBones:20
 talk.name:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT	After three I am at home with my partner, in Meshu-Ka's House. I take a short walk before I sleep.	stage:ARG_SC_Helstrom_HearingBones:20
-talk.name:helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R	Vexaa looks after my curing frames, and well, for a child.
+talk.name:helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R	Vexaa is only a child, but she looks after my curing frames well.
 talk.name:helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R	You will not find her outside Xaleet-Ur's House.
 talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	The snare-minders were good buyers. Now Fuleeka picks over my bones first and pays me what she must. Ask her where she was when she owed me last season.	stage:ARG_SC_Helstrom_HearingBones:20
 talk.helstrom-hearing-bones	The snare-minders were good buyers. Now Fuleeka picks over my bones first and pays me what she must. Ask her where she was when she owed me last season.	stage:ARG_SC_Helstrom_HearingBones:20

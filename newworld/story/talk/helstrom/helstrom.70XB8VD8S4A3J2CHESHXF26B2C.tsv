@@ -1,19 +1,19 @@
-talk.greet-stranger	I have not seen you in the Xanmeer before. My name is Nesh-Deeka. I serve the elders here.
-talk.greet-friend	Friend. Whatever you have come to tell me, there is no hurry. Take your time.
-talk.self	Nesh-Deeka is my name. I run this household. To the city I am the woman the runners report to. Whatever the elders want known in the towns, one of my runners carries it there. A visitor only finds me when somebody has told them the way.
-talk.place	Helstrom is one of the great cities of Black Marsh. It stands in the middle of the province, where many think that nobody can live well. Many call it the immortal capital of our people. Our own people govern it. No far-off ruler does. The Root Talk meets here too. It is a gathering where the Hist speak with every tribe. Nothing is more sacred to us than those trees. Ask Okaw-Neesa, the net-maker, about the city's history.
+talk.greet-stranger	I have not seen you before in the Xanmeer. The elders of the city hold their meetings in that great pyramid. My name is Nesh-Deeka. I serve the elders there.
+talk.greet-friend	It is good to see you again. Whatever you have come to tell me, there is no hurry. Take your time.
+talk.self	My name is Nesh-Deeka. I run this household. The elders' runners answer to me, as most of the city knows. When the elders want a town to hear of something, I send one of my runners off with it. A visitor only finds me when somebody has told them the way.
+talk.place	Helstrom is one of the great cities of Black Marsh. It stands in the middle of the province, where many think that nobody can live well. Many call it the immortal capital of our people. It is governed by our own people, who answer to no ruler from outside the province. The tribes also gather here for the Root Talk. At that gathering the Hist speak with every one of them. Those trees are the most sacred thing we have. Ask Okaw-Neesa, the net-maker, about the city's history.
 talk.work	By day I work in the Runners' Room, behind the throne of the Xanmeer. The runners take small loads out to the towns as well as word. On the way back they bring word from the towns to me.
 talk.directions	Poles-Upriver is master of the rafts. Her place is the dock at the city landing, south-east of the South Gate.
-talk.directions	Cheeval-Xu looks after the rootworm, a huge worm that bears travellers beneath the marsh. From the South Gate, follow the way east until the Tree-Minders' Hall is behind you. Cheeval-Xu waits by the hut that comes after it.
+talk.directions	Cheeval-Xu looks after the rootworm, a huge worm that bears travellers beneath the marsh. Leave by the South Gate and follow the way east until you have passed the Tree-Minders' Hall. The next building along the way is a hut. Cheeval-Xu waits beside it.
 talk.directions	For trade, go to Weighs-Every-Coin. At her stall in the Market Cave she sells feathers, sap, eggs and fish taken from the river. The cave is north-west of the South Gate, beyond the Offering House.
 talk.runners-room	It is a room at the back of the Xanmeer, through the east door behind the throne. The runners come there for their loads and their pay.	!faction:faction.toh-reel-ka-contact
-talk.runners-room	The elders' assembly sends out more word than anyone in the city, and more comes back to it. So its runners work from a room behind its hall.	!faction:faction.toh-reel-ka-contact
+talk.runners-room	The elders send out more word than anyone else in the city. More word comes back to them as well. So their runners work from a room behind the hall where the elders meet.	!faction:faction.toh-reel-ka-contact
 talk.runners	Word, mostly, from the elders to the towns and back again. Small loads as well, as much as one runner can carry.	!faction:faction.toh-reel-ka-contact
 talk.runners	No cart could get through the marsh, so anything small goes on foot or by skiff. I hire the runners who take it.	!faction:faction.toh-reel-ka-contact
 talk.runners-room-use	Only the runners' work. They come in for a load or their pay, and go out again. There is nothing in there for a visitor.	!faction:faction.toh-reel-ka-contact
-talk.runners-room	To the city it is where the runners collect their loads. To us it is where the order's people come to report.	faction:faction.toh-reel-ka
+talk.runners-room	The city thinks of it as the place where runners collect their loads. For us of the Toh-Reel-Ka, it is where our own people come to tell me what they have learned.	faction:faction.toh-reel-ka
 talk.runners-room	I could not ask for a better cover. Runners go in and out of that door all day, and nobody asks them why.	faction:faction.toh-reel-ka
-talk.runners	Most of them carry the elders' word, as everyone in the city believes. A few carry the order's word instead. Those few go out by the same door as the rest.	faction:faction.toh-reel-ka
+talk.runners	Most of them carry the elders' word, as everyone in the city believes. A few carry messages for the Toh-Reel-Ka instead. Those few go out by the same door as the rest.	faction:faction.toh-reel-ka
 talk.runners	Every runner hears things on the paths. What they hear comes back to my table along with their load.	faction:faction.toh-reel-ka
 talk.runners-room-use	Come to it whenever you need to. Your own key opens the door.	faction:faction.toh-reel-ka
 talk.runners-room-use	The chest by the table is yours now. Leave in it whatever you would rather not carry.	faction:faction.toh-reel-ka

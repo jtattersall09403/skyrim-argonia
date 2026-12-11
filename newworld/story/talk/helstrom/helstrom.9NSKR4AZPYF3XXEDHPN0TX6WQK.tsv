@@ -1,12 +1,12 @@
 talk.greet-stranger	A guest of the city. Strangers who need a voice in the assembly come to me.
-talk.greet-stranger	A newcomer. Come, and be heard.
+talk.greet-stranger	You are new to the city. If you have a matter for the assembly, come to me. I will see that you are heard.
 talk.greet-friend	Ah, I remember your face. What brings you before me today?
 talk.greet-friend	You honour me by returning.
 talk.self	I am Hixee-Ra. As a naheesh, I have a seat in the assembly of elders and tree-minders that runs this city.
 talk.self	Two others of my household have work of their own. Weighs-Every-Coin trades at the market. Young Tsaxi-Rei takes the assembly's messages where they must go.
 talk.work	From nine until two I sit on my bench in the Xanmeer's hall. A newcomer who does not know how the city is run may come and ask me.
 talk.work	There I speak on behalf of strangers. I also teach the art of speaking well, to whoever asks me.
-talk.work	When the tribes gather here for the Root Talk, the Hist speak to all of them at once. Those trees are holy to every one of our peoples. I know each sacred croak of that gathering by heart.
+talk.work	I have learned by heart every call that is made at the Root Talk. That is our great gathering here, when the Hist speak and every tribe listens. Every one of our peoples reveres those trees.
 talk.work	Ooxa-Leet and I have sat in the assembly together for many years.
 talk.place	The Xeech-Leel rule the province from Helstrom. We of the assembly allow it. When they speak in the hall, we hear them out. Then we decide for ourselves.
 talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Each morning, before the sitting, I go to the landing. From nine I am on my bench in the Xanmeer's hall, until two.	!stage:ARG_SC_Helstrom_HearingFavour:20
@@ -21,6 +21,6 @@ talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	She comes home to eat when the sta
 talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	I said a favour is paid in kind. For once Ooxa-Leet did not argue with me. Weighs-Every-Coin brought me ten of her best plumes. They lie in my house now, behind a lock.	stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	She is head of my household, though I am its elder. Through the day she trades from her stall in the Market Cave.	stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	She comes home to eat when the stall is shut. After that she spends the evening in the Boatmen's Lodge, up to midnight, then sleeps in our house.	stage:ARG_SC_Helstrom_HearingFavour:20
-talk.services	I sit on my bench in the Xanmeer's hall from nine until six. Anyone who asks may learn from me how to speak well and be heard.
+talk.services	I teach from nine until six. Until two you will find me on my bench in the Xanmeer's hall. After that I am in the Root Talk House. Anyone who asks may learn from me how to speak well and be heard.
 talk.services	Meeja-Tsoi sells offerings for the Hist in the Lamp Walk, also in the Xanmeer. The stand opens at eight in the morning and closes at seven.
 talk.helstrom-hearing-favour	I said a favour is paid in kind. For once Ooxa-Leet did not argue with me. Weighs-Every-Coin brought me ten of her best plumes. They lie in my house now, behind a lock.	stage:ARG_SC_Helstrom_HearingFavour:20

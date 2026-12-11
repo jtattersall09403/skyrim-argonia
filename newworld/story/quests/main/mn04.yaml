@@ -444,11 +444,7 @@ stages:
   place: tribal-camp-m2-m68
   journal: text.journal.mn04.10
   sends: {"from": "outpost-m6-m66", "to": "tribal-camp-m2-m68", "lines": ["mn03:topic.mn03-heem-karsh"], "routes": [[{"by": "foot", "way": "marsh", "heading": "south-east", "past": ["water:wb-1437-712", "place:nenria", "water:wb-1571-767"]}]]}
-  journalText: The note from the reed hide sends the sap-takers' jars to Karsh-Naal Camp, a Naga camp south-east of
-    Teel-Fen Weir, with no road to it. I step down from the weir platform's south-east side and wade the stream just
-    outside it. Then I go on south-east over open marsh to a second, wider stream, passing the Ayleid ruin of Nenria
-    off to the north-east about halfway. The camp's timber longhouse stands on a knoll beyond that stream. I should
-    go there and find out who takes them.
+  journalText: "The note I took from the reed hide orders the crew to bring their jars to Karsh-Naal Camp. It is a Naga camp south-east of Teel-Fen Weir. There is no road to it. I step down from the weir platform's south-east side and wade the stream just outside it. Then I go on south-east over open marsh to a second, wider stream. About halfway I pass the Ayleid ruin of Nenria off to the north-east. The camp's timber longhouse stands on a knoll beyond that stream. I should go there and find out who takes the jars."
   onEnter:
   - grantMapMarker: marker.mn04.karsh-naal
   objectives:
@@ -679,7 +675,7 @@ stages:
   - fadeToBlack: true
   - disableRef: npc.mn.sesk
   sends: {"from": "tribal-camp-m2-m68", "to": "jal-veesa", "back": true, "routes": [[{"by": "foot", "way": "marsh", "heading": "north-west", "to": "outpost-m6-m66", "past": ["water:wb-1571-767", "place:nenria"]}, {"by": "foot", "way": "road", "heading": "north", "past": ["sign:36", "sign:16"]}]]}
-  journalText: "Sesk talked as soon as I opened her cage. She drew sap for the Unbound, a cult of the tribeless whose leader is Cuts-the-Old-Knot, an Argonian woman. Cuts-the-Old-Knot brews the sap into a draught. The draught has something to do with \"the Eye\". The Unbound call the grey paste in the scars \"the seal\". If they only want the sap, I cannot see why they seal a tree after draining it. Vosh-Leera in Jal-Veesa should hear this. I go back the way I came, over the wide stream below the camp and north-west past the ruin of Nenria to Teel-Fen Weir. From the weir I follow the road north to Jal-Veesa, taking the signposts' arms for the town."
+  journalText: "Sesk talked as soon as I opened her cage. She drew sap for the Unbound, a cult of the tribeless whose leader is Cuts-the-Old-Knot, an Argonian woman. Cuts-the-Old-Knot brews the sap into a draught. The draught has something to do with 'the Eye'. The Unbound call the grey paste in the scars 'the seal'. If they only want the sap, I cannot see why they seal a tree after draining it. Vosh-Leera in Jal-Veesa should hear this. I go back the way I came, over the wide stream below the camp and north-west past the ruin of Nenria to Teel-Fen Weir. From the weir I follow the road north to Jal-Veesa, taking the signposts' arms for the town."
   objectives:
   - id: report
     text: text.objective.mn04.report
@@ -733,7 +729,7 @@ stages:
 - id: 40
   place: jal-veesa
   journal: text.journal.mn04.40
-  journalText: "Vosh-Leera says this is more than a root-herald can judge. She is sending me to the order's handler, Nesh-Deeka. Helstrom's runners work under Nesh-Deeka. She sends them to the towns with the elders' messages. She meets the order's people in the Runners' Room of the Xanmeer. Helstrom is a long way to the south over dangerous ground, so I am to take the rootworm. Weeltul at the Hist pool will call it for me. Vosh-Leera paid me a hundred gold for my work and twenty-five more for the fare."
+  journalText: "Vosh-Leera says this is more than a root-herald can judge. She is sending me to the order's handler, Nesh-Deeka. Nesh-Deeka sets Helstrom's runners on their way whenever the elders have a message for the towns. She meets the order's people in the Runners' Room of the Xanmeer. Helstrom is a long way to the south over dangerous ground, so I am to take the rootworm. Weeltul at the Hist pool will call it for me. Vosh-Leera paid me a hundred gold for my work and twenty-five more for the fare."
   onEnter:
   - giveGold: 100
   - giveGold: 25

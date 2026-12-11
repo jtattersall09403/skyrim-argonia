@@ -17,17 +17,17 @@ scenes:
   - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
     - "Then you answer for him, Hixee-Ra. Let him off the raft. The porters can stop fighting over his bundles."
 - id: arrival-south-gate
-  heard: '4fefec97c813'
+  heard: '7488d8360544'
   kind: arrival
   near: ref:helstrom.JWKBZB6MTR6PR03S9HX0VHAKMW
   cites: place_note:helstrom/arrival
   lines:
   - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
-    - "Pilgrims! Come up from the road and rest at the Pilgrims' Rest, my house. I have mats by the water, a short walk from the Hist, the sacred tree of this city."
+    - "Pilgrims! Come up from the road and rest at the Pilgrims' Rest, my house. I have mats by the water, a short walk from the Hist that you came all this way to worship."
   - - helstrom.JTM30R0H4G18Z3F47P0AS01C6B
     - "Ask Kuxeesh his price before you lie down, pilgrims. He charges twice what a mat is worth. There is room in my house too, where I ask a fair price."
   - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
-    - "There is room in her house because nobody sleeps there twice. My mats are all dry. Every pilgrim who sleeps on them comes back to me."
+    - "Her mats lie damp, so no pilgrim sleeps on them twice. That is why she has room. My mats are all dry. Every pilgrim who sleeps on them comes back to me."
   - - helstrom.JTM30R0H4G18Z3F47P0AS01C6B
     - "Then when your mats are full, Kuxeesh, send the rest of the pilgrims to me. I would sooner take them in than see them sleep in the mud."
 - id: town-01
@@ -47,7 +47,7 @@ scenes:
   - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
     - "Then it is mine from sunrise on. My buyers want their trodh live, so I need the bend. Be off it by then."
 - id: town-02
-  heard: 'e107196d6751'
+  heard: '564cf7926b0e'
   kind: town
   near: ref:helstrom.LOOK001PLACE
   cites: person_note:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT/relationships
@@ -57,7 +57,7 @@ scenes:
   - - helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04
     - "I did not come to admire your hide, Neeshal. I carve needles from bone. Today I had to buy my bone at the market, because you sold yours to someone else."
   - - helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
-    - "I sold the bones from my hides to the snare-minders, the trappers who run snare lines at the city's edge. They were my bones. I may sell them to anyone who pays."
+    - "I sold the bones from my hides to the snare-minders, the trappers who run snare lines at the city's edge. I cured those hides myself, so the bones were mine to sell. I may sell them to anyone who pays."
   - - helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04
     - "I sell my needles by the handful. Now I must pay the market's price before I can carve a single one. I have not forgiven you."
   - - helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
@@ -96,7 +96,7 @@ scenes:
   - - helstrom.BW3NCY7HAY3B814SESJG6NG0ZW
     - "Then this stake will be ready for them soon. I will stand beside you while you sing the final song over it, as I always do."
 - id: town-05
-  heard: '33fdad180c8a'
+  heard: 'c3faa1b023ee'
   kind: town
   near: ref:helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS
   cites: person_note:helstrom.XG4SJG30BVXAPMN71DQ2GEZY6A/relationships
@@ -104,7 +104,7 @@ scenes:
   - - helstrom.XG4SJG30BVXAPMN71DQ2GEZY6A
     - Look at the shape of this shingle before you say anything. My father's crew taught me to cut them like that.
   - - helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8
-    - It is a fine one, but it is only one. You owe me a load of them for the raft that carries your bundles downriver.
+    - "It is well cut, but I need more than one. I take your bundles downriver on my raft. For that you owe me a whole load of shingles."
   - - helstrom.XG4SJG30BVXAPMN71DQ2GEZY6A
     - "You will have your load. If you send the bundles down first, I will cut the shingles while they travel."
   - - helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8
@@ -183,7 +183,7 @@ scenes:
   - [helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ, "No help. I have poled from one colony to the next since first light. A careless helper would crack these eggs. You are the one I trust with them."]
   - [helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097, Then give them here. I will line the basket well and sell them for a fair price at the market.]
 - id: town-11
-  heard: '2d51033e8453'
+  heard: '360d33b0ba22'
   kind: town
   near: ref:helstrom.LOOK001PLACE
   cites: person_note:helstrom.C96468PJHSE2DMV1HV8BR6P8D1/relationships
@@ -191,9 +191,9 @@ scenes:
   - [helstrom.C96468PJHSE2DMV1HV8BR6P8D1, 'Here are two more of my reed baskets for your stall, Chuxee. Sell them for me, then sit a moment and tell me what people were saying at the market today.']
   - [helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D, 'Most of the talk came from people who still owe me for cakes, Opaxi. Let me look your baskets over first, to see whether they are as sound as the last ones.']
   - [helstrom.C96468PJHSE2DMV1HV8BR6P8D1, 'Nobody who has carried eggs in a basket of mine has lost one yet. Sell these to the pilgrims, because they buy more from you than the townsfolk do.']
-  - [helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D, 'That was the very news I heard at the market today. The pilgrims want baskets in which to carry their offerings, so I will set these two at the front of my stall.']
+  - [helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D, "The pilgrims were what everyone at the market talked about today. They want baskets to carry their offerings in, so I will set these two at the front of my stall."]
 - id: town-12
-  heard: '423960b75b55'
+  heard: '0fd3a4d15cb7'
   kind: town
   near: ref:helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS
   cites: person_note:helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD/relationships
@@ -209,9 +209,9 @@ scenes:
   - - helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD
     - "Then I will finish before you. The next raft will be mine."
   - - helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD
-    - "Tie that knot again before you say so. I have been saving coin for a raft of my own for a long time. I will not let this one go to you."
+    - "Tie that knot again before you say so. I have wanted a raft of my own for a long time, but I have never had the coin to buy one. I will not let you win the next raft that Hameel-Jo builds."
 - id: town-13
-  heard: '946c761a986e'
+  heard: 'ed8ee77fd826'
   kind: town
   near: ref:helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM
   cites: person_note:helstrom.HD30TDCTDY5CBQWW164SXD9DA4/relationships
@@ -219,7 +219,7 @@ scenes:
   - - helstrom.HD30TDCTDY5CBQWW164SXD9DA4
     - Put your basket under this branch, Kuxeesh. The ripe ones here are for you.
   - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
-    - It is a small basket for a whole season's lodging.
+    - "You are paying me with fruit for a whole winter of lodging in my house. That is a small basket for so long a stay."
   - - helstrom.HD30TDCTDY5CBQWW164SXD9DA4
     - The rest of the picking is for my father. I can only pay you out of my own share, so you will have it a little at a
       time.
@@ -266,7 +266,7 @@ scenes:
   - - helstrom.2XGAS6151RPSP9V039WAPCAVWE
     - "I will hold it once I am done. If you want it clean, scrape it slowly. Do not blame me for the time it takes."
 - id: town-16
-  heard: 'ee82bd4ba451'
+  heard: 'dab64b499177'
   kind: town
   near: ref:helstrom.F7Y87CTCG7EWR2Y1NRZ3Z9Y6ES
   cites: person_note:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT/news
@@ -280,7 +280,7 @@ scenes:
   - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
     - "Would the levy sell a few hides to my mother? I am tired of scraping thin hides with holes in them."
   - - helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
-    - Ask the levy yourself. Only do not ask them for the hides they have promised to me.
+    - "Ask the levy yourself, but do not ask them for the hides they have promised to me."
 - id: town-17
   heard: '7e834812ec19'
   kind: town
@@ -330,13 +330,13 @@ scenes:
   - [helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B, 'I did, but there were fewer trodh away from the bend. I lost a float off my net there too. The current carried it away before I could reach it.']
   - [helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ, Then cut a new float from reed tonight and be at the bend before Tsiraxi tomorrow. I would not let her have your place again.]
 - id: town-20
-  heard: '79cb9ae5cc86'
+  heard: 'f8c2eb0a59a3'
   kind: town
   near: ref:helstrom.LOOK001PLACE
   cites: person_note:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT/news
   lines:
   - - helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
-    - "Put your hand on this hide, Opaxi. It came from the hunting of the levy, the city's guard. There is hardly a flaw in it."
+    - "Put your hand on this hide, Opaxi. Hunters from the levy, who guard the city, killed the beast it came from. There is hardly a flaw in it."
   - - helstrom.C96468PJHSE2DMV1HV8BR6P8D1
     - "It is thick. The last hide that you showed me came from a trader. It had a split near the neck."
   - - helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
@@ -346,7 +346,7 @@ scenes:
   - - helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
     - "Two straps, then. Bring me the basket that they will go on, so that I can cut them to fit."
 - id: town-21
-  heard: 'acbaf3d61bfe'
+  heard: 'fb6b0c42a40d'
   kind: town
   near: ref:helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS
   cites: person_note:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY/news
@@ -360,9 +360,9 @@ scenes:
   - - helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC
     - "Your salve is dear, Wujeel. I cook for the pilgrims who lodge in my house. Every coin I spend on salve is a coin I cannot spend on their food."
   - - helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
-    - "Sap is dear because the tree-minders, the priests of the Hist, let us take very little. Try my salve on one hand and the balm on the other. If mine is not better, you owe me nothing for it."
+    - "Sap is dear. It is drawn from the Hist, our sacred tree. The tree-minders who serve it let us take very little. Try my salve on one hand and the balm on the other. If mine is not better, you owe me nothing for it."
 - id: town-22
-  heard: '388d73804dfb'
+  heard: 'e7861c84acab'
   kind: town
   near: ref:helstrom.HGT709T7FF8VKBXS8H9XHKEBQZ
   cites: person_note:helstrom.E4G7P7W1SB055JJNA9BMYTA5FC/news
@@ -371,7 +371,7 @@ scenes:
   - [helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q, 'Finished already? I thought he had only just begun them. You are a grave-singer, so you would know how long a carver usually takes.']
   - [helstrom.E4G7P7W1SB055JJNA9BMYTA5FC, 'I would. I have sung over the graves of many families, beside the stakes of many carvers. I have never seen one work as fast as Huzeel-Tan.']
   - [helstrom.WGTQZW29PT5EPQ7FYDC0CYG34Q, 'Quick work is not always good work, as any weaver at the Weavers'' Hall will tell you. Does he cut the stakes well, or only fast?']
-  - [helstrom.E4G7P7W1SB055JJNA9BMYTA5FC, He cuts them well. The families would not ask for him otherwise. They ask for Huzeel-Tan by name and seem content with each of his stakes.]
+  - [helstrom.E4G7P7W1SB055JJNA9BMYTA5FC, "He cuts them well. The families ask for Huzeel-Tan by name, which they would not do otherwise. I have never heard a family complain about a stake that he carved."]
 - id: town-23
   heard: '4ed243acd8f2'
   kind: town
@@ -384,7 +384,7 @@ scenes:
   - [helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ, I am glad I do not have to wait like that. I gather eggs. My friend Meesha-Rul carries them to the market for me without any rootworm.]
   - [helstrom.TQRTJ0F942RQNR31D17MBB4J60, 'Then be glad of your friend. If the rootworm is slow again tomorrow, I will bring something to sit on while I wait at the landing.']
 - id: town-24
-  heard: '37f1e3f2f173'
+  heard: 'b4f945b0f9ee'
   kind: town
   near: ref:helstrom.TKWH3EDTCQS7B8HSWB1PX2PF7Z
   cites: person_note:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN/news
@@ -394,7 +394,7 @@ scenes:
   - - helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K
     - "You had mats from us for the pilgrims who stay with you. Have they worn through?"
   - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
-    - "None of them has worn through. Every mat is slept on. More pilgrims are staying in my house this month than last, so the newest ones are lying on the bare floor."
+    - "None of them has worn through. My pilgrims sleep on every mat each night. More pilgrims are staying in my house this month than last, so the newest ones are lying on the bare floor."
   - - helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K
     - He needs stalks first. I will wade in at low water and cut more.
   - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
@@ -402,7 +402,7 @@ scenes:
   - - helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K
     - "Nothing in the reed beds has bitten me yet. You look after your pilgrims. Leave the water to me."
 - id: town-25
-  heard: '570daae85e50'
+  heard: '42ca036e62e2'
   kind: town
   near: ref:helstrom.2VKQBH026KFJQAYMM8MSN7GQKT
   cites: person_note:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B/news
@@ -412,7 +412,7 @@ scenes:
   - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
     - "It is nearly empty. Tsiraxi fishes the river fork from her raft, as I do with my net. She reached my bend before first light once more. She took the trodh, the river fish, from the shallows before I came."
   - - helstrom.8MD2K0ANCPP0G310Z34MEHHEBM
-    - "Could you not set your net further along the river, where she does not fish? When a tree has given my father and me all the sap it can for now, we let it rest and climb another."
+    - "Could you not set your net further along the river, where she does not fish? When my father and I have drawn as much sap from a tree as we can for now, we let it rest and climb another."
   - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
     - "A tree stays where it grows. The trodh swim wherever they please. This month they have chosen that bend, so any other bend would give me an empty net."
   - - helstrom.8MD2K0ANCPP0G310Z34MEHHEBM
@@ -478,7 +478,7 @@ scenes:
   - - helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8
     - If you hear of it from anyone who lands there, come and tell me. I want to know whether it was the lashing that failed.
 - id: town-30
-  heard: '134e9ed4b413'
+  heard: '8e41993bc522'
   kind: town
   near: ref:helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS
   cites: person_note:helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD/news
@@ -492,9 +492,9 @@ scenes:
   - - helstrom.70XB8VD8S4A3J2CHESHXF26B2C
     - That knot by your foot is already coming loose. Will he count the work as finished like that?
   - - helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD
-    - He lets me try again. I will tie it again very fast, so I will still be first.
+    - "He lets me redo a bad knot. I will be quick about it, so I will still finish first."
 - id: town-31
-  heard: '6a86267ea5f9'
+  heard: 'b8f809443dd1'
   kind: town
   near: ref:helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T
   cites: person_note:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H/relationships
@@ -510,7 +510,7 @@ scenes:
   - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
     - Dry them where the air does not carry them to me, then. I have said so to half the market already.
   - - helstrom.2XGAS6151RPSP9V039WAPCAVWE
-    - So I have heard, from half the market. You may go on saying it to the other half.
+    - "I know, because half the market has told me. I will move my roots once they are dry."
 - id: town-32
   heard: '046b63c44e3f'
   kind: town
@@ -523,7 +523,7 @@ scenes:
   - [helstrom.BHNM413RZTQSZ9GQEBBHED0W6G, 'I only twist the cords that snares are made from. I have never needed bone for that. Ask my father, who minds the snares and sets the lines.']
   - [helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04, 'Then I will ask him. If he buys Neeshal''s bones and does not use them all, he might sell me the ones he has left over.']
 - id: town-33
-  heard: 'a175c8748695'
+  heard: '2f01095dfe13'
   kind: town
   near: ref:helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T
   cites: person_note:helstrom.YZJDRDTCVBY1H416H6H5M1WW9T/news
@@ -532,20 +532,20 @@ scenes:
   - [helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF, 'It bends well enough in my hand, Wethu-Zan. I carve depth sticks for measuring how deep the water is, so I know wood better than reed. What is wrong with green reed?']
   - [helstrom.YZJDRDTCVBY1H416H6H5M1WW9T, 'Mats woven from green reed split before the year is out. I have told her so, but she cuts it green all the same, bundle after bundle.']
   - [helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF, 'Then anyone who buys a mat woven from this reed will find it split. Does Kuzuul-Se know what it costs them?']
-  - [helstrom.YZJDRDTCVBY1H416H6H5M1WW9T, 'Whether she knows or not, she cuts it green all the same. I can sort a bundle by length, but I cannot make reed older than the day it was cut.']
+  - [helstrom.YZJDRDTCVBY1H416H6H5M1WW9T, "I do not know whether she does. I can sort a bundle by length, but I cannot make reed older than the day it was cut."]
 - id: town-34
-  heard: 'ca67f666e00f'
+  heard: 'c11b9c5c6fd7'
   kind: town
   near: ref:helstrom.WY5Z0Z38ZC52P6PFFY7EBQ29JJ
   cites: place_note:helstrom/conflict
   lines:
   - [helstrom.1X5VCA76VVSKZ77C7XSYFY05YG, 'Nuexa-Lei, the naheesh of the assembly are quarrelling over the landing, where strangers come into the city by boat. Should it stay open while the tribes are here for the Root Talk?']
   - [helstrom.27HEYZ8JQ16G29JJ49V6PW551Z, 'Open, I say. Hixee-Ra, one of the naheesh, would let in any stranger for whom a naheesh vouches. I side with her, as the traders do, because I need buyers for these feathers.']
-  - [helstrom.1X5VCA76VVSKZ77C7XSYFY05YG, 'Did the hunters bring you all those feathers? Even so, I side with Ooxa-Leet, the other naheesh. She would shut the landing to every stranger until the tribes have gone home.']
+  - [helstrom.1X5VCA76VVSKZ77C7XSYFY05YG, 'Whatever the hunters brought you, I side with Ooxa-Leet, the other naheesh. She would shut the landing to every stranger until the tribes have gone home.']
   - [helstrom.27HEYZ8JQ16G29JJ49V6PW551Z, 'That is easy for you to say, with your small baskets. My feathers are cleaned and sorted now, but without strangers I have too few buyers for them.']
-  - [helstrom.1X5VCA76VVSKZ77C7XSYFY05YG, 'The levy, the city''s guard, side with Ooxa-Leet, as do the old families of Helstrom. I have woven baskets the same way all my life and never once needed a stranger to buy them.']
+  - [helstrom.1X5VCA76VVSKZ77C7XSYFY05YG, "The old families of Helstrom side with Ooxa-Leet. So do the levy, who take up arms for the city. I have woven baskets the same way all my life without needing a stranger to buy them."]
 - id: town-35
-  heard: '529ab3d0b82d'
+  heard: '8a09590cd08f'
   kind: town
   near: ref:helstrom.SZMBB7KNQT5SKKHQYZHQ21MYCS
   cites: place_note:helstrom/idea
@@ -559,7 +559,7 @@ scenes:
   - - helstrom.P47W625FPEBNNT468NCZNW8Q41
     - "The naheesh, the elders of the tribes, can quarrel over it in the assembly. I only hope the stranger comes to my stall to buy balm."
   - - helstrom.70XB8VD8S4A3J2CHESHXF26B2C
-    - "Sell the stranger balm if you must, but do nothing else for the stranger. The levy, the city's guard, takes orders from no outsider. Neither should you. Leave it to the assembly to settle who let the stranger in."
+    - "Sell the stranger balm if you must, but do nothing else for the stranger. The men and women of the levy who stand watch over this city take no orders from an outsider. Neither should you. Leave it to the assembly to settle who let the stranger in."
 - id: town-36
   heard: 'a00832756d65'
   kind: town
@@ -593,7 +593,7 @@ scenes:
   - - helstrom.8MD2K0ANCPP0G310Z34MEHHEBM
     - "Then I will not greet the stranger until I know who spoke for him. I do not want people asking my father and me whether it was us."
 - id: town-38
-  heard: 'd6135d9b9ee7'
+  heard: '58346bca6547'
   kind: town
   near: ref:helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T
   cites: place_note:helstrom/conflict
@@ -603,7 +603,7 @@ scenes:
   - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
     - "You will have to wait for the tribes to go home after the Root Talk, their great gathering here. Ooxa-Leet would shut out strangers only for as long as the tribes are in the city."
   - - helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF
-    - "I cannot eat my sticks while I wait. I sell to whoever comes. Elder Hixee-Ra, who argues against Ooxa-Leet in the assembly, would let strangers in. So I am for Hixee-Ra."
+    - "I need coin for food while I wait. The townsfolk seldom buy depth sticks, so I sell to whoever comes. Elder Hixee-Ra, who argues against Ooxa-Leet in the assembly, would let strangers in. So I am for Hixee-Ra."
   - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
     - "I would sooner stand with the old families of the city, who are for Ooxa-Leet. A few sales of yours are not reason enough for me to back Hixee-Ra."
   - - helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF
@@ -611,19 +611,19 @@ scenes:
   - - helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
     - "Then sell as many as you can today, while strangers are still let in. I have a hide to scrape. None of your visitors will scrape it for me."
 - id: town-39
-  heard: 'ae6ab593afcb'
+  heard: '3e21ee30c69a'
   kind: town
   near: ref:helstrom.5D6YAVN2Y2P84B46BHPKVTQC0T
   cites: place_note:helstrom/idea
   lines:
   - [helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF, 'Rest your load on my bench, Kassa-Weel. A stranger bought a depth-stick from me this morning, and now my neighbours say I let that stranger into the city.']
-  - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, 'Here a stranger may stay only if one of the naheesh, the assembly''s elders, vouches for them. Your neighbours want to know who did. I saw that stranger at the landing, but nobody there could say.']
+  - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, "Your neighbours want to know which of the naheesh, the elders of the assembly, vouched for that stranger. No stranger may stay in the city without one. I saw the stranger at the landing, but nobody there could say who had vouched."]
   - [helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF, I only sold them a stick. I never asked whose word had let them in until the coin was in my hand.]
-  - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, 'Be glad a stick is all it was. I still carry loads for Weighs-Every-Coin, the trader in the Market Cave, who bought the days of work I owe. I cannot afford trouble over a stranger.']
+  - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, "Be glad a stick is all you sold. Weighs-Every-Coin, the trader in the Market Cave, bought the days of work that I owe, so I carry his loads until those days are worked off. I cannot afford trouble over a stranger."]
   - [helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF, 'I never lost sleep over a sale before. Tonight I will lie awake, wondering which of the naheesh spoke for that stranger.']
   - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, 'Lie awake if you must, but let me take up my load again now. Weighs-Every-Coin is waiting for it.']
 - id: town-40
-  heard: '6daab2945200'
+  heard: '91351018752e'
   kind: town
   near: ref:helstrom.2VKQBH026KFJQAYMM8MSN7GQKT
   cites: place_note:helstrom/conflict
@@ -632,7 +632,7 @@ scenes:
   - [helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B, 'She is, to every stranger until the visiting tribes have gone home. I think she is wrong. Hixee-Ra, another naheesh, would let in any stranger for whom a naheesh vouches.']
   - [helstrom.BW3NCY7HAY3B814SESJG6NG0ZW, 'And if that naheesh is wrong about the stranger? I do not want someone we cannot trust standing by while my friend Ekaneesh sings over a grave.']
   - [helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B, Pilgrims do not come all this way to spoil a song at a grave. Everyone who lives by the pilgrim trade sides with Hixee-Ra. So do the traders and the boatmen.]
-  - [helstrom.BW3NCY7HAY3B814SESJG6NG0ZW, 'Perhaps the pilgrims mean no harm. But the old families of the city side with Ooxa-Leet. So does the levy, the city''s guard. I find that I lean towards them as well.']
+  - [helstrom.BW3NCY7HAY3B814SESJG6NG0ZW, "Perhaps the pilgrims mean no harm. But the old families of the city side with Ooxa-Leet. So do the levy, who fight for Helstrom when it is threatened. I find that I lean towards them as well."]
   - [helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B, 'Lean whichever way you like, Huzeel-Tan. Arguing will not catch me any fish, so I am going back to the river while the trodh, the river fish, are thick there.']
 - id: town-41
   heard: '6c870268a5a9'
@@ -647,7 +647,7 @@ scenes:
   - [helstrom.D7F5JD4W07GZEZDYM8XD4CW34H, Then I am glad it was not my word. My mother asks at once who spoke for any guest who comes near our hides.]
   - [helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW, Your mother is wise. I once wronged a household. The naheesh made me work off the debt by carrying loads. I would not answer for a stranger as well.]
 - id: town-42
-  heard: '220bc3892c5a'
+  heard: '9b720349bcb2'
   kind: town
   near: ref:helstrom.TKWH3EDTCQS7B8HSWB1PX2PF7Z
   cites: place_note:helstrom/conflict
@@ -659,9 +659,9 @@ scenes:
   - - helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K
     - "I hope that the elder Ooxa-Leet has her way instead. Let her shut the landing against every outsider. She can open it when the tribes have left."
   - - helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097
-    - "There would be fewer mouths for my eggs. Hixee-Ra would let in anyone that a naheesh, an elder of the tribes, speaks for. I think that is sensible."
+    - "If the landing were shut, there would be fewer people in the city to buy my eggs. Hixee-Ra would let a stranger ashore whenever one of the elders answers for them. I think that is sensible."
   - - helstrom.D8V18AKGNMRPKCWSZHDSZVMV6K
-    - "One naheesh can be fooled. The levy, the city's guard, do not like it. Neither do I."
+    - "One naheesh can be fooled by a stranger. I do not like Hixee-Ra's way. Neither do the levy, who would have to deal with any stranger that made trouble."
   - - helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097
     - "I never haggle over my eggs twice. I will not argue this twice either. I am for Hixee-Ra. Now cut your reeds."
 - id: town-43
@@ -676,7 +676,7 @@ scenes:
   - [helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN, 'One man asked me for a mat to sleep on, but no naheesh, none of the assembly''s elders, had spoken for him. I would not have everyone in the city asking whether the word was mine.']
   - [helstrom.F4HS8HSE0Q2Z8BQ2M1B68G5097, 'That was careful of you, Kuxeesh. Carry these eggs level on your way back to the Pilgrims'' Rest, because a cracked one is no use to a hungry guest.']
 - id: town-44
-  heard: '660c3ec73e0f'
+  heard: 'a9be9d04d5c9'
   kind: town
   near: ref:helstrom.EQGCM9VMDRKVB9Y63HFYQ615DM
   cites: place_note:helstrom/conflict
@@ -685,7 +685,7 @@ scenes:
   - [helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1, "Then give me a bruised one, since I have not eaten since morning. Which of the elders do you favour in the quarrel over strangers at the landing?"]
   - [helstrom.HD30TDCTDY5CBQWW164SXD9DA4, "Here, take this one. I hope Hixee-Ra wins. She would let in any stranger for whom an elder of the assembly vouches. Kuxeesh lives partly by his lodgers. I want him to do well."]
   - [helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1, "I am for Ooxa-Leet. She would shut the landing to every stranger until the visiting tribes have gone home. Then we could all be busy with our own people for a while."]
-  - [helstrom.HD30TDCTDY5CBQWW164SXD9DA4, "Then you side with the levy, the city's guard. The city's old families side with them too. If Ooxa-Leet wins, Kuxeesh will have fewer lodgers. I would never finish paying him what I owe."]
+  - [helstrom.HD30TDCTDY5CBQWW164SXD9DA4, "Then you are on the same side as the city guard, Yeelu. The oldest households in Helstrom are on that side too. If Ooxa-Leet wins, Kuxeesh will take in fewer lodgers. I would never finish paying off my debt to him."]
   - [helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1, "You could go on paying him in fruit, as you are doing today, Bakheel-Ne. But do not give me another bruised one tomorrow, whichever of the two elders wins."]
 - id: town-45
   heard: 'ced7e0ff8d7c'
@@ -755,8 +755,8 @@ scenes:
       own: "Ooxa-Leet gave the fee to me, as was right. I have locked the fee and the plumes in my chest at home. Shuxeeta will not get her claws on them."
     - person: helstrom.AZBB3MKKD7RXK477V5P4Q20373
       won: false
-      told: "Shuxeeta lost her quarrel with Deetsa-Hul over a load of feathers. It was heard before the elders in the Xanmeer. Shuxeeta did the carrying, but Deetsa-Hul got the fee."
-      own: I carried every bundle up from that raft. The elder gave the fee to the one who sat at the lodge. Deetsa-Hul and I are done.
+      told: "Shuxeeta lost her quarrel with Deetsa-Hul over a load of feathers. The elders heard the case in the Xanmeer, the great seat of the assembly at the head of the main street. Shuxeeta did the carrying, but Deetsa-Hul got the fee."
+      own: "I carried every bundle up from that raft myself. Yet the elder gave the fee to Deetsa-Hul, because the raftsman had hired her at the Boatmen's Lodge the night before. Deetsa-Hul and I are done."
 - id: hearing-racks
   heard: '4a86d067a5c1'
   kind: hearing
@@ -791,7 +791,7 @@ scenes:
       told: "Lieshu lost her case against Ruzeel-Ai at the elders' sitting. She had to move her drying racks down to the bank. Her herbs dry slowly there, so the herb stall has fewer to sell."
       own: Half of what I gather rots on the bank before it dries. Ruzeel-Ai has her clean hides. Wujeel's shelves are going bare.
 - id: hearing-balm
-  heard: '6cd800598428'
+  heard: 'f55a49264ad6'
   kind: hearing
   space: HelstromXanmeer
   near: ref:helstrom.XANSPEAKERSPOT
@@ -802,7 +802,7 @@ scenes:
   - - helstrom.P47W625FPEBNNT468NCZNW8Q41
     - They buy mine because they cannot pay his price. Wujeel has set the price of salve in this city for twenty years. Let the crews choose, Elder. Let me sell my fever cure beside the balm as well.
   - - helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
-    - My salve is made with sap from the Hist, the city's sacred tree. His balm is made from the fat of fleshflies. The crews cannot tell the difference until their sores fester.
+    - "My salve is made with sap from the Hist, which everyone in this city honours above all else. His balm is made from the fat of fleshflies. The crews cannot tell the difference until their sores fester."
   - - helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
     - "A crew whose sores fester will come back to you, Wujeel. They will know the difference by then. The elders set no price on salve. Ajum-Teel may sell his balm and his fever cure at his own price."
   - - helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
@@ -824,14 +824,14 @@ scenes:
       told: Wujeel lost the quarrel over balm to Ajum-Teel before the elders. The raft crews buy the cheaper balm, so Wujeel makes less of his salve.
       own: "Hixee-Ra says the buyer must choose. But a raft crew chooses by the coin in its purse. I make less salve now, because few will pay for good work."
 - id: hearing-offerings
-  heard: 'b9a37d767e2b'
+  heard: '7476f733c67e'
   kind: hearing
   space: HelstromXanmeer
   near: ref:helstrom.XANSPEAKERSPOT
   cites: person_note:helstrom.JTM30R0H4G18Z3F47P0AS01C6B/relationships
   lines:
   - - helstrom.JTM30R0H4G18Z3F47P0AS01C6B
-    - "Elder, I guide pilgrims into the city to make offerings to the Hist, the tree that our people worship. I take them to sleep at Kuxeesh's house. He charges so much for a sleeping mat that they have nothing left to buy an offering feather at my stand."
+    - "Elder, I guide pilgrims into the city. They come a long way to bring offerings to the great Hist in the square. I take them to sleep at Kuxeesh's house. He charges so much for a sleeping mat that they have nothing left to buy an offering feather at my stand."
   - - helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
     - And she tells my lodgers that I cheat them, so that they spend their coin at her stand instead. My house is full of pilgrims. Let them buy their feathers at my door.
   - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
@@ -857,7 +857,7 @@ scenes:
       told: "Meeja-Tsoi lost the quarrel over the offerings to Kuxeesh. Her stand sells no feathers now. The elder who judged it is one of his lodgers."
       own: "Ooxa-Leet takes her meals at Kuxeesh's fire. Yet she sat in judgement on his quarrel. My stand has no feathers now. Buy them from him and count your change."
 - id: hearing-river-bend
-  heard: '3c5411a74a12'
+  heard: 'a5baf0ae2e72'
   kind: hearing
   space: HelstromXanmeer
   near: ref:helstrom.XANSPEAKERSPOT
@@ -866,9 +866,9 @@ scenes:
   - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
     - Elder, Tsiraxi has set her raft at the river bend before dawn again, in the place where my net goes. That bend has been my family's fishing place since my father's time.
   - - helstrom.NJMSPRDE0S07463DPEQBAYTKY4
-    - Kassa-Weel of my household is working off an Owing, days of work that she owes to a household that she wronged. She brings home nothing until it ends, so the dawn catch at the bend is what we eat.
+    - "Elder, Kassa-Weel of my household is under an Owing. The assembly set her days of work for the harm she did to another family. She brings home nothing until the last of those days is worked. So the dawn catch at the bend is what we eat."
   - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
-    - An Owing is paid by the one who owes it. It is no reason for her household to take another family's water.
+    - "Kassa-Weel's days are hers to work. They are not her household's. They give none of you the right to take another family's water."
   - - helstrom.NJMSPRDE0S07463DPEQBAYTKY4
     - Then my children go hungry, Elder, so that Jeelixus can fill his net.
   - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
@@ -888,8 +888,8 @@ scenes:
       own: The bend is mine at dawn, as it was my father's. Tsiraxi paid what she owed me. She can fish there once my net is up.
     - person: helstrom.NJMSPRDE0S07463DPEQBAYTKY4
       won: false
-      told: "Tsiraxi lost the river bend to Jeelixus at the elders' sitting. Her household already owes days of work, because one of them did a wrong. We call that debt an Owing. The elder made her pay Jeelixus all the same."
-      own: "Ooxa-Leet told me our Owing is no concern of Jeelixus. It is my concern, because my children eat from that bend. Well, Jeelixus has his gold."
+      told: "Tsiraxi lost the river bend to Jeelixus at the elders' sitting. She pleaded that a woman of her house is working unpaid for another family, to make up for some harm that she did them. The elder made her pay Jeelixus thirty gold all the same, for the mornings that she fished there."
+      own: "Kassa-Weel of my house did something against another family. The elders made her work a count of days for them to pay for it. Until the last day is done, not a coin of hers comes to us. Ooxa-Leet told me that is no concern of Jeelixus. It is my concern, because my children eat from that bend. Well, Jeelixus has his gold."
 - id: hearing-bones
   heard: '2c0489d6613e'
   kind: hearing
@@ -954,5 +954,5 @@ scenes:
       own: "I said a favour is paid in kind. For once Ooxa-Leet did not argue with me. Weighs-Every-Coin brought me ten of her best plumes. They lie in my house now, behind a lock."
     - person: helstrom.FSF6529VRX65YHFS9SDR8JD794
       won: false
-      told: "Weighs-Every-Coin owed Hixee-Ra a favour. She wanted to pay it in coin. The elder made her pay with ten of her best feathers instead."
-      own: Ten of my best feathers for one word at the stall-giving. The elders look after each other. I will not ask an elder for anything again.
+      told: "Weighs-Every-Coin owed Elder Hixee-Ra a favour, because Hixee-Ra spoke for her when the market stalls were given out. The trader wanted to pay her back in coin. The elder who judged it ruled against her. So Weighs-Every-Coin had to give Hixee-Ra ten of her best feathers instead."
+      own: "Hixee-Ra spoke one word for me when the elders gave out the market stalls. For that one word she has taken ten of my best feathers. The elders look after each other. I will not ask an elder for anything again."

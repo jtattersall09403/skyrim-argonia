@@ -476,7 +476,7 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn08.90
-  journalText: "Nesh-Deeka heard me out. She had heard before me that the Unbound have been asking Gideon's diggers about Eurydike. Where she heard it, she left unsaid. She paid me 100 gold and told me to hurry."
+  journalText: "Nesh-Deeka heard me out. She already knew that the Unbound were asking Gideon's diggers about Eurydike. She paid me 100 gold and told me to hurry."
   onEnter:
   - giveGold: 100
   learns:
@@ -509,8 +509,7 @@ stages:
 - id: 96
   place: toklea
   journal: text.journal.mn08.96
-  journalText: "Hums-the-Long-Note is dead. The other Chime-Keepers say only the elder knew the keystone; it was carved
-    for a door \"near Gideon, where the knights lie\". I should tell Nesh-Deeka in Helstrom."
+  journalText: "Hums-the-Long-Note is dead. The other Chime-Keepers say that only the elder knew the keystone. All they can tell me is that it was carved for a door 'near Gideon, where the knights lie'. I should tell Nesh-Deeka in Helstrom."
   objectives:
   - id: report96
     text: text.objective.mn08.report96

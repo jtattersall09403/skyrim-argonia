@@ -437,7 +437,7 @@ stages:
 - id: 8
   place: helstrom
   journal: text.journal.mn17.8
-  journalText: "I carry all three seal-stones of the Kings' Gate. Never-Writes-Twice ordered them brought to her, at the back of the Runners' Room in Helstrom's Xanmeer."
+  journalText: "I carry all three seal-stones of the Kings' Gate. Never-Writes-Twice ordered them brought to her in Helstrom. I should go to the Xanmeer and find her at the back of the Runners' Room."
   objectives:
   - id: bring
     text: text.objective.mn17.bring
@@ -475,7 +475,7 @@ stages:
 - id: 10
   place: helstrom
   journal: text.journal.mn17.10
-  journalText: "I brought all three seal-stones of the Kings' Gate to Never-Writes-Twice, at the back of the Runners' Room in Helstrom's Xanmeer. She will make me a Ka-Deelith of the order. She asked me to choose its best weapon, a pike or claws."
+  journalText: "Never-Writes-Twice has all three seal-stones of the Kings' Gate now. I put them into her hands at the back of the Runners' Room, in the Xanmeer at Helstrom. She will make me a Ka-Deelith of the order. She asked me to choose its best weapon, a pike or claws."
   objectives:
   - id: report
     text: text.objective.mn17.report
@@ -715,7 +715,7 @@ stages:
 - id: 30
   place: sunken-ruin-23-m112
   journal: text.journal.mn17.30
-  journalText: "Cuts-the-Old-Knot waited before the Kings' Gate without stones. She told me what my order is. The Toh-Reel-Ka are the secret warriors of the Xeech-Leel, the party that rules Black Marsh. The order was made so that nobody could use a tree to bring another Umbriel. They lock dreamers in the cellar of Fort Chalkmoth. They are people fed sap and made to tell the visions the trees send them, so the order sees the whole marsh. She was a dreamer for nine years. Never-Writes-Twice had the key. She drains a tree and seals it so the dreamers cannot see through it. Used where it sits, the Eye heals every tree. Then the dreamers see through them all again. Lifted, it parts the trees. About three in ten of them die. With that, the dreams end. If I fight her, I take her tomes, staff and draughts. But then I face the guardian alone and cannot give her the Eye. If I believe her, she fights the guardian beside me. I can still choose to give her the Eye. Either way the choice at the Eye is mine. First I must choose between fighting her and believing her."
+  journalText: "Cuts-the-Old-Knot was waiting before the Kings' Gate. She had no stones. She told me what my order is. The Toh-Reel-Ka are the secret warriors of the Xeech-Leel, the party that rules Black Marsh. The order was made so that nobody could use a tree to bring another Umbriel. In the cellar of Fort Chalkmoth the order locks up dreamers. The order feeds them sap and makes them tell the visions that the trees send them. Through the dreamers the order sees the whole marsh. Cuts-the-Old-Knot was a dreamer for nine years. Never-Writes-Twice held the key to the cellar. Cuts-the-Old-Knot drains a tree and seals it so that the dreamers cannot see through it. If I use the Eye where it sits, every tree will heal. Then the dreamers will see through all of them again. If I lift the Eye, the trees will part. About three in ten of them will die. Then the dreams will end. If I fight her, I take her tomes, staff and draughts. But then I face the guardian alone and cannot give her the Eye. If I believe her, she fights the guardian beside me. I can still choose to give her the Eye. Either way the choice at the Eye is mine. First I must choose between fighting her and believing her."
   objectives:
   - id: choose
     text: text.objective.mn17.choose

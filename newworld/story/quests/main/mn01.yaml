@@ -957,8 +957,7 @@ stages:
 - id: 37
   place: outpost-m13-m65
   journal: text.journal.mn01.37
-  journalText: "I would not take any of the trades Okeeh offered, so she asked me for the five things I do best. I need
-    to tell her five skills, one at a time."
+  journalText: "I would not take any of the trades that Okeeh offered me, so she asked me for the five things I do best. I need to tell her five skills, one at a time."
   objectives:
   - id: pick
     text: text.objective.mn01.pick
@@ -1180,7 +1179,7 @@ stages:
 - id: 90
   place: outpost-m13-m65
   journal: text.journal.mn01.90
-  journalText: "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. This morning Vosh-Leera, the root-herald of Jal-Veesa, brought him an order. On that order he struck my name from his roll, so I owe no days of work. She will have work for me if I bring her some Sithis' beard, a grey moss that hangs on the woven weir at Reed-Sill Weir. I need to gather it there first. I take the road north-east out of the landing and go on past the first signpost. Where the road meets the creek, I turn down the lane by the weir's lantern posts. Crocodiles lie under the weir. Then I must take the moss to Vosh-Leera's house in Jal-Veesa. I go back to the road and on to the signpost for Jal-Veesa. On the way I watch for the town's Hist, the great tree that Jal-Veesa is built round, rising above its walkways."
+  journalText: "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. This morning Vosh-Leera, the root-herald of Jal-Veesa, brought him an order. On that order he struck my name from his roll, so I owe no days of work. She will have work for me if I bring her some Sithis' beard, a grey moss that hangs on the woven weir at Reed-Sill Weir. I need to gather it there first. I take the road north-east out of the landing and go on past the first signpost. Where the road meets the creek, I turn down the lane by the weir's lantern posts. Crocodiles lie under the weir. Then I must take the moss to Vosh-Leera's house in Jal-Veesa. I go back to the road and on to the signpost for Jal-Veesa. Dralin says I will see the town's Hist rising above the walkways before any house comes into sight. Jal-Veesa is built round that tree."
   learns:
   - fact.mn01.struck
   - fact.mn01.go-to-vosh

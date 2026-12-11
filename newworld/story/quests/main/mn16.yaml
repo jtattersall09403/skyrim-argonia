@@ -412,7 +412,7 @@ stages:
 - id: 90
   place: velothi-ruin-23-m73
   journal: text.journal.mn16.90
-  journalText: "The Seal-Stone of Vorannuhl is in my pack, taken from its vault. Never-Writes-Twice asked for all three to be brought to her in the Runners' Room of Helstrom's Xanmeer. The stones that I still lack are marked on my map."
+  journalText: "The Seal-Stone of Vorannuhl is in my pack, taken from its vault. Never-Writes-Twice asked me to bring all three to the Runners' Room of Helstrom's Xanmeer. The stones that I still lack are marked on my map."
   ending: complete
   endingId: e-stone
   information:

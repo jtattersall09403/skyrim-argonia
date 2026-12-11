@@ -6,7 +6,7 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "Heem-Jasa. I am the minder of the young Hist. A Hist is one of the sacred trees of my people. This one is still young, so it needs a minder.",
+     "Heem-Jasa. I am the minder of the young Hist. Every Hist is holy to my people, this young tree as much as the oldest. Because it is still young, it needs a minder.",
      "Teel-Fen Weir is the camp of tents on the platform round the young tree, beside the woven weir. Jal-Veesa lies to the north, along the road.",
      "The road forks twice on the way. Both times, a signpost has an arm for the town.",
      "I make remedies from the fungus on the tree's roots, never from its sap, and sell them to the wardens."
@@ -23,7 +23,7 @@
     "prompt": null,
     "lines": [
      "I do not know your face. Did Vosh-Leera, the root-herald of Jal-Veesa, send you to my tree? If she did, look at the trunk, low on its east side, above the sap pool.",
-     "A few nights ago the scar there closed over a grey paste. None of my people put it there. Someone cut the tree, drained it and sealed it.",
+     "A few nights ago someone cut the tree there and drained its sap. Then they pressed a grey paste into the cut. The bark has since closed over the paste. None of my people did this.",
      "Three strangers keep jars of sap at a reed hide. They watch over it closely. The wardens stay away from them.",
      "A warden heard a stranger call the others 'Unbound'. I take it to mean that they have no tree and answer to no kin."
     ],
@@ -148,9 +148,9 @@
     "prompt": "You said you had a second task for me.",
     "lines": [
      "I did. Take this cup. It holds sap from our Hist, the last that was drawn before its scar closed.",
-     "Tree-minders drink it when they wish to ask the trees a question. The Hist are joined at the root, so what one tree has seen, another can show.",
+     "Tree-minders drink it when they wish to ask the trees a question. All the Hist are joined at the root. Whatever one of them knows, the others know too. Whoever drinks the sap may see it.",
      "I want you to drink it here before my eyes and ask where the sickness is. A stranger's eyes will serve as well as any minder's.",
-     "Then tell me everything that you see, and leave nothing out."
+     "Then tell me everything that you see."
     ],
     "facts": []
    }
@@ -163,8 +163,8 @@
     "variant": "main",
     "prompt": "I'll drink it now.",
     "lines": [
-     "Drink all of it, and leave nothing in the cup.",
-     "Something will come to you once it is drunk. Do not fight it. Let it come, and remember all you see, so that you can tell it to me."
+     "Drink it all, down to the last drop.",
+     "Something will come to you once it is drunk. Do not fight it. Let it come. Remember all of it, so that you can tell it to me."
     ],
     "facts": []
    }
@@ -191,7 +191,7 @@
     "variant": "main",
     "prompt": "There was a woven weir across a creek beside the tree.",
     "lines": [
-     "A young Hist beside a woven weir. I know of one such tree. I think I know the place too.",
+     "So the young Hist stands beside a woven weir. I know of one tree like that. I think I know the place too.",
      "Before I tell you what I think it was, I want to be sure. What else did you see? Tell me all of it, even the parts that seemed strange to you."
     ],
     "facts": []
@@ -224,7 +224,7 @@
     "prompt": "Tell me about Teel-Fen Weir.",
     "lines": [
      "The weir-wardens have a few tents there, raised on platforms. They work eel traps in the creek. They are wary of strangers.",
-     "Their Hist sprang from our tree's roots within living memory. To reach the camp, walk the road south out of the town. It divides twice, and each time you take the signpost's arm marked Teel-Fen Weir.",
+     "Their Hist is a child of our own tree. It came up from its roots within living memory. To reach the camp, take the road south out of the town. It forks twice. At each fork, follow the signpost's arm marked Teel-Fen Weir.",
      "The tents stand on a platform round that tree, beside the woven weir. The reed hide is a short way west, by a lone dead tree at a pool's edge.",
      "Climb the low rise west of the camp and go down its far side to the pool. You cannot see the platform from there, so go with care."
     ],
@@ -239,7 +239,7 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "This camp is Teel-Fen Weir. I mind its young Hist. My name is Heem-Jasa. A Hist is one of the sacred trees of my people.",
+     "This camp is Teel-Fen Weir. My name is Heem-Jasa. The tents stand around our young Hist. My people worship the Hist, the sacred trees. Looking after this young one is my work.",
      "I make remedies from the fungus that grows on its roots. The wardens of the weir buy them from me.",
      "My tree is not well. I will not speak of its troubles with someone I do not know."
     ],
@@ -268,8 +268,8 @@
     "variant": "main",
     "prompt": "Heem-Jasa",
     "lines": [
-     "Heem-Jasa is the tree-minder. She also sells remedies, made from the swamp fungus that grows on the young Hist's roots.",
-     "By day you will find her kneeling at the west side of the tree. Go softly with her; she is short with strangers."
+     "Heem-Jasa has the care of the young Hist. She also sells remedies, which she makes from the swamp fungus that grows on its roots.",
+     "By day you will find her kneeling at the west side of the tree. Go softly with her, because she is short with strangers."
     ],
     "facts": []
    }

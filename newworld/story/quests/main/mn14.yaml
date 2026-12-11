@@ -561,7 +561,7 @@ stages:
 - id: 20
   place: blackrose-prison
   journal: text.journal.mn14.20
-  journalText: "Corvus Ulvius let me through the gate as a guest. The Blackguards' heirs will not attack me now. The vault's key is on Okaz-Teel, the Naga raj-kaal in his hall. He will sell it for 1,000 gold. The vault's lock is an Expert one. The garrison watches the vault and kills thieves on sight. The Collector, Ennodius Vanin, waits in the hall as the chief's guest. His ring of Kothringi silver helps a hand at locks and pockets, but a dead man gives no errands."
+  journalText: "Corvus Ulvius let me through the gate as a guest. The Blackguards' heirs will not attack me now. The vault's key is on Okaz-Teel, the Naga raj-kaal in his hall. He will sell it for 1,000 gold. The vault's lock is an Expert one. The garrison watches the vault and kills thieves on sight. The Collector, Ennodius Vanin, waits in the hall as the chief's guest. He wears a ring of Kothringi silver. Whoever wears it picks locks and pockets more easily. If I kill him for it, though, he will never give me work again."
   onEnter:
   - makePeace: faction.mn.blackrose-heirs
   objectives:
@@ -781,7 +781,7 @@ stages:
 - id: 90
   place: blackrose-prison
   journal: text.journal.mn14.90
-  journalText: "I took the Seal-Stone of Blackrose from the warden's vault in Blackrose Prison. Never-Writes-Twice wants all three brought to her in the Runners' Room of Helstrom's Xanmeer; any stone I have not taken is still marked on my map."
+  journalText: "I took the Seal-Stone of Blackrose from the warden's vault in Blackrose Prison. Never-Writes-Twice wants all three stones. When I have them, I take them to her in the Runners' Room of Helstrom's Xanmeer. Any stone I have not taken is still marked on my map."
   ending: complete
   endingId: e-stone
   information:

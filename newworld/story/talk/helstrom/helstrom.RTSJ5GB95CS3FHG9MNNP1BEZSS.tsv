@@ -4,7 +4,7 @@ talk.greet-friend	There you are. My forge is warmer company with you beside it.
 talk.greet-friend	Tell me where you have been all this time.
 talk.self	My name is Meshu-Ka. My people are the Root-Folk, who live in this great forest of Hist trees.
 talk.self	Neeshal the tanner is my partner. Saxeena, Bexeeh-Tul, Ekaneesh and Uxal-Dee share our household.
-talk.self	Most evenings I eat at the boatmen's lodge. Sleeps-Last runs it and is a friend of mine. My place there is beside the hearth, saved for me.
+talk.self	Most evenings I eat at the Boatmen's Lodge. Sleeps-Last runs it and is a friend of mine. A place beside the hearth is always saved for me.
 talk.work	I work the forge at the market smithy, making blades and fittings. Neeshal cuts the straps for them.
 talk.work	I buy my iron from the raft crews. They buy from me as well.
 talk.work	The city levy buys from me too. They are our guard, drawn from the tribes. The levy and the crews both pay me well in goods.
@@ -23,5 +23,5 @@ talk.name:helstrom.E4G7P7W1SB055JJNA9BMYTA5FC	Ekaneesh is the eldest in our hous
 talk.name:helstrom.E4G7P7W1SB055JJNA9BMYTA5FC	She sleeps in my house and eats with us at eight. She walks the town in the mornings and for the rest of the evening.
 talk.name:helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS	The forge in the Market Smithy is mine. I work it through the day and teach smithing there as well.
 talk.name:helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS	I eat at home. Then I sit at the Boatmen's Lodge until near midnight.
-talk.services	The Market Smithy is my forge. From eight in the morning until nine at night I sell there and teach smithing.
+talk.services	I sell blades and fittings at the Market Smithy from eight in the morning until nine at night. In the same hours I teach smithing there, for a fee.
 talk.services	After I close, Sleeps-Last has beds and a hearth at the Boatmen's Lodge.

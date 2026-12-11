@@ -402,10 +402,7 @@ stages:
 - id: 10
   place: gideon
   journal: text.journal.mn06.10
-  journalText: "Nesh-Deeka made me a Voh-Vastei of the Toh-Reel-Ka and gave me my first lead: someone in Gideon's
-    market is selling an \"Eye of Argonia\". She said most such eyes are glass. She wants to know where this one came
-    from. I should ride the rootworm from the pool under Helstrom's city tree to Gideon and find the dealer who sells
-    it."
+  journalText: "Nesh-Deeka made me a Voh-Vastei of the Toh-Reel-Ka and gave me my first lead: someone in Gideon's market is selling an 'Eye of Argonia'. She said most such eyes are glass. She wants to know where this one came from. I should ride the rootworm from the pool under Helstrom's city tree to Gideon and find the dealer who is selling it."
   directions: Cheeval-Xu takes the rootworm's fare at the landing under Helstrom's great tree; the fare is 25 gold. In Gideon the
     rootworm comes up at the red-clay stop by the Hist garden; the market lies along Blackwood Way, the one dry street through
     the town.
@@ -627,7 +624,7 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn06.90
-  journalText: "Nesh-Deeka read the name inside the setting. It is the Pale Harvest, a ship that sank in Hatandros Bight, the bay on the east coast south of Thorn, with a Gideon dealer's whole stock aboard. I said nothing of the two Unbound who asked after the glass Eye in Gideon a month ago. She knew of them all the same. Who told her, she did not say. She paid me 100 gold for the work."
+  journalText: "Nesh-Deeka read the name inside the setting. It is the Pale Harvest, a ship that sank in Hatandros Bight, the bay on the east coast south of Thorn, with a Gideon dealer's whole stock aboard. I had said nothing to her of the two Unbound who asked after the glass Eye in Gideon a month ago, but she knew of them already. She paid me 100 gold for the work."
   onEnter:
   - giveGold: 100
   learns:

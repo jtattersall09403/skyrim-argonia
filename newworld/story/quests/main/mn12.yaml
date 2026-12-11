@@ -412,10 +412,7 @@ stages:
 - id: 25
   place: fort-chalkmoth
   journal: text.journal.mn12.25
-  journalText: I am inside the fort without the wall captain's leave; the cellar lies below the keep, by the store's
-    stair or the trapdoor in the yard. If the garrison catches me in here, they will attack. The stair from the guardroom
-    climbs to the quartermaster's store. I want to see what I can of the cellar, from the store above to the gaoler
-    at the stair's foot and the inner door.
+  journalText: "I am inside the fort without the wall captain's leave. The cellar lies below the keep. I can get down to it by the stair in the store or by the trapdoor in the yard. If the garrison catches me in here, they will attack. The stair from the guardroom climbs to the quartermaster's store. I want to see as much of the cellar as I can. That means the store above it, the gaoler who stands at the foot of the stair and the inner door beyond him."
   objectives:
   - id: store25
     text: text.objective.mn12.store25
@@ -505,7 +502,7 @@ stages:
 - id: 90
   place: fort-chalkmoth
   journal: text.journal.mn12.90
-  journalText: "By the cellar stair I found Hist sap in jars, though the fort has no Hist of its own. The tree-minder of Jal-Veesa tied each jar with her knot; hers is the town whose sick Hist I saw first. The order's gaoler stood between me and the inner door, Toh-Wo or not. The door is locked. No key I carry fits it. Something behind it moans. I cannot learn here who is down there or why the order feeds them sap. Back to the order's hunt."
+  journalText: "By the cellar stair I found Hist sap in jars, though the fort has no Hist of its own. The tree-minder of Jal-Veesa tied each jar with her knot. Jal-Veesa is the town whose sick Hist I saw first. The order's gaoler would not let me past to the inner door, though I am a Toh-Wo. The door is locked. No key I carry fits it. Something behind it moans. I cannot learn here who is down there or why the order feeds them sap. I should go back to the order's hunt."
   ending: complete
   endingId: e-seen
   information:

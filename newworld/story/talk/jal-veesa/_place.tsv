@@ -3,7 +3,7 @@ talk.directions	The north road comes into the town at the Weir-Warden's House, w
 talk.directions	At the Weir-Warden's House the north road leaves the town. The south road starts from the market lane, below the Jetty Market.
 talk.name:jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E	Vaxu-Teel leads the day watch of the town levy, which is the town's own guard.
 talk.name:jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E	Until noon he is in the Levy Bunkhouse. After that he walks his rounds about the town until nine, then goes back to the bunkhouse for supper and bed.
-talk.name:jal-veesa.2W0S9FR08886SKP3HS2VPP27C9	Weeltul is the tree-minder, who cares for the Hist of Jal-Veesa. Most of the day she is at its sap pool, in the heart of the town.
+talk.name:jal-veesa.2W0S9FR08886SKP3HS2VPP27C9	Weeltul is our tree-minder. For most of the day you will find her at the Hist's sap pool in the heart of the town, seeing to the tree.
 talk.name:jal-veesa.2W0S9FR08886SKP3HS2VPP27C9	She works there from eight in the morning to eight in the evening, all but the hour after noon, when she eats in Sells-Dry-Fish's House.
 talk.name:jal-veesa.2W0S9FR08886SKP3HS2VPP27C9	She lives in that house. After her supper she goes walking until about eleven, then beds down there.
 talk.name:jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC	Jeshun-Tal is the weir-warden, who takes the fee for every fish trap. He lives and works in the Weir-Warden's House, at the north end of the town.
@@ -34,5 +34,5 @@ talk.services	Her stall is open from eight to nine in the morning, and again fro
 talk.services	Mizeera sells smoked fish on the jetty lane until six. Ask for the guest mat at Sells-Dry-Fish's House, by the Hist.
 talk.services	Jeshun-Tal sells Water and Cure spells in the daytime, in the Weir-Warden's House.
 talk.services	Keeshu-Ra trains archers in her house behind the shrine, until eight at night.
-talk.services	Weeltul calls the riding rootworm at the sap pool, but not in the hour after noon. To Helstrom it is 25 gold.
-talk.services	Once the sick Hist is healed, Weeltul gives its communion of Cleanse, which clears poison and sickness. She gives it once, to a traveller who brings Sithis' beard, a grey moss, from Reed-Sill Weir.
+talk.services	For 25 gold Weeltul calls the riding rootworm at the sap pool to carry you to Helstrom, at any hour but the one after noon.
+talk.services	When the sick Hist is well, Weeltul can pass on its Cleanse, a guard against poison and sickness. She gives it only to whoever brings her Sithis' beard, the grey moss from Reed-Sill Weir.

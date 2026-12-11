@@ -335,7 +335,7 @@ stages:
 - id: 90
   place: gemin
   journal: text.journal.mn15.90
-  journalText: "I took the Seal-Stone of Gemin from the drowned lowest hall of its vaults. All three stones go to Never-Writes-Twice in the Runners' Room of Helstrom's Xanmeer. Any stone still to be taken is marked on my map."
+  journalText: "I took the Seal-Stone of Gemin from the drowned lowest hall of its vaults. All three stones are for Never-Writes-Twice. She asked for them in Helstrom, in the Xanmeer's Runners' Room. Each stone I have yet to take is still marked on my map."
   ending: complete
   endingId: e-stone
   information:

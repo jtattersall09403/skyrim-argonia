@@ -373,7 +373,7 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn07.90
-  journalText: "Nesh-Deeka could not say what the keystone is, but she knew it for Kothringi work. The Kothringi were the silver-skinned people of the marsh, all dead of the Knahaten Flu long ago. What Kothringi lore survives is in the care of the Chime-Keepers of Toklea. Somehow word had reached her already that the Unbound had not found the wreck. From whom, she did not tell me. I left with 100 gold."
+  journalText: "Nesh-Deeka could not say what the keystone is, but she knew it for Kothringi work. The Kothringi were the silver-skinned people of the marsh, all dead of the Knahaten Flu long ago. What Kothringi lore survives is in the care of the Chime-Keepers of Toklea. Without my telling her, she knew that the Unbound had not found the wreck. I left with 100 gold."
   onEnter:
   - giveGold: 100
   learns:

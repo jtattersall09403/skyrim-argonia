@@ -1337,7 +1337,7 @@ stages:
     - unlocked
   journal: text.journal.mn05.10
   sends: {"from": "jal-veesa", "to": "helstrom", "lines": ["mn04:topic.mn04-ride", "mn04:topic.mn04-vosh-report"], "why": "the overland way to Helstrom is too dangerous for the player yet", "routes": [[{"by": "rootworm", "to": "helstrom", "fare": 25}]]}
-  journalText: "Vosh-Leera sent me to the order's handler, Nesh-Deeka, in Helstrom, the oldest city. The city's runners get their errands from her in the Runners' Room of the Xanmeer. The Xanmeer is the great stone hall at the far end of Helstrom's main street. Weeltul sends riders there by the rootworm from Jal-Veesa's Hist pool for twenty-five gold. Vosh-Leera told me to go that way, because the overland way to Helstrom is too dangerous for me yet. The worm comes up at the root landing under Helstrom's city tree. Cheeval-Xu, the root-tender there, can point the way to the Xanmeer."
+  journalText: "Vosh-Leera sent me to the order's handler, Nesh-Deeka, in Helstrom, the oldest city. She sends out the city's runners from the Runners' Room of the Xanmeer. The Xanmeer is the great stone hall at the far end of Helstrom's main street. Weeltul sends riders there by the rootworm from Jal-Veesa's Hist pool for twenty-five gold. Vosh-Leera told me to go that way, because the overland way to Helstrom is too dangerous for me yet. The worm comes up at the root landing under Helstrom's city tree. Cheeval-Xu, the root-tender there, can point the way to the Xanmeer."
   objectives:
   - id: nesh
     text: text.objective.mn05.nesh
@@ -1378,7 +1378,7 @@ stages:
 - id: 20
   place: helstrom
   journal: text.journal.mn05.20
-  journalText: "Nesh-Deeka heard my report. The Eye is the Eye of Argonia, the old priest-kings' jewel of Hist amber. It lies at the Root, where every tree's roots meet under the sea, behind a gate that the old kings sealed. No living diver has found it. In the old songs a beast guards the Root, but nobody living has seen it. I said the draught must be meant to kill that beast. She agreed. To prove me, she wants a jar of stolen sap from Keel-Raa, an Unbound go-between lodging at the Boatmen's Lodge. He keeps the jar in his pack. He has hired two blades to stand by him. If they catch me taking the jar, I will have them both to fight. The levy does not count a fight with his band as a crime. He will sell the jar for a hundred gold. She wants it brought to her."
+  journalText: "Nesh-Deeka heard my report. The Eye is the Eye of Argonia, the old priest-kings' jewel of Hist amber. It lies at the Root, where every tree's roots meet under the sea, behind a gate that the old kings sealed. No living diver has found it. In the old songs a beast guards the Root, but nobody living has seen it. I said the draught must be meant to kill that beast. She agreed. To test whether I am right, she wants a jar of stolen sap from Keel-Raa, an Unbound go-between lodging at the Boatmen's Lodge. He keeps the jar in his pack. He has hired two blades to stand by him. If they catch me taking the jar, I will have them both to fight. The levy, the city's guard, will not treat a fight with his band as a crime. He will sell the jar for a hundred gold. She wants it brought to her."
   onEnter:
   - setFactionRank:
     - faction.toh-reel-ka-contact
@@ -1555,7 +1555,7 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn05.90
-  journalText: "Nesh-Deeka took the jar and made me a Voh-Vastei, an apprentice of the Toh-Reel-Ka. She gave me the order's armour, two hundred gold and a key to the Runners' Room, where a chest is mine now. She also gave me a key to her house. The spare mat there is mine to sleep on. The order's traders will deal with me now. The order means to find the Root before the Unbound. Nesh-Deeka wants me to use the Eye where it sits to heal the trees. Her one lead is that an \"Eye of Argonia\" is for sale in Gideon's market. She will send word when she has a way to put me there."
+  journalText: "Nesh-Deeka took the jar and made me a Voh-Vastei, an apprentice of the Toh-Reel-Ka. She gave me the order's armour, two hundred gold and a key to the Runners' Room, where a chest is mine now. She also gave me a key to her house. The spare mat there is mine to sleep on. The order's traders will deal with me now. The order means to find the Root before the Unbound. Nesh-Deeka wants me to use the Eye where it sits to heal the trees. Her one lead is that an 'Eye of Argonia' is for sale in Gideon's market. She will send word when she has a way to put me there."
   onEnter:
   - changeDisposition:
     - npc.mn.nesh-deeka
@@ -1591,7 +1591,7 @@ stages:
 - id: 95
   place: helstrom
   journal: text.journal.mn05.95
-  journalText: "The order trusted me only through Nesh-Deeka. Now that she is dead, I have lost the way to the Root."
+  journalText: "Nesh-Deeka was the one person in the order who trusted me. Now that she is dead, nobody can show me the way to the Root."
   ending: failed
   endingId: e-nesh-dead
   information:

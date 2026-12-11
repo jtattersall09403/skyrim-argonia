@@ -6,12 +6,12 @@
     "variant": "main",
     "prompt": "Is there more work?",
     "lines": [
-     "Ussa-Rekh, the Broker, bought hundreds of people out of their Owings on Soulrest's dock, on the shore a short way east of Lilmoth. Now he hires them out. Each freed person's carved token stays in his chest until they have worked a season for him. Heavy-Rope's crew have worked theirs and one more. I want their tokens in their hands. There is also a bound book on his shelf with my name on it. I want that too.",
+     "Ussa-Rekh, the Broker, paid off the Owings of hundreds of people on Soulrest's dock, on the shore a short way east of Lilmoth. Those were the days of work they owed. Now he hires them out to the boats. He puts each freed person's carved token in his chest. They get it back when they have sailed one season of hire for him. Heavy-Rope's crew have sailed their season and one more after it. I want their tokens in their hands. There is also a bound book on his shelf with my name on it. I want that too.",
      "The tokens lie in his chest in his house, the north house of Soulrest. The old man carries the key on him, so I am told. You will find Feldril Nethri outside the locked north door.",
-     "You have three ways in. You can lift the key and open the chest. You can talk Feldril Nethri into leaving the door unbarred, or the old man himself into letting the crew go.",
-     "Or you can go to the berth-master. He is the man who finds hands for the boats and pays them their hire. Heavy-Rope works about the shore by the docks. He has a plan of his own. Hear him out, then improve on it if you can.",
+     "There is more than one way to do this. You can lift the key off the old man and open the chest yourself. You can talk Feldril Nethri into leaving the north door unbarred for you. If you speak well enough, you might even talk the old man into letting the crew go.",
+     "The last way is through Ra'Jhan, the Khajiit berth-master. He finds hands for the boats and pays them their hire. Heavy-Rope leads the crew and works about the shore by the docks. Heavy-Rope has a plan of his own. Hear him out, then improve on it if you can.",
      "Weigh each way before you pick one. The old man is usually in his room, near the chest, so he can see every way through that house. If he catches you at it, you are a thief.",
-     "And remember what he is. For thirty years he has bought people out of their Owings. He has never spent a coin of it on himself. One year a berth-master paid him well for the season that a freed crew owed him. Since then he has made each crew that he frees work two seasons for him, not one. I do not ask you to hate him. I ask you for the tokens."
+     "And remember what he is. He has spent thirty years buying people free of their Owings. He has never spent a coin of it on himself. One year a berth-master paid him well for the season of work a freed crew owed him. Since then he has made each crew that he frees sail two seasons for him instead of one. You need not hate him to do this. Bring me the tokens."
     ],
     "facts": [
      "fact.bc03.tokens",
@@ -29,7 +29,7 @@
     "lines": [
      "Get the tokens into the crew's hands. Get my book off his shelf.",
      "The Broker's house is the north house of Soulrest, up from the shore by the docks. Ussa-Rekh is usually inside it. Feldril Nethri is outside its locked door. Heavy-Rope works about the shore by the docks. Look for the Khajiit berth-master, Ra'Jhan, on the bare shore where the dock meets the land.",
-     "Lift the key and pick the chest, or talk the old man or the berth-master round. I want the crew free of the season, one way or another."
+     "You can lift the key off the old man and open the chest. You can persuade the old man to let the crew go. Or you can persuade Ra'Jhan to call off the hire. One way or another, I want the crew free of that second season."
     ],
     "facts": [
      "fact.bc03.tokens"
@@ -44,8 +44,8 @@
     "variant": "main",
     "prompt": "Who is the Broker to you?",
     "lines": [
-     "He is an old man. The work that I do began with him. He spent thirty years buying people out. Not one share of it ever went to him.",
-     "What else he is to me is my own affair. That is the true answer and the whole of it.",
+     "He is an old man. The work that I do began with him. For thirty years his money freed people from the days of work that they owed. None of that money ever went into his own purse.",
+     "What else he is to me, I will not tell you. That is my own affair.",
      "If you stand in front of him, ask him. He will tell it more kindly than I would."
     ],
     "facts": [
@@ -61,8 +61,8 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "Heavy-Rope. I was boss of a crew. Each of us owed more than we could pay in coin, so each of us had an Owing to work off. The Broker bought us out of them. We worked off the season that we owed him, then one more after it. The crew are the hands for this dock.",
-     "Ussa-Rekh is the Broker. His dock is Soulrest's, on the shore a short way east of Lilmoth. His dock lies west of this shore. His house is the north one of the Dock Houses, the locked door up to the north-east.",
+     "Heavy-Rope. I was boss of a crew. Each of us owed more than we could pay in coin, so each of us had an Owing to work off. The Broker bought us out of them. We sailed the season that we owed him, then one more after it. Now my crew work as hands on the boats at this dock.",
+     "Ussa-Rekh is the Broker. He runs Soulrest's dock, on the shore a short way east of Lilmoth. His house is the north one of the Dock Houses. It is the one with the locked door, up to the north-east.",
      "I want my crew's tokens in their hands. I want them there now. I do not want a third season."
     ],
     "facts": [
@@ -79,11 +79,11 @@
     "prompt": "Never-Sold sent me. Where are your tokens?",
     "lines": [
      "Then hear the plan, and better it if you can. When the Broker bought a person out of an Owing, he carved a token for them and kept it in his chest. A person has it back when they have worked a season's hire for him. My crew worked theirs and another. The tokens are still in the chest.",
-     "The chest is in the north one of the three Dock Houses, up from the shore by Soulrest's docks. The old man is in his room beside it at most hours. I hear he carries the key on him. Feldril Nethri, a Dunmer who says he works off his own months, loiters outside the north door, which is locked. He might leave it unbarred for coin or a good word.",
-     "The season's hire comes from Ra'Jhan, the Khajiit berth-master who works from the bare shore by the docks. He pays when the season is sailed. Without him there is no season. The old man says the hire is promised to the price of eleven people who work off Owings at Thorn, where it is worst.",
-     "That is my side. A last season that becomes two is an Owing with a new name. We were promised an ending. If the old man wins, my crew row again. I do not know where it stops.",
-     "Now his. If we win, the eleven stay at Thorn. I will not tell you he is a bad man. He freed me.",
-     "Lift the key or talk the door open, or go to Ra'Jhan. Whatever you do in that house, you do it with the old man in the room. If his eyes fall on you, you are a thief to him."
+     "The chest is in the north one of the three Dock Houses, up from the shore by Soulrest's docks. The old man is in his room beside it at most hours. I hear he carries the key on him. Feldril Nethri, a Dunmer who says he is working off an Owing of his own, loiters outside the north door, which is locked. He might leave it unbarred for coin or a good word.",
+     "Ra'Jhan, the Khajiit berth-master, pays the season's hire. He works from the bare shore by the docks. He pays when the boats have sailed the season. Without his hire there is no season for us to sail. The old man says he will spend that hire on buying eleven people out of their Owings at Thorn, where an Owing is at its worst.",
+     "That is my side. A last season that turns into two is only an Owing under a new name. The old man promised us an ending. If the tokens stay in his chest, my crew row another season. I do not know where it stops.",
+     "Now the old man's side. If my crew go free, the boats are not sailed and there is no hire. Then the eleven stay at Thorn. I will not tell you he is a bad man. He freed me.",
+     "You can lift the key off the old man. You can talk Feldril Nethri into leaving the door unbarred. Or you can go to Ra'Jhan. Whatever you do in that house, the old man will be in the room. If he sees you at it, he will take you for a thief."
     ],
     "facts": [
      "fact.bc03.season",
@@ -99,9 +99,9 @@
     "variant": "main",
     "prompt": "Here are your crew's tokens.",
     "lines": [
-     "These are them. I know the carving of every one.",
+     "Yes, these are ours. I know the carving on every one of them.",
      "The crew are done. I will tell them so myself. This is 150 gold from the crew, with their thanks. It is little beside what you did.",
-     "The hire was promised to the eleven. Now they lose it. I will carry that. So will the old man. Never-Sold should hear that it is over here. Go and tell her."
+     "The old man meant to spend the hire on buying out the eleven at Thorn. Now they will not get it. I will have to live with that. So will the old man. Never-Sold should hear that it is over here. Go and tell her."
     ],
     "facts": [],
     "gives": [
@@ -119,7 +119,7 @@
     "lines": [
      "No hire, no season. Then the crew are done, whatever the old man keeps in his chest. Let him keep the carved wood.",
      "Take this 150 gold. It is the crew's thanks. I will not ask how you did it.",
-     "The price of the eleven goes with the hire. I will not pretend that is nothing. Let Never-Sold know it is finished."
+     "Without the hire, the old man has no money to buy out the eleven at Thorn. I will not pretend that is nothing. Let Never-Sold know it is finished."
     ],
     "facts": [
      "fact.bc03.season"
@@ -137,8 +137,8 @@
     "variant": "main",
     "prompt": "The Broker has let your crew go. Here are your tokens.",
     "lines": [
-     "I did not think the old man would. Not once in all my seasons did I think it.",
-     "Take this 150 gold. It is the crew's thanks. Someone paid for my crew's ending, either the Broker or you. I do not ask which.",
+     "I did not think the old man would ever do it. In all my years on these boats, I never expected it.",
+     "Take this 150 gold. It is the crew's thanks. Either the Broker gave up the hire for my crew, or you paid him to let them go. I do not ask which.",
      "Never-Sold knows him better than I do, so ask her what she makes of him. You can tell her as well that the crew are free."
     ],
     "facts": [],
@@ -155,9 +155,9 @@
     "variant": "main",
     "prompt": "Sail the season, for the eleven at Thorn.",
     "lines": [
-     "Eleven at Thorn, where it is worst. The hire is the only thing between them and their price. You have put it plainly. I have no answer to it.",
+     "Eleven people at Thorn, where an Owing is at its worst. If we do not sail, there is no hire to buy them out. You have put it plainly. I have no answer to it.",
      "The old man is not taking this from me. The choice is mine. I will row one more season for eleven people I have never met. I will row it with a bad grace.",
-     "I will tell my crew myself. They will ask me why. Go to Never-Sold with what I chose. Let her carry it as well."
+     "I will tell my crew myself. They will ask me why. Go to Never-Sold and tell her what I chose. She can think on it too."
     ],
     "facts": [
      "fact.bc03.eleven"
@@ -167,8 +167,8 @@
     "variant": "fail",
     "prompt": "Sail the season, for the eleven at Thorn.",
     "lines": [
-     "I have heard the old man's reasons. I have heard yours as well. My crew have worked under both. It is not enough.",
-     "You cannot fetch me an answer to this. Someone who argues better than you might bring me round to rowing for strangers. Or else bring me the names that lie on his table. I would read them myself."
+     "I have heard the old man's reasons. I have heard yours as well. My crew have already sailed one season more than they owed. Your words are not enough to make them sail another.",
+     "Someone who argues better than you might bring me round to rowing for strangers. Or bring me the list from the old man's table, with the names of the eleven at Thorn. I would read it myself."
     ],
     "facts": []
    }
@@ -198,9 +198,9 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "I am Ussa-Rekh, and on this dock they call me the Broker. Ask me what you like. I would rather you heard it from me than from someone who dislikes me.",
-     "An Owing is a debt that a person works off. For thirty years I have bought Owings out from those they were owed to. For each person I carve a token. I keep it until they have worked one season's hire for me. That season's hire buys the next person out.",
-     "One year a berth-master paid me for the whole season of a freed crew. It bought twenty people out at once. On a dock, the berth-master is the one who finds hands for the ships. I remember that year. Since then the seasons have grown to two. I let them grow. I will not pretend to you that I did not.",
+     "I am Ussa-Rekh. On this dock they call me the Broker. Ask me what you like. I would rather you heard it from me than from someone who dislikes me.",
+     "For thirty years I have bought Owings out from those they were owed to. An Owing is work that a person must do until a debt is cleared. For each person I buy out I carve a token. I keep it until they have worked one season's hire for me. That season's hire buys the next person out.",
+     "One year a berth-master paid me for a whole season of work by a crew I had freed. That one payment bought twenty people out at once. On a dock, the berth-master is the one who finds hands for the ships. I remember that year. Since then, I have made everyone that I buy out work two seasons for me before I give back their token. Before that year it was one season. I allowed it to grow. I will not pretend to you that I did not.",
      "I take nothing for myself. Look round this room. You will see my chest and the shelf by it. What I earn goes to those I have not yet bought.",
      "I paid what a boat costs for the best steward the Tulm-Varo estate ever had. A steward writes down the days each person owes the estate. Now she has a house of her own in Blackrose. She would not take her book from me. Whoever sent you knows her. Ask her whose boat it was."
     ],
@@ -217,8 +217,8 @@
     "variant": "main",
     "prompt": "Why are their tokens still in your chest?",
     "lines": [
-     "Because the last season is not mine to spend. Ra'Jhan, the berth-master, pays this season's hire when it is sailed, and all of it is promised to the price of eleven people who work off Owings at Thorn.",
-     "Thorn is the saltrice country in the north-east of Black Marsh. An Owing weighs hardest there. Their names lie on my table. I know of no other buyer for them. I fear there is none.",
+     "Because I cannot let the crew go before they have sailed this last season. Ra'Jhan, the berth-master, pays me the hire for this season once the crew have sailed it. I have promised every coin of that hire to buy out eleven people who are working off their Owings at Thorn.",
+     "Thorn is the saltrice country in the north-east of Black Marsh. Of all the people I know of who work off an Owing, those at Thorn have the hardest time of it. I have the eleven names written down on my table. I know of nobody else who would pay to buy them out. I fear there is nobody.",
      "Heavy-Rope's crew have worked their season and one more. I know what that means for them. No one could call it fair. If they are freed now, the eleven stay at Thorn. I do not know who else will ever pay for them.",
      "Carry that to the crew. You will find Heavy-Rope down by the docks. I would have him hear it from you."
     ],
@@ -263,7 +263,7 @@
     "lines": [
      "You offer the season's hire in full, from your own purse. Then the price of the eleven is met. I do not need the crew's season for it.",
      "I take it for them and not for myself. Not one coin of it stays with me.",
-     "The crew are done with me. You have paid what a crew and an old man would have paid. It is an honest price. I thank you for it.",
+     "The crew are done with me. Your coin comes to as much as the crew would have earned by sailing this season. It is as much as I would have earned, too, if I had sailed it in their place. It is an honest price. I thank you for it.",
      "Here is my key. It opens the door and the chest. The crew's tokens are in the chest."
     ],
     "facts": [],
@@ -307,7 +307,7 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "Ra'Jhan. This one says he is berth-master on this dock, friend. When a crew sails a season, Khajiit pays the hire for it. A crew that is paid for is a crew that is his to put to work.",
+     "This one is Ra'Jhan, the berth-master on this dock, friend. When a crew sails a season here, this one pays the hire for it. Once this one has paid for a crew, he puts them to work on whichever ships are short of hands.",
      "Heavy-Rope's crew have been this one's hands this season. Ask Heavy-Rope how he tells it. He is somewhere on this shore. He will tell it his way.",
      "This one tells it so. A berth-master who pays for a season wants his season sailed. A deal is a deal. The dock must have hands."
     ],
@@ -333,7 +333,7 @@
     "prompt": "Give up the season. Find other hands.",
     "lines": [
      "You talk well, but this one has paid for a season. A berth-master who gives up a season for a fair word soon has no berth.",
-     "Words could move this one, but only from someone who has sold harder bargains than you. Or Khajiit would need back in his hand what the season cost him. That, this one will hear."
+     "Words could move this one, but only from someone who has driven harder bargains than you. Or bring this one enough coin to cover what he paid for the season's hire. This one will always listen to coin."
     ],
     "facts": []
    }
@@ -348,7 +348,7 @@
     "lines": [
      "That is a purse. This one counts it once, slowly. It covers the hire Khajiit laid out, with a little over.",
      "This one does not love the season, only the coin that comes of it. When a better offer comes, Khajiit takes it. The season is given up.",
-     "Khajiit will not pay a coin of hire for it. Heavy-Rope may take his crew off the work. Say that this one was paid. Say the crew bought their ending with your coin."
+     "Khajiit will not pay a coin of hire for the season now. Heavy-Rope may take his crew off the work. Tell him that this one was paid. Tell him it was your coin that freed his crew."
     ],
     "facts": []
    },
@@ -371,7 +371,7 @@
     "prompt": "The crew are done. Step aside or be put aside.",
     "lines": [
      "Put aside. You speak boldly, friend. This one has a scimitar. This one does not mean to run.",
-     "Here is what comes of each way, friend. This one will not draw first. If you draw, you start it. Khajiit will finish it. If this one falls, the hire is void. Whoever the old man promised it to goes without. If you fall, the crew row on. Nobody asks where you went.",
+     "Here is what comes of each way, friend. This one will not draw first. If you draw, you start the fight. Khajiit will finish it. If this one falls, nobody pays the hire for this season. The old Broker has promised that coin to someone. Whoever they are, they will go without it. If you fall, the crew go on rowing. Nobody will ask where you went.",
      "This one has lost hands before and does not mean to lose the rest. Ask this one to give up the season with a reason or with coin. Khajiit will listen to that. A trader is a trader before he is a fighter."
     ],
     "facts": []
@@ -386,7 +386,7 @@
     "prompt": "Leave the Broker's door unbarred for me.",
     "lines": [
      "I'm a guest in this marsh, outlander, no more than you are. A door is only a door. I bar it because I'm told to. Nothing of mine is behind it.",
-     "I'll say this once. I am bound here on the same terms as the crew, with days owing and worked off. I want to be left out of it. Leave my name out and I leave the bar off.",
+     "I'll say this once. I'm bound to the Broker the same way the crew are. He bought out my Owing. Now I work off the days I owe him. I want no part in whatever you mean to do in there. Leave my name out of it and I'll leave the bar off his door.",
      "It is off. Go in carefully. The Broker is in his room by his chest more often than not. He is old, but his eyes work. If anyone asks who let you in, you came in alone."
     ],
     "facts": []
@@ -396,7 +396,7 @@
     "prompt": "Leave the Broker's door unbarred for me.",
     "lines": [
      "You talk fairly, but I need more than fair talk. I'm one bad word from the Broker's displeasure. I still have months to work.",
-     "Convince me my name stays out of it, then the bar comes off. You would have to say it better than that. Coin would do as well. I am not too proud to take it."
+     "If you can convince me that my name will stay out of this, I'll take the bar off. You'd have to put it better than that, though. Coin would do as well. I'm not too proud to take it."
     ],
     "facts": []
    }
@@ -411,7 +411,7 @@
     "lines": [
      "It is not much. Then again, I have not much myself, so I'll take it. I know I should have asked for more. I need nobody to tell me so.",
      "The bar is off. Go in without a sound. He stays in his room.",
-     "I did not see you. I was about this shore. I saw nothing."
+     "I never saw you go in. I was down the shore at the time, well away from that door. I saw nothing."
     ],
     "facts": []
    },
@@ -434,7 +434,7 @@
     "prompt": "It's done at the dock.",
     "lines": [
      "Then the crew are free of the season. I am satisfied.",
-     "The cost is the eleven on his table. The hire that was to buy them out of Thorn is lost. I carry them now.",
+     "But the eleven people whose names are on his table pay the price for it. The crew's hire was meant to buy them out of Thorn. That hire is lost now. From today, I am the one who must find a way to free them.",
      "These ten lockpicks are yours. From this day you are one of us, a full Chainbreaker. Tell me when you want the next job. I will find you one."
     ],
     "facts": [
@@ -454,7 +454,7 @@
     "prompt": "It's done at the dock.",
     "lines": [
      "He let them go himself. He would. That is the worst of him.",
-     "The hire was promised to the eleven on his list. I do not know who pays it now. The crew are free. The eleven may not be.",
+     "He had promised the crew's hire to buy out the eleven people on his list. I do not know who will pay that hire now. The crew are free. The eleven may not be.",
      "Ten lockpicks, for your pack. By this job you have earned your place as a full Chainbreaker. More people need freeing yet. Ask me who they are when you want the work."
     ],
     "facts": [
@@ -491,8 +491,8 @@
     "prompt": "His house is a shack, with eleven names at Thorn on his table. And your name is in his book: steward at Tulm-Varo.",
     "lines": [
      "A shack, eleven names on his table, and mine on his shelf. Yes. I was steward on the Tulm-Varo estate. Ussa-Rekh bought me out. What he paid for me would have bought him a boat. He tells it kindly. It is true.",
-     "Four months, then the food, then the fever. I wrote it small and true.",
-     "I have been striking that leaf out ever since. I could not do it with my own hand. Give it here. Now tell me how the dock went."
+     "That first leaf is Rows-For-Another's. I wrote it when it was my work to set down the days that people owed on the Tulm-Varo estate. First she owed a hundred days for the boat that she holed. Then days were added for her food. Then more were added for the time she lay sick with fever. I wrote down every one of them in a small, exact hand. Every one of them was true.",
+     "Ever since I left the estate, I have worked to undo what I wrote on that leaf. I could not free Rows-For-Another with my own hands. It took you to do it. Give the book to me. Now tell me how things went at the dock."
     ],
     "facts": []
    }
@@ -505,7 +505,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "The matter of the Broker is settled, one way or another. I remember him two ways. For thirty years he bought people out of their Owings and never took a coin of it for himself. He is also the man who let one season of work become two.",
+     "The matter of the Broker is settled, one way or another. I remember him two ways. He is the man who spent thirty years clearing other people's Owings without taking a coin of it for himself. He is also the man who let one season of work become two.",
      "Nobody walks free unless somebody else pays for it. Ask me about the next job whenever it suits you."
     ],
     "facts": [
@@ -521,7 +521,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "My crew are free of the season. The eleven at Thorn paid for it, or the old man did, or you did. Which of you it was is your business and theirs. I am grateful to you for it.",
+     "My crew are free of the season. Somebody paid for that. Perhaps it was the eleven at Thorn, who must now wait longer to be bought out. Perhaps it was the old Broker, who signed on to row in our place. Perhaps you paid it from your own purse. Which of you it was is your business and theirs. I am grateful to you for it.",
      "Never-Sold is the one who gives out the work. Go to her if you want more of it."
     ],
     "facts": []
@@ -552,7 +552,7 @@
     "prompt": null,
     "lines": [
      "The crew are out of my hands now. Do not wait for me to say I am sorry for them. I carved each of those tokens myself.",
-     "I know each of the eleven at Thorn by name. If the hire was not paid, they wait and no one else will buy them. If it was paid, they are bought and you have my thanks.",
+     "I know each of the eleven at Thorn by name. If the season's hire was never paid, they are still waiting at Thorn. I know of nobody else who will buy them out. If the hire was paid, they are free. For that, I thank you.",
      "If Ra'Jhan lies dead, no berth-master on this dock will hire a freed crew of mine again. Every crew I free after this one will pay for that. Never-Sold, I expect, has more for you to do."
     ],
     "facts": []
@@ -568,7 +568,7 @@
     "lines": [
      "The crew are free of me. How they came to be free decides what I am now.",
      "If I signed my season to Ra'Jhan, I am a hand due aboard his ship. Then the eleven at Thorn wait longer for their price. If you paid, the eleven are bought. I owe you for it.",
-     "And if I signed, I will tell you something now that I have not said before. Of all the stewards on the Tulm-Varo estate, Never-Sold was the finest. Of all the people I bought out, she is the one I am proudest of. Buying her out cost me as much as a boat. I have never once been sorry for that price. Now go back to her. She will not leave you idle for long."
+     "And if I signed, I will tell you something now that I have not said before. Of all the stewards on the Tulm-Varo estate, Never-Sold was the finest. Of all the people I bought out, she is the one I am proudest of. Buying her out cost me as much as a boat. I have never been sorry that I paid it. Now go back to her. She will not leave you idle for long."
     ],
     "facts": [
      "fact.bc03.her-book"
@@ -597,7 +597,7 @@
     "variant": "main",
     "prompt": "I need to get into the Broker's house.",
     "lines": [
-     "The crew's matter is settled, outlander. What I was put by that door to guard is still there or gone.",
+     "The crew's matter is settled, outlander. The Broker set me at that door to guard whatever is inside. I don't care now whether it's still in there or gone.",
      "The bar is off. Go in, and leave my name out of whatever you take."
     ],
     "facts": []

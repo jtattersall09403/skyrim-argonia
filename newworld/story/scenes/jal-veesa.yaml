@@ -57,7 +57,7 @@ scenes:
   - [jal-veesa.66SDMA56E38FGAF0NT42B0GGE7, "They say we sell them everything they want. What angers them is that our elders will not send a single one of us up the road to stand before Stormhold's judges."]
   - [jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV, "Let them be angry, then. Whatever they say about us up there, I see them come down the road every day to buy from us."]
 - id: town-05
-  heard: '14504d14107e'
+  heard: '480a5b178716'
   kind: town
   near: ref:jal-veesa.CAK78VP38XXGSGJ4R3KE4KQAST
   cites: person_note:jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV/news
@@ -71,11 +71,11 @@ scenes:
   - - jal-veesa.66SDMA56E38FGAF0NT42B0GGE7
     - "She sells her own dried fish to those same buyers. That is why she says it."
   - - jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV
-    - "She says it to them every day. Yet who sits at my fire to eat? The carriers do."
+    - "She says it to them every day. Yet it is the carriers who sit at my fire to eat."
   - - jal-veesa.66SDMA56E38FGAF0NT42B0GGE7
     - "Then I will eat it here, where she can see me do it."
 - id: town-06
-  heard: 'cd2555d2e541'
+  heard: '4ecb1fe66692'
   kind: town
   near: ref:jal-veesa.EVXHJTP1GVZV6GPGGBBJ4QBRQZ
   cites: person_note:jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q/news
@@ -85,38 +85,38 @@ scenes:
   - [jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q, "I saw dust rising on the track toward it today. I think the looters are coming up again to rob it, as they have before."]
   - [jal-veesa.2W0S9FR08886SKP3HS2VPP27C9, "Did the elders not send the last looter whom you caught up the road to Stormhold, for the judges of that city to try?"]
   - [jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q, "No. The elders refused to give him up to Stormhold. They have him prisoner here. So we wardens must turn the looters back at the ruin ourselves."]
-  - [jal-veesa.2W0S9FR08886SKP3HS2VPP27C9, "Then you will not go up there without a blessing from the Hist, our sacred tree. Come to the pool at its foot before you leave. I will bless you there myself."]
+  - [jal-veesa.2W0S9FR08886SKP3HS2VPP27C9, "Then you will not go up there without the blessing of our Hist. Come to the pool at the foot of the tree before you leave. I will give you the blessing there myself."]
 - id: town-07
-  heard: 'b8ba9f1ab359'
+  heard: 'cede9ec9c8f7'
   kind: town
   near: ref:jal-veesa.XP3JHQY8EH33EMN1R36V8AC8RG
   cites: person_note:jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF/news
   lines:
-  - [jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF, "Weeltul, my heart, listen to this. You know Mizeera sells her smoked fish a few steps from where I sell mine. Today a buyer from Stormhold brought two of her fish back to the jetty. They had gone soft on the road."]
+  - [jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF, "Weeltul, my heart, listen to this. You know Mizeera sells her smoked fish at the stall beside mine. Today a buyer from Stormhold brought two of her fish back to the jetty. They had gone soft on the road."]
   - [jal-veesa.2W0S9FR08886SKP3HS2VPP27C9, "I can guess the rest. You sold him your own dried fish in their place."]
   - [jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF, "I did. He paid me more than Mizeera asked for hers. By now every buyer has heard from me that her smoked fish goes off before they get it home."]
-  - [jal-veesa.2W0S9FR08886SKP3HS2VPP27C9, "Then you have made your sale. But this is the foot of the Hist. People come to our sacred tree for a blessing, not to hear quarrels over fish. Take your quarrel with Mizeera back to the market."]
+  - [jal-veesa.2W0S9FR08886SKP3HS2VPP27C9, "Then you have made your sale. But we stand at the foot of the Hist. People come to this tree for a blessing, not to hear quarrels over fish. Take your quarrel with Mizeera back to the market."]
   - [jal-veesa.HVXFP5GXQ7X8T0FBGN9T38CWQF, "Then I will say no more of it here. Tomorrow I will tell it at the jetty instead, where every buyer from Stormhold can hear it."]
 - id: town-08
-  heard: '2b3d1f9e97a9'
+  heard: '1bc5064d457d'
   kind: town
   near: ref:jal-veesa.LOOK033PLACE
   cites: person_note:jal-veesa.PT329S5J02ND56EMP6XQYX391H/news
   lines:
   - [jal-veesa.PT329S5J02ND56EMP6XQYX391H, 'Mizeera, I have eels for your smoke racks. I need a good price for them, since I have just paid Jeshun-Tal his fee for each of my traps.']
   - [jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV, 'You complain every time you pay him, Pezuul-Ja. Lay the eels here where I can see them. Why is this time any worse than the others?']
-  - [jal-veesa.PT329S5J02ND56EMP6XQYX391H, "He has raised the fee for each trap again this season, as he does every season. Yet he does nothing more for the town with what he takes."]
-  - [jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV, 'So you want me to make up what Jeshun-Tal takes from you. I pay for eels by how good they are, not by what your traps cost you.']
+  - [jal-veesa.PT329S5J02ND56EMP6XQYX391H, "He has raised the fee for each trap again this season, as he does every season. Yet he does nothing more for the town with all that coin."]
+  - [jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV, "So you want me to pay more for your eels to make up for Jeshun-Tal's fee. I pay for eels by how good they are, not by what your traps cost you."]
   - [jal-veesa.PT329S5J02ND56EMP6XQYX391H, 'I ask only what they were worth last season. My traps and channels catch as much as they always did, but I take less coin home.']
   - [jal-veesa.7GKGKQSG76DQJ4TY2QHMBQECQV, "If you bring me your gar as well, I will pay last season's price for the eels and the gar together. Lay them down away from my smoke."]
 - id: town-09
-  heard: '32c26b197f2c'
+  heard: '1d83e9ef0645'
   kind: town
   near: ref:jal-veesa.WHPAS9FBWPTZCR70E54M3HRWX8
   cites: place_note:jal-veesa/conflict
   lines:
   - [jal-veesa.6J2HENA7BDWSHRD3H1J2EHD6PK, "Vosh-Leera, you sit with the elders and speak for them. The buyers complain that the elders try our wrongdoers here. They never send them to the judges in Stormhold. Will the buyers stop buying?"]
-  - [jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33, "They grumble every season, Kuxan-Deel. Still, not one season has gone by without them buying our mats and our rope."]
+  - [jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33, "They grumble every season, Kuxan-Deel. Still, they come back each time to buy our mats and our rope."]
   - [jal-veesa.6J2HENA7BDWSHRD3H1J2EHD6PK, "And if one season they do stop? I pole out before dawn to cut the sedge that those mats are woven from. What the buyers pay for the mats is all I earn by it."]
   - [jal-veesa.6BEYF4Z8B41QMHVED6THSNNQ33, "If they stop, the town will be poorer. But we will still settle our own quarrels here. The elders will send none of our people up the road for the city's judges to try."]
   - [jal-veesa.6J2HENA7BDWSHRD3H1J2EHD6PK, "Then tell the elders one thing from me, Vosh-Leera. If the buyers ever stopped coming down the road, a sedge cutter like me would earn nothing."]
@@ -161,25 +161,25 @@ scenes:
   - [jal-veesa.45E3Z7N1Q00XRWAJ9E4T3H0JSC, "Each fisher pays me a fee for every fish trap that he sets in the weirs. Some of them set a trap after dark. They hope I will not see it, so that they pay me nothing."]
   - [jal-veesa.EWE1V6BCWS3V6JR7BDCBAJ6SSK, "I walk the town for thieves and fires, Jeshun-Tal, not for your fees. A fisher who sets a trap without paying is your affair. Count the traps yourself in the morning."]
 - id: town-13
-  heard: 'a86da0f7dc25'
+  heard: '0452ee8e1f0f'
   kind: town
   near: ref:jal-veesa.EVXHJTP1GVZV6GPGGBBJ4QBRQZ
   cites: person_note:jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q/relationships
   lines:
   - [jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q, "Azhuuk-Ma, your turn to watch over Loriasel comes round again soon. Loriasel is the old ruin up the track, which we two wardens guard in turns."]
-  - [jal-veesa.7W40EGBARBV6S6HWTT0D8284JX, "It does, Keeshu-Ra. I will be glad of the quiet out at the ruin. Here in town, everyone at the market asks me what will be done with the looter we caught out there."]
+  - [jal-veesa.7W40EGBARBV6S6HWTT0D8284JX, "It does, Keeshu-Ra. I will be glad of the quiet out at the ruin. Here in town, everyone at the market asks me what the elders will do with the looter. We wardens caught him out there."]
   - [jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q, "Do not trust that quiet. The elders have him prisoner here, but others like him still come up the track to rob the ruin."]
   - [jal-veesa.7W40EGBARBV6S6HWTT0D8284JX, "I know they do. Once, out at the ruin, you pulled a looter off my back. I have not forgotten it in all the time since."]
   - [jal-veesa.4MC5QNQFYMTG1YV6VQE7Y2002Q, "You pulled one off mine as well, so neither of us owes the other. Watch yourself out there all the same."]
-  - [jal-veesa.7W40EGBARBV6S6HWTT0D8284JX, "I will. As for the one we caught, the elders will say what is done with him. That is for them to decide, not for us wardens."]
+  - [jal-veesa.7W40EGBARBV6S6HWTT0D8284JX, "I will. As for the looter, the elders will say what is to be done with him. That is for them to decide, not for us wardens."]
 - id: town-14
-  heard: '082d8de06d54'
+  heard: '27ace03a69f8'
   kind: town
   near: ref:jal-veesa.MJ96GF6WDS5HV64QR6P0WD3T4W
   cites: place_note:jal-veesa/idea
   lines:
   - - jal-veesa.607CTZ7SDHTJX923TX01PR9CZ6
-    - "You pass the Hist on every round of your watch. Does our sacred tree look any better to you?"
+    - "You walk past the Hist on every round of your watch. Does the great tree look any healthier to you?"
   - - jal-veesa.1ZD5FP21NH5G9GMN9PEJNWE58E
     - "No. Its bark is darker each time I pass it."
   - - jal-veesa.607CTZ7SDHTJX923TX01PR9CZ6

@@ -4,10 +4,10 @@ talk.greet-stranger	You have caught me with guests to feed.
 talk.greet-friend	Come in out of the crowd, if you can find a dry spot.
 talk.greet-friend	My house is loud with pilgrims, but there is always a word for you.
 talk.self	I am Kuxeesh, head of my house. Through the month of Hist-Tsoko I take in pilgrims who come for the Root Talk.
-talk.self	The Root Talk is when every tribe gathers to hear the Hist speak. The Hist are our sacred trees, and no tree stands higher with us. For the rest of the year I fish the river.
+talk.self	I fish the river through the year, save at the Root Talk. That is when every tribe comes together to hear the Hist speak. To our people, those great trees are holier than anything else.
 talk.work	I run the Pilgrims' Rest through the middle of the day. I have mats there for the night. One costs less than a bed at the Boatmen's Lodge.
 talk.work	I sell food there as well, my own soup, eggs and fish. Lumeexa of my house cooks at the Rest until evening.
-talk.work	Meeja-Tsoi, the pilgrim guide, brings people to my door and says I charge too much. I think the guide takes a share from them on the way.
+talk.work	Meeja-Tsoi, the pilgrim guide, brings people to my door and tells them I charge too much. I think she takes some of their coin for herself while she leads them here.
 talk.work	I fish out of season too, because my household still needs to eat.
 talk.news	More pilgrims are sleeping in my house this month than last month. I have no more mats to give them. Those who come late lie on the bare boards.
 talk.name:helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC	Lumeexa is one of my household. She spends every afternoon at the Pilgrims' Rest, cooking for my guests.
@@ -20,11 +20,11 @@ talk.name:helstrom.HD30TDCTDY5CBQWW164SXD9DA4	Bakheel-Ne owes me for a season's 
 talk.name:helstrom.HD30TDCTDY5CBQWW164SXD9DA4	In the day I have seen him at his picking by the Market Smithy. Later he works at the Stew Pot. At night he is in Zhasa-Lok's House.
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	That is the pilgrims' guide. She sends pilgrims to me, then tells them my prices are too high.	!stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	If you want her, she is at the Lamp Walk in the morning and the Offering House after. At night she sits in the Boatmen's Lodge.	!stage:ARG_SC_Helstrom_HearingOfferings:20
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	I think she takes a share from the pilgrims on the way, so count your coin when you deal with her.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	I think she takes some of the pilgrims' coin for herself before she brings them to my door. Count your own coin when you deal with her.	!stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	My lodgers buy their feathers from me now, as is right. Meeja-Tsoi has her stand and no feathers to put on it.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	That is the pilgrims' guide. She sends pilgrims to me, then tells them my prices are too high.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	If you want her, she is at the Lamp Walk in the morning and the Offering House after. At night she sits in the Boatmen's Lodge.	stage:ARG_SC_Helstrom_HearingOfferings:20
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	I think she takes a share from the pilgrims on the way, so count your coin when you deal with her.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	I think she takes some of the pilgrims' coin for herself before she brings them to my door. Count your own coin when you deal with her.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.P6H0C0W4XJXXW7DSNE4GWYNMYE	Eleexa-Bur sleeps at my house. She earns her living digging Heart-Mud, the black mud from the pools between the roots.
 talk.name:helstrom.P6H0C0W4XJXXW7DSNE4GWYNMYE	Afternoons she goes off to the Pottery. Late each night she spends an hour at Wujeel's.
 talk.name:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51	Ooxa-Leet is an elder who stays under my roof. She sits in the assembly as a naheesh. The naheesh decide among themselves how this city is run.

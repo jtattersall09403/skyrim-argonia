@@ -49,7 +49,12 @@ Who does what:
 3b. **The variety read** (dialogue). A second reader is given the whole of a place's talk at once, every speaker, and
    another the quests' lines across places, each read line by line, never by a count or a script. Each lists every
    distinctive phrase, image, sentence shape, opening or closing that recurs more often than a player would expect
-   from different people, with every line that uses it. Ordinary English and names do not count. Each use goes back to
+   from different people, with every line that uses it. Ordinary English and names do not count. A third reader is
+   given every line that explains one term a newcomer cannot know (the Owing, the Hist, the naheesh, the runners:
+   `grep` the term over all talk, quest lines, journals and scenes) side by side, and lists any frame or closing
+   sentence of the explanation ("That debt is an Owing") used by more than three speakers: most speakers use the word
+   inside the telling, some never define it because their sentence already shows it, a few define it outright. Each
+   use goes back to
    the writer, who rewrites it from what that speaker would say (their trade, mood, relation to the hearer and the
    facts), never by putting another stock phrase in its place; the reader reads the changed lines again and the round
    ends when no new phrase has become the common one.

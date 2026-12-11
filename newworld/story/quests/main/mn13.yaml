@@ -214,9 +214,7 @@ stages:
 - id: 11
   place: bell-station
   journal: text.journal.mn13.11
-  journalText: "Meer-Tasi, the steward of Bell Station, is dead. Her head diver, Sees-Below, knows the drowned towers as
-    well as she did; I should show him the marker stone and ask which tower it
-    shows."
+  journalText: "Meer-Tasi, the steward of Bell Station, is dead. Her head diver, Sees-Below, knows the drowned towers as well as she did. I should show him the marker stone and ask which tower it shows."
   objectives:
   - id: diver
     text: text.objective.mn13.diver
@@ -297,7 +295,7 @@ stages:
 - id: 20
   place: sunken-ruin-23-m112
   journal: text.journal.mn13.20
-  journalText: "At Bell Station they knew the cut tower at once. It is Teku-Sul Spire, the drowned tower nearest Lilmoth, whose great gate the divers have never forced. It is a long dive, so I need waterbreathing for it; potions of it are stored at the station. Inside the tower there is air. Next I need to dive to Teku-Sul and find the great gate. The drowned priests' attendants walk its east halls. They will set on me the moment they see me."
+  journalText: "At Bell Station they knew the cut tower at once. It is Teku-Sul Spire, the drowned tower nearest Lilmoth, whose great gate the divers have never forced. It is a long dive, so I need waterbreathing for it. Potions of it are stored at the station. Inside the tower there is air. Next I need to dive to Teku-Sul and find the great gate. The drowned priests' attendants walk its east halls. They will set on me the moment they see me."
   onEnter:
   - grantMapMarker: marker.mn13.teku-sul
   objectives:
@@ -350,10 +348,7 @@ stages:
 - id: 30
   place: helstrom
   journal: text.journal.mn13.30
-  journalText: "Before the great gate in Teku-Sul stands the ghost of a priest of the old kings, Sul-Xeeth. The gate
-    has three empty sockets, one for each seal-stone cut by the last king's priests, and only all three open it. One lies
-    in the warden's vault at Blackrose Prison, one in the flooded vaults of Gemin, one in the deepest hall of
-    Vorannuhl. Never-Writes-Twice should hear this, in the Runners' Room of Helstrom's Xanmeer."
+  journalText: "Before the great gate in Teku-Sul stands the ghost of a priest of the old kings, Sul-Xeeth. The gate has three empty sockets, one for each seal-stone cut by the last king's priests. Only all three together open it. One lies in the warden's vault at Blackrose Prison, one in the flooded vaults of Gemin, one in the deepest hall of Vorannuhl. I should go back to Helstrom's Xanmeer and tell all this to Never-Writes-Twice in the Runners' Room."
   objectives:
   - id: report
     text: text.objective.mn13.report
@@ -383,11 +378,7 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn13.90
-  journalText: Never-Writes-Twice made me a Reel-Ka, a Warrior of the order, and gave me its heavier armour and three
-    hundred gold. As one of the Toh-Reel-Ka, I have a free bed in any fort of the Archwardens, the soldiers who man
-    the old forts. Her orders are to take all three seal-stones before the Unbound do, from Blackrose Prison, Gemin
-    and Vorannuhl in any order. She wants them brought to her before anyone goes near the gate. All three are marked,
-    Blackrose the least dangerous and Vorannuhl the worst.
+  journalText: "Never-Writes-Twice made me a Reel-Ka, a Warrior of the order. She gave me its heavier armour and three hundred gold. As one of the Toh-Reel-Ka, I have a free bed in any fort of the Archwardens, the soldiers who man the old forts. Her orders are to take all three seal-stones before the Unbound do, from Blackrose Prison, Gemin and Vorannuhl in any order. She wants them brought to her before anyone goes near the gate. She has marked all three places on my map. Blackrose is the least dangerous of them. Vorannuhl is the most dangerous."
   onEnter:
   - setFactionRank: [faction.toh-reel-ka, 2]
   - giveItem: [thing.mn13.reelka-cuirass, 1]
