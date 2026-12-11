@@ -23,24 +23,29 @@ def quest_line_codes(root: Path) -> list[str]:
     return codes
 
 
-def collect(root: Path) -> list[dict]:
+def _talk_files(root):
+    return sorted((root / "newworld/story/talk").glob("*/*.tsv"))
+
+
+def _line_files(root):
+    return [root / "story/data/quest_lines" / f"{c}.json" for c in quest_line_codes(root)]
+
+
+def _file_lines(root: Path, p: Path) -> list[dict]:
+    """Every reviewable line of one store file."""
     out = []
+    rel = p.relative_to(root).as_posix()
 
     def add(id_, store, speaker, topic, text):
         if isinstance(text, str) and text.strip():
             out.append({"id": id_, "store": store, "speaker": speaker, "topic": topic, "text": text})
 
-    for p in sorted((root / "newworld/story/talk").glob("*/*.tsv")):
-        rel = p.relative_to(root).as_posix()
+    if p.suffix == ".tsv":
         for n, line in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
             c = line.split("\t")
             if len(c) >= 2:
                 add(f"{rel}:{n}", "talk", p.stem, c[0], c[1])
-    for code in quest_line_codes(root):
-        p = root / "story/data/quest_lines" / f"{code}.json"
-        if not p.exists():
-            continue
-        rel = p.relative_to(root).as_posix()
+    elif p.suffix == ".json":
         for topic, body in json.loads(p.read_text(encoding="utf-8")).items():
             if topic.startswith("_") or not isinstance(body, dict):
                 continue
@@ -48,16 +53,14 @@ def collect(root: Path) -> list[dict]:
                 add(f"{rel}#/{topic}/infos[{i}]/prompt", "quest_lines", body.get("speaker"), topic, info.get("prompt"))
                 for j, t in enumerate(info.get("lines", [])):
                     add(f"{rel}#/{topic}/infos[{i}]/lines[{j}]", "quest_lines", body.get("speaker"), topic, t)
-    for p in sorted((root / "newworld/story/quests").glob("*/*.yaml")):
-        rel = p.relative_to(root).as_posix()
+    elif "/quests/" in rel:
         d = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
         for i, st in enumerate(d.get("stages") or []):
             add(f"{rel}#stages[{i}]/journalText", "quest", d.get("code"), f"stage {st.get('id')}", st.get("journalText"))
             for j, ob in enumerate(st.get("objectives") or []):
                 add(f"{rel}#stages[{i}]/objectives[{j}]/objectiveText", "quest", d.get("code"),
                     f"stage {st.get('id')} objective", ob.get("objectiveText"))
-    for p in sorted((root / "newworld/story/scenes").glob("*.yaml")):
-        rel = p.relative_to(root).as_posix()
+    else:
         d = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
         for sc in d.get("scenes") or []:
             for i, pair in enumerate(sc.get("lines") or []):
@@ -65,6 +68,75 @@ def collect(root: Path) -> list[dict]:
             for f in SCENE_FIELDS:
                 add(f"{rel}#{sc['id']}/{f}", "scene", None, sc["id"], sc.get(f))
                 add(f"{rel}#{sc['id']}/outcome/{f}", "scene", None, sc["id"], (sc.get("outcome") or {}).get(f))
+    return out
+
+
+def collect(root: Path) -> list[dict]:
+    out = []
+    for p in _talk_files(root) + [q for q in _line_files(root) if q.exists()]:
+        out += _file_lines(root, p)
+    for p in sorted((root / "newworld/story/quests").glob("*/*.yaml")) + sorted((root / "newworld/story/scenes").glob("*.yaml")):
+        out += _file_lines(root, p)
+    return out
+
+
+def collect_file(root: Path, rel: str) -> list[dict]:
+    return _file_lines(root, root / rel)
+
+
+# -- answers: the unit of review ----------------------------------------------------------------------------------
+
+def topic_prompts(root: Path) -> dict:
+    p = root / "newworld/story/talk/topics.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def _file_of(id_: str) -> str:
+    if "#" in id_:
+        return id_.partition("#")[0]
+    return id_.rsplit(":", 1)[0] if ":" in id_ else id_
+
+
+def answers(lines: list[dict], prompts: dict | None = None) -> list[dict]:
+    """Group rows into answers, in store order. An answer is what a person says to one prompt, its rows played in
+    order: the rows of one quest_lines info, the lines of one scene, the rows of one talk topic in one file. Each
+    greeting row is its own answer (greetings are alternatives). Anything else is a one-row answer.
+    {"id": first row id, "store", "speaker", "topic", "prompt", "rows": [{"id", "text"}], "text": rows joined}."""
+    prompts = prompts or {}
+    prompt_of = {}
+    for l in lines:
+        if l["id"].endswith("/prompt"):
+            prompt_of[l["id"][:-len("/prompt")]] = l["text"]
+    groups: dict = {}
+    order = []
+    for l in lines:
+        i = l["id"]
+        m = re.match(r"(.*/infos\[\d+\])/lines\[\d+\]$", i)
+        sc = re.match(r"(.*#[^/]+)/lines\[\d+\]\[1\]$", i)
+        if m:
+            key = ("q", m.group(1))
+        elif sc:
+            key = ("s", sc.group(1))
+        elif l["store"] == "talk" and "greet" not in l["topic"]:
+            key = ("t", _file_of(i), l["topic"])
+        else:
+            key = ("1", i)
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append(l)
+    out = []
+    for key in order:
+        ls = groups[key]
+        f = ls[0]
+        prompt = prompt_of.get(key[1]) if key[0] == "q" else None
+        if f["store"] == "talk":
+            prompt = prompts.get(f["topic"]) if prompts.get(f["topic"]) not in (None, "(greeting)") else None
+            if prompt is None and f["topic"].startswith("talk.name:"):
+                prompt = "(the person's name)"
+        out.append({"id": f["id"], "store": f["store"], "speaker": f["speaker"], "topic": f["topic"], "prompt": prompt,
+                    "rows": [{"id": x["id"], "text": x["text"]} for x in ls],
+                    "text": " ".join(x["text"].strip() for x in ls)})
     return out
 
 
@@ -150,3 +222,44 @@ def find_moved(root: Path, id_: str, old: str) -> str | None:
     rows = [n for n, line in enumerate((root / f).read_text(encoding="utf-8").split("\n"), 1)
             if len(line.split("\t")) > 1 and line.split("\t")[1] == old]
     return f"{f}:{min(rows, key=lambda n: abs(n - int(ln)))}" if rows else None
+
+
+def write_answer(root: Path, row_ids: list[str], new_rows: list[str]) -> None:
+    """Replace an answer's rows by new_rows. The count may change in a talk tsv (rows added after or dropped from the
+    end) and in a quest_lines json (the info's lines); a scene or a one-row text keeps its count."""
+    first = row_ids[0]
+    f, _, path = first.partition("#")
+    if not path and len(new_rows) != len(row_ids):
+        p = root / first.rsplit(":", 1)[0]
+        ls = p.read_text(encoding="utf-8").split("\n")
+        nums = [int(i.rsplit(":", 1)[1]) for i in row_ids]
+        cols = [ls[n - 1].split("\t") for n in nums]
+        out = []
+        for k, t in enumerate(new_rows):
+            c = list(cols[min(k, len(cols) - 1)])
+            c[1] = t
+            out.append("\t".join(c))
+        ls = _splice(ls, nums, out)
+        p.write_text("\n".join(ls), encoding="utf-8")
+        return
+    if path and f.endswith(".json") and len(new_rows) != len(row_ids):
+        p = root / f
+        d = json.loads(p.read_text(encoding="utf-8"))
+        keys = _jpath(path)[:-2]
+        o = d
+        for k in keys:
+            o = o[k]
+        o["lines"] = list(new_rows)
+        p.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        return
+    if len(new_rows) != len(row_ids):
+        raise ValueError("row count changed in a store that keeps its rows")
+    for i, t in zip(row_ids, new_rows):
+        write_text(root, i, t)
+
+
+def _splice(ls, nums, out):
+    """The lines with the answer's rows (line numbers nums) replaced by out, the rest in place; returns all lines."""
+    keep = [x for n, x in enumerate(ls, 1) if n not in nums]
+    at = sum(1 for n in range(1, nums[0]) if n not in nums)
+    return keep[:at] + out + keep[at:]

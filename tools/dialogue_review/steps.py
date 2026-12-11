@@ -7,15 +7,20 @@ import subprocess
 import sys
 from pathlib import Path
 
-from tools.dialogue_review import models, store
+from tools.dialogue_review import answers, models, store
 
 TEMPLATE_READ = "uNNNN | ban id | why (one short phrase)"
-HEAD_READ = ("Read every entry below as an editor against the writing rules. Report each fault, every one, no cap, "
-             "one row each, copying this template exactly: " + TEMPLATE_READ + ". An entry with no fault gets no row.\n\n")
-HEAD_RW = ("Rewrite each entry whole so every flag is resolved together, keeping its facts. Each entry carries its "
+HEAD_READ = ("Each entry below is one ANSWER: the numbered rows are said in order, as one speech, after the player picks "
+             "the prompt shown. Read the whole answer as an editor against the writing rules, and judge it against the "
+             "prompt the player chose. Flag a later row that restates a fact of an earlier row. Report each fault, "
+             "every one, no cap, one row each (the id is the entry's, never a row's), copying this template exactly: "
+             + TEMPLATE_READ + ". An entry with no fault gets no row.\n\n")
+HEAD_RW = ("Each entry is one ANSWER: its `rows` are said in order after the player picks `prompt`. Rewrite the whole "
+           "answer so every flag is resolved together, keeping its facts, and return it as a list of rows (the count may "
+           "change); a later row never restates what an earlier row said. Each entry carries its "
            "Morrowind `model` (the closest Morrowind line) and the speaker's brief is under `briefs`: model cadence "
            "and shape on the model, take every fact from the entry and the brief, never squeeze to the model's length. "
-           "Return one JSON object {\"uNNNN\": \"new text\"}, one key per entry below.\n\n")
+           "Return one JSON object {\"uNNNN\": [\"row 1\", \"row 2\"]}, one key per entry below.\n\n")
 
 
 def _w(run: Path, name: str, obj) -> Path:
@@ -47,22 +52,31 @@ def collect(run, root, force=False):
     print(f"collect: {len(lines)} lines {dict(c)} -> {run/'all.json'}")
 
 
-def fold(run, force=False):
+def fold(run, force=False, root=None):
+    """Fold identical whole answers (every row's text identical) to one entry; copies are lists of row ids."""
     if (run / "folded.json").exists() and not force:
         print(f"fold: skipped, {run/'folded.json'} exists")
         return
+    root = root or store.TREE_DEFAULT
     by = {}
-    for l in _r(run, "all.json"):
-        by.setdefault(l["text"].strip(), []).append(l)
-    out = [{"key": uid(i), "text": t, "copies": [x["id"] for x in ls], "speaker": ls[0]["speaker"],
-            "topic": ls[0]["topic"]} for i, (t, ls) in enumerate(by.items(), 1)]
+    for a in store.answers(_r(run, "all.json"), store.topic_prompts(root)):
+        by.setdefault(tuple(r["text"].strip() for r in a["rows"]), []).append(a)
+    out = [{"key": uid(i), "text": " ".join(t), "rows": list(t), "copies": [[r["id"] for r in x["rows"]] for x in ls],
+            "speaker": ls[0]["speaker"], "topic": ls[0]["topic"], "prompt": ls[0]["prompt"]}
+           for i, (t, ls) in enumerate(by.items(), 1)]
     _w(run, "folded.json", out)
     n = sum(len(e["copies"]) for e in out)
-    print(f"fold: lines {n} unique {len(out)} surplus {n - len(out)} -> {run/'folded.json'}")
+    print(f"fold: answers {n} unique {len(out)} surplus {n - len(out)} -> {run/'folded.json'}")
 
 
 def _batches(items, size):
     return [items[i:i + size] for i in range(0, len(items), size)]
+
+
+def answer_line(e):
+    """key | speaker | topic | prompt | 1: row / 2: row ..."""
+    rows = " / ".join(f"{i}: {t}" for i, t in enumerate(e["rows"], 1))
+    return f"{e['key']} | {e['speaker']} | {e['topic']} | {e.get('prompt') or '(none)'} | {rows}"
 
 
 def batch_read(run, size):
@@ -72,7 +86,7 @@ def batch_read(run, size):
         p = run / f"read{k:02d}.txt"
         if p.exists():
             continue
-        p.write_text(HEAD_READ + "\n".join(f"{e['key']} | {e['speaker']} | {e['topic']} | {e['text']}" for e in b) + "\n",
+        p.write_text(HEAD_READ + "\n".join(answer_line(e) for e in b) + "\n",
                      encoding="utf-8")
         made += 1
     print(f"batch-read: size {size}, {len(list(run.glob('read[0-9]*.txt')))} batches ({made} new) in {run}")
@@ -105,10 +119,11 @@ def gather(run, force=False):
 
 def _model_of(e, root):
     """The reference saved for an entry, found through any of its copies."""
-    for cid in e["copies"]:
-        r = models.find(root, cid, e["text"])
-        if r:
-            return r
+    for ids in e["copies"]:
+        for cid, t in zip(ids, e["rows"]):
+            r = models.find(root, cid, t)
+            if r:
+                return r
     return None
 
 
@@ -124,7 +139,7 @@ def find_models(run, root, size=40):
         _w(run, f"models{k:02d}.json", {"instructions": "Find each entry's closest Morrowind line with corpus-find; "
                                         "write `{uNNNN: [corpus file, corpus line id]}` to the matching .out.json.",
                                         "entries": [{"id": e["key"], "speaker": e["speaker"], "topic": e["topic"],
-                                                    "text": e["text"]} for e in b]})
+                                                    "prompt": e.get("prompt"), "rows": e["rows"]} for e in b]})
     print(f"find-models: {len(miss)} entries without a saved model, {len(_batches(miss, size))} lists in {run}")
 
 
@@ -139,8 +154,8 @@ def save_models(run, root):
             if u not in folded or models.corpus_text(ref) is None:
                 bad += 1
                 continue
-            for cid in folded[u]["copies"]:
-                models.save(root, cid, folded[u]["text"], corpus, mid)
+            for ids in folded[u]["copies"]:
+                models.save(root, ids[0], folded[u]["rows"][0], corpus, mid)
                 n += 1
     print(f"save-models: {n} references saved, {bad} picks refused (unknown id or not in the corpus)")
 
@@ -159,53 +174,97 @@ def batch_rewrite(run, size, root=None, briefs=None):
         entries, bf = [], {}
         for e in b:
             ref = _model_of(e, root)
-            entries.append({"id": e["key"], "text": e["text"], "speaker": e["speaker"], "topic": e["topic"],
-                            "flags": e["flags"], "model": models.corpus_text(ref) if ref else None})
+            entries.append({"id": e["key"], "prompt": e.get("prompt"), "rows": e["rows"], "speaker": e["speaker"],
+                            "topic": e["topic"], "flags": e["flags"], "model": models.corpus_text(ref) if ref else None})
             bp = Path(briefs) / f"{e['speaker']}.md" if briefs else None
             if bp and bp.exists():
                 bf[e["speaker"]] = bp.read_text(encoding="utf-8")
         _w(run, p.name, {"instructions": HEAD_RW, "briefs": bf, "entries": entries,
-                         "output_template": {e["key"]: "new text" for e in b}})
+                         "output_template": {e["key"]: ["new row 1", "new row 2"] for e in b}})
         made += 1
     print(f"batch-rewrite: size {size}, {len(items)} flagged, {len(list(run.glob('rw[0-9]*.json')))} batches "
           f"({made} new) in {run}")
 
 
-def apply(run, root):
+def _rows_of(new) -> list[str]:
+    if isinstance(new, str):
+        new = [new]
+    return [" ".join(str(x).split()) for x in new if str(x).strip()]
+
+
+def _current(root, ids):
+    try:
+        return [store.read_text(root, i) for i in ids]
+    except Exception:
+        return None
+
+
+def _locate(root, ids, old):
+    """The row ids of the answer whose rows hold `old`: the stored ids, else the nearest answer of the same file."""
+    cur = _current(root, ids)
+    if cur is not None and [c.strip() if c else c for c in cur] == old:
+        return ids
+    f = store._file_of(ids[0])
+    try:
+        hits = [[r["id"] for r in a["rows"]] for a in store.answers(store.collect_file(root, f))
+                if [r["text"].strip() for r in a["rows"]] == old]
+    except Exception:
+        return None
+    if not hits:
+        return None
+    if "#" in ids[0]:
+        return hits[0] if hits[0] != ids else None
+    n = int(ids[0].rsplit(":", 1)[1])
+    return min(hits, key=lambda h: abs(int(h[0].rsplit(":", 1)[1]) - n))
+
+
+def apply(run, root, allow_drop=()):
     folded = {e["key"]: e for e in _r(run, "folded.json")}
     done = _r(run, "changed.json") if (run / "changed.json").exists() else []
     seen = {(c["id"], c["new"]) for c in done}
     refused, already, ok = [], 0, 0
+    batch = {}
     for p in sorted(run.glob("rw*.out.json")):
         for k, new in json.loads(p.read_text(encoding="utf-8")).items():
             u = norm_id(k)
             if u not in folded:
                 refused.append((k, "unknown id"))
                 continue
-            new = " ".join(str(new).split())
-            old = folded[u]["text"]
-            for cid in folded[u]["copies"]:
-                try:
-                    cur = store.read_text(root, cid)
-                    if cur is not None and cur.strip() == new and (cid, new) in seen:
+            rows = _rows_of(new)
+            if not rows:
+                refused.append((u, "empty answer"))
+            elif rows != folded[u]["rows"] and (folded[u]["copies"][0][0], " ".join(rows)) not in seen:
+                batch[u] = (folded[u]["rows"], rows)
+    c = answers.compare(batch, set(allow_drop))
+    bad = answers.verdict(c)
+    if bad:
+        for m in bad:
+            print("  REFUSE " + m)
+        _w(run, "refused.json", [{"id": "batch", "why": m} for m in bad])
+        print(f"apply: REFUSED the batch ({len(bad)} reasons), nothing written; --allow-drop LIST exempts answers from the fact check")
+        return False
+    for u, (old, new) in batch.items():
+        for ids in folded[u]["copies"]:
+            try:
+                tid = _locate(root, ids, old)
+                if tid is None:
+                    cur = _current(root, ids)
+                    if cur is not None and [x.strip() for x in cur if x] == new and (ids[0], " ".join(new)) in seen:
                         already += 1
-                        continue
-                    tid = cid
-                    if cur is None or cur.strip() != old:
-                        tid = store.find_moved(root, cid, old)
-                        if tid is None:
-                            refused.append((cid, "moved or changed"))
-                            continue
-                    store.write_text(root, tid, new)
-                    done.append({"id": tid, "old": old, "new": new})
-                    seen.add((tid, new))
-                    ok += 1
-                except Exception as e:
-                    refused.append((cid, str(e)[:60]))
+                    else:
+                        refused.append((ids[0], "moved or changed"))
+                    continue
+                store.write_answer(root, tid, new)
+                done.append({"id": tid[0], "old": " ".join(old), "new": " ".join(new), "old_rows": old, "new_rows": new})
+                seen.add((tid[0], " ".join(new)))
+                ok += 1
+            except Exception as e:
+                refused.append((ids[0], str(e)[:60]))
     _w(run, "changed.json", done)
     _w(run, "refused.json", [{"id": i, "why": w} for i, w in refused])
     print(f"apply: applied {ok}, already {already}, refused {len(refused)} (-> {run/'refused.json'}), "
           f"changed total {len(done)} -> {run/'changed.json'}")
+    return True
 
 
 def lint(run, race="argonian"):

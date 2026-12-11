@@ -80,7 +80,7 @@ def _origin(l):
     return place(l) if l["store"] == "talk" else Path(l["id"].split("#")[0]).stem
 
 
-def _take(pool, n, rnd, used, seen_text):
+def _take(pool, n, rnd, used, seen_text):  # pool: answers
     """n lines at random, a fresh place or quest and a fresh wording each time while any remain."""
     pool = [l for l in pool if l["id"] not in used]
     rnd.shuffle(pool)
@@ -101,9 +101,10 @@ def _take(pool, n, rnd, used, seen_text):
 DEFAULT_EXCLUDE = ["nobody locks a criminal in a cell", "I wronged a household, and the elders"]
 
 
-def pick(lines, seed, exclude, n_owing=8):
+def pick(lines, seed, exclude, n_owing=8, prompts=None):
+    """Whole answers: the rows of one answer travel together, a greeting's row alone."""
     rnd = random.Random(seed)
-    lines = [l for l in lines if not any(x in l["text"] for x in exclude)]
+    lines = [l for l in store.answers(lines, prompts) if not any(x in l["text"] for x in exclude)]
     chosen, used, seen = [], set(), set()
     for l in _take([l for l in lines if spoken(l) and OWING.search(l["text"])], n_owing, rnd, used, seen):
         chosen.append(("owing", l)); used.add(l["id"])
@@ -116,18 +117,23 @@ def pick(lines, seed, exclude, n_owing=8):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, required=True)
-    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--out", type=Path, default=None, help="default: print to the terminal")
     ap.add_argument("--tree", type=Path, default=store.TREE_DEFAULT)
     ap.add_argument("--exclude-text", action="append", default=[])
     a = ap.parse_args(argv)
-    ch = pick(store.collect(a.tree), a.seed, a.exclude_text or DEFAULT_EXCLUDE)
+    ch = pick(store.collect(a.tree), a.seed, a.exclude_text or DEFAULT_EXCLUDE, prompts=store.topic_prompts(a.tree))
     people, cast = _people(a.tree), _cast(a.tree)
-    out = [f"# Sample of lines (seed {a.seed})\n"]
+    out = [f"# Sample of answers (seed {a.seed})\n"]
     for kind, l in ch:
-        out.append(f"- **{kind}** | speaker: {who(l, people, cast)} | place: {place(l)} | topic: {l['topic']}\n  > {l['text']}\n")
-    a.out.parent.mkdir(parents=True, exist_ok=True)
-    a.out.write_text("\n".join(out), encoding="utf-8")
-    print(f"sample: {len(ch)} lines -> {a.out}")
+        rows = "\n".join(f"  > {i}. {r['text']}" for i, r in enumerate(l["rows"], 1))
+        out.append(f"- **{kind}** | speaker: {who(l, people, cast)} | place: {place(l)} | topic: {l['topic']}"
+                   f" | prompt: {l['prompt'] or '(none)'}\n{rows}\n")
+    if a.out:
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        a.out.write_text("\n".join(out), encoding="utf-8")
+        print(f"sample: {len(ch)} answers -> {a.out}")
+    else:
+        print("\n".join(out))
 
 
 if __name__ == "__main__":

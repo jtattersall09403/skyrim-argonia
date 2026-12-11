@@ -41,7 +41,7 @@ def test_collect_and_fold(tmp_path, tree, capsys):
     assert not any("zz.json" in l["id"] for l in allj)      # no quest record: not compiled
     folded = json.loads((run / "folded.json").read_text())
     same = [e for e in folded if e["text"] == "The same line."][0]
-    assert len(same["copies"]) == 4 and same["key"].startswith("u")
+    assert len(same["copies"]) == 3 and same["key"].startswith("u")
     assert "surplus" in out and "The same line" not in out
 
 
@@ -71,26 +71,24 @@ def test_apply_to_all_copies_and_moved(tmp_path, tree):
     # a row shift in a.tsv: a new first row
     a = tree / "newworld/story/talk/pl/a.tsv"
     a.write_text("t.new\tNew row.\n" + a.read_text())
-    (run / "rw01.out.json").write_text(json.dumps({f"[{same}]": "Changed once.", only: "Changed too."}))
+    (run / "rw01.out.json").write_text(json.dumps({f"[{same}]": ["Changed once."], only: "Changed too."}))
     main(["apply", "--run", str(run), "--tree", str(tree)])
     ch = json.loads((run / "changed.json").read_text())
-    assert len(ch) == 4 + 2
+    assert len(ch) == 3 + 1
     assert "Changed once." in a.read_text() and "Changed too." in a.read_text()
     assert "Changed once." in (tree / "newworld/story/quests/main/q1.yaml").read_text()
-    assert "Changed once." in (tree / "story/data/quest_lines/q1.json").read_text()
-    # resume: a second apply changes nothing
+        # resume: a second apply changes nothing
     main(["apply", "--run", str(run), "--tree", str(tree)])
-    assert len(json.loads((run / "changed.json").read_text())) == 6
+    assert len(json.loads((run / "changed.json").read_text())) == 4
 
 
 def test_apply_refuses_changed_copy(tmp_path, tree):
     run = run_all(tmp_path, tree)
     key = [e for e in json.loads((run / "folded.json").read_text()) if e["text"] == "Only here."][0]["key"]
     (tree / "newworld/story/talk/pl/a.tsv").write_text("t.two\tSomeone edited this.\n")
-    (tree / "newworld/story/scenes/pl.yaml").write_text("place: pl\nscenes:\n- id: s1\n  lines:\n  - - a.1\n    - Edited.\n")
     (run / "rw01.out.json").write_text(json.dumps({key: "New."}))
     main(["apply", "--run", str(run), "--tree", str(tree)])
-    assert len(json.loads((run / "refused.json").read_text())) == 2
+    assert len(json.loads((run / "refused.json").read_text())) == 1
     assert json.loads((run / "changed.json").read_text()) == []
 
 
@@ -101,7 +99,7 @@ def test_batches_reread_status(tmp_path, tree, capsys):
     (run / "read01.out").write_text("u0001 | B01 | x\n")
     main(["gather", "--run", str(run)])
     main(["batch-rewrite", "--run", str(run), "--size", "2"])
-    assert json.loads((run / "rw01.json").read_text())["output_template"] == {"u0001": "new text"}
+    assert json.loads((run / "rw01.json").read_text())["output_template"] == {"u0001": ["new row 1", "new row 2"]}
     (run / "changed.json").write_text(json.dumps([{"id": "x", "old": "a", "new": "b"}]))
     main(["reread", "--run", str(run)])
     assert "OLD: a" in (run / "reread01.txt").read_text()
@@ -124,7 +122,7 @@ def _eb(tmp_path, tree, rows):
 def test_explain_batch_hides_answers_and_gives_previous(tmp_path, tree):
     run = _eb(tmp_path, tree, ["newworld/story/talk/pl/a.tsv:2\towing"])
     b = (run / "eb01.txt").read_text()
-    assert "BEFORE: The same line." in b and "LINE: Only here." in b
+    assert "BEFORE: (none)" in b and "LINE: Only here." in b
     assert "Who decides the punishment?" in b and "labour-and-bondage" not in b
     assert "Who bought the debt?" not in b
 
@@ -211,8 +209,8 @@ def test_rewrite_batch_carries_a_model_for_every_line(tmp_path, tree, monkeypatc
     run = run_all(tmp_path, tree)
     folded = _flag_all(run)
     for e in folded:
-        for cid in e["copies"]:
-            models.save(tree, cid, e["text"], "topics.txt", "mw00001")
+        for ids in e["copies"]:
+            models.save(tree, ids[0], e["rows"][0], "topics.txt", "mw00001")
     briefs = tmp_path / "briefs"
     briefs.mkdir()
     (briefs / "a.md").write_text("# Talk brief: A\n- fact\n")
