@@ -84,11 +84,13 @@ Every mock-up element is labelled (a) restyle, (b) Flash layout edit or (c) data
 
 ## Choices for the owner (phase 0)
 
-1. The main menu: the simple one (near-black ground, marsh mist, the Hist emblem, the lettering, the list), which
-   leads; the hybrid (the same with our Hist faint behind); or the illustrated ones (the Hist at night; the xanmeer
-   through a doorway).
+1. The main menu: the simple one (near-black ground, marsh mist, the Hist emblem, the lettering, the list where
+   Skyrim puts it), which leads; the same with the list moved under the title (a Flash edit); the hybrid (our Hist
+   faint behind); or the illustrated ones (the Hist at night; the xanmeer through a doorway).
 2. The title lettering (the A as a xanmeer and the O as a Hist ring with sap), or one of its two sister studies.
-3. The emblem: the Hist, the xanmeer, or the ring.
+3. The emblem: the Hist (one of five studies), or the xanmeer.
 4. The palette, the three faces and the four motifs, as on the design page.
 5. The panel material on large menus, or plain everywhere.
 6. Whether a death screen of our own is wanted (none exists today).
+7. The colour of undiscovered places on the map, shared with the map markers: Skyrim's (a dark mark on a pale rim) or
+   our dry-reed fill.

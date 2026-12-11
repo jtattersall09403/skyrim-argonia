@@ -1,6 +1,6 @@
 # Research for the interface: sources
 
-Web research of 2026-12-10 and 2026-12-11, done in six passes by research agents and read by the designer. Every claim carries its
+Web research of 2026-12-10 and 2026-12-11, done in seven passes by research agents and read by the designer. Every claim carries its
 source. UNSOURCED marks what could not be confirmed: Nexus Mods, the STEP wiki and UESP refused automated reading, and
 nothing was done to get round that. What the research changed in the design is in `compared.md`; measurements of
 the game's own files are in `skyrim-menus-measured.md`.
@@ -758,3 +758,87 @@ None of these is a head-to-head on seamless game textures. Treat as pointers.
 ### Sources opened with content (count 40)
 
 Game Developer logos; itch title devlog; Game Developer UX guide; Beastieball; DICE page; 80.lv Disco; Game Developer Tunic; Cinevva; IMG.LY text; Willison; Godot/Claude blog; Riot Valorant; Interface In Game Forero; SuperDesign; DEV eyes; Taylor-Watt; Linearity; Addison Best; GDC Vault Marvel; 80.lv interfaces; Playkot; Nexters; Mika Reyes; Xbox XAG 102; Hackernoon logos; DEV 50 logos; Kotaku Rain World; Notebookcheck BF6; Lettermatic; Caitlin art bible; Tigris; Hugging Face discussions; Venngage; Replicate; Roblox; Game Informer Tunic; DEV kent-tokyo; Unity UI basics; 80.lv spot AI; Kotaku Crimson Desert.
+
+## Part 7. Third pass: the makers of Skyrim's, Morrowind's and FromSoftware's interfaces, and game logotypes
+
+Status: a thin harvest. Many pages refused automated fetch (403, or the tool denied it). I did not work round any refusal. Quotes below are either read on the page by me (marked READ) or seen only in a search-tool summary (marked SNIPPET, not opened). Anything not confirmed is UNSOURCED.
+
+### 1. Natalia Smirnova
+
+Findings:
+- SNIPPET (search summary of the 2005 ElderScrolls.Net interview, hosted by UESP, which I did not open; the same page was refused to us before). Url: https://en.m.uesp.net/wiki/General:Natalia_Smirnova_Interview
+  - "I made the entire interface for Oblivion - the artistic part of it - everything from the style creation to the very last tiny button. Besides that, I did a lot of illustrations on the paper."
+  - "I had two main goals while working on the interface - to make it looking good and to make it easy to use. Interface graphics should never be 'pushing' the user or distract him."
+  - On influences: "we have an interesting stratagem of different styles - starting with medieval European style and going all the way to the Russian art-deco of the beginning of the 20th century."
+  - "It's my first game project at Bethesda Softworks."
+  - She says the Arena-like look of the interface was deliberate ("it's not a coincidence").
+  - These are paraphrase-grade: I have not read them in context. Treat as plausible, to be checked against the UESP page by a fetch that works.
+- READ: DTF article on her joining DTF. Url: https://dtf.ru/1156683-vy-ne-poverite-hudozhnica-interfeisa-oblivion-teper-na-dtf
+  - Her own comment: "Я там же, в Бетезде, но концепт в основном + немножко UI" (I am still at Bethesda, mainly concept art, a little UI).
+  - The article says she did the artistic design of Oblivion's interface. No process, fonts or style detail. Nothing on Morrowind or Skyrim.
+- Morrowind: UNSOURCED that she worked on it. Nothing I found links her to Morrowind's UI. (The brief's premise should be checked.)
+- Skyrim: UNSOURCED beyond the UESP summary line that she did Fallout 3 and Skyrim interfaces (SNIPPET).
+- No portfolio, LinkedIn, or Bethesda blog page found.
+- Not reachable: https://gamebanshee.com/hw9a (403, an Oblivion interview).
+
+### 2. Morrowind's makers on the UI
+
+Findings:
+- SNIPPET, Imperial Library transcripts of "Filmdeg's Oral History of Morrowind" (Ken Rolston page, Mark Nelson page, Michael Kirkbride page). All three fetches returned 403, so no quotes read. Urls:
+  - https://www.imperial-library.info/content/filmdegs-oral-history-of-morrowind-ken-roslton
+  - https://www.imperial-library.info/content/filmdegs-oral-history-of-morrowind-mark-nelson
+  - https://www.imperial-library.info/content/filmdegs-oral-history-of-morrowind-michael-kirkbride
+  - Summary seen in search: Rolston wanted hypertext on significant words so the player could jump back through dialogue; the shipped journal still has "a largely useless hypertext linking feature" as a leftover. Not verified.
+- Polygon oral history "Morrowind: An oral history": the fetch tool is blocked for polygon.com; the gwern copy came back as a title only. A mirror exists (https://gamezone.zapto.org/2019/3/27/18281082/elder-scrolls-morrowind-oral-history-bethesda) and a Resetera thread; I did not open them. Search summary says one developer in it describes early UI work before moving to collision. UNSOURCED who.
+- READ: DTF oral history part two (Russian rework of the same material). Url: https://dtf.ru/games/44912-morrowind-ustnaya-istoriya-chast-vtoraya. No UI or journal text. Only Todd Howard: "Я создал основу для редактора" (I made the base of the editor) and a mention of Deluxe Paint II.
+- GamesRadar piece on Rolston and the journal: headline only came through ("Morrowind lead explains origin behind the third Elder Scrolls RPG's journal and how his initial concepts could've been the foundation of something cool..."). Url: https://www.gamesradar.com/games/the-elder-scrolls/morrowind-lead-explains-origin-behind-the-third-elder-scrolls-rpgs-journal-and-how-his-initial-concepts-couldve-been-the-foundation-of-something-cool-but-never-got-made-and-shouldnt-have-been-made . Body not read. Worth a retry via another tool.
+- UESP lists Rolston interviews (2000-2001: GAME.EXE, RPGVault, PC Gamer, Voodoo Extreme, Wiwiland, Morrowind Italia, Coreyfro). Not opened. Parchment look, window design: UNSOURCED.
+- Nothing found from Rolston's own blog, the Prima guide, or an art book.
+
+### 3. FromSoftware UI
+
+Findings:
+- READ: Fextralife copy of the Famitsu Dark Souls Design Works interview (Miyazaki and artists). Url: https://darksouls.wiki.fextralife.com/Dark+Souls+1+-+Design+Works+Interview . Nothing on UI, fonts, menus or YOU DIED in the portion returned.
+- Giant Bomb translation of Design Works (part 22, "creating the world"): 403. Url: https://giantbomb.com/dark-souls/3030-32697/forums/dark-souls-design-works-translation-creating-the-world-part-22-567717/ . Other parts may cover UI; not checked.
+- Type of YOU DIED: SNIPPET only. A font-ID blog (https://madegooddesigns.com/dark-souls-font/) says the logo face is Adobe Garamond Pro Bold; another page says that cannot be confirmed and suggests Optimus Princeps as a near match. Low authority. For the death-screen lettering itself: UNSOURCED. No FromSoftware staff statement found.
+- Localisation: SNIPPET. Ryan Morris (Frognation) led English text for the Souls games and Elden Ring: https://www.gamegrin.com/articles/translating-dark-souls-a-chat-with-ryan-morris/ (403) and https://pcgamer.com/its-a-tier-above-how-a-giant-cryptic-rpg-like-elden-ring-gets-translated (body missing from fetch). Search summary: he says much of the story must be gleaned from item descriptions. Not read in full.
+- Teardown: https://uxdesign.cc/the-ux-and-ui-of-elden-ring-42036ad0e24c (403). Search summary says it notes the menu does not pause the game. Author unknown. Not usable as a quote.
+- No FromSoftware UI designer interview, GDC talk or Elden Ring art-book note found. Say UNSOURCED.
+
+### 4. Logo and lettering processes
+
+Findings, strongest first:
+- READ, Sayonara Wild Hearts, by its designer Åsa Wallander. Url: https://simogo.com/?p=10519
+  - "I started designing the Sayonara Wild Hearts logotype quite early."
+  - "I always start sketching logotypes on paper."
+  - "Using a gridded paper, it's also easy to compare sizes and harmonize the different parts of a logo."
+  - It had to be angular for retro-futurism and read as blackletter (motorcycle-club feel).
+  - She built a full alphabet from it for the score counter and cards (SNIPPET).
+  Lesson for us: sketch on paper, compare on a grid, drive the whole UI type from the logo.
+- READ, Pentiment, Lettermatic case study. Url: https://lettermatic.com/custom/pentiment
+  - Riley Cran: "My process originally began with much too strong of a digital emphasis."
+  - Danelle Cheney drew a "skill axis": letters drawn to follow or depart from a template by degrees (so a writer's skill shows).
+  - "we were delighted to see these star shapes had found their way into the promotional materials as well."
+  - Team named: Riley Cran, Heather Cran, Dave Bailey, Danelle Cheney; Hannah Kennedy (art director).
+  - SNIPPET: over 2,700 glyphs, inked by hand; Cran: "It was someone sitting there actually drawing it by hand." Whether the Pentiment title logo was drawn by them: UNSOURCED.
+- READ, Psychonauts 2, Lettermatic. Url: https://lettermatic.basement.studio/custom/psychonauts-2 . Three custom faces (Chia, Savannah, Arundo); "So I built a software tool that we nicknamed The Wonkerator" to add flaws to outlines. Not the logo.
+- READ, type.today journal on game type. Url: https://type.today/en/journal/games . Warhammer III (custom serif "Chaos" in three optical sizes, Nan.xyz), Psychonauts 2, Minecraft (Bold Scandinavia, built on the pixel grid), Pentiment (Lettermatic studied calligraphic scripts and metal-type manuscripts), Spore (Type Together, built from the existing logo shape).
+- READ, Folk Tale logo redesign, Simon Dean (Game Developer, 25 April 2013). Url: https://gamedeveloper.com/art/designing-game-logos . "Kerning, line spacing, and weight all needed consideration before arriving at the final font face." "A black outline was added to text to help readability." "We didn't want a lightweight font that was too thin because it would get lost at small scale."
+- READ, Hamagami/Carroll on game logos (Game Developer). Url: https://gamedeveloper.com/game-platforms/game-logos-a-go-go-hamagami-carroll-on-memorable-game-branding . Justin Carroll on Warcraft: "the only real requirement was that we had to maintain the legacy of the original Warcraft lettering". On retail boxes: "it's really like a billboard. A tiny billboard, and you have a split second to communicate something to someone."
+- READ, Tunic, Andrew Shouldice (Game Developer). Url: https://www.gamedeveloper.com/business/how-tunic-weaves-wondrous-unknowable-worlds-inspired-by-inscrutable-nes-manuals . "The glyphs aren't just in the manual, but extend into the game world, and even the UI." He studied NES manuals (Zelda, Final Fantasy) for texture and line weight. Logo: nothing said.
+- READ, Disco Elysium UI, Robert Kurvitz. Url: https://80.lv/articles/disco-elysium-working-on-ui-design . The team used Twitter as a reference for the in-game chat; the text "tumbles up" as a column. No logo.
+- Hades, Hollow Knight, Elden Ring, Witcher 3, Baldur's Gate 3, Darkest Dungeon, Disco Elysium logos: no designer's own process found. Only font-ID blogs (madegooddesigns.com) that say each is custom lettering with no release; low authority, UNSOURCED as process. Witcher 3: GamesBeat reports the "3" was turned into three claw marks so newcomers did not feel they needed the earlier games (SNIPPET, https://gamesbeat.com/dont-see-the-3-in-the-witcher-3-wild-hunts-logo-theres-a-good-reason-for-that/). Baldur's Gate 3: the teaser file name was "BaldursGate_logo_III_retouched.png" (SNIPPET, Shacknews). Hades: Supergiant tweet, "Even the simple act of opening a menu screen in a game is an opportunity for that game to draw you into its world." (READ, on the Kotaku page, https://kotaku.com/the-art-of-hades-1845443438).
+- Leads not opened: Lettermatic fonts for Pentiment on PC Gamer (https://www.pcgamer.com/how-pentiments-hand-crafted-fonts-give-pen-and-ink-a-voice, body missing), Josh Sawyer on Pentiment fonts (https://gamebanshee.com/96xr8), Edge and PC Gamer print features on Pentiment type.
+
+### 5. Skyrim main menu and loading screens
+
+Findings:
+- Designer of the dragon emblem and smoke menu: UNSOURCED. Fabrik Brands page has nothing on Skyrim (READ, https://fabrikbrands.com/branding-matters/logofile/skyrim-logo-history-skyrim-symbol-evolution/ returned only an index). A search summary attributes it to "Bethesda internal team" with no named person; low reliability.
+- Loading screens: SNIPPET. UESP and Fandom describe a rotating 3D model of a game-world object beside a tip. No Bethesda statement on the design. Pages: https://en.uesp.net/wiki/Skyrim:Loading_Screens , https://elderscrolls.fandom.com/wiki/Loading_Screens_(Skyrim).
+- SNIPPET: a fan Q&A with Bethesda staff says the Skyrim UI looks the same on all platforms with different controls, and packs more information with "less oversized" type than Oblivion. Page: https://elderscrolls.fandom.com/wiki/User_blog:Kacj321/Skyrim_Fan_Interview (402, not read). UESP "Meet the Devs of Skyrim" lists a UI programmer, Ricardo Gonzales (SNIPPET).
+- Lead artist Matt Carofano is the Skyrim art credit; no statement from him on the menu found.
+
+### Verdict
+Mostly gaps. Best real material: Wallander (logotype process), Lettermatic (type with a story), Carroll (logo as a small billboard), Dean (weight at small size), Shouldice (invented glyphs extend into UI). The Smirnova and Morrowind items need a working copy of UESP or Imperial Library text; both refused here.
+
+Covered: web search plus 17 page fetches that returned content, about 24 search runs. Skipped: UESP, GameBanshee, Imperial Library, Polygon, Giant Bomb, uxdesign.cc (refused; not worked round).

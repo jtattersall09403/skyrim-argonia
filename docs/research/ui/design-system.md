@@ -79,14 +79,17 @@ width, so it cannot carry lists. It stays available for one-off display uses.
 ## The title and the emblem
 
 - **The title lettering** is Texturina's capitals (Open Font License) redrawn with intent, as vector outlines: the A
-  is a xanmeer (battered legs, a temple of two tiers on top, the gate beneath the crossbar), and the O is a Hist's
-  ring with a drop of sap at its heart, the drop in sap amber. It is drawn flat in one colour first and proved at 24 to
-  96 px. Two other studies stand beside it for comparison: the xanmeer A alone, and an R whose leg runs on as a tail under
-  the word.
+  is a xanmeer (battered legs, a temple of two tiers whose upper tier rises above the capitals, the gate beneath the
+  crossbar); the R's leg is a tail that sweeps out past the baseline; the G's bar ends in a xanmeer step; the O is a
+  Hist's ring with a drop of sap at its heart, in sap amber (in one colour the drop takes the letters' colour). It is
+  drawn flat first and checked at the sizes it is used: 860 and 640 px wide on the main menu, 300 px on loading
+  screens, 160 px at its smallest.
 - **The emblem** (where Skyrim's dragon sits on the main menu, and small on loading screens and the wait spinner) is
-  the Hist: a swollen trunk parting into four limbs, roots in water, a drop of sap cut into the trunk. Flat, one
-  colour. It borrows no faction banner's mark: the nearest are Sisei-Xul's leaf with a drop and Xeech-Leel's sprout;
-  ours is a whole tree and is made for the game itself. Two other studies: a solid xanmeer, and the Hist ring alone.
+  the Hist drawn from our own Hist's silhouette: a buttressed trunk tapering up into three limbs under a broad, flat
+  crown, roots meeting the water, a drop of sap cut into the trunk. Flat, one colour; checked at 32, 64 and 256 px and
+  beside the nine faction emblems, whose bold flat silhouettes it matches without borrowing a mark (the nearest are
+  Sisei-Xul's leaf with a drop and Xeech-Leel's sprout). Four sister studies (no drop, red-flower cut-outs in the
+  crown, no crown, no water) and the xanmeer emblem stand beside it as alternatives.
 
 ## Motifs: four, from our own world, each in one place
 
