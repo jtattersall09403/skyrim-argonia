@@ -444,7 +444,9 @@ stale beyond this build. The order keeps every long job on a world file that can
    override that is not the world file's own record, and a marker in both files. The update carries the marker plugin
    with the places' game files: the shared test builds it from its YAML (`plugin.sh markers-esp`), puts it into the
    checked game files only when `plugin.sh markers --check` passes against the world file it sends, and the copy lays
-   it at `ours/newworld/ArgoniaMapMarkers.esp`, straight after the world file (stack.ps1). A marker the built map data holds
+   it at `ours/newworld/ArgoniaMapMarkers.esp`, straight after the world file (stack.ps1). A plugin added to or moved
+   in that load order (`$OursPlugins`, and start_check's copy) is changed together with every test that pins the list,
+   run whole before landing: `pytest $(grep -rl stack.ps1 tools/tests tooling/tests)`. A marker the built map data holds
    and the world file lacks or has wrong is a fault, said first by the update: cure it with `run --patch` over the
    stage that moved it, never by hand.
 5. **Each built place the run left stale**, before any LOD is built over it. The shared test does this itself on

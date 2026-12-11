@@ -21,7 +21,8 @@ def _ours(stack: str) -> list[str]:
 
 def test_the_owners_stack_list_is_unchanged():
     s = (GPU / "stack.ps1").read_text()
-    assert _ours(s) == ["Argonia.esp", "ArgoniaNewWorld.esm", "ArgoniaNWPlaces.esp", "ArgoniaScenes.esp"]
+    # the marker plugin is laid only where its file is present, straight after the world file (84877a5b3)
+    assert _ours(s) == ["Argonia.esp", "ArgoniaNewWorld.esm", "ArgoniaMapMarkers.esp", "ArgoniaNWPlaces.esp", "ArgoniaScenes.esp"]
     assert "if ($Proof) { $OursPlugins += @{ name = 'ArgoniaProvingGround.esp'" in s
     assert "if ($Proof) { \"$Root\\ours\\derived-proof\" }" in s
 

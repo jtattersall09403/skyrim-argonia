@@ -203,6 +203,13 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   what was laid is no proof: the 2026-12-10 thickening went red in the stage on bands, caps and the roster after
   its counts were right.
 
+## The play machine's load order
+
+- A change to the plugins the play machine lays (`$OursPlugins` in `infra/gpu-box/stack.ps1`, and its copy in
+  `tools/newworld/start_check.py`) lands only after every test that reads `stack.ps1` has passed whole:
+  `~/.argonia/venv/bin/python -m pytest -q $(grep -rl stack.ps1 tools/tests tooling/tests)`, about 5 seconds. The lane
+  check may stop at its time budget before reaching them (2026-12-11: test_proof_lay's pinned list went red on main).
+
 ## Our SKSE plugins
 
 - A change to a plugin under `skse/` lands with its pure core tested (`bash skse/check.sh`, run by `make land`); the
@@ -238,6 +245,7 @@ Each became a sentence above the same day.
 | 2026-12-09 | every place's check stale: a check-only table added to `scale.json`, a build input of every place | A change to tools/places or a shared source | yes, now in `make land` (`tooling/every_place_stamp.py`) |
 | 2026-12-09 | **still copies**: the mod pack's cut (tooling/pack_cut.py, run by the tidy) took the held models our still copies are made from, which no plugin names | A room, a source piece or a sign | no: a machine step, now kept by the cut (`held_sources`) and named by `still build` as `restage <row>` |
 | 2026-12-11 | **the world map** (143): every place given a marker type, so the map check failed on markers the fixed world file never held | The world map's markers | yes, `bash tooling/map_check.sh <main tree>`; such markers are now listed as owed, not failed |
+| 2026-12-11 | **test_proof_lay** (1): the pinned list of the plugins the play machine lays, after the marker plugin joined it | The play machine's load order | yes, the stack.ps1 tests (5 s) |
 
 - A unit test reads nothing of what the machine is doing now: the tooling tests run with `ARGONIA_STATE` set to an empty folder of the run's (`tooling/tests/conftest.py`), and a test that needs a state file writes it there itself.
 - The tests beside a changed module are its own (named for it and importing it) and its package's own test (`test_<parent>_<package>.py`) when that test imports it or a module of the package that calls it; the shared test after the landing runs every unit test the changes reach, uncapped, and a red there is a row of its table.
