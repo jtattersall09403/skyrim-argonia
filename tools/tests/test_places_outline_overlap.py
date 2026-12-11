@@ -29,10 +29,10 @@ def test_a_trees_branch_through_a_tents_wall_is_found_on_the_real_meshes(monkeyp
     trunk's collision. The tree's mesh points inside the tent's traced outline, between its floor and top, are found."""
     import numpy as np
     from tools.places.look import outline
-    tent = {"id": "p.TENT", "kind": "building", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0], "scale": 1.0, "model": "tent"}
+    tent = {"id": "p.TENT", "kind": "building", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0], "scale": 1.0, "model": "clutter/scaletent02.nif"}
     tree = {"id": "p.TREE", "kind": "tree", "pos": [300.0, 0.0, 0.0], "rot": [0, 0, 0], "scale": 1.0, "model": "willow"}
     ring = [(-200, -200), (200, -200), (200, 200), (-200, 200)]
-    monkeypatch.setattr(placemap, "footprint", lambda m: {"rings": [ring], "area": 160000.0, "z": [0.0, 250.0]} if m == "tent" else None)
+    monkeypatch.setattr(placemap, "footprint", lambda m: {"rings": [ring], "area": 160000.0, "z": [0.0, 250.0]} if m == "clutter/scaletent02.nif" else None)
     bough = np.array([[[x, 0.0, 150.0], [x, 10.0, 150.0], [x, 0.0, 160.0]] for x in np.linspace(-280.0, 0.0, 10)])
     monkeypatch.setattr(outline, "model_tris", lambda m, wood=False: bough if m == "willow" else None)
     model = lambda r: r["model"]   # noqa: E731
