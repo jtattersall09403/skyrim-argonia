@@ -19,7 +19,7 @@ apply the same fix across a whole set, and keep a speaker's voice.
 ## 1. House grammar
 
 - British spelling: armour, colour, defence, realise, grey, learnt.
-- No em dashes. Ellipsis is `…`, for hesitation in speech only, never mood.
+- No em dashes. Ellipsis is three plain dots `...` (the game text is plain ASCII, B23), for hesitation in speech only, never mood.
 - No Oxford comma ("reed, rope and tar"). No comma before a clause-joining
   *and*: split the sentence or rephrase.
 - A comma before *but* that joins two clauses or a contrasting tail; a comma

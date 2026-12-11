@@ -115,7 +115,7 @@ Decision 0043 confirms it. It is also the cheapest to reverse: the text catalogu
 | Thing | Rule | Note |
 |---|---|---|
 | Em dash | do not use | Do not use em dashes, they are a classic AI signifier|
-| Ellipsis | `…` (single character), sparingly | Morrowind uses `...` and even `....` for a trailing pause ("Let me think.... Yes." — **Morrowind:Gothren**). Keep the *use* — hesitation, evasion, a Telvanni thinking — and drop the four-dot form. **Never for mood** (quests 60 §45e.1). |
+| Ellipsis | `...` (three plain dots; the game text is plain ASCII), sparingly | Morrowind uses `...` and even `....` for a trailing pause ("Let me think.... Yes." — **Morrowind:Gothren**). Keep the *use* — hesitation, evasion, a Telvanni thinking — and drop the four-dot form. **Never for mood** (quests 60 §45e.1). |
 | Emphasis | **ALL CAPS on one word**, rarely | Morrowind's consistent convention across every register: "That's ALL that's free" (**Morrowind:Arrille**), "do NOT deliver them" (**Morrowind:Odral Helvi**), "he is VERY upset" (**Morrowind:Crassius Curio**). No italics in dialogue. Once per scene at most. |
 | Quoted titles and speech inside a line | **single quotes** | "get Caius a copy of 'Progress of Truth'" (**Morrowind:Mehra Milo**). |
 | Stage/system cues | `[square brackets]` | "[Chuckle.] Sorry." (**Morrowind:Aryon**); "[This path to your destiny is blocked.]" (**Morrowind:Caius Cosades**). Also editorial gloss in books: "[represented by the Heirographa -- the 'priestly writings']" (**Lore:Progress of Truth**). |

@@ -334,45 +334,45 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
 
 ## People and talk
 
-- **A place feels like it belongs to whoever runs it** (owner, chat, 2026-12-07): "each place will 'feel' like it belongs to the faction that runs/owns it (if there is a faction that runs/owns it, that is, there isn't always, and sometimes there are multiple, who each have more or less influence in different areas of a city) - in terms of banners, dialogue, what guards say, how faction members treat you (depending on your faction membership and facitonal rivalries and friendships), possibly *some* of (or a selection of) the local quest hooks". Who people are is part of it: "Does Helstrom actually *have* members/officials of the Xeech-Leel there? It is their main seat after all". Talk of the ruler comes from the speaker: "there will be a range of people with different feelings about the rulers, just like in Morrowind and Skyrim, which should fit with each individual person's faction (if they have one), backstory, trade, personality, and lot in life". Small places need little: "the other places are small enough for it to not really be required". Membership perks are small: "fairly minor faction-based perks, rather than a city-wide thing, otherwise that will be very frustrating (and several factions like the Xeech-Leel can't be joined anyway)". So a city or town shows its runner by banners, guards and their lines, the runner's members and officials among its people, how members greet the player by the player's factions, a spread of stances in what people say of the runner, and a selection of its hooks; a camp or outpost needs little or none; a faction's hall gives its members a bed, a chest, a trainer or a door, and no city's services or streets are barred by faction. It is decided case by case, never forced: "many places are not actually owned by a faction so we shouldn't force ownership *everywhere* ... Naga camps are independent, as one small example ... Place drafters should check records case by case and decide for themselves if anyone owns it, who owns it, what level of ownership dressing is appropriate for the place" (owner, chat, 2026-12-07): the drafter's written call decides what follows, and no check sets a quota ([place-design](../../.claude/skills/place-design/SKILL.md), "Who runs it").
-- **A city's guard is its ruler's** (owner, chat, 2026-12-07, of Helstrom's levy): "they should belong to whoever rules the city". The guards' faction, crime faction, banner, lines and whom they say they answer to follow from who rules the place.
-- **The ruling party and its secret order reach every place** (owner, chat, 2026-12-07): "Otherwise it will feel like a 'ruling party' who don't really rule and barely exist outside of Helstrom, and a secret blades-type faction with no reach." Place by place the drafter thinks through the place's relation to the Xeech-Leel and the Toh-Reel-Ka (local views, politics, who serves them here and in what job or cover, how others treat them, what a player meets by their standing in the main quest, hooks), "logically linked to and grounded in the place's identity and purpose and lore etc, and in the story and the identities we've written for each faction, not made up independently", reading every other place's entries first so nothing is duplicated, and records it in the place record ([place-design](../../.claude/skills/place-design/SKILL.md), "The state here").
-- Guards never speak of a Jarl: "I noticed guards saying 'by order of the Jarl, stop right there'" (owner, chat, 2026-12-06). No line of ours or of Skyrim's that a guard of ours can say names a Jarl, a hold, a Thane or Skyrim; a guard's challenge, shouts and arrest answers speak the place's own law (the Owing under the elders at a native place, the Archwardens' cells at a foreign one).
-- Core exchange first: "Like with Okeeh, some of dralin's topics should be in sequence, with the general ones only unlocked when you've been through the core sequence first. What other dialogue should be like that during quests too? Key shape to get right across currently authored quests and going forward. Am sure Skyrim does it" (owner, session, 2026-12-06). while a person's core exchange of a quest is open (a first meeting the quest stages, the naming, the offer, the choice, the report back), that person offers only its topics, each step opening the next; their general topics, other quests' topics, place talk and rumours return when the stage moves on.
-- Whoever would take the initiative leads: "Dralin's 'talk first' greeting seems to just say 'yes, Sera' then give you a topic for 'I came off the barge'. This feels odd. If someone is talking first to you then they should be leading the conversation. He should recognise you and be talking to you, not waiting for you to prompt him and tell him you came from the barge. generally, people who you would expect to be taking the initiative in the conversation (through quests or sometimes for other reasons I guess) should do so" (owner, session, 2026-12-06). Whoever the player expects to take the initiative leads: a person who speaks first says their own opening line (they know the player and say what they came to say) as the start topic of a Blocking branch, never copied as a topic the player starts or under a greeting (speaks-first-leads); anyone else who leads (one who sent for the player, one the player is brought before, a guard who stops them, one reacting to what the player did) opens with a greeting gated to that stage, which the player's first prompt answers.
-- Quest topics come first in the menu (walk of MN02, 2026-12-06): with a quest topic and place talk showing together, the quest's are listed first; while a person's core exchange is open, only its topics show (above).
+- **A place feels like it belongs to whoever runs it** (owner, chat, 2026-12-07): "each place will 'feel' like it belongs to the faction that runs/owns it (if there is a faction that runs/owns it, that is, there isn't always, and sometimes there are multiple, who each have more or less influence in different areas of a city) - in terms of banners, dialogue, what guards say, how faction members treat you (depending on your faction membership and facitonal rivalries and friendships), possibly *some* of (or a selection of) the local quest hooks". Who people are is part of it: "Does Helstrom actually *have* members/officials of the Xeech-Leel there? It is their main seat after all". Talk of the ruler comes from the speaker: "there will be a range of people with different feelings about the rulers, just like in Morrowind and Skyrim, which should fit with each individual person's faction (if they have one), backstory, trade, personality, and lot in life". Small places need little: "the other places are small enough for it to not really be required". Membership perks are small: "fairly minor faction-based perks, rather than a city-wide thing, otherwise that will be very frustrating (and several factions like the Xeech-Leel can't be joined anyway)". So a city or town shows its runner by banners, guards and their lines, the runner's members and officials among its people, how members greet the player by the player's factions, a spread of stances in what people say of the runner, and a selection of its hooks; a camp or outpost needs little or none; a faction's hall gives its members a bed, a chest, a trainer or a door, and no city's services or streets are barred by faction. It is decided case by case, never forced: "many places are not actually owned by a faction so we shouldn't force ownership *everywhere* ... Naga camps are independent, as one small example ... Place drafters should check records case by case and decide for themselves if anyone owns it, who owns it, what level of ownership dressing is appropriate for the place" (owner, chat, 2026-12-07): the drafter's written call decides what follows, and no check sets a quota ([place-design](../../.claude/skills/place-design/SKILL.md), "Who runs it"). [not a line rule]
+- **A city's guard is its ruler's** (owner, chat, 2026-12-07, of Helstrom's levy): "they should belong to whoever rules the city". The guards' faction, crime faction, banner, lines and whom they say they answer to follow from who rules the place. [not a line rule]
+- **The ruling party and its secret order reach every place** (owner, chat, 2026-12-07): "Otherwise it will feel like a 'ruling party' who don't really rule and barely exist outside of Helstrom, and a secret blades-type faction with no reach." Place by place the drafter thinks through the place's relation to the Xeech-Leel and the Toh-Reel-Ka (local views, politics, who serves them here and in what job or cover, how others treat them, what a player meets by their standing in the main quest, hooks), "logically linked to and grounded in the place's identity and purpose and lore etc, and in the story and the identities we've written for each faction, not made up independently", reading every other place's entries first so nothing is duplicated, and records it in the place record ([place-design](../../.claude/skills/place-design/SKILL.md), "The state here"). [not a line rule]
+- Guards never speak of a Jarl: "I noticed guards saying 'by order of the Jarl, stop right there'" (owner, chat, 2026-12-06). No line of ours or of Skyrim's that a guard of ours can say names a Jarl, a hold, a Thane or Skyrim; a guard's challenge, shouts and arrest answers speak the place's own law (the Owing under the elders at a native place, the Archwardens' cells at a foreign one). [B32]
+- Core exchange first: "Like with Okeeh, some of dralin's topics should be in sequence, with the general ones only unlocked when you've been through the core sequence first. What other dialogue should be like that during quests too? Key shape to get right across currently authored quests and going forward. Am sure Skyrim does it" (owner, session, 2026-12-06). while a person's core exchange of a quest is open (a first meeting the quest stages, the naming, the offer, the choice, the report back), that person offers only its topics, each step opening the next; their general topics, other quests' topics, place talk and rumours return when the stage moves on. [not a line rule]
+- Whoever would take the initiative leads: "Dralin's 'talk first' greeting seems to just say 'yes, Sera' then give you a topic for 'I came off the barge'. This feels odd. If someone is talking first to you then they should be leading the conversation. He should recognise you and be talking to you, not waiting for you to prompt him and tell him you came from the barge. generally, people who you would expect to be taking the initiative in the conversation (through quests or sometimes for other reasons I guess) should do so" (owner, session, 2026-12-06). Whoever the player expects to take the initiative leads: a person who speaks first says their own opening line (they know the player and say what they came to say) as the start topic of a Blocking branch, never copied as a topic the player starts or under a greeting (speaks-first-leads); anyone else who leads (one who sent for the player, one the player is brought before, a guard who stops them, one reacting to what the player did) opens with a greeting gated to that stage, which the player's first prompt answers. [not a line rule]
+- Quest topics come first in the menu (walk of MN02, 2026-12-06): with a quest topic and place talk showing together, the quest's are listed first; while a person's core exchange is open, only its topics show (above). [not a line rule]
 - The opening offers one topic at a time: "Okeeh initial new game topics first needs to just be the one about your name, then your trade, then unlock the others" (owner, session, 2026-12-05). At a new game
   Okeeh offers the name topic alone, then the trade topic alone, and her other topics only once the trade is picked.
   The lead's reading, labelled as his: a first conversation that sets the character up offers one topic at a time.
-  Then (owner, chat, 2026-12-07): "it should just come up with the race picker and face and body creation screen first, like normal, but then not ask you for your name, and then you only get named when you speak to Okeeh": the race, face and body screen comes at the new game with no name asked, and Okeeh's name topic opens the name entry alone.
+  Then (owner, chat, 2026-12-07): "it should just come up with the race picker and face and body creation screen first, like normal, but then not ask you for your name, and then you only get named when you speak to Okeeh": the race, face and body screen comes at the new game with no name asked, and Okeeh's name topic opens the name entry alone. [not a line rule]
 - Who lives in a place, by race, is worked out from the lore, place by place: "I want this to be intentionally
   designed and delivered place by place when we get to each of them ... Across our province in total we should have
   all 10 races represented, in sensible proportions for each region and each place"; "focus more on getting the
   bottom-up approach right so that we get the diversity in naturally, then the tally is just a count afterwards for
   reporting" (OR 2026-12-07). A person of another people in a place has the place's reason to live there, in their
-  backstory and their talk; no race is put into a place to fill a count (story/design/world/92-demographics.md).
-- People built to be hostile always need no dialogue: "people designed to always be hostile … don't need dialogue and don't need it checked." (owner, chat, 2026-12-07). One hostile by default who turns friendly on joining a faction has dialogue for the friendly state, and is checked in it only.
+  backstory and their talk; no race is put into a place to fill a count (story/design/world/92-demographics.md). [not a line rule]
+- People built to be hostile always need no dialogue: "people designed to always be hostile … don't need dialogue and don't need it checked." (owner, chat, 2026-12-07). One hostile by default who turns friendly on joining a faction has dialogue for the friendly state, and is checked in it only. [not a line rule]
 - Everyone is named but a short list, guards among them: "It's actually surprisingly confusing having them have names
   rather than being called just 'guard'" (#118, 2026-12-02); "There was a small list that shouldn't, guards among them,
   not a small list that should. This may be more named people than Skyrim, that's fine" (OR 2026-12-07). A guard is
   shown as "<Place> Guard" in a town or city, as Skyrim's "Whiterun Guard", and by who they are at a camp or
   outpost ("Unbound Guard", OR 2026-12-07); a guard who
-  leads the watch and anyone a quest names keep their names.
-- Dialogue is reviewed off the game: "In-game we only really need to prove each dialogue 'shape' once (which we have now done), then get that in the skills and use them to deliver the dialogue for everyone, then I guess do any fast checks we can (e.g. code checks of the built files or plugins or whatever) and no need to test through walks" (owner, chat, 2026-12-07). Each person's dealt lines are read against who they are, where they stand and what the player knows, by readers and code checks.
+  leads the watch and anyone a quest names keep their names. [not a line rule]
+- Dialogue is reviewed off the game: "In-game we only really need to prove each dialogue 'shape' once (which we have now done), then get that in the skills and use them to deliver the dialogue for everyone, then I guess do any fast checks we can (e.g. code checks of the built files or plugins or whatever) and no need to test through walks" (owner, chat, 2026-12-07). Each person's dealt lines are read against who they are, where they stand and what the player knows, by readers and code checks. [not a line rule]
 - Dialogue is unvoiced text, Morrowind-like in structure and style; lines read as if they were Morrowind's,
-  adapted to Black Marsh (OR, "The game" and "Writing").
+  adapted to Black Marsh (OR, "The game" and "Writing"). [B65]
 - Everyone the player can walk up to talks, with a light backstory grounded in their place, trade and spot, their
   own situation, attitude and knowledge (never traits or catchphrases, below), and their own true topics; people who all say the same things are
-  "pretty boring" (walks 2 and 3, OR 2026-11-07, 2026-11-08).
+  "pretty boring" (walks 2 and 3, OR 2026-11-07, 2026-11-08). [not a line rule]
 - People differ as Morrowind's do, by their situation, their attitude to the player, what they know and care about,
   and their register; most are civil and plain, a few extreme; never by traits, habits of speech, pet subjects or
   catchphrases, which read as "gimmicky" and "corny AI rubbish"; lines are full and readable, never squashed, and
   run to the length Morrowind's do for their kind (OR 2026-12-05). No check rewards telling a person's personality
-  from a few of their lines (OR 2026-12-05).
+  from a few of their lines (OR 2026-12-05). [B66]
 - People in one place do not repeat each other; the writer is aware of who else speaks there (walk 5,
-  OR 2026-11-10). A lore fact said by two or three people is fine (OR 2026-11-08).
+  OR 2026-11-10). A lore fact said by two or three people is fine (OR 2026-11-08). [B68]
 - Directions are Morrowind's: a route by real landmarks from the world, in words, never a count of paces
-  (walk 3, OR 2026-11-08, 2026-11-12).
+  (walk 3, OR 2026-11-08, 2026-11-12). [B13, B71]
 - Every quest can be finished "by following people's directions (which should get recorded in the journal), plus
   standard wayfinding things like road signs and in-game fast travel network, rather than just blindly following the
   quest markers". A giver who sends the player somewhere tells "how to get there (if it's far away this should
@@ -380,75 +380,75 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   option)", the journal records it, and it is "correct against the actual game/world". The place sent to can be a
   topic of people who would know it, for further directions from where they stand; a giver may only name a town to
   ask in ("You may need to grease some palms"), where several people hint and tell on Speech or a bribe. Markers
-  stay (OR 2026-12-06).
+  stay (OR 2026-12-06). [not a line rule]
 - Directions come in many shapes, never one or two of the same shape: "overuse of the 'a good walk'/'a fair walk'
   format. This is like the problem we had with 'I'm to' earlier [...] don't just swap for one other thing because
   then that will be overused instead". Bethesda's givers place a thing by landmark and leg, not by length; a
-  distance word is the exception (OR 2026-12-06).
-- Lines say one thing plainly: "There is quite a lot of the classic rule of agents trying to be too concise and squeeze too much in ... cover too much meaning in too few words, which just makes it hard to understand and leaves the player confused. ... 'I carry for them'. That makes no sense. ... We really need good rules on this that are consistently followed." Lines say one thing plainly, in as many words as a player needs to understand it at once; never squeezed into a few odd words that pack too much meaning ("I carry for them"). A replacement of text alone needs no re-walk: the text is known to come up in the game. (OR 2026-12-11).
-- Distinctive phrases are not overused: "Sort of distinctive phrases that are used more frequently than a player would expect are the things that I am concerned about. Obviously there are some words that are just common in the English language, or even short phrases, and that's probably fine. But things like that, I carry for them type of phrase, or any others of that level of distinctiveness or unusualness, shouldn't be overused. ... don't have like an automated script do it, have an agent do the review. ... Don't just do a like-for-like swap for things, because then we'll just overuse that instead". A distinctive or unusual phrase is not used more often than a player would expect ("I carry for them" and its like); common words and short common phrases are fine. An agent reviews for this, never a script, and a fix rewrites the line rather than swapping in one other phrase that is then overused. (OR 2026-12-11).
-- Directions are checked on paper only: "I'm happy with the on-paper checks we've already done ... checking the directions against the world data. That is the case for everything to do with directions going forward. Don't make an agent walk them." The author follows each way against the world's data and a fresh reviewer follows it leg by leg; nobody walks directions in the game, and no tool judges the prose ("it won't be able to get the nuance, just have agents check against the world themselves") (OR 2026-12-06, 2026-12-07).
+  distance word is the exception (OR 2026-12-06). [B69]
+- Lines say one thing plainly: "There is quite a lot of the classic rule of agents trying to be too concise and squeeze too much in ... cover too much meaning in too few words, which just makes it hard to understand and leaves the player confused. ... 'I carry for them'. That makes no sense. ... We really need good rules on this that are consistently followed." Lines say one thing plainly, in as many words as a player needs to understand it at once; never squeezed into a few odd words that pack too much meaning ("I carry for them"). A replacement of text alone needs no re-walk: the text is known to come up in the game. (OR 2026-12-11). [B05]
+- Distinctive phrases are not overused: "Sort of distinctive phrases that are used more frequently than a player would expect are the things that I am concerned about. Obviously there are some words that are just common in the English language, or even short phrases, and that's probably fine. But things like that, I carry for them type of phrase, or any others of that level of distinctiveness or unusualness, shouldn't be overused. ... don't have like an automated script do it, have an agent do the review. ... Don't just do a like-for-like swap for things, because then we'll just overuse that instead". A distinctive or unusual phrase is not used more often than a player would expect ("I carry for them" and its like); common words and short common phrases are fine. An agent reviews for this, never a script, and a fix rewrites the line rather than swapping in one other phrase that is then overused. (OR 2026-12-11). [B70]
+- Directions are checked on paper only: "I'm happy with the on-paper checks we've already done ... checking the directions against the world data. That is the case for everything to do with directions going forward. Don't make an agent walk them." The author follows each way against the world's data and a fresh reviewer follows it leg by leg; nobody walks directions in the game, and no tool judges the prose ("it won't be able to get the nuance, just have agents check against the world themselves") (OR 2026-12-06, 2026-12-07). [not a line rule]
 - Directions follow the journey "step by step as the player will make it", with "specific landmarks": "I am pretty
-  sure I would miss it if I were just told 'a good walk east'" (OR 2026-12-06).
+  sure I would miss it if I were just told 'a good walk east'" (OR 2026-12-06). [B71]
 - The first trip to Helstrom in the main quest: "they shouldn't tell you the on foot directions, they should just
   tell you to take the rootworm because the overland route is too dangerous for you right now". Where a send gives a
   travel route alone, the line says why (OR 2026-12-06). It is the one exception to a send giving both the travel
-  route and an on-foot way.
+  route and an on-foot way. [B71]
 - A name the player hears: "Throughout, in cities and towns, if you ever hear someone's name in dialogue with someone, most other 'normal' people in the same place should gain a dialogue topic where you can ask them about who they are and where to find them. If they are linked to a hearing that has happened, the person could also tell you what they've heard about the outcome for that person, as a rumour." (OR 2026-12-08). This holds for a named person a quest sends him to as well
   (OR 2026-12-06): most of the place's people can tell who they are and give directions to them; a few say they do
-  not know. A person's topic opens while a quest sends the player to them or once their name has been said to the player, whichever comes first; where both apply, the quest's answer is said first.
-- Services: "Also, add a services topic to standing standard town topics, so people can give you directions to them." (OR 2026-12-08).
-- Overheard scenes: "With the hearings you can overheard as a player, it is very important that they must actually make sense to a player listening to them with very little context! Or at least, with the amount of context that we know they have at that point in the game ... This should be built into the skill for overheard scenes. Also should be designed so that the flow of conversation makes sense logically" (OR 2026-12-09).
-- Hearings: "Key thing for the player will be that they never witness any repetition, and can see a selection of hearings across their playthrough if they want, and that any witnessed hearings have outcomes that change the game in some small way and that they can ask the participants about afterwards (including the participants telling them what the in-game consequences were)." and "Hearing outcomes need to be simpler to implement than all of those, and more real for a player. E.g. who runs a shop, what they have for sale, how much gold they have; could be quest hooks for later (like after a hearing somebody now has a grudge against someone); could be someone gains a valuable item in a locked chest in their house that you could then steal. Those things plus others of that level of 'real for the player'. Must be able to ask someone in the Xanmeer about the outcomes so you can find out if you didn't follow it properly, and also be able to ask the people involved about it, who should tell you but with their own flavour on it based on how they came out of it." (OR 2026-12-08).
-- A freed captive or anyone who must leave at the end of a talk: "If Sesk leaving is proving difficult, you could have it be one of those where after you complete the relevant bit of the conversation and she says farewell it fades to black and back and then she's gone (teleported off)" (OR 2026-12-09). They leave behind a fade, never walking out of a cage.
-- When hearings play: "there's no point hearings playing when the player isn't there. It should be: * First time you go into the Xanmeer during hearing hours, the first one plays (as we'd already planned) * Then every subsequent time the player is there during hearing hours, if it's been at least 2 game days since the last one, the next one in the queue plays. We can have the game teleport the relevant parties there for it when the player enters the Xanmeer door. * Once they've all been played once, that's it, there are no more." (OR 2026-12-09).
+  not know. A person's topic opens while a quest sends the player to them or once their name has been said to the player, whichever comes first; where both apply, the quest's answer is said first. [not a line rule]
+- Services: "Also, add a services topic to standing standard town topics, so people can give you directions to them." (OR 2026-12-08). [not a line rule]
+- Overheard scenes: "With the hearings you can overheard as a player, it is very important that they must actually make sense to a player listening to them with very little context! Or at least, with the amount of context that we know they have at that point in the game ... This should be built into the skill for overheard scenes. Also should be designed so that the flow of conversation makes sense logically" (OR 2026-12-09). [B72]
+- Hearings: "Key thing for the player will be that they never witness any repetition, and can see a selection of hearings across their playthrough if they want, and that any witnessed hearings have outcomes that change the game in some small way and that they can ask the participants about afterwards (including the participants telling them what the in-game consequences were)." and "Hearing outcomes need to be simpler to implement than all of those, and more real for a player. E.g. who runs a shop, what they have for sale, how much gold they have; could be quest hooks for later (like after a hearing somebody now has a grudge against someone); could be someone gains a valuable item in a locked chest in their house that you could then steal. Those things plus others of that level of 'real for the player'. Must be able to ask someone in the Xanmeer about the outcomes so you can find out if you didn't follow it properly, and also be able to ask the people involved about it, who should tell you but with their own flavour on it based on how they came out of it." (OR 2026-12-08). [not a line rule]
+- A freed captive or anyone who must leave at the end of a talk: "If Sesk leaving is proving difficult, you could have it be one of those where after you complete the relevant bit of the conversation and she says farewell it fades to black and back and then she's gone (teleported off)" (OR 2026-12-09). They leave behind a fade, never walking out of a cage. [not a line rule]
+- When hearings play: "there's no point hearings playing when the player isn't there. It should be: * First time you go into the Xanmeer during hearing hours, the first one plays (as we'd already planned) * Then every subsequent time the player is there during hearing hours, if it's been at least 2 game days since the last one, the next one in the queue plays. We can have the game teleport the relevant parties there for it when the player enters the Xanmeer door. * Once they've all been played once, that's it, there are no more." (OR 2026-12-09). [not a line rule]
 - Routes are "a combination of things [...] road south to x, then from there a boat to y [...] then walk east
   until you hit a river, then follow the river south"; a minor place near a major one: "direct you to the more
   major place and tell you to ask around"; "sometimes you should have to speech/bribe people to get local
-  directions" (OR 2026-12-06).
+  directions" (OR 2026-12-06). [B71]
 - No paces: "we don't actually want paces anywhere [...] Compass directions are ok as broad brushstroke but rarely the
   whole set of directions (can be if close, like the hide west of the Weir for that quest, and broadly if far, e.g.
-  'it lies far to the north west of here' as long as there are then proper directions too)" (OR 2026-12-06).
+  'it lies far to the north west of here' as long as there are then proper directions too)" (OR 2026-12-06). [B13, B71]
 - A place not yet built may be named as a landmark "if they will be genuinely good landmarks/way points, as we will
-  come on to build them later" (OR 2026-12-06).
+  come on to build them later" (OR 2026-12-06). [B71]
 - A way out is never a name alone: "Should say which road the Ushaan Camp road is as well - is it north, east,
   south, west? How will I know which one it is? Is there a sign? Consider this for all such directions." Say the side
   of the place it leaves from or the landmark beside it, and its signpost; inside a place, which side of the square a
-  street or building stands and what it stands beside (OR 2026-12-06).
+  street or building stands and what it stands beside (OR 2026-12-06). [B71]
 - One way out per route: on "Leave by the walks off the north road and follow the road south": "That sentence doesn't
   make sense to me. Do we have others like it too? Need rules about this." A leg is one road, walk or path, from what
-  the player sees to what he reaches; never a second road named by compass as a waypoint (OR 2026-12-06).
+  the player sees to what he reaches; never a second road named by compass as a waypoint (OR 2026-12-06). [B71]
 - A street is pointed out, never named as the instruction: "how would the player know which one market street is, or
   which way is 'up'? Same for 'climb the main street to its very head'." Say what he sees where he stands (what stands
   at its mouth, whether it climbs, what it runs toward, left or right at the junction he walks through); the name may
   follow once it is pointed out; up, head or top only where the slope is plain and uphill or downhill is said. Where a
-  line turns him uphill: "wouldn't hurt to say if you're turning right or left to do this" (OR 2026-12-06).
+  line turns him uphill: "wouldn't hurt to say if you're turning right or left to do this" (OR 2026-12-06). [B71]
 - Signs and roads do not act: "'the signpost's arm for Teel-Fen Weir shows the way' breaks the personification
   rule." The player takes the arm marked Teel-Fen Weir; a lane does not bring him anywhere, he walks it (lint B01;
-  OR 2026-12-06).
+  OR 2026-12-06). [B01]
 - A thing a giver mentions that the player cannot know gets a topic to ask what it is: Vosh-Leera mentions the
   rootworm, so "she should then have a dialogue topic added for you to ask about what the rootworm is, and she should
-  tell you"; a giver who sends the player by paid travel gives the fare (25 gold for the rootworm) (OR 2026-12-06).
+  tell you"; a giver who sends the player by paid travel gives the fare (25 gold for the rootworm) (OR 2026-12-06). [B04]
 - Street name signs inside a place are the drafter's call by what the place should feel like: "no to street signs in
   helstrom … I don't think it fits the vibe of Helstrom, which is more organic and mysterious. We could have them in
   the more 'organised' cities like Gideon and Archon". The local map's door markers do the work, as in Skyrim's
-  cities; no written guide to a city ("that's corny") (OR 2026-12-06).
+  cities; no written guide to a city ("that's corny") (OR 2026-12-06). [not a line rule]
 - A speaker never describes their own doings in an accuser's words (a robber does not say "robbery"). No
   closing question that does not follow from the line. The player does not know a speaker's trade until told. No
   two people share a sentence word for word. Talk of trade or of danger is true of what the player will then meet
-  (first repo, the owner's notes of 2026-10-17 to 2026-10-19).
+  (first repo, the owner's notes of 2026-10-17 to 2026-10-19). [B67]
 - Four writing rules from the story explorer notes (OR 2026-11-17): "hold" and "keep" are used only literally (below),
   so a place is occupied, ruled or garrisoned in other words and structures; the actor is the subject, "the player fights them or passes them by stealth", not
   "they are fought, or passed"; "you cannot fight a yard or a hall, you fight people or creatures in them"; and
   agents are too concise about buying and selling, so say in full who gave what to whom for what ("sold the course
   of the best ship" meant telling other privateers where it would sail, for gold). Lint B14 to B17; rules in
-  [style-core](text/style-core.md).
+  [style-core](text/style-core.md). [B14, B15, B16, B17, B31, B32]
 - (OR 2026-11-30, story explorer note on MN03) A thing "meaning", "showing", "saying", "telling", "suggesting" or "proving" something is the same fault as
   personification, and it is also the trap of trying to be too concise. The owner's note on MN03: "'Jars by a hide
   mean' is a sort of pseudo-personification. AI seems to be obsessed with nouns performing verbs. It is also falling
   foul of the classic 'AI trying to be too concise' trap. I would phrase this sort of thing more like 'In the vision, I
   saw a stack of jars at the entrance of a concealed hide. It looked like someone might be keeping stolen sap in
-  them'." Say who saw what and what they made of it, in full sentences, never compressed (lint B24).
+  them'." Say who saw what and what they made of it, in full sentences, never compressed (lint B24). [B24]
 - **No two nouns butting up against each other in a clause with its joining word left out** (owner, #108,
   2026-11-30, twice): never "the cow buffalo avoid", "the tree cats climb", "the temple people pray at", and never
   its longer form "a town built around a Hist its people say is asleep", where "its people" is the second noun
@@ -456,20 +456,20 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   overused; it comes from trying to be too concise. Say it another way, and **vary** the way from one sentence to
   the next: this matters as much as the ban. "According to the people who live there, the Hist around which the
   town is built has been asleep for [x years]"; "The town is built around a sleeping Hist"; "Cats climb that
-  tree"; "People pray at the temple". Adding "that" every time is one way, not the way.
+  tree"; "People pray at the temple". Adding "that" every time is one way, not the way. [B25]
 - **"But" for a contrast** (owner, #108, 2026-12-01): where the second part of a sentence is in contrast to the
   first, the joining word is "but", never "and", and a "yet" on the end helps where the thing is still to come. His
   example: "They are generated from each person's id within Skyrim's own range for Argonians, and nobody has judged
   how they look" should read "... but their look has not been judged by you or by any agents yet". "You have clearly
   been trained never to say 'but'. Override this, it's annoying, and it actually gets in the way of me understanding
-  what you're saying."
+  what you're saying." [B73]
 - **No "nobody" or "anybody" about development work** (owner, #108, 2026-12-01): "there is only one human working
   on this project (me) and a bunch of agents (you and subagents) who are not people so the terms like nobody and
-  anybody do not apply to them." Say who: "it has not been checked by you or by any agents".
+  anybody do not apply to them." Say who: "it has not been checked by you or by any agents". [not a line rule]
 - **Nothing is left open without its reason** (owner, #108, 2026-12-01): "if you're ever saying that work hasn't
   been done or that you're leaving something 'still open' you must explain why; in general I do not want you to
   leave anything 'open' because it just means I have to come back and tell you to do it anyway!" Do the thing; where
-  it truly cannot be done now, say exactly what stops it.
+  it truly cannot be done now, say exactly what stops it. [not a line rule]
 - **A debt of work is counted in days** (owner, session, 2026-12-05): "'Months owed' should always be days owed;
   months sounds silly, it's not granular enough." The Owing, and any debt of work, is counted in days, in every line,
   record and document: "a hundred days", "seven days more", "the days they still owe"; a nushmeeko is one
@@ -477,63 +477,63 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   exactness matters to the speaker, and given at all only where it is needed; people's debts stay in
   proportion to each other, and Black Marsh counts few things. How long ago something happened, or
   how long a person has worked, may still be told in years. The prose linter's B26 fails a line that counts a debt in
-  months, weeks or years.
+  months, weeks or years. [B26]
 - **An answer comes a line or two at a time** (owner, session, 2026-12-05): "the Morrowind dialogue UI was very
   different, so it could fit a lot more text on screen at once … for ours, you would need to split a big chunk or wall
   of text out … 1 or 2 lines that come up at a time, like how Skyrim does it". An answer is written as Morrowind's
   and built as several responses of one or two subtitle lines each, cut at sentence ends, never one wall of text.
   Again (owner, chat, 2026-12-06): "they should be split so there's only ever a couple of lines on screen at once,
   like Skyrim does." Skyrim's responses run a median of 64 characters, nine in ten under 120, none over about 150; no
-  sentence of ours runs over 150, since the builder cuts only at sentence ends (lint B30).
+  sentence of ours runs over 150, since the builder cuts only at sentence ends (lint B30). [B30]
 - **No tag by negation** (owner, chat, 2026-12-06): "'You will go by the rootworm and no other way' - 'and no other
   way' is sort of annoying here for some reason, and I think I would find that shape of followup annoying everywhere".
   Never add "and no other way", "and nothing else", "and no one else", "and not before" after a statement: say the
-  thing once (lint B29).
+  thing once (lint B29). [B29]
 - **Keep only for literally storing a thing** (owner, chat, 2026-12-06): "That 'keeps' rule is too narrow then. It
   should ban any figurative use of 'keeps' like that. For me, I'd only really ever use it for things like 'he keeps his
   wine in the cellar', like that quite literal use of it. Or 'she keeps her dagger close by'. That meaning. No
   others." Keep, keeps, kept, keeping and keeper are used only for storing or holding a thing somewhere; never a
   charge or trade ("keeps the runners", "keeps the lodge", "keeper of"), "keeps watch", "keeps to", "keep on past",
   "keep east", "keeps its question open". Nesh-Deeka is "in charge of the city's runners". The lint flags every use
-  (B31); the writer or reader passes only the literal ones. The same goes for our own documents' prose.
+  (B31); the writer or reader passes only the literal ones. The same goes for our own documents' prose. [B31]
 - **Hold only literally, or in a set idiom used rarely** (owner, chat, 2026-12-06): "Same for the 'holds'/'hold'
   rule, as a verb only use 'hold' in literal contexts. Perhaps very occasionally things like 'hold the line' are ok,
   or established idioms like 'hold your tongue' or 'hold yourself back' or whatever, but never as a general purpose
   figurative use like 'a crocodile holds the eastern shore' or any of that nonsense." Hold, holds, held and holding
   as a verb only for holding a thing in the hand or a container, or a set idiom used rarely; never for occupying,
   ruling, believing, containing in the abstract or lasting ("holds the shore", "holds that", "the ruling holds").
-  The lint flags every use (B32); the writer or reader passes only the literal ones and the set idioms.
+  The lint flags every use (B32); the writer or reader passes only the literal ones and the set idioms. [B32]
 - **A term an outsider would not know is explained the first time** (owner, chat, 2026-12-06, approving "Nesh-Deeka
   is in charge of the city's runners, who carry the elders' word out to the towns"): the first telling of a term the
-  player cannot know ("the city's runners", "the Owing", "root-herald", "Sedge-Wardens") explains it in a clause.
-- **"Name" as a verb is banned** (owner, chat, 2026-12-06 and 2026-12-10): "it's the use of name as a verb that I don't like and I want to ban. Don't just do a like-for-like swap. That whole thing should be structured and expressed differently in situations like that. It could be Sesk told you about cuts the old knot and her role or something, or just like spelled out better, basically. Just don't use named like that. This doesn't need to be something that gets rewalked, just change the text everywhere this is used poorly like this and I will trust that it's fine." Earlier: "ai agents overuse 'names', as in 'names the fault' or 'names the antagonist' or 'the villain is named'." The sentence is restructured and spelled out, never a like-for-like swap of the verb: "Sesk named Cuts-the-Old-Knot" becomes "Sesk told you about Cuts-the-Old-Knot and her role". A character having a name is fine: "her name is Tsaxi-Rei".
+  player cannot know ("the city's runners", "the Owing", "root-herald", "Sedge-Wardens") explains it in a clause. [B04]
+- **"Name" as a verb is banned** (owner, chat, 2026-12-06 and 2026-12-10): "it's the use of name as a verb that I don't like and I want to ban. Don't just do a like-for-like swap. That whole thing should be structured and expressed differently in situations like that. It could be Sesk told you about cuts the old knot and her role or something, or just like spelled out better, basically. Just don't use named like that. This doesn't need to be something that gets rewalked, just change the text everywhere this is used poorly like this and I will trust that it's fine." Earlier: "ai agents overuse 'names', as in 'names the fault' or 'names the antagonist' or 'the villain is named'." The sentence is restructured and spelled out, never a like-for-like swap of the verb: "Sesk named Cuts-the-Old-Knot" becomes "Sesk told you about Cuts-the-Old-Knot and her role". A character having a name is fine: "her name is Tsaxi-Rei". [B27]
 - **Plain English for everything the owner reads** (owner, chat, 2026-12-06): "I never know what build, land, lay, stage, deploy etc any of that I don't know what it means, use plain English for everything." Earlier the same day: "'A seal
   that lays whole' sounds like a seal laying an egg! Use plainer English." In anything he reads, the process words
   build, land, lay, stage, deploy, seal, gate, lane and preflight are replaced by what happens: "put onto the play
   machine" (not deployed), "checked and added to the main copy" (not landed), "the part of the world that was
   changed" (not the lane), "the check that runs before a change is added" (not the gate), "the game files" (not the build, nor "the checked build": "the game files were made and checked") (lint B28, run with
-  --owner-facing; owner_inbox.py runs it on every post and comment).
+  --owner-facing; owner_inbox.py runs it on every post and comment). [B28, B52]
 - **Halls and places do not act** (owner, chat, 2026-12-07): "'Stormhold's trading halls pay them in kind' fails the
   personification rule in our text rules. 'The tribe holds those ruins to be sick ground' fails the writing rule about
   figurative use of the word 'holds', this should be 'believes' here." A hall, building, town or place, by its noun or
   its name, never does a person's act and is never the doer of a passive; say which people act ("the merchants of
-  Stormhold's trading halls pay them in goods"). A body of people (the elders, a council, the Legion) may act.
+  Stormhold's trading halls pay them in goods"). A body of people (the elders, a council, the Legion) may act. [B01]
 - **Text is reviewed by cheap reader agents** (owner, chat, 2026-12-07): "we do it using cheap reader agents, no?
   code checker is fine for very basic things but most stuff needs an agent." Cheap `reader` agents, never the
   writer, read every sentence against these rules; the linter catches only the very basic things; the Opus writer
-  rewrites each flagged section whole (the text-review skill).
+  rewrites each flagged section whole (the text-review skill). [not a line rule]
 - **Say it in full; vary what is distinctive** (owner, chat, 2026-12-11): "There is quite a lot of the classic rule of
   agents trying to be too concise and squeeze too much in ... cover too much meaning in too few words, which just
   makes it hard to understand and leaves the player confused. ... 'I carry for them'. That makes no sense." And:
   "distinctive phrases that are used more frequently than a player would expect are the things that I am concerned
   about ... Find all such phrases and improve our skills so that we get variety. Don't just do a like-for-like swap
   for things, because then we'll just overuse that instead." Every sentence says who does what to whom and why; a
-  phrase a player would notice hearing twice is used once, and a fix is the speaker's own sentence.
-- **No ", and" joining two clauses** (comma + and; style guide 1.2, which has long carried it; owner, chat, 2026-12-07): "'That is 25 gold, and you do not have it' breaks the 'overuse of comma + and' rule (that should be in the writing rules)." Two clauses joined by a comma and "and" are split into two sentences or recast (the dialogue linter's B42).
-- **A line many people say is said differently by each** (owner, chat, 2026-12-07): "Different rootworm operators should have slight variants ... Don't reuse any specifically, and the more idiomatic ones must only be used once ... The point is, have a variety". A stock line of a service (a fare the player cannot pay) is written per person in that person's voice. No two say it alike, and an idiomatic turn is used by one person only; his own examples may each be used once, word for word; a figure goes where a speaker would put it, never inside a set phrase ("No gold, no raft. The fare is 25 gold.", OR 2026-12-07) ("You can use my fare short examples word for word once each where appropriate.").
+  phrase a player would notice hearing twice is used once, and a fix is the speaker's own sentence. [B05, B70]
+- **No ", and" joining two clauses** (comma + and; style guide 1.2, which has long carried it; owner, chat, 2026-12-07): "'That is 25 gold, and you do not have it' breaks the 'overuse of comma + and' rule (that should be in the writing rules)." Two clauses joined by a comma and "and" are split into two sentences or recast (the dialogue linter's B42). [B42]
+- **A line many people say is said differently by each** (owner, chat, 2026-12-07): "Different rootworm operators should have slight variants ... Don't reuse any specifically, and the more idiomatic ones must only be used once ... The point is, have a variety". A stock line of a service (a fare the player cannot pay) is written per person in that person's voice. No two say it alike, and an idiomatic turn is used by one person only; his own examples may each be used once, word for word; a figure goes where a speaker would put it, never inside a set phrase ("No gold, no raft. The fare is 25 gold.", OR 2026-12-07) ("You can use my fare short examples word for word once each where appropriate."). [B68]
 - **These rules are for every text a person reads** (owner, #108, 2026-11-30): artefacts, plans, research documents
   and issue posts as well as in-game text. They are followed while writing, by the lead and every sub-agent; a
-  document is not given a full check and review pass.
+  document is not given a full check and review pass. [not a line rule]
 
 ## A sick Hist named in talk is sick in the game
 

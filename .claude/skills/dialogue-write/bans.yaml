@@ -289,7 +289,7 @@
   detect: (?i)\b(?:fight|kill|sneak|slip|pick|pickpocket|lift|shoot|persuade|bribe|pay|turn|steal|creep|talk)\w*\b[^.;]{0,90}\bor\b[^.;]{0,50}\b(?:fight|kill|sneak|slip|pick|pickpocket|lift|shoot|persuade|bribe|pay|turn|steal|creep|talk|force|unseen)\w*\b
   severity: warn
 - id: B23-plain-ascii
-  rule: 'Write plain ASCII: the game stores a line as Windows-1252 and its fonts draw the typographer''s marks as a box or nothing. Use "-" for a dash, straight quotes, and "..." for a trailing-off.'
+  rule: 'Write plain ASCII: the game stores a line as Windows-1252 and its fonts draw the typographer''s marks as a box or nothing. Use "-" for a dash, straight quotes, and the three plain dots "..." for a hesitation (never for mood).'
   bad:
   - East of here… a little over a hundred paces.
   - It's “the Owing” — ask anyone.
@@ -522,3 +522,267 @@
     - They fish and trade.
   detect: (?i)\b(?:rather\s+than|instead\s+of|in\s+place\s+of)\b
   max_per_file: 1
+- id: B43-quote-marks
+  rule: >-
+    Inside a line, a quotation or a named thing is in single quotes, never double; a stage cue is in [square brackets].
+  bad:
+    - He said "the Owing" and left.
+  good:
+    - He said 'the Owing' and left.
+  detect: '"'
+  severity: warn
+- id: B44-comma-before-but-if
+  rule: >-
+    A comma before a contrasting 'but' and after a fronted 'If' clause.
+  bad:
+    - If you go north you reach the fork.
+    - The bridge is old but it holds.
+  good:
+    - If you go north, you reach the fork.
+    - The bridge is old, but it is sound.
+  detect: review
+- id: B45-capitals
+  rule: >-
+    Capitals for institutions, offices and unique places; lower case for creatures, goods and kinds of building (if a hundred of them exist, it is lower case).
+  bad:
+    - The Tavern is by the dock.
+    - Ask the Rootworm driver.
+  good:
+    - The tavern is by the dock.
+    - Ask the rootworm driver.
+  detect: review
+- id: B46-numerals
+  rule: >-
+    One to ten in words, numerals above and for coin; a lone digit 1 to 9 in speech is a fault.
+  bad:
+    - It is 3 days to the weir.
+  good:
+    - It is three days to the weir.
+  detect: '(?<![\w.,$-])[1-9](?![\w.,%-])'
+  severity: warn
+- id: B47-figure-said-as-people-say-it
+  rule: >-
+    A figure goes where a speaker would put it: a set phrase keeps its plain words and the figure follows in its own sentence.
+  bad:
+    - No raft without 25 gold.
+  good:
+    - No gold, no raft. The fare is 25 gold.
+  detect: review
+- id: B48-semicolon
+  rule: >-
+    A semicolon almost never appears in spoken dialogue; use a full stop.
+  bad:
+    - The road is closed; take the river.
+  good:
+    - The road is closed. Take the river.
+  detect: ';'
+  severity: warn
+- id: B49-exclaim-caps
+  rule: >-
+    Exclamation marks and ALL-CAPS emphasis at most once a scene.
+  bad:
+    - Stop! Go back! NOW!
+  good:
+    - Stop. Go back.
+  detect: review
+- id: B50-phonetic-accent
+  rule: >-
+    No phonetic accent spelling; an accent is shown by syntax and address only.
+  bad:
+    - Ze road, she is clozed.
+  good:
+    - The road is closed, friend.
+  detect: review
+- id: B51-claim-count-tally
+  rule: >-
+    'Claim', 'the count' and 'the tally' at most once in a place; prefer the plain verb.
+  bad:
+    - Two families claim the stall and the count is short.
+  good:
+    - Two families say the stall is theirs. Some of the catch goes unwritten.
+  detect: review
+- id: B52-process-words-in-speech
+  rule: >-
+    Plain English for process words (build, land, lay, stage, deploy, gate, lane, preflight) in a speaker's mouth; an ordinary in-world use (a gate in a wall, the stage of a boat) is fine.
+  bad:
+    - I will stage the barge for the lane.
+  good:
+    - I will ready the barge for the channel.
+  detect: review
+- id: B53-restated-repetition
+  rule: >-
+    No repetition for effect, the same verb twice by accident, or a sentence restated with an appended clause.
+  bad:
+    - The pool is poisoned. The pool is poisoned, and the water is foul.
+  good:
+    - The pool is poisoned. Do not drink from it.
+  detect: review
+- id: B54-antithesis
+  rule: >-
+    No negative parallelism or antithesis ('not a shrine, a warning'), no sentence-final antithesis pair ('everyone knows and nobody says'), no question answered in the next clause ('Who guards it? No one.').
+  bad:
+    - It is not a shrine, it is a warning.
+    - Who guards it? No one.
+  good:
+    - The Hist grove is fenced. Fishers leave it alone.
+  detect: review
+- id: B55-tricolon
+  rule: >-
+    No tricolon or stacked triad as a habit: one per 300 words at most, never two in a row.
+  bad:
+    - Reeds, rope and tar are all we have, all we need, all we are.
+  good:
+    - We sell reeds and rope.
+  detect: review
+- id: B56-precision-emphasis
+  rule: >-
+    No precision as emphasis ('exactly one', 'only one', 'the very', 'never once', 'the one thing', 'not one').
+  bad:
+    - There is exactly one way in.
+    - Never once did he come back.
+  good:
+    - There is a way in by the weir.
+    - He did not come back.
+  detect: '(?i)\b(?:exactly (?:one|two|three|\d+)|only one|the very|never once|the one thing|not one)\b'
+  severity: warn
+- id: B57-withheld-secret
+  rule: >-
+    No withheld-secret beat as a tic ('nobody will say', 'will not explain it'); a person who knows says it or has a reason not to.
+  bad:
+    - Nobody will say what lives below.
+  good:
+    - Fishers say a hist-worm lives below. I have not seen it.
+  detect: review
+- id: B58-throat-clearing
+  rule: >-
+    No throat-clearing opener: 'Here's the thing', 'It is said that', 'Perhaps... perhaps not'.
+  bad:
+    - Here's the thing. The road is shut.
+    - It is said that the pool is cursed.
+  good:
+    - The road is shut.
+    - Fishers say the pool is cursed.
+  detect: '(?i)\b(?:here''?s the thing|here is the thing|it is said that|it''?s said that|perhaps\W+(?:\.\.\.\W*)?perhaps not)\b'
+  severity: warn
+- id: B59-feeling-labelled
+  rule: >-
+    Never tell the player what they feel ('You feel a sense of unease'); no sentence turns on the listener ('So are you.').
+  bad:
+    - You feel a sense of unease here.
+  good:
+    - The reeds stop moving when you come near.
+  detect: '(?i)\byou (?:feel|sense) (?:a |an |the |that )'
+  severity: warn
+- id: B60-uniform-length
+  rule: >-
+    Sentence length is uneven: a four-word sentence beside one of twenty-five, never a run of the same length.
+  bad:
+    - The road is long. The mud is deep. The fish are few. The night is dark.
+  good:
+    - The road is long. Past the weir the mud deepens, and the fish are few.
+  detect: review
+- id: B61-bland-politeness
+  rule: >-
+    Not everyone is pleasant: at least one curt speaker in three.
+  bad:
+    - Welcome, friend. How may I help you today?
+  good:
+    - Yes? Make it quick.
+  detect: review
+- id: B62-tidy-balance
+  rule: >-
+    Not every line is a hook, and none is too tidy or balanced ('The toll is harsh, but it keeps the road safe').
+  bad:
+    - The toll is harsh, but it keeps the road safe.
+  good:
+    - The toll is four gold. It goes to the ferrymen.
+  detect: review
+- id: B63-one-word-address
+  rule: >-
+    No one-word address as a whole sentence in a greeting or bark ('Citizen.', 'Friend.').
+  bad:
+    - Friend. The ferry leaves at dawn.
+  good:
+    - The ferry leaves at dawn, friend.
+  detect: '(?:^|[.!?]\s+)(?:Citizen|Friend|Traveller|Stranger|Outlander|Visitor|Wanderer|Pilgrim|Sera|Muthsera|Master|Mistress)[.!](?:\s|$)'
+  severity: warn
+- id: B64-fact-first
+  rule: >-
+    Fact first, one opinion in a clause, then stop; humour lives in the pose; bulk lore goes in books, never in a greeting or bark.
+  bad:
+    - Ah, the weir, such a sad and storied place, once great, now fallen, as all things fall.
+  good:
+    - The weir is a day south. It floods in spring.
+  detect: review
+- id: B65-morrowind-length
+  rule: >-
+    Lines run to Morrowind length for their kind (greeting about 6 words, topic 20 to 70) and follow Morrowind's structure, never squashed.
+  bad:
+    - Hello. Trade?
+  good:
+    - Greetings. What brings you to the weir?
+  detect: review
+- id: B66-no-gimmicks
+  rule: >-
+    People differ by situation, attitude, knowledge and register, never by traits, speech habits, pet subjects or catchphrases.
+  bad:
+    - Heem always ends with 'by the roots'.
+  good:
+    - Heem is short with outsiders and talks readily of rope.
+  detect: review
+- id: B67-accusers-words
+  rule: >-
+    A speaker never describes their own doings in an accuser's words (a robber does not say 'robbery'), and does not say a closing question that does not follow from the line.
+  bad:
+    - I commit robbery on this road.
+  good:
+    - I take what travellers carry.
+  detect: review
+- id: B68-people-do-not-repeat
+  rule: >-
+    No two people of a place say a line alike or share a sentence word for word; a stock service line is written per person and an idiomatic turn is used by one person only. A lore fact said by two or three is fine.
+  bad:
+    - 'Two ferrymen both say: No gold, no raft. The fare is 25 gold.'
+  good:
+    - 'One says: No gold, no raft. The other says: Twenty-five gold and the raft is yours.'
+  detect: review
+- id: B69-directions-many-shapes
+  rule: >-
+    Directions come in many shapes, never one or two ('a good walk', 'a fair walk'); a distance word is the exception; no one shape overused across a line or a place.
+  bad:
+    - It is a good walk east. The mill is a good walk south.
+  good:
+    - Follow the road to the fork, then keep the water on your left. The mill is past the third post.
+  detect: review
+- id: B70-distinct-phrases
+  rule: >-
+    A distinctive or unusual phrase is not used more often than a player expects; a reader judges it across the whole set, never a script, and a fix is the speaker's own sentence, never another stock phrase.
+  bad:
+    - Three speakers each end on 'the water remembers'.
+  good:
+    - Each speaker ends on a fact of their own.
+  detect: review
+- id: B71-directions-by-landmarks
+  rule: >-
+    Directions are a route by real landmarks in the order the player meets them (bridges, forks, signposts, side of the road), never paces or a position relative to the speaker; a compass word alone only for something close; a way out or street is never a name alone, and says how the player knows it where they stand.
+  bad:
+    - Take the Ushaan road.
+  good:
+    - Take the road that leaves by the north gate, beside the signpost with the red rag.
+  detect: review
+- id: B72-overheard-makes-sense
+  rule: >-
+    An overheard scene makes sense to a listener with very little context, and the flow of the conversation is logical.
+  bad:
+    - Then it is settled. As he said.
+  good:
+    - The raft is late. It is always late. Pole it yourself if you want it faster.
+  detect: review
+- id: B73-but-for-contrast
+  rule: >-
+    Use 'but', never 'and', where the second part contrasts with the first; a 'yet' helps.
+  bad:
+    - The fare is cheap and you cannot pay it.
+  good:
+    - The fare is cheap, but you cannot pay it.
+  detect: review

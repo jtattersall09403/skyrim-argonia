@@ -308,6 +308,8 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 
 1. Read the brief, `voices.md`, the whole of `bans.yaml` (each ban is the machine form of one of the owner's writing
    rules) and the owner's writing rules themselves (`story/design/owner-bar.md`, "People and talk").
+   `bans.yaml` is the enforcement map of those rules: each writing rule of owner-bar's "People and talk" ends with its ban ids,
+   and every new writing rule added there gets its id in `bans.yaml` the same day.
 2. Run the Find agents (section 3) and read their picks.
 3. Before wording a topic, list its intent's Tells as items and lay them out over its responses (at most four, each
    under 150 characters): an item that does not fit goes to the topic the record gives it, or comes back as a fact request. Then write each topic's wordings and the listener variants it needs, modelling

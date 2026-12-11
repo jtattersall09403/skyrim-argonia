@@ -22,10 +22,12 @@ Who does what:
 
 ## Steps
 
-1. **The rules.** Make one rules file for the readers: the "Writing" section of
-   [owner-bar](../../../story/design/owner-bar.md) whole, [style-core](../../../story/design/text/style-core.md)
-   whole, and for dialogue the culture register and `bans.yaml`. Head it with the register of the text (records are
-   reference prose, a UESP page; dialogue is the speaker's) and with any example the owner gave of the fault in hand.
+1. **The rules.** Make one rules file for the readers: the "People and talk" section of
+   [owner-bar](../../../story/design/owner-bar.md) whole (each bullet that states a writing rule ends with the ids
+   of its bans), [style-core](../../../story/design/text/style-core.md) whole, and for dialogue the culture register
+   and the `review` entries of `.claude/skills/dialogue-write/bans.yaml` whole (rule, bad, good), each checked by id:
+   a reader's report row names the id it found. Head it with the register of the text (records are reference prose,
+   a UESP page; dialogue is the speaker's) and with any example the owner gave of the fault in hand.
 2. **The slices.** Give each reader a fixed slice it can read whole (about 50,000 characters), each field or line
    with its key and the linter's hits beside it. Place, region and culture records:
    `python3 -m tools.newworld.prose_lint --dump FILE` lists every prose field by key, and `--all --out FILE` gives

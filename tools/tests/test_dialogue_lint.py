@@ -48,7 +48,7 @@ def test_b01_hits(row):
     assert hits("B01-personification", row)
 
 
-@pytest.mark.parametrize("ban_id", ["B01-personification", "B08-american-english", "B27-names-as-saying", "B42-comma-and"])
+@pytest.mark.parametrize("ban_id", ["B01-personification", "B08-american-english", "B27-names-as-saying", "B42-comma-and", "B43-quote-marks", "B46-numerals", "B48-semicolon", "B56-precision-emphasis", "B58-throat-clearing", "B59-feeling-labelled", "B63-one-word-address"])
 def test_examples_in_bans_yaml(ban_id):
     ban = BANS[ban_id]
     # the subject-act detector needs a determiner before the subject, so bad lines without one are for review
