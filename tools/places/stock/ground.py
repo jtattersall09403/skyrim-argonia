@@ -64,7 +64,7 @@ def uses(place: str | None = None) -> dict[str, set[str]]:
 
 def model_of(key: str) -> tuple[str | None, str]:
     """(the model the menus show, where it comes from)."""
-    if own().get(key, {}).get("model"):
+    if key in own():
         return own()[key]["model"], "ground_models.json"
     b = catalogue().get(key)
     return (b or {}).get("model"), "its record"

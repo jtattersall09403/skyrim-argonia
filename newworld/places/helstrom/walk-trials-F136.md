@@ -54,3 +54,7 @@ Trial cure in the game files (this commit): the places plugin's override of the 
 
 Trial owed after the next update: preview the Argonian Sword in the inventory. If it frames well, bounds are the cause: then give every weapon we use with zero bounds the same override, and make tools/places/stock/ground.py fail a weapon whose bounds are zero. If it is still a speck, the next suspects are in the mesh: the shape's 180 degree turn about Y, and the shape named "BSX".
 | 1 | 2026-12-11 23:19 | live | barter menu at Meshu-Ka, then player inventory, each item held selected 3 s | Argonian Sword (Meshu-Ka's barter 714 value; player's 0C03E3F9) against Steel Sword 00013989 | tgm on, tdetect on, no sneaking | the cure draws the Argonian Sword full size, centred and lit like the Steel Sword | still a small dark speck high right of centre in both menus (barter 17719, 17721 after 3 s; inventory 17740); Steel Sword full size centred and lit (17744); Argonian Light Armor now drawn full in barter (17717) | 17721 |
+
+## Result of the bounds trial (walk 5, 2026-12-11)
+
+The bounds override did not cure the sword: it stayed a speck after the update (trial 1 above, still 17721). The override is taken out of the game files again (commit of the revert), and F136 stays open (a plainly broken look: an item a player buys shows as a speck). Ruled out: the missing inventory marker, the record's object bounds. Next suspects: the shape's 180 degree turn about Y and its name "BSX". The Light Armor's picture shows (17717).

@@ -3,7 +3,6 @@ using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Plugins.Records;
 using Mutagen.Bethesda.Skyrim;
-using Noggog;
 
 
 // The model the inventory, barter and container menus show, and the ground shows when dropped, for an armour we sell,
@@ -29,32 +28,15 @@ public static class GroundModels
             if (hex == null)
                 throw new InvalidOperationException($"ground models: {it.Name} has no copy in the world file (world_formids.json)");
             var fk = new FormKey(world.ModKey, Convert.ToUInt32(hex, 16));
-            var model = it.Value.TryGetProperty("model", out var mv) ? mv.GetString() : null;
-            ObjectBounds? bounds = null;
-            if (it.Value.TryGetProperty("bounds", out var bv))
-            {
-                P3Int16 P(JsonElement a) => new((short)a[0].GetInt32(), (short)a[1].GetInt32(), (short)a[2].GetInt32());
-                bounds = new ObjectBounds { First = P(bv[0]), Second = P(bv[1]) };
-            }
-            if (world.Armors.TryGetValue(fk) is { } arm)
-            {
-                var o = (Armor)arm.DeepCopy();
-                if (model != null)
-                    o.WorldModel = new GenderedItem<ArmorModel?>(new ArmorModel { Model = new Model { File = model } },
-                                                                 new ArmorModel { Model = new Model { File = model } });
-                if (bounds != null) o.ObjectBounds = bounds;
-                mod.Armors.Set(o);
-            }
-            else if (world.Weapons.TryGetValue(fk) is { } wea)
-            {
-                var o = (Weapon)wea.DeepCopy();
-                if (model != null) o.Model = new Model { File = model };
-                if (bounds != null) o.ObjectBounds = bounds;
-                mod.Weapons.Set(o);
-            }
-            else throw new InvalidOperationException($"ground models: the world file holds no armour or weapon {fk} for {it.Name}");
+            var src = world.Armors.TryGetValue(fk)
+                ?? throw new InvalidOperationException($"ground models: the world file holds no armour {fk} for {it.Name}");
+            var model = it.Value.GetProperty("model").GetString()!;
+            var o = (Armor)src.DeepCopy();
+            o.WorldModel = new GenderedItem<ArmorModel?>(new ArmorModel { Model = new Model { File = model } },
+                                                         new ArmorModel { Model = new Model { File = model } });
+            mod.Armors.Set(o);
             n++;
         }
-        Console.WriteLine($"ground models: {n} of the world file's armours given their ground model or bounds");
+        Console.WriteLine($"ground models: {n} of the world file's armours given their maker's ground model");
     }
 }
