@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def _page_ids(data: dict) -> list[str]:
     ids = []
-    for a in data["answers"].values():
+    for a in (a for a in data["answers"].values() if a["store"] != "written"):
         ids += [r["id"] for r in a["rows"]] + ([a["promptRow"]["id"]] if a.get("promptRow") else [])
     for s in data["scenes"].values():
         ids += [r["id"] for r in s["rows"]] + [n["id"] for n in s["notes"]]
@@ -33,6 +33,22 @@ def test_every_store_line_is_on_the_page_once(tmp_path):
     idx = de.write(data, tmp_path / "out", "v")
     files = list((tmp_path / "out/data/dialogue").glob("*.json"))
     assert idx["totals"]["page"] == len(lines) and max(f.stat().st_size for f in files) < 2_500_000
+    # quest lines written for quests with no record: on the page as their own row, not in the store's count
+    from tools.dialogue_review.store import quest_line_codes
+    built = set(quest_line_codes(ROOT))
+    want = 0
+    for f in sorted((ROOT / "story/data/quest_lines").glob("*.json")):
+        if f.stem in built:
+            continue
+        for k, b in json.loads(f.read_text()).items():
+            if not k.startswith("_"):
+                for info in b["infos"]:
+                    want += bool((info.get("prompt") or "").strip()) + sum(bool(t.strip()) for t in info["lines"])
+    written = [a for a in data["answers"].values() if a["store"] == "written"]
+    got = sum(len(a["rows"]) + bool(a.get("promptRow")) for a in written)
+    assert data["totals"]["written"] == got == want
+    assert all(a["cond"].startswith("Written, not yet in the game") for a in written)
+    assert {q["code"] for q in data["quests"] if q["group"] == "written"} == {f.stem.upper() for f in (ROOT / "story/data/quest_lines").glob("*.json") if f.stem not in built}
     # every speaker is in exactly one group of its place
     grouped = [s for p in data["places"] for g in p["groups"] for s in g["speakers"]]
     assert sorted(grouped) == sorted(data["speakers"])

@@ -34,6 +34,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 TRIAL = Path(os.environ.get("ARGONIA_DIALOGUE_TRIAL", Path.home() / ".argonia" / "state" / "dialogue-trial.jsonl"))
+UNPLACED = "written-not-placed"
+ROLE_WORDS = {"patron", "debtor", "steward", "fetcher", "mother", "gatekeeper", "speaker", "killer", "boss", "envoy", "master"}
 GREETS = {"talk.greet-stranger": "Greeting to a stranger", "talk.greet-friend": "Greeting to someone they count a friend"}
 SERVICE_ROLES = {"merchant", "apothecary", "spell-trader", "innkeeper", "smith", "boatman", "trainer"}
 OFFICE = re.compile(r"\b(elder|naheesh|council|assembly|envoy|tree-minder|root-herald|gang-master|speaks for)\b", re.I)
@@ -197,8 +199,8 @@ def build(root: Path = ROOT, trial_path: Path | None = None) -> dict:
             if tail in by_name.get(h, {}):
                 return person_speaker(by_name[h][tail])
         race = pers.get("race") or ""
-        name = ("-" if race == "Argonian" else " ").join(w.capitalize() for w in tail.split("-"))
-        home = re.sub(r"\s*\(.*$", "", pers.get("home") or q.get("settlement") or "")
+        name = ("-" if race in ("", "Argonian") else " ").join(w.capitalize() for w in tail.split("-"))
+        home = re.sub(r"\s*\(.*$", "", pers.get("home") or q.get("settlement") or "") or UNPLACED
         return speaker(nid, name=name, place=home, role="",
                        trade=pers.get("role") or "", sex=pers.get("sex"), race=race, questOnly=True)
 
@@ -289,6 +291,53 @@ def build(root: Path = ROOT, trial_path: Path | None = None) -> dict:
         if q["code"] not in sp["quests"]:
             sp["quests"].append(q["code"])
 
+    # quest lines written for quests that have no record yet: no build reads them; shown as written, not in the game
+    written_ids, unbuilt = set(), []
+    for p in sorted((root / "story/data/quest_lines").glob("*.json")):
+        if p.stem in q_by_code:
+            continue
+        rel, code = p.relative_to(root).as_posix(), p.stem.upper()
+        brief = next(iter(sorted((root / "story/data/dialogue-writer/quest" / p.stem).glob("*-journal.md"))), None)
+        m = re.search(rf"{code}\s+(.+)", brief.read_text(encoding="utf-8").split("\n")[0]) if brief else None
+        qs_ = {"code": code, "title": m.group(1).strip() if m else code, "settlement": "", "anchorPlaces": [],
+               "topics": [], "group": "written", "path": rel}
+        unbuilt.append(qs_)
+        for topic, body in json.loads(p.read_text(encoding="utf-8")).items():
+            if topic.startswith("_") or not isinstance(body, dict):
+                continue
+            for i, info in enumerate(body.get("infos") or []):
+                sid = body.get("speaker") or ""
+                fresh = sid not in speakers
+                sp = quest_speaker(sid, qs_)
+                if fresh and sp.get("questOnly"):
+                    tail = sid.split(".")[-1]
+                    named = {slug(re.sub(r"^# Dialogue brief: ([^(]+).*", r"\1", b.read_text(encoding="utf-8").split("\n")[0]).strip()): b
+                             for b in (root / "story/data/dialogue-writer/quest").glob("*/*.md")}
+                    role = bool(ROLE_WORDS & set(tail.split("-")))
+                    sp["name"] = (sp["name"] if tail in named else
+                                  "The " + tail.replace("-", " ").removesuffix(" camped causeway") if role else
+                                  " ".join(w.capitalize() for w in tail.split("-")))
+                    sp["trade"] = (f"a person of {code}, written before the quest's record, which will give the name"
+                                   if role else f"a person of {code}, written before the quest's record")
+                    if tail in named:
+                        sp["trade"] = f"a person of {code}, written before the quest's record"
+                pr = info.get("prompt")
+                a = answer(aid(rel, topic, i), sp, topic=topic, kind="topic",
+                           prompt=pr or "(no prompt: the speaker says this unasked)",
+                           cond="Written, not yet in the game" + (" · when the attempt falls short" if info.get("variant") == "fail" else ""),
+                           alt=False, store="written", file=rel, quest=code, stages=[], gives=info.get("gives") or [])
+                if isinstance(pr, str) and pr.strip():
+                    rid = f"{rel}#/{topic}/infos[{i}]/prompt"
+                    a["promptRow"] = {"id": rid, "text": pr, "file": rel, "line": lines.find(rel, pr, f'"{topic}"')}
+                    written_ids.add(rid)
+                for j, t in enumerate(info.get("lines") or []):
+                    if isinstance(t, str) and t.strip():
+                        rid = f"{rel}#/{topic}/infos[{i}]/lines[{j}]"
+                        a["rows"].append({"id": rid, "text": t, "file": rel, "line": lines.find(rel, t, f'"{topic}"')})
+                        written_ids.add(rid)
+                if code not in sp["quests"]:
+                    sp["quests"].append(code)
+
     # scenes
     scenes = []
     for place, (rel, d) in scene_docs.items():
@@ -332,6 +381,15 @@ def build(root: Path = ROOT, trial_path: Path | None = None) -> dict:
         if x["store"] == "quest":
             jrows[x["id"]] = x
     quest_out = []
+    for q in unbuilt:
+        meet = defaultdict(list)
+        for a in answers.values():
+            if a.get("quest") == q["code"]:
+                meet[a["speaker"]].append(a["id"])
+        quest_out.append({"code": q["code"], "title": q["title"], "group": "written", "place": "", "file": q["path"],
+                          "steps": [{"stage": "written", "journal": None, "objectives": [],
+                                     "meet": [{"speaker": k, "answers": v} for k, v in meet.items()]}],
+                          "people": list(meet), "scenes": []})
     for q in qs:
         steps = []
         met = set()
@@ -405,10 +463,10 @@ def build(root: Path = ROOT, trial_path: Path | None = None) -> dict:
     place_out = []
     for pl, ids in sorted(places.items(), key=lambda kv: (-len(kv[1]), kv[0])):
         groups = group_place(pl, ids, speakers, persons)
-        place_out.append({"id": pl, "name": place_names.get(pl, pl), "groups": groups,
+        place_out.append({"id": pl, "name": place_names.get(pl, "People of quests written but not yet in the game" if pl == UNPLACED else pl), "groups": groups,
                           "scenes": [s["id"] for s in scenes if s["place"] == pl]})
 
-    totals = {"store": dict(per_store), "storeAll": len(collected), "page": len(seen_ids),
+    totals = {"store": dict(per_store), "storeAll": len(collected), "page": len(seen_ids), "written": len(written_ids),
               "answers": len(answers), "speakers": len(speakers), "scenes": len(scenes),
               "flagged": len(flagged) + sum(1 for x in [*scenes, *st_by.values()] if x.get("flag"))}
     return {"answers": answers, "speakers": speakers, "scenes": {s["id"]: s for s in scenes}, "quests": quest_out,

@@ -918,7 +918,7 @@ function trialHtml(a) {
     <div class="trialgrid"><div class="trialcol"><h4>As it stands</h4>${a.rows.map(r => `<div class="subrow"><div class="blk" style="cursor:default">${esc(r.text)}</div></div>`).join("")}</div>${cols.join("")}</div>`;
 }
 function answerHtml(a, open) {
-  const flag = a.flag ? `<span class="pill rwp">${a.flag === "rewritten" ? "Rewritten" : "Being rewritten"}</span>` : "";
+  const flag = (a.store === "written" ? `<span class="pill" style="color:#a9a59a">Written, not yet in the game</span>` : "") + (a.flag ? `<span class="pill rwp">${a.flag === "rewritten" ? "Rewritten" : "Being rewritten"}</span>` : "");
   const qs = a.quest ? `<a class="chip" href="#dl-q-${a.quest.toLowerCase()}" style="background:#26272c;color:#efece4">${esc(a.quest)}</a>` : "";
   const body = a.alt
     ? a.rows.map((r, i) => (i ? `<div class="alt-or">or</div>` : "") + rowHtml(a.id, r, i)).join("")
@@ -935,7 +935,7 @@ function rwBar(always) {
     <button class="btn" type="button" data-rw="-1">Previous</button><button class="btn" type="button" data-rw="1">Next</button><a class="btn" href="#dl-rw" style="text-decoration:none;color:inherit">List them</a></div></div>`;
 }
 function dlTotals() { const t = DLX.totals, s = t.store;
-  return `This page holds all ${nf(t.page)} lines the game files are made from, the same number the dialogue stores hold (${nf(t.storeAll)}): ${nf(s.talk || 0)} lines of everyday talk, ${nf(s.quest_lines || 0)} of quest talk with the player's prompts, ${nf(s.scene || 0)} from overheard scenes and their outcomes, and ${nf(s.quest || 0)} journal entries and objectives. They make ${nf(t.answers)} answers from ${nf(t.speakers)} speakers and ${nf(t.scenes)} scenes.`; }
+  return `This page holds all ${nf(t.page)} lines the game files are made from, the same number the dialogue stores hold (${nf(t.storeAll)}): ${nf(s.talk || 0)} lines of everyday talk, ${nf(s.quest_lines || 0)} of quest talk with the player's prompts, ${nf(s.scene || 0)} from overheard scenes and their outcomes, and ${nf(s.quest || 0)} journal entries and objectives. ${t.written ? ` Beside them are ${nf(t.written)} lines written for quests that are not yet in the game, marked as such where they appear.` : ""} They make ${nf(t.answers)} answers from ${nf(t.speakers)} speakers and ${nf(t.scenes)} scenes.`; }
 async function viewDl(h) {
   await dlIndex(); setNav("dl");
   const [path, sub] = h.split("/");
@@ -961,7 +961,7 @@ function dlHome() {
     ${DF.mode === "place" ? `<div class="grid">${DLX.places.map(p => { const n = p.groups.reduce((k, g) => k + g.speakers.length, 0);
       return `<a class="card" href="#dl-pl-${esc(p.id)}"><span class="eyebrow">${n} speakers · ${p.scenes.length} overheard scenes</span><b>${esc(p.name)}</b><p>${esc(p.groups.map(g => g.title).slice(0, 4).join(", "))}</p></a>`; }).join("")}</div>`
     : `<section class="wrap" style="gap:8px"><h2>The main quest, in order</h2><div class="list">${main.map(q => `<a class="li" href="#dl-q-${q.code.toLowerCase()}"><span class="id">${q.code}</span><span class="t">${esc(q.title)}<span class="sub">${q.people.length ? `${new Set(q.people).size} people to talk to, at ${esc(placeName(q.place))}` : "Journal entries only so far"}</span></span></a>`).join("")}</div></section>
-      ${other.length ? `<section class="wrap" style="gap:8px"><h2>Other quests</h2><div class="list">${other.map(q => `<a class="li" href="#dl-q-${q.code.toLowerCase()}"><span class="id">${q.code}</span><span class="t">${esc(q.title)}</span></a>`).join("")}</div></section>` : ""}`}
+      ${other.length ? `<section class="wrap" style="gap:8px"><h2>Other quests</h2><div class="list">${other.map(q => `<a class="li" href="#dl-q-${q.code.toLowerCase()}"><span class="id">${q.code}</span><span class="t">${esc(q.title)}<span class="sub">${q.group === "written" ? `Written, not yet in the game: ${new Set(q.people).size} people` : `${new Set(q.people).size} people to talk to`}</span></span></a>`).join("")}</div></section>` : ""}`}
     ${rwBar(true)}`;
 }
 function fillDlSearch() {
@@ -1034,12 +1034,12 @@ async function dlQuestView(code, at) {
   const d = await dlQuest(code), q = d.quest; CUR = {item: `dl-q-${code}`, label: `Dialogue: ${q.code} ${q.title}`};
   const all = DLX.quests, i = all.indexOf(q0);
   const step = st => { const key = `journal:${q.code}:${st.stage}`, j = st.journal;
-    return `<section class="wrap jr" style="gap:8px" id="st-${st.stage}"><span class="stg">STAGE ${esc(st.stage)}</span>
+    return `<section class="wrap jr" style="gap:8px" id="st-${st.stage}"><span class="stg">${st.stage === "written" ? "WRITTEN, NOT YET IN THE GAME: THIS QUEST HAS NO STAGES YET, SO ITS PEOPLE ARE LISTED IN THE ORDER THE LINES WERE WRITTEN" : `STAGE ${esc(st.stage)}`}</span>
       ${j ? `<div class="subrow" style="align-items:flex-start"><div class="blk" data-dl="${esc(key)}" data-row="1" data-block="${esc(j.id)}" data-item="${esc(key)}" data-field="Journal">${esc(j.text)}</div>${thumbs(key, 1, "the journal entry")}</div>` : ""}
       ${st.objectives.map(o => `<div class="obj"><b>Objective:</b> ${esc(o.text)}</div>`).join("")}
       ${st.trial ? `<div class="dlmenu" style="padding:12px">${trialHtml({rows: [j], trial: st.trial})}</div>` : ""}
       ${st.meet.map(m => { const sp = SP(m.speaker); return `<div class="dlmenu"><h3><a href="#dl-p-${esc(m.speaker)}" style="color:#ffd98a">${esc(sp.name)}</a>${sp.trade ? ` · ${esc(sp.trade)}` : ""}</h3>${m.answers.map(a => answerHtml(DA[a], false)).join("")}</div>`; }).join("")}</section>`; };
-  return `<div class="read"><p class="eyebrow"><a href="#dl">Dialogue</a> · ${esc(q.code)} · ${esc(placeName(q.place))}</p><h1>${esc(q.title)}</h1>
+  return `<div class="read"><p class="eyebrow"><a href="#dl">Dialogue</a> · ${esc(q.code)}${q.place ? ` · ${esc(placeName(q.place))}` : ""}</p><h1>${esc(q.title)}</h1>
     <p class="lede">The quest stage by stage: the journal entry and objectives the player reads, then the people met at that stage with the topics this quest gives them, in the order the stages reach them.</p></div>
     <div class="tools">${i > 0 ? `<a class="chip" href="#dl-q-${all[i - 1].code.toLowerCase()}">← ${all[i - 1].code}</a>` : ""}${i < all.length - 1 ? `<a class="chip" href="#dl-q-${all[i + 1].code.toLowerCase()}">${all[i + 1].code} →</a>` : ""}<a class="chip" href="#q-${hashId(q.code)}">Read the quest's story</a></div>
     ${q.steps.map(step).join("")}

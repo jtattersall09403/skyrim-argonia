@@ -17,7 +17,9 @@ table row, a line of dialogue or a whole quest, writes a note, and submits his n
 place, one per quest) from what `tools/dialogue_review/store.py` collects: talk, quest lines with their prompts,
 scenes with their outcomes, journal entries and objectives. The rows of one topic under one condition are one answer;
 a greeting's rows are alternatives. The build stops unless every store line is on the page exactly once, and the page
-states the totals. People are grouped in a place by the people source's `person_role_id`, services, trade and
+states the totals. Quest lines written for a quest that has no record yet (`story/data/quest_lines/<code>.json` with no
+`newworld/story/quests` record, so no build reads them) are shown too, under their quest and their speakers, marked
+"Written, not yet in the game" and counted as their own row of the totals. People are grouped in a place by the people source's `person_role_id`, services, trade and
 household. A new kind of dialogue store is a change to `store.py`, then to this generator and its test
 (`tools/tests/test_newworld_dialogue_explorer.py`).
 
