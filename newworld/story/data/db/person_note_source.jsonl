@@ -134,6 +134,7 @@
 {"person_id":"helstrom.FSF6529VRX65YHFS9SDR8JD794","aspect_id":"backstory","source_id":"cite-story-design-quests-35-cast-md"}
 {"person_id":"helstrom.FSF6529VRX65YHFS9SDR8JD794","aspect_id":"news","source_id":"cite-place-note-helstrom-conflict"}
 {"person_id":"helstrom.FSF6529VRX65YHFS9SDR8JD794","aspect_id":"relationships","source_id":"cite-place-note-helstrom-people"}
+{"person_id":"helstrom.FSF6529VRX65YHFS9SDR8JD794","aspect_id":"relationships","source_id":"cite-story-lore-topics-labour-and-bondage-md-253-262"}
 {"person_id":"helstrom.GB97J7STHRZRTTP72ZHG4RN4BE","aspect_id":"backstory","source_id":"cite-place-note-helstrom-faith"}
 {"person_id":"helstrom.GB97J7STHRZRTTP72ZHG4RN4BE","aspect_id":"backstory","source_id":"cite-place-note-helstrom-people"}
 {"person_id":"helstrom.GSD19Y7FZNH25ASYFXRF61NYYT","aspect_id":"backstory","source_id":"cite-story-lore-topics-material-culture-md"}
@@ -331,6 +332,8 @@
 {"person_id":"outpost-m13-m65.6X2SHYV8JPR1EESYEFZWJCCS18","aspect_id":"backstory","source_id":"cite-newworld-story-quests-main-mn01-yaml"}
 {"person_id":"outpost-m13-m65.6X2SHYV8JPR1EESYEFZWJCCS18","aspect_id":"backstory","source_id":"cite-place-note-outpost-m13-m65-hooks"}
 {"person_id":"outpost-m13-m65.6X2SHYV8JPR1EESYEFZWJCCS18","aspect_id":"backstory","source_id":"cite-place-note-outpost-m13-m65-people"}
+{"person_id":"outpost-m13-m65.6X2SHYV8JPR1EESYEFZWJCCS18","aspect_id":"backstory","source_id":"cite-story-lore-extrapolation-argonia-4e201-state-md-207"}
+{"person_id":"outpost-m13-m65.6X2SHYV8JPR1EESYEFZWJCCS18","aspect_id":"backstory","source_id":"cite-story-lore-topics-labour-and-bondage-md-253-282"}
 {"person_id":"outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q","aspect_id":"backstory","source_id":"cite-place-note-outpost-m13-m65-people"}
 {"person_id":"outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q","aspect_id":"backstory","source_id":"cite-place-note-outpost-m13-m65-present"}
 {"person_id":"outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q","aspect_id":"news","source_id":"cite-place-note-outpost-m13-m65-conflict"}
