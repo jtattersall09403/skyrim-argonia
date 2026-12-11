@@ -404,3 +404,4 @@
 {"item": "ask:dialogue-every-line-reviewed", "state": "start", "by": "dialogue agent", "evidence": "dialogue agent", "at": "2026-12-11T12:50:35Z"}
 {"item": "ask:walk-film-narration", "state": "start", "by": "lane-proc-film3", "lane": "lane-proc-film3", "evidence": "named in a commit of lane-proc-film3", "at": "2026-12-11T12:51:02Z"}
 {"item": "ask:market-cave-light-and-wares", "state": "start", "by": "Helstrom's agent", "evidence": "Helstrom's agent", "at": "2026-12-11T12:50:51Z"}
+{"item": "ask:spike-ox-renamed", "state": "start", "by": "quest agent", "evidence": "quest agent", "at": "2026-12-11T12:52:29Z"}
