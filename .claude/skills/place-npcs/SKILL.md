@@ -254,8 +254,11 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
      Ignored By Sandbox where it must stay);
    - where the shop has a counter, a counter lean marker of their own behind it, with nothing in their face: the draft
      check fails a keeper's marker with a solid within a body's length in front of it at chest height; which way
-     they otherwise face is no fault, since people turn to whoever speaks to them; where there is no counter, a plain
-     spot (it may carry a hand-set `facing`, degrees, 0 north), never a lean marker leaning on nothing;
+     they otherwise face is no fault, since people turn to whoever speaks to them. The counter stands within a body's
+     length in front of the lean marker at waist height, so a buyer talks from across it (Skyrim's lean spots stand
+     21 to 24 from a counter 63 deep: about 105 to the buyer); the draft check fails a lean marker with no counter
+     there, which leans the keeper over nothing into a buyer's face. Where there is no counter, a plain spot (it may
+     carry a hand-set `facing`, degrees, 0 north);
    - an operator's ride lands at the place's arrival ref, an XMarkerHeading `<place>.ARRIVAL<MODE>` a few steps from
      the operator's spot, facing the way a rider walks on into the place.
 5. **The record.**

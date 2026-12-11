@@ -24,6 +24,10 @@ A spot is chosen on open floor:
   answers yes), with nothing of a piece within a body of them: never inside a crate, a table, a bench or a wall
   however low, and a body's width (50) and a step from every other person's spot, so two people who stand together
   stand side by side, never in one another;
+- a quest person the player talks to is talked to from a body's width away at least, as Skyrim's are (across a counter
+  about 105 units from the keeper's lean spot, 90 at the least; at a market stall 155 to 190; no game setting fixes
+  the talk camera's distance): no counter lean marker without its counter, and no crate, rail or wall that walks the
+  player up into them;
 - a quest thing rests on the surface it names (a crate's top, a shelf, the floor) within that surface's footprint.
 
 Judge each spot as a player who comes by the way the quest sends him: he sees the thing from there at eye height,

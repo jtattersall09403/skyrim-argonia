@@ -108,13 +108,17 @@ def faults(spaces: dict[str, list[dict]], bases: dict, folk: list[dict]) -> list
 
 FACE = 40.0       # a body's length: what stands nearer than this in front of a keeper's marker is a wall in their face
 EYE = 100.0       # the height over the marker the look is taken at (a body's chest)
+WAIST = 50.0      # a counter's height band: a counter lean marker leans on a counter this high in front of it, within
+                  # FACE (Skyrim's lean spots stand 21 to 24 from their counter's near edge, the counter 63 deep, so a
+                  # buyer talks from about 105 away; one leaning on nothing leans into a buyer's face, F115)
 
 
 def facing_faults(spaces: dict[str, list[dict]], bases: dict, folk: list[dict]) -> list[str]:
     """A service-giver's post that is a marker of ours (a counter or idle marker their work stop names) looks out over
     the room a buyer comes in from: nothing solid within FACE in front of it at chest height, read along the marker's
     facing against the real triangles of what stands in the room (a seller nose to a wall or a post, back to the
-    buyer, is the fault). A post that is a point or a wide sandbox has no facing and is not read."""
+    buyer, is the fault); a counter lean marker has its counter within FACE in front at waist height. A post that is
+    a point or a wide sandbox has no facing and is not read."""
     import numpy as np
 
     from tools.places.signhang import _mesh, _ray_mesh
@@ -131,7 +135,10 @@ def facing_faults(spaces: dict[str, list[dict]], bases: dict, folk: list[dict]) 
                     continue
                 h = (m.get("rot") or [0, 0, 0])[2]
                 o = np.array([m["pos"][0], m["pos"][1], m["pos"][2] + EYE])
+                w = np.array([m["pos"][0], m["pos"][1], m["pos"][2] + WAIST])
                 d = np.array([math.sin(h), math.cos(h), 0.0])
+                leans = "lean" in ((bases.get(m.get("base")) or {}).get("edid") or "").lower()
+                counter = False
                 for r in rows:
                     if r is m or not r.get("pos") or r.get("removed") or math.dist(r["pos"][:2], m["pos"][:2]) > 3000:
                         continue
@@ -144,5 +151,12 @@ def facing_faults(spaces: dict[str, list[dict]], bases: dict, folk: list[dict]) 
                     if t is not None and t <= FACE:
                         out.append(f"keeper {p.get('name') or p['id']}: their post {ref} in {space} faces {r['id']} "
                                    f"{t:.0f} units in front, at chest height: turn or move the marker to face the room")
+                        counter = True
                         break
+                    t = _ray_mesh(w, d, W) if leans and not counter else None
+                    counter = counter or (t is not None and t <= FACE)
+                if leans and not counter:
+                    out.append(f"keeper {p.get('name') or p['id']}: their counter lean marker {ref} in {space} has no "
+                               f"counter within {FACE:.0f} in front of it at waist height: it leans them over nothing "
+                               f"into a buyer's face; a plain spot where there is no counter")
     return out

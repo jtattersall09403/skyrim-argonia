@@ -50,4 +50,8 @@ def test_a_keepers_marker_facing_a_wall_fails(monkeypatch):
     wallrow = {"id": "p.WALL", "base": "wall", "kind": "static", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0], "scale": 1.0}
     assert "faces p.WALL" in stalls.facing_faults({"R": [into, wallrow]}, bases, [seller])[0]
     out = dict(into, rot=[0, 0, -1.5708])                                                            # facing the room
-    assert stalls.facing_faults({"R": [out, wallrow]}, bases, [seller]) == []
+    # with no counter before it, a counter lean marker leans the keeper over nothing into a buyer's face (F115)
+    assert "no counter within 40" in stalls.facing_faults({"R": [out, wallrow]}, bases, [seller])[0]
+    counter = {"id": "p.COUNTER", "base": "wall", "kind": "static", "pos": [-55.0, 0.0, -230.0], "rot": [0, 0, 0],
+               "scale": 1.0}                                         # the wall's top 70 high, 25 in front of the marker
+    assert stalls.facing_faults({"R": [out, wallrow, counter]}, bases, [seller]) == []
