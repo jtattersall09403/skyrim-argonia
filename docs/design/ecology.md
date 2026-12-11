@@ -343,7 +343,9 @@ stood in grass taller than themselves, so a walker passed them unseen.
   291-unit mesh, kept; the swamp rat 29; the green hist frog 12; the kingfisher 14; the otter 32), else the record's
   bounds top times its scale (the young spike-ox 78, the frog-toad 20). A kind taller than the grass where it stands
   needs no move.
-- **The grass at a sample** is the median blade the engine grows on its painted ground: each painted material's
+- **The grass at a sample** is the median blade the engine grows on its painted ground (not its tall blades: by them
+  1,632 of 5,344 calm walkers stand hidden, and moving them empties the grass country round the places onto bald
+  patches; an animal part-hidden in tall-grass country is as Skyrim's deer are): each painted material's
   grasses, weighted by opacity and density, each blade between its mesh's top and that times one plus its height
   range (`newworld/sources/ecology/grass_heights.json`, measured from the meshes; `tools/newworld/ecology/grass.py`).
   Marsh ground grows a median of 70 to 150 units.
