@@ -167,3 +167,25 @@ def test_the_pass_that_finds_a_red_green_closes_it_from_its_cures_own_lines(repo
 def test_a_ledger_only_commit_carries_the_ready_mark():
     s = (Path(__file__).resolve().parents[1] / "ready_build.sh").read_text()
     assert "its mark carried forward" in s and "docs/(red-lessons|work-status" in s
+
+
+def test_a_cure_that_landed_before_its_lines_gets_its_row_by_the_tool(repo):
+    """2026-12-11: six of the owner's items could not be confirmed: their cures landed before cures were written
+    down. The row is made by the tool, only for a cure on main with a guard naming its test and a skill that exists."""
+    (repo / "docs").mkdir(exist_ok=True)
+    (repo / "docs/red-lessons.jsonl").write_text("")
+    (repo / "tools/tests").mkdir(parents=True)
+    (repo / "tools/tests/test_x.py").write_text("")
+    (repo / ".claude/skills/s").mkdir(parents=True)
+    (repo / ".claude/skills/s/SKILL.md").write_text("x")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-qm", "cure")
+    sha = git(repo, "rev-parse", "HEAD")
+    git(repo, "update-ref", "refs/remotes/origin/main", sha)
+    with pytest.raises(SystemExit, match="names the test"):
+        R.cure_after("item:118.22", sha, "the door check", ".claude/skills/s/SKILL.md", cwd=repo)
+    with pytest.raises(SystemExit, match="no file"):
+        R.cure_after("item:118.22", sha, "x (tools/tests/test_x.py)", ".claude/skills/gone/SKILL.md", cwd=repo)
+    assert R.cure_after("item:118.22", sha, "x (tools/tests/test_x.py)", ".claude/skills/s/SKILL.md (abc)", cwd=repo) == 0
+    rows = R.load()
+    assert rows[-1]["card"] == "item:118.22" and rows[-1]["kind"] == "cure" and rows[-1]["after_the_fact"]

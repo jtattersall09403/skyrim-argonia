@@ -289,6 +289,11 @@ def main(argv=None) -> int:
     p = sub.add_parser("accept", help="the lead's word on a cure row's `none` (the tick's repeats duty)")
     p.add_argument("what")
     p.add_argument("--why", required=True)
+    p = sub.add_parser("cure", help="a cure that landed before cures were written down: its row, after the fact")
+    p.add_argument("card")
+    p.add_argument("--cure", required=True, help="the commit that cured it, on origin/main")
+    p.add_argument("--guard", required=True, help="what in a tool now stops or catches a repeat, naming its test file")
+    p.add_argument("--skill", required=True, help="the skill file that holds the recipe, and the commit that wrote it")
     p = sub.add_parser("branch")
     p.add_argument("base")
     a = ap.parse_args(argv)
@@ -328,7 +333,38 @@ def main(argv=None) -> int:
         save(rows)
         print(f"{r['id']}: accepted ({a.why.strip()})")
         return 0
+    if a.cmd == "cure":
+        return cure_after(a.card, a.cure, a.guard, a.skill)
     return branch(a.base)
+
+
+def cure_after(card: str, sha: str, guard: str, skill: str, cwd: Path | None = None) -> int:
+    """A cure row for a card cured before the cure's lines were written: the same row the landing writes from a
+    commit's `Cures:` lines, made only when the cure is on origin/main, its guard names a test file that exists and
+    its skill file exists (an item is told fixed only on its cure's row: tooling/owner_inbox.py --confirm)."""
+    cwd = cwd or Path.cwd()
+    git = lambda *x: subprocess.run(["git", "-C", str(cwd), *x], capture_output=True, text=True)
+    if git("merge-base", "--is-ancestor", sha, "origin/main").returncode:
+        raise SystemExit(f"red_lesson: {sha} is not on origin/main")
+    tests = re.findall(r"[\w./-]*tests?/test_[\w]+\.py", guard)
+    if not tests or not all((cwd / t).exists() for t in tests):
+        raise SystemExit("red_lesson: the guard names the test that proves it, by its file (tools/tests/test_x.py), "
+                         "and that file exists")
+    sk = skill.split()[0].rstrip(":,")
+    if not (cwd / sk).exists():
+        raise SystemExit(f"red_lesson: {sk} is no file: name the skill that holds the recipe")
+    rows = load()
+    full = git("rev-parse", "--short=9", sha).stdout.strip() or sha[:9]
+    key = f"cure: {card} {full}"
+    if any(r.get("key") == key for r in rows):
+        print(f"{rid(key)}: there already")
+        return 0
+    rows.append({"id": f"cure-{card}-{full}", "kind": "cure", "state": "cure", "key": key, "card": card, "cure": full,
+                 "guard": guard.strip(), "skill": skill.strip(), "after_the_fact": True,
+                 "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+    save(rows)
+    print(f"cure-{card}-{full}: written")
+    return 0
 
 
 if __name__ == "__main__":
