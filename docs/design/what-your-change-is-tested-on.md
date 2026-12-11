@@ -255,6 +255,7 @@ Each became a sentence above the same day.
 | 2026-12-11 | **the world map** (143): every place given a marker type, so the map check failed on markers the fixed world file never held | The world map's markers | yes, `bash tooling/map_check.sh <main tree>`; such markers are now listed as owed, not failed |
 | 2026-12-11 | **test_proof_lay** (1): the pinned list of the plugins the play machine lays, after the marker plugin joined it | The play machine's load order | yes, the stack.ps1 tests (5 s) |
 
+- A unit test finishes in a second or two on its own: it reaches no machine, never sleeps, and writes no real large file (a file whose size is read is made sparse with `truncate`, in `tmp_path`); before landing, run the change's tests whole and see their pass line, because a lane check that cuts a test run off is red.
 - A unit test reads nothing of what the machine is doing now: the tooling tests run with `ARGONIA_STATE` set to an empty folder of the run's (`tooling/tests/conftest.py`), and a test that needs a state file writes it there itself.
 - The tests beside a changed module are its own (named for it and importing it) and its package's own test (`test_<parent>_<package>.py`) when that test imports it or a module of the package that calls it; the shared test after the landing runs every unit test the changes reach, uncapped, and a red there is a row of its table.
 
