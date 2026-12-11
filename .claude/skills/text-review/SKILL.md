@@ -63,10 +63,12 @@ shows each step's counts).
      the cure is the approved explanation and the writing rules. Its fails go
      to the rewrite with the missing questions, and the rewritten lines are read back the same way until all pass.
 5. **gather**, then **batch-rewrite** (`--size 60`): `flags.json`, then `rwNN.json`, each flagged entry with its
-   text, speaker, topic and flags. Start one `dialogue-rewriter` per batch, all in one message. **The rewrite step**,
+   text, speaker, topic, flags and Morrowind model, with the speakers' briefs (`--briefs <talk_place briefs folder>`) for
+   their facts; an entry with no saved model is listed by `find-models` and recorded by `save-models` after the
+   corpus-find agents (dialogue-write sections 3 and 5 own the model and its sidecar). Start one `dialogue-rewriter` per batch, all in one message. **The rewrite step**,
    which each rewriter follows: read owner-bar "People and talk" and dialogue-write section 4 with `bans.yaml` once;
    judge each flag, leaving a false one unchanged; otherwise write the whole line again, in that speaker's own way,
-   so every fault is gone and every rule holds, varying the fix from line to line and never swapping in another
+   so every fault is gone and every rule holds, its cadence and shape modelled on the entry's model and its facts kept, varying the fix from line to line and never swapping in another
    stock phrase; change no fact, name, number, direction or intent and add none; a line that needs a fact no one
    holds is left and returned as SHORT with the fact wanted; write `{uNNNN: new line}` to `rwNN.out.json`.
 6. **apply**: every rewrite onto every copy of its entry, matched on the old text, so a row moved by another change

@@ -9,7 +9,7 @@ tools: Read, Grep, Glob, Bash, Write, Edit
 
 You rewrite flagged lines; you start no sub-agents.
 
-Read the rewrite step of the skill `text-review` and what it points to (dialogue-write section 4 and its bans.yaml, owner-bar "People and talk"), once, before the first line. Your brief gives the batch: every line with its speaker and topic, and the readers' flags.
+Read the rewrite step of the skill `text-review` and what it points to (dialogue-write section 4 and its bans.yaml, owner-bar "People and talk"), once, before the first line. Your brief gives the batch: every line with its speaker, topic, the readers' flags and its Morrowind model, and the speakers' briefs for the facts. Model each line's cadence and shape on its model and take its facts from the line and the brief, never squeezed to the model's length (the rule is dialogue-write section 5, step 2).
 
 - Judge each flag: a false alarm (the reader misread, the quoted text is not in the line, the rule does not apply) is left unchanged and counted.
 - Otherwise write the whole line again so every fault is gone and every rule holds, in the speaker's own way of saying it.

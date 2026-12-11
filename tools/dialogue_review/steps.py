@@ -7,13 +7,15 @@ import subprocess
 import sys
 from pathlib import Path
 
-from tools.dialogue_review import store
+from tools.dialogue_review import models, store
 
 TEMPLATE_READ = "uNNNN | ban id | why (one short phrase)"
 HEAD_READ = ("Read every entry below as an editor against the writing rules. Report each fault, every one, no cap, "
              "one row each, copying this template exactly: " + TEMPLATE_READ + ". An entry with no fault gets no row.\n\n")
-HEAD_RW = ("Rewrite each entry whole so every flag is resolved together, keeping its facts. Return one JSON object "
-           "{\"uNNNN\": \"new text\"}, one key per entry below.\n\n")
+HEAD_RW = ("Rewrite each entry whole so every flag is resolved together, keeping its facts. Each entry carries its "
+           "Morrowind `model` (the closest Morrowind line) and the speaker's brief is under `briefs`: model cadence "
+           "and shape on the model, take every fact from the entry and the brief, never squeeze to the model's length. "
+           "Return one JSON object {\"uNNNN\": \"new text\"}, one key per entry below.\n\n")
 
 
 def _w(run: Path, name: str, obj) -> Path:
@@ -101,17 +103,68 @@ def gather(run, force=False):
           f"-> {run/'flags.json'}")
 
 
-def batch_rewrite(run, size):
+def _model_of(e, root):
+    """The reference saved for an entry, found through any of its copies."""
+    for cid in e["copies"]:
+        r = models.find(root, cid, e["text"])
+        if r:
+            return r
+    return None
+
+
+def _items(run):
     flags = _r(run, "flags.json")
-    items = [dict(e, flags=flags[e["key"]]) for e in _r(run, "folded.json") if e["key"] in flags]
+    return [dict(e, flags=flags[e["key"]]) for e in _r(run, "folded.json") if e["key"] in flags]
+
+
+def find_models(run, root, size=40):
+    """Entries with no saved model: lists for corpus-find agents (speaker, topic, text), no corpus text."""
+    miss = [e for e in _items(run) if _model_of(e, root) is None]
+    for k, b in enumerate(_batches(miss, size), 1):
+        _w(run, f"models{k:02d}.json", {"instructions": "Find each entry's closest Morrowind line with corpus-find; "
+                                        "write `{uNNNN: [corpus file, corpus line id]}` to the matching .out.json.",
+                                        "entries": [{"id": e["key"], "speaker": e["speaker"], "topic": e["topic"],
+                                                    "text": e["text"]} for e in b]})
+    print(f"find-models: {len(miss)} entries without a saved model, {len(_batches(miss, size))} lists in {run}")
+
+
+def save_models(run, root):
+    """Record each pick of the corpus-find agents as a reference in the sidecar of every copy: file and id only."""
+    folded = {e["key"]: e for e in _r(run, "folded.json")}
+    n = bad = 0
+    for p in sorted(run.glob("models*.out.json")):
+        for k, (corpus, mid) in json.loads(p.read_text(encoding="utf-8")).items():
+            u = norm_id(k)
+            ref = {"corpus": corpus, "model": mid}
+            if u not in folded or models.corpus_text(ref) is None:
+                bad += 1
+                continue
+            for cid in folded[u]["copies"]:
+                models.save(root, cid, folded[u]["text"], corpus, mid)
+                n += 1
+    print(f"save-models: {n} references saved, {bad} picks refused (unknown id or not in the corpus)")
+
+
+def batch_rewrite(run, size, root=None, briefs=None):
+    """Each entry carries its Morrowind model (looked up from $ARGONIA_PRIVATE by the saved reference, written only
+    here in the run folder) and the batch carries the speaker briefs (the files `talk_place briefs` writes, one per
+    speaker, for the talk stores); an entry with no saved model has `model` null and is listed by find-models."""
+    root = root or store.TREE_DEFAULT
+    items = _items(run)
     made = 0
     for k, b in enumerate(_batches(items, size), 1):
         p = run / f"rw{k:02d}.json"
         if p.exists():
             continue
-        _w(run, p.name, {"instructions": HEAD_RW,
-                         "entries": [{"id": e["key"], "text": e["text"], "speaker": e["speaker"], "topic": e["topic"],
-                                      "flags": e["flags"]} for e in b],
+        entries, bf = [], {}
+        for e in b:
+            ref = _model_of(e, root)
+            entries.append({"id": e["key"], "text": e["text"], "speaker": e["speaker"], "topic": e["topic"],
+                            "flags": e["flags"], "model": models.corpus_text(ref) if ref else None})
+            bp = Path(briefs) / f"{e['speaker']}.md" if briefs else None
+            if bp and bp.exists():
+                bf[e["speaker"]] = bp.read_text(encoding="utf-8")
+        _w(run, p.name, {"instructions": HEAD_RW, "briefs": bf, "entries": entries,
                          "output_template": {e["key"]: "new text" for e in b}})
         made += 1
     print(f"batch-rewrite: size {size}, {len(items)} flagged, {len(list(run.glob('rw[0-9]*.json')))} batches "
