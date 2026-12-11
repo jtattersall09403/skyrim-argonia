@@ -37,3 +37,17 @@ def test_a_keeper_keeps_the_stall_all_its_hours():
                                   {"start": 11, "hours": 7, "kind": "work", "at": at}])
     bad = stalls.faults({"exterior": [STALL, goods, sign]}, BASES, [split])
     assert len(bad) == 1 and "leaves it at 10:00" in bad[0]
+
+
+def test_a_keepers_marker_facing_a_wall_fails(monkeypatch):
+    import numpy as np
+    wall = np.array([[[30, -100, 0], [30, 100, 0], [30, 100, 300]], [[30, -100, 0], [30, 100, 300], [30, -100, 300]]], float)
+    monkeypatch.setattr("tools.places.look.outline.model_tris", lambda m, wood=False: wall if m == "wall.nif" else None)
+    bases = {"marker": {"edid": "CounterLeanMarker", "type": "FURN"}, "wall": {"edid": "Wall", "model": "wall.nif", "type": "STAT"}}
+    seller = {"id": "p.S", "name": "Seller", "services": [{"kind": "trader-general"}],
+              "routine": [{"start": 8, "hours": 12, "kind": "work", "at": {"space": "R", "ref": "p.KEEP"}}]}
+    into = {"id": "p.KEEP", "base": "marker", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 1.5708]}      # facing +x, the wall
+    wallrow = {"id": "p.WALL", "base": "wall", "kind": "static", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0], "scale": 1.0}
+    assert "faces p.WALL" in stalls.facing_faults({"R": [into, wallrow]}, bases, [seller])[0]
+    out = dict(into, rot=[0, 0, -1.5708])                                                            # facing the room
+    assert stalls.facing_faults({"R": [out, wallrow]}, bases, [seller]) == []

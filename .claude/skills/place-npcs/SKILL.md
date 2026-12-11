@@ -268,7 +268,9 @@ hand.
   faction with every seller in it, as Skyrim's shared halls are (the Ragged Flagon, the Bee and Barb), never by one
   seller: each seller owns only the goods of their own stall.
 - **The keeper's day.** One work package from the trade's opening hour for all its hours (8 to 20 for most), its
-  place a marker, the counter or the station the trade works at (an enchanter, a lab, a forge) with a small radius,
+  place a marker, the counter or the station the trade works at (an enchanter, a lab, a forge) with a small radius
+  (a counter lean marker of their own behind the counter, facing the room a buyer comes in from: the draft check
+  fails a keeper's marker with a solid within a body's length in front of it at chest height),
   on the floor a buyer walks to from the door, the station with it (`python -m tools.places reach <place> --from
   <door> --to <spot>`: no squeeze; a carried cave's rock is read by reach, never by eye), Unlock On Arrival set (and Unlock doors at
   package start, as the Markarth general store's). The keeper may sleep in the shop (Belethor) or come in from home

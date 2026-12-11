@@ -104,3 +104,45 @@ def faults(spaces: dict[str, list[dict]], bases: dict, folk: list[dict]) -> list
                 out.append(f"stall {st['id']}: kept by {', '.join(who)} with no trade sign within {SIGN:.0f}: hang the "
                            f"trade's mark from the palette by it (place-signs)")
     return out
+
+
+FACE = 40.0       # a body's length: what stands nearer than this in front of a keeper's marker is a wall in their face
+EYE = 100.0       # the height over the marker the look is taken at (a body's chest)
+
+
+def facing_faults(spaces: dict[str, list[dict]], bases: dict, folk: list[dict]) -> list[str]:
+    """A service-giver's post that is a marker of ours (a counter or idle marker their work stop names) looks out over
+    the room a buyer comes in from: nothing solid within FACE in front of it at chest height, read along the marker's
+    facing against the real triangles of what stands in the room (a seller nose to a wall or a post, back to the
+    buyer, is the fault). A post that is a point or a wide sandbox has no facing and is not read."""
+    import numpy as np
+
+    from tools.places.signhang import _mesh, _ray_mesh
+    out = []
+    for p in folk:
+        if not p.get("services"):
+            continue
+        refs = {(s.get("at") or {}).get("ref") for s in p.get("routine") or [] if s.get("kind") == "work"} - {None}
+        for space, rows in spaces.items():
+            by = {r["id"]: r for r in rows}
+            for ref in refs:
+                m = by.get(ref)
+                if m is None or not _ours(m) or "marker" not in ((bases.get(m.get("base")) or {}).get("edid") or "").lower():
+                    continue
+                h = (m.get("rot") or [0, 0, 0])[2]
+                o = np.array([m["pos"][0], m["pos"][1], m["pos"][2] + EYE])
+                d = np.array([math.sin(h), math.cos(h), 0.0])
+                for r in rows:
+                    if r is m or not r.get("pos") or r.get("removed") or math.dist(r["pos"][:2], m["pos"][:2]) > 3000:
+                        continue
+                    if (bases.get(r.get("base")) or {}).get("type") in ITEM:
+                        continue
+                    W = _mesh(r, bases)
+                    if W is None:
+                        continue
+                    t = _ray_mesh(o, d, W)
+                    if t is not None and t <= FACE:
+                        out.append(f"keeper {p.get('name') or p['id']}: their post {ref} in {space} faces {r['id']} "
+                                   f"{t:.0f} units in front, at chest height: turn or move the marker to face the room")
+                        break
+    return out

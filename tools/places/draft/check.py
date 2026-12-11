@@ -491,6 +491,7 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     # 15d. every stall someone's: a service-giver at it by day and goods on it (tools/places/draft/stalls.py)
     from tools.places.draft import stalls
     bad += stalls.faults(built_spaces, bases, io.read_jsonl(pdir / "people.jsonl"))
+    bad += stalls.facing_faults(built_spaces, bases, io.read_jsonl(pdir / "people.jsonl"))
     from tools.places import signhang
     bad += signhang.faults(refs, bases)
     # 15a. every sign and banner fixed to a wall, post or the ground by its real triangles, a blade sign clear of a
