@@ -41,8 +41,16 @@ AUX = rf"(?:(?:will|would|can|could|must|may|might|shall|should|does|did|do|has|
 BE = rf"(?:is|was|are|were){NEG}{ADV}"  # only before an -ing act: "is kept" is a passive, not personification
 
 
-def matches(ban: dict, row: str) -> list[tuple[str, str]]:
-    """Every hit of a ban in one row, as (matched text, tier): a regex ban hits "hard", a butting-nouns ban by tier."""
+KINDS = ("spoken", "prompt", "journal")
+
+
+def matches(ban: dict, row: str, kind: str = "spoken") -> list[tuple[str, str]]:
+    """Every hit of a ban in one row, as (matched text, tier): a regex ban hits "hard", a butting-nouns ban by tier.
+    A ban with `kinds` applies only to those kinds of text (B74: spoken); a ban with `exempt` ignores the spans it matches."""
+    if kind not in KINDS + ("record",) or kind not in ban.get("kinds", [kind]):
+        return []
+    if ban.get("exempt"):
+        row = re.sub(ban["exempt"], lambda m: " " * len(m.group(0)), row)
     if ban["detect"] == "butting-nouns":
         return [(text, tier) for _s, _e, text, tier in butting.find(row)]
     return [(m.group(0), "hard") for m in re.finditer(pattern(ban), row)]
@@ -69,6 +77,7 @@ def main() -> int:
     ap.add_argument("lines")
     ap.add_argument("--owner-facing", action="store_true", help="also apply the bans with scope: owner-facing (B28)")
     ap.add_argument("--record", action="store_true", help="also apply the bans with scope: record (B39 to B41)")
+    ap.add_argument("--kind", default="spoken", choices=KINDS, help="kind of text in LINES: spoken, a player prompt or a journal text")
     ap.add_argument("--race", required=True, type=str.lower, choices=RACES, help="speaker race, for bans with appliesTo")
     args = ap.parse_args()
 
@@ -88,7 +97,7 @@ def main() -> int:
         for b in bans:
             if b["detect"] == "review":
                 continue
-            for text, tier in matches(b, row):
+            for text, tier in matches(b, row, args.kind):
                 if b.get("max_per_file") is not None:
                     counted.setdefault(b["id"], []).append((n, text))
                 elif b.get("severity") == "warn" or tier == "soft":
@@ -109,6 +118,27 @@ def main() -> int:
     return 1 if hits else 0
 
 
+def store_lines(root: pathlib.Path):
+    """Every reviewable line of the stores as (where, kind, text): talk tsv text, quest_lines lines and prompts, scene lines."""
+    import json
+    for f in sorted(root.glob("newworld/story/talk/**/*.tsv")):
+        for n, row in enumerate(f.read_text().split("\n"), 1):
+            c = row.split("\t")
+            if len(c) >= 2:
+                yield f"{f.relative_to(root)}:{n}", "spoken", c[1]
+    for f in sorted(root.glob("story/data/quest_lines/*.json")):
+        for topic, v in json.loads(f.read_text()).items():
+            for i in v.get("infos", []):
+                if isinstance(i.get("prompt"), str):
+                    yield f"{f.name}:{topic}", "prompt", i["prompt"]
+                for t in i.get("lines", []):
+                    yield f"{f.name}:{topic}", "spoken", t
+    for f in sorted(root.glob("newworld/story/scenes/*.yaml")):
+        for sc in yaml.safe_load(f.read_text()).get("scenes", []):
+            for _speaker, t in sc.get("lines", []):
+                yield f"{f.name}:{sc['id']}", "spoken", t
+
+
 @functools.lru_cache(maxsize=1)
 def _bans() -> list[dict]:
     return yaml.safe_load(BANS.read_text())
@@ -123,7 +153,7 @@ def record_hits(text: str) -> tuple[list[str], list[str]]:
         if b["detect"] == "review" or b.get("scope") == "owner-facing" \
                 or (b.get("appliesTo") is not None and "argonian" not in [r.lower() for r in b["appliesTo"]]):
             continue
-        got = matches(b, row)
+        got = matches(b, row, "record")
         if b.get("max_per_file") is not None:
             got = got if len(got) > b["max_per_file"] else []
         for m, tier in got:

@@ -93,3 +93,23 @@ def test_b27_fails_the_verb_in_game_text(row, tmp_path, capsys):
     f.write_text(row + "\n")
     _s.argv = ["lint.py", str(f), "--race", "argonian"]
     assert lint.main() == 1 and "B27-names-as-saying" in capsys.readouterr().out
+
+
+def b74(row, kind):
+    return lint.matches(BANS["B74-numbers-in-words-when-spoken"], row, kind)
+
+
+def test_b74_spoken_line_fails_a_digit():
+    assert b74("The fare is 25 gold.", "spoken")
+    assert not b74("The fare is twenty-five gold.", "spoken")
+
+
+@pytest.mark.parametrize("row", ["In 4E 48, in secret, they sang.", "From 4E 98 to 100, the moons vanished.", "It fell in 3E 427."])
+def test_b74_era_dates_are_allowed(row):
+    assert not b74(row, "spoken")
+
+
+def test_b74_player_prompt_and_journal_allow_digits():
+    assert not b74("Pay the 25 gold.", "prompt")
+    assert not b74("Bring 3 jars to Sesk.", "journal")
+    assert not b74("Bring 3 jars to Sesk.", "record")

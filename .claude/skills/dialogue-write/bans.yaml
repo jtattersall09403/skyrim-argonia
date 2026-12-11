@@ -786,3 +786,14 @@
   good:
     - The fare is cheap, but you cannot pay it.
   detect: review
+- id: B74-numbers-in-words-when-spoken
+  rule: >-
+    A spoken line writes every number in words, apart from an era date such as 3E 427 or 4E 201. A player's prompt, a
+    journal text and an objective may use digits. The linter applies this ban to spoken lines only.
+  bad:
+    - The fare is 25 gold.
+  good:
+    - The fare is twenty-five gold.
+  kinds: [spoken]
+  exempt: '\b[1-4]E\s\d+(?:\s(?:to|until)\s\d+)?'
+  detect: '\d+'
