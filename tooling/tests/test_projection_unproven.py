@@ -128,3 +128,28 @@ def test_a_judge_mark_is_held_by_its_time_against_the_machines_commit(monkeypatc
     """2026-12-09: `projection --gap` crashed on machine("time", None, t) (no steps to read)."""
     held = P.machine_holds({"commit": "abc", "at": h(4)})
     assert held("time", None, h(3)) is True and held("time", None, h(5)) is False
+
+
+def test_a_walk_row_recorded_after_its_items_confirmation_keeps_the_item_off_done():
+    """2026-12-11 08:47: walk 3 recorded F131, F132 and F134 against items 118.31 and 118.43, confirmed done before;
+    the board read 'still to fix 2' without them, so 'a full update is ready' could fire with fixes unwritten."""
+    t = T
+    item = {"k": 31, "item": "studio and game mismatches", "added": t - 900, "done": t - 500, "state": "done",
+            "commit": "", "category": "place"}
+    c = next(x for x in P.board(t, [], [item], [], []) if x["id"] == "item:118.31")
+    assert c["state"] == "done"
+    row = {"place": "helstrom", "id": "F131", "what": "a mangrove's swap on the wrong shape", "card": "item:118.31",
+           "log": [], "events": [(t - 100, "open")]}
+    c = next(x for x in P.board(t, [row], [item], [], []) if x["id"] == "item:118.31")
+    assert c["state"] != "done"
+
+
+def test_an_open_landing_fixes_nothing_of_a_walk_row_still_open():
+    """2026-12-11: an `Open` landing of item 118.43 (another row ruled no fault) read the item fixed while its row F132
+    stood open and unfixed."""
+    rows = [{"place": "helstrom", "id": "F132", "card": "item:118.43", "_parent": "item:118.43",
+             "events": [(h(-2), "open")]}]
+    lands = {"item:118.43": [(h(4), "Open", "F133 ruled no fault")]}
+    assert P.unproven(h(5), [card("item:118.43")], [], rows, {}, lands)[0]["state"] == "doing"
+    lands = {"item:118.43": [(h(4), "Cures", "4c0ffee00")]}
+    assert P.unproven(h(5), [card("item:118.43")], [], rows, {}, lands)[0]["state"] == "queued"

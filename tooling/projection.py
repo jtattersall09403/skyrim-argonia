@@ -1273,12 +1273,13 @@ def unproven(now: float, cards: list[dict], marks: list[dict], faults, alias: di
     machine = machine or (lambda kind, x, t=None: False)
     by_card: dict[str, list[tuple[float, str, str | None]]] = {}
     for k, ev in lands.items():
-        for t, _kind, words, *sha in ev:
-            by_card.setdefault(alias.get(k, k), []).append((t, words, sha[0] if sha else None))
+        for t, kind, words, *sha in ev:
+            by_card.setdefault(alias.get(k, k), []).append((t, words, sha[0] if sha else None, kind))
     for m in marks:
         if m.get("state") == "judge" and m.get("item"):
-            by_card.setdefault(m["item"], []).append((ts(m["at"]), m.get("evidence", ""), None))
+            by_card.setdefault(m["item"], []).append((ts(m["at"]), m.get("evidence", ""), None, "judge"))
     rows: dict[str, list[float]] = {}   # each card's reopenings: its rows' and its own marks'
+    open_now: set[str] = set()          # cards with a walk row still open or reopened now: being fixed, whatever landed
     for r in faults:
         rid = f"fault:{r['place']}:{r.get('id')}"
         oi = str(r.get("owner_item") or "")
@@ -1288,6 +1289,8 @@ def unproven(now: float, cards: list[dict], marks: list[dict], faults, alias: di
             if st in ("reopened", "open"):
                 rows.setdefault(cid, []).append(a)
                 rows.setdefault(rid, []).append(a)
+        if state_at(r.get("events", []), now) in ("reopened", "open"):
+            open_now.update({cid, rid})
     starts: dict[str, list[float]] = {}
     for m in marks:
         item = str(m.get("item") or "")
@@ -1303,8 +1306,10 @@ def unproven(now: float, cards: list[dict], marks: list[dict], faults, alias: di
         if c["state"] not in ("doing", "not started") or c.get("category") == "chain" or not ev:
             out.append(c)
             continue
-        t, why, sha = max(ev, key=lambda e: e[0])
-        if t < max(rows.get(c["id"], []), default=0.0) or any(s > t + 60 for s in starts.get(c["id"], [])):
+        t, why, sha, kind = max(ev, key=lambda e: e[0])
+        # an `Open` landing or a judge mark fixes nothing of a walk row still open: only a `Cures` landing cures it
+        if t < max(rows.get(c["id"], []), default=0.0) or any(s > t + 60 for s in starts.get(c["id"], [])) \
+                or (c["id"] in open_now and kind != "Cures"):
             out.append(c)
             continue
         # on the machine when the change it waits on is in the copy: a landing by its commit, a judge mark by its time
@@ -1467,7 +1472,10 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
         ro, ro_what = walk_reopened(i, t)
         reopened = bool(reopening) or bool(ro)
         title = i["item"]
-        if i["done"] and i["done"] <= t:
+        # a walk row still owed against the item (open, reopened, or cured and waiting for its look) keeps it off done,
+        # whatever was confirmed before it: the walk's rows count from the moment they are recorded
+        owed_rows = [r for r in linked if state_at(r["events"], t) in ("open", "reopened", "cured")]
+        if i["done"] and i["done"] <= t and not owed_rows:
             card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "done", "done", i["done"])
         elif (sv := walk_seen(i, t)) and sv >= ((commit_time(i["commit"]) or 0.0) if i.get("commit") else 0.0) and not any(
                 e[0] > sv and e[1] in OWED for r in linked for e in r["events"] if e[0] <= t):
