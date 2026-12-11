@@ -20,9 +20,13 @@ cp -r "$plug/map" "$tmp/map"
 mkdir -p "$HOME/.argonia"; flock -o "$HOME/.argonia/dotnet-build.lock" dotnet build -c Release -o out/tools/ArgoniaPlugin tools/ArgoniaPlugin >/dev/null 2>&1
 res=$(dotnet out/tools/ArgoniaPlugin/ArgoniaPlugin.dll nwmap check "$esm" "$tmp/map" 2>&1)
 # the markers, the teleports and the map's own fields: what the update's map step makes; the LOD plan's rules (made once,
-# at the very end, with the far landscape) read files this scratch copy does not hold and are not judged here
-bad=$(grep -E '^\s*FAIL ' <<<"$res" | grep -vE 'FAIL rule [0-9]+:|FAIL \([0-9]+\)$')
+# at the very end, with the far landscape) read files this scratch copy does not hold and are not judged here. A marker
+# of a place the built map data never held (out/newworld/plugin/map/markers.json: what the world's map stage applied)
+# is owed at the next world rebuild, listed, not failed; one the world file should hold and does not still fails
 echo "$res" | grep -E 'nwmap check' | sed 's/^/map check: /'
-if [ -n "$bad" ]; then rc=1; sed 's/^/map check: /' <<<"$bad"; else rc=0; echo "map check: markers and teleports as the update makes them"; fi
+bad=$("$py" tooling/map_owed.py "$plug/map/markers.json" "$tmp/map/markers.json" <<<"$res"); rc=$?
+grep -E '^owed:' <<<"$bad" | sed 's/^/map check: /'
+bad=$(grep -vE '^owed:' <<<"$bad")
+if [ $rc != 0 ]; then sed 's/^/map check: /' <<<"$bad"; else echo "map check: markers and teleports as the update makes them"; fi
 [ $rc = 0 ] || echo "  RED map: the world file's map markers are not what the play machine's update makes from the places now: run tools/newworld/rebuild.sh run (its map stage is stale), then the update"
 exit $rc

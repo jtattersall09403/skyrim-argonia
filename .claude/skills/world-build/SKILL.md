@@ -224,6 +224,13 @@ spells reach the game by the magic patch in `plugin/`, never by the world file.
 A change to a place's record (its position, footprint, whether it stands on water, its terrain needs) never
 reshapes the base: the place's ground is met by its own patch.
 
+Which places have a world map marker, and of what type, is `tools/newworld/world/mapdata.py` (`MARKER_TYPE` by kind,
+`MARKER_TYPE_OF` by place). A change there makes the `map` stage stale and reaches the world file only at its next
+run. Before such a change lands, run `bash tooling/map_check.sh <main tree>` (its map data is made in a scratch
+copy, nothing written): every marker the change adds or retypes is listed `owed:`, and the check exits 0; a line
+`FAIL` left is a marker the world file already holds that the change moved or dropped, which is a fault to mend in
+the change.
+
 ## 4. Plan
 
     tools/newworld/rebuild.sh plan
@@ -417,9 +424,13 @@ stale beyond this build. The order keeps every long job on a world file that can
    test as it ends, which checks main against the new file (a ready mark is of the files its checks read); the update
    sends the world file exactly as those checks read it, under the world's lock, or sends nothing when it was
    rewritten since. Never make the map or apply anything to the world file by hand or on the play machine's side
-   (`lod.sh map`): a world file changed outside a run is one no check has read, and the places' copy refuses it. A map
-   marker the shared test finds off is owed, said first by the update: cure it with `run --patch` over the stage that
-   moved it, never by hand.
+   (`lod.sh map`): a world file changed outside a run is one no check has read, and the places' copy refuses it. The
+   shared test's map check (`tooling/map_check.sh`) makes the map data fresh from the places and reads the world file
+   against it. A marker of a place the built map data never held (`out/newworld/plugin/map/markers.json`, what the map
+   stage applied), and a marker whose type the places now give differently, is owed at the next world rebuild: listed
+   as `owed:`, never a fault, since the world file is a fixed base the owner alone has rebuilt. A marker the built map
+   data holds and the world file lacks or has wrong is a fault, said first by the update: cure it with `run --patch`
+   over the stage that moved it, never by hand.
 5. **Each built place the run left stale**, before any LOD is built over it. The shared test does this itself on
    main: its next pass names each place the world moved under (`refresh --dry-run`), extracts its ground bundle
    again, runs its `clearance` stage, then builds and checks it; a pass the run interrupted at a step runs again

@@ -211,6 +211,13 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   game, Done by its key, and the plugin's log and the game's state read after it; its one line is in the update's
   summary ("A new game stays paused after Done" when it fails). The update is never refused for it.
 
+## The world map's markers
+
+A change to which places have a map marker, or of what type (`tools/newworld/world/mapdata.py`), is read by the shared
+test's map check against the world file, which is rebuilt only on the owner's word. Run `bash tooling/map_check.sh
+<main tree>` before it lands: it exits 0 with every new or retyped marker listed `owed:` (owed at the next world
+rebuild); a `FAIL` line left is a marker the world file already holds that the change moved or dropped.
+
 ## Reds found only after a change reached main, 2026-12-06
 
 Each became a sentence above the same day.
@@ -228,6 +235,7 @@ Each became a sentence above the same day.
 | 2026-12-08 | Jal-Veesa and Teel-Fen **services** (1 each): a communion's reworded detail left behind in the people file | A person or work stop | yes, now in `make land` |
 | 2026-12-09 | every place's check stale: a check-only table added to `scale.json`, a build input of every place | A change to tools/places or a shared source | yes, now in `make land` (`tooling/every_place_stamp.py`) |
 | 2026-12-09 | **still copies**: the mod pack's cut (tooling/pack_cut.py, run by the tidy) took the held models our still copies are made from, which no plugin names | A room, a source piece or a sign | no: a machine step, now kept by the cut (`held_sources`) and named by `still build` as `restage <row>` |
+| 2026-12-11 | **the world map** (143): every place given a marker type, so the map check failed on markers the fixed world file never held | The world map's markers | yes, `bash tooling/map_check.sh <main tree>`; such markers are now listed as owed, not failed |
 
 - A unit test reads nothing of what the machine is doing now: the tooling tests run with `ARGONIA_STATE` set to an empty folder of the run's (`tooling/tests/conftest.py`), and a test that needs a state file writes it there itself.
 - The tests beside a changed module are its own (named for it and importing it) and its package's own test (`test_<parent>_<package>.py`) when that test imports it or a module of the package that calls it; the shared test after the landing runs every unit test the changes reach, uncapped, and a red there is a row of its table.
