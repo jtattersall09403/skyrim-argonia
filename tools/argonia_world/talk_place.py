@@ -459,9 +459,10 @@ class Place:
         return out
 
     def debt(self, person: dict) -> list[str]:
-        """What the person owes or is owed: their own `debt` notes, and each `owes` tie from both ends with its detail
+        """What the person owes or is owed: their own notes of an Owing or a debt, and each `owes` tie from both ends with its detail
         and the other person's note of it."""
-        own = [f"- {n['text']}" for n in person.get("notes", []) if n.get("aspect") == "debt"]
+        own = [f"- {n['text']}" for n in person.get("notes", []) if n.get("aspect") != "news"
+               and re.search(r"\b(owes?|owed|debt)\b", n["text"])]
         return own + [f"- {r}" for r in self.relations(person) if r.startswith("owes")]
 
     def day(self, person: dict) -> list[str]:

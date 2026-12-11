@@ -95,7 +95,7 @@ def test_debtor_misdeed_and_counts_agree():
     said = " ".join(n["text"] for n in kassa["notes"]) + " " + " ".join(r.get("detail", "") for r in kassa["relations"])
     assert said.count("sixty days") >= 2 and "season" not in said and " he " not in said
     hara = _person(talk_place.Place("outpost-m13-m65"), "Hara-Jeel")
-    note = next(n for n in hara["notes"] if n["aspect"] == "debt")
+    note = next(n for n in hara["notes"] if "EXTRAPOLATED" in n["text"])
     assert "three hundred days" in note["text"] and "Vicecanon" in note["text"] and "EXTRAPOLATED" in note["text"]
 
 
