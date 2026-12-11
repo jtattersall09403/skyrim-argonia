@@ -1,0 +1,109 @@
+"""The dialogue review's steps on a small tree in a tmp dir."""
+import json
+
+import pytest
+
+from tools.dialogue_review import steps, store
+from tools.dialogue_review.__main__ import main
+
+
+@pytest.fixture
+def tree(tmp_path):
+    t = tmp_path / "tree"
+    (t / "newworld/story/talk/pl").mkdir(parents=True)
+    (t / "newworld/story/talk/pl/a.tsv").write_text("t.one\tThe same line.\nt.two\tOnly here.\n")
+    (t / "newworld/story/talk/pl/b.tsv").write_text("t.one\tThe same line.\n")
+    (t / "newworld/story/quests/main").mkdir(parents=True)
+    (t / "newworld/story/quests/main/q1.yaml").write_text(
+        "code: Q1\nstages:\n- id: 10\n  journalText: The same line.\n  objectives:\n  - objectiveText: Go there.\n")
+    (t / "story/data/quest_lines").mkdir(parents=True)
+    (t / "story/data/quest_lines/q1.json").write_text(json.dumps(
+        {"topic.q1": {"speaker": "npc.x", "infos": [{"prompt": "Why?", "lines": ["Because.", "The same line."]}]}}))
+    (t / "story/data/quest_lines/zz.json").write_text(json.dumps({"topic.zz": {"speaker": "n", "infos": [{"lines": ["No."]}]}}))
+    (t / "newworld/story/scenes").mkdir(parents=True)
+    (t / "newworld/story/scenes/pl.yaml").write_text(
+        "place: pl\nscenes:\n- id: s1\n  lines:\n  - - a.1\n    - Only here.\n  - - a.2\n    - Spoken twice.\n")
+    return t
+
+
+def run_all(tmp_path, tree):
+    run = tmp_path / "run"
+    main(["collect", "--run", str(run), "--tree", str(tree)])
+    main(["fold", "--run", str(run)])
+    return run
+
+
+def test_collect_and_fold(tmp_path, tree, capsys):
+    run = run_all(tmp_path, tree)
+    out = capsys.readouterr().out
+    allj = json.loads((run / "all.json").read_text())
+    assert {l["store"] for l in allj} == {"talk", "quest_lines", "quest", "scene"}
+    assert not any("zz.json" in l["id"] for l in allj)      # no quest record: not compiled
+    folded = json.loads((run / "folded.json").read_text())
+    same = [e for e in folded if e["text"] == "The same line."][0]
+    assert len(same["copies"]) == 4 and same["key"].startswith("u")
+    assert "surplus" in out and "The same line" not in out
+
+
+def test_resume_skips(tmp_path, tree, capsys):
+    run = run_all(tmp_path, tree)
+    capsys.readouterr()
+    (run / "all.json").write_text("[]")
+    main(["collect", "--run", str(run), "--tree", str(tree)])
+    assert "skipped" in capsys.readouterr().out and (run / "all.json").read_text() == "[]"
+
+
+def test_gather_tolerates_ids(tmp_path, tree, capsys):
+    run = run_all(tmp_path, tree)
+    folded = json.loads((run / "folded.json").read_text())
+    k = folded[0]["key"]
+    (run / "read01.out").write_text(f"[{k}] | B01 | why\n  u 0002|B02|x\nu9999 | B03 | y\nnot a row\n")
+    steps.gather(run)
+    flags = json.loads((run / "flags.json").read_text())
+    assert set(flags) == {k, "u0002"} and "unmatched" in capsys.readouterr().out
+
+
+def test_apply_to_all_copies_and_moved(tmp_path, tree):
+    run = run_all(tmp_path, tree)
+    folded = json.loads((run / "folded.json").read_text())
+    same = [e for e in folded if e["text"] == "The same line."][0]["key"]
+    only = [e for e in folded if e["text"] == "Only here."][0]["key"]
+    # a row shift in a.tsv: a new first row
+    a = tree / "newworld/story/talk/pl/a.tsv"
+    a.write_text("t.new\tNew row.\n" + a.read_text())
+    (run / "rw01.out.json").write_text(json.dumps({f"[{same}]": "Changed once.", only: "Changed too."}))
+    main(["apply", "--run", str(run), "--tree", str(tree)])
+    ch = json.loads((run / "changed.json").read_text())
+    assert len(ch) == 4 + 2
+    assert "Changed once." in a.read_text() and "Changed too." in a.read_text()
+    assert "Changed once." in (tree / "newworld/story/quests/main/q1.yaml").read_text()
+    assert "Changed once." in (tree / "story/data/quest_lines/q1.json").read_text()
+    # resume: a second apply changes nothing
+    main(["apply", "--run", str(run), "--tree", str(tree)])
+    assert len(json.loads((run / "changed.json").read_text())) == 6
+
+
+def test_apply_refuses_changed_copy(tmp_path, tree):
+    run = run_all(tmp_path, tree)
+    key = [e for e in json.loads((run / "folded.json").read_text()) if e["text"] == "Only here."][0]["key"]
+    (tree / "newworld/story/talk/pl/a.tsv").write_text("t.two\tSomeone edited this.\n")
+    (tree / "newworld/story/scenes/pl.yaml").write_text("place: pl\nscenes:\n- id: s1\n  lines:\n  - - a.1\n    - Edited.\n")
+    (run / "rw01.out.json").write_text(json.dumps({key: "New."}))
+    main(["apply", "--run", str(run), "--tree", str(tree)])
+    assert len(json.loads((run / "refused.json").read_text())) == 2
+    assert json.loads((run / "changed.json").read_text()) == []
+
+
+def test_batches_reread_status(tmp_path, tree, capsys):
+    run = run_all(tmp_path, tree)
+    main(["batch-read", "--run", str(run), "--size", "3"])
+    assert len(list(run.glob("read0*.txt"))) == 2
+    (run / "read01.out").write_text("u0001 | B01 | x\n")
+    main(["gather", "--run", str(run)])
+    main(["batch-rewrite", "--run", str(run), "--size", "2"])
+    assert json.loads((run / "rw01.json").read_text())["output_template"] == {"u0001": "new text"}
+    (run / "changed.json").write_text(json.dumps([{"id": "x", "old": "a", "new": "b"}]))
+    main(["reread", "--run", str(run)])
+    assert "OLD: a" in (run / "reread01.txt").read_text()
+    main(["status", "--run", str(run)])
+    assert "Only here" not in capsys.readouterr().out

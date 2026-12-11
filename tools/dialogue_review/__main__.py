@@ -1,0 +1,42 @@
+"""python3 -m tools.dialogue_review <step> [--run DIR] [--tree DIR]: the dialogue text review's steps."""
+import argparse
+import datetime
+from pathlib import Path
+
+from tools.dialogue_review import steps, store
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="tools.dialogue_review")
+    ap.add_argument("step", choices=["collect", "fold", "batch-read", "gather", "batch-rewrite", "apply", "lint",
+                                     "reread", "status"])
+    ap.add_argument("--run", type=Path, default=Path.home() / ".argonia/scratch/review" / datetime.date.today().isoformat())
+    ap.add_argument("--tree", type=Path, default=store.TREE_DEFAULT)
+    ap.add_argument("--size", type=int, default=None, help="batch size (read 100, rewrite 60 unless a measurement says otherwise)")
+    ap.add_argument("--race", default="argonian")
+    ap.add_argument("--force", action="store_true")
+    a = ap.parse_args(argv)
+    a.run.mkdir(parents=True, exist_ok=True)
+    s = a.step
+    if s == "collect":
+        steps.collect(a.run, a.tree, a.force)
+    elif s == "fold":
+        steps.fold(a.run, a.force)
+    elif s == "batch-read":
+        steps.batch_read(a.run, a.size or 100)
+    elif s == "gather":
+        steps.gather(a.run)
+    elif s == "batch-rewrite":
+        steps.batch_rewrite(a.run, a.size or 60)
+    elif s == "apply":
+        steps.apply(a.run, a.tree)
+    elif s == "lint":
+        steps.lint(a.run, a.race)
+    elif s == "reread":
+        steps.reread(a.run, a.size or 100)
+    else:
+        steps.status(a.run)
+
+
+if __name__ == "__main__":
+    main()
