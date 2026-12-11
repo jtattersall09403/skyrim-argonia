@@ -111,7 +111,8 @@ no caption falls out of the film. Inside a shot the cut leaves out by itself eve
 settle after it, every menu the moves' stills show (a dialogue, a trade window, the console), and every span marked
 `walkfilm cut-out start "<why>"` to `cut-out end`, and every dead frame (a view that does not change: staring,
 waiting, loading) past each caption's reading time. A note made with `--menu` keeps the menus its shot opens, for a
-conversation or a trade window shown on purpose. A check is the run of captions from one `walklist begin` or console
+conversation or a trade window shown on purpose; captions are drawn at the top of the frame, clear of the game's
+subtitles, dialogue menu and trade window. A check is the run of captions from one `walklist begin` or console
 move to the next: the cut keeps each check whole or leaves it out whole, never part of one, and a film over its size
 leaves out whole checks and says which in `film.json`. `walkfilm stop` prints each shot's seconds kept and seconds the
 view moves, says a shot over 60 s (caption again where the view changes), fails a shot whose caption says an

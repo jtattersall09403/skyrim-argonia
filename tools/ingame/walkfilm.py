@@ -531,7 +531,9 @@ def graph(sh: list[dict], audio: bool, height: int = HEIGHT, fps: int = 15) -> s
     (an empty captions file stops ffmpeg)."""
     keep = "+".join(f"between(t,{s['a']},{s['b']})" for s in sh)
     v = f"[0:v]select='{keep}',setpts=N/FRAME_RATE/TB,scale=-2:{height},fps={fps}"
-    style = "FontName=DejaVu Sans,FontSize=14,BorderStyle=3,Outline=1,Shadow=0,BackColour=&H80000000,MarginV=18"
+    # captions at the top centre (Alignment=6: the subtitles filter reads the old SSA numbering, where 8 is the middle): the game's subtitles, its dialogue menu and its trade window are at the
+    # bottom and the middle, so a caption never covers what is said (owner, 2026-12-11)
+    style = "FontName=DejaVu Sans,FontSize=14,BorderStyle=3,Outline=1,Shadow=0,BackColour=&H80000000,Alignment=6,MarginV=12"
     v += (f",subtitles=captions.srt:force_style='{style}'" if any(s["caption"] for s in sh) else "") + "[o]"
     return v + (f";[0:a]aselect='{keep}',asetpts=N/SR/TB[ca]" if audio else "")
 

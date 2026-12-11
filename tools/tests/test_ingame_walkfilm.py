@@ -385,3 +385,7 @@ def test_dead_frames_go_after_a_captions_reading_time():
     sh = [{"a": 0.0, "b": 60.0, "caption": "In by the door.", "check": "1"}]
     got = wf.drop_still(sh, [(10.0, 50.0)])
     assert sum(s["b"] - s["a"] for s in got) < 30 and got[0]["a"] == 0.0 and all(s["caption"] for s in got)
+def test_captions_are_drawn_at_the_top_never_over_the_games_dialogue():
+    """Owner, 2026-12-11: "need to make sure agents captions don't cover up dialogue at the bottom of the screen"."""
+    g = wf.graph([{"a": 0.0, "b": 5.0, "caption": "Ishaxa at her counter."}], False)
+    assert "Alignment=6" in g and "MarginV=18" not in g
