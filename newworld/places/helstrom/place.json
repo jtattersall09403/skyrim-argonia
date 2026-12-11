@@ -3660,14 +3660,6 @@
      "helstrom.3XJKCGK4SXX2H7N6GHQ3C7PMMM"
     ],
     "why": "the ship kit's own load door stands on the deck over the cabin's carved door, inside the hull's box as the ship's own door does (place-doors rule 6, rulings lodge-ship-door; seen in the game on 2026-12-10, F062)"
-   },
-   {
-    "check": "doors",
-    "ids": [
-     "helstrom.LODGESHIPDOOR",
-     "helstrom.3XJKCGK4SXX2H7N6GHQ3C7PMMM"
-    ],
-    "why": "the ship kit's door beside the maker's (rule 6) lands one where his does, on the dock's planks beside the gangway under the ship's box, clear of the hull (dock top 158)"
    }
   ],
   "accepted_faults": [
