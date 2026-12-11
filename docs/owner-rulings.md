@@ -95,7 +95,8 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
 - Hand over nothing partially finished; "known issues" only for what truly cannot be fixed, each with why
   (2026-10-30, 2026-11-03, 2026-11-04).
 - Work is finished when what was asked is done. An agent's return that lists things falling short of the ask is
-  not finished and is not reported as finished: the agent is continued until each is done (2026-11-24, #96).
+  not finished and is not reported as finished: it goes back to that agent's role (the agent while warm, its
+  successor once cold) until each is done (2026-11-24, #96; 2026-12-11).
 - When the owner reopens the studio after agents have answered his notes, he sees his last autosave, where he had
   got to, with the new actions on top (2026-11-24, #96). Studio asks of the same day: every thing that acts as a
   light source carries its light, not only torches; two fingers drag the scene, pinch moves towards what is looked
@@ -321,10 +322,19 @@ Marsh & Valenwood (BM&V) version of the project are in git history and no longer
   lines); a box is only ever a first reject (2026-11-21, #80).
 - The measuring and capture tools are audited against known answers and against each other, and made reliable,
   not fixed one accident at a time (2026-11-21, #80).
-- One agent owns a place and works through it iteratively (do, look, do more); a place is not passed between
-  many agents. An agent's context compacts itself and a resumed agent keeps its history, so a brief never offers
-  running short of room as a reason to stop, and an agent that says its context is full is continued, not replaced
-  (owner, 2026-11-21, #80).
+- One agent at a time owns a place and works through it iteratively (do, look, do more); a place is never split
+  between agents working at once, and a brief never offers running short of room as a reason to stop (2026-11-21,
+  #80). The agent is a role succeeded when its stored context goes cold (owner, chat, 2026-12-11: "do you have a way
+  to tell if an agent has been idle long enough for its cache to have expired? if you can, then in a situation like
+  that, you should kill that agent session and start a new one for new work. ... we absolutely cannot have huge
+  amounts of context being re-read as raw input tokens by expensive models"; "at the next clean point shut down the
+  current agents and start new ones to resume their work? all work should always be easily resumable anyway"): an
+  agent with work in hand is continued while its stored context is warm; one idle past the hour the store lasts is
+  never woken for new work: the lead lets it end and starts a new agent of the same type for that set of tasks,
+  briefed from the ledgers, the handover file and `tooling/agent_idle.py handover <id>` (a Haiku `find` agent may
+  pull more from the old transcript); at each clean point (a landing, a walk's end) a long-running agent over its
+  compaction window is ended and succeeded the same way; every agent writes its state into ledgers and files as it
+  goes, so a successor loses nothing.
 - The owner can see both drafts of a place in the studio, edit either and choose either: a place may hold named
   variant drafts. He can also see the walking mesh in the studio and change it himself (2026-11-21, #80).
 - Where two places share a source, part of each one's hand adaptation is making it its own: different parts of

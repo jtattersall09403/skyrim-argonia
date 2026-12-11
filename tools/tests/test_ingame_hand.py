@@ -283,3 +283,23 @@ def test_console_lines_are_typed_in_lower_case_into_a_console_opened_only_when_c
     block = ps[ps.index("if ($Console) {"):ps.index("if ($Mouse -eq 'click')")]
     assert "TypeText $line.Trim().ToLowerInvariant()" in block
     assert "if (-not ($st0 -and $st0.console)) { Press 'TILDE'" in block
+
+
+def test_stand_moves_once_and_takes_a_still_per_heading(tmp_path):
+    run, log = fake_run(tmp_path)
+    r = call(tmp_path, run, "stand", "hut", "--at", "player.setpos x 10|player.setpos y 20|player.setpos z 5",
+             "--face", "90,180")
+    assert r.returncode == 0, r.stderr
+    desk = [ln for ln in log.read_text().splitlines() if ln.startswith("desktop")]
+    assert len(desk) == 2 and "setpos x 10" in desk[0] and "setangle z 90" in desk[0]
+    assert "setpos" not in desk[1] and "setangle z 180" in desk[1]
+    outs = r.stdout.split()
+    assert len(outs) == 2 and outs[0].endswith("001-hut-h90.jpg") and outs[1].endswith("002-hut-h180.jpg")
+
+
+def test_stand_refuses_two_stands_or_a_list(tmp_path):
+    run, log = fake_run(tmp_path)
+    for at, face in [("coc A|coc B", "0"), ("player.setpos x 1|player.setpos x 2", "0"), ("coc A", "0,90,180,270,45")]:
+        r = call(tmp_path, run, "stand", "s", "--at", at, "--face", face)
+        assert r.returncode == 2 and "refused" in r.stderr
+    assert "desktop" not in log.read_text()

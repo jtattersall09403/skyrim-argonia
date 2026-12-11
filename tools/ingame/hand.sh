@@ -26,6 +26,22 @@ fi
 [ "${1:-}" = aerial ] && [ $# -ge 2 ] && { shift; cd "$(dirname "$0")/../.." && exec "${HAND_PY:-$HOME/.argonia/venv/bin/python}" -m tools.ingame.aerial "$@"; }
 # hand.sh topics <label> [--steps N] [--opened]: a person's whole topic list, top to bottom, a still a step (tools/ingame/topics.py)
 [ "${1:-}" = topics ] && [ $# -ge 2 ] && { shift; cd "$(dirname "$0")/../.." && exec "${HAND_PY:-$HOME/.argonia/venv/bin/python}" -m tools.ingame.topics "$@"; }
+# hand.sh stand <label> --at '<console line to one spot>' --face <deg>[,<deg>...]: the mechanics of ONE stand in one
+# call (move there, settle, face each planned heading, a still at each), since no judgement falls between them. One
+# stand only: a second coc or player.setpos group, or more than four headings, is refused. The walker reads the
+# stills and reasons before its next call (place-walk, "One call, one stand").
+if [ "${1:-}" = stand ]; then
+  [ $# -eq 6 ] && [ "$3" = --at ] && [ "$5" = --face ] || { echo "usage: hand.sh stand <label> --at '<console line>' --face <deg>[,<deg>...]" >&2; exit 2; }
+  lab=$2; at=$4; IFS=, read -ra hd <<<"$6"
+  nc=$(grep -oiE '(^|\|)[[:space:]]*coc[[:space:]]' <<<"$at" | wc -l || true); nx=$(grep -oiE 'setpos[[:space:]]+x' <<<"$at" | wc -l || true)
+  if [ $((nc + nx)) -gt 1 ] || [ "${#hd[@]}" -gt 4 ] || [ "${#hd[@]}" -lt 1 ]; then
+    echo "hand.sh stand: one stand a call (got $nc coc, $nx setpos x, ${#hd[@]} headings; at most 4 headings): refused" >&2; exit 2
+  fi
+  for h in "${hd[@]}"; do [[ $h =~ ^-?[0-9]+(\.[0-9]+)?$ ]] || { echo "hand.sh stand: heading '$h' is not a number" >&2; exit 2; }; done
+  "$0" "$lab-h${hd[0]}" -Console "$at|player.setangle z ${hd[0]}" | tail -1
+  for h in "${hd[@]:1}"; do "$0" "$lab-h$h" -Console "player.setangle z $h" | tail -1; done
+  exit 0
+fi
 [ "${1:-}" = door ] && [ $# -ge 3 ] && { [ "$2" = --by-play ] || [ "${2#-}" = "$2" ]; } && { shift; exec "$(dirname "$0")/door.sh" "$@"; }   # hand.sh door: a door used as a player does
 here=$(cd "$(dirname "$0")/../.." && pwd); run="${HAND_RUN:-$here/infra/gpu-box/run.sh}"
 label=$1; shift

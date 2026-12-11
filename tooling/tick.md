@@ -10,6 +10,10 @@ thing by its id, where it is and who owes it, and first what the last tick misse
 tick is a conversation with every running lane about how it is working and the quality of what it will deliver. A
 recent commit shows a lane is alive, nothing more.
 
+Before any SendMessage to a lane run `python3 tooling/agent_idle.py <id>`: exit 3 (its stored context expired) means
+the lane is not woken; start its successor, a new agent of the same type briefed from `agent_idle.py handover <id>
+--out <file>`, its ledgers and its STATE.md, and ask the successor. A lane over its compaction window at a clean point
+(it just landed, a walk ended) is succeeded the same way.
 Ask each lane by SendMessage, in a few words (verdict, item, sha), and it keeps working:
 - Approach: the loop it is in and what one round costs; what it waits on; what it has done several times the same
   way; the part it expects to be slowest and its plan for it; what a tool does badly.

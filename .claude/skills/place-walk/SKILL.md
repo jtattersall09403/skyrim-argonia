@@ -307,6 +307,22 @@ waits for the game to settle and refuses a still that did not); the first look a
 stand the studio chooses on walked ground with the thing in sight (`look <place> stand <ref>`). By hand:
 `tools/ingame/hand.sh`.
 
+### One call, one stand
+
+Hand-driven means every look and every verdict is the walker's own, one at a time, reasoned before the next. The
+mechanics between two looks carry no judgement, so they go in one call: getting to a stand (the console move, the
+settle, the facing, the wait for the cell) and the stills of that one stand from its planned headings are
+`tools/ingame/hand.sh stand <label> --at '<console line to the spot>' --face <deg>[,<deg>...]` (at most four
+headings). The walker then reads those stills, reasons, and decides the next stand from what it saw. A call never
+spans two verdicts: never two stands, never a list of stands, never a loop; `hand.sh stand` refuses a second `coc` or
+`player.setpos` group. A thing that needs a second direction 90 degrees round is a second stand, so a second call,
+made after the first stand's stills are read.
+
+- Right: `hand.sh stand hut-front --at 'player.setpos x 1200|player.setpos y -340|player.setpos z 88' --face 90,135`,
+  then the two stills read and judged, then the next call chosen from what they show.
+- Wrong: a script or a loop that walks the stands of a card (or of a place) and takes every still, read afterwards.
+  That is a scripted still-taking run, which the walk never does (CLAUDE.md, Never).
+
 A recorded or planned stand is a starting suggestion, never a constraint. The walker reasons about each stand as it
 goes: it faces the thing, checks the heading and the pitch, frames the thing whole with what it rests on, and takes
 a second angle where one view could hide the fault; where the stand does not frame it well it moves, turns, steps
@@ -376,11 +392,24 @@ walk looks at each:
 
 ## Reading them
 
-Every still is cut into six enlarged tiles (`python -m tools.ingame.tiles <still>`) and handed, with one line naming
-the kind of place and nothing else, to an `inspector` agent, which writes a table per tile: each thing, what it rests
-on or hangs from, its fault. The lead reads the inspector's tables against the tiles themselves: a fault the table
-missed or invented is named. The walk sheet (agent-walks.md, The walk sheet) holds one row per item with its stills
-and tables.
+Every still is described cold and read tile by tile. The tile read is not done in the walker's own context: each
+stand's stills are cut into six enlarged tiles (`python -m tools.ingame.tiles <still>`) and handed, with one line
+naming the kind of place and nothing else, to a new `inspector` agent each time (small, thrown away after), which
+returns in words a table per tile: each thing, what it rests on or hangs from, its fault. The walker reads into its
+own context only the stills a verdict needs, at the size the verdict needs, and opens a still or tile itself to
+question a finding before it is recorded: a fault the table missed or invented is named. The walk sheet
+(agent-walks.md, The walk sheet) holds one row per item with its stills and tables.
+
+## The state note
+
+The walker keeps its state in the walk's ledger as it goes, never only in its context: after each card's verdict the state goes in the session record by `walklist seen|reopen|skip` plus one line in the walk sheet (cards judged, the card under way and its next stand, faults open,
+what is owed next). A successor walker takes the walk up at the next card from `walklist next` and that line alone.
+
+## Output the walker reads
+
+Every command the walker runs prints only what its next decision needs: the still's path, a verdict line, a count,
+the matching lines or a tail; a long output goes to a file in the walk's scratch folder and is read only where a
+decision needs it. A console reading (`getpos`, `sv`, `getstage`) is read for the value asked, not pasted whole.
 
 ## Talking to a person
 

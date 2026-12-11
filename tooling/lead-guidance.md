@@ -64,6 +64,12 @@ lead reads that skill line at the landing read; a row `faults untaught` lists is
 **What the lead keeps for itself.** The piece of a job that most needs judgement across lanes (a design that
 several lanes feed, the overall story) is the lead's own work, started when the lanes' findings arrive.
 
+**Continuing or succeeding a lane.** Before any message to a lane, `python3 tooling/agent_idle.py <id>`: exit 0
+(warm) means the message goes to it; exit 3 (its stored context expired after an hour idle) means it is never woken:
+`python3 tooling/agent_idle.py handover <id> --out ~/.argonia/state/handover-<id>.md`, then a new agent of the same
+type is briefed from that file, the lane's ledgers and STATE.md; at each clean point (a landing, a walk's end) a
+lane over its compaction window is ended and succeeded the same way (CLAUDE.md, Agents).
+
 **Cost.** A note is tens of lines and an answer a dozen; the lead never opens a lane's transcript and never
 re-runs its research. Where a blocker is the owner's (a credit, a call), the lead posts it at once on the issue it
 comes from (`owner_inbox.py --post call --on N`) and the lane carries on with everything else, leaving one idempotent command that finishes the blocked part.

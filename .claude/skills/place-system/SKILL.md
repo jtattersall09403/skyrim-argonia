@@ -118,9 +118,9 @@ Read `docs/design/consistency.md` before any work: one world, told the same ever
 
 ## The working method
 
-- **One agent owns a place**, the `place-drafter` agent, from the record to the hand-over (or one change to a
-  drafted place), and works through it iteratively: do, look, judge, do more. Its context compacts itself and the
-  lead continues it with its history, so running short of room is never a reason to stop or hand over.
+- **One agent at a time owns a place**, a `place-drafter`, from the record to the hand-over (or one change to a
+  drafted place), and works through it iteratively: do, look, judge, do more. Running short of room is never a
+  reason to stop: its context compacts itself, and everything a successor needs is in STATE.md and the ledgers.
 - **A short STATE.md** for the place (at most 50 lines, current truth: what the place is, the source and transform,
   what is done, the last check verdicts, what is next, decisions made) lives beside its notes and is kept current.
 - **Eyes and hands first.** Look (`look overview`, `at`, `section`), measure (`look probe`), change one thing, look
@@ -200,8 +200,11 @@ with builds and checks run beside his editing:
 - **Brief a `place-drafter`** with: the place id and its record; the source chosen, or the ask to choose it by
   `place-plan`; the path of the place's STATE.md; what "done" is (the hand-over bar above: every check, the read
   survey, the captures); the owner's rulings that bear on it. Never offer running short of room as a reason to stop.
-- **Continue the same agent** with SendMessage for more work on its place, after a compaction and after the owner's
-  notes; start another only when the first cannot be reached. Never two agents on one place at once.
+- **Continue the drafter while it is warm, succeed it when cold.** Before more work on its place goes to it (the
+  owner's notes, a walk's faults), `python3 tooling/agent_idle.py <id>`: exit 0, SendMessage to it; exit 3 (idle past
+  the hour its stored context lasts), never wake it: start a new `place-drafter` briefed as above plus
+  `agent_idle.py handover <id> --out <file>`. At a clean point (it landed) a drafter over its compaction window is
+  succeeded the same way. Never two agents on one place at once.
 - **Split only tool work** into separate lanes (`deliver`): a tool fault the drafter names becomes a tool lane while
   the drafter carries on.
 - **A brief never asks for a full gate**: a lane runs the scoped gate its change reaches.

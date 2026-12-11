@@ -3,7 +3,7 @@
 
     session_tokens.py [--last N]   table per model for the last N days (default 7)
     session_tokens.py --brief      one line for the SessionStart hook
-Prices are USD per million tokens: (input, output, cache read); a cache write costs 1.25x input.
+Prices are USD per million tokens: (input, output, cache read); a cache write costs WRITE x input.
 A model id not in PRICES is shown as UNPRICED (tokens counted, dollars not).
 """
 import argparse
@@ -17,8 +17,12 @@ import time
 
 # Placeholders carried over from the old project; check against the claude-api skill when they matter.
 PRICES = {"claude-fable-5-1": (10.0, 50.0, 0.25), "claude-opus-5-5": (4.0, 20.0, 0.20),
+          "claude-fable-5-2": (10.0, 50.0, 0.25),
           "claude-sonnet-5-5": (2.0, 10.0, 0.20), "claude-haiku-5-5": (0.10, 0.50, 0.01)}
-WRITE = 1.25
+# Claude Code stores an agent's context in the one-hour cache (usage.cache_creation.ephemeral_1h_input_tokens), whose
+# write is priced at 2x input (the five-minute cache's would be 1.25x). STORE_1H prices one rebuild of a stored context.
+WRITE = 2.0
+STORE_1H = 2.0
 
 
 def project_dir(root=None):
