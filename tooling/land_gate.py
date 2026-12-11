@@ -100,6 +100,11 @@ def tests_for(paths: list[str], cap: int | None = None) -> list[str]:
     # schema gained two result words and test_playtest.py, which reads the schema, was never picked)
     for df in sorted(p for p in paths if p.endswith(".json") and p.startswith("tools/")):
         picked += [t for t in pool if df in (REPO / t).read_text(errors="ignore")]
+    # a skill or an agent definition is read by the tests that name its path or its folder (2026-12-11: text-review's
+    # SKILL.md was rewritten and test_writing_rules_source.py, which reads it, was never picked)
+    for sk in sorted(p for p in paths if p.startswith((".claude/skills/", ".claude/agents/"))):
+        keys = {sk, sk.rsplit("/", 1)[0] + "/"} if sk.startswith(".claude/skills/") else {sk}
+        picked += [t for t in pool if any(k in (REPO / t).read_text(errors="ignore") for k in keys)]
     return list(dict.fromkeys(picked))[:MAX_TESTS if cap is None else cap]
 
 

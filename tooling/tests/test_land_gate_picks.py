@@ -81,3 +81,9 @@ def test_the_shared_test_runs_every_unit_test_the_changes_reach():
     assert len(G.tests_for(many, cap=10_000)) > G.MAX_TESTS >= len(G.tests_for(many))
     sh = (Path(__file__).resolve().parents[1] / "ready_build.sh").read_text()
     assert 'tooling/land_gate.py --tests-since "$last"' in sh
+
+
+def test_a_changed_skill_picks_the_tests_that_read_it():
+    """2026-12-11: text-review's SKILL.md was rewritten and test_writing_rules_source.py, which reads it, never ran."""
+    assert "tools/tests/test_writing_rules_source.py" in g.tests_for([".claude/skills/text-review/SKILL.md"])
+    assert "tools/tests/test_writing_rules_source.py" in g.tests_for([".claude/skills/dialogue-write/bans.yaml"])

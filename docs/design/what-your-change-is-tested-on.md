@@ -252,3 +252,5 @@ Each became a sentence above the same day.
 
 - A unit test reads nothing of what the machine is doing now: the tooling tests run with `ARGONIA_STATE` set to an empty folder of the run's (`tooling/tests/conftest.py`), and a test that needs a state file writes it there itself.
 - The tests beside a changed module are its own (named for it and importing it) and its package's own test (`test_<parent>_<package>.py`) when that test imports it or a module of the package that calls it; the shared test after the landing runs every unit test the changes reach, uncapped, and a red there is a row of its table.
+
+A changed skill or agent definition (`.claude/skills/`, `.claude/agents/`) runs every test that reads its path or folder (`make land GATE_BASE=origin/main` picks them); grep the tests for its path before rewriting it.

@@ -563,3 +563,4 @@ the game ready for a walk, mostly repeated (205 minutes); failed rebuilds and pr
   between a build and its run checked a change with the other lane's builder; check_my_quests builds into a folder of
   the tree's own, ARGONIA_PLUGIN_BIN).
 - Thinning the installed mods (the mod-pack cut that deleted the files no record reached yet): a place drafted later carries from them; it cut 3,117 files from 68 mods on 2026-11-30 and 2026-12-09, 1,013 of them files the game reached.
+- 2026-12-11: the lane check picks the tests that read a changed skill or agent file (its path or folder in a test's text). A whole rewrite of text-review's SKILL.md ran no test and test_writing_rules_source.py, which reads it, went red on main. Do not go back to picking tests for code files alone.

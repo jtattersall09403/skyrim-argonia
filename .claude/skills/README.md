@@ -12,8 +12,10 @@ follows, not a function called with arguments.
   twice. A part that lives only as a clause inside another part's skill is a fault: it gets its owner and its route.
 - **Several skills for one subject** are right when they are designed and routed so; wrong when they grew apart
   unplanned or are not connected.
-- **Reworked, never patched or copied.** Nothing in one skill is copied into another. A skill that grows a second
-  job, or drifts, is reworked: split, merged or re-routed.
+- **Reworked and tested, never patched or copied.** Nothing in one skill is copied into another. A skill that grows a
+  second job, or drifts, is reworked: split, merged or re-routed. Before a rewrite lands, grep `tools/tests` and
+  `tooling/tests` for the skill's path and folder and run every test that reads it (`make land GATE_BASE=origin/main`
+  picks them); a rewrite that changes what such a test asserts changes the test in the same commit.
 - **A clean recipe.** Each skill reads simply as how to do the thing correctly: never a patchwork, never a history of
   feedback or decisions; internally consistent, nothing important from before lost when it is rewritten.
 
