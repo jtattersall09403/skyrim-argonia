@@ -349,9 +349,10 @@
 - id: B26-owing-in-days
   rule: >-
     An Owing, a sentence of labour, is always counted in days, never in months, weeks or years, and said as a person
-    says a sentence: "sentenced to forty days of labour on the estate", "nine days left". How long ago something
-    happened, or how long someone has been working, may still be told in years. The writer's side of it (the
-    sentence table, plain words for the misdeed) is owner-bar's "An Owing is a sentence of days".
+    says a sentence, with the work itself where the speaker would say it: "forty days poling the toll-keeper's raft",
+    "nine days left on the estate". How long ago something happened, or how long someone has been working, may
+    still be told in years. The writer's side of it (the sentence table, the work by place, a misdeed no other line
+    tells) is owner-bar's "An Owing is a sentence of days".
   bad:
     - The cutters count the months they still owe.
     - The two who cut them owe a week more for it.
@@ -363,7 +364,7 @@
   good:
     - The cutters count off the days left on their sentence.
     - The two who cut them got seven days more on the estate for it.
-    - She holed a boat eleven years ago, and the keeper gave her a hundred days for it.
+    - She holed a boat eleven years ago. The keeper gave her a hundred days poling his raft for it.
     - My Owing is finished.
     - She has worked the same Owing for eleven years.
     - Last month the gang-master marked two bundles short.

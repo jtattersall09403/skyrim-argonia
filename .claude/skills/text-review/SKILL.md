@@ -50,9 +50,10 @@ shows each step's counts).
      opening or closing that recurs more often than a player would expect from different people;
    - every line that explains one term a newcomer cannot know (the Owing, the Hist, the naheesh, the runners; `grep`
      the term over all stores): a frame or closing sentence of the explanation used by more than three speakers;
-   - every line about an Owing, side by side: a number of days used more than twice, a misdeed told in the same words
-     more than twice, a shared frame used more than three times (the sentence table in
-     `story/lore/topics/labour-and-bondage.md` §7 gives each person their own band, number and misdeed).
+   - every line about an Owing, side by side: the same act told as a misdeed twice, or a misdeed told in exactly the
+     same words twice (similar harms are fine); bare "days of labour" in more than a minority of the lines where the
+     work could be said; a shared frame used more than three times. Numbers are not counted: the sentence table in
+     `story/lore/topics/labour-and-bondage.md` §7 sets them.
    Each writes its finds in the same `uNNNN | ban | why` rows to `varietyNN.out`.
 5. **gather**, then **batch-rewrite** (`--size 60`): `flags.json`, then `rwNN.json`, each flagged entry with its
    text, speaker, topic and flags. Start one `dialogue-rewriter` per batch, all in one message. **The rewrite step**,

@@ -235,12 +235,13 @@ owner ruled the first three points on 2026-11-10 (`docs/owner-rulings.md`).
 
 ## 7. How long an Owing is: the sentence table `EXTRAPOLATED`
 
-An arbitrator sets the sentence from what was lost, so lengths cluster by the harm, and a writer of a line about an
-Owing takes the band for that person's own case, then their own number inside it and their own misdeed in plain words
-(a holed boat, a burned store, a stolen catch). No one number and no one telling of a misdeed is used by more than two
-speakers (owner, chat, 2026-12-11). The numbers are said as people say them: in words, rounded ("forty days", "near
-three hundred"), and a speaker says "sentenced to so many days of labour on the estate", "given so many days for it",
-"so many days left", never "set me days of work".
+An arbitrator sets the sentence from what was lost, so lengths cluster by the harm. A writer of a line about an Owing
+takes the band for that person's own case and a number inside it; the table keeps the numbers in proportion, so a
+number may recur. The misdeed is that person's own: no two lines tell exactly the same act in exactly the same words
+(a similar harm is fine). Most lines say the work itself, in the speaker's words and as the place gives it (the table
+of work below): "forty days poling the toll-keeper's raft", "carrying the trader's loads till the rains"; the bare
+"days of labour" is for a minority of lines only (owner, chat, 2026-12-11). The numbers are said as people say them,
+in words and rounded ("forty days", "near three hundred"), never "set me days of work".
 
 | Band | Days | Misdeeds, in ordinary words | Who usually sets it | Owed to |
 | --- | --- | --- | --- | --- |
@@ -258,6 +259,18 @@ sixty days left, and the Surkina woman whose ninety days became two hundred and 
 another household (middling band; what she did is hers to tell); the Eelskins' leader, put under
 an Owing for life on a framed murder, which the table forbids and which is the wrong the Lamps line turns on; the
 Owings House Ulvarys buys at the crossings, grown past paying (`story/design/quests/lines/owing-house.md`).
+
+**The work an Owing is served in**, by place (from §3 and `story/design/province-vibe.md`, real jobs):
+
+| Place | The work |
+| --- | --- |
+| Thorn and Branchmont, saltrice country | planting, weeding and cutting saltrice, carrying sacks to the barges, clearing field ditches |
+| Gideon and the Blackwood Road | hauling for brokers' warehouses, road and causeway mending, copying and carrying for the offices |
+| Blackrose, the toll crossings, the southern lakes | poling the crossing's rafts, mending the walks and bridges, dredging channels, rebuilding what was damaged "on the way" |
+| Soulrest and Archon docks | loading and unloading ships, rope and net work, a berth's crewing |
+| The Rose | carrying, cooking and cleaning for the families who keep its ledger |
+| Ashgate Landing and the reed beds (MN01) | cutting and bundling reed for the gang-master, for Stormhold's mat-makers |
+| Helstrom and the interior villages | carrying loads for the household wronged, mending its boat, nets, weir or roof, boardwalk-cutting, staking graves, tending egg-beds |
 
 **How a drifted Owing grows** (§2, the third drift). Each day's food, the sleeping place, the tools broken or worn, the
 days lost to sickness, a spoiled load and the price of the debtor's sale are charged against the sentence, as days
