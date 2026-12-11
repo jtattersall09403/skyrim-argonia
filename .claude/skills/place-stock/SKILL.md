@@ -193,9 +193,7 @@ tools at a bench. Each lies on a ref or at a position, with an owner where peopl
   1. Take each item from the keeper's row; a smith's arms of the marsh's own make (King of the Murkmire's Saxhleel
      arms) are added to the row first where the row lacks them.
   2. Check the item is in our game: it has a copy in the world file (`newworld/sources/world_formids.json`,
-     `copy:<id>:<plugin>`), and its ground model resolves on the NewWorld card (`tools.places.assets.resolve`,
-     `default().where(norm(<model>, "meshes"))`: the key lower case, as `norm` gives it). An item whose ground
-     model is not there stays in the vendor list only.
+     `copy:<id>:<plugin>`), and it shows a model (section 7).
   3. Lay it by hand near its spot on the counter (`look <place> in <room> place <base> x,y,z --kind clutter --why`),
      a blade along the counter's length, then `interiors <place> settle --space <room> --ids ...` until a `--dry`
      pass finds every one "already seated" (`place-dressing`, Settle the seats); it lies as its shape rests
@@ -310,6 +308,12 @@ A person's service `detail` copies the place record's promise word for word. Rew
 - Ownership is set wherever people live, so stealing is stealing.
 - A lock is a fixed level, never one that follows the player.
 - An authored container never respawns. Only a trader's merchant chest restocks, and only to its fixed list.
+- Every item a row takes (sold, carried, in a container, laid out) shows a model in the menus and on the ground, as
+  Skyrim.esm's do: an armour its ground model (MOD2, the `_go`/`gnd` nif), anything else its MODL, the file on the
+  NewWorld card. `python -m tools.places.stock.ground <place>` lists every item without one. An armour whose maker's
+  record carries only its worn mesh is given the maker's own ground mesh (a `_go` nif of the same armour, the same
+  texture) in `newworld/sources/own/ground_models.json`; an item no held mesh of its own fits is taken out of every
+  row, the trader's list included.
 - No levelled list anywhere but a hearing's one-entry lists at level 1, and no never material (decision 0006), judged on our material.
 
 ## 8. Load, check and iterate

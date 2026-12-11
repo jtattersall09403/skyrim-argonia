@@ -1,0 +1,11 @@
+{
+  "about": "An item we sell, set out or hand out whose record gives the menus and the ground no model of its own: the ground model our places plugin gives its world-file copy (tools/ArgoniaPlaces/Build/GroundModels.cs), checked by tools/places/stock/ground.py. Each is the maker's own ground mesh of the same armour where the maker ships one.",
+  "items": {
+    "Black Marsh North.esp:037DF0": {
+      "edid": "BMArgBody",
+      "name": "Argonian Light Armor",
+      "model": "son6of6tredis\\armor\\argonian\\armor_go.nif",
+      "why": "BM&V's record carries only its worn mesh (son6of6tredis\\Armor\\Argonian\\Armor.nif); its maker son6of6tredis ships the same armour's ground mesh, on the same texture (argonianarmor.dds), in Stormhold Warrior Armor"
+    }
+  }
+}

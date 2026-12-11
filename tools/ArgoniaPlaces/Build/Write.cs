@@ -418,6 +418,9 @@ static class Write
         foreach (var n in mod.Npcs) People.Flatten(n.Items);
         // the names the player reads on a creature and its loot where the author's do not fit (ShownNames.cs)
         ShownNames.Build(mod, world, Path.Combine("newworld", "sources", "ecology", "bindings.json"));
+        // the menus' and the ground's model of an armour whose maker's record has only its worn mesh (GroundModels.cs)
+        GroundModels.Build(mod, world, Path.Combine("newworld", "sources", "own", "ground_models.json"),
+                           Path.Combine("newworld", "sources", "world_formids.json"));
         // the cells into the WRLD override's blocks
         foreach (var g in cells.GroupBy(kv => (kv.Key.Item1 >> 5, kv.Key.Item2 >> 5)))
         {
