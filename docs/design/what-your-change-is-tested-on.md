@@ -206,6 +206,11 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
   what was laid is no proof: the 2026-12-10 thickening went red in the stage on bands, caps and the roster after
   its counts were right.
 
+- A creature kind's shown name (`shown_name` in `bindings.json`) reaches the game as overrides in the places plugin.
+  The face bake's copy of that plugin keeps only people (race with the FaceGen Head flag); the shared test's faces step
+  runs the copy dry (about 3 seconds) and fails on any kept actor pointing into the world file. Run it yourself first:
+  `python3 -c 'from tools.places import build as B; B._build_tool(); B.tool("faces", "out/places/plugin/ArgoniaNWPlaces.esp", "-", str(B.WORLD_ESM))'`.
+
 ## The play machine's load order
 
 - A change to the plugins the play machine lays (`$OursPlugins` in `infra/gpu-box/stack.ps1`, and its copy in

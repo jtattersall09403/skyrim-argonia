@@ -358,6 +358,10 @@ else
   tail -40 "$stg/faces-check.txt"; [ $frc = 0 ] || { faces_ok=0; red "faces: the findings above"; }
   # the checked game files is whole or not made: every person of every place the plugin holds has a face (a few new ones baked after
   # the update); a build that saw no people, or lost a folder, stops here (2026-12-06: a checked game files of 0 faces for 132 people)
+  # the bake's selection and link check, dry (no Creation Kit): only people, nothing pointing into the world file,
+  # so a fault of the bake's copy shows here and never first in the update's bake step
+  "$hs_py" -c 'import sys; from tools.places import build; build._build_tool(); build.tool("faces", sys.argv[1], "-", str(build.WORLD_ESM))' "$esp" \
+    || { faces_ok=0; red "faces: the bake's copy of the plugin failed its dry check (above)"; }
   trace_imports faces-whole "$hs_py" -m tools.places.faces whole > "$stg/faces.json" || { faces_ok=0; red "faces: not whole: $(tr '\n' ' ' < "$stg/faces.json" | cut -c1-200)"; }
   [ $faces_ok = 0 ] || { cp "$stg/faces.json" "$KEY_DIR/faces.json"; key_mark faces "$(MADE_TRACES=$MADE_FACES made_key faces "$fc_dir" "$esp" "$esm" -- newworld/places)"; }
 fi

@@ -165,3 +165,12 @@ def test_whole_counts_a_person_without_files_as_missing_unless_to_bake(tmp_path)
               {"fk": "P:2", "kind": "copy", "dst": ["meshes/b.nif", "meshes/b.dds"]}]
     w = F.whole(people, tmp_path)
     assert w["people"] == 2 and w["have"] == 1 and w["missing"] == ["P:2"]
+
+
+def test_face_bake_copy_leaves_creatures_out():
+    """Faces.cs: a creature override (race without FaceGen Head) never reaches the bake; a person does; an unknown race fails."""
+    import subprocess
+    from tools.places import build as B
+    B._build_tool()
+    r = subprocess.run(["dotnet", str(B.TOOL), "facestest"], env=B.DOTNET_ENV, capture_output=True, text=True, timeout=900)
+    assert r.returncode == 0 and "facestest: ok" in r.stdout, r.stdout + r.stderr

@@ -5,14 +5,15 @@
 //   world <world.esm> <request.json> <out.json>   facts of the world ESM the plan needs (Read.cs)
 //   source <plugin> <cell> <out.json> | doors <plugin> <worldspace> <out.json> | list <plugin> <kind> <out.json> |
 //   links <key...>                                what a source plugin holds (Read.cs)
-//   faces <places.esp> <out.esp>                  the face bake's copy of the plugin: its people's faces only (Faces.cs)
+//   faces <places.esp> <out.esp|-> <world.esm>    the face bake's copy of the plugin: its people's faces only (Faces.cs)
+//   facestest                                     the selection leaves creatures out (Faces.cs)
 //   racelooks <out.json> <race edid...>         what each race allows a face to be (Looks.cs)
 //   bodyfacts <out.json> <plugin...>            weight, height, worn-skin and body-tint facts of a load order (BodyFacts.cs)
 //   evenings <Data dir> <out.json> <plugin...>    where a settlement's named adults are in the late evening (Evenings.cs)
 //   dialogue <out dir> <plugin path...> | dialtest <dir>   every topic and INFO as JSONL, game text never in the repo (Dialogue.cs)
 //   shopday <Data dir> <plugin...>   every vendor faction's day: hours, where it trades, its room, door and packages (ShopDay.cs)
 //   study <Data dir> <plugin...> | carriage <Skyrim.esm> | jail <Data dir> <faction...> | crime <Data dir>   override, travel-line and jail evidence (Study.cs)
-var need = args.FirstOrDefault() switch { "ownfurn" or "faces" => 3, "write" or "dump" or "world" or "source" or "doors" or "list" => 4, "study" or "carriage" or "links" or "jail" or "crime" or "flagtest" => 2, "evenings" => 4, "racelooks" => 3, "bodyfacts" => 3, "lightpairs" => 3, "unlockread" => 3, "shopday" => 3, "dialogue" => 3, "dialtest" => 2, "crimetalktest" => 3, "servicetalktest" => 3, "classtest" => 1, _ => 0 };
+var need = args.FirstOrDefault() switch { "ownfurn" => 3, "faces" => 4, "facestest" => 1, "write" or "dump" or "world" or "source" or "doors" or "list" => 4, "study" or "carriage" or "links" or "jail" or "crime" or "flagtest" => 2, "evenings" => 4, "racelooks" => 3, "bodyfacts" => 3, "lightpairs" => 3, "unlockread" => 3, "shopday" => 3, "dialogue" => 3, "dialtest" => 2, "crimetalktest" => 3, "servicetalktest" => 3, "classtest" => 1, _ => 0 };
 if (args.Length < need) return Usage();
 return (args.FirstOrDefault()) switch
 {
@@ -30,7 +31,8 @@ return (args.FirstOrDefault()) switch
     "bodyfacts" => BodyFacts.Run(args[1], args[2..]),
     "dump" => Dump.Run(args[1], args[2], args[3]),
     "ownfurn" => Own.Check(args[1], args[2]),
-    "faces" => Faces.Run(args[1], args[2]),
+    "faces" => Faces.Run(args[1], args[2], args[3]),
+    "facestest" => Faces.Test(),
     "write" => Write.Run(args[1], args[2], args[3..]),
     "world" => Read.World(args[1], args[2], args[3]),
     "dialogue" => Dialogue.Run(args[1], args[2..]),
