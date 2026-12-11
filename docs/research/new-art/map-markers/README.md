@@ -85,8 +85,8 @@ hand, and nothing is in vector form yet; tracing to vector is the first install 
 Two rounds of review. Round 1: 59 pictures over three passes of my own. Round 2, after the lead's notes: 21 more,
 which gave every stone building its own silhouette (fort, keep, Imperial ruin, prison), set the city, town and
 village apart by shape, and drew the sunken ruins, the estates, the outlaw camps and the state's posts as the
-records describe them. Round 3: 5 more, for the city, town, landmark, prison and landing. 85 pictures in all,
-about 4.91 US dollars of Fal fees.
+records describe them. Round 3: 5 more, for the city, town, landmark, prison and landing. Round 4 drew the set from our places
+([round4.md](round4.md)): 8 more. 93 pictures in all, about 5.40 US dollars of Fal fees.
 
 **The two states, measured.** Skyrim's `<Type>Marker` (discovered) is a pale glyph with a dark edge;
 `<Type>MarkerUndiscovered` is a near-black glyph with a pale edge, laid over it. The undiscovered sprite's pale edge
