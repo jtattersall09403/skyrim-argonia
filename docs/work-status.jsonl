@@ -380,3 +380,4 @@
 {"item": "ask:showcase-film:deployed", "state": "done", "evidence": "film 3 min 30 s 1080p, 13 shots, on the board's showcase section (version 1796955864-c04d), playback tested in a browser; shortfalls: compass on screen, no oxen, no Xanmeer exterior", "at": "2026-12-11T02:25:36Z"}
 {"item": "ask:showcase-film:seen", "state": "done", "evidence": "film 3 min 30 s 1080p, 13 shots, on the board's showcase section (version 1796955864-c04d), playback tested in a browser; shortfalls: compass on screen, no oxen, no Xanmeer exterior", "at": "2026-12-11T02:26:00Z"}
 {"item": "ask:walk-films-first-person:landed", "state": "done", "evidence": "f28c6ed8d, 4c0ee1f38: walk_ready sets first person", "at": "2026-12-11T02:48:34Z"}
+{"item": "ask:walk-films-first-person:deployed", "state": "done", "evidence": "in use in walk session-20261210-2014", "at": "2026-12-11T02:48:41Z"}
