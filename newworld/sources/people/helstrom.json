@@ -2873,7 +2873,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She poles a cargo raft from Helstrom to the river villages of Truowa, Korydon, Marzai and Julo. Her passengers could not say her Jel name, so she answers to the name that they gave her.",
+     "text": "She poles rafts from Helstrom's landing to Julo, Gul-Tej, Stormhold, Truowa and Korydon, and at Truowa she takes on the pots Marzai's clay-mound boatmen bring across Lake Ulaish. Her passengers could not say her Jel name, so she answers to the name that they gave her.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_give:helstrom/1",

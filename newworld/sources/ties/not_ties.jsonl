@@ -7,3 +7,5 @@
 {"person": "helstrom.YFMTJK20VGQ52AK51GM46YJQYR", "place": "julo", "why": "boat route in travel table"}
 {"person": "tribal-camp-m2-m68.WHQGHMGVDP17ZTPTTZZ24E01A1", "place": "helstrom", "why": "past tolls, geography"}
 {"person": "tribal-camp-m2-m68.WHQGHMGVDP17ZTPTTZZ24E01A1", "place": "stormhold", "why": "past tolls, geography"}
+{"person": "helstrom.YFMTJK20VGQ52AK51GM46YJQYR", "place": "gul-tej", "why": "a route of the travel network from Helstrom's landing (travel_route), a tie of its own"}
+{"person": "helstrom.YFMTJK20VGQ52AK51GM46YJQYR", "place": "stormhold", "why": "a route of the travel network from Helstrom's landing (travel_route), a tie of its own"}
