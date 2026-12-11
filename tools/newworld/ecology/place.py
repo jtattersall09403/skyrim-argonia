@@ -604,6 +604,8 @@ def build(out: Path) -> dict:
                         "damage_bonus": 0 if p["people"] else toughness.bonus(src, p["size"], band, tough)}
         if gear:
             actors[name]["gear"] = gear
+        if shown := (bind["kinds"].get(p["kind"]) or {}).get("shown_name"):
+            actors[name]["shown"] = shown      # the name the crosshair shows, ours where the author's does not fit
         if by_tag.get(tag):
             actors[name]["spells"] = by_tag[tag]
         p.update(actor=name, region=reg, band=band, cell=[cx, cy], cls=cl, id=ident, fid=f"{fid_of(ident, given):06X}")

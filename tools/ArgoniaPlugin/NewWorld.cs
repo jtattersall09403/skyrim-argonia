@@ -538,6 +538,8 @@ static class NewWorld
             n.EditorID = a.TryGetProperty("edid_suffix", out var es) ? $"ANW_Eco_{src.EditorID}_{es.GetString()}"
                 : $"ANW_Eco_{src.EditorID}_{a.GetProperty("band").GetString()}{kit}{sized}";
             if (a.TryGetProperty("kind", out var kd)) NewWorldAlarm.Mark(mod, n, kd.GetString()!);   // predators raise the alarm calls
+            // the name the crosshair shows: the kind's own where its bindings row gives one (the author's does not fit)
+            if (a.TryGetProperty("shown", out var sh)) { n.Name = new TranslatedString(Language.English, sh.GetString()!); n.Configuration.TemplateFlags &= ~NpcConfiguration.TemplateFlag.BaseData; }
             var cfg = n.Configuration;
             cfg.Level = new NpcLevel { Level = (short)a.GetProperty("level").GetInt32() };
             cfg.TemplateFlags &= ~NpcConfiguration.TemplateFlag.Stats;
