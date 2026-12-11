@@ -1,84 +1,100 @@
 ---
 name: text-review
-description: Review player-visible or world-record prose (place records, quest rows, text strings, dialogue) before commit. Cheap `reader` agents, never the writer, read every sentence against the writing rules; the writer rewrites each flagged section whole; the prose linter catches only the mechanical faults. Run by the agent that owns the change.
+description: Review player-visible or world-record prose (place records, quest rows, text strings, dialogue) before commit. Dialogue runs as a tool, one command per step - every line a build reads collected, exact repeats folded to one entry, read by Sonnet `reader` agents in batches, the flagged lines rewritten by Sonnet `dialogue-rewriter` agents in a few large batches, each rewrite applied to every copy, linted and the changed lines read again. Run by the agent that owns the change, as a small coordinator that never holds line text itself.
 ---
 
 # Text review
 
-In the quest path ([quest-system](../quest-system/SKILL.md)) this follows dialogue-write and comes before the intent check (dialogue-write section 6); its truth reader runs again once the quest is built.
+In the quest path ([quest-system](../quest-system/SKILL.md)) this follows dialogue-write and comes before the intent
+check (dialogue-write section 6); talk-write's loop and place-npcs route a place's talk here too. Its truth reader
+runs again once the quest is built.
 
-Who does what:
-- **The reader judges.** Text is reviewed by cheap `reader` agents (their model is in `.claude/agents/reader.md`),
-  each given the writing rules whole and a slice of the text, reading every sentence as an editor. A reader is never
-  the writer. Every rule that needs judgement (personification, figurative keep and hold, a thing that means, nouns
-  butting together, the bare sale, passive for the actor, "and" for "but", closers, compression, register) is the
-  reader's.
+## Who does what, on which model
+
+- **The coordinator** is the agent that owns the change. It runs the tool's steps and starts the agents. It holds
+  paths and counts only: it never reads a batch, a flag file or a rewrite into its own context. A line it must judge
+  itself (a fact no one holds) is read alone, by its id.
+- **Readers judge.** Sonnet `reader` agents, never the writer, each given the rules and one batch. Every rule that
+  needs judgement (personification, figurative keep and hold, a thing that means, nouns butting together, passive for
+  the actor, "and" for "but", closers, compression, register, variety) is the reader's.
+- **Rewriters rewrite.** Sonnet `dialogue-rewriter` agents (`.claude/agents/dialogue-rewriter.md`), each given one
+  large batch of flagged lines, by the rewrite step (step 5). A person written whole from a brief is
+  `dialogue-writer`'s (Opus), never a review's.
 - **The linter is for the very basic things.** `.claude/skills/dialogue-write/lint.py` catches mechanical faults (a
-  banned word, a non-ASCII mark, "you" in a record, a counted distance, a sentence over 150 characters) and gives the
-  reader a list of places to look first. It never stands in for a reader.
-- **The writer rewrites.** Each flagged section goes back to an Opus writer (the one who owns the text: the place's
-  agent, the person's dialogue writer, the quest writer), who rewrites the whole section, never only the flagged
-  sentence, keeping every fact, name, number, lore claim, statement tier and source.
+  banned word, a digit in a spoken line, a debt in months, a sentence over 150 characters). It never stands in for
+  a reader.
+- **Each agent costs about a dollar to start**, so batches are large: a reader takes about 100 lines, a rewriter
+  about 60 flagged lines; never a handful.
 
-## Steps
+## Dialogue: the steps
 
-1. **The rules.** Make one rules file for the readers: the "People and talk" section of
-   [owner-bar](../../../story/design/owner-bar.md) whole (each bullet that states a writing rule ends with the ids
-   of its bans), [style-core](../../../story/design/text/style-core.md) whole, and for dialogue the culture register
-   and the `review` entries of `.claude/skills/dialogue-write/bans.yaml` whole (rule, bad, good), each checked by id:
-   a reader's report row names the id it found. Head it with the register of the text (records are reference prose,
-   a UESP page; dialogue is the speaker's) and with any example the owner gave of the fault in hand.
-2. **The slices.** Give each reader a fixed slice it can read whole (about 50,000 characters), each field or line
-   with its key and the linter's hits beside it. Place, region and culture records:
-   `python3 -m tools.newworld.prose_lint --dump FILE` lists every prose field by key, and `--all --out FILE` gives
-   the linter's hits. Dialogue is read as a table from the database, one row per line with its speaker, place, stage
-   window, prompt, reply topics and `sets`, grouped by place, in the order a player meets it. Launch every reader in
-   one message.
-3. **The read.** Each reader writes one row per fault to its report: the key, the failing sentence verbatim, the
-   rule, the reason. For dialogue and journal text the brief adds:
-   - a question or demand put to the player with no reply topic listed beside the line;
-   - an offer, hand-over or promise with no `sets` listed beside the line;
-   - a fact two speakers of the same place and stage window both state;
-   - a noun for a place, prop or scene that is not in the quest's hosts and things;
-   - a pronoun that disagrees with the person's listed sex; a person named by role where a name is listed;
-   - a prompt that is a bare label, not a sentence the player would say;
-   - a sentence that does not parse on a slow read (a verb doubled, a referent missing);
-   - a squeezed sentence: read with only the sentence before it, a stranger cannot say who does what to whom and why
-     ("I carry for them": what, from where, for whom, for what pay);
-   - two clauses joined by a comma and "and" (the linter's B42 finds most; the reader finds the rest).
-3b. **The variety read** (dialogue). A second reader is given the whole of a place's talk at once, every speaker, and
-   another the quests' lines across places, each read line by line, never by a count or a script. Each lists every
-   distinctive phrase, image, sentence shape, opening or closing that recurs more often than a player would expect
-   from different people, with every line that uses it. Ordinary English and names do not count. A third reader is
-   given every line that explains one term a newcomer cannot know (the Owing, the Hist, the naheesh, the runners:
-   `grep` the term over all talk, quest lines, journals and scenes) side by side, and lists any frame or closing
-   sentence of the explanation ("That debt is an Owing") used by more than three speakers: most speakers use the word
-   inside the telling, some never define it because their sentence already shows it, a few define it outright. Each
-   use goes back to
-   the writer, who rewrites it from what that speaker would say (their trade, mood, relation to the hearer and the
-   facts), never by putting another stock phrase in its place; the reader reads the changed lines again and the round
-   ends when no new phrase has become the common one.
-4. **The truth reader** (quest and talker text, once the plugin is built). Read the forms back
-   (`plugin.sh questform-read out/questform-read`), then per quest or settlement build the input with
-   `python3 -m tools.argonia_world.truth_brief <quest id | settlement id> --out BRIEF.md`: every line, journal entry,
-   objective (and a talker's stated trade) beside the surroundings sheet of its speaker and of each person or thing
-   it names (`python3 -m tools.argonia_world.surroundings <ref or id>`). Spawn one fresh `reader` per quest or place,
-   never the writer, all in one message, each told to read BRIEF.md and do what it asks. It writes
-   `story/design/quests/review/truth/<quest>.md`: every claim the sheet does not support, each with the sheet's fact
-   and a true rewrite. Fix each at its source, one way only: the line (through dialogue-write's change of a line),
-   or, inside the quest ceiling's world edits, the placement. Note under each row how it was fixed, or why it stands.
-5. **The rewrite.** Group the faults by section (a record's note, a person's topic) and send each group to the
-   writer with the rules file. A person's service `detail` copies the place record's promise word for word, so a rewrite of either changes both in the same change. The writer rewrites each flagged section whole to every rule, varying the fix from
-   one section to the next, and changes no fact; a sentence that cannot be put right without deciding a fact is
-   listed for the lead. Records are written back through their source (`newworld/sources/research/`, then
-   `~/.argonia/venv/bin/python -m tools.newworld.refresh`), never in a generated table. Some values are read from a
-   record's words (a place's disposition from "wary of strangers" or "turns them away", its law from "ex-Imperial" or
-   "Archwarden" in who has it, its wealth from trade words such as "merchant" or "toll"), so after the refresh compare
-   `place_danger`, `place_law` and `place_wealth` with main: a value that moved is a fact that moved, and the wording is
-   put back until it reads the same.
-6. **The linter, last.** Dialogue: `python3 .claude/skills/dialogue-write/lint.py LINES.txt --race <race>`. Records:
-   `python3 -m tools.newworld.prose_lint --base origin/main` (the lane check runs it on every changed record field).
-   Fix every hard hit; do not re-run the readers after it. Text the owner reads (plans, reports, issue text) is
-   linted with `--owner-facing` too; `owner_inbox.py` runs those warnings on every post and comment.
-7. **Finish.** Report the fields read, the faults found and rewritten, the sections listed for others, and any
-   doubts about facts. Commit by pathspec.
+Every step is `python3 -m tools.dialogue_review <step> --run DIR --tree <worktree>`. It reads and writes files in
+DIR, prints counts and paths only, and skips work whose output exists, so a run resumes where it stopped (`status`
+shows each step's counts).
+
+1. **collect**: every line a build step reads (talk tsvs, the quest lines and journals of the new world's quests,
+   scenes) to `all.json`, each with its id, store, speaker and topic. Text nothing builds is not reviewed.
+2. **fold**: exact repeats folded to one entry with the list of its copies (`folded.json`). Each text is read and
+   rewritten once.
+3. **batch-read** (`--size 100`): `readNN.txt`, one entry per row under a fixed id, with the output template the
+   reader copies (`uNNNN | ban | why`). Start one `reader` per batch, all in one message, each told: read
+   `story/design/owner-bar.md` "People and talk" whole and the `review` entries of
+   `.claude/skills/dialogue-write/bans.yaml`, then every line of the batch as an editor, and write `readNN.out`.
+   For dialogue and journal text a reader also flags: a question to the player with no reply listed; an offer or
+   hand-over with nothing set; a noun for a place or thing not in the quest's hosts and things; a pronoun against
+   the person's sex; a prompt that is a bare label; a sentence that does not parse on a slow read; a squeezed
+   sentence a stranger cannot follow with only the sentence before it.
+4. **The variety read**, launched with step 3 so its finds go into the one rewrite. Readers given whole sets side
+   by side, read line by line, never by a script:
+   - a place's talk whole, every speaker, and the quests' lines across places: every distinctive phrase, image,
+     opening or closing that recurs more often than a player would expect from different people;
+   - every line that explains one term a newcomer cannot know (the Owing, the Hist, the naheesh, the runners; `grep`
+     the term over all stores): a frame or closing sentence of the explanation used by more than three speakers;
+   - every line about an Owing, side by side: a number of days used more than twice, a misdeed told in the same words
+     more than twice, a shared frame used more than three times (the sentence table in
+     `story/lore/topics/labour-and-bondage.md` §7 gives each person their own band, number and misdeed).
+   Each writes its finds in the same `uNNNN | ban | why` rows to `varietyNN.out`.
+5. **gather**, then **batch-rewrite** (`--size 60`): `flags.json`, then `rwNN.json`, each flagged entry with its
+   text, speaker, topic and flags. Start one `dialogue-rewriter` per batch, all in one message. **The rewrite step**,
+   which each rewriter follows: read owner-bar "People and talk" and dialogue-write section 4 with `bans.yaml` once;
+   judge each flag, leaving a false one unchanged; otherwise write the whole line again, in that speaker's own way,
+   so every fault is gone and every rule holds, varying the fix from line to line and never swapping in another
+   stock phrase; change no fact, name, number, direction or intent and add none; a line that needs a fact no one
+   holds is left and returned as SHORT with the fact wanted; write `{uNNNN: new line}` to `rwNN.out.json`.
+6. **apply**: every rewrite onto every copy of its entry, matched on the old text, so a row moved by another change
+   is still found; a copy whose text has changed since collect is refused and listed. Writes `changed.json`.
+7. **lint**: the linter over the changed files; every hard hit is fixed.
+8. **reread**: `rereadNN.txt`, the changed lines only as OLD/NEW pairs, to one `reader` that flags a rule break or a
+   lost fact; its finds go round steps 5 to 7 once more. The round ends when no new phrase has become the common one.
+9. **Once the text is in the stores**, for each changed place: `python3 -m tools.argonia_world.talk_names
+   hearings --place P` and `talk_check --place P` (at most 8 responses an answer, 120 characters each);
+   `python3 -m tools.questform.scenes check P`, a listener reader for each stale scene and `listen P S --pass`;
+   `tooling/check_my_quests.sh` under `tooling/job_guard.sh` where a quest's lines changed.
+
+## Records and other prose
+
+- **The rules and slices.** One rules file: owner-bar "People and talk" whole and
+  [style-core](../../../story/design/text/style-core.md), headed with the register (records are reference prose, a
+  UESP page). `python3 -m tools.newworld.prose_lint --dump FILE` lists every prose field by key and `--all --out FILE`
+  the linter's hits; readers take slices of about 50,000 characters, all launched in one message, and write one row
+  per fault (key, sentence, rule, reason).
+- **The rewrite.** The faults grouped by section go to a `dialogue-rewriter` by the rewrite step, the whole section
+  rewritten. A person's service `detail` copies the place record's promise word for word, so a rewrite of either
+  changes both. Records are written back through their source (`newworld/sources/research/`, then
+  `~/.argonia/venv/bin/python -m tools.newworld.refresh`), never in a generated table; after the refresh compare
+  `place_danger`, `place_law` and `place_wealth` with main, and a value that moved is wording put back until it reads
+  the same.
+- **The linter, last**: `python3 -m tools.newworld.prose_lint --base origin/main`; text the owner reads also with
+  `--owner-facing`.
+
+## The truth reader (quest and talker text, once the plugin is built)
+
+Read the forms back (`plugin.sh questform-read out/questform-read`), then per quest or settlement
+`python3 -m tools.argonia_world.truth_brief <quest id | settlement id> --out BRIEF.md`. One fresh `reader` per
+quest or place, all in one message, reads BRIEF.md and writes `story/design/quests/review/truth/<quest>.md`: every
+claim its surroundings sheet does not support, with the sheet's fact and a true rewrite. Each is fixed at its source,
+the line (by the rewrite step) or, inside the quest ceiling's world edits, the placement, with how under each row.
+
+## Finish
+
+Report the lines read, flagged, rewritten and judged false, the SHORT items, and the shas. Commit by pathspec.
