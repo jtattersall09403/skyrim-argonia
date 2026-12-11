@@ -120,7 +120,11 @@ banner, a Nordic shop board) is swapped in place for one that says the right thi
 from a mod is replaced like for like by our own version of it: the same held model with our cloth, exactly where the
 carried one hangs, at its position, turn and scale (`swap` keeps them), never moved or rehung; none is added where
 the source had none unless the owners rule needs one. Every one of a held banner the palette replaces is swapped,
-in every room: the draft check names any left in a place that hangs its palette banner. A piece placed fresh: added where the place, a locale or a
+in every room: the draft check names any left in a place that hangs its palette banner. Every banner a place hangs,
+outdoors and in every room, is a palette piece or a source's banner looked at and kept: one that says nothing of
+another power (Skyrim's plain dyed cloths) is listed in `newworld/sources/art/banners-kept.jsonl` with what was seen;
+any other is swapped for the palette piece of whoever runs its spot. The draft check fails a banner that is neither
+(`signhang.banner_unlisted`). A piece placed fresh: added where the place, a locale or a
 thing needs to be known for what it is. A faction's banners go on, at, by or flanking the building it runs, wherever
 a walker on the approach to its door sees them whole and reads the building as theirs: never on a face turned from
 the approach, through a wall or rock, or across the doorway a person walks through. A door's mouth or porch mesh is
@@ -157,8 +161,10 @@ camp; any `src.*` bundle). It shows how one comparable place did it; it is a ref
 - Every sign is fixed to something by its real triangles, never by a box: a beam's inner end let into the wall or
   post, a rod let into the post's face, the cloth's top band resting on the rod's front, the ties over the rod and the
   cloth, the discs on their ties, a sign's own post sunk in the ground, standing 24 clear of the building beside it
-  with what hangs from it (never a post in a wall, nor discs pressed flat against one). Where no wall or post is within reach, the
-  sign stands on a post of ours from the palette, sunk, beside the door. A blade sign out over the street keeps its
+  with what hangs from it (never a post in a wall, nor discs pressed flat against one). A disc or board hung on a wall
+  lies wholly inside the wall's face, its whole rim over the wall's real triangles; a curved or short wall that cannot
+  hold it, and a place where no wall or post is within reach, takes a post of ours from the palette, sunk, beside the
+  door. A blade sign out over the street keeps its
   lowest edge 1.9 m over the ground under it. `draft check` reads all of it from the meshes (`signhang.sign_faults`),
   outside and in every room that holds a sign or banner of ours (a room's walls and floor are its surfaces; the
   source's own hangings in it are its maker's and are not judged; a wall-sized static its maker filed as clutter, as a

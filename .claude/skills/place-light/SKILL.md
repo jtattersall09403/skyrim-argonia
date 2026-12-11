@@ -15,6 +15,8 @@ Stages: `lights`, `hang`. Part of step 9 of the place path ([place-system](../pl
   fails an unlit added forge); an added smelter or alchemy lab carries none. A town's streets on a way in are lit as
   [town-approaches](../../../docs/design/town-approaches.md) says (a lamp post, brazier or lantern every 30 m at most,
   and at each threshold and junction); other added walks and steps at the rate the source lit its own, usually none.
+  A thing a player comes for at night (a held captive's cage, a quest thing out of doors) stands within the light of
+  a fixture of the place, lit from dusk as the place's own fires are.
 - Every light source we add carries its light: a candle, chandelier, sconce, brazier, fire, forge, glowing crystal or
   anything else the measured pairing holds (`tools/places/light_pairs.json`: what Skyrim, its DLCs and our source mods
   place with a light beside it, that light and its offset in the thing's own frame). The `lights` stage, `look place`
@@ -63,7 +65,9 @@ A fire is one set, laid and checked whole (`tools/places/draft/fires.py`):
 - **The hearth.** A base that reads as a hearth: a ring of stones, the burner `ALPAFurnWoodBurner01`, the oven
   `ALPAFurnWoodBurner02`, or Bethesda's `Campfire01LandBurning` or `Campfire01Burning`, which carry their own rocks,
   logs and flame.
-- **The flame in its hearth.** A flame model carries an ember disc at its foot, and the disc lies in its hearth: on
+- **The flame in its hearth.** A flame stands only in its burner, hearth, ring or fixture, never against a bare wall
+  and never under cloth (a banner, an awning) within its flame's height. A flame model carries an ember disc at its
+  foot, and the disc lies in its hearth: on
   the burner's bowl or the oven's floor, never wider than the hearth and never floating over it. Take the flame's
   scale, place and height from the maker's own fires on the same hearth, measured from the built game files, never
   from a flame at scale 1. King of the Murkmire's: on a burner at 1.1, `FXfireWithEmbersLogs01` at 0.49 on the

@@ -162,7 +162,9 @@ metres ([place-system](../place-system/SKILL.md), The working method).
   house only where it may not stand lower (the waterline). After the stroke, every row seated on the ground nearby
   takes the height its rule now gives (the draft check's `not seated` line), and `tooling/check_my_place.sh` runs
   before landing. Never dig the porch down to the door, and never cut the ground round a door that stands on its own
-  entrance's raised plinth: a walker steps up onto the plinth.
+  entrance's raised plinth: a walker steps up onto the plinth. The plinth (and any slab a building stands on) has its
+  whole underside in the ground, read against the maker's own plinth by its real triangles (`footing`), no corner
+  over a drop: a corner over a drop is seated by the building's stroke or the ground under it raised, never left.
   Then read each door's way out: the land in the first 3 m from its arrival climbs no more than a step (32) in a
   metre and two steps (64) in all (the door check's `its way out climbs`). Where it climbs more, grade the way the
   width of a path from the entrance's front foot up to the ground 7 m out (`look <place> land <x,y> <x,y> --grade

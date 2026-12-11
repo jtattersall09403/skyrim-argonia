@@ -23,8 +23,9 @@ Where a piece (a building, a frame, a leaf, a fixture, a piece of furniture) is 
 
 The first thing done to a carried source, outside and in every room, before any other verdict: pieces that plainly
 belong to another culture than this place's (Nordic, Imperial, Orcish, Dwemer: fur beds and fur-covered bedrolls,
-Nordic furniture, banners, some torches, lanterns and lamp posts) are swapped by hand for pieces we already hold
-that fit who lives here. A source's banner or sign that says the wrong thing for our place (another power's banner,
+Nordic furniture, banners, some torches, lanterns and lamp posts, a fair's striped pavilions, bunting and shields,
+wire and picket fences and rails) are swapped by hand for pieces we already hold that fit who lives here; a market
+stall or stand we keep or lay is the place's own culture's. A source's banner or sign that says the wrong thing for our place (another power's banner,
 a Nordic shop board) is swapped for the piece of the sign palette that says the right thing at its scale (the
 banner of the faction that runs that spot, a trade's mark or banner where that trade is plied, a household's
 hanging), or goes where nothing belongs there; a piece is swapped in only for what it was made for, its `made_for`
@@ -82,7 +83,9 @@ was seen.
 - **Prune**: what only makes sense for the source's kind or the record does not support: boats afloat on dry ground,
   fishing markers over mud, a mine, a smelter where the record has no smith, a lived camp's traps, a quest dungeon's
   scripted things, a piece standing inside something we add, and a piece that only makes sense with one the
-  footprint or a prune left out (a gate with no fence or wall either side, a gatepost, a hitching rail with no road,
+  footprint or a prune left out (a gate with no fence or wall either side, a doorway, arch or gate frame with a wall
+  a step behind it that no way passes through, which is pruned or opened, judged by walking through it, a gatepost,
+  a hitching rail with no road,
   a sign for a pruned shop, a marker that served the source's own guards, patrols or quests and that no person,
   patrol, door or quest of ours uses). `look delete <thing>`; a whole structure goes with its doors, rooms and what
   hangs on it. After each prune, look at what stood with it for such orphans.

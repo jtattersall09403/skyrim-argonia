@@ -218,3 +218,15 @@ def test_a_banner_resting_on_its_pedestal_and_a_set_as_the_source_hung_it_pass_t
     assert got == []
     carried = [dict(r, src="Black Marsh.esm:000001") for r in (rod, ban)]
     assert sh.mount_faults(carried, {r["id"]: sh._mesh(r, BASES) for r in carried}, BASES, lambda w, reach: [], carried) == []
+
+
+def test_a_banner_neither_on_the_palette_nor_looked_at_and_kept_fails():
+    """Item 118.33: two Curse of Cipactli Xanmeer banners (blue, a red slash, a sun) hung at Helstrom's arrival, caught
+    by nothing; a palette piece, a listed kept source banner and a banner's bare anchor or bar pass."""
+    bases = {"src:XAN": {"edid": "CIPHTBMXanLongBannerB2", "model": "cip/banners/xanlong.nif"},
+             "pal:SIS": {"edid": "ArgoniaBannerSiseiXul"}, "sk:BLUE": {"edid": "GenericBannerBlue01"},
+             "sk:BAR": {"edid": "XanmeerBannerAnchor", "model": "dlc2dweclutterbannerbar01.nif"}}
+    spaces = {"exterior": [{"id": "x", "base": "src:XAN"}, {"id": "s", "base": "pal:SIS"},
+                           {"id": "b", "base": "sk:BLUE"}, {"id": "a", "base": "sk:BAR"}]}
+    got = sh.banner_unlisted(spaces, bases, kept={"sk:BLUE": {}}, palette={"pal:SIS"})
+    assert len(got) == 1 and got[0].startswith("banner x")

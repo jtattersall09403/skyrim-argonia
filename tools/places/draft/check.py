@@ -511,6 +511,10 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     bad += rest.place_faults(place_id, places)
     # 15b. no banner the palette replaces left hanging where the place hangs its palette banner (a missed swap)
     bad += signhang.palette_missed(built_spaces)
+    # 15e. every banner hung is a palette piece or a source banner looked at and kept (banners-kept.jsonl)
+    for room, rrefs in built_spaces.items():
+        bases.update(io.catalogue_bases({r["base"] for r in rrefs if r.get("base")} - set(bases)))
+    bad += signhang.banner_unlisted(built_spaces, bases)
 
     # what the people rows read of the place: its beds, its venues' room, its rooms' source names
     beds_total = 0

@@ -103,7 +103,8 @@ exterior row seated `stilts` on a flat low spot between roots, clear of streets,
 - No even rows: plants, stakes and stacks set in a grid read as planted; scatter them as they would fall or grow.
 - A boat lies at water, afloat or drawn up on the bank's edge, never on dry grass; only a boat on its building rack
   at a boat-wright's bench stands ashore, by the bench.
-- A trough, a rack or a stack stands against a wall, never through it.
+- A trough, a rack or a stack stands against a wall, never through it; a tree, palm or plant stands clear of every
+  wall and rim by its trunk's width, read from the wall's real triangles, and one through a wall is moved clear.
 - Every way in shows harmless life by day within Skyrim's median nearest critter to a village (20.5 m,
   `newworld/sources/ecology/skyrim_villages.json`), as Skyrim's villages do: the region's day kinds as the ecology
   binds them (`bindings.json` `critter_kinds`: bees for cicada-chorus, dragonflies for reed-borer, Skyrim's circling

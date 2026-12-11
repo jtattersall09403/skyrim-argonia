@@ -870,6 +870,36 @@ def palette_missed(spaces: dict[str, list[dict]], palette: list[dict] | None = N
             for sp, refs in sorted(spaces.items()) for r in refs if r.get("base") in swap and not r.get("removed")]
 
 
+PALETTE = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "art" / "sign-palette.json"
+KEPT = Path(__file__).resolve().parents[2] / "newworld" / "sources" / "art" / "banners-kept.jsonl"
+BANNER = re.compile(r"banner(?!anchor|bar)", re.I)   # a banner's cloth, never the bare anchor or bar it hangs from
+
+
+def banner_unlisted(spaces: dict[str, list[dict]], bases: dict, kept: dict | None = None,
+                    palette: set | None = None) -> list[str]:
+    """Every banner hung in a place (a base whose editor id or model names a banner) is a palette piece (the faction
+    banners and the sign palette) or a source's banner listed in banners-kept.jsonl as looked at and kept, with what
+    was seen: a source mod's banner of another culture that no palette row replaces is otherwise caught by nothing
+    (item 118.33: the owner's two unknown banners, blue with a red slash and a sun, at Helstrom's arrival)."""
+    if palette is None:
+        palette = {p["key"] for f in (BANNERS, PALETTE) if f.exists() for p in json.loads(f.read_text())["pieces"]}
+    if kept is None:
+        kept = {json.loads(ln)["base"]: json.loads(ln) for ln in KEPT.read_text().splitlines() if ln.strip()} \
+            if KEPT.exists() else {}
+    out = []
+    for sp, refs in sorted(spaces.items()):
+        for r in refs:
+            k = r.get("base")
+            b = bases.get(k) or {}
+            if r.get("removed") or not k or k in palette or k in kept or str(k).startswith("ArgoniaOwn.esp:"):
+                continue
+            if BANNER.search(f"{b.get('edid') or ''} {b.get('model') or ''}"):
+                out.append(f"banner {r['id']} (in {sp}): {b.get('edid') or k} is no palette piece and no source banner "
+                           f"looked at and kept (banners-kept.jsonl): swap it for the palette piece of whoever runs "
+                           f"the spot, or look at it and list it with what was seen")
+    return out
+
+
 def key_of(fault: str) -> str:
     """A finding's key: its pieces and the first words of what is wrong, without the measured numbers (they move as a
     sign is mended)."""
