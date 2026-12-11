@@ -386,3 +386,5 @@
 {"item": "ask:name-as-a-verb-banned:landed", "state": "done", "evidence": "46658076c: the rule in owner-bar, the rulings index and memory", "at": "2026-12-11T02:49:05Z"}
 {"item": "ask:arrival-turn-skill:deployed", "state": "done", "evidence": "the play machine updated with main at 469f4bed9", "at": "2026-12-11T03:58:30Z"}
 {"item": "ask:walk-film-narration:deployed", "state": "done", "evidence": "the play machine updated with main at 469f4bed9", "at": "2026-12-11T03:58:30Z"}
+{"item": "ask:helstrom-f091-empty-stalls:seen", "state": "done", "evidence": "seen right in the game, still 15898, also 15897, 15903 (could the look be wrong: the banner's rod meets the wall at its corner edge, seen from one side at 15 degrees up; Chuxee came 15 game minutes after eight, still walking in from her house)", "at": "2026-12-11T05:05:04Z"}
+{"item": "ask:helstrom-f091-empty-stalls:seen", "state": "done", "evidence": "seen right in the game, still 15912, also 15898, 15897, 15908, 15903 (could the look be wrong: the Market Cave sellers were read only from 09:17, not at 08:05; the banner's rod was seen from one side)", "at": "2026-12-11T05:27:37Z"}
