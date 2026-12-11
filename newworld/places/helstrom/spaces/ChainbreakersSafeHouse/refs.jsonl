@@ -7,6 +7,7 @@
 {"id":"Black Marsh.esm:1E4325","src":"Black Marsh.esm:1E4325","removed":true}
 {"id":"Black Marsh.esm:1E4326","src":"Black Marsh.esm:1E4326","removed":true}
 {"id":"Black Marsh.esm:1E433C","src":"Black Marsh.esm:1E433C","removed":true}
+{"id":"Black Marsh.esm:1E4342","src":"Black Marsh.esm:1E4342","removed":true,"why":"one candle cluster on the table carried nine lights reaching one spot (Skyrim's rooms never more than six): this unshadowed candle light taken out, its cluster keeps its shadowed lights (place-light, A room's light)"}
 {"id":"Black Marsh.esm:1E434A","src":"Black Marsh.esm:1E434A","removed":true}
 {"id":"Black Marsh.esm:1E434B","src":"Black Marsh.esm:1E434B","removed":true}
 {"id":"Black Marsh.esm:1E4354","src":"Black Marsh.esm:1E4354","removed":true}
@@ -18,6 +19,7 @@
 {"id":"Black Marsh.esm:1E4367","src":"Black Marsh.esm:1E4367","removed":true}
 {"id":"Black Marsh.esm:1E436A","src":"Black Marsh.esm:1E436A","removed":true}
 {"id":"Black Marsh.esm:1E436B","src":"Black Marsh.esm:1E436B","removed":true}
+{"id":"Black Marsh.esm:1E436C","src":"Black Marsh.esm:1E436C","removed":true,"why":"one candle cluster on the table carried nine lights reaching one spot (Skyrim's rooms never more than six): this unshadowed candle light taken out, its cluster keeps its shadowed lights (place-light, A room's light)"}
 {"id":"Black Marsh.esm:1E4371","src":"Black Marsh.esm:1E4371","removed":true}
 {"id":"Black Marsh.esm:1E4379","src":"Black Marsh.esm:1E4379","removed":true}
 {"id":"Black Marsh.esm:1E437A","src":"Black Marsh.esm:1E437A","removed":true}
@@ -43,6 +45,7 @@
 {"id":"Black Marsh.esm:1E43CF","src":"Black Marsh.esm:1E43CF","removed":true}
 {"id":"Black Marsh.esm:1E43D0","src":"Black Marsh.esm:1E43D0","removed":true}
 {"id":"Black Marsh.esm:1E43D3","src":"Black Marsh.esm:1E43D3","removed":true}
+{"id":"Black Marsh.esm:1E43E2","src":"Black Marsh.esm:1E43E2","removed":true,"why":"one candle cluster on the table carried nine lights reaching one spot (Skyrim's rooms never more than six): this unshadowed candle light taken out, its cluster keeps its shadowed lights (place-light, A room's light)"}
 {"id":"Black Marsh.esm:1E43E9","src":"Black Marsh.esm:1E43E9","removed":true}
 {"id":"Black Marsh.esm:1E43EC","src":"Black Marsh.esm:1E43EC","removed":true}
 {"id":"Black Marsh.esm:1E43EE","src":"Black Marsh.esm:1E43EE","removed":true}
@@ -59,6 +62,7 @@
 {"id":"Black Marsh.esm:1E443C","src":"Black Marsh.esm:1E443C","removed":true}
 {"id":"Black Marsh.esm:1E4440","src":"Black Marsh.esm:1E4440","removed":true}
 {"id":"Black Marsh.esm:1E4444","src":"Black Marsh.esm:1E4444","removed":true}
+{"id":"Black Marsh.esm:1E444A","src":"Black Marsh.esm:1E444A","removed":true,"why":"one candle cluster on the table carried nine lights reaching one spot (Skyrim's rooms never more than six): this unshadowed candle light taken out, its cluster keeps its shadowed lights (place-light, A room's light)"}
 {"id":"Black Marsh.esm:1E444D","src":"Black Marsh.esm:1E444D","removed":true}
 {"id":"Black Marsh.esm:1E4452","src":"Black Marsh.esm:1E4452","removed":true}
 {"id":"Black Marsh.esm:1E4464","src":"Black Marsh.esm:1E4464","removed":true}
@@ -81,7 +85,7 @@
 {"id":"helstrom.LOOK128PLACE","base":"Skyrim.esm:097F6A","kind":"container","pos":[-6830.0,19950.0,14778.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"above","dz":14778.0},"why":"a small sack of salt and roots","tier":"AGENT_INVENTED"}
 {"id":"helstrom.LOOK155PLACE","base":"Skyrim.esm:05CAE1","kind":"clutter","pos":[-5999.98,20216.3,14822.95],"rot":[-1.5707,-0.00265,0.00265],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the hammer that breaks a shackle's pin","tier":"AGENT_INVENTED"}
 {"id":"helstrom.LOOK156PLACE","base":"Skyrim.esm:033761","kind":"clutter","pos":[-5885.0,20520.0,14823.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a roll of paper: the next stop on the way out of the province, written in the band's word","tier":"AGENT_INVENTED"}
-{"id":"helstrom.LOOK157PLACE","base":"Skyrim.esm:01BE1A","kind":"clutter","pos":[-6146.0,20539.0,14846.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"plain clothes to change into, so a hunted face walks out as a market hand","tier":"AGENT_INVENTED"}
+{"id":"helstrom.LOOK157PLACE","base":"Skyrim.esm:01BE1A","kind":"clutter","pos":[-6145.94,20539.01,14838.78],"rot":[-0.03891,0.27557,-0.0054],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"plain clothes to change into, so a hunted face walks out as a market hand","tier":"AGENT_INVENTED"}
 {"id":"helstrom.LOOK158PLACE","base":"Skyrim.esm:06C1DA","kind":"clutter","pos":[-6120.0,20510.0,14845.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a second set of plain clothes","tier":"AGENT_INVENTED"}
 {"id":"helstrom.LOOK464SWAPL","base":"Skyrim.esm:088238","kind":"light","pos":[-5877.3,20525.83,14839.17],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free"},"why":"the light King of the Murkmire.esp:0C1EC5 carries where the game places it"}
 {"id":"helstrom.LOOK467SWAPL","base":"Skyrim.esm:088238","kind":"light","pos":[-6836.3,19076.47,14831.18],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free"},"why":"the light King of the Murkmire.esp:0C1EC5 carries where the game places it"}
@@ -135,7 +139,3 @@
 {"id":"helstrom.SAFEHOUSEWATERBARREL","base":"Skyrim.esm:092127","kind":"activator","pos":[-6930.0,19380.0,14777.71],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"above","dz":0.0},"why":"the band's water to sit out a search, a rain barrel filled before the hatch is shut","tier":"AGENT_INVENTED"}
 {"id":"helstrom.SIGNSAFEHOUSEBANNER","base":"ArgoniaOwn.esp:00D018","kind":"clutter","pos":[-7132.49,19646.99,15013.44],"rot":[0.0,0.0,6.26258],"scale":0.8,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the Chainbreakers' scratched mark hung inside their safe house (Ruusa-Wan's), behind the Market Cave: their banner is never shown in the open","tier":"AGENT_INVENTED"}
 {"id":"helstrom.TKPVNR8FHMNGDV0X93CZHVEP3N","src":"Black Marsh.esm:1E436F","removed":true}
-{"id":"Black Marsh.esm:1E43E2","src":"Black Marsh.esm:1E43E2","removed":true,"why":"one candle cluster on the table carried nine lights reaching one spot (Skyrim's rooms never more than six): this unshadowed candle light taken out, its cluster keeps its shadowed lights (place-light, A room's light)"}
-{"id":"Black Marsh.esm:1E444A","src":"Black Marsh.esm:1E444A","removed":true,"why":"one candle cluster on the table carried nine lights reaching one spot (Skyrim's rooms never more than six): this unshadowed candle light taken out, its cluster keeps its shadowed lights (place-light, A room's light)"}
-{"id":"Black Marsh.esm:1E4342","src":"Black Marsh.esm:1E4342","removed":true,"why":"one candle cluster on the table carried nine lights reaching one spot (Skyrim's rooms never more than six): this unshadowed candle light taken out, its cluster keeps its shadowed lights (place-light, A room's light)"}
-{"id":"Black Marsh.esm:1E436C","src":"Black Marsh.esm:1E436C","removed":true,"why":"one candle cluster on the table carried nine lights reaching one spot (Skyrim's rooms never more than six): this unshadowed candle light taken out, its cluster keeps its shadowed lights (place-light, A room's light)"}

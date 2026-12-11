@@ -5,6 +5,7 @@
 {"id":"King of the Murkmire.esp:76831A","src":"King of the Murkmire.esp:76831A","removed":true}
 {"id":"King of the Murkmire.esp:76831E","edid":null,"base":"Skyrim.esm:10C0E3","kind":"clutter","pos":[6760.133,-5499.81,5648.728],"rot":[0,0,5.9831862],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:76831E","seat":{"mode":"free"}}
 {"id":"King of the Murkmire.esp:768346","edid":null,"base":"King of the Murkmire.esp:00AF42","kind":"clutter","pos":[7499.044,-5477.716,5679.058],"rot":[0,0,1.6],"scale":1,"layer":"place","flags":[],"src":"King of the Murkmire.esp:768346","seat":{"mode":"free"}}
+{"id":"King of the Murkmire.esp:989BF1","src":"King of the Murkmire.esp:989BF1","pos":[7558.788,-5229.886,5735.049],"why":"carried with King of the Murkmire.esp:7682FC, which was moved: it rests where it rested on it in the source"}
 {"id":"helstrom.1EREKFRFN45ABN4D7APSKY3E29","src":"King of the Murkmire.esp:768310","removed":true}
 {"id":"helstrom.7402K6GKX5X9P357P2VWT883NA","edid":null,"base":"King of the Murkmire.esp:093D0D","kind":"door","pos":[6867.0947,-5216.8057,5656.6475],"rot":[0,0,0],"scale":1,"layer":"place","flags":["persistent"],"src":"King of the Murkmire.esp:768289","door":{"to_space":"exterior","to_ref":"helstrom.RPOUTCARVERSHALL","to_pos":[-71513.76,68347.7,170.0],"to_rot":[0.0,0.0,3.2526],"flags":"0"},"seat":{"mode":"free"}}
 {"id":"helstrom.969ASEGG2BV19JEEYYYSEF6GA1","src":"King of the Murkmire.esp:7682F7","removed":true}
@@ -221,4 +222,3 @@
 {"id":"helstrom.RP23461","base":"King of the Murkmire.esp:0C1E5E","kind":"static","pos":[7009.0,-5208.0,5800.0],"rot":[0.0,0.0,0.0],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"a wall basket of dyed feathers hung on the post facing the door, the trade's colour seen first","tier":"AGENT_INVENTED"}
 {"id":"helstrom.T22WPZ0FZ16QJVVHWEBGQ43HSP","src":"King of the Murkmire.esp:7682FB","removed":true}
 {"id":"helstrom.W9NVFR697YBMMG59TZYP2VNMJF","src":"King of the Murkmire.esp:7682F6","removed":true}
-{"id":"King of the Murkmire.esp:989BF1","src":"King of the Murkmire.esp:989BF1","pos":[7558.788,-5229.886,5735.049],"why":"carried with King of the Murkmire.esp:7682FC, which was moved: it rests where it rested on it in the source"}

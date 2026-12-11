@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261211T144348",
+ "place_id": "helstrom",
+ "name": "the folded clothes turned onto the face they rest on",
+ "at": "2026-12-11T14:43:48Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "ChainbreakersSafeHouse",
+   "id": "helstrom.LOOK157PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -6145.94,
+     20539.01,
+     14839.87
+    ],
+    "rot": [
+     -0.03891,
+     0.27557,
+     -0.0054
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -6145.94,
+     20539.01,
+     14838.78
+    ],
+    "rot": [
+     -0.03891,
+     0.27557,
+     -0.0054
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-11T14:43:48Z"
+  }
+ ]
+}

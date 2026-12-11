@@ -1,0 +1,53 @@
+{
+ "save_id": "agent-20261211T144340",
+ "place_id": "helstrom",
+ "name": "the mace and the feathers turned onto the faces they rest on, settled by their meshes",
+ "at": "2026-12-11T14:43:40Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01cellDUPLICATE002",
+   "id": "helstrom.LOOK014JFPLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     -233.02,
+     946.51,
+     -954.95
+    ],
+    "rot": [
+     -1.11084,
+     -1.17221,
+     0.78166
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     -233.02,
+     946.51,
+     -954.38
+    ],
+    "rot": [
+     -1.11084,
+     -1.17221,
+     0.78166
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-11T14:43:40Z"
+  }
+ ]
+}

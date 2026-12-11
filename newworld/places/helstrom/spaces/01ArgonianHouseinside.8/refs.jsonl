@@ -3,7 +3,9 @@
 {"id":"Black Marsh.esm:1E42D5","src":"Black Marsh.esm:1E42D5","removed":true}
 {"id":"Black Marsh.esm:1E42FA","src":"Black Marsh.esm:1E42FA","removed":true}
 {"id":"Black Marsh.esm:1E4325","src":"Black Marsh.esm:1E4325","removed":true}
+{"id":"Black Marsh.esm:1E4342","src":"Black Marsh.esm:1E4342","removed":true,"why":"one candle cluster on the table carried nine lights reaching one spot (Skyrim's rooms never more than six): this unshadowed candle light taken out, its cluster keeps its shadowed lights (place-light, A room's light)"}
 {"id":"Black Marsh.esm:1E4366","src":"Black Marsh.esm:1E4366","removed":true}
+{"id":"Black Marsh.esm:1E436C","src":"Black Marsh.esm:1E436C","removed":true,"why":"one candle cluster on the table carried nine lights reaching one spot (Skyrim's rooms never more than six): this unshadowed candle light taken out, its cluster keeps its shadowed lights (place-light, A room's light)"}
 {"id":"Black Marsh.esm:1E4370","edid":null,"base":"Skyrim.esm:093D3B","kind":"clutter","pos":[-5527.0938,19692.898,14769.555],"rot":[0,0,4.8831882],"scale":2.7,"layer":"place","flags":[],"src":"Black Marsh.esm:1E4370","why":"a woven rug for the pale Nordic rug at the door, as the hall's other rugs were swapped"}
 {"id":"Black Marsh.esm:1E437A","src":"Black Marsh.esm:1E437A","removed":true}
 {"id":"Black Marsh.esm:1E437C","src":"Black Marsh.esm:1E437C","removed":true}
@@ -17,6 +19,7 @@
 {"id":"Black Marsh.esm:1E43B2","src":"Black Marsh.esm:1E43B2","removed":true}
 {"id":"Black Marsh.esm:1E43B5","src":"Black Marsh.esm:1E43B5","removed":true}
 {"id":"Black Marsh.esm:1E43BB","src":"Black Marsh.esm:1E43BB","removed":true}
+{"id":"Black Marsh.esm:1E43E2","src":"Black Marsh.esm:1E43E2","removed":true,"why":"one candle cluster on the table carried nine lights reaching one spot (Skyrim's rooms never more than six): this unshadowed candle light taken out, its cluster keeps its shadowed lights (place-light, A room's light)"}
 {"id":"Black Marsh.esm:1E43EC","src":"Black Marsh.esm:1E43EC","removed":true}
 {"id":"Black Marsh.esm:1E43EE","src":"Black Marsh.esm:1E43EE","removed":true}
 {"id":"Black Marsh.esm:1E43F4","src":"Black Marsh.esm:1E43F4","removed":true}
@@ -27,6 +30,7 @@
 {"id":"Black Marsh.esm:1E443B","src":"Black Marsh.esm:1E443B","removed":true}
 {"id":"Black Marsh.esm:1E4440","src":"Black Marsh.esm:1E4440","removed":true}
 {"id":"Black Marsh.esm:1E4444","src":"Black Marsh.esm:1E4444","removed":true}
+{"id":"Black Marsh.esm:1E444A","src":"Black Marsh.esm:1E444A","removed":true,"why":"one candle cluster on the table carried nine lights reaching one spot (Skyrim's rooms never more than six): this unshadowed candle light taken out, its cluster keeps its shadowed lights (place-light, A room's light)"}
 {"id":"Black Marsh.esm:1E4473","src":"Black Marsh.esm:1E4473","removed":true}
 {"id":"Black Marsh.esm:1E4477","src":"Black Marsh.esm:1E4477","removed":true}
 {"id":"Black Marsh.esm:1E4499","src":"Black Marsh.esm:1E4499","removed":true}
@@ -72,7 +76,3 @@
 {"id":"helstrom.LOOK547SWAP","base":"ArgoniaOwn.esp:000A48","kind":"furniture","pos":[-5808.2227,18709.96,14764.799],"rot":[0,0,5.6831865],"scale":1,"layer":"place","flags":[],"seat":{"mode":"free"},"swapped_from":"CampNewZainab.esp:000036","why":"the lodger Never-Writes-Twice (W3) on the plain plank bed, no fur (owner #108 swap pass)","tier":"AGENT_INVENTED","swapped_src":"Black Marsh.esm:1E4366"}
 {"id":"helstrom.NESHSPAREMAT","base":"ArgoniaOwn.esp:000A4A","kind":"furniture","pos":[-5528.89,19029.24,14774.629],"rot":[0.0,0.0,5.27715],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"the spare sleeping mat in Nesh-Deeka's house, beside the household's two: from MN05 the main story makes it the player's (give_ownership at stage 90), owned by the household until then","tier":"AGENT_INVENTED"}
 {"id":"helstrom.XJYPRMWPC20D47GC846FZFYMC6","base":"King of the Murkmire.esp:B7F081","kind":"container","pos":[-6094.0,19265.0,14790.0],"rot":[0.0,0.0,0.6],"scale":1.0,"layer":"place","flags":[],"src":null,"seat":{"mode":"free"},"why":"a locked chest the main story can use in place of a back room, in the one-room house nearest the city landing (Ixtul-Bei's household): King of the Murkmire's rustic chest beside the household's dresser (Black Marsh.esm:1E4354), against the same wall and turned as it is, at the floor's height there (the dresser's base 14771 plus the chest's 19 below its middle); owned by the household and locked at Novice in the stock source","need":0,"tier":"AGENT_INVENTED"}
-{"id":"Black Marsh.esm:1E43E2","src":"Black Marsh.esm:1E43E2","removed":true,"why":"one candle cluster on the table carried nine lights reaching one spot (Skyrim's rooms never more than six): this unshadowed candle light taken out, its cluster keeps its shadowed lights (place-light, A room's light)"}
-{"id":"Black Marsh.esm:1E444A","src":"Black Marsh.esm:1E444A","removed":true,"why":"one candle cluster on the table carried nine lights reaching one spot (Skyrim's rooms never more than six): this unshadowed candle light taken out, its cluster keeps its shadowed lights (place-light, A room's light)"}
-{"id":"Black Marsh.esm:1E4342","src":"Black Marsh.esm:1E4342","removed":true,"why":"one candle cluster on the table carried nine lights reaching one spot (Skyrim's rooms never more than six): this unshadowed candle light taken out, its cluster keeps its shadowed lights (place-light, A room's light)"}
-{"id":"Black Marsh.esm:1E436C","src":"Black Marsh.esm:1E436C","removed":true,"why":"one candle cluster on the table carried nine lights reaching one spot (Skyrim's rooms never more than six): this unshadowed candle light taken out, its cluster keeps its shadowed lights (place-light, A room's light)"}
