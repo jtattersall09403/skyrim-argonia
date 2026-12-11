@@ -415,3 +415,4 @@
 {"item": "ask:barter-preview-model:landed", "state": "done", "evidence": "9b35049b2", "at": "2026-12-11T17:12:52Z"}
 {"item": "fault:helstrom:F136", "state": "start", "by": "lane/barter-preview-model", "lane": "lane/barter-preview-model", "evidence": "named in a commit of lane/barter-preview-model", "at": "2026-12-11T17:12:43Z"}
 {"item": "ask:barter-preview-model:landed", "state": "done", "evidence": "9b35049b2: Argonian Light Armor shows its model in the barter menu and on the ground: the maker's own ground mesh by override", "at": "2026-12-11T17:12:43Z"}
+{"item": "ask:dialogue-every-line-reviewed:landed", "state": "done", "evidence": "c9916d4cb: Dialogue: every line re-read against the completed writing rules; term frames varied; rewrites applied", "at": "2026-12-11T17:21:57Z"}
