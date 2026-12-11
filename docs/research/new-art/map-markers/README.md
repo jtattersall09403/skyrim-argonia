@@ -68,6 +68,11 @@ closest pair, every glyph reading at game size on the in-game map's ground) befo
 put down to him only from his own words (owner, 2026-12-11: "your job is to iterate these rounds until whatever
 necessary bars are hit").
 
+The finish is bone and obsidian only (owner, 2026-12-11: "Do the obsidian and bone ones only, I don't like the
+others"). His page shows the final best set: each marker beside the Skyrim original it stands for, what it is used
+for and why ("I need to see the final best set, what each is used for and why, against the Skyrim original"). The
+working (rounds, scores, the finishes tried) goes on a second sheet.
+
 ## How the made icons would go in, once approved
 
 One step, re-drawing only; no new types. The compass is not re-drawn: its strip is off in our game.
