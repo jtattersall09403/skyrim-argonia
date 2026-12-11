@@ -38,7 +38,7 @@ def test_every_people_and_talk_bullet_is_tagged_with_known_ids():
 
 def test_readers_read_the_review_bans_whole_by_reference():
     step = (ROOT / ".claude/skills/text-review/SKILL.md").read_text()
-    step = step.split("1. **The rules.**", 1)[1].split("2. **The slices.**", 1)[0]
+    step = step.split("3. **batch-read**", 1)[1].split("4. **", 1)[0]
     assert "People and talk" in step and "bans.yaml" in step and "`review`" in step
     for b in BANS:
         if b["detect"] == "review":

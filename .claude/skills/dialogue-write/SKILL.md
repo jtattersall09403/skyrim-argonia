@@ -95,13 +95,11 @@ People of one place may give the place's own answer to a place topic in much the
 rule allows; the person shows in their greeting, their own topics and their attitude.
 
 **Length by kind.** A reply's length follows its kind (`voices.md`, "Length by kind"), each kind at its own length with room to say its whole: a greeting is a short hello coloured by the person's situation and attitude, with their name and trade left for `self`; a topic answer commonly 20 to 70 words; directions and rumours longer still.
-A line says one thing clearly, in full readable sentences with one fact to a clause. A long reply is several clear sentences (their lengths: the next paragraph). A term an outsider would not know is glossed as section 4 says ("A person's first topic reply"). Say a thing once and stop there (B29 refuses a tag by negation such as "and no other way").
+A line is full, readable sentences that a stranger follows with only the line before it: who does what, for whom, why and what comes of it. Never pack several facts into one clause: each fact gets its own clause or sentence, which makes the line longer. An explanation takes as many sentences as its steps need. A term an outsider would not know is explained as section 4 says ("A person's first topic reply"). No extra closing sentence restates or decorates what was just said (B29: a tag by negation such as "and no other way", a moral, an echo of the point).
 
 **An answer is shown a response at a time.** The lengths above are an answer's total. The game shows it as
-Skyrim does, one response at a time, a line or two on screen: Skyrim's responses run 12 words at the median (a
-player-chosen topic's 19; a greeting's 11) and rarely over 50 (docs/research/skyrim/dialogue-measures.md). The
-builder makes the responses: it packs whole sentences into a response while it stays within 120 characters, leaves each sentence whole, and lets one sentence stand alone up to 150. So a quest line is written as plain sentences and left to the builder to break; a place's talk row (`<topic>\t<text>`, rows of one topic in order) is a response of its own, which
-the builder cuts further at sentence ends and never joins to the next row (B30 fails a sentence over 150). A Morrowind-size answer comes out as two
+Skyrim does, one response at a time, a line or two on screen. The builder makes the responses, so the writer writes whole sentences and never shortens one for the screen: it packs short sentences into a response while it stays within 120 characters, and splits a sentence over 150 characters across responses at a word boundary, a comma or dash first. So a quest line is written as plain sentences and left to the builder to break; a place's talk row (`<topic>\t<text>`, rows of one topic in order) is a response of its own, which
+the builder cuts further as above and never joins to the next row. A Morrowind-size answer comes out as two
 to four responses.
 
 **A quest greeting that leads** (quest-write rule 8 says who leads). Where a quest's person takes the initiative, their greeting at that stage is their opening: they know who the player is and say what they want, ending where the player's next prompt (already in the record) answers them, which leaves what that answer says to the answer. A giver who only waits has a greeting before the quest starts that carries the hook, stated unasked; the topic that opens the exchange at stage 0 carries the exchange.
@@ -277,16 +275,21 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 - No text macros: Skyrim prints `[player]`, `[player race]` and the like as written. Address the player by a word the
   speaker would use; where the address changes with the player's race, write a variant line for that race (it is built
   as its own line, gated on the player's race).
-- **A person's first topic reply (never a greeting) says who they are** in a clause and glosses each of our words (the Hist, an Owing told
-  as the sentence it is, never as 'days of work') the first time this player can meet it; the first person a new player meets also says where they are.
+- **A person's first topic reply (never a greeting) says who they are** in a clause and explains each of our words (the Hist; the Owing, whole, by the bullet below) the first time this player can meet it; the first person a new player meets also says where they are.
 - **Only the names the player already has**: lines, prompts and journal call a person, group or place by the name
   the player has been given ("the cutters" until someone gives their name).
-- **A line about an Owing is that person's own sentence**: take the band for their case from the sentence table
-  (`story/lore/topics/labour-and-bondage.md` §7), a number in it in words, and their own misdeed, an act no other
-  line tells; say the work itself as their place gives it, in their own words ("forty days poling the toll raft",
-  "I carry the trader's loads till my days are served"), the bare "days of labour" only now and then; a drifted one
-  says what was charged against it (food, lodging, tools) and how it grew (owner-bar, "An Owing is a sentence of
-  days").
+- **A concept with an approved explanation is explained whole**: a line that explains the Owing or a bought debt to a
+  player who does not know it carries every step of the explanation in `story/lore/topics/labour-and-bondage.md` §7,
+  in the speaker's voice, and invents no explanation of its own; a line that only mentions it once explained may be
+  short. The owner's two lines are the model of a full explanation:
+  "Here in the marsh, nobody locks a criminal in a cell. The elders judge the case and decide on the severity of the
+  punishment. They sentence the criminal to work for the wronged party, for a set number of days, on a job of their
+  choosing. Once the work is done, their debt is paid, and the matter is forgotten." and "I wronged a household, and
+  the elders judged that I should owe them sixty days of labour. Weighs-Every-Coin bought my debt from them - so now I
+  owe those days to her instead. I work for her at the landing, hauling loads from the ships to her stall."
+  A person's own Owing takes its band and number from the sentence table there, a misdeed no other line tells, and
+  the work their place gives (the table of work), said as detail on top of the explanation, never in its place. A
+  debt is bought; days are never bought. The text-review explain-back test reads each explaining line.
 - **A line that points to a topic uses that topic's words** ("ask me who cut the tree" points to "Who cut the tree?").
 - **A line places its speaker only as the player sees them**: no room, wall or building the placement lacks.
 - **A line shared by several routes or endings** says only what is true of all of them; after an ending each person
@@ -317,8 +320,7 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
    `bans.yaml` is the enforcement map of those rules: each writing rule of owner-bar's "People and talk" ends with its ban ids,
    and every new writing rule added there gets its id in `bans.yaml` the same day.
 2. Run the Find agents (section 3) and read their picks.
-3. Before wording a topic, list its intent's Tells as items and lay them out over its responses (at most four, each
-   under 150 characters): an item that does not fit goes to the topic the record gives it, or comes back as a fact request. Then write each topic's wordings and the listener variants it needs, modelling
+3. Before wording a topic, list its intent's Tells as items and lay them out over its responses (at most four): an item that does not fit goes to the topic the record gives it, or comes back as a fact request. Then write each topic's wordings and the listener variants it needs, modelling
    shape and cadence on the picks. Parallel replies (a pick list, a trade's answers) are each worded on their own from
    the start, each a full sentence with its verb and the same items its intent gives, so that no later pass has to
    vary them. Word every line under section 4's voice rules (B01, B24, B25).

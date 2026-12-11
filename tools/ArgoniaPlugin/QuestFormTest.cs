@@ -41,11 +41,17 @@ static class QuestFormTest
         {
             var s40 = new string('a', 39) + ".";
             var p = QuestForm.Pieces($"{s40} {s40} {s40} {s40}");
-            var longOne = new string('b', 139) + ".";
+            var longOne = new string('b', 139) + "."; // 140: within 150, stands whole
             var q = QuestForm.Pieces($"{s40} {longOne} {s40}");
             if (p.Count != 2 || p.Any(x => x.Length > QuestForm.Pack) || q.Count != 3 || q[1] != longOne)
             { Console.WriteLine($"FAIL pieces: {string.Join(" | ", p.Select(x => x.Length))} / {string.Join(" | ", q.Select(x => x.Length))}"); bad++; }
             else Console.WriteLine("ok pieces: packed within 120, a long sentence whole");
+            var w = string.Join(" ", Enumerable.Repeat("word", 12));
+            var comma = QuestForm.Pieces($"{w}, {w}, {w}, {w}, {w}, {w}.");
+            var plain = QuestForm.Pieces($"{w} {w} {w} {w} {w} {w}.");
+            if (comma.Count < 2 || plain.Count < 2 || comma.Concat(plain).Any(x => x.Length > QuestForm.SentenceMax || x.StartsWith(' ') || x.EndsWith(' ')) || !comma[0].EndsWith(",") || string.Join(" ", plain) != $"{w} {w} {w} {w} {w} {w}.")
+            { Console.WriteLine("FAIL pieces split"); bad++; }
+            else Console.WriteLine("ok pieces: a long sentence split at a comma or a space, no word cut");
         }
         // the held stay's read-back: Ignore Combat and the caged prisoner's interrupts, both required
         {

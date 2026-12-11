@@ -1,22 +1,25 @@
 {
- "owing": {
-  "questions": {
-   "decides": "Who decides the punishment?",
-   "severity": "What decides how heavy it is?",
-   "does_what": "What must the person do?",
-   "for_whom": "For whom?",
-   "how_long": "For how long?",
-   "ends": "What ends it, and what happens after?"
+  "owing": {
+    "questions": {
+      "decides": "Who decides the punishment?",
+      "severity": "Who decides how heavy the punishment is?",
+      "does_what": "What must the person do?",
+      "for_whom": "For whom?",
+      "how_long": "For how long?",
+      "ends": "What ends it, and what happens after?",
+      "pays": "What does the work pay off or put right?"
+    },
+    "source": "story/lore/topics/labour-and-bondage.md §7"
   },
-  "source": "story/lore/topics/labour-and-bondage.md §7"
- },
- "bought-debt": {
-  "questions": {
-   "owed_first": "Who was the debt owed to first?",
-   "buyer": "Who bought the debt?",
-   "owed_now": "Who is it owed to now?",
-   "does_what": "What work is done for them, and where?"
-  },
-  "source": "story/lore/topics/labour-and-bondage.md §7"
- }
+  "bought-debt": {
+    "questions": {
+      "judged_by": "Who judged the debtor in the first place?",
+      "how_long": "How long is the debt, or how is its length set?",
+      "owed_first": "Who was the debt owed to first?",
+      "buyer": "Who bought the debt?",
+      "owed_now": "Who is it owed to now?",
+      "does_what": "What work is done for them, and where?"
+    },
+    "source": "story/lore/topics/labour-and-bondage.md §7"
+  }
 }

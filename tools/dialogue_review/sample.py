@@ -19,6 +19,10 @@ def place(l):
     return Path(l["id"].split("#")[0].split(":")[0]).parent.name if l["store"] == "talk" else "-"
 
 
+# The owner's own two lines, which he has already read: never sampled back to him.
+DEFAULT_EXCLUDE = ["nobody locks a criminal in a cell", "I wronged a household, and the elders"]
+
+
 def pick(lines, seed, exclude, n_owing=8):
     rnd = random.Random(seed)
     lines = [l for l in lines if not any(x in l["text"] for x in exclude)]
@@ -40,7 +44,7 @@ def main(argv=None):
     ap.add_argument("--tree", type=Path, default=store.TREE_DEFAULT)
     ap.add_argument("--exclude-text", action="append", default=[])
     a = ap.parse_args(argv)
-    ch = pick(store.collect(a.tree), a.seed, a.exclude_text)
+    ch = pick(store.collect(a.tree), a.seed, a.exclude_text or DEFAULT_EXCLUDE)
     out = [f"# Sample of lines (seed {a.seed})\n"]
     for kind, l in ch:
         out.append(f"- **{kind}** | speaker: {l['speaker']} | place: {place(l)} | topic: {l['topic']}\n  > {l['text']}\n")

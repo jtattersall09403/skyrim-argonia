@@ -45,11 +45,6 @@ def test_by_cast(tmp_path):
     assert pz.by_cast("npc.x", tmp_path) == SHEET and pz.by_cast("npc.y", tmp_path) is None
 
 
-def test_long_sentence():
-    assert pz.long_sentences("A", {"talk.self": "Short one. " + "word " * 40 + "end."})
-    assert pz.long_sentences("A", {"talk.self": "Short one. Another short one."}) == []
-
-
 def test_ties():
     a = {"name": "A", "personality": dict(SHEET, ties=[{"who": "B", "how": "works for"}])}
     b = {"name": "B", "personality": dict(SHEET)}
@@ -108,3 +103,14 @@ def test_pool_members_need_no_sheet(tmp_path):
     assert pool_members("c", tmp_path) == set()
     (tmp_path / "c/_guard.tsv").write_text("talk.place\tKeep the peace.\n")
     assert pool_members("c", tmp_path) == {"c.a"}
+
+
+def test_long_sentence_splits_across_responses():
+    from tools.argonia_world import talk_check as tc
+    w = " ".join(["word"] * 12)
+    comma = tc.responses(f"{w}, {w}, {w}, {w}, {w}, {w}.")
+    assert len(comma) >= 2 and all(len(x) <= 150 for x in comma) and comma[0].endswith(",")
+    assert " ".join(comma) == f"{w}, {w}, {w}, {w}, {w}, {w}."
+    plain = tc.responses(f"{w} {w} {w} {w} {w} {w}.")
+    assert len(plain) >= 2 and all(len(x) <= 150 for x in plain) and " ".join(plain) == f"{w} {w} {w} {w} {w} {w}."
+    assert tc.responses("Short one. Another short one.") == ["Short one. Another short one."]

@@ -13,7 +13,9 @@ only warns (B19, "I'm to" in one quest record's journal text).
 A ban with `scope: owner-facing` (B28, process words) applies only with --owner-facing; owner_inbox.py runs the
 linter that way on every issue post and comment body, printing the warnings before it posts. A ban with
 `scope: record` (B39 to B41) applies only with --record: place, region and culture records
-(tools/newworld/prose_lint.py runs it on every changed record row).
+(tools/newworld/prose_lint.py runs it on every changed record row). A ban with `scope: set` (B42, comma and "and") is
+not a per-line ban: `lint.py --set TREE` counts its hits per speaker over every store and the share of speakers using it
+per place and per quest (see set_report).
 The linter catches only mechanical faults; personification, figurative hold and keep, butting and the rest of the
 rules are judged by a reader agent (the text-review skill), never by this code.
 Exit code 1 when any other regex ban hits, 0 when none does, 2 on a usage error. The speaker's race is required
@@ -74,17 +76,24 @@ def pattern(ban: dict) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("lines")
+    ap.add_argument("lines", nargs="?")
+    ap.add_argument("--set", metavar="TREE", help="run the set rules (scope: set bans) over every store under TREE")
     ap.add_argument("--owner-facing", action="store_true", help="also apply the bans with scope: owner-facing (B28)")
     ap.add_argument("--record", action="store_true", help="also apply the bans with scope: record (B39 to B41)")
     ap.add_argument("--kind", default="spoken", choices=KINDS, help="kind of text in LINES: spoken, a player prompt or a journal text")
-    ap.add_argument("--race", required=True, type=str.lower, choices=RACES, help="speaker race, for bans with appliesTo")
+    ap.add_argument("--race", type=str.lower, choices=RACES, help="speaker race, for bans with appliesTo")
     args = ap.parse_args()
+    if args.set:
+        return set_main(pathlib.Path(args.set))
+    if not args.lines:
+        ap.error("LINES or --set TREE is required")
+    if not args.race:
+        ap.error("--race is required")
 
     bans = [b for b in yaml.safe_load(BANS.read_text())
             if (b.get("appliesTo") is None or args.race in [r.lower() for r in b["appliesTo"]])
             and (b.get("scope") != "owner-facing" or args.owner_facing)
-            and (b.get("scope") != "record" or args.record)]
+            and (b.get("scope") != "record" or args.record) and b.get("scope") != "set"]
     rows = pathlib.Path(args.lines).read_text().splitlines()
     hits = warns = 0
     counted: dict[str, list] = {}
@@ -139,6 +148,71 @@ def store_lines(root: pathlib.Path):
                 yield f"{f.name}:{sc['id']}", "spoken", t
 
 
+def speaker_lines(root: pathlib.Path):
+    """Every spoken line of the stores as (group, speaker, text): a place's talk tsv is one person's file (the speaker is
+    its file stem); the shared files (_place, _guard, _household) have no one speaker and are left out; a quest_lines
+    topic carries its speaker; a scene line carries its speaker. The group is the place, or the quest file."""
+    import json
+    for f in sorted(root.glob("newworld/story/talk/*/*.tsv")):
+        if f.name.startswith("_"):
+            continue
+        for row in f.read_text().split("\n"):
+            c = row.split("\t")
+            if len(c) >= 2:
+                yield f.parent.name, f.stem, c[1]
+    for f in sorted(root.glob("story/data/quest_lines/*.json")):
+        for v in json.loads(f.read_text()).values():
+            for i in v.get("infos", []):
+                for t in i.get("lines", []):
+                    yield f.stem, v.get("speaker", "?"), t
+    for f in sorted(root.glob("newworld/story/scenes/*.yaml")):
+        place = yaml.safe_load(f.read_text())
+        for sc in place.get("scenes", []):
+            for speaker, t in sc.get("lines", []):
+                yield place.get("place", f.stem), speaker, t
+
+
+SET_MAX_PER_PERSON = 1
+SET_MAX_SHARE = 1 / 3
+
+
+def set_report(root: pathlib.Path) -> tuple[dict, list[str]]:
+    """Run the scope: set bans over every store. Returns ({ban id: {speaker: count}}, failures). A person fails with more
+    than SET_MAX_PER_PERSON uses across all their lines; a place or quest fails when more than SET_MAX_SHARE of the
+    speakers it holds use the construction at all (B42: most people never use it, some use it sometimes)."""
+    bans = [b for b in _bans() if b.get("scope") == "set"]
+    counts: dict[str, dict[str, int]] = {b["id"]: {} for b in bans}
+    groups: dict[str, dict[str, set]] = {}
+    seen: dict[str, set] = {}
+    for group, speaker, text in speaker_lines(root):
+        groups.setdefault(group, {}).setdefault(speaker, set())
+        for b in bans:
+            n = len(matches(b, text))
+            if n:
+                counts[b["id"]][speaker] = counts[b["id"]].get(speaker, 0) + n
+                groups[group][speaker].add(b["id"])
+    fails = []
+    for b in bans:
+        for speaker, n in sorted(counts[b["id"]].items()):
+            if n > SET_MAX_PER_PERSON:
+                fails.append(f"{b['id']}: {speaker} uses it {n} times, at most {SET_MAX_PER_PERSON}")
+        for group, people in sorted(groups.items()):
+            users = sum(1 for ids in people.values() if b["id"] in ids)
+            if people and users / len(people) > SET_MAX_SHARE:
+                fails.append(f"{b['id']}: {group}: {users} of {len(people)} speakers use it, at most one in three")
+    return counts, fails
+
+
+def set_main(root: pathlib.Path) -> int:
+    counts, fails = set_report(root)
+    for ban, per in counts.items():
+        print(f"{ban}: " + ", ".join(f"{s}={n}" for s, n in sorted(per.items())))
+    for f in fails:
+        print(f)
+    print(f"{len(fails)} set failures")
+    return 1 if fails else 0
+
+
 @functools.lru_cache(maxsize=1)
 def _bans() -> list[dict]:
     return yaml.safe_load(BANS.read_text())
@@ -150,7 +224,7 @@ def record_hits(text: str) -> tuple[list[str], list[str]]:
     hard, warn = [], []
     row = text.replace("\n", " ")
     for b in _bans():
-        if b["detect"] == "review" or b.get("scope") == "owner-facing" \
+        if b["detect"] == "review" or b.get("scope") in ("owner-facing", "set") \
                 or (b.get("appliesTo") is not None and "argonian" not in [r.lower() for r in b["appliesTo"]]):
             continue
         got = matches(b, row, "record")

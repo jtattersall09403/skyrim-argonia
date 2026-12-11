@@ -312,7 +312,9 @@ item of the load order whose model reads as what the thing is called (a lidded j
 necklace), never a Nordic-specific model. A door that a result unlocks starts locked.
 
 **The lines.** A line's words become responses (one subtitle each) by whole sentences, packed while a response
-stays within 120 characters; a sentence is never cut, and one alone may run to 150 (`QuestForm.Pieces`).
+stays within 120 characters; a sentence longer than 150 is split across responses at a word boundary (after the last comma,
+semicolon or dash before 150, else at the last space), each piece at most 150, never inside a word; the pieces read back
+joined by a space equal the designed line (`QuestForm.Pieces`).
 Every response carries `ARG_LineEffects` with the line's rows (`Op`, `What`, `Num`), `Owner` (the form's quest),
 `Line` (the line id) and `Written`; a line with rows runs them as it ends, except the speaks-first line, which runs
 them as it begins. Every line's conditions, in this order: the speaker is the person; the quest's stage is at least the

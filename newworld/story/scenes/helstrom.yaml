@@ -857,7 +857,7 @@ scenes:
       told: "Meeja-Tsoi lost the quarrel over the offerings to Kuxeesh. Her stand sells no feathers now. The elder who judged it is one of his lodgers."
       own: "Ooxa-Leet takes her meals at Kuxeesh's fire. Yet she sat in judgement on his quarrel. My stand has no feathers now. Buy them from him and count your change."
 - id: hearing-river-bend
-  heard: '84341cec5ecd'
+  heard: 'b114f4881706'
   kind: hearing
   space: HelstromXanmeer
   near: ref:helstrom.XANSPEAKERSPOT
@@ -866,7 +866,7 @@ scenes:
   - - helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
     - Elder, Tsiraxi has set her raft at the river bend before dawn again, in the place where my net goes. That bend has been my family's fishing place since my father's time.
   - - helstrom.NJMSPRDE0S07463DPEQBAYTKY4
-    - "Elder, Kassa-Weel of my household is under an Owing. The assembly sentenced her to sixty days. A trader paid the household she wronged for them. She brings home nothing until the last of them is served. So the dawn catch at the bend is what we eat."
+    - "Elder, Kassa-Weel of my household is under an Owing. The assembly sentenced her to sixty days of labour. She works them at the landing for a trader. She brings home nothing until the last of them is served. So the dawn catch at the bend is what we eat."
   - - helstrom.PADKRG87WPNXXSJ0N7W8TWYS51
     - "Kassa-Weel's days are hers to work. They are not her household's. They give none of you the right to take another family's water."
   - - helstrom.NJMSPRDE0S07463DPEQBAYTKY4

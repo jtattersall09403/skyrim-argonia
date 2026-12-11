@@ -400,8 +400,8 @@
     "variant": "main",
     "prompt": "What is the Owing?",
     "lines": [
-     "Black Marsh has no jails in its own towns. A debtor, a thief or a stranger who broke the peace is given days to serve the one he wronged. He mends that household's boat or carries its loads until the harm is paid for.",
-     "A broker sells those days to a gang-master such as Dralin Uveran. He feeds the gang, then sets it cutting reed until the days are served.",
+     "Black Marsh has no jails in its own towns. When a debtor, a thief or a stranger breaks the peace, the elders judge the case and weigh how much was lost. They sentence him to a set number of days of labour for the household that he wronged. The household that was wronged picks the work, such as mending its boat or carrying its loads. When the last day is worked, the debt is paid. After that nobody speaks of it again.",
+     "A household may sell the debt it is owed to a broker. A gang-master such as Dralin Uveran buys it from the broker. Then the sentenced man owes his days to Dralin instead. Dralin feeds the gang, then sets it cutting reed until those days are served.",
      "Most of this gang owe two or three hundred days. They will cut reed here to pay them.",
      "A stranger who breaks the peace is given more days than a local would be, because they have no kin here to speak up for them."
     ],
@@ -467,9 +467,9 @@
     "variant": "main",
     "prompt": "What is the Owing?",
     "lines": [
-     "Here in the marsh, nobody locks a criminal in a cell. The elders fix a number of days. The criminal spends them on the roof, the nets or the weir of the man that he wronged. When the days are done, so is the matter.",
-     "I buy those days from the broker in the city of Stormhold. My cutters then work them off on the reed beds.",
-     "I paid for your days as well. Now they are gone. The loss is mine, not yours."
+     "Here in the marsh, nobody locks a criminal in a cell. The elders judge the case and decide on the severity of the punishment. They sentence the criminal to work for the wronged party, for a set number of days, on a job of their choosing. Once the work is done, their debt is paid, and the matter is forgotten.",
+     "The wronged household can sell the debt on to a broker in the city of Stormhold. I buy it from that broker. Then the sentence is owed to me instead of the household. My cutters work off those days on the reed beds, cutting for the mat-makers of Stormhold.",
+     "I bought your debt as well. Now your name is struck from my roll. The loss is mine, not yours."
     ],
     "facts": []
    }
@@ -622,7 +622,7 @@
     "prompt": "Who are you?",
     "lines": [
      "I am the gang-master of Ashgate Landing, a Dunmer from the city of Stormhold.",
-     "My trade is the Owing. A man sentenced in this marsh is not jailed. He is made to serve the household that he wronged. I pay a broker for the days of that sentence. Then the man owes those days to me. Every cutter on this landing serves his on the reed."
+     "My trade is the Owing. Every cutter on this landing works off a sentence on the reed. I answer for the gang."
     ],
     "facts": []
    }
@@ -668,9 +668,9 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "My name is Hara-Jeel. I fell into debt in the city of Stormhold. There I was sentenced to pay it off with three hundred days. I spend every one of them cutting reed.",
+     "My name is Hara-Jeel. I fell into debt in the city of Stormhold. There the Vicecanon's court sentenced me to pay it off with three hundred days. I spend every one of them cutting reed.",
      "I came up on the barge beside you, so I know no more of you than you do of me.",
-     "A Dunmer paid a broker for our sentences. Now we owe our days to him. He runs this gang. He says when a cutter's sentence is served.",
+     "The Vicecanon's court in Stormhold sentenced me for that debt. The man I owed then sold it to a broker. A Dunmer bought it from that broker, so my three hundred days are owed to him now. He runs this gang. I work them off here on the reed. He says when a cutter's days are done.",
      "I want only to see my days done. Until then I cut where I am told."
     ],
     "facts": []

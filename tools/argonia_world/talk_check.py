@@ -488,16 +488,33 @@ def says_self(store: Path, people: dict) -> list[str]:
 
 MAX_RESPONSES = 8   # Talk.cs MaxResponses: no INFO of Skyrim.esm carries more (inspect responsecounts)
 PACK = 120          # QuestForm.Pack: sentences are packed into one response up to this many characters
+SENTENCE_MAX = 150  # QuestForm.SentenceMax: the most one response shows
+
+
+def split_sentence(sentence: str) -> list[str]:
+    """A sentence over SENTENCE_MAX split at a word boundary (QuestForm.Split): after the last comma, semicolon or
+    dash before the limit, else at the last space; a word longer than the limit stays whole."""
+    out: list[str] = []
+    while len(sentence) > SENTENCE_MAX:
+        head = sentence[:SENTENCE_MAX + 1]
+        marks = [m.end() for m in re.finditer(r"[,;\u2013\u2014-](?=\s)", head)]
+        cut = max(marks) if marks else head.rfind(" ")
+        if cut <= 0:
+            break
+        out.append(sentence[:cut].rstrip())
+        sentence = sentence[cut:].lstrip()
+    return out + [sentence]
 
 
 def responses(text: str) -> list[str]:
     """A line as the builder splits it into responses (QuestForm.Pieces)."""
     out: list[str] = []
-    for s in re.split(r"(?<=[.!?])\s+", text.strip()):
-        if out and len(out[-1]) + 1 + len(s) <= PACK:
-            out[-1] += " " + s
-        else:
-            out.append(s)
+    for s0 in re.split(r"(?<=[.!?])\s+", text.strip()):
+        for s in split_sentence(s0):
+            if out and len(out[-1]) + 1 + len(s) <= PACK:
+                out[-1] += " " + s
+            else:
+                out.append(s)
     return out
 
 

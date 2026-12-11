@@ -1,12 +1,12 @@
 place: outpost-m13-m65
 scenes:
 - id: arrival-road
-  heard: 'a33fa9d0867d'
+  heard: 'b06a202a68dd'
   kind: arrival
   near: ref:outpost-m13-m65.LOOK013PLACE
   cites: place_note:outpost-m13-m65/conflict
   lines:
-  - [outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA, "Naa-wulm, I paid a broker for your sentence. Those days are mine, so you cut my reed. Yesterday you brought four bundles from the east bank. The week before, you brought six."]
+  - [outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA, "Naa-wulm, you owe your days to me, so you cut my reed. Yesterday you brought four bundles from the east bank. The week before, you brought six."]
   - [outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q, "I have cut for your gang longer than anyone, Dralin. The river rose in the night. The long reed is under the water now, so we can cut only what still stands above it."]
   - [outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA, "Then cut further up the bank, where the water has not reached. I count the bundles you bring me at the hut, not the water."]
   - [outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q, "Then I will cut further up the bank tomorrow, as you say. But what I owe you is counted in days, not in bundles. Each day I cut for you takes one day off, whatever the water does."]

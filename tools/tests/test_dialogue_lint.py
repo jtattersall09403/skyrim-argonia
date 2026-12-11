@@ -48,7 +48,7 @@ def test_b01_hits(row):
     assert hits("B01-personification", row)
 
 
-@pytest.mark.parametrize("ban_id", ["B01-personification", "B08-american-english", "B27-names-as-saying", "B42-comma-and", "B43-quote-marks", "B46-numerals", "B48-semicolon", "B56-precision-emphasis", "B58-throat-clearing", "B59-feeling-labelled", "B63-one-word-address"])
+@pytest.mark.parametrize("ban_id", ["B01-personification", "B08-american-english", "B27-names-as-saying", "B42-comma-and", "B43-quote-marks", "B46-numerals", "B48-semicolon", "B56-precision-emphasis", "B58-throat-clearing", "B59-feeling-labelled", "B63-one-word-address", "B75-days-on-a-thing"])
 def test_examples_in_bans_yaml(ban_id):
     ban = BANS[ban_id]
     # the subject-act detector needs a determiner before the subject, so bad lines without one are for review
@@ -113,3 +113,42 @@ def test_b74_player_prompt_and_journal_allow_digits():
     assert not b74("Pay the 25 gold.", "prompt")
     assert not b74("Bring 3 jars to Sesk.", "journal")
     assert not b74("Bring 3 jars to Sesk.", "record")
+
+
+def _store(tmp_path, people):
+    """people: {speaker: [lines]} written as one place's talk files."""
+    d = tmp_path / "newworld/story/talk/town"
+    d.mkdir(parents=True)
+    for s, lines in people.items():
+        (d / f"town.{s}.tsv").write_text("".join(f"talk.x\t{t}\n" for t in lines))
+    return tmp_path
+
+
+CA = "I fish, and the river feeds me."
+PLAIN = "I fish the river."
+
+
+def test_b42_person_with_one_use_passes_two_fails(tmp_path):
+    _c, fails = lint.set_report(_store(tmp_path, {"A": [CA, PLAIN], "B": [PLAIN], "C": [PLAIN], "D": [PLAIN]}))
+    assert fails == []
+    _c, fails = lint.set_report(_store(tmp_path / "x", {"A": [CA, CA], "B": [PLAIN], "C": [PLAIN], "D": [PLAIN]}))
+    assert any("A uses it 2 times" in f for f in fails)
+
+
+def test_b42_place_share_over_one_in_three_fails(tmp_path):
+    others = {s: [PLAIN] for s in "CDE"}
+    _c, fails = lint.set_report(_store(tmp_path / "a", {"A": [CA], "B": [CA], **others}))
+    assert any("town: 2 of 5" in f for f in fails)
+    _c, fails = lint.set_report(_store(tmp_path / "b", {"A": [CA], "B": [PLAIN], **others}))
+    assert fails == []
+
+
+def test_b42_is_not_a_per_line_ban():
+    assert hits("B42-comma-and", CA)
+    assert BANS["B42-comma-and"]["scope"] == "set"
+
+
+def test_b75_days_on_a_thing():
+    assert hits("B75-days-on-a-thing", "He spent forty days on the nets.")
+    assert not hits("B75-days-on-a-thing", "You owe twenty days of labour on the estate.")
+    assert not hits("B75-days-on-a-thing", "She works on the estate.")

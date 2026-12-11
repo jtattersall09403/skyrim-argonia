@@ -109,6 +109,10 @@ def test_batches_reread_status(tmp_path, tree, capsys):
     assert "Only here" not in capsys.readouterr().out
 
 
+OWING_QS = ("decides", "severity", "does_what", "for_whom", "how_long", "ends", "pays")
+BD_QS = ("judged_by", "how_long", "owed_first", "buyer", "owed_now", "does_what")
+
+
 def _eb(tmp_path, tree, rows):
     run = run_all(tmp_path, tree)
     lst = tmp_path / "l.tsv"
@@ -127,8 +131,8 @@ def test_explain_batch_hides_answers_and_gives_previous(tmp_path, tree):
 
 def test_explain_check_fails_question_mark_passes_full(tmp_path, tree, capsys):
     run = _eb(tmp_path, tree, ["x1\towing\tText.\tBefore.", "x2\tbought-debt\tOther.\t"])
-    full = {q: "a" for q in ("decides", "severity", "does_what", "for_whom", "how_long", "ends")}
-    part = {"owed_first": "a", "buyer": "?", "owed_now": "a", "does_what": ""}
+    full = {q: "a" for q in OWING_QS}
+    part = {"judged_by": "a", "how_long": "a", "owed_first": "a", "buyer": "?", "owed_now": "a", "does_what": ""}
     (run / "eb01.out.jsonl").write_text(
         json.dumps({"id": "x1", "answers": full}) + "\n" + json.dumps({"id": "x2", "answers": part}) + "\n")
     main(["explain-check", "--run", str(run)])
@@ -136,6 +140,25 @@ def test_explain_check_fails_question_mark_passes_full(tmp_path, tree, capsys):
     assert "passed 1, failed 1 ['x2']" in out
     res = {r["id"]: r["missing"] for r in json.loads((run / "explain.json").read_text())}
     assert res["x1"] == [] and res["x2"] == ["buyer", "does_what"]
+
+
+def test_explain_check_states(tmp_path, tree, capsys):
+    run = _eb(tmp_path, tree, ["y1\towing\tThe  elders SET it.\tHe was taken.", "y2\tbought-debt\tOther.\t",
+                              "y3\tbought-debt\tOther.\t"])
+    qs = BD_QS
+    ok = {q: {"state": "stated", "quote": "other.", "answer": "a"} for q in qs}
+    inf = dict(ok, buyer={"state": "inferred", "quote": "", "answer": "a"})
+    fake = dict(ok, buyer={"state": "stated", "quote": "not in the text", "answer": "a"})
+    full = {q: {"state": "stated", "quote": "he was taken.", "answer": "a"} for q in
+            OWING_QS}
+    (run / "eb01.out.jsonl").write_text("".join(json.dumps(o) + "\n" for o in (
+        {"id": "y1", "answers": full}, {"id": "y2", "answers": inf}, {"id": "y3", "answers": fake})))
+    main(["explain-check", "--run", str(run)])
+    out = capsys.readouterr().out
+    assert "passed 1, failed 2 ['y2', 'y3']" in out
+    assert "buyer inferred" in out and "buyer quote-not-in-text" in out
+    res = {r["id"]: r["failed"] for r in json.loads((run / "explain.json").read_text())}
+    assert res["y1"] == {} and res["y2"] == {"buyer": "inferred"}
 
 
 def test_explain_inline_rows(tmp_path, tree):

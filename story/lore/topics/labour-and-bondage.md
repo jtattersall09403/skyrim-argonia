@@ -235,13 +235,34 @@ owner ruled the first three points on 2026-11-10 (`docs/owner-rulings.md`).
 
 ## 7. How long an Owing is: the sentence table `EXTRAPOLATED`
 
-An arbitrator sets the sentence from what was lost, so lengths cluster by the harm. A writer of a line about an Owing
-takes the band for that person's own case and a number inside it; the table keeps the numbers in proportion, so a
-number may recur. The misdeed is that person's own: no two lines tell exactly the same act in exactly the same words
-(a similar harm is fine). Most lines say the work itself, in the speaker's words and as the place gives it (the table
-of work below): "forty days poling the toll-keeper's raft", "carrying the trader's loads till the rains"; the bare
-"days of labour" is for a minority of lines only (owner, chat, 2026-12-11). The numbers are said as people say them,
-in words and rounded ("forty days", "near three hundred"), never "set me days of work".
+### The explanations a newcomer is given
+
+A line that explains one of these to a player who does not know it carries every step below, in the speaker's own
+voice; a line that only mentions it once it has been explained may be short. The kind of work is detail added to a
+full explanation, never a replacement for it. The owner's own wording of each is the model (owner, chat, 2026-12-11).
+The steps are also in `story/lore/concepts.json`, which the explain-back test reads.
+
+**The Owing.** "Here in the marsh, nobody locks a criminal in a cell. The elders judge the case and decide on the
+severity of the punishment. They sentence the criminal to work for the wronged party, for a set number of days, on a
+job of their choosing. Once the work is done, their debt is paid, and the matter is forgotten." Its steps: the elders
+judge the case (§2, the arbitrator; §6); they decide its severity (the table below); they sentence the person to work
+for the wronged party (§2, "hauling for the household they injured"); for a set number of days (§2, counted in days);
+on a job the wronged party chooses (owner, chat, 2026-12-11: "it's of the wronged party's choosing"; §2, "repairing what they broke ... cutting boardwalk"); when the work is done the debt is
+paid and the matter forgotten (§2, "by custom nobody may mention it again").
+
+**A bought debt.** The owner's wording is the Helstrom porter's line in
+`.claude/skills/dialogue-write/owner-lines.txt` ("I wronged a household, and the elders judged that I should owe
+them sixty days of labour. [The trader] bought my debt from them - so now I owe those days to her instead. I work for
+her at the landing, hauling loads ..."). Its steps: who judged the person, and for what; how many days; who was owed first; who bought the debt from them; the days
+are now owed to the buyer; what work is done for the buyer, and where (§2, the second drift: an Owing is sold on and
+the debtor's work moves with it). A debt is bought; days are never "bought".
+
+### The table
+
+An arbitrator sets the sentence from what was lost, so lengths cluster by the harm. A writer takes the band for that
+person's own case and a number inside it; the table keeps the numbers in proportion, so a number may recur. The
+misdeed is that person's own: no two lines tell exactly the same act in exactly the same words (a similar harm is
+fine). The numbers are said in words and rounded ("forty days", "near three hundred").
 
 | Band | Days | Misdeeds, in ordinary words | Who usually sets it | Owed to |
 | --- | --- | --- | --- | --- |

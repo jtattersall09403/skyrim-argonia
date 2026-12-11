@@ -53,8 +53,7 @@ KIND = {"greeting": (6, 11), "local": (26, 70), "directions": (52, 84), "rumour"
 TOPIC_KIND = {"talk.greet-stranger": "greeting", "talk.greet-friend": "greeting", "talk.self": "local",
               "talk.place": "local", "talk.work": "local", "talk.news": "local", "talk.directions": "directions"}
 # A response, the piece of an answer shown at once, is whole sentences packed within 120 characters
-# (tools/ArgoniaPlugin QuestForm.Pieces, Pack); a single sentence longer than PIECE (SentenceMax) is a fault.
-PIECE = 150
+# (tools/ArgoniaPlugin QuestForm.Pieces, Pack); a sentence over 150 is split across responses at a word boundary.
 # Responses in one info: Skyrim's answers to a player-chosen topic or quest line run 1 / 1 / 3 / 4 responses at the
 # 10th / 50th / 90th / 99th percentile (docs/research/skyrim/dialogue-measures.md); the 99th is the most one info holds.
 MAX_RESPONSES = 4
@@ -246,12 +245,6 @@ def lengths(place: str, talk: pathlib.Path = TALK) -> tuple[dict[str, list[int]]
     return by, flags
 
 
-def long_sentences(name: str, by: dict[str, str]) -> list[str]:
-    """Sentences too long for one response: the builder cuts an answer only at sentence ends."""
-    return [f"{name} {t}: a sentence of {len(x)} characters (a response holds {PIECE}): {x[:60]}..."
-            for t, a in by.items() for x in re.split(r"(?<=[.!?])\s+", a) if len(x) > PIECE]
-
-
 def frame(text: str, names: frozenset = frozenset()) -> str:
     """A sentence's frame: its first three words, each run of names (capitalised words after the first) as N."""
     out: list[str] = []
@@ -365,7 +358,6 @@ def main() -> int:
         for f in quest_files(a.quest):
             by: dict[str, list[int]] = {}
             for who, rs in quest_replies(f).items():
-                faults += long_sentences(who, rs)
                 for t, x in rs.items():
                     by.setdefault(TOPIC_KIND.get(t, "local"), []).append(len(words(x)))
             for k, v in sorted(by.items()):
@@ -386,9 +378,6 @@ def main() -> int:
                       f"Morrowind {KIND[k][0]} / {KIND[k][1]} | n {len(v)}")
             for x in flags:
                 print("FLAG " + x)
-            names = {p["id"]: p["name"] for p in load(pl)}
-            for f in files(pl):
-                faults += long_sentences(names.get(f.stem, f.stem), replies(f))
     else:
         known = frozenset(w for pl in places() for p in load(pl) for w in words(p["name"])) | place_names()
         for pl in ps:

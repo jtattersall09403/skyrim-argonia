@@ -9,8 +9,11 @@ from tools.dialogue_review import store
 CONCEPTS = store.TREE_DEFAULT / "story/lore/concepts.json"
 HEAD = ("You have only these two lines (the line before, and the line) and the writing rules (story/design/owner-bar.md, "
         "\"People and talk\"). No lore, no brief. Answer each question only from the text; where the text does not say, "
-        "answer ?. Write one JSON object per line to the matching .out.jsonl, copying this template exactly: "
-        "{\"id\": ..., \"answers\": {\"<q>\": \"<answer in your words, or ?>\"}}\n\n")
+        "answer missing. Write one JSON object per line to the matching .out.jsonl, copying this template exactly: "
+        "{\"id\": ..., \"answers\": {\"<q>\": {\"state\": \"stated\" | \"inferred\" | \"missing\", "
+        "\"quote\": \"<the exact words of the line or the line before that state it, empty if none>\", "
+        "\"answer\": \"<in your words>\"}}}. \"stated\" only when words in the text say it plainly to a stranger; "
+        "\"inferred\" when you had to work it out; \"missing\" when the text does not say it.\n\n")
 
 
 def concepts(path=CONCEPTS):
@@ -67,14 +70,28 @@ def explain_back(run: Path, root: Path, list_file: Path, size=40, concepts_path=
         p.write_text(HEAD + "\n".join(blocks), encoding="utf-8")
         made += 1
     (run / "explain.list.json").write_text(
-        json.dumps([{"id": a, "concept": b} for a, b, _, _ in rs], indent=1), encoding="utf-8")
+        json.dumps([{"id": a, "concept": b, "text": t, "before": bf} for a, b, t, bf in rs], indent=1), encoding="utf-8")
     print(f"explain-back: {len(rs)} lines, {len(list(run.glob('eb[0-9]*.txt')))} batches ({made} new) in {run}")
+
+
+def _norm(t):
+    return " ".join(str(t).split()).lower()
+
+
+def _state(a, texts):
+    """The state of one answer: old format (a string, "?" or empty = missing, else stated) or the object."""
+    if not isinstance(a, dict):
+        return "missing" if str(a).strip() in ("", "?") else "stated"
+    st = str(a.get("state", "")).strip().lower()
+    if st == "stated":
+        q = _norm(a.get("quote", ""))
+        return "stated" if q and any(q in t for t in texts) else "quote-not-in-text"
+    return st if st in ("inferred", "missing") else "missing"
 
 
 def explain_check(run: Path, concepts_path=CONCEPTS):
     cs = concepts(concepts_path)
     listed = json.loads((run / "explain.list.json").read_text(encoding="utf-8"))
-    concept = {e["id"]: e["concept"] for e in listed}
     got = {}
     for p in sorted(run.glob("eb*.out.jsonl")):
         for line in p.read_text(encoding="utf-8").splitlines():
@@ -85,11 +102,16 @@ def explain_check(run: Path, concepts_path=CONCEPTS):
                     continue
                 got[o.get("id")] = o.get("answers") or {}
     res = []
-    for id_, c in concept.items():
+    for e in listed:
+        id_, c = e["id"], e["concept"]
+        texts = [_norm(e.get("text", "")), _norm(e.get("before", ""))]
         ans = got.get(id_)
-        missing = [q for q in cs[c]["questions"]
-                   if ans is None or str(ans.get(q, "?")).strip() in ("", "?")]
-        res.append({"id": id_, "concept": c, "missing": missing})
+        states = {q: "missing" if ans is None else _state(ans.get(q, "?"), texts) for q in cs[c]["questions"]}
+        failed = {q: s for q, s in states.items() if s != "stated"}
+        res.append({"id": id_, "concept": c, "missing": list(failed), "failed": failed})
     (run / "explain.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    bad = [r["id"] for r in res if r["missing"]]
+    bad = [r["id"] for r in res if r["failed"]]
+    for r in res:
+        if r["failed"]:
+            print(f"  {r['id']}: " + ", ".join(f"{q} {s}" for q, s in r["failed"].items()))
     print(f"explain-check: passed {len(res) - len(bad)}, failed {len(bad)} {bad} -> {run/'explain.json'}")

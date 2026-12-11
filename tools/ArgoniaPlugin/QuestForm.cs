@@ -1860,15 +1860,30 @@ static class QuestForm
     // ---- the lines
     static readonly char[] Ends = ['.', '!', '?'];
     /// A line's words as responses, a subtitle each: whole sentences packed while a response stays within Pack
-    /// characters (Skyrim's: nine in ten responses under 120, docs/research/skyrim/dialogue-measures.md), never cut
-    /// inside a sentence; a sentence alone may run to SentenceMax (lint B30), the most Skyrim shows at once.
+    /// characters (Skyrim's: nine in ten responses under 120, docs/research/skyrim/dialogue-measures.md); a sentence
+    /// longer than SentenceMax (the most Skyrim shows at once) is split across responses at a word boundary, at the last
+    /// comma, semicolon or dash before SentenceMax, else the last space, never inside a word.
     public const int Pack = 120, SentenceMax = 150;
     public static List<string> Pieces(string text)
     {
         var lines = new List<string>();
-        foreach (var sentence in System.Text.RegularExpressions.Regex.Split(text.Trim(), @"(?<=[.!?])\s+"))
+        foreach (var sentence in System.Text.RegularExpressions.Regex.Split(text.Trim(), @"(?<=[.!?])\s+").SelectMany(Split))
             if (lines.Count > 0 && lines[^1].Length + 1 + sentence.Length <= Pack) lines[^1] += " " + sentence; else lines.Add(sentence);
         return lines;
+    }
+
+    static IEnumerable<string> Split(string sentence)
+    {
+        while (sentence.Length > SentenceMax)
+        {
+            var at = sentence.LastIndexOfAny([',', ';', '-', '\u2013', '\u2014'], SentenceMax - 1, SentenceMax);
+            var cut = at > 0 && sentence[at + 1] == ' ' ? at + 1 : sentence.LastIndexOf(' ', SentenceMax, SentenceMax + 1);
+            if (at > 0 && cut < 0) cut = at + 1;
+            if (cut <= 0) break;   // one word longer than a response: left whole
+            yield return sentence[..cut].TrimEnd();
+            sentence = sentence[cut..].TrimStart();
+        }
+        yield return sentence;
     }
 
     public static readonly FormKey MQ101 = FormKey.Factory("03372B:Skyrim.esm");

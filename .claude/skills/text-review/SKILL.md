@@ -18,10 +18,10 @@ runs again once the quest is built.
   needs judgement (personification, figurative keep and hold, a thing that means, nouns butting together, passive for
   the actor, "and" for "but", closers, compression, register, variety) is the reader's.
 - **Rewriters rewrite.** Sonnet `dialogue-rewriter` agents (`.claude/agents/dialogue-rewriter.md`), each given one
-  large batch of flagged lines, by the rewrite step (step 5). A person written whole from a brief is
+  large batch of flagged lines, by the rewrite step (step 5), which an explain-back fail also goes through. A person written whole from a brief is
   `dialogue-writer`'s (Opus), never a review's.
 - **The linter is for the very basic things.** `.claude/skills/dialogue-write/lint.py` catches mechanical faults (a
-  banned word, a digit in a spoken line, a debt in months, a sentence over 150 characters). It never stands in for
+  banned word, a digit in a spoken line, a debt in months, days spent "on" a thing, a comma and "and" used more than once by one person). It never stands in for
   a reader.
 - **Each agent costs about a dollar to start**, so batches are large: a reader takes about 100 lines, a rewriter
   about 60 flagged lines; never a handful.
@@ -44,17 +44,24 @@ shows each step's counts).
    hand-over with nothing set; a noun for a place or thing not in the quest's hosts and things; a pronoun against
    the person's sex; a prompt that is a bare label; a sentence that does not parse on a slow read; a squeezed
    sentence a stranger cannot follow with only the sentence before it.
-4. **The variety read**, launched with step 3 so its finds go into the one rewrite. Readers given whole sets side
-   by side, read line by line, never by a script:
-   - a place's talk whole, every speaker, and the quests' lines across places: every distinctive phrase, image,
-     opening or closing that recurs more often than a player would expect from different people;
-   - every line that explains one term a newcomer cannot know (the Owing, the Hist, the naheesh, the runners; `grep`
-     the term over all stores): a frame or closing sentence of the explanation used by more than three speakers;
-   - every line about an Owing, side by side: the same act told as a misdeed twice, or a misdeed told in exactly the
-     same words twice (similar harms are fine); bare "days of labour" in more than a minority of the lines where the
-     work could be said; a shared frame used more than three times. Numbers are not counted: the sentence table in
-     `story/lore/topics/labour-and-bondage.md` §7 sets them.
-   Each writes its finds in the same `uNNNN | ban | why` rows to `varietyNN.out`.
+4. **The variety read and the explain-back read**, launched with step 3 so their finds go into the one rewrite.
+   - The variety read: readers given whole sets side by side, read line by line, never by a script: a place's talk
+     whole, every speaker, and the quests' lines across places (every distinctive phrase, image, opening or closing
+     that recurs more often than a player would expect from different people); every line that explains one term a
+     newcomer cannot know, `grep`ped over all stores (a frame or closing sentence used by more than three speakers);
+     every line about an Owing (the same act told as a misdeed twice, or a misdeed told in exactly the same words
+     twice; "days of labour" used by nearly everyone where other wordings would vary it; a frame used more than three times; numbers are not counted, the
+     sentence table in `story/lore/topics/labour-and-bondage.md` §7 sets them). Each writes `uNNNN | ban | why` rows
+     to `varietyNN.out`.
+   - The explain-back read, for every line that explains a concept with an approved explanation
+     (`story/lore/concepts.json`: the Owing, a bought debt): list them as `id<TAB>concept`, then
+     `explain-back --list FILE` writes `ebNN.txt`, each line with the line before it and the concept's questions
+     (who decides, what is done, for whom, for how long, what ends it), never the answers. A Sonnet `reader` per
+     batch answers from those two lines and the writing rules alone, no lore and no brief, marking each answer stated
+     (quoting the words that say it plainly), inferred or missing. `explain-check` fails a line with any step inferred
+     or missing, or a quote not in the text: a squeezed explanation. It is a help to the reader's eye, not the cure;
+     the cure is the approved explanation and the writing rules. Its fails go
+     to the rewrite with the missing questions, and the rewritten lines are read back the same way until all pass.
 5. **gather**, then **batch-rewrite** (`--size 60`): `flags.json`, then `rwNN.json`, each flagged entry with its
    text, speaker, topic and flags. Start one `dialogue-rewriter` per batch, all in one message. **The rewrite step**,
    which each rewriter follows: read owner-bar "People and talk" and dialogue-write section 4 with `bans.yaml` once;

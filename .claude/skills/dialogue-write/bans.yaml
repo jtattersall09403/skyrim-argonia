@@ -349,10 +349,9 @@
 - id: B26-owing-in-days
   rule: >-
     An Owing, a sentence of labour, is always counted in days, never in months, weeks or years, and said as a person
-    says a sentence, with the work itself where the speaker would say it: "forty days poling the toll-keeper's raft",
-    "nine days left on the estate". How long ago something happened, or how long someone has been working, may
-    still be told in years. The writer's side of it (the sentence table, the work by place, a misdeed no other line
-    tells) is owner-bar's "An Owing is a sentence of days".
+    says a sentence ("sentenced to sixty days of labour", "nine days left on the estate"). How long ago something
+    happened, or how long someone has been working, may still be told in years. A line that explains the Owing or a
+    bought debt carries every step of its explanation (owner-bar, "An Owing is a sentence of days"; labour §7).
   bad:
     - The cutters count the months they still owe.
     - The two who cut them owe a week more for it.
@@ -397,8 +396,12 @@
   detect: '(?<!\b[Tt]he\s)(?<!\b[Tt]hese\s)(?<!\b[Tt]hose\s)(?<!\b[Tt]heir\s)(?<!\b[Ii]ts\s)(?<!\b[Hh]is\s)(?<!\b[Hh]er\s)(?<!\b[Oo]ur\s)(?<!\b[Mm]y\s)(?<!\b[Yy]our\s)(?<!\b[Rr]eal\s)(?<!\b[Tt]rue\s)(?<!\b[Oo]f\s)(?<!\b[Aa]nd\s)(?<!\b[Ww]ith\s)(?<!\b[Aa]ll\s)(?<!\b[Ww]hose\s)(?<!\b[Tt]wo\s)(?<!\b[Tt]hree\s)(?<!\b[Mm]any\s)(?<!\b[Aa]\s)(?<!\b[Nn]o\s)(?<!\b[Tt]hat\s)(?<!\b[Tt]his\s)(?<!\b[Ss]ame\s)(?<!\b[Bb]irth\s)(?<!\b[Gg]ood\s)(?<!\b[Nn]ew\s)(?<!\b[Bb]ad\s)\b(?:[Nn]ames|[Nn]aming|[Nn]ame)\s+(?:(?:the|a|an|which|who|what|where|whether|how|each|every|its|his|her|their|this|that|those|these|all|both|one|no|any|me|you|him|us|them|it|my|your|our|five|four|three|two|six)\b|(?=[A-Z]))|\b(?:is|are|was|were|be|been|being)\s+named\b(?!\s+(?:[A-Z]|after\b|for\b))|\bnamed\s+(?:in|as|at|on)\b|\b(?:I|[Yy]ou|[Hh]e|[Ss]he|[Ww]e|[Tt]hey|[Ii]t|[A-Z][\w''-]+|and|have|has|had)\s+named\s+(?:(?:the|a|an|which|who|what|where|whether|how|each|every|its|his|her|their|this|that|those|these|all|both|one|no|any|me|you|him|us|them|it|my|your|our|five|four|three|two|six)\b|(?=[A-Z]))(?!\w*\s+(?:for|after)\b)|\b(?:I|you|we|they)\s+name\b|\b(?:to|will|would|could|can|cannot|must|should|shall|did|do|not|never|I''ll)\s+name\b'
 - id: B42-comma-and
   rule: >-
-    Two clauses are never joined by a comma and "and" ("I carry the loads, and they pay me"). Split them into two
-    sentences or recast the sentence; a list ("fish, rope and mats") is not a clause join. Fails in the game's text.
+    Two clauses joined by a comma and "and" ("I carry the loads, and they pay me") are rare in a person's speech. One
+    person says it at most once across all their lines, and most people never do: a place or a quest fails when more
+    than one in three of its speakers use it at all (the owner: never more than once across a person's whole set,
+    not at all for most people, sometimes for some; the one in three is the lead's reading of "most"). Elsewhere split
+    it into two sentences or recast it; a list ("fish, rope and mats") is not a clause join. Checked by
+    `lint.py --set TREE`, not line by line.
   bad:
     - I carry loads up from the rafts, and the houses pay me by the load.
     - My name is Gaxeel-Oru, and I fish the river.
@@ -408,6 +411,7 @@
     - I carry loads up from the rafts. The houses pay me by the load.
     - I sell fish, rope and mats.
     - Walk west and cross the bridge.
+  scope: set
   detect: ',\s+and\s+(?:(?:I|you|he|she|it|we|they|the|a|an|my|his|her|their|our|its|this|that|there|[A-Z][\w''-]+)\s+[a-z]\w*|(?:when|if|now|once(?!\s+more))\s+\w+)'
 - id: B28-process-words
   scope: owner-facing
@@ -439,16 +443,6 @@
     - Go by the rootworm. The country between here and Helstrom is too dangerous for you yet.
     - Bring me the jar.
   detect: (?i),?\s+and\s+(?:no\s+other|nothing\s+else|no\s+one\s+else|none\s+other|not\s+before|not\s+after|no\s+sooner)\b
-- id: B30-long-sentence
-  rule: >-
-    No sentence over 150 characters. The builder cuts a line into responses only at sentence ends, and a response
-    shows a line or two on screen as Skyrim's do (median 64 characters, nine in ten under 120). Split it.
-  bad:
-    - Take the north road past the first signpost and the old ferry stage and on to the creek lane, where the gang cuts reeds below the crocodiles' bank.
-  good:
-    - Take the north road past the first signpost. Go on past the old ferry stage to the creek lane. The gang cuts reeds there.
-  detect: (?:^|(?<=[.!?]\s))[^.!?]{151,}[.!?]
-  severity: warn
 - id: B31-keep-only-literal
   rule: >-
     Keep, keeps, kept, keeping and keeper only for literally storing or holding a thing somewhere ("he keeps his wine
@@ -800,3 +794,15 @@
   kinds: [spoken]
   exempt: '\b[1-4]E\s\d+(?:\s(?:to|until)\s\d+)?'
   detect: '\d+'
+- id: B75-days-on-a-thing
+  rule: >-
+    Work is said as a person working (mending his roof, hauling her nets, cutting reed for him), never as days spent,
+    put or served "on" a thing ("he spends them on the roof, the nets or the weir").
+  bad:
+    - The criminal spends them on the roof, the nets or the weir of the man that he wronged.
+    - He spent forty days on the nets.
+  good:
+    - He mends the roof and hauls the nets of the man he wronged.
+    - She works on the estate.
+    - You owe twenty days of labour on the estate.
+  detect: '(?i)\bdays?\b[^.]{0,40}?\b(?:spend|spends|spent|spending|serve|serves|served|serving|put|puts)\b[^.]{0,30}?\bon\s+(?:the|his|her|their|its|my|your|our)\b|\b(?:spend|spends|spent|spending|serve|serves|served|serving|put|puts)\b[^.]{0,30}?\bdays?\b[^.]{0,20}?\bon\s+(?:the|his|her|their|its|my|your|our)\b|\b(?:spend|spends|spent|spending|serve|serves|served|serving)\s+(?:them|it)\s+on\s+(?:the|his|her|their|its|my|your|our)\b'
