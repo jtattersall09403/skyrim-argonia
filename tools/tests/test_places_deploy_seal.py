@@ -325,3 +325,18 @@ def test_the_marker_plugin_is_checked_against_the_world_file_sealed_keyed_and_se
     assert 'input_key "$esm" "$esp" "$argonia" "$markers"' in s and 'ArgoniaMapMarkers.esp="$markers"' in s
     assert '"$run" put "$markers" C:/argonia/ours/newworld/ArgoniaMapMarkers.esp' in s
     assert "markers=$seal/ArgoniaMapMarkers.esp" in s
+
+
+def test_a_seal_made_again_under_its_key_keeps_the_faces_an_update_baked_into_it(tmp_path):
+    # the 2026-12-11 red: the shared test sealed the same key again during an update's bake and replaced the folder,
+    # so the stamps the bake had just taken were gone when the bake step's check ran
+    repo, state = repo_with_build(tmp_path)
+    seal(repo, state, tmp_path, "k1")
+    faces = state / "seals/k1/derived/argonia-faces"
+    (faces / "stamps.json").write_text('{"bake:X": "SIG"}')
+    (faces / "meshes/baked.nif").write_bytes(b"baked")
+    seal(repo, state, tmp_path, "k1")
+    assert (faces / "stamps.json").read_text() == '{"bake:X": "SIG"}' and (faces / "meshes/baked.nif").exists()
+    (state / "seals/k1/ArgoniaScenes.esp").write_bytes(b"broken")   # a set no longer whole is made again
+    seal(repo, state, tmp_path, "k1")
+    assert (state / "seals/k1/ArgoniaScenes.esp").read_bytes() == b"scenes"
