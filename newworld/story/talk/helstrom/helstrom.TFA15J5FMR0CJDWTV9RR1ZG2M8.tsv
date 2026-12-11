@@ -1,8 +1,8 @@
-talk.greet-stranger	Mind the logs. They roll if you step on them.
+talk.greet-stranger	Walk round those logs. They roll if you step on them.
 talk.greet-stranger	I have no raft to spare, if that is what you want.
-talk.greet-friend	Mind the lashings, and we can talk.
+talk.greet-friend	Step over the lashings. Then we can talk.
 talk.greet-friend	I am glad of a face that is not worried.
-talk.self	I build rafts. My name is Hameel-Jo, and Pessa-Kur, my partner, twists the rope for the lashings.
+talk.self	I build rafts. My name is Hameel-Jo. The rope for the lashings comes from Pessa-Kur, who shares my life and twists it for me.
 talk.self	Our youngest, Teexu-Ri, is learning to lash.
 talk.work	I lash logs together on the river bank. Other people's goods go down to the delta on my rafts.
 talk.work	If a raft comes apart, the goods are lost and the owner comes to me. So I check every lashing twice.
@@ -15,7 +15,7 @@ talk.name:helstrom.N5M9Z77098EVAF6MHVEAQXHJYN	Pessa-Kur is my partner. Every las
 talk.name:helstrom.N5M9Z77098EVAF6MHVEAQXHJYN	She works in the Raftwrights' Tower by day. Once she has had supper, she is home with me for the night.
 talk.name:helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD	Rilsa-Wen is my daughter. She works on the rafts as a hand.
 talk.name:helstrom.NXGPADXSQWGBP7CBPVEPAMM0RD	Catch her at the Raftwrights' House at breakfast or at supper. After supper she goes off again until near midnight.
-talk.name:helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8	I am the one. From nine until six I am at work in the Raftwrights' Tower.
+talk.name:helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8	I go into the Raftwrights' Tower at nine. I do not put my tools down until six.
 talk.name:helstrom.TFA15J5FMR0CJDWTV9RR1ZG2M8	Before work and again at night, I am at my house.
 talk.name:helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD	She is my daughter, learning to build rafts. Through the afternoon she is outside at it.
 talk.name:helstrom.WJ5QZC09TW1VB7NNK91WWR0VRD	She eats with us at seven. After that she stays at the Hist Square until late, then comes home to sleep.

@@ -6,15 +6,15 @@ talk.greet-friend	Come and sit. I am cooking for Hara-Jeel and the new ones.
 talk.greet-friend	There you are again. The fish is still hot.
 talk.self	I am Okeeh. I cook for the reed gang here at Ashgate Landing.
 talk.self	My spit pot is here in the barge's hold.
-talk.self	Each new gang meets me before they meet anyone else. I feed them first, and then the gang-master takes their names.
+talk.self	Each new gang meets me before they meet anyone else. I feed them first. Only after that does the gang-master take their names.
 talk.place	When the barge is loaded, it carries the bundles downriver to the mat-makers of Stormhold.
-talk.place	I sell dried fish and lamp oil in the hold. I cook here, and I sleep here as well.
-talk.work	I cook for the whole gang. A cutter who has eaten works well, and a hungry one makes trouble for everyone.
+talk.place	I sell dried fish and lamp oil here in the hold. I cook here too. At night I sleep here as well.
+talk.work	I cook for the whole gang of reed-cutters. A cutter who has eaten works well. A hungry one makes trouble for everyone.
 talk.work	When a new gang comes in, they wake up tired in the hold, so I make sure that they eat something hot before anything else.
 talk.work	If you want dried fish for the road, or oil for a lamp, I can sell you some.
-talk.directions	My pot is here in the barge's hold, under the deck at the landing. Out in the camp, the landing is down past the other hut from the Gang-Master's Hut.
-talk.news	The barge is back at the landing, and the new gang is shut in below the deck until first light. I have the pot on for whoever wakes first.
-talk.name:outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S	Here I am. Day or night, I am in the Barge Hold.
+talk.directions	My pot is here in the barge's hold, under the deck at the landing. From the Gang-Master's Hut out in the camp, go down past the camp's other hut. The landing lies beyond it.
+talk.news	The barge is back at the landing. The new gang is shut in below the deck until first light. I have the pot on for whoever wakes first.
+talk.name:outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S	Okeeh is the one stirring this pot. Day or night, you will find me in the Barge Hold.
 talk.name:outpost-m13-m65.RP1ZWTTMYJ5QZ7EKY4SZEHE05S	I cook and trade from there. At night I lie down there with the new cutters.
-talk.services	My stall in the Barge Hold has dried fish and lamp oil. I open at eight in the morning and close at eight in the evening.
+talk.services	I sell dried fish and lamp oil at my stall here in the Barge Hold. The stall is set out from eight in the morning. I put it away at eight in the evening.
 talk.services	There is nothing else to buy at this camp.

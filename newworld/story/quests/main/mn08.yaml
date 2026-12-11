@@ -307,7 +307,7 @@ stages:
 - id: 20
   place: abandoned-village-m4-m109
   journal: text.journal.mn08.20
-  journalText: "Hums-the-Long-Note knows the keystone, and she told me what she wants for it. Her family's carved grave-stake lies in a chest in the drowned street of Zul-Etha, and she wants it raised. Crocodiles lie on the roof peaks above it. She said they will come for me if they see me. The chest is not locked."
+  journalText: "Hums-the-Long-Note knows the keystone. She told me what she wants for it. Her family's carved grave-stake lies in a chest in the drowned street of Zul-Etha. She wants it raised. Crocodiles lie on the roof peaks above it. She said they will come for me if they see me. The chest is not locked."
   directions: Take a boat from Blackrose to Mir-Xal's river quay, then walk south-east into the washes to three roof peaks
     standing out of green water; the chest lies in the street below them.
   objectives:
@@ -428,9 +428,7 @@ stages:
 - id: 40
   place: helstrom
   journal: text.journal.mn08.40
-  journalText: Hums-the-Long-Note took her family's stake and did as she had promised. The keystone opens the tomb
-    of the knight-captain at Eurydike, a ruin near Gideon. The Kothringi knights of Gideon were the last to guard
-    the kings' road to the Root. Nesh-Deeka in Helstrom should hear of it.
+  journalText: "I gave Hums-the-Long-Note her family's grave-stake. In return she told me what the keystone is for, as she had promised. It opens the tomb of the knight-captain at Eurydike, a ruin near Gideon. The Kothringi knights of Gideon were the last to guard the kings' road to the Root. Nesh-Deeka in Helstrom should hear of it."
   onEnter:
   - takeItem:
     - thing.mn.grave-stake
@@ -478,8 +476,7 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn08.90
-  journalText: "Nesh-Deeka heard me out. She already knew that the Unbound have been asking Gideon's diggers about
-    Eurydike, and did not say how. She told me to hurry, and paid me 100 gold."
+  journalText: "Nesh-Deeka heard me out. She had heard before me that the Unbound have been asking Gideon's diggers about Eurydike. Where she heard it, she left unsaid. She paid me 100 gold and told me to hurry."
   onEnter:
   - giveGold: 100
   learns:
@@ -502,7 +499,7 @@ stages:
 - id: 95
   place: helstrom
   journal: text.journal.mn08.95
-  journalText: Nesh-Deeka is dead. Nobody else in the Toh-Reel-Ka knows me, and the trail of the Eye ends with her.
+  journalText: "With Nesh-Deeka dead, I have no one in the Toh-Reel-Ka who knows me. My hunt for the Eye stops here."
   ending: failed
   endingId: e-thread
   information:

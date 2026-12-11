@@ -230,8 +230,7 @@ stages:
 - id: 15
   place: sunken-ruin-23-m112
   journal: text.journal.mn18.15
-  journalText: "I set the three seal-stones in their sockets, and the lock of the Kings' Gate gave.
-    Beyond it lies the hall of the Root's guardian, and I mean to go through."
+  journalText: "I set the three seal-stones in their sockets. The lock of the Kings' Gate gave way. Beyond it lies the hall of the Root's guardian. I mean to go through."
   onEnter:
   - takeItem:
     - thing.mn.seal-stone-thief
@@ -330,8 +329,7 @@ stages:
 - id: 90
   place: sunken-ruin-23-m112
   journal: text.journal.mn18.90
-  journalText: The Guardian of the Root is dead, and the treasure of ages is on its body. A door stands at the far
-    end of its hall. Beyond it lies the Root.
+  journalText: "The Guardian of the Root is dead. The treasure of ages is on its body. A door stands at the far end of its hall. Beyond it lies the Root."
   ending: complete
   endingId: e-guardian
   information:

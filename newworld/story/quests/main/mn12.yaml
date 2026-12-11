@@ -201,10 +201,7 @@ stages:
 - id: 10
   place: fort-chalkmoth
   journal: text.journal.mn12.10
-  journalText: "Never-Writes-Twice says Fort Chalkmoth is a fort like any other, but a wounded Unbound scout told me to
-    ask what moans in its cellar. This is my own errand, not the order's; the order's hunt waits at Bell Station, and
-    either may come first. Fort Chalkmoth is the Archwardens' fort on the Chixathe Mesa above Noota Nara. I want to get
-    into the fort and see its cellar. Who goes into the keep is for the wall captain at the gate to say."
+  journalText: "Never-Writes-Twice says Fort Chalkmoth is a fort like any other, but a wounded Unbound scout told me to ask what moans in its cellar. This is my own errand, not the order's. The order wants me at Bell Station for its hunt. Either errand may come first. Fort Chalkmoth is the Archwardens' fort on the Chixathe Mesa above Noota Nara. I want to get into the fort and see its cellar. Who goes into the keep is for the wall captain at the gate to say."
   onEnter:
   - grantMapMarker: marker.mn12.fort
   objectives:
@@ -259,7 +256,7 @@ stages:
 - id: 12
   place: fort-chalkmoth
   journal: text.journal.mn12.12
-  journalText: "The wall captain Sakeeus-Wan is dead, and nobody else will give me leave to enter the keep. He carried the keep's key, and it is on his body. The garrison will attack if they catch me inside."
+  journalText: "The wall captain Sakeeus-Wan is dead. Nobody else will give me leave to enter the keep. He carried the keep's key. It is on his body. The garrison will attack if they catch me inside."
   objectives:
   - id: unseen
     text: text.objective.mn12.unseen
@@ -347,10 +344,7 @@ stages:
 - id: 20
   place: fort-chalkmoth
   journal: text.journal.mn12.20
-  journalText: I killed the Sarpa raiders, and the wall captain gave me the key to the keep and a hundred gold. The
-    stair down to the cellar starts in the quartermaster's store, inside the keep, behind a good lock. The Dunmer
-    quartermaster, Theyne Indarys, carries its key. The captain warned me that his leave covers the keep, not the
-    store. If I am caught in the store uninvited, the garrison will treat me as a thief.
+  journalText: "I killed the Sarpa raiders. The wall captain gave me the key to the keep and a hundred gold. The stair down to the cellar starts in the quartermaster's store, inside the keep, behind a good lock. The Dunmer quartermaster, Theyne Indarys, carries its key. The captain warned me that his leave covers the keep, not the store. If I am caught in the store uninvited, the garrison will treat me as a thief."
   onEnter:
   - giveItem: [thing.mn12.keep-key, 1]
   - {giveGold: 100}
@@ -511,10 +505,7 @@ stages:
 - id: 90
   place: fort-chalkmoth
   journal: text.journal.mn12.90
-  journalText: Jars of Hist sap are stacked by the cellar stair, in a fort with no Hist of its own. They are tied
-    with the knot of the tree-minder of Jal-Veesa, the town whose sick Hist I first saw. The order's gaoler stood
-    between me and the inner door, Toh-Wo or not. The door is locked, no key I carry fits it, and behind it something
-    moans. Who is down there, and why the order feeds them sap, I cannot learn here. Back to the order's hunt.
+  journalText: "By the cellar stair I found Hist sap in jars, though the fort has no Hist of its own. The tree-minder of Jal-Veesa tied each jar with her knot; hers is the town whose sick Hist I saw first. The order's gaoler stood between me and the inner door, Toh-Wo or not. The door is locked. No key I carry fits it. Something behind it moans. I cannot learn here who is down there or why the order feeds them sap. Back to the order's hunt."
   ending: complete
   endingId: e-seen
   information:
@@ -528,7 +519,7 @@ stages:
 - id: 95
   place: fort-chalkmoth
   journal: text.journal.mn12.95
-  journalText: Never-Writes-Twice is dead. Without the order's officer the hunt cannot go on.
+  journalText: "The hunt was directed by Never-Writes-Twice, the order's officer. Now that she is dead, it cannot go on."
   ending: failed
   endingId: e-officer-dead
   information:
@@ -558,8 +549,7 @@ terms:
   ask: topic.mn-fort-chalkmoth}
 - {term: Jal-Veesa's knot, meets: '20 or 25, name:thing.mn12.sap-jar', told: 'the jar''s name and text; the quartermaster''s
     line', ask: topic.mn12-jars}
-- {term: the gaoler, meets: '20 or 25, speaks first', told: 'his line: a gaoler of the Toh-Reel-Ka who keeps the inner
-    door', ask: topic.mn12-gaoler-who}
+- {term: the gaoler, meets: '20 or 25, speaks first', told: "his line: a gaoler of the Toh-Reel-Ka who guards the inner door", ask: topic.mn12-gaoler-who}
 topics:
 - id: topic.mn12-captain-price
   label: I am a Toh-Wo of the Toh-Reel-Ka. I want to see the keep.

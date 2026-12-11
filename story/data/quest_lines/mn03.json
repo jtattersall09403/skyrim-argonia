@@ -6,7 +6,7 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "I am Heem-Jasa, and I mind the young Hist. A Hist is one of the sacred trees of my people.",
+     "Heem-Jasa. I am the minder of the young Hist. A Hist is one of the sacred trees of my people. This one is still young, so it needs a minder.",
      "Teel-Fen Weir is the camp of tents on the platform round the young tree, beside the woven weir. Jal-Veesa lies to the north, along the road.",
      "The road forks twice on the way. Both times, a signpost has an arm for the town.",
      "I make remedies from the fungus on the tree's roots, never from its sap, and sell them to the wardens."
@@ -24,7 +24,7 @@
     "lines": [
      "I do not know your face. Did Vosh-Leera, the root-herald of Jal-Veesa, send you to my tree? If she did, look at the trunk, low on its east side, above the sap pool.",
      "A few nights ago the scar there closed over a grey paste. None of my people put it there. Someone cut the tree, drained it and sealed it.",
-     "Three strangers keep jars of sap at a reed hide, and they watch over it closely. The wardens stay away from them.",
+     "Three strangers keep jars of sap at a reed hide. They watch over it closely. The wardens stay away from them.",
      "A warden heard a stranger call the others 'Unbound'. I take it to mean that they have no tree and answer to no kin."
     ],
     "facts": [
@@ -118,7 +118,7 @@
     "prompt": "What is Karsh-Naal Camp?",
     "lines": [
      "Karsh-Naal is where Naga with no tribe make their camp. There is no road to it.",
-     "Leave the weir's platform on its south-east side and wade the stream just outside. After that it is open marsh, and you walk on to the south-east.",
+     "Leave the weir's platform on its south-east side and wade the stream just outside. After that it is open marsh. Walk on through it to the south-east.",
      "About halfway, the Ayleid ruin of Nenria stands off to the north-east. Go on past it to a second stream, wider than the first. Their timber longhouse is on a knoll beyond it.",
      "They rob people on the road. They also fight for anyone who pays them. None of us at the weir goes near it."
     ],
@@ -134,7 +134,7 @@
     "prompt": "What was Umbriel?",
     "lines": [
      "Umbriel was a flying city. The An-Xileel called it down on Lilmoth through the mad Hist there.",
-     "Someone has already drained and sealed the young Hist that I mind. I hope that nothing worse is meant for it."
+     "Someone has already drained the young Hist that I mind. Then they sealed it. I hope that nothing worse is meant for my tree."
     ],
     "facts": []
    }
@@ -191,7 +191,7 @@
     "variant": "main",
     "prompt": "There was a woven weir across a creek beside the tree.",
     "lines": [
-     "A young Hist beside a woven weir. I know of one such tree, and I think I know the place.",
+     "A young Hist beside a woven weir. I know of one such tree. I think I know the place too.",
      "Before I tell you what I think it was, I want to be sure. What else did you see? Tell me all of it, even the parts that seemed strange to you."
     ],
     "facts": []
@@ -223,7 +223,7 @@
     "variant": "main",
     "prompt": "Tell me about Teel-Fen Weir.",
     "lines": [
-     "The weir-wardens have a few tents there, raised on platforms, and they work eel traps in the creek. They are wary of strangers.",
+     "The weir-wardens have a few tents there, raised on platforms. They work eel traps in the creek. They are wary of strangers.",
      "Their Hist sprang from our tree's roots within living memory. To reach the camp, walk the road south out of the town. It divides twice, and each time you take the signpost's arm marked Teel-Fen Weir.",
      "The tents stand on a platform round that tree, beside the woven weir. The reed hide is a short way west, by a lone dead tree at a pool's edge.",
      "Climb the low rise west of the camp and go down its far side to the pool. You cannot see the platform from there, so go with care."
@@ -239,9 +239,9 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "This camp is Teel-Fen Weir, and I mind its young Hist. My name is Heem-Jasa. A Hist is one of the sacred trees of my people.",
+     "This camp is Teel-Fen Weir. I mind its young Hist. My name is Heem-Jasa. A Hist is one of the sacred trees of my people.",
      "I make remedies from the fungus that grows on its roots. The wardens of the weir buy them from me.",
-     "My tree is not well, and I will not speak of its troubles with someone I do not know."
+     "My tree is not well. I will not speak of its troubles with someone I do not know."
     ],
     "facts": []
    }

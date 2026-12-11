@@ -386,11 +386,7 @@ stages:
 - id: 15
   place: vicrium
   journal: text.journal.mn10.15
-  journalText: Ah-Zish shut the lower galleries behind a locked timber door after a roof fall, and carries its key
-    on his belt; the door cannot be picked. He hears voices below, smugglers, he thinks, come in by the old adit on
-    the creek bank, which is flooded and full of crocodiles. He will give me the key for a hundred gold, and the adit
-    is another way in. Past the door I need to find the knights' strongbox, and the smugglers down there will attack
-    anyone they see.
+  journalText: "After a roof fall, Ah-Zish shut the lower galleries behind a locked timber door. He carries its key on his belt. The door cannot be picked. He hears voices below. He thinks smugglers have come in by the old adit, a tunnel that opens on the creek bank. It is flooded and full of crocodiles. He will give me the key for a hundred gold. The adit is another way in. Past the door I need to find the knights' strongbox. The smugglers down there will attack anyone they see."
   objectives:
   - id: in
     text: text.objective.mn10.in
@@ -479,9 +475,7 @@ stages:
 - id: 16
   place: vicrium
   journal: text.journal.mn10.16
-  journalText: Ah-Zish, the gallery-boss, is dead. His miners say the lower galleries are shut behind a timber door,
-    and he carried its key on his belt. They think smugglers have got in below, by the old adit on the creek bank.
-    The knights' strongbox should be down there.
+  journalText: "Ah-Zish, the gallery-boss, is dead. His miners say the lower galleries are shut behind a timber door. He carried its key on his belt. They think smugglers have got in below, by the old adit on the creek bank. The knights' strongbox should be down there."
   objectives:
   - id: box16
     text: text.objective.mn10.box16
@@ -516,9 +510,7 @@ stages:
 - id: 20
   place: helstrom
   journal: text.journal.mn10.20
-  journalText: I have the old parchment map from the knights' strongbox in Vicrium, the mine whose mark is on the
-    knight-captain's disc. On it are seven towers standing in the sea, and a crag shaped like a tooth on an island.
-    Nesh-Deeka will want it in Helstrom.
+  journalText: "I have the old parchment map from the knights' strongbox in Vicrium, the mine whose mark is on the knight-captain's disc. On it are seven towers standing in the sea and a crag shaped like a tooth on an island. Nesh-Deeka will want it in Helstrom."
   onEnter:
   - enableRef: npc.mn.never-writes-twice
   objectives:
@@ -567,9 +559,7 @@ stages:
 - id: 30
   place: helstrom
   journal: text.journal.mn10.30
-  journalText: "Nesh-Deeka already knew the Unbound had not reached Vicrium, and did not say how. She raised me to Toh-Wo,
-    \"Secret-Speaker\", the second rank of the Toh-Reel-Ka, my own order. She gave me 200 gold and offered me the order's gift: a rapier or a
-    quarterstaff."
+  journalText: "Nesh-Deeka had already learnt that the Unbound never reached Vicrium. Once again she would not tell me how she knew. She raised me to Toh-Wo, \"Secret-Speaker\", the second rank of the Toh-Reel-Ka, my own order. She gave me 200 gold and offered me a rapier or a quarterstaff as the order's gift."
   onEnter:
   - giveGold: 200
   - setFlag:
@@ -739,7 +729,7 @@ stages:
 - id: 95
   place: helstrom
   journal: text.journal.mn10.95
-  journalText: Nesh-Deeka is dead. Nobody else in the Toh-Reel-Ka knows me, and the trail of the Eye ends with her.
+  journalText: "Since Nesh-Deeka's death, no one in the Toh-Reel-Ka knows who I am. I have nowhere left to search for the Eye."
   ending: failed
   endingId: e-thread
   information:

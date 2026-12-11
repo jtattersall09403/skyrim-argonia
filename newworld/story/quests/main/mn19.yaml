@@ -328,8 +328,7 @@ stages:
 - id: 30
   place: sunken-ruin-23-m112
   journal: text.journal.mn19.30
-  journalText: "I used the Eye where it sits. I saw the trees of the marsh heal, every one. Cuts-the-Old-Knot died of it in the guardian's hall. She had drunk the sap, and it carried the Eye's power through her. The Kings' Gate gave the three
-    stones back to me as it closed. Never-Writes-Twice wants them back, in the Runners' Room of Helstrom's Xanmeer."
+  journalText: "I left the Eye where it sits and used it there. Every tree in the marsh healed while I watched. Cuts-the-Old-Knot died of it in the guardian's hall. She had drunk the sap, which carried the Eye's power through her. When the Kings' Gate closed, I had the three stones back. I should bring them to Never-Writes-Twice in the Runners' Room of Helstrom's Xanmeer."
   onEnter:
   - endingScene: use
     messages:
@@ -392,9 +391,7 @@ stages:
 - id: 31
   place: sunken-ruin-23-m112
   journal: text.journal.mn19.31
-  journalText: "I used the Eye where it sits. I saw every tree of the marsh heal, and the order's dreamers will see
-    through them again. The Kings' Gate gave the three stones back to me as it closed. Never-Writes-Twice wants them
-    back, in the Runners' Room of Helstrom's Xanmeer."
+  journalText: "Every tree of the marsh healed when I used the Eye where it sits. The order's dreamers will see through the trees again. As the Kings' Gate closed, the three stones came back into my hands. Never-Writes-Twice wants them back in the Runners' Room of Helstrom's Xanmeer."
   onEnter:
   - endingScene: use
     messages:
@@ -456,10 +453,7 @@ stages:
 - id: 40
   place: sunken-ruin-23-m112
   journal: text.journal.mn19.40
-  journalText: I lifted the Eye of Argonia from its plinth, and the trees parted. I saw about three in ten of them die.
-    The dreamers will see nothing now, and the Unbound will open the cellar. They count me a Knot-Breaker now, their
-    highest rank, one who has broken the old knot that tied every tree to every other. Every member and friend of the
-    Toh-Reel-Ka will attack me, and no Hist will bless me again. The Eye is mine.
+  journalText: "When I lifted the Eye of Argonia from its plinth, the trees parted. About three in ten of them died while I watched. The dreamers will see nothing now. The Unbound will open the cellar. They count me a Knot-Breaker now. It is their highest rank, given to one who has broken the old knot that tied every tree to every other. Every member and friend of the Toh-Reel-Ka will attack me. No Hist will give me its blessing again. The Eye is mine."
   onEnter:
   - endingScene: take
     messages:
@@ -501,11 +495,7 @@ stages:
 - id: 50
   place: sunken-ruin-23-m112
   journal: text.journal.mn19.50
-  journalText: Cuts-the-Old-Knot lifted the Eye of Argonia from its plinth, and the trees parted. I saw about three
-    in ten of them die. The dreamers will see nothing now. She has the Eye now. She makes me a Knot-Breaker, the Unbound's
-    highest rank and her equal among them. A Knot-Breaker has broken the old knot that tied every tree to every other.
-    She will come when I call her. Every member and friend of the Toh-Reel-Ka will attack me, and no Hist will bless
-    me again.
+  journalText: "Cuts-the-Old-Knot lifted the Eye of Argonia from its plinth. The trees parted. About three in ten of them died before my eyes. The Eye is hers now. The dreamers will see nothing. She has made me a Knot-Breaker. That is the Unbound's highest rank. It makes me her equal among them. A Knot-Breaker is one who has broken the old knot that tied every tree to every other. If I call her, she will come. From now on the Toh-Reel-Ka and all their friends count me their enemy. Any of them will attack me. No Hist will bless me again."
   onEnter:
   - endingScene: give
     before:
@@ -593,8 +583,7 @@ stages:
 - id: 91
   place: sunken-ruin-23-m112
   journal: text.journal.mn19.91
-  journalText: Never-Writes-Twice is dead, and nobody is left to take the stones from me or make me Toh-Nassa. The trees
-    are healed all the same, and every Hist blesses me more strongly than before.
+  journalText: "With Never-Writes-Twice dead, nobody can take the stones from me or make me Toh-Nassa. Still, the trees are healed. Every Hist now blesses me more strongly than before."
   onEnter:
   - setFlag:
     - flag.mn.hist-blessing-strong

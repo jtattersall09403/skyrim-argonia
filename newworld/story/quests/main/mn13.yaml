@@ -179,9 +179,7 @@ stages:
 - id: 10
   place: bell-station
   journal: text.journal.mn13.10
-  journalText: "Never-Writes-Twice says the marked tower is one of the drowned spires off Lilmoth, and the divers of
-    Bell Station will know which. My own errand to Fort Chalkmoth may wait or come first. Meer-Tasi, the steward of
-    Bell Station, on an islet east of Lilmoth, is the one to ask which tower the stone marks."
+  journalText: "Never-Writes-Twice says the marked tower is one of the drowned spires off Lilmoth. The divers of Bell Station will know which one it is. My own errand to Fort Chalkmoth may wait or come first. Meer-Tasi, the steward of Bell Station, on an islet east of Lilmoth, is the one to ask which tower the stone marks."
   onEnter:
   - grantMapMarker: marker.mn13.bell-station
   objectives:
@@ -246,10 +244,7 @@ stages:
 - id: 15
   place: sunken-ruin-23-m112
   journal: text.journal.mn13.15
-  journalText: Meer-Tasi, the steward of Bell Station, and Sees-Below, her head diver, are both dead. The divers left
-    at the station say the cut tower can only be Teku-Sul Spire, the drowned tower nearest Lilmoth, whose great gate
-    nobody has forced. The dive is long, and the potions of waterbreathing are in the steward's chest. I should dive
-    to Teku-Sul and find the gate; the attendants in its east halls attack whoever they see.
+  journalText: "Meer-Tasi, the steward of Bell Station, is dead. So is Sees-Below, her head diver. The divers left at the station say the cut tower can only be Teku-Sul Spire, the drowned tower nearest Lilmoth, whose great gate nobody has forced. It is a long dive. The potions of waterbreathing are in the steward's chest. I should dive to Teku-Sul and find the gate. In its east halls the attendants fall on anyone they catch sight of."
   onEnter:
   - grantMapMarker: marker.mn13.teku-sul
   objectives:
@@ -302,7 +297,7 @@ stages:
 - id: 20
   place: sunken-ruin-23-m112
   journal: text.journal.mn13.20
-  journalText: "At Bell Station they knew the cut tower at once. It is Teku-Sul Spire, the drowned tower nearest Lilmoth, whose great gate the divers have never forced. The dive is long, and I need waterbreathing for it; potions of it are stored at the station. Inside the tower there is air. Next I need to dive to Teku-Sul and find the great gate. The drowned priests' attendants walk its east halls and attack whoever they see."
+  journalText: "At Bell Station they knew the cut tower at once. It is Teku-Sul Spire, the drowned tower nearest Lilmoth, whose great gate the divers have never forced. It is a long dive, so I need waterbreathing for it; potions of it are stored at the station. Inside the tower there is air. Next I need to dive to Teku-Sul and find the great gate. The drowned priests' attendants walk its east halls. They will set on me the moment they see me."
   onEnter:
   - grantMapMarker: marker.mn13.teku-sul
   objectives:
@@ -415,7 +410,7 @@ stages:
 - id: 95
   place: helstrom
   journal: text.journal.mn13.95
-  journalText: Never-Writes-Twice is dead. Without the order's officer I cannot carry the hunt on.
+  journalText: "The order's officer, Never-Writes-Twice, is dead. She ran the hunt, so the hunt ended when she died."
   ending: failed
   endingId: e-officer-dead
   information:
@@ -447,9 +442,8 @@ terms:
     priests, one per socket, all three open the gate', ask: topic.mn-seal-stones}
 - {term: Blackrose Prison, meets: '20, line:topic.mn-seal-stones', told: 'the ghost: the prison of the Rose, where a masked
     thief died', ask: topic.mn13-stone-places}
-- {term: Gemin, meets: '20, line:topic.mn-seal-stones', told: 'the ghost: a ruin whose vaults the water has taken', ask: topic.mn13-stone-places}
-- {term: Vorannuhl, meets: '20, line:topic.mn-seal-stones', told: 'the ghost: a Velothi ruin whose deepest hall keeps
-    a stone', ask: topic.mn13-stone-places}
+- {term: Gemin, meets: '20, line:topic.mn-seal-stones', told: "the ghost: a ruin whose vaults are flooded", ask: topic.mn13-stone-places}
+- {term: Vorannuhl, meets: '20, line:topic.mn-seal-stones', told: "the ghost: a Velothi ruin with a stone in its deepest hall", ask: topic.mn13-stone-places}
 - {term: Reel-Ka, meets: '90, line:topic.mn13-report', told: '"Warrior", the order''s third rank', ask: topic.mn-ranks}
 topics:
 - id: topic.mn13-which-tower

@@ -1,18 +1,18 @@
-talk.greet-stranger	The fish are thin today, traveller.
+talk.greet-stranger	The fish are thin today.
 talk.greet-stranger	Careful of the nets. What do you need?
-talk.greet-friend	Good, it is you. Sit by the water a while.
+talk.greet-friend	Good, it is you. I have had only the river to talk to all morning.
 talk.greet-friend	I was hoping someone would come by to talk.
-talk.self	I am Jeelixus, a fisher of Helstrom. I fish for trodh.
+talk.self	Jeelixus. I fish for trodh. Trodh are the fish that live in the river here.
 talk.self	Tsiraxi and I fish one bend of the river. Each of us blames the other when the catch is thin.
-talk.work	I net trodh in the shallows, where the river forks. I carry them to the market alive.
+talk.work	I net trodh in the shallows, where the river forks. I bring them to the market while they are still alive.
 talk.work	Do not take one away to cook it. A cooked trodh is poison. My buyers eat their fish on the spot.
 talk.news	Tsiraxi has taken my place again. She was at the bend of the river before dawn.
 talk.news	Tomorrow I will be there before her, if I have to sleep in the reeds.
-talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Yes. You can find me at Poles-Upriver's House until mid-morning.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Until mid-morning you can find me at Poles-Upriver's House.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Late in the morning I go out. Through the afternoon I fish for trodh.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Evenings I come home to eat. After that I walk out until I am ready for bed.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	The bend is mine at dawn, as it was my father's. Tsiraxi paid what she owed me. She can fish there once my net is up.	stage:ARG_SC_Helstrom_HearingRiverBend:20
-talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Yes. You can find me at Poles-Upriver's House until mid-morning.	stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Until mid-morning you can find me at Poles-Upriver's House.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Late in the morning I go out. Through the afternoon I fish for trodh.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Evenings I come home to eat. After that I walk out until I am ready for bed.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	The bend is mine at dawn, as it was my father's. Tsiraxi paid what she owed me. She can fish there once my net is up.	stage:ARG_SC_Helstrom_HearingRiverBend:20

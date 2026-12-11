@@ -1,29 +1,29 @@
 talk.greet-stranger	If you are hurt or ill, stranger, come to my stall.
 talk.greet-stranger	The jars are late, so there is little sap out today.
-talk.greet-friend	Share your thoughts, friend. It pleases us to see you well.
-talk.greet-friend	Ah, come and see what Lieshu brought in.
+talk.greet-friend	You look healthy today. An apothecary likes to see that. What is on your mind?
+talk.greet-friend	Ah, Lieshu brought in a good gathering. Have a look at it.
 talk.self	I am Wujeel, an apothecary. I was born to the Root-Folk, the Argonians of this heartland.
-talk.self	I lead my household. My sister Lieshu gathers for my stall, and Tsoonu-Ba carries my sap jars in from the trees.
+talk.self	I lead my household. My sister Lieshu gathers the herbs and roots that I sell at my stall. Tsoonu-Ba carries my jars of sap in from the trees.
 talk.place	To us the Hist, our sacred trees, come before everything. The city tree and the tree-minders who serve it matter more than any office.
-talk.place	The Root Talk takes place in this city, in the holy month of Hist-Tsoko. All the tribes can then hear how the Hist are aligned.
-talk.place	Sithis is honoured openly here, as everywhere in the marsh. At a lane's end by the water there is an unlocked hut for any Nisswo passing through.
+talk.place	Our holy month is Hist-Tsoko. In that month the tribes crowd into this city for the Root Talk. They come to learn what the Hist, all of them together, are minded to do.
+talk.place	Sithis is honoured openly here, as everywhere in the marsh. At the end of a lane by the water stands an unlocked hut. Any Nisswo, one of the wandering priests of Sithis, may use it on the way through.
 talk.place	The Nine, who are gods of the Empire, have no temple among us.
 talk.work	From my stall I sell swamp herbs and Hist-sap. Sap is dear in Helstrom, because the tree-minders let very little of it be taken.
 talk.work	I buy the best of Jaxuul-Em's jars and price them as they deserve. With the Root Talk near, I have ordered more jars than Yeelu can fire.
-talk.work	I have a bench behind the stall, and I take apprentices who can pay.
+talk.work	I have a bench behind the stall. I take apprentices at it, if they can pay me for the teaching.
 talk.news	Ajum-Teel sells a scale balm for half the price of my salve. It does only half the good. I tell this to all who ask me.
 talk.directions	My alchemy table is south-east of the South Gate, past Cheeval-Xu's House.
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu is my sister. She gathers the herbs and roots that I sell at my stall.	!stage:ARG_SC_Helstrom_HearingRacks:20
-talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Most days she is in my house, drying them. She steps out for an hour mid-morning.	!stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Most days she sits in my house, drying them. She leaves it for only an hour, halfway through the morning.	!stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	When we have eaten in the evening, she goes off again and is not back before midnight.	!stage:ARG_SC_Helstrom_HearingRacks:20
-talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu lost the quarrel over the drying racks at the elders' sitting. Her herbs dry slowly on the bank now, so the herb stall has fewer to sell.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu lost her hearing against Ruzeel-Ai. She had to move her drying racks down to the bank. Her herbs dry slowly there, so the herb stall has fewer to sell.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Lieshu is my sister. She gathers the herbs and roots that I sell at my stall.	stage:ARG_SC_Helstrom_HearingRacks:20
-talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Most days she is in my house, drying them. She steps out for an hour mid-morning.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Most days she sits in my house, drying them. She leaves it for only an hour, halfway through the morning.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	When we have eaten in the evening, she goes off again and is not back before midnight.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Yes, I am the sap-seller. I sell sap and herbs at my house and teach alchemy there.	!stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Buyers find me there from eight in the morning. I go to the Xanmeer from noon until two, then sell until eight in the evening.	!stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	I work at my alchemy table past Cheeval-Xu's House early in the day and after shutting. After ten at night I sit in the Boatmen's Lodge.	!stage:ARG_SC_Helstrom_HearingBalm:20
-talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	The elder said a buyer can judge. A raft crew judges by the coin in its purse. I make less salve now, because few will pay for good work.	stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Hixee-Ra says the buyer must choose. But a raft crew chooses by the coin in its purse. I make less salve now, because few will pay for good work.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Yes, I am the sap-seller. I sell sap and herbs at my house and teach alchemy there.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Buyers find me there from eight in the morning. I go to the Xanmeer from noon until two, then sell until eight in the evening.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	I work at my alchemy table past Cheeval-Xu's House early in the day and after shutting. After ten at night I sit in the Boatmen's Lodge.	stage:ARG_SC_Helstrom_HearingBalm:20
@@ -38,5 +38,5 @@ talk.name:helstrom.Y46N24V2QMQMA14C1EF3ZC8NP0	Come to my house for her, early or
 talk.services	I sell herbs and sap at my house from eight in the morning until eight at night.
 talk.services	I teach the making of potions whenever my door is open.
 talk.services	Ajum-Teel sells scale balm at the Balm House for half what my salve costs.
-talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	The elder said a buyer can judge. A raft crew judges by the coin in its purse. I make less salve now, because few will pay for good work.	stage:ARG_SC_Helstrom_HearingBalm:20
-talk.helstrom-hearing-balm	The elder said a buyer can judge. A raft crew judges by the coin in its purse. I make less salve now, because few will pay for good work.	stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	Hixee-Ra says the buyer must choose. But a raft crew chooses by the coin in its purse. I make less salve now, because few will pay for good work.	stage:ARG_SC_Helstrom_HearingBalm:20
+talk.helstrom-hearing-balm	Hixee-Ra says the buyer must choose. But a raft crew chooses by the coin in its purse. I make less salve now, because few will pay for good work.	stage:ARG_SC_Helstrom_HearingBalm:20

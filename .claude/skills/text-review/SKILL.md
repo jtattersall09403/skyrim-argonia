@@ -40,7 +40,17 @@ Who does what:
    - a noun for a place, prop or scene that is not in the quest's hosts and things;
    - a pronoun that disagrees with the person's listed sex; a person named by role where a name is listed;
    - a prompt that is a bare label, not a sentence the player would say;
-   - a sentence that does not parse on a slow read (a verb doubled, a referent missing).
+   - a sentence that does not parse on a slow read (a verb doubled, a referent missing);
+   - a squeezed sentence: read with only the sentence before it, a stranger cannot say who does what to whom and why
+     ("I carry for them": what, from where, for whom, for what pay);
+   - two clauses joined by a comma and "and" (the linter's B42 finds most; the reader finds the rest).
+3b. **The variety read** (dialogue). A second reader is given the whole of a place's talk at once, every speaker, and
+   another the quests' lines across places, each read line by line, never by a count or a script. Each lists every
+   distinctive phrase, image, sentence shape, opening or closing that recurs more often than a player would expect
+   from different people, with every line that uses it. Ordinary English and names do not count. Each use goes back to
+   the writer, who rewrites it from what that speaker would say (their trade, mood, relation to the hearer and the
+   facts), never by putting another stock phrase in its place; the reader reads the changed lines again and the round
+   ends when no new phrase has become the common one.
 4. **The truth reader** (quest and talker text, once the plugin is built). Read the forms back
    (`plugin.sh questform-read out/questform-read`), then per quest or settlement build the input with
    `python3 -m tools.argonia_world.truth_brief <quest id | settlement id> --out BRIEF.md`: every line, journal entry,

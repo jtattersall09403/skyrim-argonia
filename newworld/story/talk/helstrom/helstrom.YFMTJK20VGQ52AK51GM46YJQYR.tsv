@@ -3,25 +3,25 @@ talk.greet-stranger	Every raft is loaded today. Say what you need.
 talk.greet-stranger	Away from the ropes, outlander. We are loading.
 talk.greet-friend	Back at the landing? Sit on the cargo while we talk.
 talk.greet-friend	The water is fast today, but I have time for you.
-talk.self	Rafts are my trade, out of the city landing. My passengers could not say my name in Jel, so they called me Poles-Upriver, and I answer to it.
+talk.self	Rafts are my trade, out of the city landing. My passengers could not say my name in Jel. They called me Poles-Upriver instead. Now I answer to that name.
 talk.self	Sleeps-Last, who runs the lodge, is an old friend of mine. When the boatmen quarrel over a cargo or a berth, the two of us settle it between us.
 talk.work	I pole a cargo raft from Helstrom to Julo, Gul-Tej, Stormhold, Truowa and Korydon, then back again. At Truowa I take on the Marzai potters' jars.
-talk.work	Everyone wants a raft before the Root Talk, and the fork of the river is running high. My pole does not touch bottom in places where it did last month.
+talk.work	Before the Root Talk, everybody wants a raft. The elders of every tribe come up to Helstrom then, to hear the Hist. The fork of the river is running high. In places my pole does not touch bottom where it did last month.
 talk.directions	The Boatmen's Lodge is a short walk from the South Gate. Head south-east past Cheeval-Xu's House and Wujeel's alchemy table, then one more house.
-talk.directions	The lodge comes next, and Sleeps-Last is inside.
+talk.directions	After that house you reach the lodge. Sleeps-Last is inside.
 talk.directions	To leave by water, come down to the dock at the landing. My raft goes upriver from there, and so do the others.
 talk.name:helstrom.235848SZ2REAN855Y2BFV3TP49	Okaw-Neesa is the eldest in my house. Each morning, after we have eaten, she goes off to the Net Loft to make nets.
 talk.name:helstrom.235848SZ2REAN855Y2BFV3TP49	She is back with us by late afternoon. She does not go out again before morning.
 talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Jeelixus is a grown child of my household. He spends his afternoons fishing for trodh.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Until mid-morning he is in my house. He comes back to eat at evening, then goes out again until late.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
-talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Jeelixus won the river bend at the elders' sitting. The elder made Tsiraxi pay him thirty gold for the mornings she fished it.	stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Jeelixus went to the elders over his river bend and won it back for the dawn hours. Tsiraxi owed him for three mornings of fishing there. She paid thirty gold.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Jeelixus is a grown child of my household. He spends his afternoons fishing for trodh.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Until mid-morning he is in my house. He comes back to eat at evening, then goes out again until late.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.82Z8NX6PFJJAFJTXPT9AFW5F4G	Xuhal-Teeus is my partner. He builds the rafts for my trade, up in the Raftwrights' Tower, from nine until six.
 talk.name:helstrom.82Z8NX6PFJJAFJTXPT9AFW5F4G	He comes home to my house at six and stays until he goes back to work next morning.
 talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta lives in my house with her kin. She unloads the rafts at the landing, where I work.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	She starts at seven and carries cargo until three in the afternoon. Then she comes home.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
-talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta lost her quarrel with Deetsa-Hul over a load of feathers, at the elders' sitting in the Xanmeer. Shuxeeta did the carrying, but Deetsa-Hul got the fee.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta lost her quarrel with Deetsa-Hul over a load of feathers. It was heard before the elders in the Xanmeer. Shuxeeta did the carrying, but Deetsa-Hul got the fee.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Shuxeeta lives in my house with her kin. She unloads the rafts at the landing, where I work.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	She starts at seven and carries cargo until three in the afternoon. Then she comes home.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0	Ohanga-Tsei mends nets in the Net Loft. She is an elder in Cheeval-Xu's household.
@@ -30,4 +30,4 @@ talk.name:helstrom.YFMTJK20VGQ52AK51GM46YJQYR	That is me. You will find me down 
 talk.name:helstrom.YFMTJK20VGQ52AK51GM46YJQYR	After I have eaten, I sit in the Boatmen's Lodge until midnight. Then I go home to sleep.
 talk.services	My rafts leave from the city landing. I take passengers between eight in the morning and eight at night.
 talk.services	Julo is 20 gold, Truowa 30, Korydon 40. Gul-Tej and Stormhold are 25 each.
-talk.services	If you would rather ride the rootworm, Cheeval-Xu calls it under the city tree.
+talk.services	If you would rather not go by water, there is the rootworm. It is a great worm that carries riders under the marsh. Cheeval-Xu calls it up for them under the city tree.

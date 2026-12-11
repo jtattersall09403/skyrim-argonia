@@ -1,16 +1,16 @@
-talk.greet-stranger	The roots are slippery here. Watch your feet.
+talk.greet-stranger	The roots are slippery here. Watch where you put your feet.
 talk.greet-stranger	If you mean to travel, tell me where.
-talk.greet-friend	We are glad of your return. Welcome, friend.
+talk.greet-friend	Back at the landing, then. I wondered when you would pass this way again.
 talk.greet-friend	Back again? Come down and talk, then.
 talk.self	I am Cheeval-Xu. I handle the rootworm at the landing under the city tree.
-talk.self	Taxeel-Wan, Ohanga-Tsei, Tsiraxi and Kassa-Weel are of my house, and I am its head.
-talk.place	Every naheesh in the interior travels to Helstrom for the Root Talk.
-talk.place	When a stranger is stranded on the way here, an Agaceph raftsman pulls them out.
+talk.self	I am head of a house of five. Its other four are Taxeel-Wan, Ohanga-Tsei, Tsiraxi and my cousin Kassa-Weel.
+talk.place	Each tribe of the interior has its naheesh, the elder who leads it beside the tree-minder. Every one of them travels to Helstrom for the Root Talk.
+talk.place	The Agaceph are a needle-faced tribe of the interior who travel the waters by raft. When a stranger is stranded in the swamp on the way here, an Agaceph raftsman pulls him out.
 talk.place	The one in charge of the city's runners, who carry the elders' word to the towns, works in the back room of the Xanmeer. Some visitors come to her there only by word of mouth. Nobody will say what they talk about.
 talk.work	I call the rootworm and take the fares. Riders climb down at the root landing to board.
-talk.work	Each worm has its own temper and its own route, and I must know both.
+talk.work	Each worm has its own temper and its own route. I have to know both, for every worm I call.
 talk.work	The worms run east to Aroxhu and west to Gideon. They also run north to Jal-Veesa and south to Korydon.
-talk.directions	If you would rather go by water, Poles-Upriver is the raft-master. Her rafts go from the pier, and my worms go from under the tree.
+talk.directions	If you would rather go by water, Poles-Upriver is the raft-master. Her rafts leave from the pier. My worms leave from under the tree.
 talk.directions	Leave the Hist Square at its south-east corner and walk out to the water. She works at the landing by the pier, under the boatmen's lodge banner.
 talk.name:helstrom.C2855503QH3SHVRJDJSG1E9MKM	Yes, I handle the rootworm. When a traveller wants to ride it beneath the marsh, I call it up.
 talk.name:helstrom.C2855503QH3SHVRJDJSG1E9MKM	From nine o'clock until seven I am at the landing beneath the city's tree.
@@ -21,10 +21,10 @@ talk.name:helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0	Ohanga-Tsei is an elder of my hous
 talk.name:helstrom.JH3BJB8DC2FXNSYD3F2KJ6FRE0	She comes home to eat, then goes over to Poles-Upriver's House for the evening. She is back with us for the night.
 talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Tsiraxi is of my household. She brings in fish from the river fork.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Come to my door before noon or after supper and she will be with us. In the afternoon she is off somewhere.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
-talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Tsiraxi lost the river bend to Jeelixus at the elders' sitting. Her household is working off an Owing, days of work owed for a wrong, but the elder still made her pay him.	stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Tsiraxi lost the river bend to Jeelixus at the elders' sitting. Her household already owes days of work, because one of them did a wrong. We call that debt an Owing. The elder made her pay Jeelixus all the same.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Tsiraxi is of my household. She brings in fish from the river fork.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Come to my door before noon or after supper and she will be with us. In the afternoon she is off somewhere.	stage:ARG_SC_Helstrom_HearingRiverBend:20
-talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	Kassa-Weel is a cousin of mine. She carries loads to work off her Owing.
+talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	My cousin Kassa-Weel once wronged a household. Among us a wrong like that is paid back in days of labour. The debt is called an Owing. Weighs-Every-Coin bought her days from that household. So Kassa-Weel carries that trader's loads at the landing until every day is worked.
 talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	Most of the day she is in my house. In the evening she goes out and comes back late.
 talk.services	Under the city tree is the root landing. I call the rootworm there between nine in the morning and seven at night.
 talk.services	A ride costs 25 gold, to Aroxhu, Gideon, Jal-Veesa or Korydon. For a raft, go to Poles-Upriver at the city landing.

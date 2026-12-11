@@ -1,15 +1,15 @@
 talk.greet-stranger	A hide on the frame. Speak over it.
-talk.greet-stranger	Hides stink, stranger. Stand off a little.
-talk.greet-friend	Go ahead and speak; I am listening.
+talk.greet-stranger	I scrape hides for a living. The smell sticks to me, so most people talk to me from a little way off.
+talk.greet-friend	Talk to me. My scraper does not stop, but I hear every word.
 talk.greet-friend	Lieshu's herbs are drying again. My hides will smell of them.
-talk.self	I am Ruzeel-Ai, daughter of Xaleet-Ur. I scrape the hides clean before they are tanned.
-talk.self	My hands have turned the colour of old bark from it. Lieshu dries herbs nearby, and their smell gets into my hides.
-talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	That is me. I scrape hides ready for tanning and spend most of the day at home.	!stage:ARG_SC_Helstrom_HearingRacks:20
+talk.self	Ruzeel-Ai, daughter of Xaleet-Ur. Before a hide is tanned, I scrape it clean.
+talk.self	Scraping has turned my hands the colour of old bark. Lieshu dries herbs nearby. The smell of them gets into my hides.
+talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	I scrape hides ready for tanning. Most of the day I am at home.	!stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	I go out into the streets around ten, and between noon and three. Once supper is eaten, I go out again until late.	!stage:ARG_SC_Helstrom_HearingRacks:20
-talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	My hides smell of hide again, not of moss. Lieshu has her racks on the bank now, and the traders pay me full price for a clean hide.	stage:ARG_SC_Helstrom_HearingRacks:20
-talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	That is me. I scrape hides ready for tanning and spend most of the day at home.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	My hides smell of hide again, not of moss. Lieshu's racks stand down on the bank now. The traders pay me full price for a clean hide.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	I scrape hides ready for tanning. Most of the day I am at home.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	I go out into the streets around ten, and between noon and three. Once supper is eaten, I go out again until late.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ	My father cures the hides once I have scraped them clean.
 talk.name:helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ	He spends the day selling at the Hide House. At night he goes back to his own house, Xaleet-Ur's House.
-talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	My hides smell of hide again, not of moss. Lieshu has her racks on the bank now, and the traders pay me full price for a clean hide.	stage:ARG_SC_Helstrom_HearingRacks:20
-talk.helstrom-hearing-racks	My hides smell of hide again, not of moss. Lieshu has her racks on the bank now, and the traders pay me full price for a clean hide.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	My hides smell of hide again, not of moss. Lieshu's racks stand down on the bank now. The traders pay me full price for a clean hide.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.helstrom-hearing-racks	My hides smell of hide again, not of moss. Lieshu's racks stand down on the bank now. The traders pay me full price for a clean hide.	stage:ARG_SC_Helstrom_HearingRacks:20

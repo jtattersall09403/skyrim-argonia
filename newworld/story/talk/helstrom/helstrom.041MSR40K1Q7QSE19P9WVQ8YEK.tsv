@@ -1,11 +1,11 @@
-talk.greet-stranger	I am between journeys, so be quick.
-talk.greet-stranger	Speak. I will hear you before I set out on the river again.
-talk.greet-friend	Sit with an old one, friend. Speak freely.
+talk.greet-stranger	I am home only between two journeys, so I cannot give you much of my time.
+talk.greet-stranger	I set out on the river again soon. Until the boat leaves, I am yours to talk to.
+talk.greet-friend	Good, you are here. Talk to an old man about anything you like.
 talk.greet-friend	My knees ache, but my eyes are good. Come closer.
-talk.self	I am Dru-Kaleel, an elder, and Beelum-Sah is my child. For years I sorted feathers at the Exchange, and I came to know every hunting tribe that brought plumes.
-talk.self	Now I go out to those tribes for the council of the Xeech-Leel, and I bring their word back for the Root Talk.
+talk.self	You speak with Dru-Kaleel, the father of Beelum-Sah. Age has made an elder of me now. For many years I sorted the feathers that came into the Feather Exchange. I came to know every hunting tribe that brought its plumes there.
+talk.self	Now I go out to those same tribes for the Xeech-Leel. Their council governs this land. In the interior I speak for it. I bring the tribes' answers back with me, so that they can be heard at the Root Talk. That is when the city's tree-minders and elders meet to settle its affairs by agreement.
 talk.work	Between journeys I work in the Council House. I make ready the council's gifts for the tribes and hear what they have sent back.
-talk.place	The council hears the tribes fairly, as far as I can judge. But the tolls at the river crossings make the river tribes sour, and I hear about them wherever I go.
-talk.name:helstrom.041MSR40K1Q7QSE19P9WVQ8YEK	Here I am. The council of the Xeech-Leel sends me inland to talk with the tribes.
-talk.name:helstrom.041MSR40K1Q7QSE19P9WVQ8YEK	When I am not away, I sit at the Xanmeer on council business from the morning meal until late in the afternoon.
-talk.name:helstrom.041MSR40K1Q7QSE19P9WVQ8YEK	After that I walk back to Beelum-Sah's House. He is my son. I live with his household.
+talk.place	The council hears the tribes fairly, as far as I can judge. But the river tribes are bitter about paying tolls at the river crossings. Wherever I go, they complain to me about them.
+talk.name:helstrom.041MSR40K1Q7QSE19P9WVQ8YEK	Dru-Kaleel, yes. Whenever the councillors need someone to talk with the tribes inland, they send me.
+talk.name:helstrom.041MSR40K1Q7QSE19P9WVQ8YEK	When I am not away on a journey, I sit in the Xanmeer, the old stepped stone pyramid at the head of the main street, where the council meets. I am there on council business from the morning meal until late in the afternoon.
+talk.name:helstrom.041MSR40K1Q7QSE19P9WVQ8YEK	After that I walk back to the house of my son, Beelum-Sah. I live there with his household.

@@ -522,7 +522,14 @@ with its source in [owner-rulings-on-factions](../../docs/research/writing/owner
   code checker is fine for very basic things but most stuff needs an agent." Cheap `reader` agents, never the
   writer, read every sentence against these rules; the linter catches only the very basic things; the Opus writer
   rewrites each flagged section whole (the text-review skill).
-- **No ", and" joining two clauses** (comma + and; style guide 1.2, which has long carried it; owner, chat, 2026-12-07): "'That is 25 gold, and you do not have it' breaks the 'overuse of comma + and' rule (that should be in the writing rules)." Two clauses joined by a comma and "and" are split into two sentences or recast (lint_prose's comma-and).
+- **Say it in full; vary what is distinctive** (owner, chat, 2026-12-11): "There is quite a lot of the classic rule of
+  agents trying to be too concise and squeeze too much in ... cover too much meaning in too few words, which just
+  makes it hard to understand and leaves the player confused. ... 'I carry for them'. That makes no sense." And:
+  "distinctive phrases that are used more frequently than a player would expect are the things that I am concerned
+  about ... Find all such phrases and improve our skills so that we get variety. Don't just do a like-for-like swap
+  for things, because then we'll just overuse that instead." Every sentence says who does what to whom and why; a
+  phrase a player would notice hearing twice is used once, and a fix is the speaker's own sentence.
+- **No ", and" joining two clauses** (comma + and; style guide 1.2, which has long carried it; owner, chat, 2026-12-07): "'That is 25 gold, and you do not have it' breaks the 'overuse of comma + and' rule (that should be in the writing rules)." Two clauses joined by a comma and "and" are split into two sentences or recast (the dialogue linter's B42).
 - **A line many people say is said differently by each** (owner, chat, 2026-12-07): "Different rootworm operators should have slight variants ... Don't reuse any specifically, and the more idiomatic ones must only be used once ... The point is, have a variety". A stock line of a service (a fare the player cannot pay) is written per person in that person's voice. No two say it alike, and an idiomatic turn is used by one person only; his own examples may each be used once, word for word; a figure goes where a speaker would put it, never inside a set phrase ("No gold, no raft. The fare is 25 gold.", OR 2026-12-07) ("You can use my fare short examples word for word once each where appropriate.").
 - **These rules are for every text a person reads** (owner, #108, 2026-11-30): artefacts, plans, research documents
   and issue posts as well as in-game text. They are followed while writing, by the lead and every sub-agent; a

@@ -449,11 +449,7 @@ stages:
   place: outpost-m11-m63
   journal: text.journal.mn02.10
   sends: {"from": "outpost-m13-m65", "to": "outpost-m11-m63", "lines": ["mn01:topic.mn01-dralin-free"], "routes": [[{"by": "foot", "way": "road", "heading": "east", "past": ["way:outpost-m13-m65:road", "sign:signs0001"]}]]}
-  journalText: Dralin Uveran told me that Vosh-Leera, the root-herald of Jal-Veesa, who had me freed, will have work
-    for me if I bring her some Sithis' beard. It is a grey moss hanging on the woven weir at Reed-Sill Weir. I take
-    the road north-east out of the landing and go on past the first signpost. Where the road meets the creek, there
-    is a lane for the weir, and I can see its lantern posts from the road. Crocodiles lie under the weir; they will
-    come for me if they see me. First I need to pick the moss.
+  journalText: "Dralin Uveran told me that Vosh-Leera, the root-herald of Jal-Veesa, who had me freed, will have work for me if I bring her some Sithis' beard. It is a grey moss hanging on the woven weir at Reed-Sill Weir. I take the road north-east out of the landing and go on past the first signpost. Where the road meets the creek, there is a lane to the weir. I can see the weir's lantern posts from the road. Crocodiles lie under the weir. I should stay out of their sight, or they will come for me. First I need to pick the moss."
   objectives:
   - id: moss
     text: text.objective.mn02.moss
@@ -568,9 +564,7 @@ stages:
 - id: 25
   place: jal-veesa
   journal: text.journal.mn02.25
-  journalText: "Vosh-Leera greeted me in her house. She is the root-herald of Jal-Veesa, who speaks for the town's elders
-    and its tree to outsiders, and she had my name struck from the roll. The moss is not for her. The town's tree-minder, Weeltul, needs it for the sick Hist. Vosh-Leera asked me to take it to Weeltul at the Hist in the middle of the
-    town, the tall grey tree on its mound, and come back to her after."
+  journalText: "Vosh-Leera greeted me in her house. As the root-herald of Jal-Veesa, she talks to outsiders for the town's elders and its tree. It was she who had my name struck from the roll. The moss is not for her. Weeltul, the town's tree-minder, needs it for the sick Hist. Vosh-Leera asked me to take it to Weeltul at the Hist in the middle of the town, the tall grey tree on its mound. After that I should come back to her."
   objectives:
   - id: give
     text: text.objective.mn02.give
@@ -629,9 +623,7 @@ stages:
 - id: 30
   place: jal-veesa
   journal: text.journal.mn02.30
-  journalText: "I gave the moss to Weeltul, the tree-minder of Jal-Veesa. The town's Hist is sick. Its bark is dry and dark, its scar has closed and its egg-pool is cooling, and nobody knows why. If it dies, no egg here will hatch
-    again. The moss only warms the pool. She let me lay a hand on the bark for its blessing, and told me Vosh-Leera is
-    waiting for me in her house. I should go back to her."
+  journalText: "I gave the moss to Weeltul, the tree-minder of Jal-Veesa. The town's Hist is sick. Its bark is dry and dark, its scar has closed and its egg-pool is cooling. Nobody knows why. If it dies, no egg here will hatch again. The moss only warms the pool. She let me lay a hand on the bark for its blessing. Then she told me Vosh-Leera is waiting for me in her house. I should go back to her."
   onEnter:
   - takeItem:
     - thing.mn02.sithis-beard
@@ -697,11 +689,7 @@ stages:
 - id: 40
   place: jal-veesa
   journal: text.journal.mn02.40
-  journalText: Vosh-Leera told me whom she answers to. It is the Toh-Reel-Ka, the "Secret Warriors" of the Xeech-Leel,
-    who rule the province. They were made after Umbriel, when the An-Xileel used Lilmoth's mad tree to call a flying
-    city down on the marsh. The order was made so that no tree and nobody allied with a tree could do it again. She
-    asked me to work for them, and I said no. She told me the offer stands. If I change my mind, I can go back to
-    her house and say so.
+  journalText: "Vosh-Leera told me whom she answers to. It is the Toh-Reel-Ka, the \"Secret Warriors\". They serve the Xeech-Leel, the party that governs Black Marsh. They were made after Umbriel, when the An-Xileel used Lilmoth's mad tree to call a flying city down on the marsh. The order was made so that no tree and nobody allied with a tree could do it again. She asked me to work for them. I said no. She told me the offer stands. If I change my mind, I can go back to her house and say so."
   objectives:
   - id: rethink
     text: text.objective.mn02.rethink
@@ -747,11 +735,7 @@ stages:
 - id: 90
   place: jal-veesa
   journal: text.journal.mn02.90
-  journalText: Vosh-Leera told me whom she answers to. It is the Toh-Reel-Ka, the "Secret Warriors" of the Xeech-Leel,
-    who rule the province. They were made after Umbriel, when the An-Xileel used Lilmoth's mad tree to call a flying
-    city down on the marsh. The order was made so that no tree and nobody allied with a tree could do it again. They
-    free strangers like me because we come cheap and have no kin. I agreed to work for them. She paid me fifty gold
-    and has a second task for me now; I should ask her for it.
+  journalText: "Vosh-Leera serves the Toh-Reel-Ka, the \"Secret Warriors\" of the Xeech-Leel. The order began after Umbriel, the flying city that the An-Xileel called down on the marsh through Lilmoth's mad tree. It was made so that no tree and nobody allied with a tree could do that again. She says they free strangers like me because we come cheap and have no kin. I agreed to work for them. She paid me fifty gold. She has a second task for me now, so I should ask her for it."
   learns:
   - fact.mn02.order
   - fact.mn02.why-me
@@ -800,8 +784,7 @@ stages:
 - id: 96
   place: jal-veesa
   journal: text.journal.mn02.96
-  journalText: Weeltul, the tree-minder of Jal-Veesa, is dead. Nobody is left to tend the sick tree, and I will not learn
-    what ails it.
+  journalText: "Weeltul, the tree-minder of Jal-Veesa, has died. Nobody is left to tend the sick tree. Whatever ails it, I will never learn it now."
   ending: failed
   endingId: e-minder-dead
   information:

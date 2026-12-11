@@ -393,6 +393,19 @@
     - A boatman named Aweeta waits there.
     - They named me for the way in which I weigh their coin.
   detect: '(?<!\b[Tt]he\s)(?<!\b[Tt]hese\s)(?<!\b[Tt]hose\s)(?<!\b[Tt]heir\s)(?<!\b[Ii]ts\s)(?<!\b[Hh]is\s)(?<!\b[Hh]er\s)(?<!\b[Oo]ur\s)(?<!\b[Mm]y\s)(?<!\b[Yy]our\s)(?<!\b[Rr]eal\s)(?<!\b[Tt]rue\s)(?<!\b[Oo]f\s)(?<!\b[Aa]nd\s)(?<!\b[Ww]ith\s)(?<!\b[Aa]ll\s)(?<!\b[Ww]hose\s)(?<!\b[Tt]wo\s)(?<!\b[Tt]hree\s)(?<!\b[Mm]any\s)(?<!\b[Aa]\s)(?<!\b[Nn]o\s)(?<!\b[Tt]hat\s)(?<!\b[Tt]his\s)(?<!\b[Ss]ame\s)(?<!\b[Bb]irth\s)(?<!\b[Gg]ood\s)(?<!\b[Nn]ew\s)(?<!\b[Bb]ad\s)\b(?:[Nn]ames|[Nn]aming|[Nn]ame)\s+(?:(?:the|a|an|which|who|what|where|whether|how|each|every|its|his|her|their|this|that|those|these|all|both|one|no|any|me|you|him|us|them|it|my|your|our|five|four|three|two|six)\b|(?=[A-Z]))|\b(?:is|are|was|were|be|been|being)\s+named\b(?!\s+(?:[A-Z]|after\b|for\b))|\bnamed\s+(?:in|as|at|on)\b|\b(?:I|[Yy]ou|[Hh]e|[Ss]he|[Ww]e|[Tt]hey|[Ii]t|[A-Z][\w''-]+|and|have|has|had)\s+named\s+(?:(?:the|a|an|which|who|what|where|whether|how|each|every|its|his|her|their|this|that|those|these|all|both|one|no|any|me|you|him|us|them|it|my|your|our|five|four|three|two|six)\b|(?=[A-Z]))(?!\w*\s+(?:for|after)\b)|\b(?:I|you|we|they)\s+name\b|\b(?:to|will|would|could|can|cannot|must|should|shall|did|do|not|never|I''ll)\s+name\b'
+- id: B42-comma-and
+  rule: >-
+    Two clauses are never joined by a comma and "and" ("I carry the loads, and they pay me"). Split them into two
+    sentences or recast the sentence; a list ("fish, rope and mats") is not a clause join. Fails in the game's text.
+  bad:
+    - I carry loads up from the rafts, and the houses pay me by the load.
+    - My name is Gaxeel-Oru, and I fish the river.
+    - Mind you walk on the planks, stranger, and we will have no trouble.
+  good:
+    - I carry loads up from the rafts. The houses pay me by the load.
+    - I sell fish, rope and mats.
+    - Walk west and cross the bridge.
+  detect: ',\s+and\s+(?:I|you|he|she|it|we|they|the|a|an|my|his|her|their|our|its|this|that|there|[A-Z][\w''-]+)\s+[a-z]\w*'
 - id: B28-process-words
   scope: owner-facing
   rule: >-

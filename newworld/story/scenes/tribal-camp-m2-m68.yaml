@@ -1,14 +1,14 @@
 place: tribal-camp-m2-m68
 scenes:
 - id: approach
-  heard: '534e3a14b175'
+  heard: 'c87abc1987d3'
   kind: overheard
   near: ref:tribal-camp-m2-m68.DNHPWFRCCYY4HPK038TDHZMV57
   cites: place_note:tribal-camp-m2-m68/conflict
   while: {quest: quest.main.mn04, from: 10, to: 14}
   within: 1200
   lines:
-  - [tribal-camp-m2-m68.KKS4N5M31295M1G777AP7W3SKY, "More jars came in last night. We guard them for coin now, and not for Sithis."]
-  - [tribal-camp-m2-m68.ADMKVT2ATB97NEDGY5P0H8WSDR, "Sithis does not pay us. The Unbound pay, and they pay on time."]
-  - [tribal-camp-m2-m68.KKS4N5M31295M1G777AP7W3SKY, "We used to take what we wanted from the road. Now we sit by the fire and guard sap for other people."]
-  - [tribal-camp-m2-m68.ADMKVT2ATB97NEDGY5P0H8WSDR, "You take your share of the coin, Vuxalt, so keep quiet about it. And watch the marsh. Something moved out there."]
+  - [tribal-camp-m2-m68.KKS4N5M31295M1G777AP7W3SKY, "More jars of sap came in last night. We guard them now for the Unbound, the people whose sap it is, because they pay us in coin. We do not guard them for Sithis, the god of my bone shrine."]
+  - [tribal-camp-m2-m68.ADMKVT2ATB97NEDGY5P0H8WSDR, "Sithis has never paid us, Vuxalt. The Unbound pay us on time. Their crews leave the sap with us until they come back to carry it on."]
+  - [tribal-camp-m2-m68.KKS4N5M31295M1G777AP7W3SKY, "We used to take what we wanted from travellers on the road between Stormhold and Helstrom. Now we sit by the fire and guard sap for other people."]
+  - [tribal-camp-m2-m68.ADMKVT2ATB97NEDGY5P0H8WSDR, "You take your share of the coin, so stop complaining about it. Go and watch the marsh while I count the new jars."]

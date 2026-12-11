@@ -145,7 +145,8 @@ person who is also in a quest's cast says nothing in their own talk that the que
    faults, and `lengths --place P` flags no kind. Then one
    `reader` pass over all the place's lines in the order a player meets them (style guide, bans, personification and noun-against-noun (B01, B24, B25) by id), asked: does everyone sound the same, in
    length, rhythm or way of answering? Does anyone read as a gimmick or a caricature? Does any line squash too much
-   into too few words? Fix, and rerun steps 5 and 6.
+   into too few words, so a stranger could not say who does what to whom and why? Then the variety read of
+   text-review (3b) over the whole place. Fix, and rerun steps 5 and 6.
 6a. **The review off the game, person by person.** Talk is never judged by hearing it in a walk: each dialogue shape
    is proven in the game once, and every person's lines are reviewed here. `python3 -m tools.argonia_world.talk_check
    --place P` reads 0 problems (its names, each file's person, and no answer dealt to a person that speaks of them by

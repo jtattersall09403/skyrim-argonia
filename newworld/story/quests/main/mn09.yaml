@@ -316,7 +316,7 @@ stages:
 - id: 10
   place: kothringi-ruin-m25-m80
   journal: text.journal.mn09.10
-  journalText: "Nesh-Deeka sent me to Eurydike, the roofless hall of the Kothringi knights north of Gideon, to open the knight-captain's tomb with the keystone. The knights' dead walk the barracks wing, and the Unbound got there before me. I should search the Unbound's packs by their fire on the way to the tomb. The dead and the Unbound both attack whoever they see."
+  journalText: "Nesh-Deeka sent me to Eurydike, the roofless hall of the Kothringi knights north of Gideon, to open the knight-captain's tomb with the keystone. The knights' dead walk the barracks wing. The Unbound got there before me. I should search the Unbound's packs by their fire on the way to the tomb. Both the dead and the Unbound will go for me on sight."
   directions: Ride the rootworm from Helstrom's city tree to Gideon's Hist garden, then walk north out of Gideon to the
     long grey-white hall with its roof gone and a broken gable; the barracks wing stands at the back.
   objectives:
@@ -380,8 +380,7 @@ stages:
 - id: 20
   place: kothringi-ruin-m25-m80
   journal: text.journal.mn09.20
-  journalText: "In the Unbound's packs were bottles of a grey paste that numbs a tree's scar shut. It is a paralysis poison, and the Unbound call it \"the seal\". They drain a tree and then poison it. If they wanted the trees dead they could
-    kill them, so why do they drain a tree and then seal it? Now the tomb. The keystone should open its door."
+  journalText: "In the Unbound's packs I found bottles of a grey paste. Pressed into the scar on a tree, it numbs the wound and closes it. It is a paralysis poison. The Unbound call it \"the seal\". So they drain a tree and then poison it. If they wanted the trees dead, they could simply kill them. I do not understand why anyone would draw a tree's sap and then close up the cut. Now the tomb. The keystone should open its door."
   onEnter:
   - setFlag:
     - flag.main.seal-question
@@ -479,8 +478,7 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn09.90
-  journalText: "Nesh-Deeka knew the mark. It is Vicrium, an old mine in the clay country behind Seafalls, in the east. She
-    already knew the Unbound had been at Eurydike, and did not say how. She does not know why the Unbound drain trees and then seal them, and says it does not matter. She paid me 100 gold. The question stays with me."
+  journalText: "Nesh-Deeka knew the mark. It is Vicrium, an old mine in the clay country behind Seafalls, in the east. Before I told her, she had already heard that the Unbound had been at Eurydike. How she heard it, she would not say. She has no idea why the Unbound bleed a tree and then seal the cut. She says it does not matter. She paid me 100 gold, but I still want an answer."
   onEnter:
   - giveGold: 100
   learns:
@@ -507,7 +505,7 @@ stages:
 - id: 95
   place: helstrom
   journal: text.journal.mn09.95
-  journalText: Nesh-Deeka is dead. Nobody else in the Toh-Reel-Ka knows me, and the trail of the Eye ends with her.
+  journalText: "I have lost Nesh-Deeka. The rest of the Toh-Reel-Ka would not know me, so the Eye is beyond my reach now."
   ending: failed
   endingId: e-thread
   information:

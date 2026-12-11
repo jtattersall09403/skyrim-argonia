@@ -1,12 +1,12 @@
 place: outpost-m13-m65
 scenes:
 - id: arrival-road
-  heard: 'b587b88c85c0'
+  heard: '8627b493a3b8'
   kind: arrival
   near: ref:outpost-m13-m65.LOOK013PLACE
   cites: place_note:outpost-m13-m65/conflict
   lines:
-  - [outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA, 'Naa-wulm, you have cut reed for my gang longer than anyone. The east bank gave four bundles yesterday, but it gave six the week before.']
-  - [outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q, 'The water came up in the night, Dralin. The long reed is under it now, so we cut only what still stands above it.']
-  - [outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA, 'Then cut further up the bank, where the water has not reached. I count the bundles you bring me to the hut, not the water.']
-  - [outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q, 'I will cut where you say, Dralin. The days of work I owe you go by all the same, whether the reed stands or lies under water.']
+  - [outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA, "Naa-wulm, you cut reed in my gang to work off the days you owe me. Yesterday you brought four bundles from the east bank. The week before, you brought six."]
+  - [outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q, "I have cut for your gang longer than anyone, Dralin. The river rose in the night. The long reed is under the water now, so we can cut only what still stands above it."]
+  - [outpost-m13-m65.RHYFYDYG75YNBGW69R8X9PZFBA, "Then cut further up the bank, where the water has not reached. I count the bundles you bring me at the hut, not the water."]
+  - [outpost-m13-m65.ARJW0CC9PXEFNEMD9CBT9DM11Q, "Then I will cut further up the bank tomorrow, as you say. But what I owe you is counted in days, not in bundles. Each day I cut for you takes one day off, whatever the water does."]

@@ -1,27 +1,27 @@
-talk.greet-stranger	Step with care, traveller.
+talk.greet-stranger	These walks are my work. Mind how you go on them.
 talk.greet-stranger	That post took years to grow. Do not lean on it.
 talk.greet-friend	There you are. I can leave my posts for a while.
-talk.greet-friend	The new walk is nearly done. Come and see it.
-talk.self	My name is Nolu-Jeel. I build the plank walks and the stilt footings between the districts, and I head my household.
-talk.self	I also train living wood into posts for the walks. It is slow work, and it takes years.
-talk.work	I head this house, and I build the walks that join the districts.
+talk.greet-friend	The new walk is nearly done. I will show you, if you have the time.
+talk.self	Nolu-Jeel, builder. Each plank walk that runs from one district to the next is my work. So are the stilt footings under them. I am head of this house as well.
+talk.self	I also train living wood into posts for the walks. It is slow work that takes years.
+talk.work	The walks that join the districts are my work. The running of this house falls to me as well.
 talk.name:helstrom.6TM1KF73XG3CFP2A0MCDVDHH8E	Paxu-Lei shares my house. By day she is at the Scale-Groomer's Hut, grooming people and selling her balms.
 talk.name:helstrom.6TM1KF73XG3CFP2A0MCDVDHH8E	She goes over at nine and comes home at six. If the hut is shut, knock at my door.
 talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Deetsa-Hul is young, one of my household. She works as a porter down at the landing.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	She hauls at the rafts until three. Later than that, look for her at my house.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
-talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Deetsa-Hul won her quarrel with Shuxeeta over a load of feathers. The elder made Shuxeeta hand over the carrying fee.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Deetsa-Hul won her quarrel with Shuxeeta over a load of feathers. Now Shuxeeta has had to give her the carrying fee.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Deetsa-Hul is young, one of my household. She works as a porter down at the landing.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	She hauls at the rafts until three. Later than that, look for her at my house.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
-talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra, the naheesh? She comes to my house every evening after her supper and stays until midnight.	!stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra, the elder? Look for her at my house in the evenings. She comes over after her meal. She stays with us until midnight.	!stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Earlier, try the Xanmeer before two, or the Root Talk House until six. She sleeps at Weighs-Every-Coin's House.	!stage:ARG_SC_Helstrom_HearingFavour:20
-talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra was paid her favour in feathers. Weighs-Every-Coin had to give her ten of her best.	stage:ARG_SC_Helstrom_HearingFavour:20
-talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra, the naheesh? She comes to my house every evening after her supper and stays until midnight.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Weighs-Every-Coin had an old favour to pay back to Hixee-Ra. She paid it in feathers, ten of the finest in her stock. Hixee-Ra has them now.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra, the elder? Look for her at my house in the evenings. She comes over after her meal. She stays with us until midnight.	stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Earlier, try the Xanmeer before two, or the Root Talk House until six. She sleeps at Weighs-Every-Coin's House.	stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF	Oleeka-Tsun is the eldest of my household. In the afternoon she carves depth sticks at the Carvers' Hall.
 talk.name:helstrom.A9T6BFQ0VP4VSXGY7WRQ9745KF	She sleeps late and stays in my house until near noon. After her supper she goes walking until midnight.
 talk.name:helstrom.GSD19Y7FZNH25ASYFXRF61NYYT	Juxee-Meen lives in my house. She pickles frog's eyes for her living, over at the Smokehouse.
 talk.name:helstrom.GSD19Y7FZNH25ASYFXRF61NYYT	She goes there in the daytime and comes home at six. Early in the morning, or in the evening, she is with us.
-talk.name:helstrom.HV5320ZME61ST3NG6ANDRGJSAS	That is me. I build the plank walks, but you will find me at home nearly all day and night.
+talk.name:helstrom.HV5320ZME61ST3NG6ANDRGJSAS	I build the plank walks. Even so, you will find me at home nearly all day and all night.
 talk.name:helstrom.HV5320ZME61ST3NG6ANDRGJSAS	Late in the evening I spend an hour in Beelum-Sah's House. After that I am home again until morning.
 talk.name:helstrom.XG4SJG30BVXAPMN71DQ2GEZY6A	The shingle-cutter lives under my roof. He goes out after breakfast and comes back for supper at seven.
-talk.name:helstrom.XG4SJG30BVXAPMN71DQ2GEZY6A	After supper he is off again until ten. Then he sleeps here, under my roof.
+talk.name:helstrom.XG4SJG30BVXAPMN71DQ2GEZY6A	After supper he is off again until ten. Then he comes back here to sleep.

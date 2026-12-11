@@ -83,7 +83,7 @@ deal for beds"); a comma after a fronted conditional ("If X, Y"); no comma
 before a clause-joining *and*; no Oxford comma; single quotes inside a line;
 -ise spellings.
 
-Check your file as you save: `python3 -m worldgen.lint_prose --file <path>`
+Check your file as you save: `python3 .claude/skills/dialogue-write/lint.py <path> --race <speaker race>`
 from `tooling/world-generation` (a hook runs it for you on every edit under
 `world/sources` and `packages/text-catalogue`).
 
@@ -122,7 +122,7 @@ Decision 0043 confirms it. It is also the cheapest to reverse: the text catalogu
 | Exclamation marks | one per scene, must be earned | Divayth Fyr may have four in a row; nobody else gets one. |
 | Semicolons | books yes, dialogue almost never | The clearest single dialogue/prose divider Morrowind has. |
 | Oxford comma | leave it out unless it is needed to clear up confusion | British English convention |
-| Constructions with a comma followed by 'and' (", and"; comma + and; two clauses joined by a comma and "and") | Avoid. Split into two sentences or phrase differently (lint_prose's comma-and). | British English convention. e.g. don't write constructions like e.g. "this name is important, and nobody will tell you why", or "the answer is wrong, and it changes the picture in an interesting way" |
+| Constructions with a comma followed by 'and' (", and"; comma + and; two clauses joined by a comma and "and") | Avoid. Split into two sentences or phrase differently (the dialogue linter's B42). | British English convention. e.g. don't write constructions like e.g. "this name is important, and nobody will tell you why", or "the answer is wrong, and it changes the picture in an interesting way" |
 
 ### 1.3 Capitalisation of in-world terms
 
@@ -663,7 +663,7 @@ voice rules deliberately stop.
 
 ## 4. Before you commit
 
-0. **Run the linter** — `python3 -m worldgen.lint_prose --strict` over the
+0. **Run the linter** — `python3 .claude/skills/dialogue-write/lint.py <file> --race <speaker race>` over the
    player-visible and world-record text (catalogue, quests, text catalogue,
    blueprints, routes). Zero hard hits is the floor; the density table is what
    to read next. Docs under `docs/` are not linted, though

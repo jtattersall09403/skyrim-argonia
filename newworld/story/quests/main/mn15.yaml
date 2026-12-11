@@ -128,10 +128,7 @@ things:
   name: Tablet of the Kings
   source: 'new: a readable on King of the Murkmire''s carved tablet, beside the stone (main-plot §5 quest 15)'
   where: the lowest hall, beside the stone
-  text: We who served the last king set this stone apart from its brothers, so that the gate stays shut. Under Teku-Sul
-    the roots of every Hist meet, and the Eye sits where they meet and binds them. Set your hand to it where it sits, and
-    strength runs down every root to every tree. Lift it from its place, and every tree is cut from every other, for good,
-    and the weak among them die alone. The king would not trust either act to any one hand. So we sealed it.
+  text: "We who served the last king set this stone apart from its brothers, so that the gate stays shut. Under Teku-Sul the roots of every Hist meet. The Eye sits where they meet and binds them. Set your hand to it where it sits and strength runs down every root to every tree. Lift it from its place and every tree is cut from every other, for good. Then the weak among them die alone. The king would not trust either act to any one hand. So we sealed it."
 placements:
 - ref: thing.mn.seal-stone-vault
   kind: thing
@@ -238,7 +235,7 @@ stages:
 - id: 10
   place: gemin
   journal: text.journal.mn15.10
-  journalText: "The second seal-stone lies in the lowest hall of the Vaults of Gemin, which is under water. The dead walk the vaults and a wraith guards the last hall, and Unbound may be searching there; all of them attack whoever they see. I need to go down and take it."
+  journalText: "The second seal-stone lies in the lowest hall of the Vaults of Gemin, which is under water. The dead walk the vaults and a wraith guards the last hall. Unbound may be searching there as well. None of them will let me pass without a fight. I need to go down and take it."
   objectives:
   - id: stone
     text: text.objective.mn15.stone
@@ -338,7 +335,7 @@ stages:
 - id: 90
   place: gemin
   journal: text.journal.mn15.90
-  journalText: "I took the Seal-Stone of Gemin from the drowned lowest hall of its vaults. Never-Writes-Twice wants all three brought to her in the Runners' Room of Helstrom's Xanmeer; any stone I have not taken is still marked on my map."
+  journalText: "I took the Seal-Stone of Gemin from the drowned lowest hall of its vaults. All three stones go to Never-Writes-Twice in the Runners' Room of Helstrom's Xanmeer. Any stone still to be taken is marked on my map."
   ending: complete
   endingId: e-stone
   information:
@@ -352,7 +349,7 @@ stages:
 - id: 95
   place: gemin
   journal: text.journal.mn15.95
-  journalText: Never-Writes-Twice is dead. Nobody is left in the order to tell me what the stones are for.
+  journalText: "Never-Writes-Twice wanted the seal-stones. She is dead now. Nobody left in the order can tell me what the stones are for."
   ending: failed
   endingId: e-thread
   information:

@@ -6,7 +6,7 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "I am watching the shallows by this road. One of mine walked out into the basin, and he has not come back."
+     "I am watching the shallows by this road. One of mine walked out into the basin. He has not come back."
     ],
     "facts": [
      "fact.lq30.walked-out"
@@ -21,10 +21,10 @@
     "variant": "main",
     "prompt": "What are you waiting for here?",
     "lines": [
-     "I wait for Sei-Wan, my kin. He walked out into the basin alone, to prove himself to the Agaceph, and he has not come back.",
+     "I wait for Sei-Wan, my kin. He walked out into the basin alone, to prove himself to the Agaceph. He has not come back.",
      "I am Agaceph too. By our custom none of us may follow a walk-out, so I stay by this road. An outsider may follow him.",
-     "He went out east, a long way past the houses, and he is out among the trees there. Vipers lie out there. Nothing that walks in the basin lives long. Gih-Xaleel, the levy warden, stands watch near this road and will say the same.",
-     "I want him alive. He wants the walk-out to count, and it counts only if he comes home on his own feet. If another brings him in, the Agaceph will say he did not finish.",
+     "He went out east, a long way past the houses. He is out among the trees there. Vipers lie out there. Nothing that walks in the basin lives long. Gih-Xaleel, the levy warden, stands watch near this road and will say the same.",
+     "I want him alive. He wants the walk-out to count. It counts only if he walks back in unaided. If another brings him in, the Agaceph will say he did not finish.",
      "I would have him alive and shamed sooner than proud and dead. Bring him home if you must. But if he can walk, let the walk-out be his own."
     ],
     "facts": [
@@ -43,8 +43,8 @@
     "variant": "main",
     "prompt": "Sei-Wan is alive. He is coming home.",
     "lines": [
-     "Alive. Then I can breathe again. I have stood by this road for days, and I asked for nothing more than that.",
-     "I am sorry that he has lost his walk-out. He went into the basin for it, and now he has lost it. He will not thank me, and I will bear that.",
+     "Alive. That is all I have asked for, through all the days I have stood by this road.",
+     "It weighs on me that he has lost his walk-out. He went into the basin for it. Now it is gone from him. He will not thank me. I can bear that.",
      "Here is sixty gold. It is not a price for him, only what I have."
     ],
     "facts": [],
@@ -62,7 +62,7 @@
     "prompt": null,
     "lines": [
      "No word of Sei-Wan yet. I stand by this road and watch the shallows.",
-     "By our custom I may not follow him, so I wait. He walked out alone, and he will come when he comes, on his own feet. I have to believe that."
+     "By our custom I may not follow him, so I wait. He walked out alone. He will come back when he comes, by himself. I have to believe that."
     ],
     "facts": []
    }
@@ -76,7 +76,7 @@
     "prompt": null,
     "lines": [
      "Sei-Wan lives. That is enough for me, whatever the Agaceph say.",
-     "I am sorry that he has lost his walk-out. I asked you to bring him home, and I do not blame you. But he went into the basin for that proof, and the tribe will not count it now."
+     "I asked you to bring him home, so I do not blame you. Still, I grieve for him. He went into the basin for that proof. The tribe will not count it now."
     ],
     "facts": []
    }
@@ -89,9 +89,9 @@
     "variant": "main",
     "prompt": "Haj-Wan sent me to find you.",
     "lines": [
-     "So Haj-Wan sent an outsider. I am Sei-Wan. I walked out alone, and I was on my way home when a viper struck at me.",
-     "It lies out among the trees south-west of me. I climbed up here, and I carry nothing that can reach it.",
-     "I will not come down while it lives. I will not run past it, and I will not call for help.",
+     "So Haj-Wan sent an outsider. I am Sei-Wan. I walked out alone. I was on my way home when a viper struck at me.",
+     "It lies out among the trees south-west of me. I climbed up here. I carry nothing that can reach it.",
+     "I will not come down while it lives. I will neither run past it nor call for help.",
      "If you can deal with the viper, I can walk."
     ],
     "facts": [
@@ -107,9 +107,9 @@
     "variant": "main",
     "prompt": "(Persuade) Sei-Wan, come home now. Your kin is waiting.",
     "lines": [
-     "You say it well, and I cannot answer it. Haj-Wan has waited for me, and I knew she would. I climbed up here knowing it.",
-     "I will come home. I will come in my own time, not at your heels like a hatchling led by the hand.",
-     "But I will not count the walk-out as mine. I went out to come back alone, and a viper stopped me, and a stranger cleared my road. Tell Haj-Wan I am coming, and that I am ashamed."
+     "You say it well. I cannot answer it. Haj-Wan has waited for me, as I knew she would. I climbed up here knowing it.",
+     "I will come home. I will come when I am ready, not at your heels like a hatchling led by the hand.",
+     "But I will not count the walk-out as mine. I went out to come back alone. A viper stopped me. A stranger cleared my road. Tell Haj-Wan I am coming, and that I am ashamed."
     ],
     "facts": []
    },
@@ -117,8 +117,8 @@
     "variant": "fail",
     "prompt": "(Persuade) Sei-Wan, come home now. Your kin is waiting.",
     "lines": [
-     "No. I walked out alone, and I will walk home alone. I will not be talked home like a hatchling.",
-     "Find words that I believe, and I may listen. Or leave the walk to me, and say so plainly. I would hear that."
+     "No. I walked out alone, so I will walk back the same way. Soft words will not fetch me home.",
+     "Find words that I believe. Then I may listen. Or leave the walk to me and say so plainly. I would hear that."
     ],
     "facts": []
    }
@@ -129,11 +129,11 @@
   "infos": [
    {
     "variant": "main",
-    "prompt": "The viper is dead. Walk home on your own feet when you choose; I will say nothing of you, not even to Haj-Wan.",
+    "prompt": "The viper is dead. Walk home by yourself, when you choose. I will tell nobody about you, not even Haj-Wan.",
     "lines": [
-     "Then the walk-out is still mine. I did not think an outsider would leave it to me. I am glad of it, and I am proud.",
-     "I will walk in on my own feet when I choose. My tribe will see me do it.",
-     "I ask one thing. Say nothing to the others, not of the viper and not of the trees. I know Haj-Wan will watch the shallows a little longer for me, and I am sorry for that."
+     "Then the walk-out is still mine. I did not think an outsider would leave it to me. I am glad of it. I am proud as well.",
+     "I will walk in when I choose, with no one beside me. My tribe will see me do it.",
+     "I ask one thing. Tell the others nothing of the viper, or of the trees. I know Haj-Wan will watch the shallows a little longer for me. I am sorry for that."
     ],
     "facts": []
    }
@@ -146,8 +146,8 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "The walk-out is mine, and I finish it. I come in when I choose.",
-     "You have done what I asked of you, and I will not forget it."
+     "The walk-out is mine to finish. I come in when I choose.",
+     "You did what I asked of you. That stays with me."
     ],
     "facts": []
    }
@@ -160,8 +160,8 @@
     "variant": "main",
     "prompt": null,
     "lines": [
-     "I said I would come, and I will, in my own time. Not at your heels.",
-     "I will not thank you. The walk-out was to be mine, and now it is not. I will finish it alone, in my own time."
+     "I gave my word that I would come. The hour is mine to choose. I will not walk at your heels.",
+     "Expect no thanks from me. The walk-out was to be mine. Now it is not. Still, I will make the last of the walk by myself."
     ],
     "facts": []
    }
@@ -174,10 +174,10 @@
     "variant": "main",
     "prompt": "Will you stop me going out into the basin?",
     "lines": [
-     "No. I stand watch here, and what a tribe does with its own young is for that tribe to do. The levy has never stood in the way of a rite, and I will not stand in your way.",
-     "Sei-Wan went out into the basin days ago, and he is not back. Haj-Wan, who waits near this road, will tell you why he went.",
-     "If you go after him, I will not stop you. But hear this. What lies out among the trees bites, and what it bites dies. The levy will not come in after you, so you go alone.",
-     "I do not like what the rite costs. I watch young ones walk out here and I do not follow, because the levy does not leave this road. When one does not come back, I have stood here and watched."
+     "No. I stand watch here. What a tribe does with its own young is that tribe's affair. The levy has never stood in the way of a rite. Nor will I stand in yours.",
+     "Sei-Wan went out into the basin days ago. He is not back. Haj-Wan, who waits near this road, will tell you why he went.",
+     "If you go after him, I will not stop you. One warning, though. What lies out among the trees bites. What it bites dies. The levy will not come in after you, so you go alone.",
+     "The rite costs more than I would pay. I watch young ones walk out here. I do not follow, because the levy does not leave this road. When one does not come back, I have stood here and watched."
     ],
     "facts": []
    }
@@ -190,9 +190,9 @@
     "variant": "main",
     "prompt": "Haj-Wan sent me to find you.",
     "lines": [
-     "So Haj-Wan sent you, and the viper lies dead among the trees. It does not move. I would not have believed it.",
+     "So Haj-Wan sent you. The viper lies dead among the trees. It does not move. I would not have believed it.",
      "My legs are stiff from the climb, but they will carry me now. I can walk.",
-     "Haj-Wan wants me home, and I will not guess what you want. What do you mean to do with me?"
+     "Haj-Wan wants me home. I will not guess what you want. What do you mean to do with me?"
     ],
     "facts": [],
     "replies": [

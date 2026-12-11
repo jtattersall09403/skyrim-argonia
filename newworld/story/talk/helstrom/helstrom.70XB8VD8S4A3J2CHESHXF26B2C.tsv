@@ -1,11 +1,11 @@
-talk.greet-stranger	I do not know your face, traveller. I am Nesh-Deeka, and I serve the elders here in the Xanmeer. Say what you seek.
-talk.greet-friend	Back again, friend? Sit, and speak as you like.
-talk.self	I am Nesh-Deeka, and this household is mine to run. In the city I am in charge of the runners, who carry the elders' word out to the towns. A visitor finds me only when somebody has told them the way.
-talk.place	Helstrom is one of the great cities of Black Marsh. It stands in the middle of the province, where many think that nobody can live well. Many call it the immortal capital of our people. Our own people govern it, and no far-off ruler does. The city also meets the Root Talk, when the Hist, which are our sacred trees, speak with every tribe. Ask Okaw-Neesa, the net-maker, about its history.
-talk.work	By day I work in the Runners' Room, behind the throne of the Xanmeer. The runners take small loads to the towns as well as word, and they bring word back.
-talk.directions	For a raft, find Poles-Upriver, who is master of the rafts, by the dock at the city landing, south-east of the South Gate.
-talk.directions	Cheeval-Xu is the handler of the rootworm, a huge worm that bears travellers beneath the marsh. Take the east way from the South Gate, past the Tree-Minders' Hall, and Cheeval-Xu is by the hut beyond it.
-talk.directions	For trade, go to Weighs-Every-Coin, who sells feathers, sap, eggs and river fish. The stall is in the Market Cave, north-west of the South Gate, beyond the Offering House.
+talk.greet-stranger	I have not seen you in the Xanmeer before. My name is Nesh-Deeka. I serve the elders here.
+talk.greet-friend	Friend. Whatever you have come to tell me, there is no hurry. Take your time.
+talk.self	Nesh-Deeka is my name. I run this household. To the city I am the woman the runners report to. Whatever the elders want known in the towns, one of my runners carries it there. A visitor only finds me when somebody has told them the way.
+talk.place	Helstrom is one of the great cities of Black Marsh. It stands in the middle of the province, where many think that nobody can live well. Many call it the immortal capital of our people. Our own people govern it. No far-off ruler does. The Root Talk meets here too. It is a gathering where the Hist speak with every tribe. Nothing is more sacred to us than those trees. Ask Okaw-Neesa, the net-maker, about the city's history.
+talk.work	By day I work in the Runners' Room, behind the throne of the Xanmeer. The runners take small loads out to the towns as well as word. On the way back they bring word from the towns to me.
+talk.directions	Poles-Upriver is master of the rafts. Her place is the dock at the city landing, south-east of the South Gate.
+talk.directions	Cheeval-Xu looks after the rootworm, a huge worm that bears travellers beneath the marsh. From the South Gate, follow the way east until the Tree-Minders' Hall is behind you. Cheeval-Xu waits by the hut that comes after it.
+talk.directions	For trade, go to Weighs-Every-Coin. At her stall in the Market Cave she sells feathers, sap, eggs and fish taken from the river. The cave is north-west of the South Gate, beyond the Offering House.
 talk.runners-room	It is a room at the back of the Xanmeer, through the east door behind the throne. The runners come there for their loads and their pay.	!faction:faction.toh-reel-ka-contact
 talk.runners-room	The elders' assembly sends out more word than anyone in the city, and more comes back to it. So its runners work from a room behind its hall.	!faction:faction.toh-reel-ka-contact
 talk.runners	Word, mostly, from the elders to the towns and back again. Small loads as well, as much as one runner can carry.	!faction:faction.toh-reel-ka-contact
@@ -13,13 +13,13 @@ talk.runners	No cart could get through the marsh, so anything small goes on foot
 talk.runners-room-use	Only the runners' work. They come in for a load or their pay, and go out again. There is nothing in there for a visitor.	!faction:faction.toh-reel-ka-contact
 talk.runners-room	To the city it is where the runners collect their loads. To us it is where the order's people come to report.	faction:faction.toh-reel-ka
 talk.runners-room	I could not ask for a better cover. Runners go in and out of that door all day, and nobody asks them why.	faction:faction.toh-reel-ka
-talk.runners	Most of them carry the elders' word, as the whole city believes. A few carry the order's, and they go out by the same door.	faction:faction.toh-reel-ka
+talk.runners	Most of them carry the elders' word, as everyone in the city believes. A few carry the order's word instead. Those few go out by the same door as the rest.	faction:faction.toh-reel-ka
 talk.runners	Every runner hears things on the paths. What they hear comes back to my table along with their load.	faction:faction.toh-reel-ka
 talk.runners-room-use	Come to it whenever you need to. Your own key opens the door.	faction:faction.toh-reel-ka
 talk.runners-room-use	The chest by the table is yours now. Leave in it whatever you would rather not carry.	faction:faction.toh-reel-ka
-talk.name:helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ	Kehluk-Aa is an egg-gatherer. He is at Kehluk-Aa's House in the morning and again when his household eats in the evening.
-talk.name:helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ	Through the day he walks the town. Late in the evening he comes to my house. He leaves near midnight to go home.
-talk.name:helstrom.70XB8VD8S4A3J2CHESHXF26B2C	Yes. By day you will find me in the Runners' Room of the Xanmeer.
+talk.name:helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ	Kehluk-Aa gathers eggs. Look for him at his house, Kehluk-Aa's House, in the morning. He is there again in the evening, when his household eats.
+talk.name:helstrom.54H88Q0ZDG962BBNKGMWPQGMNJ	During the day he could be anywhere in the town. Late in the evening he comes to my house. He goes home near midnight.
+talk.name:helstrom.70XB8VD8S4A3J2CHESHXF26B2C	By day I am in the Runners' Room of the Xanmeer, if you need me.
 talk.name:helstrom.70XB8VD8S4A3J2CHESHXF26B2C	At six I go home to my house to eat. Before I sleep, my neighbours usually catch me by the bench at the landing.
 talk.name:helstrom.JVCV7101QV5QE2000KQ5RJ8WRY	She is an old raft-pilot who comes down from the northern rivers. She stays in my house whenever she comes down to the city.
 talk.name:helstrom.JVCV7101QV5QE2000KQ5RJ8WRY	She is up very early and out to the Xanmeer for the day. By evening she is back with me.

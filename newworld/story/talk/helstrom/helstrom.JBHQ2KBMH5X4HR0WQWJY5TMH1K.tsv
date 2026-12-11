@@ -1,7 +1,7 @@
 talk.greet-stranger	These gourds are sealed. Do not knock them.
 talk.greet-stranger	Back from the grove with sap. What is it?
 talk.greet-friend	Good that you came back. Sit while I seal these.
-talk.greet-friend	The tree-minders let a little more sap go today.
-talk.self	I am Heeshu. I gather sap, and Wujeel is of my household.
-talk.name:helstrom.JBHQ2KBMH5X4HR0WQWJY5TMH1K	Yes, I gather sap. You will find me at the Sap House after I eat at midday. I work there until supper.
+talk.greet-friend	The tree-minders let us draw a little more sap today. They are the priests of the Tree-Minders' Hall, who decide how much sap we may take.
+talk.self	Heeshu. I gather sap. Wujeel and I belong to the same household.
+talk.name:helstrom.JBHQ2KBMH5X4HR0WQWJY5TMH1K	You will find me at the Sap House after I eat at midday. I work there until supper.
 talk.name:helstrom.JBHQ2KBMH5X4HR0WQWJY5TMH1K	Otherwise I am in Wujeel's House.

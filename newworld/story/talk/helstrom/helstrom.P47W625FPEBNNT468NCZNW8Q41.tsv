@@ -2,28 +2,28 @@ talk.greet-stranger	My balm is cheaper than any salve in this city.
 talk.greet-stranger	Flesh-fly season is coming. The raft crews buy early.
 talk.greet-friend	Here you are, as I hoped. Stay a while.
 talk.greet-friend	Wujeel sold little today. I sold plenty.
-talk.self	My name is Ajum-Teel. I boil fleshfly emollient and scale balm, and I sell them in my own shop, the Balm House.
-talk.self	I sell my scale balm for less than Wujeel's salve, and I do not hide that I enjoy it.
-talk.work	I open the Balm House early, and I do not close it until evening.	!stage:ARG_SC_Helstrom_HearingBalm:20
+talk.self	My name is Ajum-Teel. I boil fleshfly emollient and scale balm myself. Then I sell both in my own shop, the Balm House.
+talk.self	I sell my scale balm for less than Wujeel asks for his salve. I enjoy that. I do not pretend otherwise.
+talk.work	I unbar the Balm House early in the morning. I do not close it again until evening.	!stage:ARG_SC_Helstrom_HearingBalm:20
 talk.work	My balm costs half of what Wujeel asks for his salve. The raft crews buy most of it before the flesh-fly season.	!stage:ARG_SC_Helstrom_HearingBalm:20
 talk.work	At one in the afternoon I go to the Xanmeer's hall. Wujeel and I argue the price of balm there, before the elders.	!stage:ARG_SC_Helstrom_HearingBalm:20
-talk.work	I open the Balm House early, and I do not close it until evening.	stage:ARG_SC_Helstrom_HearingBalm:20
+talk.work	I open my door to customers early. I serve them at my counter until evening, when I shut up the shop.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.work	My balm costs half of what Wujeel asks for his salve. The elders have let me sell it at my own price.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.work	Since the hearing I sell my fever cure beside the balm as well, for the crews who come in shaking from the marsh.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Wujeel? He sells salve at twice the price of my balm, from his shop in Wujeel's House.	!stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	He is in that shop through the day and the early evening. Around midday he goes to the Xanmeer, where the two of us argue prices before the elders.	!stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	He mixes at his alchemy table outdoors at dawn and again at nightfall. Once he has had supper, he goes to the Boatmen's Lodge.	!stage:ARG_SC_Helstrom_HearingBalm:20
-talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	The elder let the buyers judge. The raft crews chose my balm. Wujeel can sell his salve as he likes. You will find my fever cure on the stall at a fair price.	stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Hixee-Ra left the choice to the buyers. The raft crews chose my balm. Wujeel can sell his salve as he likes. You will find my fever cure on the stall at a fair price.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	Wujeel? He sells salve at twice the price of my balm, from his shop in Wujeel's House.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	He is in that shop through the day and the early evening. Around midday he goes to the Xanmeer, where the two of us argue prices before the elders.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY	He mixes at his alchemy table outdoors at dawn and again at nightfall. Once he has had supper, he goes to the Boatmen's Lodge.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	That is me. The Balm House is my shop.	!stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	I am there morning and afternoon, but around midday I go to the Xanmeer.	!stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	When I close for the night I spend an hour at Wujeel's yard. Then I go home to sleep.	!stage:ARG_SC_Helstrom_HearingBalm:20
-talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	The elder let the buyers judge. The raft crews chose my balm. Wujeel can sell his salve as he likes. You will find my fever cure on the stall at a fair price.	stage:ARG_SC_Helstrom_HearingBalm:20
+talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	Hixee-Ra left the choice to the buyers. The raft crews chose my balm. Wujeel can sell his salve as he likes. You will find my fever cure on the stall at a fair price.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	That is me. The Balm House is my shop.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	I am there morning and afternoon, but around midday I go to the Xanmeer.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.name:helstrom.P47W625FPEBNNT468NCZNW8Q41	When I close for the night I spend an hour at Wujeel's yard. Then I go home to sleep.	stage:ARG_SC_Helstrom_HearingBalm:20
 talk.services	I sell scale balm and fleshfly emollient at the Balm House. I am open from eight in the morning until eight at night.
 talk.services	My balm costs half the price of Wujeel's salve. Paxu-Lei has balms too, at the Scale-Groomer's Hut.
-talk.helstrom-hearing-balm	The elder let the buyers judge. The raft crews chose my balm. Wujeel can sell his salve as he likes. You will find my fever cure on the stall at a fair price.	stage:ARG_SC_Helstrom_HearingBalm:20
+talk.helstrom-hearing-balm	Hixee-Ra left the choice to the buyers. The raft crews chose my balm. Wujeel can sell his salve as he likes. You will find my fever cure on the stall at a fair price.	stage:ARG_SC_Helstrom_HearingBalm:20

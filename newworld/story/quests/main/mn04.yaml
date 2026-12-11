@@ -249,8 +249,7 @@ things:
   name: Note to the Sap-Takers
   source: MN03's note, carried
   where: the player's pack
-  text: Jars to Karsh-Naal Camp by the next dark moon. Stack them by the longhouse with the rest and I will pay you there.
-    Seal every scar behind you, as she showed you. Leave nothing at the hide. - K.
+  text: "Bring the jars to Karsh-Naal Camp by the next dark moon. Stack them by the longhouse with the others. I will pay you there. Before you move on from a tree, seal the scar you drew its sap from, as she showed you. Leave nothing at the hide. - K."
 hooks:
 - thing: thing.mn04.cage
   hook: open
@@ -567,7 +566,7 @@ stages:
 - id: 20
   place: tribal-camp-m2-m68
   journal: text.journal.mn04.20
-  journalText: "A Naga woman named Sesk is caged at the camp's edge. She says she will tell me everything about the sap if I get her out. The key is on Jeeta-Sakka, the big guard at the fire, and the lock is a poor one. Two guards stand at the fire, and they will both attack if they catch me at the cage."
+  journalText: "A Naga woman named Sesk is caged at the camp's edge. She says she will tell me everything about the sap if I get her out. The key is on Jeeta-Sakka, the big guard at the fire. The lock is a poor one. Two guards stand at the fire. If they catch me at the cage, both of them will come for me."
   objectives:
   - id: cage
     text: text.objective.mn04.cage
@@ -680,12 +679,7 @@ stages:
   - fadeToBlack: true
   - disableRef: npc.mn.sesk
   sends: {"from": "tribal-camp-m2-m68", "to": "jal-veesa", "back": true, "routes": [[{"by": "foot", "way": "marsh", "heading": "north-west", "to": "outpost-m6-m66", "past": ["water:wb-1571-767", "place:nenria"]}, {"by": "foot", "way": "road", "heading": "north", "past": ["sign:36", "sign:16"]}]]}
-  journalText: Sesk talked as soon as I opened her cage. She drew sap for the Unbound, a cult of the tribeless whose
-    leader is Cuts-the-Old-Knot, an Argonian woman. She brews the sap into a draught, and the draught has something
-    to do with "the Eye". They call the grey paste in the scars "the seal". Why drain a tree and then seal it, if
-    they only want its sap? Vosh-Leera in Jal-Veesa should hear this. I go back the way I came, over the wide stream
-    below the camp and north-west past the ruin of Nenria to Teel-Fen Weir. From the weir I follow the road north
-    to Jal-Veesa, taking the signposts' arms for the town.
+  journalText: "Sesk talked as soon as I opened her cage. She drew sap for the Unbound, a cult of the tribeless whose leader is Cuts-the-Old-Knot, an Argonian woman. Cuts-the-Old-Knot brews the sap into a draught. The draught has something to do with \"the Eye\". The Unbound call the grey paste in the scars \"the seal\". If they only want the sap, I cannot see why they seal a tree after draining it. Vosh-Leera in Jal-Veesa should hear this. I go back the way I came, over the wide stream below the camp and north-west past the ruin of Nenria to Teel-Fen Weir. From the weir I follow the road north to Jal-Veesa, taking the signposts' arms for the town."
   objectives:
   - id: report
     text: text.objective.mn04.report
@@ -739,11 +733,7 @@ stages:
 - id: 40
   place: jal-veesa
   journal: text.journal.mn04.40
-  journalText: Vosh-Leera says this is more than a root-herald can judge. She is sending me to the order's handler,
-    Nesh-Deeka, who is in charge of Helstrom's runners, the ones who carry the elders' word out to the towns. She sees the order's people in
-    the Runners' Room of the Xanmeer. Helstrom is a long way to the south over dangerous ground, so I am to take the
-    rootworm. Weeltul at the Hist pool will call it for me. Vosh-Leera paid me a hundred gold for my work and twenty-five
-    more for the fare.
+  journalText: "Vosh-Leera says this is more than a root-herald can judge. She is sending me to the order's handler, Nesh-Deeka. Helstrom's runners work under Nesh-Deeka. She sends them to the towns with the elders' messages. She meets the order's people in the Runners' Room of the Xanmeer. Helstrom is a long way to the south over dangerous ground, so I am to take the rootworm. Weeltul at the Hist pool will call it for me. Vosh-Leera paid me a hundred gold for my work and twenty-five more for the fare."
   onEnter:
   - giveGold: 100
   - giveGold: 25
@@ -828,7 +818,7 @@ stages:
 - id: 96
   place: jal-veesa
   journal: text.journal.mn04.96
-  journalText: Vosh-Leera is dead. The work she freed me for died with her.
+  journalText: "With Vosh-Leera dead, the work she had me freed for is over."
   ending: failed
   endingId: e-vosh-dead
   information:
@@ -842,7 +832,7 @@ stages:
 - id: 97
   place: jal-veesa
   journal: text.journal.mn04.97
-  journalText: "Weeltul is dead. She was Jal-Veesa's tree-minder, and nobody else can call the rootworm."
+  journalText: "Only Weeltul, Jal-Veesa's tree-minder, could call the rootworm. She is dead now."
   ending: failed
   endingId: e-minder-dead
   information:

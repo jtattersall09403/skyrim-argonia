@@ -1,10 +1,10 @@
-talk.greet-stranger	You find an old woman between sittings of the council. Speak.
+talk.greet-stranger	You have caught an old woman between sittings of the council.
 talk.greet-stranger	I have a basket to finish before the council sits again. What is it?
 talk.greet-friend	I have been hoping that you would return.
-talk.greet-friend	Your talk pleases an old mother. Stay a while.
-talk.self	I am Epeela, Dasheel-Ko's mother. The reed-weaving families of the interior sent me to sit on the council of the Xeech-Leel.
+talk.greet-friend	An old mother likes nothing better than a visitor who brings news.
+talk.self	I am Epeela, mother of Dasheel-Ko. The reed-weaving families of the interior sent me here to sit on the Xeech-Leel's council. The province is governed by the Xeech-Leel now. Their council is where I serve.
 talk.self	I still weave a basket while the council talks. My hands were never made to sit idle.
-talk.work	By day I sit with the council in the Council House. We hear what the tribes of the interior send us, and we answer them before the Root Talk.
-talk.place	The Xeech-Leel have their seat in this city because the Root Talk is held here. I am on their council because the tribes sent me, and I say so to anyone who asks.
+talk.work	By day I sit with the council in the Council House. We listen to the word that the tribes of the interior send us. Our answers must go back to them before the Root Talk, when the tree-minders and elders of the city meet to decide its affairs together.
+talk.place	The Xeech-Leel's council meets in this city because the Root Talk takes place here. That is the assembly of tree-minders and elders that settles how Helstrom is run. I sit on the council only because the tribes sent me. I tell that to anyone who asks.
 talk.name:helstrom.1X5VCA76VVSKZ77C7XSYFY05YG	You have come to the right elder. I sit with the council at the Xanmeer through the morning, though I step outside for an hour.
 talk.name:helstrom.1X5VCA76VVSKZ77C7XSYFY05YG	At midday I go back to Dasheel-Ko's House, my son's home, to eat. I do not leave it again until the next morning.

@@ -1,17 +1,17 @@
-talk.greet-stranger	Be quick. I have just come in from the swamp.
+talk.greet-stranger	I have just come in from the swamp, so I have little time for talk.
 talk.greet-stranger	I have roots to sort. Make it short.
-talk.greet-friend	You again. Sit down while I sort these.
-talk.greet-friend	While you talk, I am not out in the swamp, and today I do not mind that.
+talk.greet-friend	Oh, it is you. Talk if you like. My hands can sort these herbs while I listen.
+talk.greet-friend	While you talk, I am not out in the swamp. Today I do not mind that at all.
 talk.self	Lieshu. I gather herbs and roots in the swamp around the city. Wujeel is my brother, and all I bring in goes to his stall.
 talk.work	I go out into the swamp alone at first light. I come back with what the stall needs.
 talk.work	Most of what I gather has to dry before it goes to the stall, so I set it out on my racks.
-talk.news	Ruzeel-Ai scrapes hides, and she wants my drying racks moved away from them. She has told the whole market so.
+talk.news	Ruzeel-Ai scrapes hides for a living. She wants my drying racks moved away from her hides. She has told everyone in the market so.
 talk.news	She can tell them again. My racks stay where they are.
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Yes. Most of the day I am at my brother's house, Wujeel's House, where I dry the herbs and roots from the swamp.	!stage:ARG_SC_Helstrom_HearingRacks:20
-talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	I go out for an hour in the middle of the morning. At night I go out again after we eat and come back after midnight.	!stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Around mid-morning I leave the house for an hour. At night, after the meal, I go out again. Midnight has passed by the time I come back.	!stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Half of what I gather rots on the bank before it dries. Ruzeel-Ai has her clean hides. Wujeel's shelves are going bare.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Yes. Most of the day I am at my brother's house, Wujeel's House, where I dry the herbs and roots from the swamp.	stage:ARG_SC_Helstrom_HearingRacks:20
-talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	I go out for an hour in the middle of the morning. At night I go out again after we eat and come back after midnight.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.2XGAS6151RPSP9V039WAPCAVWE	Around mid-morning I leave the house for an hour. At night, after the meal, I go out again. Midnight has passed by the time I come back.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Ruzeel-Ai, the hide-scraper, wants my herb racks set further from her hides. She has said so to half the traders in the market.	!stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	She lives at Gojeel-Mur's House and is mostly there. When she is out in the streets, I expect she is complaining about me to somebody.	!stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Half of what I gather rots on the bank before it dries. Ruzeel-Ai has her clean hides. Wujeel's shelves are going bare.	stage:ARG_SC_Helstrom_HearingRacks:20

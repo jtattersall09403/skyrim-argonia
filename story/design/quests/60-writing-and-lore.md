@@ -264,8 +264,7 @@ one line.
 | Stance deviation reasons in design voice | "Doubts the elders (record lines); she is the one who is right." | "Doubts the elders since her brother drowned on their word." | 0 design-voice tags in a reason |
 | Sheet contraction against the people norm | Riverwalk Argonians set at 0.35 to 0.65 | Argonians near 0.05 in every region; Western peoples 0.25 to 0.35 | an Argonian set above 1 contracted line in 10 |
 
-**Mechanical floor:** `python3 -m worldgen.lint_prose` (from
-`tooling/world-generation`) catches every phrase-level row above it can express
+**Mechanical floor:** `python3 .claude/skills/dialogue-write/lint.py` catches every phrase-level row above it can express
 as a pattern — comma-and, never-once, the-one-thing, nobody-ever, the-very,
 it-is-said, self-gloss, negative parallelism, register vocabulary, ellipses,
 provenance voice, hedged-adverb formulas — and counts the density of *the

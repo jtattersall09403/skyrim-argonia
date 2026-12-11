@@ -561,11 +561,7 @@ stages:
 - id: 20
   place: blackrose-prison
   journal: text.journal.mn14.20
-  journalText: Corvus Ulvius let me through the gate as a guest, and the Blackguards' heirs will not attack me now.
-    The vault's key is on Okaz-Teel, the Naga raj-kaal in his hall. He will sell it for 1,000 gold, and the vault's
-    lock is an Expert one. The garrison watches the vault and kills thieves on sight. The Collector, Ennodius Vanin,
-    waits in the hall as the chief's guest. His ring of Kothringi silver helps a hand at locks and pockets, but a
-    dead man gives no errands.
+  journalText: "Corvus Ulvius let me through the gate as a guest. The Blackguards' heirs will not attack me now. The vault's key is on Okaz-Teel, the Naga raj-kaal in his hall. He will sell it for 1,000 gold. The vault's lock is an Expert one. The garrison watches the vault and kills thieves on sight. The Collector, Ennodius Vanin, waits in the hall as the chief's guest. His ring of Kothringi silver helps a hand at locks and pockets, but a dead man gives no errands."
   onEnter:
   - makePeace: faction.mn.blackrose-heirs
   objectives:
@@ -651,8 +647,7 @@ stages:
 - id: 22
   place: blackrose-prison
   journal: text.journal.mn14.22
-  journalText: "I paid Okaz-Teel 1,000 gold, and he gave me the key to the warden's vault and the seal-stone in it. The
-    seal-stone is in the vault."
+  journalText: "I paid Okaz-Teel 1,000 gold. In return he gave me the key to the warden's vault. The seal-stone is in the vault."
   onEnter:
   - takeGold: 1000
   - giveItem:
@@ -748,7 +743,7 @@ stages:
 - id: 30
   place: blackrose-prison
   journal: text.journal.mn14.30
-  journalText: "Corvus Ulvius is dead, and the Blackguards' heirs are fighting me. The vault's key is on Okaz-Teel, the Naga raj-kaal, in his hall across the yard. The vault's lock is an Expert one."
+  journalText: "Corvus Ulvius is dead. The Blackguards' heirs are fighting me. The vault's key is on Okaz-Teel, the Naga raj-kaal, in his hall across the yard. The vault's lock is an Expert one."
   objectives:
   - id: stone30
     text: text.objective.mn14.stone30
@@ -825,7 +820,7 @@ endings:
 terms:
 - term: Blackguards' heirs
   meets: 10, line:topic.mn14-gate
-  told: the prison-born children of the Rose's old inmates, who hold the prison now
+  told: "the prison-born children of the Rose's old inmates, who rule the prison now"
   ask: topic.mn14-heirs
 - term: the Rose
   meets: 10, line:topic.mn14-gate

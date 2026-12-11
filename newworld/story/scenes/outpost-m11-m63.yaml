@@ -1,12 +1,12 @@
 place: outpost-m11-m63
 scenes:
 - id: arrival
-  heard: 'e02338be4870'
+  heard: 'd13d2753ded7'
   kind: arrival
   near: ref:outpost-m11-m63.LOOK013PLACE
   cites: place_note:outpost-m11-m63/arrival
   lines:
-  - [outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD, "Nine traps. There were twelve on the weir at dawn, and there are nine."]
-  - [outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T, "Then count them again, slowly this time. You lost two last week and found them in the reeds."]
-  - [outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD, "I found one in the reeds. The other one was cut loose. Somebody cut the rope with a knife."]
-  - [outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T, "Somebody from downstream, then. Help me with this bucket. The young ones are waiting under the walk, and they will not wait quietly."]
+  - [outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD, "Dee-kai, I count nine traps on our weir. At dawn there were twelve. Every trap that we lose is eels and gar that we cannot carry to the market in Jal-Veesa."]
+  - [outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T, "Count them again slowly, Nur-daro. Last week you lost two traps. Then you found them both in the reeds."]
+  - [outpost-m11-m63.Q8M0WVXC047WMHKQ1Q44E775VD, "I found one of them in the reeds. The other had been cut loose. Somebody cut its rope with a knife."]
+  - [outpost-m11-m63.A18ZNRSB82MNW5N5XNFHP8324T, "Then it was somebody from downstream. Counting again will not catch them. Help me carry this bucket of offal to the weir. The young crocodiles below it are waiting to be fed."]

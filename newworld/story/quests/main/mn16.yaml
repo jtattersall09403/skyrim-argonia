@@ -261,7 +261,7 @@ stages:
 - id: 10
   place: velothi-ruin-23-m73
   journal: text.journal.mn16.10
-  journalText: "The third seal-stone lies in the vault of Vorannuhl's deep halls, behind a door of bronze that no pick will open. Sarpa raiders shelter in the outer yard, and one of them, Hesh-Var, carries the bronze key. The raiders will all attack if they see me."
+  journalText: "The third seal-stone lies in the vault of Vorannuhl's deep halls, behind a door of bronze that no pick will open. Sarpa raiders shelter in the outer yard. One of them, Hesh-Var, carries the bronze key. If any raider spots me, the whole band will come at me."
   objectives:
   - id: key
     text: text.objective.mn16.key
@@ -337,7 +337,7 @@ stages:
 - id: 20
   place: velothi-ruin-23-m73
   journal: text.journal.mn16.20
-  journalText: "I have the Bronze Key of Vorannuhl. The plague-dead of the old household walk the deep halls, and their lord, a wraith, guards the vault; they attack whoever they see. Down there the key opens the vault and the stone."
+  journalText: "I have the Bronze Key of Vorannuhl. The plague-dead of the old household walk the deep halls. Their lord, a wraith, guards the vault. Each of them will fight me once it sees me. Down there the key opens the vault and the stone."
   objectives:
   - id: stone
     text: text.objective.mn16.stone
@@ -412,7 +412,7 @@ stages:
 - id: 90
   place: velothi-ruin-23-m73
   journal: text.journal.mn16.90
-  journalText: "I took the Seal-Stone of Vorannuhl from its vault. Never-Writes-Twice wants all three brought to her in the Runners' Room of Helstrom's Xanmeer; any stone I have not taken is still marked on my map."
+  journalText: "The Seal-Stone of Vorannuhl is in my pack, taken from its vault. Never-Writes-Twice asked for all three to be brought to her in the Runners' Room of Helstrom's Xanmeer. The stones that I still lack are marked on my map."
   ending: complete
   endingId: e-stone
   information:
@@ -426,7 +426,7 @@ stages:
 - id: 95
   place: velothi-ruin-23-m73
   journal: text.journal.mn16.95
-  journalText: Never-Writes-Twice is dead. Nobody is left in the order to tell me what the stones are for.
+  journalText: "I still do not know what the seal-stones are for. With Never-Writes-Twice dead, nobody else in the order can tell me."
   ending: failed
   endingId: e-thread
   information:

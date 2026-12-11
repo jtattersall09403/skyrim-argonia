@@ -2,15 +2,15 @@ talk.greet-stranger	Watch the strips. They are cut to length.
 talk.greet-stranger	A satchel to finish. What do you ask?
 talk.greet-friend	My hands are busy, friend, but I will hear all you say. It pleases me that you returned.
 talk.greet-friend	Another sheath done. You came at a good time.
-talk.self	My name is Gojeel-Mur. I am a leather-lacer. Xaleet-Ur, who cures hides, is my parent.
-talk.self	A market stall sells my sheaths and satchels at twice what I am paid.
-talk.place	Helstrom laced its own leather and ran its own affairs long before any party came. It will go on doing both.
+talk.self	I am called Gojeel-Mur. I lace leather for a living. My father, Xaleet-Ur, cures the hides that I lace.
+talk.self	A trader with a market stall sells my sheaths and satchels for twice what I am paid for them.
+talk.place	We in Helstrom laced our own leather and ran our own affairs long before the Xeech-Leel came to rule the province. We will go on doing both.
 talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Ruzeel-Ai is my sister. She scrapes the hides for our leather work, while I do the lacing.	!stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Most hours she is indoors at my house. Look for her in the streets around ten, from noon until three, or late at night.	!stage:ARG_SC_Helstrom_HearingRacks:20
-talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Ruzeel-Ai won the quarrel over the drying racks at the elders' sitting. Lieshu dries her herbs on the bank now, away from the hides.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Ruzeel-Ai went to the elders about Lieshu's drying racks and won. Lieshu dries her herbs on the bank now, away from the hides.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Ruzeel-Ai is my sister. She scrapes the hides for our leather work, while I do the lacing.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H	Most hours she is indoors at my house. Look for her in the streets around ten, from noon until three, or late at night.	stage:ARG_SC_Helstrom_HearingRacks:20
 talk.name:helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ	Xaleet-Ur is my father. Once he has cured the hides, I lace the leather made from them.
 talk.name:helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ	I work beside him at the Hide House all day, so look for us there. After dark he is in Xaleet-Ur's House.
-talk.name:helstrom.J0GE8Y1M5WTZVE2JB5HS98VWCX	Yes, that is me. I lace leather at the Hide House through the day.
+talk.name:helstrom.J0GE8Y1M5WTZVE2JB5HS98VWCX	I lace leather at the Hide House through the day.
 talk.name:helstrom.J0GE8Y1M5WTZVE2JB5HS98VWCX	At supper I go home. I stay in until it is time to work again.

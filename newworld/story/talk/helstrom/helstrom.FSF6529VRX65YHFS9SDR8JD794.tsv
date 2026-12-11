@@ -1,16 +1,16 @@
 talk.greet-stranger	Your coin is welcome at this stall.
 talk.greet-stranger	Come closer. I do not shout my prices.
-talk.greet-friend	I am happy to see you at my stall again.
+talk.greet-friend	There is a friend at my stall. I always like to see you here.
 talk.greet-friend	I have saved some time for you, friend.
-talk.self	I am Weighs-Every-Coin, one of the Root-Folk. I am a trader, and the head of my household.
-talk.self	The ojel, as we call outsiders, gave me my name. They named me for the way in which I weigh their coin.
+talk.self	Weighs-Every-Coin, of the Root-Folk. I trade at the market. At home I run the household.
+talk.self	The ojel, as we call outsiders, gave me my name. It comes from the way I weigh every coin they hand me.
 talk.self	My son Tsaxi-Rei rides the rootworm and brings me back orders from the villages.
 talk.place	We do not send trade out from Helstrom. Goods come in, and then we pass them from hand to hand.
-talk.place	All the rivers drain towards us, and the Panther River forks here. People bring goods by raft and by rootworm, the great worm that travels under the marsh.
-talk.place	Pilgrims also bring goods when they travel to the Root Talk. Our tribes gather there to hear the Hist, which are sacred trees.
+talk.place	All the rivers drain towards us. The Panther River forks here. People bring goods by raft and by rootworm, the great worm that travels under the marsh.
+talk.place	Pilgrims also bring goods when they travel to the Root Talk. The tribes come to hear the Hist then. Those trees are sacred to all of us. They are good for trade too.
 talk.work	Raft crews and rootworm riders sell to me at the market. On my stall there are river fish, eggs, sap and feathers from Murkwood, the forest around us.
 talk.work	My stall is in the Market Cave. Hixee-Ra spoke for me when the stalls were given out.
-talk.work	Kassa-Weel carries for me while she works off what she owes me.
+talk.work	Kassa-Weel is in my debt. She works it off by carrying my goods.
 talk.news	Feathers are fetching more this month than they did last month.
 talk.news	I have not yet repaid Hixee-Ra for the favour of my stall. I would rather pay it in coin. Hixee-Ra has not yet asked me for anything.
 talk.name:helstrom.27HEYZ8JQ16G29JJ49V6PW551Z	Nuexa-Lei lives in my house. By day she is at the Feather Exchange, dressing the feathers that I sell at my stall.
@@ -24,16 +24,16 @@ talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Ten of my best feathers for one wo
 talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	Hixee-Ra lives in my house. She is a naheesh, an elder of the assembly.	stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	First thing she visits the landing, then the Xanmeer, where the assembly sits until two. After that she is at the Root Talk House.	stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK	She comes back to us for supper at six. Later she goes over to Nolu-Jeel's House, then returns here to sleep.	stage:ARG_SC_Helstrom_HearingFavour:20
-talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	You have found her. I sell feathers, sap, eggs and river fish at my stall in the Market Cave, all day until eight at night.	!stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	You are talking to me now. Fish from the river, eggs, sap and feathers are on my stall in the Market Cave all day, until eight at night.	!stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	After supper at home I go to the Boatmen's Lodge and sit there till midnight. Then home to my bed.	!stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	Ten of my best feathers for one word at the stall-giving. The elders look after each other. I will not ask an elder for anything again.	stage:ARG_SC_Helstrom_HearingFavour:20
-talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	You have found her. I sell feathers, sap, eggs and river fish at my stall in the Market Cave, all day until eight at night.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	You are talking to me now. Fish from the river, eggs, sap and feathers are on my stall in the Market Cave all day, until eight at night.	stage:ARG_SC_Helstrom_HearingFavour:20
 talk.name:helstrom.FSF6529VRX65YHFS9SDR8JD794	After supper at home I go to the Boatmen's Lodge and sit there till midnight. Then home to my bed.	stage:ARG_SC_Helstrom_HearingFavour:20
-talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	That porter owes me days of labour. She pays them off by carrying for me.
+talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	That porter owes me days of labour. She works them off by hauling my goods.
 talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	Look for her in Cheeval-Xu's House while it is light. After dark I cannot say what she does.
-talk.name:helstrom.TQRTJ0F942RQNR31D17MBB4J60	Tsaxi-Rei lives under my roof. He carries messages on the rootworm.
+talk.name:helstrom.TQRTJ0F942RQNR31D17MBB4J60	Tsaxi-Rei lives under my roof. He rides the rootworm to carry messages.
 talk.name:helstrom.TQRTJ0F942RQNR31D17MBB4J60	Look for him at the Xanmeer in the morning or late in the afternoon. From supper on, he is with us at home.
-talk.services	The Market Cave is where I trade, every day from eight until eight. Murkwood feathers, sap, eggs and river fish are my goods.
+talk.services	Every day from eight until eight I am at my stall in the Market Cave. Buy Murkwood feathers there, or sap, eggs and river fish.
 talk.services	I buy as well as sell, so bring me your goods.
 talk.services	For reed mats and dyed cloth, see Dasheel-Ko in the Weavers' Hall. He sells there between ten and seven.
 talk.helstrom-hearing-favour	Ten of my best feathers for one word at the stall-giving. The elders look after each other. I will not ask an elder for anything again.	stage:ARG_SC_Helstrom_HearingFavour:20

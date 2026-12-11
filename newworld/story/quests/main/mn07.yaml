@@ -258,7 +258,7 @@ stages:
 - id: 10
   place: shipwreck-33-m67
   journal: text.journal.mn07.10
-  journalText: "Nesh-Deeka sent me to the wreck of the Pale Harvest in Hatandros Bight, a short swim out from Ysan's jetty. I need to get into the hold, where the drowned crew walk, and open the captain's strongbox. The strongbox is locked and the captain carries its key. The drowned attack whoever they see."
+  journalText: "Nesh-Deeka sent me to the wreck of the Pale Harvest in Hatandros Bight, a short swim out from Ysan's jetty. I need to get into the hold, where the drowned crew walk. There I must open the captain's strongbox. The strongbox is locked and the captain carries its key. The drowned will turn on me as soon as they see me."
   directions: Poles-Upriver's raft runs from Helstrom's landing down the river to Truowa, and boats go on by Uluo to Archon and round the coast to Thorn.
     From Thorn's quay walk south along the coast to Ysan's stone jetty, then swim east past the slaughterfish to the listing
     hull; its door lets into the hold.
@@ -373,10 +373,7 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn07.90
-  journalText: Nesh-Deeka did not know the keystone, but it is of Kothringi make. The Kothringi were the silver-skinned
-    people of the marsh, all dead of the Knahaten Flu long ago. What Kothringi lore survives is in the care of the
-    Chime-Keepers of Toklea. She already knew the Unbound had not found the wreck, and did not say how. She paid me
-    100 gold.
+  journalText: "Nesh-Deeka could not say what the keystone is, but she knew it for Kothringi work. The Kothringi were the silver-skinned people of the marsh, all dead of the Knahaten Flu long ago. What Kothringi lore survives is in the care of the Chime-Keepers of Toklea. Somehow word had reached her already that the Unbound had not found the wreck. From whom, she did not tell me. I left with 100 gold."
   onEnter:
   - giveGold: 100
   learns:
@@ -403,7 +400,7 @@ stages:
 - id: 95
   place: helstrom
   journal: text.journal.mn07.95
-  journalText: Nesh-Deeka is dead. Nobody else in the Toh-Reel-Ka knows me, and the trail of the Eye ends with her.
+  journalText: "I cannot follow the trail of the Eye any further. Of all the Toh-Reel-Ka, only Nesh-Deeka knew me. She is dead."
   ending: failed
   endingId: e-thread
   information:

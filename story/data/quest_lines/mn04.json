@@ -7,7 +7,7 @@
     "prompt": "Why did they cage you?",
     "lines": [
      "I am Sesk, of the Naga, the tribeless people of the deep marsh. I drew sap for the people who send their jars to this camp.",
-     "They put me in here for trying to leave with my pay. Get me out, and I will tell you who takes the sap and what it is for.",
+     "They put me in here for trying to leave with my pay. If you get me out, I will tell you who takes the sap and what it is for.",
      "The key is on Jeeta-Sakka, the big one at the fire by the longhouse. The lock on this cage is a poor one.",
      "The guards never look this way. If they catch you at the cage or in Jeeta-Sakka's pouch, both of them will come."
     ],
@@ -57,9 +57,9 @@
     "variant": "main",
     "prompt": "Who are the Unbound?",
     "lines": [
-     "They are tribeless people. Most are Argonians whom no tree and no kin will have, and there are a few others besides.",
-     "They follow Cuts-the-Old-Knot. They pay well in coin, and they say they will set the marsh free. Free of what, they never told me.",
-     "They move in small crews, and the crews never meet in the same place twice."
+     "They are tribeless people. Most of them are Argonians whom no tree and no kin will have. There are a few others among them as well.",
+     "They follow Cuts-the-Old-Knot. They pay well in coin. They also say they will set the marsh free, though they never told me free of what.",
+     "They move in small crews. The crews never meet in the same place twice."
     ],
     "facts": [
      "fact.mn04.unbound"
@@ -74,7 +74,7 @@
     "variant": "main",
     "prompt": "Who is Cuts-the-Old-Knot?",
     "lines": [
-     "She leads the Unbound. I saw her only once, and that was enough.",
+     "She leads the Unbound. I saw her only once. Once was enough.",
      "She is an Argonian woman, thin and quiet. She looked at the trees as if they had wronged her.",
      "She never stays where her crews are working."
     ],
@@ -89,7 +89,7 @@
     "variant": "main",
     "prompt": "What is the seal?",
     "lines": [
-     "The seal is a grey paste. The crews press it into a scar after they drain it, and the cut closes over it.",
+     "The seal is a grey paste. After the crews drain a scar, they press the paste into it. The cut then closes over the paste.",
      "It comes in bottles from Cuts-the-Old-Knot's people. I do not know what is in it, or why they use it."
     ],
     "facts": [
@@ -105,9 +105,9 @@
     "variant": "main",
     "prompt": "You got out of the camp, then.",
     "lines": [
-     "I walked south through the marsh by night, and I came here for the rafts.",
+     "I walked south through the marsh by night. I came here for the rafts.",
      "I am waiting for one that goes down the river, as far from the Unbound as the water runs.",
-     "I owe you for the cage, and a Naga pays what she owes."
+     "I owe you for the cage. A Naga pays what she owes."
     ],
     "facts": []
    }
@@ -120,7 +120,7 @@
     "variant": "main",
     "prompt": "Have you news for me?",
     "lines": [
-     "I have no news to give you. The note sends the jars to Karsh-Naal Camp, and I will say nothing to anyone until I know who takes them there.",
+     "I have no news to give you. According to the note, the jars go to Karsh-Naal Camp. I will say nothing to anyone until I know who takes them there.",
      "The camp lies in the marsh east of Teel-Fen Weir. It is about as far from the weir as Jal-Veesa is.",
      "Go and see who they are, and then come back to me."
     ],
@@ -138,7 +138,7 @@
      "You found the Unbound and Cuts-the-Old-Knot, a draught for \"the Eye\" and a grey paste that they call the seal. I have heard all of it.",
      "This is more than a root-herald can judge. It must go to Nesh-Deeka, who hears the order's people in the south and sends them where they are needed.",
      "In Helstrom she is in charge of the city's runners, who carry the elders' word out to the towns. She sees the order's people in the Runners' Room of the Xanmeer.",
-     "Helstrom is the oldest city, a long way to the south, and the Xeech-Leel's council sits there. It is a long journey over dangerous ground. You will take the rootworm. Speak to Weeltul at the Hist pool, and she will call it for you. This hundred is for your work. Here are twenty-five more for the fare."
+     "Helstrom lies a long way to the south. It is the oldest city, where the Xeech-Leel's council meets. It is a long journey over dangerous ground. You will take the rootworm. Weeltul will call it for you; go to her at the Hist pool. Here is a hundred gold for your work, with twenty-five more for the fare."
     ],
     "facts": [
      "fact.mn04.handler"
@@ -153,7 +153,7 @@
     "variant": "main",
     "prompt": "What is the rootworm?",
     "lines": [
-     "A worm about eight feet long, with clear flesh. It races through the tunnels of the Hist roots, under the mud. It swallows its rider whole, and digests so slowly that a rider could live in its belly for months. Watch through its flesh for bubbles. Where you see them there is an air pocket, and you push up through the skin there to get off."
+     "The rootworm is about eight feet long, with flesh that you can see through. It races under the mud, through the tunnels of the Hist roots. It swallows its rider whole. Its belly works so slowly that a rider could live inside it for months. When you want to get off, watch through its flesh for bubbles. Bubbles come where there is an air pocket. Push up through the skin at that spot."
     ],
     "facts": []
    }
@@ -168,8 +168,8 @@
     "lines": [
      "Wherever its tunnels pass under a tree's roots, there is a pocket of air. A root-tender waits at each one.",
      "The root-tender knows when a worm will pass, takes the fare and shows the rider where to go down.",
-     "Here our root-tender is Weeltul, at the Hist in the middle of the town. The fare is twenty-five gold, and you pay it to her.",
-     "At Helstrom the worm comes up under the city tree. Ask whoever tends its roots, and you will be shown the way to the Xanmeer."
+     "Our root-tender here is Weeltul, at the Hist in the middle of the town. You pay the fare to her: twenty-five gold.",
+     "At Helstrom the worm comes up under the city tree. Whoever tends its roots there will show you the way to the Xanmeer."
     ],
     "facts": []
    }
@@ -197,7 +197,7 @@
     "variant": "main",
     "prompt": "Can I travel on from here?",
     "lines": [
-     "Yes, by the rootworm. Besides minding the tree, I am the root-tender here. A great worm travels the Hist roots under the mud, and I call it for riders.",
+     "You can, by the rootworm. As well as minding the tree, I am the root-tender here. Under the mud, a great worm travels along the Hist roots. When riders come, I call it for them.",
      "From here the rootworm goes to one place, Helstrom, where it comes up under the city tree. The fare is twenty-five gold.",
      "Anyone who pays the fare rides, stranger or not, as on any boat.",
      "Other business with Jal-Veesa goes to Vosh-Leera, our root-herald. Her house is on the ring of banks round the Hist."
@@ -232,7 +232,7 @@
     "lines": [
      "It is a worm about eight feet long, with clear flesh. It moves fast through tunnels the Hist roots make under the mud.",
      "People call it the Underground Express. Traders have ridden it along the roots for longer than any road has stood.",
-     "I know when a worm will pass under our Hist, and I show anyone who pays where to go down."
+     "I can tell when a worm is due to pass under our Hist. When someone pays, I show them the place to go down."
     ],
     "facts": [
      "fact.mn04.rootworm"
@@ -247,7 +247,7 @@
     "variant": "main",
     "prompt": "What do you do here?",
     "lines": [
-     "I am Nesh-Deeka, and I am in charge of the city's runners. They carry loads out to the towns and bring word back to the Runners' Room.",
+     "My name is Nesh-Deeka. The city's runners work for me. I send them out to the towns with loads. They bring word back to the Runners' Room.",
      "I do not take on runners I do not know. Someone I trust must vouch for you before I hire you."
     ],
     "facts": []
@@ -276,8 +276,8 @@
     "lines": [
      "Karsh-Naal Camp lies south-east of the weir, out over the open marsh. There is no road to it.",
      "Step down from the platform on its south-east side and wade the stream there. From then on, you are in the marsh.",
-     "About halfway over, the old Ayleid ruin of Nenria stands off to the north-east. A wider stream comes after it, and their longhouse sits on a knoll past that.",
-     "Naga live there, and they have no tribe of their own. They take whatever a traveller carries, and they fight for anyone who pays them. I cook for the wardens, so eat with us before you go."
+     "When you are about halfway over, look north-east for the old Ayleid ruin of Nenria. A wider stream comes after it. Their longhouse sits on a knoll beyond that stream.",
+     "The people out there are Naga without a tribe. Any traveller who meets them loses whatever they carry. Anyone with coin can hire them to fight. I cook for the wardens here. Eat with us before you set out."
     ],
     "facts": []
    }
@@ -291,7 +291,7 @@
     "prompt": "What do you know of Karsh-Naal Camp?",
     "lines": [
      "Look for a timber longhouse up on a knoll, past a broad stream. That is Karsh-Naal Camp, out in the open marsh with no road to it.",
-     "The way starts at the south-east edge of the platform. Wade the stream just below it, then head south-east. Cross the second stream, and you are under their knoll.",
+     "Start at the south-east edge of the platform and wade the stream just below it. Then walk on south-east over the marsh. Once the second stream is behind you, you stand under their knoll.",
      "The tribeless Naga there rob travellers and sell their blades to whoever has the coin.",
      "I watch the creek by night for their kind. Nobody sensible goes near that camp."
     ],
@@ -323,7 +323,7 @@
      "Karsh-Naal? It is past Teel-Fen Weir. Go down the market lane, past the smokers' racks, to the south road.",
      "The road forks just outside the town. Take the signpost's arm for Teel-Fen Weir, and take it again at the second signpost near the weir.",
      "There is no road from the weir. Leave its platform on the south-east side and cross the open marsh, through one stream and then a wider one. The camp's longhouse stands on its knoll beyond.",
-     "The Naga in that camp answer to no tribe. They rob whoever passes, and they hire themselves out as swords. I sell my smoked fish to the Stormhold buyers here, and I have never carried any of it that way."
+     "The Naga in that camp answer to no tribe. They rob whoever passes them. For pay, they will fight in anyone's quarrel. I sell my smoked fish here, to the Stormhold buyers. I have never taken any of it out that way."
     ],
     "facts": []
    }

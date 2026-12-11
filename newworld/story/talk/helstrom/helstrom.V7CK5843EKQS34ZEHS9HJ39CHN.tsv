@@ -1,29 +1,29 @@
-talk.greet-stranger	Tell me if you are sick or hurt, stranger.
+talk.greet-stranger	If you are sick or hurt, I can help you.
 talk.greet-stranger	You have come a long way, I think. Rest a moment.
 talk.greet-friend	You were missed, friend. Tell me how you are.
 talk.greet-friend	I am glad to see you on your feet.
-talk.self	I am Taleeka-Ma. I am a tree-minder in the city grove. We tree-minders care for the Hist, the trees that are sacred to us.
+talk.self	Taleeka-Ma, tree-minder of the city grove. I care for the Hist there. To our people the Hist are sacred trees.
 talk.self	My sister Meeja-Tsoi guides the pilgrims. We share a house with Xilsa-Jee, Jeenaxi and Heetaxi.
-talk.self	For years Ekaneesh the grave-singer and I have met at the same beds. I come early, to heal, and she comes late, to sing. We have become close.
+talk.self	For years Ekaneesh the grave-singer and I have met at the beds of the same sick people. I come early, to heal them. She comes late, to sing for them. We have become close.
 talk.work	I heal sick people at the Tree-Minders' Hall. Xilsa-Jee works with me and is learning the tree-minder's work.
-talk.work	Some of the pilgrims come in ill from the journey, and I tend them in the hall.
+talk.work	Some pilgrims fall ill on the journey here. I tend them in the hall.
 talk.work	I have books of spells for sale, some of healing and some of changing. I will teach healing to anyone who asks.
 talk.news	The pilgrims are early this year. Some have already reached the city for the Root Talk.
-talk.directions	If you are hurt, come to the Tree-Minders' Hall. Go east from the South Gate, past Cheeval-Xu's house and a hut. I am inside.
+talk.directions	The Tree-Minders' Hall stands east of the South Gate, beyond Cheeval-Xu's house and a hut. If you are hurt, come to me there.
 talk.name:helstrom.2XC26VFV49CVC6MMG24SW81Z5N	Jeenaxi shares my house. She spends the day at the Egg House, minding the eggs.
 talk.name:helstrom.2XC26VFV49CVC6MMG24SW81Z5N	She comes back to my house to eat in the evening. She is with us all night.
 talk.name:helstrom.C72K61PGJ6NNZ53Z8RWKR1SMY7	Xilsa-Jee lives in my house and is learning my craft.
 talk.name:helstrom.C72K61PGJ6NNZ53Z8RWKR1SMY7	Each morning at nine she goes to work at the Xanmeer. She comes home at eleven.
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Meeja-Tsoi is my sister. She guides the pilgrims who come to the city for the Root Talk, our great gathering of the tribes.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Meeja-Tsoi is my sister. She guides the pilgrims who travel here for the Root Talk. That is when every one of our tribes comes to the city.	!stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	In the morning try the Lamp Walk in the Xanmeer, where she has a stand. Later she is at the Offering House.	!stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Around dusk she stands by the big cypress at the South Gate. From there she goes on to the Boatmen's Lodge. She comes back to my house at midnight.	!stage:ARG_SC_Helstrom_HearingOfferings:20
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Meeja-Tsoi lost the quarrel over the offerings to Kuxeesh. Her stand sells no feathers now. The elder who judged it lodges in his house.	stage:ARG_SC_Helstrom_HearingOfferings:20
-talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Meeja-Tsoi is my sister. She guides the pilgrims who come to the city for the Root Talk, our great gathering of the tribes.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Meeja-Tsoi lost the quarrel over the offerings to Kuxeesh. Her stand sells no feathers now. The elder who judged it is one of his lodgers.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Meeja-Tsoi is my sister. She guides the pilgrims who travel here for the Root Talk. That is when every one of our tribes comes to the city.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	In the morning try the Lamp Walk in the Xanmeer, where she has a stand. Later she is at the Offering House.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	Around dusk she stands by the big cypress at the South Gate. From there she goes on to the Boatmen's Lodge. She comes back to my house at midnight.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.QX0K55RYNW76K37N2DWEGSDHEP	Heetaxi lives with us. He works resin into leaking roofs and the seams of rafts.
 talk.name:helstrom.QX0K55RYNW76K37N2DWEGSDHEP	He rarely goes past our door. Come to the house at whatever time suits you.
-talk.name:helstrom.V7CK5843EKQS34ZEHS9HJ39CHN	Then you are looking for me. I tend the Hist and heal the hurt in the Tree-Minders' Hall.
+talk.name:helstrom.V7CK5843EKQS34ZEHS9HJ39CHN	I tend the Hist and heal the hurt in the Tree-Minders' Hall.
 talk.name:helstrom.V7CK5843EKQS34ZEHS9HJ39CHN	My work there starts at eight in the morning and ends at eight in the evening.
 talk.name:helstrom.V7CK5843EKQS34ZEHS9HJ39CHN	I go to the Boatmen's Lodge at nine for an hour. Before and after, I am at my house.
 talk.services	From eight until eight I heal the sick in the Tree-Minders' Hall. I also teach healing and sell spell books of Restoration and Alteration.

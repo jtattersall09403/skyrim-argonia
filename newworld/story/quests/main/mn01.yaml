@@ -483,8 +483,7 @@ stages:
 - id: 31
   place: outpost-m13-m65
   journal: text.journal.mn01.31
-  journalText: "I told Okeeh I was a warrior. Then we heard the bar lift from the hold's door, and Okeeh told me I can
-    go out onto the landing now, where the gang-master waits."
+  journalText: "I told Okeeh I was a warrior. Just then we heard the bar being lifted from the hold's door. Okeeh told me I can go out onto the landing now, where the gang-master waits."
   onEnter:
   - raiseSkill:
     - OneHanded
@@ -559,8 +558,7 @@ stages:
 - id: 32
   place: outpost-m13-m65
   journal: text.journal.mn01.32
-  journalText: "I told Okeeh I was a hunter. Then we heard the bar lift from the hold's door, and Okeeh told me I can
-    go out onto the landing now, where the gang-master waits."
+  journalText: "I told Okeeh I had been a hunter. As I finished, the bar on the hold's door was lifted; we both heard it. Okeeh says I may go out onto the landing now. The gang-master is waiting for me there."
   onEnter:
   - raiseSkill:
     - Archery
@@ -635,8 +633,7 @@ stages:
 - id: 33
   place: outpost-m13-m65
   journal: text.journal.mn01.33
-  journalText: "I told Okeeh I was a thief. Then we heard the bar lift from the hold's door, and Okeeh told me I can go
-    out onto the landing now, where the gang-master waits."
+  journalText: "When I told Okeeh I was a thief, we heard someone lift the bar from the hold's door. She said I can go out onto the landing now. The gang-master waits for me out there."
   onEnter:
   - raiseSkill:
     - Sneak
@@ -711,8 +708,7 @@ stages:
 - id: 34
   place: outpost-m13-m65
   journal: text.journal.mn01.34
-  journalText: "I told Okeeh I was a battlemage. Then we heard the bar lift from the hold's door, and Okeeh told me I
-    can go out onto the landing now, where the gang-master waits."
+  journalText: "I told Okeeh that I was a battlemage. A moment later we heard the bar lifted from the hold's door. Okeeh told me that I can go out onto the landing now; the gang-master waits for me there."
   onEnter:
   - raiseSkill:
     - Destruction
@@ -796,8 +792,7 @@ stages:
 - id: 35
   place: outpost-m13-m65
   journal: text.journal.mn01.35
-  journalText: "I told Okeeh I was a healer. Then we heard the bar lift from the hold's door, and Okeeh told me I can
-    go out onto the landing now, where the gang-master waits."
+  journalText: "I told Okeeh I was a healer. Then we both heard the hold's door being unbarred. Okeeh says I can go out onto the landing now to see the gang-master, who is waiting there."
   onEnter:
   - raiseSkill:
     - Restoration
@@ -881,8 +876,7 @@ stages:
 - id: 36
   place: outpost-m13-m65
   journal: text.journal.mn01.36
-  journalText: "I told Okeeh I was a nightblade. Then we heard the bar lift from the hold's door, and Okeeh told me I
-    can go out onto the landing now, where the gang-master waits."
+  journalText: "My trade, I told Okeeh, was a nightblade's. As I said it, we heard the bar lift from the hold's door. Okeeh told me I can go out onto the landing now. The gang-master is out there waiting."
   onEnter:
   - raiseSkill:
     - Illusion
@@ -1000,8 +994,7 @@ stages:
 - id: 40
   place: outpost-m13-m65
   journal: text.journal.mn01.40
-  journalText: "I told Okeeh my five skills. Then we heard the bar lift from the hold's door, and Okeeh told me I
-    can go out onto the landing now, where the gang-master waits."
+  journalText: "I gave Okeeh my five skills, one at a time. Then we heard the bar lift from the hold's door. Okeeh told me I can go out now. The gang-master waits for me on the landing."
   onEnter:
   - setDoorAccess:
     - thing.mn01.hold-door
@@ -1061,7 +1054,7 @@ stages:
 - id: 51
   place: outpost-m13-m65
   journal: text.journal.mn01.51
-  journalText: "I chose the Naga warhammer from Dralin's gear, and he put the rest away."
+  journalText: "Dralin offered me a pick of his gear. I took the Naga warhammer; he put the rest away."
   objectives:
   - id: pick-gear
     text: text.objective.mn01.pick-gear
@@ -1091,7 +1084,7 @@ stages:
 - id: 52
   place: outpost-m13-m65
   journal: text.journal.mn01.52
-  journalText: "I chose the Naga sword from Dralin's gear, and he put the rest away."
+  journalText: "The Naga sword was my choice from Dralin's gear. He put back what I left."
   objectives:
   - id: pick-gear
     text: text.objective.mn01.pick-gear
@@ -1121,7 +1114,7 @@ stages:
 - id: 53
   place: outpost-m13-m65
   journal: text.journal.mn01.53
-  journalText: "I chose the bamboo bow from Dralin's gear, with twenty flint arrows and a flint knife, and he put the rest away."
+  journalText: "From Dralin's gear I picked the bamboo bow, which came with twenty flint arrows and a flint knife. He packed the rest away."
   objectives:
   - id: pick-gear
     text: text.objective.mn01.pick-gear
@@ -1157,7 +1150,7 @@ stages:
 - id: 54
   place: outpost-m13-m65
   journal: text.journal.mn01.54
-  journalText: "I chose the spell tome of Sparks from Dralin's gear, and he put the rest away."
+  journalText: "I chose the spell tome of Sparks from Dralin's gear. He stowed what was left."
   objectives:
   - id: pick-gear
     text: text.objective.mn01.pick-gear
@@ -1187,13 +1180,7 @@ stages:
 - id: 90
   place: outpost-m13-m65
   journal: text.journal.mn01.90
-  journalText: Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. This morning he struck
-    my name from his roll, on an order brought by Vosh-Leera, the root-herald of Jal-Veesa, so I owe no days. She
-    will have work for me if I bring her some Sithis' beard, a grey moss that hangs on the woven weir. I need to gather
-    Sithis' beard at Reed-Sill Weir first. I take the road north-east out of the landing and go on past the first
-    signpost. Where the road meets the creek, I turn down the lane by the weir's lantern posts. Crocodiles lie under
-    the weir. Then I must take the moss to Vosh-Leera's house in Jal-Veesa. I go back to the road and on to the signpost
-    for Jal-Veesa, watching for the town's Hist above the walks.
+  journalText: "Dralin Uveran, the Dunmer gang-master of Ashgate Landing, met me on the landing. This morning Vosh-Leera, the root-herald of Jal-Veesa, brought him an order. On that order he struck my name from his roll, so I owe no days of work. She will have work for me if I bring her some Sithis' beard, a grey moss that hangs on the woven weir at Reed-Sill Weir. I need to gather it there first. I take the road north-east out of the landing and go on past the first signpost. Where the road meets the creek, I turn down the lane by the weir's lantern posts. Crocodiles lie under the weir. Then I must take the moss to Vosh-Leera's house in Jal-Veesa. I go back to the road and on to the signpost for Jal-Veesa. On the way I watch for the town's Hist, the great tree that Jal-Veesa is built round, rising above its walkways."
   learns:
   - fact.mn01.struck
   - fact.mn01.go-to-vosh

@@ -1,18 +1,18 @@
 talk.greet-stranger	Quickly. There is a raft coming in.
-talk.greet-stranger	Yes? Say it while I rest my back.
-talk.greet-friend	You again. I am glad of a rest.
+talk.greet-stranger	Yes? My back could do with the rest anyway.
+talk.greet-friend	Ah, my friend. That gives me a reason to set this load down for a while.
 talk.greet-friend	Let me put this down. Now, what is it?
-talk.self	I am Deetsa-Hul, one of the Root-Folk. I share a home with Paxu-Lei the scale-groomer, Oleeka-Tsun the carver and others.
-talk.work	Cargo comes off the rafts at the landing, and I haul it up to the market stalls. Shuxeeta does the same work.
+talk.self	You are talking to Deetsa-Hul. My people are the Root-Folk, the Argonian tribes of the inner marsh. I share a home with Paxu-Lei the scale-groomer, Oleeka-Tsun the carver and others.
+talk.work	When a raftsman unloads his cargo at the landing, I haul it up to the market stalls. Shuxeeta does the same work.
 talk.work	We race each other for every raft that ties up. In the pilgrim season I work from first light until after dark.
 talk.directions	Weighs-Every-Coin buys most of what I carry. From the South Gate, take the way north-west.
-talk.directions	You pass the Pilgrims' Rest and then the Offering House. Beyond the hut past them is the Market Cave, and she trades inside.
-talk.news	Some raftsmen give a tip when I carry for them. Others give nothing.
+talk.directions	On that way you pass the Pilgrims' Rest, then the Offering House, then a hut. Beyond the hut is the Market Cave. Weighs-Every-Coin trades in there.
+talk.news	When I carry a raftsman's cargo up from the landing, some of them give me a few coins over my fee. Others give me nothing more.
 talk.news	And Shuxeeta steals my loads at the landing. I am sick of it.
 talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Yes. I haul loads at the landing from seven o'clock until three in the afternoon.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	I live in Nolu-Jeel's House. Look for me there before work, after it and at night.	!stage:ARG_SC_Helstrom_HearingFeatherLoad:20
-talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	The elder saw it my way. The fee and the plumes are locked away at home, where Shuxeeta cannot get at them.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Ooxa-Leet gave the fee to me, as was right. I have locked the fee and the plumes in my chest at home. Shuxeeta will not get her claws on them.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	Yes. I haul loads at the landing from seven o'clock until three in the afternoon.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
 talk.name:helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA	I live in Nolu-Jeel's House. Look for me there before work, after it and at night.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
-talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	The elder saw it my way. The fee and the plumes are locked away at home, where Shuxeeta cannot get at them.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
-talk.helstrom-hearing-feather-load	The elder saw it my way. The fee and the plumes are locked away at home, where Shuxeeta cannot get at them.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.name:helstrom.AZBB3MKKD7RXK477V5P4Q20373	Ooxa-Leet gave the fee to me, as was right. I have locked the fee and the plumes in my chest at home. Shuxeeta will not get her claws on them.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.helstrom-hearing-feather-load	Ooxa-Leet gave the fee to me, as was right. I have locked the fee and the plumes in my chest at home. Shuxeeta will not get her claws on them.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20

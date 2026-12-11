@@ -211,9 +211,7 @@ things:
   name: The Collector's Note
   source: 'new: Skyrim''s note'
   where: in thing.mn06.chest
-  text: 'To whoever opens this box after me. The silver is old and good, and of no use to me: the stone is gone and the
-    stone is what I hunt. Look inside the band. Someone scratched a ship''s name there long ago. It means nothing to me.
-    Perhaps it will to you. With my compliments, E. Vanin, collector.'
+  text: "To whoever opens this box after me. The silver is old and good, but it is of no use to me. The stone is gone. It is the stone that I hunt. Look inside the band. Someone scratched a ship's name there long ago. It means nothing to me. Perhaps it will to you. With my compliments, E. Vanin, collector."
 placements:
 - ref: door.mn06.inner
   kind: door
@@ -499,7 +497,7 @@ stages:
 - id: 20
   place: imperial-ruin-m25-m85
   journal: text.journal.mn06.20
-  journalText: "The Eye on Ovinius Calo's stall is glass. The smugglers who sold it to him keep its old silver setting, at Gideon South Watch, a leaning tower south-east of the quay. I need to take the setting from their locked chest in the tower's inner room. The smugglers will all attack if they see me, and their boss carries the chest's key. A man called the Collector, an Imperial relic-hunter, has been asking after the Eye too."
+  journalText: "The Eye on Ovinius Calo's stall is glass. The smugglers who sold it to him still have its old silver setting at Gideon South Watch, a leaning tower south-east of the quay. I need to take the setting from their locked chest in the tower's inner room. If any smuggler there sees me, I will have all of them against me. Their boss carries the key to the chest. A man called the Collector, an Imperial relic-hunter, has been asking after the Eye too."
   directions: From Gideon's quay, follow the mangrove edge south-east to the leaning stone tower with the rotted pier; the
     inner room's door opens off the pier.
   objectives:
@@ -629,9 +627,7 @@ stages:
 - id: 90
   place: helstrom
   journal: text.journal.mn06.90
-  journalText: "Nesh-Deeka read the name inside the setting. It is the Pale Harvest, a ship that sank in Hatandros Bight, the bay on the east coast south of Thorn, with a Gideon dealer's whole stock aboard. She already knew that two Unbound
-    had asked after the glass Eye in Gideon a month ago. I never told her that, and she did not say who had. She paid
-    me 100 gold."
+  journalText: "Nesh-Deeka read the name inside the setting. It is the Pale Harvest, a ship that sank in Hatandros Bight, the bay on the east coast south of Thorn, with a Gideon dealer's whole stock aboard. I said nothing of the two Unbound who asked after the glass Eye in Gideon a month ago. She knew of them all the same. Who told her, she did not say. She paid me 100 gold for the work."
   onEnter:
   - giveGold: 100
   learns:
@@ -658,7 +654,7 @@ stages:
 - id: 95
   place: helstrom
   journal: text.journal.mn06.95
-  journalText: Nesh-Deeka is dead. Nobody else in the Toh-Reel-Ka knows me, and the trail of the Eye ends with her.
+  journalText: "Nesh-Deeka has died. To everyone else in the Toh-Reel-Ka I am a stranger. I lost the trail of the Eye when she died."
   ending: failed
   endingId: e-thread
   information:

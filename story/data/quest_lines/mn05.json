@@ -7,7 +7,7 @@
     "prompt": "What do you do for the order?",
     "lines": [
      "People here know me as the one who sends runners out to the towns with the elders' word.",
-     "For the Toh-Reel-Ka I am the handler in this country. The order's people bring me what they learn, and I give them their work.",
+     "For the Toh-Reel-Ka I am the handler in this country. The order's people bring me what they learn. I give them their work.",
      "Vosh-Leera is one of the people who send me word now and then."
     ],
     "facts": []
@@ -41,7 +41,7 @@
     "lines": [
      "I think so too. As the old songs tell it, her draught is to make her strong enough to kill that beast. Now I want proof of you.",
      "Keel-Raa, an Unbound go-between, lodges at the Boatmen's Lodge, the inn by the raft landing. He has a jar of stolen sap in his pack. Bring it to me.",
-     "He sits at the far end of the hold with two hired blades. He is not looking for a fight, and he will talk. Buy the jar, or lift it from his pack.",
+     "Look for him at the far end of the hold. The two blades he pays sit there with him. He is no brawler. He will talk to you. Buy the jar, or lift it from his pack.",
      "If they catch you at the pack, all three will fight. Taking it by force is no crime either, because his band pays the levy to look away from them."
     ],
     "facts": [
@@ -76,7 +76,7 @@
     "prompt": "What is the Root?",
     "lines": [
      "Every Hist is joined to every other through its roots. Somewhere off the coast, deep under the sea, all of those roots meet in one place.",
-     "That place is the Root. The priest-kings built over it, and the last of them sealed its gate. Nobody living knows the way down."
+     "That place is the Root. The priest-kings built over it. The last of them sealed its gate. Nobody living knows the way down."
     ],
     "facts": []
    }
@@ -149,10 +149,10 @@
     "variant": "main",
     "prompt": "Here is Keel-Raa's jar.",
     "lines": [
-     "You are Voh-Vastei now, an apprentice of the order, and our traders will deal with you. Take this armour and two hundred gold for the road.",
-     "This key is to the Runners' Room. Use the chest by the table as your own. The other is to my house, and the spare mat there is yours to sleep on.",
+     "You are Voh-Vastei now, an apprentice of the order. Our traders will deal with you. Take this armour and two hundred gold for the road.",
+     "This key is to the Runners' Room. Use the chest by the table as your own. The other key is to my house. The spare mat there is yours to sleep on.",
      "Reach the Root before the Unbound, and heal the trees with the Eye where it sits. An 'Eye of Argonia' is for sale in Gideon. I doubt it is real.",
-     "Find out where it came from. Gideon is far to the west, and I will send word when I have a way to put you there."
+     "Find out where it came from. Gideon is far to the west. I will send word when I have a way to put you there."
     ],
     "facts": [
      "fact.mn05.aim",
@@ -202,10 +202,10 @@
     "variant": "main",
     "prompt": "Who are you?",
     "lines": [
-     "I am Keel-Raa. I carry goods from the people who have them to the people who want them, and I take a share for the carrying.",
+     "I am Keel-Raa. I move goods from the people who have them to the people who want them. For the moving, I take a share.",
      "For now I have a room here at the Boatmen's Lodge, while I find buyers.",
      "The city's levy has let my people be so far. I would rather be gone from Helstrom before that changes.",
-     "Varus Atrius, the Imperial, and Ah-Meesei are my hired blades. I pay them by the day to stay close while I wait."
+     "Varus Atrius, an Imperial, and Ah-Meesei are my hired blades. I pay them by the day to stay close while I wait."
     ],
     "facts": [
      "fact.mn05.go-between"
@@ -221,8 +221,8 @@
     "prompt": "I hear you have a jar of sap.",
     "lines": [
      "I do. I did not think anyone in Helstrom knew of it.",
-     "It is in my pack, on the crates at the far end of the hold. It stays in the pack until someone pays for it, and Varus and Ah-Meesei see to that.",
-     "A hundred gold, and the jar is yours. It is a fair price for sap, and I will not go lower."
+     "It is in my pack, on the crates at the far end of the hold. It stays in the pack until someone pays for it. Varus and Ah-Meesei see to that.",
+     "Pay me a hundred gold and the jar is yours. It is a fair price for sap. I will not go lower."
     ],
     "facts": [
      "fact.mn05.go-between"
@@ -237,7 +237,7 @@
     "variant": "main",
     "prompt": "A hundred gold for the jar.",
     "lines": [
-     "A pleasure. The coin is mine now, and the jar is yours.",
+     "A pleasure. The coin is mine now. The jar is yours.",
      "It is in my pack on the crates at the far end of the hold. Take the pack with it. That is yours as well."
     ],
     "facts": []
@@ -260,7 +260,7 @@
     "prompt": "Who are you?",
     "lines": [
      "Varus Atrius, sellsword. For now I stand by Keel-Raa and look large.",
-     "It's dull work, and I'd like it to stay dull. A quiet day suits me.",
+     "It's dull work. I'd like it to stay dull. A quiet day suits me.",
      "If you've business, it's with him, not with me."
     ],
     "facts": []
@@ -290,7 +290,7 @@
     "prompt": "Where do I find Nesh-Deeka?",
     "lines": [
      "I am Cheeval-Xu. I take the rootworm's fares and show riders where to go down to it. Nesh-Deeka is in charge of the city's runners, who carry the elders' word out to the towns. You will find her in the Xanmeer, the great stone hall.",
-     "Leave the square on its west side, by the assembly's banner. That is the Hist Road, and you follow it towards the South Gate.",
+     "Leave the square on its west side, by the assembly's banner. That is the Hist Road. Follow it towards the South Gate.",
      "Just before the Xanmeer's banner, a street climbs uphill on your right, past the Stew Pot's board. That is Market Street. If you reach the banner, you have come a little too far.",
      "Climb it to its end at the Xanmeer's great stone door. Inside, walk the row of lamps across the hall to the empty throne. Her room is the east door behind it, the Runners' Room."
     ],
@@ -305,7 +305,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "Nesh-Deeka is in charge of the city's runners, who carry the elders' word out to the towns. I cut bark shingles, so I have never had business with her. Her room is in the Xanmeer, the old stone hall on the city's northern edge. From the roofs I can see it above every other roof in Helstrom. On the ground, leave the Hist Square on its north side, by the road between the two banners. Follow that road to a bend where three ways part. The road itself turns hard left for the South Gate, and a lane runs straight on. Take the narrower street that goes off half left. It rises and dips past the Stew Pot and the cave square, and it ends at the hall's great stone door."
+     "Nesh-Deeka is the woman who sends the runners off. Each one has a message from the elders to deliver in some town. I cut bark shingles. I have never gone to her door on that work. Her room is in the Xanmeer, the old stone hall on the city's northern edge. When I am up on a roof, I can see it standing higher than every other roof in Helstrom. Down on the ground, go out of the Hist Square on its north side, by the road between the two banners. Walk it to a bend where three ways part. The road swings hard left there for the South Gate, while a lane goes straight on. You want the third way, the narrower street that goes off half left. It climbs and drops past the Stew Pot and the cave square. At its end is the hall's great stone door."
     ],
     "facts": []
    }
@@ -318,7 +318,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "I know the name and nothing more about him. Up on the roofs I hear little of the people who come and go by the river. Ask at the Boatmen's Lodge. Sleeps-Last runs it, and the river men drink there. Look for the ship at the pier's far end; the lodge is below its deck. You reach the pier by the walk that goes down from the south-east side of the Hist Square, beside the market stalls."
+     "Keel-Raa is only a name to me. Up on the roofs, I hear little about the people who come and go by the river. Ask at the Boatmen's Lodge instead. Sleeps-Last runs it. The river men do their drinking there. The lodge is below the deck of the ship at the far end of the pier. To reach the pier, go down the walk from the south-east side of the Hist Square, beside the market stalls."
     ],
     "facts": []
    }
@@ -344,7 +344,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Keel-Raa poles a boat, and his hands are quicker than his pole. When he comes into my cave, I count my goods twice. He drinks at the Boatmen's Lodge. Take the street outside, past the Stew Pot, until it runs into the wide road. Bear half-right there and go on toward the great tree. Cross the square with the tree on your left. The pier is ahead of you. A ship lies moored at its end. The lodge is in its hold."
+     "Keel-Raa poles a boat. His hands work faster than his pole. When he comes into my cave, I count my goods twice. You will find him over his cup at the Boatmen's Lodge. Take the street outside past the Stew Pot as far as the wide road. There, bear half right and make for the great tree. Cross its square with the tree on your left. The pier is ahead of you then. At the end of the pier a ship lies moored. The lodge is down in its hold."
     ],
     "facts": []
    }
@@ -370,7 +370,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Keel-Raa is a boatman and a thief. An old frog-catcher learns whose hands go into other people's baskets. He drinks at the Boatmen's Lodge, down by the river landing. From my door, walk the lane out of the gully to the wide road and go right. Follow the road over the rise at its bend and on between the houses, until you come to the Xanmeer's banner, flying from a pole by the road. From there the road drops down a bank to the South Gate. Do not go down to the gate, but turn left by the banner instead. Further on, the road swings sharp right, and a narrower street leaves it sharp left. Go right with the road, and you come into the square with the great tree. Walk past the market stalls to the lamp post in the square's far corner. A walk goes on from there to the pier. The lodge is the hold of the ship tied at its end. Watch your purse while you are aboard."
+     "Keel-Raa is a boatman and a thief. An old frog-catcher learns whose hands go into other people's baskets. He does his drinking at the Boatmen's Lodge, down by the river landing. From my door, walk the lane out of the gully to the wide road and go right. Follow the road over the rise at its bend and on between the houses. Go on until you come to the Xanmeer's banner, flying from a pole by the road. From there the road drops down a bank to the South Gate. Do not go down to the gate; turn left by the banner instead. Further on, the road swings sharp right. At the same place a narrower street leaves it to the sharp left. Go right with the road into the square with the great tree. Walk past the market stalls to the far corner of the square, where a lamp post stands. From there a walk goes on to the pier. The lodge is the hold of the ship tied up at its end. Have a hand on your purse while you are aboard."
     ],
     "facts": []
    }
@@ -396,7 +396,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "I know only his name, and that two hired blades sit at his table in the Boatmen's Lodge. The lodge is aboard a ship moored at the city landing. Walk south down Root Lane until it comes out at a bend of the Hist Road. Follow the road on south-east, away from the dip, until it opens out round the great tree, on your left. A walk runs down to the pier from the south-east corner of the square. The ship lies at the pier's end."
+     "Beyond his name, all I know is that two hired blades sit at his table in the Boatmen's Lodge. The lodge is on board a ship moored at the city landing. Walk south down Root Lane until you come out at a bend of the Hist Road. Go on along the road to the south-east, away from the dip. It opens out round the great tree, which stands on your left. A walk runs down to the pier from the south-east corner of that square. The ship lies at the pier's end."
     ],
     "facts": []
    }
@@ -409,9 +409,9 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "I know the name, but I do not know the woman. In the mornings I sit at the back of the Xanmeer's hall to listen for the tree-minders, and I do not watch other people's doors.",
-     "Raxeela-Hut stands guard in that hall all day, and she would know which door is Nesh-Deeka's.",
-     "The Xanmeer is not far from our house. Follow the walk from our door to the street and turn right. Cross the wide road below the hall, and the street ends at its great stone door."
+     "I know Nesh-Deeka's name, but not the woman herself. In the mornings I sit at the back of the Xanmeer's hall to listen for the tree-minders. Whose door is whose is no business of mine.",
+     "Ask Raxeela-Hut. She is on watch in that hall all day. She must know which of its doors belongs to Nesh-Deeka.",
+     "It is a short way from our house to the Xanmeer. Take the walk from our door to the street, then go right. When you meet the wide road below the hall, cross it. The street beyond goes no further than the hall's great stone door."
     ],
     "facts": []
    }
@@ -424,10 +424,10 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "The tree-minders have never spoken that name in my hearing, and I would rather not guess at a stranger.",
+     "The tree-minders have never spoken that name in my hearing. I would rather not guess about a stranger.",
      "If he is a boatman, Sleeps-Last will know him. He runs the Boatmen's Lodge, in the ship at the city landing.",
      "I go down to the city tree every morning to clear its roots, so I know that way well. Turn left on the street outside our door. You pass Wujeel's door, where the sap-seller's disc hangs, then the end of the causeway road on your left, and reach the Market Cave Square.",
-     "Go on past the Stew Pot to where the street meets the wide road. Bear right onto it and follow it to the great tree. A walk leaves the south-east side of the tree's square for the pier, and the ship is moored at the pier's end."
+     "Go on past the Stew Pot to where the street meets the wide road. Bear right along it as far as the great tree. Once you are by the tree, look to the south-east edge of its square. A path goes down from there to the pier. The ship is moored at the pier's end."
     ],
     "facts": []
    }
@@ -453,7 +453,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Keel-Raa poles a raft, and the levy watches him for his light hands. He drinks at the Boatmen's Lodge, on the ship at the end of the pier. From the Xanmeer's door, take the street below it down to the first wide road, and go straight across. The street goes on, up and down, past Wujeel's door and the Market Cave to its foot on the Hist Road. Bear right there, and follow the road on, away from the South Gate, to the square with the great tree. From there take the walk that drops south-east to the pier."
+     "Keel-Raa poles a raft. The levy has an eye on him, because he is quick to take what is not his. His drinking place is the Boatmen's Lodge, on the ship at the end of the pier. From the Xanmeer's door, take the street below it down to the first wide road. Go straight across it. The street carries on, up and down, past Wujeel's door and the Market Cave to its foot on the Hist Road. Bear right there. Follow the road away from the South Gate to the square with the great tree. From that square, take the walk that drops south-east to the pier."
     ],
     "facts": []
    }
@@ -479,7 +479,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "I have heard of him at the racks. People say he drinks at the Boatmen's Lodge, and that he has two hired blades sitting with him. The lodge is at the other side of the city from the Smokehouse. Go up to Mud Lane and out to the road, then turn right, south. Walk on to the Xanmeer's banner near the South Gate, and turn left along the Hist Road. It goes down into a dip and up again, then bends sharp right. Follow it round, and it comes out in the square beside the great tree. Cross to the south-east edge of the square and go down the walk there to the pier. The lodge is in the ship at its end."
+     "People at the racks talk about him! They say he goes to the Boatmen's Lodge to drink, with two hired blades sitting by him. The lodge is right across the city from the Smokehouse. Go up to Mud Lane and out to the road. Then turn right, to the south. Walk on to the Xanmeer's banner near the South Gate. Turn left there, along the Hist Road. It drops into a dip and climbs out again, then bends sharp right. Go round the bend into the square beside the great tree. Cross the square to its south-east edge. There is a walk down to the pier from there. The lodge is in the ship at the end!"
     ],
     "facts": []
    }
@@ -495,8 +495,8 @@
      "Nesh-Deeka is in charge of the city's runners, who carry the elders' word out to the towns. I fish the river, so I have little to do with her.",
      "Her room is in the Xanmeer, the old stone hall at the north end of the city, as far from the water as Helstrom goes.",
      "Follow the walk from our door east into the square of the great tree. Leave the square by the wide road on its north side, between the two banners.",
-     "That road comes to a bend where it turns hard left and dips toward the South Gate, and a lane runs straight on. Take neither. The narrower street that goes off half-left between them is the one you want.",
-     "It rises and falls a few times past the Stew Pot and the Market Cave Square, and it ends at the Xanmeer's door.",
+     "Walk on to where the road bends. There it swings hard left and dips toward the South Gate. A lane also carries straight on from that bend. Leave both alone. Between them a narrower street goes off half left; that one is yours.",
+     "Stay on it over its rises and dips, past the Stew Pot and the Market Cave Square. Where it runs out, you are at the Xanmeer's door.",
      "Inside, ask for the Runners' Room. Its door is behind the empty throne."
     ],
     "facts": []
@@ -512,7 +512,7 @@
     "lines": [
      "I do not leave a catch alone on the bank when Keel-Raa is about. He owns a boat, but he lives by stealing.",
      "He drinks at the Boatmen's Lodge. Follow the walk from our door east into the square of the great tree.",
-     "A walk leaves the square's south-east side and goes down to the pier. The lodge is in the hold of the ship moored at the end of it, and he sits by the crates at the back."
+     "Cross to the square's south-east side and go down the walk you find there. At the bottom is the pier, with a ship moored at its end. The lodge is in her hold. He sits by the crates at the back."
     ],
     "facts": []
    }
@@ -538,7 +538,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Keel-Raa sits in the Boatmen's Lodge most evenings, with two hired blades, a man and a woman. Meshu-Ka eats at the lodge's hearth most evenings, so I hear of him. The landing is close to the smithy. Follow the walk from our door to the square. Where it comes out by the great tree, the Landing Walk goes off on your left, down to the pier. You will see the boatmen's lodge banner at its foot. The lodge is the ship moored where the pier ends, and its door is on the dock."
+     "Meshu-Ka eats at the lodge's hearth most evenings, so I hear about Keel-Raa. He sits in the Boatmen's Lodge most evenings too, with the two blades he hires, a man and a woman. The landing is close to the smithy. Follow the walk from our door to the square. Where it comes out by the great tree, the Landing Walk goes off on your left, down to the pier. You will see the boatmen's lodge banner at its foot. The lodge is the ship moored where the pier ends. Its door is on the dock."
     ],
     "facts": []
    }
@@ -551,7 +551,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "I dig the black Heart-Mud for the potters, so I know Nesh-Deeka's runners only from seeing them pass. The runners bring the elders' word to the river villages, and she is in charge of them. She works in the Xanmeer, the old stone temple in the north of the city, the only stone building there is. From the Pottery, follow the lane across the gully floor and climb out of it to the wide road. Turn left there and walk the road north as far as it goes inside the city. Before its end, the temple stands above you on the left, and a path climbs to its door under a clawed hide banner. If you come to the carved totems of the north way in, you have walked past it. Inside, follow the lamps along the passage and into the hall. She works through the east door, behind the throne nobody sits on."
+     "I dig the black Heart-Mud for the potters. Of Nesh-Deeka's runners I know only what I see when they go past. I am told they carry the elders' rulings down to the river villages. Nesh-Deeka is the one they go to for their orders. She works in the Xanmeer, the old stone temple in the north of the city, the only stone building there is. From the Pottery, follow the lane across the gully floor and climb out of it to the wide road. Turn left there and walk the road north as far as it goes inside the city. Before its end, you will see the temple above you on the left. A path climbs to its door, which has a clawed hide banner over it. The carved totems of the north way in stand beyond it, so turn back if you reach them. Inside, follow the lamps along the passage and into the hall. She works through the east door, behind the throne nobody sits on."
     ],
     "facts": []
    }
@@ -564,7 +564,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "I know only the name. Sleeps-Last runs the Boatmen's Lodge, and he could point out anyone who drinks there. The lodge lies at the other end of the city from the Pottery, at the river landing in the south-east. Climb out of the gully on the lane and turn right on the wide road. Walk south over a rise until you reach the banner of the Xanmeer, on a pole where the road begins to fall toward the South Gate. Turn left at the banner, away from the gate. Where that road turns sharp right, turn with it, and it ends in the square with the great tree. The market stalls stand on the square's south side, and beyond them a walk goes down to the river. At its foot is a pier with a ship moored at the end, and the lodge is in the ship's hold."
+     "Of Keel-Raa I have heard nothing but his name. Sleeps-Last runs the Boatmen's Lodge. He could point out anyone who drinks there. The lodge is at the other end of the city from the Pottery, at the river landing in the south-east. Climb the lane out of our gully and turn right on the wide road. Go south along it, over a rise. Watch for the Xanmeer's banner on its pole, where the road starts to fall toward the South Gate. Turn left at the banner, away from the gate. Further on, that road turns sharp right; turn with it. You come out in the square with the great tree. The market stalls are on the square's south side. Past them, a walk goes down to the river. The pier is at the bottom of it, with a ship moored at its end. Go down into that ship's hold for the lodge."
     ],
     "facts": []
    }
@@ -577,7 +577,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "The city's runners answer to Nesh-Deeka. They are the people who run with the elders' word to the towns. I sell my catch at the stalls at dawn, and I have never needed her. She works up in the Xanmeer. From my door, follow our lane south past the other houses until it comes out at a bend in the main road. Two ways go off to your right there. The wide one is the main road to the South Gate. Take the other, a narrower street that turns back sharply to the right. Follow it past the Stew Pot's board and the square before a cave mouth, on to its end at the Xanmeer's great door. If you come to the Xanmeer's banner, you have taken the wide road by mistake."
+     "When a runner leaves Helstrom with a message from the elders for the towns, it was Nesh-Deeka who sent that runner. I sell my catch at the stalls at dawn. I have never had a reason to go to her. She works up in the Xanmeer. From my door, follow our lane south past the other houses until it comes out at a bend in the main road. Two ways go off to your right there. The wide one is the main road to the South Gate. Take the other, a narrower street that turns back sharply to the right. Follow it past the Stew Pot, where its board hangs. Then it passes the square before a cave mouth. It ends at the Xanmeer's great door. You will not pass the Xanmeer's banner on this way. That banner stands on the wide road."
     ],
     "facts": []
    }
@@ -590,7 +590,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Keel-Raa is no fisher, and I do not know him. People say that he drinks at the Boatmen's Lodge with two others whom he pays to carry blades for him. From my door, follow our lane south to the main road and bear right along it, toward the great tree. The road ends in the Hist Square. Cross to the market stalls on the square's south side, and take the walk beside them down to the water. The lodge is aboard the ship at the far end of the pier, down in its hold."
+     "Keel-Raa is no fisher. I do not know him. The talk is that he drinks in the Boatmen's Lodge. He pays two others to carry blades for him there. From my door, follow our lane south to the main road and bear right along it, toward the great tree. You walk the road to its end in the Hist Square. Cross to the market stalls on the square's south side. Beside them, take the walk down to the water. A ship lies at the far end of the pier there. The lodge is under her deck, in the hold."
     ],
     "facts": []
    }
@@ -618,7 +618,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "He drinks in the Boatmen's Lodge, in the hold of the ship at the pier's end. Two hired blades sit with him. Now let me work."
+     "He drinks in the Boatmen's Lodge. It is in the hold of the ship at the end of the pier. Two hired blades sit with him. Now let me work."
     ],
     "facts": []
    }
@@ -657,10 +657,10 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "I cook for the council house, and I do not talk about other people's business with strangers.",
+     "I cook for the council house. I do not talk about other people's business with strangers.",
      "Everyone knows that Nesh-Deeka is in charge of the city's runners, who carry the elders' word out to the towns, so I will say that much. She works in the Xanmeer, at the far end of the city.",
      "Follow the walk from our door into the square, and leave it between the two banners on its north side. The wide road soon bends hard to the left.",
-     "Do not turn with it, and do not take the lane straight ahead. The narrower street half-left is yours, and it ends at the Xanmeer's door.",
+     "Let the road turn without you. Pass by the lane straight ahead as well. Take the narrower street that leaves half-left. The Xanmeer's door stands where it stops.",
      "If you come to the South Gate, you turned with the road."
     ],
     "facts": []
@@ -675,7 +675,7 @@
     "prompt": "Keel-Raa",
     "lines": [
      "I stay away from the Boatmen's Lodge and the people who drink in it.",
-     "Keel-Raa is a tribeless stranger with two blades at his back, and that is all I want to know of him.",
+     "Keel-Raa came from outside. No tribe will answer for him. Two fighters with blades stand at his back. I do not want to know more of him than that.",
      "The lodge is in the ship at the city landing. Follow the walk from our door to the square. Where you come into it, take the walk on your left down to the pier."
     ],
     "facts": []
@@ -689,7 +689,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "Nesh-Deeka, who has charge of the runners? Her runners bear the assembly's word to the towns, and she gives them their loads in the Xanmeer. Such work is far beneath the Council House, which I ward. Still, a warden of my standing can spare a stranger the way. Cross the square from our doors, past the great tree, and leave it between the assembly's leaf-and-urn banners. Walk the road beyond them until it swings hard to the left, toward the Xanmeer's banner. There a narrower street goes off half-left, and the lane straight ahead is not your way. That street ends at the stone door with the assembly's banners on either side. Ask for her within. She has the room behind the empty throne."
+     "Nesh-Deeka, mistress of the runners? She hands them their loads in the Xanmeer. They carry the assembly's resolutions out to the towns. Such work is far beneath the Council House, which I ward. Still, a warden of my standing can spare a stranger the way. Cross the square from our doors, past the great tree. Leave it between the assembly's leaf-and-urn banners. Walk the road beyond them until it swings hard to the left, towards the Xanmeer's banner. There a narrower street branches off half-left; ignore the lane straight ahead. That street ends at the stone door with the assembly's banners on either side. Ask for her within. She has the room behind the empty throne."
     ],
     "facts": []
    }
@@ -702,7 +702,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Keel-Raa does not come to the Council House, and a warden of my standing has no cause to know his face. People of his sort drink at the Boatmen's Lodge, below deck in the ship moored by the pier. From the Council House's west door, walk toward the great tree. Before you reach it, turn left to the lamp post at the square's corner. The walk to the water starts there, and the pier is at its foot. If he troubles you, take it to the levy at their post north of the square. Do not bring it to me."
+     "Keel-Raa does not come to the Council House. A warden of my standing has no cause to know his face. His sort do their drinking at the Boatmen's Lodge, below deck in the ship moored by the pier. From the Council House's west door, walk towards the great tree. Before you reach it, turn left for the lamp post that stands at the corner of the square. From the post a walk runs down to the water, with the pier at its foot. If he troubles you, take it to the levy at their post north of the square. Do not bring it to me."
     ],
     "facts": []
    }
@@ -728,7 +728,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "I have heard that Keel-Raa drinks at the Boatmen's Lodge, and that two hired blades sit with him. I have heard nothing good of him. The lodge is on a ship at the city landing, at the far end of the city from the Sap House. Go down to the road and turn right, south. Past Mud Lane the road climbs, then comes down again to the Xanmeer's banner at the gate. Turn left there, and walk the Hist Road east, round its sharp right-hand bend, to the square with the great tree. Leave the square at its south-east corner by the walk down to the pier."
+     "What I hear of Keel-Raa is all bad. He is said to drink at the Boatmen's Lodge, with a pair of hired blades for company. The lodge is on a ship at the city landing, at the far end of the city from the Sap House. Go down to the road and turn right, south. Past Mud Lane the road climbs, then comes down again to the Xanmeer's banner at the gate. Turn left there onto the Hist Road and walk it east. When it bends hard to the right, bend with it. Past the bend you reach the square with the great tree. Leave by the square's south-east corner, down the walk to the pier."
     ],
     "facts": []
    }
@@ -741,7 +741,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "I carve stakes for the dead, and the living seldom come to me. Of Nesh-Deeka I know only that the city's runners are in her charge, and that they carry what the elders decide out to the towns. She works at the Xanmeer from nine in the morning until six in the evening. Go at those hours, or you will find her room empty. From the Singing House, take the walk to the road, where Mud Lane opens on the far side, and turn right. Over two hills the road rises and falls, with low ground by the water between them. At the north end of the city you will see the old stone hall up on your left. Climb the short path to its door."
+     "I carve stakes for the dead. The living seldom come to me. Nesh-Deeka I know only as the one the runners take their orders from. Whatever the elders settle, those runners are sent off to tell it in the towns. Her room in the Xanmeer is empty before nine in the morning and after six in the evening, so go between those hours. From the Singing House, take the walk out to the road. Mud Lane opens on its far side. Turn right. Over two hills the road rises and falls, with low ground by the water between them. At the north end of the city you will see the old stone hall up on your left. Climb the short path to its door."
     ],
     "facts": []
    }
@@ -754,7 +754,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "I have not seen Keel-Raa, and I will say nothing of a man I have not seen. I am told that he sits in the Boatmen's Lodge, on the ship at the city landing. It is a long way from the Singing House. Go out to the road by the Singing House's walk and turn left, south, as far as the banner of the Xanmeer, close to the South Gate. There, turn left onto the Hist Road. Go with it round the sharp right-hand bend after the dip, and on to the square with the great tree. Anyone in the square can show you the walk that goes down from its south-east side to the pier."
+     "I have never set eyes on Keel-Raa. What I have not seen I leave unspoken. I am told that he sits in the Boatmen's Lodge, on the ship at the city landing. It is a long way from the Singing House. Go out to the road by the Singing House's walk and turn left, south, as far as the banner of the Xanmeer, close to the South Gate. There, turn left onto the Hist Road. It dips. After the dip it turns hard right. Go round with it and on to the great tree's square. Anyone in the square can show you the walk that goes down from its south-east side to the pier."
     ],
     "facts": []
    }
@@ -793,7 +793,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "Nesh-Deeka is in charge of the runners. They take the elders' word out of the city. She works in the Runners' Room. Come in by the great door and along the Lamp Walk into the hall, then cross to the empty throne. Her door is behind the throne on the east side, across the hall from the stone door where I stand watch. She is there from nine to eleven, and from one to six. She carries one key to that room, and I carry the other."
+     "Every runner who leaves the city with a message from the elders has had it from Nesh-Deeka first. She works in the Runners' Room. Come in by the great door and along the Lamp Walk into the hall, then cross to the empty throne. Her door is behind the throne on the east side, across the hall from the stone door where I stand watch. She is there from nine to eleven and again from one to six. There are two keys to that room. She has one and I have the other."
     ],
     "facts": []
    }
@@ -806,7 +806,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "I search outsiders' packs at the landing, so I know Keel-Raa's face. Mind your pack near him. He drinks in the Boatmen's Lodge, in the hold of the ship at the end of the pier. Leave by the great door and take the street below it, Market Street. Cross the wide road at the bottom of the first slope and go on. Past Wujeel's door, the causeway's end and the Market Cave, the street comes out at a bend of the Hist Road. Bear half-right there for the square with the great tree. The sharp right goes to the South Gate. Take the walk from its south-east side down to the pier."
+     "I know Keel-Raa's face from the landing, where I search outsiders' packs. Do not let him get close to your own. You will find him over a cup in the Boatmen's Lodge, down in the hold of the ship at the end of the pier. Leave by the great door and take the street below it, Market Street. Cross the wide road at the bottom of the first slope and go on. Past Wujeel's door, the causeway's end and the Market Cave, the street comes out at a bend of the Hist Road. Bear half-right there for the square with the great tree; the sharp right would take you to the South Gate. Leave the square at the south-east, down the walk to the pier."
     ],
     "facts": []
    }
@@ -845,9 +845,9 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "Nesh-Deeka is in charge of the city's runners, who carry the assembly's word out to the towns. She has a room off the Xanmeer's hall, and her business is not mine.",
+     "Nesh-Deeka? She deals in runners and in the assembly's messages for the towns. She has a room off the Xanmeer's hall. What she does in it is her business, not mine.",
      "Her door is the east one, behind the empty throne, with Runners' Room on it.",
-     "I hear the city's quarrels, not its errands, and I do not walk strangers to doors. Raxeela-Hut guards the hall. Take your question to her and leave my bench alone."
+     "I hear the city's quarrels, not its errands. An elder does not lead strangers to doors. Raxeela-Hut guards this hall. Put your question to her and leave my bench alone."
     ],
     "facts": []
    }
@@ -860,7 +860,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "No one has brought that name to a hearing. If he has wronged you, bring it before the assembly at a sitting, and I will hear it with the others.",
+     "No one has brought that name to a hearing. If he has wronged you, bring it before the assembly at a sitting. I will hear it with the others.",
      "Until then, he is nothing to me. Strangers who come by river sleep at the Boatmen's Lodge, in the ship at the city landing.",
      "Leave by the great door and cross the main road below it. Follow the street on past Wujeel's door, the Market Cave Square and the Stew Pot until it meets the wide road.",
      "Bear right there to the great tree. The landing is beyond its square."
@@ -876,7 +876,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "I know Nesh-Deeka by sight. She has charge of the city's runners, who run the elders' word out along the rivers. They come and go from the Xanmeer all day. From the Feather Exchange, walk our short lane uphill until it meets a wider lane, and turn right. That lane bends and ends on the wide road. Go left there and stay on the road as it runs north over two small hills. Its last stretch runs below the Xanmeer, and a path climbs from it on the left to the great door. Enter beneath the clawed hide banner and walk the lamps into the hall. Her room is the one behind the empty throne. Its door faces east."
+     "I would know Nesh-Deeka if I saw her. The runners are hers to send. They are in and out of the Xanmeer all day. Then they go away along the rivers with the elders' news for the towns. From the Feather Exchange, walk our short lane uphill until it meets a wider lane. Turn right onto that one. It bends and ends on the wide road. Go left there and stay on the road as it runs north over two small hills. Its last stretch runs below the Xanmeer. A path climbs from it on the left to the great door. Enter beneath the clawed hide banner and walk the lamps into the hall. Her room is the one behind the empty throne. Its door faces east."
     ],
     "facts": []
    }
@@ -889,7 +889,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "I know Keel-Raa by sight. People say the boatman is a thief, so I put my best plumes away when he comes into the Exchange. He drinks at the Boatmen's Lodge, which is the hold of a ship by the city landing. Walk our short lane uphill and turn right on the wider lane. Where that lane ends on the wide road, turn right again. The road runs between houses to a pole with the Xanmeer's banner, where the road starts to drop toward the South Gate. Turn left by that banner. Where the road turns sharp right, past a narrower street on the left, stay with it to the square with the city tree, which is the Hist. Go straight across the square, between the Hist and the market stalls, and on down the far walk to the pier. The ship is moored at the pier's end. He sits at the back of the hold."
+     "Keel-Raa I would know anywhere. People say the boatman is a thief, so I put my best plumes away when he comes into the Exchange. Where he drinks is the Boatmen's Lodge, in the hold of a ship by the city landing. Go up our short lane and right along the wider one. Where that lane ends on the wide road, turn right again. The road runs between houses to a pole with the Xanmeer's banner, where it starts to drop towards the South Gate. Turn left by that banner. Where the road turns sharp right, past a narrower street on the left, stay with it to the square with the city tree, which is the Hist. Go straight across the square, between the Hist and the market stalls, and on down the far walk to the pier. The ship is moored at the pier's end. He sits at the back of the hold."
     ],
     "facts": []
    }
@@ -902,7 +902,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "The runners answer to Nesh-Deeka, and they carry the elders' word to the towns. Her room is at the Xanmeer, at the north end of the city. From Cheeval-Xu's door, where I sleep, take the path east to the Hist Road at the edge of the square. Turn left on the road and walk away from the square. At the bend where the road drops hard left, go half-left onto the narrow street. Follow it, up and down, to the great stone door at its end."
+     "The runners are Nesh-Deeka's people. When the elders want a thing known beyond Helstrom, she sends one of them off with it. Her room is at the Xanmeer, at the north end of the city. From Cheeval-Xu's door, where I sleep, take the path east to the Hist Road at the edge of the square. Turn left on the road and walk away from the square. At the bend where the road drops hard left, go half-left onto the narrow street. Follow it, up and down, to the great stone door at its end."
     ],
     "facts": []
    }
@@ -941,7 +941,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "I know the name from the fishers' talk, and nothing more. They say the Boatmen's Lodge is where he drinks. That is down at the landing, below the Hist Square. Go right along the road outside the Net Loft, south, to the Xanmeer's banner by the South Gate, and turn left onto the Hist Road. After a dip it bends sharp right, and it ends in the square by the great tree. Take the walk down from the square's south-east side. The boatmen's lodge banner stands at its foot, by the pier."
+     "Only the fishers' talk has brought me that name. They say the Boatmen's Lodge is where he drinks. That is down at the landing, below the Hist Square. Go right along the road outside the Net Loft, south, to the Xanmeer's banner by the South Gate. Turn left there onto the Hist Road. After a dip it bends sharp right before it ends in the square by the great tree. Go down the walk on the square's south-east side. At its foot, by the pier, you will find the boatmen's lodge banner."
     ],
     "facts": []
    }
@@ -954,7 +954,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "The woman in charge of the city's runners has a room in the Xanmeer, I believe. The runners carry what the elders decide to the other towns, and Nesh-Deeka sends them. It is a long walk from the Carvers' Hall, so I will give it to you slowly. Go down our path to the lane and follow the lane west, over the rise between the domes. Where it ends at a longer lane, turn left. Walk that one south until it meets the Hist Road. The road goes on ahead of you to the square, but two ways go off to your right there. The nearer is the road dipping toward the banner of the Xanmeer. The sharper one, a narrower street, is yours. If I remember rightly, that street passes an eating house and a cave where a trader sells, and ends at the temple's great door. Inside, go along the lamps and cross the hall. Her door is beyond the empty throne, toward the east."
+     "Nesh-Deeka has to do with the city's runners. She sends them off, as I understand it. I believe she has a room in the Xanmeer. Whatever the elders decide travels to the other towns with her runners. It is a long walk from the Carvers' Hall, so I will give it to you slowly. Go down our path to the lane and follow the lane west, over the rise between the domes. Where it ends at a longer lane, turn left. Walk that one south until it meets the Hist Road. The road goes on ahead of you to the square, but two ways go off to your right there. The nearer is the road dipping towards the banner of the Xanmeer. The sharper one, a narrower street, is yours. If I remember rightly, that street passes an eating house and a cave where a trader sells. It ends at the temple's great door. Inside, go along the lamps and cross the hall. Her door is beyond the empty throne, towards the east."
     ],
     "facts": []
    }
@@ -967,7 +967,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "People here call Keel-Raa a thief, and I believe them. He is a boatman, and he spends his evenings in the Boatmen's Lodge. From the Carvers' Hall, go down our path to the lane, follow it west over the rise between the domes, and turn left where it ends. That longer lane runs south to the Hist Road. Go straight on along the road, and it ends in the Hist Square. If I remember rightly, a lamp-lit walk starts at the square's south-east corner, beyond the market stalls, and ends at the landing. Follow it to the pier and go aboard the ship where the pier ends. He will be at the back of the hold, among the boatmen."
+     "Keel-Raa is called a thief here. I have no reason to doubt it. He is a boatman who spends his evenings in the Boatmen's Lodge. From the Carvers' Hall, go down our path to the lane. Follow it west over the rise between the domes. Turn left where it ends. That longer lane runs south to the Hist Road. Go straight on along the road until it ends in the Hist Square. If I remember rightly, a walk lit by lamps leads from the square's south-east corner, beyond the market stalls, down to the landing. Follow it to the pier and go aboard the ship where the pier ends. He will be at the back of the hold, among the boatmen."
     ],
     "facts": []
    }
@@ -980,7 +980,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "Pilgrims ask me the way to the elders more often than the way to Nesh-Deeka, but I can tell you. She has charge of the runners, who travel out from the city with the elders' word. She works in the Xanmeer. Walk out to the road by our reed-mat banner and turn left, uphill, away from the South Gate. At the top of the bank the road forks by the Xanmeer's banner. Take the right-hand road. Where it turns sharp right for the square, a narrower street goes off sharp left. Take that street past the Stew Pot, which has a cook-pot and a tankard on a board over the street. Stay on it past a cave market and the sap seller's door, and it ends at the old stone temple's door. Inside, walk along the lamps into the hall. She works in a room behind the empty throne, on its east side."
+     "Pilgrims ask me the way to the elders more often than the way to Nesh-Deeka, but I can tell you. She is the one who sets the runners going. They carry the elders' words out of the city. She works in the Xanmeer. Walk out to the road by our reed-mat banner and turn left, uphill, away from the South Gate. At the top of the bank the road forks by the Xanmeer's banner. Take the right-hand road. Where it turns sharp right for the square, a narrower street goes off sharp left. Take that street past the Stew Pot, which has a cook-pot and a tankard on a board over the street. Stay on it past a cave market and the sap seller's door, to its end at the old stone temple's door. Inside, walk along the lamps into the hall. She works in a room behind the empty throne, on its east side."
     ],
     "facts": []
    }
@@ -993,7 +993,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "He has never come to the Rest to eat. People tell me he drinks of an evening at the Boatmen's Lodge, with two hired blades beside him, a man and a woman. The lodge is inside a ship moored at the landing, below the Hist Square. From our banner, walk uphill to the fork by the Xanmeer's banner and take the right-hand road, the way the pilgrims go to the tree. At the bend where a narrower street goes off sharp left, turn sharp right with the road. Walk on until you pass between two leaf-and-urn banners into the square. The market stalls stand on its south side. Walk on past them toward the water, and you will find the lamp-lit walk to the pier. The boatmen's lodge banner stands at its foot."
+     "He has never come to the Rest to eat. People tell me he drinks of an evening at the Boatmen's Lodge. He has a hired man and a hired woman at his side there, both armed. The lodge is inside a ship moored at the landing, below the Hist Square. From our banner, walk uphill to the fork by the Xanmeer's banner. Take the right-hand road there, which is the way the pilgrims go to the tree. At the bend where a narrower street goes off sharp left, turn sharp right with the road. Walk on until you pass between two leaf-and-urn banners into the square. The market stalls stand on its south side. Go on past them towards the water. There you will find the walk to the pier, lit by lamps. The boatmen's lodge banner stands at its foot."
     ],
     "facts": []
    }
@@ -1032,7 +1032,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "Nesh-Deeka? Every runner in Helstrom comes to her for a load and pay. The runners carry the elders' word out to the towns, and her room is in the Xanmeer.",
+     "Nesh-Deeka? Every runner in Helstrom comes to her for a load and pay. Mostly the load is news from the elders, bound for some town. Her room is in the Xanmeer.",
      "Turn left out of the Pilgrims' Rest and walk on past the Xanmeer's banner. The road on the left there reaches the hall as well, but by the long way over the hills.",
      "Stay on the wide road through the dip to the corner, where it turns sharp right toward the great tree. Turn sharp left there onto the narrower street, and follow it past the Stew Pot and the Market Cave Square to the great door.",
      "Meeja-Tsoi will tell you that you need a guide for it. You do not."
@@ -1048,9 +1048,9 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "He sleeps at the Boatmen's Lodge, and he pays more for it than a mat at the Pilgrims' Rest would cost him. That is his own business.",
+     "He sleeps at the Boatmen's Lodge. He pays more for it there than a mat at the Pilgrims' Rest would cost him. That is his own business.",
      "Turn left out of the Pilgrims' Rest and walk past the Xanmeer's banner, through the dip, to the corner. Turn sharp right with the wide road there, and follow it to the square of the great tree.",
-     "The walk to the pier leaves the square on its south-east side. The lodge is in the hold of the ship moored at its end, and he sits at the back."
+     "Once you are in the square, look along its south-east side for the walk down to the pier. Moored at the pier's end is a ship. Below her deck is the lodge. He takes a place at the back."
     ],
     "facts": []
    }
@@ -1063,7 +1063,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "Nesh-Deeka has charge of the city's runners, who bear the assembly's word out to the towns. Her door is in the Xanmeer, the very hall where I sit with the assembly each morning. She is in her room in the morning and again through the afternoon, but not at midday. Walk the row of lamps from the great door into the hall, and pass behind the empty throne on its raised floor. Hers is the eastern door there, and it bears the words Runners' Room. Be silent in the hall while a speaker stands on the mat. If you are elsewhere in the city, go to the Hist Square and leave it by the road on its northern side, which passes between a pair of banners. Where that road bends hard left, take the narrower street half to the left, and not the lane straight ahead. Our great stone door stands at the end of that street."
+     "Nesh-Deeka serves us by sending out the city's runners. When the assembly has spoken, it is they who bear its word to the towns. Her door is in the Xanmeer, the very hall where I sit with the assembly each morning. She is in her room in the morning and again through the afternoon, but not at midday. Walk the row of lamps from the great door into the hall. Pass behind the empty throne on its raised floor. Hers is the eastern door there, marked Runners' Room. Be silent in the hall while a speaker stands on the mat. If you are elsewhere in the city, go to the Hist Square. Leave it by the road on its northern side, between a pair of banners. Where that road bends hard left, the narrower street half to the left is yours, not the lane straight ahead. Our great stone door stands at the end of that street."
     ],
     "facts": []
    }
@@ -1076,7 +1076,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "That name has never been spoken before the assembly, and I learn most names in Helstrom at the speaker's mat. Sleeps-Last runs the Boatmen's Lodge, and travellers who come by the river sleep aboard his ship. Ask him. From our great door, go down to the wide road below and cross it. The narrower street beyond runs on south past Wujeel's door, the causeway's end, the cave square and the Stew Pot. Where it meets the main road, bear right along that road to the great tree. Beyond the tree's square a walk descends to the pier, and his ship lies moored at the pier's far end."
+     "That name has never been spoken before the assembly. I learn most names in Helstrom at the speaker's mat. Sleeps-Last runs the Boatmen's Lodge. Travellers who come by the river sleep aboard his ship. Ask him. From our great door, go down to the wide road below and cross it. The narrower street beyond runs on south past Wujeel's door, the causeway's end, the cave square and the Stew Pot. Where it meets the main road, bear right along that road to the great tree. Beyond the tree's square a walk descends to the pier. His ship lies moored at the pier's far end."
     ],
     "facts": []
    }
@@ -1089,7 +1089,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "I make blades and fittings for the levy and the raft crews, and the runners have never needed my forge. I know Nesh-Deeka by sight, and that she is in charge of the city's runners, who carry the elders' word out to the towns.",
+     "I make blades and fittings for the levy and the raft crews. The runners have never needed my forge. Nesh-Deeka I would know by her face. I also know her work. She gives the runners the elders' messages and sends them off to the towns.",
      "She works up in the Xanmeer. Follow the walk from my door past the great tree to the square, and leave the square by the wide road between the two banners on its north side.",
      "You pass the Tree-Minders' Hall on your left. At the bend beyond it, the road swings hard left toward the South Gate and a lane carries on straight. Take the narrower street that goes off half-left between them.",
      "On it you pass the Stew Pot and the Market Cave Square, then the causeway road joining from the right, then Wujeel's door with the sap-seller's disc. Beyond that the street rises and dips a second time before its last rise to the Xanmeer's great door."
@@ -1107,7 +1107,7 @@
     "lines": [
      "I eat at the Boatmen's Lodge every evening, by the hearth, where Sleeps-Last saves me a seat. Keel-Raa sits apart there, with a man and a woman he pays to carry blades.",
      "The landing is a short walk from my forge. Follow the walk from my door south with the great tree on your right, until you reach the walk down to the pier, and turn left onto it.",
-     "The lodge is aboard the ship at the pier's end, and its door on the dock has a lodging disc beside it."
+     "The lodge is aboard the ship at the pier's end. Look for the lodging disc beside its door on the dock."
     ],
     "facts": []
    }
@@ -1133,7 +1133,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Pilgrims do not ask me about Keel-Raa. I know only that he is a guest at the Boatmen's Lodge. From the Offering House, go down to the Xanmeer's banner and take the Hist Road to the left. Past the dip, the road bends sharp right, and a narrower street leaves it on the left. Go round the bend with the road and on to the Hist Square. A walk goes down from the square's south-east side toward the water; a boatmen's lodge banner stands at the bottom. The lodge is the ship by the pier."
+     "Pilgrims do not ask me about Keel-Raa. I know only that he is a guest at the Boatmen's Lodge. From the Offering House, go down to the Xanmeer's banner and take the Hist Road to the left. Past the dip, the road bends sharp right. A narrower street leaves it there on the left. Go round the bend with the road and on to the Hist Square. Leave the square at its south-east side, by the walk that slopes down toward the water. You will know the bottom of it by a boatmen's lodge banner. The lodge is the ship beside the pier."
     ],
     "facts": []
    }
@@ -1146,7 +1146,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "Nesh-Deeka sends out the runners, who take word from the elders to the towns. Her room is in the Xanmeer, and she leaves it at six in the evening. From the Watch, walk the causeway street west under its lamps, past the raftwrights' yard. At its end it meets a narrower street, a short walk above a square before a cave's mouth. Turn sharp right there. Follow that street past the sap seller's door to its end at the Xanmeer's great door. Inside, cross the hall to the door behind the empty throne."
+     "Nesh-Deeka is over the city's runners. Any message that the elders send to the towns passes through her hands first. Her room is in the Xanmeer. Get there before six in the evening, when she leaves it. From the Watch, walk the causeway street west under its lamps, past the raftwrights' yard. At its end it meets a narrower street, a short walk above a square before a cave's mouth. Turn sharp right there. Follow that street past the sap seller's door to its end at the Xanmeer's great door. Inside, cross the hall to the door behind the empty throne."
     ],
     "facts": []
    }
@@ -1198,7 +1198,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "The city's runners are under Nesh-Deeka. They are the ones whom the elders send out to the towns with their word. I lay the city's plank walks, so I know the way, though I have never spoken with her. She works in the Xanmeer, high on the northern edge of Helstrom. The road out of the Hist Square leaves its north side, between two banners. Walk it to the bend where it swings hard left toward the South Gate. A lane goes straight on there, and a narrower street goes off half left. Take the street. It passes under the Stew Pot's board, which shows a cook-pot and a tankard, and beside the square before the Market Cave. A little beyond, the causeway from the east comes in on your right. The street then drops to the water by Wujeel's door. It rises, sinks once more toward the water, and climbs the last stretch to the Xanmeer's door."
+     "Nesh-Deeka is head of the city's runners, the people whom the elders trust to carry their messages to the towns. I learnt the way while laying the city's plank walks, though I have never spoken with her. She works in the Xanmeer, high on the northern edge of Helstrom. The road out of the Hist Square leaves its north side, between two banners. Walk it to the bend where it swings hard left towards the South Gate. A lane goes straight on there. Take the narrower street that goes off half left. It passes under the Stew Pot's board, which shows a cook-pot and a tankard. Then it runs beside the square before the Market Cave. A little beyond, the causeway from the east comes in on your right. The street then drops to the water by Wujeel's door. It rises and sinks once more towards the water. Then it climbs the last stretch to the Xanmeer's door."
     ],
     "facts": []
    }
@@ -1211,7 +1211,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "I know his name, and I am told he drinks at the Boatmen's Lodge, but I have not met him. The lodge is close. Cross the Hist Square to the market stalls on its south side. The plank walk to the water starts beside them. At its foot stands the boatmen's lodge banner. Walk out along the pier to the ship moored at its end. A woven disc for lodging hangs beside the lodge's door on the dock, and the lodge is in the ship's hold."
+     "I know his name, but I have not met him. I am told he drinks at the Boatmen's Lodge. The lodge is close. Cross the Hist Square to the market stalls on its south side. The plank walk to the water starts beside them. At its foot stands the boatmen's lodge banner. Walk out along the pier to the ship moored at its end. A woven disc for lodging hangs beside the lodge's door on the dock. The lodge itself is in the ship's hold."
     ],
     "facts": []
    }
@@ -1224,7 +1224,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "I am out with the trodh from morning, and I do not know the people of the Xanmeer.",
+     "I am out with the trodh from morning. I do not know the people of the Xanmeer.",
      "Raxeela-Hut guards the hall there. She would know where to find Nesh-Deeka.",
      "To reach the Xanmeer from our door, follow the lane past the houses until it meets the main road, and turn hard left onto it. The road climbs over high ground and comes down again.",
      "Where a narrower street crosses it below the hall, turn left and climb to the great stone door."
@@ -1240,10 +1240,10 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "I have not heard of him. I am at the river bend with my nets all day, and the fishers talk of nothing but the fish.",
+     "I have not heard of him. I am at the river bend with my nets all day. The fishers there talk of nothing but the fish.",
      "If he is a boatman, someone at the Boatmen's Lodge will know him. It is in the ship at the city landing, on the other side of Helstrom.",
      "Follow the lane from our door to the main road and turn right. The road goes over a hill, down past the Net Loft and over another hill to the Xanmeer's banner, where it meets the road up from the South Gate. Turn left there.",
-     "At the corner after the dip, turn sharp right with the road and follow it to the great tree. A walk leaves the tree's square on its south-east side for the pier, and the ship is at its end."
+     "At the corner after the dip, the road swings sharp right. Swing with it. Stay on it until the great tree is in front of you. On the south-east of the tree's square you will find a walk down to the pier, with the ship at its end."
     ],
     "facts": []
    }
@@ -1269,7 +1269,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "I have not met him, and I have no time to. He drinks at the Boatmen's Lodge, a ship at the pier. Go south along the street. It rises to where the causeway comes in on your left, then drops to the cave square. Go on past it, under the Stew Pot's board, to the main road. Bear right for the great tree. The pier lies past the tree, below its square."
+     "I have not met him, nor have I time to. The Boatmen's Lodge, a ship at the pier, is where he drinks. Go south along the street. It rises to where the causeway comes in on your left, then drops to the cave square. Go on past it, under the Stew Pot's board, to the main road. Bear right for the great tree. The pier lies past the tree, below its square."
     ],
     "facts": []
    }
@@ -1295,7 +1295,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "I hear that Keel-Raa drinks at the Boatmen's Lodge, with a man and a woman whom he pays to guard him. My house is inside the South Gate, so I walk most of the way each evening. Take Mud Lane out to the main road and turn right. Stay on it until the Xanmeer's banner stands beside the road, near the gate. Turn sharply back to the left there, onto the road for the great tree. At the bend beyond, narrower ways go off to the left, and the road turns sharp right; turn with it, and walk on into the Hist Square. From the square's south-east side a walk goes down to the pier; the ship at its end is the lodge."
+     "Word is that Keel-Raa drinks at the Boatmen's Lodge. He pays two guards, a man and a woman, to watch over him there. My house is inside the South Gate, so I walk most of the way each evening. Take Mud Lane out to the main road and turn right. Stay on it until the Xanmeer's banner stands beside the road, near the gate. Turn sharply back to the left there, onto the road for the great tree. At the bend beyond, narrower ways go off to the left. The road itself turns sharp right; turn with it and walk on into the Hist Square. I go down to the pier by the walk on the square's south-east side. The ship at the end of the pier is the lodge."
     ],
     "facts": []
    }
@@ -1308,7 +1308,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "Nesh-Deeka? That name has not come into the Net Loft. The fishers bring us torn nets and river talk, and little of what goes on in the Xanmeer. Ask Hixee-Ra. She is one of the city's elders, and she gives newcomers their directions. She sits on her bench in the Xanmeer's hall from nine in the morning until two in the afternoon. The Xanmeer is the old stone hall at the far north end of the road outside our door. Turn left onto the road, so that Mud Lane is behind you, and walk it north, up and down over two small hills. Near the end, take the short street that climbs to the left, to the hall's great door."
+     "Nesh-Deeka? That name has not come into the Net Loft. The fishers bring us torn nets and river talk, and little of what goes on in the Xanmeer. Ask Hixee-Ra. She is one of the city's elders. She gives newcomers their directions. You will find her on her bench in the Xanmeer's hall between nine in the morning and two in the afternoon. The Xanmeer is the old stone hall at the far north end of the road outside our door. Turn left onto the road, so that Mud Lane is behind you. Walk it north, up and down over two small hills. Near the end, take the short street that climbs to the left, to the hall's great door."
     ],
     "facts": []
    }
@@ -1321,7 +1321,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Keel-Raa? I poled rafts on the Panther River for most of my life, and nobody spoke that name over a raft of mine. If he is one of the boat people, ask Poles-Upriver. She is the raft-master at the city landing, and boats are her whole work. Go right out of the Net Loft and take the road south, as far as the banner of the Xanmeer, by the gate. From there, walk the Hist Road to the left, round its sharp right-hand bend, as far as the square with the great tree. A walk goes down to the water from the square's south-east side, and she works by the rafts there."
+     "Keel-Raa? I poled rafts on the Panther River for most of my life. Nobody spoke that name over a raft of mine. If he is one of the boat people, ask Poles-Upriver. She is the raft-master at the city landing. Boats are her whole work. Go right out of the Net Loft and take the road south, as far as the banner of the Xanmeer, by the gate. From there, the Hist Road goes off to the left. Walk it. Where it turns hard right, turn with it, as you would with a bend in the river. Go on as far as the square with the great tree. Then look for the walk that leaves the square at its south-east corner for the water. She works among the rafts at the bottom of it."
     ],
     "facts": []
    }
@@ -1334,7 +1334,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "Oh, Nesh-Deeka! She is in charge of the city's runners, the folk who carry news of the elders' decisions to the towns. I groom both elders, and their talk is full of her runners coming and going. By day you will find her in the Xanmeer, in a room of her own. From my hut, follow the lane to the main road and turn left. You pass the mouth of Mud Lane on your left, and then the road goes over two hills, all the way north. When the old stone hall rises over the road on your left, take the path up to it. My two elders sit inside."
+     "Oh, Nesh-Deeka! She sends out the city's runners. Whatever my elders decide, her runners hurry off to tell the towns. I groom both elders. Their talk is full of her runners coming and going. By day you will find her in the Xanmeer, in a room of her own. From my hut, follow the lane to the main road and turn left. You pass the mouth of Mud Lane on your left. Then the road goes over two hills, all the way north. When the old stone hall rises over the road on your left, take the path up to it. My two elders sit inside."
     ],
     "facts": []
    }
@@ -1347,7 +1347,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Keel-Raa? The elders' talk does not reach the boatmen. I only know he drinks at the Boatmen's Lodge, and that two hired blades sit with him. The lodge is a long way from my hut, at the south-east edge of the city, below the Hist Square. Where my lane meets the main road, go right and follow the road to the Xanmeer's banner, just short of the South Gate. There a road turns off sharply to your left; it runs to the great tree. Once you stand under the tree, ask anyone on the square for the pier."
+     "Keel-Raa? The elders' talk does not reach the boatmen. I only know that he drinks at the Boatmen's Lodge with two blades he has hired. The lodge is a long way from my hut, at the south-east edge of the city, below the Hist Square. Where my lane meets the main road, go right and follow the road to the Xanmeer's banner, just short of the South Gate. There a road turns off sharply to your left; it runs to the great tree. Once you stand under the tree, ask anyone on the square for the pier."
     ],
     "facts": []
    }
@@ -1360,7 +1360,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "I read the watch's notice to every newcomer, and I send each of them to the Xanmeer, because the assembly of elders sits there. Nesh-Deeka works in the same hall by day. She directs the city's runners, whose work is to carry the elders' word to the towns. From the Causeway Watch, walk the causeway street west, under its line of lamps. You pass the raftwrights' hulls on their racks and the trappers' hides drying. The causeway ends where it meets a narrower street running north and south. The cave square, where the general trader's disc hangs at the Market Cave's mouth, is a short way down to the left. Turn sharp right instead. The street dips to the water by Wujeel's door. Beyond it the street goes over one more low rise and dip before it climbs to the Xanmeer's great stone door. Inside, walk the row of lamps into the hall. Her door is the east one, behind the empty throne."
+     "I read the watch's notice to every newcomer. Then I send each of them to the Xanmeer, because the assembly of elders sits there. Nesh-Deeka works in the same hall by day. She sends out the city's runners with the elders' rulings for the towns. From the Causeway Watch, walk the causeway street west, under its line of lamps. You pass the raftwrights' hulls on their racks and the trappers' hides drying. The causeway ends where it meets a narrower street running north and south. The cave square, where the general trader's disc hangs at the Market Cave's mouth, is a short way down to the left. Turn sharp right instead. The street dips to the water by Wujeel's door. Beyond it the street goes over one more low rise and dip before it climbs to the Xanmeer's great stone door. Inside, walk the row of lamps into the hall. Her door is the east one, behind the empty throne."
     ],
     "facts": []
    }
@@ -1373,7 +1373,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "If Keel-Raa has wronged you, take the matter to the Levy's Post, under the levy's claw banner north of the Hist Square. Do not settle it yourself. Two hired blades sit with him in the lodge, and they will stand with him. The Boatmen's Lodge is below deck in a ship moored where the pier ends. From the Causeway Watch, walk the causeway west to its end and bear left, a little downhill, past the cave square and under the Stew Pot's board. Where the street meets the main road, bear right along it into the Hist Square. The pier is reached by a walk from the square's south-east side."
+     "If Keel-Raa has wronged you, take the matter to the Levy's Post, under the levy's claw banner north of the Hist Square. Do not settle it yourself. He has two hired blades in the lodge with him, who will take his side. The Boatmen's Lodge is below deck in a ship moored where the pier ends. From the Causeway Watch, walk the causeway west to its end and bear left, a little downhill, past the cave square and under the Stew Pot's board. Where the street meets the main road, bear right along it into the Hist Square. Cross to the square's south-east side and take the walk down to the pier."
     ],
     "facts": []
    }
@@ -1451,7 +1451,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "The Boatmen's Lodge. Keel-Raa drinks there. It is in the ship moored where the pier ends. A lodging disc hangs by its door on the dock. Go aboard and down into the hold. He has two hired blades with him. Mind them."
+     "The Boatmen's Lodge. Keel-Raa drinks there. It is in the ship moored where the pier ends. A lodging disc hangs by its door on the dock. Go aboard and down into the hold. Two hired blades go with him. Stay clear of them."
     ],
     "facts": []
    }
@@ -1464,7 +1464,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "The runners, who travel with the elders' word to the river towns, are Nesh-Deeka's to send, and the rafts are mine. So I know her only by sight. She works in the Xanmeer, at the far end of the city from my rafts. Walk the lamp-lit walk from the pier into the Hist Square, and go out of it between the two leaf-and-urn banners. Follow the road beyond them to a bend where it turns hard left and dips toward the South Gate. Do not go straight on into the lane there. Your way is the narrower street that goes off half-left. It rises and falls past the Stew Pot, under its board of a cook-pot and a tankard, and past a cave market, and it ends at the Xanmeer's great door."
+     "Nesh-Deeka sends the runners to the river towns with the elders' word. The rafts are mine to send. Our work does not cross, so I know her face and no more. She works in the Xanmeer, at the far end of the city from my rafts. Take the walk with the lamps up from the pier into the Hist Square. Go out of it between the two leaf-and-urn banners. Follow the road beyond them to a bend where it turns hard left and dips towards the South Gate. Do not go straight on into the lane there. Your way is the narrower street that goes off half-left. It rises and falls past the Stew Pot, under its board of a cook-pot and a tankard, and past a cave market. It ends at the Xanmeer's great door."
     ],
     "facts": []
    }
@@ -1477,7 +1477,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Keel-Raa drinks in the Boatmen's Lodge, which is below deck on the ship where the pier stops. Walk out along the pier to the lodge's door on the dock, by the lodging disc, and go down into the hold. He sits at the back with a man and a woman whom he pays to stand by him. If you have a quarrel with him, bring it to Sleeps-Last, who runs the lodge, or to me. The two of us settle the boatmen's quarrels between us."
+     "Keel-Raa drinks in the Boatmen's Lodge, which is below deck on the ship where the pier stops. Walk out along the pier to the lodge's door on the dock, by the lodging disc. Go down into the hold. He sits at the back. The man and the woman beside him are paid to stand by him. If you have a quarrel with him, bring it to Sleeps-Last, who runs the lodge, or to me. The two of us settle the boatmen's quarrels between us."
     ],
     "facts": []
    }
@@ -1503,7 +1503,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Keel-Raa is a guest of mine, and he drinks in my lodge. He poles a raft, but the boatmen say that his hands are light. He sits at the far end of the hold with his two hired blades, one a man and one a woman. Come in by the door on the dock, at the end of the pier, and look to the far end. If there is trouble with him, it will be trouble with all three, and I would rather it happened off my ship."
+     "Keel-Raa is a guest of mine. He drinks in my lodge. He poles a raft, but the boatmen say that his hands are light. At the far end of the hold he sits between a man and a woman whom he pays to carry blades for him. Come in by the door on the dock, at the end of the pier. Then look to the far end. If there is trouble with him, it will be trouble with all three. I would rather it happened off my ship."
     ],
     "facts": []
    }
@@ -1516,10 +1516,10 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "Nesh-Deeka? Her runners pass the stalls all day, and the traders at the stalls tell me who carried what. A woman who lets a room hears everything.",
-     "The runners carry the elders' word out to the towns, and she pays them from her room in the Xanmeer.",
+     "Nesh-Deeka? Her runners pass the stalls all day. The traders there tell me who carried what. A woman with a room to rent hears everything.",
+     "She pays them from her room in the Xanmeer. Then out they trot to the towns, with the elders' news.",
      "Go out through the cave's mouth and leave the square by the street on the side away from the Stew Pot. Soon the causeway road joins it from the right. Go on past it, down past Wujeel's door with the sap-seller's disc. The street rises, dips once more and rises again.",
-     "Cross the wide road below the hall, and the street ends at the Xanmeer's door.",
+     "Then you come to the wide road below the hall. Cross over it. Walk the last bit of street on the far side, up to the Xanmeer's door.",
      "Inside, go along the row of lamps into the hall and round the empty throne. Her door is behind it on the east side, with Runners' Room on it."
     ],
     "facts": []
@@ -1536,7 +1536,7 @@
      "Keel-Raa? The traders at the stalls say he never drinks without two hired blades, a man and a woman.",
      "I would not want any of the three for a lodger.",
      "He drinks at the Boatmen's Lodge. Go out through the cave's mouth and take the street out of the square past the Stew Pot. Stay on it until it meets the wide road.",
-     "Bear right there and follow the wide road to the great tree. On the south-east side of its square, a walk goes down to the pier, and the lodge is in the ship at its end."
+     "Bear right there and follow the wide road to the great tree. The pier is at the bottom of the walk on the south-east side of the tree's square. The lodge is aboard the ship at the end of it."
     ],
     "facts": []
    }
@@ -1549,7 +1549,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "The runners have never brought a load to the Hide House, so I know Nesh-Deeka only as the one in charge of them. Runners carry word from the elders out to the towns, and she has a room in the Xanmeer to send them from. The Xanmeer is the old stone temple in the city's north. Walk the lane from our door to its end on the wide road, and turn left. The road passes the gully lane on your left, then goes over two small hills. The temple stands above its last stretch, on your left. Its door has a clawed hide banner over it, and a tanner sees a hide like that before anything else. Inside, follow the lamps across the hall. Her door is in the wall behind the throne."
+     "No runner has ever brought a load to the Hide House. To me Nesh-Deeka is only the runners' overseer. From her room in the Xanmeer she sends them off to the towns, each with something the elders want said there. The Xanmeer is the old stone temple in the city's north. Walk the lane from our door to its end on the wide road. Turn left. The road passes the gully lane on your left, then goes over two small hills. The temple stands above its last stretch, on your left. Its door has a clawed hide banner over it. A tanner sees a hide like that before anything else. Inside, follow the lamps across the hall. Her door is in the wall behind the throne."
     ],
     "facts": []
    }
@@ -1562,7 +1562,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Keel-Raa? My partner Meshu-Ka, the smith, drinks at the Boatmen's Lodge most nights, and he would know that face better than I do. By day you will find Meshu-Ka at the Market Smithy, on the east side of the Hist Square. The lodge itself is inside the ship moored below the square. From the Hide House, take the lane to the wide road and turn right. When you reach the Xanmeer's banner, before the road drops to the South Gate, turn left there onto the Hist Road. Follow it round a sharp right bend, and it ends in the square. Ask Meshu-Ka there, or take the walk to the landing from the corner past the market stalls."
+     "Keel-Raa? My partner Meshu-Ka, the smith, drinks at the Boatmen's Lodge most nights. He would know that face better than I do. By day you will find Meshu-Ka at the Market Smithy, on the east side of the Hist Square. The lodge itself is inside the ship moored below the square. From the Hide House, take the lane to the wide road and turn right. When you reach the Xanmeer's banner, before the road drops to the South Gate, turn left onto the Hist Road. Follow it round a sharp right bend to its end in the square. Ask Meshu-Ka there, or take the walk to the landing from the corner past the market stalls."
     ],
     "facts": []
    }
@@ -1575,7 +1575,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "I fish, and the runners do not come down to the water. I know Nesh-Deeka only as the one in charge of them; they go out to the towns with the elders' word. Her room is in the Xanmeer. From our boat house, step out onto the street beside it and turn right. The street rises from the water, comes down again close to it, and then climbs to the Xanmeer's great door."
+     "I fish. The runners never come down to the water. Nesh-Deeka is only a name to me. I hear the runners are hers to order about. They take the elders' news to the towns. Her room is in the Xanmeer. From our boat house, step out onto the street beside it and turn right. The street rises from the water and comes down again close to it. Then it climbs to the Xanmeer's great door."
     ],
     "facts": []
    }
@@ -1588,7 +1588,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Keel-Raa drinks at the Boatmen's Lodge, and he pays a man and a woman to sit with him. The lodge is at the other end of the city from our boat house, by the water below the Hist Square. Step out onto the street and turn left. It rises to where the causeway comes in on your left, then dips to the square before the cave mouth. Go on under the Stew Pot's board to the main road. Bear right there, and follow the road into the Hist Square. A walk goes down from its south-east side to the pier, and the lodge is in the ship moored at the far end."
+     "Keel-Raa drinks at the Boatmen's Lodge. A man and a woman sit with him there for his money. The lodge is at the other end of the city from our boat house, by the water below the Hist Square. Step out onto the street and turn left. It rises to where the causeway comes in on your left, then dips to the square before the cave mouth. Go on under the Stew Pot's board to the main road. Bear right there and follow the road into the Hist Square. On its south-east side there is a walk down to the pier. The ship moored at the pier's far end is the lodge."
     ],
     "facts": []
    }
@@ -1617,10 +1617,10 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Keel-Raa is a boatman who drinks at the Boatmen's Lodge. People who know him call him a thief, and I believe them.",
-     "It is a long walk from here, at the city landing by the great tree. Take the walk east to the lane, and the lane to the main road, then turn right.",
+     "Keel-Raa works the boats. He does his drinking at the Boatmen's Lodge. The word among people who have dealt with him is that he steals. I see no reason to doubt them.",
+     "It is a long walk from here, at the city landing by the great tree. Take the walk east to the lane. Follow the lane to the main road, then turn right.",
      "You cross one hill and come down past the Net Loft, then climb a second, lower hill and drop to the Xanmeer's banner. Turn left there with the road from the South Gate, and sharp right at the corner beyond.",
-     "That road ends in the square of the great tree. From the square's south-east side a walk goes down to the pier, and the lodge is in the hold of the ship at its end. He sits at the far end with his hired man and his hired woman close by."
+     "That road ends in the square of the great tree. Take the walk down to the pier from the south-east of that square. The ship at the pier's end has the lodge in her hold. He sits at the far end, with his hired man and his hired woman close by him."
     ],
     "facts": []
    }
@@ -1633,7 +1633,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "Nesh-Deeka is in charge of the runners, who carry the elders' word to the towns. I walk the streets, and I do not walk strangers to anyone's door.",
+     "Nesh-Deeka bosses the runners. They run the elders' business out to the towns. I walk the streets; I am no guide to anyone's door.",
      "She works in the Xanmeer. Down the lane to the main road, then hard left. Over the hill, then left up the street that crosses below the hall.",
      "Go by day, and move along."
     ],
@@ -1648,7 +1648,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Keel-Raa is a thief, and the night watch has its eye on him. He drinks at the Boatmen's Lodge, and two hired blades sit with him.",
+     "We of the night watch know Keel-Raa for a thief. We have been watching him. You will find him drinking at the Boatmen's Lodge. He pays two swords to sit at his table with him.",
      "Down the lane, right on the main road, over two hills, and left at the Xanmeer's banner. Sharp right at the corner, on to the great tree. The pier is off the square's south-east side.",
      "If you buy anything from him, I will remember your face."
     ],
@@ -1663,7 +1663,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "I see the runners come and go about the city, but I have never had words with Nesh-Deeka. She is in charge of them, and they carry what the elders decide out to the towns. She works in the Xanmeer. From the South Gate, walk the road north into the city. At the Xanmeer's banner the road forks; take the right-hand arm. It dips and rises again to a bend, where it turns sharp right for the Hist Square. Two ways go off to the left there. Take the sharper one, a narrower street that doubles back. Follow it past the Stew Pot and the cave square to its end at the Xanmeer."
+     "I see the runners come and go about the city, but I have never had words with Nesh-Deeka. She commands them. Each of them goes out with some decision of the elders for a town. She works in the Xanmeer. From the South Gate, walk the road north into the city. At the Xanmeer's banner the road forks; take the right-hand arm. It dips and rises again to a bend, where it turns sharp right for the Hist Square. Two ways go off to the left there. Take the sharper one, a narrower street that doubles back. Follow it past the Stew Pot and the cave square to its end at the Xanmeer."
     ],
     "facts": []
    }
@@ -1676,7 +1676,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "What the levy knows of Keel-Raa is the levy's business. I will tell you where he drinks, and that is all. It is the Boatmen's Lodge, a ship moored at the end of the pier. From the South Gate, take the right-hand road at the Xanmeer's banner, and turn right with it at its bend. Follow it into the Hist Square. The pier lies down below that square, off its south-east side."
+     "What the levy knows of Keel-Raa is the levy's business. I will tell you where he drinks. That is all. It is the Boatmen's Lodge, a ship moored at the end of the pier. From the South Gate, take the right-hand road at the Xanmeer's banner. Turn right with it at its bend. Follow it into the Hist Square. The pier lies down below that square, off its south-east side."
     ],
     "facts": []
    }
@@ -1693,7 +1693,7 @@
      "I know Nesh-Deeka only as the one in charge of the city's runners, who carry the elders' word out to the towns. She works in the Runners' Room, inside the Xanmeer.",
      "From the door of our hall, turn left along the wide road, away from the great tree. At the bend, the road turns hard left toward the South Gate. Take the street half-left, not the lane straight ahead.",
      "Walk it past the Stew Pot, the Market Cave Square and Wujeel's door, then across the main road below the hall to the Xanmeer's door.",
-     "My sibling Meeja-Tsoi sells offerings in the passage of lamps there in the mornings, and she can tell you which door is the Runners' Room."
+     "My sibling Meeja-Tsoi sells offerings in the passage of lamps there in the mornings. She can tell you which door is the Runners' Room."
     ],
     "facts": []
    }
@@ -1722,10 +1722,10 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "Nesh-Deeka is in charge of the city's runners, who carry the elders' word out to the towns. By day she is up at the Xanmeer, the old stone hall at the north end of the city.",
+     "Nesh-Deeka gives the city's runners their orders. If the elders want a town told something, she picks the runner to tell it. By day she is up at the Xanmeer, the old stone hall at the north end of the city.",
      "From the Net Loft's door, walk out to the main road and turn left. It runs north up the west side of the city, over two small hills with a dip to the water's level between them.",
      "Beyond the second hill, a narrower street crosses the road below the hall. Turn left there and go up the last stretch to the great stone door.",
-     "Go in the morning or the afternoon. In the middle of the day she goes out, and you would find her room empty."
+     "Go in the morning or the afternoon. In the middle of the day she goes out. You would find her room empty then."
     ],
     "facts": []
    }
@@ -1738,9 +1738,9 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Fishers bring me their torn nets, and they talk while I mend them. Not one of them has a kind word for Keel-Raa.",
+     "Fishers bring me their torn nets. They talk while I mend them. Not one of them has a kind word for Keel-Raa.",
      "He drinks at the Boatmen's Lodge, at the city landing. From the Net Loft's door, walk out to the main road and turn right. It climbs over a hill and comes down to the Xanmeer's banner, where it meets the road up from the South Gate.",
-     "Turn left there. The road dips and rises to a corner, and there you turn sharp right with it to the square of the great tree.",
+     "Turn left there. The road dips and rises to a corner. There you turn sharp right with it to the square of the great tree.",
      "From the square's south-east side, a walk goes down to the pier. Sleeps-Last runs the lodge in the hold of the ship moored at its end."
     ],
     "facts": []
@@ -1754,7 +1754,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "Nesh-Deeka? I see her every day. My mat is by the north door of the Xanmeer's hall, and her room opens off the same hall. Her runners are the ones who go out with the elders' word to the towns. Her room is the Runners' Room, through the door behind the empty throne, on the east side of the hall. The name is on the door. Coming in by the great door, you pass along the lamps into the hall and go round the throne to reach it. She is there from nine in the morning until six in the evening. The Xanmeer is at the far end of the street with the Stew Pot. My mother's cave is on that street, if you want to buy anything on the way."
+     "Nesh-Deeka? I see her every day. My mat is by the north door of the Xanmeer's hall. Her room opens off the same hall. Her runners are the ones who go out with the elders' word to the towns. Her room is the Runners' Room, through the door behind the empty throne, on the east side of the hall. The name is on the door. Coming in by the great door, you pass along the lamps into the hall and go round the throne to reach it. She is there from nine in the morning until six in the evening. The Xanmeer is at the far end of the street with the Stew Pot. My mother's cave is on that street, if you want to buy anything on the way."
     ],
     "facts": []
    }
@@ -1767,7 +1767,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "I have not met him. I ride the rootworm, and it sets me down at the root landing under the city tree, so I know the square better than the river. From the Xanmeer's door, walk the street down to the wide road below the hall and cross it. The street goes on past the sap seller's door, the end of the causeway, a cave market and the Stew Pot. At its foot, the wide road goes two ways. Take the half-right way to the square, and leave the sharp right to those going to the gate. The tree stands on the square's north-east side, and the totem of the root landing is a little way from it, near the banners. Cross away from the tree to the square's south-east corner and its lamp post. The walk to the landing starts there. Where the walk ends, a pier stretches over the water to a moored ship. Its door is on the dock beside the lodging disc, and Sleeps-Last runs the lodge inside."
+     "I have not met him. I ride the rootworm. It sets me down at the root landing under the city tree, so I know the square better than the river. From the Xanmeer's door, walk the street down to the wide road below the hall and cross it. The street goes on past the sap seller's door, the end of the causeway, a cave market and the Stew Pot. At its foot, the wide road goes two ways. Take the half-right way to the square. Leave the sharp right to those going to the gate. The tree stands on the square's north-east side. The totem of the root landing is a little way from it, near the banners. Cross away from the tree to the square's south-east corner and its lamp post. The walk to the landing starts there. Where the walk ends, a pier stretches over the water to a moored ship. Its door is on the dock beside the lodging disc. Sleeps-Last runs the lodge inside."
     ],
     "facts": []
    }
@@ -1780,7 +1780,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "Nesh-Deeka has charge of the city's runners. They carry what the elders say to the villages. She sends them out with their loads and pays them in the Runners' Room. From the Levy's Post, take the path south to the Hist Road, just short of the square. Turn right, away from the square. At the next bend the road swerves left toward a banner of the Xanmeer, and a lane goes straight on. Take neither. Take the narrower street between them, half to your left. Follow it past the Stew Pot, the Market Cave's square and Wujeel's door, the sap seller's, to its end at the great door. Inside, the row of lamps is called the Lamp Walk. Follow it into the hall. The Runners' Room is the east door behind the empty throne."
+     "Nesh-Deeka has charge of the city's runners. They carry what the elders say to the villages. She sends them out with their loads and pays them in the Runners' Room. From the Levy's Post, take the path south to the Hist Road, just short of the square. Turn right, away from the square. At the next bend the road swerves left toward a banner of the Xanmeer. A lane goes straight on there. Take neither. Take the narrower street between them, half to your left. Follow it past the Stew Pot, the Market Cave's square and Wujeel's door, the sap seller's, to its end at the great door. Inside, the row of lamps is called the Lamp Walk. Follow it into the hall. The Runners' Room is the east door behind the empty throne."
     ],
     "facts": []
    }
@@ -1793,7 +1793,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Keel-Raa works the boats, and we of the levy count him among the city's thieves. He drinks in the Boatmen's Lodge, the ship at the pier's end. From the Levy's Post, take the path south to the road and turn left into the Hist Square. Cross the square on its south side, by the market stalls, to the corner nearest the water. The walk from that corner ends at the pier. He sits at the far end of the hold. Know that he does not sit there alone."
+     "Keel-Raa works the boats. We of the levy count him among the city's thieves. He drinks in the Boatmen's Lodge, the ship at the pier's end. From the Levy's Post, take the path south to the road and turn left into the Hist Square. Cross the square on its south side, by the market stalls, to the corner nearest the water. The walk from that corner ends at the pier. He sits at the far end of the hold. Know that he does not sit there alone."
     ],
     "facts": []
    }
@@ -1806,10 +1806,10 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "I stand at the Council House through the night, so I know the day people mostly by their names. I am told Nesh-Deeka is in charge of the city's runners, who carry the elders' word out to the towns.",
+     "I stand at the Council House through the night, so I know most of the day people only by their names. I am told that Nesh-Deeka gives the city's runners their orders. They go off by day with the elders' messages for the towns, while I sleep.",
      "Her Runners' Room is in the Xanmeer. From the Council House door, follow the walk west, south of the great tree, into the square. The wide road leaves the square on its north side, between two banners.",
-     "Follow it past the Tree-Minders' Hall to a bend, where three ways part. The road turns hard left for the South Gate, a lane goes straight on, and a narrower street goes off half-left. Take that street.",
-     "It rises and falls past the Stew Pot and the Market Cave Square, and it ends at the hall's great door. Inside, walk the row of lamps, cross the hall and go to the door behind the throne."
+     "Follow it past the Tree-Minders' Hall to a bend, where three ways part. The road turns hard left for the South Gate. A lane goes straight on. A narrower street goes off half-left. Take that street.",
+     "It rises and falls past the Stew Pot and the Market Cave Square. It ends at the hall's great door. Inside, walk the row of lamps, cross the hall and go to the door behind the throne."
     ],
     "facts": []
    }
@@ -1822,8 +1822,8 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Keel-Raa has a thief's name among the boatmen. I watch the strongroom door all night because of men like him.",
-     "He drinks at the Boatmen's Lodge, and that is close. Follow the walk from the Council House door into the square, and turn left down the walk to the pier.",
+     "Ask any boatman about Keel-Raa. They will tell you that he steals. It is because of men like him that I stand at the strongroom door all night.",
+     "He drinks at the Boatmen's Lodge. That is close by. Follow the walk from the Council House door into the square. Then turn left down the walk to the pier.",
      "The lodge is in the ship tied at the end of the pier."
     ],
     "facts": []
@@ -1837,7 +1837,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "Nesh-Deeka sends out the city's runners. They carry the elders' word, and nothing of mine. My jars come down from the trees on Tsoonu-Ba's back. From my door the Xanmeer is not far. Out of my door, turn sharp right, with the cave square off to your left, and follow the street on to its end. The clawed hide banner hangs over its great stone door. Go in along the lamps. She works in the room past the empty throne, through its east door. And if you need a salve, buy it here. My son's balm costs half as much and does half the good."
+     "Nesh-Deeka sends out the city's runners. They carry the elders' messages to the towns, never a jar of mine. My jars come down from the trees on the back of Tsoonu-Ba, the boy whom I pay to fetch them. From my door the Xanmeer is not far. Turn sharp right out of my door, with the cave square off to your left. Follow the street on to its end. A banner of clawed hide hangs over its great stone door. Go in along the lamps. She works in the room past the empty throne, through its east door. And if you need a salve, buy it here. My son's balm costs half as much and does half the good."
     ],
     "facts": []
    }
@@ -1850,7 +1850,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "I have sold him nothing. I expect the strangers at the Boatmen's Lodge buy their salve from my son at the Balm House, because he sells it at half my price. The lodge is the hold of a ship at the landing, at the other end of the street from my door. Walk past the end of the causeway, the Market Cave's square, the lane to my son's shop and the Stew Pot's fire. At the bottom you meet the wide road. Go on half-right along it. A sharper right turn goes off to the Xanmeer's banner, and that is not your way. That road ends in the Hist Square. Cross the square to the far side, where a walk goes down to the water past a lamp post. The lodge banner of the boatmen is at the bottom."
+     "I have sold him nothing. I expect the strangers at the Boatmen's Lodge buy their salve from my son at the Balm House, because he sells it at half my price. The lodge is the hold of a ship at the landing, at the other end of the street from my door. Walk past the end of the causeway, the Market Cave's square, the lane to my son's shop and the Stew Pot's fire. At the bottom you meet the wide road. Go on half-right along it. A sharper right turn goes off to the Xanmeer's banner. That is not your way. That road ends in the Hist Square. Cross the square to the far side, where a walk goes down to the water past a lamp post. The lodge banner of the boatmen is at the bottom."
     ],
     "facts": []
    }
@@ -1863,7 +1863,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "I build rafts, and the runners carry their loads on their backs, so Nesh-Deeka and I have had no dealings. The runners are in her charge; they take word from the elders out to the towns. Her place is the Xanmeer. From the Raftwrights' Tower, go out to the causeway street and turn left. It soon ends at a narrower street that runs north and south. Turn sharp right onto it and follow it to its end at the Xanmeer's door. If you pass the cave square and the Stew Pot's board, with its cook-pot and tankard, you have gone the wrong way."
+     "Nesh-Deeka and I have never had business together. I build rafts. Her runners need none, since they take their loads on their backs. The elders' rulings go out to the towns on those backs. Her place is the Xanmeer, the old stone hall. From the Raftwrights' Tower, go out to the causeway street and turn left. It soon ends at a narrower street that runs north and south. Turn sharp right onto it and follow it to its end at the Xanmeer's door. The cave square and the Stew Pot's board, the one showing a cook-pot and tankard, lie the other way. If you pass them, turn back."
     ],
     "facts": []
    }
@@ -1876,7 +1876,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "I know the name and not the man. People say he sits in the Boatmen's Lodge with two blades whom he pays. The lodge is on the far side of Helstrom from our yard, in a ship tied up below the Hist Square. Make for the great tree. Go out to the causeway street and turn left to its end. Bear left there. Follow that street south through the cave square and beneath the Stew Pot's sign until it meets the main road. Bear right, and the tree is ahead of you. The pier begins below the tree's square, beside the market stalls."
+     "I know the name and not the man. People say he pays two armed guards to sit with him in the Boatmen's Lodge. The lodge is on the far side of Helstrom from our yard, in a ship tied up below the Hist Square. Make for the great tree. Go out to the causeway street and turn left to its end. Bear left there. Follow that street south through the cave square and beneath the Stew Pot's sign until it meets the main road. Bear right onto it. The tree is then ahead of you. The pier begins below the tree's square, beside the market stalls."
     ],
     "facts": []
    }
@@ -1902,7 +1902,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "Keel-Raa is a tribeless stranger, and he has never bought a jar from me. I hear that he pays a man and a woman to sit by him with blades. His drinking is done in the Boatmen's Lodge, a ship moored at the landing. Take our lane to the street and turn right. Pass the Stew Pot and walk on until the street meets the wide road. Take the arm of it that bears half-right. The sharp right arm goes to the South Gate. Yours ends in the Hist Square. Cross toward the water, past the market stalls, and look for the lamp-lit walk that ends at the lodge's pier."
+     "Keel-Raa is a tribeless stranger. He has never bought a jar from me. I hear a man and a woman sit by him with blades. His coin is what puts them there. He does his drinking in the Boatmen's Lodge, which is a ship moored at the landing. Take our lane to the street and turn right. Pass the Stew Pot and walk on until the street meets the wide road. Take the arm of it that bears half-right. The sharp right arm goes to the South Gate. Yours ends in the Hist Square. Cross toward the water, past the market stalls. Look there for the lamp-lit walk that ends at the lodge's pier."
     ],
     "facts": []
    }
@@ -1915,7 +1915,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "Nesh-Deeka sends out the city's runners, who bring the elders' word to the towns. She does that work by day in the old stone hall of the Xanmeer, at the north end of the city. Our walk comes out on the main road at the mouth of Mud Lane. Turn right there, and stay on the road over both of its hills, past every lane that joins it. I walk it seldom, but I am sure of its end. The hall's stone face stands over the road on the left, and a path climbs to the great door. Inside, cross the hall to the empty throne. Her door is the one behind it, on the east side."
+     "The runners take their errands from Nesh-Deeka. If people in the towns learn what the elders decided, one of her runners told them. She does that work by day in the old stone hall of the Xanmeer, at the north end of the city. Our walk comes out on the main road at the mouth of Mud Lane. Turn right there. Stay on the road over both of its hills, past every lane that joins it. I walk it seldom, but I am sure of its end. The hall's stone face stands over the road on the left. A path climbs to the great door. Inside, cross the hall to the empty throne. Her door is the one behind it, on the east side."
     ],
     "facts": []
    }
@@ -1928,7 +1928,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "I have heard that Keel-Raa drinks in the Boatmen's Lodge, and that two people whom he pays sit with him there. The lodge is in a ship, on the far side of the city from the Singing House. The way I know goes by the South Gate. Take the main road to the left, as far as the Xanmeer's banner near the gate. The road for the great tree is the one that turns back sharply on your left at the banner. Follow it round its bend to the right, and on into the square under the tree. From that square's south-east side, walk down to the pier where the ship is moored."
+     "I have heard that Keel-Raa drinks in the Boatmen's Lodge. I have also heard that two people whom he pays sit with him there. The lodge is in a ship, on the far side of the city from the Singing House. The way I know goes by the South Gate. Take the main road to the left, as far as the Xanmeer's banner near the gate. The road for the great tree is the one that turns back sharply on your left at the banner. Follow it round its bend to the right, and on into the square under the tree. From that square's south-east side, walk down to the pier where the ship is moored."
     ],
     "facts": []
    }
@@ -1941,9 +1941,9 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "I caulk hulls at the landing, so I hardly see the people at the top of the city. Nesh-Deeka is in charge of the city's runners, who carry the elders' word out to the towns, and she works up at the Xanmeer.",
+     "I spend my days caulking hulls down at the landing. The people at the top of the city I hardly see. Nesh-Deeka is one of them. The runners are hers, the ones who go off to the towns whenever the elders have made up their minds about something. She works up at the Xanmeer.",
      "That is the old stone hall just north of our house. Take the walk from our door to the street and turn right.",
-     "You will cross the main road below the hall. Go straight over, and the street ends at the Xanmeer's door."
+     "You will cross the main road below the hall. Go straight over. The street ends at the Xanmeer's door."
     ],
     "facts": []
    }
@@ -1958,8 +1958,8 @@
     "lines": [
      "Keel-Raa never comes to look at the boats. Of an evening I see him go aboard the lodge ship with a man and a woman behind him, both with blades.",
      "The Boatmen's Lodge is that ship, moored at the city landing in the south-east of Helstrom, below the great tree.",
-     "From our door, turn left on the street and stay on it to its end at the wide road. On the way you go by Wujeel's door with its disc, the causeway road joining on your left, the cave square and the Stew Pot.",
-     "Bear right onto the wide road and follow it to the tree. The walk to the pier leaves the square's south-east side, and a lodging disc hangs beside the lodge's door on the dock."
+     "From our door, turn left on the street and stay on it to its end at the wide road. On the way you go by Wujeel's door, with the sap seller's round sign hanging over it. Then you pass the causeway road joining on your left, the cave square and the Stew Pot.",
+     "Bear right onto the wide road and stay on it until you stand under the tree. Look to the south-east corner of the square. Down from there runs the walk to the pier. On the dock, the round sign of a lodging house hangs beside the lodge's door."
     ],
     "facts": []
    }
@@ -1972,7 +1972,7 @@
     "variant": "main",
     "prompt": "Nesh-Deeka",
     "lines": [
-     "Nesh-Deeka runs the city's runners. When the elders send word to a town, one of her runners carries it. Her room is in the Xanmeer. From the Smokehouse, follow the walk north to the Pottery, where the lane through the gully begins. Walk the lane across the gully and out to the wide road, with the Singing House and its carved totem across from you. Turn left and follow the road north over two small hills, with the water close by between them. At the far end it runs below the old stone temple, and a path on your left climbs to the door. Once inside, cross the hall from the row of lamps. The Runners' Room is the door behind the throne."
+     "Nesh-Deeka runs the city's runners. When the elders send word to a town, one of her runners carries it. Her room is in the Xanmeer. From the Smokehouse, follow the walk north to the Pottery, where the lane through the gully begins. Walk the lane across the gully and out to the wide road, with the Singing House and its carved totem across from you. Turn left and follow the road north over two small hills, with the water close by between them. At the far end it runs below the old stone temple. A path on your left climbs to the door. Once inside, cross the hall from the row of lamps. The Runners' Room is the door behind the throne."
     ],
     "facts": []
    }
@@ -1985,7 +1985,7 @@
     "variant": "main",
     "prompt": "Keel-Raa",
     "lines": [
-     "By what our customers say, Keel-Raa is a thief as well as a boatman. He drinks at the Boatmen's Lodge, at the far side of the city from the Smokehouse, below the Hist Square. Take the walk to the Pottery and the gully lane out to the wide road, then go right. Stay on the road over a rise until the Xanmeer's banner, where it drops toward the South Gate, and take the road on the left there. Follow it round its sharp right bend, and it ends at the Hist Square. Anyone in the square can show you the walk down to the landing. The lodge is aboard the ship at the pier's end. If you cannot tell him from the other boatmen, ask Sleeps-Last, who runs the lodge."
+     "By what our customers say, Keel-Raa is a thief as well as a boatman. He drinks at the Boatmen's Lodge, at the far side of the city from the Smokehouse, below the Hist Square. Take the walk to the Pottery and the gully lane out to the wide road, then go right. Stay on the road over a rise as far as the Xanmeer's banner, where it drops toward the South Gate. Take the road on the left there. Follow it round its sharp right bend. It ends at the Hist Square. Anyone in the square can show you the walk down to the landing. The lodge is aboard the ship at the pier's end. If you cannot tell him from the other boatmen, ask Sleeps-Last, who runs the lodge."
     ],
     "facts": []
    }

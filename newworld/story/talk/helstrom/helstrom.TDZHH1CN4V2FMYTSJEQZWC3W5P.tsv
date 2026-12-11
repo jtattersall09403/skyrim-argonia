@@ -1,8 +1,8 @@
 talk.greet-stranger	I am on my way to market with the berries.
-talk.greet-stranger	The berries are picked. What do you need, stranger?
-talk.greet-friend	Have a lumberry. They are fresh this morning, and I have time for you.
+talk.greet-stranger	The berries are picked. I can spare a moment before the stalls open.
+talk.greet-friend	Have a lumberry. They are fresh this morning. Eat it while we talk.
 talk.greet-friend	Good, you came before I left for the stalls.
-talk.self	I am Zhasa-Lok, a lumberry gatherer. Oomee-Tal, my partner, bakes the berries into cakes.
+talk.self	Zhasa-Lok. Lumberries are what I gather. Oomee-Tal bakes them into cakes. We are partners.
 talk.self	Leeshaa, my parent, tends the stew pot. Our children run the cakes to the stall.
 talk.work	Other gatherers walk past the hollows under the big roots. I do not. Good lumberries grow there, in the shade.
 talk.work	I pick before light and sell at the market as soon as the stalls open. I want to be there before the other gatherers.
@@ -12,12 +12,12 @@ talk.name:helstrom.9KTJXVEC98AQMA102H36RAZ4NC	Leeshaa is my mother. She lives wi
 talk.name:helstrom.9KTJXVEC98AQMA102H36RAZ4NC	After midday she is at the Stew Pot, selling food and drink there until midnight.
 talk.name:helstrom.HD30TDCTDY5CBQWW164SXD9DA4	Bakheel-Ne is one of mine, grown now. He picks fruit for us all day long.
 talk.name:helstrom.HD30TDCTDY5CBQWW164SXD9DA4	Toward evening he does a few hours' work at the Stew Pot. When the light goes he comes back to my house. He stays with us through the night.
-talk.name:helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D	Chuxee is of my house. She tends our cake stall in the market.
+talk.name:helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D	Chuxee lives with us. She tends our cake stall in the market.
 talk.name:helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D	Most of the day she stays home with us. She slips out to the city tree mid-morning and again after midday. At dusk she visits Nesh-Deeka's House.
 talk.name:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51	Ooxa-Leet is a naheesh. She and the other elders of the assembly decide the city's business at the Xanmeer.
 talk.name:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51	Each night she comes to sit with us for the last hours before sleep. By day she is at the Xanmeer, or at the Levy's Post around midday.
 talk.name:helstrom.RZSPBET53PEZP1V0AFYJPJ6WRW	Oomee-Tal is my partner. She turns my lumberries into cakes at the Stew Pot.
 talk.name:helstrom.RZSPBET53PEZP1V0AFYJPJ6WRW	After six she is at home with me until morning.
-talk.name:helstrom.TDZHH1CN4V2FMYTSJEQZWC3W5P	It is me you want. I am nearly always at home, so come to my door whenever you need me.
+talk.name:helstrom.TDZHH1CN4V2FMYTSJEQZWC3W5P	I am nearly always at home. Come to my door whenever you need me.
 talk.name:helstrom.XK37Y5Y4A0W0N31AJ0HXS1KE55	She is my daughter. She runs our fresh cakes out to the stall.
 talk.name:helstrom.XK37Y5Y4A0W0N31AJ0HXS1KE55	Nearly all day she is at home with me. When the evening meal is over she goes out for a little.

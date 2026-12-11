@@ -1,13 +1,13 @@
 place: outpost-m6-m66
 scenes:
 - id: arrival
-  heard: 'dc9401c2281f'
+  heard: 'a4fcbaa7945d'
   kind: arrival
   near: ref:outpost-m6-m66.LOOK022PLACE
   cites: place_note:outpost-m6-m66/arrival
   lines:
-  - [outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82, 'Heem-Jasa, I brought you fish from my pot by the drying rack. My mother smoked it this morning, so eat it while it is warm.']
+  - [outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82, "Heem-Jasa, you have not left the young Hist since the strangers came to it. I brought you fish from my pot by the drying rack. My mother smoked it this morning, so eat it while it is warm."]
   - [outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V, 'Put it there, by the roots of the young Hist, the sacred tree that I tend. I will eat once I have turned the eggs that lie in the sap at its foot.']
-  - [outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82, 'You said the same at noon yesterday, Heem-Jasa. The fish that I brought you then was still lying there by the roots at dusk.']
-  - [outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V, 'Three nights ago strangers came to the tree and sealed the scar in its bark, but I did not wake. I will not leave it alone again.']
-  - [outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82, 'Then I will bring your food again tomorrow. Hulzeeth, who leads the night watch at the weir, now watches every stranger who comes up the creek, so you can sleep.']
+  - [outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82, "You said the same at noon yesterday. The fish that I brought you then was still lying by the roots at dusk. You cannot watch the tree day and night without eating."]
+  - [outpost-m6-m66.YD5KBEBAEJ872QV0FZ3X1W0D5V, "Three nights ago, while I slept, strangers came to the tree. They sealed over the scar in its bark with a grey paste. I will not leave it alone again."]
+  - [outpost-m6-m66.1KMM80HDW5J3X6H9W7F0P42E82, "Then I will bring your food again tomorrow. Hulzeeth, who leads the night watch at the weir, now counts every stranger who comes up the creek. You can sleep at night."]

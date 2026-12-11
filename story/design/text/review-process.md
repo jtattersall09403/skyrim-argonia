@@ -49,8 +49,7 @@ passes.
 
 In order — stop-the-line failures first.
 
-0. **The linter first.** `python3 -m worldgen.lint_prose` (catalogue) or
-   `--no-catalogue --md <file>`; fix every hard hit before reading anything,
+0. **The linter first.** `python3 .claude/skills/dialogue-write/lint.py <file> --race <race>`; fix every hard hit before reading anything,
    and use the soft-candidate list (`and-closer`, `and-for-but`, `the-only`,
    `will-not-say`, `none-of`, `zinger-tail`) as the reading order for step 2. A review that starts with
    the eye repeats what the regex already knows.

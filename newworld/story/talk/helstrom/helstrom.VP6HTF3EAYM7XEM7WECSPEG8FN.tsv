@@ -1,15 +1,15 @@
 talk.greet-stranger	If you want a bed, my floor is full.
 talk.greet-stranger	I am busy with pilgrims from dawn.
-talk.greet-stranger	I have guests to feed, outlander, so be quick.
+talk.greet-stranger	You have caught me with guests to feed.
 talk.greet-friend	Come in out of the crowd, if you can find a dry spot.
 talk.greet-friend	My house is loud with pilgrims, but there is always a word for you.
 talk.self	I am Kuxeesh, head of my house. Through the month of Hist-Tsoko I take in pilgrims who come for the Root Talk.
-talk.self	The Root Talk is the great gathering, when the Hist, the sacred trees, speak to all the tribes. The rest of the year I fish the river.
-talk.work	I run the Pilgrims' Rest through the middle of the day. I have mats there for the night, and they cost less than a bed at the boatmen's lodge.
+talk.self	The Root Talk is when every tribe gathers to hear the Hist speak. The Hist are our sacred trees, and no tree stands higher with us. For the rest of the year I fish the river.
+talk.work	I run the Pilgrims' Rest through the middle of the day. I have mats there for the night. One costs less than a bed at the Boatmen's Lodge.
 talk.work	I sell food there as well, my own soup, eggs and fish. Lumeexa of my house cooks at the Rest until evening.
 talk.work	Meeja-Tsoi, the pilgrim guide, brings people to my door and says I charge too much. I think the guide takes a share from them on the way.
 talk.work	I fish out of season too, because my household still needs to eat.
-talk.news	More pilgrims are sleeping in my house this month than last month. I have no more mats to give them, and the late ones lie on bare boards.
+talk.news	More pilgrims are sleeping in my house this month than last month. I have no more mats to give them. Those who come late lie on the bare boards.
 talk.name:helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC	Lumeexa is one of my household. She spends every afternoon at the Pilgrims' Rest, cooking for my guests.
 talk.name:helstrom.2SN1HV4PXJWQD4A9FS08RQ2TWC	She is in my house for most of the morning. After she eats there in the evening, she walks out until it is late.
 talk.name:helstrom.BW3NCY7HAY3B814SESJG6NG0ZW	Huzeel-Tan lives with my household. He carves grave-stakes, the posts that mark the dead.
@@ -25,14 +25,14 @@ talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	My lodgers buy their feathers from
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	That is the pilgrims' guide. She sends pilgrims to me, then tells them my prices are too high.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	If you want her, she is at the Lamp Walk in the morning and the Offering House after. At night she sits in the Boatmen's Lodge.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.JTM30R0H4G18Z3F47P0AS01C6B	I think she takes a share from the pilgrims on the way, so count your coin when you deal with her.	stage:ARG_SC_Helstrom_HearingOfferings:20
-talk.name:helstrom.P6H0C0W4XJXXW7DSNE4GWYNMYE	Eleexa-Bur lives under my roof. She digs Heart-Mud for her living.
+talk.name:helstrom.P6H0C0W4XJXXW7DSNE4GWYNMYE	Eleexa-Bur sleeps at my house. She earns her living digging Heart-Mud, the black mud from the pools between the roots.
 talk.name:helstrom.P6H0C0W4XJXXW7DSNE4GWYNMYE	Afternoons she goes off to the Pottery. Late each night she spends an hour at Wujeel's.
-talk.name:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51	Ooxa-Leet is an elder of my household and sits in the assembly as a naheesh.
+talk.name:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51	Ooxa-Leet is an elder who stays under my roof. She sits in the assembly as a naheesh. The naheesh decide among themselves how this city is run.
 talk.name:helstrom.PADKRG87WPNXXSJ0N7W8TWYS51	She spends her days at the Xanmeer and the Levy's Post. She eats with us, then visits Zhasa-Lok's House before she sleeps.
-talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	So you want me. If you need a mat for the night, I am at the Pilgrims' Rest from eleven until four.	!stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	If you need a mat for the night, come to the Pilgrims' Rest. I am there from eleven until four.	!stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	In the morning and again after six, I am often by the great cypress. At night I am at home.	!stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	My lodgers buy their feathers from me now, as is right. Meeja-Tsoi has her stand and no feathers to put on it.	stage:ARG_SC_Helstrom_HearingOfferings:20
-talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	So you want me. If you need a mat for the night, I am at the Pilgrims' Rest from eleven until four.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	If you need a mat for the night, come to the Pilgrims' Rest. I am there from eleven until four.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.name:helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN	In the morning and again after six, I am often by the great cypress. At night I am at home.	stage:ARG_SC_Helstrom_HearingOfferings:20
 talk.services	I let sleeping mats at the Pilgrims' Rest and sell the cook's stew, between eleven and four. My mats cost less than a bed at the Boatmen's Lodge.
 talk.services	After four I take no one in. Go to Sleeps-Last at the lodge, who never closes.

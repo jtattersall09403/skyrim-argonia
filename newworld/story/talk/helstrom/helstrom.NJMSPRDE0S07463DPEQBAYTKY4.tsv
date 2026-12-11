@@ -1,13 +1,13 @@
 talk.greet-stranger	Fresh from the fork, stranger. The catch is for the market.
-talk.greet-stranger	My raft carries one, and that one is me.
-talk.greet-friend	We greet you again, and we are glad.
+talk.greet-stranger	There is room on my raft for one fisher only. That fisher is me.
+talk.greet-friend	Ah, friend. All of us are glad when you come our way.
 talk.greet-friend	Good fishing at the fork today.
 talk.self	My name is Tsiraxi. I fish the river fork from a raft that carries only me.
 talk.self	I sell my catch at the market.
 talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Jeelixus? We do not get along, so I will not speak well of him.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	He lives at Poles-Upriver's House. Try there in the morning, or when he comes in to eat at evening.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	He is out fishing for trodh in the afternoons. Look for him yourself.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
-talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	The elder said that our Owing is not his business. It is my business, because my children eat from that bend. Jeelixus has his gold.	stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Ooxa-Leet told me our Owing is no concern of Jeelixus. It is my concern, because my children eat from that bend. Well, Jeelixus has his gold.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	Jeelixus? We do not get along, so I will not speak well of him.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	He lives at Poles-Upriver's House. Try there in the morning, or when he comes in to eat at evening.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B	He is out fishing for trodh in the afternoons. Look for him yourself.	stage:ARG_SC_Helstrom_HearingRiverBend:20
@@ -15,7 +15,7 @@ talk.name:helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1	Yeelu has been my friend since we 
 talk.name:helstrom.MFTZGGGA7KY19CD7ZQBP1VM9K1	Once it gets dark, go to her father's house. She will be in Jaxuul-Em's House with the rest of them.
 talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Here I am. Until noon I am at Cheeval-Xu's House, then again from supper on.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	From noon until the light goes I am out. I do not sit in one spot.	!stage:ARG_SC_Helstrom_HearingRiverBend:20
-talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	The elder said that our Owing is not his business. It is my business, because my children eat from that bend. Jeelixus has his gold.	stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Ooxa-Leet told me our Owing is no concern of Jeelixus. It is my concern, because my children eat from that bend. Well, Jeelixus has his gold.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	Here I am. Until noon I am at Cheeval-Xu's House, then again from supper on.	stage:ARG_SC_Helstrom_HearingRiverBend:20
 talk.name:helstrom.NJMSPRDE0S07463DPEQBAYTKY4	From noon until the light goes I am out. I do not sit in one spot.	stage:ARG_SC_Helstrom_HearingRiverBend:20
-talk.helstrom-hearing-river-bend	The elder said that our Owing is not his business. It is my business, because my children eat from that bend. Jeelixus has his gold.	stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.helstrom-hearing-river-bend	Ooxa-Leet told me our Owing is no concern of Jeelixus. It is my concern, because my children eat from that bend. Well, Jeelixus has his gold.	stage:ARG_SC_Helstrom_HearingRiverBend:20

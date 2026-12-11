@@ -1,15 +1,15 @@
-talk.greet-stranger	Stop, stranger. I search the pack of every outsider.
+talk.greet-stranger	Stop there. Outsiders open their packs for me. You are one.
 talk.greet-stranger	Open your pack if I ask.
 talk.greet-friend	Known to us now. No search for you.
 talk.greet-friend	Your pack is your own today.
 talk.self	I serve the day watch of the levy. At the Xanmeer's door I search every outsider's pack.
 talk.self	While I serve, I lodge with the household of Kuxeesh.
-talk.name:helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02	You have her. I serve in the levy and stand the day watch at the Xanmeer, until eight at night.
+talk.name:helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02	Raxeela-Hut, of the levy's day watch. I stand at the Xanmeer until eight at night.
 talk.name:helstrom.H2SJRZ04Y8B7N1Q9D4SC7R8Z02	Then I eat out of doors. By nine I am in Kuxeesh's House, where I lodge and sleep.
-talk.helstrom-hearing-feather-load	Ooxa-Leet ruled that the feathers belonged to Weighs-Every-Coin's stall, not to the houses. So the carrying fee was Deetsa-Hul's. Shuxeeta had to hand her the fee and the best plumes that Shuxeeta had set aside.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
-talk.helstrom-hearing-racks	Hixee-Ra ruled that Lieshu must move her drying racks away from the hides, down to the river bank. Wujeel's stall now has fewer swamp herbs to sell.	stage:ARG_SC_Helstrom_HearingRacks:20
-talk.helstrom-hearing-balm	Hixee-Ra ruled that the elders set no price on salve. Ajum-Teel still sells at his own price. He now sells a fever cure as well. Wujeel makes less salve, since fewer crews buy it.	stage:ARG_SC_Helstrom_HearingBalm:20
-talk.helstrom-hearing-offerings	Ooxa-Leet ruled that pilgrims buy their offerings where they sleep. Kuxeesh now sells the offering feathers at his door. Meeja-Tsoi's stand sells none.	stage:ARG_SC_Helstrom_HearingOfferings:20
-talk.helstrom-hearing-river-bend	Ooxa-Leet ruled that the river bend is Jeelixus's at dawn, whatever Tsiraxi's household owes. Tsiraxi had to pay him thirty gold for the mornings she fished there.	stage:ARG_SC_Helstrom_HearingRiverBend:20
-talk.helstrom-hearing-bones	Soorka ruled that Fuleeka has the first pick of the bones from Neeshal's hides, before the snare-minders. She pays him on the day, at his price.	stage:ARG_SC_Helstrom_HearingBones:20
-talk.helstrom-hearing-favour	Ooxa-Leet ruled that Weighs-Every-Coin must pay her favour to Hixee-Ra in kind. She had to take Hixee-Ra ten of her best feathers.	stage:ARG_SC_Helstrom_HearingFavour:20
+talk.helstrom-hearing-feather-load	The feathers were bought for Weighs-Every-Coin's stall, not for the houses. That was Ooxa-Leet's judgement, so the carrying fee went to Deetsa-Hul. Shuxeeta gave up the fee and the best plumes she had set aside for herself.	stage:ARG_SC_Helstrom_HearingFeatherLoad:20
+talk.helstrom-hearing-racks	Lieshu has had to move her drying racks away from the hides and down to the river bank. Hixee-Ra ordered it. Wujeel's stall now has fewer swamp herbs to sell.	stage:ARG_SC_Helstrom_HearingRacks:20
+talk.helstrom-hearing-balm	Hixee-Ra told the hearing that the elders set no price on salve. So Ajum-Teel still sells at his own price. He now sells a fever cure as well. Wujeel makes less salve, since fewer crews buy it.	stage:ARG_SC_Helstrom_HearingBalm:20
+talk.helstrom-hearing-offerings	By Ooxa-Leet's judgement, pilgrims buy their offerings where they sleep. Kuxeesh now sells the offering feathers at his door. Meeja-Tsoi's stand sells none.	stage:ARG_SC_Helstrom_HearingOfferings:20
+talk.helstrom-hearing-river-bend	Ooxa-Leet ruled that the river bend is Jeelixus's at dawn, whatever Tsiraxi's household owes. Tsiraxi had to pay him thirty gold for the mornings that she fished there.	stage:ARG_SC_Helstrom_HearingRiverBend:20
+talk.helstrom-hearing-bones	Fuleeka now picks first from the bones of Neeshal's hides, before the snare-minders. Soorka granted it on one condition, that she pays Neeshal on the day at his price.	stage:ARG_SC_Helstrom_HearingBones:20
+talk.helstrom-hearing-favour	Weighs-Every-Coin asked to pay her favour to Hixee-Ra in coin. Ooxa-Leet refused and ordered it paid in kind. So the trader picked out the ten finest feathers she had and took them to Hixee-Ra.	stage:ARG_SC_Helstrom_HearingFavour:20

@@ -1,21 +1,21 @@
-talk.greet-stranger	Stand upwind of the racks, stranger.
-talk.greet-stranger	I have hides to turn. Speak, but be brief.
-talk.greet-friend	Every rack is full today, so sit and talk.
+talk.greet-stranger	Those racks have a strong smell. If your nose is tender, talk to me from off to one side of them.
+talk.greet-stranger	I have hides waiting to be turned. Is it quick?
+talk.greet-friend	Every rack is full today. I have earned a rest. Share it with me.
 talk.greet-friend	Stand out of the drips and we will talk.
-talk.self	I am Xaleet-Ur, a hide-curer. My mother Fuleeka is the eldest of my house.
+talk.self	People here know me as Xaleet-Ur, the hide-curer. Fuleeka, my mother, is the eldest in our house.
 talk.self	My children work the hides with me. Ruzeel-Ai scrapes them, Gojeel-Mur laces leather and Vexaa minds the frames.
 talk.work	I cure the hides of river beasts on racks above the water. In the damp they stay supple while they cure.
 talk.work	When a hide is ready, I sell it to Neeshal the tanner or to the cobbler. Neeshal takes most of them.
 talk.work	I also sell leather, leather strips and hides at the Hide House, from morning until eight at night.
 talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	Fuleeka is my mother and the eldest of my house. Until three in the afternoon she is selling her jewellery in the Carvers' Hall.	!stage:ARG_SC_Helstrom_HearingBones:20
 talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	Then she walks the town until about eight. Come to my house after that and you will find her.	!stage:ARG_SC_Helstrom_HearingBones:20
-talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	Fuleeka gets the first pick of Neeshal's bones now, before the snare-minders. The elder made her pay for them on the day.	stage:ARG_SC_Helstrom_HearingBones:20
+talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	Fuleeka gets the first pick of Neeshal's bones now, before the snare-minders. In return she must pay for them on the day she takes them.	stage:ARG_SC_Helstrom_HearingBones:20
 talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	Fuleeka is my mother and the eldest of my house. Until three in the afternoon she is selling her jewellery in the Carvers' Hall.	stage:ARG_SC_Helstrom_HearingBones:20
 talk.name:helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04	Then she walks the town until about eight. Come to my house after that and you will find her.	stage:ARG_SC_Helstrom_HearingBones:20
-talk.name:helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ	That is me. I cure hides. My shop is the Hide House, where I sell leather and hides.
+talk.name:helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ	Hides are my trade. I cure them, then sell the leather and hides from my shop, the Hide House.
 talk.name:helstrom.HPK0Z430HKWAS1WJSNGNNCN7GZ	I am at the Hide House from the time I have eaten in the morning until it grows dark. At night I am at home with my family.
-talk.name:helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R	Vexaa is my youngest. Neeshal the tanner has her mind his curing frames.
-talk.name:helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R	She does not leave my house, so look for her there.
+talk.name:helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R	Vexaa is my youngest. Neeshal the tanner sets her to tend his curing frames.
+talk.name:helstrom.M8WA4PAGSXR9V1BCW71QA6SW4R	Look in my house. She is there at every hour.
 talk.name:helstrom.J0GE8Y1M5WTZVE2JB5HS98VWCX	Gojeel-Mur is my son. He laces leather beside me at the Hide House while the light lasts.
 talk.name:helstrom.J0GE8Y1M5WTZVE2JB5HS98VWCX	He has his own house now, Gojeel-Mur's House. He goes there for supper and sleeps there.
 talk.services	Leather and hides are my trade. I sell them at the Hide House, opening at eight in the morning and closing at eight at night.

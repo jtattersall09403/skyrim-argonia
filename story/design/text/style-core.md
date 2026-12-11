@@ -43,7 +43,7 @@ apply the same fix across a whole set, and keep a speaker's voice.
 
 ## 2. The linter's hard bans
 
-`lint_prose` fails on these; read past them for the forms it misses.
+The dialogue linter (`.claude/skills/dialogue-write/lint.py`, its bans in `bans.yaml`) fails on these; read past them for the forms it misses.
 `comma-and`, `final-preposition`, `zero-relative`, `if-comma`; `canon-marker`
 ("the player can hire"); `second-person` in records; `the-one-thing`,
 `only-one`, `exactly-n`, `the-very`; `register-vocab` (*nestled, testament,

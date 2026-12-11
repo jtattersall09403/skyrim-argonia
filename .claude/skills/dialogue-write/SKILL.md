@@ -259,7 +259,19 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   "which", "where" or "through which", sparingly. "That" every time is one way, not the way. A speaker whose voice
   card is blunt or brisk (Nord, Orc, Redguard, Breton, Bosmer) may use one short plain clause of at most six words
   in a reply, never the who-says kind.
-- **Plain and explicit:** who did what and why, in plain clauses (B05); every quest line can be acted on.
+- **Plain and explicit:** who did what and why, in plain clauses (B05); every quest line can be acted on. Each
+  sentence says in full who does what to whom, and why, so a stranger could tell from it and the sentence before it:
+  never squeezed into a clipped phrase ("I carry for them" says nothing of what is carried, from where, for whom or
+  for what pay; "I carry goods up from the rafts to those houses. They pay me by the load." says it). Never join two
+  clauses with a comma and "and" (B42): make two sentences or recast. Where a full sentence runs long, it becomes two;
+  the builder packs short sentences into one response, so length is never a reason to squeeze. An answer still says
+  at most eight responses, as Skyrim's never say more (`talk_check --place` counts them): an answer of many rows,
+  such as a place's services, is told in fewer, fuller sentences rather than cut short.
+- **A distinctive phrase is one speaker's.** Before writing, read the brief's **Already said near you** for the turns
+  of speech, images and sentence shapes other speakers already use, and say each thing in this speaker's own way from
+  their trade, mood and relation to the hearer; a phrase a player would notice hearing twice is used once in a place,
+  and a fix is a sentence of this speaker's, never another stock phrase put in the same slot (text-review 3b reads
+  for it).
 - **British English** spelling and punctuation, no serial comma (B08); the style guide
   (`../../../story/design/text/style-guide.md`) and its culture registers bind every line.
 - No text macros: Skyrim prints `[player]`, `[player race]` and the like as written. Address the player by a word the

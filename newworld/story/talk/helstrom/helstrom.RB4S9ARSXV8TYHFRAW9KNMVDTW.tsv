@@ -1,9 +1,9 @@
 talk.greet-stranger	Be quick, traveller. I have loads to carry.
 talk.greet-stranger	Every load is counted. I cannot stop long.
 talk.greet-friend	We can talk, but I must not be long.
-talk.greet-friend	A few more days of carrying, and I am free.
-talk.self	I am Kassa-Weel. I wronged a household, and a naheesh of the assembly ruled that I owe it days of labour. We call such a debt an Owing.
-talk.self	Weighs-Every-Coin bought out the days I owe, so I carry loads at the landing for that trader, who counts every load.
+talk.greet-friend	Only a few more days of carrying remain. Then I am free.
+talk.self	Kassa-Weel. I am working off an Owing, which is our word for a debt paid in labour. I wronged a household. A naheesh of the assembly ruled that I must give that household days of my work to pay for it.
+talk.self	Weighs-Every-Coin paid the household that I wronged for the days that I owe them. Now I owe those days to her instead. So I work them at the landing, hauling loads for her. She counts every load.
 talk.self	None of my pay is mine until the days are worked.
 talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	Yes, that is me. Through the day I stay at Cheeval-Xu's House with my cousins.
 talk.name:helstrom.RB4S9ARSXV8TYHFRAW9KNMVDTW	After supper I go out. I come back late in the night.
