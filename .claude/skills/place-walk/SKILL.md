@@ -109,8 +109,11 @@ A caption opens a shot: each `walkfilm note` keeps the film from a second before
 no caption falls out of the film. Inside a shot the cut leaves out by itself every console use of the walk's tools
 (`hand.sh -Console`, the console key, and every tool that goes through `hand.sh`: doors, waits, `walk_ready.sh`) to a
 settle after it, every menu the moves' stills show (a dialogue, a trade window, the console), and every span marked
-`walkfilm cut-out start "<why>"` to `cut-out end`. A note made with `--menu` keeps the menus its shot opens, for a
-conversation or a trade window shown on purpose. `walkfilm stop` prints each shot's seconds kept and seconds the
+`walkfilm cut-out start "<why>"` to `cut-out end`, and every dead frame (a view that does not change: staring,
+waiting, loading) past each caption's reading time. A note made with `--menu` keeps the menus its shot opens, for a
+conversation or a trade window shown on purpose. A check is the run of captions from one `walklist begin` or console
+move to the next: the cut keeps each check whole or leaves it out whole, never part of one, and a film over its size
+leaves out whole checks and says which in `film.json`. `walkfilm stop` prints each shot's seconds kept and seconds the
 view moves, says a shot over 60 s (caption again where the view changes), fails a shot whose caption says an
 approach and whose view barely moves, and writes all of it into the film's `film.json`. So the walker, filming for a
 viewer who knows nothing of the project:
@@ -120,6 +123,9 @@ viewer who knows nothing of the project:
 - Writes a note at each view it wants in the film, once the view is settled and framed: the cell loaded, true first
   person, nothing pressed on the lens; then does on camera what the note says, and writes the next note when the view
   changes to the next thing. A stretch it does not want in the film it does not caption, or marks as a cut-out.
+- Films each check whole and without a break: the opening caption, the approach, the act and its result, each
+  captioned as the view changes, with no console move inside the check (a console move ends it). Fewer checks filmed
+  whole are worth more than many begun and left.
 - Opens each card on a framed view of its own place from a few paces off, captioned; walks the approach on foot,
   holding the movement key (`hand.sh <label> -Keys 'W:3'`) and turning by the mouse, never by a console jump, so the
   film shows the walk; the act last. A position set by console (`pos=`, `coc`) is a jump the film cannot show as a

@@ -110,7 +110,7 @@ def test_cut_a_synthetic_recording(tmp_path, monkeypatch):
     out = wf.cut("w1", target_mib=2)
     secs = wf.probe_secs(out)
     meta = json.loads((d / "film.json").read_text())
-    assert secs == pytest.approx(meta["secs"], abs=0.3) and 30 < secs < 37   # each caption's shot runs to the next
+    assert secs == pytest.approx(meta["secs"], abs=0.3) and 0 < secs < 37   # each caption's shot to the next, its dead frames out
     assert meta["sound"] and wf.has_audio(out)                 # the sound is cut with the picture
     assert not (d / "film.part.mp4").exists()                  # written whole, then renamed
     assert json.loads((tmp_path / "index.json").read_text())["w1"]["walk"] == "w1"
@@ -131,14 +131,14 @@ def test_status_reads_size_and_length_in_one_call(monkeypatch):
     assert wf.status_line("w1", "1 1 False\n").endswith("sound: unknown (the recorder wrote no word)")
 
 
-def test_freezes_are_read_and_cut_from_moves_only():
+def test_freezes_are_read_and_cut_after_each_shots_reading_time():
     log = "[freezedetect] lavfi.freezedetect.freeze_start: 12.5\n[freezedetect] lavfi.freezedetect.freeze_end: 20\n" \
           "[freezedetect] lavfi.freezedetect.freeze_start: 30"
     still = wf.parse_freezes(log)
     assert still == [(12.5, 20.0), (30.0, float("inf"))]
     sh = [{"a": 10, "b": 22, "caption": None}, {"a": 25, "b": 33, "caption": "Reading."}, {"a": 29, "b": 35, "caption": None}]
     got = wf.drop_still(sh, still)
-    assert [(s["a"], s["b"]) for s in got] == [(10, 12.9), (20, 22), (25, 33), (29, 31.0)]   # a move keeps its first MOVE_SEEN seconds, still or not
+    assert [(s["a"], s["b"]) for s in got] == [(10, 12.9), (20, 22), (25, 30.4), (29, 31.0)]   # a caption keeps its reading time, then its dead frames go
 
 
 def test_fit_takes_the_sound_out_of_the_budget():
@@ -365,3 +365,23 @@ def test_walklists_save_at_a_cards_begin_is_a_console_use_even_in_an_old_log():
     evs = [ev("move", 10, label="save-s_001"), ev("move", 17, label="save-s_001-closed"), ev("note", 25, text="Here.")]
     spans = wf.console_spans(evs)
     assert spans == [(1010.0, 1017.0 + wf.CLOSE_MOVE + wf.CONSOLE_SETTLE)]          # the note after it keeps its view
+
+
+def test_a_check_is_kept_whole_or_left_out_whole_never_trimmed_inside():
+    """Owner, 2026-12-11: "I would rather see fewer checks mostly whole rather than little bits of many checks." The
+    cut kept shots from the first until the size ran out, so a check's opening caption stayed and its act was cut."""
+    evs = [ev("note", 0, text="The Feather Exchange. We go in."), ev("note", 30, text="Ishaxa at her counter."),
+           ev("move", 60, label="mv", console=True), ev("move-end", 64, label="mv"),
+           ev("note", 70, text="The Xanmeer's door."), ev("note", 100, text="Meeja-Tsoi at her stand.")]
+    sh = wf.shots(evs, 1000.0, 140.0)
+    assert [s["check"] for s in sh] == ["0", "0", "1", "1"]      # a console move between captions: the next check
+    keep, _ = wf.fit(sh, target_mib=75 * wf.MIN_KBPS / (8 * 1024 * 0.92))   # room for about 75 s at the lowest rate
+    checks = {s["check"] for s in keep}
+    assert checks and all(sum(1 for s in keep if s["check"] == c) == sum(1 for s in sh if s["check"] == c) for c in checks)
+    assert wf.fit.dropped                                         # the other check is left out whole and said
+
+
+def test_dead_frames_go_after_a_captions_reading_time():
+    sh = [{"a": 0.0, "b": 60.0, "caption": "In by the door.", "check": "1"}]
+    got = wf.drop_still(sh, [(10.0, 50.0)])
+    assert sum(s["b"] - s["a"] for s in got) < 30 and got[0]["a"] == 0.0 and all(s["caption"] for s in got)

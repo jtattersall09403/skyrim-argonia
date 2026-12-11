@@ -251,7 +251,14 @@ def shots(events: list[dict], t0: float, duration: float) -> list[dict]:
     evs = sorted(events, key=lambda e: e["t"])
     out, end = [], 0.0
     gone = cut_outs(events)
+    check, last_note, n = None, None, 0
     for i, e in enumerate(evs):
+        if e.get("kind") == "card":   # a check begins (walklist begin): every caption until the next is part of it
+            check, n = e.get("title") or e.get("card"), n + 1
+        if e.get("kind") == "note" and last_note is not None and any(last_note < a < e["t"] for a, _ in gone):
+            n += 1   # a console move or a marked span between two captions: the walker went on to the next check
+        if e.get("kind") == "note":
+            last_note = e["t"]
         if e.get("kind") != "note" or any(a <= e["t"] < b for a, b in gone):   # a note said inside a cut-out goes with it
             continue
         nxt = next((x["t"] for x in evs[i + 1:] if x.get("kind") in ("note", "card", "mark", "end")), None)
@@ -260,7 +267,8 @@ def shots(events: list[dict], t0: float, duration: float) -> list[dict]:
         b = max(b, min(duration, a + caption_secs(e["text"])))   # at least its reading time
         if b - a < 0.5:
             continue
-        out.append({"a": round(a, 3), "b": round(b, 3), "caption": e["text"], **({"menu": True} if e.get("menu") else {})})
+        out.append({"a": round(a, 3), "b": round(b, 3), "caption": e["text"], "check": f"{n}" + (f" {check}" if check else ""),
+                    **({"menu": True} if e.get("menu") else {})})
         end = b
     return out
 
@@ -447,14 +455,12 @@ def drop_spans(sh: list[dict], spans: list[tuple[float, float]]) -> list[dict]:
 
 
 def drop_still(sh: list[dict], still: list[tuple[float, float]]) -> list[dict]:
-    """Shots without their still stretches: an uncaptioned shot loses every still stretch but KEEP_STILL of it; a
-    captioned shot keeps its whole reading time (its caption needs it, frozen or not)."""
+    """Shots without their dead frames: every still stretch (a view that does not change: staring, waiting, loading)
+    leaves all but KEEP_STILL of it; a captioned shot keeps its caption's reading time whole first, frozen or not, and
+    the rest of the check as it moves."""
     out = []
     for s in sh:
-        if s["caption"]:
-            out.append(s)
-            continue
-        head = min(s["b"], s["a"] + MOVE_SEEN)   # the view the move lands on, kept whole
+        head = min(s["b"], s["a"] + (caption_secs(s["caption"]) if s["caption"] else MOVE_SEEN))   # kept whole
         pieces = [(head, s["b"])] if s["b"] > head else []
         for fa, fb in still:
             fa += KEEP_STILL
@@ -471,24 +477,31 @@ def drop_still(sh: list[dict], still: list[tuple[float, float]]) -> list[dict]:
         kept = [(s["a"], head)] + [(a, b) for a, b in pieces if b - a >= 0.5]
         if len(kept) > 1 and kept[1][0] <= head + 0.01:   # the head and what follows it straight on are one shot
             kept[:2] = [(s["a"], kept[1][1])]
-        out += [{"a": round(a, 3), "b": round(b, 3), "caption": None} for a, b in kept if b - a >= 0.5]
+        out += [{**s, "a": round(a, 3), "b": round(b, 3)} for a, b in kept if b - a >= 0.5]
     return out
 
 
 def fit(sh: list[dict], target_mib: float = TARGET_MIB, audio_kbps: int = 0) -> tuple[list[dict], int]:
     """Shots that fit the size target, from the first, and the video bitrate (kbit/s) to encode them at; the sound's
     bits come out of the budget first."""
+    fit.dropped = []
     total = sum(s["b"] - s["a"] for s in sh)
     budget = target_mib * 8 * 1024 * 0.92 - audio_kbps * total   # kbit, a margin for the container and rate wobble
     if total and budget / total >= MIN_KBPS:
         return sh, int(min(MAX_KBPS, budget / total))
-    keep, t = [], 0.0
-    for s in sh:
-        if (t + s["b"] - s["a"]) * MIN_KBPS > budget:
-            break
-        keep.append(s)
-        t += s["b"] - s["a"]
-    return keep, MIN_KBPS
+    keep, t, dropped = [], 0.0, []
+    groups: dict = {}
+    for s in sh:   # whole checks, in their order: a check is never trimmed inside, it is kept whole or left out
+        groups.setdefault(s.get("check") or id(s), []).append(s)
+    for name, g in groups.items():
+        n = sum(s["b"] - s["a"] for s in g)
+        if (t + n) * MIN_KBPS > budget:
+            dropped.append(g[0].get("caption") or name)   # said by the caption that opened it
+            continue
+        keep += g
+        t += n
+    fit.dropped = dropped
+    return sorted(keep, key=lambda s: (s.get("part", 0), s["a"])), MIN_KBPS
 
 
 def srt(sh: list[dict]) -> str:
@@ -806,6 +819,9 @@ def cut(walk: str, target_mib: float = TARGET_MIB) -> Path:
     sound = has_audio(raw)
     sh, kbps = fit(sh, target_mib, AUDIO_KBPS if sound else 0)
     nums = film_numbers(events, t0, dur, sh)
+    nums["checks_dropped"] = list(fit.dropped)
+    for c in nums["checks_dropped"]:
+        print(f"  check left out whole (the film is at its size): {c[:100]}")
     nums["shots"] = shot_report(sh, still)
     for r in nums["shots"]:
         print(f"  shot {r['shot']}: kept {r['kept_s']} s, moving {r['moving_s']} s"
@@ -1164,6 +1180,8 @@ def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None, conca
             sh0 = shots(evs, p["t0"], p["secs"])
             tagged += [{**x, "part": n} for x in drop_spans(drop_still(sh0, p["still"]), left_out(p["events"], p["t0"], sh0))]
         sh, kbps = fit(tagged, target_mib, AUDIO_KBPS if sound else 0)
+        for c in fit.dropped:
+            print(f"  {key}: check left out whole (the film is at its size): {c[:100]}")
         if not sh:
             continue
         sub = FILMS / f"{walk}--{key}"
