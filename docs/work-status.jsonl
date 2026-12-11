@@ -402,3 +402,4 @@
 {"item": "ask:walk-film-narration:deployed", "state": "done", "evidence": "the play machine updated with main at cc81fe176", "at": "2026-12-11T11:57:33Z"}
 {"item": "ask:market-cave-light-and-wares", "state": "start", "by": "lane/rulings-one", "lane": "lane/rulings-one", "evidence": "named in a commit of lane/rulings-one", "at": "2026-12-11T12:42:09Z"}
 {"item": "ask:dialogue-every-line-reviewed", "state": "start", "by": "dialogue agent", "evidence": "dialogue agent", "at": "2026-12-11T12:50:35Z"}
+{"item": "ask:market-cave-light-and-wares", "state": "start", "by": "Helstrom's agent", "evidence": "Helstrom's agent", "at": "2026-12-11T12:50:51Z"}
