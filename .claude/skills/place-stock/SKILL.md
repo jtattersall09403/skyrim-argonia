@@ -185,10 +185,26 @@ tools at a bench. Each lies on a ref or at a position, with an owner where peopl
 - Gear follows who runs the place: the guards' issue row is chosen by the place's holder (`guard_issue`, above),
   and a body's members wear its own gear where its page gives one (a warden's scale, a council elder's fine robe at
   their wealth band); everyone else wears their own.
-- **Goods on show.** A kept stall's or counter's goods lie on its shelves and counter, each from its keeper's own
-  trader row, laid by its mesh so it rests as its shape rests (`tools.places.rest.rest_pose`), with a loose row
-  owned by the keeper (`owner_person`), so taking one is stealing. Goods lie only where a seller keeps the stall in
-  its hours; a stall no one keeps carries nothing and is not placed (`place-design`).
+- **Goods on show.** What lies on a trader's stall, counter or rack is that trader's own goods, laid as Bethesda
+  lays Warmaiden's counter: real items (weapons, armour, ingredients, books, scrolls) from the keeper's own trader
+  row, never a display model. A source's look-alikes of gear (a `1stPerson` static, a general store's weapon set or
+  armour rack) and any piece of another trade or land on the stall (Elder Scroll racks on a feather stall, food on a
+  spell seller's) are taken out (`look delete`), and the keeper's goods laid in their place:
+  1. Take each item from the keeper's row; a smith's arms of the marsh's own make (King of the Murkmire's Saxhleel
+     arms) are added to the row first where the row lacks them.
+  2. Check the item is in our game: it has a copy in the world file (`newworld/sources/world_formids.json`,
+     `copy:<id>:<plugin>`), and its ground model resolves on the NewWorld card (`tools.places.assets.resolve`,
+     `default().where(norm(<model>, "meshes"))`: the key lower case, as `norm` gives it). An item whose ground
+     model is not there stays in the vendor list only.
+  3. Lay it by hand near its spot on the counter (`look <place> in <room> place <base> x,y,z --kind clutter --why`),
+     a blade along the counter's length, then `interiors <place> settle --space <room> --ids ...` until a `--dry`
+     pass finds every one "already seated" (`place-dressing`, Settle the seats); it lies as its shape rests
+     (`tools.places.rest`).
+  4. Give each a loose row in the place's stock source with no position, its id the ref's and `owner_person` the
+     keeper, so taking one is stealing; then `python3 -m tools.newworld.stockdb load`.
+  The draft check (15g, `python -m tools.places.displays <place>`) names every display model of gear at a trader's
+  stand and every gear item there that is not in that trader's list. Goods lie only where a seller keeps the stall
+  in its hours; a stall no one keeps carries nothing and is not placed (`place-design`).
 - What lies open in a street is the open tier. A place of band P3 or above shows one to three fine things owned and
   in plain view (a case, a rack, a mantel) at one tier above its open tier, in reach to steal and watched by a person
   or a lock; a source's display of such things stays where it fits that place.

@@ -136,6 +136,9 @@ def columns(P: np.ndarray, N: np.ndarray) -> np.ndarray:
 def cloud(tris: np.ndarray, spacing: float = SPACING) -> tuple[np.ndarray, np.ndarray, float]:
     """Points over every triangle at most `spacing` apart, with the face normal; spacing grows to keep MAX_POINTS."""
     tris = np.asarray(tris, float).reshape(-1, 3, 3)
+    tris = tris[np.isfinite(tris).all(axis=(1, 2))]   # a model's broken vertex (NaN, inf) would never thin out
+    if 3 * len(tris) > MAX_POINTS:   # so many triangles that their corners alone pass the budget: an even share of them
+        tris = tris[np.linspace(0, len(tris) - 1, MAX_POINTS // 3).astype(int)]
     if not len(tris):
         return np.zeros((0, 3), np.float32), np.zeros((0, 3), np.float32), spacing
     e = np.stack([np.linalg.norm(tris[:, 1] - tris[:, 0], axis=1), np.linalg.norm(tris[:, 2] - tris[:, 1], axis=1),

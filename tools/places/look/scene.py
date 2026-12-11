@@ -126,8 +126,9 @@ _STATIC: dict[str, dict] = {}
 def fill_from_catalogue(bases: dict, keys, catalogue=None) -> list[str]:
     """Bases a row names that no bundle holds yet, taken from the asset catalogue: a piece of a new base placed and
     committed is known to the numbers before the daemon's own draft bundle is rebuilt (by the next page load).
-    Returns the keys filled."""
-    want = [k for k in keys if k and k not in bases]
+    A base a bundle holds with no model (an armour's ground model, which the bundle's reader leaves empty) takes the
+    catalogue's, so the piece is drawn, settled and judged by its mesh like any other. Returns the keys filled."""
+    want = [k for k in keys if k and (k not in bases or not (bases[k] or {}).get("model"))]
     if not want:
         return []
     if catalogue is None:
@@ -136,9 +137,9 @@ def fill_from_catalogue(bases: dict, keys, catalogue=None) -> list[str]:
             catalogue = load()
         except Exception:  # noqa: BLE001  no catalogue on this machine: the bundles alone
             return []
-    got = [k for k in want if k in catalogue]
+    got = [k for k in want if k in catalogue and (k not in bases or catalogue[k].get("model"))]
     for k in got:
-        bases[k] = catalogue[k]
+        bases[k] = dict(bases[k], model=catalogue[k]["model"]) if k in bases else catalogue[k]
     return got
 
 
@@ -253,6 +254,7 @@ class Scene:
                 self.bases = _room_bases(csrc) | self.bases
             floor = (csrc, info["copy_of"].split("/", 1)[1])
         refs = [r for r in rows if not r.get("removed") and r.get("pos")]
+        fill_from_catalogue(self.bases, {r.get("base") for r in refs})
         self.info = info
         self.refs = {r["id"]: r for r in refs}
         self.pieces = [p for p in (self.piece(r) for r in refs) if p]

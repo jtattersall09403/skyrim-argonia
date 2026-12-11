@@ -560,6 +560,28 @@ def crowded_lights(pieces: list[dict], table: dict[str, dict]) -> list[dict]:
     return out
 
 
+EYE = 100.0     # units over a thing's spot where a player stands to look at it
+
+
+def lit_spots(rows: list[dict], table: dict[str, dict]) -> list[str]:
+    """Each thing of a room a player walks up to (furniture, clutter, containers, statics) whose spot, at eye height,
+    more lights reach than Skyrim's own rooms ever let reach one spot (LIGHTS_MAX in all, SHADOW_MAX casting
+    shadows); a light reaches as far as its base's radius. One line per crowded thing, with the lights that reach it."""
+    L = [(r, table[r["base"]]) for r in rows if r.get("base") in table and r.get("pos") and not r.get("removed")]
+    out = []
+    for r in rows:
+        if r.get("removed") or not r.get("pos") or r.get("base") in table \
+                or r.get("kind") not in ("furniture", "container", "clutter", "static"):
+            continue
+        at = [r["pos"][0], r["pos"][1], r["pos"][2] + EYE]
+        reach = [(q, t) for q, t in L if math.dist(at, q["pos"]) <= float(t.get("radius") or 0)]
+        sh = sum(1 for _, t in reach if "Shadow" in (t.get("flags") or ""))
+        if sh > SHADOW_MAX or len(reach) > LIGHTS_MAX:
+            out.append(f"{r['id']}: {len(reach)} lights reach it ({sh} casting shadows; Skyrim's rooms never more "
+                       f"than {LIGHTS_MAX} and {SHADOW_MAX}): " + ", ".join(sorted({q['id'] for q, _ in reach})))
+    return out
+
+
 def _box_gap(a, b) -> float:
     dx = max(b.lo[0] - a.hi[0], a.lo[0] - b.hi[0], 0.0)
     dy = max(b.lo[1] - a.hi[1], a.lo[1] - b.hi[1], 0.0)

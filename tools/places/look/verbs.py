@@ -1588,12 +1588,16 @@ FIXED_REACH = 1500.0
 
 def fixed_to(sc, rows: list[dict]) -> list[dict]:
     """The rows held by these (a light on its fixture, a sign or a banner with its rod and ties, a window, a pot on a
-    porch, a door in its opening): every other exterior row whose real triangles touch theirs and whose lowest point
-    stands clear of the ground, and every door whose building is among them; again over what that adds."""
+    porch, a ware on a stall's counter, a door in its opening): every other row of the space whose real triangles
+    touch theirs and whose lowest point stands clear of the ground (a room's floor), and every door whose building is
+    among them; again over what that adds. A room's shell is never carried."""
     import numpy as np
     from scipy.spatial import cKDTree
     from tools.places.draft import doors as D
-    allrows = sc.files["spaces"]["exterior"]["refs"]
+    from tools.places.look import capture
+    room = sc.space != "exterior"
+    allrows = list(sc.refs.values()) if room else sc.files["spaces"]["exterior"]["refs"]
+    shell = {p["id"] for p in sc.pieces if capture.shell(p)} if room else set()
     bases = D.with_catalogue(allrows, sc.bases)
     have = {r["id"] for r in rows}
     got: list[dict] = []
@@ -1606,7 +1610,7 @@ def fixed_to(sc, rows: list[dict]) -> list[dict]:
         centre = np.mean([r["pos"][:2] for r in todo], axis=0)
         new = []
         for r in allrows:
-            if r["id"] in have or not r.get("pos") or r.get("removed") \
+            if r["id"] in have or r["id"] in shell or not r.get("pos") or r.get("removed") \
                     or float(np.hypot(*np.subtract(r["pos"][:2], centre))) > FIXED_REACH:
                 continue
             if r.get("kind") == "door":
@@ -1723,8 +1727,8 @@ def _hand(sc, verb, args, sess) -> list[dict]:
     rows = _rows(sc, th)
     if not rows:
         raise ValueError(f"{pos[0]} has no pieces to act on")
-    if verb in ("move", "sink") and sc.space == "exterior" and not o.get("piece"):
-        rows += fixed_to(sc, rows)   # a building moves whole with every row hung on it and every door in it
+    if verb in ("move", "sink") and not o.get("piece"):
+        rows += fixed_to(sc, rows)   # a building or a stall moves whole with every row on it, hung on it or in it
     ids = {r["id"] for r in rows}   # a piece seated on one of these moves with it: its own dz stays
     if verb == "move":
         dx, dy, dz = (float(v) for v in pos[1:4])

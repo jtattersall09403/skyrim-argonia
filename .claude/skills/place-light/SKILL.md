@@ -1,6 +1,6 @@
 ---
 name: place-light
-description: A place's light and fire - the source's lights kept with their fixtures, light on what we add, rope lanterns hung from the Hist and its trees, a camp fire with its spit, pot, seats and stall; every glow from a fixture and every fixture lit. Use when a light, a lantern, a fire or a room's light is placed, judged or missing, including a lantern floating in the air.
+description: A place's light and fire - the source's lights kept with their fixtures, a room lit as Skyrim lights its kind (template, each light's strength, no more than six reaching a spot), light on what we add, rope lanterns hung from the Hist and its trees, a camp fire with its spit, pot, seats and stall; every glow from a fixture and every fixture lit. Use when a light, a lantern, a fire or a room's light is placed, judged or missing, including a lantern floating in the air.
 ---
 
 # Light and fire
@@ -38,6 +38,31 @@ Stages: `lights`, `hang`. Part of step 9 of the place path ([place-system](../pl
 - The mud hut's amber panes (`MudHutWindow01`, `MudHutWindow02`) carry a back-light map and glow by day as by night:
   use them small and sparingly, in a wall, never as a roof dome.
 - A guard's torch is stock (`place-stock`).
+
+## A room's light
+
+A room is lit as Skyrim lights a room of its kind, by its fixtures alone, each light carried by a lamp, torch,
+candle, chandelier or fire a player sees:
+
+1. **The template.** The room's ambient, directional light and fog come from a lighting template of its kind
+   (`place-rooms`, Cell settings): a lived-in cave takes the Ratway's (`Skyrim.esm:05C734`, ambient 34,31,19), dark
+   between its lights. The template alone never brightens a room; a room that reads bright and flat in the game
+   has too many or too strong lights, not a wrong template.
+2. **Each light's strength.** Read every light the room carries, the source's among them: its base's radius
+   (`out/places/catalogue/lights.jsonl`) and fade (the base's record). Skyrim's lived-in caves (the Ratway, the
+   Ragged Flagon, Embershard Mine) light by torches and candles of radius 256 and fade 1.0, a hearth of 512. A
+   whole-room light with no fixture or hung high over the floor (Whiterun's `WRFireLightNS`, radius 768, fade 3.0)
+   is taken out, or swapped for its fixture's measured light (`light_pairs.json`: a horn-candle chandelier carries
+   `FarmInteriorLight01`), one per fixture; a street candle's light (`SLightCandleStreet01`, fade 3.0) indoors
+   becomes `DefaultCandleLight01NS`, an outdoor torch's `DefaultTorch01NS_Fast`.
+3. **How many reach a spot.** No spot a player walks up to is reached by more than six lights, four of them
+   casting shadows, as no spot of Skyrim's 63 measured interiors is; a cluster of candles carries the light of one
+   or two of them, not one each. The draft check (15h, `interiors.lit_spots`) names each thing whose spot at eye
+   height more lights reach.
+4. **What a player comes for reads.** Each trader's stall, each work spot and each table has a fixture near it
+   whose light falls on it; the dark lies between them.
+
+Light is judged by the walker in the game; the studio's lit view is no judge of it.
 
 ## Hanging lanterns
 

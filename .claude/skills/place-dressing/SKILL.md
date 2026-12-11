@@ -14,8 +14,13 @@ Where a piece (a building, a frame, a leaf, a fixture, a piece of furniture) is 
 Each room is furnished by hand inside it, for the household `place-rooms` gave it, looking from the way in at eye
 level (`look <place> in <room> overview`, `at <thing> --eye`, `--lit` to judge shape). The tools are the hands
 (`move`, `turn`, `tilt`, `roll`, `sink`, `scale`, `delete`, `duplicate`, `swap`, `place --within`) in a scratch session.
-The shell is right first (`place-rooms`, Fitting the building outside): every piece set on a table is set again if
-the table moves, so the large pieces are settled before anything goes on them.
+The shell is right first (`place-rooms`, Fitting the building outside), and the large pieces are settled before
+anything goes on them. Whatever rests on a piece, hangs from it or stands in it moves with it, always: move a stall,
+a table or a shelf only with `look move` (indoors as outdoors it carries every piece whose triangles touch the moved
+one and stand clear of the floor), never by writing a new `pos` on its row by hand. The draft check (15f, `python -m
+tools.places.riders <place>`) names every source piece a moved carrier left behind and does not bear where it now stands;
+`riders <place> --carry` moves each by its carrier's shift. A trader's stall or counter is dressed with the
+trader's own goods (`place-stock`, Goods on show), never with the source's display pieces.
 
 1. **Who lives here decides it.** Read the household's people (`place-people`): trade, wealth band, culture, the
    line of story, and how many sleep here and of which sex and age. Lay the large furniture first, to set each
@@ -75,16 +80,10 @@ the table moves, so the large pieces are settled before anything goes on them.
    containers and what a player picks up), and within Skyrim's own range so the weave does not stretch: 0.9 to
    1.5 (nine in ten of the 295 rugs in Skyrim's interiors we hold; never past 2.1, its largest). A source's cover
    already scaled past that is drawn back toward it, never further out.
-7. **Lights in a room.** The room's own fixtures carry its light (Lights, above). Light many small sources rather
-   than one strong one, so every piece of furniture is lit by at least one: a hanging lantern lights the room, a
-   candle its table, a lamp the gaps between; a settled room is warm, a ruin or a cave is lit sparingly and left
-   dark between lights, for the player's torch. A hearth has its fuel and its flame: logs or peat under a lit fire,
-   the pot on a hook or an arm over it, never a pot over a glow disc or kindling stacked above the flame. Keep a thing a hand's breadth off a flame or a lamp's glass (a pot
-   pressed to a candle reads as burning). Skyrim's own rooms light sparingly: a median six lights in a room, two of
-   them casting shadows, and never more than four shadow-casting lights or six lights in all reaching one spot (63
-   vanilla interiors measured); a room of ours keeps within that, and `interiors check` names a spot past it. The room's ambient
-   light and fog are its lighting template (`place-rooms`, Cell settings); judged lit in the studio's night view,
-   light itself is the owner's in-game call.
+7. **Lights in a room.** A room is lit by its fixtures as `place-light` (A room's light) lays it: its template, the
+   strength of each light, how many reach one spot. Dressing keeps a thing a hand's breadth off a flame or a lamp's
+   glass (a pot pressed to a candle reads as burning), and a hearth with its fuel and flame: logs or peat under a
+   lit fire, the pot on a hook or an arm over it, never a pot over a glow disc or kindling stacked above the flame.
 8. **Keep it walkable.** The way from the door to every bed, seat and work spot stays open (`in <room> walk door
    <thing>`, `playwalk --rooms`); a moved piece that blocks the room's walking mesh is moved again (`place-streets`,
    A room's walking mesh).

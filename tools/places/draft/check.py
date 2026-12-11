@@ -512,6 +512,18 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     # 15c. every loose thing we lay rests as its shape rests (a fish on its side, a jar on its base), from its mesh
     from tools.places import rest
     bad += rest.place_faults(place_id, places)
+    # 15f. what rested on a carried piece we moved moved with it (a stall's wares, a table's cups), by the meshes
+    from tools.places import riders
+    bad += riders.place_faults(place_id, places)
+    # 15g. a trader's goods on show are real items from the trader's own list (tools/places/displays.py)
+    from tools.places import displays
+    bad += displays.place_faults(place_id, places)
+    # 15h. no spot in a room reached by more lights than Skyrim's rooms let reach one (place-light, A room's light)
+    from tools.places import interiors as rooms
+    ltab = rooms.light_table()
+    for room, rrefs in built_spaces.items():
+        if room != "exterior" and ltab:
+            bad += [f"room {room}: {b}" for b in rooms.lit_spots(rrefs, ltab)]
     # 15b. no banner the palette replaces left hanging where the place hangs its palette banner (a missed swap)
     bad += signhang.palette_missed(built_spaces)
     # 15e. every banner hung is a palette piece or a source banner looked at and kept (banners-kept.jsonl)
