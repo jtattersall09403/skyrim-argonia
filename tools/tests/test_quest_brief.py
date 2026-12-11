@@ -6,8 +6,6 @@ import contextlib
 import pathlib
 import sys
 
-import pytest
-
 from tools.argonia_world import quest_record
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
