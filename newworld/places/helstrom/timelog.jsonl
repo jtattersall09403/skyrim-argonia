@@ -542,3 +542,4 @@
 {"t": "phase", "at": 1796960336.06, "name": "tool fix: reach", "note": "", "pass": "p1796959011"}
 {"t": "cmd", "place": "helstrom", "verb": "reach", "sub": "", "kind": "other", "start": 1796960430.06, "end": 1796960430.58, "secs": 0.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796959011", "args": "helstrom --from helstrom.YGTSR28WB1RWAWYJ9G59ZV52TF --to helstrom.KEEPPAXULEI --space HR03ScaleGroomer", "counts": {}}
 {"t": "cmd", "place": "helstrom", "verb": "reach", "sub": "", "kind": "other", "start": 1796960430.74, "end": 1796960431.23, "secs": 0.5, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796959011", "args": "helstrom --from helstrom.KEEPPAXULEI --to helstrom.YGTSR28WB1RWAWYJ9G59ZV52TF --space HR03ScaleGroomer", "counts": {}}
+{"t": "phase", "at": 1796960478.54, "name": "land", "note": "", "pass": "p1796959011"}
