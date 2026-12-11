@@ -55,7 +55,9 @@ Then act on every owed line of the readings, that tick, each by giving it an own
 
 The play machine runs one loop and is off whenever it is not needed: everything fixed; then all of it put on the play
 machine (`tooling/update_play_machine.sh`); then all of it walked in one session, each card kept open or marked done;
-then again. The lead is woken once, "a full update is ready: N cards", when nothing is being fixed and main is ready.
+then again. The lead is woken once, "a full update is ready: N cards", when nothing is being fixed and main is ready;
+where the only reds are tooling faults or miscounts, not genuine faults in the game files, the lead runs the update at
+once and the tool is fixed in parallel.
 Nothing starts the machine for part of a batch. When every card is confirmed done, the closing steps follow (the far
 landscape last). Before changing a process, read docs/design/process-history.md. Before any brief or order that
 changes how work is done, ask the `rulings-reader` agent with its text and read what it returns.
