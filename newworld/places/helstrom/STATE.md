@@ -13,7 +13,6 @@
   - Floating pieces: the two lean-tos seated (LOOK792PLACE, LOOK803PLACE); the Offering House lamp on a lamp
     post again (LOOK111PLACE), as in the source; two rope strings of lanterns that float in the source removed.
   - Every piece reseated by its rule on the cut ground (seat: 0 moved now). Built check: 23 of 23 green.
-- F041: 14 picked-up things on their tables; five torchbug spawners within 12 m of the Hist.
 - F033 not a fault (stills taken inside dome LOOK757PLACE); the mat-keepers' stall stands at -75500,56050.
 ## Doors and porches (owner, 2026-12-08: the maker's doors, where the maker put them; porches)
 - Rows 43 to 83 of doors_owed.jsonl are this lane's (the helper has 1 to 42, the Lodge, the Market Cave, signs):
@@ -38,7 +37,8 @@
 - Wares: the stall moved for F112 left its source display statics in the air. All gear statics, two racks and the
   Elder Scroll racks are out; 19 real goods from each keeper's list are settled and owned; Ishaxa's bench is real.
 - Light: 7 ceiling WRFireLightNS (768, fade 3) out; one measured light per chandelier; candles and torches at
-  256, fade 1. Guards: riders 15f, displays 15g, lit_spots 15h. Sword trial in game: rests. Cuirass: walker's test.
+  256, fade 1. Guards: riders 15f, displays 15g, lit_spots 15h. Sword and cuirass trials in game: both rest.
+- Cook pots the Skyrim way (fires.cook_fire): Mat-Keepers, Stew Pot, Causeway Watch; no fire aboard the ship.
 ## Owed at the next walk
 - Each keeper at the new spot, talked to from the floor; the cook fires from standing height; XSGMEE, 11GR3E,
   8G52S8, the hearings, the Tally chests, the trainers' menus, the Hist's torchbugs at night; the cave's light.
@@ -47,4 +47,4 @@
   dome's foot (the arch and the dome are separate structures).
 - The footing check reads the game's built land, which can stand a few units over the place files' ground: cut a
   yard 8 to 14 under the sill, not to it.
-- Owner, judged in game: every trader's door and hall shows its name on the local map; no street name signs.
+- Owner, in game: every trader's door and hall shows its name on the local map; no street name signs.
