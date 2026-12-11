@@ -310,10 +310,13 @@ A person's service `detail` copies the place record's promise word for word. Rew
 - An authored container never respawns. Only a trader's merchant chest restocks, and only to its fixed list.
 - Every item a row takes (sold, carried, in a container, laid out) shows a model in the menus and on the ground, as
   Skyrim.esm's do: an armour its ground model (MOD2, the `_go`/`gnd` nif), anything else its MODL, the file on the
-  NewWorld card. `python -m tools.places.stock.ground <place>` lists every item without one. An armour whose maker's
-  record carries only its worn mesh is given the maker's own ground mesh (a `_go` nif of the same armour, the same
-  texture) in `newworld/sources/own/ground_models.json`; an item no held mesh of its own fits is taken out of every
-  row, the trader's list included.
+  NewWorld card, framed whole in the inventory and barter menus. Before a weapon or armour goes in a row, run
+  `python -m tools.places.stock.ground <place>`: it reads each item's mesh and lists every item without a model, and
+  every one the menus would show as a speck (no inventory marker and every drawn shape turned half round). An armour
+  whose maker's record carries only its worn mesh is given the maker's own ground mesh (a `_go` nif of the same
+  armour, the same texture) in `newworld/sources/own/ground_models.json`; a speck is given Bethesda's iron sword's
+  marker in `newworld/sources/own/still_models.json` "inv" (a copy made on the machine, never committed); an item
+  neither cures is taken out of every row, the trader's list included.
 - No levelled list anywhere but a hearing's one-entry lists at level 1, and no never material (decision 0006), judged on our material.
 
 ## 8. Load, check and iterate

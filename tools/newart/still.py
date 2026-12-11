@@ -38,7 +38,14 @@ Torch01 equips) carries a two-sided heat-refraction card on a lag bone above its
 as a flat charcoal-grey plane trailing the night watch (#118), so its copy hides it and keeps the flame, embers, glow
 and light. A copy at a held model's own path changes that model everywhere the game draws it, the player's torch too.
 
-  python -m tools.newart.still build      make every still, swaying and hidden-card copy that is missing or not current
+The marked copies: a held weapon listed under still_models.json "inv" with an inventory marker (rotation x, y, z in
+milliradians, zoom) is copied at its own path (derived folder argonia-still) with a BSInvMarker named INV added to
+its root's extra data, every other byte the held model's. The marker is what Bethesda gives every sword it frames in
+the inventory and barter menus (weapons/iron/longsword.nif: 4712, 6283, 0; 1.2). A model with no marker whose drawn
+shapes are all turned half round about their long axis (shadowscale/shadowsword.nif, the Argonian Sword) shows there
+as a small dark speck high right of centre (helstrom F136); tools/places/stock/ground.py `inv_defect` finds one.
+
+  python -m tools.newart.still build      make every still, swaying, hidden-card and marked copy that is missing or not current
   python -m tools.newart.still check      each copy present and held (a swaying copy by its hinge)
   python -m tools.newart.still measure    every base of ours whose placed model falls (empty when the list is whole)
 """
@@ -390,6 +397,40 @@ def hide_path(model: str, root: Path | None = None) -> Path:
     return Path(root or DERIVED) / FOLDER / "meshes" / model.replace("\\", "/").lower()
 
 
+def marks() -> dict[str, list[float]]:
+    """{held model: [rot x, rot y, rot z, zoom]} for the models given an inventory marker (still_models.json "inv")."""
+    return {m: v["marker"] for m, v in _list().get("inv", {}).items()}
+
+
+def marker_of(data: bytes) -> tuple | None:
+    """The root's BSInvMarker as (rot x, rot y, rot z, zoom), or None."""
+    head, types, idx, strings, groups, blocks, foot = _blocks(data)
+    root = blocks[0]
+    n = struct.unpack_from("<I", root, 4)[0]
+    for e in struct.unpack_from(f"<{n}i", root, 8):
+        if e >= 0 and types[idx[e]] == "BSInvMarker":
+            return struct.unpack_from("<3Hf", blocks[e], 4)
+    return None
+
+
+def marked(data: bytes, marker: list[float]) -> bytes:
+    """The model with a BSInvMarker named INV on its root (none added when it already has one)."""
+    if marker_of(data) is not None:
+        return data
+    head, types, idx, strings, groups, blocks, foot = _blocks(data)
+    if b"INV" not in strings:
+        strings.append(b"INV")
+    if "BSInvMarker" not in types:
+        types.append("BSInvMarker")
+    blocks.append(bytearray(struct.pack("<i3Hf", strings.index(b"INV"), *map(int, marker[:3]), float(marker[3]))))
+    idx.append(types.index("BSInvMarker"))
+    root = blocks[0]
+    n = struct.unpack_from("<I", root, 4)[0]
+    blocks[0] = root[:4] + struct.pack("<I", n + 1) + root[8:8 + 4 * n] + struct.pack("<i", len(blocks) - 1) \
+        + root[8 + 4 * n:]
+    return _join(head, types, idx, strings, groups, blocks, foot)
+
+
 def _wanted() -> list[tuple[str, bool]]:
     return [(m, False) for m in models()] + [(m, True) for m in rigs()]
 
@@ -421,6 +462,17 @@ def build(root: Path | None = None) -> dict:
         f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_suffix(".tmp")
         tmp.write_bytes(want); os.replace(tmp, f)
         res[name] = "made"
+    for m, mk in marks().items():
+        name = m + " inv"
+        held = r.read(norm(m, "meshes"))   # the mod's model, or this copy once made (marking twice is the same)
+        if held is None:
+            res[name] = "missing"; continue
+        want = marked(held, mk); f = hide_path(m, root)
+        if f.exists() and f.read_bytes() == want:
+            res[name] = "kept"; continue
+        f.parent.mkdir(parents=True, exist_ok=True); tmp = f.with_suffix(".tmp")
+        tmp.write_bytes(want); os.replace(tmp, f)
+        res[name] = "made"
     return res
 
 
@@ -433,7 +485,7 @@ def ensure() -> bool:
     if _ensured.get("done"):
         return False
     _ensured["done"] = True
-    if all(copy_path(m, sway=s).exists() for m, s in _wanted()) and all(hide_path(m).exists() for m in hides()):
+    if all(copy_path(m, sway=s).exists() for m, s in _wanted()) and all(hide_path(m).exists() for m in [*hides(), *marks()]):
         return False
     try:
         return "made" in build().values()
@@ -459,6 +511,12 @@ def check(root: Path | None = None) -> list[str]:
             out.append(f"{m}: its hidden-card copy is missing ({f})")
         elif hidden(f.read_bytes(), names) != f.read_bytes():
             out.append(f"{m}: its copy still shows {names}")
+    for m in marks():
+        f = hide_path(m, root)
+        if not f.exists():
+            out.append(f"{m}: its marked copy is missing ({f})")
+        elif marker_of(f.read_bytes()) is None:
+            out.append(f"{m}: its copy carries no inventory marker")
     return out
 
 

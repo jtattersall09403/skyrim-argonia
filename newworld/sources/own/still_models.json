@@ -1,5 +1,5 @@
 {
- "_about": "Held models that a static of ours places and whose rigid body the game drops at cell load (a moving body on the clutter layer that no constraint holds): each is placed as its still copy, made on the machine with every body fixed (tools/newart/still.py; derived folder argonia-still, meshes/argonia/still/<held path>), never committed. `python -m tools.newart.still measure` lists any base of ours still missing here. `replaces`: another plugin's base, set to stay, whose placed copies the place check finds hung inside one another (falls.py): every place's ref of it takes the static of ours (a pack static over its still copy, pack_statics.json) at the build. `hide`: a held model copied at its own path (so it wins over the archive) with the named shapes hidden, such as the held torch's heat-refraction card.",
+ "_about": "Held models that a static of ours places and whose rigid body the game drops at cell load (a moving body on the clutter layer that no constraint holds): each is placed as its still copy, made on the machine with every body fixed (tools/newart/still.py; derived folder argonia-still, meshes/argonia/still/<held path>), never committed. `python -m tools.newart.still measure` lists any base of ours still missing here. `replaces`: another plugin's base, set to stay, whose placed copies the place check finds hung inside one another (falls.py): every place's ref of it takes the static of ours (a pack static over its still copy, pack_statics.json) at the build. `hide`: a held model copied at its own path (so it wins over the archive) with the named shapes hidden, such as the held torch's heat-refraction card. `inv`: a held weapon copied at its own path with an inventory marker (rotation x, y, z in milliradians, zoom) added to its root, so the inventory and barter menus frame it (tools/places/stock/ground.py `inv_defect` finds one that needs it).",
  "models": [
   "argonia/argonianeggs/dragoneggs1.nif",
   "argonia/argonianeggs/dragoneggs2.nif",
@@ -74,6 +74,17 @@
     "HeatRefraction:0"
    ],
    "why": "Torch01's heat-refraction card on its lag bone draws as a flat charcoal-grey plane trailing the night watch (#118 item 20, Jal-Veesa; item 16, Teel-Fen); the copy keeps the flame, embers, glow and light"
+  }
+ },
+ "inv": {
+  "shadowscale/shadowsword.nif": {
+   "marker": [
+    4712,
+    6283,
+    0,
+    1.2
+   ],
+   "why": "the Argonian Sword (Black Marsh North.esp 03E3F9, Shadowscale Set Reborn's mesh) has no inventory marker and its one drawn shape is turned half round about its long axis: the inventory and barter menus show it as a small dark speck high right of centre (helstrom F136); the marker is Bethesda's iron sword's (weapons/iron/longsword.nif)"
   }
  }
 }

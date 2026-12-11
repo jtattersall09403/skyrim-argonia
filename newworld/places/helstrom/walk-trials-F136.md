@@ -58,3 +58,48 @@ Trial owed after the next update: preview the Argonian Sword in the inventory. I
 ## Result of the bounds trial (walk 5, 2026-12-11)
 
 The bounds override did not cure the sword: it stayed a speck after the update (trial 1 above, still 17721). The override is taken out of the game files again (commit of the revert), and F136 stays open (a plainly broken look: an item a player buys shows as a speck). Ruled out: the missing inventory marker, the record's object bounds. Next suspects: the shape's 180 degree turn about Y and its name "BSX". The Light Armor's picture shows (17717).
+
+## The sword's mesh against two that frame well (2026-12-11, after walk 5's trial)
+
+Walk 5 (still 17721, after the bounds cure) showed the sword still a speck in barter and in the inventory, so the
+bounds are not the cause. The barter list sells the world copy (ArgoniaNewWorld.esm 020F2B, given bounds); the sword
+in the player's inventory and on Meshu-Ka's table is the maker's record (0C03E3F9, Black Marsh North.esp at load
+index 12, bounds zero). Both are specks.
+
+Block trees read from the files the game loads (shadowsword from shadowscale-set-reborn; the others from the game's
+archives and King of the Murkmire), drawn shapes only:
+
+| | Argonian Sword (shadowsword.nif) | Steel Sword (steelsword.nif) | Iron Sword (longsword.nif) | Saxhleel Sword (argosword2.nif) | Shadowscale Dagger |
+|---|---|---|---|---|---|
+| root | BSFadeNode, identity, scale 1, flags 0xE | BSFadeNode, identity, 0xE | BSFadeNode, identity, 0x8000E | BSFadeNode | BSFadeNode, identity, 0x8000E |
+| root extra data | BSX 194, Prn WeaponSword | BSX 194, Prn WeaponSword | INV, BSX 194, Prn | INV, BSX, Prn | INV, BSX 194, Prn WeaponDagger |
+| BSInvMarker (rot x, y, z; zoom) | none | none | 4712, 6283, 0; 1.2 | 4712, 0, 0; 1.0 | 4712, 0, 0; 1.0 |
+| drawn shapes and their rotation diagonal (xx, zz) | "BSX" (-1, -1) | "Scb" (1, 1), "SteelSword:0" (1, 1) | "IronLongSword01:0" (1, 1) | "Argoniansword" (1, 1) | "INV" (1, 1) |
+| shape scale; translation | 1; 0 | 1; (-0.02, 29.2, 0) | 1; (0, -1, 0) | | 1; 0 |
+| shape bounding sphere (centre; radius) | (-3.92, 21.81, -0.03); 38.8 | (0, 0, 0); 41.0 | (0, 26.7, 0); 37.5 | | (-3.04, 6.96, 0.03); 18.3 |
+| vertex format | 0x1B00000650407 | 0x3B00007650408 | | | 0x1B00000650407 |
+| skin, partition | none | none | none | none | none |
+| collision | 3 boxes in transforms, sizes like the iron sword's | convex hull | 3 boxes in transforms | | 1 box |
+
+Ruled out by these numbers: root type, flags and transform; a tiny scale or far translation; a stale or huge
+bounding sphere (it covers the blade's real extent, y -17.0 to 60.6, exactly); skin; vertex format (the dagger has the
+same and frames well); collision sizes. BSXFlags is extra data on the root as in every sword; the shape named "BSX" is
+the maker's habit (his dagger's shape is named "INV" and frames well).
+
+What is left, and what only this mesh has among the 37 weapons and 63 armours we use: no inventory marker together
+with every drawn shape turned half round about its long axis. The steel weapons frame without a marker but are not
+turned; the turned shapes elsewhere (King of the Murkmire's iron knife) carry a marker. A menu that frames an
+unmarked model by its default turn sees this one from its back and edge, unlit: small and dark. Only this mesh has
+that pairing, so no other item we use is a speck by this measure.
+
+Cure (this commit): a marked copy. `newworld/sources/own/still_models.json` "inv" lists shadowscale/shadowsword.nif
+with Bethesda's iron sword's marker (4712, 6283, 0; 1.2); `python -m tools.newart.still build` writes the player's own
+file with a BSInvMarker named INV added to its root, every other byte kept, at its own path in the derived
+argonia-still folder, which places_deploy sends and the stack lays over the mod. It is never committed, and the mod's
+installed file is untouched. The copy changes the sword everywhere: the maker's record, the world copy, the table.
+The guard: `tools/places/stock/ground.py` `inv_defect`, run by the stock check, fails a weapon or armour we use with
+that pairing unless "inv" marks it (tools/tests/test_stock_inv_marker.py, synthetic meshes).
+
+Trial owed at the next walk: at Meshu-Ka's barter and in the inventory, select the Argonian Sword and hold 3 s beside
+the Steel Sword. Cured: drawn full size, centred and lit. If still a speck, the marker is not the cause either; the
+next step is a copy with the shape's half turn baked into its vertices (the dagger's layout exactly).

@@ -122,7 +122,7 @@ def held_sources() -> set[str]:
     sys.path.insert(0, str(REPO))
     try:
         from tools.newart import still
-        return {norm(m) for m in [*still.models(), *still.rigs(), *still.hides()]}
+        return {norm(m) for m in [*still.models(), *still.rigs(), *still.hides(), *still.marks()]}
     except Exception:   # a tree without the still copies' list: nothing more is reached
         return set()
 

@@ -3,6 +3,11 @@
 item's MODL, whose file the NewWorld card holds. An item whose own record has none takes the model
 newworld/sources/own/ground_models.json gives it (written by tools/ArgoniaPlaces/Build/GroundModels.cs).
 
+A weapon or armour whose mesh carries no inventory marker (BSInvMarker) and whose drawn shapes are all turned half
+round about their long axis shows in those menus as a small dark speck high right of centre (the Argonian Sword,
+shadowscale/shadowsword.nif, helstrom F136); `inv_defect` finds one, and a mesh so found is listed in
+newworld/sources/own/still_models.json "inv", whose copy (tools/newart/still.py) carries the iron sword's marker.
+
 `python -m tools.places.stock.ground` lists every failing item with its plugin, form id, name and where we use it."""
 from __future__ import annotations
 
@@ -70,8 +75,44 @@ def model_of(key: str) -> tuple[str | None, str]:
     return (b or {}).get("model"), "its record"
 
 
-def faults(place: str | None = None, exists=None) -> list[str]:
-    """One line per item we use with no model whose file exists. `exists(model)` defaults to the NewWorld card."""
+def inv_defect(data: bytes) -> str | None:
+    """Why the menus would show this mesh as a speck, or None: no BSInvMarker on its root and every drawn shape turned
+    half round about its long axis (its rotation's x and z diagonals negative)."""
+    import struct
+    from tools.newart.still import _blocks, marker_of
+    if marker_of(data) is not None:
+        return None
+    head, types, idx, strings, groups, blocks, foot = _blocks(data)
+    turned = []
+    for i, t in enumerate(idx):
+        if types[t] not in ("BSTriShape", "NiTriShape", "BSDynamicTriShape"):
+            continue
+        b = blocks[i]
+        ne = struct.unpack_from("<I", b, 4)[0]
+        o = 8 + 4 * ne + 4                              # name, extra data, controller, then the flags
+        if struct.unpack_from("<I", b, o)[0] & 1:       # hidden
+            continue
+        rot = struct.unpack_from("<9f", b, o + 4 + 12)  # after the flags: translation, then the rotation
+        turned.append(rot[0] < 0 and rot[8] < 0)
+    if turned and all(turned):
+        return "no inventory marker and every drawn shape turned half round: the menus show a speck"
+    return None
+
+
+def _read_mesh(m: str) -> bytes | None:
+    try:
+        from tools.places.assets.resolve import default, norm
+        return default().read(norm(m, "meshes"))
+    except Exception:   # no held meshes on this machine
+        return None
+
+
+def faults(place: str | None = None, exists=None, read=_read_mesh) -> list[str]:
+    """One line per item we use with no model whose file exists, or a weapon or armour whose mesh the menus show as
+    a speck (`inv_defect`) and still_models.json "inv" does not mark. `exists(model)` defaults to the NewWorld card,
+    `read(model)` to the held file (None: not judged)."""
+    from tools.newart import still
+    marked = {m.replace("\\", "/").lower() for m in still.marks()}
     if exists is None:
         from tools.places.assets.resolve import default, norm
         exists = lambda m: default().where(norm(m, "meshes")) is not None  # noqa: E731
@@ -84,6 +125,14 @@ def faults(place: str | None = None, exists=None) -> list[str]:
             continue   # not an item (a person, a static, a door) named in a quest or scene
         m, src = model_of(key)
         if m and exists(m):
+            kind = (cat.get(key) or {}).get("type")
+            if kind in ("WEAP", "ARMO") and m.replace("\\", "/").lower() not in marked:
+                data = read(m)
+                why = data and inv_defect(data)
+                if why:
+                    bad.append(f"inventory speck: {key} {(cat.get(key) or {}).get('edid', '?')} \"{(cat.get(key) or {}).get('name', '?')}\" "
+                               f"mesh {m}: {why}; mark it in newworld/sources/own/still_models.json \"inv\" "
+                               f"(tools/newart/still.py); used: {'; '.join(sorted(where)[:6])}")
             continue
         name = (own().get(key) or b or {}).get("name") or "?"
         edid = (own().get(key) or b or {}).get("edid") or "?"
