@@ -153,3 +153,15 @@ def test_an_open_landing_fixes_nothing_of_a_walk_row_still_open():
     assert P.unproven(h(5), [card("item:118.43")], [], rows, {}, lands)[0]["state"] == "doing"
     lands = {"item:118.43": [(h(4), "Cures", "4c0ffee00")]}
     assert P.unproven(h(5), [card("item:118.43")], [], rows, {}, lands)[0]["state"] == "queued"
+
+
+def test_a_later_row_an_agent_has_started_is_being_fixed_until_it_is_cured():
+    """2026-12-11: F114 and F115 stood on the later list while the Helstrom agent changed their lean markers; the pile
+    read 'still to fix 0' and 'a full update is ready' could fire mid-change."""
+    t = T
+    row = {"place": "helstrom", "id": "F114", "what": "the camera in Ah-Meesei's head", "log": [],
+           "later": {"why": "not plainly broken"}, "events": [(t - 900, "open")]}
+    assert not [c for c in P.board(t, [row], [], [], []) if c["id"] == "fault:helstrom:F114"]
+    mark = {"item": "fault:helstrom:F114", "state": "start", "by": "the Helstrom agent", "at": "2026-12-09T11:50:00Z"}
+    cards = [c for c in P.board(t, [row], [], [], [mark]) if c["id"] == "fault:helstrom:F114"]
+    assert cards and cards[0]["state"] == "doing"

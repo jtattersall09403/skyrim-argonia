@@ -129,3 +129,15 @@ def test_a_row_read_and_found_weak_is_owed_by_its_lane_until_its_skill_changes()
     got = S.lessons_owed(cls, [r], cures=[], changed=lambda s, t: False)
     assert got and got[0]["owner"] == "Helstrom agent" and got[0]["skill"] == "place-light"
     assert S.lessons_owed(cls, [r], cures=[], changed=lambda s, t: True) == []
+
+
+def test_a_cure_row_written_after_the_fact_gives_a_commit_its_skill(tmp_path):
+    """2026-12-11: 79a31dee0 cured F039 with no Skill line; its lesson row, written by `red_lesson.py cure`, was never
+    read and the report listed it for six ticks."""
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs/red-lessons.jsonl").write_text(
+        '{"kind": "cure", "id": "cure-fault:helstrom:F039-79a31dee0", "card": "fault:helstrom:F039", '
+        '"skill": ".claude/skills/place-doors/SKILL.md (the name a door shows)"}\n')
+    got = S.ledger_skill("fault:helstrom:F039, item:118.31", tmp_path)
+    assert got.startswith(".claude/skills/place-doors/SKILL.md") and "ledger" in got
+    assert S.ledger_skill("fault:helstrom:F040", tmp_path) == ""

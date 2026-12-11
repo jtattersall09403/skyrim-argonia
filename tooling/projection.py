@@ -1381,6 +1381,11 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
     # bar (faults add --new); its parent card reads it: reopened while it owes a fix, fixed and waiting once cured
     ids = set(cards_of(pits)) | {f"item:{ISSUE}.{i['k']}" for i in items} | \
         {f"fault:{r['place']}:{r.get('id')}" for r in faults}
+    # a row of the later list an agent has started (work_status start) is work under way: its own card until it is
+    # cured, so "a full update is ready" never fires while it is being changed
+    started = {str(m.get("item")) for m in marks if m.get("state") == "start" and ts(m.get("at") or "") <= t}
+    faults = [{k: v for k, v in r.items() if k != "later"} | {"new": True}
+              if r.get("later") and f"fault:{r['place']}:{r.get('id')}" in started else r for r in faults]
     own, faults = link_rows(faults, ids)
     kids: dict[str, list] = {}
     for r in faults:
