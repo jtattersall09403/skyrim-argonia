@@ -1587,6 +1587,9 @@ def seat_fault(d: dict, refs: list[dict], bases: dict, bundles: Path | None = No
     """Whether a door is its building's source door at its source seat: its own source placement where the building's
     source had a door, else one of its maker's placements of the building's model; a door carried with no frame or
     entrance of its maker's (a room's own door, a gate) keeps its own source row's base and scale."""
+    if d.get("serves") and any(r.get("id") == d["serves"] and "autoloadmarker" in str(
+            (bases.get(r.get("base")) or {}).get("model") or "").lower() for r in refs):
+        return None   # a kit door stood beside a maker's auto-load door no one can use (rule 6), its why says so
     b = door_building(d, refs, bases)
     if b is not None and not b.get("src") and d.get("src"):
         b = None          # a carried door is held to its own source row, never to a piece of ours set around it
@@ -2497,7 +2500,10 @@ def pair_faults(place_id: str, places: Path | None = None, bundles: Path | None 
             rooms[sp] = [q for q in io.read_jsonl(pdir / "spaces" / sp / "refs.jsonl") if not q.get("removed")]
         back = next((q for q in rooms[sp] if q.get("id") == d.get("to_ref") or
                      (q.get("door") or {}).get("to_ref") == r["id"]), None)
-        if back is None or (back.get("door") or {}).get("to_ref") != r["id"]:
+        to = (back.get("door") or {}).get("to_ref") if back else None
+        stand_in = any(q.get("id") == to and q.get("serves") == r["id"]
+                       for q in io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl")) if to else False
+        if back is None or (to != r["id"] and not stand_in):   # rule 6: the room leads out by the kit door beside it
             out.append(f"door {r['id']} (in exterior to {sp}): our room's door does not lead back to it")
     return out
 

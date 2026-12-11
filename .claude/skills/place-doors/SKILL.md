@@ -41,9 +41,10 @@ building's seat on the ground leaves part of the door's foot underground, as its
    at the opening it serves, pointed at the same room and back out. An auto-load door (`autoloadmarker01.nif`, as
    Skyrim's 319 are) loads only when a walker's feet are inside its box, its bounds at its scale. Measure it in the
    maker's own cell first (his building, the floor or deck under the box, anything beside it): only a door that
-   cannot work there either takes the kit's door beside it (the Boatmen's Lodge: Black Marsh North's door at 0.2
-   hangs 74 over the deck in his mod as in ours, so the ship's own ShipDoor01Load stands on the deck, Helstrom's
-   rulings `lodge-ship-door`).
+   cannot work there either takes the kit's door beside it, its row naming the maker's door it stands in for
+   (`serves`), the room's door leading back out by it; the door checks take the pair so (the Boatmen's Lodge: Black
+   Marsh North's door at 0.2 hangs 74 over the deck in his mod as in ours, so the ship's own ShipDoor01Load stands on
+   the deck, Helstrom's rulings `lodge-ship-door`).
 
 Which maker: a mod's own use of a piece is the model; Black Marsh & Valenwood's only where no other held mod uses it.
 A maker's own room behind its door is kept as its maker built it, even where it reads odd for its outside (a plank
