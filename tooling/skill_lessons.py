@@ -17,7 +17,14 @@ The reading, for the last hours and anything still open from before:
     has no owning skill, or its skill did not change since the class was first seen (the lesson stood and failed,
     or was never written);
   - each recipe section not yet proven in the game, with the walk step that proves it.
-A lesson lost with no `owner` is unassigned: the tick gives it to the lane that owns the skill that hour.
+  - each lesson owed: from the moment a fault row is open, reopened or cured, until its class names the skill that
+    owns its lesson (docs/fault-classes.jsonl) or its cure's `Skill: none` is accepted at a tick (red_lesson.py
+    accept); a first-time class counts as much as one seen before.
+A lesson lost or owed with no `owner` is unassigned: the tick gives it to the lane that owns the skill that hour.
+
+    python3 tooling/skill_lessons.py rename OLD NEW       a skill renamed or merged: OLD's references in the cure rows
+                                                          (docs/red-lessons.jsonl) rewritten to NEW, the pair kept in
+                                                          tooling/skill_renames.json so a commit naming OLD resolves
 """
 from __future__ import annotations
 
@@ -78,11 +85,46 @@ def skill_changed_since(skill: str, t: float, repo: Path = REPO) -> bool:
 NO_FAULT = ("not-a-fault", "accepted")
 
 
+RENAMES = REPO / "tooling" / "skill_renames.json"
+
+
+def renames(path: Path | None = None) -> dict[str, str]:
+    p = path or RENAMES
+    return json.loads(p.read_text()) if p.exists() else {}
+
+
+def renamed(skill: str, table: dict | None = None) -> str:
+    """A Skill line with every renamed or merged skill's file replaced by the one that took its part."""
+    for old, new in (renames() if table is None else table).items():
+        skill = skill.replace(f".claude/skills/{old}/", f".claude/skills/{new}/")
+    return skill
+
+
 def skill_gone(skill: str, repo: Path = REPO) -> str:
-    """The skill file a Skill line names when it no longer exists (merged or renamed since): its lesson must be found
-    in the skill that took its part; '' when the file stands or the line names no file."""
-    m = re.match(r"\s*(\.claude/skills/[\w-]+/SKILL\.md)", skill)
+    """The skill file a Skill line names when it no longer exists and no rename says where its part went: its lesson
+    must be found in the skill that took its part; '' when the file stands or the line names no file."""
+    m = re.match(r"\s*(\.claude/skills/[\w-]+/SKILL\.md)", renamed(skill))
     return m.group(1) if m and not (repo / m.group(1)).exists() else ""
+
+
+def rename(old: str, new: str, lessons: Path | None = None, table: Path | None = None, repo: Path = REPO) -> int:
+    """OLD renamed or merged into NEW: the pair kept, and every cure row's reference to OLD rewritten."""
+    if not (repo / ".claude" / "skills" / new / "SKILL.md").exists():
+        raise SystemExit(f"skill_lessons: {new} is no skill (.claude/skills/{new}/SKILL.md)")
+    t = table or RENAMES
+    pairs = renames(t)
+    pairs[old] = new
+    t.write_text(json.dumps(pairs, indent=1, sort_keys=True) + "\n")
+    p = lessons or REPO / "docs" / "red-lessons.jsonl"
+    n = 0
+    out = []
+    for ln in p.read_text().splitlines() if p.exists() else []:
+        if f".claude/skills/{old}/" in ln:
+            ln, n = ln.replace(f".claude/skills/{old}/", f".claude/skills/{new}/"), n + 1
+        out.append(ln)
+    if n:
+        p.write_text("\n".join(out) + "\n")
+    return n
 
 
 def fixes(hours: float, repo: Path = REPO) -> list[dict]:
@@ -95,7 +137,7 @@ def fixes(hours: float, repo: Path = REPO) -> list[dict]:
         cures = re.findall(r"^Cures:\s*(.+)$", body, re.M)
         if not cures:
             continue
-        skill = (re.findall(r"^Skill:\s*(.+)$", body, re.M) or ["(no Skill line)"])[0]
+        skill = renamed((re.findall(r"^Skill:\s*(.+)$", body, re.M) or ["(no Skill line)"])[0])
         got.append({"sha": sha, "cures": cures[0].strip(), "skill": skill.strip(), "gone": skill_gone(skill, repo)})
     return got
 
@@ -132,7 +174,33 @@ def reading(hours: float = 3.0, cls: dict | None = None, all_rows: list[dict] | 
                  "failed": r.get("walk_failed", "")}
                 for c, r in sorted(cls.items()) if r.get("unproven")]
     lost = [x for x in lessons if x["state"].startswith("LESSON LOST") and not x["owner"]]
-    return {"fixes": (fx or fixes)(hours), "lessons": lessons, "unproven": unproven, "lost_unassigned": lost}
+    owed = lessons_owed(cls, all_rows)
+    return {"fixes": (fx or fixes)(hours), "lessons": lessons, "unproven": unproven, "lost_unassigned": lost,
+            "owed": owed, "owed_unassigned": [o for o in owed if not o["owner"]]}
+
+
+OWED_STATES = ("open", "reopened", "cured")
+
+
+def lessons_owed(cls: dict, all_rows: list[dict], cures: list[dict] | None = None) -> list[dict]:
+    """Each fault row whose lesson has no owning skill yet, from the moment it has a row (no threshold of sightings:
+    a first-time class is owed as much as one seen before), until its class names the skill that owns it or its
+    cure's `Skill: none` was accepted at a tick."""
+    if cures is None:
+        p = REPO / "docs" / "red-lessons.jsonl"
+        cures = [json.loads(x) for x in p.read_text().splitlines() if x.strip()] if p.exists() else []
+    accepted = {c.get("card") for c in cures if c.get("kind") == "cure" and c.get("accepted")}
+    out = []
+    for r in all_rows:
+        if r.get("state") not in OWED_STATES:
+            continue
+        card = f"fault:{r['place']}:{r.get('id')}"
+        row = cls.get(r.get("class") or "") or {}
+        if row.get("skill") or card in accepted:
+            continue
+        out.append({"row": card, "class": r.get("class") or "(no class)", "what": (r.get("what") or "")[:90],
+                    "owner": row.get("owner")})
+    return out
 
 
 def text(d: dict) -> str:
@@ -150,6 +218,9 @@ def text(d: dict) -> str:
     out += [f"  {u['class']}: {u['skill']}, {u['section']} (proved by: {u['walk'] or 'the next walk of it'})"
             + (f" FAILED at the walk ({u['failed'][:160]}): the recipe is rewritten" if u.get("failed") else "")
             for u in d["unproven"]]
+    out.append(f"lessons owed (a row whose class names no owning skill): {len(d.get('owed', []))}")
+    out += [f"  lesson owed: {o['row']} ({o['class']}: {o['what']}), owner skill not set"
+            + (f" [owner: {o['owner']}]" if o["owner"] else "") for o in d.get("owed", [])]
     out.append(f"lessons lost and unassigned: {len(d['lost_unassigned'])}"
                + (" - give each to the lane that owns its skill this hour" if d["lost_unassigned"] else ""))
     return "\n".join(out)
@@ -225,14 +296,20 @@ def routes(skills: Path | None = None) -> list[str]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("verb", choices=("report", "gate", "classes", "routes"))
+    ap.add_argument("verb", choices=("report", "gate", "classes", "routes", "rename"))
     ap.add_argument("base", nargs="?")
+    ap.add_argument("new", nargs="?")
     ap.add_argument("--hours", type=float, default=3.0)
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     if a.verb == "classes":
         for c, r in sorted(classes().items()):
             print(f"{c}: {r.get('skill') or 'none'} ({r.get('verdict', '')[:80]})")
+        return 0
+    if a.verb == "rename":
+        if not a.base or not a.new:
+            raise SystemExit("skill_lessons: rename OLD NEW")
+        print(f"{a.base} -> {a.new}: {rename(a.base, a.new)} cure rows rewritten")
         return 0
     if a.verb == "routes":
         bad = routes()
@@ -246,7 +323,7 @@ def main(argv=None) -> int:
     d["routes"] = routes()
     print(json.dumps(d, indent=1) if a.json else text(d) + f"\nskills not routed as one system: {len(d['routes'])}"
           + "".join(f"\n  {b}" for b in d["routes"]))
-    return 1 if d["lost_unassigned"] or d["routes"] else 0
+    return 1 if d["lost_unassigned"] or d["owed_unassigned"] or d["routes"] else 0
 
 
 if __name__ == "__main__":

@@ -168,3 +168,13 @@ def test_a_cure_of_a_fault_with_trials_names_its_trials_file(tmp_path):
     sh(r, f"{G} commit -q --amend --allow-empty -m 'the frame' -m 'Cures: fault:helstrom:F039' -m 'Guard: none - a one-off' "
           "-m 'Skill: none - nothing to teach' -m 'Trials: newworld/places/helstrom/walk-trials-F039.md'")
     assert CM.check("origin/main", r) == []
+
+
+def test_a_skill_line_naming_a_skill_that_does_not_exist_is_refused(tmp_path):
+    """Three cure rows named place-routines after it was renamed: their lessons could not be traced."""
+    r = repo(tmp_path)
+    (r / "x.txt").write_text("x\n")
+    sh(r, f"git add -A && {G} commit -qm 'x' -m 'Cures: fault:helstrom:F088' -m 'Guard: none - x' "
+          "-m 'Skill: .claude/skills/place-routines/SKILL.md - read whole and rewritten so the recipe prevents this: y'")
+    bad = CM.check("origin/main", r)
+    assert any("names a skill that does not exist" in b for b in bad), bad

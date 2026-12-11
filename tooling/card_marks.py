@@ -101,7 +101,12 @@ def guard_faults(base: str, cwd: Path) -> list[str]:
         elif not sk.lower().startswith("none"):
             path = sk.split()[0].rstrip(":,")
             files = _git("show", "--name-only", "--format=", r["sha"], cwd=cwd).split()
-            if path not in files:
+            gone = subprocess.run(["git", "-C", str(cwd), "cat-file", "-e", f"{r['sha']}:{path}"],
+                                  capture_output=True).returncode != 0
+            if path.startswith(".claude/skills/") and gone:
+                bad.append(f"{short}: its Skill: {path} names a skill that does not exist (renamed or merged? name the "
+                           "skill that holds its part now; `skill_lessons.py rename OLD NEW` records a rename)")
+            elif path not in files:
                 bad.append(f"{short}: its Skill: {path} is not changed in that commit (read it whole and rewrite its recipe)")
             else:
                 added = [ln[1:] for ln in _git("show", "--format=", "-U0", r["sha"], "--", path, cwd=cwd).splitlines()

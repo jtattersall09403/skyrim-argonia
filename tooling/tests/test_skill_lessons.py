@@ -79,8 +79,35 @@ def test_a_lesson_in_any_skill_the_class_names_counts_and_a_no_fault_row_is_no_s
 def test_a_skill_line_naming_a_skill_that_no_longer_exists_is_listed(tmp_path):
     (tmp_path / ".claude/skills/place-npcs").mkdir(parents=True)
     (tmp_path / ".claude/skills/place-npcs/SKILL.md").write_text("x")
-    assert S.skill_gone(".claude/skills/place-routines/SKILL.md - read whole", tmp_path) == ".claude/skills/place-routines/SKILL.md"
+    assert S.skill_gone(".claude/skills/place-gone/SKILL.md - read whole", tmp_path) == ".claude/skills/place-gone/SKILL.md"
     assert S.skill_gone(".claude/skills/place-npcs/SKILL.md - read whole", tmp_path) == ""
     d = {"fixes": [{"sha": "79a31dee0", "cures": "fault:helstrom:F039", "skill": "(no Skill line)", "gone": ""}],
          "lessons": [], "unproven": [], "lost_unassigned": []}
     assert "no Skill line: name the skill" in S.text(d)
+
+
+def test_a_lesson_is_owed_from_a_rows_first_sighting_until_its_class_names_its_skill():
+    """2026-12-11: a first-time finding (a carried piece's texture swap landing on the wrong shape, 14 bases) reached
+    no skill until the lead asked: an owed lesson needs no second sighting."""
+    rows = [_row("helstrom", "F140", "texture swap on another mod's mesh", 1)]
+    owed = S.lessons_owed({}, rows, cures=[])
+    assert owed and owed[0]["row"] == "fault:helstrom:F140" and owed[0]["owner"] is None
+    cls = {"texture swap on another mod's mesh": {"class": "texture swap on another mod's mesh", "skill": "place-adapt"}}
+    assert S.lessons_owed(cls, rows, cures=[]) == []
+    acc = [{"kind": "cure", "card": "fault:helstrom:F140", "accepted": "a one-off of a mod's file"}]
+    assert S.lessons_owed({}, rows, cures=acc) == []
+    assert S.lessons_owed({}, [_row("helstrom", "F141", "x", 1, state="seen")], cures=[]) == []
+    d = S.reading(3, {}, rows, NOW, changed=lambda s, t: True, fx=lambda h: [])
+    assert d["owed_unassigned"] and "lesson owed: fault:helstrom:F140" in S.text(d)
+
+
+def test_a_renamed_skill_is_followed_and_its_old_references_rewritten(tmp_path):
+    (tmp_path / ".claude/skills/place-npcs").mkdir(parents=True)
+    (tmp_path / ".claude/skills/place-npcs/SKILL.md").write_text("x")
+    les = tmp_path / "red-lessons.jsonl"
+    les.write_text('{"kind": "cure", "skill": ".claude/skills/place-routines/SKILL.md - read whole"}\n')
+    table = tmp_path / "renames.json"
+    assert S.rename("place-routines", "place-npcs", les, table, tmp_path) == 1
+    assert ".claude/skills/place-npcs/SKILL.md" in les.read_text()
+    t = S.renames(table)
+    assert S.renamed(".claude/skills/place-routines/SKILL.md - x", t) == ".claude/skills/place-npcs/SKILL.md - x"

@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Every reading the 20-minute tick calls for, run in one command and read whole (tooling/tick.md).
+
+    python3 tooling/tick_readings.py           run every duty, print each owed thing, write the tick's ledger row
+    python3 tooling/tick_readings.py --json    the same as JSON
+
+The readings are the tick's symptoms, never the tick: what each lane is told comes from the conversation with it
+(tick.md). Each duty prints what it owes thing by thing (its id, where, what put it there, and who owes it), or
+"nothing owed" in one line. It writes one row a tick to ~/.argonia/state/tick-ledger.jsonl (the time, each duty run
+or not, what was owed, what was assigned to whom), and it starts with what the ledger shows was missed: a duty that
+did not run at the last tick, a thing owed and unassigned across two ticks, or a gap of more than two ticks since the
+last one. It exits 1 while anything is owed and unassigned. It is read by the lead and gates nothing: no landing,
+update or deploy waits on it.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+STATE = Path(os.environ.get("ARGONIA_STATE", Path.home() / ".argonia" / "state"))
+LEDGER = STATE / "tick-ledger.jsonl"
+OUT = STATE / "tick-readings"
+LESSONS = REPO / "docs" / "red-lessons.jsonl"
+TICK_S = 20 * 60
+PY = sys.executable
+
+
+def run(argv: list[str], timeout: float = 300) -> tuple[int, str]:
+    try:
+        r = subprocess.run(argv, cwd=REPO, capture_output=True, text=True, timeout=timeout)
+        return r.returncode, (r.stdout + (r.stderr if r.returncode else "")).rstrip()
+    except subprocess.TimeoutExpired:
+        return 124, f"did not finish in {timeout:.0f} s"
+    except OSError as e:
+        return 127, f"could not run: {e}"
+
+
+def last_row(ledger: Path = LEDGER) -> dict:
+    try:
+        lines = [x for x in ledger.read_text().splitlines() if x.strip()]
+        return json.loads(lines[-1]) if lines else {}
+    except (OSError, ValueError):
+        return {}
+
+
+# ---- the duties: each returns (lines to print, owed and unassigned: [str], owed and assigned: [str]) -------------
+
+def duty_jobs() -> tuple[list[str], list[str], list[str]]:
+    rc, out = run([PY, "tooling/tick_jobs.py"])
+    return out.splitlines(), [], []
+
+
+def duty_lost() -> tuple[list[str], list[str], list[str]]:
+    rc, out = run([PY, "tooling/tick_jobs.py", "--lost"])
+    lines = out.splitlines()
+    since = next((ln for ln in lines if ln.startswith("lost work since the last tick")), "")
+    owed = [] if since.endswith(": none") or not since else [f"lost work this tick: {since}: ask why that kind of loss "
+                                                               "can happen and replace its cause (tick.md, Lost work)"]
+    return lines, owed, []
+
+
+def duty_skills() -> tuple[list[str], list[str], list[str]]:
+    rc, out = run([PY, "tooling/skill_lessons.py", "report"])
+    lines = out.splitlines()
+    unassigned = [ln.strip() for ln in lines if "LESSON LOST" in ln and "[owner:" not in ln]
+    unassigned += [ln.strip() for ln in lines if ln.strip().startswith("lesson owed:") and "[owner:" not in ln]
+    unassigned += [ln.strip() for ln in lines if "which no longer exists" in ln or "no Skill line:" in ln]
+    routes = lines[lines.index(next(ln for ln in lines if ln.startswith("skills not routed")))+1:] \
+        if any(ln.startswith("skills not routed") for ln in lines) else []
+    unassigned += [f"not routed: {ln.strip()}" for ln in routes if ln.strip()]
+    assigned = [ln.strip() for ln in lines if ("LESSON LOST" in ln or "lesson owed:" in ln) and "[owner:" in ln]
+    return lines, unassigned, assigned
+
+
+def duty_churn() -> tuple[list[str], list[str], list[str]]:
+    rc, out = run([PY, "-m", "tools.ingame.faults", "churn"])
+    lines = out.splitlines()
+    bad = [ln.strip() for ln in lines if re.search(r": (churning|circling)$", ln.strip())]
+    bad += [ln.strip() for ln in lines if re.search(r"untaught|cured (two|three|\d) times", ln)]
+    return lines, bad, []
+
+
+def duty_gap() -> tuple[list[str], list[str], list[str]]:
+    rc, out = run([PY, "tooling/projection.py", "--gap"])
+    lines = out.splitlines()
+    m = re.search(r"Unassigned \((\d+)\)", out)
+    n = int(m.group(1)) if m else 0
+    m2 = re.search(r"(\d+) not started", out)
+    owed = [f"gap: {n} cards with no owner, {m2.group(1) if m2 else '?'} not started: start each (tick.md, Work "
+            "nobody is on)"] if n or (m2 and int(m2.group(1))) else []
+    return lines, owed, []
+
+
+def cure_rows(since: float, path: Path = LESSONS) -> list[dict]:
+    rows = [json.loads(x) for x in path.read_text().splitlines() if x.strip()] if path.exists() else []
+    out = []
+    for r in rows:
+        if r.get("kind") != "cure" or r.get("accepted"):
+            continue
+        none = [k for k in ("guard", "skill") if str(r.get(k) or "none").strip().lower().startswith("none")]
+        if none:
+            out.append({**r, "none": none})
+    return out
+
+
+def duty_cures(since: float) -> tuple[list[str], list[str], list[str]]:
+    owed = [f"{r['id']}: {r.get('card')} cured in {str(r.get('cure'))[:9]} with {' and '.join(k.title() + ': none' for k in r['none'])}"
+            f" ({str(r.get('skill') if 'skill' in r['none'] else r.get('guard'))[:140]}): owed by the lane that cured it, "
+            "until accepted (red_lesson.py accept <id> --why) or sent back" for r in cure_rows(since)]
+    return owed or ["cure rows: nothing owed"], owed, []
+
+
+def duty_reds() -> tuple[list[str], list[str], list[str]]:
+    rc, out = run([PY, "tooling/red_lesson.py", "owed"])
+    lines = [ln for ln in out.splitlines() if ln.strip()]
+    return lines or ["red lessons: nothing owed"], lines if rc else [], []
+
+
+def duty_inbox() -> tuple[list[str], list[str], list[str]]:
+    rc1, unread = run([PY, "tooling/owner_inbox.py", "--unread"])
+    rc2, items = run([PY, "tooling/owner_inbox.py", "--items"])
+    owed = [] if unread.startswith("nothing from the owner") else [f"the owner wrote: {unread.splitlines()[0][:160]}: "
+                                                                    "split into items and acknowledge (the lead)"]
+    owed += [f"landed, not confirmed on its issue: {ln.strip()[:160]} (the lead: owner_inbox.py --confirm)"
+             for ln in items.splitlines() if re.search(r"\] [0-9a-f]{7,}:", ln) and "confirmed" not in ln]
+    return [*unread.splitlines(), *items.splitlines()], owed, []
+
+
+def duty_walk() -> tuple[list[str], list[str], list[str]]:
+    rc, out = run([PY, "-m", "tools.ingame.walklist", "machine"], timeout=120)
+    return out.splitlines()[:6], [], []
+
+
+def readings(now: float | None = None, ledger: Path = LEDGER) -> dict:
+    now = now or time.time()
+    prev = last_row(ledger)
+    since = prev.get("t", now - TICK_S)
+    duties = {"jobs": duty_jobs, "lost": duty_lost, "skills": duty_skills, "churn": duty_churn, "gap": duty_gap,
+              "cures": lambda: duty_cures(since), "reds": duty_reds, "inbox": duty_inbox, "walk": duty_walk}
+    got = {}
+    for name, fn in duties.items():
+        try:
+            lines, owed, assigned = fn()
+            got[name] = {"run": True, "lines": lines, "owed": owed, "assigned": assigned}
+        except Exception as e:  # noqa: BLE001 - a duty that cannot run is said, never skipped silently
+            got[name] = {"run": False, "lines": [f"did not run: {type(e).__name__}: {e}"], "owed": [], "assigned": []}
+    missed = []
+    if prev and now - prev.get("t", now) > 2 * TICK_S:
+        missed.append(f"no tick for {(now - prev['t']) / 60:.0f} minutes: at least one tick was skipped")
+    for name, d in (prev.get("duties") or {}).items():
+        if not d.get("run"):
+            missed.append(f"{name}: did not run at the last tick")
+        again = set(d.get("owed") or []) & set(got.get(name, {}).get("owed") or [])
+        missed += [f"{name}: owed and unassigned across two ticks: {x}" for x in sorted(again)]
+    missed += [f"{name}: did not run now" for name, d in got.items() if not d["run"]]
+    return {"t": now, "missed": missed, "duties": got}
+
+
+def text(r: dict) -> str:
+    out = []
+    if r["missed"]:
+        out += ["MISSED OR OWED ACROSS TWO TICKS, FIRST:"] + [f"  {m}" for m in r["missed"]] + [""]
+    for name, d in r["duties"].items():
+        n = len(d["owed"])
+        out.append(f"== {name}: " + (f"{n} owed and unassigned" if n else "nothing owed")
+                   + (f", {len(d['assigned'])} assigned" if d["assigned"] else ""))
+        out += [f"  OWED {x}" for x in d["owed"]]
+        out += [f"  {ln}" for ln in d["lines"] if ln.strip() and ln.strip() not in d["owed"]]
+    return "\n".join(out)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args(argv)
+    r = readings()
+    body = json.dumps(r, indent=1) if a.json else text(r)
+    OUT.mkdir(parents=True, exist_ok=True)
+    path = OUT / time.strftime("tick-%Y%m%d-%H%M.txt", time.gmtime(r["t"]))
+    path.write_text(text(r) + "\n")
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    with LEDGER.open("a") as f:
+        f.write(json.dumps({"t": r["t"], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(r["t"])),
+                            "missed": r["missed"],
+                            "duties": {n: {"run": d["run"], "owed": d["owed"], "assigned": d["assigned"]}
+                                       for n, d in r["duties"].items()}}) + "\n")
+    print(body)
+    print(f"\n(written to {path})")
+    owed = r["missed"] or any(d["owed"] for d in r["duties"].values())
+    return 1 if owed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
