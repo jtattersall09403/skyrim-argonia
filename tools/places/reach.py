@@ -26,6 +26,10 @@ STEP_RUN = 64.0   # the rise of a step is read over this much plan distance
 # (skeleton.nif, Skyrim - Meshes0.bsa, its last bhkCapsuleShape: 0.28575 Havok units / 0.0142875), scaled by
 # NordRace's height 1.03: 20.6, so a strip of walking mesh narrower than 41.2 lets no one through
 ACTOR_RADIUS = 20.6
+# a mesh edge bounds a walker only where it lies within a body's height of his feet: the same capsule runs from its foot
+# point 0.28575 to its head point 1.37160 Havok units with that radius, so it stands 1.65735 / 0.0142875 = 116.0 units,
+# by NordRace's 1.03 119.5; the edge of a loft, a roof's top or a deck more than that above or below is no wall of a floor
+BODY_HEIGHT = (1.37160 + 0.28575) / 0.0142875 * 1.03
 
 
 def centroids(navs: dict) -> dict:
@@ -70,22 +74,28 @@ def neighbours(navs: dict, pairs: dict) -> dict:
 
 
 def _boundary(n) -> np.ndarray:
-    """The plan segments [[x0, y0, x1, y1], ...] where a nav's walking mesh ends: edges with no neighbour and no link."""
+    """The segments [[x0, y0, z0, x1, y1, z1], ...] where a nav's walking mesh ends: edges with no neighbour and no
+    link."""
     v = np.asarray(n.verts, float).reshape(-1, 3)
     segs = []
     for i in range(len(n.tri)):
         for k in range(3):
             if int(n.edge[i][k]) < 0 and not (n.flags[i] & (1 << k)):
                 a, b = v[n.tri[i][k]], v[n.tri[i][(k + 1) % 3]]
-                segs.append([a[0], a[1], b[0], b[1]])
-    return np.asarray(segs, float).reshape(-1, 4)
+                segs.append([a[0], a[1], a[2], b[0], b[1], b[2]])
+    return np.asarray(segs, float).reshape(-1, 6)
 
 
 def _clear(segs: np.ndarray, p: np.ndarray) -> float:
-    """The plan distance from p to the nearest place the mesh ends."""
+    """The plan distance from p to the nearest place the mesh ends within a body's height of p (BODY_HEIGHT): the edge
+    of another storey above or below in the same nav (a loft, a roof's top) bounds nobody on this floor."""
+    p = np.asarray(p, float)
+    if len(segs) and len(p) > 2:
+        lo, hi = np.minimum(segs[:, 2], segs[:, 5]), np.maximum(segs[:, 2], segs[:, 5])
+        segs = segs[(lo < p[2] + BODY_HEIGHT) & (hi > p[2] - BODY_HEIGHT)]
     if not len(segs):
         return math.inf
-    a, b = segs[:, :2], segs[:, 2:]
+    a, b = segs[:, [0, 1]], segs[:, [3, 4]]
     d = b - a
     t = np.clip(((p[:2] - a) * d).sum(1) / np.maximum((d * d).sum(1), 1e-9), 0, 1)
     return float(np.sqrt((((a + d * t[:, None]) - p[:2]) ** 2).sum(1)).min())

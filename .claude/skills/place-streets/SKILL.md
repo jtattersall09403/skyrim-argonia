@@ -271,8 +271,9 @@ end that does not meet. Their distances are game units, written with their metre
 A reach failure is read from `python -m tools.places reach <place> --from A --to B` (yes with the route, or no with where the mesh ends), never from a walker's report of a thing it could not find a way to (`place-walk`, "Reaching a thing").
 Skyrim's pathing does not measure a strip's width against a body (it marks triangles too tight for large creatures
 with their own flag instead), so `reach` answers yes along any joined mesh and names the narrowest strip on the way
-when every way crosses one narrower than a body (41: the human walking capsule, radius 20.6 at Nord height). On
-hand-laid mesh, which runs to the walls, look there: Bethesda's own doorway meshes are that wide at 99 doors in 100.
+when every way crosses one narrower than a body (41: the human walking capsule, radius 20.6 at Nord height). A strip's
+width is read against the mesh's edges within a body's height (119.5) of it, so a loft or a roof's top over a floor
+never narrows the floor; a strip named under a body is a real pinch on that floor, cured there. On hand-laid mesh, which runs to the walls, look there: Bethesda's own doorway meshes are that wide at 99 doors in 100.
 Generated mesh stands a body's 32 back from every wall, so a narrow strip of it is a wider way on the ground.
 Where two pieces of mesh meet at a point on one deck (a walkway's end on a platform), a walk-here zone (`walk.jsonl`,
 kind `walk`, its outline at the deck's height) laid on the deck across the join, kept off any wall, house or bridge,

@@ -105,3 +105,16 @@ def test_a_reach_in_one_room_reads_that_rooms_mesh_alone(tmp_path):
     ctx = Rch.room_ctx("p", tmp_path, "01Ship", navs_of=lambda esp: navs)
     assert list(ctx["navs"]) == ["a"] and ctx["navs"]["a"].space == "ANP_01Ship" and ctx["pairs"] == {}
     assert Rch.room_ctx("p", tmp_path, "NoSuchRoom", navs_of=lambda esp: navs) is None
+
+
+def test_a_storey_above_does_not_narrow_the_floor():
+    """The edge of another storey of the same nav (a roof's top 260 up over the Scale-Groomer's Hut floor) is no wall of
+    the floor below: a strip 64 wide stays a way with a loose 30-wide triangle hung over it."""
+    m = strip(64)["m"]
+    v = np.vstack([m.verts, [[20, -15, 260], [50, -15, 260], [35, 15, 260]]])
+    loft = nav("m", v, np.vstack([m.tri, [[8, 9, 10]]]), np.vstack([m.edge, [[-1, -1, -1]]]))
+    navs = {"m": loft}
+    assert R.solve(navs, {}, ("m", 0), ("m", 4), fit=R.ACTOR_RADIUS)["yes"]
+    low = nav("m", np.vstack([m.verts, [[20, -15, 40], [50, -15, 40], [35, 15, 40]]]), loft.tri, loft.edge)
+    assert not R.solve({"m": low}, {}, ("m", 0), ("m", 4), fit=R.ACTOR_RADIUS)["yes"]
+    assert 119 < R.BODY_HEIGHT < 120
