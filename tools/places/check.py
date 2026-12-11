@@ -1792,10 +1792,9 @@ def work_stop_problems(ctx, npcs: list[dict]) -> list[str]:
     off the mesh on the nearest mesh instead, wherever that is (Ishaxa, F108: a mark 72 units off the mesh in her
     bench, stood on in the game 107 units away behind a strip; Leeshaa's lean marker 84 off it against a wall, never
     reached, so she idled side-on with a basket), with no other furniture in a pinned keeper's sandbox ring (PIN);
-    any other furniture stop is entered from the mesh beside it
-    (the stop lookup, STOP_PLAN_TOL). In a room, a body-wide way runs on the built mesh from a door's arrival into the
-    room to that triangle (reach.solve with fit; on a mesh the build generated, the body less the mesh's own
-    erosion), so the buyer can walk up to them and talk."""
+    any other furniture stop is entered from the mesh beside it (the stop lookup, STOP_PLAN_TOL). In a room, a body-wide
+    way runs on the built mesh from a door's arrival into the room to that triangle (reach.solve with fit; on a mesh the
+    build generated, the body less the mesh's own erosion), so the buyer can walk up to them and talk."""
     from tools.places import reach as R
     dump, navs = ctx["dump"], ctx["navs"]
     refs = {r["fk"]: r for r in dump["refs"]}
@@ -1870,6 +1869,38 @@ def work_stop_problems(ctx, npcs: list[dict]) -> list[str]:
     return bad
 
 
+def said_hours_problems(ctx, npcs: list[dict], talk_root: Path | None = None) -> list[str]:
+    """A trader's own Services lines tell the hours and the room their vendor faction trades (service_hours): a line
+    that says eight until seven at the Lamp Walk where the record trades two until seven in the Offering House leaves a
+    buyer at a closed stall (F132)."""
+    from tools.places import service_hours
+    pid = ctx.get("place_id", "")
+    root = talk_root or B.ROOT / "newworld" / "story" / "talk" / pid
+    facts = {f["fk"]: f for f in ctx["dump"]["factions"]}
+    names = {n.get("name") for n in ctx["dump"]["npcs"] if n.get("name")}
+    rooms = {i["fk"]: i["name"] for i in (ctx.get("plan") or {}).get("interiors") or [] if i.get("fk") and i.get("name")}
+    bad = []
+    for n in npcs:
+        m = re.match(r"ANP_(.+)_([0-9A-Z]{26})$", n.get("edid") or "")
+        vend = [facts[f] for f in n.get("faction_keys") or [] if facts.get(f, {}).get("vendor")]
+        if not m or m.group(1) != pid or not vend:
+            continue
+        talk, others = root / f"{pid}.{m.group(2)}.tsv", names - {n.get("name")}
+        said = service_hours.said_hours(talk, others)
+        hours = tuple(vend[0].get("vendor_hours") or ())
+        if said and hours and tuple(said) != hours:
+            bad.append(f"{n.get('name')}: says they trade {said[0]} to {said[1]} (talk.services), but their vendor "
+                       f"faction {vend[0]['edid']} trades {hours[0]} to {hours[1]}: the line or the day gives way "
+                       f"(docs/design/consistency.md)")
+        cell = ((vend[0].get("plvd") or {}).get("cell"))
+        if cell in rooms:   # a shop's trader names their shop when they name a room at all
+            named = service_hours.said_places(talk, others, list(rooms.values()))
+            if named and rooms[cell] not in named:
+                bad.append(f"{n.get('name')}: says they trade at {', '.join(sorted(named))} (talk.services), but their "
+                           f"vendor faction {vend[0]['edid']} trades in {rooms[cell]}: the line or the record gives way")
+    return bad
+
+
 def check_services(ctx) -> list[str]:
     bad = service_rows(ctx)
     m = mine(ctx)
@@ -1879,6 +1910,7 @@ def check_services(ctx) -> list[str]:
     npcs = [n for n in m["npcs"].values() if n["fk"] in placed_npcs]
     bad += vendor_day_problems(ctx["dump"], npcs) + market_owner_problems(ctx["dump"]) + barter_line_problems(ctx["dump"], npcs)
     bad += work_stop_problems(ctx, npcs)
+    bad += said_hours_problems(ctx, npcs)
     for g in ctx["gives"]:
         k = g["give_kind_id"]
         if k in NOT_A_PLACE_SERVICE:

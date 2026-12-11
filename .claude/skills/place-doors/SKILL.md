@@ -86,7 +86,7 @@ set just behind the leaf, turned with it, no wider than the leaves.
 - **Where a player wakes or starts** (a new game's first view, a bed's wake) is no door's arrival: the quest that puts
   the player there owns it, its turn and first view (`quest-build`).
 - **Its lock and key** are the room's, its map marker the building's. A shop's door is opened and shut by its
-  keeper's day (`place-npcs`, A shop that works).
+  keeper's day (`place-npcs`, A service-giver, step by step).
 
 ## The arrival
 

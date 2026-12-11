@@ -41,6 +41,7 @@ level, no levelled lists: decision 0035) placed once as a persistent actor, with
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 TEMPLATE = {  # routine kind -> the vanilla package copied (Skyrim.esm)
@@ -262,7 +263,8 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
         return stop_height(x, y, walked["things"], walked["bases"], ground_z)
 
     def place_at(at: dict, why: str) -> str:
-        """A routine stop's target: the named ref of the place, else a persistent XMarkerHeading of ours there."""
+        """A routine stop's target: the named ref of the place, else a persistent XMarkerHeading of ours there, turned to
+        the stop's `facing`."""
         at = norm_at(at)
         if at.get("ref"):
             r = by_id.get(at["ref"])
@@ -275,7 +277,10 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
         if fk in by_fk:   # the same stop asked again (a vendor faction's place is its keeper's work stop)
             return fk
         sp = at.get("space", "exterior")
-        out["markers"].append({"fk": fk, "base": XMARKER_HEADING, "space": sp, "pos": at["pos"], "rot": [0.0, 0.0, 0.0],
+        # `facing`: the way the person faces standing there, in degrees of the game's heading (0 north, 90 east), as
+        # the marker's turn: a keeper faces the way a buyer comes in
+        turn = math.radians(float(at.get("facing") or 0.0)) % (2 * math.pi)
+        out["markers"].append({"fk": fk, "base": XMARKER_HEADING, "space": sp, "pos": at["pos"], "rot": [0.0, 0.0, round(turn, 5)],
                                "cell": list(cell_of(*at["pos"][:2])) if sp == "exterior" else None})
         by_fk[fk] = out["markers"][-1]
         return fk
@@ -461,7 +466,7 @@ def plan(P: dict, S: dict, ids, facts: dict, notes: list[str]) -> dict:
                 chest_ref = ids(f"ref:chest:{who}:{g}")
                 out["markers"].append({"fk": chest_ref, "base": chest_base, "space": "__chests__", "pos": [0.0, 0.0, 0.0],
                                        "rot": [0.0, 0.0, 0.0], "cell": None})
-                where = vendor_where(p, who, place_at)
+                where = vendor_where(p, who, place_at, g)
                 # its hours are the work stops at the place it trades, as a Skyrim keeper's package in the shop
                 at_where = [st for st in p.get("routine", []) if st.get("kind") == "work" and st.get("at")
                             and (st["at"].get("space", "exterior") == where.get("cell")
@@ -597,12 +602,14 @@ RESIST_REPLY = "You refused the Owing. There is no second offer."  # the guard's
 VENDOR_REACH = 256   # a stall trader trades this far from their stall, as Alvor at his forge's work marker
 
 
-def vendor_where(p: dict, who: str, place_at) -> dict:
+def vendor_where(p: dict, who: str, place_at, trade: str | None = None) -> dict:
     """Where a trader trades (the vendor faction's PLVD), as every vendor faction of Skyrim.esm names one: a keeper
     with a room trades in that room (the shop's cell, as Belethor's and the Riverwood Trader's); a stall trader within
-    reach of their stall (their main work stop's target, as Alvor's forge marker); anyone else near themselves."""
+    reach of their stall (their main work stop's target, as Alvor's forge marker); one who sells at two places of
+    their day (their service's `sells: "near_self"`: a morning stand and an afternoon shop) and anyone else near
+    themselves, over every work stop's hours."""
     work = [(i, st) for i, st in enumerate(p.get("routine") or []) if st.get("kind") == "work" and st.get("at")]
-    if not work:
+    if not work or any(s.get("sells") == "near_self" for s in p.get("services") or [] if s.get("kind") == trade):
         return {"near_self": 512}
     i, st = max(work, key=lambda w: (float(w[1].get("hours") or 0), -w[0]))
     sp = st["at"].get("space", "exterior")

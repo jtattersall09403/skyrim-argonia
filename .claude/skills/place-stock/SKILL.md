@@ -115,8 +115,10 @@ a trader sells first what the place itself makes, and each household keeps the t
 - The baseline is the archetype of role × band × culture: the band's carried gold and clothes, a tool or weapon
   of the trade, and jewellery from W3 up.
 - Each person's gear follows their trade kit and their region (section 4).
-- No two people of a place wear the same clothes, and headgear that hides the crest and horns is on at most half of
-  them (`faces` reports `same_dress` and `hidden_face`).
+- No two people of a place wear the same clothes, unless the place record or its people source says why a group
+  shares a piece (a uniform, a local style, a trade's sign), the reason written on each of their stock rows;
+  otherwise each person's headgear is their own, and headgear that hides the crest and horns is on at most half of
+  them (`faces` reports `same_dress` and `hidden_face`). People who share a piece still never look alike.
 - Dress and arms follow the wearer's people and office (`item_material.json` `dress`, each rule with its lore source):
   Naga clothes, leathers and flint weapons are worn only by the people of a place whose record says they are Naga (a
   tribeless camp), Kothringi dress only where a record says so (the Chime-Keepers), mage robes only by mages; every

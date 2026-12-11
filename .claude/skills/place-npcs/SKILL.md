@@ -19,7 +19,7 @@ parts 2 and 7 to 8 itself; the draft gives placeholder names until part 1 is don
 | 5 | Clothes and gear | `place-stock`, 4 (Materials) and 5 (People's possessions); a guard's issue | the stock source; the worn-mesh audit | `faces` (`same_dress`, `hidden_face`); `wornmesh` |
 | 6 | What they carry and own | `place-stock`, 5 (People's possessions, Containers' contents) | the stock source | the build's `stock` check |
 | 7 | Bed, day and spots | this skill, On the source's own furniture to A day of one's own | `draft people`; `tools.places.life` | `life check`; `draft check`; the build's `people` check |
-| 8 | A service, if they give one; a shop's day | this skill, A service-giver whole, A shop that works | the place build's services | the build's `services` and `doors` checks; the walk opens each trade |
+| 8 | A service, if they give one; a shop's day | this skill, A service-giver, step by step | the place build's services | the build's `services` and `doors` checks; the walk opens each trade |
 | 9 | Talk: greetings, their own lines, the Services answer | `talk-write`; `dialogue-write` | the talk plugin | `talk_check --place` |
 | 10 | The law, for a guard or a person of the watch | `place-law` | `draft jail` | the build's `jail` check |
 | 11 | A quest's use of them: speaking first, held, a scene, a death | `quest-write`; [blocks](../../../docs/design/blocks.md) | the quest form | the form check; the quest's walk |
@@ -203,7 +203,7 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
   moves earlier sleeps longer, so its breakfast still falls from 6; a hand-held row the stage gives back whole is
   counted at the hour it keeps.
 - Trade hours are the building's, never hashed (above): a worker sleeps at least six hours, eats the hour before
-  opening and after closing, and lies down after closing; a keeper's day in a shop is A shop that works (below).
+  opening and after closing, and lies down after closing; a keeper's day in a shop is A service-giver, step by step (below).
 - A hand-set day (`routine_hand`, or a routine a studio or agent save holds) keeps its stops and places; only its
   rest moves, and only where every hour it spends away from home (a scene's spot, a bench, another room) stays
   where it was: the hours at home beside the rest give way. A keeper's outdoor work stop inside shop hours moves
@@ -224,95 +224,79 @@ stage run, `python -m tools.places.life apply <place>` does the same on `people.
   finding seen to be right as built (a guest mat the record promises in a house) is accepted by a `life` row of
   place.json `draft.accepted_checks`, naming the room or ids the finding names and saying what was seen.
 
-## A service-giver whole
+## A service-giver, step by step
 
-- A promise a townsman serves beside his own life (a rootworm stop's handler, a follower) makes no person: it goes to
-  a resident (`place-people` chooses; until then the first resident with no service).
-- A `boat-stop`, `coach-stop` or `rootworm-stop` is served by its operator, working at the landing: a boat's at the
-  water's edge or on a deck over it, a coach's at the gate on the major road, a rootworm's where the story places
-  its stop. The thing the handler works at carries `stop` (the give kind); the `people` stage sets the work and
-  hours there. Destinations and fares are the travel network's (`docs/design/travel-network.md`): every route is a
-  pair, so the operator here sends the player back for the same fare by which the player came. A ride is offered
-  only once its far end's operator is drafted; until then the build lists it as waiting. Each operator has a
-  fare-short line of their own in `newworld/sources/travel/fare_short.json` (what they say to a player short of the
-  fare, `{fare}` in it), written in their voice by dialogue-write; no two operators say it alike.
-- A stop has its arrival ref, where a ride from elsewhere comes up: an XMarkerHeading (`Skyrim.esm:000034`) in the
-  exterior with the id `<place>.ARRIVAL<MODE>` (`helstrom.ARRIVALROOTWORM`), on the walking mesh a few steps from
-  the operator's work spot, facing the way a rider walks on into the place. Every line to the place lands there, as
-  Skyrim's carriages land beside the stables.
-- Traders work where the source's own trader of that trade worked. A spell seller works indoors in a hall open to
-  the public (a healer's hall, a mage's room), as Skyrim's court wizards do; a trainer of a school teaches where they
-  work.
-- A person's work stop is never in a private room unless that person is on the room's Lock List; check the room's owner and Lock List when placing the stop, or a player sent there trespasses.
-- **A trader** is a vendor faction of ours, one per trader (`tools/places/people.py`, services): its place and
-  hours as A shop that works (below) gives them, its list the vanilla vendor list of the trade (VEND), its merchant
-  chest a chest of ours in the place's chest cell (VENC: the trader row's list and gold from `place-stock`), and the
-  trade's vanilla Job faction beside it (none for general goods), with our barter faction. A trainer is a class of
-  ours with Teaches (the skill's place in the game's list, One-handed 0 to Enchanting 17, never its actor value),
-  our trainer faction and the skill's JobTrainer<Skill>Faction; an innkeeper is JobInnkeeperFaction with the rented bed owned by the inn's vendor faction until rented.
-- **Read back each service from the built plugin** before hand-over: `python -m tools.places check <place> --only
-  services` names a service-giver without the faction, the hours, the chest or the bed; in the game the walk speaks
-  to each at their hours and opens the menu five times: the sale or service topic shows every time (`place-walk`).
+Every service-giver (a trader, a trainer, an innkeeper, a stall's keeper, a travel operator) is made by these steps in
+order, each read back before the next. Every shop and stall is built as Skyrim.esm builds its own (145 vendor factions,
+22 locked shops, measured record by record with `dotnet <ArgoniaPlacesBuild> shopday <Data dir> Skyrim.esm
+Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build makes it all from the people source.
 
-## A shop that works
-
-Every shop and stall is built as Skyrim.esm builds its own (145 vendor factions, 22 locked shops, measured record by
-record with `dotnet <ArgoniaPlacesBuild> shopday <Data dir> Skyrim.esm Update.esm`; Belethor's and the Riverwood
-Trader are the plainest). The build makes all of it from the people source for every service-giver; nothing is set by
-hand.
-
-- **The room.** Owned by the shop's household faction and not public. Its way-in load door holds the lock on its
-  inner side, in the door's own record: Adept for a shop, with the shop's key, owned by the same faction; the outer
-  side has no lock and no owner. The room's Lock List names its keepers. A market hall, where traders of two or more
-  households keep their trades under one roof, is public and unlocked at every hour, and owned by the hall's own
-  faction with every seller in it, as Skyrim's shared halls are (the Ragged Flagon, the Bee and Barb), never by one
-  seller: each seller owns only the goods of their own stall.
-- **The keeper's day.** One work package from the trade's opening hour for all its hours (8 to 20 for most), its
-  place the counter, the station the trade works at (an enchanter, a lab, a forge) or a spot of the keeper's own,
-  with a small radius (48 or 64) on the floor a buyer walks to from the door. Where the shop has a counter, a counter
-  lean marker of their own behind it, facing the room a buyer comes in from (the draft check fails a keeper's marker
-  with a solid within a body's length in front of it at chest height); where it has none, a plain spot on the floor,
-  never a lean marker leaning on nothing. The spot the keeper stands on lies on the room's walking mesh, never in a
-  bench, a table or a wall: the game stands a person whose mark is off the mesh on the nearest mesh instead, wherever
-  that is, behind a partition as readily as beside the counter. No chair, bench or bed lies within the ring: the
-  sandbox sits them in it instead of at the spot (flag the piece Ignored By Sandbox where it must stay). Read the
-  spot with `python -m tools.places reach <place> --from <the door's arrival> --to <spot> --space <room>`: yes with
-  no strip under a body (a carried cave's rock is read by reach, never by eye). The services check fails a keeper's
-  stop more than a body's width off the mesh, one with furniture in its ring, and one no body-wide way reaches from
-  a door's arrival. Unlock On Arrival set (and Unlock doors at package start, as the Markarth general store's). The
-  keeper may sleep in the shop (Belethor) or come in from home (Arcadia, Angeline); breakfast before opening, dinner
-  after closing. The door opens when the keeper arrives and locks again when the last one on the Lock List leaves or
-  goes to bed.
-- **The vendor faction.** The Vendor flag; its hours from opening to closing, never across midnight (0 to 24 for a
-  trade open all day); where it trades: the shop's cell for a shop (77 of Skyrim's), the stall's work marker with a
-  radius of 256 for a stall (as Alvor's forge), near the trader for anyone else; its merchant chest in the place's
-  chest cell; the keeper in it at rank 0. Its vendor list (VEND) decides what shows on the trader's side of the trade
-  window as well as what they buy: a trade's own list names what it trades (VendorItemsBlacksmith, Apothecary,
-  Innkeeper ...), while VendorItemsMisc, the list of every general-goods vendor and fence of Skyrim's, names what it
-  does not, and goes with the not-sell-buy flag set, as Belethor's; without the flag a general trader sells only keys
-  and opens an empty window (`people.SELLS_ALL_BUT_LIST`).
-- **A stall.** A stall in the open is a trader's, as each of Whiterun's and Riften's market stalls is: its keeper's
-  work stop stands at it for all the trade's hours in one stretch (the vendor faction trades there; a town scene of
-  theirs meets them after closing, never between shifts), her goods lie on
-  its shelves and counter (`place-stock`, Goods on show), its trade's mark hangs by it (`place-signs`), and the
-  design table gives it its row (`place-design`). A stall no one keeps is not placed.
-- **The barter line.** Our traders' sale line and our trainers' training lines are our own (`ServiceTalk.cs`), as
-  Bruma's and Solstheim's people have theirs: our quest's copies of Skyrim's services and training topics, in our
-  words (`tools/places/service_talk.json`), never Random. The sale line is one line for our barter faction and
-  GetOffersServicesNow (true only inside the vendor faction's hours and place), carrying the vanilla line's barter
-  fragment; the training lines are one per skill, for our trainer faction and the skill's JobTrainer<Skill>Faction,
-  each with its prompt in our words (Skyrim's localized prompts read "Empty" from a plugin of ours).
-  Our people are never in JobMerchantFaction or JobTrainerFaction, so none of Skyrim's barter or training lines
-  passes for them: those are Random, the engine picks one per conversation, and for our people it showed the topic
-  in only some conversations. Each trader keeps the trade's own job faction for the trade's other lines. A vendor
-  faction with no place, or hours that wrap, never trades; a keeper elsewhere at the hour does not either.
-- **The check.** The place check reads each field back from the built plugin and fails a shop that differs in kind:
-  a vendor faction with no place or with wrapping hours, a general-goods list without its not-sell-buy flag, a keeper whose package at opening stands outside the vendor
-  faction's place, a person of ours in JobMerchantFaction or JobTrainerFaction, a trader outside our barter faction or
-  a trainer outside our trainer faction, our sale line missing or not one line, a trainer's skill with no line of ours,
-  a chest missing, a work package with no Unlock On Arrival, and a shop's way-in door with no lock or owner
-  (`tools/places/check.py`: services, doors). `draft check` fails a stall with no service-giver's work stop at it
-  and a kept stall with nothing on it (`tools/places/draft/stalls.py`), before anything is built.
+1. **Who serves.** A promise a townsman serves beside his own life (a rootworm stop's handler, a follower) makes no
+   person: it goes to a resident (`place-people` chooses; until then the first resident with no service).
+2. **Where they serve: the post.** The design table's room, stall, station or landing (`place-design`). Traders work
+   where the source's own trader of that trade worked; a spell seller in a hall open to the public, as Skyrim's court
+   wizards do; a trainer where they work. A post is never in a private room unless the person is on its Lock List.
+   An operator works at the landing (a boat's at the water's edge or on a deck over it, a coach's at the gate on the
+   major road, a rootworm's where the story places its stop), the thing worked at carrying `stop`.
+3. **When: the day.** One work package at the post from the trade's opening hour for all its hours in one stretch
+   (8 to 20 for most), the walk there inside the stop before it (`life.day_walk_faults`: about 240 units a game
+   minute; a service-giver's work reached more than 30 minutes late fails), breakfast before opening and dinner
+   after closing, Unlock On Arrival set (and Unlock doors at package start, as the Markarth general store's). A
+   trader who sells at two posts of one day (a morning stand, an afternoon shop) says so in the people source (their
+   service's `sells: "near_self"`), and both posts are their work stops. A scene meets them before or after their
+   hours, never between shifts. The keeper may sleep in the shop (Belethor) or come in from home (Arcadia, Angeline).
+4. **The spot they stand on.** On the post's floor where a buyer walks up to them:
+   - on the room's walking mesh, never in a bench, a table or a wall: the game stands a person whose mark is off the
+     mesh on the nearest mesh instead, wherever that is;
+   - reached a body wide from the door's arrival: `python -m tools.places reach <place> --from <the arrival> --to
+     <spot> --space <room>` says yes with no strip under a body (a carried cave's rock is read by reach, never by eye);
+   - with a small ring (48 or 64) holding no chair, bench or bed: the sandbox sits them in it instead (flag a piece
+     Ignored By Sandbox where it must stay);
+   - where the shop has a counter, a counter lean marker of their own behind it, with nothing in their face: the draft
+     check fails a keeper's marker with a solid within a body's length in front of it at chest height; which way
+     they otherwise face is no fault, since people turn to whoever speaks to them; where there is no counter, a plain
+     spot (it may carry a hand-set `facing`, degrees, 0 north), never a lean marker leaning on nothing;
+   - an operator's ride lands at the place's arrival ref, an XMarkerHeading `<place>.ARRIVAL<MODE>` a few steps from
+     the operator's spot, facing the way a rider walks on into the place.
+5. **The record.**
+   - A trader is a vendor faction of ours, one per trader (`tools/places/people.py`): the Vendor flag; its hours from
+     the first work stop at the post to the last, never across midnight (0 to 24 for a trade open all day); where it
+     trades: the shop's cell for a shop (77 of Skyrim's), the stall's work marker with a radius of 256 for a stall (as
+     Alvor's forge), near the trader for one with two posts or none; its list the trade's vanilla list (VEND:
+     VendorItemsMisc, the general trader's and fence's list, names what it does not trade and goes with the
+     not-sell-buy flag, as Belethor's); its merchant chest a chest of ours in the place's chest cell (VENC: list and
+     gold from `place-stock`); the keeper in it at rank 0, with the trade's vanilla Job faction beside it (none for
+     general goods) and our barter faction.
+   - A trainer is a class of ours with Teaches (the skill's place in the game's list, One-handed 0 to Enchanting 17,
+     never its actor value), our trainer faction and the skill's JobTrainer<Skill>Faction.
+   - An innkeeper is JobInnkeeperFaction with the rented bed owned by the inn's vendor faction until rented.
+   - An operator's destinations and fares are the travel network's (`docs/design/travel-network.md`): every route is
+     a pair; a ride is offered once its far end's operator is drafted; each operator has a fare-short line of their
+     own in `newworld/sources/travel/fare_short.json`, written in their voice by dialogue-write.
+   - The shop's room is owned by the shop's household faction and not public; its way-in door holds the lock on its
+     inner side (Adept, the shop's key, owned by the same faction) and its Lock List names its keepers. A market hall
+     (traders of two or more households under one roof) is public and unlocked, owned by the hall's own faction with
+     every seller in it (the Ragged Flagon, the Bee and Barb); each seller owns only their own stall's goods.
+   - A stall in the open is a trader's, as each of Whiterun's and Riften's is: its goods on its shelves and counter
+     (`place-stock`), its trade's mark by it (`place-signs`), its row in the design table. A stall no one keeps is not
+     placed.
+6. **What they say.** Our sale and training lines are our own (`ServiceTalk.cs`, words in
+   `tools/places/service_talk.json`), never Random: the sale line one line for our barter faction and
+   GetOffersServicesNow (true only inside the vendor faction's hours and place), the training lines one per skill.
+   Our people are never in JobMerchantFaction or JobTrainerFaction. Their own Services lines (talk.services) name the
+   post and the hours the record has: when the day or the post changes, the line is rewritten by the talk lane in the
+   same change, or the day gives way (`docs/design/consistency.md`).
+7. **The checks, last.** `python -m tools.places check <place> --only services` reads each field back from the built
+   plugin and fails: a service-giver without the faction, hours, chest or bed; a vendor faction with no place or with
+   wrapping hours; a general list without its not-sell-buy flag; a keeper whose package at opening stands outside the
+   vendor faction's place; a person in JobMerchantFaction or JobTrainerFaction; a trader outside our barter faction or
+   a trainer outside our trainer faction; our sale line missing or not one line; a trainer's skill with no line of
+   ours; a work package with no Unlock On Arrival; a shop's way-in door with no lock or owner; a keeper's stop off the
+   mesh by more than a body's width, not reached a body wide from the door's arrival, or with furniture in its ring; a trader whose own Services line states other hours or another room
+   than their record. `python -m tools.places.life check <place>` fails a late or broken day; `draft check` fails a
+   stall with no service-giver's work stop at it and a kept stall with nothing on it (`tools/places/draft/stalls.py`).
+   In the game the walk speaks to each at their hours, from the door, and opens the menu five times: the sale or
+   service topic shows every time (`place-walk`).
 
 ## Indoors by kind of place
 

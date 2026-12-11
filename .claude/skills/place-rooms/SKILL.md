@@ -77,7 +77,7 @@ is still there with its door pair.
   lives and works in each: a home is owned by its household and private, its way-in door (the door out to the street, or
   for a room entered from inside another, as a home below a market's hatch, the door back to that room) locked on the inner side by
   the household's richest member (W1 and W2 Novice, W3 Apprentice, W4 Adept, W5 Expert); a shop is built as
-  `place-npcs`, A shop that works, says; an inn, a spell-trader's hall and a room only guards live in are public
+  `place-npcs`, A service-giver, step by step, says; an inn, a spell-trader's hall and a room only guards live in are public
   and open, but a spell-trader who works in their own household's home keeps it a private home; every member or
   worker carries the room's key. A private home with people also gets a Lock List (its household) and its way-in
   doors owned by the household: a member's eat or home package unlocks the door when he arrives, and it locks again

@@ -5,6 +5,7 @@ interior door, one person with an owned bed and two stops, one navmesh per space
 import base64
 import copy
 import json
+import math
 from types import SimpleNamespace
 import sys
 from pathlib import Path
@@ -1166,7 +1167,8 @@ def _room_nav(width):
 
 def _shop_ctx(width, stop, notes=()):
     npc = {"fk": k(0x901), "name": "Ishaxa", "factions": [C.BARTER_TALK], "packages": [k(0x902)]}
-    dump = {"refs": [{"fk": k(0x903), "space": "ANP_Shop", "pos": list(stop), "base_type": "STAT"}],
+    dump = {"refs": [{"fk": k(0x903), "space": "ANP_Shop", "pos": list(stop), "base_type": "STAT",
+                      "rot": [0.0, 0.0, 3 * math.pi / 2]}],   # facing west, to the door's arrival
             "packages": [{"fk": k(0x902), "edid": "ANP_x_work1", "location": k(0x903)}]}
     plan = {"refs": [{"door": {"to_space": "Shop", "to_pos": [-150.0, 0.0, 0.0]}}], "notes": list(notes)}
     return {"dump": dump, "navs": {k(0x900): _room_nav(width)}, "plan": plan}, [npc]
@@ -1199,3 +1201,30 @@ def test_a_lean_marker_off_the_mesh_or_beside_a_chair_fails():
     assert any("holds DLC2DarkElfChair01R 18 units off" in b for b in C.work_stop_problems(ctx, npcs))
     ctx["dump"]["refs"][-1]["ignored_by_sandbox"] = True
     assert C.work_stop_problems(ctx, npcs) == []
+
+
+def test_a_trader_who_says_other_hours_than_their_record_fails(tmp_path):
+    """Meeja-Tsoi said eight until seven; her vendor faction traded two until seven (F132)."""
+    from tools.places import service_hours as H
+    assert H.ranges("It is open from eight until seven in the evening.") == [(8, 19)]
+    assert H.ranges("Come between nine and six.") == [(9, 18)]
+    assert H.ranges("I open at eight in the morning and close at eight in the evening.") == [(8, 20)]
+    iid = "JTM30R0H4G18Z3F47P0AS01C6B"
+    (tmp_path / f"p.{iid}.tsv").write_text("talk.services\tI have a stand. It is open from eight until seven in the "
+                                           "evening.\ntalk.services\tMy mats cost less than Kuxeesh's, between eleven "
+                                           "and four.\n")
+    npc = {"fk": k(0x910), "name": "Meeja-Tsoi", "edid": f"ANP_p_{iid}", "faction_keys": [k(0x911)]}
+    ctx = {"place_id": "p", "dump": {"factions": [{"fk": k(0x911), "edid": "V", "vendor": True, "vendor_hours": [14, 19]}],
+                                    "npcs": [npc, {"name": "Kuxeesh"}]}}
+    bad = C.said_hours_problems(ctx, [npc], tmp_path)
+    assert len(bad) == 1 and "says they trade 8 to 19" in bad[0]
+    ctx["dump"]["factions"][0]["vendor_hours"] = [8, 19]
+    assert C.said_hours_problems(ctx, [npc], tmp_path) == []
+    # the room the line names is the room the record trades in
+    (tmp_path / f"p.{iid}.tsv").write_text("talk.services\tI have a stand in the Lamp Walk of the Xanmeer, from eight "
+                                           "until seven in the evening.\n")
+    ctx["plan"] = {"interiors": [{"fk": k(0x920), "name": "The Xanmeer"}, {"fk": k(0x921), "name": "The Offering House"}]}
+    ctx["dump"]["factions"][0]["plvd"] = {"cell": k(0x921)}
+    assert any("trades in The Offering House" in b for b in C.said_hours_problems(ctx, [npc], tmp_path))
+    ctx["dump"]["factions"][0]["plvd"] = {"cell": k(0x920)}
+    assert C.said_hours_problems(ctx, [npc], tmp_path) == []

@@ -463,7 +463,7 @@ faction, whose one sale line (`ServiceTalk.cs`, our copy of OfferServicesTopic, 
 GetOffersServicesNow) is the only one that passes for him, as Bruma's and Solstheim's people have their own; never
 in JobMerchantFaction, whose Random lines showed the topic in only some conversations for our people. The build makes every field from the people source (`tools/places/people.py`,
 `People.cs`), and the place check reads each back (`check.py` vendor_day_problems, services, doors). The recipe is
-`place-npcs`, A shop that works. Unproven in the game: its proof is owed at the next walk, at one shop first
+`place-npcs`, A service-giver, step by step. Unproven in the game: its proof is owed at the next walk, at one shop first
 (the Feather Exchange: locked before 08:00, open with Ishaxa inside and trading from her arrival, locked after she
 leaves), then copied to every shop.
 
