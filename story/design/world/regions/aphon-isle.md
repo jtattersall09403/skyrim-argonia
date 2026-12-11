@@ -1,6 +1,6 @@
 # Aphon Isle
 
-**Aphon Isle** lies in the south-west of the province: island. Aphon Isle is a small island in Topal Bay with a belvedere, a signal tower and a smugglers' cave. It borders Topal Bay to the south-east. It holds 4 places; the region's row gives it to The Warden Marches. <!-- region:aphon-isle; cell:region=aphon-isle -->
+**Aphon Isle** lies in the south-west of the province: island. Aphon Isle is a small island in Topal Bay, the seat of Bramman's Brethren, with their watch house, a signal tower and their store cave. It borders Topal Bay to the south-east. It holds 4 places; the region's row gives it to Soulrest and the Topal Coast. <!-- region:aphon-isle; cell:region=aphon-isle -->
 
 ## Its nature
 
@@ -18,19 +18,19 @@ What grows commonest, by share of its plants: boulder (27%), dry tree (20%), und
 
 ## Its peoples
 
-A handful of watchers and smugglers live on the island, the watchers at the belvedere and the smugglers at the cave. <!-- region_note:aphon-isle/people -->
+The Brethren's crews live on the island: their captain and her officers at the Watch, a lookout at the tower and the store's crew at the cave. <!-- region_note:aphon-isle/people -->
 
-The places here belong to The Warden Marches (1 place, about 7 people); 3 places carry no culture in the data. <!-- place:region=aphon-isle -->
+The places here belong to Soulrest and the Topal Coast (1 place, about 7 people); 3 places carry no culture in the data. <!-- place:region=aphon-isle -->
 
 ## Its history, faith, trade and the present
 
-An Imperial retreat island; the signal tower and belvedere were built to watch the bay. <!-- region_note:aphon-isle/history -->
+An Imperial retreat island; the signal tower and belvedere were built to watch the bay. A customs watch of the Archwardens kept the belvedere until One-Eye's crews took it in 4E 196. <!-- region_note:aphon-isle/history -->
 
-Sailors' charms and a small Nine shrine at the belvedere serve the island's few people. <!-- region_note:aphon-isle/faith -->
+Sailors' charms and an old Nine shrine at the Watch serve the crews. <!-- region_note:aphon-isle/faith -->
 
-The island lives on customs levies, smuggling and salvage in Topal Bay. <!-- region_note:aphon-isle/economy -->
+The island lives on the prizes the Brethren take from the Company's ships in Topal Bay and smuggle out. <!-- region_note:aphon-isle/economy -->
 
-The Archwardens' customs watch mans the belvedere. The smugglers use the cave as their base. <!-- region_note:aphon-isle/present -->
+The Brethren hold the old belvedere as Bramman's Watch, their seat. They keep their prize cargo in Kelp-Mouth Cave and watch the bay from the signal tower. <!-- region_note:aphon-isle/present -->
 
 Law here, place by place: 4 under no law. <!-- place_law:region=aphon-isle -->
 
@@ -40,7 +40,7 @@ Each place below says what its record promises the player, how it is reached, an
 
 ### Bramman's Watch (also called Aphon Belvedere)
 
-A belvedere, about 80 m across, sited on hilltop, of The Warden Marches. In 4E 201 it is occupied, held by Bramman's Brethren, the pirates' seat under Captain Wazei-Vos, called One-Eye; 7 people live there. It is not built yet. <!-- place:aphon-belvedere -->
+A belvedere, about 80 m across, sited on hilltop, of Soulrest and the Topal Coast. In 4E 201 it is occupied, held by Bramman's Brethren, the pirates' seat under Captain Wazei-Vos, called One-Eye; 7 people live there. It is not built yet. <!-- place:aphon-belvedere -->
 
 A view-house built for an Imperial governor, with a tower on the water below it; now the seat of the pirates of Topal Bay, who call it Bramman's Watch. <!-- place_note:aphon-belvedere/overview --> Seven pirates live at the Watch. Their lookouts count every ship that comes into the bay for Gideon, and their boat crosses to Olvani. <!-- place_note:aphon-belvedere/present --> Argonian, Khajiit and Dunmer pirates under their captain, One-Eye, with a Dunmer quartermaster and an Argonian bosun. <!-- place_note:aphon-belvedere/people --> Built under the Empire as a governor's retreat. The Imperial garrison left at the secession and a customs watch of the Archwardens used it for two centuries. In 4E 196 One-Eye's crews took it, and the watch withdrew to Fort Shellmoth by Soulrest. <!-- place_note:aphon-belvedere/history -->
 
@@ -112,7 +112,7 @@ It is to be built from Icerunner in Skyrim.esm (a shipwreck: 25 buildings, 2 int
 
 ## What ranges it
 
-Pirates, smugglers and the sea itself threaten visitors to the island. <!-- region_note:aphon-isle/dangers -->
+The Brethren's crews attack a stranger who lands, and the sea itself threatens small boats. <!-- region_note:aphon-isle/dangers -->
 
 Away from roads and towns its baseline is wild (band 2 of 5, foes about level 10). Its ground, cell by cell: 19% settled and 81% wild. <!-- region:aphon-isle; cell:region=aphon-isle -->
 
@@ -124,10 +124,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **The region as a whole.**
 
-- The Archwardens have a lookout on it; smugglers have a cache there. <!-- region_note:aphon-isle/overview -->
-- The smugglers use the cave as their base. <!-- region_note:aphon-isle/present -->
-- A handful of watchers and smugglers live on the island, the watchers at the belvedere and the smugglers at the cave. <!-- region_note:aphon-isle/people -->
-- The island lives on customs levies, smuggling and salvage in Topal Bay. <!-- region_note:aphon-isle/economy -->
+- The island lives on the prizes the Brethren take from the Company's ships in Topal Bay and smuggle out. <!-- region_note:aphon-isle/economy -->
 
 **Bramman's Watch.**
 
@@ -146,7 +143,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **The Sallow Anne.**
 
-- The captain's strongbox is wedged somewhere in the cleft; the rival crew who sank the sloop, still on the bay; or the Kelp-Mouth smugglers who want the cargo first. <!-- place_note:shipwreck-m36-m95/hooks -->
+- The captain's strongbox is wedged somewhere in the cleft; the rival crew who sank the sloop, still on the bay; or Bramman's Brethren from Kelp-Mouth Cave, who want the cargo first. <!-- place_note:shipwreck-m36-m95/hooks -->
 - The Sallow Anne is a Khajiit smuggler's sloop that was wrecked on the rocks off Aphon Isle. <!-- place_note:shipwreck-m36-m95/overview -->
 - Aphon fishers dive for the silk, moon sugar and skooma flasks they can sell, and a smuggler from the bay comes now and then to search. <!-- place_note:shipwreck-m36-m95/people -->
 - A rival crew chased it onto the rocks off Aphon some years ago, and none of its crew came ashore. <!-- place_note:shipwreck-m36-m95/history -->

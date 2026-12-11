@@ -781,7 +781,7 @@
   },
   {
    "id": "aphon-isle",
-   "summary": "Aphon Isle is a small island in Topal Bay with a belvedere, a signal tower and a smugglers' cave.",
+   "summary": "Aphon Isle is a small island in Topal Bay, the seat of Bramman's Brethren, with their watch house, a signal tower and their store cave.",
    "landform": "island",
    "elevation_floor_m": 4.0,
    "elevation_summit_m": 26.0,
@@ -790,13 +790,13 @@
    "wetness": 0.4,
    "biome": "coastal island scrub",
    "climate": "warm and breezy with salt spray",
-   "culture_id": "crimson-red",
+   "culture_id": "umber",
    "danger_band_id": "D2",
    "statement_tier_id": "EXTRAPOLATED",
    "notes": [
     {
      "aspect": "overview",
-     "text": "Aphon Isle lies west of Gideon. The Archwardens have a lookout on it; smugglers have a cache there.",
+     "text": "Aphon Isle lies west of Gideon. Bramman's Brethren, the pirates of Topal Bay, hold it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -817,7 +817,7 @@
     },
     {
      "aspect": "history",
-     "text": "An Imperial retreat island; the signal tower and belvedere were built to watch the bay.",
+     "text": "An Imperial retreat island; the signal tower and belvedere were built to watch the bay. A customs watch of the Archwardens kept the belvedere until One-Eye's crews took it in 4E 196.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -838,7 +838,7 @@
     },
     {
      "aspect": "present",
-     "text": "The Archwardens' customs watch mans the belvedere. The smugglers use the cave as their base.",
+     "text": "The Brethren hold the old belvedere as Bramman's Watch, their seat. They keep their prize cargo in Kelp-Mouth Cave and watch the bay from the signal tower.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -859,7 +859,7 @@
     },
     {
      "aspect": "people",
-     "text": "A handful of watchers and smugglers live on the island, the watchers at the belvedere and the smugglers at the cave.",
+     "text": "The Brethren's crews live on the island: their captain and her officers at the Watch, a lookout at the tower and the store's crew at the cave.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -880,7 +880,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The island lives on customs levies, smuggling and salvage in Topal Bay.",
+     "text": "The island lives on the prizes the Brethren take from the Company's ships in Topal Bay and smuggle out.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -901,7 +901,7 @@
     },
     {
      "aspect": "faith",
-     "text": "Sailors' charms and a small Nine shrine at the belvedere serve the island's few people.",
+     "text": "Sailors' charms and an old Nine shrine at the Watch serve the crews.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -943,7 +943,7 @@
     },
     {
      "aspect": "dangers",
-     "text": "Pirates, smugglers and the sea itself threaten visitors to the island.",
+     "text": "The Brethren's crews attack a stranger who lands, and the sea itself threatens small boats.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

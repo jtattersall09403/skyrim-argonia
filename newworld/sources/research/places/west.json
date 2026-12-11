@@ -9602,6 +9602,7 @@
   },
   {
    "id": "aphon-belvedere",
+   "culture_id": "umber",
    "name": "Bramman's Watch",
    "status": "occupied",
    "held_by": "Bramman's Brethren, the pirates' seat under Captain Wazei-Vos, called One-Eye",
@@ -10920,7 +10921,7 @@
     },
     {
      "aspect": "hooks",
-     "text": "The captain's strongbox is wedged somewhere in the cleft; the rival crew who sank the sloop, still on the bay; or the Kelp-Mouth smugglers who want the cargo first.",
+     "text": "The captain's strongbox is wedged somewhere in the cleft; the rival crew who sank the sloop, still on the bay; or Bramman's Brethren from Kelp-Mouth Cave, who want the cargo first.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

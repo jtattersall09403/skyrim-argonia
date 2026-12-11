@@ -550,6 +550,11 @@ is the line's hardest fight. The guards and sellswords there are placed at the D
   Brethren's store and Aphon Signal Tower their lookout, since the main quest has left Aphon Isle. Marque Landing
   and Rainbreaker Keep become the Brethren's outpost, with no captives and no wet cells. Each place of the Brethren
   says that its crews let a member walk among them. The *Resolute Crest*'s hook no longer names a captive.
+- *Region records* changed with this page: Aphon Isle's (its summary and notes, `newworld/sources/research/regions/west.json`)
+  says the Brethren hold the island, their seat at the Watch and their store in Kelp-Mouth Cave, and its culture is
+  Soulrest and the Topal Coast's, whose Bramman's river is the Brethren's channel; Skeith Isle's (`eastcoast.json`)
+  gives Marque Landing to the Brethren and has Arorha's boatmen cross for the fare. The Sallow Anne wreck's hook has
+  the Brethren of Kelp-Mouth Cave after its cargo.
 - *Marque Landing keeps its name.* A place's name is read by the world's placed and mapped stages
   (`tools/newworld/rebuild.py`, `PLACE_MAP`), so a new name would rebuild them; the name already speaks of the
   Archon coast's letters of marque, which is the outpost's history.

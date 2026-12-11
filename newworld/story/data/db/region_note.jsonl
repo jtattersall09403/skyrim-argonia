@@ -10,16 +10,16 @@
 {"region_id":"althii-archipelago","aspect_id":"people","text":"Lilmoth-coast Argonians, tenants and labourers on the estates, garrison families of the Warden forts and the Three Waters Tribe.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"althii-archipelago","aspect_id":"present","text":"Lilmoth's merchant council leads the islands. Archwarden garrisons man forts in the east and the south-west, some of them against the council's wishes. Uluo's Three Waters people live in the north.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"aphon-isle","aspect_id":"climate","text":"The island is breezy. Salt spray and sea mist blow in off Topal Bay.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"aphon-isle","aspect_id":"dangers","text":"Pirates, smugglers and the sea itself threaten visitors to the island.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"aphon-isle","aspect_id":"dangers","text":"The Brethren's crews attack a stranger who lands, and the sea itself threatens small boats.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"aphon-isle","aspect_id":"ecology","text":"Scrub covers the hills, with gulls, crabs and kelp beds along the shore.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"aphon-isle","aspect_id":"economy","text":"The island lives on customs levies, smuggling and salvage in Topal Bay.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"aphon-isle","aspect_id":"faith","text":"Sailors' charms and a small Nine shrine at the belvedere serve the island's few people.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"aphon-isle","aspect_id":"history","text":"An Imperial retreat island; the signal tower and belvedere were built to watch the bay.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"aphon-isle","aspect_id":"economy","text":"The island lives on the prizes the Brethren take from the Company's ships in Topal Bay and smuggle out.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"aphon-isle","aspect_id":"faith","text":"Sailors' charms and an old Nine shrine at the Watch serve the crews.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"aphon-isle","aspect_id":"history","text":"An Imperial retreat island; the signal tower and belvedere were built to watch the bay. A customs watch of the Archwardens kept the belvedere until One-Eye's crews took it in 4E 196.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"aphon-isle","aspect_id":"landscape","text":"A low hilly island with rocky shores and a high spine running through it.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"aphon-isle","aspect_id":"look","text":"Low grey hills, scrub, white-washed lookout and a rocky shore.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"aphon-isle","aspect_id":"overview","text":"Aphon Isle lies west of Gideon. The Archwardens have a lookout on it; smugglers have a cache there.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"aphon-isle","aspect_id":"people","text":"A handful of watchers and smugglers live on the island, the watchers at the belvedere and the smugglers at the cave.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"aphon-isle","aspect_id":"present","text":"The Archwardens' customs watch mans the belvedere. The smugglers use the cave as their base.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"aphon-isle","aspect_id":"overview","text":"Aphon Isle lies west of Gideon. Bramman's Brethren, the pirates of Topal Bay, hold it.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"aphon-isle","aspect_id":"people","text":"The Brethren's crews live on the island: their captain and her officers at the Watch, a lookout at the tower and the store's crew at the cave.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"aphon-isle","aspect_id":"present","text":"The Brethren hold the old belvedere as Bramman's Watch, their seat. They keep their prize cargo in Kelp-Mouth Cave and watch the bay from the signal tower.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"arnesian-jungle","aspect_id":"climate","text":"Hot and wet. Rain and fog are the commonest weathers, with clear spells that come and go by chance.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"arnesian-jungle","aspect_id":"dangers","text":"Risky away from roads and dangerous at the Velothi ruins. The Thorn road and the towns are mostly safe.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"arnesian-jungle","aspect_id":"ecology","text":"Jungle hardwood, tree-ferns, vines and bright fungus; mudcrabs and slaughterfish along the banks and in the inlet, giant snakes and giant spiders inland, grass and saltrice near Thorn.","statement_tier_id":"EXTRAPOLATED"}
@@ -217,7 +217,7 @@
 {"region_id":"skeith-isle","aspect_id":"look","text":"Dark grey-green rock in sea-worn crags, thin grass, wind-bent scrub, grey shingle beaches, a keep on a rise and a spire called the Grey Tooth.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"skeith-isle","aspect_id":"overview","text":"A rocky island east of the mainland, home to two outlaw camps, an old Imperial keep and a single crag. Its dark green-grey rock matches the round island off Arnesia's coast.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"skeith-isle","aspect_id":"people","text":"About forty outlaws of mixed origin: Argonian boat-crews, Dunmer from Tear, runaway Archein families, Khajiit dealers.","statement_tier_id":"EXTRAPOLATED"}
-{"region_id":"skeith-isle","aspect_id":"present","text":"Two rival outlaw crews live on the island. The half-chartered pirates have their base at Marque Landing, the smugglers theirs at Hollow Tide Camp. Mainland boatmen stay away from it.","statement_tier_id":"EXTRAPOLATED"}
+{"region_id":"skeith-isle","aspect_id":"present","text":"Two rival outlaw crews live on the island: Bramman's Brethren hold Marque Landing as an outpost, and the smugglers have their base at Hollow Tide Camp. Arorha's boatmen cross to the beach below the camp for the fare.","statement_tier_id":"EXTRAPOLATED"}
 {"region_id":"topal-bay","aspect_id":"climate","text":"The bay is warm. Sea breezes, sea fog and passing rain storms come over it.","statement_tier_id":"CANON_DERIVED"}
 {"region_id":"topal-bay","aspect_id":"dangers","text":"Pirates, reefs and old wrecks threaten boats on the eastern coast of the bay and slaughterfish crowd the reef water.","statement_tier_id":"CANON_DERIVED"}
 {"region_id":"topal-bay","aspect_id":"ecology","text":"Sharks, crabs, mullet, eels and sea-birds live in the bay's shallow waters.","statement_tier_id":"CANON_DERIVED"}
