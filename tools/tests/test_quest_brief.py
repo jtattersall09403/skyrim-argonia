@@ -65,8 +65,10 @@ def test_an_empty_required_section_fails():
     whole = ("## What the player cannot see\n- Role: x\n## Surroundings\n- near their spot: the hut\n"
              "## Who you are to talk to\n- situation: y\n## Topics\n### t\n- Intent: z\n")
     assert m.brief_faults(whole, "Anyone", None) == []
+    assert m.brief_faults(whole.replace("- near their spot: the hut", "- Not yet built: no measured surroundings"),
+                          "Anyone", None) == []   # an unbuilt quest person's stated stance is a filled section
     bare = whole.replace("- situation: y", "- no sheet yet: stop and ask for one").replace(
-        "- near their spot: the hut", "- Not yet built: no measured surroundings")
+        "- near their spot: the hut", "")
     faults = m.brief_faults(bare, "Anyone", None)
     assert any("Surroundings" in f and "Anyone" in f for f in faults)
     assert any("Who you are to talk to" in f for f in faults)

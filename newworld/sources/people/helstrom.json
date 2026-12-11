@@ -514,7 +514,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "The youngest warden, set to stand before the strongroom's iron door until dawn.",
+     "text": "The youngest warden, set to keep watch outside the Council House from nightfall until dawn, with the strongroom's iron door behind the wall at his back.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "story/design/quests/lines/thieves.md"
@@ -2074,7 +2074,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He guards the streets by night for the city levy and lodges at the smith's house. The smith sharpens his blade for nothing.",
+     "text": "He guards the streets by night for the city levy and sleeps through the day in the Levy's Post. The smith sharpens his blade for nothing.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/people",
@@ -2402,8 +2402,17 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She owes sixty days of labour to a household that she wronged, by the ruling of the assembly's naheesh. She carries loads at the landing and keeps nothing of her pay until the sixty days are worked off.",
+     "text": "She owes sixty days of labour to a household she wronged, by the ruling of the assembly's naheesh. She carries Weighs-Every-Coin's loads at the city landing during the working day, and keeps nothing of her pay until the sixty days are worked off.",
      "tier": "AGENT_INVENTED",
+     "cites": [
+      "story/lore/topics/labour-and-bondage.md"
+     ]
+    },
+    {
+     "aspect": "history",
+     "text": "She took the eel-traps of a fisher household from their weir pegs one dusk and sold the catch at the landing before the household found the pegs bare. The household's elder brought it before the naheesh, who ruled sixty days of labour owed to them, and Weighs-Every-Coin later bought the debt.",
+     "tier": "EXTRAPOLATED",
+     "why": "The lore leaves what she did 'hers to tell' and fixes only sixty days on a ruling of the naheesh for a harm to another household. Sixty days is the top of the middling band (stolen catch or tools); the naheesh sets it; the wronged household is owed. A theft of a household's traps and catch is the table's own example, and it is a harm a poor porter of W1 wealth could do from need.",
      "cites": [
       "story/lore/topics/labour-and-bondage.md"
      ]
@@ -2553,7 +2562,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He rides the rootworms through the tunnels of the Hist roots to the villages of the basin. He brings back orders for the stall. In the mornings, from nine until noon, and again from four until seven he waits on the courier's mat in the Xanmeer's hall for the assembly's messages, and tells what he has heard in the villages.",
+     "text": "He rides the rootworms through the tunnels of the Hist roots to the villages of the basin. He brings back orders for the stall. In the mornings, from nine until eleven, and again from four until seven he waits on the courier's mat in the Xanmeer's hall for the assembly's messages, and tells what he has heard in the villages.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "story/lore/regions/middle-argonia.md",

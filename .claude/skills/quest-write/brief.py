@@ -144,8 +144,9 @@ def brief_faults(text, who, row):
     sheet, their quest facts, and (a place person) their day; each says the section, the speaker and the file."""
     def filled(head):
         m = re.search(rf"^## {re.escape(head)}.*?\n(.*?)(?=^## |\Z)", text, re.M | re.S)
-        return [x for x in (m.group(1).splitlines() if m else []) if x.strip() and not re.match(
-            r"- (no sheet yet|Not yet built|no routine|No stance)", x.strip())]
+        skip = r"- (no sheet yet|no routine|No stance)" if head == "Surroundings" else \
+            r"- (no sheet yet|Not yet built|no routine|No stance)"   # a person with no placed spot says "Not yet built": a stance
+        return [x for x in (m.group(1).splitlines() if m else []) if x.strip() and not re.match(skip, x.strip())]
     need = ["What the player cannot see", "Surroundings", "Who you are to talk to", "Topics"]
     if row:
         need.append("Your day")

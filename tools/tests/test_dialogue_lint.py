@@ -67,6 +67,11 @@ def test_b10_sealed_document_hits(row):
     assert hits("B10-bureaucratic-dressing", row)
 
 
+@pytest.mark.parametrize("row", ["Weighs-Every-Coin keeps the work roll at the landing.", "Your name is on the work rolls."])
+def test_b10_the_owners_work_roll_does_not_hit(row):
+    assert not hits("B10-bureaucratic-dressing", row)
+
+
 def test_a_topic_id_is_never_read_as_line_text(tmp_path, capsys, monkeypatch):
     f = tmp_path / "lines.tsv"
     f.write_text("topic.mn03-heem-jar\tShow me.\ntopic.x\tThe jar shows that someone was here.\n")
