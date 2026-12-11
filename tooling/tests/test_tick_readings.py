@@ -64,3 +64,10 @@ def test_churn_owes_only_each_places_latest_round_with_cures(monkeypatch):
     assert not any("helstrom" in o for o in owed)              # its latest round is not churning
     assert any("jal-veesa" in o and "2026-12-04" in o for o in owed)   # the latest round with cures
     assert any("F001 cured 2 times" in o for o in owed)
+
+
+def test_the_cures_reading_owes_each_row_that_fails_the_ledgers_rules(monkeypatch, tmp_path):
+    monkeypatch.setattr(T, "run", lambda argv, timeout=300: (1, "cure-x: the guard names the test that proves it\ncure rows checked: 2, failing: 1"))
+    monkeypatch.setattr(T, "LESSONS", tmp_path / "none.jsonl")
+    lines, owed, _ = T.duty_cures(0.0)
+    assert owed and "cure-x" in owed[0]

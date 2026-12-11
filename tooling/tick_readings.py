@@ -117,7 +117,10 @@ def cure_rows(since: float, path: Path = LESSONS) -> list[dict]:
 
 
 def duty_cures(since: float) -> tuple[list[str], list[str], list[str]]:
-    owed = [f"{r['id']}: {r.get('card')} cured in {str(r.get('cure'))[:9]} with {' and '.join(k.title() + ': none' for k in r['none'])}"
+    rc, out = run([PY, "tooling/red_lesson.py", "check"])
+    failing = [f"cure row fails the ledger's rules: {ln.strip()} (owed by the lane that cured it; red_lesson.py amend)"
+               for ln in out.splitlines() if ln.strip() and not ln.startswith("cure rows checked")]
+    owed = failing + [f"{r['id']}: {r.get('card')} cured in {str(r.get('cure'))[:9]} with {' and '.join(k.title() + ': none' for k in r['none'])}"
             f" ({str(r.get('skill') if 'skill' in r['none'] else r.get('guard'))[:140]}): owed by the lane that cured it, "
             "until accepted (red_lesson.py accept <id> --why) or sent back" for r in cure_rows(since)]
     return owed or ["cure rows: nothing owed"], owed, []

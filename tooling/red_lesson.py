@@ -367,10 +367,11 @@ def cure_problems(sha: str, guard: str, skill: str, cwd: Path | None = None) -> 
     if git("merge-base", "--is-ancestor", sha, "origin/main").returncode:
         bad.append(f"{sha} is not on origin/main")
     if not re.match(r"none\s+[-\u2013\u2014]\s+\S", guard.strip(), re.I):
-        tests = re.findall(r"[\w./-]*tests?/test_[\w]+\.py", guard)
+        # a test file, or a check script that runs compiled tests (skse/check.sh, tooling/check_my_quests.sh)
+        tests = re.findall(r"[\w./-]*tests?/test_[\w]+\.py|[\w./-]+/check[\w]*\.sh", guard)
         if not tests or not all((cwd / t).exists() for t in tests):
-            bad.append("the guard names the test that proves it, by its file (tools/tests/test_x.py), and that file "
-                       "exists (or `none - <why>`)")
+            bad.append("the guard names the test that proves it, by its file (tools/tests/test_x.py, or a check script "
+                       "such as skse/check.sh), and that file exists (or `none - <why>`)")
     if not re.match(r"none\s+[-\u2013\u2014]\s+\S", skill.strip(), re.I):
         sk = skill.split()[0].rstrip(":,") if skill.strip() else ""
         if not sk or not (cwd / sk).exists():

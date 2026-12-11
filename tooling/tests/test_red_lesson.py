@@ -214,3 +214,6 @@ def test_a_cure_row_is_amended_by_the_tool_with_its_why_and_what_stood_before(re
     r = R.load()[0]
     assert r["cure"] == sha[:9] and r["amended"][0]["before"] == {"cure": "deadbeef", "guard": "none - later"}
     assert R.cure_problems(r["cure"], r["guard"], r["skill"], repo) == []
+    (repo / "skse").mkdir()
+    (repo / "skse/check.sh").write_text("")
+    assert R.cure_problems(r["cure"], "the naming plugin's tests (skse/check.sh)", r["skill"], repo) == []
