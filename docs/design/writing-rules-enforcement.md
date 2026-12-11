@@ -30,7 +30,7 @@ Keys. OB = story/design/owner-bar.md; RI = docs/rulings-index.jsonl (row id); T4
 | 13 | A figure goes where a speaker would put it: a set phrase keeps its plain words, the figure follows in its own sentence ("No gold, no raft. The fare is 25 gold.") | OB (A line many people say); RI W-number-said-as-people-say-it | yes | none | - | nothing |
 | 14 | Exclamation marks and ALL-CAPS emphasis at most once a scene; semicolons almost never in dialogue | SC §4; SG 1.2 | yes | none | - | nothing |
 | 15 | No phonetic accent spelling; accent by syntax and address only | SG 1.6 | yes | none | - | nothing |
-| 16 | Contractions and formality follow the person; Argonian and Khajiit speakers use full forms except when angry ("does not in a chatty mouth is a machine tell") | SG 2.9 rule 5; bans B06 (not an owner quote) | yes | partial: B06 (Argonian and Khajiit only; other races not checked) | - | linter |
+| 16 | Almost everyone uses contractions; full forms only for a speaker marked `register: formal` (a daedra, a god, a highbrow person, a very formal setting) | OB (Contractions); RI W-contractions-used | yes | B06 (set warning, per person) | - | linter |
 | 17 | "Name" as a verb is banned (names, named, naming); restructure, never swap the verb; "her name is Tsaxi-Rei" is fine | OB; RI S-writing-no-names-verb | yes | B27 | - | linter |
 | 18 | "Keep/keeps/kept/keeper" only for literally storing a thing ("he keeps his wine in the cellar"); never a charge, watch, way | OB; RI E-keep-only-literal; SC 3.17 | yes | B31 (warn, flags every use) | Who does what: "figurative keep and hold" | both |
 | 19 | "Hold/holds/held" only literally or in a rare set idiom ("hold your tongue"); never occupying, ruling, believing | OB; RI E-keep-only-literal, E-halls-and-places-do-not-act; SC 3.17; SG 1.6 | yes | B32 (warn) and B14 (cap of 2 per file for occupying a place) | Who does what: "figurative keep and hold" | both |
@@ -56,7 +56,7 @@ Keys. OB = story/design/owner-bar.md; RI = docs/rulings-index.jsonl (row id); T4
 | 39 | No colon that hands a sentence its result ("activate the door: it opens"); colon-reveal ("one purpose: fear") | RI B-quest-text-rules-2026-11-17; SG 1.6; SC 3.8; T45 | yes | B21 | - | linter |
 | 40 | No tag by negation after a statement ("and no other way", "and nothing else", "and not before") | OB; RI B-no-tag-by-negation | yes | B29 | - | linter |
 | 41 | Lines say one thing plainly, never squeezed into few odd words ("I carry for them"); say who does what to whom and why, so a stranger can follow | OB (Lines say one thing plainly; Say it in full); RI S-writing-plain-not-squeezed; SC 3.4; SG 2.9; T45 | yes | partial: B05 (one pattern, "for the X and the Y.") and B02, B03 | Step 3: "a squeezed sentence"; Who does what: "compression" | both |
-| 42 | Stranger test; spoken, not written; one event per sentence in the order it happened; no stacked qualifiers | SG 2.9 rules 1, 3, 4 | yes | none | Step 3: "a squeezed sentence" (stranger reading with the line before) | reader |
+| 42 | Stranger test; spoken, not written; no stacked qualifiers | SG 2.9 rules 1, 3, 4 | yes | none | Step 3: "a squeezed sentence" (stranger reading the whole answer) | reader |
 | 43 | A person says plainly what they do before leaning on it; first topic reply says who they are and glosses each of our words | SG 2.9 rule 2, 2.10; OB (A term an outsider would not know); RI B-outsider-term-explained | yes | B04 (review-only, no regex) | - | writer only |
 | 44 | A thing the giver mentions that the player cannot yet know gets a topic to ask what it is ("the rootworm") | OB; RI S-asked-about-what-is-mentioned | yes | none | - | writer only |
 | 45 | Distinctive or unusual phrases not used more often than a player expects; an agent reviews, never a script; a fix rewrites the line, no like-for-like swap | OB (2026-12-11); RI S-writing-distinctive-phrases-not-overused; SC (never swap one device for another) | yes | none (by his word, never a script) | Step 3b (variety read) | reader |
@@ -76,8 +76,8 @@ Keys. OB = story/design/owner-bar.md; RI = docs/rulings-index.jsonl (row id); T4
 | 59 | Uniform sentence length; uneven rhythm ("one sentence four words, the next twenty-five") | T45 (reader-only table); SC 3.16; SG 2.5 | yes | none (tool: personality lengths, not the linter) | - | nothing |
 | 60 | Bland politeness: everyone pleasant; at least one curt speaker in three | T45 (reader-only table) | yes | none | - | nothing |
 | 61 | Every line a hook; too tidy and too balanced ("The toll is harsh, but it keeps the road safe") | T45 (reader-only table); SG 2.5 | yes | none | - | nothing |
-| 62 | A one-word address sentence in a greeting or bark ("Citizen.", "Friend.") | T45 (dialogue duplicate gate) | yes | none (a gate, not the linter) | - | nothing |
-| 63 | Fact first, one opinion in a clause, then stop; humour in the pose; bulk lore in books, never in a greeting or bark | SG 2.10 | yes | none | - | nothing |
+| 62 | Address words (outlander, stranger, friend, traveller, my friend) in greetings only, never in a topic answer; no one-word address sentence in a greeting or bark ("Citizen.", "Friend.") | OB (Address words); RI W-address-only-in-greeting; T45 | yes | B76 (set, error) | - | linter |
+| 63 | Fact first, an opinion where the person has one; humour in the pose; bulk lore in books, never in a greeting or bark | SG 2.10 | yes | none | - | nothing |
 | 64 | Dialogue is Morrowind-like in structure and style; lines run to Morrowind length for their kind (greeting about 6 words, topic 20 to 70), never squashed | OB (People and talk); RI E-morrowind-dialogue, E-people-differ-like-morrowinds; SC §4 | yes | none (tool: personality lengths) | - | nothing |
 | 65 | People differ by situation, attitude, knowledge and register, never by traits, speech habits, pet subjects or catchphrases ("gimmicky", "corny AI rubbish") | OB; RI E-no-gimmicks-in-dialogue, E-no-identify-from-few-lines | yes | none (tool: personality gimmicks) | - | nothing |
 | 66 | A speaker never describes their own doings in an accuser's words (a robber does not say "robbery") | OB (first repo notes); RI E-speaker-voice-rules | yes | none | - | nothing |
@@ -99,11 +99,13 @@ Keys. OB = story/design/owner-bar.md; RI = docs/rulings-index.jsonl (row id); T4
 | 82 | Place records are reference register (a UESP page): no address to the reader, no closer, label fields lower case with no full stop | SC §4; T45; SG | no: place and region records | - | - | nothing |
 | 83 | Design, pipeline or session voice and provenance markers in world prose ("the reveal IS the beat", "Canon:", "where the game starts") | T45; SC 3.14 | no: record and note fields; a speaker does not use design voice | - | - | nothing |
 | 84 | Label-field and set-shape rules (mood, condition, hook, opportunity, signatureFeature, senses closer, approach formula, echo between fields, one-sentence paragraph) | T45; SC 3.15, 3.16, §4 | no: place record fields | - | - | nothing |
+| 85 | "Nobody" and "no one" in speech: at most once per person, and not by more than one speaker in three of a place or quest | OB (Nobody); RI W-nobody-counted | yes | B77 (set) | - | linter |
+| 86 | Every speaker says the literal thing; only a person marked `speech: figurative` uses figures | OB (Literal speech); RI E-keep-only-literal | yes | none (B31, B32 cover keep and hold only) | batch-read: "which words are not meant literally? quote them", checked by the rewriter | reader |
 
 ## Counts
 
-- Total rows: 84
-- Rows applying to dialogue: 75
+- Total rows: 86
+- Rows applying to dialogue: 77
 - Rows "nothing" (all rows): 32; of the rows applying to dialogue: 24
 - Rows "writer only": 11
 - Of the 75 dialogue rows: linter 16, reader 12, both 12, writer only 11, nothing 24

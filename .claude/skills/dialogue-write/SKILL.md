@@ -27,8 +27,8 @@ The writer works only from a brief built from a record:
   the `topic` rows, and says when the talk can happen (a hostile place's flips).
 
 A brief contains: what the player can see (race, sex, look, outfit); what they cannot (role, services,
-factions, wants, fears); the person's sheet (situation, attitude, cares, register; section 2); the voice card and the stance voice (chatter, contraction rate, address term, quirk,
-never-mentions); the culture chain; the others the player may be sent to; the things lines may name, by id;
+factions, wants, fears); the person's sheet (situation, attitude, cares, register; section 2); the voice card and the stance voice (chatter, address term, quirk,
+never-mentions; `register: formal` where the person's row has it); the culture chain; the others the player may be sent to; the things lines may name, by id;
 and per topic the intent or opinion, the facts it may state and hide, the speaker's knowledge, the links it
 grants, and what the player already knows.
 
@@ -95,7 +95,9 @@ People of one place may give the place's own answer to a place topic in much the
 rule allows; the person shows in their greeting, their own topics and their attitude.
 
 **Length by kind.** A reply's length follows its kind (`voices.md`, "Length by kind"), each kind at its own length with room to say its whole: a greeting is a short hello coloured by the person's situation and attitude, with their name and trade left for `self`; a topic answer commonly 20 to 70 words; directions and rumours longer still.
-A line is full, readable sentences that a stranger follows with only the line before it: who does what, for whom, why and what comes of it. Never pack several facts into one clause: each fact gets its own clause or sentence, which makes the line longer. An explanation takes as many sentences as its steps need. A term an outsider would not know is explained as section 4 says ("A person's first topic reply"). No extra closing sentence restates or decorates what was just said (B29: a tag by negation such as "and no other way", a moral, an echo of the point).
+An answer is full, readable sentences that a stranger follows from its start: who does what, for whom, why and what comes of it. Several facts are never squeezed into a clause too small for them; each gets the words it needs, and the answer is as long as it needs, within Morrowind's measured range for its kind (the voice card's sentence figures describe that range and are no target). An explanation takes as many sentences as its steps need. A term an outsider would not know is said in full or explained where it first comes up in this person's talk ("the work roll", never "the roll" alone), as section 4 says ("A person's first topic reply"). No extra closing sentence restates or decorates what was just said (B29: a tag by negation such as "and no other way", a moral, an echo of the point).
+
+**The unit is the whole answer.** An answer is all the rows of one topic, in order, said to the player's on-screen prompt (the menu text in `newworld/story/talk/topics.json`, or the quest line's prompt). Write it whole against that prompt, saying each fact in full once, then break it into rows. A later row never restates an earlier row's fact and never opens on a word that points back at it ("that debt"); `python3 -m tools.dialogue_review repeats <file>` lists the rows that do. Readers, rewriters, the explain-back read and the samples are always given the whole answer with its prompt.
 
 **An answer is shown a response at a time.** The lengths above are an answer's total. The game shows it as
 Skyrim does, one response at a time, a line or two on screen. The builder makes the responses, so the writer writes whole sentences and never shortens one for the screen: it packs short sentences into a response while it stays within 120 characters, and splits a sentence over 150 characters across responses at a word boundary, a comma or dash first. So a quest line is written as plain sentences and left to the builder to break; a place's talk row (`<topic>\t<text>`, rows of one topic in order) is a response of its own, which
@@ -116,7 +118,7 @@ player meets it (and later several places together) and answers, with examples: 
 length, rhythm or way of answering? Does anyone read as a gimmick or a caricature?
 
 **Listener variants.** The speaker and the player can each be any of the ten races. Use the speaker's voice card in `voices.md`
-(contraction rate, sentence length, self-reference, address). Write listener variants where the line
+(self-reference, address). Write listener variants where the line
 changes:
 
 - **Player race:** address terms and attitude follow the speaker's race and culture sheets (`voices.md`).
@@ -134,20 +136,19 @@ changes:
   law).
 - **Player crime here:** the person's crime greeting replaces the normal one.
 
-## 3. Find agents
+## 3. Morrowind models
 
-Every run finds its models first, a rewrite of one line included. The corpus
-(`$ARGONIA_PRIVATE/dialogue/morrowind/morrowind-full.json`, never committed; `ARGONIA_PRIVATE` is
-`/home/ubuntu/argonia-private`) is split by topic kind into `groups/` by `corpus_split.py` (run it once if the
-folder is missing). The writer is started directly by the lane that orchestrates: only then can it
-start agents. Spawn one `corpus-find` agent per group the brief's topics touch, in parallel, each given its
-group file, the speaker (race, sex, role, chattiness, friendliness), its topics with their bands, and its report
-path `$ARGONIA_PRIVATE/dialogue/morrowind/finds/<speaker ref6 or brief name>/<group>.txt`. The groups: greetings
-(the speaker's race file) and refusals; trade and service; place and directions (with each route's shape from the
-brief); rumours and advice; creatures and danger; quest arcs (offer, detail, directions, reminder, success,
-failure); topics in general. Each returns up to four lines per topic and wording. Check every id and quote against
-the corpus before using it, and list the ids each topic is modelled on in the return. A person's lines are not
-taken without their finds. Never paste Morrowind lines into the repo. Skyrim's lines are a second corpus in the same group layout (`$ARGONIA_PRIVATE/dialogue/skyrim/groups/`, plus a
+The models are found before any writer or rewriter starts, by whoever starts it, with the script
+`python3 -m tools.dialogue_review.find_close ANSWERS --out DIR` (ANSWERS: the brief's topics, or the flagged answers of a
+review, each with speaker, topic, prompt and rows). It searches the Morrowind corpus
+(`$ARGONIA_PRIVATE/dialogue/morrowind/`, never committed; `ARGONIA_PRIVATE` is `/home/ubuntu/argonia-private`) and
+writes, outside the repo, up to four close rows per answer in corpus-find's `id | race/sex | band | text` shape under
+`DIR/finds/<speaker>/`, plus `models*.out.json` for `save-models`. Where no row is close it adds up to three rows
+marked `related: <theme>` (themes in `tools/dialogue_review/related_themes.yaml`); a related row is a style anchor
+only and never a source of facts. The writer is given the output files and reads them; it starts no agent. Check every id and quote
+against the corpus before using it, and list the ids each topic is modelled on in the return. A person's lines are not
+taken without their finds. A `corpus-find` agent may be started afterwards by the top-level lane as an optional
+quality pass on topics the script served weakly. Never paste Morrowind lines into the repo. Skyrim's lines are a second corpus in the same group layout (`$ARGONIA_PRIVATE/dialogue/skyrim/groups/`, plus a
 `scenes` group; each row one INFO with its responses as `[1] [2]`, the subtitle unit), made by `ArgoniaPlacesBuild
 dialogue $ARGONIA_PRIVATE/dialogue/skyrim <Data>/Skyrim.esm <Data>/Update.esm <Data>/Dawnguard.esm
 <Data>/HearthFires.esm <Data>/Dragonborn.esm` then `skyrim_split.py`; a find agent is given the Skyrim group file
@@ -167,7 +168,7 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   conditions. Write nothing that is false at the window's far end, in the fallback's other cases (a "not now" line
   covers every reason the pass line failed), or once the clock moves ("four hours ago"). Once a quest has ended, no
   line offers or describes its task; only the greeting for that ending speaks of it.
-- **The prompt is the player's sentence.** A full sentence the player would say with what the brief lists under "the
+- **The prompt is the player's sentence, and the answer answers it.** A full sentence the player would say with what the brief lists under "the
   player already knows" ("the boat" is a label and no prompt; "Did you see who came to the tree?" is a prompt). The compiler
   adds a check's label; never write a threshold. A prompt that commits the player states the deal.
 - **A topic makes sense said to this person, here, now.** Read the exchange in the order the player meets it: the
@@ -177,8 +178,7 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   where a thing is of the person holding it or standing in it; never asks what the speaker's opener or the line before
   has just told ("Who are you?" after they gave their name: ask on into what they left open, "Who are the Naga?");
   never names a thing, person or place the player has not yet met by that stage; and is said from the player's side
-  ("Your work", never "My work"). The answer is touched only as far as it must be to follow the new prompt: an opener
-  that already said "speak low" is not said again. The quest form's `prompt-self` rule refuses a prompt that calls its
+  ("Your work", never "My work"). The answer is written whole against its prompt, saying in full what the prompt asks. The quest form's `prompt-self` rule refuses a prompt that calls its
   speaker by the name the game shows over them.
 - **A line makes sense said by this person, here, now.** Read each answer as its speaker, standing where their routine
   puts them (their work spot or home), to the stranger in front of them. A speaker never speaks of their own group or
@@ -205,7 +205,7 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
 - **A talked route is an argument that settles the matter itself**: the player has nothing to promise or do afterwards.
 - **People by the name the game shows.** A person the player can meet is called what their base is called, with the role
   beside it once; pronouns follow the brief's sex for that person.
-- **One speaker, one fact, per place** (section 1). Give this speaker's own fact or their view of it in one clause.
+- **One speaker, one fact, per place** (section 1). Say this speaker's own fact or their view of it, in this speaker's way.
 - **Wordings by regard.** The default wording is written for every line. A warm (regard 1 or more) and a cool (below
   0) wording are written only where the brief marks the line "after a regard change". All three wordings state the
   same facts and make the same commitment as the line's `sets`; only manner and length differ. Length follows
@@ -256,17 +256,27 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   "sacred ground"); who says it leads ("According to the people who live there, the Hist around which the town is
   built is asleep"); a passive where the doer does not matter ("ground that is left untouched"); two sentences for
   two facts; who says it as the verb ("Each crew swears by its ship's figurehead"); a full relative with "that",
-  "which", "where" or "through which", sparingly. "That" every time is one way, not the way. A speaker whose voice
-  card is blunt or brisk (Nord, Orc, Redguard, Breton, Bosmer) may use one short plain clause of at most six words
-  in a reply, never the who-says kind.
-- **Plain and explicit:** who did what and why, in plain clauses (B05); every quest line can be acted on. Each
-  sentence says in full who does what to whom, and why, so a stranger could tell from it and the sentence before it:
-  never squeezed into a clipped phrase ("I carry for them" says nothing of what is carried, from where, for whom or
-  for what pay; "I carry goods up from the rafts to those houses. They pay me by the load." says it). Never join two
-  clauses with a comma and "and" (B42): make two sentences or recast. Where a full sentence runs long, it becomes two;
-  the builder packs short sentences into one response, so length is never a reason to squeeze. An answer still says
-  at most eight responses, as Skyrim's never say more (`talk_check --place` counts them): an answer of many rows,
-  such as a place's services, is told in fewer, fuller sentences rather than cut short.
+  "which", "where" or "through which", sparingly. "That" every time is one way, not the way.
+- **Plain and explicit:** who did what and why, in plain clauses (B05); every quest line can be acted on. An answer
+  says in full who does what to whom, and why, so a stranger could tell from it alone; it is never squeezed into a
+  clipped phrase ("I carry for them" says nothing of what is carried, from where, for whom or for what pay; "I carry
+  goods up from the rafts to those houses. They pay me by the load." says it). The joining words (because, so, when,
+  which, until, but) are kept and used where the sense joins two things. A comma and "and" joining two clauses (B42)
+  is cured by recasting with another joining word or a clause, never by chopping the answer into short sentences. The
+  builder packs short sentences into one response and splits a long one across responses, so length is never a reason
+  to squeeze. An answer still says at most eight responses, as Skyrim's never say more (`talk_check --place` counts
+  them): an answer of many rows, such as a place's services, is told in fewer, fuller sentences rather than cut short.
+- **Contractions (B06).** Almost everyone uses them (don't, it's, I'll). Full forms belong only to a speaker whose row
+  in `newworld/places/*/people.jsonl` carries `register: formal` (a daedra, a god, a highbrow person, a very formal
+  setting). The lint warns on a person with none.
+- **Every speaker says the literal thing.** They write names on the work roll, never "take" them; they work for a
+  household, never "bend a back" or "pay with their hands". Only a person authored to speak in figures, marked
+  `speech: figurative` in their record, uses them. Keep and hold are only literal (B31, B32).
+- **A term is said in full where it first comes up in each person's talk** ("the work roll", never "the roll" alone), or explained there.
+- **Address words in greetings only (B76).** Outlander, stranger, friend, traveller and the like belong in a greeting,
+  never in a topic answer.
+- **"Nobody" and "no one" are counted (B77)** per person and per place like the comma and "and" of B42; say who
+  ("the elders", "no Argonian") where it reads as well.
 - **A distinctive phrase is one speaker's.** Before writing, read the brief's **Already said near you** for the turns
   of speech, images and sentence shapes other speakers already use, and say each thing in this speaker's own way from
   their trade, mood and relation to the hearer; a phrase a player would notice hearing twice is used once in a place,
@@ -274,9 +284,9 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   for it).
 - **British English** spelling and punctuation, no serial comma (B08); the style guide
   (`../../../story/design/text/style-guide.md`) and its culture registers bind every line.
-- No text macros: Skyrim prints `[player]`, `[player race]` and the like as written. Address the player by a word the
-  speaker would use; where the address changes with the player's race, write a variant line for that race (it is built
-  as its own line, gated on the player's race).
+- No text macros: Skyrim prints `[player]`, `[player race]` and the like as written. A greeting may address the player by a word
+  the speaker would use; where the address changes with the player's race, write a variant greeting for that race (it
+  is built as its own line, gated on the player's race). A topic answer has no address word (B76).
 - **A person's first topic reply (never a greeting) says who they are** in a clause and explains each of our words (the Hist; the Owing, whole, by the bullet below) the first time this player can meet it; the first person a new player meets also says where they are.
 - **Only the names the player already has**: lines, prompts and journal call a person, group or place by the name
   the player has been given ("the cutters" until someone gives their name).
@@ -321,16 +331,17 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
    rules) and the owner's writing rules themselves (`story/design/owner-bar.md`, "People and talk").
    `bans.yaml` is the enforcement map of those rules: each writing rule of owner-bar's "People and talk" ends with its ban ids,
    and every new writing rule added there gets its id in `bans.yaml` the same day.
-2. Run the Find agents (section 3) and read their picks. Each line is worded on one pick, its Morrowind model, and
-   the writer saves that model beside the line when writing it: a row `{line, sha, corpus, model}` (the group file and
+2. Read the finds the script gave you (section 3). Each answer is worded on one pick, its Morrowind model, and
+   the writer saves that model beside it when writing it: a row `{line, sha, corpus, model}` (the group file and
    the corpus line id, never the text) in the sidecar `<store file>.models.jsonl` next to the line's file (talk tsv,
    quest_lines json, quest or scene yaml), through `tools/dialogue_review/models.py` `save`. The model is always a
-   corpus line, never an earlier written line. A rewrite finds its model there (text-review step 5); a line with none
-   gets one by `find-models` and `save-models`, which run these same Find agents.
-3. Before wording a topic, list its intent's Tells as items and lay them out over its responses (at most four): an item that does not fit goes to the topic the record gives it, or comes back as a fact request. Then write each topic's wordings and the listener variants it needs, modelling
-   shape and cadence on the picks. Parallel replies (a pick list, a trade's answers) are each worded on their own from
-   the start, each a full sentence with its verb and the same items its intent gives, so that no later pass has to
-   vary them. Word every line under section 4's voice rules (B01, B24, B25).
+   corpus line, never an earlier written line. A rewrite finds its model there (text-review step 5); an answer with none
+   gets one from `find_close` and `save-models`, run before the rewriter starts.
+3. Before wording a topic, list its intent's Tells as items; an item that does not fit goes to the topic the record
+   gives it, or comes back as a fact request. Then write each answer whole against its on-screen prompt, modelling
+   cadence and shape on the picks, and break it into rows (section 2, "The unit is the whole answer"). Parallel replies (a pick list, a trade's
+   answers) are each worded on their own from the start, each a full sentence with its verb and the same items its
+   intent gives. Word every line under section 4's voice rules (B01, B24, B25).
 4. Run `python3 .claude/skills/dialogue-write/lint.py LINES.txt --race <speaker race>` (required; exit 1 on
    any hit, 0 when clean; a `warn` hit such as B10 never fails the run); fix every hit or note why it stands, and
    justify each B10 warning against `story/design/province-vibe.md` §9 or reword it; then check each `review`
@@ -343,7 +354,7 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
    points); one speaker saying such a run in two topics; two greetings opening with the same words. Reword the later
    line; a person's greeting opens in their own way. A deliberate echo (a quest rumour two talkers tell so the
    player meets the hook) is listed in `echoes.yaml` with its speakers and why.
-6. Run `python3 -m tools.argonia_world.personality lengths --quest <quest id>` and `gimmicks --quest <quest id>`
+6. Run `python3 -m tools.dialogue_review repeats <store file>` (no row restates an earlier row), then `python3 -m tools.argonia_world.personality lengths --quest <quest id>` and `gimmicks --quest <quest id>`
    (or `--place P` for a place's talk) to zero; a reworded line goes through steps 4 and 5 again, and its Tells items
    are counted again.
 7. Return the lines with the fact ids each states, and any fact requests.

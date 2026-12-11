@@ -35,7 +35,7 @@ person who is also in a quest's cast says nothing in their own talk that the que
    gives the rest, and anyone it names by name gets their own answer, told from their own spot (dialogue-write section 4, "A line makes sense said by this person, here, now").
 2. **Address follows standing.** Topic replies are said to a stranger: neutral or cool by temperament. Greetings
    follow dialogue-write section 2, split at relationship rank 1 into `talk.greet-stranger` and `talk.greet-friend`
-   (Skyrim's Hello way). At most two warm address terms in all of a person's lines, none to a stranger.
+   (Skyrim's Hello way). Address words (outlander, friend, stranger and the like) belong in greetings only, never in a topic answer (dialogue-write, B76).
 3. **Facts are the place's.** A person under an Owing, or who set or bought one, gets their own sentence from the table by dialogue-write ("A line about an Owing"), and the number and misdeed are added to their row in the place's people source so every line agrees. A line states only what the brief contains: the place record and notes, the person's
    own notes and ties, the named things near their spot, the gives, the quests. The writer adds no fact (dialogue-write, section 1); a line that needs one goes back to the record (place-people, the place record or the quest record), and the brief is rebuilt.
 4. **Names** (`story/design/quests/35-cast.md` §54, `86-never-reuse-names.md`) are place-people's; talk_check enforces them: at most a third of a place Verb-the-Noun, an image (water, reed, root, stone...) once a place, no
@@ -136,8 +136,8 @@ person who is also in a quest's cast says nothing in their own talk that the que
    (both greetings and `talk.self`; the place, their work and directions where they have their own to say; the news where they have some; a rumour where they carry one, for the quest record), and **Already said near you**. The
    shared answer, `_place.tsv`, is written once by the lead writer of the place from the record, after the people.
 4. **Lines.** `export ARGONIA_PRIVATE=/home/ubuntu/argonia-private` (the Morrowind corpus, for corpus-find). One
-   `dialogue-writer` agent per person, started as dialogue-write section 3 says, all in parallel (they run inside the one Claude process, which held every running agent in 0.6 GB on 2026-12-07, so the only limit is the memory free then, `free -g`), each given its brief and an output path
-   (TSV `<topic>\t<text>`); each runs its own find step (dialogue-write section 3) and lint with `--race` (the very
+   `dialogue-writer` agent per person, all in parallel, started by this lane after it has run the models script (dialogue-write section 3) over every person's topics (they run inside the one Claude process, which held every running agent in 0.6 GB on 2026-12-07, so the only limit is the memory free then, `free -g`), each given its brief, its finds and an output path
+   (TSV `<topic>\t<text>`), and writing each answer whole against its prompt (dialogue-write section 2); each lints with `--race` (the very
    basic faults only; the reader in step 6 judges the rest).
 5. **Echoes.** Within the place no two people share a fact, a seven-word run or a greeting's opening, and no one
    says a seven-word run in two topics: `python3 -m tools.argonia_world.echoes place --place P` reads 0 clusters;
@@ -145,8 +145,8 @@ person who is also in a quest's cast says nothing in their own talk that the que
 6. **Lengths, gimmicks and reader.** `python3 -m tools.argonia_world.personality gimmicks --place P` reads 0
    faults, and `lengths --place P` flags no kind. Then one
    `reader` pass over all the place's lines in the order a player meets them (style guide, bans, personification and noun-against-noun (B01, B24, B25) by id), asked: does everyone sound the same, in
-   length, rhythm or way of answering? Does anyone read as a gimmick or a caricature? Does any line squash too much
-   into too few words, so a stranger could not say who does what to whom and why? Then the variety read of
+   length, rhythm or way of answering? Does anyone read as a gimmick or a caricature? Does any answer squash too much
+   into too few words, so a stranger could not say who does what to whom and why, or fail to answer its prompt? Then the variety read of
    text-review (step 4) over the whole place. Fix, and rerun steps 5 and 6.
 6a. **The review off the game, person by person.** Talk is never judged by hearing it in a walk: each dialogue shape
    is proven in the game once, and every person's lines are reviewed here. `python3 -m tools.argonia_world.talk_check

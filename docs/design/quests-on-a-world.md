@@ -271,7 +271,7 @@ plays the game.
 - **Shared things** (a person two quests use, a thing two forms place, form ids) are stated alike in both and agreed
   in the briefs; a lane that runs out of room commits and leaves a hand-off note.
 - **Writers are started by the lane that orchestrates**, never through an intermediate driver agent: a
-  `dialogue-writer` starts its own `corpus-find` agents, and an agent started by another agent cannot start agents.
+  `dialogue-writer` starts no agent, because an agent started by another agent cannot start agents; the lane runs the Morrowind-model script (`tools.dialogue_review.find_close`) before it starts any writer.
 - **Scratch** lives in a folder of the lane's own and is deleted by that lane.
 - **Costs** are measured per quest and per run and reported with each check-in.
 

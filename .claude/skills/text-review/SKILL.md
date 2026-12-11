@@ -1,6 +1,6 @@
 ---
 name: text-review
-description: Review player-visible or world-record prose (place records, quest rows, text strings, dialogue) before commit. Dialogue runs as a tool, one command per step - every line a build reads collected, exact repeats folded to one entry, read by Sonnet `reader` agents in batches, the flagged lines rewritten by Sonnet `dialogue-rewriter` agents in a few large batches, each rewrite applied to every copy, linted and the changed lines read again. Run by the agent that owns the change, as a small coordinator that never holds line text itself.
+description: Review player-visible or world-record prose (place records, quest rows, text strings, dialogue) before commit. Dialogue runs as a tool, one command per step - every line a build reads collected, exact repeats folded to one entry, read by Sonnet `reader` agents in batches, the flagged answers rewritten whole by Sonnet `dialogue-rewriter` agents in a few large batches, each rewrite applied to every copy, linted and the changed lines read again. Run by the agent that owns the change, as a small coordinator that never holds line text itself.
 ---
 
 # Text review
@@ -28,12 +28,16 @@ runs again once the quest is built.
 
 ## Dialogue: the steps
 
+The unit of review is the whole answer: all rows of a topic in order, with its on-screen prompt. Every batch, flag
+file, rewrite entry, explain-back item and sample the tools write carries the whole answer and the prompt, and a reader
+judges whether the answer answers its prompt.
+
 Every step is `python3 -m tools.dialogue_review <step> --run DIR --tree <worktree>`. It reads and writes files in
 DIR, prints counts and paths only, and skips work whose output exists, so a run resumes where it stopped (`status`
 shows each step's counts).
 
 1. **collect**: every line a build step reads (talk tsvs, the quest lines and journals of the new world's quests,
-   scenes) to `all.json`, each with its id, store, speaker and topic. Text nothing builds is not reviewed.
+   scenes) to `all.json`, each with its id, store, speaker, topic and answer. Text nothing builds is not reviewed.
 2. **fold**: exact repeats folded to one entry with the list of its copies (`folded.json`). Each text is read and
    rewritten once.
 3. **batch-read** (`--size 100`): `readNN.txt`, one entry per row under a fixed id, with the output template the
@@ -43,7 +47,11 @@ shows each step's counts).
    For dialogue and journal text a reader also flags: a question to the player with no reply listed; an offer or
    hand-over with nothing set; a noun for a place or thing not in the quest's hosts and things; a pronoun against
    the person's sex; a prompt that is a bare label; a sentence that does not parse on a slow read; a squeezed
-   sentence a stranger cannot follow with only the sentence before it.
+   sentence a stranger cannot follow; an answer that does not answer its prompt; a row that restates an earlier
+   row of its answer; a term used before it is said in full or explained in that person's talk.
+   Each reader is also asked, per answer: "which words are not meant literally? quote them". The question caught the
+   four known cases and over-flags plain verbs, so its quotes are a list to check: the rewriter checks each quoted
+   word and keeps a literal action. A speaker marked `speech: figurative` in their record is exempt.
 4. **The variety read and the explain-back read**, launched with step 3 so their finds go into the one rewrite.
    - The variety read: readers given whole sets side by side, read line by line, never by a script: a place's talk
      whole, every speaker, and the quests' lines across places (every distinctive phrase, image, opening or closing
@@ -62,17 +70,22 @@ shows each step's counts).
      or missing, or a quote not in the text: a squeezed explanation. It is a help to the reader's eye, not the cure;
      the cure is the approved explanation and the writing rules. Its fails go
      to the rewrite with the missing questions, and the rewritten lines are read back the same way until all pass.
-5. **gather**, then **batch-rewrite** (`--size 60`): `flags.json`, then `rwNN.json`, each flagged entry with its
-   text, speaker, topic, flags and Morrowind model, with the speakers' briefs (`--briefs <talk_place briefs folder>`) for
-   their facts; an entry with no saved model is listed by `find-models` and recorded by `save-models` after the
-   corpus-find agents (dialogue-write sections 3 and 5 own the model and its sidecar). Start one `dialogue-rewriter` per batch, all in one message. **The rewrite step**,
+5. **gather**, then **batch-rewrite** (`--size 60`): `flags.json`, then `rwNN.json`, each flagged answer whole, with
+   its prompt, speaker, topic, flags and Morrowind models, and the speakers' briefs (`--briefs <talk_place briefs folder>`) for
+   their facts. Before any rewriter starts, the coordinator runs `python3 -m tools.dialogue_review.find_close` over the
+   flagged answers and `save-models` (dialogue-write sections 3 and 5 own the model and its sidecar); the rewriter is
+   given the output files and starts no agent. Start one `dialogue-rewriter` per batch, all in one message. **The rewrite step**,
    which each rewriter follows: read owner-bar "People and talk" and dialogue-write section 4 with `bans.yaml` once;
-   judge each flag, leaving a false one unchanged; otherwise write the whole line again, in that speaker's own way,
-   so every fault is gone and every rule holds, its cadence and shape modelled on the entry's model and its facts kept, varying the fix from line to line and never swapping in another
+   judge each flag, leaving a false one unchanged; otherwise write the whole answer again from the speaker's brief and its
+   models (never from the standing text alone), against its prompt, in that speaker's own way,
+   so every fault is gone and every rule holds, its cadence and shape modelled on the models (a `related` model is a style
+   anchor only, never a fact source) and its facts kept, varying the fix from line to line and never swapping in another
    stock phrase; change no fact, name, number, direction or intent and add none; a line that needs a fact no one
    holds is left and returned as SHORT with the fact wanted; write `{uNNNN: new line}` to `rwNN.out.json`.
 6. **apply**: every rewrite onto every copy of its entry, matched on the old text, so a row moved by another change
-   is still found; a copy whose text has changed since collect is refused and listed. Writes `changed.json`.
+   is still found; a copy whose text has changed since collect is refused and listed. The drift guard refuses a batch
+   that removes more joining words than it adds or drops a named fact (`--allow-drop` lists answers exempt from the
+   fact check; `python3 -m tools.dialogue_review drift <before> <after>` runs it alone). Writes `changed.json`.
 7. **lint**: the linter over the changed files; every hard hit is fixed.
 8. **reread**: `rereadNN.txt`, the changed lines only as OLD/NEW pairs, to one `reader` that flags a rule break or a
    lost fact; its finds go round steps 5 to 7 once more. The round ends when no new phrase has become the common one.

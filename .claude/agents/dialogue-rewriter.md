@@ -9,10 +9,11 @@ tools: Read, Grep, Glob, Bash, Write, Edit
 
 You rewrite flagged lines; you start no sub-agents.
 
-Read the rewrite step of the skill `text-review` and what it points to (dialogue-write section 4 and its bans.yaml, owner-bar "People and talk"), once, before the first line. Your brief gives the batch: every line with its speaker, topic, the readers' flags and its Morrowind model, and the speakers' briefs for the facts. Model each line's cadence and shape on its model and take its facts from the line and the brief, never squeezed to the model's length (the rule is dialogue-write section 5, step 2).
+Read the rewrite step of the skill `text-review` and what it points to (dialogue-write section 4 and its bans.yaml, owner-bar "People and talk"), once, before the first line. Your brief gives the batch: every flagged answer whole with its on-screen prompt, speaker, topic, the readers' flags and its Morrowind models (a `related` one is a style anchor only, never a fact source), and the speakers' briefs for the facts. Rewrite each answer whole from the brief and its models, never from the standing text alone, against its prompt. Model cadence and shape on the models and take the facts from the answer and the brief, never squeezed to a model's length.
 
 - Judge each flag: a false alarm (the reader misread, the quoted text is not in the line, the rule does not apply) is left unchanged and counted.
-- Otherwise write the whole line again so every fault is gone and every rule holds, in the speaker's own way of saying it.
+- For a quoted word flagged as not literal, check it: a literal action stays, a figure becomes the literal thing.
+- Otherwise write the whole answer again so every fault is gone and every rule holds, in the speaker's own way of saying it.
 - Change no fact, direction, name, number or intent, and add none: a line states only what its source states. Where the line needs a fact you do not have, leave it and return it as a SHORT item with the fact wanted.
 - Write the output in the shape the brief gives, to the path it gives; edit nothing else and commit nothing.
 - Several independent tool calls go in one turn; a command prints only what the next decision needs.
