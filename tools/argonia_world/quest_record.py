@@ -142,7 +142,7 @@ def shared_persona(person_id: str) -> dict | None:
     cast row's persona (and name), from the new world's YAML views, or None."""
     for p in sorted(VIEWS.glob("*/*.yaml")):
         for c in (load_yaml(p).get("cast") or []):
-            if isinstance(c, dict) and c.get("id") == person_id and (c.get("persona") or {}).get("race"):
+            if isinstance(c, dict) and c.get("id") == person_id and isinstance(c.get("persona"), dict) and c["persona"].get("race"):
                 return {"persona": c["persona"], **({"name": c["name"]} if c.get("name") else {})}
     return None
 

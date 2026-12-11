@@ -62,3 +62,56 @@ def test_a_building_named_with_its_own_article_is_never_the_the():
     phrases = [o["phrase"] for o in pl.landmarks if o["kind"] == "door"]
     assert "the Feather Exchange" in phrases and not any(p.startswith(("the The ", "The ")) for p in phrases)
     assert talk_place.the("Nolu-Jeel's House") == "Nolu-Jeel's House" and talk_place.the("other hut") == "the other hut"
+
+
+def _helstrom():
+    return talk_place.Place("helstrom")
+
+
+def _person(pl, name):
+    return next(p for p in pl.people if p["name"] == name)
+
+
+def test_a_person_with_a_routine_services_debt_and_hearing_gets_every_section():
+    pl = _helstrom()
+    weighs = talk_place.brief(pl, _person(pl, "Weighs-Every-Coin"))
+    for head in ("## Your day", "## Your debt", "## Your hearing"):
+        assert head in weighs, head
+    assert "sixty days" in weighs and "bought" in weighs                 # the debt's days and its buyer
+    assert "to be allowed to pay the favour in coin" in weighs            # what the hearing asks
+    assert talk_place.section_faults(weighs, pl, _person(pl, "Weighs-Every-Coin")) == []
+    paxu = talk_place.brief(pl, _person(pl, "Paxu-Lei"))
+    assert "your service, trader-apothecary" in paxu and "09:00 to 18:00 (nine until six)" in paxu
+
+
+def test_a_quest_person_cast_by_placement_carries_the_quests_claims():
+    pl = _helstrom()
+    text = talk_place.brief(pl, _person(pl, "Jeelixus"))
+    assert "## Your quest facts" in text and "MN05 topic Nesh-Deeka" in text
+
+
+def test_debtor_misdeed_and_counts_agree():
+    kassa = _person(_helstrom(), "Kassa-Weel")
+    said = " ".join(n["text"] for n in kassa["notes"]) + " " + " ".join(r.get("detail", "") for r in kassa["relations"])
+    assert said.count("sixty days") >= 2 and "season" not in said and " he " not in said
+    hara = _person(talk_place.Place("outpost-m13-m65"), "Hara-Jeel")
+    note = next(n for n in hara["notes"] if n["aspect"] == "debt")
+    assert "three hundred days" in note["text"] and "Vicecanon" in note["text"] and "EXTRAPOLATED" in note["text"]
+
+
+def test_an_empty_section_fails_the_brief():
+    pl = _helstrom()
+    p = _person(pl, "Weighs-Every-Coin")
+    text = talk_place.brief(pl, p)
+    gutted = text.replace("## Your hearing", "## Gone").replace("- no placement", "")
+    faults = talk_place.section_faults(gutted, pl, p)
+    assert faults and "Your hearing" in faults[0] and "Weighs-Every-Coin" in faults[0]
+    day = text.split("## Your day")[0] + "## Your day\n- no routine recorded\n\n## Where" + text.split("## Where", 1)[1]
+    assert any("Your day" in f for f in talk_place.section_faults(day, pl, p))
+
+
+def test_every_hearing_scene_has_its_record():
+    import yaml
+    for sc in yaml.safe_load((talk_place.NW / "story/scenes/helstrom.yaml").read_text())["scenes"]:
+        if sc.get("kind") == "hearing":
+            assert all(sc["record"].get(k) for k in ("plaintiff", "defendant", "complaint", "asks", "ruling")), sc["id"]

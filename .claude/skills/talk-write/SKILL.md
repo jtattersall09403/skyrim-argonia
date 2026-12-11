@@ -130,10 +130,12 @@ person who is also in a quest's cast says nothing in their own talk that the que
    place-people.
 3. **Briefs.** `python3 -m tools.argonia_world.personality check --place P` reads 0 faults first: every person
    has a sheet (place-people gives it). `python3 -m tools.argonia_world.talk_place briefs --place P
-   --out out/talk/P` (one per person; `brief --person ID` for one). Each brief contains who the person is, their
-   sheet (situation, attitude, cares, register) and their voice card, the place, the facts they tell and those they leave to an owner, where they stand, the directions they can give, the story here and their
-   part in it, the place's idea and quarrel from its record, the news they tell (`talk.news`), the topics they answer
+   --out out/talk/P` (one per person; `brief --person ID` for one). Each brief contains who the person is (with each tie: the other's work hours, the tie's detail and the other's note of it), their
+   sheet (situation, attitude, cares, register) and their voice card, the place, the facts they tell and those they leave to an owner, **their day** (home, every stop's hours as the records give them and as said, the evening, each service with its hours and fares), **their debt** (days, who judged it, who bought it) and **their hearing** (complaint, what is asked, the ruling known only after it) where they have them, where they stand, the directions they can give, the story here and their
+   part in it (a quest person: the quest's facts as text and what each of their topics is for), the place's idea and quarrel from its record, the news they tell (`talk.news`), the topics they answer
    (both greetings and `talk.self`; the place, their work and directions where they have their own to say; the news where they have some; a rumour where they carry one, for the quest record), and **Already said near you**. The
+   command fails (exit 1) naming the person and section when a required section is empty (who you are, where you stand, your day; the debt, quest facts or hearing they have); a fault is cured in the record, never in the line.
+   The
    shared answer, `_place.tsv`, is written once by the lead writer of the place from the record, after the people.
 4. **Lines.** `export ARGONIA_PRIVATE=/home/ubuntu/argonia-private` (the Morrowind corpus, for corpus-find). One
    `dialogue-writer` agent per person, all in parallel, started by this lane after it has run the models script (dialogue-write section 3) over every person's topics (they run inside the one Claude process, which held every running agent in 0.6 GB on 2026-12-07, so the only limit is the memory free then, `free -g`), each given its brief, its finds and an output path

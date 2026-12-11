@@ -102,16 +102,33 @@ cast:
   wants: the cellar kept shut
   knowledge: {fact.mn12.closed: knows}
 - id: npc.mn.chalkmoth-captain
-  persona: invented. Sakeeus-Wan, the wall captain, Argonian of an old Archein family, trains Archery (place record);
-    blunt, proud of his walls
+  persona:
+    status: invented
+    name: Sakeeus-Wan
+    race: Argonian
+    sex: male
+    role: the wall captain of Chalkmoth
+    about: "Of an old Archein family, trains Archery (place record); blunt, proud of his walls"
   wants: the raiders gone from the chalk road
   knowledge: {fact.mn12.price: knows, fact.mn12.closed: 'believes: the cellar is the order''s store and none of his business'}
 - id: npc.mn.chalkmoth-quartermaster
-  persona: invented. Theyne Indarys, Dunmer quartermaster and smith (place record), keeps the store and asks nothing
+  persona:
+    status: invented
+    name: Theyne Indarys
+    race: Dunmer
+    sex: male
+    role: quartermaster and smith of Chalkmoth
+    about: "Place record; keeps the store and asks nothing"
   wants: his store left alone
   knowledge: {fact.mn12.stair-in-store: knows, fact.mn12.jal-veesa-sap: knows}
 - id: npc.mn.tsleel-vaku
-  persona: invented. Tsleel-Vaku, gaoler of the Toh-Reel-Ka, Argonian, tired and careful
+  persona:
+    status: invented
+    name: Tsleel-Vaku
+    race: Argonian
+    sex: male
+    role: gaoler of the Toh-Reel-Ka
+    about: "Tired and careful"
   wants: his door kept shut and no trouble
   fears: Never-Writes-Twice
   knowledge: {fact.mn12.closed: knows, fact.mn12.they-dream: 'hides: says it only to someone he will not refuse'}

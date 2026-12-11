@@ -403,7 +403,7 @@ Run until all pass, before anyone else reads the quest:
    line's quest before: grade it against the stages' `information`, answer every miss in the record's channels, and
    play it again with a fresh player until a run passes on every way through.
 3. The briefs: `python3 .claude/skills/quest-write/brief.py <quest id> <out dir>` writes one brief per person with
-   topics in the record (every person the quest places has at least "Who are you?") and a journal brief. It writes nothing while the record is not whole
+   topics in the record (every person the quest places has at least "Who are you?") and a journal brief: each carries the person's sheet, their people-source notes and day where a place person is cast by their placement, and the routes they give; it exits 1, naming the person and the section, when a required one is empty. It writes nothing while the record is not whole
    (a missing reference, vocabulary term, `shapeData` section or ending, a step with no skill, a form that fails its
    rules). Then [dialogue-write](../dialogue-write/SKILL.md) per brief, by one `dialogue-writer` agent per person
    started by the lane as dialogue-write section 3 says.

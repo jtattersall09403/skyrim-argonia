@@ -1680,6 +1680,15 @@
      "cites": [
       "place_note:helstrom/conflict"
      ]
+    },
+    {
+     "aspect": "debt",
+     "text": "Kassa-Weel owes sixty days of labour to a household she wronged, by the ruling of the assembly's naheesh. Weighs-Every-Coin bought that debt from the wronged household, so Kassa-Weel now owes the sixty days to her and works them carrying her loads at the landing. Weighs-Every-Coin counts every load against them.",
+     "tier": "AGENT_INVENTED",
+     "cites": [
+      "story/lore/topics/labour-and-bondage.md:253-262",
+      "place_note:helstrom/people"
+     ]
     }
    ],
    "relations": [
@@ -2401,7 +2410,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "She owes a season of labour to a household that she wronged, by the ruling of the assembly's naheesh. She carries loads at the landing and keeps nothing of her pay until the season ends.",
+     "text": "She owes sixty days of labour to a household that she wronged, by the ruling of the assembly's naheesh. She carries loads at the landing and keeps nothing of her pay until the sixty days are worked off.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "story/lore/topics/labour-and-bondage.md"
@@ -2409,7 +2418,7 @@
     },
     {
      "aspect": "relationships",
-     "text": "She is working off an Owing by carrying for Weighs-Every-Coin, who bought out the days he owed and counts every load.",
+     "text": "She is working off an Owing by carrying for Weighs-Every-Coin, who bought the debt of sixty days from the household she wronged and counts every load.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "place_note:helstrom/people"
@@ -2419,7 +2428,8 @@
    "relations": [
     {
      "to": "helstrom.FSF6529VRX65YHFS9SDR8JD794",
-     "kind": "owes"
+     "kind": "owes",
+     "detail": "sixty days of labour, set by the assembly's naheesh for a harm to another household; Weighs-Every-Coin bought the debt from that household, so the days are now owed to her"
     }
    ],
    "age_band_why": "nothing in the records says (a cousin with no age in the backstory)",
@@ -2551,7 +2561,7 @@
    "notes": [
     {
      "aspect": "backstory",
-     "text": "He rides the rootworms through the tunnels of the Hist roots to the villages of the basin. He brings back orders for the stall. From nine until noon and again from four until seven he waits on the courier's mat in the Xanmeer's hall for the assembly's messages, and tells what he has heard in the villages.",
+     "text": "He rides the rootworms through the tunnels of the Hist roots to the villages of the basin. He brings back orders for the stall. In the mornings, from nine until noon, and again from four until seven he waits on the courier's mat in the Xanmeer's hall for the assembly's messages, and tells what he has heard in the villages.",
      "tier": "AGENT_INVENTED",
      "cites": [
       "story/lore/regions/middle-argonia.md",

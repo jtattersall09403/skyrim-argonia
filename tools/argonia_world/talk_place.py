@@ -37,7 +37,7 @@ from pathlib import Path
 
 import yaml
 
-from tools.argonia_world import db, personality
+from tools.argonia_world import db, personality, talk_names
 from tools.argonia_world import talk_route as tr
 
 NW = db.REPO / "newworld"
@@ -363,13 +363,23 @@ class Place:
             if self.pid in places or placed:
                 out.append({"id": q.get("id"), "code": q.get("code"), "title": q.get("title"),
                             "premise": " ".join(str(q.get("premise") or "").split()),
-                            "settlement": q.get("settlement"), "cast": q.get("cast") or [],
-                            "placed": [s["ref"] for s in placed]})
+                            "settlement": q.get("settlement"), "cast": [c for c in q.get("cast") or [] if isinstance(c, dict)],
+                            "placed": [s["ref"] for s in placed],
+                            "claims": {f["id"]: " ".join(str(f.get("claim") or "").split()) for f in q.get("facts") or []
+                                       if isinstance(f, dict)},
+                            "topics": [x for x in q.get("topics") or [] if isinstance(x, dict)],
+                            "formkeys": {s.get("ref"): s.get("formKey") for s in q.get("placements") or []
+                                         if isinstance(s, dict) and s.get("formKey")}})
         return out
 
+    def cast_ids(self, person: dict, q: dict) -> set[str]:
+        """The cast ids of a quest that are this person: the row's `cast` key, and every cast id a placement of the
+        quest names by the formKey `<place>:actor:<person id>`."""
+        ids = {person["cast"]} if person.get("cast") else set()
+        return ids | {ref for ref, fk in q["formkeys"].items() if str(fk).endswith(f":actor:{person['id']}")}
+
     def quest_roles(self, person: dict) -> list[tuple[dict, dict]]:
-        cid = person.get("cast")
-        return [(q, c) for q in self.quests for c in q["cast"] if cid and c.get("id") == cid]
+        return [(q, c) for q in self.quests for c in q["cast"] if c.get("id") in self.cast_ids(person, q)]
 
     def quest_people(self) -> list[dict]:
         """Quest people placed at the place who are not people of the place's source: their lines are the quest's."""
@@ -413,20 +423,97 @@ class Place:
         """The local news this person tells: their `news` notes (docs/design/town-character.md), theirs alone here."""
         return [n["text"] for n in person.get("notes", []) if n.get("aspect") == "news"]
 
+    def hours_of(self, pid: str) -> str:
+        row = self.placement.get(pid) or {}
+        h = talk_names.work_hours(row)
+        return "" if h == "-" else h
+
     def relations(self, person: dict) -> list[str]:
-        rows = self.w.query("SELECT other_id, relation_kind_id FROM person_relation WHERE person_id = ?", person["id"])
-        rows += [{"other_id": r["person_id"], "relation_kind_id": f"{r['relation_kind_id']} (of you)"}
-                 for r in self.w.query("SELECT person_id, relation_kind_id FROM person_relation WHERE other_id = ?",
-                                       person["id"])]
+        """Each tie of the person, from both ends: its kind, the other person with their work hours, the tie's own
+        `detail` (a debt: its days, who judged it, who bought it) and the other person's note of the tie."""
+        rows = [{"other": r["to"], "kind": r["kind"], "detail": r.get("detail"), "of": False} for r in person.get("relations") or []]
+        rows += [{"other": o["id"], "kind": r["kind"], "detail": r.get("detail"), "of": True}
+                 for o in self.people for r in o.get("relations") or [] if r.get("to") == person["id"]]
         out = []
         for r in rows:
-            o = self.by_id.get(r["other_id"])
-            out.append(f"{r['relation_kind_id']}: {o['name'] if o else r['other_id']}")
+            o = self.by_id.get(r["other"])
+            line = f"{r['kind']}{' (of you)' if r['of'] else ''}: {o['name'] if o else r['other']}"
+            if o and self.hours_of(o["id"]):
+                line += f" (works {self.hours_of(o['id'])})"
+            if r["detail"]:
+                line += f"; {r['detail']}"
+            note = next((n["text"] for n in (o or {}).get("notes", []) if n.get("aspect") in ("relationships", "debt")
+                         and person["name"] in n["text"]), None)
+            if note:
+                line += f"; their note: {note}"
+            out.append(line)
         hh = (person.get("household") or {}).get("id")
-        mates = [p["name"] for p in self.people if p is not person and (p.get("household") or {}).get("id") == hh]
+        mates = [f"{p['name']}" + (f" (works {self.hours_of(p['id'])})" if self.hours_of(p["id"]) else "")
+                 for p in self.people if p is not person and (p.get("household") or {}).get("id") == hh]
         if mates:
             out.append("same household: " + ", ".join(mates))
+        for p in self.people:
+            if p is not person and (p.get("household") or {}).get("id") == hh:
+                out += [f"your housemate {p['name']} owes: {r['detail']}" for r in p.get("relations") or []
+                        if r.get("kind") == "owes" and r.get("detail")]
         return out
+
+    def debt(self, person: dict) -> list[str]:
+        """What the person owes or is owed: their own `debt` notes, and each `owes` tie from both ends with its detail
+        and the other person's note of it."""
+        own = [f"- {n['text']}" for n in person.get("notes", []) if n.get("aspect") == "debt"]
+        return own + [f"- {r}" for r in self.relations(person) if r.startswith("owes")]
+
+    def day(self, person: dict) -> list[str]:
+        """The person's day: home, each stop's hours by the room's name, the evening, and each service they give."""
+        row = self.placement.get(person["id"]) or {}
+        out = []
+        if row.get("home"):
+            out.append(f"- home (where you sleep): {talk_names.space_name(self.pid, row['home'])}")
+        out += [f"- {w}" for w in talk_names.where_by_hour(self.pid, row)]
+        eve = [r for r in sorted(row.get("routine") or [], key=lambda r: r.get("start", 0))
+               if r.get("start", 0) >= 17 and r.get("kind") != "sleep"]
+        if eve:
+            out.append("- your evening: " + "; ".join(talk_names.where_by_hour(self.pid, {"routine": eve})))
+        for s in talk_names.services(self.pid):
+            if s["person"] == person["id"]:
+                out.append(f"- your service, {s['kind']}: {s['detail']}; at {s['where']}; open {s['hours']}"
+                           + (f"; fares: {'; '.join(s['fares'])}" if s["fares"] else ""))
+        return out
+
+    def hearing(self, person: dict) -> list[str]:
+        out = []
+        for h in talk_names.hearing_parts(self.pid, person["id"]):
+            out += [f"- {h['scene']} ({h['topic']}): you are the {h['role']}; {h['plaintiff']} against {h['defendant']}",
+                    f"  - the complaint: {h['complaint']}", f"  - what is asked: {h['asks']}",
+                    f"  - the ruling (known only once the hearing has decided, stage 20): {h['ruling']}",
+                    f"  - your own telling after it: {h['own']}"]
+        return out
+
+
+REQUIRED = ("Who you are", "Where you stand", "Your day")
+
+
+def section(text: str, head: str) -> list[str]:
+    """The filled lines of a brief's section (the lines of `## <head>...` up to the next heading) that say something:
+    not blank, not a stand-in for nothing ("no placement", "none")."""
+    m = re.search(rf"^## {re.escape(head)}.*?\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    return [ln for ln in (m.group(1).splitlines() if m else []) if ln.strip() and not re.match(r"- (no placement|none|\(none|no routine)", ln.strip())]
+
+
+def section_faults(text: str, pl: Place, person: dict) -> list[str]:
+    """What a brief lacks that its speaker's lines need: every speaker's who, place and day; a quest person's quest
+    facts; a debtor's or creditor's debt; a hearing party's hearing. Each fault says the section, the person and what
+    their records hold that the brief left out."""
+    need = list(REQUIRED)
+    if pl.quest_roles(person):
+        need.append("Your quest facts")
+    if pl.debt(person):
+        need.append("Your debt")
+    if talk_names.hearing_parts(pl.pid, person["id"]):
+        need.append("Your hearing")
+    return [f"{pl.pid}/{person['name']}: section '{h}' is empty or missing (the brief has {len(section(text, h))} filled lines)"
+            for h in need if not section(text, h)]
 
 
 def brief(pl: Place, person: dict) -> str:
@@ -479,9 +566,22 @@ def brief(pl: Place, person: dict) -> str:
             L.append(f"- place.{a}: ask {pl.by_id[h]['name']}")
     L.append("")
     xy = pl.spot(person["id"])
+    L += ["## Your day (true at every hour; say hours and rooms by these, never others)"]
+    L += pl.day(person) or ["- no routine recorded"]
+    L.append("")
+    debt = pl.debt(person)
+    if debt:
+        L += ["## Your debt (days, who judged it, who bought it: say it as written)", *debt, ""]
+    hearing = pl.hearing(person)
+    if hearing:
+        L += ["## Your hearing (what was complained and asked is heard in the hall before the ruling; the ruling only after)",
+              *hearing, ""]
     L += ["## Where you stand"]
     if xy:
         L += [f"- near your work spot: {t}" for t in pl.around(xy)]
+    elif pl.indoors(person["id"]):
+        L.append(f"- you keep to {the(pl.space_name(pl.indoors(person['id'])))}, which has no outside door in the place's files: "
+                 "say where you are, never how a stranger reaches it")
     else:
         L.append("- no placement for this person in people.jsonl")
     L += ["", "## Routes you can tell (talk.directions: what a stranger would ask you for, each told as a route by the "
@@ -491,10 +591,20 @@ def brief(pl: Place, person: dict) -> str:
     L.append("")
     L += ["## The story here"]
     roles = pl.quest_roles(person)
+    facts: list[str] = []
     for q, c in roles:
         L.append(f"- you are in {q['code']} {q['title']}: your quest lines come from its record (quest-write); your own "
-                 f"talk says nothing they contradict at any stage. Wants: {c.get('wants', '')}. Knows: "
-                 + ", ".join(f"{k} {v}" for k, v in (c.get('knowledge') or {}).items()))
+                 f"talk says nothing they contradict at any stage. Wants: {c.get('wants', '')}.")
+        facts += [f"- {q['code']} you know: {q['claims'].get(k, k)} [{v}]" for k, v in (c.get("knowledge") or {}).items()]
+        mine_t = {c.get("id")} | pl.cast_ids(person, q)
+        facts += [f"- {q['code']} topic {x.get('label') or x.get('id')} (stages {x.get('stages')}): "
+                  f"{' '.join(str(x.get('intent') or '').split())}" for x in q["topics"] if x.get("person") in mine_t]
+        facts += [f"- {q['code']} others tell the player of you (topic {x.get('label') or x.get('id')}, stages {x.get('stages')}): "
+                  f"{' '.join(str(x.get('intent') or '').split())}" for x in q["topics"]
+                  if isinstance(x.get("tells"), dict) and x["tells"].get("person") in mine_t]
+    if facts:
+        L += ["", "## Your quest facts (what you know of the quest, and what each of your topics is for; the claims, not ids)", *facts, ""]
+        L.append("## Rumours of the place's quests")
     rum = pl.rumour_tellers()
     for q in pl.quests:
         if person["id"] in rum.get(q["id"], []):
@@ -556,13 +666,19 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit(f"{a.person}: not a person of {a.place}")
         text = brief(pl, p)
         Path(a.out).write_text(text) if a.out else sys.stdout.write(text)
-        return 0
+        bad = section_faults(text, pl, p)
+        print("\n".join(bad), file=sys.stderr)
+        return 1 if bad else 0
     out = Path(a.out or f"out/talk/{a.place}")
     out.mkdir(parents=True, exist_ok=True)
+    bad = []
     for p in pl.people:
-        (out / f"{_slug(p['id'])}.md").write_text(brief(pl, p))
+        text = brief(pl, p)
+        (out / f"{_slug(p['id'])}.md").write_text(text)
+        bad += [f"{out / (_slug(p['id']) + '.md')}: {x}" for x in section_faults(text, pl, p)]
     print(f"{len(pl.people)} briefs in {out}")
-    return 0
+    print("\n".join(bad), file=sys.stderr)
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":

@@ -105,14 +105,45 @@ def tie_faults(people: list[dict], label: str) -> list[str]:
     return out
 
 
-def by_cast(cast_id: str, people: pathlib.Path = PEOPLE) -> dict | None:
-    """The sheet of the place person cast as `cast_id` (a quest record's cast id), or None."""
+_PLACED: dict = {}
+
+
+def _placed(quests: pathlib.Path) -> dict[str, str]:
+    """Each cast id a quest's placement names by the formKey `<place>:actor:<person id>`, with that person id (read
+    once per folder: the records are large)."""
+    if quests not in _PLACED:
+        import yaml
+        out: dict[str, str] = {}
+        for f in sorted(quests.glob("*/*.yaml")):
+            text = f.read_text(encoding="utf-8")
+            if ":actor:" not in text:
+                continue
+            for pl in (yaml.safe_load(text) or {}).get("placements") or []:
+                if isinstance(pl, dict) and ":actor:" in str(pl.get("formKey") or "") and pl.get("ref"):
+                    out.setdefault(pl["ref"], str(pl["formKey"]).split(":actor:", 1)[1])
+        _PLACED[quests] = out
+    return _PLACED[quests]
+
+
+def source_row(cast_id: str, people: pathlib.Path = PEOPLE, quests: pathlib.Path | None = None) -> dict | None:
+    """The people-source row of the place person cast as `cast_id` (a quest record's cast id): the row whose `cast`
+    key is it, else the row a quest's placement of that cast id names by its formKey `<place>:actor:<person id>`."""
+    rows = {}
     for f in sorted(people.glob("*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         for p in d.get("people", []) if isinstance(d, dict) else []:
-            if p.get("cast") == cast_id and p.get("personality"):
-                return p["personality"]
+            rows[p["id"]] = p
+            if p.get("cast") == cast_id:
+                return p
+    row_id = _placed(quests or ROOT / "newworld" / "story" / "quests").get(cast_id)
+    return rows.get(row_id) if row_id else None
     return None
+
+
+def by_cast(cast_id: str, people: pathlib.Path = PEOPLE, quests: pathlib.Path | None = None) -> dict | None:
+    """The sheet of the place person cast as `cast_id` (a quest record's cast id), or None."""
+    row = source_row(cast_id, people, quests)
+    return (row or {}).get("personality") or None
 
 
 def of_persona(cast: dict) -> dict | None:

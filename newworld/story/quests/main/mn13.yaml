@@ -97,16 +97,30 @@ facts:
 - {id: fact.mn13.orders, claim: Never-Writes-Twice's orders are to take all three stones before the Unbound do and bring them to her., from: t4}
 cast:
 - id: npc.mn.meer-tasi
-  persona: invented. Meer-Tasi, steward of Bell Station, Argonian of the Archein line (place record); weighs every find
-    and sells potions of waterbreathing; brisk, proud of her divers
+  persona:
+    status: invented
+    name: Meer-Tasi
+    race: Argonian
+    sex: female
+    role: steward of Bell Station
+    about: "Of the Archein line (place record); weighs every find and sells potions of waterbreathing; brisk, proud of her divers"
   wants: the council's share and her divers alive
   knowledge: {fact.mn13.teku-sul: knows, fact.mn13.dive: knows}
 - id: npc.mn.bell-diver
-  persona: invented. Sees-Below, the station's head diver, Argonian of the delta kin (place record)
+  persona:
+    status: invented
+    name: Sees-Below
+    race: Argonian
+    role: the station"s head diver
+    about: "Of the delta kin (place record)"
   wants: to dive what nobody has dived
   knowledge: {fact.mn13.teku-sul: knows, fact.mn13.dive: knows}
 - id: npc.mn.priest-ghost
-  persona: invented. Sul-Xeeth, the ghost of a priest of the old kings; speaks slowly, as of a time long gone; not hostile
+  persona:
+    status: invented
+    name: Sul-Xeeth
+    role: the ghost of a priest of the old kings
+    about: "Speaks slowly, as of a time long gone; not hostile"
   wants: the gate opened only by one who brings all three stones
   knowledge: {fact.mn13.seal-stones: knows, fact.mn13.where-stones: knows}
 - id: npc.mn.never-writes-twice

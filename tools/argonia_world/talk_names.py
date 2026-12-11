@@ -76,6 +76,21 @@ def space_name(place: str, space: str) -> str:
     return (json.loads(f.read_text()).get("name") if f.exists() else None) or space
 
 
+ONES = ["midnight", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "noon"]
+
+
+def clock(h: int) -> str:
+    """An hour as a speaker says it: "nine", "noon", "midnight" (the 24-hour clock's numeral said on the 12-hour face)."""
+    h %= 24
+    return ONES[h] if h in (0, 12) else ONES[h % 12]
+
+
+def span(start: int, hours: int) -> str:
+    """A stop's hours, as the records give them and as it is said: "09:00 to 12:00 (nine until noon)"."""
+    end = (start + hours) % 24
+    return f"{start:02d}:00 to {end:02d}:00 ({clock(start)} until {clock(end)})"
+
+
 def where_by_hour(place: str, row: dict) -> list[str]:
     """The person's day by their routine: each stop's hours and the room or the outdoor spot by its name."""
     out = []
@@ -83,23 +98,36 @@ def where_by_hour(place: str, row: dict) -> list[str]:
         at = r.get("at") or {}
         sp = at.get("space") or "exterior"
         where = "outdoors" + (f" ({r['why']})" if r.get("why") else "") if sp == "exterior" else space_name(place, sp)
-        end = (r.get("start", 0) + r.get("hours", 0)) % 24
-        out.append(f"{r.get('start', 0):02d}:00 to {end:02d}:00 {r.get('kind')}: {where}")
+        out.append(f"{span(r.get('start', 0), r.get('hours', 0))} {r.get('kind')}: {where}")
+    return out
+
+
+def hearing_parts(place: str, pid: str) -> list[dict]:
+    """Each hearing the person is a party to (scenes' `outcome.parties`): the scene's `record` (plaintiff, defendant,
+    complaint, asks, ruling) with the names resolved, and the outcome's decided / told / own."""
+    f = SCENES / f"{place}.yaml"
+    if not f.exists():
+        return []
+    nm = names(place)
+    out = []
+    for sc in (yaml.safe_load(f.read_text()) or {}).get("scenes") or []:
+        oc = sc.get("outcome") or {}
+        rec = sc.get("record") or {}
+        for p in oc.get("parties") or []:
+            if p.get("person") == pid:
+                out.append({"scene": sc.get("id"), "topic": oc.get("topic"),
+                            "role": "plaintiff" if rec.get("plaintiff") == pid else "defendant" if rec.get("defendant") == pid else "party",
+                            "plaintiff": nm.get(rec.get("plaintiff"), rec.get("plaintiff")),
+                            "defendant": nm.get(rec.get("defendant"), rec.get("defendant")),
+                            "complaint": rec.get("complaint"), "asks": rec.get("asks"), "ruling": rec.get("ruling"),
+                            "decided": oc.get("decided"), "told": p.get("told"), "own": p.get("own")})
     return out
 
 
 def outcomes(place: str, pid: str) -> list[str]:
-    f = SCENES / f"{place}.yaml"
-    if not f.exists():
-        return []
-    out = []
-    for sc in (yaml.safe_load(f.read_text()) or {}).get("scenes") or []:
-        oc = sc.get("outcome") or {}
-        for p in oc.get("parties") or []:
-            if p.get("person") == pid:
-                out.append(f"hearing {sc.get('id')}: decided {oc.get('decided')!r}; told {p.get('told')!r}; "
-                           f"their own {p.get('own')!r} (gate: the hearing's quest at stage 20)")
-    return out
+    return [f"hearing {h['scene']}: you are the {h['role']}; complaint {h['complaint']!r}; asked {h['asks']!r}; ruling "
+            f"{h['ruling']!r} (told only after the hearing); decided {h['decided']!r}; told {h['told']!r}; "
+            f"their own {h['own']!r} (gate: the hearing's quest at stage 20)" for h in hearing_parts(place, pid)]
 
 
 def brief(place: str, pid: str) -> str:
@@ -129,27 +157,45 @@ def brief(place: str, pid: str) -> str:
     return "\n".join(lines) + "\n"
 
 
-def services_brief(place: str) -> str:
+def work_hours(row: dict) -> str:
+    work = [x for x in row.get("routine") or [] if x.get("kind") == "work"]
+    return "; ".join(span(x["start"], x["hours"]) for x in work) or "-"
+
+
+def travel(place: str) -> list[dict]:
+    db = ROOT / "newworld" / "story" / "data" / "db" / "travel_route.jsonl"
+    rows = [json.loads(ln) for ln in (db.read_text().splitlines() if db.exists() else []) if ln.strip()]
+    return [t for t in rows if t.get("from_place_id") == place]
+
+
+def services(place: str) -> list[dict]:
+    """Each service of the place (people.jsonl `services`): its kind, the giver, what it is, the building by the name
+    its door shows, the giver's work hours, and for a stop (`<mode>-stop`) the fares of the place's travel by that mode."""
     rows = [json.loads(ln) for ln in (PLACES / place / "people.jsonl").read_text().splitlines() if ln.strip()]
     nm = names(place)
+    out = []
+    for r in rows:
+        for s in r.get("services") or []:
+            sp = (r.get("work") or {}).get("space") or "exterior"
+            kind = str(s.get("kind"))
+            mode = kind[:-5] if kind.endswith("-stop") else None
+            out.append({"kind": kind, "person": r["id"], "name": nm.get(r["id"], r.get("name")), "detail": s.get("detail") or "",
+                        "where": space_name(place, sp) if sp != "exterior" else "outdoors", "hours": work_hours(r),
+                        "fares": [f"to {t.get('to_place_id')}: {t.get('fare')} gold" for t in travel(place)
+                                  if mode and t.get("travel_mode_id") == mode]})
+    return out
+
+
+def services_brief(place: str) -> str:
     out = [f"# {place}: the topic `talk.services` (\"Services\")", "",
            "Write the place's shared answer (`_place.tsv`) and an own answer for each person who gives a service (their",
            "own service first, then where the others are). Each service: what it is, who gives it, the building by the",
            "name its door shows, and when it is open (the giver's work hours below); travel with its fare. Said by fixed",
            "landmarks, from anywhere in the place. These leave the shared Directions answer, which keeps the ways out.", ""]
-    for r in rows:
-        for s in r.get("services") or []:
-            work = [x for x in r.get("routine") or [] if x.get("kind") == "work"]
-            hours = "; ".join(f"{x['start']:02d}:00 to {(x['start'] + x['hours']) % 24:02d}:00" for x in work) or "-"
-            sp = (r.get("work") or {}).get("space") or "exterior"
-            where = space_name(place, sp) if sp != "exterior" else "outdoors"
-            out.append(f"- {s.get('kind')}: {nm.get(r['id'], r.get('name'))} ({r['id']}): {s.get('detail') or ''}; at {where}; "
-                       f"open {hours}")
-    db = ROOT / "newworld" / "story" / "data" / "db" / "travel_route.jsonl"
-    for ln in (db.read_text().splitlines() if db.exists() else []):
-        t = json.loads(ln)
-        if t.get("from_place_id") == place:
-            out.append(f"- travel by {t.get('travel_mode_id')} to {t.get('to_place_id')}: fare {t.get('fare')} gold")
+    for s in services(place):
+        out.append(f"- {s['kind']}: {s['name']} ({s['person']}): {s['detail']}; at {s['where']}; open {s['hours']}")
+    for t in travel(place):
+        out.append(f"- travel by {t.get('travel_mode_id')} to {t.get('to_place_id')}: fare {t.get('fare')} gold")
     return "\n".join(out) + "\n"
 
 

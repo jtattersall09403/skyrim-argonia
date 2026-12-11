@@ -724,6 +724,12 @@ scenes:
 - id: hearing-feather-load
   heard: '32b15b6bd3dc'
   kind: hearing
+  record:
+    plaintiff: helstrom.9GXR0J529K0PP7Z1K6YXQ4G7WA
+    defendant: helstrom.AZBB3MKKD7RXK477V5P4Q20373
+    complaint: "Deetsa-Hul says Shuxeeta stole from her a job of carrying a raft of feathers: the raftsman hired Deetsa-Hul the night before, at the Boatmen's Lodge, to carry them for Weighs-Every-Coin's stall. Shuxeeta carried them first, for the houses on the east walks."
+    asks: 'that the carrying fee goes to the porter who was hired, not to the one who reached the raft first'
+    ruling: 'Ooxa-Leet: the feathers were bought for the stall, so the hired porter earns the fee; Shuxeeta gives Deetsa-Hul the fee.'
   space: HelstromXanmeer
   near: ref:helstrom.XANSPEAKERSPOT
   enter: ref:helstrom.XRX8GKGR8YACRG4EY3549K02X9
@@ -760,6 +766,12 @@ scenes:
 - id: hearing-racks
   heard: '4a86d067a5c1'
   kind: hearing
+  record:
+    plaintiff: helstrom.D7F5JD4W07GZEZDYM8XD4CW34H
+    defendant: helstrom.2XGAS6151RPSP9V039WAPCAVWE
+    complaint: "Ruzeel-Ai dries hides on racks beside Lieshu's racks of swamp moss and herbs, and her hides take on the smell, so the traders pay her less."
+    asks: "that Lieshu's racks be moved away from her hides"
+    ruling: "Hixee-Ra: Lieshu's racks go to the river bank."
   space: HelstromXanmeer
   near: ref:helstrom.XANSPEAKERSPOT
   cites: person_note:helstrom.D7F5JD4W07GZEZDYM8XD4CW34H/relationships
@@ -793,6 +805,12 @@ scenes:
 - id: hearing-balm
   heard: 'f55a49264ad6'
   kind: hearing
+  record:
+    plaintiff: helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY
+    defendant: helstrom.P47W625FPEBNNT468NCZNW8Q41
+    complaint: 'Wujeel says Ajum-Teel sells his scale balm at half the price of her healing salve and it does half the good, so the raft crews buy his and come back with worse sores.'
+    asks: "that a price be held on Ajum-Teel's balm so the crews do not choose the cheaper, weaker cure"
+    ruling: 'Hixee-Ra: the elders set no price on salve; Ajum-Teel sells at his own price.'
   space: HelstromXanmeer
   near: ref:helstrom.XANSPEAKERSPOT
   cites: person_note:helstrom.BGDSP6P2TTV6HNACJGN6KPVVBY/relationships
@@ -826,6 +844,12 @@ scenes:
 - id: hearing-offerings
   heard: '7476f733c67e'
   kind: hearing
+  record:
+    plaintiff: helstrom.JTM30R0H4G18Z3F47P0AS01C6B
+    defendant: helstrom.VP6HTF3EAYM7XEM7WECSPEG8FN
+    complaint: "Meeja-Tsoi guides pilgrims to sleep at Kuxeesh's house, and his price for a sleeping mat leaves them no money to buy her feathers as offerings for the Hist."
+    asks: "that a limit be set on Kuxeesh's price for a mat"
+    ruling: 'Ooxa-Leet: offerings are bought where the pilgrims sleep, so the matter is closed and no limit is set.'
   space: HelstromXanmeer
   near: ref:helstrom.XANSPEAKERSPOT
   cites: person_note:helstrom.JTM30R0H4G18Z3F47P0AS01C6B/relationships
@@ -859,6 +883,12 @@ scenes:
 - id: hearing-river-bend
   heard: 'b114f4881706'
   kind: hearing
+  record:
+    plaintiff: helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B
+    defendant: helstrom.NJMSPRDE0S07463DPEQBAYTKY4
+    complaint: "Jeelixus says Tsiraxi set her raft at the river bend before dawn, where his net goes; the bend has been his family's fishing place since his father's time."
+    asks: 'that the bend be his at dawn'
+    ruling: "Ooxa-Leet: the bend is Jeelixus's at dawn; Tsiraxi pays him thirty gold for the three mornings she took his catch."
   space: HelstromXanmeer
   near: ref:helstrom.XANSPEAKERSPOT
   cites: person_note:helstrom.6P3T5QK6SCB0ACS5W0BK2BKA5B/relationships
@@ -893,6 +923,12 @@ scenes:
 - id: hearing-bones
   heard: '2c0489d6613e'
   kind: hearing
+  record:
+    plaintiff: helstrom.7WFCYXX7WMX5J34QXE0FQZ3P04
+    defendant: helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT
+    complaint: 'Fuleeka carves needles from bone, and Neeshal the tanner sells every bone from his hides to the snare-minders, so she buys bone at the market for twice the price.'
+    asks: "first pick of Neeshal's bones"
+    ruling: "Soorka: Fuleeka has first pick, paid on the day at Neeshal's price."
   space: HelstromXanmeer
   near: ref:helstrom.XANSPEAKERSPOT
   cites: person_note:helstrom.705TBPJ2KY2PCAM2NN1H0HVHXT/relationships
@@ -927,6 +963,12 @@ scenes:
 - id: hearing-favour
   heard: '1225d7cd09eb'
   kind: hearing
+  record:
+    plaintiff: helstrom.FSF6529VRX65YHFS9SDR8JD794
+    defendant: helstrom.9NSKR4AZPYF3XXEDHPN0TX6WQK
+    complaint: 'Weighs-Every-Coin owes Hixee-Ra a favour for speaking for her when the market stalls were given out; she wants to pay it in coin and Hixee-Ra will not say how much.'
+    asks: 'to be allowed to pay the favour in coin'
+    ruling: 'Ooxa-Leet: the favour is paid in kind, with ten of her best plumes.'
   space: HelstromXanmeer
   near: ref:helstrom.XANSPEAKERSPOT
   cites: person_note:helstrom.FSF6529VRX65YHFS9SDR8JD794/relationships

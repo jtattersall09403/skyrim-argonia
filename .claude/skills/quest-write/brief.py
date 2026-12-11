@@ -30,6 +30,12 @@ WEAPONS = ["one-handed", "two-handed", "archery"]   # what a record's `any-weapo
 STAGE_FIELDS = ["id", "place", "journal"]   # onEnter, objectives, successors: no rows is an empty list
 
 
+def races() -> dict:
+    """The people sources' race ids with the race's name ("ArgonianRace": "Argonian")."""
+    lk = json.loads((HERE.parents[2] / "newworld/sources/people/lookups.json").read_text())
+    return {r["id"]: r["name"] for r in lk.get("race", [])}
+
+
 def voice_row(race: str) -> str:
     for line in VOICES.read_text().splitlines():
         cells = [c.strip() for c in line.strip("|").split("|")]
@@ -98,21 +104,53 @@ def check_actions(acts, verbs, where, out):
             out.append(f"{where}: {x!r} is not an action of the vocabulary (condition_term)")
 
 
+_PLACES = {}   # a place's talk inputs, read once
+
+
 def place_surroundings(person_id):
     """The speaker's surroundings before the plugin is built: the named things nearest their spot, measured from the
     place's own files (people.jsonl, refs, quests.jsonl) by the talk brief's own landmark function; None when no
     place person is cast as them or no spot is placed."""
     from tools.argonia_world import talk_place
-    for f in sorted(talk_place.PEOPLE_SRC.glob("*.json")):
-        d = json.loads(f.read_text(encoding="utf-8"))
-        who = next((x for x in d.get("people", []) if x.get("cast") == person_id), None) if isinstance(d, dict) else None
-        if who:
-            pl = talk_place.Place(f.stem)
-            xy = pl.spot(who["id"]) or next(
-                (tuple(r["pos"][:2]) for r in pl.quest_spots if r.get("person") in (person_id, who["id"]) and r.get("pos")),
-                None)
-            return [f"- near their spot: {t}" for t in pl.around(xy)] if xy else None
+    who = personality.source_row(person_id)
+    if who:
+        pl = _PLACES.get(who["id"].split(".")[0]) or _PLACES.setdefault(who["id"].split(".")[0],
+                                                                         talk_place.Place(who["id"].split(".")[0]))
+        xy = pl.spot(who["id"]) or next(
+            (tuple(r["pos"][:2]) for r in pl.quest_spots if r.get("person") in (person_id, who["id"]) and r.get("pos")),
+            None)
+        if xy:
+            return [f"- near their spot: {t}" for t in pl.around(xy)]
+        room = pl.indoors(who["id"])
+        return [f"- they keep to {talk_place.the(pl.space_name(room))}, which has no outside door in the place's files: "
+                "say where they are, never how a stranger reaches it"] if room else None
     return None
+
+
+def place_day(row):
+    """A place person's day (home, each stop's hours, evening, services) by the talk brief's own function."""
+    from tools.argonia_world import talk_place
+    pid = row["id"].split(".")[0]
+    try:
+        pl = _PLACES.get(pid) or _PLACES.setdefault(pid, talk_place.Place(pid))
+    except SystemExit:
+        return []
+    p = pl.by_id.get(row["id"]) or row
+    return pl.day(p)
+
+
+def brief_faults(text, who, row):
+    """What a quest person's brief lacks that their lines need: who they are, where they stand (surroundings), their
+    sheet, their quest facts, and (a place person) their day; each says the section, the speaker and the file."""
+    def filled(head):
+        m = re.search(rf"^## {re.escape(head)}.*?\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+        return [x for x in (m.group(1).splitlines() if m else []) if x.strip() and not re.match(
+            r"- (no sheet yet|Not yet built|no routine|No stance)", x.strip())]
+    need = ["What the player cannot see", "Surroundings", "Who you are to talk to", "Topics"]
+    if row:
+        need.append("Your day")
+    out = [f"{who}: section '{h}' is empty or missing" for h in need if not filled(h)]
+    return out
 
 
 def surroundings_section(person_id):
@@ -171,6 +209,8 @@ def main() -> int:
         q.setdefault(k, [])
     for c in q["cast"]:
         c.setdefault("knowledge", {})
+        if not isinstance(c.get("persona"), dict) and c.get("persona"):
+            c["persona"] = {"about": str(c["persona"])}   # a free sentence: kept as the persona's `about`
         if not (c.get("persona") or {}).get("race") and (got := quest_record.shared_persona(c["id"])):
             c.update({k: v for k, v in got.items() if k not in c or k == "persona"})
     npcs, claims, stance, sheets = load_world(w, q, a.place_facts)
@@ -207,7 +247,7 @@ def main() -> int:
             missing.append(f"fact {f['id']}: culture sheet {f['from'].split('#')[0]} not found")
     missing += [f"playerStart: {fid}" for fid in q.get("playerStart", []) if fid not in claims]
     for c in q["cast"]:
-        if c["id"] not in npcs and not c.get("persona", {}).get("race"):
+        if c["id"] not in npcs and not (c.get("persona") or {}).get("race") and not personality.source_row(c["id"]):
             missing.append(f"cast {c['id']}: not an npc row and no invented persona")
         missing += [f"{c['id']} knowledge: {fid}" for fid in c["knowledge"] if fid not in claims]
         missing += [f"{c['id']} change: {ch['fact']}" for ch in c.get("changes", []) if ch["fact"] not in claims]
@@ -328,12 +368,18 @@ def main() -> int:
         return col
 
     def person(cid):
-        r, over = npcs.get(cid, {}), cast[cid].get("persona", {})
+        r, over = npcs.get(cid, {}), cast[cid].get("persona") or {}
+        over = over if isinstance(over, dict) else {"about": str(over)}
+        row = {} if cid in npcs else (personality.source_row(cid) or {})   # a place person cast by their placement
+        if row:
+            r = {"race": races().get(row.get("race"), row.get("race")), "sex": row.get("sex"), "role": row.get("role"),
+                 "name": row.get("name"), "notes": " ".join(n["text"] for n in row.get("notes", []) if n.get("aspect") != "news")}
         outfit = r.get("outfit") if r.get("outfit") is not None else "unknown"
         p = {"race": r.get("race"), "sex": r.get("sex"), "role": r.get("role"), "name": r.get("name"),
              "visible": f"{r.get('notes') or ''} Outfit: {outfit}".strip(),
              "factions": r.get("factions", []), "home": r.get("home")}
         p.update({k: v for k, v in over.items() if v is not None})
+        p["row"] = row
         # a new-world record names its person on the cast row or on their placement
         p["name"] = p.get("name") or cast[cid].get("name") or next(
             (x.get("name") for x in q.get("placements") or [] if x.get("ref") == cid and x.get("name")), cid)
@@ -341,6 +387,7 @@ def main() -> int:
 
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    faulty = []
     started = __import__("time").time() - 1
     for c in q["cast"]:
         p, st = person(c["id"]), stance.get(c["id"], {})
@@ -356,6 +403,14 @@ def main() -> int:
             L.append(f"- Backstory: {p['backstory']}")
         if p.get("invented"):
             L.append(f"- Invented, for 2.4 to write back to the registry: {', '.join(p['invented'])}")
+        row = p.get("row") or {}
+        if row:
+            hh = row.get("household") or {}
+            L += ["", "## Who they are (the place's people source)",
+                  f"- trade: {row.get('trade')}; wealth {row.get('wealth')}; household {hh.get('id')} ({hh.get('role') or hh.get('relation')})"]
+            L += [f"- {n.get('aspect')}: {n.get('text')}" for n in row.get("notes", []) if n.get("aspect") != "news"]
+            day = place_day(row)
+            L += ["", "## Your day (true at every hour; say hours and rooms by these, never others)", *(day or ["- no routine recorded"])]
         L += ["", *personality.brief_section(personality.by_cast(c["id"]) or personality.of_persona(c))]
         L += ["## Voice", f"- {p['race']}: {voice_row(p['race'] or '')} (dialogue-write/voices.md)"]
         if v:
@@ -417,6 +472,11 @@ def main() -> int:
                              f"line tells; tell it from these, by landmarks, in this speaker's own shape)"
                              + (f"; told as a travel route alone because {sd['why']}" if sd.get("why") else "") + ":")
                     L += [f"  - {w}" for w in ways]
+            tells = [x for x in t.get("tells") or []] if isinstance(t.get("tells"), list) else ([t["tells"]] if isinstance(t.get("tells"), dict) else [])
+            for x in tells:
+                L.append(f"- Routes you give (what you tell of {x.get('person')}"
+                         + (f" at {x.get('within')}" if x.get("within") else "") + f", in {x.get('place')}): told by the place's landmarks, "
+                         "never paces; the way itself comes from the directions tool (python3 -m tools.questform.directions facts)")
             L += [f"- {p['name']}'s knowledge at stage {first}:"] + [f"  - `{f}`: {v_}" for f, v_ in column(c, first).items()]
             L += [f"- The player already knows at stage {first} (anything else is explained when first named):"]
             L += [f"  - `{f}`: {claims.get(f, f)}" for f in knows_at(first)]
@@ -429,6 +489,8 @@ def main() -> int:
             path = out / f"{q['code'].lower()}-{name}-{c['id'].rsplit('.', 1)[-1]}.md"   # elsewhere): one brief each
         path.write_text("\n".join(L) + "\n")
         print(f"wrote {path} ({len(my_topics)} topics)")
+        if my_topics:   # a person with no topic of their own is a quest person, whose brief is the one reply below
+            faulty += [f"{path}: {x}" for x in brief_faults("\n".join(L), p["name"], p.get("row"))]
 
     # The quest's people with no topic of their own (quest_people.json): one reply each, said near the cast.
     for s_ in [x for x in said if x.source == "quest_people.json" and x.key.startswith(f"ARG_{q['code']}_")]:
@@ -459,7 +521,9 @@ def main() -> int:
         J += [f"- The player knows: {', '.join(knows_at(s['id'] + 1))}", ""]
     (out / f"{q['code'].lower()}-journal.md").write_text("\n".join(J) + "\n")
     print(f"wrote {out / (q['code'].lower() + '-journal.md')} ({len(q['stages'])} entries)")
-    return 0
+    for x in faulty:
+        print(f"brief fault: {x}")
+    return 1 if faulty else 0
 
 
 if __name__ == "__main__":

@@ -134,13 +134,21 @@ cast:
   knowledge: {fact.mn11.lilmoth-spires: knows, fact.mn11.fort-like-any: knows, fact.mn11.cellar-words: 'hides: the cellar
       holds the order''s dreamers'}
 - id: npc.mn.tah-leesh
-  persona: invented. A young Argonian of the Unbound, tribeless, a scout; she says what she was told and does not know
-    what it means
+  persona:
+    status: invented
+    race: Argonian
+    sex: female
+    role: a scout of the Unbound, tribeless
+    about: "A young Argonian of the Unbound, tribeless, a scout; she says what she was told and does not know what it means"
   wants: to live, and to be carried off the beach
   fears: the order's people, who she has been told keep people in a cellar
   knowledge: {fact.mn11.scouts-search: knows, fact.mn11.cellar-words: knows, fact.mn11.recipe: suspects}
 - id: npc.mn.vanin-hireling-1
-  persona: invented. Collector's Hireling, Imperial sell-sword, hostile, level 18; the other two alike
+  persona:
+    status: invented
+    race: Imperial
+    role: the Collector"s hireling, a sell-sword
+    about: "Hostile, level 18; the other two hirelings are alike"
   wants: their pay
   knowledge: {fact.mn11.collector-men: knows}
 things:
