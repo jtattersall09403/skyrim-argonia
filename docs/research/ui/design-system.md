@@ -1,17 +1,17 @@
-# The interface's design system (draft 1, for the owner's approval)
+# The interface's design system (draft 2, for the owner's approval)
 
 One system for every screen in `inventory.md`. Nothing here is in the game; it is a design to approve. The working
 files (tokens, components, mock-ups, pictures) are outside the repo, in the design page.
 
 ## The idea in one line
 
-Skyrim's quiet layout in the colours of our own marsh at night, with one shape of our own: the stepped corbel
-of the xanmeer doorway.
+Skyrim's quiet layout in the colours of our own marsh at night, seen from inside a smokehouse by lantern light:
+four small marks of our own (the xanmeer step, the sap drop, the reed weave, rope lashing), each in one place.
 
 Skyrim's menus work because they are plain: a dark ground, one line of type per choice, almost no frames. That
 stays. What changes is everything that says "Skyrim": the cold grey, the white Futura capitals, the silver rules, the
 dragon. In their place: warm peat-dark panels, an amber accent taken from Hist sap and lantern light, a humanist
-serif for names and headings, and one ornament, used everywhere and nowhere else.
+serif for names and headings, and four motifs, each used in one place only.
 
 ## Colour
 
@@ -76,25 +76,49 @@ is 26 px); captions sit at the console floor and are never the only way somethin
 Pelagiad, the approved font of the retired version, lacks 30 of Skyrim's name characters and is 1.48 times Futura's
 width, so it cannot carry lists. It stays available for one-off display uses.
 
-## Motifs: three, from our own world
+## The title and the emblem
 
-1. **The corbel step.** Every panel's top corners are cut by two 9 px steps, and its top edge is a 2 px line that
-   climbs those steps, with one 60 px reach of sap at its middle. It comes from the stepped lintels over the doorways of
-   the Helstrom xanmeer (today's stills `15355-xh5`, `15390-xh37`) and from the xanmeer's own terraces. It is the
-   only ornament in the system.
-2. **The waterline.** A divider is a 2 px rule in reed-shadow with one short brighter reach, as a still water surface
-   catches one reflection.
-3. **Sap.** The one warm accent marks what is chosen, what is moving and what matters now, as the Hist's sap is its
-   soul (`story/lore/topics/hist-and-sap.md`). Nothing else glows.
+- **The title lettering** is Texturina's capitals (Open Font License) redrawn with intent, as vector outlines: the A
+  is a xanmeer (battered legs, a temple of two tiers on top, the gate beneath the crossbar), and the O is a Hist's
+  ring with a drop of sap at its heart, the drop in sap amber. It is drawn flat in one colour first and proved at 24 to
+  96 px. Two other studies stand beside it for comparison: the xanmeer A alone, and an R whose leg runs on as a tail under
+  the word.
+- **The emblem** (where Skyrim's dragon sits on the main menu, and small on loading screens and the wait spinner) is
+  the Hist: a swollen trunk parting into four limbs, roots in water, a drop of sap cut into the trunk. Flat, one
+  colour. It borrows no faction banner's mark: the nearest are Sisei-Xul's leaf with a drop and Xeech-Leel's sprout;
+  ours is a whole tree and is made for the game itself. Two other studies: a solid xanmeer, and the Hist ring alone.
 
+## Motifs: four, from our own world, each in one place
+
+| Motif | From | Allowed only in |
+|---|---|---|
+| The xanmeer step | the stepped lintels over the Helstrom xanmeer's doors (today's stills `15355-xh5`, `15390-xh37`) and the xanmeer's terraces | panel heads (the two-step corbel), the compass dial's north mark, the title's A |
+| The sap drop | the Hist's sap, its soul (`story/lore/topics/hist-and-sap.md`) | the chosen row's marker, the title's O, the emblem |
+| The reed weave | the woven reed mats of the stilt houses | dividers |
+| Rope lashing | the lashed poles of the stilt houses and walks | the scroll thumb |
+
+Bone tally marks were considered and dropped: tallies and ledgers are the bureaucratic feel the owner ruled out.
 Everything else is plain: no filigree, no knotwork, no gems, no gold metal, no runes.
+
+## Material
+
+One material: the smoked, water-stained planks of a Helstrom smokehouse, made from our own still. It is used faintly
+in a frame band around the large menus that stand for an object (journal, inventory, books, the configuration
+pages). Text always sits on a flat field inside the band, so contrast is never measured against wood grain. Overlays
+that should let the world show through (dialogue, message boxes, the HUD) stay plain.
+
+## What a screen can show
+
+Every element of every mock-up is labelled: **(a)** a restyle of what the screen already has (colour, type, the
+picture inside an existing clip), **(b)** a layout change that needs a Flash edit, **(c)** data the game does not
+give that screen (it needs our plugin, or it is not possible). The first phase is built from (a) only.
 
 ## Components
 
 | Component | Rule |
 |---|---|
 | Panel | silt at 90%, corbel top, no other border, 36 px inner margin |
-| List row | 54 px tall, 32 px type; chosen: sap text, a stepped sap marker on its left, a sap wash fading right; disabled: ash |
+| List row | 54 px tall, 32 px type; chosen: sap text, a sap drop on its left, a sap wash fading right; disabled: ash |
 | Tabs | dry-reed; the open tab in mist with a 3 px sap underline |
 | Column heads | 22 to 26 px dry-reed over a 2 px reed-shadow rule |
 | Key hints | the key in a 2 px dry-reed box, the action in dry-reed beside it |
