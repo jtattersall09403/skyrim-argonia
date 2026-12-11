@@ -16,7 +16,7 @@ public static class GroundModels
     public static void Build(SkyrimMod mod, ISkyrimModGetter world, string table, string formIds)
     {
         if (!File.Exists(table)) return;
-        var ids = JsonDocument.Parse(File.ReadAllText(formIds)).RootElement;
+        var ids = JsonDocument.Parse(File.ReadAllText(formIds)).RootElement.GetProperty("ids");
         int n = 0;
         foreach (var it in JsonDocument.Parse(File.ReadAllText(table)).RootElement.GetProperty("items").EnumerateObject())
         {
