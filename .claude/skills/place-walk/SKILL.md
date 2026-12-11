@@ -114,6 +114,9 @@ conversation or a trade window shown on purpose. `walkfilm stop` prints each sho
 view moves, says a shot over 60 s (caption again where the view changes), fails a shot whose caption says an
 approach and whose view barely moves, and writes all of it into the film's `film.json`. So the walker, filming for a
 viewer who knows nothing of the project:
+- Films each check whole, from its first caption to its verdict, captioning every step of it, so the film never
+  says "in we go" and cuts to another check; only idle, console and staring-at-a-wall stretches fall out. Fewer checks
+  shown whole beat bits of many: a check it will not show whole it leaves uncaptioned.
 - Writes a note at each view it wants in the film, once the view is settled and framed: the cell loaded, true first
   person, nothing pressed on the lens; then does on camera what the note says, and writes the next note when the view
   changes to the next thing. A stretch it does not want in the film it does not caption, or marks as a cut-out.
