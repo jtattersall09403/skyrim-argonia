@@ -465,7 +465,7 @@ def test_an_owner_item_whose_fault_rows_are_all_seen_waits_for_no_look():
     items = [{"k": 61, "item": "paths dressed", "added": NOW - 100, "done": None, "state": "doing", "commit": "abc",
               "category": "place"}]
     c = next(x for x in P.board(NOW, rows, items, [], [], machine=lambda *a: True) if x["id"] == "item:118.61")
-    assert c["state"] == "done" and "confirmed on its issue by the lead" in c["line"]
+    assert c["state"] == "done" and "confirmed on its issue at the close" in c["line"]
 
 
 def test_line_report_reads_both_lines_now_and_two_and_four_hours_back():

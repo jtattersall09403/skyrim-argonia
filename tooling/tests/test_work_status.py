@@ -60,6 +60,14 @@ def test_an_ask_enters_the_pile_with_its_steps_and_is_counted(tmp_path):
     assert all(i["category"] == "ask" for i in its.values()) and its["ask:homes:landed"]["added"] > 0
 
 
+def test_a_film_ask_has_filmed_and_published_steps(tmp_path):
+    (tmp_path / "docs").mkdir()
+    W.add_ask("ask:film", "the next film", ["filmed", "published"], "chat 2026-12-11", tmp_path)
+    its = {i["id"]: i for i in W.P.ask_items(tmp_path)}
+    assert list(its) == ["ask:film:filmed", "ask:film:published"]
+    assert not any(i["check"] or i["needs"] for i in its.values())   # no game check, no landing step to wait on
+
+
 def test_a_dropped_item_leaves_the_pile_and_needs_a_reason(tmp_path, monkeypatch):
     (tmp_path / "docs").mkdir()
     (tmp_path / "tooling").mkdir()

@@ -134,8 +134,6 @@ def duty_inbox() -> tuple[list[str], list[str], list[str]]:
     rc2, items = run([PY, "tooling/owner_inbox.py", "--items"])
     owed = [] if unread.startswith("nothing from the owner") else [f"the owner wrote: {unread.splitlines()[0][:160]}: "
                                                                     "split into items and acknowledge (the lead)"]
-    owed += [f"landed, not confirmed on its issue: {ln.strip()[:160]} (the lead: owner_inbox.py --confirm)"
-             for ln in items.splitlines() if re.search(r"\] [0-9a-f]{7,}:", ln) and "confirmed" not in ln]
     return [*unread.splitlines(), *items.splitlines()], owed, []
 
 

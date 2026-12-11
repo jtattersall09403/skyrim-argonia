@@ -7,10 +7,9 @@ build VM's `gh` is signed in as the owner). Every agent post carries AGENT_MARK;
 so only the owner's own words count.
 
 The rules the verbs enforce:
-- Work that comes from something the owner wrote on an issue is acknowledged, reported and confirmed on that same
-  issue, item by item of what he wrote. The items live in one tracked ledger, docs/owner-items.jsonl: the issue, his
-  comment, the item in his own words, its state (open, doing, done, merged, dropped), the commit, the confirming
-  comment's url.
+- Work that comes from something the owner wrote on an issue is acknowledged on that same issue and split into items
+  of what he wrote. The items live in one tracked ledger, docs/owner-items.jsonl: the issue, his comment, the item in
+  his own words, its state (open, doing, done, merged, dropped), the commit, the confirming comment's url.
 - An item whose fix has landed and waits only for its look in the game is `doing` with that fix's commit
   (--item-state --commit): it counts as fixed and ready to check until --confirm makes it done. An item that is the
   same work as another of the issue is `merged` into it (--into K): counted once, as that item. An item his later
@@ -18,8 +17,9 @@ The rules the verbs enforce:
 - When the lead acknowledges an owner comment it splits it into items (--item-add); --ack refuses a multi-point comment
   with no items recorded. A comment is multi-point when two or more of its lines start with a list or heading mark
   ("-", "*", "•", "#", "1.") or it has three or more paragraphs.
-- When an item lands on main, its confirmation is posted on that issue the same hour (--confirm): what was done,
-  where he can see it, what is still open.
+- Confirmation comes once, at the end (owner, 2026-12-11): nothing is posted when an item lands; at the close one
+  comment per issue (--confirm N --item K,K,...) lists every item: what was done and where he can see it, and for an
+  item not finished, why. No status comments, ever.
 - A new issue is opened only for a topic no open issue covers: --post needs --on N (a comment on N) or --new-topic.
 - Commit docs/owner-items.jsonl with the work: the ledger is the record.
 
@@ -31,7 +31,7 @@ The rules the verbs enforce:
   owner_inbox.py --item-state N --item K --state merged --into K2 --note WHY    the same work as item K2
   owner_inbox.py --item-state N --item K --state dropped --note "<his words>"   withdrawn or overtaken by him
   owner_inbox.py --ack N --body-file F                    "Acknowledged" + how each item will be actioned
-  owner_inbox.py --confirm N --item K[,K...] --commit SHA --body-file F   post one confirmation on N; the items are done
+  owner_inbox.py --confirm N --item K[,K...] --commit SHA --body-file F   at the close: the one comment on N for all its items
   owner_inbox.py --confirm N --item K[,K...] --confirm-url U          the confirming comment is already on N
   owner_inbox.py --post check|call --title T --body-file F (--on N | --new-topic WHY) [--part 0]
   owner_inbox.py --comment N --body-file F
@@ -40,10 +40,9 @@ The rules the verbs enforce:
   owner_inbox.py --unread [--peek]                        owner comments and issues since the last read
   owner_inbox.py --pending                                owner-opened issues with no acknowledgement yet
   owner_inbox.py --new-since 2026-10-28T18:00:00Z [--quiet]   exit 0 if the owner wrote since then, else 1
-  owner_inbox.py --stop-check                             for agent_stop.sh: open items; exit 1 if a done item
-                                                          has no confirmation
+  owner_inbox.py --stop-check                             for agent_stop.sh: the items not yet settled
   owner_inbox.py --hook                                   for the PostToolUse hook (throttled): unread owner words,
-                                                          missing acks, unconfirmed done items
+                                                          missing acks
   owner_inbox.py --setup                                  labels and part milestones (idempotent)
 """
 import argparse
@@ -379,14 +378,6 @@ def pending():
     return out
 
 
-def ledger_faults(rows, at=None):
-    """Done items with no confirming comment. No status comment is ever asked for (owner, 2026-12-08)."""
-    at = at or now()
-    out = [f"#{r['issue']} item {r['k']} is done ({r.get('commit') or 'no commit'}) but not confirmed on the issue: "
-           f"--confirm {r['issue']} --item {r['k']}" for r in items_of(rows) if r["state"] == "done" and not r.get("confirm")]
-    return out
-
-
 def hook():
     """Claude Code PostToolUse hook: remind the working agent of the owner's words and its owed replies."""
     stamp = READ_MARK.parent / "inbox-hook-checked"
@@ -395,32 +386,28 @@ def hook():
             return
         stamp.parent.mkdir(parents=True, exist_ok=True)
         stamp.touch()
-        faults = ledger_faults(load())
         since = READ_MARK.read_text().strip() if READ_MARK.exists() else "2026-10-01T00:00:00Z"
         items, waiting = owner_items(since), pending()
     except (SystemExit, Exception):
         return
-    if not (items or waiting or faults):
+    if not (items or waiting):
         return
     lines = [f"{kind} on #{n} {title}: {url}" for _, n, title, _, url, kind in items]
     lines += [f"#{n} {title} has no acknowledgement yet" for n, title in waiting]
-    lines += faults
     note = ("The owner's issues need you. Read new words with `python3 tooling/owner_inbox.py --unread`; split each "
-            "owner comment into items (`--item-add`) and acknowledge it on the same issue (`--ack N`); confirm each "
-            "landed item there (`--confirm N --item K`); no status comments. Only the lead posts.\n- "
+            "owner comment into items (`--item-add`) and acknowledge it on the same issue (`--ack N`); confirmation "
+            "comes once, at the close, one comment per issue (`--confirm N --item K,K`); no status comments. Only the lead posts.\n- "
             + "\n- ".join(lines))
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": note}}))
 
 
 def stop_check():
+    """The items not yet settled, for the closing message; never refuses: confirmation comes at the close."""
     rows = load()
-    left = [r for r in items_of(rows) if r["state"] not in SETTLED]
-    for r in left:
-        print(f"still {r['state']}: #{r['issue']} item {r['k']}: {r['item']}")
-    faults = [f for f in ledger_faults(rows) if "not confirmed" in f]
-    for f in faults:
-        print(f"REFUSED: {f}")
-    return 1 if faults else 0
+    for r in items_of(rows):
+        if r["state"] not in SETTLED:
+            print(f"still {r['state']}: #{r['issue']} item {r['k']}: {r['item']}")
+    return 0
 
 
 def main():

@@ -406,7 +406,10 @@ ASKS = "docs/asks.jsonl"
 # the steps after `landed` are the look at a fix already made: open, they count as fixed and ready to check
 ASK_STEPS = {"landed": ("finished and in the shared copy of the project", None),
              "deployed": ("in the game (the play machine updated)", "with_deploy"),
-             "seen": ("seen in the game by an agent walking it by hand", "per_check")}
+             "seen": ("seen in the game by an agent walking it by hand", "per_check"),
+             # a film the owner orders: shot and cut by an agent, then put on the page for him to download
+             "filmed": ("filmed by hand and cut by an agent", None),
+             "published": ("on the page for him to download", None)}
 
 
 ASKS_MERGED = "docs/asks-merged.jsonl"
@@ -436,7 +439,7 @@ def ask_items(repo: Path) -> list[dict]:
             continue
         for st in a["steps"]:
             what, like = ASK_STEPS[st]
-            check = st != "landed"
+            check = st in ("deployed", "seen")
             out.append({"id": f"ask:{a['slug']}:{st}", "what": f"ask: {a['title']} ({what})", "category": "ask",
                         "like": like, "scale": None, "count": None, "done_by": {},
                         "check": check, "needs": [f"ask:{a['slug']}:landed"] if check and "landed" in a["steps"] else [],
@@ -1468,13 +1471,13 @@ def board(t: float, faults, items, pits, marks: list[dict], checking=(), upcomin
             card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "done", "done", i["done"])
         elif (sv := walk_seen(i, t)) and sv >= ((commit_time(i["commit"]) or 0.0) if i.get("commit") else 0.0) and not any(
                 e[0] > sv and e[1] in OWED for r in linked for e in r["events"] if e[0] <= t):
-            # the walk saw it right after its last fix: done; the lead confirms it on its issue
+            # the walk saw it right after its last fix: done; the lead confirms it on its issue at the close
             card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "done",
-                 "seen right in the game by the walk; confirmed on its issue by the lead", sv)
+                 "seen right in the game by the walk; confirmed on its issue at the close", sv)
         elif linked and all(state_at(r["events"], t) in ("seen", "not-a-fault", "accepted", "void") for r in linked):
-            # every fault row of it judged in the game: nothing left to look at; the lead confirms it on its issue
+            # every fault row of it judged in the game: nothing left to look at; the lead confirms it on its issue at the close
             card(cid, title, f"issue {ISSUE}, item {i['k']}", i.get("category", "tools"), "done",
-                 "seen right in the game (its fault rows); confirmed on its issue by the lead",
+                 "seen right in the game (its fault rows); confirmed on its issue at the close",
                  max(e[0] for r in linked for e in r["events"] if e[0] <= t))
         elif item_fixed(i, t, rows):
             linked_on = [machine("fault", r) for r in linked if state_at(r["events"], t) == "cured"]

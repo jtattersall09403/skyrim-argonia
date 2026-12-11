@@ -48,8 +48,8 @@ Then act on every owed line of the readings, that tick, each by giving it an own
 - gap: each card nobody is on goes to the agent whose set of tasks it belongs to (one agent per set: a place, the
   quests, the talk, the process), started and marked (`work_status.py start <card> --by "<agent>"`), unless a stated
   dependency or a measured limit (`free -g`, `uptime`, `heavy_lock status`) holds it; never hold work back by a count.
-- inbox: each owner reply split into items and acknowledged on its issue; each landed item confirmed on its issue
-  (`owner_inbox.py --confirm`); no status comments, ever.
+- inbox: each owner reply split into items and acknowledged on its issue; nothing is confirmed when it lands
+  (confirmation is one comment per issue at the close); no status comments, ever.
 - jobs and the bottleneck: finished work waiting more than one tick, or one step refused twice for a cause that is
   not in the work, is a process fault: remove its cause at the root that tick.
 

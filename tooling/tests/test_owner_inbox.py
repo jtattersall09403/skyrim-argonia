@@ -170,31 +170,23 @@ def test_done_refused_while_items_open(hub, monkeypatch):
         run(monkeypatch, "--done", "108", "--commit", "abc123")
 
 
-def test_ledger_faults_unconfirmed_and_stale_status(hub, monkeypatch):
-    add(monkeypatch, state="done")
-    add(monkeypatch, issue=94, cid=9401, text="emblems", state="doing")
-    faults = oi.ledger_faults(oi.load())
-    assert any("#108 item 1 is done" in f for f in faults)
-    assert not any("#94" in f for f in faults)   # no status comment is ever asked for
-
-
-def test_hook_reports_ledger_faults(hub, monkeypatch, tmp_path, capsys):
+def test_hook_reports_no_confirmation_owed(hub, monkeypatch, tmp_path, capsys):
+    """Confirmation comes once, at the close (owner, 2026-12-11): a done item asks nothing of the hook."""
     monkeypatch.setattr(oi, "READ_MARK", tmp_path / "state" / "inbox-read")
     monkeypatch.setattr(oi, "owner_items", lambda since: [])
     monkeypatch.setattr(oi, "pending", lambda: [])
     add(monkeypatch, state="done")
     capsys.readouterr()
     oi.hook()
-    note = json.loads(capsys.readouterr().out)["hookSpecificOutput"]["additionalContext"]
-    assert "--confirm 108 --item 1" in note
+    assert capsys.readouterr().out == ""
 
 
-def test_stop_check(hub, monkeypatch, capsys):
+def test_stop_check_lists_and_never_refuses(hub, monkeypatch, capsys):
     add(monkeypatch, text="the hide", state="doing")
     assert oi.stop_check() == 0
     assert "still doing: #108 item 1: the hide" in capsys.readouterr().out
     add(monkeypatch, text="the chest", state="done")
-    assert oi.stop_check() == 1
+    assert oi.stop_check() == 0
 
 
 def test_seeded_ledger_is_well_formed():
