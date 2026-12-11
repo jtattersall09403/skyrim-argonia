@@ -1,0 +1,12 @@
+# Themes the finder falls back on when a line has no close Morrowind match.
+# trigger: regex over the answer's topic id, subject words and line text (case-insensitive).
+# terms: regex a corpus row's text must hit to be offered as related (style anchor only, never a fact source).
+# groups: groups searched, purpose group first; greetings are never searched.
+owing-justice:
+  trigger: 'owing|sentence|days? of labou?r|debt|court|judge|elders?|punish|compensat|broker'
+  terms: 'justice|judge|court|trial|crime|criminal|theft|punish|sentence|fine|compensation|penalt|prison|jail|debt|owe|slave|bondage|labou?r|work off|bounty'
+  groups: [quest-arcs, topics-general, place-and-directions, trade-and-service]
+cult-prophecy:
+  trigger: 'unbound|cult|prophec|sleeper|secret|stranger|scar|journal|marker stone|order'
+  terms: 'cult|prophec|secret|sixth house|sleeper|follower|shrine|heretic|omen|vision|dream|nerevarine|temple'
+  groups: [quest-arcs, topics-general, rumours-and-advice]
