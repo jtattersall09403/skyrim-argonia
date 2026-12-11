@@ -2197,7 +2197,8 @@ def check_stock(ctx) -> list[str]:
         from tools.places.stock import spread
         bad += spread.faults(ctx["place_id"])   # the place's goods reach its band (place-stock, Traders' lists)
         from tools.places.stock import ground
-        bad += ground.faults(ctx["place_id"])   # every item it sells, sets out or hands out shows a model (place-stock)
+        if ground.CATALOGUE.exists():   # the base catalogue a build makes; a test's tree has none
+            bad += ground.faults(ctx["place_id"])   # every item it sells, sets out or hands out shows a model (place-stock)
     for o in (ctx.get("stock") or {}).get("owed", []):   # the items ladder retiered it: the place's restock owes it
         NOTES.append(f"stock owed to the restock (the items ladder retiered it; out/places/stock-audit): {o}")
     return bad
