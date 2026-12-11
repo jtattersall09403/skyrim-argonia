@@ -39,5 +39,5 @@ other 143 places have no marker; for them the table's proposed type is used, che
 ## Making
 
 Fal's Nano Banana 3 edit model, with the round-1 xanmeer stencil as the style reference image, then the same
-cleaning script. Distinctness is measured by `dist.py` at 24 px (map) and 18 px blurred (compass). The bar is
+cleaning script. Distinctness is measured by `dist.py` at 24 px on the in-game map (the compass strip is off and no paper map is planned: owner, 2026-12-11). The bar is
 Skyrim's own closest pair of place markers, 0.773 (Dwemer ruin and fort): no pair of ours may score above it.

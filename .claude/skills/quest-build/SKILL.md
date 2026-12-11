@@ -251,7 +251,7 @@ spell or item the player was given (`same-thing`, the form check of the set).
 Add the check to the phase's walk file in [phases](../../../docs/phases/README.md) and hand its text to the lead, who
 posts it on the owner's issue it comes from (`tooling/owner_inbox.py --post check --on N`). In plain English, assuming no context: whether a new game is needed, where to
 go (the place by the name the game shows), whom to talk to and what to do, what passing looks like (the line, the
-journal entry, the marker on the compass and the map, every quoted word copied from the read-back forms), and how to
+journal entry, the marker on the map and over the target, every quoted word copied from the read-back forms), and how to
 reply. The walk is real quests only, the fewest that prove what was built: compute from the compiled forms which of
 the generic scripts' operations, triggers and conditions each step makes run, choose the shortest walk that runs
 every operation any quest uses at least once (a console `coc` to a cell or `setstage` to reach a far step), and end

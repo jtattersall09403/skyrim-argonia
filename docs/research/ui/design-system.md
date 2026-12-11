@@ -130,7 +130,7 @@ give that screen (it needs our plugin, or it is not possible). The first phase i
 | Banner | display face 88 px with a waterline beneath and one line of plain text, on a soft dark wash |
 | Compass dial | a peat disc with a dry-reed ring, the four points in the UI face, a sap needle, the corbel step as the north mark |
 | Lock-on | four corner brackets in sap, 3 px |
-| Icons | filled silhouettes with one light halo on a 48 px grid, shown at 24 px on the map and 32 px in menus; mist on dark grounds, peat on the paper map; undiscovered places dimmer; the quest target only in sap. Agreed with the map-marker lane, so markers and interface icons are one family. |
+| Icons | filled silhouettes with one light halo on a 48 px grid, shown at 24 px on the map and 32 px in menus; mist on dark grounds (the in-game map; no paper map is planned, owner 2026-12-11); undiscovered places dimmer; the quest target only in sap. Agreed with the map-marker lane, so markers and interface icons are one family. |
 
 ## Motion
 

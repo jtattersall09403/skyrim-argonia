@@ -37,7 +37,7 @@ as any change to the method; the quest skills carry it step by step, and their m
   true of all of it in each record ("Dock Houses, Soulrest").
 - **The mod stack** is a list of rows (source, version, why, credit), fetched and staged from the player's own copies;
   a mod's files are changed only at stage time on the player's copy, never committed.
-- **Gameplay settings** (HUD, quest markers on the compass and the map, combat, movement) live in the plugin or the
+- **Gameplay settings** (HUD, quest markers on the map and over the target; the compass strip is off, combat, movement) live in the plugin or the
   staged ini files, each with one owner check.
 
 ## 2. Measure the world

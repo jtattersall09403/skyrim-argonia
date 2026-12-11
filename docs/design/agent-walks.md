@@ -90,7 +90,7 @@ The walk is planned per stage from the read-back form (`plugin.sh questform-read
 | stage | the stage number, and the journal entry and the objective text the player should read there, copied from the read-back form |
 | the player's action | what a player does to move the stage on: talk to someone, take a thing, open a door, kill someone, arrive somewhere |
 | the stand-in | the console or hand command that makes the game see that action, and then the action itself done by hand |
-| seen on screen | what the walker must see: the line said, the journal and objective, the marker on the compass and the map, what was given |
+| seen on screen | what the walker must see: the line said, the journal and objective, the marker on the map and over the target (the compass strip is off), what was given |
 | read from the state | what the eye cannot see, read once the screen has been judged: the stage, a lock, an item count, a number |
 
 The stand-ins, from nearest to the real action to furthest:

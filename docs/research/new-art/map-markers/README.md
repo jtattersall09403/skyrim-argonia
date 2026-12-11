@@ -32,8 +32,9 @@ location frames (5 to 63) and the undiscovered frames (72 to 130) in two runs in
 **Size.** The menus are drawn on a 1280 by 720 stage and scaled to the screen. A city marker is about 27 by 41 stage
 pixels at rest (measured from the symbol at 4 times zoom: 110 by 163). A compass frame is about 41 by 34. The game
 scales both: the map by its zoom, the compass by distance. SkyUI has a base size in its script that size mods
-lower to 50 or 75 per cent. Our sheet tests each marker at 24 pixels on paper and dark map grounds, and at 18 on the
-compass strip.
+lower to 50 or 75 per cent. A marker need read only on the in-game map: our game has the compass strip off and plans
+no paper map (owner, 2026-12-11: "no our game doesn't use the compass strip and we aren't planning the paper map any
+more. Only needs to read on the in game map"). Our sheet tests each marker at 24 pixels on the in-game map's ground.
 
 **The two states.** Both states share one silhouette. Discovered: a pale grey glyph with a dark rim, faded at
 rest, growing and turning solid when the pointer is on it. Undiscovered: the same glyph in near black with a pale
@@ -60,14 +61,19 @@ outposts (Camp). Karsh-Naal, a tribal camp, gets no world marker yet. The provin
 (`newworld/story/data/db/place_kind.jsonl`); 22 of those kinds have no marker type yet. The table gives each kind
 its type.
 
+## How a round is made and shown
+
+Each round is iterated by the agents until every measurable bar is met (distinctness at or under Skyrim's own
+closest pair, every glyph reading at game size on the in-game map's ground) before the owner is shown it; a choice is
+put down to him only from his own words (owner, 2026-12-11: "your job is to iterate these rounds until whatever
+necessary bars are hit").
+
 ## How the made icons would go in, once approved
 
-Two steps, both re-drawing only; no new types.
+One step, re-drawing only; no new types. The compass is not re-drawn: its strip is off in our game.
 
-1. The world map: open SkyUI's `mapmarkerart.swf` in JPEXS FFDec on the play machine, and replace the two symbols
-   of each type we re-draw with our vector glyph (each icon traced to SVG first). Ship the changed file as our own
+Open SkyUI's `mapmarkerart.swf` in JPEXS FFDec on the play machine, and replace the two symbols of each type we re-draw with our vector glyph (each icon traced to SVG first). Ship the changed file as our own
    interface file, as the retheme tool already ships our themed menus (`tools/ui_theme/retheme`).
-2. The compass: replace the matching frames of "Compass Marker" in `hudmenu.swf` the same way.
 
 Then `mapdata.py` gives each place kind its type from the table. Every place kind fits one of Skyrim's types, so
 no SKSE framework is needed. If we later want more types than Skyrim's list has room for, Map Marker Framework is the
