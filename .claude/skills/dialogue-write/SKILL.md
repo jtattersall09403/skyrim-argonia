@@ -321,7 +321,12 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
    rules) and the owner's writing rules themselves (`story/design/owner-bar.md`, "People and talk").
    `bans.yaml` is the enforcement map of those rules: each writing rule of owner-bar's "People and talk" ends with its ban ids,
    and every new writing rule added there gets its id in `bans.yaml` the same day.
-2. Run the Find agents (section 3) and read their picks.
+2. Run the Find agents (section 3) and read their picks. Each line is worded on one pick, its Morrowind model, and
+   the writer saves that model beside the line when writing it: a row `{line, sha, corpus, model}` (the group file and
+   the corpus line id, never the text) in the sidecar `<store file>.models.jsonl` next to the line's file (talk tsv,
+   quest_lines json, quest or scene yaml), through `tools/dialogue_review/models.py` `save`. The model is always a
+   corpus line, never an earlier written line. A rewrite finds its model there (text-review step 5); a line with none
+   gets one by `find-models` and `save-models`, which run these same Find agents.
 3. Before wording a topic, list its intent's Tells as items and lay them out over its responses (at most four): an item that does not fit goes to the topic the record gives it, or comes back as a fact request. Then write each topic's wordings and the listener variants it needs, modelling
    shape and cadence on the picks. Parallel replies (a pick list, a trade's answers) are each worded on their own from
    the start, each a full sentence with its verb and the same items its intent gives, so that no later pass has to

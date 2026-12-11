@@ -190,3 +190,51 @@ def test_sample_classes():
     assert [(k, l["id"]) for k, l in got if k == "owing"] == [("owing", "a.tsv:1")]
     assert prompt["id"] not in [l["id"] for _, l in got]
     assert ("direction", obj["id"]) not in [(k, l["id"]) for k, l in got]
+
+
+def _flag_all(run):
+    folded = json.loads((run / "folded.json").read_text())
+    (run / "flags.json").write_text(json.dumps({e["key"]: [{"ban": "B01", "why": "x"}] for e in folded}))
+    return folded
+
+
+def _corpus(tmp_path, monkeypatch):
+    g = tmp_path / "priv/dialogue/morrowind/groups"
+    g.mkdir(parents=True)
+    (g / "topics.txt").write_text("# header\nmw00001 | topic | any | any | curt | disp:mid | topic:x | Go away, fetcher.\n")
+    monkeypatch.setenv("ARGONIA_PRIVATE", str(tmp_path / "priv"))
+
+
+def test_rewrite_batch_carries_a_model_for_every_line(tmp_path, tree, monkeypatch):
+    from tools.dialogue_review import models
+    _corpus(tmp_path, monkeypatch)
+    run = run_all(tmp_path, tree)
+    folded = _flag_all(run)
+    for e in folded:
+        for cid in e["copies"]:
+            models.save(tree, cid, e["text"], "topics.txt", "mw00001")
+    briefs = tmp_path / "briefs"
+    briefs.mkdir()
+    (briefs / "a.md").write_text("# Talk brief: A\n- fact\n")
+    main(["batch-rewrite", "--run", str(run), "--tree", str(tree), "--briefs", str(briefs)])
+    rw = json.loads((run / "rw01.json").read_text())
+    assert rw["entries"] and all(e["model"] == "Go away, fetcher." for e in rw["entries"])
+    assert "fact" in rw["briefs"]["a"]
+    assert "Go away" not in "".join(p.read_text() for p in tree.rglob("*.models.jsonl"))
+
+
+def test_missing_model_listed_and_save_models_writes_reference_only(tmp_path, tree, monkeypatch, capsys):
+    from tools.dialogue_review import models
+    _corpus(tmp_path, monkeypatch)
+    run = run_all(tmp_path, tree)
+    folded = _flag_all(run)
+    main(["find-models", "--run", str(run), "--tree", str(tree)])
+    lst = json.loads((run / "models01.json").read_text())
+    assert len(lst["entries"]) == len(folded)
+    (run / "models01.out.json").write_text(json.dumps({e["key"]: ["topics.txt", "mw00001"] for e in folded}))
+    main(["save-models", "--run", str(run), "--tree", str(tree)])
+    side = tree / "newworld/story/talk/pl/a.models.jsonl"
+    assert side.exists() and "Go away" not in side.read_text()
+    assert models.find(tree, "newworld/story/talk/pl/a.tsv:2", "Only here.")["model"] == "mw00001"
+    main(["find-models", "--run", str(run), "--tree", str(tree)])
+    assert "0 entries without" in capsys.readouterr().out.splitlines()[-1]
