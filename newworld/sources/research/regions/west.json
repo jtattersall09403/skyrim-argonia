@@ -796,7 +796,7 @@
    "notes": [
     {
      "aspect": "overview",
-     "text": "Aphon Isle lies west of Gideon. Bramman's Brethren, the pirates of Topal Bay, hold it.",
+     "text": "Aphon Isle lies west of Gideon. Bramman's Brethren, the pirates of Topal Bay, have taken it.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -817,7 +817,7 @@
     },
     {
      "aspect": "history",
-     "text": "An Imperial retreat island; the signal tower and belvedere were built to watch the bay. A customs watch of the Archwardens kept the belvedere until One-Eye's crews took it in 4E 196.",
+     "text": "An Imperial retreat island; the signal tower and belvedere were built to watch the bay. A customs watch of the Archwardens manned the belvedere until One-Eye's crews took it in 4E 196.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -838,7 +838,7 @@
     },
     {
      "aspect": "present",
-     "text": "The Brethren hold the old belvedere as Bramman's Watch, their seat. They keep their prize cargo in Kelp-Mouth Cave and watch the bay from the signal tower.",
+     "text": "The Brethren have made the old belvedere into Bramman's Watch, their seat. They store their prize cargo in Kelp-Mouth Cave and watch the bay from the signal tower.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -859,7 +859,7 @@
     },
     {
      "aspect": "people",
-     "text": "The Brethren's crews live on the island: their captain and her officers at the Watch, a lookout at the tower and the store's crew at the cave.",
+     "text": "The Brethren's crews live on the island. Their captain and her officers stay at the Watch, a lookout watches from the tower, and the store's crew sleeps in the cave.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {
@@ -880,7 +880,7 @@
     },
     {
      "aspect": "economy",
-     "text": "The island lives on the prizes the Brethren take from the Company's ships in Topal Bay and smuggle out.",
+     "text": "The Brethren take cargo from the Company's ships in Topal Bay, store it on the island and smuggle it out.",
      "tier": "EXTRAPOLATED",
      "sources": [
       {

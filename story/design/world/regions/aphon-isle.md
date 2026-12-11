@@ -18,19 +18,19 @@ What grows commonest, by share of its plants: boulder (27%), dry tree (20%), und
 
 ## Its peoples
 
-The Brethren's crews live on the island: their captain and her officers at the Watch, a lookout at the tower and the store's crew at the cave. <!-- region_note:aphon-isle/people -->
+The Brethren's crews live on the island. Their captain and her officers stay at the Watch, a lookout watches from the tower, and the store's crew sleeps in the cave. <!-- region_note:aphon-isle/people -->
 
 The places here belong to Soulrest and the Topal Coast (1 place, about 7 people); 3 places carry no culture in the data. <!-- place:region=aphon-isle -->
 
 ## Its history, faith, trade and the present
 
-An Imperial retreat island; the signal tower and belvedere were built to watch the bay. A customs watch of the Archwardens kept the belvedere until One-Eye's crews took it in 4E 196. <!-- region_note:aphon-isle/history -->
+An Imperial retreat island; the signal tower and belvedere were built to watch the bay. A customs watch of the Archwardens manned the belvedere until One-Eye's crews took it in 4E 196. <!-- region_note:aphon-isle/history -->
 
 Sailors' charms and an old Nine shrine at the Watch serve the crews. <!-- region_note:aphon-isle/faith -->
 
-The island lives on the prizes the Brethren take from the Company's ships in Topal Bay and smuggle out. <!-- region_note:aphon-isle/economy -->
+The Brethren take cargo from the Company's ships in Topal Bay, store it on the island and smuggle it out. <!-- region_note:aphon-isle/economy -->
 
-The Brethren hold the old belvedere as Bramman's Watch, their seat. They keep their prize cargo in Kelp-Mouth Cave and watch the bay from the signal tower. <!-- region_note:aphon-isle/present -->
+The Brethren have made the old belvedere into Bramman's Watch, their seat. They store their prize cargo in Kelp-Mouth Cave and watch the bay from the signal tower. <!-- region_note:aphon-isle/present -->
 
 Law here, place by place: 4 under no law. <!-- place_law:region=aphon-isle -->
 
@@ -124,7 +124,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **The region as a whole.**
 
-- The island lives on the prizes the Brethren take from the Company's ships in Topal Bay and smuggle out. <!-- region_note:aphon-isle/economy -->
+- The Brethren take cargo from the Company's ships in Topal Bay, store it on the island and smuggle it out. <!-- region_note:aphon-isle/economy -->
 
 **Bramman's Watch.**
 
@@ -143,7 +143,8 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **The Sallow Anne.**
 
-- The captain's strongbox is wedged somewhere in the cleft; the rival crew who sank the sloop, still on the bay; or Bramman's Brethren from Kelp-Mouth Cave, who want the cargo first. <!-- place_note:shipwreck-m36-m95/hooks -->
+- The captain's strongbox is wedged somewhere in the cleft. <!-- place_note:shipwreck-m36-m95/hooks -->
+- The rival crew who sank the sloop are still on the bay, and Bramman's Brethren from Kelp-Mouth Cave want the cargo first. <!-- place_note:shipwreck-m36-m95/hooks -->
 - The Sallow Anne is a Khajiit smuggler's sloop that was wrecked on the rocks off Aphon Isle. <!-- place_note:shipwreck-m36-m95/overview -->
 - Aphon fishers dive for the silk, moon sugar and skooma flasks they can sell, and a smuggler from the bay comes now and then to search. <!-- place_note:shipwreck-m36-m95/people -->
 - A rival crew chased it onto the rocks off Aphon some years ago, and none of its crew came ashore. <!-- place_note:shipwreck-m36-m95/history -->

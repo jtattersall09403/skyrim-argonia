@@ -572,4 +572,4 @@ What a story writer will want and the database does not hold. These are for the 
 - How many live in Karsh-Naal Camp: the place row says 6 (its source's residents), the person table names 4.
 - Built places: only Ashgate Landing, Helstrom, Jal-Veesa, Karsh-Naal Camp, Proving Ground, Reed-Sill Weir and Teel-Fen Weir is drafted; every other place is a record and a source, not yet ground a quest can be checked against.
 
-The region files list 740 hooks the notes already hold.
+The region files list 741 hooks the notes already hold.

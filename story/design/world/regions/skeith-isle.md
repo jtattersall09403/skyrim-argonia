@@ -30,7 +30,7 @@ Ships' figureheads and sea-luck; the Imperial shrine in the keep is stacked with
 
 Piracy, smuggling and salvage; the island has little soil and imports food from the mainland. <!-- region_note:skeith-isle/economy -->
 
-Two rival outlaw crews live on the island: Bramman's Brethren hold Marque Landing as an outpost, and the smugglers have their base at Hollow Tide Camp. Arorha's boatmen cross to the beach below the camp for the fare. <!-- region_note:skeith-isle/present -->
+Two rival outlaw crews live on the island: Bramman's Brethren run Marque Landing as an outpost, and the smugglers have their base at Hollow Tide Camp. Arorha's boatmen cross to the beach below the camp for the fare. <!-- region_note:skeith-isle/present -->
 
 Law here, place by place: 5 under no law. <!-- place_law:region=skeith-isle -->
 
@@ -142,7 +142,7 @@ Each is quoted from the notes and cited to its row. The place's own hooks note c
 
 **The region as a whole.**
 
-- Two rival outlaw crews live on the island: Bramman's Brethren hold Marque Landing as an outpost, and the smugglers have their base at Hollow Tide Camp. <!-- region_note:skeith-isle/present -->
+- Two rival outlaw crews live on the island: Bramman's Brethren run Marque Landing as an outpost, and the smugglers have their base at Hollow Tide Camp. <!-- region_note:skeith-isle/present -->
 - Piracy, smuggling and salvage; the island has little soil and imports food from the mainland. <!-- region_note:skeith-isle/economy -->
 
 **Rainbreaker Keep.**
