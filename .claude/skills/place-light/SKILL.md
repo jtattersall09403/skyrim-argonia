@@ -80,19 +80,23 @@ A fire is one set, laid and checked whole (`tools/places/draft/fires.py`):
   (`fires.stand_faults`, in `draft check`).
 - **The light and the embers.** The light at the flame's measured pair offset (`light_pairs.json`), the embers'
   sound at the flame. A fire pit's light or embers with nothing burning is no fire.
-- **A cook fire.** Anything we lay that cooks (a pot, a spit, a cooking stand), indoors or out, is laid as King of
-  the Murkmire lays its own cook fires: the burner at 1.1 on the floor, its flame at 0.49 on the burner's origin,
-  and the cooking stand with its stones standing on the same floor about 98 units from the burner's origin, turned to
-  face it, the pot on the stand's origin, where its model hangs from the hook over the flame. A stand is never set on
-  the burner's rim with its feet in the air. `fires.cook_fire` lays the whole set at a spot (indoors on the room's
-  floor, outdoors on the ground), keeping the pot's own row; the `stations` stage lays it for a cook pot it adds
-  outdoors. Look at each from standing height in the studio as a stranger would: nothing hangs in the air.
+- **What cooks, the Skyrim way.** A pot hangs over its own fire, never beside one: Skyrim hangs it on its spit over a
+  small fire in a ring of stones under the pot's bowl (CookingSpitSm01 over CookingStone01, `FXfireWithEmbersLight` at
+  0.6, 24 over the stones, under the bowl of 37 of its pots), indoors and out, often beside the camp's big fire or a
+  hall's fireplace; a fire spit stands over its camp fire. Ours is the same with the Argonian stand, whose own stones lie
+  under the bowl: `fires.cook_fire` lays the stand and the pot on one origin, the spot where the cook stands (the pot's
+  furniture marker is its origin, facing the bowl 46 ahead, entered from behind), and the small flame in the stones
+  under the bowl with its light and embers. A cook's work stop is the pot itself (`at.ref`), so she stands at its
+  marker and stirs. A pot stood by a burner, an oven or a camp fire with nothing under its bowl is wrong anywhere.
+- **Aboard a ship nothing burns.** No ship of Skyrim's cooks below deck (the Katariah, the Dainty Sload and the Red
+  Wave have no pot; the Strident Squall's crew cook ashore at a camp fire). In a ship's or a barge's hold a pot stands
+  with no fire under it, its cook at its marker; no flame, burner or camp fire of ours is laid aboard.
 - **Under it.** Bare ground (Bare ground, below), never deck planks: a fire on a deck stands on a clay or stone
   hearth piece.
 
 `draft check` fails, in the grounds and in every room, a flame with no hearth base within 64 units, a flame on
-planks with no hearth piece under it, a pot or spit of ours with no hearth within 130 units or standing more than
-8 units over or under its hearth's floor, a flame of ours whose ember bed, by both meshes' real triangles, reaches
+planks with no hearth piece under it, a pot of ours with no flame of its own within 20 units of its bowl, a fire spit of
+ours with no fire within 60 units, any fire of ours in a room aboard a ship or barge (by the room's name or source), a flame of ours whose ember bed, by both meshes' real triangles, reaches
 past its hearth's outline (more than 8.5 of its points in a hundred: the maker's own put at most 5 past, spark quads)
 or floats more than 6 units over the hearth's triangles under it (the maker's lie within 4), a fire with nothing
 under it (its base more than 24 units over the ground or a deck), a camp fire's light or embers with no flame

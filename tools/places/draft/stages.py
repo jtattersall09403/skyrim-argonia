@@ -847,30 +847,21 @@ def stations(st: Standing, log=print) -> None:
 
 
 def cook_fire_under(st: Standing, pot: dict, owner: dict) -> list[str]:
-    """An added cook pot outdoors goes on the hook of a cooking stand over a fire (tools/places/draft/fires.py): the
-    nearest fire within FIRE_NEAR when one stands, else a whole cook fire laid where the pot was put. Returns the ids
-    of the rows laid beside the pot."""
+    """An added cook pot outdoors is laid the Skyrim way where it was put (tools/places/draft/fires.py): on its stand,
+    over a small fire in the stand's stones under its bowl, facing as it was given. Returns the ids of the rows laid
+    beside the pot."""
     from tools.places.draft import fires
-    st.bases.update(io.catalogue_bases({fires.BURNER, fires.FIRE, fires.EMBERS, fires.STAND} - set(st.bases)))
-    live = [r for r in st.ext if r.get("pos") and r["id"] != pot["id"] and not r.get("removed")]
-    flames = [r for r in live if fires.is_flame(r, st.bases)]
-    near = min(flames, key=lambda r: math.dist(r["pos"][:2], pot["pos"][:2]), default=None)
+    st.bases.update(io.catalogue_bases({fires.COOK_FLAME, fires.EMBERS, fires.STAND} - set(st.bases)))
     heading = float((pot.get("rot") or [0, 0, 0])[2])
-    if near is not None and math.dist(near["pos"][:2], pot["pos"][:2]) <= FIRE_NEAR:
-        rows = fires.cook_fire(st.place_id, owner["id"].split(".")[-1].upper(), near["pos"], near["pos"][2] - fires.FLAME_UP,
-                               heading, st.bases, pot["base"])
-        rows = [r for r in rows if r["id"].endswith(("STAND", "POT"))]
-    else:
-        g = st.G.height(pot["pos"][0], pot["pos"][1])
-        rows = fires.cook_fire(st.place_id, owner["id"].split(".")[-1].upper(), pot["pos"],
-                               pot["pos"][2] if g is None else g, heading, st.bases, pot["base"])
-    put = rows.pop()                                   # the pot on the hook: the station row keeps its own id
+    g = st.G.height(pot["pos"][0], pot["pos"][1])
+    rows = fires.cook_fire(st.place_id, owner["id"].split(".")[-1].upper(), pot["pos"],
+                           pot["pos"][2] if g is None else g, heading, st.bases, pot["base"])
+    put = rows.pop()                                   # the pot on the stand: the station row keeps its own id
     pot["pos"], pot["rot"], pot["seat"] = put["pos"], put["rot"], put["seat"]
     st.ext.extend(rows)
     return [r["id"] for r in rows]
 
 
-FIRE_NEAR = 400.0   # an added cook pot goes over a standing fire this near the spot it was given
 
 
 def shrine_carrier(st: Standing, dec: dict, had: list[str], added: set[str], every: set[str], log=print) -> list[str]:

@@ -4,15 +4,17 @@ on every place by the draft check.
 A fire is a base that reads as a hearth (a ring of stones, the burner ALPAFurnWoodBurner01, or Bethesda's
 Campfire01LandBurning, which carries its own rocks, logs and flame); on a base with no flame of its own, the flame
 effect FXfireWithEmbersLogs01 FLAME_UP above the base; the light at the measured pair offset from the flame
-(light_pairs.json); the embers' sound at the flame; and for a cook fire, as King of the Murkmire lays its own, the
-burner at 1.1 with its flame at 0.49 on the burner's origin, its ember bed in the bowl, and the cooking stand with its stones on the same floor STAND_OFF from that
-origin, turned to face it, the pot on the stand's origin (the pot's model hangs where the stand's hook is). All on bare ground
-(draft bare), never on deck planks: on a deck the fire stands on a hearth piece.
+(light_pairs.json); the embers' sound at the flame. What cooks is laid the Skyrim way (`cook_fire`): the pot on its
+spit, the cooking stand, whose own ring of stones lies under the pot's bowl, with a small flame in that ring under the
+bowl (Skyrim's own: CookingSpitSm01 over CookingStone01 with FXfireWithEmbersLight at 0.6, 24 over the stones, under
+the bowl of 37 of its pots), indoors and out, the cook at the pot's own furniture marker on its origin; aboard a ship
+or a barge nothing burns and the pot stands with no fire under it (no ship of Skyrim's cooks below deck).
 
 The check (`faults`), on every flame but a lamp's own (a lamp, lantern, sconce or torch within LAMP_REACH): a flame
 with no hearth base within REACH; a camp fire's light or embers with no flame, lamp or forge within REACH; a standing lamp (a brazier) with a foot on
-nothing, by its real triangles; a flame on planks with no hearth under it; what cooks laid otherwise than the maker
-lays it, a flame's ember bed past its hearth's rim or floating over it among them (`cook_faults`); a fire with nothing under it (its base more than AIR over the ground or
+nothing, by its real triangles; a flame on planks with no hearth under it; a pot not hung over its own flame under its bowl, a fire
+spit with no fire in it, any fire of ours aboard a ship, and a flame's ember bed past its hearth's rim or floating over
+it (`cook_faults`); a fire with nothing under it (its base more than AIR over the ground or
 any deck under it).
 """
 from __future__ import annotations
@@ -38,9 +40,15 @@ LAMP_REACH = 16.0     # a flame this near a lamp's origin is that lamp's own, no
 REACH = 64.0          # a flame's hearth base within this (its mesh's middle, across)
 AIR = 24.0            # a fire's base this far over whatever is under it stands in the air
 FLAME_UP = 46.0       # the flame effect over a base with none (measured on the held cook fires: burner 58, flame 104)
-STAND_OFF = 98.0      # a cooking stand's origin this far from its burner's origin, on the floor beside it, its +Y toward
-                      # the burner, its pot on the same origin (measured on King of the Murkmire's own cook fires: 97 to
-                      # 114 units, 0 to 1 unit of height, in every Helstrom house that has one)
+# the pot's bowl in its own frame: small cooking pots hang their bowl 46 ahead of the origin, where the cook's furniture
+# marker stands (smallcookingpot.nif, smallcookingpotnohandle.nif, largecookingpot.nif); Skyrim's cooking stones lie
+# under it (pot frame (5, 44), median of 96) and the KotM stands' stones at (5, 46)
+BOWL = (5.0, 46.0)
+BOWL_FIRE = 20.0      # a pot's flame within this of its bowl, in plan
+BOWL_UP = (5.0, 45.0) # and this far over the pot's origin (Skyrim's: 23 over it)
+SPIT_FIRE = 60.0      # a fire spit's fire within this of its origin (Skyrim's: 12 to 39)
+ABOARD_REACH = 150.0  # aboard, no flame or hearth of ours this near a pot
+SHIP = re.compile(r"ship|barge|boat|galley", re.I)   # a room whose name or source says it is aboard
 # a cook fire's burner and flame at the maker's scales and height (King of the Murkmire's own, measured on the burners
 # of Helstrom's carried houses: burner 1.1 with FXfireWithEmbersLogs01 at 0.49, its origin 45 over the burner's, in six
 # houses; 1.2 with 0.58 at 49, 1.3 with 0.6 at 51): at scale 1 the flame's ember disc is 184 across and hangs past
@@ -58,8 +66,13 @@ STAND_CLEAR = 56.0    # a person's stand (a marker, a patrol point, a work or qu
 # the cook fire's pieces (the Argonian set the held camps use)
 BURNER = "King of the Murkmire.esp:1AD5CF"      # ALPAFurnWoodBurner01: argonia/clutter/burner01.nif
 FIRE = "Skyrim.esm:04318B"                      # FXfireWithEmbersLogs01
+COOK_FLAME = "Skyrim.esm:033DA9"                # FXfireWithEmbersLight: the small flame Skyrim sets in a cooking ring
+COOK_FLAME_SCALE = 0.6                          # Skyrim's, on 37 of 43 cooking stones
+COOK_FLAME_UP = 14.0                            # over the stand's origin: its ember bed 2 to 4 over the stones (12 to 15 lie within BED_GAP)
 EMBERS = "Skyrim.esm:0355A4"                    # FXFireEmbers02LP (sound)
 STAND = "King of the Murkmire.esp:1AD604"       # CookingStand01WithStoneArgonian: clutter/woodfires/cookingstand02.nif
+RING = re.compile(r"cookingstand01withstone|cookingstandargonian|cookingstand0[12]\.nif|cookingstone", re.I)
+OPEN = re.compile(r"campfire|burner|firepit|fire ?pit", re.I)   # an open fire: never aboard
 PAIRS = Path(__file__).resolve().parents[1] / "light_pairs.json"
 
 
@@ -115,18 +128,18 @@ def _world(r: dict, bases: dict):
     return (T.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]).reshape(-1, 3, 3)
 
 
-def faults(refs: list[dict], bases: dict, G, room: str | None = None) -> list[str]:
+def faults(refs: list[dict], bases: dict, G, room: str | None = None, on_ship: bool = False) -> list[str]:
     """The fire faults of one space: the exterior on its ground G, or a room (`room`: its id, G None), where the floor
-    is the room's own and only what cooks, smiths and burns is read."""
+    is the room's own and only what cooks, smiths and burns is read; `on_ship`, a room aboard a ship or barge."""
     from tools.places.draft import bare
     if room is not None:
         return cook_faults([r for r in refs if r.get("pos") and r.get("base") and not r.get("removed")], bases,
-                           f" in {room}")
+                           f" in {room}", on_ship)
     live = [r for r in refs if r.get("pos") and r.get("base") and not r.get("removed")]
     lamps = [r for r in live if r.get("kind") != "light" and LAMP.search(_edid(r, bases))]   # a fixture, never the light it carries
     flames = [r for r in live if is_flame(r, bases)
               and not any(math.dist(r["pos"][:2], q["pos"][:2]) <= LAMP_REACH for q in lamps)]
-    hearths = [r for r in live if HEARTH.search(_edid(r, bases))]
+    hearths = [r for r in live if HEARTH.search(_edid(r, bases)) or RING.search(_edid(r, bases))]
     fires = flames + [r for r in hearths if BURNING.search(_edid(r, bases))]
     decks = None
     out = []
@@ -182,40 +195,54 @@ def faults(refs: list[dict], bases: dict, G, room: str | None = None) -> list[st
     return out + cook_faults(live, bases)
 
 
-def cook_faults(live: list[dict], bases: dict, where: str = "") -> list[str]:
-    """What cooks, laid as the makers lay it, read on what we lay (a row whose id is the place's own; a carried room's
-    pieces hang as their maker hung them): a stand or pot stands on the floor beside a hearth (its origin within 8 of
-    the hearth's height and between 70 and 130 of its origin, its +Y toward it); a stand or pot with no hearth that
-    near, or standing above it (on its rim, its feet in the air), fails; a flame of ours by a hearth lays its ember bed
-    in it (bed_faults), never past the rim nor floating."""
-    hearths = [r for r in live if HEARTH.search(_edid(r, bases))]
+def bowl(r: dict) -> tuple[float, float]:
+    """Where a pot's bowl hangs in plan: BOWL ahead of its origin, in its own frame (the game's Z angle, +Y ahead)."""
+    h = float((r.get("rot") or [0, 0, 0])[2])
+    x, y = BOWL
+    return (r["pos"][0] + x * math.cos(h) + y * math.sin(h), r["pos"][1] - x * math.sin(h) + y * math.cos(h))
+
+
+def aboard(space: dict | None) -> bool:
+    """A room aboard a ship or a barge, by its name or the source room it copies."""
+    return bool(space) and bool(SHIP.search(f"{space.get('name') or ''} {space.get('copy_of') or ''}"))
+
+
+def cook_faults(live: list[dict], bases: dict, where: str = "", on_ship: bool = False) -> list[str]:
+    """What cooks, laid the Skyrim way, read on what we lay (a row whose id is the place's own; a carried room's pieces
+    hang as their maker hung them). A pot hangs over its own flame: a flame within BOWL_FIRE of its bowl in plan and
+    BOWL_UP over its origin, never a pot stood beside a burner, an oven or a camp fire. A fire spit has its fire within
+    SPIT_FIRE. Aboard a ship (`on_ship`) nothing of ours burns, and a pot stands with no fire. A flame of ours by a
+    hearth lays its ember bed in it (bed_faults), never past the rim nor floating."""
+    ours = [r for r in live if not any(t in r["id"] for t in (".esp:", ".esm:", ".esl:"))]
+    hearths = [r for r in live if HEARTH.search(_edid(r, bases)) or RING.search(_edid(r, bases))]
+    flames = [r for r in live if is_flame(r, bases) or BURNING.search(_edid(r, bases))]
     out = []
-    for r in live:
-        if any(t in r["id"] for t in (".esp:", ".esm:", ".esl:")):
-            continue
+    for r in ours:
         e = _edid(r, bases)
+        if on_ship and (is_flame(r, bases) or OPEN.search(e)):
+            out.append(f"fire {r['id']}{where}: a fire aboard a ship (no ship cooks or burns below deck: a pot there "
+                       f"stands with no fire under it)")
+            continue
         if is_flame(r, bases):
             hb = min(hearths, key=lambda h: math.dist(h["pos"][:2], r["pos"][:2]), default=None)
             if hb is not None and math.dist(hb["pos"][:2], r["pos"][:2]) <= 130:
                 out += bed_faults(r, hb, bases, where)
             continue
-        if not (SPIT.search(e) or POT.search(e)):
+        if on_ship:
             continue
-        kind = "spit" if SPIT.search(e) else "pot"
-        best = min(hearths, key=lambda h: math.dist(h["pos"][:2], r["pos"][:2]), default=None)
-        d = math.inf if best is None else math.dist(best["pos"][:2], r["pos"][:2])
-        if best is None or d > 130:
-            out.append(f"{kind} {r['id']}{where}: no hearth beside it ({'none' if best is None else f'{d:.0f} units'}; "
-                       f"a stand stands {STAND_OFF:.0f} from its burner)")
-            continue
-        dz = r["pos"][2] - best["pos"][2]
-        if abs(dz) > 8:
-            out.append(f"{kind} {r['id']}{where}: stands {dz:.0f} {'over' if dz > 0 else 'under'} its hearth {best['id']}'s "
-                       f"floor (its feet {'in the air' if dz > 0 else 'in the ground'}): a stand stands on the floor beside "
-                       f"the hearth")
-        elif d < 70:
-            out.append(f"{kind} {r['id']}{where}: {d:.0f} from its hearth {best['id']}, inside it (a stand stands "
-                       f"{STAND_OFF:.0f} from the burner, on the floor)")
+        if re.search(r"firespit", e, re.I):
+            d = min((math.dist(f["pos"][:2], r["pos"][:2]) for f in flames), default=math.inf)
+            if d > SPIT_FIRE:
+                out.append(f"spit {r['id']}{where}: no fire in it (nearest {d:.0f} units; a fire spit stands over its "
+                           f"fire, within {SPIT_FIRE:.0f})")
+        elif POT.search(e):
+            b = bowl(r)
+            near = [f for f in flames if BOWL_UP[0] <= f["pos"][2] - r["pos"][2] <= BOWL_UP[1]]
+            d = min((math.dist(f["pos"][:2], b) for f in near), default=math.inf)
+            if d > BOWL_FIRE:
+                out.append(f"pot {r['id']}{where}: not over its own fire ({'no flame under it' if d == math.inf else f'its flame {d:.0f} units from the bowl'}): "
+                           f"Skyrim hangs a pot on its spit over a small fire in a ring of stones under the bowl, never "
+                           f"beside a burner, an oven or a camp fire (fires.cook_fire lays it)")
     return out
 
 
@@ -269,31 +296,29 @@ def bed_faults(f: dict, h: dict, bases: dict, where: str = "") -> list[str]:
 
 
 def cook_fire(place_id: str, tag: str, at, ground_z: float, heading: float, bases: dict, pot_base: str) -> list[dict]:
-    """The rows of one cook fire as King of the Murkmire lays its own: the burner (BURNER_SCALE) with its origin at
-    `at` (x, y) on the floor `ground_z`, the flame (FIRE_SCALE) FIRE_UP over that origin, its light at the pair offset, the embers, and the cooking stand
-    standing on the same floor STAND_OFF out along `heading` (radians, the game's Z angle), turned to face the burner,
-    the pot (pot_base) on the stand's origin, where its model hangs from the hook over the flame."""
+    """The rows of one cook fire laid the Skyrim way: the cooking stand (its ring of stones under the pot's bowl) and the
+    pot on the same origin at `at` (x, y) on the floor `ground_z`, facing `heading` (radians, the game's Z angle), where
+    the cook stands at the pot's own furniture marker; the small flame (COOK_FLAME at COOK_FLAME_SCALE) in the ring
+    under the bowl, its light at the pair offset and the embers' sound. The pot's row comes last."""
     x, y = float(at[0]), float(at[1])
 
     def row(part: str, base: str, kind: str, pos, rot=(0.0, 0.0, 0.0)) -> dict:
         return {"id": f"{place_id}.COOKFIRE{tag}{part}", "base": base, "kind": kind,
                 "pos": [round(float(v), 2) for v in pos], "rot": [round(float(a) % (2 * math.pi), 5) for a in rot],
                 "scale": 1.0, "layer": "place", "flags": [], "seat": {"mode": "free", "dz": 0.0},
-                "why": "the cook fire: a hearth, its flame, light and embers, the stand beside it with the pot on its hook",
+                "why": "the cook fire, the Skyrim way: the pot on its stand over a small fire in the stand's stones",
                 "tier": "AGENT_INVENTED"}
-    rows = [row("HEARTH", BURNER, "clutter", (x, y, ground_z), (0.0, 0.0, heading))]
-    rows[0]["scale"] = BURNER_SCALE
-    fz = ground_z + FIRE_UP
-    rows.append(row("FIRE", FIRE, "static", (x, y, fz)))
-    rows[-1]["scale"] = FIRE_SCALE
-    pair = light_pair(FIRE)
+    pot = row("POT", pot_base, "furniture", (x, y, ground_z), (0.0, 0.0, heading))
+    fx, fy = bowl(pot)
+    fz = ground_z + COOK_FLAME_UP
+    rows = [row("STAND", STAND, "clutter", (x, y, ground_z), (0.0, 0.0, heading)),
+            row("FIRE", COOK_FLAME, "other", (fx, fy, fz))]   # an effect, no solid: it burns under the pot
+    rows[-1]["scale"] = COOK_FLAME_SCALE
+    pair = light_pair(COOK_FLAME) or light_pair(FIRE)
     if pair:
-        rows.append(row("LIGHT", pair[0], "light", (x + pair[1][0], y + pair[1][1], fz + pair[1][2])))
-    rows.append(row("EMBERS", EMBERS, "sound", (x, y, fz)))
-    sp = (x + STAND_OFF * math.sin(heading), y + STAND_OFF * math.cos(heading), ground_z)
-    rows.append(row("STAND", STAND, "clutter", sp, (0.0, 0.0, heading + math.pi)))
-    rows.append(row("POT", pot_base, "furniture", sp, (0.0, 0.0, heading + math.pi)))
-    return rows
+        rows.append(row("LIGHT", pair[0], "light", (fx + pair[1][0], fy + pair[1][1], fz + pair[1][2])))
+    rows.append(row("EMBERS", EMBERS, "sound", (fx, fy, fz)))
+    return rows + [pot]
 
 
 def stand_faults(refs: list[dict], bases: dict, stands: list[tuple[str, float, float]]) -> list[str]:

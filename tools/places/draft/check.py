@@ -496,7 +496,9 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     for room, rrefs in built_spaces.items():   # what cooks and smiths in each room
         if room != "exterior":
             bases.update(io.catalogue_bases({r["base"] for r in rrefs if r.get("base")} - set(bases)))
-            bad += fires.faults(rrefs, bases, None, room=room)
+            sj = pdir / "spaces" / room / "space.json"
+            bad += fires.faults(rrefs, bases, None, room=room,
+                                on_ship=fires.aboard(json.loads(sj.read_text()) if sj.exists() else None))
     # 15d. every stall someone's: a service-giver at it by day and goods on it (tools/places/draft/stalls.py)
     from tools.places.draft import stalls
     bad += stalls.faults(built_spaces, bases, io.read_jsonl(pdir / "people.jsonl"))
