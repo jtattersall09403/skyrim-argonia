@@ -1,5 +1,4 @@
 {"id":"Here There Be Monsters - Curse of Cipactli.esp:029E4B","edid":null,"base":"King of the Murkmire.esp:08EADC","kind":"clutter","pos":[-44.0,140.0,18.5],"rot":[0,0,5.759587],"scale":1,"layer":"place","flags":[],"src":"Here There Be Monsters - Curse of Cipactli.esp:029E4B","why":"a plain woven basket in place of the native basket that held a levelled list, off the wall","seat":{"mode":"free"}}
-{"id":"helstrom.KEEPPAXULEI","base":"Skyrim.esm:06CF36","kind":"furniture","pos":[150.0,-60.0,4.0],"rot":[0.0,0.0,5.17355],"scale":1.0,"layer":"place","flags":[],"seat":{"mode":"free","dz":0.0},"why":"Paxu-Lei's place behind her grooming table, facing the door a client comes in by (her snout was in a wall post: film 2026-12-10)","tier":"AGENT_INVENTED"}
 {"id":"helstrom.RM029E48","src":"Here There Be Monsters - Curse of Cipactli.esp:029E48","removed":true}
 {"id":"helstrom.RM029E4A","src":"Here There Be Monsters - Curse of Cipactli.esp:029E4A","removed":true}
 {"id":"helstrom.RM029E4E","src":"Here There Be Monsters - Curse of Cipactli.esp:029E4E","removed":true}

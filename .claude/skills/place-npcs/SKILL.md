@@ -268,18 +268,21 @@ hand.
   faction with every seller in it, as Skyrim's shared halls are (the Ragged Flagon, the Bee and Barb), never by one
   seller: each seller owns only the goods of their own stall.
 - **The keeper's day.** One work package from the trade's opening hour for all its hours (8 to 20 for most), its
-  place a marker, the counter or the station the trade works at (an enchanter, a lab, a forge) with a small radius
-  (a counter lean marker of their own behind the counter, facing the room a buyer comes in from: the draft check
-  fails a keeper's marker with a solid within a body's length in front of it at chest height),
-  on the floor a buyer walks to from the door, the station with it. A marker the keeper stands on lies on the
-  room's walking mesh, never in a bench, a table or a wall: the game stands a person whose mark is off the mesh on
-  the nearest mesh instead, wherever that is, behind a partition as readily as beside the counter. Read the spot
-  with `python -m tools.places reach <place> --from <the door's arrival> --to <spot> --space <room>`: yes with no
-  strip under a body (a carried cave's rock is read by reach, never by eye). The services check fails a work stop
-  more than a body's width off the mesh and one no body-wide way reaches from a door's arrival. Unlock On Arrival set (and Unlock doors at
-  package start, as the Markarth general store's). The keeper may sleep in the shop (Belethor) or come in from home
-  (Arcadia, Angeline); breakfast before opening, dinner after closing. The door opens when the keeper arrives and
-  locks again when the last one on the Lock List leaves or goes to bed.
+  place the counter, the station the trade works at (an enchanter, a lab, a forge) or a spot of the keeper's own,
+  with a small radius (48 or 64) on the floor a buyer walks to from the door. Where the shop has a counter, a counter
+  lean marker of their own behind it, facing the room a buyer comes in from (the draft check fails a keeper's marker
+  with a solid within a body's length in front of it at chest height); where it has none, a plain spot on the floor,
+  never a lean marker leaning on nothing. The spot the keeper stands on lies on the room's walking mesh, never in a
+  bench, a table or a wall: the game stands a person whose mark is off the mesh on the nearest mesh instead, wherever
+  that is, behind a partition as readily as beside the counter. No chair, bench or bed lies within the ring: the
+  sandbox sits them in it instead of at the spot (flag the piece Ignored By Sandbox where it must stay). Read the
+  spot with `python -m tools.places reach <place> --from <the door's arrival> --to <spot> --space <room>`: yes with
+  no strip under a body (a carried cave's rock is read by reach, never by eye). The services check fails a keeper's
+  stop more than a body's width off the mesh, one with furniture in its ring, and one no body-wide way reaches from
+  a door's arrival. Unlock On Arrival set (and Unlock doors at package start, as the Markarth general store's). The
+  keeper may sleep in the shop (Belethor) or come in from home (Arcadia, Angeline); breakfast before opening, dinner
+  after closing. The door opens when the keeper arrives and locks again when the last one on the Lock List leaves or
+  goes to bed.
 - **The vendor faction.** The Vendor flag; its hours from opening to closing, never across midnight (0 to 24 for a
   trade open all day); where it trades: the shop's cell for a shop (77 of Skyrim's), the stall's work marker with a
   radius of 256 for a stall (as Alvor's forge), near the trader for anyone else; its merchant chest in the place's

@@ -1779,14 +1779,19 @@ def barter_line_problems(dump: dict, npcs: list[dict]) -> list[str]:
 
 
 WORK_STOP_FAR = 512.0   # how far round an off-mesh work stop the mesh the game stands the person on is looked for
+SANDBOX = "Skyrim.esm:01C254"   # the Sandbox package template our work and wander packages are built on
+PIN = 64.0              # a keeper pinned at a spot: the work radius place-npcs sets for one (48 or 64); a wider ring is
+                        # a day spent roaming the room's furniture, as Skyrim's own keepers do
 
 
 def work_stop_problems(ctx, npcs: list[dict]) -> list[str]:
     """A service-giver at work stands where a buyer comes to them. Each work package's stop of a person in our barter
-    or trainer faction: a marker stop (a person stands on the point itself) lies within a body's width
+    or trainer faction: a marker stop or a lean marker (a person stands on the point itself) lies within a body's width
     (2 x reach.ACTOR_RADIUS) of the walking mesh in plan at its own level, for the game stands a person whose point is
     off the mesh on the nearest mesh instead, wherever that is (Ishaxa, F108: a mark 72 units off the mesh in her
-    bench, stood on in the game 107 units away behind a strip); a furniture stop is entered from the mesh beside it
+    bench, stood on in the game 107 units away behind a strip; Leeshaa's lean marker 84 off it against a wall, never
+    reached, so she idled side-on with a basket), with no other furniture in a pinned keeper's sandbox ring (PIN);
+    any other furniture stop is entered from the mesh beside it
     (the stop lookup, STOP_PLAN_TOL). In a room, a body-wide way runs on the built mesh from a door's arrival into the
     room to that triangle (reach.solve with fit; on a mesh the build generated, the body less the mesh's own
     erosion), so the buyer can walk up to them and talk."""
@@ -1816,13 +1821,25 @@ def work_stop_problems(ctx, npcs: list[dict]) -> list[str]:
                 continue
             at = refs[p["location"]]
             space, pos = at["space"], at["pos"]
-            tol = STOP_PLAN_TOL if at.get("base_type") == "FURN" else 2 * R.ACTOR_RADIUS
+            stood_on = at.get("base_type") != "FURN" or "leanmarker" in (at.get("base_edid") or "").lower()
+            tol = 2 * R.ACTOR_RADIUS if stood_on else STOP_PLAN_TOL
             hit, best = None, math.inf
             for nv in idx.around(space, pos, tol):
                 t, sc = nv.near(pos, tol, STOP_LEVEL)
                 if t >= 0 and sc < best:
                     hit, best = (nv.fk, t), sc
             who = f"{n.get('name') or n['fk']}: {p['edid']} stop {[round(v) for v in pos[:3]]} in {space}"
+            if stood_on and p.get("template") == SANDBOX and 0 < float(p.get("radius") or 0) <= PIN:
+                # a sandbox uses any furniture in its ring not flagged Ignored By Sandbox: a chair there wins over the
+                # stop (Paxu-Lei sat side-on at a table, a chair 18 units from her lean marker)
+                for o in refs.values():
+                    if o is at or o.get("space") != space or o.get("base_type") != "FURN" or o.get("ignored_by_sandbox"):
+                        continue
+                    d = math.dist(o["pos"][:2], pos[:2])
+                    if d <= float(p.get("radius") or 0):
+                        bad.append(f"{who}: its sandbox ({p.get('radius')}) holds {o.get('base_edid')} {d:.0f} units "
+                                   f"off, which the game may sit or lie them in instead of the stop: set the stop clear "
+                                   f"of it by more than the radius")
             if hit is None:
                 near = min(((nv.near(pos, WORK_STOP_FAR, STOP_Z_TOL), nv) for nv in idx.around(space, pos, WORK_STOP_FAR)),
                            key=lambda x: x[0][1], default=((-1, math.inf), None))

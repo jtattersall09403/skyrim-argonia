@@ -1183,3 +1183,19 @@ def test_a_traders_work_stop_off_the_mesh_or_behind_a_squeeze_fails():
     # a mesh the build generated stands back from the solids: its 14 strip is 46 on the floor, a body passes
     ctx, npcs = _shop_ctx(14, (150, 0, 0), ["interior Shop: the source has no navmesh over the kept room; generated (6 triangles)"])
     assert C.work_stop_problems(ctx, npcs) == []
+
+
+def test_a_lean_marker_off_the_mesh_or_beside_a_chair_fails():
+    """Leeshaa's counter lean marker stood 84 units off the mesh against a wall (she idled side-on with a basket);
+    Paxu-Lei's stood 18 units from a chair, which her pinned sandbox sat her in (walk 2026-12-11)."""
+    ctx, npcs = _shop_ctx(64, (150, 280, 0))
+    ctx["dump"]["refs"][0].update(base_type="FURN", base_edid="CounterLeanMarker")
+    assert any("off the walking mesh" in b for b in C.work_stop_problems(ctx, npcs))
+    ctx, npcs = _shop_ctx(64, (150, 0, 0))
+    ctx["dump"]["refs"][0].update(base_type="FURN", base_edid="CounterLeanMarker")
+    ctx["dump"]["packages"][0].update(template=C.SANDBOX, radius=48)
+    ctx["dump"]["refs"].append({"fk": k(0x904), "space": "ANP_Shop", "pos": [168, -4, 0], "base_type": "FURN",
+                                "base_edid": "DLC2DarkElfChair01R"})
+    assert any("holds DLC2DarkElfChair01R 18 units off" in b for b in C.work_stop_problems(ctx, npcs))
+    ctx["dump"]["refs"][-1]["ignored_by_sandbox"] = True
+    assert C.work_stop_problems(ctx, npcs) == []
