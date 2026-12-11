@@ -6,7 +6,8 @@ read from both meshes' real triangles in the source's own layout, never their bo
                                                       moves each by its carrier's shift in the room's refs.jsonl
 
 A rider is a source piece smaller than its carrier and under SMALL across, whose triangles come within TOUCH of the
-carrier's in the source and whose lowest point stands LIFT or more over the carrier's lowest (so the floor a stall stands on, or the cave round it, is never its
+carrier's in the source, borne by it (the carrier under its feet, or its top hung on the carrier), and whose lowest
+point stands LIFT or more over the carrier's lowest (so the floor a stall stands on, or the cave round it, is never its
 rider). It is carried when its own row moves by the carrier's shift (within NEAR), or is taken out, or a hand
 re-laid it (a row with its own `why` that moved it elsewhere, and it rests by `rest` and `settle`).
 """
@@ -25,6 +26,8 @@ LIFT = 12.0     # and whose lowest point stands this far over the carrier's lowe
 SMALL = 150.0   # units: a rider's widest extent is under this and under its carrier's (a wall or a beam never rides)
 NEAR = 2.0      # a rider carried by the shift stands within this of its source spot plus the shift
 MOVED = 1.0     # a carrier whose row shifts it by more than this has moved
+FOOT_XY = 8.0   # a carrier point this near a rider's foot in plan (a mesh cloud's spacing, shape.SPACING)
+FOOT_SHARE = 0.5  # under this share of its feet: the carrier bears it
 
 
 def riders(carrier: dict, others: list[dict], pts) -> list[dict]:
@@ -33,7 +36,7 @@ def riders(carrier: dict, others: list[dict], pts) -> list[dict]:
     C = pts(carrier)
     if C is None or not len(C):
         return []
-    T = cKDTree(C)
+    T, T2 = cKDTree(C), cKDTree(C[:, :2])
     lo = float(C[:, 2].min())
     span = float(np.ptp(C, axis=0).max())
     out = []
@@ -46,8 +49,33 @@ def riders(carrier: dict, others: list[dict], pts) -> list[dict]:
         wide = float(np.ptp(Q, axis=0).max())
         if wide >= min(SMALL, span) or float(Q[:, 2].min()) < lo + LIFT or float(T.query(Q, k=1)[0].min()) > TOUCH:
             continue
-        out.append(r)
+        if borne(Q, C, T2):
+            out.append(r)
     return out
+
+
+def borne(Q: np.ndarray, C: np.ndarray, T2) -> bool:
+    """Whether the carrier (points C, T2 their plan tree) bears the thing (points Q): under at least FOOT_SHARE of the
+    thing's feet a carrier point lies within FOOT_XY in plan and TOUCH below, or the thing's top hangs on the carrier
+    from above. A thing that stands on the floor beside the carrier only touches it."""
+    z0, z1 = float(Q[:, 2].min()), float(Q[:, 2].max())
+    feet = Q[Q[:, 2] <= z0 + 2.0]
+    feet = feet[:: max(1, len(feet) // 40)]
+    held = 0
+    for f in feet:
+        near = C[T2.query_ball_point(f[:2], FOOT_XY)]
+        if len(near) and ((near[:, 2] <= f[2] + 1.0) & (near[:, 2] >= f[2] - TOUCH)).any():
+            held += 1
+    if feet.size and held / len(feet) >= FOOT_SHARE:
+        return True
+    top = Q[Q[:, 2] >= z1 - 2.0]
+    top = top[:: max(1, len(top) // 40)]
+    hung = 0
+    for t in top:
+        near = C[T2.query_ball_point(t[:2], FOOT_XY)]
+        if len(near) and ((near[:, 2] >= t[2] - 1.0) & (near[:, 2] <= t[2] + TOUCH)).any():
+            hung += 1
+    return bool(top.size) and hung / len(top) >= FOOT_SHARE
 
 
 def left_behind(source: list[dict], over: dict[str, dict], pts, carry: list | None = None) -> list[str]:
