@@ -13,7 +13,7 @@ only warns (B19, "I'm to" in one quest record's journal text).
 A ban with `scope: owner-facing` (B28, process words) applies only with --owner-facing; owner_inbox.py runs the
 linter that way on every issue post and comment body, printing the warnings before it posts. A ban with
 `scope: record` (B39 to B41) applies only with --record: place, region and culture records
-(tools/newworld/prose_lint.py runs it on every changed record row). A ban with `scope: set` (B42, comma and "and") is
+(tools/newworld/prose_lint.py runs it on every changed record row). A ban with `scope: set` (B42, comma and "and"; B06 contractions, B76 address, B77 nobody) is
 not a per-line ban: `lint.py --set TREE` counts its hits per speaker over every store and the share of speakers using it
 per place and per quest (see set_report).
 The linter catches only mechanical faults; personification, figurative hold and keep, butting and the rest of the
@@ -148,10 +148,11 @@ def store_lines(root: pathlib.Path):
                 yield f"{f.name}:{sc['id']}", "spoken", t
 
 
-def speaker_lines(root: pathlib.Path):
-    """Every spoken line of the stores as (group, speaker, text): a place's talk tsv is one person's file (the speaker is
-    its file stem); the shared files (_place, _guard, _household) have no one speaker and are left out; a quest_lines
-    topic carries its speaker; a scene line carries its speaker. The group is the place, or the quest file."""
+def speaker_rows(root: pathlib.Path):
+    """Every spoken line of the stores as (group, speaker, topic, text): a place's talk tsv is one person's file (the
+    speaker is its file stem, the topic its first column); the shared files (_place, _guard, _household) have no one
+    speaker and are left out; a quest_lines topic carries its speaker; a scene line carries its speaker and the scene's
+    id as topic. The group is the place, or the quest file."""
     import json
     for f in sorted(root.glob("newworld/story/talk/*/*.tsv")):
         if f.name.startswith("_"):
@@ -159,56 +160,101 @@ def speaker_lines(root: pathlib.Path):
         for row in f.read_text().split("\n"):
             c = row.split("\t")
             if len(c) >= 2:
-                yield f.parent.name, f.stem, c[1]
+                yield f.parent.name, f.stem, c[0], c[1]
     for f in sorted(root.glob("story/data/quest_lines/*.json")):
-        for v in json.loads(f.read_text()).values():
+        for topic, v in json.loads(f.read_text()).items():
             for i in v.get("infos", []):
                 for t in i.get("lines", []):
-                    yield f.stem, v.get("speaker", "?"), t
+                    yield f.stem, v.get("speaker", "?"), topic, t
     for f in sorted(root.glob("newworld/story/scenes/*.yaml")):
         place = yaml.safe_load(f.read_text())
         for sc in place.get("scenes", []):
             for speaker, t in sc.get("lines", []):
-                yield place.get("place", f.stem), speaker, t
+                yield place.get("place", f.stem), speaker, str(sc.get("id", "")), t
+
+
+def speaker_lines(root: pathlib.Path):
+    """speaker_rows without the topic: (group, speaker, text)."""
+    for group, speaker, _topic, text in speaker_rows(root):
+        yield group, speaker, text
+
+
+def formal_speakers(root: pathlib.Path) -> set[str]:
+    """Ids of the people whose row in newworld/places/*/people.jsonl carries `register: formal`."""
+    import json
+    out = set()
+    for f in sorted(root.glob("newworld/places/*/people*.jsonl")):
+        for row in f.read_text().splitlines():
+            if row.strip():
+                try:
+                    r = json.loads(row)
+                except ValueError:
+                    continue
+                if r.get("register") == "formal":
+                    out.add(r.get("id"))
+    return out
+
+
+def is_greeting(topic: str) -> bool:
+    return any(w in topic.lower() for w in ("greet", "hello"))
 
 
 SET_MAX_PER_PERSON = 1
 SET_MAX_SHARE = 1 / 3
 
 
-def set_report(root: pathlib.Path) -> tuple[dict, list[str]]:
-    """Run the scope: set bans over every store. Returns ({ban id: {speaker: count}}, failures). A person fails with more
-    than SET_MAX_PER_PERSON uses across all their lines; a place or quest fails when more than SET_MAX_SHARE of the
-    speakers it holds use the construction at all (B42: most people never use it, some use it sometimes)."""
+def set_findings(root: pathlib.Path) -> tuple[dict, list[str], list[str]]:
+    """Run the scope: set bans over every store. Returns ({ban id: {speaker: count}}, failures, warnings).
+    A counting ban (B42, B77) fails a person with more than SET_MAX_PER_PERSON uses across all their lines, and a place
+    or quest when more than SET_MAX_SHARE of the speakers it holds use the construction at all. A ban with
+    `set_rule: contractions` (B06) warns for each speaker with no hit in the whole set who is not formal; one with
+    `set_rule: address-outside-greeting` (B76) fails each hit in a line whose topic is not a greeting."""
     bans = [b for b in _bans() if b.get("scope") == "set"]
     counts: dict[str, dict[str, int]] = {b["id"]: {} for b in bans}
     groups: dict[str, dict[str, set]] = {}
-    for group, speaker, text in speaker_lines(root):
+    speakers: set[str] = set()
+    fails, warns = [], []
+    for group, speaker, topic, text in speaker_rows(root):
         groups.setdefault(group, {}).setdefault(speaker, set())
+        speakers.add(speaker)
         for b in bans:
             n = len(matches(b, text))
-            if n:
+            if b.get("set_rule") == "address-outside-greeting":
+                if n and not is_greeting(topic):
+                    counts[b["id"]][speaker] = counts[b["id"]].get(speaker, 0) + n
+                    fails.append(f"{b['id']}: {speaker} in {topic}: {text!r}")
+            elif n:
                 counts[b["id"]][speaker] = counts[b["id"]].get(speaker, 0) + n
                 groups[group][speaker].add(b["id"])
-    fails = []
+    formal = formal_speakers(root)
     for b in bans:
-        for speaker, n in sorted(counts[b["id"]].items()):
-            if n > SET_MAX_PER_PERSON:
-                fails.append(f"{b['id']}: {speaker} uses it {n} times, at most {SET_MAX_PER_PERSON}")
-        for group, people in sorted(groups.items()):
-            users = sum(1 for ids in people.values() if b["id"] in ids)
-            if people and users / len(people) > SET_MAX_SHARE:
-                fails.append(f"{b['id']}: {group}: {users} of {len(people)} speakers use it, at most one in three")
+        rule = b.get("set_rule")
+        if rule == "contractions":
+            for s in sorted(speakers - set(counts[b["id"]]) - formal):
+                warns.append(f"warn {b['id']}: {s} has no contraction in their whole set and is not register: formal")
+        elif rule is None:
+            for speaker, n in sorted(counts[b["id"]].items()):
+                if n > SET_MAX_PER_PERSON:
+                    fails.append(f"{b['id']}: {speaker} uses it {n} times, at most {SET_MAX_PER_PERSON}")
+            for group, people in sorted(groups.items()):
+                users = sum(1 for ids in people.values() if b["id"] in ids)
+                if people and users / len(people) > SET_MAX_SHARE:
+                    fails.append(f"{b['id']}: {group}: {users} of {len(people)} speakers use it, at most one in three")
+    return counts, fails, warns
+
+
+def set_report(root: pathlib.Path) -> tuple[dict, list[str]]:
+    counts, fails, _warns = set_findings(root)
     return counts, fails
 
 
 def set_main(root: pathlib.Path) -> int:
-    counts, fails = set_report(root)
+    counts, fails, warns = set_findings(root)
     for ban, per in counts.items():
         print(f"{ban}: " + ", ".join(f"{s}={n}" for s, n in sorted(per.items())))
-    for f in fails:
+    for f in fails + warns:
         print(f)
-    print(f"{len(fails)} set failures")
+    print(f"{len(fails)} set failures, {len(warns)} set warnings")
     return 1 if fails else 0
 
 

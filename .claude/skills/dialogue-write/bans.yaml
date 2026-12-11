@@ -92,15 +92,21 @@
     - We keep quiet, because if travellers hear of this, they will stop sleeping here and buying our rope.
   detect: "\\bfor the [a-z]+ and the [a-z]+[.!?]"
 
-- id: B06-full-forms
-  rule: Argonian and Khajiit speakers use full forms (do not, it is, you are) except when angry, dismissive or fighting; other races contract at their own rates (voices.md).
+- id: B06-contractions
+  rule: >-
+    Almost everyone contracts (do not becomes don't, it is becomes it's, I will becomes I'll); only a very formal
+    setting or a highbrow speaker (a daedra, a god) speaks without. A speaker with no contraction anywhere in their
+    whole set of lines is a warning, unless their people row carries `register: formal` (the field sits on the row of
+    newworld/places/PLACE/people.jsonl, beside role and trade; it is read by `lint.py --set TREE`). Checked per
+    person, not line by line (owner, 2026-12-11).
   bad:
-    - It's not salt. (calm Argonian)
+    - (a whole set of a market porter with "I do not know", "it is far", "you are late" and no contraction)
   good:
-    - It is not salt.
-    - Don't touch my pot! (angry Argonian bark)
-  detect: "(?i)\\b\\w+'(re|ll|ve|d|m|t)\\b|\\b(it|that|there|he|she|what|who|here|let|where)'s\\b"
-  appliesTo: [argonian, khajiit]
+    - I don't know. It's far. You're late.
+  scope: set
+  set_rule: contractions
+  severity: warn
+  detect: "(?i)\\b\\w+['\u2019](re|ll|ve|d|m|t)\\b|\\b(it|that|there|he|she|what|who|here|let|where)['\u2019]s\\b"
 
 - id: B07-wry-quip
   rule: Argonian speakers are earnest; no dry quips at the end of a line (other races follow voices.md).
@@ -807,3 +813,30 @@
     - She works on the estate.
     - You owe twenty days of labour on the estate.
   detect: '(?i)\bdays?\b[^.]{0,40}?\b(?:spend|spends|spent|spending|serve|serves|served|serving|put|puts)\b[^.]{0,30}?\bon\s+(?:the|his|her|their|its|my|your|our)\b|\b(?:spend|spends|spent|spending|serve|serves|served|serving|put|puts)\b[^.]{0,30}?\bdays?\b[^.]{0,20}?\bon\s+(?:the|his|her|their|its|my|your|our)\b|\b(?:spend|spends|spent|spending|serve|serves|served|serving)\s+(?:them|it)\s+on\s+(?:the|his|her|their|its|my|your|our)\b|(?<!most )(?<!some )(?<!these )(?<!many )\b(?:sentences?|days?|owing|debts?)\b(?:\s+\w+){0,3}?\s+on\s+(?:the|his|her|their|its|my|your|our)\s+(?:reed|reeds|roof|nets?|weirs?|walks?|beds?|reed\s+beds|fields?|salt\s+pans?|boats?|rafts?)\b'
+- id: B76-address-only-in-greeting
+  rule: >-
+    An address word (outlander, stranger, friend, my friend, traveller, traveler, wanderer, sera, muthsera, kinsman,
+    sister, brother) set off by commas or at the start or end of a line belongs in the greeting only, never in a topic
+    answer (owner, 2026-12-11: "addresses like 'outlander' or any others should only be in the greeting, not in each
+    topic"). A greeting is a topic whose id contains greet, greeting or hello. Checked by `lint.py --set TREE`, which
+    knows each line's topic; an error.
+  bad:
+    - The dock is east, traveller. (in a directions answer)
+  good:
+    - The dock is east.
+    - Good day, traveller. (in the greeting)
+  scope: set
+  set_rule: address-outside-greeting
+  detect: '(?i)(?:,\s*|^\s*|[.!?]\s+)(?:(?:my|good)\s+)*(?:outlander|stranger|friend|traveller|traveler|wanderer|sera|muthsera|kinsman|sister|brother)\s*(?:[,.!?;]|$)'
+- id: B77-nobody
+  rule: >-
+    "Nobody" and "no one" are rare in a person's speech. One person says either at most once across all their lines, and
+    a place or a quest fails when more than one in three of its speakers use them at all (the owner, 2026-12-11: it fails
+    the overuse of "nobody" rule; counted like B42). Elsewhere say who: "the elders", "no Argonian", "not a soul".
+    Checked by `lint.py --set TREE`, not line by line.
+  bad:
+    - Nobody goes there. No one comes back.
+  good:
+    - The elders keep away from it.
+  scope: set
+  detect: '(?i)\b(?:nobody|no one)\b'
