@@ -1,11 +1,28 @@
 {
-  "about": "An item we sell, set out or hand out whose record gives the menus and the ground no model of its own: the ground model our places plugin gives its world-file copy (tools/ArgoniaPlaces/Build/GroundModels.cs), checked by tools/places/stock/ground.py. Each is the maker's own ground mesh of the same armour where the maker ships one.",
+  "about": "An item we sell, set out or hand out whose record shows wrong in the menus: the model or object bounds our places plugin gives its world-file copy (tools/ArgoniaPlaces/Build/GroundModels.cs, ARMO and WEAP), checked by tools/places/stock/ground.py. A model is the maker's own ground mesh of the same item where the maker ships one; bounds are the mesh's real extent, as the Creation Kit fills them.",
   "items": {
     "Black Marsh North.esp:037DF0": {
       "edid": "BMArgBody",
       "name": "Argonian Light Armor",
       "model": "son6of6tredis\\armor\\argonian\\armor_go.nif",
       "why": "BM&V's record carries only its worn mesh (son6of6tredis\\Armor\\Argonian\\Armor.nif); its maker son6of6tredis ships the same armour's ground mesh, on the same texture (argonianarmor.dds), in Stormhold Warrior Armor"
+    },
+    "Black Marsh North.esp:03E3F9": {
+      "edid": "ArgonianSword",
+      "name": "Argonian Sword",
+      "bounds": [
+        [
+          -3,
+          -17,
+          -3
+        ],
+        [
+          10,
+          61,
+          3
+        ]
+      ],
+      "why": "F136 trial: the menu draws it as a speck while the Iron, Steel and Saxhleel swords frame well; its OBND is all zero, the mesh's extent is x -2.4..9.3, y -17.0..60.6, z -2.0..2.1 (rounded outward). Bethesda ships zero bounds on items that preview well (ClothesMonkRobesColorBrown 10CFEF, FortifyHealth05 0FF9FC), so this is a trial cure until the walker sees it"
     }
   }
 }

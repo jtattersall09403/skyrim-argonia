@@ -32,3 +32,24 @@ A record cannot set an item's inventory framing, so the cure is a mesh copy with
 3. The guard tools/places/stock/ground.py would then also fail a WEAP that has no marker. Do this only once the steel sword trial shows the marker is the cause: 18 used items have no marker today, vanilla ones among them.
 
 If the cure cannot be built: Meshu-Ka sells and displays the Shadowscale Dagger (King of the Murkmire 10C483, the same maker's mesh, which has a marker) in the sword's place.
+
+## The sword's record bounds (2026-12-11, after the walker's trial)
+
+The walker's trial (stills 17581 to 17584): the Iron Sword, Steel Sword and Saxhleel Sabre each frame centred and about a third of the screen high. The Argonian Sword is a speck. The Steel Sword has no marker, so a missing marker is ruled out.
+
+Object bounds (OBND) of the load order's winning record, beside the mesh's real extent:
+
+| record | winner | OBND | mesh extent |
+|---|---|---|---|
+| ArgonianSword 03E3F9 | Black Marsh North.esp (its world copy 020F2B as copied) | all zero | x -2.4..9.3, y -17.0..60.6, z -2.0..2.1 |
+| IronSword 012EB7 | USSEP | (-6,-11,-1)..(6,63,1) | |
+| SteelSword 013989 | Skyrim.esm | (-48,-11,-1)..(8,70,1) | x -8.3..8.3, y -11.8..70.9 |
+| SaxhleelSword 098EC5 | King of the Murkmire.esp | (-9,-9,-1)..(2,72,1) | |
+
+The record's model path, shadowscale\shadowsword.nif, is the file measured above, and no plugin overrides 03E3F9.
+
+Zero bounds are the sword's one difference from the three that frame well. But Bethesda ships zero bounds on items that do preview (ClothesMonkRobesColorBrown 10CFEF and FortifyHealth05 0FF9FC, read raw from Skyrim.esm), so zero bounds alone are not proven to be the cause. 33 of the 220 items we use have zero bounds; most are vanilla or DLC records, and no guard was added for them.
+
+Trial cure in the game files (this commit): the places plugin's override of the sword's world copy gives it bounds from the mesh's extent, (-3,-17,-3)..(10,61,3), through newworld/sources/own/ground_models.json and GroundModels.cs.
+
+Trial owed after the next update: preview the Argonian Sword in the inventory. If it frames well, bounds are the cause: then give every weapon we use with zero bounds the same override, and make tools/places/stock/ground.py fail a weapon whose bounds are zero. If it is still a speck, the next suspects are in the mesh: the shape's 180 degree turn about Y, and the shape named "BSX".
