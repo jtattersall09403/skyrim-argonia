@@ -347,7 +347,6 @@ def begin(card: str, stage: int | None = None) -> dict:
     if s["state"] == "todo" and (s.get("stage") is None or s["stage"] == min(
             x["stage"] for x in rec["steps"] if x["card"] == card)):
         W.append(w, {"kind": "card", "card": card, "title": s["title"]})
-        W.append(w, {"kind": "note", "text": f"Now checking: {s['title']}"})
     first_here = not any(x["state"] in R.DONE + ("in hand",) and x is not s and
                          (x.get("place"), x.get("quest")) == (s.get("place"), s.get("quest")) for x in rec["steps"])
     R.mark(rec, s, "in hand")

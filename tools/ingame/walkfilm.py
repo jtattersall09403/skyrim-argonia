@@ -85,6 +85,7 @@ MOVE_SHOT = 3.0       # seconds kept from the start of each hand move (the move 
 LEAD = 1.0            # seconds of footage before a note's moment
 CAPTION_MAX = 12.0    # the most a caption's shot keeps: a long hold on one line is trimmed to its start
 CONSOLE_SETTLE = 1.5  # seconds after a console move ends before its frames are the game's again
+CLOSE_MOVE = 3.0      # seconds a move that closes the console takes to its still (measured: 2.5 to 3.0 s)
 TARGET_MIB = 8.0      # seven places' films in one publish call (64 MiB) with room for the page and its stills
 HEIGHT = 540          # reads on a phone; a quarter of 720p's bits per frame saved
 MAX_KBPS, MIN_KBPS = 1200, 150   # under 300 the picture drops to SMALL_HEIGHT to stay clean
@@ -315,9 +316,17 @@ def console_spans(events: list[dict]) -> list[tuple[float, float]]:
     evs = sorted(events, key=lambda e: e["t"])
     out = []
     for i, e in enumerate(evs):
-        if e.get("kind") != "move" or not e.get("console"):
+        # walklist's save at each card's begin types its save in the console (`save-<name>`, closed by
+        # `save-<name>-closed`): known as a console use by its label in a log written before hand.sh said so
+        lab = str(e.get("label", ""))
+        legacy = "console" not in e and lab.startswith("save-")
+        if e.get("kind") != "move" or not (e.get("console") or legacy) or (legacy and lab.endswith("-closed")):
             continue
-        end = next((x["t"] for x in evs[i + 1:] if x.get("kind") == "move-end" and x.get("label") == e.get("label")),
+        if legacy:   # to the move that closes it, and the time that move takes
+            end = next((x["t"] for x in evs[i + 1:] if x.get("label") == lab + "-closed"), e["t"]) + CLOSE_MOVE + CONSOLE_SETTLE
+            out.append((e["t"], end))
+            continue
+        end = next((x["t"] for x in evs[i + 1:] if x.get("kind") == "move-end" and x.get("label") == lab),
                    None) or next((x["t"] for x in evs[i + 1:]), e["t"])
         out.append((e["t"], end + CONSOLE_SETTLE))
     return out

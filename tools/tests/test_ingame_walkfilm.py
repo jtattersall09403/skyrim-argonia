@@ -332,3 +332,10 @@ def test_a_showcase_is_cut_at_1080p_and_its_parts_join_into_the_film(tmp_path, m
     assert abs(wf.probe_secs(joined) - wf.probe_secs(film)) < 0.2
     page = wf.copy_showcase(tmp_path / "out", tmp_path)
     assert page["init"] == "showcase/init.mp4" and (tmp_path / "out" / page["parts"][0]).exists()
+
+
+def test_walklists_save_at_a_cards_begin_is_a_console_use_even_in_an_old_log():
+    """walk-20261211: its three runs of console text were walklist's saves at each card's begin."""
+    evs = [ev("move", 10, label="save-s_001"), ev("move", 17, label="save-s_001-closed"), ev("note", 25, text="Here.")]
+    spans = wf.console_spans(evs)
+    assert spans == [(1010.0, 1017.0 + wf.CLOSE_MOVE + wf.CONSOLE_SETTLE)]          # the note after it keeps its view
