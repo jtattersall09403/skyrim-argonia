@@ -107,3 +107,46 @@ def test_batches_reread_status(tmp_path, tree, capsys):
     assert "OLD: a" in (run / "reread01.txt").read_text()
     main(["status", "--run", str(run)])
     assert "Only here" not in capsys.readouterr().out
+
+
+def _eb(tmp_path, tree, rows):
+    run = run_all(tmp_path, tree)
+    lst = tmp_path / "l.tsv"
+    lst.write_text("\n".join(rows) + "\n")
+    main(["explain-back", "--run", str(run), "--tree", str(tree), "--list", str(lst)])
+    return run
+
+
+def test_explain_batch_hides_answers_and_gives_previous(tmp_path, tree):
+    run = _eb(tmp_path, tree, ["newworld/story/talk/pl/a.tsv:2\towing"])
+    b = (run / "eb01.txt").read_text()
+    assert "BEFORE: The same line." in b and "LINE: Only here." in b
+    assert "Who decides the punishment?" in b and "labour-and-bondage" not in b
+    assert "Who bought the debt?" not in b
+
+
+def test_explain_check_fails_question_mark_passes_full(tmp_path, tree, capsys):
+    run = _eb(tmp_path, tree, ["x1\towing\tText.\tBefore.", "x2\tbought-debt\tOther.\t"])
+    full = {q: "a" for q in ("decides", "severity", "does_what", "for_whom", "how_long", "ends")}
+    part = {"owed_first": "a", "buyer": "?", "owed_now": "a", "does_what": ""}
+    (run / "eb01.out.jsonl").write_text(
+        json.dumps({"id": "x1", "answers": full}) + "\n" + json.dumps({"id": "x2", "answers": part}) + "\n")
+    main(["explain-check", "--run", str(run)])
+    out = capsys.readouterr().out
+    assert "passed 1, failed 1 ['x2']" in out
+    res = {r["id"]: r["missing"] for r in json.loads((run / "explain.json").read_text())}
+    assert res["x1"] == [] and res["x2"] == ["buyer", "does_what"]
+
+
+def test_explain_inline_rows(tmp_path, tree):
+    run = _eb(tmp_path, tree, ["p1\towing\tThe elders set it.\tHe was taken."])
+    b = (run / "eb01.txt").read_text()
+    assert "BEFORE: He was taken." in b and "LINE: The elders set it." in b
+
+
+def test_sample_seeded(tmp_path, tree):
+    from tools.dialogue_review import sample
+    ls = [{"id": f"i{n}", "store": "talk", "speaker": "s", "topic": "greet", "text": f"A debt {n}."} for n in range(20)]
+    a = sample.pick(ls, 1, ["debt 3."])
+    assert a == sample.pick(ls, 1, ["debt 3."]) and not any("debt 3." in l["text"] for _, l in a)
+    assert sum(k == "owing" for k, _ in a) == 8

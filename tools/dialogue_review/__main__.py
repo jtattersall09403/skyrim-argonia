@@ -3,17 +3,18 @@ import argparse
 import datetime
 from pathlib import Path
 
-from tools.dialogue_review import steps, store
+from tools.dialogue_review import explain, steps, store
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="tools.dialogue_review")
     ap.add_argument("step", choices=["collect", "fold", "batch-read", "gather", "batch-rewrite", "apply", "lint",
-                                     "reread", "status"])
+                                     "reread", "status", "explain-back", "explain-check"])
     ap.add_argument("--run", type=Path, default=Path.home() / ".argonia/scratch/review" / datetime.date.today().isoformat())
     ap.add_argument("--tree", type=Path, default=store.TREE_DEFAULT)
     ap.add_argument("--size", type=int, default=None, help="batch size (read 100, rewrite 60 unless a measurement says otherwise)")
     ap.add_argument("--race", default="argonian")
+    ap.add_argument("--list", type=Path, default=None, help="explain-back: tsv id, concept[, text, before]")
     ap.add_argument("--force", action="store_true")
     a = ap.parse_args(argv)
     a.run.mkdir(parents=True, exist_ok=True)
@@ -34,6 +35,10 @@ def main(argv=None):
         steps.lint(a.run, a.race)
     elif s == "reread":
         steps.reread(a.run, a.size or 100)
+    elif s == "explain-back":
+        explain.explain_back(a.run, a.tree, a.list, a.size or 40)
+    elif s == "explain-check":
+        explain.explain_check(a.run)
     else:
         steps.status(a.run)
 
