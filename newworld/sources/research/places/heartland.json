@@ -461,6 +461,11 @@
      "kind": "trader-spells",
      "detail": "the grave-singer's stall in the Market Cave: tomes and scrolls of the marsh's Conjuration, Illusion and Destruction to Expert",
      "count": 1
+    },
+    {
+     "kind": "trader-general",
+     "detail": "Zhasa-Lok's household stall on the Market Cave Square: Chuxee weighs out the household's flatbread, loaves, noodles and cooked fish by day",
+     "count": 1
     }
    ],
    "symbol_id": "settlement.metropolis",
