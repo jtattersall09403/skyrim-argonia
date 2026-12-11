@@ -3,6 +3,7 @@ name: run
 description: Running a whole job (builds, tests, probes, chain stages) and reporting pass/fail plus only the lines that matter. Use when the caller needs only the verdict of a long output. Not for diagnosis, design, decisions or edits beyond what the brief names.
 model: claude-haiku-5-5
 effort: low
+autoCompactWindow: 400000
 tools: Read, Bash, Grep, Glob, Edit, Write
 ---
 

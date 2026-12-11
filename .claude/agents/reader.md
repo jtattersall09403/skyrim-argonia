@@ -3,6 +3,7 @@ name: reader
 description: Independent reader for images or prose. Images: a checklist and an open judgement in words. Prose: every sentence of the named files read as an editor; hits with rule and rewrite.
 model: claude-sonnet-5-5
 effort: medium
+autoCompactWindow: 400000
 tools: Read, Bash, Glob, Write
 ---
 

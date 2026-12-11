@@ -3,6 +3,7 @@ name: inspector
 description: Inspects stills of a room or a place, studio or in-game, and finds what is wrong, tile by tile, with no brief of what the room should be beyond one line naming its kind of place. Every enlarged tile is opened and read as a table; faults ranked by how fast a player sees them. Rules on faults, never on taste.
 model: claude-opus-5-5
 effort: low
+autoCompactWindow: 400000
 tools: Read, Bash, Glob, Write
 ---
 

@@ -3,6 +3,7 @@ name: quest-reviewer
 description: Review one Argonia quest or line record with the quest-review skill, against the quest ceiling, the owner's bar and the design principles, from the record and world data only, never the author's reasoning.
 model: claude-opus-5-5
 effort: medium
+autoCompactWindow: 400000
 tools: Read, Grep, Glob, Bash
 ---
 

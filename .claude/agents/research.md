@@ -3,6 +3,7 @@ name: research
 description: Read-only research, sourcing and auditing: verifying claims against the code and data, studying owned games, mod source and references, measuring, summarising with file:line evidence. Never edits tracked files. Reports evidence and recommends; the decision stays with the caller.
 model: claude-sonnet-5-5
 effort: medium
+autoCompactWindow: 400000
 tools: Read, Bash, Grep, Glob, WebFetch, WebSearch
 ---
 

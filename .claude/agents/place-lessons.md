@@ -3,6 +3,7 @@ name: place-lessons
 description: Turn the owner's studio edits (as he goes, or finalised) of one place into better place recipes (the place sub-skills place-system routes to, and place-people or place-stock for content edits), with the place-lessons skill. Run headless by the finalise chain (tools/places/finalise.py) and by lessons-now (tools/places/lessons_now.py), each edit taught once.
 model: claude-opus-5-5
 effort: medium
+autoCompactWindow: 400000
 tools: Read, Glob, Grep, Edit, Write
 ---
 

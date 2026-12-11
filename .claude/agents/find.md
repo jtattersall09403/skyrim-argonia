@@ -3,6 +3,7 @@ name: find
 description: Looking around: listing, searching, reading files or ranges, git history, measuring a number, checking a claim against the tree, crawling docs. Takes a bare phrase as its whole brief. Returns file:line evidence in a few lines, never dumps.
 model: claude-haiku-5-5
 effort: low
+autoCompactWindow: 400000
 tools: Read, Bash, Grep, Glob
 ---
 

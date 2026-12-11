@@ -3,6 +3,7 @@ name: trawl
 description: Reading at scale: churn through a large, named set of records or files (dozens to hundreds) against the brief's questions, one or several, and write one row per item to a report file. The questions may call for real judgement of a moderately open kind (reading prose and saying whether it works and why, matching it to a list, sorting items into classes the brief describes); the brief gives the questions and the table's columns. Not for design, decisions or edits.
 model: claude-sonnet-5-5
 effort: medium
+autoCompactWindow: 400000
 tools: Read, Bash, Grep, Glob, Write
 ---
 

@@ -3,6 +3,7 @@ name: corpus-find
 description: Read one topic-group file of the private Morrowind dialogue corpus and return the lines most worth imitating for a given speaker and topics. Used by the dialogue-write skill, one agent per group.
 model: claude-haiku-5-5
 effort: medium
+autoCompactWindow: 400000
 tools: Read, Grep, Write
 ---
 

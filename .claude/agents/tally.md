@@ -3,6 +3,7 @@ name: tally
 description: Light mechanical grunt work: pull fields, names or counts out of many files or structured records into a fixed table, count occurrences, list what matches a pattern, or check every row of a list exists somewhere. Use when no reading of prose for meaning is needed, only extraction and counting by a rule the brief states. Cheaper and lighter than trawl.
 model: claude-haiku-5-5
 effort: medium
+autoCompactWindow: 400000
 tools: Read, Bash, Grep, Glob, Write
 ---
 
