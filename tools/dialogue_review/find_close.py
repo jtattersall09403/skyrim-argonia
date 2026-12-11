@@ -107,7 +107,7 @@ def purpose_groups(topic, race, kind=""):
 # A topic's kind weighs first. Each kind lists the corpus rows' own topics it matches (`topics`), the shape a row's text
 # must have where the kind has one (`shape`), and the groups searched. A kind with no corpus counterpart
 # (corpus=False: owing, explain, hearing, name of a person) can only draw related rows, never close ones.
-SELF_SHAPE = re.compile(r"^\W*(i am|i'm|im|my name is|my name's|name's|call me|i'll tell you who)\b", re.I)
+SELF_SHAPE = re.compile(r"^\W*((i am|i'm) (an? |the )?(?-i:[A-Z])|(i am|i'm) (an?|the) |my name is|my name's|name's|call me|i'll tell you who)", re.I)
 ROUTE_SHAPE = re.compile(r"\b(go|head|follow|turn|find|past|across|inside|upstairs|north|south|east|west|left|right)\b", re.I)
 KINDS = {
     "self": {"match": r"talk\.self|\bwho\b|yourself|who are you", "topics": r"my trade|background|duties|greetings|hello",
