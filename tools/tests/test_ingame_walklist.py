@@ -167,6 +167,28 @@ def test_a_session_is_refused_without_room_for_its_film(tmp_path, monkeypatch):
     assert W.disk_room(machine_free_mb=1000, here=tmp_path) is None
 
 
+def _raw(tmp_path, name, mb, first, **start):
+    d = tmp_path / name
+    d.mkdir()
+    with (d / "raw.mkv").open("wb") as f:   # sparse: only the size is read
+        f.truncate(int(mb * 1e6))
+    (d / "log.jsonl").write_text(json.dumps({"t": 100, "kind": "start", **first, **start}) + "\n"
+                                 + json.dumps({"t": 6100, "kind": "note"}) + "\n")
+
+
+def test_a_showcase_recording_never_raises_a_sessions_rate(tmp_path):
+    _raw(tmp_path, "showcase-x", 18300, {"showcase": True})   # 183 MB a minute over 100 minutes
+    assert W.recording_rate(tmp_path) == W.RATE_FLOOR
+    _raw(tmp_path, "session-x", 1000, {"session": True})      # 10 MB a minute
+    assert W.recording_rate(tmp_path) == 10.0
+
+
+def test_hours_scale_the_room_a_session_asks_for(tmp_path, monkeypatch):
+    monkeypatch.setattr(W, "FILMS", tmp_path)
+    full, quarter = W.disk_room(machine_free_mb=1000, here=tmp_path), W.disk_room(machine_free_mb=1000, here=tmp_path, hours=2)
+    assert "7.7 GB is kept for 8 hours" in full and "1.9 GB is kept for 2 hours" in quarter and "--hours" in full
+
+
 def test_no_full_update_wake_while_a_walk_session_is_live(tmp_path, monkeypatch):
     """2026-12-09: the walklist job woke the lead with "a full update is ready" in the middle of a live walk."""
     from tools.ingame import walkrecord as R

@@ -92,6 +92,7 @@ PY
   quests=$seal/ArgoniaQuests.esp; quests_seq=$seal/SEQ/ArgoniaQuests.seq
   pex=("$seal"/scripts/*.pex)
   export ARGONIA_DERIVED=$seal/derived
+  export FACES_ESP=$esp   # tools/places/faces.py reads the people of the plugin it bakes and lays, never this tree's own build
   fc_dir=$ARGONIA_DERIVED/argonia-faces
 fi
 if [ $preflight = 1 ]; then

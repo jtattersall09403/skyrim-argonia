@@ -179,6 +179,11 @@ tree_generated() {
 
 seal_make() {
   local key=$1 commit=$2 checks=$3; shift 3; local d="$SEAL_DIR/$key" a name src
+  # the key is the game files' content: a whole set already under it is the same set, and an update may be shipping it
+  # and baking faces into it this minute; it is kept as it is (made newest), never replaced under that update
+  if [ -f "$d/manifest.json" ] && [ ! -f "$d/bad" ] && SEAL_SKIP=derived/argonia-faces/ seal_verify "$d" >/dev/null 2>&1; then
+    touch "$d"; echo "checked game files $key: already whole, kept as it is"; return 0
+  fi
   rm -rf "$d.part"; mkdir -p "$d.part"
   for a in "$@"; do
     case "$a" in *=*) name=${a%%=*}; src=${a#*=}

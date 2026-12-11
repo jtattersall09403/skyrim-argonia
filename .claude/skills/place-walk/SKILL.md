@@ -80,7 +80,9 @@ build VM, a timeout. Its work is saved as it goes and never held only in memory 
   keeps the session's Papyrus, SKSE and plugin logs under `~/.argonia/state/walk-logs/<session>/` with each log's
   size and most repeated lines in its `summary.json`.
 
-The session is filmed whole: `python3 -m tools.ingame.walkfilm start --session` once the game is loaded, before the
+The session is filmed whole: `python3 -m tools.ingame.walkfilm start --session --hours N` once the game is loaded (N is the round's length in hours,
+sized from its cards; the disk room asked on each machine is N hours at the rate of past session recordings, twice over, and
+a refusal says the number: lower N to the real length; default 8), before the
 first move, and `walkfilm stop` at the end. The game is never closed inside a session: a fresh new game is taken from
 the game's own menu, so the recording runs on; if `walkfilm status` says the recorder stopped, `walkfilm start
 --session --continue` starts its next part at once, and the cut joins the parts. Every `hand.sh` move is logged by itself, and each `walklist begin`

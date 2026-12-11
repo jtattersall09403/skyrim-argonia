@@ -178,16 +178,20 @@ def board_poke(why: str) -> None:
         pass
 
 
-SESSION_HOURS = 8       # the longest session the room is kept for: every waiting card and the five quests
+SESSION_HOURS = 8       # the default length of a session the room is kept for (`start --session --hours N` sets it)
 RATE_FLOOR = 8.0        # MB a minute: the most a recording took (outpost-m13-m65-4: 301 MB in 42 minutes, 7.2)
 
 
 def recording_rate(films: Path | None = None) -> float:
-    """MB a minute of the recordings fetched so far (each raw.mkv by the span of its walk's log), the most of them."""
+    """MB a minute of the session recordings fetched so far (each raw.mkv by the span of its walk's log), the most of
+    them; a recording made at another quality (the showcase's) never counts, for a session records at 720p."""
     best = RATE_FLOOR
     for raw in (films or FILMS).glob("*/raw.mkv"):
         try:
-            ts = [json.loads(x).get("t") for x in (raw.parent / "log.jsonl").read_text().splitlines() if x.strip()]
+            evs = [json.loads(x) for x in (raw.parent / "log.jsonl").read_text().splitlines() if x.strip()]
+            if not any(e.get("kind") == "start" and e.get("session") and not e.get("showcase") for e in evs[:3]):
+                continue
+            ts = [e.get("t") for e in evs]
             ts = [t for t in ts if t]
             mins = (max(ts) - min(ts)) / 60 if len(ts) > 1 else 0
         except (OSError, ValueError):
@@ -197,11 +201,13 @@ def recording_rate(films: Path | None = None) -> float:
     return round(best, 1)
 
 
-def disk_room(machine_free_mb: float | None = None, here: Path | None = None) -> str | None:
+def disk_room(machine_free_mb: float | None = None, here: Path | None = None,
+              hours: float | None = None) -> str | None:
     """Why a session's recording would not fit (the play machine's disk, where it is written, and this machine's, where
-    it is fetched and cut), or None: room for SESSION_HOURS at the measured rate, twice over."""
+    it is fetched and cut), or None: room for `hours` at the measured rate, twice over."""
     import shutil
-    need = recording_rate() * 60 * SESSION_HOURS * 2
+    hours = SESSION_HOURS if hours is None else hours
+    need = recording_rate() * 60 * hours * 2
     if machine_free_mb is None:
         r = subprocess.run([str(RUN), "ps", "[math]::Round((Get-PSDrive C).Free / 1MB)"], capture_output=True, text=True)
         try:
@@ -213,7 +219,8 @@ def disk_room(machine_free_mb: float | None = None, here: Path | None = None) ->
                                                                         ("this machine", here_free))
              if free is not None and free < need]
     return (f"walkfilm: no room for the session's film: {', '.join(short)}; {need / 1000:.1f} GB is kept for "
-            f"{SESSION_HOURS} hours at {recording_rate()} MB a minute, twice over") if short else None
+            f"{hours:g} hours at {recording_rate()} MB a minute, twice over; a shorter session asks for less: "
+            f"start --session --hours N") if short else None
 
 
 def latest_session() -> str | None:
@@ -1616,6 +1623,7 @@ def main(argv=None) -> int:
     st = sub.add_parser("start")
     st.add_argument("walk", nargs="?", help="the walk's id; a session's is made from the time when left out")
     st.add_argument("--session", action="store_true", help="one film for the whole session, cut by its chapters")
+    st.add_argument("--hours", type=float, default=None, help="the session's length in hours the disk room is kept for (default 8)")
     st.add_argument("--showcase", action="store_true", help="the owner's showcase film: 1080p, 30 fps, kept whole")
     mk = sub.add_parser("mark")
     mk.add_argument("place", nargs="?"); mk.add_argument("--quest")
@@ -1676,7 +1684,7 @@ def main(argv=None) -> int:
         if a.session:
             for old in uncut_sessions():   # a session that ended without its cut (a crash, a stop cut off): cut now
                 print(f"walkfilm: {old} was never cut: the job {cut_job(old)} cuts it")
-            room = disk_room()
+            room = disk_room(hours=a.hours)
             if room:
                 raise SystemExit(room)
             append(a.walk, {"kind": "start", "session": True, "cards": a.cards or []})

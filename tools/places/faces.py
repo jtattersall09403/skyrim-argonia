@@ -130,10 +130,16 @@ def retint(nif: bytes, fk: str) -> bytes:
 
 # ---- the plan -----------------------------------------------------------------------------------------------------
 
+def plugin_of(out: Path) -> Path:
+    """The places plugin whose people are read: FACES_ESP when the caller names one (an update names the checked game
+    files' plugin, the one it bakes and lays, never the running tree's own build), else the build's under out."""
+    return Path(os.environ.get("FACES_ESP") or out / "plugin" / PLUGIN)
+
+
 def _dump(out: Path) -> dict:
     """The built plugin's read-back (check.py keeps it by the plugin's and the world file's hashes)."""
     from tools.places import build as B
-    esp = out / "plugin" / PLUGIN
+    esp = plugin_of(out)
     B.build_tool()   # the answer is kept under the tool's own bytes: a fresh worktree builds its copy first
     kept = B.tool_cache("dump", [B.file_sha(esp), B.file_sha(B.WORLD_ESM)])
     if not kept.exists():

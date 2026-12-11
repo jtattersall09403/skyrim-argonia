@@ -43,7 +43,7 @@ if [ "$stage" = facegen ]; then
   "$py" -m tools.places.faces take "$tmp/facegen"   # whatever came back is stamped, even from a partial run
   # the baked faces kept in the private bucket too, keyed by the plugin they were baked from (never the repo, 0003)
   if [ "$rc" = 0 ]; then
-    key=$(sha256sum "$repo/out/places/plugin/ArgoniaNWPlaces.esp" | cut -c1-16)
+    key=$(sha256sum "${FACES_ESP:-$repo/out/places/plugin/ArgoniaNWPlaces.esp}" | cut -c1-16)
     tar -C "$(dirname "$(dirname "$list")")" -cf "$tmp/faces.tar" argonia-faces
     aws s3 cp --only-show-errors "$tmp/faces.tar" "s3://argonia-private-050977237313/nw/faces/$key.tar" && echo "facegen: faces -> s3 nw/faces/$key.tar"
   fi

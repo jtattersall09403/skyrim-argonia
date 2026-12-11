@@ -430,13 +430,14 @@ PREFLIGHT = ("no-assets guard", "ledgers one row a key", "red lesson", "skill le
 
 
 def step(name: str, cmd: list[str], cure: str, budget: int | None = None) -> bool:
-    """Run one step; a step past its budget is stopped and passes with a line saying so (never a refusal)."""
+    """Run one step; a step past its budget is stopped and is red: a check cut off has not passed."""
     t = time.time()
     try:
         r = subprocess.run(cmd, cwd=REPO, timeout=budget)
     except subprocess.TimeoutExpired:
-        print(f"land gate: {name} stopped at its {budget}s budget; what ran passed (the rest: {cure})", flush=True)
-        return True
+        print(f"land gate: {name} RED: stopped at its {budget}s budget, unfinished; the slow test is the fault "
+              f"(run: {cure} --durations=5; a test must not touch a machine, write a big file or sleep)", flush=True)
+        return False
     print(f"land gate: {name} {'ok' if r.returncode == 0 else 'RED'} ({time.time() - t:.0f}s)", flush=True)
     if r.returncode:
         print(f"land gate: cure: {cure}", flush=True)
