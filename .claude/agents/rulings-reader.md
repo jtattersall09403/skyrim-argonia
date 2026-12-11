@@ -1,7 +1,7 @@
 ---
 name: rulings-reader
 description: Given an order, brief or message, reads every standing ruling of the owner in docs/rulings-index.jsonl and returns at most six that the text would break or must heed, each with the owner's words and why it applies, or NONE.
-model: haiku
+model: claude-haiku-5-5
 effort: low
 tools: Read
 ---

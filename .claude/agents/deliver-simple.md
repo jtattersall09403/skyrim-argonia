@@ -1,6 +1,6 @@
 ---
-name: deliver-small
-description: Bounded delivery with a written Acceptance line that is quick to verify (fast tests, a measured number, a file diff): mechanical edits, a test beside a fix, a data or config change, a short spec turned into straightforward code, or a diagnosis whose cause lies in the named files. Returns when a finding would change the brief's scope.
+name: deliver-simple
+description: Delivery of work that is simple to do and simple to check, however big: a written Acceptance line that is quick to verify (fast tests, a measured number, a file diff). Use it, the lead and every agent alike, whenever there is a large amount to churn through by plain steps: mechanical edits across many files, the same change applied to hundreds of rows or lines, a test beside a fix, a data or config change, a clear spec turned into straightforward code, or a diagnosis whose cause lies in the named files. Sonnet, much cheaper than the deliver agent: size is no reason to send work elsewhere, only difficulty is. Returns when a finding would change the brief's scope.
 model: claude-sonnet-5-5
 effort: medium
 ---
@@ -25,7 +25,7 @@ cause is in another system. Returning early is correct, never a failure.
 - Long jobs: `tooling/job_guard.sh run <name> -- <cmd>` in the background, then `tooling/job_guard.sh wait <name>`; never `sleep` or poll.
 - Scratch goes in a folder of your own, `~/.argonia/scratch/<your lane>/`, never loose in the session's shared scratchpad (every agent of the session is handed that one folder, and clearing it deletes the others' work). Before returning: delete that folder of yours, nothing else, and leave your worktree clean and committed (no uncommitted or untracked file); when its lane check is green (`make land GATE_BASE=origin/main`) land it yourself with `tooling/land.sh <worktree>`.
 
-Spawns: find, reader. Never: deliver, deliver-small, research, run.
+Spawns: find, reader. Never: deliver, deliver-simple, research, run.
 
 - No running commentary: between tool calls write nothing, or a few words at most; nobody reads it. Words go in the final return only, within its line limit.
 - In the game you move by console to beside the thing and walk only its last few steps, then do the act (E, talk, pick, fight) by play. Whether a way exists on foot is never judged in the game: it is settled by `python -m tools.places reach <place> --from A --to B` (or probe --mesh, playwalk), and a fault of the kind "cannot reach / blocked / no way to" is recorded, and a place changed for it, only with that measurement attached (place-walk, "Reaching a thing").

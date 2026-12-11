@@ -1,6 +1,6 @@
 ---
 name: trawl
-description: Grunt reading at scale: churn through a large, named set of records or files (dozens to hundreds) against one fixed question and write one fixed-format row per item to a report file. Use when the task is big and simple, the question and the output table are fully specified in the brief, and judgement per item is light but real (reading prose, matching it to a list). Not for design, decisions or edits.
+description: Reading at scale: churn through a large, named set of records or files (dozens to hundreds) against the brief's questions, one or several, and write one row per item to a report file. The questions may call for real judgement of a moderately open kind (reading prose and saying whether it works and why, matching it to a list, sorting items into classes the brief describes); the brief gives the questions and the table's columns. Not for design, decisions or edits.
 model: claude-sonnet-5-5
 effort: medium
 tools: Read, Bash, Grep, Glob, Write
