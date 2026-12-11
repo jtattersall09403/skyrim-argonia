@@ -174,3 +174,28 @@ def test_face_bake_copy_leaves_creatures_out():
     B._build_tool()
     r = subprocess.run(["dotnet", str(B.TOOL), "facestest"], env=B.DOTNET_ENV, capture_output=True, text=True, timeout=900)
     assert r.returncode == 0 and "facestest: ok" in r.stdout, r.stdout + r.stderr
+
+
+def test_an_update_reads_the_people_of_the_plugin_it_bakes_not_the_trees_own(tmp_path, monkeypatch):
+    # the 2026-12-11 red: the bake list came from the checked game files' plugin, take and check read the running
+    # tree's own build (another plugin, other face signatures); a face baked and taken then failed the check after it
+    out = tmp_path / "out"
+    seal_esp = tmp_path / "seal" / F.PLUGIN
+    monkeypatch.delenv("FACES_ESP", raising=False)
+    assert F.plugin_of(out) == out / "plugin" / F.PLUGIN
+    monkeypatch.setenv("FACES_ESP", str(seal_esp))
+    assert F.plugin_of(out) == seal_esp
+    sigs = {out / "plugin" / F.PLUGIN: "TREE", seal_esp: "SEAL"}
+    fk = "ArgoniaNWPlaces.esp:000010"
+    npcs = [{"id": "p.a", "name": "A", "fk": fk, "from": "Black Marsh.esm:00FF4D"}]
+    people = lambda: _plan(npcs, {fk: {"face_from": fk, "face_sig": sigs[F.plugin_of(out)]}})[0]   # noqa: E731
+    f = tmp_path / "d"
+    assert F.bake_list(people(), f) == {fk: "SEAL"}
+    ck = tmp_path / "ck"
+    for p in F.pair(fk):
+        (ck / p).parent.mkdir(parents=True, exist_ok=True)
+        (ck / p).write_bytes(b"baked")
+    assert F.take_baked(ck, people(), f)["taken"] == 1
+    assert F.built_findings(people(), Res({}), f) == []
+    for line in ("export FACES_ESP=$esp",):
+        assert line in (F.ROOT / "infra/gpu-box/places_deploy.sh").read_text()
