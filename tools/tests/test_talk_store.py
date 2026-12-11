@@ -108,3 +108,19 @@ def test_a_partys_line_that_speaks_of_the_hearing_to_come_is_gated_before_it(tmp
     assert any("talk.work: speaks of hearing-load as still to come" in m for m in TN.hearing_faults("p", root))
     files, _ = TN.hearing_store("p", root / "newworld/story/talk/p", root / "newworld/places/p/people.jsonl", root / "newworld/story/scenes")
     assert "talk.p-hearing-load\tBo sat at the lodge.\tstage:ARG_SC_P_HearingLoad:20" in files["p.a"]   # each party tells it on its topic
+
+
+def test_a_person_is_placed_and_timed_by_their_day(tmp_path):
+    from tools.argonia_world.talk_check import whereabouts_faults
+    root = _root(tmp_path, "talk.directions\tI stand by the hut where the north road comes in.\n"
+                           "talk.services\tI sell fish from six until nine.\n")
+    rows = [{"id": "p.a", "routine": [{"kind": "work", "start": 8, "hours": 4}, {"kind": "work", "start": 12, "hours": 8},
+                                      {"kind": "patrol", "start": 20, "hours": 2}], "services": [{"kind": "trader"}]}]
+    (root / "newworld/places/p/people.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    people = {"p.a": {"id": "p.a", "name": "Ana"}}
+    store = root / "newworld/story/talk/p"
+    got = whereabouts_faults("p", store, people, root)
+    assert any("walks a patrol" in g for g in got) and any("six until nine" in g for g in got)
+    (store / "p.a.tsv").write_text("talk.directions\tUntil eight I stand by the hut, then I walk the round.\n"
+                                   "talk.services\tI sell fish from eight until eight.\n")
+    assert whereabouts_faults("p", store, people, root) == []

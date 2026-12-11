@@ -363,7 +363,8 @@ def check_place_store(place_id: str, root: Path | None = None) -> int:
             print(f"STORE {place_id} {pid} ({(p or {}).get('name')}): {'; '.join(why)}")
     from tools.argonia_world.talk_names import hearing_faults
     for m in (says_self(store, people) + standing_topics(place_id, store, root) + hearing_faults(place_id, root)
-              + walk_stand_faults(place_id, store, people, root) + long_answers(store) + names_as_saying(store)):
+              + walk_stand_faults(place_id, store, people, root) + long_answers(store) + names_as_saying(store)
+              + whereabouts_faults(place_id, store, people, root)):
         bad += 1
         print(f"STORE {place_id} {m}")
     print(f"talk_check store {place_id}: {bad} problems")
@@ -532,6 +533,59 @@ def names_as_saying(store: Path) -> list[str]:
             if len(c) > 1:
                 out += [f"{f.stem} {c[0]}: names as a verb ({m!r}): put the sentence another way, whole (B27)"
                         for m, _t in lint.matches(ban, c[1])]
+    return out
+
+
+HOURS = {w: i for i, w in enumerate("midnight one two three four five six seven eight nine ten eleven".split())} | {"noon": 12, "midday": 12}
+SPAN = re.compile(r"\bfrom\s+(\w+)(?:\s+(?:in the morning|at night|in the evening|in the afternoon|o'clock))?\s+(?:until|till|to)\s+(\w+)", re.I)
+PLACED = re.compile(r"\b(?:I|he|she|[A-Z][\w'-]+(?:\s+of\s+the\s+\w+)?)\s+(?:stand|stands|keep watch|am posted|is posted)\s+(?:by|at|beside|outside|before)\b")
+TIMED = re.compile(r"\b(?:until|till|from|noon|midday|morning|evening|night|by day|round|patrol|walk|walks)\b", re.I)
+
+
+def whereabouts_faults(place_id: str, store: Path, people: dict, root: Path) -> list[str]:
+    """A person's spoken place and hours come from their day (people.jsonl): a patroller is never placed at one spot
+    with no word of when or of his round, and a service giver's own Services hours ("from eight until five") are the
+    hours of a work block of their day. Read where the words can be read; the rest is the writer's (dialogue-write,
+    "A person's whereabouts are their day's")."""
+    import json as _json
+    f = root / "newworld/places" / place_id / "people.jsonl"
+    rows = {r["id"]: r for r in (_json.loads(x) for x in (f.read_text().splitlines() if f.exists() else []) if x.strip())}
+    files = {g.stem: [ln.split("\t") for ln in g.read_text().splitlines() if ln.strip()] for g in store.glob("*.tsv")}
+    out = []
+    for pid, r in rows.items():
+        name = (people.get(pid) or {}).get("name") or ""
+        day = r.get("routine") or []
+        if any(b.get("kind") == "patrol" for b in day) and name:
+            for src, lines in files.items():
+                for c in lines:
+                    if len(c) < 2 or c[0].startswith("talk.greet-"):
+                        continue
+                    for sent in re.split(r"(?<=[.!?])\s+", c[1]):
+                        m = PLACED.search(sent)
+                        if not m or TIMED.search(sent):
+                            continue
+                        who = m.group(0).split()[0]
+                        if (src == pid and who in ("I", "He", "She")) or who == name:
+                            out.append(f"{src} {c[0]}: places {name}, who walks a patrol, at one spot with no word of when "
+                                       f"or of the round: {sent!r}")
+        if r.get("services"):
+            spans: list[list[int]] = []   # the day's work, blocks that run on from each other joined
+            for b in sorted((b for b in day if b.get("kind") == "work"), key=lambda b: b.get("start", 0)):
+                a0, a1 = b.get("start", 0), b.get("start", 0) + b.get("hours", 0)
+                if spans and spans[-1][1] == a0:
+                    spans[-1][1] = a1
+                else:
+                    spans.append([a0, a1])
+            work = [(a % 12, b % 12) for a, b in spans]
+            for c in files.get(pid, []):
+                if len(c) < 2 or c[0] != "talk.services":
+                    continue
+                for a, b in SPAN.findall(c[1]):
+                    if a.lower() in HOURS and b.lower() in HOURS:
+                        span = (HOURS[a.lower()] % 12, HOURS[b.lower()] % 12)
+                        # the whole day may be said at once (a break left out): its start begins a span, its end ends one
+                        if work and not (any(w[0] == span[0] for w in work) and any(w[1] == span[1] for w in work)):
+                            out.append(f"{pid} talk.services: says {a} until {b}, which is no work block of their day {work}")
     return out
 
 
