@@ -194,10 +194,12 @@ tools at a bench. Each lies on a ref or at a position, with an owner where peopl
      arms) are added to the row first where the row lacks them.
   2. Check the item is in our game: it has a copy in the world file (`newworld/sources/world_formids.json`,
      `copy:<id>:<plugin>`), and it shows a model (section 7).
-  3. Lay it by hand near its spot on the counter (`look <place> in <room> place <base> x,y,z --kind clutter --why`),
-     a blade along the counter's length, then `interiors <place> settle --space <room> --ids ...` until a `--dry`
-     pass finds every one "already seated" (`place-dressing`, Settle the seats); it lies as its shape rests
-     (`tools.places.rest`).
+  3. Lay it by hand on a stretch of the counter clear of what already stands there, the spot chosen from above as
+     `place-dressing` chooses one (Lay each thing as it rests: Seat each thing on the real surface), a blade along
+     the counter's length (`look <place> in <room> place <base> x,y,z --kind clutter --why`); then `interiors <place>
+     settle --space <room> --ids ...` until a `--dry` pass finds every one "already seated" (`place-dressing`,
+     Settle the seats). It lies as its shape rests (`tools.places.rest`), and `look probe <it>` shows `crosses`
+     empty.
   4. Give each a loose row in the place's stock source with no position, its id the ref's and `owner_person` the
      keeper, so taking one is stealing; then `python3 -m tools.newworld.stockdb load`.
   The draft check (15g, `python -m tools.places.displays <place>`) names every display model of gear at a trader's

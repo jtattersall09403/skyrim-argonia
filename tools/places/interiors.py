@@ -255,6 +255,117 @@ def bleeders(pieces: list[dict], margin: float = BLEED) -> list[dict]:
     return sorted(out, key=lambda x: -x["depth"])
 
 
+CROSS_TOL = 1.0     # an edge reaching this far past a face on both sides crosses it; a thing seated on a face sinks
+                    # no deeper than this into it, so what crosses within it of the higher underside of the two is a seat
+CROSS_KINDS = HARD_KINDS + ("light",)   # a lit candle and its holder, a lamp, a lantern are hard things too
+LAID_KINDS = ("furniture", "container", "clutter", "light")   # what a hand lays in a room
+
+
+def _solid_tris(p: dict):
+    """The piece's drawn triangles in the world (n, 3, 3), every shape of it: a candle's wax is drawn alpha-tested
+    and is a candle all the same, and a blade through its flame is pressed to the flame; None when unread."""
+    import numpy as np
+    from tools.places import shape
+    from tools.places.look import outline
+    k = str(p.get("model") or "").lower()
+    t = shape._REG.get(k)
+    if t is None:
+        t = outline.model_tris(k)
+    return None if t is None or not len(t) else _world_tris(np.asarray(t, float), p["m"])
+
+
+def _pierce(E0, E1, T, tol: float):
+    """Where segments E0->E1 pass through a triangle of T with both ends at least tol off its plane, one on each side:
+    one mesh's edge through another's face, never a face lying on a face. The crossing points (k, 3)."""
+    import numpy as np
+    out = [np.zeros((0, 3))]
+    a, b, c = T[:, 0], T[:, 1], T[:, 2]
+    N = np.cross(b - a, c - a)
+    L = np.linalg.norm(N, axis=1)
+    ok = L > 1e-9
+    a, b, c, N = a[ok], b[ok], c[ok], N[ok] / L[ok][:, None]
+    for s in range(0, len(E0), 256):
+        p0, p1 = E0[s:s + 256, None, :], E1[s:s + 256, None, :]
+        d0 = np.einsum("ijk,jk->ij", p0 - a[None], N)
+        d1 = np.einsum("ijk,jk->ij", p1 - a[None], N)
+        cand = (d0 * d1 < 0) & (np.minimum(np.abs(d0), np.abs(d1)) >= tol)
+        if not cand.any():
+            continue
+        i, j = np.nonzero(cand)
+        t = d0[i, j] / (d0[i, j] - d1[i, j])
+        X = E0[s + i] + t[:, None] * (E1[s + i] - E0[s + i])
+        v0, v1, v2 = c[j] - a[j], b[j] - a[j], X - a[j]
+        d00, d01, d11 = (v0 * v0).sum(1), (v0 * v1).sum(1), (v1 * v1).sum(1)
+        d02, d12 = (v0 * v2).sum(1), (v1 * v2).sum(1)
+        den = np.maximum(d00 * d11 - d01 * d01, 1e-12)
+        u, w = (d11 * d02 - d01 * d12) / den, (d00 * d12 - d01 * d02) / den
+        out.append(X[(u >= 0) & (w >= 0) & (u + w <= 1)])
+    return np.concatenate(out)
+
+
+def _crossing(ta, tb, tol: float) -> int:
+    """Edges of either mesh through a face of the other, within the two meshes' shared box, less those within tol over
+    the higher of the two undersides: there a thing seated on the other (a blade on a counter) meets its surface."""
+    import numpy as np
+    lo = np.maximum(ta.reshape(-1, 3).min(0), tb.reshape(-1, 3).min(0)) - tol
+    hi = np.minimum(ta.reshape(-1, 3).max(0), tb.reshape(-1, 3).max(0)) + tol
+    if (lo > hi).any():
+        return 0
+
+    def near(T):
+        return T[((T.max(1) >= lo) & (T.min(1) <= hi)).all(1)]
+    A, B = near(ta), near(tb)
+    if not len(A) or not len(B):
+        return 0
+    seat = max(float(ta[:, :, 2].min()), float(tb[:, :, 2].min())) + tol
+    hits = 0
+    for X, Y in ((A, B), (B, A)):
+        E0 = np.concatenate([X[:, 0], X[:, 1], X[:, 2]])
+        E1 = np.concatenate([X[:, 1], X[:, 2], X[:, 0]])
+        hits += int((_pierce(E0, E1, Y, tol)[:, 2] > seat).sum())
+    return hits
+
+
+def crossings(pieces: list[dict], ids: set[str], tol: float = CROSS_TOL) -> list[dict]:
+    """Each piece of `ids` (what a hand placed, moved or swapped) whose real triangles pass through another piece's:
+    a blade laid through a candle and its holder, a book through a candlestick, a bowl through a jug, however thin
+    either is. What is read is the furnishing a hand lays (furniture, containers, clutter, lights) against every hard
+    thing; a room's facing and its built statics overlap by design and are measured as bleeders. A thing resting on
+    a surface, sunk under tol into it, crosses nothing; a door in its frame, a room's shell and soft things (a sack, a
+    pelt) are not read. [{id, edid, into, into_edid, into_added, edges}]."""
+    from tools.places import shape
+    from tools.places.look import capture
+
+    def body(p):
+        return bool(p.get("model") and p.get("m") is not None and p.get("kind") in CROSS_KINDS and not soft(p)
+                    and not re.search(r"marker|^fx", p.get("edid") or "", re.I)
+                    and not (p.get("lo") is not None and capture.shell(p)))
+    bodies = [p for p in pieces if body(p)]
+    tris: dict = {}
+
+    def tri(p):
+        if p["id"] not in tris:
+            tris[p["id"]] = _solid_tris(p)
+        return tris[p["id"]]
+    out, seen = [], set()
+    for a in [p for p in bodies if p["id"] in ids and p.get("kind") in LAID_KINDS]:
+        for b in bodies:
+            pair = frozenset((a["id"], b["id"]))
+            if b["id"] == a["id"] or pair in seen or in_its_frame(a, b):
+                continue
+            seen.add(pair)
+            if shape.boxes_apart(shape.posed(a), shape.posed(b), CROSS_TOL):
+                continue
+            ta, tb = tri(a), tri(b)
+            if ta is None or tb is None:
+                continue
+            n = _crossing(ta, tb, tol)
+            if n:
+                out.append({"id": a["id"], "edid": a.get("edid"), "into": b["id"], "into_edid": b.get("edid"),
+                            "into_added": b["id"] in ids, "edges": n})
+    return sorted(out, key=lambda x: -x["edges"])
+
+
 def lone(pieces: list[dict], near: float = NEAR, cluster: float = CLUSTER, group: int = GROUP) -> list[dict]:
     """Loose things standing on their own: no wall, furniture or structure within `near` of their mesh, and fewer
     than group-1 other loose things within `cluster`. [{id, edid, nearest, nearest_edid, gap, group}]."""
@@ -761,14 +872,16 @@ def check_space(sc, mine: set | None = None) -> dict:
         bk = [x for x in bk if x["base"] in hand_bases or (x["base"] is None and hand_bases & {p["base"] for p in sc.pieces if types.get(p["base"]) in ("Book", "BOOK")})]
         hg = [x for x in hg if set(x["bases"]) & hand_bases]
         og = [x for x in og if x["id"] in mine]
+    cx = crossings(sc.pieces, mine if mine is not None else {p["id"] for p in sc.pieces}) if room else []
     north = any(re.search(r"northmarker", p.get("edid") or "", re.I) for p in sc.pieces)
     return {"space": sc.space, "pieces": len(sc.pieces), "over_refs": room and len(sc.pieces) > REFS_P90,
             "north_marker": north if room else None, "floaters": floats, "bleeders": bl, "lone": ln, "rows": rw,
-            "scaled": sz, "thrown": tw, "straddles": st, "books": bk, "hangings": hg, "off_grid": og, "lights": cl, "outside": ot}
+            "scaled": sz, "thrown": tw, "straddles": st, "books": bk, "hangings": hg, "off_grid": og, "lights": cl,
+            "outside": ot, "crosses": cx}
 
 
 FAULTS = ("floaters", "bleeders", "lone", "rows", "scaled", "thrown", "straddles", "books", "hangings", "off_grid", "lights",
-          "outside")
+          "outside", "crosses")
 
 
 def room_open_glaze(place: str, space: str) -> list[dict]:

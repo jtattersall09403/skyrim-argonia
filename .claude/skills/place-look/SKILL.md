@@ -41,7 +41,7 @@ code changes.
 | Need | Verb |
 |---|---|
 | Every fault in the place | `probe --all` (floats, missing base, unresolved model, walkway end with nothing under it, door with no ground) |
-| One piece's feet, rest and neighbours | `probe <thing>` |
+| One piece's feet, rest and neighbours | `probe <thing>`; its `crosses` lists every piece its real triangles pass through (a lit candle and its holder too); `in <room> probe --all` lists them for every piece of ours |
 | Every leg of every structure on the ground, every door's sill clear of it | `python -m tools.places footing <place>` (the seating measure, `place-site`) |
 | Where each stair, bridge and walkway end meets its deck or the ground | `python -m tools.places units <place> --joints`, then a `section` through each end it names |
 | Heights at a glance; proof a piece is seated | `section <thing> --axis` or `section <x1,y1> <x2,y2>` |

@@ -138,10 +138,20 @@ def run(d, place: str, sess: dict, verb: str, args: list[str]) -> dict:
                 res["openings"] = voids(d, place, sess["strokes"], sc)
                 if res["openings"]:
                     by["opening onto the void"] = len(res["openings"])
+            if space != "exterior":   # a piece of ours laid through another (interiors.crossings: the real triangles)
+                from tools.places import interiors
+                from tools.places.look.daemon import flat
+                touched = {op.get("id") or (op.get("ref") or {}).get("id") for op in flat(sess["strokes"])}
+                res["crosses"] = interiors.crossings(sc.pieces, interiors.hand_made(sc, touched))
+                if res["crosses"]:
+                    by["crosses a piece"] = len(res["crosses"])
             return res
         th = sc.resolve(pos[0])
         boxes = {q["id"]: geom.aabb(q) for q in sc.everything()}
         rows = [geom.probe_piece(p, sc.ground, sc.everything(), boxes) for p in th["pieces"]]
+        if len(rows) == 1:   # what the piece's real triangles pass through, whoever laid either
+            from tools.places import interiors
+            rows[0]["crosses"] = interiors.crossings(sc.pieces, {rows[0]["id"]})
         if len(rows) > 1:   # a structure: each piece short, its faults whole
             fl = {x["id"] for x in sc.faults()}
             rows = [{k: r[k] for k in ("id", "edid", "kind", "resolved", "box", "lowest_over_ground", "feet_over_ground",
@@ -1589,15 +1599,25 @@ FIXED_REACH = 1500.0
 def fixed_to(sc, rows: list[dict]) -> list[dict]:
     """The rows held by these (a light on its fixture, a sign or a banner with its rod and ties, a window, a pot on a
     porch, a ware on a stall's counter, a door in its opening): every other row of the space whose real triangles
-    touch theirs and whose lowest point stands clear of the ground (a room's floor), and every door whose building is
-    among them; again over what that adds. A room's shell is never carried."""
+    touch theirs and whose lowest point stands clear of the ground (in a room, its floor: the walking mesh or the
+    shell's own walked top, whichever is higher under it), and every door whose building is among them; again over
+    what that adds. A room's shell is never carried."""
     import numpy as np
     from scipy.spatial import cKDTree
+    from tools.places import shape
     from tools.places.draft import doors as D
     from tools.places.look import capture
     room = sc.space != "exterior"
     allrows = list(sc.refs.values()) if room else sc.files["spaces"]["exterior"]["refs"]
     shell = {p["id"] for p in sc.pieces if capture.shell(p)} if room else set()
+    floors = [shape.posed(p) for p in sc.pieces if p["id"] in shell] if room else []
+
+    def floor_at(x: float, y: float, z: float) -> float | None:
+        """The floor under a point: the ground, or in a room the highest of its walking mesh and its shell's own
+        walked tops (a stone floor, a foundation) reaching no higher than the point stands."""
+        hs = [sc.ground.height(x, y) if sc.ground is not None else None] + [S.at(x, y, "walk") for S in floors]
+        hs = [h for h in hs if h is not None and h <= z + FIXED_LIFT]
+        return max(hs) if hs else None
     bases = D.with_catalogue(allrows, sc.bases)
     have = {r["id"] for r in rows}
     got: list[dict] = []
@@ -1607,6 +1627,7 @@ def fixed_to(sc, rows: list[dict]) -> list[dict]:
         if not cloud:
             break
         T = cKDTree(np.concatenate(cloud))
+        base_z = float(min(c[:, 2].min() for c in cloud))   # the movers' own lowest point
         centre = np.mean([r["pos"][:2] for r in todo], axis=0)
         new = []
         for r in allrows:
@@ -1623,8 +1644,10 @@ def fixed_to(sc, rows: list[dict]) -> list[dict]:
             if float(T.query(Q, k=1)[0].min()) > FIXED_TOUCH:
                 continue
             low = Q[int(np.argmin(Q[:, 2]))]
-            gz = sc.ground.height(float(low[0]), float(low[1])) if sc.ground is not None else None
-            if gz is None or low[2] > gz + FIXED_LIFT:
+            gz = floor_at(float(low[0]), float(low[1]), float(low[2]))
+            # with no floor under it at all, a row rides only when it stands on or over the movers: a blade moved on
+            # a counter never takes the counter
+            if (gz is None and low[2] >= base_z - FIXED_TOUCH) or (gz is not None and low[2] > gz + FIXED_LIFT):
                 new.append(r)
         for r in new:
             have.add(r["id"])

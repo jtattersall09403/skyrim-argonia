@@ -15,6 +15,7 @@ class _Scene:
         self.files = {"spaces": {"exterior": {"refs": refs}}}
         self.bases = {}
         self.ground = _Ground()
+        self.space = "exterior"
 
 
 def _cloud(r):
@@ -39,3 +40,21 @@ def test_a_hut_sunk_whole_takes_its_lamp_and_sign_and_door_but_not_a_plant_on_th
     monkeypatch.setattr(D, "door_building", lambda d, refs, bases: hut)
     got = {r["id"] for r in verbs.fixed_to(_Scene(refs), [hut])}
     assert got == {"lamp", "sign", "door"}
+
+
+class _Room(_Scene):
+    """A room whose floor is measured nowhere under the stall (its walking mesh stops at the stall's foot)."""
+    def __init__(self, refs):
+        super().__init__(refs)
+        self.ground = type("NoFloor", (), {"height": lambda self, x, y: None})()
+        self.space, self.refs, self.pieces = "room", {r["id"]: r for r in refs}, []
+
+
+def test_a_blade_moved_on_a_counter_in_a_room_leaves_the_counter_and_takes_what_lies_on_it(monkeypatch):
+    stall = {"id": "hut", "base": "H", "kind": "building", "pos": [0.0, 0.0, 0.0]}      # the counter, from the floor up
+    blade = {"id": "blade", "base": "B", "kind": "clutter", "pos": [25.0, 0.0, 200.0]}  # lies against it, high up
+    ring = {"id": "ring", "base": "R", "kind": "clutter", "pos": [25.0, 0.0, 210.0]}    # lies on the blade
+    refs = [stall, blade, ring]
+    monkeypatch.setattr(D, "with_catalogue", lambda refs, bases: bases)
+    monkeypatch.setattr(D, "_pose_pts", lambda r, b: (_cloud(r), None))
+    assert {r["id"] for r in verbs.fixed_to(_Room(refs), [blade])} == {"ring"}

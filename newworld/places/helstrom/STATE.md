@@ -13,7 +13,6 @@
   - Floating pieces: the two lean-tos seated (LOOK792PLACE, LOOK803PLACE); the Offering House lamp on a lamp
     post again (LOOK111PLACE), as in the source; two rope strings of lanterns that float in the source removed.
   - Every piece reseated by its rule on the cut ground (seat: 0 moved now). Built check: 23 of 23 green.
-- F033 not a fault (stills taken inside dome LOOK757PLACE); the mat-keepers' stall stands at -75500,56050.
 ## Doors and porches (owner, 2026-12-08: the maker's doors, where the maker put them; porches)
 - Rows 43 to 83 of doors_owed.jsonl are this lane's (the helper has 1 to 42, the Lodge, the Market Cave, signs):
   20 by restoredoor, 2 tower doors by restoredoor --frame, 6 room frames take MudHutLDoor02; PQWZ (ship) and TP78
@@ -39,12 +38,13 @@
 - Light: 7 ceiling WRFireLightNS (768, fade 3) out; one measured light per chandelier; candles and torches at
   256, fade 1. Guards: riders 15f, displays 15g, lit_spots 15h. Sword and cuirass trials in game: both rest.
 - Cook pots the Skyrim way (fires.cook_fire): Mat-Keepers, Stew Pot, Causeway Watch; no fire aboard the ship.
+- F137 (lane helstrom-f137): sabre LOOK004JFPLACE moved to -159,1076 on the counter, clear of the floor lamp's
+  candles; Calm scroll off the Candlelight scroll; Meshu-Ka's house: beds 663/664 turned across, out of the armour
+  workbench, shelf and cooking stone; 511 out of the doorway. `probe` now lists `crosses` (real triangles, lights in).
 ## Owed at the next walk
 - Each keeper at the new spot, talked to from the floor; the cook fires from standing height; XSGMEE, 11GR3E,
   8G52S8, the hearings, the Tally chests, the trainers' menus, the Hist's torchbugs at night; the cave's light.
 ## Decisions
-- Sunk houses: the bank in front was the fault, so the ground is cut. Raising the arch front alone bared the
-  dome's foot (the arch and the dome are separate structures).
+- Sunk houses: the bank in front was the fault, so the ground is cut (the arch and the dome are separate units).
 - The footing check reads the game's built land, which can stand a few units over the place files' ground: cut a
   yard 8 to 14 under the sill, not to it.
-- Owner, in game: every trader's door and hall shows its name on the local map; no street name signs.
