@@ -1946,7 +1946,8 @@ def built_faults(ctx) -> list[str]:
         rid = m["rows"].get(r["fk"], {}).get("id", r["fk"])
         p = refs.get(d["to_ref"])
         if p is None or not p.get("door") or p["door"]["to_ref"] != r["fk"]:
-            bad.append(f"door {rid}: its partner {d['to_ref']} does not lead back")
+            if not (served_by_another(r, p, refs) and autoload_box(r)):
+                bad.append(f"door {rid}: its partner {d['to_ref']} does not lead back")
             continue
         if not r.get("persistent"):
             bad.append(f"door {rid}: a load door must be persistent")
@@ -1984,7 +1985,56 @@ def built_faults(ctx) -> list[str]:
             if math.dist(at[:2], o["pos"][:2]) <= reach and stands_inside(
                     {**o, "walk": row.get("walk"), "kind": row.get("kind"), "model": o.get("model")}, at):
                 bad.append(f"door {rid}: its arrival point is inside {row.get('id', o['fk'])}")
+    for r in m["refs"].values():   # an auto-load door loads when a walker's feet are inside its box
+        why = autoload_unreached(r, ctx["navs"], refs)
+        if why:
+            bad.append(f"door {m['rows'].get(r['fk'], {}).get('id', r['fk'])}: {why}")
     return bad
+
+
+def autoload_unreached(r: dict, navs: dict, refs: dict) -> str | None:
+    """Why an auto-load door never loads: no walked surface under its box lies within FEET under it or inside it, and
+    no other door serves its room; None when it can load or is no auto-load door."""
+    box = autoload_box(r)
+    if not box or not r.get("door"):
+        return None
+    (cx, cy), half, zb, zt = box
+    if any(math.dist(c[:2], (cx, cy)) <= half and zb - FEET <= c[2] <= zt
+           for n in navs.values() if n.space == r["space"] for c in _tri_centres(n)):
+        return None
+    if served_by_another(r, refs.get(r["door"]["to_ref"]), refs):
+        return None
+    return (f"an auto-load door whose box ({zb:.0f} to {zt:.0f}) no walked surface under it reaches: a walker's feet "
+            f"never enter it, so it never loads, and no other door serves its room")
+
+
+FEET = 8.0   # a walked surface this far under an auto-load door's box still puts a walker's feet in it
+
+
+def autoload_box(r: dict):
+    """An auto-load door's box (a door drawn by autoloadmarker01.nif, which loads by a walker's feet entering its
+    bounds, as Skyrim's 319 do): ((x, y), the plan half-width it surely covers, bottom z, top z); None for any other."""
+    if "autoloadmarker" not in str(r.get("model") or "").lower() or not r.get("bounds"):
+        return None
+    b, s = r["bounds"], float(r.get("scale") or 1.0)
+    half = min(abs(b[0]), abs(b[1]), abs(b[3]), abs(b[4])) * s
+    return (r["pos"][0], r["pos"][1]), half, r["pos"][2] + b[2] * s, r["pos"][2] + b[5] * s
+
+
+def _tri_centres(n):
+    import numpy as np
+    v = np.asarray(n.verts, float).reshape(-1, 3)
+    return v[np.asarray(n.tri, int)].mean(axis=1)
+
+
+def served_by_another(r: dict, p: dict | None, refs: dict) -> bool:
+    """The room an auto-load door leads into is served by another door of the same space: its room door leads back to
+    that door, which leads in (the maker's door kept where it cannot be used, a working door of the building's kit
+    beside it: place-doors, A maker's door no one can use)."""
+    if not p or not p.get("door"):
+        return False
+    q = refs.get(p["door"]["to_ref"])
+    return bool(q and q is not r and q.get("space") == r.get("space") and (q.get("door") or {}).get("to_ref") == p["fk"])
 
 
 def place_inputs(place_id: str, places: Path | None = None, bundles: Path | None = None, space: str = "exterior"):

@@ -976,3 +976,25 @@ def test_a_carried_arrival_is_its_makers_spot_and_turn_under_the_buildings_move(
     assert "stands" in arrivals.turn_faults({"ours": to, "out": raw})[0]
     kept = dict(raw, arrival_kept="the maker's spot stands in a wall of ours")
     assert arrivals.turn_faults({"ours": to, "out": kept}) == []
+
+
+def test_an_auto_load_door_no_walker_s_feet_reach_fails_unless_another_door_serves_its_room():
+    """The Boatmen's Lodge (F134): Black Marsh North's auto-load door at 0.2 has a box 149 to 200 high over a deck
+    walked at 75, so no walker's feet enter it; the ship's own door beside it serves the room."""
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    from tools.places.draft import doors as D
+    deck = SimpleNamespace(space="exterior", verts=np.array([[-50, -50, 75], [50, -50, 75], [0, 50, 75]], float),
+                           tri=np.array([[0, 1, 2]]))
+    auto = {"fk": "A", "space": "exterior", "pos": [0.0, 0.0, 149.0], "scale": 0.2, "model": "meshes/autoloadmarker01.nif",
+            "bounds": [-600, -600, 0, 600, 600, 256], "door": {"to_ref": "R"}}
+    room = {"fk": "R", "space": "01Ship", "door": {"to_ref": "A"}}
+    refs = {"A": auto, "R": room}
+    assert "no walked surface" in D.autoload_unreached(auto, {"n": deck}, refs)
+    low = {**auto, "pos": [0.0, 0.0, 70.0]}                        # its box from 70: a walker's feet at 75 are in it
+    assert D.autoload_unreached(low, {"n": deck}, {**refs, "A": low}) is None
+    ship = {"fk": "S", "space": "exterior", "door": {"to_ref": "R"}}   # the ship's own door, and the room leads to it
+    refs2 = {"A": auto, "S": ship, "R": {**room, "door": {"to_ref": "S"}}}
+    assert D.autoload_unreached(auto, {"n": deck}, refs2) is None

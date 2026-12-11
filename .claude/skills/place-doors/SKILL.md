@@ -37,6 +37,13 @@ building's seat on the ground leaves part of the door's foot underground, as its
 5. **A door whose room was not carried stays, shut**: at its seat, its maker's non-load twin of the leaf (Skyrim's
    `ImpDoorExtHoleDoor01` for its load twin), or the maker's static of it where the maker ships one (Journey to Baan
    Malur's `DLC2RRDoorSTATIC`). It is never removed; a load door with no pair is refused by the build.
+6. **A maker's door no one can use** stays exactly as he set it, and a working door of the building's own kit stands
+   at the opening it serves, pointed at the same room and back out. An auto-load door (`autoloadmarker01.nif`, as
+   Skyrim's 319 are) loads only when a walker's feet are inside its box, its bounds at its scale. Measure it in the
+   maker's own cell first (his building, the floor or deck under the box, anything beside it): only a door that
+   cannot work there either takes the kit's door beside it (the Boatmen's Lodge: Black Marsh North's door at 0.2
+   hangs 74 over the deck in his mod as in ours, so the ship's own ShipDoor01Load stands on the deck, Helstrom's
+   rulings `lodge-ship-door`).
 
 Which maker: a mod's own use of a piece is the model; Black Marsh & Valenwood's only where no other held mod uses it.
 A maker's own room behind its door is kept as its maker built it, even where it reads odd for its outside (a plank
@@ -153,6 +160,7 @@ door runs `tooling/check_my_place.sh <place>` under `job_guard` before it lands.
 | `its leaf is hidden from its approach` | the line from the eye over the arrival to the leaf crosses another piece | set the door at its maker's seat; a door paired through kit pieces stands only with the maker's whole arrangement round it |
 | `its way out climbs` | the land in the first 3 m out from an outside door's arrival climbs more than a step (32) in a metre or two steps (64) in all | the building seated at the height its approach gives, or the way graded (place-site, A house seated as its maker seats it) |
 | the built `doors` check | a partner that does not lead back, a load door not persistent, no navmesh link | `draft add`, `place-rooms`, `place-streets` |
+| `an auto-load door whose box ... no walked surface under it reaches` | a walker's feet never enter the door's box, and no other door serves its room | rule 6: measured in the maker's cell, the building's kit door beside it |
 
 No fit of a leaf against its opening (outline, gaps, proud or sunk, width, head, foot over the ground at the leaf) is a
 finding: the maker's pairing is the fit. A door a walk fault row holds is listed in `doors_owed.jsonl` with its cure;
