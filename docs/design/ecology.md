@@ -389,13 +389,15 @@ cells, its edge the 90th percentile of the doors' distance from their mean):
 
 For each built place the rule takes every hostile creature or roaming person from within 69 m of a way in, and fills
 each ring round the ways in (100 m, then 200 m) and the road cells its routes cross within 600 m with critter
-spawners and with its region's insect and bird kinds (`place.town_kind`), at the surrounding country's own density
-times Skyrim's village ratio, never under Skyrim's medians. A small kind stands on open ground lower than itself
-(Seen, not only there). Each thing is laid as the stage lays it: the cell's region rows and band, its record's band
+spawners of its region's insect and bird critters, at the surrounding country's own density times Skyrim's village
+ratio, never under Skyrim's medians, and gives every way in one of its region's bird critters (Skyrim's
+`FXbirdOPreyNoNestACT`) within twice Skyrim's nearest-critter distance. It lays no actor: Skyrim's birds and insects
+round its villages are critters, which no one fights, where an actor bird beside a camp of fighters is fought
+(Karsh-Naal's guards on its starlings, 2026-12-10). Each thing is laid as the stage lays it: the cell's region rows and band, its record's band
 actor at a fixed level, a group round its first, on its habitat's ground; never on water, a road surface or a slope
 for a walker; 20 m (`CLEAR_M`) from everything the place built and from its walks; 8 m from a road; 30 m from a
 hostile; within the cell's caps. A place's own carried ground is read at the world's height plus its `land.jsonl`
-lift. The ecology check fails an `approach/<place>/...` actor of any kind but an insect or a bird, any other wild
+lift. The ecology check fails any `approach/<place>/...` actor, any other wild
 creature on a place's carried ground, and anything nearer what is built than 20 m; the patch check fails a built place
 with a hostile within 69 m of its arrival.
 

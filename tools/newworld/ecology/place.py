@@ -1099,8 +1099,9 @@ def clear_faults(o: dict, held: set, carried: set, clear_pts: dict) -> list:
     approach rule's calm life (tools/newworld/ecology/approach.py, ids `approach/...`) may stand on a place's carried
     ground at the place's own heights only when it is an insect or a bird (town_kind), held to the same clearance."""
     cell = tuple(o["cell"])
-    if "actor" in o and str(o["id"]).startswith("approach/") and not town_kind(o.get("kind", ""), o.get("size", "")):
-        return [f"{o['id']}: a place's approach lays insects and birds only, not a {o.get('kind')}"]
+    if "actor" in o and str(o["id"]).startswith("approach/"):
+        return [f"{o['id']}: a place's approach lays critter spawners only (insects and birds no person fights), "
+                f"not a {o.get('kind')} actor"]
     if cell in carried and not str(o["id"]).startswith("approach/"):
         return [f"{o['id']}: a wild {o.get('kind')} inside a place, on its carried ground"]
     if cell not in held and cell not in carried:

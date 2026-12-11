@@ -93,19 +93,19 @@ def test_a_place_outside_the_build_is_not_judged(tmp_path, monkeypatch):
     assert A.faults(pl, places, _villages(tmp_path)) == []
 
 
-def test_inside_a_place_only_the_approach_rows_insects_and_birds_stand_and_off_the_pad():
-    """The owner, 2026-12-10: "there aren't supposed to be wild animals inside towns and cities"; insects and birds
-    yes. A place's approach lays insects and birds only, inside it and at its ways in."""
-    ref = {"id": "approach/camp/0,0/marsh-bird/0", "actor": "a", "kind": "marsh-bird", "size": "small", "cell": [1, 0],
-           "x": 5000 + 30 * 70, "y": 100, "hostile": False}
-    assert P.clear_faults(ref, {(1, 0)}, {(1, 0)}, {(1, 0): [(5000.0, 100.0)]}) == []
-    assert "under" in P.clear_faults(dict(ref, x=5000 + 5 * 70), {(1, 0)}, {(1, 0)}, {(1, 0): [(5000.0, 100.0)]})[0]
-    assert "carried" in P.clear_faults(dict(ref, id="0,0/marsh-bird/0"), {(1, 0)}, {(1, 0)}, {})[0]
-    rat = dict(ref, id="approach/camp/0,0/marsh-rat/0", kind="marsh-rat")
-    assert "insects and birds only" in P.clear_faults(rat, {(1, 0)}, {(1, 0)}, {(1, 0): [(5000.0, 100.0)]})[0]
-    assert "insects and birds only" in P.clear_faults(dict(rat, cell=[9, 9]), set(), set(), {})[0]   # nor outside
-    assert P.clear_faults(dict(rat, kind="meganeura", size="insect"), {(1, 0)}, {(1, 0)}, {(1, 0): [(5000.0, 100.0)]}) == []
-    assert P.pad_flags(ref) == 8 and P.pad_flags({"id": "0,0/x/0"}) == 10
+def test_a_places_approach_lays_critters_only_and_nothing_wild_stands_inside_it():
+    """The owner, 2026-12-10: insects and birds at places, no wild animals inside towns. Karsh-Naal's guards fought the
+    approach's actor starlings: a place's own wild life is critter spawners, as Skyrim's (0034), which no one fights."""
+    crit = {"id": "approach/camp/0,0/critter/kingfisher/0", "cell": [1, 0], "x": 5000 + 30 * 70, "y": 100, "hostile": False}
+    assert P.clear_faults(crit, {(1, 0)}, {(1, 0)}, {(1, 0): [(5000.0, 100.0)]}) == []
+    assert "under" in P.clear_faults(dict(crit, x=5000 + 5 * 70), {(1, 0)}, {(1, 0)}, {(1, 0): [(5000.0, 100.0)]})[0]
+    bird = dict(crit, id="approach/camp/0,0/marsh-bird/0", actor="a", kind="marsh-bird", size="small")
+    assert "critter spawners only" in P.clear_faults(bird, {(1, 0)}, {(1, 0)}, {})[0]
+    assert "critter spawners only" in P.clear_faults(dict(bird, cell=[9, 9]), set(), set(), {})[0]
+    wild = {"id": "0,0/marsh-rat/0", "actor": "a", "kind": "marsh-rat", "size": "small", "cell": [1, 0], "x": 1.0,
+            "y": 1.0, "hostile": False}
+    assert "inside a place" in P.clear_faults(wild, {(1, 0)}, {(1, 0)}, {})[0]
+    assert P.pad_flags(crit) == 8 and P.pad_flags({"id": "0,0/x/0"}) == 10
 
 
 def test_villages_measures_beyond_the_edge():

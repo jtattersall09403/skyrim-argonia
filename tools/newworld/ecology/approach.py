@@ -239,6 +239,11 @@ def _route_near(routes: list, metres: float):
     return np.array(pts) if pts else np.zeros((0, 2)), metres * U
 
 
+# Skyrim's own flying bird (FXbirdOPreyNoNestACT) on any ground, for a region whose rows give no bird critter
+ANY_BIRD = [{"kind": "crow", "habitat": h, "size_class": "insect", "time": "any", "signature": False}
+            for h in ("open", "marsh", "shore", "canopy", "bush", "rock")]
+
+
 def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, places: Path = PLACES,
         names: list | None = None, villages: Path | None = None) -> dict:
     """Lay the approach rule into the patched shards (relative path -> lines) and actors, in place. -> per place tally."""
@@ -371,14 +376,19 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, places: Pa
                 calm_pts.append((p["x"], p["y"]))
             return len(got)
 
-        def add_critter(centre_pts, metres, route=None, within=None) -> int:
+        def add_critter(centre_pts, metres, route=None, within=None, fn=None) -> int:
             cands = []
             for c in sorted(within if within is not None else _cells_near(centre_pts, metres)):
                 v, info = cell_view(c)
                 if v is None or crit_cell[c] >= P.CRITTER_CAP:
                     continue
                 ok = allow(v, c, centre_pts, metres, route)
-                for r in crow.get(info["region_id"], []):
+                rs = crow.get(info["region_id"], [])
+                if fn == "birds" and not any(bind["critter_kinds"][r["kind"]]["function"] == "birds" for r in rs):
+                    rs = ANY_BIRD           # a region whose rows give no bird critter takes Skyrim's own flying bird
+                for r in rs:
+                    if fn and bind["critter_kinds"][r["kind"]]["function"] != fn:
+                        continue
                     if (v.mask(r) & ok).any():
                         cands.append((c, r, 2.0 if r.get("signature") else 1.0, ok))
             if not cands:
@@ -406,10 +416,17 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, places: Pa
 
         def count(ps, centre_pts, metres):
             return sum(1 for x, y in ps if near_ways(centre_pts, x, y, metres))
-        # 2. a calm group near every way in
-        for w in pts:
-            if not count(calm_pts, [w], m["nearest_calm_m"]):
-                t["calm"] += add_group([w], m["nearest_calm_m"])
+        # 2. a place's own wild life is its critters, the insects and birds that spawn from spawners, as Skyrim's round
+        # its villages: no actor a place's people would fight (owner, 2026-12-10: insects and birds at places)
+        bird_pts = []
+        for w in pts:     # every way in shows birds: one of its region's bird critters, the nearest ring it finds ground in
+            for metres in (m["nearest_critter_m"] * 2, m["nearest_calm_m"]):
+                if count(bird_pts, [w], metres):
+                    break
+                if add_critter([w], metres, fn="birds"):
+                    bird_pts.append(crit_pts[-1])
+                    t["critters"] += 1
+                    break
         # 3. the rings round the ways in, nearer first: the surrounding country's own density carried in, as Skyrim's
         # villages carry theirs, on the open land of each ring; never under Skyrim's own counts
         dens = local_density(world, pts, animals, crits, hostile, placed_cells)
@@ -420,10 +437,6 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, places: Pa
             want_calm = max(floor_calm, math.ceil(dens[0] * rc_ * area))
             want_crit = max(floor_crit, math.ceil(dens[1] * rk_ * area))
             t[f"want_calm_{metres:.0f}"], t[f"want_critters_{metres:.0f}"] = want_calm, want_crit
-            for _ in range(4 * want_calm):
-                if count(calm_pts, pts, metres) >= want_calm or not (got := add_group(pts, metres)):
-                    break
-                t["calm"] += got
             for _ in range(4 * want_crit):
                 if count(crit_pts, pts, metres) >= want_crit or not add_critter(pts, metres):
                     break
@@ -432,8 +445,7 @@ def lay(shards: dict, actors: dict, taken: set, out: Path, log=print, places: Pa
         rc = _route_cells(routes, pts, reach + road_reach)
         if rc:
             near = _route_near(routes, reach)
-            for want, have, adder, key in ((m["road_calm"], calm_pts, add_group, "road_calm"),
-                                           (m["road_critters"], crit_pts, add_critter, "road_critters")):
+            for want, have, adder, key in ((m["road_critters"], crit_pts, add_critter, "road_critters"),):
                 local = dens[0 if key == "road_calm" else 1] * (CELL / U) ** 2 / 1e6 * m["road_ratio"][0 if key == "road_calm" else 1]
                 target = math.ceil(max(want, local) * len(rc))
                 for _ in range(4 * target):
