@@ -382,3 +382,4 @@
 {"item": "ask:walk-films-first-person:landed", "state": "done", "evidence": "f28c6ed8d, 4c0ee1f38: walk_ready sets first person", "at": "2026-12-11T02:48:34Z"}
 {"item": "ask:walk-films-first-person:deployed", "state": "done", "evidence": "in use in walk session-20261210-2014", "at": "2026-12-11T02:48:41Z"}
 {"item": "ask:walk-films-first-person:seen", "state": "done", "evidence": "two inspectors' cold reads of tonight's Helstrom and camp films found no third-person frame; the showcase film is first person throughout", "at": "2026-12-11T02:48:49Z"}
+{"item": "ask:walk-film-narration:landed", "state": "done", "evidence": "f28c6ed8d; place-walk recipe cc9b17771", "at": "2026-12-11T02:48:57Z"}
