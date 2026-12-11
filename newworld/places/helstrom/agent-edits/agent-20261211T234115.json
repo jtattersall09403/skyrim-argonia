@@ -1,0 +1,94 @@
+{
+ "save_id": "agent-20261211T234115",
+ "place_id": "helstrom",
+ "name": "Meshu-Ka's house: the bare bed and its rug a hand west, clear of the cooking stand",
+ "at": "2026-12-11T23:41:15Z",
+ "by": "agent",
+ "final": false,
+ "ops": [
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "helstrom.LOOK663PLACE",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8521.0,
+     -3223.0,
+     6799.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "after": {
+    "pos": [
+     8512.0,
+     -3223.0,
+     6799.14
+    ],
+    "rot": [
+     0.0,
+     0.0,
+     4.71239
+    ],
+    "scale": 1.0,
+    "seat": {
+     "mode": "free",
+     "dz": 0.0
+    }
+   },
+   "n": 1,
+   "stroke": 1,
+   "at": "2026-12-11T23:41:15Z"
+  },
+  {
+   "op": "ref.move",
+   "space": "01ArgonianHouseinside.3",
+   "id": "King of the Murkmire.esp:1CC139",
+   "call": "fault",
+   "before": {
+    "pos": [
+     8521.565,
+     -3219.0642,
+     6799.001
+    ],
+    "rot": [
+     0,
+     0,
+     4.783188
+    ],
+    "scale": 1.13,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "after": {
+    "pos": [
+     8512.565,
+     -3219.064,
+     6799.001
+    ],
+    "rot": [
+     0,
+     0,
+     4.783188
+    ],
+    "scale": 1.13,
+    "seat": {
+     "mode": "free"
+    }
+   },
+   "n": 2,
+   "stroke": 2,
+   "at": "2026-12-11T23:41:15Z"
+  }
+ ]
+}
