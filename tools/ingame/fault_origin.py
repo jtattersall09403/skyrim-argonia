@@ -64,7 +64,7 @@ def rounds(rows: list[dict]) -> dict[str, dict]:
     for r in rows:
         note((r.get("spot") or {}).get("session"), _t((r.get("spot") or {}).get("taken")))
         for ev in r["log"][1:]:
-            if ev["state"] in ("seen", "reopened", "open") and ev.get("session"):
+            if ev.get("state") in ("seen", "reopened", "open") and ev.get("session"):
                 note(ev["session"], _t(ev["at"]))
     return dict(sorted(out.items()))
 
@@ -346,10 +346,10 @@ def churn_place(rows: list[dict], walks: list[dict] | None = None, place: str | 
         found = [r for r in rows if (r.get("spot") or {}).get("session") == day]
         by = {o: sum((r.get("origin") or {}).get("kind") == o for r in found) for o in ORIGINS}
         by["unset"] = len(found) - sum(by.values())
-        cures = sum(1 for r in rows for ev in r["log"] if ev["state"] == "cured" and (pstart is None or _t(ev["at"]) > pstart)
+        cures = sum(1 for r in rows for ev in r["log"] if ev.get("state") == "cured" and (pstart is None or _t(ev["at"]) > pstart)
                     and _t(ev["at"]) < start)
-        seen = sum(1 for r in rows for ev in r["log"] if ev["state"] == "seen" and ev.get("session") == day)
-        reo = sum(1 for r in rows for ev in r["log"] if ev["state"] == "reopened" and ev.get("session") == day)
+        seen = sum(1 for r in rows for ev in r["log"] if ev.get("state") == "seen" and ev.get("session") == day)
+        reo = sum(1 for r in rows for ev in r["log"] if ev.get("state") == "reopened" and ev.get("session") == day)
         rec = dict(round=day, found=len(found), origin=by, cures=cures, seen=seen, reopened=reo,
                    **rates(by["regression"], cures, seen, reo, len(found)))
         mine = of_day(walks or [], day, place)   # a round is proven when a walk record of its day and place is
