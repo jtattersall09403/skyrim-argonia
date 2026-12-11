@@ -415,7 +415,8 @@ ONCE_BUILT = ("quests.jsonl", "posts.json")
 # files of a place folder only the checks read, each with the checks that read it: a change to one reruns those checks
 # on the built plugin (check.recheck), never a build; a list of owed findings (`*_owed.json[l]`) is never built: a
 # draft-check row's is read by the draft check alone, a built check's (footing_owed.jsonl) reruns that check
-CHECK_READS = {"promises.jsonl": ("promises",), "quests.jsonl": ("promises",), "footing_owed.jsonl": ("footing",)}
+CHECK_READS = {"promises.jsonl": ("promises",), "quests.jsonl": ("promises",), "footing_owed.jsonl": ("footing",),
+               "talk": ("services",)}
 CHECK_ONLY_SUFFIX = ("_owed.json", "_owed.jsonl")
 
 
@@ -461,6 +462,13 @@ def checked_files(pdir: Path) -> dict[str, str]:
     for n in CHECKED_TOO:
         if (pdir / n).is_file():
             out[n] = hashlib.sha256((pdir / n).read_bytes()).hexdigest()
+    # the place's talk files: the services check reads each trader's own hours line (said_hours_problems)
+    talk = pdir.parent.parent / "story" / "talk" / pdir.name
+    if talk.is_dir():
+        h = hashlib.sha256()
+        for f in sorted(talk.glob("*.tsv")):
+            h.update(f.name.encode() + b"\0" + f.read_bytes())
+        out["talk"] = h.hexdigest()
     return out
 
 

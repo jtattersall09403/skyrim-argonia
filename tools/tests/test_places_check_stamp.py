@@ -124,6 +124,21 @@ def test_a_promise_edit_reruns_the_promises_check_alone(tmp_path, monkeypatch):
     assert C.rechecks(stamp, pdir, shard) is None
 
 
+def test_a_talk_edit_reruns_the_services_check_alone(tmp_path, monkeypatch):
+    # a trader's hours line is read by the services check alone: a talk-only change is checked again, never reused
+    # (Meshu-Ka's "until nine at night" stood behind a green services check of older talk, 2026-12-11)
+    root, pdir = setup(tmp_path, monkeypatch)
+    shard = root / "out/places/shards/fen"
+    talk = root / "newworld/story/talk/fen"
+    talk.mkdir(parents=True)
+    (talk / "fen.A.tsv").write_text("talk.services\tI sell from eight until eight.\n")
+    stamp = json.loads((shard / "check.json").read_text())["stamp"]
+    stamp = {**stamp, "files": {**stamp["files"], "talk": B.checked_files(pdir)["talk"]}}
+    assert C.rechecks(stamp, pdir, shard) == ()
+    (talk / "fen.A.tsv").write_text("talk.services\tI sell from eight until nine.\n")
+    assert C.rechecks(stamp, pdir, shard) == ("services",)
+
+
 def test_an_edit_of_builds_key_helpers_never_changes_the_code_key(tmp_path, monkeypatch):
     src = Path(B.__file__).read_text()
     before = B._build_src()
