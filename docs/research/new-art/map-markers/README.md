@@ -85,7 +85,7 @@ Fal's Nano Banana 3 (`google/nano-banana-3`), the model Fal recommends for flat 
 silhouette on white per type, from a written subject and one shared style line. The Archwardens' post was made by
 its edit model (`google/nano-banana-3/edit`) from the stencil of the Archwardens' own banner. A script then cleaned
 each picture: it cut it to a black-and-white shape, removed specks, filled holes too small to show at 24 pixels,
-slimmed every part a little, fitted it to one box and drew both states with one thin edge. Nothing was redrawn by
+slimmed every part a little, fitted it to one box and drew both states with one edge. Nothing was redrawn by
 hand, and nothing is in vector form yet; tracing to vector is the first install step.
 
 Two rounds of review. Round 1: 59 pictures over three passes of my own. Round 2, after the lead's notes: 21 more,
@@ -98,3 +98,5 @@ records describe them. Round 3: 5 more, for the city, town, landmark, prison and
 `<Type>MarkerUndiscovered` is a near-black glyph with a pale edge, laid over it. The undiscovered sprite's pale edge
 is 35 to 55 per cent of its painted area. City, town and settlement are all about 160 pixels tall at 4 times zoom:
 Skyrim sets them apart by silhouette, not by size. Ours use the same pair of states with a thinner edge.
+
+Rounds 5 and 6 (every place typed, the set in obsidian and bone, the bars met): [round6.md](round6.md).
