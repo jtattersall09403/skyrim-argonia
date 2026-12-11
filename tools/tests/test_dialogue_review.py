@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from tools.dialogue_review import steps, store
+from tools.dialogue_review import steps
 from tools.dialogue_review.__main__ import main
 
 
