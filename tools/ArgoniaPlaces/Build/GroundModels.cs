@@ -21,9 +21,13 @@ public static class GroundModels
         foreach (var it in JsonDocument.Parse(File.ReadAllText(table)).RootElement.GetProperty("items").EnumerateObject())
         {
             var (plugin, local) = (it.Name.Split(':')[0], it.Name.Split(':')[1]);
-            if (!ids.TryGetProperty($"copy:{local}:{plugin}", out var hex))
+            // the ids are kept per kind of record (`ids.base`, ...): the copy's key is looked up in each
+            var key = $"copy:{local}:{plugin}";
+            var hex = ids.EnumerateObject().Select(t => t.Value.TryGetProperty(key, out var h) ? h.GetString() : null)
+                         .FirstOrDefault(h => h != null);
+            if (hex == null)
                 throw new InvalidOperationException($"ground models: {it.Name} has no copy in the world file (world_formids.json)");
-            var fk = new FormKey(world.ModKey, Convert.ToUInt32(hex.GetString()!, 16));
+            var fk = new FormKey(world.ModKey, Convert.ToUInt32(hex, 16));
             var src = world.Armors.TryGetValue(fk)
                 ?? throw new InvalidOperationException($"ground models: the world file holds no armour {fk} for {it.Name}");
             var model = it.Value.GetProperty("model").GetString()!;
