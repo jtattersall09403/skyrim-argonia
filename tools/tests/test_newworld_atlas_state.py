@@ -111,3 +111,28 @@ def test_only_what_a_place_map_reads_moves_the_atlas(tmp_path: Path):
         git("add", "."), git("commit", "-qm", f)
         assert a.committed_maps(tmp_path) != before
         before = a.committed_maps(tmp_path)
+
+
+def test_the_worlds_rasters_and_worldspaces_make_the_atlas_behind(tmp_path: Path):
+    """2026-12-11: the terrain and water rasters and the worldspaces plan were outside the hash, so the page could stay
+    behind its world unseen."""
+    before = a.sources_hash(tmp_path)
+    for rel in ("out/newworld/raster/water.png", "out/newworld/plugin/worldspaces.json", "out/newworld/terrain/build.json"):
+        p = tmp_path / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(b"new " + rel.encode())
+        assert a.sources_hash(tmp_path) != before
+        before = a.sources_hash(tmp_path)
+
+
+def test_mark_refuses_a_build_older_than_its_sources(tmp_path: Path, monkeypatch):
+    """2026-12-11: mark-published could mark a stale build current: it checked only that the served files equal out/."""
+    assert "no record" in (a.build_stale(tmp_path) or "")
+    a.record_build(tmp_path)
+    assert a.build_stale(tmp_path) is None
+    p = tmp_path / "out/newworld/raster/foreign.png"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(b"moved")
+    assert "build it again" in (a.build_stale(tmp_path) or "")
+    monkeypatch.setattr(a, "build_stale", lambda root=a.ROOT: "the page in out/newworld/map was built from sources at x")
+    assert a.main(["mark-published", "--served", str(tmp_path / "none.json")]) == 1

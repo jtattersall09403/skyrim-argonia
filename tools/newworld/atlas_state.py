@@ -31,11 +31,18 @@ BUILD = Path("out/newworld/map")   # the built page and its files, as tools/neww
 MAP_CODE = ("tools/places/placemap.py", "tools/places/studio/web/js/placemap.js", "tools/places/studio/web/css/placemap.css",
             "tools/newworld/stills.py", "tools/ingame/walkfilm.py")
 PLACES = "newworld/places"   # each place's committed files: what its map on the page is drawn from
+# the generated layers the page reads from out/ (map_page.py): the terrain build (its heightmap is refused when it is not
+# the build's own, so the build's record stands for it), the water rasters and shapes, the scope and the worldspaces
+WORLD_INPUTS = ("out/newworld/terrain/build.json", "out/newworld/raster/water.png", "out/newworld/raster/foreign.png",
+                "out/newworld/water_classified.json", "out/newworld/water_classified.png", "out/newworld/water_arrows.json",
+                "out/newworld/scope_cells.json", "out/newworld/margin_cells.json", "out/newworld/plugin/worldspaces.json",
+                "newworld/sources/worldspaces.json")
+BUILT = Path("out/newworld/map.build.json")   # the sources' hash the page in out/ was built from (map_page.py writes it)
 
 
 def sources_hash(root: Path = ROOT, skip=()) -> str:
     h = hashlib.sha256()
-    for rel in [*(DB / f"{t}.jsonl" for t in TABLES), TEMPLATE, NETWORK]:
+    for rel in [*(DB / f"{t}.jsonl" for t in TABLES), TEMPLATE, NETWORK, *(Path(x) for x in WORLD_INPUTS)]:
         p = root / rel
         h.update(str(rel).encode() + b"\0" + (p.read_bytes() if p.exists() else b"") + b"\0")
     h.update(committed_maps(root, skip).encode())
@@ -134,6 +141,27 @@ def check(root: Path = ROOT, path: Path = RECORD) -> str | None:
             "python3 -m tools.newworld.atlas_state mark-published --served <that file>")
 
 
+def record_build(root: Path = ROOT) -> str:
+    """Written by map_page.py when it builds: the sources' hash the page in out/ is built from."""
+    h = sources_hash(root)
+    (root / BUILT).parent.mkdir(parents=True, exist_ok=True)
+    (root / BUILT).write_text(json.dumps({"sources_hash": h, "built": datetime.now(timezone.utc).strftime(
+        "%Y-%m-%d %H:%M UTC")}) + "\n")
+    return h
+
+
+def build_stale(root: Path = ROOT) -> str | None:
+    """Why the page in out/ is older than its sources, or None: a build is marked published only while every source
+    is as it was when it was built (2026-12-11: the page stayed four days behind its world unseen)."""
+    try:
+        built = json.loads((root / BUILT).read_text())["sources_hash"]
+    except (OSError, ValueError, KeyError):
+        return f"no record of what the page in {BUILD} was built from ({BUILT}): build it again"
+    now = sources_hash(root)
+    return None if built == now else (f"the page in {BUILD} was built from sources at {built}; they are at {now} now: "
+                                      "build it again (~/.argonia/venv/bin/python -m tools.newworld.map_page) and publish that")
+
+
 def build_files(root: Path = ROOT) -> dict:
     """{served path: sha256} of every file of the built page."""
     d = root / BUILD
@@ -165,6 +193,10 @@ def main(argv: list[str]) -> int:
         if len(argv) != 3 or argv[1] != "--served":
             print("mark-published needs --served FILE: the artifact's list_files answer, saved as JSON")
             return 2
+        stale = build_stale()
+        if stale:
+            print(f"not marked: {stale}")
+            return 1
         bad = served_faults(json.loads(Path(argv[2]).read_text()), build_files())
         if bad:
             print(f"not marked: the artifact does not serve the build ({len(bad)} files)")

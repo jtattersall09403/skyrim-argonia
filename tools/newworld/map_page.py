@@ -575,6 +575,7 @@ def main() -> None:
     d["designs"] = place_designs()
     html = html.replace("/*__DATA__*/null", json.dumps(d, separators=(",", ":")))
     (OUT / "index.html").write_text(html)
+    atlas_state.record_build()   # what this build was made from: mark-published refuses it once its sources move
     files = sorted(p.relative_to(OUT).as_posix() for p in OUT.rglob("*") if p.is_file() and p.name != "index.html")
     rel = f"terrain build {d['relief']['id']}" if d["relief"] else kind
     print(f"{OUT / 'index.html'}: {len(html) / 1e6:.1f} MB; terrain layer from {rel}; {len(files)} supporting files")
