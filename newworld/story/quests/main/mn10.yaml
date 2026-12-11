@@ -729,7 +729,7 @@ stages:
 - id: 95
   place: helstrom
   journal: text.journal.mn10.95
-  journalText: "Since Nesh-Deeka's death, no one in the Toh-Reel-Ka knows who I am. I have nowhere left to search for the Eye."
+  journalText: "Nesh-Deeka is dead. Since then no one in the Toh-Reel-Ka knows who I am. I have nowhere left to search for the Eye."
   ending: failed
   endingId: e-thread
   information:

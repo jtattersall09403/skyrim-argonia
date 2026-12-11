@@ -505,7 +505,7 @@ stages:
 - id: 95
   place: helstrom
   journal: text.journal.mn09.95
-  journalText: "I have lost Nesh-Deeka. The rest of the Toh-Reel-Ka would not know me, so the Eye is beyond my reach now."
+  journalText: "Nesh-Deeka is dead. The rest of the Toh-Reel-Ka would not know me, so the Eye is beyond my reach now."
   ending: failed
   endingId: e-thread
   information:
