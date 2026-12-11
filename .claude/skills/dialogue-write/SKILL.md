@@ -194,10 +194,12 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   tells of comes from that person's day in the brief (their routine, work spot and services), never written free. A
   person who walks a round is never placed at one spot alone: the line says when they stand where, and that they
   walk the round between which places ("Until noon I stand by the hut by the north road; after that I walk the levy's
-  round, out past the fish-drying ground"). A trader's or trainer's hours are their work's, the blocks of their day
-  that run on from each other said as one ("from eight in the morning until eight at night"), and a break is said
-  only where their day has one. `talk_check` fails a patroller placed at a spot with no word of when or of the round,
-  and a giver's Services hours that begin or end where no work of their day does.
+  round, out past the fish-drying ground"). A trader's or trainer's hours are the hours they serve where they serve:
+  the work blocks in that room said as one ("from eight in the morning until eight at night"), never work after it
+  elsewhere (a smith who works his yard forge from eight to nine after the shop still sells until eight), and a break
+  is said only where their day has one. `talk_check` fails a patroller placed at a spot with no word of when or of
+  the round, and a giver's Services hours that begin or end where no work stop of their day does;
+  `python -m tools.places.services_match <place>` fails a trader's hours that are not their vendor faction's.
 - **Every skill or gold check has its own refusal** (quest-write rule 9) in the speaker's voice, which says what would change it (B09): the skill, the thing to bring or the price, in kind (a better tongue, a surer hand, coin, the thing itself in hand) and without a number. No failing check stands
   alone on the honest way through: the low-skill player gets a lesser outcome that still moves on.
 - **A talked route is an argument that settles the matter itself**: the player has nothing to promise or do afterwards.

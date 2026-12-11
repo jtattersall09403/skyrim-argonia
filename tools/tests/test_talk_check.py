@@ -67,3 +67,26 @@ def test_in_a_hostile_place_everyone_fights_and_nobody_is_spoken_to(tmp_path):
     (pdir / "talk-seen.jsonl").write_text("{}\n")
     (pdir / "walk-faults.jsonl").write_text(json.dumps({"id": "F1", "state": "open", "what": "walk up and talk: each answers"}) + "\n")
     assert check_place_store("camp", tmp_path) == 4
+
+
+def _smith_day(tmp_path, said):
+    import json
+    from tools.argonia_world.talk_check import whereabouts_faults
+    (tmp_path / "newworld/places/q").mkdir(parents=True)
+    smith = {"id": "q.S", "services": [{"seq": 0, "kind": "trader-blacksmith"}],
+             "routine": [{"start": 8, "hours": 12, "kind": "work", "at": {"space": "Smithy"}},
+                         {"start": 20, "hours": 1, "kind": "work", "at": {"space": "exterior"}}]}
+    (tmp_path / "newworld/places/q/people.jsonl").write_text(json.dumps(smith) + "\n")
+    store = tmp_path / "newworld/story/talk/q"
+    store.mkdir(parents=True)
+    (store / "q.S.tsv").write_text(f"talk.services\tI sell at the smithy from {said}.\n")
+    return whereabouts_faults("q", store, {"q.S": {"name": "Meshu-Ka"}}, tmp_path)
+
+
+def test_a_seller_may_say_the_shops_hours_inside_a_longer_work_day(tmp_path):
+    # the shop sells 8 to 20 and the yard forge works on to 21: "until eight" is the vendor faction's hours
+    assert _smith_day(tmp_path, "eight in the morning until eight at night") == []
+
+
+def test_a_seller_saying_hours_no_stop_ends_at_fails(tmp_path):
+    assert _smith_day(tmp_path, "eight in the morning until six at night")

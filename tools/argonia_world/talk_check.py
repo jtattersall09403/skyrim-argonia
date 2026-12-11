@@ -594,6 +594,10 @@ def whereabouts_faults(place_id: str, store: Path, people: dict, root: Path) -> 
                 else:
                     spans.append([a0, a1])
             work = [(a % 12, b % 12) for a, b in spans]
+            # a stop's own end ends a span too: a smith sells in the shop 8 to 20 and works the yard forge after,
+            # and says he sells until eight (the vendor faction's hours, tools/places/services_match.py)
+            ends = {b % 12 for _, b in work} | {(s.get("start", 0) + s.get("hours", 0)) % 12
+                                                for s in day if s.get("kind") == "work"}
             for c in files.get(pid, []):
                 if len(c) < 2 or c[0] != "talk.services":
                     continue
@@ -601,7 +605,7 @@ def whereabouts_faults(place_id: str, store: Path, people: dict, root: Path) -> 
                     if a.lower() in HOURS and b.lower() in HOURS:
                         span = (HOURS[a.lower()] % 12, HOURS[b.lower()] % 12)
                         # the whole day may be said at once (a break left out): its start begins a span, its end ends one
-                        if work and not (any(w[0] == span[0] for w in work) and any(w[1] == span[1] for w in work)):
+                        if work and not (any(w[0] == span[0] for w in work) and span[1] in ends):
                             out.append(f"{pid} talk.services: says {a} until {b}, which is no work block of their day {work}")
     return out
 
