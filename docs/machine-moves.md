@@ -67,11 +67,14 @@ grain of files, not rows.
 `tooling/disk.sh tidy` is the one tidy of the disk, the lane worktrees and the bucket (the rules are
 `tooling/tidy.py`). It deletes and never archives, is safe to interrupt and to run twice, and removes a thing only
 when a named rule proves nothing needs it. `tidy --dry-run` prints exactly what would go and why, and what is kept
-and by which reference. Nobody has to ask for it; it runs:
+and by which reference. It never holds anyone: above the disk floor it returns at once (only week-old Claude
+transcripts go; `TIDY_FULL=1` runs it all), one runs at a time (a second says "already running" and returns), a pass
+stops at its 90 s budget before its next decision and the next tidy carries on (verdicts on lane files are kept in
+`~/.argonia/state/tidy-verdicts.json`), and `--quiet` prints one line. Nobody has to ask for it; it runs:
 
 | When | Where it is wired | What runs |
 |---|---|---|
-| Every session start | the SessionStart hook in `.claude/settings.json` | all of it, quietly; the bucket once a day |
+| Every session start | the SessionStart hook in `.claude/settings.json` | all of it under the floor, quietly; the bucket once a day |
 | A deliberate stop | `tooling/agent_stop.sh`, before the marker | all of it |
 | A lane lands | `tooling/land.sh <worktree>` (every lane, a place lane too) | that lane's worktree and branch |
 | Free disk under a tenth of the disk (DISK_FLOOR_GB) | `tooling/job_guard.sh run`, before the job starts | worktrees and disk, never the bucket |

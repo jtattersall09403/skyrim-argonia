@@ -30,6 +30,7 @@ def repo(tmp_path, monkeypatch):
     for k, v in ENV.items():
         monkeypatch.setenv(k, v)
     monkeypatch.setattr(tidy, "JOBS", tmp_path / "jobs")
+    monkeypatch.setattr(tidy, "STATE", tmp_path / "state")
     (tmp_path / "jobs").mkdir()
     origin, main = tmp_path / "o.git", tmp_path / "main"
     g(tmp_path, "init", "-q", "--bare", "-b", "main", str(origin))
@@ -679,3 +680,63 @@ def test_a_sessions_pieces_go_once_raw_holds_them_and_its_raw_once_cut_and_read(
     write(tmp_path / s / "inspected.done", "t")
     got = [p for p, _ in tidy.raw_walk_films(tmp_path)]
     assert set(got) == {tmp_path / s / "seg", tmp_path / s / "raw.mkv", tmp_path / (s + "b") / "seg"}
+
+
+# ------------------------------------------------------------------ one at a time, at once above the floor, a budget
+
+@pytest.fixture
+def bare(tmp_path, monkeypatch):
+    monkeypatch.setattr(tidy, "STATE", tmp_path / "state")
+    monkeypatch.setattr(tidy, "HOME", tmp_path / "home")
+    monkeypatch.delenv("TIDY_FULL", raising=False)
+    return tmp_path
+
+
+def test_above_the_floor_returns_at_once_without_walking(bare, monkeypatch, capsys):
+    monkeypatch.setattr(tidy, "FLOOR_GB", 0)
+    walked = []
+    for f in ("tidy_disk", "tidy_worktrees", "tidy_bucket", "idle_hours", "unlanded_commit"):
+        monkeypatch.setattr(tidy, f, lambda *a, f=f, **k: walked.append(f))
+    t = time.monotonic()
+    assert tidy.tidy(False, True, True, False, bare) == 0
+    assert time.monotonic() - t < 1 and walked == []
+    out = capsys.readouterr().out.strip().splitlines()
+    assert len(out) == 1 and "above the floor" in out[0]
+
+
+def test_a_second_tidy_says_already_running_and_returns(bare, capsys):
+    import fcntl
+    (bare / "state").mkdir()
+    held = open(bare / "state/tidy.lock", "a+")
+    fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    held.write("pid 1 since 00:00:00")
+    held.flush()
+    t = time.monotonic()
+    assert tidy.tidy(True, True, True, False, bare) == 0
+    assert time.monotonic() - t < 1
+    assert "already running (pid 1" in capsys.readouterr().out
+
+
+def test_the_budget_stops_a_pass_that_never_ends(bare, monkeypatch, capsys):
+    monkeypatch.setattr(tidy, "FLOOR_GB", 1e9)   # under the floor: the whole pass runs
+
+    def endless(*a, **k):
+        while True:
+            tidy.tick()
+
+    monkeypatch.setattr(tidy, "git", lambda *a, **k: subprocess.CompletedProcess(a, 0, "", ""))
+    monkeypatch.setattr(tidy, "tidy_disk", endless)
+    t = time.monotonic()
+    assert tidy.tidy(False, True, True, False, bare, budget=0.5) == 0
+    assert time.monotonic() - t < 2
+    out = capsys.readouterr().out.strip().splitlines()
+    assert len(out) == 1 and "budget" in out[0]
+    assert tidy._deadline == float("inf")
+
+
+def test_a_git_call_past_the_budget_is_cut(monkeypatch, tmp_path):
+    monkeypatch.setattr(tidy, "_deadline", time.monotonic() + 0.5)
+    t = time.monotonic()
+    with pytest.raises(tidy.OverBudget):
+        tidy.git(tmp_path, "-c", "alias.wait=!sleep 5", "wait")
+    assert time.monotonic() - t < 2

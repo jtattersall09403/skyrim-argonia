@@ -50,8 +50,34 @@ GENERATED = ("plugin/Argonia", "docs/research/skyrim/argonia-esp-records.md", "n
 os.environ.setdefault("GIT_OPTIONAL_LOCKS", "0")  # reading a worktree must not rewrite its index
 
 
+# The time budget. A tidy is called where something waits on it (session start, a walk's session, agent_stop.sh, a
+# job under the floor), so it never runs past BUDGET_S: every walk of a tree and every per-file check of a lane ticks,
+# and past the budget the pass stops before its next decision (nothing half-decided is deleted) and says so in its
+# line; the next tidy carries on. Measured 2026-12-11 on the build VM: a whole pass took 169 s cold and 70 s with the
+# kept verdicts (below), so 90 s finishes a warm pass with a fifth to spare and a cold one in two calls. Before the
+# budget, a regex over 0.9 GB of state (unnamed_stills) and the per-file unlanded checks (0.76 s a file, 124 s for
+# one abandoned branch) spun one tidy over 4 hours and held walk 5 for 24 minutes with 29 GB free.
+BUDGET_S = float(os.environ.get("TIDY_BUDGET_S", "90"))
+_deadline = float("inf")
+
+
+class OverBudget(Exception):
+    pass
+
+
+def tick() -> None:
+    if time.monotonic() > _deadline:
+        raise OverBudget
+
+
 def git(cwd, *args, check=True, env=None, text=True, input=None):
-    r = subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=text, env=env, input=input)
+    tick()
+    left = _deadline - time.monotonic()
+    try:
+        r = subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, text=text, env=env, input=input,
+                           timeout=left if left < 1e9 else None)
+    except subprocess.TimeoutExpired:
+        raise OverBudget from None
     if check and r.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)}: {r.stderr.strip() if text else r.stderr!r}")
     return r
@@ -167,15 +193,45 @@ def unlanded_commit(main: Path, snap: str, ref: str = REF, wt: Path | None = Non
         dirty = git(wt, "status", "--porcelain", "-z", "--no-renames", "-uall", "--", g).stdout if wt else ""
         mtimes = [(wt / e[3:]).lstat().st_mtime for e in dirty.split("\0") if e and (wt / e[3:]).exists()]
         stale[g] = bool(t_main) and int(t_main) > max([float(t_lane or 0), *mtimes])
-    out = []
-    with tempfile.TemporaryDirectory() as tmp:
-        for f in files:
-            if stale.get(_generated(f)):
-                continue
-            why = _file_unlanded(main, ref, base, snap, f, tmp)
-            if why:
-                out.append((f, why))
+    out, sha = [], git(main, "rev-parse", snap).stdout.strip()
+    cache = _verdicts()
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            for f in files:
+                tick()
+                if stale.get(_generated(f)):
+                    continue
+                key, now, on_main = f"{sha}:{f}", time.time(), _blob(main, ref, f) or ""
+                hit = cache.get(key)
+                if hit and (not hit[0] or (now - hit[1] < VERDICT_H * 3600 and hit[2:] == [on_main])):
+                    why = hit[0]
+                else:
+                    why = _file_unlanded(main, ref, base, snap, f, tmp)
+                    cache[key] = [why or "", now, on_main]
+                if why:
+                    out.append((f, why))
+    finally:
+        _verdicts(cache)
     return out
+
+
+# One file's verdict at one lane commit, kept between tidies so a long check is paid once, across budgets: "on main"
+# stays true (main's history only grows); "not on main" is asked again once main's copy of the file changes, or after
+# VERDICT_H hours.
+VERDICT_H = float(os.environ.get("TIDY_VERDICT_H", "24"))
+
+
+def _verdicts(save: dict | None = None) -> dict:
+    p = STATE / "tidy-verdicts.json"
+    if save is None:
+        try:
+            return json.loads(p.read_text())
+        except (OSError, ValueError):
+            return {}
+    week = time.time() - 7 * DAY
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({k: v for k, v in save.items() if v[1] > week}))
+    return save
 
 
 def _file_unlanded(main, ref, base, snap, f, tmp):
@@ -303,6 +359,7 @@ def idle_hours(wt: Path) -> float:
     except OSError:
         pass
     for root, dirs, files in os.walk(wt):
+        tick()
         dirs[:] = [d for d in dirs if d not in (".git", "__pycache__", ".pytest_cache", ".ruff_cache")]
         for n in (*files, *dirs):
             try:
@@ -343,6 +400,7 @@ def tidy_worktrees(main: Path, dry: bool, quiet: bool, log, ref: str = REF) -> l
             said.append(s)
 
     for w in worktrees(main):
+        tick()
         wt = w["path"]
         if wt.name == "ready" and wt.parent.name == "wt":   # the shared test's own tree (tooling/ready_build.sh)
             continue
@@ -387,6 +445,7 @@ def tidy_worktrees(main: Path, dry: bool, quiet: bool, log, ref: str = REF) -> l
     held = {w["branch"] for w in worktrees(main)}
     refs = git(main, "for-each-ref", "--format=%(refname:short) %(committerdate:unix)", "refs/heads/").stdout.split("\n")
     for br, t in (ln.split() for ln in refs if ln.strip()):
+        tick()
         idle = (time.time() - int(t)) / 3600
         if not br.startswith(LANE_BRANCH) or br in held or idle < IDLE_H:
             continue
@@ -413,7 +472,9 @@ def _size(p: Path) -> int:
         return p.lstat().st_size
     n = 0
     for root, _, files in os.walk(p):
+        tick()
         for f in files:
+            tick()
             try:
                 n += os.lstat(os.path.join(root, f)).st_size
             except OSError:
@@ -428,6 +489,7 @@ def _newest(p: Path) -> float:
         return time.time()
     if p.is_dir() and not p.is_symlink():
         for root, dirs, files in os.walk(p):
+            tick()
             for n in (*files, *dirs):
                 try:
                     t = max(t, os.lstat(os.path.join(root, n)).st_mtime)
@@ -585,6 +647,7 @@ def old_transcripts(now: float, days: float = TRANSCRIPT_DAYS, projects: Path = 
     procs = session_procs() if procs is None else procs
     out, live = [], {}
     for f in projects.rglob("*.jsonl") if projects.is_dir() else ():
+        tick()
         try:
             if f.is_symlink() or now - f.stat().st_mtime < days * 86400:
                 continue
@@ -603,6 +666,7 @@ def empty_dirs(root: Path) -> list[Path]:
     """Folders under root left empty, deepest first (root itself stays)."""
     out = []
     for d, dirs, files in os.walk(root, topdown=False):
+        tick()
         p = Path(d)
         if p != root and not files and all(q in out for q in (p / x for x in dirs)):
             out.append(p)
@@ -729,20 +793,40 @@ def raw_walk_films(films: Path = None) -> list[tuple[Path, str]]:
     return out
 
 
+_NAME_BYTES = frozenset(b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.@+-")
+
+
+def still_names(b: bytes) -> set[str]:
+    """Every still's file name a text holds, in one linear pass: each ".png", ".jpg", ".jpeg" or ".webp" is found and
+    the name read back from it. A regex of the name's characters before the extension retried at every byte of a run
+    and spun the tidy for hours on 0.9 GB of state (1 to 4 s a 2 MB file, measured 2026-12-11)."""
+    low, out = b.lower(), set()
+    for ext in (b".png", b".jpg", b".jpeg", b".webp"):
+        i = low.find(ext)
+        while i >= 0:
+            j = i
+            while j > 0 and b[j - 1] in _NAME_BYTES:
+                j -= 1
+            if j < i:
+                out.add(b[j:i + len(ext)].decode())
+            i = low.find(ext, i + len(ext))
+    return out
+
+
 def unnamed_stills(main: Path, now: float, days: float = JOB_DAYS, base: Path = None) -> list[tuple[Path, str]]:
     """In-game check stills (walk films aside) older than `days` whose file name no ledger, record or page names:
     the places' walk-faults rows, docs, the Atlas and dashboard pages and every record under ~/.argonia/state."""
-    import re
     base = base or HOME / ".argonia/state/ingame-check"
     if not base.is_dir():
         return []
-    named, pat = set(), re.compile(rb"[\w.@+-]+\.(?:png|jpe?g|webp)", re.I)
+    named = set()
     roots = [main / "newworld", main / "docs", *main.glob("out/places/atlas*"), *main.glob("out/places/dashboard*"),
              base.parent]
     for r in roots:
         for f in ([r] if r.is_file() else r.rglob("*")):
+            tick()
             if f.is_file() and f.suffix in (".jsonl", ".json", ".md", ".html", ".txt", ".yaml") and f.stat().st_size < 50 * 2**20:
-                named.update(m.decode() for m in pat.findall(f.read_bytes()))
+                named.update(still_names(f.read_bytes()))
     return [(f, "an in-game check still no ledger names") for f in base.rglob("*")
             if f.suffix.lower() in STILLS and "walkfilm" not in f.parts and f.is_file()
             and f.name not in named and now - f.stat().st_mtime > days * DAY]
@@ -878,6 +962,7 @@ def tidy_disk(main: Path, dry: bool, log) -> int:
         log(f"{verb} {len(items)} {what} ({n / 2**20:.0f} MB; {items[0][1]})")
         if not dry:
             for p, _ in items:
+                tick()
                 _rm(p)
     gone = [] if dry else empty_dirs(HOME / ".claude/projects") if (HOME / ".claude/projects").is_dir() else []
     for d in gone:
@@ -1076,30 +1161,68 @@ def main(argv=None) -> int:
             print(f"{wt.name}: everything in it is on main")
         return 0
 
+    return tidy(a.dry_run, a.quiet, a.disk_only, a.bucket, root)
+
+
+def tidy(dry: bool, quiet: bool, disk_only: bool, bucket: bool, root: Path, budget: float = None) -> int:
+    """One tidy pass: one at a time (a second call says so and returns), at once when the disk is above its floor and
+    nothing asked for more, and never past the budget. Under --quiet it prints one line."""
+    global _deadline
+    t0 = time.monotonic()
     STATE.mkdir(parents=True, exist_ok=True)
     import fcntl
-    lock = open(STATE / "tidy.lock", "w")
+    lock = open(STATE / "tidy.lock", "a+")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
-        return 0  # another tidy is running: it does the work
-    out = (lambda s: print(f"tidy: {s}", flush=True))
+        lock.seek(0)
+        print(f"tidy: already running ({lock.read().strip() or 'another tidy'}); this call returns", flush=True)
+        return 0
+    lock.seek(0)
+    lock.truncate()
+    lock.write(f"pid {os.getpid()} since {time.strftime('%H:%M:%S')}")
+    lock.flush()
     before = free_gb()
-    git(root, "fetch", "-q", "origin", check=False)
-    tidy_worktrees(root, a.dry_run, a.quiet, out)
-    tidy_disk(root, a.dry_run, out)
-    stamp = STATE / "tidy-bucket.stamp"
-    due = not stamp.exists() or time.time() - stamp.stat().st_mtime > BUCKET_EVERY_H * 3600
-    if not a.disk_only and (a.bucket or a.dry_run or due):
-        try:
-            tidy_bucket(root, a.dry_run, a.quiet, out)
-            if not a.dry_run:
-                stamp.write_text(time.strftime("%FT%TZ", time.gmtime()))
-        except (RuntimeError, subprocess.SubprocessError, OSError) as e:
-            out(f"bucket pass skipped ({e}); it runs again next time")
+    full = dry or bucket or not disk_only and os.environ.get("TIDY_FULL") == "1"
+    if before >= FLOOR_GB and not full:
+        # above the floor nothing needs room: only the week-old Claude transcripts go, as always (cheap, one glob)
+        n = 0
+        for what, items in (("Claude transcripts", old_transcripts(time.time())),
+                            ("subagent transcripts", old_subagent_transcripts(time.time()))):
+            for p, _ in items:
+                n += _size(p)
+                _rm(p)
+        print(f"tidy: {before:.1f} GB free, above the floor of {FLOOR_GB:g} GB; "
+              f"{n / 2**20:.0f} MB of week-old transcripts deleted ({time.monotonic() - t0:.1f} s)", flush=True)
+        return 0
+    _deadline = t0 + (BUDGET_S if budget is None else budget)
+    said: list[str] = []
+    out = (lambda s: said.append(s)) if quiet else (lambda s: print(f"tidy: {s}", flush=True))
+    stopped = ""
+    try:
+        git(root, "fetch", "-q", "origin", check=False)
+        tidy_disk(root, dry, out)      # first: it is what frees room
+        tidy_worktrees(root, dry, quiet, out)
+        stamp = STATE / "tidy-bucket.stamp"
+        due = not stamp.exists() or time.time() - stamp.stat().st_mtime > BUCKET_EVERY_H * 3600
+        if not disk_only and (bucket or dry or due):
+            try:
+                tidy_bucket(root, dry, quiet, out)
+                if not dry:
+                    stamp.write_text(time.strftime("%FT%TZ", time.gmtime()))
+            except (RuntimeError, subprocess.SubprocessError, OSError) as e:
+                out(f"bucket pass skipped ({e}); it runs again next time")
+    except OverBudget:
+        stopped = f"stopped at its {_deadline - t0:.0f} s budget, the next tidy carries on; "
+    finally:
+        _deadline = float("inf")
     after = free_gb()
-    if not a.quiet or after - before > 0.5:
-        out(f"disk: {after:.1f} GB free" + (f" ({after - before:.1f} GB freed)" if after - before > 0.05 else ""))
+    line = (f"{after:.1f} GB free" + (f" ({after - before:.1f} GB freed)" if after - before > 0.05 else "")
+            + f", {time.monotonic() - t0:.0f} s; " + stopped)
+    if quiet:
+        loud = [s for s in said if "ABANDONED" in s]
+        line += (f"{len(loud)} kept with work not on main (tooling/disk.sh tidy --dry-run lists them)" if loud else "")
+    print(f"tidy: {line.rstrip('; ')}", flush=True)
     return 0
 
 
