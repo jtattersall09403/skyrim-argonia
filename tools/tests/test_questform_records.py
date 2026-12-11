@@ -152,3 +152,24 @@ def test_an_objective_stays_open_on_a_step_below_its_completion():
     # a record whose stated stage is not a next stage of its own keeps the rule: leaving the stage completes it
     assert c.closes_at({"completeWhen": {"questStage": ["quest.main.x", "≥", 90]}}, [26, 30]) == [26, 30]
     assert c.closes_at({}, [26]) == [26]
+
+
+def test_a_captive_given_freed_is_refused(world):
+    # tribal-camp F020: a freed captive walked out of her cage; she leaves behind a fade as her last line ends instead,
+    # and the compiler refuses `freed` with how to write it
+    import yaml
+    from pathlib import Path
+    rec = yaml.safe_load(Path("newworld/story/quests/main/mn04.yaml").read_text(encoding="utf-8"))
+    sesk = next(p for p in rec["placements"] if p.get("ref") == "npc.mn.sesk")
+    sesk["freed"] = {"stage": 30, "to": "npc.mn.sesk"}
+    real = qc.export
+    qc.export = lambda w, q: rec
+    try:
+        c = qc.Compiler(world, rec["id"], rec)
+        try:
+            c.compile()
+        except Exception:                # the refusal may stop the compile after the placement pass
+            pass
+    finally:
+        qc.export = real
+    assert any(term == "placement" and "freed is retired" in hint and "fadeToBlack" in hint for term, _, hint in c.refused)
