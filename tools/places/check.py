@@ -791,7 +791,8 @@ def overlap_lines(things: list[dict], sts: list[dict]) -> list[str]:
     place rows (tools/places/draft/overlap.thing), and both split off the same `draft.accepted_checks` rows."""
     from tools.places import outline_overlap as OO   # large things on their traced outlines, never their boxes
     return [f"{a['id']} stands inside {b['id']}" for a, b in overlap_pairs(things, states=sts)] \
-        + OO.lines(OO.pairs(things, lambda t: t.get("model"), sts))
+        + OO.lines(OO.pairs(things, lambda t: t.get("model"), sts)) \
+        + OO.branch_lines(OO.branches(things, lambda t: t.get("model"), sts))
 
 
 def rests(a: dict, b: dict) -> bool:

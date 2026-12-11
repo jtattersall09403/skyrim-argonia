@@ -137,6 +137,11 @@ metres ([place-system](../place-system/SKILL.md), The working method).
   a house the eye reads as buried). Raise it whole until its body and door read clear of the bank, with a yard
   before the door, or remove it where the design does not need it (`place-design`). The door check fails ground in a
   doorway and a door with no standing room before it (`place-doors`).
+- **A mound or hut meeting a rock along a straight seam** (the two meshes stop against each other in a hard vertical
+  line): look at the source first (`look --source <source id> at <x,y>`): where the maker's own pieces meet so, it
+  stands and is accepted with the still it was judged from; where our seating made it (a unit sunk or moved against
+  a world rock), sink or move the unit whole until the rock's face takes the cut, or set a rock piece the place
+  already uses over the seam, its foot in the ground. Judge it from the street at eye height; never stretch the mound.
 - **A house seated as its maker seats it**: read the maker's seat in the house's own units, never in game units: a
   height over the ground divided by the piece's scale, ours by ours and the maker's by the maker's (Black Marsh's
   mud dwellings stand at 1.4, ours at 0.83, so a raw height compares two houses of different sizes). Measure from one

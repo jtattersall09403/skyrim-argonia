@@ -1069,6 +1069,14 @@
      "SeekhatEldersHut"
     ],
     "why": "the record promises a guest's sleeping mat in the elders' hut (gives: free-bed x1, a mat in the elders' hut): the mat jal-veesa.LOOK112PLACE is that promise, a traveller's place beside the elders' own bed,, put back as promised in 7e94f9378"
+   },
+   {
+    "check": "overlap",
+    "ids": [
+     "jal-veesa.LOOK125PLACE",
+     "jal-veesa.YWKWJP1J49Y5YNNZ1KE7TSVQ69"
+    ],
+    "why": "the smoked salmon hangs on the smoker's rack under the house's eaves: the house's traced outline is its roof's, the fish is in the open air under it"
    }
   ],
   "sap": {

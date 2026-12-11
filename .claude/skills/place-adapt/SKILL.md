@@ -159,5 +159,10 @@ the approaches show, a handful a place, never clutter. A landmark inside a room 
 ## Every change is tested
 
 After each verdict ask what it could break: a joint that met (`units --joints`), a door that landed, a walk across
-it, a person's spot on it, a quest spot by it, the plants it now stands in (`draft clearance`), a road or walk it now
-stands in (`look probe --all`, `ways`). Look again from two sides. Commit the session (`look commit -m "<why>"`) group by group.
+it, a person's spot on it, a quest spot by it, a road or walk it now stands in (`look probe --all`, `ways`), and the
+plants round it. A plant is judged by its whole mesh, never its trunk: its boughs and fronds may pass through a
+tent's cloth or a hut's wall that its trunk stands clear of. The overlap check reads every tree and plant against
+every walled body (a tent, hut, house or longhouse) on both real meshes and names each whose points pass into the
+body between its floor and roof (`outline_overlap.branches`); `draft clearance` takes the world's plants off what we
+lay. Cure such a finding by moving the plant, or taking a carried plant out, or by moving the body, then look from the
+wall's side at bough height. Look again from two sides. Commit the session (`look commit -m "<why>"`) group by group.

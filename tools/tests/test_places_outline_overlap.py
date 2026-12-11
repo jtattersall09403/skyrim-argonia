@@ -22,3 +22,22 @@ def test_helstrom_boat_in_the_ship_is_found_on_its_outline():
     # moved clear by the ship's length, they share nothing
     far = [dict(r, pos=[r["pos"][0] + (3000 if r["id"] == BOAT else 0), *r["pos"][1:]]) for r in pair]
     assert OO.pairs(far, model) == []
+
+
+def test_a_trees_branch_through_a_tents_wall_is_found_on_the_real_meshes(monkeypatch):
+    """Karsh-Naal F024: a tree's bough through a scale tent's wall passed the overlap rule, which reads a tree by its
+    trunk's collision. The tree's mesh points inside the tent's traced outline, between its floor and top, are found."""
+    import numpy as np
+    from tools.places.look import outline
+    tent = {"id": "p.TENT", "kind": "building", "pos": [0.0, 0.0, 0.0], "rot": [0, 0, 0], "scale": 1.0, "model": "tent"}
+    tree = {"id": "p.TREE", "kind": "tree", "pos": [300.0, 0.0, 0.0], "rot": [0, 0, 0], "scale": 1.0, "model": "willow"}
+    ring = [(-200, -200), (200, -200), (200, 200), (-200, 200)]
+    monkeypatch.setattr(placemap, "footprint", lambda m: {"rings": [ring], "area": 160000.0, "z": [0.0, 250.0]} if m == "tent" else None)
+    bough = np.array([[[x, 0.0, 150.0], [x, 10.0, 150.0], [x, 0.0, 160.0]] for x in np.linspace(-280.0, 0.0, 10)])
+    monkeypatch.setattr(outline, "model_tris", lambda m, wood=False: bough if m == "willow" else None)
+    model = lambda r: r["model"]   # noqa: E731
+    found = OO.branches([tent, tree], model)
+    assert len(found) == 1 and found[0][0]["id"] == "p.TREE" and found[0][1]["id"] == "p.TENT"
+    high = np.array(bough) + [0.0, 0.0, 400.0]       # the bough over the tent's roof: no finding
+    monkeypatch.setattr(outline, "model_tris", lambda m, wood=False: high if m == "willow" else None)
+    assert OO.branches([tent, tree], model) == []

@@ -10,6 +10,7 @@ copied cluster or interior kept rigid) is not a finding, nor is a board set upri
 facing, against that wall or a facing beside it on the same plane (tools/places/facing). `check` adds these to its overlap findings."""
 from __future__ import annotations
 
+import re
 import sys
 
 import numpy as np
@@ -90,6 +91,56 @@ def pairs(rows: list[dict], model_of, states=None) -> list[tuple[dict, dict, flo
             if s >= SHARED:
                 out.append((ra, rb, s))
     return out
+
+
+# a body with walls or cloth, by its model's own name (never a platform, dock or the folder it lies in)
+WALLED = re.compile(r"(?:^|[\\/])[^\\/]*(?:tent|hut|house|shack|hall|cabin|longhouse)[a-z]?\d*\.nif$", re.I)
+BRANCH_IN = 12          # a tree's mesh vertices inside a building's outline, between its floor and roof: a branch through it
+BRANCH_SKIN = 30.0      # units kept off the building's floor and top (a root at its foot, a bough over its roof)
+
+
+def branches(rows: list[dict], model_of, states=None) -> list[tuple[dict, dict, int]]:
+    """Each tree or plant whose real mesh passes into a building's body: its vertices inside the building's traced
+    outline, between the building's floor and top (BRANCH_SKIN off each), at least BRANCH_IN of them; the overlap
+    rule's own test reads a tree by its trunk's collision, so a bough through a tent's cloth or a hut's wall passes it."""
+    from tools.places.check import _source_had
+    from tools.places import xform
+    from tools.places.look.outline import model_tris
+    blds = [b for b in posed([dict(r, kind="building") if WALLED.search(model_of(r) or "") else r for r in rows], model_of)
+            if WALLED.search(model_of(b["row"]) or "")]   # a tent of the clutter kind is a walled body too
+    out = []
+    for t in rows:
+        if t.get("kind") not in ("tree", "plant") or not t.get("pos") or t.get("removed"):
+            continue
+        m = model_of(t)
+        if not m or "hist" in m.lower():
+            continue   # a Hist's boughs over a place are its canopy, as the place was built round it
+        near = [b for b in blds if b["row"].get("space", "exterior") == t.get("space", "exterior")
+                and b["outline"].box[0] - 600 <= t["pos"][0] <= b["outline"].box[2] + 600
+                and b["outline"].box[1] - 600 <= t["pos"][1] <= b["outline"].box[3] + 600]
+        if not near:
+            continue
+        T = model_tris(m)
+        if T is None:
+            continue
+        M = np.asarray(xform.matrix(t["pos"], t.get("rot") or [0, 0, 0], float(t.get("scale") or 1.0)), float)
+        V = T.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
+        for b in near:
+            if b["row"].get("id") == t.get("id"):
+                continue
+            g, (z0, z1) = b["outline"], b["z"]
+            box = (V[:, 0] >= g.box[0]) & (V[:, 0] <= g.box[2]) & (V[:, 1] >= g.box[1]) & (V[:, 1] <= g.box[3]) \
+                & (V[:, 2] > z0 + BRANCH_SKIN) & (V[:, 2] < z1 - BRANCH_SKIN)
+            n = sum(1 for x, y in V[box][:, :2] if g.holds((x, y)))
+            if n >= BRANCH_IN and not _source_had({**t, "space": t.get("space", "exterior")},
+                                                  {**b["row"], "space": b["row"].get("space", "exterior")}, states):
+                out.append((t, b["row"], n))
+    return out
+
+
+def branch_lines(found) -> list[str]:
+    return [f"{t['id']}'s branches pass into {b['id']} ({n} of its mesh's points inside the building's body)"
+            for t, b, n in found]
 
 
 def lines(found) -> list[str]:
