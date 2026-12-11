@@ -65,7 +65,13 @@ Before any source is looked at, list everything the place is promised to be: `ne
    and bedroll `added`, a person away on set days by their `schedule`, a buyer or a line of talk by its person. A
    tie whose far end is not drafted yet is still built at this end; what this end cannot build until the far end
    exists is `accepted`, its reason saying which place it waits on. A design question in the tie's `open` is settled
-   in the plan and written back into the tie.
+   in the plan and written back into the tie. The travel network's routes are ties of their own, derived and never
+   written: the gather prints, as `route <mode> from <place>`, each route that comes here from a place whose stop lists
+   this one, owed here until this place's operator of that mode lists it back (or a row says why not), and after its
+   sentences the routes of this place's own stops still waiting on their far end (`accepted: waits on <place>`).
+   `python -m tools.places routes <place_id>` shows both; `routes --owed` lists every route of the network built at one
+   end only, and every disagreement between a `travels` tie, an operator's destinations and the network, which the
+   place's agent settles (docs/design/consistency.md).
 6. **Magic is promised like any give.** Read the place's rows in `newworld/sources/magic/magic.json`: a `sellers`
    or `trainers` row naming the place (or its culture, `culture:<id>`, or its kind, `kind:<id>`), a `communion` row
    naming it (its tree's scar, the deed's things and the minder are promises: `state` and `quest` rows), and its

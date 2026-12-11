@@ -272,7 +272,10 @@ Update.esm`; Belethor's and the Riverwood Trader are the plainest); the build ma
    - An innkeeper is JobInnkeeperFaction with the rented bed owned by the inn's vendor faction until rented.
    - An operator's destinations and fares are the travel network's (`docs/design/travel-network.md`): every route is
      a pair; a ride is offered once its far end's operator is drafted; each operator has a fare-short line of their
-     own in `newworld/sources/travel/fare_short.json`, written in their voice by dialogue-write.
+     own in `newworld/sources/travel/fare_short.json`, written in their voice by dialogue-write. The operator of a
+     place's stop lists back every place whose stop lists this one (the promise list's `route` rows, place-plan, Make
+     the promise list): drafting it is what builds each waiting route at both ends, the first end's build going stale
+     by itself and built again in the same update.
    - The shop's room is owned by the shop's household faction and not public; its way-in door holds the lock on its
      inner side (Adept, the shop's key, owned by the same faction) and its Lock List names its keepers. A market hall
      (traders of two or more households under one roof) is public and unlocked, owned by the hall's own faction with

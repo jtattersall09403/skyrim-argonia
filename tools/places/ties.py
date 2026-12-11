@@ -181,6 +181,12 @@ def show(place_id: str, path: Path | None = None) -> int:
         if t.get("open"):
             print(f"  open: {t['open']}")
     print(f"{len(rows)} ties touch {place_id}", file=sys.stderr)
+    from tools.places import routes   # the network's routes are ties of their own: what each end owes
+    got = routes.place_routes(place_id)
+    for r in got["owed"]:
+        print(f"route owed here: {r['why']}")
+    for r in got["waiting"]:
+        print(f"route {r['mode']} to {r['other']}: {r['why']}")
     return 0
 
 

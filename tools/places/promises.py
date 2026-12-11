@@ -172,6 +172,11 @@ def gather(place_id: str, db: Path = DB, quests: Path = QUESTS) -> list[dict]:
         far = next((r["name"] for r in jsonl(db / "place.jsonl") if r.get("id") == far), far)
         _cand(out, seen, f"tie {t.get('id')}", f"Owed across places with {far} (a planning note): {t.get('who')}: {t.get('tie')} "
               f"Owed here: {t.get(here + '_owed')}", always=True, by_ref=True)
+    from tools.places import routes
+    if _in_db(rec, db):   # owed by the network: a route that comes here from a stop that lists this place (routes.py)
+        for r in routes.place_routes(rec, db)["owed"]:
+            _cand(out, seen, f"route {r['mode']} from {r['other']}", r["why"].replace("route ", "A route ", 1) + ".",
+                  always=True, by_ref=True)
     from tools.newart import at_draft
     for r in at_draft.owed(rec, db) if _in_db(rec, db) else []:   # owed at the draft: music made when the place is drafted
         if r.get("promise"):
@@ -437,6 +442,9 @@ def main(argv: list[str]) -> int:
             print(json.dumps(c, ensure_ascii=False) if a.json else
                   f"{c['key']} [{c['kind']}] {c['where']}: {c['words']}")
         print(f"{len(cands)} sentences", file=sys.stderr)
+        from tools.places import routes, variant
+        for r in routes.place_routes(variant.record_id(a.place_id))["waiting"]:   # this place's own, owed elsewhere
+            print(f"route {r['mode']} to {r['other']}: {r['why']}")
         return 0
     if a.fill:
         cands = {c["key"]: c for c in gather(a.place_id)}
