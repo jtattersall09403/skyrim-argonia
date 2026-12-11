@@ -1040,3 +1040,4 @@
 {"t": "cmd", "place": "tribal-camp-m2-m68", "verb": "refresh", "sub": "", "kind": "other", "start": 1796853617.57, "end": 1796853932.13, "secs": 314.6, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1796851213", "args": "tribal-camp-m2-m68", "counts": {"refs": 1160, "dotnet_s": 56, "checks_green": 24, "checks": 24}}
 {"t": "pass", "at": 1796853977.65, "edge": "end", "what": "item 118.8: harmless animals at the arrival, as Jal-Veesa's", "pass": "p1796851213"}
 {"t": "pass", "at": 1796999876.72, "edge": "start", "what": "F031: shipped copies drawn with no texture", "id": "p1796999876", "tree": "/home/ubuntu/wt-f027", "branch": "kn-f027"}
+{"t": "pass", "at": 1797001286.01, "edge": "end", "what": "F031: shipped copies drawn with no texture", "pass": "p1796999876"}
