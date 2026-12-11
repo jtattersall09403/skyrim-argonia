@@ -285,7 +285,9 @@ build, the dump and the group's own rows and what they use, so a row mended in o
 others give their kept rows, `out/newworld/verify/groups.json`), and the dump of the world file is made again only
 when the file or the dumper changes. The compiled tools are known by the digest of the sources they were compiled
 from, which every build of them writes beside them (`sources.sha256`): a build of the same sources anywhere leaves the
-`tools` stage current.
+`tools` stage current. A result kept by the place build's row cache (`tools/places/draft/rowcache.py`) holds only
+what the step makes, never its timings or anything else that differs run to run: the shared test makes every kept
+result again and compares, and the cache refuses a result holding a `times` key.
 
 A tool that hashes its own file into its key (`place/place.py`) goes stale with any edit to that file, a comment
 included: its whole output is built again, and everything after it. Put what is not the rule itself in another file

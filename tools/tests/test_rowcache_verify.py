@@ -19,3 +19,12 @@ def test_a_kept_result_that_differs_from_a_fresh_one_is_a_red_and_is_dropped(tmp
     monkeypatch.setenv("ARGONIA_ROWCACHE_VERIFY", "1")
     rowcache.cached("x", lambda: 2, args=["a"], pickled=True)
     assert not reds.exists()                                                    # the same: no red
+
+
+def test_a_result_holding_its_timings_is_refused(tmp_path, monkeypatch):
+    """build-navmesh kept its nav.build timings (inputs_s 8.8 then 5.1): the shared test's fresh copy never matched."""
+    import pytest
+    monkeypatch.setenv("ARGONIA_DRAFT_ROWS", str(tmp_path / "rows"))
+    monkeypatch.delenv("ARGONIA_DRAFT_NOCACHE", raising=False)
+    with pytest.raises(ValueError, match="timings"):
+        rowcache.cached("n", lambda: ([], {"box": [0], "times": {"recast_s": 8.2}}), args=["a"], pickled=True)

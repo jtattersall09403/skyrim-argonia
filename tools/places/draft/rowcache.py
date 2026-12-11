@@ -100,6 +100,25 @@ def _load(d: Path) -> list[tuple[Path, dict]]:
     return out
 
 
+def _timed(x, path: str = "", depth: int = 0) -> str | None:
+    """The path of a timing (a "times" key) inside a result, or None."""
+    if depth > 6:
+        return None
+    if isinstance(x, dict):
+        for k, v in x.items():
+            if k == "times":
+                return f"{path}/{k}"
+            hit = _timed(v, f"{path}/{k}", depth + 1)
+            if hit:
+                return hit
+    elif isinstance(x, (list, tuple)):
+        for i, v in enumerate(x[:50]):
+            hit = _timed(v, f"{path}[{i}]", depth + 1)
+            if hit:
+                return hit
+    return None
+
+
 def cached(name: str, fn, args=None, pickled: bool = False):
     """`fn()`'s result, kept by the stamps of what it read (the module's words) and by `args`, the values it was
     given (hashed by their pickle): JSON, or any picklable value when `pickled`."""
@@ -127,6 +146,9 @@ def cached(name: str, fn, args=None, pickled: bool = False):
         after = {m.__file__ for m in list(sys.modules.values()) if getattr(m, "__file__", None)}
     finally:
         _rec.remove(reads)
+    if _timed(result):
+        raise ValueError(f"{name}: a kept result holds its timings ({_timed(result)}): they differ every run, so the "
+                         "shared test's fresh copy never matches; return them apart from the kept result")
     if kept_hit is not None:
         f, e = kept_hit
         was = base64.b64decode(e["result"]) if e.get("pickled") else json.dumps(e["result"], sort_keys=True).encode()

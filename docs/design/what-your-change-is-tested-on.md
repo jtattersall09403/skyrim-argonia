@@ -165,6 +165,9 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 - `check_my_place` (in its first second) and `make land` ask whether main changed a file the checks run
   (`tooling/gate_files.txt`) since the lane began: then they say "rebase first" and stop. A rebase over any other file
   no check reads keeps a check's kept result.
+- A step kept by the row cache returns only what it makes: a timing or anything else that changes run to run in its
+  result reads in the shared test as "a kept result differs from the one made afresh"; `rowcache.cached` refuses a
+  result holding a `times` key (`tools/tests/test_rowcache_verify.py`).
 
 - A change to `tools/ArgoniaPlugin/shutdown.json` or `plugin/Argonia` is judged only on an `Argonia.esp` built from it:
   `bash tools/ArgoniaPlugin/plugin.sh seed` in your tree before `check_my_quests.sh`; the quest checks otherwise read

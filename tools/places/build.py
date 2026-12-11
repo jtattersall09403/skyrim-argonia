@@ -2175,7 +2175,7 @@ def exterior_navmesh(touched: set, objects, patched: dict, polylines, out: Path,
     seam["one_way_unlinked"] = unlink_one_way(mine, kept)
     # a carried cell meets a generated one up to a climb and a detail error apart in height (carrynav.WELD_Z)
     seam["joined_edges"] = join_seams(mine, 48.0 if carry is not None else 32.0)
-    return mine, {"box": list(box), "times": res.get("times"), "seam": seam}
+    return mine, {"box": list(box), "seam": seam}   # never its timings: the result is kept and made again to compare
 
 
 def walk_cells(rows: list[dict]) -> set:
