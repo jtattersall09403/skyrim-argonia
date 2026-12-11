@@ -57,15 +57,15 @@ def faults(spaces: dict[str, list[dict]], bases: dict, traders: list[tuple[str, 
     return bad
 
 
-def place_faults(place_id: str, places=None) -> list[str]:
+def place_faults(place_id: str, places=None, bundles=None) -> list[str]:
     from tools.places.draft import check as DC
     from tools.places.draft import io
-    places = places or io.PLACES
+    places, bundles = places or io.PLACES, bundles or io.BUNDLES
     pdir = places / place_id
     place = json.loads((pdir / "place.json").read_text())
-    src = io.load(f"src.{place['source_id']}", io.BUNDLES)
+    src = io.load(f"src.{place['source_id']}", bundles)
     ext = [r for r in io.read_jsonl(pdir / "spaces" / "exterior" / "refs.jsonl") if not r.get("removed")]
-    spaces = DC._spaces_as_built(pdir, src, io.BUNDLES, ext)
+    spaces = DC._spaces_as_built(pdir, src, bundles, ext)
     sp = io.ROOT / "newworld" / "sources" / "stock" / "places" / f"{place_id}.json"
     lists = {t["person"]: {i["item"] for i in t.get("items", [])}
              for t in (json.loads(sp.read_text()).get("traders", []) if sp.exists() else [])}

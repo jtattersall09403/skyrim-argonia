@@ -514,10 +514,10 @@ def _check(place_id: str, bundles: Path, places: Path, gives: list | None, mode:
     bad += rest.place_faults(place_id, places)
     # 15f. what rested on a carried piece we moved moved with it (a stall's wares, a table's cups), by the meshes
     from tools.places import riders
-    bad += riders.place_faults(place_id, places)
+    bad += riders.place_faults(place_id, places, bundles=bundles)
     # 15g. a trader's goods on show are real items from the trader's own list (tools/places/displays.py)
     from tools.places import displays
-    bad += displays.place_faults(place_id, places)
+    bad += displays.place_faults(place_id, places, bundles=bundles)
     # 15h. no spot in a room reached by more lights than Skyrim's rooms let reach one (place-light, A room's light)
     from tools.places import interiors as rooms
     ltab = rooms.light_table()

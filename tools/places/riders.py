@@ -111,15 +111,15 @@ def left_behind(source: list[dict], over: dict[str, dict], pts, carry: list | No
     return bad
 
 
-def place_faults(place_id: str, places: Path | None = None, carry: bool = False) -> list[str]:
+def place_faults(place_id: str, places: Path | None = None, carry: bool = False, bundles: Path | None = None) -> list[str]:
     """The draft check's reading over every carried room of the place; `carry` writes each left rider's row moved
     by its carrier's shift (and reports what it moved)."""
     from tools.places.draft import doors as D
     from tools.places.draft import io
-    places = places or io.PLACES
+    places, bundles = places or io.PLACES, bundles or io.BUNDLES
     pdir = places / place_id
     place = json.loads((pdir / "place.json").read_text())
-    src = io.load(f"src.{place['source_id']}", io.BUNDLES)
+    src = io.load(f"src.{place['source_id']}", bundles)
     bad = []
     for sdir in sorted((pdir / "spaces").iterdir()) if (pdir / "spaces").exists() else []:
         sj, rj = sdir / "space.json", sdir / "refs.jsonl"
@@ -129,7 +129,7 @@ def place_faults(place_id: str, places: Path | None = None, carry: bool = False)
         over = {r["src"]: r for r in io.read_jsonl(rj) if r.get("src")}
         if not any(r.get("pos") for r in over.values()):
             continue
-        copied = io.copied_space(info.get("copy_of"), src, io.BUNDLES)
+        copied = io.copied_space(info.get("copy_of"), src, bundles)
         if copied is None:
             continue
         source = [r for r in copied.refs if r.get("pos")]
