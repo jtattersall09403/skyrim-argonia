@@ -1,14 +1,51 @@
 {"base":"ArgoniaNewWorld.esm:0023BC","pos":[-113843.8,166052.8,68.7],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:2457BC"}
 {"base":"ArgoniaNewWorld.esm:0023BD","pos":[-115323.5,166045.8,59.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2A9A45"}
+{"base":"ArgoniaNewWorld.esm:0023BD","pos":[-112831.6,167442.5,104.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6B565E"}
+{"base":"ArgoniaNewWorld.esm:0023BD","pos":[-112164.2,166144.8,112.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2F481B"}
+{"base":"ArgoniaNewWorld.esm:0023C7","pos":[-114518.6,168814.4,128.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2DE272"}
+{"base":"ArgoniaNewWorld.esm:0023C7","pos":[-114220.3,167534.3,95.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5236C6"}
 {"base":"ArgoniaNewWorld.esm:0023C7","pos":[-107152.6,166457.4,119.8],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:2F8682"}
+{"base":"ArgoniaNewWorld.esm:0023D5","pos":[-112083.9,164785.6,-38],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:24D385"}
+{"base":"ArgoniaNewWorld.esm:0023D6","pos":[-114247.1,167464,20.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:34EB8F"}
 {"base":"ArgoniaNewWorld.esm:0023E6","pos":[-113053.2,165119,10.8],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:40431B"}
+{"base":"ArgoniaNewWorld.esm:0023EA","pos":[-114493.7,168728.9,118.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:24D15D"}
 {"base":"ArgoniaNewWorld.esm:0023EE","pos":[-114781,167625.1,108.9],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:6B3094"}
+{"base":"ArgoniaNewWorld.esm:0023EE","pos":[-112487,166106.8,108.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:504260"}
+{"base":"ArgoniaNewWorld.esm:0023F0","pos":[-113460.4,169503.5,177.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2DFB32"}
+{"base":"ArgoniaNewWorld.esm:0023F0","pos":[-112049.9,166104.2,124.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:30DC61"}
+{"base":"ArgoniaNewWorld.esm:0023F2","pos":[-112928.7,167370.3,132.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:49BD0C"}
+{"base":"ArgoniaNewWorld.esm:0023F2","pos":[-112817.5,166645.6,100.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:38FCC3"}
+{"base":"ArgoniaNewWorld.esm:0023F6","pos":[-112896,166658.4,69.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3DE711"}
+{"base":"ArgoniaNewWorld.esm:0023F6","pos":[-112622.4,167311.3,110.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6CD6FC"}
 {"base":"ArgoniaNewWorld.esm:0023F7","pos":[-114725.7,167507.7,109.2],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:4254A5"}
+{"base":"ArgoniaNewWorld.esm:0023F7","pos":[-112420,166238.3,110.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2A054A"}
 {"base":"ArgoniaNewWorld.esm:0023FF","pos":[-114080.0,165911.0,38.5],"ref":"ArgoniaNewWorld.esm:548602","by":"agent","why":"a world raspberry bush on the shore square in front of the trap line from the arrival, hiding its stakes and panels (#118)"}
 {"base":"ArgoniaNewWorld.esm:0023FF","pos":[-113967.0,165857.0,33.0],"ref":"ArgoniaNewWorld.esm:41AF16","by":"agent","why":"the second world raspberry bush beside it at the trap line land end, behind the first from the arrival (#118)"}
+{"base":"ArgoniaNewWorld.esm:002400","pos":[-112244.9,167858.3,30.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4CA5E7"}
 {"base":"ArgoniaNewWorld.esm:002407","pos":[-115166.9,165909.8,7.8],"by":"draft","why":"street","ref":"ArgoniaNewWorld.esm:47A0D5"}
 {"base":"ArgoniaNewWorld.esm:002409","pos":[-114908.2,167579.9,118.1],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:5A414B"}
+{"base":"ArgoniaNewWorld.esm:002409","pos":[-112333.3,169058.8,138.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2ED138"}
 {"base":"ArgoniaNewWorld.esm:00240B","pos":[-114922.3,167334.2,173.5],"by":"draft","why":"doorway","ref":"ArgoniaNewWorld.esm:5876C1"}
 {"base":"ArgoniaNewWorld.esm:00240E","pos":[-115084.5,164694.6,12.0],"by":"owner","why":"his clearing of 25 November (a giant log, ArgoniaTreeMegaLog02, gone since the plants were placed again) carried to the fallen cypress log the world now lays 2.1 m from it; his second clearing 2.5 m away names the same log; his third (a cut cypress log at -114151,163652) has no log there any more"}
+{"base":"Black Marsh.esm:04901E","pos":[-114424.2,168795.2,151.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:48D837"}
+{"base":"Black Marsh.esm:11DC5A","pos":[-115124.4,168595.5,147.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:227557"}
+{"base":"Black Marsh.esm:11DC5A","pos":[-115024.2,168679.4,84.7],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:545066"}
+{"base":"Black Marsh.esm:11DC5A","pos":[-115018.3,168589.7,85.3],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:38152B"}
+{"base":"Black Marsh.esm:11DC5A","pos":[-114939.4,168710.8,81.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:6FD946"}
+{"base":"Black Marsh.esm:11DC5A","pos":[-114834.2,168631,116],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5E3E5A"}
 {"base":"Black Marsh.esm:11DC5A","pos":[-113114.7,165057.9,-66],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:2D92D9"}
 {"base":"Black Marsh.esm:11DC5A","pos":[-113043.8,165251.5,-65.8],"by":"draft","why":"building","ref":"ArgoniaNewWorld.esm:4CD826"}
+{"base":"Black Marsh.esm:11DC5A","pos":[-112968.2,169566.1,116.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:62CBE3"}
+{"base":"Black Marsh.esm:11DC5A","pos":[-112965.6,165229.4,-51.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:27E0D4"}
+{"base":"Black Marsh.esm:11DC5A","pos":[-112856.8,165085.8,-71.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4B3F34"}
+{"base":"Black Marsh.esm:11DC5A","pos":[-112671.9,165561.7,49.4],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:5BE046"}
+{"base":"Black Marsh.esm:11DC5A","pos":[-112653,165324.9,18.9],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3CB37F"}
+{"base":"Black Marsh.esm:11DC5A","pos":[-112645.4,166124.8,94.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4D0000"}
+{"base":"Black Marsh.esm:11DC5A","pos":[-112609.2,166055.6,123.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:53E8C2"}
+{"base":"Black Marsh.esm:11DC5A","pos":[-112607.4,165966.1,76.8],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:25E8FA"}
+{"base":"Black Marsh.esm:11DC5A","pos":[-112604.5,165602.3,102.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2FF823"}
+{"base":"Black Marsh.esm:11DC5A","pos":[-112523.5,165398.6,24.6],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:3C981A"}
+{"base":"Black Marsh.esm:11DC5A","pos":[-112489.6,165326.6,1.2],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:4A76E1"}
+{"base":"Black Marsh.esm:11DC5A","pos":[-112405.7,165478,61.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:37E2CF"}
+{"base":"Black Marsh.esm:11DC5A","pos":[-112324.1,166080.1,126.5],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:2F213F"}
+{"base":"Black Marsh.esm:155105","pos":[-112014.8,164818.3,28.1],"by":"draft","why":"inside a placed footprint","ref":"ArgoniaNewWorld.esm:67F9EC"}
