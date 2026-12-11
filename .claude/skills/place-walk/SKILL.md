@@ -108,10 +108,12 @@ A caption opens a shot: each `walkfilm note` keeps the film from a second before
 (or the next card; the last runs 12 s past its note), with the caption on screen throughout, and every second with
 no caption falls out of the film. Inside a shot the cut leaves out by itself every console use of the walk's tools
 (`hand.sh -Console`, the console key, and every tool that goes through `hand.sh`: doors, waits, `walk_ready.sh`) to a
-settle after it, every menu the moves' stills show (a dialogue, a trade window, the console), and every span marked
-`walkfilm cut-out start "<why>"` to `cut-out end`, and every dead frame (a view that does not change: staring,
-waiting, loading) past each caption's reading time. A note made with `--menu` keeps the menus its shot opens, for a
-conversation or a trade window shown on purpose; captions are drawn at the top of the frame, clear of the game's
+settle after it, every still the console shows, and every span marked `walkfilm cut-out start "<why>"` to
+`cut-out end`, and every dead frame (a view that does not change while the walker thinks, waits or loads) past each
+caption's reading time. What it keeps: movement and action, talk whole for as long as a conversation or a trade
+window is on screen, still or not, and a look: a note made with `--look` holds its still view on the thing under check
+for its reading time and four seconds more. A caption whose shot opens on a console move is read on the view the move
+lands on. Captions are drawn at the top of the frame, clear of the game's
 subtitles, dialogue menu and trade window. A check is the run of captions from one `walklist begin` or console
 move to the next: the cut keeps each check whole or leaves it out whole, never part of one, and a film over its size
 leaves out whole checks and says which in `film.json`. `walkfilm stop` prints each shot's seconds kept and seconds the
@@ -146,7 +148,7 @@ viewer who knows nothing of the project:
 - A showcase for the owner (`walkfilm start <id> --showcase`, 1080p at 30 fps) follows the same rules. Its shot list
   gives each shot's place, hour and weather (set by console inside a cut-out), what is played in it (a conversation
   whole, a trade with its wares on screen, walking, sneaking, a fight), and each caption sits beside the line of the
-  place record or quest it comes from; a shot that shows a menu on purpose is captioned with `--menu`. A wrongly hung
+  place record or quest it comes from; a still view on the thing under check is captioned with `--look`. A wrongly hung
   sign or a known fault is never framed. An `inspector` with no brief reads the cut, and the walker recuts by its
   list.
 

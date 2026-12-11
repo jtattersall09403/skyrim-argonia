@@ -43,23 +43,13 @@ def test_a_shot_runs_from_its_caption_to_the_next_so_the_approach_is_in_it():
     assert not wf.shot_report(sh, [])[0]["fail"]
 
 
-def test_a_menu_the_stills_show_is_cut_unless_its_caption_asks_for_it():
+def test_the_console_the_stills_show_is_cut_and_talk_is_not():
     evs = [ev("note", 0, text="Ishaxa at her counter."), ev("move", 10, label="talk"), ev("move-end", 14, label="talk"),
-           ev("move", 15, label="close"), ev("move-end", 16, label="close"), ev("note", 30, text="Out.")]
-    states = {"talk": {"menu": True}, "close": {"menu": False}}
-    spans = wf.menu_spans(evs, state_of=lambda e: states.get(e["label"]))
-    assert spans == [(1010.0, 1014.0 + wf.CONSOLE_SETTLE)]
-    import tools.ingame.walkfilm as W
-    orig = W.menu_spans
-    try:
-        W.menu_spans = lambda events, stills=None: spans
-        sh = wf.shots(evs, 1000.0, 60.0)
-        assert (10.0, 15.5) in wf.left_out(evs, 1000.0, sh)
-        evs[0]["menu"] = True                              # `note --menu`: a conversation kept on purpose
-        sh = wf.shots(evs, 1000.0, 60.0)
-        assert sh[0].get("menu") and (10.0, 15.5) not in wf.left_out(evs, 1000.0, sh)
-    finally:
-        W.menu_spans = orig
+           ev("move", 15, label="cons"), ev("move-end", 16, label="cons"), ev("move", 20, label="close"),
+           ev("move-end", 21, label="close"), ev("note", 30, text="Out.")]
+    states = {"talk": {"menu": True}, "cons": {"menu": True, "console": True}, "close": {"menu": False}}
+    assert wf.menu_spans(evs, state_of=lambda e: states.get(e["label"])) == [(1015.0, 1016.0 + wf.CONSOLE_SETTLE)]
+    assert wf.menu_spans(evs, state_of=lambda e: states.get(e["label"]), talk=True)[0][0] == 1010.0
 
 
 def test_each_console_move_is_cut_out_by_itself_to_a_settle_after_its_end():
@@ -389,3 +379,25 @@ def test_captions_are_drawn_at_the_top_never_over_the_games_dialogue():
     """Owner, 2026-12-11: "need to make sure agents captions don't cover up dialogue at the bottom of the screen"."""
     g = wf.graph([{"a": 0.0, "b": 5.0, "caption": "Ishaxa at her counter."}], False)
     assert "Alignment=6" in g and "MarginV=18" not in g
+
+
+def test_talk_on_screen_is_kept_and_a_look_is_held_but_staring_is_cut():
+    """Owner, 2026-12-11: "I want the action and the movement and the dialogue, plus pauses with the view on visual
+    things that need to be checked"; the walker thinking with the view sitting still is cut."""
+    sh = [{"a": 0.0, "b": 60.0, "caption": "Ishaxa talks.", "check": "1"},
+          {"a": 60.0, "b": 120.0, "caption": "The burner holds its fire.", "check": "1", "look": True},
+          {"a": 120.0, "b": 180.0, "caption": "On to the door.", "check": "1"}]
+    still = [(0.0, 180.0)]
+    got = wf.drop_still(sh, still, talk=[(5.0, 25.0)])
+    secs = lambda lo, hi: sum(max(0, min(hi, s["b"]) - max(lo, s["a"])) for s in got)
+    assert secs(5, 25) == 20                                            # words on screen: kept whole
+    assert secs(60, 120) == pytest.approx(wf.caption_secs("The burner holds its fire.") + wf.LOOK_HOLD, abs=0.5)
+    assert secs(120, 180) < wf.caption_secs("On to the door.") + 1      # staring after the reading time: cut
+    assert all(s["caption"] for s in got)
+
+
+def test_menu_spans_cut_the_console_and_keep_talk():
+    evs = [ev("move", 10, label="a"), ev("move-end", 12, label="a"), ev("move", 20, label="b"), ev("move-end", 22, label="b")]
+    st = {"a": {"menu": True, "console": True}, "b": {"menu": True}}
+    assert wf.menu_spans(evs, state_of=lambda e: st[e["label"]])[0][0] == 1010
+    assert wf.menu_spans(evs, state_of=lambda e: st[e["label"]], talk=True)[0][0] == 1020

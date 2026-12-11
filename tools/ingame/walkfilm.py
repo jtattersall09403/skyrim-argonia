@@ -101,6 +101,7 @@ SHOW_PART_MIB = 28     # each part of the page's copy, under the artifact's 32 M
 AUDIO_KBPS = 48       # mono AAC: 48 kbit/s x 60 s / 8 / 1024 = 0.35 MiB a minute of film
 FREEZE_NOISE, FREEZE_SECS = 0.02, 0.6   # a stretch this still for this long is idle
 KEEP_STILL = 0.4      # seconds of a still stretch kept so the cut does not jump mid-motion
+LOOK_HOLD = 4.0       # seconds a `note --look` keeps its still view past the caption's reading time: a look at the thing
 MOVE_SEEN = 2.0       # seconds of each move's shot always kept, still or not: the new view a console move or a turn
                       # lands on is still at once (2026-12-09: freeze detection took MN04's 198 shots down to 27 s)
 SHORT_FILM = 20.0     # a new cut this short never replaces a longer film of its subject: it is dropped, said
@@ -268,7 +269,7 @@ def shots(events: list[dict], t0: float, duration: float) -> list[dict]:
         if b - a < 0.5:
             continue
         out.append({"a": round(a, 3), "b": round(b, 3), "caption": e["text"], "check": f"{n}" + (f" {check}" if check else ""),
-                    **({"menu": True} if e.get("menu") else {})})
+                    **({"menu": True} if e.get("menu") else {}), **({"look": True} if e.get("look") else {})})
         end = b
     return out
 
@@ -290,7 +291,7 @@ def sidecar_state(label: str, t: float, stills: Path | None = None, within: floa
     return best[1] if best else None
 
 
-def menu_spans(events: list[dict], stills: Path | None = None, state_of=None) -> list[tuple[float, float]]:
+def menu_spans(events: list[dict], stills: Path | None = None, state_of=None, talk: bool = False) -> list[tuple[float, float]]:
     """The spans a menu or the console (with its mouse pointer) is on screen, read from each move's still: from the first move
     whose still shows one to the end of the last move in a row that still shows one, and a settle after."""
     state_of = state_of or (lambda e: sidecar_state(str(e.get("label", "")), e["t"], stills))
@@ -304,7 +305,8 @@ def menu_spans(events: list[dict], stills: Path | None = None, state_of=None) ->
         if e.get("kind") != "move":
             continue
         st = state_of(e) or {}
-        shown = bool(st.get("menu") or st.get("console"))   # `pointer` is the crosshair's target, not the mouse
+        # the console is cut; a game menu without it (a conversation, a trade window) is talk, kept whole
+        shown = bool(st.get("menu") and not st.get("console")) if talk else bool(st.get("console"))
         end = next((t for t in ends.get(e.get("label"), []) if t >= e["t"]), e["t"])
         if shown:
             a = e["t"] if a is None else a
@@ -405,8 +407,8 @@ def console_spans(events: list[dict]) -> list[tuple[float, float]]:
 
 
 def left_out(events: list[dict], t0: float, sh: list[dict], stills: Path | None = None) -> list[tuple[float, float]]:
-    """Every span cut out of the shots, in the recording's seconds: console uses and marked spans, and the menus,
-    pointer and console the stills show, but for a menu inside a shot whose note asked for it (`note --menu`)."""
+    """Every span cut out of the shots, in the recording's seconds: console uses and marked spans, and the console
+    the stills show (a game menu without it is talk and stays)."""
     spans = [(a - t0, b - t0) for a, b in cut_outs(events)]
     for a, b in menu_spans(events, stills):
         a, b = a - t0, b - t0
@@ -454,13 +456,38 @@ def drop_spans(sh: list[dict], spans: list[tuple[float, float]]) -> list[dict]:
     return out
 
 
-def drop_still(sh: list[dict], still: list[tuple[float, float]]) -> list[dict]:
+def cut_shots(events: list[dict], t0: float, sh0: list[dict], still: list[tuple[float, float]]) -> list[dict]:
+    """The shots as the film shows them: console and marked spans out; talk on screen kept, still or not; every other
+    still stretch out past its caption's reading time (and a look's hold)."""
+    talk = [(a - t0, b - t0) for a, b in menu_spans(events, talk=True)]
+    gone = left_out(events, t0, sh0)
+    moved = []
+    for s in sh0:   # a caption whose shot opens on a console move is read after the move, on the view it lands on
+        a = s["a"]
+        for x, y in sorted(gone):
+            if s["caption"] and x <= a + caption_secs(s["caption"]) and y > a and y < s["b"]:
+                a = y
+        moved.append({**s, "a": round(a, 3)} if a < s["b"] else s)
+    return drop_spans(drop_still(moved, still, talk), gone)
+
+
+def drop_still(sh: list[dict], still: list[tuple[float, float]], talk: list | None = None) -> list[dict]:
     """Shots without their dead frames: every still stretch (a view that does not change: staring, waiting, loading)
     leaves all but KEEP_STILL of it; a captioned shot keeps its caption's reading time whole first, frozen or not, and
     the rest of the check as it moves."""
+    if talk:   # a still view with words on screen is not dead
+        cut_still = []
+        for fa, fb in still:
+            pieces = [(fa, fb)]
+            for ta, tb in talk:
+                pieces = [q for a, b in pieces for q in ([(a, b)] if tb <= a or ta >= b else
+                          [x for x in ((a, ta), (tb, b)) if x[1] > x[0]])]
+            cut_still += pieces
+        still = cut_still
     out = []
     for s in sh:
-        head = min(s["b"], s["a"] + (caption_secs(s["caption"]) if s["caption"] else MOVE_SEEN))   # kept whole
+        hold = (caption_secs(s["caption"]) + (LOOK_HOLD if s.get("look") else 0)) if s["caption"] else MOVE_SEEN
+        head = min(s["b"], s["a"] + hold)   # kept whole
         pieces = [(head, s["b"])] if s["b"] > head else []
         for fa, fb in still:
             fa += KEEP_STILL
@@ -604,7 +631,7 @@ def cut_showcase(walk: str, events: list[dict]) -> Path:
     t0 = next(e["t_video"] for e in reversed(events) if e.get("kind") == "start" and "t_video" in e)
     raw = d / "raw.mkv"
     sh0 = shots(events, t0, probe_secs(raw))
-    sh = drop_spans(drop_still(sh0, freezes(raw)), left_out(events, t0, sh0))
+    sh = cut_shots(events, t0, sh0, freezes(raw))
     if not sh:
         raise SystemExit("walkfilm: nothing logged to cut")
     out, part = d / "film.mp4", d / "film.part.mp4"
@@ -817,7 +844,7 @@ def cut(walk: str, target_mib: float = TARGET_MIB) -> Path:
     dur = probe_secs(raw)
     still = freezes(raw)
     sh0 = shots(events, t0, dur)
-    sh = drop_spans(drop_still(sh0, still), left_out(events, t0, sh0))
+    sh = cut_shots(events, t0, sh0, still)
     sound = has_audio(raw)
     sh, kbps = fit(sh, target_mib, AUDIO_KBPS if sound else 0)
     nums = film_numbers(events, t0, dur, sh)
@@ -1180,7 +1207,7 @@ def cut_session(walk: str, target_mib: float = TARGET_MIB, render_fn=None, conca
         for n, p in enumerate(parts):
             evs = subject_events(p["events"] + [e for e in events if e.get("auto")], chs, key)
             sh0 = shots(evs, p["t0"], p["secs"])
-            tagged += [{**x, "part": n} for x in drop_spans(drop_still(sh0, p["still"]), left_out(p["events"], p["t0"], sh0))]
+            tagged += [{**x, "part": n} for x in cut_shots(p["events"], p["t0"], sh0, p["still"])]
         sh, kbps = fit(tagged, target_mib, AUDIO_KBPS if sound else 0)
         for c in fit.dropped:
             print(f"  {key}: check left out whole (the film is at its size): {c[:100]}")
@@ -1466,6 +1493,7 @@ def main(argv=None) -> int:
     nt = sub.add_parser("note")
     nt.add_argument("text")
     nt.add_argument("--menu", action="store_true", help="the shot keeps the menus it opens (a conversation, a trade)")
+    nt.add_argument("--look", action="store_true", help="a still view on the thing under check: held LOOK_HOLD s past reading")
     sub.add_parser("move").add_argument("label")       # hand.sh's own log line
     sub.add_parser("stop")
     sub.add_parser("status")
@@ -1568,7 +1596,8 @@ def main(argv=None) -> int:
             if a.cmd == "move":
                 return 0
             raise SystemExit("walkfilm: no walk is recording")
-        append(w, {"kind": "note", "text": a.text.strip(), **({"menu": True} if getattr(a, "menu", False) else {})}
+        append(w, {"kind": "note", "text": a.text.strip(), **({"menu": True} if getattr(a, "menu", False) else {}),
+                   **({"look": True} if getattr(a, "look", False) else {})}
                if a.cmd == "note" else {"kind": "move", "label": a.label})
     elif a.cmd == "cut-out":
         w = running()
