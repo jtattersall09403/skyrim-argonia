@@ -240,6 +240,13 @@ def text(g: dict) -> str:
         lines.append(f"     look for: {c['look'][:400]}")
         for s in c["stand"]:
             lines.append(f"     stand: {s}")
+    from tools.ingame import room_entry as R
+    for place in sorted({c["place"] for c in cards if c.get("place")}):
+        for sp in R.untypeable(place):   # a `coc` of these cannot be typed: the stand goes in by a reference
+            try:
+                lines.append(f"rooms the console cannot coc: {place}/{sp}: enter by `{R.entry(place, sp)}`")
+            except ValueError as e:
+                lines.append(f"rooms the console cannot coc: {place}/{sp}: {e}")
     return "\n".join(lines)
 
 

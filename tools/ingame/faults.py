@@ -1294,6 +1294,18 @@ def _say_bad(place: str, bad: list[str]) -> None:
               f"stand a player reaches (look {place} stand --for <thing>, then faults more) before judging from it")
 
 
+def _into_room(place: str, edid: str, places: Path) -> str:
+    """The console line into a room: `coc` for an id the console can type, else `player.moveto` a reference inside it
+    (tools/ingame/room_entry.py); where that cannot be made (no load order yet) the coc line stands, said by its cell."""
+    from tools.ingame import room_entry as R
+    if R.typeable(edid):
+        return f"coc {edid}"
+    try:
+        return R.entry(place, R.space_of(edid), places)
+    except ValueError:
+        return f"coc {edid}"
+
+
 def retake_stands(place: str, places: Path = PLACES) -> list[dict]:
     """Every open, reopened or cured row's stands, each one still to take: outside in walking order; then each room by
     its cell, its spots in walking order. A stand in a room carries the coc into its cell in the same call, so any one
@@ -1317,7 +1329,7 @@ def retake_stands(place: str, places: Path = PLACES) -> list[dict]:
         args = {"Cmd": cmd, "Wait": True}
         room = None if outside(s) else s.get("cell")
         if room:   # a jump of position stays in the cell the player is in: a stand in a room goes into the room first
-            args = {"Console": f"coc {room.split()[0]}", **args}
+            args = {"Console": _into_room(place, room.split()[0], places), **args}
         return {"label": f"retake-{place}-{r['id']}", "args": args, "what": r["what"][:60],
                 "place": place, "row": r["id"], "state": r["state"], "room": room}
     out_rows = [r for r in rows if outside(spot_of(r))]

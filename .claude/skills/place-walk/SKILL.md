@@ -197,7 +197,12 @@ from the thing in front of it and devises its own checks.
   stands (a stored stand is where an earlier camera stood, never proof that a player can stand there; a console move
   onto a door's ref puts the player outside the room's walls, where they read bare). The walker looks round, takes a
   step, moves to where a player walks and looks again; a room is entered by its door, its arrival or `look <place> in
-  <room> stand <thing>`, and the last steps walked.
+  <room> stand <thing>`, and the last steps walked. A room is taken by console with the line
+  `python3 -m tools.ingame.room_entry <place> <room>` gives: `coc ANP_<room>` where the id has only letters, digits
+  and underscores, else `player.moveto <hex form id of a reference in the room>` (the console's `coc` cuts an id at a
+  dot or a space, quoted too, and a bare `moveto` moves nothing: it acts on a selected reference, so it is always
+  `player.moveto`); `python3 -m tools.ingame.room_entry <place>` lists a place's rooms that need the second form, and
+  `walklist` prints them under its cards. `door.sh` says on stderr which step stopped it on every non-zero exit.
 - Its own handling set the state it judges: a console move, a console hour, a person held still (AI off, `tai`), a
   quest or scene started by console. The judgement is repeated as a player reaches it: by the door or its arrival,
   by waiting instead of setting the hour, with the person's AI on where his routine has him, the quest started as a
@@ -474,7 +479,7 @@ The rows go to the place's agent ordered by how soon a player meets them: the wa
 main street, then each door, then each room. The agent mends each at its cause, by the skill that owns it
 (`place-check`, A failure). Its cure is checked by the walking agent by hand: `faults retakes` lists the row's recorded stands (the first and each
 further one of every cured, open or reopened row, from the stills it was last judged from), and they are where the agent
-starts; a stand in a room carries the coc into its cell in the same line, so each line takes the player there from
+starts; a stand in a room carries the room's entry line (`coc`, or `player.moveto` a reference in it) in the same line, so each line takes the player there from
 anywhere. It makes each move itself
 with `hand.sh`, looks at each still as it comes, and moves again (another side, nearer, lower, another hour) until it
 can judge the thing in 3D. A planned stand from files is only a starting point and proves nothing by itself; no step
