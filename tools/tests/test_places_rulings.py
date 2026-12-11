@@ -141,3 +141,13 @@ def test_open_glaze_round_a_door_fails_however_small_unless_owed(tmp_path):
     assert len(bad) == 1 and "round door d1" in bad[0]
     owed = _glaze_place(tmp_path / "o", owed=0.7)
     assert rulings.check_place("p", owed, pieces=[], open_of=lambda p, s: surround) == []
+
+
+def test_audit_refuses_a_rule_that_is_no_object(tmp_path):
+    """A row's `rule` as words broke every place's draft check (rule.get on a str) while the audit passed."""
+    import json
+
+    from tools.places import rulings
+    (tmp_path / "rulings.jsonl").write_text(json.dumps({"id": "x", "words": "w", "source": "owner", "rule": "a check"}) + "\n")
+    got = rulings.audit(tmp_path, tmp_path / "none.jsonl", tmp_path / "none.md")
+    assert any("x: its rule is str" in g for g in got)

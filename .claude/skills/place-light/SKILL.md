@@ -101,4 +101,6 @@ past its hearth's outline (more than 8.5 of its points in a hundred: the maker's
 or floats more than 6 units over the hearth's triangles under it (the maker's lie within 4), a fire with nothing
 under it (its base more than 24 units over the ground or a deck), a camp fire's light or embers with no flame
 beside it, and a standing lamp (a brazier) with a foot on nothing, by its real triangles. A lamp's own flame is
-tested by the lamp's feet, not as a fire.
+tested by the lamp's feet, not as a fire. A place's `cooks_owed.jsonl` lists the pots and fires its own agent
+still owes to the Skyrim way: relay each with `fires.cook_fire` and strike its row; the check says a row whose pot is
+relaid.

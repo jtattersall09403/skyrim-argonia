@@ -1,0 +1,4 @@
+{"key": "helstrom.COOKFIRESHIPGALLEYFIRE", "why": "aboard the Boatmen's Lodge (01Ship): no fire aboard; the galley's fire rows go, the pot stays with no fire"}
+{"key": "helstrom.COOKFIRESHIPGALLEYHEARTH", "why": "aboard the Boatmen's Lodge (01Ship): the burner goes with its fire"}
+{"key": "helstrom.RPSGE1020", "why": "the Mat-Keepers' pot stands beside a burner: relay it with fires.cook_fire (its flame under the bowl), the burner set removed"}
+{"key": "helstrom.RP18152", "why": "the Stew Pot's pot stands beside a burner, a second burner behind: relay it with fires.cook_fire; Oomee-Tal stays at the pot's marker"}

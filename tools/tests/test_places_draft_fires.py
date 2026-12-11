@@ -150,3 +150,12 @@ def test_a_flames_ember_bed_lies_in_its_hearth(monkeypatch):
     assert fires.faults([burner, row("p.F", "small", (0, 0, 41), "static")], bases, None, room="R") == []
     high = fires.faults([burner, row("p.F", "small", (0, 0, 70), "static")], bases, None, room="R")
     assert any("floats 30 units over" in b for b in high)
+
+
+def test_owed_cook_findings_wait_for_the_places_own_agent(tmp_path, capsys):
+    import json
+    found = ["pot p.A in R: not over its own fire (no flame under it): ...", "fire p.B in S: a fire aboard a ship (...)"]
+    assert fires.ratchet(found, tmp_path) == found                                       # nothing owed: all fail
+    (tmp_path / fires.OWED).write_text(json.dumps({"key": "p.A", "why": "w"}) + "\n" + json.dumps({"key": "p.C", "why": "w"}) + "\n")
+    assert fires.ratchet(found, tmp_path) == [found[1]]
+    assert "strike: p.C" in capsys.readouterr().out

@@ -195,6 +195,23 @@ def faults(refs: list[dict], bases: dict, G, room: str | None = None, on_ship: b
     return out + cook_faults(live, bases)
 
 
+OWED = "cooks_owed.jsonl"   # a place's cook findings owed to its own agent when the Skyrim way became the rule
+
+
+def ratchet(found: list[str], pdir: Path) -> list[str]:
+    """The findings left once those owed in the place's OWED file are set aside: one row a pot or fire
+    ({"key": <its row id>, "why": ...}), each struck when the place's agent relays it; a finding of a row not owed
+    fails, and an owed key with no finding left is said, so the file is emptied as the pots are relaid."""
+    f = pdir / OWED
+    if not f.exists():
+        return found
+    keys = {json.loads(ln)["key"] for ln in f.read_text().splitlines() if ln.strip()}
+    held = [x for x in found if any(f" {k} " in f" {x.split(':')[0]} " or f" {k} in " in f" {x}" for k in keys)]
+    left = [k for k in keys if not any(k in x for x in held)]
+    print(f"  fires (15): {len(held)} owed finding(s) left in {OWED}" + (f"; relaid, strike: {', '.join(sorted(left))}" if left else ""))
+    return [x for x in found if x not in held]
+
+
 def bowl(r: dict) -> tuple[float, float]:
     """Where a pot's bowl hangs in plan: BOWL ahead of its origin, in its own frame (the game's Z angle, +Y ahead)."""
     h = float((r.get("rot") or [0, 0, 0])[2])

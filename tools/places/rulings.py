@@ -290,6 +290,11 @@ def audit(places: Path = PLACES, items: Path = ROOT / "docs" / "owner-items.json
         for p, r in rx.items():
             if r.search(body) and not _cites(read(places / p / "rulings.jsonl") + shared, 0, None, date):
                 bad.append(f"the ruling section of {date} names {p} and no rulings row cites {date}")
+    for f in [places / "rulings.jsonl", *sorted(places.glob("*/rulings.jsonl"))]:   # a machine rule is an object
+        for r in read(f):
+            if "rule" in r and not isinstance(r["rule"], dict):
+                bad.append(f"{f.relative_to(places)}: {r.get('id')}: its rule is {type(r['rule']).__name__}, not an "
+                           f"object ({{\"ban\": ...}} or {{\"require\": ...}}): a check that tests it is said in `note`")
     return sorted(set(bad))
 
 
