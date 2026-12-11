@@ -27,8 +27,9 @@ and its evidence is good, leave it alone: never invent an improvement. Do not pu
 within the hour unless something changed: follow up on what you advised and whether it helped.
 
 Then act on every owed line of the readings, that tick, each by giving it an owner:
-- skills: each LESSON LOST and each lesson owed goes to the lane that owns its skill, to read the skill whole and
-  rewrite its recipe so a follower cannot make the fault (never a line appended), with the guard that catches it
+- skills: each LESSON LOST and each lesson owed goes to the lane that owns its skill, to read the skill whole,
+  find the step that produced the fault, say which, and rewrite that step so a follower cannot make it (never a
+  recipe added beside it), with the guard that catches it
   where one can exist; set the class's `skill` and `owner` in docs/fault-classes.jsonl. Each skill not routed goes
   to its owner. Of every skill touched in the window, ask whether each new line sits in the skill that owns that part,
   whether that part is routed from its map (place-system, quest-system, place-npcs) and whether anything is said
