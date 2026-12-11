@@ -412,3 +412,5 @@
 {"item": "ask:spike-ox-renamed:landed", "state": "done", "evidence": "868096ce7", "at": "2026-12-11T15:12:18Z"}
 {"item": "ask:market-cave-light-and-wares:landed", "state": "done", "evidence": "c329c93e4", "at": "2026-12-11T15:26:01Z"}
 {"item": "ask:barter-preview-model", "state": "start", "by": "deliver agent (menu models)", "evidence": "deliver agent (menu models)", "at": "2026-12-11T16:32:04Z"}
+{"item": "fault:helstrom:F136", "state": "start", "by": "lane/barter-preview-model", "lane": "lane/barter-preview-model", "evidence": "named in a commit of lane/barter-preview-model", "at": "2026-12-11T17:12:43Z"}
+{"item": "ask:barter-preview-model:landed", "state": "done", "evidence": "9b35049b2: Argonian Light Armor shows its model in the barter menu and on the ground: the maker's own ground mesh by override", "at": "2026-12-11T17:12:43Z"}
