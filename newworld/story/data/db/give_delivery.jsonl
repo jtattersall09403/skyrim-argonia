@@ -392,7 +392,6 @@
 {"place_id":"helstrom","give_seq":36,"seq":0,"by":"person","person_id":"helstrom.RTSJ5GB95CS3FHG9MNNP1BEZSS","status":"delivered","why":"Meshu-Ka (smith) gives it (people.jsonl services)"}
 {"place_id":"helstrom","give_seq":37,"seq":0,"by":"person","person_id":"helstrom.C27961WTY6QXSFMPVKFY3T2FPH","status":"delivered","why":"Bexeeh-Tul (resident) gives it (people.jsonl services)"}
 {"place_id":"helstrom","give_seq":38,"seq":0,"by":"person","person_id":"helstrom.E4G7P7W1SB055JJNA9BMYTA5FC","status":"delivered","why":"Ekaneesh (resident) gives it (people.jsonl services)"}
-{"place_id":"helstrom","give_seq":39,"seq":0,"by":"person","person_id":"helstrom.KY2FC5T1DJ4T88SMA4X4W8QP7D","status":"delivered","why":"Chuxee (resident) gives it (people.jsonl services)"}
 {"place_id":"hirecan","give_seq":0,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-spells: an Agaceph illusionist selling Illusion tomes up to Expert, and scrolls; magic sheet: adds Hush and Mute; the Adept marsh summons)"}
 {"place_id":"hirecan","give_seq":1,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trainer: Illusion, Expert, the same illusionist)"}
 {"place_id":"hirecan","give_seq":2,"seq":0,"by":"record","status":"open","why":"nothing delivers it yet (trader-bookseller: the person in charge of the mission books, who also sells spell tomes)"}

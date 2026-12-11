@@ -392,7 +392,6 @@
 {"place_id":"helstrom","seq":36,"give_kind_id":"trainer","detail":"Journeyman Smithing (the Root-Folk smith)","count":1}
 {"place_id":"helstrom","seq":37,"give_kind_id":"trader-blacksmith","detail":"the forge's market stall in the Market Cave: the smith's apprentice sells the market smithy's heavy and light armour and its weapons","count":1}
 {"place_id":"helstrom","seq":38,"give_kind_id":"trader-spells","detail":"the grave-singer's stall in the Market Cave: tomes and scrolls of the marsh's Conjuration, Illusion and Destruction to Expert","count":1}
-{"place_id":"helstrom","seq":39,"give_kind_id":"trader-general","detail":"Zhasa-Lok's household stall on the Market Cave Square: Chuxee weighs out the household's flatbread, loaves, noodles and cooked fish by day","count":1}
 {"place_id":"hirecan","seq":0,"give_kind_id":"trader-spells","detail":"an Agaceph illusionist selling Illusion tomes up to Expert, and scrolls; magic sheet: adds Hush and Mute; the Adept marsh summons","count":1}
 {"place_id":"hirecan","seq":1,"give_kind_id":"trainer","detail":"Illusion, Expert, the same illusionist","count":1}
 {"place_id":"hirecan","seq":2,"give_kind_id":"trader-bookseller","detail":"the person in charge of the mission books, who also sells spell tomes","count":1}
