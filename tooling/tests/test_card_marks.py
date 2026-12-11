@@ -97,11 +97,11 @@ def test_a_cure_names_its_guard_and_its_skill_and_a_red_always_a_skill_changed_w
           "-m 'Guard: none - a one-off typo in one row' -m 'Skill: none - nothing a recipe would teach'")
     assert CM.check("origin/main", r) == []
     # a red of the shared test: Skill: none is refused; a skill file named and changed in that commit passes
-    sh(r, f"{G} commit -q --allow-empty -m 'red' -m 'Cures: red-abc123' -m 'Guard: tools/x.py x, test_x' -m 'Skill: none - no'")
+    sh(r, f"{G} commit -q --allow-empty -m 'red' -m 'Cures: red-abc123' -m 'Guard: none - x' -m 'Skill: none - no'")
     assert any("not accepted for a red" in b for b in CM.check("origin/main", r))
     (r / ".claude/skills/place-doors").mkdir(parents=True)
     (r / ".claude/skills/place-doors/SKILL.md").write_text("a line\n")
-    sh(r, f"git add -A && {G} commit -q --amend -m 'red' -m 'Cures: red-abc123' -m 'Guard: tools/x.py x, test_x' "
+    sh(r, f"git add -A && {G} commit -q --amend -m 'red' -m 'Cures: red-abc123' -m 'Guard: none - x' "
           "-m 'Skill: .claude/skills/place-doors/SKILL.md: a raised door takes its mesh link' "
           "-m 'Caused-by: no skill step - the skill is new'")
     assert CM.check("origin/main", r) == []
@@ -111,12 +111,12 @@ def test_the_landing_writes_each_cure_into_the_one_ledger(tmp_path, monkeypatch)
     r = repo(tmp_path)
     (r / "docs/red-lessons.jsonl").write_text(json.dumps({"id": "red-abc123", "key": "k", "state": "owed"}) + "\n")
     monkeypatch.setattr(CM, "_fix_steps", lambda card, cwd: [])
-    sh(r, f"{G} commit -q --allow-empty -m 'fix' -m 'Cures: fault:helstrom:F039, red-abc123' -m 'Guard: g, test_g' "
+    sh(r, f"{G} commit -q --allow-empty -m 'fix' -m 'Cures: fault:helstrom:F039, red-abc123' -m 'Guard: none - g' "
           "-m 'Skill: .claude/skills/s/SKILL.md: line' -m 'Came-from: 5fe25bd47 moved the frame'")
     CM.mark("origin/main", r)
     rows = {x["id"]: x for x in map(json.loads, (r / "docs/red-lessons.jsonl").read_text().splitlines())}
     cure = next(x for x in rows.values() if x.get("kind") == "cure")
-    assert cure["card"] == "fault:helstrom:F039" and cure["guard"] == "g, test_g" and cure["came_from"].startswith("5fe25bd47")
+    assert cure["card"] == "fault:helstrom:F039" and cure["guard"] == "none - g" and cure["came_from"].startswith("5fe25bd47")
     assert rows["red-abc123"]["state"] == "closed" and rows["red-abc123"]["lesson"]["skill"].startswith(".claude/skills")
 
 
@@ -206,3 +206,15 @@ def test_a_cure_says_which_step_of_its_skill_caused_the_fault_and_rewrites_it_th
     sh(r, f"{G} commit -q --amend -m fire -m 'Cures: fault:helstrom:F039' -m 'Guard: none - x' {sk} "
           "-m 'Caused-by: .claude/skills/s/SKILL.md - ## Fires'")
     assert CM.check("origin/main", r) == []                                           # by its heading
+
+
+def test_the_lane_check_refuses_a_guard_with_no_test_file(tmp_path):
+    r = repo(tmp_path)
+    (r / "tools/tests").mkdir(parents=True)
+    (r / "tools/tests/test_x.py").write_text("")
+    sh(r, f"git add -A && {G} commit -q -m 'fix' -m 'Cures: fault:helstrom:F039' -m 'Guard: the check catches it' "
+          "-m 'Skill: none - no step'")
+    assert any("names no test file" in b for b in CM.check("origin/main", r))
+    sh(r, f"{G} commit -q --amend --allow-empty -m 'fix' -m 'Cures: fault:helstrom:F039' "
+          "-m 'Guard: the check catches it; test tools/tests/test_x.py' -m 'Skill: none - no step'")
+    assert CM.check("origin/main", r) == []

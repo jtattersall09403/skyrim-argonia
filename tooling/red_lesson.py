@@ -358,13 +358,14 @@ def main(argv=None) -> int:
     return branch(a.base)
 
 
-def cure_problems(sha: str, guard: str, skill: str, cwd: Path | None = None) -> list[str]:
+def cure_problems(sha: str, guard: str, skill: str, cwd: Path | None = None, on_main: bool = True) -> list[str]:
     """What a cure row's fields fail of the ledger's rules: the cure on origin/main, the guard naming the test file that
-    proves it (or `none - <why>`), the skill a file that exists (or `none - <why>`)."""
+    proves it (or `none - <why>`), the skill a file that exists (or `none - <why>`). The lane check (tooling/card_marks.py)
+    asks the same with on_main=False, since a commit not yet landed cannot be on origin/main."""
     cwd = cwd or Path.cwd()
     git = lambda *x: subprocess.run(["git", "-C", str(cwd), *x], capture_output=True, text=True)
     bad = []
-    if git("merge-base", "--is-ancestor", sha, "origin/main").returncode:
+    if on_main and git("merge-base", "--is-ancestor", sha, "origin/main").returncode:
         bad.append(f"{sha} is not on origin/main")
     if not re.match(r"none\s+[-\u2013\u2014]\s+\S", guard.strip(), re.I):
         # a test file, or a check script that runs compiled tests (skse/check.sh, tooling/check_my_quests.sh)

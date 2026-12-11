@@ -71,6 +71,12 @@ def skill_lines(sha: str, path: str, cwd: Path) -> list[int]:
     return [len(before.splitlines()), len(after.splitlines())]
 
 
+def _cure_problems(sha: str, guard: str, skill: str, cwd: Path) -> list[str]:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import red_lesson
+    return red_lesson.cure_problems(sha, guard, skill, cwd, on_main=False)
+
+
 def guard_faults(base: str, cwd: Path) -> list[str]:
     """A commit that cures a card says what stops a repeat and how the skill was read whole and its recipe rewritten
     so a follower cannot make the fault, or why not (owner, chat,
@@ -82,6 +88,12 @@ def guard_faults(base: str, cwd: Path) -> list[str]:
         if not r["guard"] or (r["guard"].lower().startswith("none") and not re.match(r"none\s+[-\u2013\u2014]\s+\S", r["guard"], re.I)):
             bad.append(f"{short} cures {', '.join(r['cards'])}: add `Guard: <what in a tool now stops or catches a "
                        "repeat, and its test's name>` or `Guard: none - <why>`")
+        elif r["guard"] and not r["guard"].lower().startswith("none"):
+            # the ledger's own rule (red_lesson.cure_problems), so the lane check and the ledger never differ
+            if any("guard names" in p for p in _cure_problems(r["sha"], r["guard"], r["skill"] or "", cwd)):
+                bad.append(f"{short} cures {', '.join(r['cards'])}: its Guard: names no test file that exists; write "
+                           "`Guard: <what stops a repeat>; test <path to the test file, such as tools/tests/test_x.py>` "
+                           "or `Guard: none - <why>`")
         # a walked fault whose cause was tried in the game is cured from its trials file, named in the commit
         for c in r["cards"]:
             m = re.fullmatch(r"fault:([a-z0-9-]+):(F\d+)", c)

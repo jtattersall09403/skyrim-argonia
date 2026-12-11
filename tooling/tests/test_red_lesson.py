@@ -217,3 +217,17 @@ def test_a_cure_row_is_amended_by_the_tool_with_its_why_and_what_stood_before(re
     (repo / "skse").mkdir()
     (repo / "skse/check.sh").write_text("")
     assert R.cure_problems(r["cure"], "the naming plugin's tests (skse/check.sh)", r["skill"], repo) == []
+
+
+def test_the_lane_check_asks_the_ledgers_guard_rule_before_the_cure_lands(repo):
+    """A Guard that describes a check but gives no test file failed only at the ledger; the lane check now refuses it."""
+    skill = ".claude/skills/s/SKILL.md"
+    (repo / ".claude/skills/s").mkdir(parents=True)
+    (repo / skill).write_text("# S\n")
+    (repo / "tools/tests").mkdir(parents=True)
+    (repo / "tools/tests/test_x.py").write_text("")
+    ask = lambda g: R.cure_problems("HEAD", g, skill + " - rewritten", repo, on_main=False)   # noqa: E731
+    assert any("by its file" in p for p in ask("a check that catches it"))
+    assert any("by its file" in p for p in ask("catches it; test tools/tests/test_missing.py"))
+    assert ask("catches it; test tools/tests/test_x.py") == []
+    assert ask("none - a one-off typo") == []
