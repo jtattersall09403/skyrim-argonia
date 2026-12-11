@@ -99,7 +99,10 @@ whatever its own place names, so a post in a room (a door warden in a hall) is a
 patrol; a patroller never stands still to speak a scene, and `scenes` names a scene whose speaker patrols as never
 played. A stop is reached by walking at about 240 units a game minute, so a day whose stops lie far apart starts
 each stop early enough to arrive before what it is for (a hearing, a stall's hours): the walk is measured, `python -m
-tools.places reach <place> --from <home door> --to <work ref>`, its length over 240 the minutes it takes. A day moved
+tools.places reach <place> --from <home door> --to <work ref>`, its length over 240 the minutes it takes, and the hours
+before the duty are spent on the way and waiting at it, taken from the meal or the home hour before. The draft check
+walks every day (`life.day_walk_faults`): a service-giver's work, the assembly's sitting or a hearing reached more than
+30 minutes late fails; any other late stop is a note. A day moved
 for a long walk keeps the hours its town scenes need outdoors (`tools.questform.scenes check <place>`: none never).
 
 ## How complete people are

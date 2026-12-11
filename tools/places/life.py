@@ -353,13 +353,84 @@ def bedtime_warnings(P: dict) -> list[str]:
         if k > limit else []
 
 
+WALK = 240.0      # units a game minute a person walks (an NPC's walk, about 80 units a second, at timescale 20)
+DETOUR = 1.3     # the way on foot over the straight line between two stops (measured on Helstrom's streets by reach)
+LATE = 30.0      # game minutes a person may still be on the way to a duty when it is due
+DUTY = re.compile(r"scene|hearing", re.I)        # beside every work stop: a scene they speak in, a hearing
+SITTING = re.compile(r"assembly's sitting|hearing", re.I)   # a duty a player depends on, proved late by the walk: fails
+NEAR = 600.0     # a stop this near the duty (a wait outside its door) is time already there
+
+
+def stop_xy(P: dict, at: dict) -> tuple[float, float] | None:
+    """Where a stop stands on the place's ground: its point or ref outdoors; for a room, its way in from the street
+    (the room's door to its parent, up to the exterior)."""
+    space = at.get("space", "exterior")
+    by = P.setdefault("_by_id", {r["id"]: r for r in P["refs"] if r.get("pos")})
+    seen = set()
+    while space != "exterior":
+        if space in seen:
+            return None
+        seen.add(space)
+        sj = P["dir"] / "spaces" / space / "space.json"
+        if not sj.exists():
+            return None
+        info = json.loads(sj.read_text())
+        door = by.get(info.get("door_from") or "")
+        if door is None:
+            return None
+        space = door.get("space", "exterior")
+        if space == "exterior":
+            return tuple(door["pos"][:2])
+    if at.get("pos"):
+        return tuple(at["pos"][:2])
+    r = by.get(at.get("ref") or "")
+    return tuple(r["pos"][:2]) if r else None
+
+
+def day_walk_faults(P: dict) -> tuple[list[str], list[str]]:
+    """A day whose next duty (a work stop, a sitting, a hearing, a scene the person speaks in) cannot be reached on
+    foot by the time it is due: the walk from the stop before it, by its way in from the street, at WALK a game minute
+    over DETOUR times the straight line, arrives more than LATE minutes after the duty starts. A late duty a player
+    depends on fails (a service-giver's work, the assembly's sitting, a hearing: the walk of 2026-12-10 found three
+    sellers 144 to 451 m from their stalls at 08:04); any other late stop (a labourer's work spot, a town scene) is a
+    note."""
+    out, notes = [], []
+    for p in P["folk"]:
+        stops = sorted(p.get("routine") or [], key=lambda s: s["start"])
+        for i, s in enumerate(stops):
+            duty = s.get("kind") == "work" or DUTY.search(s.get("why") or "")
+            b = stop_xy(P, s.get("at") or {})
+            if not duty or b is None:
+                continue
+            given, j = 0.0, i - 1                      # the hours just before it spent by it (a wait at its door)
+            while j > i - len(stops) and (q := stop_xy(P, stops[j].get("at") or {})) is not None \
+                    and math.dist(q, b) <= NEAR:
+                given += stops[j]["hours"] * 60
+                j -= 1
+            prev = stops[j]
+            a = stop_xy(P, prev.get("at") or {})
+            if a is None:
+                continue
+            d = math.dist(a, b) * DETOUR
+            need = d / WALK - given
+            if need > LATE:
+                serves = bool(p.get("services")) and s.get("kind") == "work"
+                (out if serves or (s.get("kind") == "work" and SITTING.search(s.get("why") or "")) else notes).append(
+                    f"day {p.get('name') or p['id']}: {prev['start']}:00 {prev.get('kind')} to {s['start']}:00 "
+                           f"{s.get('kind')} ({(s.get('why') or (s.get('at') or {}).get('space') or '')[:50]}) is "
+                           f"{d:.0f} units on foot, {need:.0f} game minutes, arriving {need:.0f} minutes after it is due "
+                           f"(at most {LATE:.0f}): set the stop before it beside it, or start the walk an hour early")
+    return out, notes
+
+
 def faults(P: dict, kind: str | None = None) -> tuple[list[str], list[str]]:
     """Every rule's faults for one place, and the warnings."""
     f, w = count_faults(P, kind)
     f += sync_faults(P) + shop_faults(P) + target_faults(P) + bed_faults(P, kind) + bedroll_faults(P) + marker_faults(P) \
         + floor_faults(P)
+    df, dn = day_walk_faults(P)
     sf, sw = owed_spots(P, spot_faults(P))
-    return f + sf, w + sw + sound_warnings(P, kind) + bedtime_warnings(P)
+    return f + df + sf, w + dn + sw + sound_warnings(P, kind) + bedtime_warnings(P)
 
 
 # ---------------------------------------------------------------- the tool

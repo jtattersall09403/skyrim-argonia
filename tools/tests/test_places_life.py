@@ -290,3 +290,19 @@ def test_an_owed_spot_finding_warns_and_a_stale_row_fails(tmp_path):
     assert not f and warn
     f, _ = life.owed_spots(x, [])
     assert any("names no finding now" in s for s in f)
+
+
+def test_a_seller_whose_walk_to_her_stall_runs_past_its_opening_fails():
+    stall = {"id": "p.STALL", "space": "exterior", "pos": [15000.0, 0.0, 0.0]}
+    home = {"id": "p.HOME", "space": "exterior", "pos": [0.0, 0.0, 0.0]}
+    seller = {"id": "p.S", "name": "Seller", "services": [{"kind": "trader-general"}], "routine": [
+        {"start": 22, "hours": 9, "kind": "sleep", "at": {"space": "exterior", "ref": "p.HOME"}},
+        {"start": 7, "hours": 1, "kind": "eat", "at": {"space": "exterior", "ref": "p.HOME"}},
+        {"start": 8, "hours": 14, "kind": "work", "at": {"space": "exterior", "ref": "p.STALL"}}]}
+    place = P([seller], [stall, home])
+    fail, notes = life.day_walk_faults(place)
+    assert len(fail) == 1 and "Seller: 7:00 eat to 8:00 work" in fail[0]
+    seller["routine"][1] = {"start": 7, "hours": 1, "kind": "wander", "at": {"space": "exterior", "ref": "p.STALL"}}
+    seller["routine"].insert(1, {"start": 6, "hours": 1, "kind": "eat", "at": {"space": "exterior", "ref": "p.HOME"}})
+    seller["routine"][0]["hours"] = 8
+    assert life.day_walk_faults(place)[0] == []      # the hour before opening spent on the way and at the stall
