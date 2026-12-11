@@ -213,10 +213,12 @@ starts, core holds, speaks first, hostiles at switch-on, reach, start states), t
 
 ## The world map's markers
 
-A change to which places have a map marker, or of what type (`tools/newworld/world/mapdata.py`), is read by the shared
-test's map check against the world file, which is rebuilt only on the owner's word. Run `bash tooling/map_check.sh
-<main tree>` before it lands: it exits 0 with every new or retyped marker listed `owed:` (owed at the next world
-rebuild); a `FAIL` line left is a marker the world file already holds that the change moved or dropped.
+A change to which places have a map marker, or of what type (`tools/newworld/world/mapdata.py`), reaches the game by
+the marker plugin laid after the world file (`plugin/ArgoniaMapMarkers`; the skill world-build, section 3). Run
+`bash tools/ArgoniaPlugin/plugin.sh markers` (`ARGONIA_NW_ROOT=<main tree>` in a worktree) and commit the plugin's
+YAML and form ids with the change; then `bash tooling/map_check.sh <the lane's tree>` exits 0 with no `owed:` line. A
+`FAIL` line left is a marker the world file already holds that the change moved or dropped, or a fault of the plugin
+itself (another world file's key, a record that is not a marker, a marker in both files).
 
 ## Reds found only after a change reached main, 2026-12-06
 

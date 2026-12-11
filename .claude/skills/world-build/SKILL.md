@@ -225,11 +225,23 @@ A change to a place's record (its position, footprint, whether it stands on wate
 reshapes the base: the place's ground is met by its own patch.
 
 Which places have a world map marker, and of what type, is `tools/newworld/world/mapdata.py` (`MARKER_TYPE` by kind,
-`MARKER_TYPE_OF` by place). A change there makes the `map` stage stale and reaches the world file only at its next
-run. Before such a change lands, run `bash tooling/map_check.sh <main tree>` (its map data is made in a scratch
-copy, nothing written): every marker the change adds or retypes is listed `owed:`, and the check exits 0; a line
-`FAIL` left is a marker the world file already holds that the change moved or dropped, which is a fault to mend in
-the change.
+`MARKER_TYPE_OF` by place). A change there reaches the game without a world rebuild, by the marker plugin laid after
+the world file, as Dawnguard and Dragonborn add markers to Tamriel: ArgoniaMapMarkers.esp, kept as Spriggit YAML in
+`plugin/ArgoniaMapMarkers`. It holds only what the built world file lacks: a new marker as a reference of its own, a
+changed type as an override of the world file's reference by its form id, each in an override of its worldspace and
+persistent cell copied from the world file, and nothing else. Its description carries the world file's sha256, so it
+stands over that file alone. After the change, in the lane:
+
+    tooling/job_guard.sh run markers -- bash tools/ArgoniaPlugin/plugin.sh markers   (ARGONIA_NW_ROOT=<main tree> in a worktree)
+    tooling/job_guard.sh wait markers
+
+It makes the map data fresh from the places in a scratch copy, writes the plugin, serializes it into the YAML,
+round-trips it clean and checks the world file and the plugin together; it ends "the world file and the marker plugin
+hold every marker as the places give it". Commit `plugin/ArgoniaMapMarkers` and `plugin/ArgoniaMapMarkers.formids.json`
+(a place's form id there is never changed or removed) with the change. Then `bash tooling/map_check.sh <the lane's
+tree>` exits 0 with no `owed:` line. A line `FAIL` left is a marker the world file already holds that the change
+moved or dropped, a fault to mend in the change. The rebuild's `markers` stage writes the plugin again over every new
+world file, so a rebuild that gives the file every marker leaves the plugin with no record.
 
 ## 4. Plan
 
@@ -426,11 +438,12 @@ stale beyond this build. The order keeps every long job on a world file that can
    rewritten since. Never make the map or apply anything to the world file by hand or on the play machine's side
    (`lod.sh map`): a world file changed outside a run is one no check has read, and the places' copy refuses it. The
    shared test's map check (`tooling/map_check.sh`) makes the map data fresh from the places and reads the world file
-   against it. A marker of a place the built map data never held (`out/newworld/plugin/map/markers.json`, what the map
-   stage applied), and a marker whose type the places now give differently, is owed at the next world rebuild: listed
-   as `owed:`, never a fault, since the world file is a fixed base the owner alone has rebuilt. A marker the built map
-   data holds and the world file lacks or has wrong is a fault, said first by the update: cure it with `run --patch`
-   over the stage that moved it, never by hand.
+   and the marker plugin (section 3) together against it: a marker held by either is present. A marker neither holds
+   is listed as `owed:` to the marker plugin, never a fault, and `plugin.sh markers` writes it. The plugin's own faults
+   fail: written over another world file (its key), a record that is not a worldspace, a cell or a map marker, an
+   override that is not the world file's own record, and a marker in both files. A marker the built map data holds
+   and the world file lacks or has wrong is a fault, said first by the update: cure it with `run --patch` over the
+   stage that moved it, never by hand.
 5. **Each built place the run left stale**, before any LOD is built over it. The shared test does this itself on
    main: its next pass names each place the world moved under (`refresh --dry-run`), extracts its ground bundle
    again, runs its `clearance` stage, then builds and checks it; a pass the run interrupted at a step runs again

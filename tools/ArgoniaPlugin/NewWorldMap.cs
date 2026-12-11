@@ -6,7 +6,9 @@
 // flags Visible|CanTravelTo only on the start place (discovered), 0 on the rest (found by walking near them). The
 // map itself is the world's terrain LOD seen by the map camera inside the NW/SE pan box (MNAM).
 //   nwmap apply <esm> <mapdir> <data>    set MNAM, add the markers, write the ESM back
-//   nwmap check <esm> <mapdir>           the WRLD's map fields and every marker against markers.json
+//   nwmap check <esm> <mapdir> [<markers.esp>]   the WRLD's map fields and every marker against markers.json: its
+//                                        place, name, base, type and whether found; with the marker plugin
+//                                        (NewWorldMarkers.cs), the world file and it together, a marker held by either
 using System.Text.Json;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
@@ -27,7 +29,7 @@ static class NewWorldMap
     public static int Run(string[] a) => a[0] switch
     {
         "apply" => Apply(a[1], a[2], a[3]),
-        "check" => Check(a[1], a[2]),
+        "check" => Check(a[1], a[2], a.Length > 3 ? a[3] : null),
         "selftest" => SelfTest(a[1]),
         _ => throw new ArgumentException("nwmap apply <esm> <mapdir> <data> | check <esm> <mapdir> | selftest <scratch dir>"),
     };
@@ -253,11 +255,11 @@ static class NewWorldMap
         Directory.Delete(tmpDir);
     }
 
-    const int CELL = 4096;
+    internal const int CELL = 4096;
 
     // Each worldspace's offset from the mainland's numbering (the plan worldspaces.json beside a split file): the
     // check reads every marker and teleport cell in the mainland's frame, where markers.json and teleports.json are
-    static Dictionary<string, (int, int)> Offsets(string esm)
+    internal static Dictionary<string, (int, int)> Offsets(string esm)
     {
         var res = new Dictionary<string, (int, int)> { [World] = (0, 0) };
         var plan = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(esm))!, "worldspaces.json");
@@ -458,7 +460,7 @@ static class NewWorldMap
         return (flags, bill.Values.Sum(l => l.Count), rules.Count);
     }
 
-    static int Check(string esm, string mapDir)
+    static int Check(string esm, string mapDir, string? markersEsp)
     {
         var mp = Json(Path.Combine(mapDir, "map.json"));
         var mk = Json(Path.Combine(mapDir, "markers.json")).GetProperty("markers").EnumerateArray().ToList();
@@ -475,6 +477,14 @@ static class NewWorldMap
         foreach (var w in mod.Worldspaces.Where(w => off.ContainsKey(w.EditorID ?? "")))
             foreach (var r in (w.TopCell?.Persistent ?? []).OfType<IPlacedObjectGetter>().Where(r => r.MapMarker != null))
             { refs[r.EditorID ?? ""] = r; shiftOf[r.EditorID ?? ""] = off[w.EditorID!]; }
+        if (markersEsp != null)
+        {
+            using var esp = SkyrimMod.CreateFromBinaryOverlay(markersEsp, Rel);
+            var both = refs.ToDictionary(kv => kv.Key, kv => (ws: "", r: kv.Value));
+            fails.AddRange(NewWorldMarkers.Read(esp, mod, esm, both));
+            foreach (var (id, (wsName, r)) in both.Where(kv => kv.Value.ws != ""))
+            { refs[id] = r; shiftOf[id] = off.TryGetValue(wsName, out var o) ? o : (0, 0); }
+        }
         int disc = 0;
         foreach (var m in mk)
         {
@@ -485,6 +495,7 @@ static class NewWorldMap
             if (Math.Abs(p.X - m.GetProperty("x").GetDouble()) > 1 || Math.Abs(p.Y - m.GetProperty("y").GetDouble()) > 1 || Math.Abs(p.Z - m.GetProperty("z").GetDouble()) > 1) fails.Add($"{id} at {p}");
             if (r.MapMarker!.Name?.String != m.GetProperty("name").GetString()) fails.Add($"{id} name {r.MapMarker.Name?.String}");
             if (r.Base.FormKey != MapMarkerBase) fails.Add($"{id} base {r.Base.FormKey}");
+            if (r.MapMarker.Type.ToString() != m.GetProperty("type").GetString()) fails.Add($"{id} type {r.MapMarker.Type}");
             var d = r.MapMarker.Flags.HasFlag(MapMarker.Flag.CanTravelTo);
             if (d != m.GetProperty("discovered").GetBoolean()) fails.Add($"{id} discovered={d}");
             if (d) disc++;
@@ -588,7 +599,7 @@ static class NewWorldMap
         Console.WriteLine($"  teleport cells named with their marker {named}; statics with Has Tree LOD {flagged}");
         Console.WriteLine($"nwmap check: WRLD {World} MNAM usable {md.UsableDimensions} NW{md.NorthwestCellCoords} SE{md.SoutheastCellCoords} cam {md.CameraMinHeight}/{md.CameraMaxHeight}/{md.CameraInitialPitch}; ONAM scale {ws.WorldMapOffsetScale} offset {ws.WorldMapCellOffset}");
         Console.WriteLine($"  map markers {refs.Count} in the persistent cell (expected {mk.Count}), discovered {disc}");
-        foreach (var f in fails.Take(20)) Console.WriteLine("  FAIL " + f);
+        foreach (var f in fails) Console.WriteLine("  FAIL " + f);
         Console.WriteLine(fails.Count == 0 && refs.Count == mk.Count ? "  PASS" : $"  FAIL ({fails.Count})");
         return fails.Count == 0 && refs.Count == mk.Count ? 0 : 1;
     }

@@ -28,9 +28,9 @@ static class NewWorldWorldspaces
         IsleBlock = 0x60000, IsleRefs = 0x30000;
     static readonly string[] LodMechs = { "tree", "object", "lodmodel", "own" };
 
-    record Isle(int Index, string Id, string Edid, string Name, int X0, int Y0, int X1, int Y1, int Dx, int Dy,
+    internal record Isle(int Index, string Id, string Edid, string Name, int X0, int Y0, int X1, int Y1, int Dx, int Dy,
                 int[] Scenery, int[] MapBox, List<P2Float> Border);
-    record Plan(string Main, int[] Limit, List<P2Float> MainBorder, List<Isle> Isles)
+    internal record Plan(string Main, int[] Limit, List<P2Float> MainBorder, List<Isle> Isles)
     {
         public int Of(int cx, int cy)
         {
@@ -43,7 +43,7 @@ static class NewWorldWorldspaces
     static int[] Ints(JsonElement e) => e.EnumerateArray().Select(v => v.GetInt32()).ToArray();
     static List<P2Float> Poly(JsonElement e) => e.EnumerateArray().Select(p => new P2Float(p[0].GetSingle(), p[1].GetSingle())).ToList();
 
-    static Plan Load(string path)
+    internal static Plan Load(string path)
     {
         var r = JsonDocument.Parse(File.ReadAllText(path)).RootElement;
         if (r.GetProperty("schema").GetInt32() != 1) throw new InvalidDataException("worldspaces.json schema must be 1");

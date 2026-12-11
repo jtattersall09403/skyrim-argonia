@@ -1,0 +1,13 @@
+SpriggitSource:
+  PackageName: Spriggit.Yaml.Skyrim
+  Version: 0.41
+ModKey: ArgoniaMapMarkers.esp
+GameRelease: SkyrimSE
+ModHeader:
+  Author: 'Elder Souls: Argonia'
+  Description: The world map's markers ArgoniaNewWorld.esm lacks (tools/ArgoniaPlugin/NewWorldMarkers.cs); world file sha256 b6c21808d19486044f85fa54b6d37d89d56951d11ec154fdc55ef35257b61ec2
+  MasterReferences:
+  - Master: Skyrim.esm
+    FileSize: 0
+  - Master: ArgoniaNewWorld.esm
+    FileSize: 0

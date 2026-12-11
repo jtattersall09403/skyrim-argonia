@@ -590,6 +590,17 @@ STAGES: tuple[Stage, ...] = (
           reads=(ESM, "src:tools/newworld/border.py", "src:tools/ArgoniaPlugin/NewWorldBorders.cs"),
           check_reads=(f"ext:{GAME}/Skyrim.esm", f"ext:{GAME}/Dragonborn.esm", f"ext:{STACK}/MO2/profiles/NewWorld/modlist.txt"),
           adds=(ESM,), writes=(ESM,), after=("tools",), gb=6.5, minutes=1.0, lock="dotnet", patch=True),
+    Stage("markers", "the marker plugin laid after the world file (ArgoniaMapMarkers.esp, Spriggit YAML in "
+                     "plugin/ArgoniaMapMarkers, NewWorldMarkers.cs) written again over the new world file: the markers it "
+                     "lacks or holds with another type, keyed on its sha256; after a rebuild that gave the file every "
+                     "marker it holds no record; round-tripped and checked with the world file (plugin.sh markers)",
+          cmds=(("bash", "tools/ArgoniaPlugin/plugin.sh", "markers"),),
+          reads=(ESM, "out:newworld/plugin/worldspaces.json",   # the map data it makes fresh itself, as the map check does
+                 "src:tools/ArgoniaPlugin/NewWorldMarkers.cs", "src:tools/ArgoniaPlugin/NewWorldMap.cs",
+                 "src:tooling/map_owed.py"),
+          writes=("src:plugin/ArgoniaMapMarkers/RecordData.yaml", "src:plugin/ArgoniaMapMarkers.formids.json"),
+          proof=("bash", "tools/ArgoniaPlugin/plugin.sh", "markers", "--check"),
+          after=("tools", "border"), gb=1.0, minutes=1.0, lock="dotnet"),
     Stage("readback", "the read-back of the written file: every requirement with a number",
           checks=((PY, "-m", "tools.newworld.verify", "--skip", f"{DOWNSTREAM_GROUPS},relief"),
                   (PY, "-m", "tools.newworld.assets_audit", "--plugin", PLUGIN + "/ArgoniaNewWorld.esm", "--json", "out/newworld/verify/assets.json"),

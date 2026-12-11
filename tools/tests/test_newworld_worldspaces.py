@@ -219,7 +219,7 @@ def test_a_patch_run_never_takes_in_the_stages_before_it():
     tree.by_name = {s.name: s for s in R.STAGES}
     todo = list(R.order(R.STAGES))
     got = R.patch_todo(tree, todo, "border")
-    assert got == ["tools", "border", "readback", "upload"], got
+    assert got == ["tools", "border", "markers", "readback", "upload"], got   # the marker plugin is written over the new file
     assert "border" in [s.name for s in R.STAGES if s.patch]   # with the ecology and flora patches beside it
 
 

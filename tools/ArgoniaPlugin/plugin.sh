@@ -26,6 +26,14 @@
 #   plugin.sh questform-test  the generic builder end to end, off game: the example opening's
 #                      pier copy (tools/tests/data/questform) seeded into a scratch plugin, read back, compared with the
 #                      forms (apart from resolved positions), the read-back forms checked, questcheck run on it
+#   plugin.sh markers [--check]  the world map's markers the built world file lacks, or holds with another type, into
+#                      plugin/ArgoniaMapMarkers (Spriggit YAML of ArgoniaMapMarkers.esp, laid after the world file;
+#                      NewWorldMarkers.cs): the map data made fresh from the places in a scratch copy (as
+#                      tooling/map_check.sh makes it), the plugin written over the world file (keyed on its sha256),
+#                      serialized, round-tripped clean, and the world file and it checked together (nwmap check);
+#                      --check writes nothing: the committed YAML built and checked over today's world file, exit 1
+#                      when it is not that file's or a marker is owed (the rebuild's proof of its markers stage);
+#                      ARGONIA_NW_ROOT names the tree whose out/newworld it reads (default this one, else the main tree)
 #   plugin.sh seed [--refused-ok]  regenerate plugin/Argonia from shutdown.json, the load order's winners and the
 #                      quest forms (every quest record that fits, compiled fresh to out/questform); game data
 #                      needed: $ARGONIA_GAME_ROOT/Data or ~/games/skyrimse/Data, the staged profile ~/.argonia/stack/MO2;
@@ -87,8 +95,35 @@ loadorder() {  # the staged profile's plugins after the game's, as stack.py lays
   [ -f "$w" ] && lo+=("$w")
   return 0
 }
+markers() {  # plugin.sh markers [--check]
+  local root="${ARGONIA_NW_ROOT:-$repo}"; [ -f "$root/out/newworld/plugin/ArgoniaNewWorld.esm" ] || root="$HOME/skyrim-argonia"
+  local plug="$root/out/newworld/plugin" myaml=plugin/ArgoniaMapMarkers mesp=out/ArgoniaMapMarkers.esp t
+  t=$(mktemp -d); trap 'rm -rf "$t"' RETURN
+  mkdir -p "$t/nw" "$t/rt" out
+  for f in "$plug"/*; do [ "$(basename "$f")" = map ] || ln -s "$f" "$t/nw/"; done
+  cp -r "$plug/map" "$t/nw/map"   # copied, never linked: the map data's build writes there
+  (cd "$root" && "$py" -m tools.newworld.world.mapdata build --plugin "$t/nw" >/dev/null) || { echo "markers: the map data could not be made (above)"; return 1; }
+  # the worldspace plan beside the world file says which isle a marker stands in (NewWorldWorldspaces.cs)
+  if [ "${2:-}" != --check ]; then
+    tool nwmarkers write "$plug/ArgoniaNewWorld.esm" "$t/nw/map" "$mesp" "$myaml.formids.json"
+    rm -rf "$myaml"; "${spriggit[@]}" serialize -i "$mesp" -o "$myaml" -g SkyrimSE "${spr[@]}" >/dev/null
+  fi
+  "${spriggit[@]}" deserialize -i "$myaml" -o "$t/rt/ArgoniaMapMarkers.esp" "${spr[@]}" >/dev/null
+  "${spriggit[@]}" serialize -i "$t/rt/ArgoniaMapMarkers.esp" -o "$t/y" -g SkyrimSE "${spr[@]}" >/dev/null
+  diff -r "$myaml" "$t/y" >/dev/null || { echo "markers: the YAML's round trip is not clean"; diff -r "$myaml" "$t/y" | head; return 1; }
+  [ "${2:-}" = --check ] || cp "$t/rt/ArgoniaMapMarkers.esp" "$mesp"
+  echo "markers: round trip clean, $(find "$myaml" -name '*.yaml' | wc -l) yaml files"
+  tool nwmap check "$plug/ArgoniaNewWorld.esm" "$t/nw/map" "$t/rt/ArgoniaMapMarkers.esp" > "$t/check.txt" || true
+  grep -E 'nwmap check' "$t/check.txt"
+  local rc=0; "$py" tooling/map_owed.py "$plug/map/markers.json" "$t/nw/map/markers.json" < "$t/check.txt" | tee "$t/owed.txt" || rc=1
+  # --check: the plugin is current only when it owes nothing either (the rebuild's proof of the stage)
+  if [ "${2:-}" = --check ] && grep -q '^owed:' "$t/owed.txt"; then rc=1; fi
+  [ $rc = 0 ] && echo "markers: the world file and the marker plugin hold every marker as the places give it"
+  return $rc
+}
 case "${1:-}" in
   build) build ;;
+  markers) markers "$@" ;;
   seq) tool seq "$2" "$3" ;;   # seq <esp> <out.seq>: a plugin's SEQ file (Seq.cs), its start-game quests
   check)
     build
