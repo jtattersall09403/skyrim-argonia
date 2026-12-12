@@ -859,8 +859,9 @@ def _needles(row: dict) -> set[str]:
     return {max(re.findall(r"[a-z]+", re.sub(r"\\.", " ", m.lower())), key=len) for m in row["match"]}
 
 
-def load_names(root: Path) -> tuple[dict, dict[str, str]]:
-    """The retired-names table and every text file it governs (exempt paths are not read)."""
+def load_names(root: Path, paths: list[str] | None = None) -> tuple[dict, dict[str, str]]:
+    """The retired-names table and every text file it governs (exempt paths are not read); only `paths` (repository
+    paths) when given."""
     p = root / RETIRED
     if not p.exists():
         return {}, {}
@@ -868,11 +869,12 @@ def load_names(root: Path) -> tuple[dict, dict[str, str]]:
     exempt = [_glob_rx(e["glob"]) for e in table["scope"]["exempt"]]
     needles = {k for n in table["names"] for k in _needles(n)}
     files: dict[str, str] = {}
-    for d, ds, fs in os.walk(root):
+    walk = os.walk(root) if paths is None else [(str(root / Path(p).parent), [], [Path(p).name]) for p in paths]
+    for d, ds, fs in walk:
         ds[:] = [x for x in ds if x not in NAME_SKIP_DIRS]
         for f in fs:
             fp = Path(d) / f
-            if fp.suffix not in NAME_SUFFIXES or fp.is_symlink():
+            if not fp.is_file() or fp.suffix not in NAME_SUFFIXES or fp.is_symlink():
                 continue
             rel = fp.relative_to(root).as_posix()
             if any(rx.match(rel) for rx in exempt):
@@ -885,6 +887,15 @@ def load_names(root: Path) -> tuple[dict, dict[str, str]]:
             if any(k in low for k in needles):   # only files that could hold a retired name are kept
                 files[rel] = text
     return table, files
+
+
+def retired_names_in(root: Path, paths: list[str]) -> list[Finding]:
+    """The retired names the given files use outside their allowed sense (the lane check's cut of check_names: the
+    files a change touched, in a second)."""
+    table, files = load_names(root, paths)
+    R = Report()
+    check_names({"names_table": table, "name_files": files}, R)
+    return [f for f in R.items if f.cause == "a retired name in a live file"]
 
 
 def check_names(ctx, R: Report, only=None):

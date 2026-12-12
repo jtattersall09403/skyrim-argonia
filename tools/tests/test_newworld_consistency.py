@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+from pathlib import Path
 
 from tools.newworld import consistency as C
 
@@ -285,3 +286,15 @@ def test_a_record_over_skyrims_ceiling_for_its_kind_fails():
     TIERS_WIDE = dict(TIERS, village=dict(TIERS["village"], population_hi=30))
     c["tiers"] = TIERS_WIDE
     assert "population over Skyrim's ceiling for its kind" in causes(c, "internal")[0]
+
+
+def test_the_lane_cut_of_the_names_check_reads_only_the_changed_files():
+    """2026-12-12: 'the Lamps' (retired: the Lampbearers) landed in a lore topic and only the deploy check saw it."""
+    root = Path(__file__).resolve().parents[2]
+    assert C.retired_names_in(root, ["story/lore/topics/labour-and-bondage.md", "docs/rulings-index.jsonl"]) == []
+    import tempfile
+    with tempfile.TemporaryDirectory(dir=root / "out") as td:
+        rel = Path(td).relative_to(root) / "note.md"
+        (root / rel).write_text("the wrong the Lamps line turns on\n", encoding="utf-8")
+        got = C.retired_names_in(root, [rel.as_posix()])
+    assert [f.what for f in got] == ["'the Lamps' is retired: the Lampbearers"]

@@ -278,7 +278,7 @@ gang-master, and the Ashgate gang's two or three hundred days each (MN01, heavy 
 sixty days left, and the Surkina woman whose ninety days became two hundred and seventy
 (`story/design/quests/lines/chainbreakers-newworld.md` §6); Helstrom's porter, sixty days on a ruling of the naheesh for a harm to
 another household (middling band; what she did is hers to tell); the Eelskins' leader, put under
-an Owing for life on a framed murder, which the table forbids and which is the wrong the Lamps line turns on; the
+an Owing for life on a framed murder, which the table forbids and which is the wrong the Lampbearers' line turns on; the
 Owings House Ulvarys buys at the crossings, grown past paying (`story/design/quests/lines/owing-house.md`).
 
 **The work an Owing is served in**, by place (from §3 and `story/design/province-vibe.md`, real jobs):

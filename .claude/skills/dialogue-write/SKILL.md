@@ -279,7 +279,9 @@ beside the Morrowind one when a topic wants Skyrim's cut of a long answer or its
   as its own line, gated on the player's race).
 - **A person's first topic reply (never a greeting) says who they are** in a clause and explains each of our words (the Hist; the Owing, whole, by the bullet below) the first time this player can meet it; the first person a new player meets also says where they are.
 - **Only the names the player already has**: lines, prompts and journal call a person, group or place by the name
-  the player has been given ("the cutters" until someone gives their name).
+  the player has been given ("the cutters" until someone gives their name), and a faction, order or office by its
+  current name, never a retired one (`story/design/retired-names.json`: "the Lampbearers", never their retired short name); the
+  same holds for the lore topic a line's explanation is written into, which `make land` reads for retired names.
 - **A concept with an approved explanation is explained whole**: a line that explains the Owing or a bought debt to a
   player who does not know it carries every step of the explanation in `story/lore/topics/labour-and-bondage.md` §7,
   in the speaker's voice, and invents no explanation of its own; a line that only mentions it once explained may be

@@ -110,7 +110,8 @@
    {"glob": "story/design/retired-names.json", "why": "this table"},
    {"glob": "docs/design/consistency-rules.md", "why": "documents this table"},
    {"glob": "tools/newworld/consistency.py", "why": "the check"},
-   {"glob": "tools/tests/test_newworld_consistency.py", "why": "the check's fixtures"}
+   {"glob": "tools/tests/test_newworld_consistency.py", "why": "the check's fixtures"},
+   {"glob": "docs/rulings-index.jsonl", "why": "the owner's rulings' recall keys: a retired name is a trigger word of the ruling that retires it"}
   ],
   "owed": [
    {"glob": "plugin/questform-formids.json", "why": "the seed's form id map of the same quests, rewritten by the next quest build"}

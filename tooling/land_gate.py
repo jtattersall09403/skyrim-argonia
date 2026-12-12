@@ -667,6 +667,18 @@ def main(argv=None) -> int:
             print(f"land gate: the world tables were remade from the lane's sources: commit them by path, then commit "
                   f"again: {' '.join(made)}")
             ok = False
+    texts = [p for p in paths if (REPO / p).is_file()]
+    if ok and texts and (REPO / "story/design/retired-names.json").exists():
+        # a retired faction or office name in a changed file (the deploy check's names family, cut to the change)
+        r = subprocess.run([_py(), "-c", "import sys; from pathlib import Path; from tools.newworld import consistency as C; "
+                            "[print(f'{f.evidence}: {f.what}') for f in C.retired_names_in(Path('.').resolve(), sys.argv[1:])]",
+                            *texts], cwd=REPO, capture_output=True, text=True)
+        bad = r.returncode != 0 or bool(r.stdout.strip())
+        print(f"land gate: retired names {'RED' if bad else 'ok'}", flush=True)
+        if bad:
+            print(f"{r.stdout}{r.stderr[-1500:]}land gate: cure: write the current name (story/design/retired-names.json "
+                  "gives it, with each name's allowed senses)")
+            ok = False
     if ok and (REPO / "tools/newworld/story_digest.py").exists() and digest_sources_changed(paths):
         # the story digest is generated from the database: a lane that changes a table or the generator remakes it
         r = subprocess.run([_py(), "-c", "from pathlib import Path; from tools.newworld import refresh as R; "
