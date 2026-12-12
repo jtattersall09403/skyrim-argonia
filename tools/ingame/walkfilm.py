@@ -96,7 +96,10 @@ SMALL_HEIGHT = 432
 # the showcase film (start --showcase): the owner's own film to keep, never cut down to fit a page
 SHOW_FPS = 30
 SHOW_CRF = 18          # x264 slow at crf 18: no loss a viewer sees at 1080p
+SHOW_PAGE_AUDIO_KBPS = 96
 SHOW_AUDIO_KBPS = 160  # stereo AAC
+SHOW_PAGE_MIB = 140    # the page's copy of the film in all: the whole film stays 1080p crf 18, the page gets a 720p fit to this
+SHOW_PAGE_HEIGHT = 720
 SHOW_PART_MIB = 28     # each part of the page's copy, under the artifact's 32 MiB a file
 AUDIO_KBPS = 48       # mono AAC: 48 kbit/s x 60 s / 8 / 1024 = 0.35 MiB a minute of film
 FREEZE_NOISE, FREEZE_SECS = 0.02, 0.6   # a stretch this still for this long is idle
@@ -633,6 +636,35 @@ def render_showcase(raw: Path, sh: list[dict], out: Path) -> None:
                     "-movflags", "+faststart", str(out.resolve())], cwd=work, check=True)
 
 
+def render_page_copy(film: Path, out: Path, target_mib: float = SHOW_PAGE_MIB) -> None:
+    """The page's copy of a showcase film: the whole film (captions already burnt in) scaled to 720p and encoded to
+    the size target by bitrate (the sound's bits first), so the parts the page plays total under it."""
+    secs = probe_secs(film)
+    audio = has_audio(film)
+    kbps = int(max(150, (target_mib * 8 * 1024 * 0.92 - (SHOW_PAGE_AUDIO_KBPS * secs if audio else 0)) / secs))
+    sound = ["-map", "0:a", "-c:a", "aac", "-ac", "2", "-b:a", f"{SHOW_PAGE_AUDIO_KBPS}k"] if audio else ["-an"]
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(film.resolve()), "-map", "0:v",
+                    "-vf", f"scale=-2:{SHOW_PAGE_HEIGHT}", *sound, "-c:v", "libx264", "-preset", "slow",
+                    "-b:v", f"{kbps}k", "-maxrate", f"{int(kbps * 1.3)}k", "-bufsize", f"{kbps * 2}k",
+                    "-profile:v", "high", "-g", str(SHOW_FPS * 2), "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                    str(out.resolve())], check=True)
+
+
+def page_copy(walk: str, films: Path | None = None) -> dict:
+    """Make the page's size-fitted copy of an existing showcase film and segment it into showcase/<walk>/, rewriting
+    the walk's film.json (parts, secs, mib, codecs) and keeping the rest of it."""
+    films = films or FILMS
+    d = films / walk
+    man_path = films / "showcase" / walk / "film.json"
+    man = json.loads(man_path.read_text())
+    whole = d / "film-recut.mp4" if (d / "film-recut.mp4").exists() else d / "film.mp4"
+    small = d / "film.page.mp4"
+    render_page_copy(whole, small)
+    man.update(showcase_parts(small, films / "showcase" / walk))
+    man_path.write_text(json.dumps(man, indent=1))
+    return man
+
+
 def showcase_parts(film: Path, out: Path, part_mib: float = SHOW_PART_MIB) -> dict:
     """The film as one initialisation file and numbered parts (fragmented MP4, no re-encode), each under the
     artifact's limit, in out/: played in order by the page as one film, and joined end to end (init, then each part)
@@ -810,9 +842,11 @@ def cut_showcase(walk: str, events: list[dict], plan_only: bool = False):
     render_showcase(raw, sh, part)
     probe_secs(part)
     part.replace(out)
+    small = d / "film.page.mp4"
+    render_page_copy(out, small)   # the page's copy is fitted to the size target; only film.mp4 is full quality
     man = {"walk": walk, "made": time.strftime("%Y-%m-%d %H:%M", time.gmtime(log_path(walk).stat().st_mtime)),
            "whole": str(out), "sound": has_audio(out), "shots": len(sh),
-           **showcase_parts(out, FILMS / "showcase" / walk)}
+           **showcase_parts(small, FILMS / "showcase" / walk)}
     kept = sum(s["b"] - s["a"] for s in sh)
     moving = kept - sum(max(0.0, min(s["b"], fb) - max(s["a"], fa)) for s in sh for fa, fb in still)
     man.update({"kept_s": round(kept, 1), "moving_s": round(moving, 1),
@@ -1712,6 +1746,7 @@ def main(argv=None) -> int:
     sh = sub.add_parser("sheets", help="a film's contact sheets (a frame every 4 s, nine a sheet) for an inspector")
     sh.add_argument("film")
     sub.add_parser("inspected", help="a cut session's films read by the inspectors: its raw recordings deleted").add_argument("walk")
+    sub.add_parser("page-copy", help="a showcase film's page copy: 720p fitted to the size target, in parts").add_argument("walk")
     rs = sub.add_parser("restore", help="put a subject's earlier film back as its latest, from a copy of it")
     rs.add_argument("key"); rs.add_argument("walk"); rs.add_argument("file")
     a = ap.parse_args(argv)
@@ -1879,6 +1914,9 @@ def main(argv=None) -> int:
     elif a.cmd == "inspected":
         gone = inspected(a.walk)
         print(f"{a.walk}: inspected; {len(gone)} raw recording(s) deleted")
+    elif a.cmd == "page-copy":
+        m = page_copy(a.walk)
+        print(f"{a.walk}: page copy {m['mib']} MiB, {m['secs']} s, {len(m['parts'])} parts")
     elif a.cmd == "restore":
         e = restore(a.key, a.walk, Path(a.file))
         print(f"{a.key}: {e['walk']} of {e['made']}, {e['secs']} s, back as its latest film")
