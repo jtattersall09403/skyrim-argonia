@@ -2001,7 +2001,8 @@ def showcase_film(out: Path, stills: Path = STILLS) -> dict | None:
     got = walkfilm.copy_showcase(out, stills / "walkfilm")
     if not got:
         return None
-    return {**got, "init": f"film/{got['init']}", "parts": [f"film/{q}" for q in got["parts"]]}
+    return {**got, "init": f"film/{got['init']}", "parts": [f"film/{q}" for q in got["parts"]],
+            "download": [f"film/{q}" for q in got.get("download", [])]}
 
 
 BATCH_MIB = 60   # a publish call carries at most 64 MiB

@@ -692,7 +692,40 @@ def showcase_parts(film: Path, out: Path, part_mib: float = SHOW_PART_MIB) -> di
     level = int((r.stdout.strip() or "40").split(",")[0])
     codecs = f'video/mp4; codecs="avc1.6400{level:02x}' + (',mp4a.40.2"' if has_audio(film) else '"')
     return {"init": "init.mp4", "parts": [q.name for q in parts], "secs": round(secs, 1), "mib": round(mib, 1),
-            "codecs": codecs}
+            "codecs": codecs, "download": download_chunks(film, out, part_mib)}
+
+
+def download_chunks(plain: Path, out: Path, part_mib: float = SHOW_PART_MIB) -> list[str]:
+    """The film the page saves: a plain MP4 (one moov first with the whole length, no fragments, so a phone and
+    WhatsApp read its true length) cut by bytes into dl-NNN.bin under the artifact's limit; joined end to end they
+    are that file. The playing parts stay fragments, for MediaSource plays only fragments."""
+    for q in out.glob("dl-*.bin"):
+        q.unlink()
+    data, step, names = plain.read_bytes(), int(part_mib * 2 ** 20), []
+    for i in range(0, len(data), step):
+        names.append(f"dl-{i // step:03d}.bin")
+        (out / names[-1]).write_bytes(data[i:i + step])
+    return names
+
+
+def rebuild_download(walk: str, films: Path | None = None) -> dict:
+    """A showcase's download chunks made again from its playing parts, without re-encoding: the parts joined, remuxed
+    to a plain faststart MP4, cut, and the walk's film.json given their list."""
+    d = (films or FILMS) / "showcase" / walk
+    man = json.loads((d / "film.json").read_text())
+    joined, plain = d / "joined.tmp.mp4", d / "plain.tmp.mp4"
+    try:
+        with joined.open("wb") as f:
+            for n in [man["init"], *man["parts"]]:
+                f.write((d / n).read_bytes())
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(joined), "-c", "copy",
+                        "-movflags", "+faststart", str(plain)], check=True)
+        man["download"] = download_chunks(plain, d)
+    finally:
+        joined.unlink(missing_ok=True)
+        plain.unlink(missing_ok=True)
+    (d / "film.json").write_text(json.dumps(man, indent=1))
+    return man
 
 
 FRAMECHECK_EVERY = 2.0   # seconds of kept footage between frames the eye-check reads (the recut of showcase-20261211b)
@@ -873,9 +906,10 @@ def copy_showcase(out: Path, films: Path | None = None) -> dict | None:
     dst = out / "showcase"
     shutil.rmtree(dst, ignore_errors=True)
     dst.mkdir(parents=True)
-    for f in [man["init"], *man["parts"]]:
+    for f in [man["init"], *man["parts"], *man.get("download", [])]:
         shutil.copy2(src / f, dst / f)
-    return {**man, "init": f"showcase/{man['init']}", "parts": [f"showcase/{q}" for q in man["parts"]]}
+    return {**man, "init": f"showcase/{man['init']}", "parts": [f"showcase/{q}" for q in man["parts"]],
+            "download": [f"showcase/{q}" for q in man.get("download", [])]}
 
 
 def probe_secs(p: Path) -> float:
@@ -1793,6 +1827,7 @@ def main(argv=None) -> int:
     sub.add_parser("owed", help="the places and quests a session filmed with no film from it; exit 1 while any").add_argument(
         "walk", nargs="?")
     sub.add_parser("page-copy", help="a showcase film's page copy: 720p fitted to the size target, in parts").add_argument("walk")
+    sub.add_parser("download-chunks", help="a showcase's download chunks again from its parts, no re-encode").add_argument("walk")
     sub.choices["page-copy"].add_argument("--film", help="the whole film to fit, when it is not <walk>/film.mp4")
     rs = sub.add_parser("restore", help="put a subject's earlier film back as its latest, from a copy of it")
     rs.add_argument("key"); rs.add_argument("walk"); rs.add_argument("file")
@@ -1971,6 +2006,9 @@ def main(argv=None) -> int:
     elif a.cmd == "page-copy":
         m = page_copy(a.walk, whole=Path(a.film) if a.film else None)
         print(f"{a.walk}: page copy {m['mib']} MiB, {m['secs']} s, {len(m['parts'])} parts")
+    elif a.cmd == "download-chunks":
+        m = rebuild_download(a.walk)
+        print(f"{a.walk}: {len(m['download'])} download chunks")
     elif a.cmd == "restore":
         e = restore(a.key, a.walk, Path(a.file))
         print(f"{a.key}: {e['walk']} of {e['made']}, {e['secs']} s, back as its latest film")
