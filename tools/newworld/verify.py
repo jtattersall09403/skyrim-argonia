@@ -70,7 +70,6 @@ DATA = Path(os.environ.get("ARGONIA_GAME_ROOT", Path.home() / "games/skyrimse"))
 BIN = REPO / "out/tools/ArgoniaPlugin-verify"
 MASTERS = ["Skyrim.esm", "Update.esm", "Black Marsh.esm"]
 ESM = "ArgoniaNewWorld.esm"
-MARKERS = 116
 FLOWER_GRASS_DENSITY = 40   # Flower Fields copies thinned to King of the Murkmire's flower grasses (docs/design/dressing.md); NewWorld.cs FlowerGrassDensity
 GRASS_SHARE_MIN = 0.80   # land quadrants (mean height above water) with a grass-bearing texture layer
 REFS_CAP = 162           # natural refs in a cell: vanilla's forested max
@@ -156,14 +155,15 @@ def jload(p: Path):
 
 def marker_row(H: dict, plan: dict, markers: list[dict], main: str | None) -> tuple:
     """Each worldspace's persistent cell holds the map markers of the places it owns (worldspaces.of_place; a place the
-    plan does not know is the mainland's), and the markers number MARKERS in all."""
+    plan does not know is the mainland's), and the world file holds exactly the markers the map data gives (no count kept
+    here: the places give the number)."""
     from tools.newworld import worldspaces as W
     want = Counter(W.of_place(plan, m["place"]) or main for m in markers) if plan else Counter({main: len(markers)})
     got = {x["edid"]: x.get("map_markers", 0) for x in H.get("worlds") or []} or {main: (H.get("world") or {}).get("map_markers", 0)}
     bad = {e: f"{got.get(e, 0)}/{want.get(e, 0)}" for e in set(want) | set(got) if got.get(e, 0) != want.get(e, 0)}
-    return (f"map markers in each worldspace's persistent cell, by the places it owns ({MARKERS} in all)",
+    return (f"map markers in each worldspace's persistent cell, by the places it owns ({len(markers)} in all)",
             "; ".join(f"{e} {got.get(e, 0)}/{want.get(e, 0)}" for e in sorted(set(want) | set(got))),
-            not bad and sum(got.values()) == MARKERS == len(markers), f"wrong: {bad}" if bad else "")
+            not bad and sum(got.values()) == len(markers), f"wrong: {bad}" if bad else "")
 
 
 def cover_rows(H: dict, cells: dict) -> list[tuple]:

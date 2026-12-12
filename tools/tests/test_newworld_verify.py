@@ -119,7 +119,6 @@ def _reg(edid, ws=None, weathers=("W",), border=False):
 
 
 def test_marker_row_counts_each_worldspace_by_its_places(monkeypatch):
-    monkeypatch.setattr(v, "MARKERS", 2)
     mks = [{"place": "a"}, {"place": "b"}]
     H = {"worlds": [{"edid": "Main", "map_markers": 1}, {"edid": "Isle", "map_markers": 1}]}
     assert v.marker_row(H, _plan(), mks, "Main")[2]
