@@ -34,8 +34,6 @@ touches:
   access: write
 - id: faction.toh-reel-ka-contact
   access: write
-- id: faction.mn05.keel-raa-hands
-  access: write
 - id: flag.main.thread-severed
   access: write
 - id: topic.mn-eye-of-argonia
@@ -850,7 +848,7 @@ placements:
     place: helstrom
     rule: navmesh
     need: in the Runners' Room of the Xanmeer (HelstromXanmeer), standing at its table, 9 to 18 by her place routine (she walks four hours each way from her house), at her house (01ArgonianHouseinside.8) at night; from the player's arrival to the jar's hand-in she waits at her table at any hour, so the quest does not rest on the hours
-    room: Runners' Room
+    room: The Xanmeer
   waits:
     from: 10
     to: 30
@@ -891,8 +889,8 @@ placements:
     place: helstrom
     rule: navmesh
     need: inside the Boatmen's Lodge (Helstrom's inn, a ship's hold interior; Sleeps-Last keeps it), among the crates and
-      the shelf at the far end of the hold from the door; not hostile; in faction.mn05.keel-raa-hands
-    room: Boatmen's Lodge
+      the shelf at the far end of the hold from the door; not hostile
+    room: The Boatmen's Lodge
   enabled: true
 - ref: thing.mn05.keel-raa-pack
   kind: thing
@@ -904,7 +902,7 @@ placements:
   owner: npc.mn.keel-raa
   anchor:
     place: helstrom
-    room: Boatmen's Lodge
+    room: The Boatmen's Lodge
     rule: surface
     need: on the crates at the far end of the hold, behind where Keel-Raa and his two hired blades stand facing the door
   enabled: true
@@ -928,8 +926,8 @@ placements:
   anchor:
     place: helstrom
     rule: navmesh
-    need: inside the Boatmen's Lodge, standing beside Keel-Raa among the crates at the far end of the hold; not hostile; in faction.mn05.keel-raa-hands
-    room: Boatmen's Lodge
+    need: inside the Boatmen's Lodge, standing beside Keel-Raa among the crates at the far end of the hold; not hostile
+    room: The Boatmen's Lodge
   enabled: true
 - ref: npc.mn.ah-meesei
   kind: person
@@ -945,8 +943,8 @@ placements:
   anchor:
     place: helstrom
     rule: navmesh
-    need: inside the Boatmen's Lodge, sitting on a crate beside Keel-Raa at the far end of the hold; not hostile; in faction.mn05.keel-raa-hands
-    room: Boatmen's Lodge
+    need: inside the Boatmen's Lodge, sitting on a crate beside Keel-Raa at the far end of the hold; not hostile
+    room: The Boatmen's Lodge
   enabled: true
 - ref: npc.mn.cheeval-xu
   kind: person

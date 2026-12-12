@@ -396,7 +396,7 @@ placements:
     rule: navmesh
     need: at her table in the Runners' Room of the Xanmeer (HelstromXanmeer, helstrom.XANTALLYNESH) from 9 to 18, at her
       house by the city landing (01ArgonianHouseinside.8) at night, as Helstrom's people.jsonl has her
-    room: Runners' Room
+    room: The Xanmeer
   enabled: true
 conclusions:
 - id: c1

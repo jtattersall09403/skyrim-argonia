@@ -233,7 +233,7 @@ placements:
   name: Nesh-Deeka
   anchor:
     place: helstrom
-    room: Runners' Room
+    room: The Xanmeer
     rule: navmesh
     need: Nesh-Deeka at the table of the Runners' Room in the Xanmeer, its door named "Runners' Room"
   enabled: true

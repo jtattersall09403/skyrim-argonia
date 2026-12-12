@@ -166,7 +166,7 @@ placements:
   name: Nesh-Deeka
   anchor:
     place: helstrom
-    room: Runners' Room
+    room: The Xanmeer
     rule: navmesh
     need: Nesh-Deeka in the Runners' Room of the Xanmeer
 - ref: npc.mn09.dead

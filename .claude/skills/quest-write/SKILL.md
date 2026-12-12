@@ -208,7 +208,7 @@ general.md's table of dramatic jobs, not scripted.
     `placements` row: an existing reference by its form key from the census, or a new one with its base and its
     anchor. At a place of the new world the anchor is `{place, rule, need, room?}`: `need` says in words where it
     stands and what it stands by, as a spot the place shows (a named room, a piece, a door, a person, "the far end"),
-    and the record gives no position; after adding or changing one at a drafted place, run the place's
+    and the record gives no position; `room` is the interior cell it stands in, by the exact name its door shows (the place's `room_names`, article and all: "The Boatmen's Lodge"), and a part of a cell behind a named inner door (the Runners' Room of the Xanmeer) is said in `need`, with `room` the cell that holds it; after adding or changing one at a drafted place, run the place's
     `draft quests <place_id>` stage, which drafts its spot from those words for the owner to move, and see the spot
     stands on open floor as place-story (Quest things get first spots) sets it. The writer decides
     what each placement is and what the play needs of it: a foe the place's record promises, at a fixed `level`; a

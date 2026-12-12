@@ -3,9 +3,10 @@
 
     python3 tooling/deploy_check.py [--fresh]        (make check-all WHY=deploy|phase-close)
 
-Each stage is here for one fault and has a time budget (docs/design/gate.md). A stage green for this very tree is not
-run again (the state is keyed on the tree's content: a rerun after a fix runs only what was red or not yet run;
---fresh runs all). A red stage prints its one-line cure; generated files are refreshed before the record checks.
+Each stage is here for one fault and has a time budget (docs/design/gate.md). Every stage runs, red or not, and the
+run ends with every red and its one-line cure, so one red never hides another. A stage green for this very tree is
+not run again (the state is keyed on the tree's content: a rerun after a fix runs only what was red; --fresh runs
+all). Generated files are refreshed before the record checks.
 """
 from __future__ import annotations
 
@@ -68,7 +69,8 @@ def tree() -> str:
                           text=True).stdout.strip()
 
 
-def main(argv: list[str]) -> int:
+def main(argv: list[str], stages: list | None = None) -> int:
+    stages = STAGES if stages is None else stages
     t0, key = time.time(), tree()
     st = json.loads(STATE.read_text()) if STATE.exists() else {}
     green = set(st.get("green", [])) if st.get("tree") == key and "--fresh" not in argv else set()
@@ -76,7 +78,8 @@ def main(argv: list[str]) -> int:
     env.pop("PAGES_DEFERRED", None)
     if subprocess.run([PY, "tooling/pages.py", "owe"], cwd=REPO, env=env, capture_output=True).returncode:
         print("deploy check: could not judge the pages")
-    for name, cmd, fault, cure in STAGES:
+    reds = []
+    for name, cmd, fault, cure in stages:
         if name in green and name not in MACHINE:
             print(f"deploy check: {name} green for this tree (kept)")
             continue
@@ -90,17 +93,19 @@ def main(argv: list[str]) -> int:
                 rc, cure = 1, f"tooling/lane_commit.sh -m 'generated files refreshed' -- {' '.join(files)}; run again"
         print(f"deploy check: {name} {'ok' if rc == 0 else 'RED'} ({time.time() - t:.0f}s)", flush=True)
         if rc:
-            print(f"deploy check: {name} guards against {fault}\ndeploy check: cure: {cure}")
-            STATE.parent.mkdir(parents=True, exist_ok=True)
-            STATE.write_text(json.dumps({"tree": key, "green": sorted(green)}) + "\n")
-            print("DEPLOY CHECK RED")
-            return 1
-        green.add(name)
+            reds.append((name, fault, cure))
+            green.discard(name)
+        else:
+            green.add(name)
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps({"tree": key, "green": sorted(green)}) + "\n")
+    for name, fault, cure in reds:
+        print(f"deploy check: {name} RED: guards against {fault}\ndeploy check:   cure: {cure}")
+    if reds:
+        print(f"DEPLOY CHECK RED ({len(reds)}: {', '.join(n for n, _, _ in reds)}; {time.time() - t0:.0f}s)")
+        return 1
     print(f"DEPLOY CHECK GREEN ({time.time() - t0:.0f}s)")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

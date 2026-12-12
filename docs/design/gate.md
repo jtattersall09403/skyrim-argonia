@@ -81,8 +81,9 @@ it records every red in `docs/red-lessons.jsonl`. It never blocks a landing; the
 This check guards a deploy from harm a player or the owner would meet. It runs once, before a deploy and at a
 phase's close. Its budget is ten minutes on the build VM; measured on 2026-12-04, the stages totalled about five
 minutes (301 s). `tooling/deploy_check.py` holds it. A stage that passed for this very tree does not run again, so a
-rerun after a fix runs only what failed or had not yet run (`--fresh` runs every stage). A failing stage names the
-fault it guards against and the one line that cures it.
+rerun after a fix runs only what failed (`--fresh` runs every stage). Every stage runs whether an earlier one failed or
+not, and the run ends with every failing stage, the fault each guards against and the one line that cures it, so one
+red never hides another.
 
 | Stage | The fault it exists for | Time measured |
 |---|---|---|
