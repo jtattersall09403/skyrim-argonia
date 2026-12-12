@@ -278,15 +278,20 @@ def patch(base: Path, pats: list[dict], log=print, ground=None) -> dict:
 def behave(actors: dict) -> None:
     """Each creature behaves as its author made it: its kind's bindings row may override that (`behaviour.override`:
     aggression, confidence, ring, with its `why`), which the world writer applies as the actor's `ai`; nothing else
-    changes a creature's behaviour."""
+    changes a creature's behaviour. The kind's `shown_name` is laid here too, as the base is never placed again: a
+    kind renamed after the base gets its name on its band copies only by this stage."""
     from tools.newworld.ecology import place as _P
     kinds = json.loads((_P.SRC / "bindings.json").read_text())["kinds"]
     for a in actors.values():
         a.pop("flees", None)
         a.pop("ai", None)
-        ov = (kinds.get(a.get("kind")) or {}).get("behaviour", {}).get("override")
+        a.pop("shown", None)
+        row = kinds.get(a.get("kind")) or {}
+        ov = row.get("behaviour", {}).get("override")
         if ov:
             a["ai"] = ov
+        if row.get("shown_name"):
+            a["shown"] = row["shown_name"]
 
 
 def apply(base: Path | None = None, out: Path | None = None, patches: Path | None = None, log=print, ground=None) -> dict:

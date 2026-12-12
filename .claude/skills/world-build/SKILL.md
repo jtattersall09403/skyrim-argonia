@@ -93,7 +93,8 @@ bounded area:
   the cell it lands in, and counts every actor of that cell against the band's cap.
 
   A creature's shown name is one row: `shown_name` (and `shown_replaces`, the author's word it replaces) on the
-  kind in `newworld/sources/ecology/bindings.json`. The ecology stage writes it on the kind's band copies, the places
+  kind in `newworld/sources/ecology/bindings.json`. The `ecology-patch` stage writes it on the kind's band copies
+  (the base's actors are never placed again, so a rename reaches them only there), the places
   writer on the world file's records, and the loot check reads the same row: a renamed kind's copies must carry that
   name and fail with the author's. A lane that renames a kind runs `pytest tools/tests/test_newworld_ecology_loot.py`
   and the small world, whose esm stage runs the loot check, before it lands.

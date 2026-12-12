@@ -184,3 +184,14 @@ def test_a_creature_more_than_a_body_under_the_ground_fails_the_check(tmp_path):
     E.apply(b, out, pat, log=lambda *_: None)
     assert E.check(b, out, pat, log=lambda *_: None, ground=lambda x, y: 50.0) == 0
     assert E.check(b, out, pat, log=lambda *_: None, ground=lambda x, y: 250.0) == 1
+
+
+def test_behave_lays_the_kinds_shown_name_over_the_base(monkeypatch, tmp_path):
+    """A kind renamed after the base: the patch stage gives its band copies the bindings row's shown name."""
+    import json as _j
+    from tools.newworld.ecology import patch as P, place as _P
+    (tmp_path / "bindings.json").write_text(_j.dumps({"kinds": {"trike": {"shown_name": "Spike Lizard"}, "frog": {}}}))
+    monkeypatch.setattr(_P, "SRC", tmp_path)
+    acts = {"a": {"name": "a", "kind": "trike"}, "b": {"name": "b", "kind": "frog", "shown": "Old"}}
+    P.behave(acts)
+    assert acts["a"]["shown"] == "Spike Lizard" and "shown" not in acts["b"]
