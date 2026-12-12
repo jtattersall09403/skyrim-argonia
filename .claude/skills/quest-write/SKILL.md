@@ -264,8 +264,12 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
    The entry is specific enough that a new player can say what to get, where, and what is in the way. The marker points at the obvious main route (the person with the key, the
    front door); a sneakier or side way is only mentioned, for the player to find. Every quest has a way for a player
    with no stealth (a fight, Speech or gold, magic), stated. Every sneak way says what happens if the player is
-   caught (who sees, what they do: hostile, a fine, thrown out, a fight; how the quest still goes on) and whether
-   its doors and hatches are locked (lock level, where the key is).
+   caught (who sees, what they do; how the quest still goes on) and whether its doors and hatches are locked (lock
+   level, where the key is), and the placements build exactly that by Skyrim's crime system: an owner under a place's
+   law (the default for a person at a drafted place) answers a seen theft with a bounty and the guards, never a
+   fight; owners who fight a thief they catch are a `band` (quests-on-a-world.md, "A band outside the place's law"),
+   and so is anyone the record says can be fought without a crime. A `goesWrong` that promises a fight on being
+   caught is refused (`caught`) until its owner has the band.
 5. **Give every new term a gloss and a topic.** Each Jel word, name, faction, rank or piece of lore met here is a
    `terms` row: told plainly on the path at first use (a few words beside it), and a topic the player can pick to
    hear more: what the Jel word means, the faction's history and name, the person's backstory. Those topics stay

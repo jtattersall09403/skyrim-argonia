@@ -1645,7 +1645,9 @@ CREATE TABLE "quest_thing_state" (
 -- person's or creature's fixed level (decision 0035). `outfit`: a new person's outfit (an OTFT form key the load order holds), worn in place of
 -- its template's; `weapons`: the weapons it carries then, form keys separated by commas. `held`: a new person held captive
 -- (caged or bound) who stays on their spot, as Skyrim's caged captives do (DefaultStayAtEditorLocation), until a quest
--- package moves them. `picked`: a new item thing picked by E from a plant (a TREE such as the hanging moss, or a FLOR):
+-- package moves them. `band`: a new person of a band outside the place's law (a faction id of
+-- ours, shared by the band; no crime faction, so a theft from one of them that one of them sees brings the band's fight,
+-- and a fight with them is no crime). `picked`: a new item thing picked by E from a plant (a TREE such as the hanging moss, or a FLOR):
 -- our copy of that plant, its harvest giving the thing, stands exactly at the spot in the thing's stead and never moves,
 -- as Bethesda stands a quest plant. `count`: how many of a stock item lie in one placed reference.
 -- `lock_level` (novice to master, or key) and `lock_key` (the key: a thing ref of the quest or an item id) lock a
@@ -1677,6 +1679,7 @@ CREATE TABLE "quest_placement" (
   "outfit" TEXT,
   "weapons" TEXT,
   "held" BOOLEAN CHECK ("held" IN (0, 1)),
+  "band" TEXT,                           -- a new person of a band outside the place's law: this faction of ours, no crime faction
   "freed_stage" INTEGER,                 -- a held person walks out of her cage and away from this stage on
   "freed_to" TEXT,                       -- ... to this ref of the record (a marker past the place's edge)
   "waits_from" INTEGER,                  -- a person waits at her post from this stage (a quest-giver the player comes back to) ...

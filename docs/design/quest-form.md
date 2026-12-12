@@ -457,7 +457,7 @@ moved (`npcAtMark`, `setSchedule`, `moveRef`, the player included); `knowsTopic`
 an `any` or a `not` as a gate; an `all` around a trigger; a flag moving a stage; any other term; and missing data:
 `placement` (a named ref without a placements row), `objective target`, `objective text`, `start`, `death both
 ways` (a death that both fails and moves the quest), `fallback`, `unsaid line`, `variant`, `trigger`, `late trigger`, `item id`,
-`place name`, and a regard step or gate outside Skyrim's (`changeDisposition`, `dispositionAtLeast`). A value of the
+`place name`, `caught` (a `goesWrong` that promises a fight when the player is caught taking a thing whose owner keeps a place's law: a seen theft from such a person is a bounty, no fight; the owner and those who fight beside them take `band`), and a regard step or gate outside Skyrim's (`changeDisposition`, `dispositionAtLeast`). A value of the
 wrong kind (a rank by name, not number) stops the compile and is refused as `record`. The terms of the approved blocks
 (blocks.md: `setPlayerName`, `showChoice`, `killNpc`, `fadeToBlack`, `endingScene`, `spellCastNear` and
 `placeEntered`) compile to their blocks; the blocks a record does not yet say in its own terms (a scene with

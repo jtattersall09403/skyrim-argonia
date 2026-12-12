@@ -1606,6 +1606,12 @@
       ]
      ],
      [
+      "band",
+      [
+       "band"
+      ]
+     ],
+     [
       "freed_stage",
       [
        "freed",
@@ -1697,6 +1703,7 @@
      "outfit",
      "weapons",
      "held",
+     "band",
      "freed",
      "waits",
      "count",

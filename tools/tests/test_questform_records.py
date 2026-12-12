@@ -173,3 +173,19 @@ def test_a_captive_given_freed_is_refused(world):
     finally:
         qc.export = real
     assert any(term == "placement" and "freed is retired" in hint and "fadeToBlack" in hint for term, _, hint in c.refused)
+
+
+# -- a fight promised when the player is caught taking a thing is built: its owner's band answers a seen theft ---------
+def test_a_promised_caught_fight_is_built_by_a_band_and_refused_without_one(world):
+    from tools.argonia_world import quest_record
+    form, refused = qc.compile_quest(world, "quest.main.mn05")
+    assert refused == []
+    for who in ("npc.mn.keel-raa", "npc.mn.varus-atrius", "npc.mn.ah-meesei"):
+        r = ref(form, who)
+        assert r["allies"] == ["faction.mn05.keel-raa-band"] and "crime_faction" not in r
+    rec = quest_record.load_yaml(quest_record.view_path("quest.main.mn05"))
+    for p in rec["placements"]:
+        p.pop("band", None)
+    c = qc.Compiler(world, rec["id"], rec)
+    c.compile()
+    assert [(t, w) for t, w, _ in c.refused if t == "caught"] == [("caught", "placement thing.mn.stolen-sap-jar")]

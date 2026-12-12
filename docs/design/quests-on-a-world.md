@@ -98,6 +98,13 @@ as any change to the method; the quest skills carry it step by step, and their m
   player by his own line, because a person whose base is made hostile fights everyone near him.
 - **A foe the place's record promises** is the quest's placement at a fixed `level`, and the place's stock source
   marks that promise `by: record`, `delivered`, listing each `<quest id>/<ref>` in its why.
+- **A band outside the place's law** (a go-between and his hired blades, a crew the levy looks away from): each is
+  a new person with `band: <one faction id of ours>`, the same for the whole band. They have no crime faction, as
+  Skyrim's world-encounter people have none: a theft from one of them that one of them sees is answered by the band
+  with a fight, a fight with them is no crime, and an unseen theft goes unanswered. A person left under the place's
+  law (the default at a drafted place) only reports a seen theft to that law, as a bounty; so a record whose
+  `goesWrong` promises a fight on being caught gives the thing's owner a band, and the compiler refuses it otherwise
+  (`caught`).
 - **A captive** is `held: true` in a cage or bonds: she stays on her spot through any fight. Her cage is Skyrim's
   named cage door with the cage's own frame (so the Open prompt shows), set on the ground with its door in its own
   doorway at the cage's origin and turn, and its lock always has a key, which the record names and places on the

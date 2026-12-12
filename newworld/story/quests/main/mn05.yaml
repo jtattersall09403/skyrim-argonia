@@ -187,8 +187,9 @@ foundation: 'Built from main-plot.md §5 quest 5 and the rank table. The player 
   player what the Eye of Argonia is and where it lies; the player says what the draught must be for and she agrees. To prove
   the player she sends them for a jar of stolen sap kept by Keel-Raa, an Unbound go-between who lodges at the Boatmen''s
   Lodge (Helstrom''s inn, a ship''s hold interior kept by Sleeps-Last) with two hired blades beside him, none hostile, in a
-  band of ours whose members'' wrongs Helstrom''s levy does not punish (Skyrim''s flag that reports no crimes against its
-  members). The jar is in his pack, a knapsack on the crates behind the three. The player lifts it from the pack unseen
+  band of ours outside Helstrom''s law (`band`: a faction of their own and no crime faction, as Skyrim''s people outside
+  a hold''s law have none), so the levy does not punish a fight with them, and a theft from the pack that one of the
+  three sees is answered by the three themselves. The jar is in his pack, a knapsack on the crates behind the three. The player lifts it from the pack unseen
   (Sneak), buys it for 100 gold (he gives the player the pack, and so the one jar in it), or fights the three for it. On the
   jar''s hand-in Nesh-Deeka makes the player a Voh-Vastei (the rank, Sign of Cipactli''s light Argonian armour under our
   name, the order''s traders and 200 gold), gives the order''s aim and her one lead, an "Eye of Argonia" for sale in Gideon,
@@ -883,6 +884,7 @@ placements:
     id: 'Skyrim.esm:103512'
     about: WEThiefArgonianM, an Argonian male in light armour with a blade; held at the fixed level below
   name: Keel-Raa
+  band: faction.mn05.keel-raa-band
   level: 6
   killChoice: true
   anchor:
@@ -921,6 +923,7 @@ placements:
     id: 'Skyrim.esm:103500'
     about: WEAdventurerWarriorDualImperialM, an Imperial male sword-hand in armour; held at the fixed level below
   name: Varus Atrius
+  band: faction.mn05.keel-raa-band
   level: 5
   killChoice: true
   anchor:
@@ -936,6 +939,7 @@ placements:
     id: 'Skyrim.esm:103511'
     about: WEAssassinArgonianF, an Argonian female blade; held at the fixed level below, in her own kit
   name: Ah-Meesei
+  band: faction.mn05.keel-raa-band
   level: 5
   outfit: 'helstrom:otft:stock:helstrom.GB97J7STHRZRTTP72ZHG4RN4BE'
   weapons: '021330:ArgoniaNewWorld.esm, 021334:ArgoniaNewWorld.esm'

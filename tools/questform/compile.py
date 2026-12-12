@@ -997,12 +997,36 @@ class Compiler:
             return rows[0]["words"], t["label"], True, []
         return t.get("intent") or t["label"], t["label"], False, []
 
+    def _caught(self) -> None:
+        """A record that promises a fight when the player is caught taking a thing (its `goesWrong`) has it built:
+        the thing's owner, or its container's, is a person of a band (`band`: no crime faction, so the owner and
+        the band answer a theft they see themselves) or hostile. A person under a place's law only reports a theft to
+        that law, which is a bounty and no fight."""
+        said = str((self.rec.get("shapeData") or {}).get("goesWrong") or "").lower()
+        if not (re.search(r"\b(seen|caught|catch|catches)\b", said) and re.search(r"\b(fight|set on|attack)", said)):
+            return
+        boxes = {r["container"] for r in self.rows.values() if r["container"]}
+        for ref, r in self.rows.items():
+            if ref in boxes:      # the container is opened, never taken: its contents are the theft
+                continue
+            box = self.rows.get(r["container"] or "") if r["kind"] == "thing" else None
+            owner = r["owner"] or (box or {}).get("owner")
+            o = self.rows.get(owner or "")
+            if not (r["kind"] == "thing" and o and o["kind"] == "person"):
+                continue
+            if not (o.get("band") or o["hostile"]):
+                self.refuse("caught", f"placement {ref}", f"goesWrong promises a fight when the player is caught "
+                            f"taking it, but its owner {owner} keeps a place's law (a seen theft is a bounty, no "
+                            f"fight): give {owner} and the people who fight beside them `band: <a faction id of "
+                            "ours>`")
+
     # -- refs: every row of the record's placements --------------------------------------------------------------
     def refs(self) -> list[dict]:
         for ref, where in sorted(self.used_refs.items()):
             if ref not in self.rows:
                 self.refuse("placement", where, f"{ref}: add a placements row (an existing reference by form key, "
                             "or a base and an anchor)")
+        self._caught()
         out = []
         for ref in sorted(self.rows):
             r = self.rows[ref]
@@ -1038,6 +1062,13 @@ class Compiler:
                                 "faction is not known")
                 elif (fac := _place_faction(r["place"], "town")) is not None:
                     o["allies"] = [fac]
+            elif r.get("band"):
+                # a band outside the place's law, as Skyrim's people with no crime faction: one faction of ours the
+                # band shares (each helps the others), no crime faction, so a theft from one of them that one of them
+                # sees is answered by the band itself, and a fight with them is no crime
+                if r["kind"] != "person" or r["form_key"] or cast or r["hostile"] or r.get("held"):
+                    self.refuse("placement", where, f"{ref}: band is for a new person of ours who is not hostile")
+                o["allies"] = [r["band"]]
             elif (r["kind"] == "person" and r["place"] and not r["form_key"] and not cast and not r["hostile"]
                   and (crime := _place_faction(r["place"], "crime")) is not None):
                 # a new person at a drafted place keeps that place's law, as its own people do (its crime faction:
