@@ -56,9 +56,19 @@ def _kw(f: dict) -> list[int]:
     return list(struct.unpack(f"<{len(b) // 4}I", b))
 
 
-def check(npcs: dict, band_keywords: set[int] = frozenset()) -> tuple[list, int]:
+def shown_names() -> dict[str, str]:
+    """Each renamed kind's record editor ids -> the name its copies show: the `shown_name` of the kind's row in
+    newworld/sources/ecology/bindings.json, the table the ecology stage writes the name from."""
+    import json
+    kinds = json.loads((REPO / "newworld/sources/ecology/bindings.json").read_text())["kinds"]
+    return {r.split(":", 1)[1]: k["shown_name"] for k in kinds.values() if k.get("shown_name") for r in k["records"]}
+
+
+def check(npcs: dict, band_keywords: set[int] = frozenset(), shown: dict[str, str] | None = None) -> tuple[list, int]:
     """npcs: editor id -> subrecord dict; band_keywords: the keywords a band adds (the alarm calls' predator marks,
-    NewWorldAlarm.Mark). -> (faults, band copies checked)."""
+    NewWorldAlarm.Mark); shown: a renamed kind's source editor id fragment -> the name its copies must carry (FULL is
+    the one field that then must differ from the source, and equal that name). -> (faults, band copies checked)."""
+    shown = shown or {}
     faults, n = [], 0
     for ed, f in sorted(npcs.items()):
         if not ed.startswith("ANW_Eco_"):
@@ -72,7 +82,13 @@ def check(npcs: dict, band_keywords: set[int] = frozenset()) -> tuple[list, int]
         kit = "DOFT" in f and f.get("DOFT") != src.get("DOFT")
         calm = calmed(f, src)
         kws = [x for x in _kw(f) if x not in band_keywords] == [x for x in _kw(src) if x not in band_keywords]
+        srcname = base.rsplit("_D", 1)[0]
+        new = next((v for e, v in shown.items() if e in srcname), None)
+        if new is not None and f.get("FULL") != [new.encode() + b"\0"]:
+            faults.append(f"{ed}: FULL is not the kind's shown name {new!r}")
         for k in set(f) | set(src):
+            if k == "FULL" and new is not None:
+                continue
             if k in ("KWDA", "KSIZ") and kws:
                 continue
             if k in BAND_FIELDS or (kit and k in KIT_FIELDS) or (calm and k == "AIDT") or f.get(k) == src.get(k):
@@ -104,7 +120,7 @@ def main(argv=None) -> int:
     p = Plugin.read(a.esm, {"NPC_", "KYWD"})
     npcs = {r.edid: fields(r) for r in p.records("NPC_") if r.edid}
     band = {r.formid for r in p.records("KYWD") if (r.edid or "").startswith("ANW_AlarmPredator")}
-    faults, n = check(npcs, band)
+    faults, n = check(npcs, band, shown_names())
     print(f"loot check: {n} band copies, {len(faults)} faults")
     for x in faults[:30]:
         print("  " + x)

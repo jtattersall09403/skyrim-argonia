@@ -76,3 +76,4 @@
 {"slug": "owing-table-and-numbers", "title": "The Owing said naturally from a table of sentence lengths, numbers in words in speech, unused dialogue deleted, the review made cheap", "steps": ["landed", "deployed"], "evidence": "owner, chat, 2026-12-11", "at": "2026-12-11T17:22:57Z"}
 {"slug": "walkfilm-room", "title": "Session film disk room: rate from session recordings only, --hours", "steps": ["landed"], "evidence": "tools/tests/test_ingame_walklist.py", "at": "2026-12-11T22:27:33Z"}
 {"slug": "ask:walkfilm-look-captions", "title": "Walk film: look captions over the view before the note", "steps": ["landed"], "evidence": "tools/tests/test_walkfilm_look_leaves.py", "at": "2026-12-12T00:16:03Z"}
+{"slug": "ask:small-world-loot-name-check", "title": "Small world red: loot check demanded the author's name on renamed Spike Lizard copies", "steps": ["landed"], "evidence": "nw-small.log 605-623", "at": "2026-12-12T01:59:23Z"}
