@@ -88,3 +88,12 @@ def test_an_outside_quest_thing_has_bare_ground_under_and_around_it(tmp_path):
     assert [g["id"] for g in got] == ["quest thing thing.note"]
     Z = wc.zero_vertices(got)
     assert (round(1000 / 128), round(2000 / 128)) in Z and len(Z) >= 4
+
+
+def test_a_later_listed_quest_thing_is_reported_not_failed(tmp_path, monkeypatch):
+    (tmp_path / wc.QUEST_THINGS_LATER).write_text(json.dumps({"rows": ["p|quest thing thing.a"]}))
+    monkeypatch.setattr(wc, "place_report", lambda *a, **k: {"walks": [
+        {"id": "quest thing thing.a", "grassy": 1, "vertices": 4, "worst": 1.0, "at": [0, 0], "grown_by": "g"},
+        {"id": "quest thing thing.b", "grassy": 1, "vertices": 4, "worst": 1.0, "at": [0, 0], "grown_by": "g"}]})
+    got = wc.place_faults("p", places=tmp_path)
+    assert len(got) == 1 and "thing.b" in got[0]

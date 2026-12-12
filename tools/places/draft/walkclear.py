@@ -75,6 +75,16 @@ def quest_things(pdir: Path) -> list[dict]:
             if str(r.get("ref", "")).startswith("thing.") and r.get("space", "exterior") == "exterior" and r.get("pos")]
 
 
+QUEST_THINGS_LATER = "quest-things-under-grass.later.json"   # newworld/places/: the later list's F015 rows, report-only
+
+
+def quest_things_later(places: Path = PLACES) -> set[str]:
+    """`<place>|quest thing <ref>` findings standing when the quest-thing check came (the later list's
+    outpost-m6-m66 F015): reported by place_report, never failed by place_faults; a new one fails."""
+    p = places / QUEST_THINGS_LATER
+    return set(json.loads(p.read_text()).get("rows", [])) if p.exists() else set()
+
+
 DOORSTEP_HALF = 64.0   # a doorstep's half width: a person passing through a door
 
 
@@ -265,6 +275,8 @@ def place_report(place_id: str, places: Path = PLACES, out: Path = OUT, plugin: 
 def place_faults(place_id: str, places: Path = PLACES, out: Path = OUT, plugin: Path = PLUGIN, db: Path = DB) -> list[str]:
     """The draft check's rows: a walk or a trodden area whose triangles grow grass on the land the game loads."""
     r = place_report(place_id, places, out, plugin, db)
+    later = quest_things_later(places)
+    r["walks"] = [w for w in r["walks"] if f"{place_id}|{w['id']}" not in later]
     return [f"walk {w['id']}: {w['grassy']} of the {w['vertices']} land vertices of its triangles keep grassy weight "
             f"(worst {w['worst']} at {w['at']}, {w['grown_by']}): any weight above 0 grows grass at full density; "
             f"every grass-bearing texture must be exactly 0 there" for w in r["walks"]]
