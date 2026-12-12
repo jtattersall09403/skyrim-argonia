@@ -105,7 +105,9 @@ to four responses.
 **A quest greeting that leads** (quest-write rule 8 says who leads). Where a quest's person takes the initiative, their greeting at that stage is their opening: they know who the player is and say what they want, ending where the player's next prompt (already in the record) answers them, which leaves what that answer says to the answer. A giver who only waits has a greeting before the quest starts that carries the hook, stated unasked; the topic that opens the exchange at stage 0 carries the exchange.
 
 **Greetings.** Each person has two or three greetings for each standing, each its own row of `talk.greet-stranger`
-or `talk.greet-friend`; the game picks one of a person's greetings at random each time, as Skyrim's are. A greeting carries the person's situation, attitude or a tie (a waiting giver's greeting also states the hook); their name and trade come in their first topic reply, `talk.self`. The builder makes the rows of one topic one INFO with a response per row, cut as above
+or `talk.greet-friend` (the standing is the relationship rank, which a quest does not raise: a person the player
+has dealt with in a quest greets by that quest's stage-gated greetings, quest-write section 4, never by the stranger's
+row); the game picks one of a person's greetings at random each time, as Skyrim's are. A greeting carries the person's situation, attitude or a tie (a waiting giver's greeting also states the hook); their name and trade come in their first topic reply, `talk.self`. The builder makes the rows of one topic one INFO with a response per row, cut as above
 (`QuestForm.Pieces`); `personality lengths` fails a sentence too long to stand alone.
 
 Checks: `python3 -m tools.argonia_world.personality lengths --place P` flags a kind whose answers sit wholly under

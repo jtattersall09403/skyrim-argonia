@@ -277,6 +277,9 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
    Where the next quest, its place or the way there is not built yet, the last stage ends the line where it stands:
    the lead is told, and the handler sends word when there is a way, so no line, journal or fact sends the player by a
    travel, to a person or into a quest the game does not hold; the send is written with the next quest.
+   The next quest's `startWhen` names this quest's completed endings (each of them, where there are several), never
+   a failed one: a failed ending of a main or faction quest starts nothing, its journal says the quest is over, and
+   the mortal watch's message tells the player the story can no longer be finished.
 7. **Bring the line's centre within reach.** The line's aim and central things (in the main quest the Eye of Argonia
    and the Root) are told once where they matter; a topic with the line's handler restates the whole aim and stays
    open to the end (outside a core exchange, rule 8a), for the player who forgets. A late quest that turns on something told long before (a twist on
@@ -289,6 +292,9 @@ into the stage's `information` (quest-record.md §1) and the quest's `terms`:
    - A person who stands in a room comes with the door to that room (its `placeName` the room's name), in every
      quest that sends the player there. A home is locked to strangers while its household is out or asleep: send
      the player into one only while someone of the household is there and awake, or give him its key.
+   - An objective on a person with a day is open only for the hours they keep at its spot, or its marker is on the
+     person's alias, so it follows them where their day takes them (Skyrim's way); one inside a home sent to while
+     the household may be out comes with the home's key, as above.
    - Every thing and person a stage needs is found by play: a player following the journal, the marker and the lines
      reaches it on foot, sees it from where he comes and gets its prompt, not under grass, behind a wall or out of
      reach. A spell or item a step asks for is the one the player is given, by its key in the base index.
@@ -350,7 +356,9 @@ The sections are those of [quest-record.md](quest-record.md) §2.
     - lines follow dialogue-write section 4 (a line that moves a stage never refuses; a question has a reply topic
       per answer);
     - every person the quest places answers "Who are you?" in each window the player can reach them, true of where
-      they stand then; everyone an ending leaves standing has a greeting for that ending;
+      they stand then; from the first stage at which the player has spoken with a quest person, that person has a
+      greeting of the quest's for every later window, the ending's among them, gated on the quest's stage (as
+      Skyrim's quest Hellos are), so their place greeting for a stranger never answers a player they have dealt with;
     - one teller per fact per window (dialogue-write section 1); warm and cool wordings only after a regard change.
 
 ## 5. Check it against the lore and the vibe

@@ -221,8 +221,9 @@ from the thing in front of it and devises its own checks.
   player starts it, the scene's start crossed on foot.
 - The console toggles in force (`tgm`, `tdetect`, `tcl`, sneaking): each is named, and the judgement repeated with it
   off wherever it could matter (a person who will not talk or trade, a scene that will not start, a guard who does
-  not react); an overheard scene in a hostile place is listened to with `tdetect` on, or the people fight instead of
-  talking, and the note says so.
+  not react); an overheard scene in a hostile place is listened to with the people not detecting the player (the
+  owner's way: a player sneaking up unseen), given by typing `tdetect` once until the console answers that AI
+  detection is off, or the people fight instead of talking, and the note says so.
 - Something that can vary (an event, a spawn, a line a person picks, a script that runs late while the game's
   scripts are backed up): tried again, and five times before it is called "never".
 - The hour and the person's schedule; the weather; a fresh game against a saved one.
@@ -234,6 +235,9 @@ from the thing in front of it and devises its own checks.
   the player, by hour and weather), and a place's own critters and animals are rows of the place, not of the
   ecology's tables. "Nothing here" of small life is judged by eye at the place's spawner spots and its own rows
   (`wildlife <place>` reads both), in the hours and weather they fly, never from the actor list or the ecology alone.
+
+Never a fault, so never a row: fog, mist and haze, wherever they stand; a small flat banner or cloth sign hung on a
+wall (the owner's look, 2026-12-05).
 
 A fault seen only from a stand no player reaches is no fault: the row is closed `not-a-fault` with the stand's
 measurement. Three tools back the walker's doubt, never in its place: `walklist seen|reopen` refuses a still whose

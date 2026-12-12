@@ -105,8 +105,8 @@ The stand-ins, from nearest to the real action to furthest:
   <id> 1` stands in for the take, because the quest's take alias fires on the item reaching the player.
 - **A skill a level-one character lacks** (a lock, a pocket, a Speech check): raise the skill by console
   (`player.setav lockpicking 100`), then do the action by hand. The check is still the game's.
-- **A fight**: `tgm` is on; fight by hand where the enemy is weak, or `kill` the picked enemy by console. The death
-  trigger is the game's own.
+- **A fight**: never by hand; every fight, killing and fight branch is passed by console and marked forced (place-walk,
+  "Doing the act"). The death trigger is the game's own.
 - **A step no stand-in reaches**: `setstage <quest> <stage>`, written in the sheet as "untested: setstage" with the
   reason. The trigger that should have moved it is listed among the untested.
 
@@ -353,8 +353,9 @@ a card that finds a bench game running closes it first.
 
 ## What breaks
 
-- Loading any save makes the game refuse every engine save for the rest of the session. A walk does not need
-  saves: go back to a place with `coc`.
+- A save is refused while a talk is pending (a force-greet current from afar) or a fight is on beside the player;
+  the walk's saves are made by `walklist` (place-walk, "A session survives a crash"), and a refused one is read for that
+  state, the cause stepped away from and the save made again. A refusal with neither is a fault for quest-build.
 - A `coc` from an interior straight to an exterior can stop the world from loading. Go through a door instead.
 - Placing the player by command can put them inside a mesh. The REFUSED line says so. Step out and take the still
   again.

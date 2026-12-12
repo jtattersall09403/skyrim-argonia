@@ -312,7 +312,7 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   once, as Skyrim's sets on one enable parent do. A change in view is made behind a fade (`fade` black, the switch, a
   message of days passing, `fade` clear), or away from the player.
 - **A called ally** (`give_ally`; station 30). A stage's `give_ally` {ref, call, dismiss} teaches two lesser powers of
-  ours, each a script effect running `ARG_PowerEffects` (the rows in its properties). The call brings the person
+  ours (each in the voice slot: a power of ours below), each a script effect running `ARG_PowerEffects` (the rows in its properties). The call brings the person
   beside the player and starts the ally's own quest (its one alias, the person, carries a copy of Skyrim's alias
   follow package `CR12AelaFollowPlayer`, so the ally follows while that quest runs); the sending away stops that quest
   and returns the person to where the plugin places them. The ally is mortal like anyone: a dead ally's call shows
@@ -338,6 +338,10 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   opened by a stage's rows after the line ends on its name entry alone (`ArgoniaNaming.NameOnly`, our SKSE plugin: the
   race, face and body panels hidden, the name given closes it). A new game opens the race, face and body screen once,
   with no name asked (`ArgoniaNaming.Shape`: Done closes it), so the name is given only when the opening asks it.
+- **A power of ours** (any power or lesser power we author: an ally's call, a taught power, the travel power). Its
+  equip slot is the voice slot (`EquipmentType` Voice, 025BEE:Skyrim.esm), as every power of Skyrim.esm sits; a power
+  in a hand slot is cast by a click of that hand. Whoever writes the record (Spriggit YAML, the builder, the C#) sets
+  it; `tools/newworld/power_slot.py` (verify.py's start rows) fails a power of ours in any other slot.
 - **Learning a power with the word-wall look** (`learn_power`; station 26). The Greybeards' word-giving effect shader
   on the player (`GreybeardPlayerPowerAbsorbFXS` 091870, five seconds) and their rumble (`QSTGreybeardRumbleSD`
   10F85E), then the power taught as `teach_spell`; a vanilla power reused under our name passes `spell-gated`.

@@ -101,7 +101,8 @@ the stage as this stage begins if the player already holds the item); `give_item
 quest's own liking); `join_faction`, `leave_faction` {faction}; `set_rank` {faction, rank}; `make_enemy`,
 `make_peace` {faction} (a faction of the load order by its form key: its people attack the player on sight, or no
 longer do); `teach_spell`, `forget_spell` {spell} (a spell, power or lasting ability of the load order by its form
-key, which the form's `names` must name: the player learns or loses it under that name); `add_perk`, `remove_perk`
+key, which the form's `names` must name: the player learns or loses it under that name; a power of ours sits in the
+voice slot, [blocks](blocks.md) "A power of ours"); `add_perk`, `remove_perk`
 {perk} (a perk of the load order by its form key, which the form's `names` must name: the player gains or loses it
 under that name); `mark_on_map` {ref} (a ref of kind `marker`: shown on the map, fast travel once visited);
 `set_bounty` {faction, amount} (a crime faction of the load order by its form key; `amount` 0 or more, 0 clears the
