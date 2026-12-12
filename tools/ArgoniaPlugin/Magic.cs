@@ -48,7 +48,9 @@ static class Magic
         Console.WriteLine($"magic: {n} spells re-costed");
     }
 
-    static readonly FormKey VoiceSlot = FormKey.Factory("025BEE:Skyrim.esm");   // EquipType Voice: a power's slot
+    // EquipType Voice: the slot of every power and lesser power we author, as Skyrim.esm's own (its 24 of 28 powers and
+    // 2 of 3 lesser powers); a hand slot puts the power in the hands, where a left click casts it (walk fault jal-veesa F060)
+    public static readonly FormKey VoiceSlot = FormKey.Factory("025BEE:Skyrim.esm");
 
     /// A record named "plugin:editor id" or "plugin:#form id" in the load order's winners.
     static (T rec, ModKey from) Find<T>(Dictionary<FormKey, (T rec, ModKey from)> all, string name) where T : class, IMajorRecordGetter

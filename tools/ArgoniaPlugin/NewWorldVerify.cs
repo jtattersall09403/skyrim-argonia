@@ -134,6 +134,12 @@ static class NewWorldVerify
                 edid = l.EditorID, name = l.Name?.String, parent = l.ParentLocation.IsNull ? null : Ed(l.ParentLocation.FormKey),
                 keywords = (l.Keywords ?? []).Select(k => NewWorldMap.LocKeyword.FirstOrDefault(kv => kv.Value == k.FormKey).Key ?? k.FormKey.ToString()).ToList(),
             }).ToList(),
+            // every power and lesser power of ours with its equip slot (verify.py start: the voice slot, as Skyrim's)
+            ["powers"] = mod.Spells.Where(x => x.Type is SpellType.Power or SpellType.LesserPower).Select(x => new
+            {
+                edid = x.EditorID, formkey = x.FormKey.ToString(), type = x.Type.ToString(),
+                equip = x.EquipmentType.IsNull ? null : x.EquipmentType.FormKey.ToString(),
+            }).ToList(),
             ["waters"] = mod.Waters.Select(w => new { edid = w.EditorID }).ToList(),
             ["navi"] = mod.NavigationMeshInfoMaps.Sum(n => n.MapInfos.Count),
             ["errors"] = errors,

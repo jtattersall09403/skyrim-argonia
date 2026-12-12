@@ -712,6 +712,9 @@ def run(plugin: Path, out: Path, do_dump: bool = True, only: set | None = None, 
                  if "ArgoniaNWStart" in (w.get("named") or [])]
         rep.row("start", "`coc ArgoniaNWStart` names one cell", H.get("start_cells"), H.get("start_cells") == 1,
                 "" if H.get("start_cells") == 1 else f"worldspaces naming it: {listed(holds) or 'none'}")
+        from tools.newworld import power_slot  # every power of ours in the voice slot (walk fault jal-veesa F060)
+        for req, v, ok, det in power_slot.rows(H.get("powers") or []):
+            rep.row("start", req, v, ok, det)
         if not m:
             rep.fail("start", "start marker on dry ground", "ArgoniaNWStartMarker not in the ESM")
             return

@@ -176,7 +176,7 @@ static class NewWorldAtmosphere
             Type = SpellType.LesserPower, CastType = CastType.FireAndForget, TargetType = TargetType.Self, ChargeTime = 0,
             Effects = { new Effect { BaseEffect = mgef.ToNullableLink(), Data = new EffectData() } },
         };
-        spel.EquipmentType.SetTo(FormKey.Factory("013F45:Skyrim.esm"));
+        spel.EquipmentType.SetTo(Magic.VoiceSlot); // the voice slot, as Skyrim's powers
         mod.Spells.Add(spel);
         mod.Quests.Add(new Quest(K("QUST"), SkyrimRelease.SkyrimSE)
         {

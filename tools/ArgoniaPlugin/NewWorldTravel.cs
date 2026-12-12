@@ -92,7 +92,7 @@ static class NewWorldTravel
             ChargeTime = 0,
             Effects = { new Effect { BaseEffect = mgef.ToNullableLink(), Data = new EffectData { Magnitude = 0, Area = 0, Duration = 0 } } },
         };
-        spel.EquipmentType.SetTo(FormKey.Factory("013F45:Skyrim.esm")); // EitherHand, as Skyrim's lesser powers
+        spel.EquipmentType.SetTo(Magic.VoiceSlot); // the voice slot, as Skyrim's powers
         mod.Spells.Add(spel);
         var unlock = Power(mod, K, "unlock", "ANW_Unlock", "Argonia Unlock", "ANW_UnlockEffect",
             "A test power: unlocks the door or container under the crosshair.");
@@ -158,7 +158,7 @@ static class NewWorldTravel
             ChargeTime = 0,
             Effects = { new Effect { BaseEffect = mgef.ToNullableLink(), Data = new EffectData { Magnitude = 0, Area = 0, Duration = 0 } } },
         };
-        spel.EquipmentType.SetTo(FormKey.Factory("013F45:Skyrim.esm")); // EitherHand, as Skyrim's lesser powers
+        spel.EquipmentType.SetTo(Magic.VoiceSlot); // the voice slot, as Skyrim's powers
         mod.Spells.Add(spel);
         return spel;
     }

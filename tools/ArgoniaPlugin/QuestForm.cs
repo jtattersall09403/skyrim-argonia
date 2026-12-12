@@ -116,7 +116,6 @@ static class QuestForm
     public static readonly Dictionary<string, int> PlayerTriggers = new() { ["wake"] = AliasOnWake, ["theft"] = AliasOnTheft, ["timer"] = AliasOnTimer };
     public const string PowerScript = "ARG_PowerEffects", AllyAlias = "ally";
     public static readonly FormKey AllyFollow = FormKey.Factory("0E314D:Skyrim.esm");   // CR12AelaFollowPlayer: a quest alias's follow-the-player package
-    public static readonly FormKey PowerEquip = FormKey.Factory("013F45:Skyrim.esm");   // EitherHand, as Skyrim's lesser powers
     public const string WordSoundKey = "10F85E:Skyrim.esm";   // QSTGreybeardRumbleSD: the rumble as the Greybeards give a word
     public static readonly string[] Schools = ["Alteration", "Conjuration", "Destruction", "Illusion", "Restoration"];
 
@@ -534,7 +533,7 @@ static class QuestForm
             TargetType = TargetType.Self, ChargeTime = 0,
             Effects = { new Effect { BaseEffect = e.ToNullableLink(), Data = new EffectData { Magnitude = 0, Area = 0, Duration = 0 } } },
         };
-        sp.EquipmentType.SetTo(PowerEquip);
+        sp.EquipmentType.SetTo(Magic.VoiceSlot); // the voice slot, as Skyrim's powers
         c.Mod.Spells.Add(sp);
         return sp.FormKey;
     }
