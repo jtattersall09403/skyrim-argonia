@@ -8,6 +8,7 @@ from pathlib import Path
 import yaml
 
 from tools.dialogue_review import store
+from tools.places.variant import place_folders
 
 OWING = re.compile(r"\bOwing\b|\b(sentence|sentenced|debt)\b.*\b(days|labour)\b|\b(days|labour)\b.*\b(sentence|sentenced|debt)\b", re.I)
 ROUTE = re.compile(r"direction|where|route|road|way\b", re.I)
@@ -43,7 +44,7 @@ def place(l):
 
 def _people(root):
     out = {}
-    for p in sorted((root / "newworld/places").glob("*/people*.jsonl")):
+    for p in [f for d in place_folders(root / "newworld/places") for f in sorted(d.glob("people*.jsonl"))]:
         for ln in p.read_text(encoding="utf-8").splitlines():
             if ln.strip():
                 r = json.loads(ln)

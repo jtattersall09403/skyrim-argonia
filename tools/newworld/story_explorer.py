@@ -29,6 +29,7 @@ if __package__ in (None, ""):
 from tools.playtest.game import HarnessError  # noqa: E402
 from tools.playtest.record import humanize, load  # noqa: E402  the quest tools' one reader of a record
 from tools.newworld import quest_play as QP  # noqa: E402  a record read as the play
+from tools.places.variant import place_folders  # noqa: E402  every place folder, never a variant
 from tools.newworld import quest_graph as QG  # noqa: E402  a record as a branching sequence of beats
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -73,7 +74,7 @@ def dialogue_sources(root: Path = ROOT) -> list[Path]:
     out += sorted((root / "story/data/quest_lines").glob("*.json"))
     out += [p for p in (root / "newworld/story/talk/topics.json", root / "newworld/story/data/db/person.jsonl",
                         root / "newworld/story/data/db/place.jsonl") if p.exists()]
-    out += sorted(p for p in (root / "newworld/places").glob("*/people.jsonl") if "@" not in p.parent.name)
+    out += [d / "people.jsonl" for d in place_folders(root / "newworld/places") if (d / "people.jsonl").exists()]
     return out
 
 

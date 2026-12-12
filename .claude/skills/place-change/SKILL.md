@@ -76,7 +76,8 @@ overlap cure: the one check, not the whole) shows whether it is cured; the full 
 A place may hold other drafts beside it, `newworld/places/<place_id>@<variant>/`, which the owner opens, edits and
 saves in the studio as places and chooses with "Use this version". `python -m tools.places variant list [<place>]`,
 `variant use <place> <variant>` (the current draft becomes `previous`), `variant drop <place> <variant>`. A variant
-never reaches the built plugin or a gate count. A second way of drafting a place for him to compare is made as a
+never reaches the built plugin, a gate count or a page: a tool that reads every place's files (people, stock, records)
+lists the folders with `tools.places.variant.place_folders` or `game_places`, never a glob of `newworld/places/*/`. A second way of drafting a place for him to compare is made as a
 variant, never over the place.
 
 ## The place's map follows by itself

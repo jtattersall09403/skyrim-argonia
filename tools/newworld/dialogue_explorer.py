@@ -32,6 +32,8 @@ from pathlib import Path
 
 import yaml
 
+from tools.places.variant import place_folders
+
 ROOT = Path(__file__).resolve().parents[2]
 TRIAL = Path(os.environ.get("ARGONIA_DIALOGUE_TRIAL", Path.home() / ".argonia" / "state" / "dialogue-trial.jsonl"))
 UNPLACED = "written-not-placed"
@@ -104,9 +106,7 @@ def people_index(root: Path) -> tuple[dict, dict, dict]:
                             "race": (r.get("race_id") or "").replace("Race", ""), "role": r.get("person_role_id"),
                             "trade": r.get("trade"), "household": r.get("household_id"),
                             "hrole": r.get("household_role_id")}
-    for p in sorted((root / "newworld/places").glob("*/people.jsonl")):
-        if "@" in p.parent.name:
-            continue
+    for p in [d / "people.jsonl" for d in place_folders(root / "newworld/places") if (d / "people.jsonl").exists()]:
         for r in _jl(p):
             if r["id"] in persons and r.get("services"):
                 persons[r["id"]]["services"] = True
