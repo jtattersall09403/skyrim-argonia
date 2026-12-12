@@ -100,6 +100,8 @@ SHOW_PAGE_AUDIO_KBPS = 96
 SHOW_AUDIO_KBPS = 160  # stereo AAC
 SHOW_PAGE_MIB = 140    # the page's copy of the film in all: the whole film stays 1080p crf 18, the page gets a 720p fit to this
 SHOW_PAGE_HEIGHT = 720
+SERVED_MEDIA = {".mp3", ".mp4", ".ogg", ".wav", ".webm"}   # the artifact server, refusing dl-000.bin: "its extension
+# is not one this tool can serve" (served media: .mp3 .mp4 .ogg .wav .webm), 2026-12-12
 SHOW_PART_MIB = 28     # each part of the page's copy, under the artifact's 32 MiB a file
 AUDIO_KBPS = 48       # mono AAC: 48 kbit/s x 60 s / 8 / 1024 = 0.35 MiB a minute of film
 FREEZE_NOISE, FREEZE_SECS = 0.02, 0.6   # a stretch this still for this long is idle
@@ -697,13 +699,14 @@ def showcase_parts(film: Path, out: Path, part_mib: float = SHOW_PART_MIB) -> di
 
 def download_chunks(plain: Path, out: Path, part_mib: float = SHOW_PART_MIB) -> list[str]:
     """The film the page saves: a plain MP4 (one moov first with the whole length, no fragments, so a phone and
-    WhatsApp read its true length) cut by bytes into dl-NNN.bin under the artifact's limit; joined end to end they
+    WhatsApp read its true length) cut by bytes into dl-NNN.mp4 (named .mp4 only for the artifact server, which serves no other
+    extension of these; one alone is no playable film) under the artifact's limit; joined end to end they
     are that file. The playing parts stay fragments, for MediaSource plays only fragments."""
-    for q in out.glob("dl-*.bin"):
+    for q in [*out.glob("dl-*.bin"), *out.glob("dl-*.mp4")]:
         q.unlink()
     data, step, names = plain.read_bytes(), int(part_mib * 2 ** 20), []
     for i in range(0, len(data), step):
-        names.append(f"dl-{i // step:03d}.bin")
+        names.append(f"dl-{i // step:03d}.mp4")
         (out / names[-1]).write_bytes(data[i:i + step])
     return names
 

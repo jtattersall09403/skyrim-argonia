@@ -53,6 +53,7 @@ def test_the_download_joined_is_a_plain_mp4_of_the_films_length(tmp_path):
     assert len(m["parts"]) > 1 and len(m["download"]) > 1
     assert all((out / q).stat().st_size <= 0.5 * 2 ** 20 for q in m["download"])
     assert_plain(b"".join((out / q).read_bytes() for q in m["download"]), W.probe_secs(src))
+    assert all(q.suffix in W.SERVED_MEDIA for q in out.iterdir() if q.name != "film.json"), list(out.iterdir())
 
 
 def test_the_download_is_rebuilt_from_the_fragments_without_reencoding(tmp_path):
