@@ -26,7 +26,7 @@ sign on a room or stall of that trade.
 
 What the records say of a room: its id and the name on its door, every line of the place's design documents that
 names it (but a line that tells where signs and banners hang, which is no record of whose a room is), and the services
-of the people who work or live in it. Of the place: its record's holder, summary and
+of the people who live in it or work in it (their work post, or a work hour of their day's routine). Of the place: its record's holder, summary and
 notes and its factions. A trade is met by a worker's service of that trade, or by the trade's words in those records;
 an owner by its words in them.
 """
@@ -170,7 +170,9 @@ class Records:
     def services(self, space: str) -> set[str]:
         out = set()
         for p in self.folk:
-            if (p.get("work") or {}).get("space") == space or p.get("home") == space:
+            hours = [r.get("at") or {} for r in p.get("routine") or [] if r.get("kind") == "work"]
+            if (p.get("work") or {}).get("space") == space or p.get("home") == space or any(
+                    a.get("space") == space for a in hours):     # a trader with a second post works its hours there
                 out |= {s.get("kind", "") for s in p.get("services") or []}
         return out
 

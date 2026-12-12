@@ -144,3 +144,13 @@ def test_the_lanes_draft_check_runs_the_owners_check_with_its_owed_list():
     from tools.places.draft import check
     src = inspect.getsource(check)
     assert "owners.apply_owed(owners.faults(place_id, places), owners.owed_rows(pdir))" in src
+
+
+def test_a_work_hour_of_the_day_ties_the_trade(tmp_path):
+    """Helstrom's Offering House sign (2026-12-12): its trader's post is elsewhere, her afternoon's work hours there."""
+    folk = [{"name": "Guide", "work": {"space": "Hall"}, "services": [{"kind": "inn-room"}],
+             "routine": [{"start": 14, "hours": 5, "kind": "work", "at": {"space": "Hut"}}]}]
+    assert _faults(tmp_path, [_r("H1", INN, 10300)], folk=folk) == []
+    folk[0]["routine"][0]["kind"] = "wander"
+    (tmp_path / "b").mkdir()
+    assert len(_faults(tmp_path / "b", [_r("H1", INN, 10300)], folk=folk)) == 1
