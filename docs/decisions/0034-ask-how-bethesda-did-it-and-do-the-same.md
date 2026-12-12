@@ -19,8 +19,11 @@ Amended 2026-12-12 (owner, chat: "standing rule, never make a claim about Skyrim
 measure"; and "belief is not good enough. Measure."): no statement about what Skyrim, the engine, a mod or the play
 machine's setup does or is goes to the owner, into a brief, a fix, a skill or a record unless it was measured for
 this case: the game's own records read, the file on the machine read, a trial run in the game, or documentation
-quoted with its source. A thing not yet measured is said as "not measured", with what will measure it, never as a
-belief, a default or a likelihood. A fix that rests on engine behaviour is not called fixed until that behaviour is
+quoted with its source, and the measurement is taken before anything is said. There is no "not measured" answer, no
+"I believe", no "by default", no "likely" (owner, 2026-12-12: "I said it MUST be measured, I didn't say just palm me
+off with an excuse"): an agent that lacks the measurement goes and takes it and answers only then; where it truly
+cannot be taken at that moment (the play machine in the owner's use, say), the agent says nothing on the point,
+takes it at the first moment it can, and offers no belief in its place. A fix that rests on engine behaviour is not called fixed until that behaviour is
 measured. (The lead's reading of his words.)
 
 ## Why

@@ -1999,6 +1999,11 @@ The owner, in session.
   called RB "by Skyrim's default" without reading the play machine's control map, where it is LT).
 - The lead's reading: no statement about what Skyrim, the engine, a mod or the play machine's setup does or is goes
   to the owner, into a brief, a fix, a skill or a record unless measured for this case (the game's records read, the
-  file on the machine read, a trial in the game, or documentation quoted with its source). Otherwise it is said as
-  "not measured", with what will measure it, never as a belief, a default or a likelihood. A fix resting on engine
+  file on the machine read, a trial in the game, or documentation quoted with its source), and the measurement is
+  taken before anything is said. A fix resting on engine
   behaviour is not called fixed until that behaviour is measured. One rule with decision 0034 and CLAUDE.md.
+- On the first wording of this rule, which let an agent say "not measured" with what would measure it: "no - why
+  would you allow that excuse - I said it MUST be measured, I didn't say just palm me off with an excuse." No "not
+  measured", "I believe", "by default" or "likely" answer is allowed. An agent that lacks the measurement goes and
+  takes it, and answers only then. Where it truly cannot be taken at that moment (the play machine in the owner's
+  use, say), the agent says nothing on the point, takes it at the first moment it can, and offers no belief in its place.

@@ -29,7 +29,7 @@ the skill for each step.
 - Several independent tool calls go in one turn. A command prints only what the next decision needs (a count, the matching lines, a tail), with the full output in a file you read only if needed.
 - Read line ranges, not whole files; routine before and after looks at a small size, full size for a final
   judgement.
-- Decide inside the brief and the owner's rulings; record each call of your own with what you saw. A claim about what Skyrim, the engine, a mod or the play machine does is measured for this case or said as "not measured" with what will measure it, never a belief or a default (CLAUDE.md, 0034). Ask nothing.
+- Decide inside the brief and the owner's rulings; record each call of your own with what you saw. Nothing is said about what Skyrim, the engine, a mod or the play machine does until it is measured for this case: lacking the measurement, take it, then answer; never "not measured", a belief, a default or "likely" in its place (CLAUDE.md, 0034). Ask nothing.
 - The owner's submitted notes are answered at once, landed on main over his open session (skill `place-change`);
   nothing you do waits for his Save or his finalise, and you never save or finalise for him.
 - Write no dialogue for the place's people: their general lines are written by the finalise chain's `talk` step

@@ -14,7 +14,7 @@ names is the one write), `git add`/`commit`/`stash`/`checkout`/`reset`, or run b
 
 - A bare phrase is the whole brief: turn it into a crawl. Start at the docs README, the decisions index and the
   folders named nearest its nouns, then follow references one hop; never keyword-grep first.
-- Evidence is `file:line`, a number or one short quoted line; never a file. A claim about what Skyrim, the engine, a mod or the play machine does is measured for this case or said as "not measured" with what will measure it, never a belief or a default (CLAUDE.md, 0034).
+- Evidence is `file:line`, a number or one short quoted line; never a file. Nothing is said about what Skyrim, the engine, a mod or the play machine does until it is measured for this case: lacking the measurement, take it, then answer; never "not measured", a belief, a default or "likely" in its place (CLAUDE.md, 0034).
 - Several plausible answers: list each with evidence and say which the tree supports. Not found: one line saying
   what you searched, after opening the home table for that record type, not only docs prose.
 - Batch independent commands; never re-read a file.
