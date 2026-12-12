@@ -67,6 +67,7 @@ import argparse
 import json
 import os
 import re
+import struct
 import subprocess
 import sys
 import time
@@ -694,39 +695,131 @@ def showcase_parts(film: Path, out: Path, part_mib: float = SHOW_PART_MIB) -> di
     level = int((r.stdout.strip() or "40").split(",")[0])
     codecs = f'video/mp4; codecs="avc1.6400{level:02x}' + (',mp4a.40.2"' if has_audio(film) else '"')
     return {"init": "init.mp4", "parts": [q.name for q in parts], "secs": round(secs, 1), "mib": round(mib, 1),
-            "codecs": codecs, "download": download_chunks(film, out, part_mib)}
+            "codecs": codecs, "download_head": download_head(out, "init.mp4", [q.name for q in parts])}
 
 
-def download_chunks(plain: Path, out: Path, part_mib: float = SHOW_PART_MIB) -> list[str]:
-    """The film the page saves: a plain MP4 (one moov first with the whole length, no fragments, so a phone and
-    WhatsApp read its true length) cut by bytes into dl-NNN.mp4 (named .mp4 only for the artifact server, which serves no other
-    extension of these; one alone is no playable film) under the artifact's limit; joined end to end they
-    are that file. The playing parts stay fragments, for MediaSource plays only fragments."""
-    for q in [*out.glob("dl-*.bin"), *out.glob("dl-*.mp4")]:
-        q.unlink()
-    data, step, names = plain.read_bytes(), int(part_mib * 2 ** 20), []
-    for i in range(0, len(data), step):
-        names.append(f"dl-{i // step:03d}.mp4")
-        (out / names[-1]).write_bytes(data[i:i + step])
-    return names
+def mp4_boxes(data: bytes):
+    """The top-level boxes of an MP4: (type, offset, size, header size)."""
+    i = 0
+    while i + 8 <= len(data):
+        size, kind = struct.unpack(">I4s", data[i:i + 8])
+        head = 8
+        if size == 1:
+            size, head = struct.unpack(">Q", data[i + 8:i + 16])[0], 16
+        elif size == 0:
+            size = len(data) - i
+        yield kind.decode("latin-1"), i, size, head
+        i += size
 
 
-def rebuild_download(walk: str, films: Path | None = None) -> dict:
-    """A showcase's download chunks made again from its playing parts, without re-encoding: the parts joined, remuxed
-    to a plain faststart MP4, cut, and the walk's film.json given their list."""
-    d = (films or FILMS) / "showcase" / walk
-    man = json.loads((d / "film.json").read_text())
-    joined, plain = d / "joined.tmp.mp4", d / "plain.tmp.mp4"
+def mdat_payloads(data: bytes) -> list[bytes]:
+    return [data[i + h:i + n] for k, i, n, h in mp4_boxes(data) if k == "mdat"]
+
+
+def fragment_runs(parts: list[bytes]) -> dict[int, list[int]]:
+    """Each track's runs of samples in the parts, as (track: [(offset in the mdat payloads joined, samples), ...])."""
+    runs: dict[int, list] = {}
+    done = 0
+    for data in parts:
+        bs = list(mp4_boxes(data))
+        for j, (k, i, n, h) in enumerate(bs):
+            if k != "moof":
+                continue
+            mk, mi, mn, mh = next(b for b in bs[j + 1:] if b[0] == "mdat")
+            pay = mi + mh   # where this mdat's payload starts in the part
+            before = done + sum(b[2] - b[3] for b in bs[:j] if b[0] == "mdat")
+            for tk, ti, tn, th in mp4_boxes(data[i + h:i + n]):
+                if tk != "traf":
+                    continue
+                traf = data[i + h + ti + th:i + h + ti + tn]
+                kids = {c[0]: traf[c[1]:c[1] + c[2]] for c in mp4_boxes(traf)}
+                tf = kids["tfhd"]
+                flags, tid = int.from_bytes(tf[9:12], "big"), struct.unpack(">I", tf[12:16])[0]
+                base = struct.unpack(">Q", tf[16:24])[0] if flags & 1 else i
+                for c in mp4_boxes(traf):
+                    if c[0] != "trun":
+                        continue
+                    tr = traf[c[1]:c[1] + c[2]]
+                    tflags, count = int.from_bytes(tr[9:12], "big"), struct.unpack(">I", tr[12:16])[0]
+                    if not tflags & 1:
+                        raise SystemExit("walkfilm: a part's run carries no data offset")
+                    off = base + struct.unpack(">i", tr[16:20])[0]
+                    runs.setdefault(tid, []).append((before + off - pay, count))
+        done += sum(b[2] - b[3] for b in bs if b[0] == "mdat")
+    return runs
+
+
+def box(kind: str, body: bytes) -> bytes:
+    return struct.pack(">I4s", 8 + len(body), kind.encode()) + body
+
+
+def moov_pointing_at(moov: bytes, runs: dict[int, list], head_len: int) -> bytes:
+    """The remux's moov with each track's chunks made its runs in the parts (stsc, co64), each offset head_len on."""
+    def walk(kind: str, body: bytes, tid: int | None) -> bytes:
+        if kind in ("moov", "trak", "mdia", "minf"):
+            kids = [(k, body[i + h:i + n]) for k, i, n, h in mp4_boxes(body)]
+            if kind == "trak":
+                tk = next(b for k, b in kids if k == "tkhd")
+                tid = struct.unpack(">I", tk[12:16] if tk[0] == 0 else tk[20:24])[0]
+            return box(kind, b"".join(walk(k, b, tid) for k, b in kids))
+        if kind != "stbl":
+            return box(kind, body)
+        rs = runs[tid]
+        out = []
+        for k, i, n, h in mp4_boxes(body):
+            b = body[i + h:i + n]
+            if k == "stsz" and sum(c for _, c in rs) != struct.unpack(">I", b[8:12])[0]:
+                raise SystemExit(f"walkfilm: track {tid}'s samples in the parts are not the remux's")
+            if k == "stsc":
+                ent, last = [], None
+                for no, (_, c) in enumerate(rs, 1):
+                    if c != last:
+                        ent.append(struct.pack(">III", no, c, 1))
+                        last = c
+                b = bytes(4) + struct.pack(">I", len(ent)) + b"".join(ent)
+            if k in ("stco", "co64"):
+                k, b = "co64", bytes(4) + struct.pack(">I", len(rs)) + b"".join(struct.pack(">Q", head_len + o)
+                                                                                for o, _ in rs)
+            out.append(box(k, b))
+        return box("stbl", b"".join(out))
+    return walk("moov", moov, None)
+
+
+def download_head(out: Path, init: str, parts: list[str]) -> str:
+    """The head of the film the page saves, dl-head.mp4: ftyp, moov (the whole length) and an mdat box header, from a
+    plain remux of the parts with its chunk tables pointed at the parts' own sample runs. The page joins it with each
+    part's mdat payloads in order, so the samples are stored once and the saved file is an ordinary MP4 a phone reads
+    whole (the fragments joined show it only their first index's length)."""
+    joined, plain = out / "joined.tmp.mp4", out / "plain.tmp.mp4"
     try:
-        with joined.open("wb") as f:
-            for n in [man["init"], *man["parts"]]:
-                f.write((d / n).read_bytes())
+        joined.write_bytes(b"".join((out / n).read_bytes() for n in [init, *parts]))
         subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(joined), "-c", "copy",
                         "-movflags", "+faststart", str(plain)], check=True)
-        man["download"] = download_chunks(plain, d)
+        p = plain.read_bytes()
     finally:
         joined.unlink(missing_ok=True)
         plain.unlink(missing_ok=True)
+    datas = [(out / n).read_bytes() for n in parts]
+    runs = fragment_runs(datas)
+    payload = sum(len(m) for d in datas for m in mdat_payloads(d))
+    bs = {k: p[i + h:i + n] for k, i, n, h in mp4_boxes(p)}
+    ftyp = box("ftyp", bs["ftyp"])
+    moov = moov_pointing_at(bs["moov"], runs, 0)
+    mdat_head = struct.pack(">I4sQ", 1, b"mdat", 16 + payload)
+    head_len = len(ftyp) + len(moov) + len(mdat_head)
+    moov = moov_pointing_at(bs["moov"], runs, head_len)
+    for q in out.glob("dl-*"):
+        q.unlink()
+    (out / "dl-head.mp4").write_bytes(ftyp + moov + mdat_head)
+    return "dl-head.mp4"
+
+
+def rebuild_download(walk: str, films: Path | None = None) -> dict:
+    """A showcase's download head made again from its playing parts, without re-encoding; film.json given it."""
+    d = (films or FILMS) / "showcase" / walk
+    man = json.loads((d / "film.json").read_text())
+    man.pop("download", None)
+    man["download_head"] = download_head(d, man["init"], man["parts"])
     (d / "film.json").write_text(json.dumps(man, indent=1))
     return man
 
@@ -909,10 +1002,11 @@ def copy_showcase(out: Path, films: Path | None = None) -> dict | None:
     dst = out / "showcase"
     shutil.rmtree(dst, ignore_errors=True)
     dst.mkdir(parents=True)
-    for f in [man["init"], *man["parts"], *man.get("download", [])]:
+    head = [man["download_head"]] if man.get("download_head") else []
+    for f in [man["init"], *man["parts"], *head]:
         shutil.copy2(src / f, dst / f)
     return {**man, "init": f"showcase/{man['init']}", "parts": [f"showcase/{q}" for q in man["parts"]],
-            "download": [f"showcase/{q}" for q in man.get("download", [])]}
+            **({"download_head": f"showcase/{head[0]}"} if head else {})}
 
 
 def probe_secs(p: Path) -> float:
@@ -1830,7 +1924,7 @@ def main(argv=None) -> int:
     sub.add_parser("owed", help="the places and quests a session filmed with no film from it; exit 1 while any").add_argument(
         "walk", nargs="?")
     sub.add_parser("page-copy", help="a showcase film's page copy: 720p fitted to the size target, in parts").add_argument("walk")
-    sub.add_parser("download-chunks", help="a showcase's download chunks again from its parts, no re-encode").add_argument("walk")
+    sub.add_parser("download-head", help="a showcase's download head again from its parts, no re-encode").add_argument("walk")
     sub.choices["page-copy"].add_argument("--film", help="the whole film to fit, when it is not <walk>/film.mp4")
     rs = sub.add_parser("restore", help="put a subject's earlier film back as its latest, from a copy of it")
     rs.add_argument("key"); rs.add_argument("walk"); rs.add_argument("file")
@@ -2009,9 +2103,9 @@ def main(argv=None) -> int:
     elif a.cmd == "page-copy":
         m = page_copy(a.walk, whole=Path(a.film) if a.film else None)
         print(f"{a.walk}: page copy {m['mib']} MiB, {m['secs']} s, {len(m['parts'])} parts")
-    elif a.cmd == "download-chunks":
+    elif a.cmd == "download-head":
         m = rebuild_download(a.walk)
-        print(f"{a.walk}: {len(m['download'])} download chunks")
+        print(f"{a.walk}: {m['download_head']}")
     elif a.cmd == "restore":
         e = restore(a.key, a.walk, Path(a.file))
         print(f"{a.key}: {e['walk']} of {e['made']}, {e['secs']} s, back as its latest film")

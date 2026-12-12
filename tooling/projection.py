@@ -2002,10 +2002,21 @@ def showcase_film(out: Path, stills: Path = STILLS) -> dict | None:
     if not got:
         return None
     return {**got, "init": f"film/{got['init']}", "parts": [f"film/{q}" for q in got["parts"]],
-            "download": [f"film/{q}" for q in got.get("download", [])]}
+            **({"download_head": f"film/{got['download_head']}"} if got.get("download_head") else {})}
 
 
 BATCH_MIB = 60   # a publish call carries at most 64 MiB
+VERSION_MIB = 256   # the artifact server, 2026-12-12: "manifest total size exceeds 268435456 bytes (256 MiB), the most
+# one version of this artifact may hold"
+VERSION_WARN_MIB = 240
+
+
+def page_total(out: Path) -> str:
+    """The page's published bytes against the most one version may hold; loud from VERSION_WARN_MIB."""
+    n = sum(f["size"] if "size" in f else Path(f["path"]).stat().st_size for b in batches(out) for f in b)
+    line = f"page folder {n} bytes ({n / 2 ** 20:.1f} MiB) of the {VERSION_MIB} MiB one version may hold"
+    return ("OVER THE WARNING LINE: " + line + f"; past {VERSION_WARN_MIB} MiB the publish may be refused"
+            if n / 2 ** 20 > VERSION_WARN_MIB else line)
 
 
 def batches(out: Path, limit: float = BATCH_MIB) -> list[list[dict]]:
@@ -2099,6 +2110,7 @@ def main(argv=None) -> int:
         bs = batches(out)
         for i, b in enumerate(bs, 1):
             (out / f"pp-files-{i}.json").write_text(json.dumps(b, indent=1))
+        print(page_total(out))
         print("declare capabilities {downloads: true} before publishing")
         print(f"wrote {out / 'index.html'}, {len(d['films'])} walk films and the stills; publish them in "
               f"{len(bs)} call(s) of mcp__claude-artifacts__publish_files slug={SLUG} (base_version from get_artifact): "
