@@ -20,6 +20,26 @@
    "key": "topic.lq25-beast-dead",
    "text": "Dead? Truly dead?",
    "why": "Okan-Zish's disbelief at the player's news; it asks nothing"
+  },
+  {
+   "key": "topic.bc01-after-patron-cut",
+   "text": "Tell me when you are ready for it",
+   "why": "an invitation to come back, not a question: the player answers with the next job's own topic at the patron (quest.bc.bc02's \"Is there more work?\"), which a reply cannot chain to from another quest"
+  },
+  {
+   "key": "topic.bc02-after-patron",
+   "text": "Tell me when you want it",
+   "why": "an invitation to come back, not a question: the player answers with the next job's own topic at the patron (quest.bc.bc03's \"Is there more work?\"), which a reply cannot chain to from another quest"
+  },
+  {
+   "key": "topic.bc03-report-broken",
+   "text": "Tell me when you want the next job",
+   "why": "an invitation to come back for the line's next job (story/design/quests/lines/chainbreakers-newworld.md), answered by that quest's own topic, not by a reply of this one"
+  },
+  {
+   "key": "topic.bc03-ussa-persuade#fail",
+   "text": "Show me how the eleven could be bought some other way",
+   "why": "a refusal of a Speech check that names what would change it; the player answers with the check again or the hire, not a topic (as topic.bc03-brawl)"
   }
  ],
  "gives_ok": [
@@ -37,6 +57,11 @@
    "key": "topic.bc03-the-tokens",
    "text": "Here is the crew's fifty gold",
    "why": "stage 40 gives 50 gold on entering (quest.bc.bc03 onEnter giveGold)"
+  },
+  {
+   "key": "topic.bc03-rajhan-threat",
+   "text": "Here is what comes of each way",
+   "why": "Ra'Jhan sets out what follows each choice; nothing is handed over"
   }
  ],
  "retired": {

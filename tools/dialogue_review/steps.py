@@ -166,6 +166,20 @@ def lint(run, race="argonian"):
             and "regex hits" not in l]
     (run / "lint.out").write_text(r.stdout, encoding="utf-8")
     print(f"lint: {len(texts)} changed lines, {len(hits)} non-warn hits, exit {r.returncode} -> {run/'lint.out'}")
+    q = questtext_hits(texts)
+    (run / "questtext.out").write_text("".join(h + "\n" for h in q), encoding="utf-8")
+    print(f"lint: {len(q)} quest-text hits on changed lines (a question with no reply, a hand-over with no gives) "
+          f"-> {run/'questtext.out'}")
+
+
+def questtext_hits(texts) -> list[str]:
+    """The deploy check's quest-text hard hits (tools/argonia_world/quest_text_check.py) on the changed lines: a
+    rewrite that opens with a question or "Tell me" and has no reply, or "Here is" and gives nothing, is caught here
+    rather than at the deploy check."""
+    from tools.argonia_world import quest_text_check as qt
+    news = {" ".join(t.split()) for t in texts}
+    hits = qt.run(qt.load(), qt.load_allow(qt.ALLOW), qt.people())
+    return [h.line() for h in hits if not h.warn and " ".join(h.text.split()) in news]
 
 
 def reread(run, size=100):

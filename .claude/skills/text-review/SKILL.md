@@ -71,7 +71,12 @@ shows each step's counts).
    holds is left and returned as SHORT with the fact wanted; write `{uNNNN: new line}` to `rwNN.out.json`.
 6. **apply**: every rewrite onto every copy of its entry, matched on the old text, so a row moved by another change
    is still found; a copy whose text has changed since collect is refused and listed. Writes `changed.json`.
-7. **lint**: the linter over the changed files; every hard hit is fixed.
+7. **lint**: the linter over the changed lines, and the deploy check's quest-text check on them (`questtext.out`: a
+   line that asks, "Tell me" or "Show me", with no reply declared, or opens "Here is" with no `gives`); every hard hit
+   is fixed: the reply or `gives` declared where the quest has one, an allow row with its why in
+   `story/data/quest_text_allow.json` where the line asks or hands nothing a topic answers, otherwise the line rewritten
+   again. A line said twice in one stage's window (`python3 -m tools.argonia_world.echoes check`) is cured the same way,
+   its allow row in `.claude/skills/dialogue-write/echoes.yaml`.
 8. **reread**: `rereadNN.txt`, the changed lines only as OLD/NEW pairs, to one `reader` that flags a rule break or a
    lost fact; its finds go round steps 5 to 7 once more. The round ends when no new phrase has become the common one.
 9. **Once the text is in the stores**, for each changed place: `python3 -m tools.argonia_world.talk_names
