@@ -1041,3 +1041,6 @@
 {"t": "pass", "at": 1796853977.65, "edge": "end", "what": "item 118.8: harmless animals at the arrival, as Jal-Veesa's", "pass": "p1796851213"}
 {"t": "pass", "at": 1796999876.72, "edge": "start", "what": "F031: shipped copies drawn with no texture", "id": "p1796999876", "tree": "/home/ubuntu/wt-f027", "branch": "kn-f027"}
 {"t": "pass", "at": 1797001286.01, "edge": "end", "what": "F031: shipped copies drawn with no texture", "pass": "p1796999876"}
+{"t": "pass", "at": 1797033803.62, "edge": "start", "what": "walk 5 film: deck cook stand, grey bamboo deck", "id": "p1797033803", "tree": "/home/ubuntu/wt/helstrom-fires", "branch": "lane/helstrom-fires"}
+{"t": "cmd", "place": "tribal-camp-m2-m68", "verb": "look", "sub": "tribal-camp-m2-m68", "kind": "other", "start": 1797033990.66, "end": 1797033997.05, "secs": 6.4, "rc": 1, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797033803", "args": "materials tribal-camp-m2-m68", "counts": {}}
+{"t": "cmd", "place": "tribal-camp-m2-m68", "verb": "look", "sub": "at", "kind": "looking", "start": 1797034042.27, "end": 1797034193.39, "secs": 151.1, "rc": 0, "queue": 0.0, "depth": 0, "job": "", "pass": "p1797033803", "args": "tribal-camp-m2-m68 at 9MSE0MCQRJHXQ9H4ASS8PHGG --eye --noon", "counts": {}}
