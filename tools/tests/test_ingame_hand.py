@@ -163,7 +163,8 @@ def test_a_still_with_the_hud_hidden_says_its_prompt_is_unreadable_never_none(tm
     assert state.hud_shown(_frame(1280, 720, True)) and not state.hud_shown(_frame(1280, 720, False))
     assert state.hud_shown(_frame(1920, 1080, True)) and not state.hud_shown(_frame(1920, 1080, False))
     at_door = {**GOOD, "crosshair": None}
-    assert "prompt unreadable: the HUD is hidden" in state.reads({"state": at_door, "hud": False})
+    assert "prompt unreadable: the HUD is hidden or a dialogue is open" in state.reads({"state": at_door, "hud": False})
+    assert "prompt unreadable: the HUD is hidden (" in state.reads({"state": {**at_door, "dialogue": False}, "hud": False})
     assert "prompt none" in state.reads({"state": at_door, "hud": True})
     assert "prompt none" in state.reads({"state": {**at_door, "menu": True}, "hud": False})   # a menu hides it rightly
     assert "prompt Open / The Boatmen's Lodge" in state.reads(
@@ -173,6 +174,21 @@ def test_a_still_with_the_hud_hidden_says_its_prompt_is_unreadable_never_none(tm
     side = state.burn(still, {"state": at_door, "wait": "settled"})
     rec = json.loads(side.read_text())
     assert rec["hud"] is False and "prompt unreadable" in rec["reads"]
+
+
+def test_a_dialogue_still_never_reads_the_hud_hidden():
+    """19445 (walk 7, Sesk's talk open): the game hides the compass in dialogue, and the state line of the day read
+    "menu": false; the reads sent the walker on a false HUD trial. The fields below are 19445's record as taken."""
+    s19445 = {"console": False, "menu": False, "crosshair": None, "loading": False, "cells_attached": True,
+              "pointer": {"ref": "1D011BCA", "base": "1D011BC3", "picked": True},
+              "ref": {"id": "1D029A18 1D029A18", "found": True, "locked": False, "lock_level": -1, "owner": "",
+                      "cell_owner": ""}}
+    r = state.reads({"state": s19445, "hud": False})
+    assert "the HUD is hidden (" not in r and "HUD is hidden or a dialogue is open" in r
+    talk = state.reads({"state": {**s19445, "dialogue": True, "map": False}, "hud": False})   # hand-mouse-skse.patch
+    assert "prompt none" in talk and "unreadable" not in talk
+    assert "prompt none" in state.reads({"state": {**s19445, "dialogue": False, "map": True}, "hud": False})
+    assert "the HUD is hidden (" in state.reads({"state": {**s19445, "dialogue": False, "map": False}, "hud": False})
 
 
 def test_look_faces_the_target_and_seats_on_the_surface_under_the_spot():

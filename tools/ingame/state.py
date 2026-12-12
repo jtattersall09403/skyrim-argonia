@@ -60,6 +60,11 @@ HUD_GONE = ("the HUD is hidden (no compass, no crosshair, no menu open): the gam
             "the HUD back")
 
 
+HUD_OR_TALK = ("the HUD is hidden or a dialogue is open (no compass, no crosshair; this state line cannot tell a "
+               "dialogue from no menu): look at the still, and where no dialogue shows, the game shows no prompt and "
+               "takes no E anywhere in this state; `coc` or a load brings the HUD back")
+
+
 def hud_shown(im) -> bool:
     """Whether the game drew its HUD in this still: the compass rim's gold on one row of the bottom right (1115-1155 at
     620 in a 1280 by 720 view, scaled to the still). The HUD is up in every still of walks 4 to 7 that shows a prompt;
@@ -96,8 +101,11 @@ def reads(answer: dict) -> str:
     parts.append((f"pointer {p['ref']} ({p['base']})" + (", the console's pick, not the crosshair" if p.get("picked") else ""))
                  if p else "pointer none")
     if "crosshair" in s:   # the prompt the crosshair shows, as the game words it
-        if not s["crosshair"] and answer.get("hud") is False and not (s.get("menu") or s.get("console")):
-            parts.append(f"prompt unreadable: {HUD_GONE}")
+        if not s["crosshair"] and answer.get("hud") is False and not (s.get("menu") or s.get("console")
+                                                                      or s.get("dialogue") or s.get("map")):
+            # the game hides the compass in its Dialogue Menu by design, and a state line without the plugin's
+            # "dialogue" field (before hand-mouse-skse.patch) reads "menu": false there (19445, Sesk's talk)
+            parts.append(f"prompt unreadable: {HUD_GONE if 'dialogue' in s else HUD_OR_TALK}")
         else:
             parts.append("prompt " + (" / ".join(str(s["crosshair"]).splitlines()) if s["crosshair"] else "none"))
     if "people" in s:
