@@ -109,3 +109,12 @@ def test_any_code_or_doc_change_runs_the_repo_sweeps():
     got = g.tests_for(["tools/places/check.py"])
     assert all(s in got for s in g.SWEEPS)
     assert not any(s in g.tests_for(["newworld/places/helstrom/timelog.jsonl"]) for s in g.SWEEPS)
+
+
+def test_parse_faults_skips_a_deleted_data_file(tmp_path, monkeypatch):
+    """A stage that removes a data file (the markers stage emptying the marker plugin) leaves nothing to parse."""
+    import land_gate as g
+    monkeypatch.setattr(g, "REPO", tmp_path)
+    (tmp_path / "bad.json").write_text("{")
+    assert g.parse_faults(["gone/RecordData.yaml", "gone.json"]) == []
+    assert g.parse_faults(["bad.json"])

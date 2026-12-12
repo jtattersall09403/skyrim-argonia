@@ -201,6 +201,8 @@ def parse_faults(paths: list[str]) -> list[str]:
     bad = []
     for p in paths:
         f = REPO / p
+        if not f.exists():   # a deleted file has nothing to parse (a stage's output removed, a moved file's old path)
+            continue
         try:
             if p.endswith(".json"):
                 json.loads(f.read_text())
