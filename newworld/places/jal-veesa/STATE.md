@@ -38,6 +38,8 @@ Levy Bunkhouse, Dockmaster's House). Never touch the owner's rows: 8787H3RP, XTZ
   Market's door (facing 248). signs and owners owed: empty. Walk row F044 (game look).
 - Doors: both Alten house doors are their frames' leaves (restoredoor), standing on their houses; the Jetty Market's
   door accepted as doorfit. Footing owed: empty (F041-F043 stands). Scales owed: each row says why it stands.
+- Arrivals (2026-12-12, F056 cured f8dd6caac): the Seekhat hut's (Sells-Dry-Fish's) turned to 307 and the
+  egg-tenders' quarters' (Kuxan-Deel's) to 238 at the maker's spots, into the room; door check 0 failing, 0 owed.
 - Left on purpose: edges (road-edges world rebuild, later), the Hist's torchbugs (owed, at its sap pool).
 ## Walk rows (2026-12-07): F022 F025 F029 F032 F033 F036 cured, F034 not a fault (owner: the sand heap and bench fine)
 ## Earlier: walk 1's 21 rows closed (a01fe2f3f, 80480cce4); foul pool by default; mud bank, ramp not flight.
