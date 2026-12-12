@@ -103,3 +103,4 @@ that pairing unless "inv" marks it (tools/tests/test_stock_inv_marker.py, synthe
 Trial owed at the next walk: at Meshu-Ka's barter and in the inventory, select the Argonian Sword and hold 3 s beside
 the Steel Sword. Cured: drawn full size, centred and lit. If still a speck, the marker is not the cause either; the
 next step is a copy with the shape's half turn baked into its vertices (the dagger's layout exactly).
+| 2 | 2026-12-12 01:14 | live | barter menu at Meshu-Ka (Argonian Sword clicked, held 3 s) and player inventory (0C03E3F9 beside Steel Sword 00013989) | Argonian Sword 020F2B barter, 0C03E3F9 inventory | tgm on, tdetect off, no sneaking | full size, centred, lit like the Steel Sword | drawn full size, centred, lit in barter (17841, 17853 after 3 s) and inventory (17798) as the Steel Sword (17800, 17831); Argonian Light Armor drawn full (17849) | 17853 |
