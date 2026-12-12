@@ -19,7 +19,7 @@
     {
       "id": "bQuestMarkers:Main",
       "text": "Quest markers",
-      "help": "Shows where a quest wants you to go: on the compass, on the map and floating over the target. Off, you find the way from what people tell you. The compass itself stays.",
+      "help": "Shows where a quest wants you to go: on the compass, on the map and floating over the target. Off (as the game starts), you find the way from what people tell you; the places on the map stay.",
       "type": "toggle",
       "valueOptions": {
         "sourceType": "ModSettingBool"

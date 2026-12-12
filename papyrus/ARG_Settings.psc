@@ -1,7 +1,7 @@
 Scriptname ARG_Settings extends MCM_ConfigBase
 {The player's settings page "Argonia" (MCM Helper: mcm/MCM/Config/Argonia/config.json, its defaults in settings.ini),
 applied on the first start, on every game load and on every change: quest markers on the compass, map and over the
-target; the compass bar; map fast travel; the major cities shown on the map from the start. Held by the quest ARG_Settings
+target (off by default); the compass bar; map fast travel; the major cities shown on the map from the start. Held by the quest ARG_Settings
 (tools/ArgoniaPlugin/Settings.cs).}
 
 ObjectReference[] Property Cities Auto

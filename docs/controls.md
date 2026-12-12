@@ -46,7 +46,7 @@ the GameSir X2 in Xbox layout (Skyrim reads it as an Xbox pad), laid out like Da
 | Wait | T | Back (⧉) | |
 | Change view | hold F | hold right stick click | |
 | Console | key left of 1 (see above) | none: needs a keyboard | |
-| Mod settings (MCM) | Esc, then Mod Configuration | Start, then Mod Configuration | |
+| Mod settings (MCM) | Esc, then Mod Configuration | Start, then Mod Configuration | the Argonia page: quest markers (start off), compass bar (starts off), map fast travel, the major cities on the map |
 
 ## What moved on the pad (ruling #51)
 

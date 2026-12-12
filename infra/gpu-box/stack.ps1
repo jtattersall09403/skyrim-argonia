@@ -138,8 +138,9 @@ function Set-GameWindow {
   # the auto-vanity camera: after fAutoVanityModeDelay seconds idle the camera orbits the player and no first-person
   # switch takes; never in the studio
   & $set "$docs\Skyrim.ini" 'Camera' @{ 'fAutoVanityModeDelay' = 1000000 }
-  # The quest markers are on on the compass, the map and over the target in the world (owner ruling 2026-11-12: "Quest markers on the map
-  # and in game for objectives and things to pick up or use").
+  # Quest markers start off on the map and over the target in the world; the places' own map markers stay (owner,
+  # chat, 2026-12-12: "Make default settings be quest markers off ... Keep normal map markers for places on"). The
+  # Argonia page's "Quest markers" switch (default off, mcm/MCM/Config/Argonia/settings.ini) sets the same two keys.
   # Subtitles for what people say to each other as well as to the player (general subtitles), so that unvoiced lines
   # overheard in a town (hellos, a place's arrival and town scenes, timed by Fuz Ro D-oh) are read at walking distance
   # (docs/design/town-character.md).
@@ -148,7 +149,7 @@ function Set-GameWindow {
   & $set "$docs\SkyrimPrefs.ini" 'Interface' @{ 'bShowCompass' = 0; 'bDialogueSubtitles' = 1; 'bGeneralSubtitles' = 1 }
   # Light shafts: the engine's volumetric lighting, linked per weather (WTHR HNAM, lane 1.15-r6-light); off by default in the prefs the stack writes.
   & $set "$docs\SkyrimPrefs.ini" 'Display' @{ 'bVolumetricLightingEnable' = 1 }
-  & $set "$docs\SkyrimPrefs.ini" 'GamePlay' @{ 'bShowQuestMarkers' = 1; 'bShowFloatingQuestMarkers' = 1 }
+  & $set "$docs\SkyrimPrefs.ini" 'GamePlay' @{ 'bShowQuestMarkers' = 0; 'bShowFloatingQuestMarkers' = 0 }
   # Draw distances: Bethesda's own Ultra preset (the game's Ultra.ini; the machine ran High's LOD switch distances and
   # lower fades): distant LOD switches to coarser levels later, and objects, items and actors fade later inside the
   # loaded cells. Grass stays at Ultra's 7000 (Bethesda's slider maximum). bEnableLandFade=0 stops terrain flickering

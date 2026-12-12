@@ -2007,3 +2007,9 @@ The owner, in session.
   measured", "I believe", "by default" or "likely" answer is allowed. An agent that lacks the measurement goes and
   takes it, and answers only then. Where it truly cannot be taken at that moment (the play machine in the owner's
   use, say), the agent says nothing on the point, takes it at the first moment it can, and offers no belief in its place.
+
+## 2026-12-12: quest markers start off (chat)
+
+"Make default settings be quest markers off for when I come to my play (on map and in-play). Keep normal map markers for places on just quest markers off"
+
+The game starts with quest markers off on the map, the compass and over the target in the world: SkyrimPrefs.ini [GamePlay] `bShowQuestMarkers=0` and `bShowFloatingQuestMarkers=0` (infra/gpu-box/stack.ps1) and the Argonia settings page's "Quest markers" switch at 0 (mcm/MCM/Config/Argonia/settings.ini), which papyrus/ARG_Settings.psc applies on every load. The places' map markers stay on. He turns quest markers back on with Esc, Mod Configuration, Argonia, "Quest markers". This replaces the default of 2026-11-12 and 2026-12-06 (index row S-player-settings-page).

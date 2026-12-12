@@ -19,8 +19,15 @@ def test_menu_defaults_and_script_agree():
     defaults = {f"{k}:{s}": v for s in ini.sections() for k, v in ini[s].items()}
     script = set(re.findall(r'GetModSettingBool\("([^"]+)"\)', (REPO / "papyrus" / "ARG_Settings.psc").read_text()))
     assert menu == set(defaults) == script == {"bQuestMarkers:Main", "bCompassBar:Main", "bFastTravel:Main", "bCitiesOnMap:Main"}
-    # markers on, fast travel on, cities shown; the compass bar off (Simple Compass Hud Widget's dial instead)
-    assert {k for k, v in defaults.items() if v == "0"} == {"bCompassBar:Main"}
+    # quest markers off (owner, 2026-12-12), fast travel on, cities shown; the compass bar off (Simple Compass Hud Widget's dial)
+    assert {k for k, v in defaults.items() if v == "0"} == {"bCompassBar:Main", "bQuestMarkers:Main"}
+
+
+def test_stack_lays_quest_markers_off():
+    """The play machine's SkyrimPrefs.ini starts with quest markers off on the map and in the world (owner, 2026-12-12)."""
+    stack = (REPO / "infra" / "gpu-box" / "stack.ps1").read_text()
+    m = re.search(r"'GamePlay' @\{([^}]*)\}", stack)
+    assert m and "'bShowQuestMarkers' = 0" in m.group(1) and "'bShowFloatingQuestMarkers' = 0" in m.group(1)
 
 
 def test_cities_are_the_major_cities():
