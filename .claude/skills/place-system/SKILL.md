@@ -129,8 +129,9 @@ Read `docs/design/consistency.md` before any work: one world, told the same ever
   70 to a metre (Bethesda's scale: a unit is 1.428 cm), and a cell is 4,096 units (58.5 m) a side. Every distance
   written down, in a note, a fault row, a verdict, a caption, a hand-back or a report to the owner, has its unit and
   its metres together, as the tools print it ("3,186 units (45.5 m)"). Convert with `python3 -m tools.game_units
-  <units>`, never in your head: 3,186 units is 45 m, not 3.2 km. A tool that prints a distance prints it with
-  `tools.game_units.say`. The walk's ledgers and captions refuse a distance without its unit, or metres that do not
+  <units>`, never in your head: 3,186 units is 45 m, not 3.2 km. A tool that prints a distance, a check's finding
+  message among them, prints it with `tools.game_units.say`, never `{d:.0f} units` (the repo's units sweep,
+  `tools/tests/test_game_units.py`, refuses it in every lane check). The walk's ledgers and captions refuse a distance without its unit, or metres that do not
   match the units beside them (`python3 -m tools.game_units lint "<text>"` shows the conversion). Every skill that
   measures (the world's, a place's, a walk's) works to this line.
 - **Every change is tested against "did this break something that worked?"**: a joint that met, a door that

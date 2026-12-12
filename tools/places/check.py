@@ -1882,7 +1882,7 @@ def work_stop_problems(ctx, npcs: list[dict]) -> list[str]:
                         continue
                     d = math.dist(o["pos"][:2], pos[:2])
                     if d <= float(p.get("radius") or 0):
-                        bad.append(f"{who}: its sandbox ({p.get('radius')}) holds {o.get('base_edid')} {d:.0f} units "
+                        bad.append(f"{who}: its sandbox ({say(float(p.get('radius') or 0))}) holds {o.get('base_edid')} {say(d)} "
                                    f"off, which the game may sit or lie them in instead of the stop: set the stop clear "
                                    f"of it by more than the radius")
             if hit is None:

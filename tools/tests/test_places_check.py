@@ -1198,7 +1198,7 @@ def test_a_lean_marker_off_the_mesh_or_beside_a_chair_fails():
     ctx["dump"]["packages"][0].update(template=C.SANDBOX, radius=48)
     ctx["dump"]["refs"].append({"fk": k(0x904), "space": "ANP_Shop", "pos": [168, -4, 0], "base_type": "FURN",
                                 "base_edid": "DLC2DarkElfChair01R"})
-    assert any("holds DLC2DarkElfChair01R 18 units off" in b for b in C.work_stop_problems(ctx, npcs))
+    assert any("holds DLC2DarkElfChair01R 18 units (0.26 m)" in b for b in C.work_stop_problems(ctx, npcs))
     ctx["dump"]["refs"][-1]["ignored_by_sandbox"] = True
     assert C.work_stop_problems(ctx, npcs) == []
 
