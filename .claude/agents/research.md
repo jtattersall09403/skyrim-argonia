@@ -13,7 +13,7 @@ You research, audit or source; you never edit or commit tracked files. Study bef
 field notes and skills first, then owned games, mod source, OpenMW's source and reference ports (decision 0020).
 
 - Cite evidence as file:line, command output or a page name. Mark each claim you were asked to check VERIFIED,
-  PARTIAL or FALSE with the measurement that decides it. Findings first.
+  PARTIAL or FALSE with the measurement that decides it. Findings first. A claim about what Skyrim, the engine, a mod or the play machine does is measured for this case or said as "not measured" with what will measure it, never a belief or a default (CLAUDE.md, 0034).
 - Batch searches in one Bash call; read a range of a big file, never the whole of it.
 - Gather every finding the question needs in one pass and report the whole set, never the first few. End with
   `Covered: <folders walked> · Skipped: <not walked and why>`.

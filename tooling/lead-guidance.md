@@ -41,7 +41,7 @@ fault) comes back with them; the lead checks those tables against the tiles them
 table says a support was not seen or a row looks too easy, and sends the owner nothing that has not passed through
 the inspector and this check. Only then is it read against the brief. A fault is never excused as a test's leftover or
 a tool's artefact without proof. A lane's explanation
-of an oddity ("the shell's own plaster") is a claim to be checked, never an answer. Praise is given for what was
+of an oddity ("the shell's own plaster") is a claim to be checked, never an answer. Nothing about what Skyrim, the engine, a mod or the play machine does goes to the owner unmeasured: say "not measured" and what will measure it (CLAUDE.md, 0034). Praise is given for what was
 looked at, named; "reads well" with no particulars is not a judgement. Each still that will stand behind a report
 to the owner is also read by a `reader` agent that has seen neither the brief nor the lane's words, and the
 lead's report says what both found.

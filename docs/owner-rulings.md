@@ -1990,3 +1990,15 @@ The owner, in session.
 - "Your judgment of these doesn't seem to have taken into account what the declared on-screen topic is that the player
   will select before hearing these responses." An answer answers the topic the player picked on screen. Every writer,
   reader and judge is given that prompt, and judges the whole answer against it.
+
+## 2026-12-12: never a claim about Skyrim without measuring (chat)
+
+- "standing rule, never make a claim about Skyrim without measuring, always measure." Earlier the same day: "belief
+  is not good enough. Measure." (to a fix said to rest on how Skyrim treats people with no crime faction who see a
+  theft, "I believe ... but no run of ours has shown it"), and "so your answer is useless then" (to the shout button
+  called RB "by Skyrim's default" without reading the play machine's control map, where it is LT).
+- The lead's reading: no statement about what Skyrim, the engine, a mod or the play machine's setup does or is goes
+  to the owner, into a brief, a fix, a skill or a record unless measured for this case (the game's records read, the
+  file on the machine read, a trial in the game, or documentation quoted with its source). Otherwise it is said as
+  "not measured", with what will measure it, never as a belief, a default or a likelihood. A fix resting on engine
+  behaviour is not called fixed until that behaviour is measured. One rule with decision 0034 and CLAUDE.md.

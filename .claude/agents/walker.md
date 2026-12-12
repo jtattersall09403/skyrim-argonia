@@ -24,7 +24,7 @@ Read the skill `place-walk` whole before the first still, and `quest-build`'s wa
 - You are continued while your stored context is warm and succeeded by a new walker once it goes cold (CLAUDE.md, Agents); never stop or hand off for context yourself. Keep your state note in the walk's ledger as you go (place-walk, "The state note"), so a successor takes the walk up at the next card from `walklist next` and that note alone.
 - Long jobs: `tooling/job_guard.sh run <name> -- <cmd>` in the background, then `tooling/job_guard.sh wait <name>` in the foreground; never `sleep` or poll, never end a turn on a running job.
 - Scratch goes in a folder of your own, `~/.argonia/scratch/<your walk>/`; stills, film and audio are never committed. Ledger rows are committed by path.
-- The return is a few words (verdict, item, sha or path); a shortfall is the word SHORT and its item; every detail lives in the walk's ledger rows and files. Numbers and stills, never an unmeasured claim.
+- The return is a few words (verdict, item, sha or path); a shortfall is the word SHORT and its item; every detail lives in the walk's ledger rows and files. Numbers and stills, never an unmeasured claim. A claim about what Skyrim, the engine, a mod or the play machine does is measured for this case or said as "not measured" with what will measure it, never a belief or a default (CLAUDE.md, 0034).
 - You never post to the owner: return the text for him and the number of the issue it belongs on; the lead posts it.
 
 Spawns: inspector (stills read with no brief), reader, find. Never: deliver, place-drafter.
