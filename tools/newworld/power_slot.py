@@ -10,6 +10,7 @@ verify.py's start group shows all three as rows; each failure names the record a
 """
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -18,10 +19,24 @@ REPO = Path(__file__).resolve().parents[2]
 POWER_TYPES = ("Power", "LesserPower")
 
 
-def off_voice(powers: list[dict]) -> list[str]:
-    """The built powers not in the voice slot, each as `edid (formkey): <type> in <slot>`."""
+def copied_ids(formids: Path = REPO / "newworld/sources/world_formids.json") -> set[int]:
+    """The world file's ids given to copies of another plugin's records ("copy:<source>", ForeignCopy.cs)."""
+    if not formids.is_file():
+        return set()
+    ids = json.loads(formids.read_text(encoding="utf-8")).get("ids", {})
+    return {int(i, 16) for block in ids.values() for n, i in block.items() if n.startswith("copy:")}
+
+
+def off_voice(powers: list[dict], copies: set[int] | None = None) -> list[str]:
+    """The built powers we author not in the voice slot, each as `edid (formkey): <type> in <slot>`.
+
+    A copy of another plugin's power (a creature's power carried with it, Dawnguard's spriggan heal) keeps its
+    author's slot, as every carried record behaves as its author made it; Skyrim.esm's own creature powers sit in
+    hand slots too."""
+    copies = copied_ids() if copies is None else copies
     return [f"{p.get('edid')} ({p.get('formkey')}): {p.get('type')} in {p.get('equip') or 'no slot'}"
-            for p in powers or [] if p.get("type") in POWER_TYPES and p.get("equip") != VOICE]
+            for p in powers or [] if p.get("type") in POWER_TYPES and p.get("equip") != VOICE
+            and int(str(p.get("formkey", "0:")).split(":")[0] or "0", 16) not in copies]
 
 
 def yaml_off_voice(spells_dir: Path = REPO / "plugin/Argonia/Spells") -> list[str]:

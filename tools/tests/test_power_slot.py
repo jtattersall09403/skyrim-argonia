@@ -8,7 +8,15 @@ def test_built_power_in_a_hand_slot_is_named():
     powers = [{"edid": "ANW_Travel", "formkey": "020BF9:ArgoniaNewWorld.esm", "type": "LesserPower", "equip": "013F45:Skyrim.esm"},
               {"edid": "ANW_Light", "formkey": "000001:ArgoniaNewWorld.esm", "type": "LesserPower", "equip": ps.VOICE},
               {"edid": "ANW_Ab", "formkey": "000002:ArgoniaNewWorld.esm", "type": "Ability", "equip": "013F44:Skyrim.esm"}]
-    assert ps.off_voice(powers) == ["ANW_Travel (020BF9:ArgoniaNewWorld.esm): LesserPower in 013F45:Skyrim.esm"]
+    assert ps.off_voice(powers, copies=set()) == ["ANW_Travel (020BF9:ArgoniaNewWorld.esm): LesserPower in 013F45:Skyrim.esm"]
+
+
+def test_carried_copy_keeps_its_authors_slot():
+    powers = [{"edid": "ANW_D_crSprigganHeal03", "formkey": "02009D:ArgoniaNewWorld.esm", "type": "Power",
+               "equip": "013F43:Skyrim.esm"}]
+    assert ps.off_voice(powers, copies={0x02009D}) == []
+    assert ps.off_voice(powers, copies=set()) != []
+    assert 0x02009D in ps.copied_ids()
 
 
 def test_source_power_without_the_voice_slot_is_named(tmp_path: Path, monkeypatch):
