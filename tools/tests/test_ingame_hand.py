@@ -311,11 +311,41 @@ def test_a_filmed_move_that_leaves_a_menu_open_parks_its_pointer(tmp_path):
     st = tmp_path / "st"
     (st / "walkfilm" / "w1").mkdir(parents=True)
     (st / "walkfilm" / "current").write_text("w1")
-    for menu, parks in ((True, True), (False, False)):
-        run, log = fake_run(tmp_path, answer={"state": {**GOOD, "menu": menu}, "wait": "settled"})
+    # walk 7 (notes-walk7, 18044-18048): a park in a dialogue turned the camera to pitch 90 onto the player's body, so
+    # the dialogue and the map are never parked; nor is a menu a plugin too old to say which it is
+    cases = ((dict(menu=True, dialogue=False, map=False), True), (dict(menu=False, dialogue=False, map=False), False),
+             (dict(menu=True, dialogue=True, map=False), False), (dict(menu=True, dialogue=False, map=True), False),
+             (dict(menu=True), False))
+    for fields, parks in cases:
+        run, log = fake_run(tmp_path, answer={"state": {**GOOD, **fields}, "wait": "settled"})
         log.write_text("")
         env = dict(os.environ, HAND_RUN=str(run), HAND_DIR=str(tmp_path / "shots"), HAND_PY=sys.executable,
                    ARGONIA_STILLS=str(st))
         r = subprocess.run(["bash", str(HAND), "talk", "-Keys", "E"], env=env, capture_output=True, text=True)
         assert r.returncode == 0, r.stderr
         assert ("-Mouse 'park'" in log.read_text()) is parks
+
+
+def test_held_and_right_mouse_buttons_go_through_sendinput_with_the_right_flags(tmp_path):
+    """walk 7 (18545-18550): a 60 ms click never swung a sword; a bow, a power attack and a block need a held button."""
+    src = _ps1()
+    assert "public static void Hold(uint down, uint up, int ms)" in src
+    assert "elseif ($Mouse -match '^hold:(\\d+)$') { [Hand]::Hold(2, 4, [int]$Matches[1]) }" in src
+    assert "elseif ($Mouse -eq 'rclick') { [Hand]::Hold(8, 16, 60) }" in src
+    assert "elseif ($Mouse -match '^rhold:(\\d+)$') { [Hand]::Hold(8, 16, [int]$Matches[1]) }" in src
+    # every new branch comes before the bare dx,dy move, which would read 'hold:1500' as a turn
+    assert src.index("'rhold:") < src.index("elseif ($Mouse) {")
+    run, log = fake_run(tmp_path)
+    for m in ("hold:1500", "rclick", "rhold:2000"):
+        assert call(tmp_path, run, "act", "-Mouse", m).returncode == 0
+        assert f"-Mouse '{m}'" in log.read_text()
+
+
+@pytest.mark.parametrize("fields,retries", [(dict(menu=True), False), (dict(console=True), False), ({}, True)])
+def test_the_head_in_view_retry_never_runs_with_a_menu_open(tmp_path, fields, retries):
+    """walk 7 (17991-18006): the retry's view=first closed the dialogue and swallowed the topic picked."""
+    head = {**GOOD, "camera": [-75985.0, 40211.5, 482], "camera_to_head": 1.6, **fields}
+    run, log = fake_run(tmp_path, answer={"state": head, "wait": "settled"})
+    r = call(tmp_path, run, "pick", "-Keys", "E")
+    assert ("view=first" in log.read_text()) is retries, r.stderr
+    assert ("no retry" in r.stderr) is (not retries)

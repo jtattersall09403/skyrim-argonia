@@ -12,6 +12,8 @@
 #                                        top-left corner and moved from there by x,y
 #                                        'park' pushes a menu's cursor into the bottom-right corner, off what the
 #                                        menu shows (a filmed walk parks it after every move that leaves a menu open)
+#                                        'hold:1500' holds the left button 1.5 s (a bow drawn and loosed, a power
+#                                        attack); 'rclick' right-clicks; 'rhold:2000' holds the right button 2 s (block)
 #                                        'wheel,10' scrolls 10 notches in (first person), 'wheel,-10' out
 #   hand.ps1 -Type 'Check'               type text (a name box)
 #   hand.ps1 -Cmd 'pos=x,y,z|drop=1|angle=ax,az|view=first' -Wait   (with -Console 'coc <cell>' first: into that room, then the stand)
@@ -47,6 +49,8 @@ public static class Hand {
   public static void Char(char c) { K((ushort)c, 0, 4); K((ushort)c, 0, 4 | 2); }
   public static void Move(int dx, int dy) { var i = new IN[1]; i[0].type = 0; i[0].mi.dx = dx; i[0].mi.dy = dy; i[0].mi.flags = 1; SendInput(1, i, Marshal.SizeOf(typeof(IN))); }
   public static void Wheel(int n) { var i = new IN[1]; i[0].type = 0; i[0].mi.data = (uint)n; i[0].mi.flags = 0x800; SendInput(1, i, Marshal.SizeOf(typeof(IN))); }
+  // a mouse button pressed, held ms and let go, by the same SendInput path as Click: left down 2 / up 4, right 8 / 16
+  public static void Hold(uint down, uint up, int ms) { var i = new IN[1]; i[0].type = 0; i[0].mi.flags = down; SendInput(1, i, Marshal.SizeOf(typeof(IN))); System.Threading.Thread.Sleep(ms); i[0].mi.flags = up; SendInput(1, i, Marshal.SizeOf(typeof(IN))); }
   public static void Click() { var i = new IN[1]; i[0].type = 0; i[0].mi.flags = 2; SendInput(1, i, Marshal.SizeOf(typeof(IN))); System.Threading.Thread.Sleep(60); i[0].mi.flags = 4; SendInput(1, i, Marshal.SizeOf(typeof(IN))); }
 }
 '@
@@ -113,6 +117,9 @@ if ($Console) {
       $s = State; if ($s -and $s.settled -and -not $s.loading) { break }; Start-Sleep -Milliseconds 250 } }
 }
 if ($Mouse -eq 'click') { [Hand]::Click() }
+elseif ($Mouse -match '^hold:(\d+)$') { [Hand]::Hold(2, 4, [int]$Matches[1]) }
+elseif ($Mouse -eq 'rclick') { [Hand]::Hold(8, 16, 60) }
+elseif ($Mouse -match '^rhold:(\d+)$') { [Hand]::Hold(8, 16, [int]$Matches[1]) }
 elseif ($Mouse -like 'pick,*') { $p = $Mouse -split ','; [Hand]::SetCursorPos([int]$p[1], [int]$p[2]) | Out-Null; Start-Sleep -Milliseconds 100; [Hand]::Click() }
 elseif ($Mouse -like 'menu,*') {
   # the menu's cursor reads relative movement (DirectInput), never the Windows cursor: push it into the corner, then

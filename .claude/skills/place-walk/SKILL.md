@@ -307,6 +307,20 @@ mesh and the collision floor under it:
   exists is left as it stands, and the walker is shown it.
 - `hand.sh --help` prints the rule.
 
+
+## Doing the act
+
+The act is pressed by `hand.sh <label> -Mouse <button>` with the weapon, the spell or the person under the crosshair:
+
+- a strike: `-Mouse click`; a power attack: `-Mouse hold:1000` (the left button held a second);
+- a shot: the bow drawn with `-Mouse hold:<ms>`, held 1500 for a full draw and let go to loose;
+- a block: `-Mouse rhold:<ms>` (the right button held), or `-Mouse rclick` for a bash's first press;
+- a talk: E, then the topics by `hand.sh topics` or by `-Keys` alone (W, S, ENTER, TAB).
+
+While a dialogue or the map is open the walker sends no mouse move at all (no `-Mouse` turn, `park` or `menu,x,y`):
+there the mouse turns the camera down onto the player's own body or drags the map. hand.sh itself makes no mouse move
+after a call in either menu, and no head-in-view retry while any menu is open: a still refused for the head in view
+inside a dialogue is taken again after the dialogue is closed, with `hand.sh first`.
 ## A block on the way
 
 A walk does as much of what is owed as it can in one turn. Whatever stops it reaching the next owed item in the game (a

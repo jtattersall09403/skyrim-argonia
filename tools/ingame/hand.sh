@@ -45,6 +45,13 @@ fi
 [ "${1:-}" = door ] && [ $# -ge 3 ] && { [ "$2" = --by-play ] || [ "${2#-}" = "$2" ]; } && { shift; exec "$(dirname "$0")/door.sh" "$@"; }   # hand.sh door: a door used as a player does
 # a still whose state shows a game menu open and the console closed
 park_needed() { grep -q '"menu": true' "$1" 2>/dev/null && ! grep -q '"console": true' "$1" 2>/dev/null; }
+# a still whose state shows the console or any game menu open: nothing is sent to the game behind it (a view=first in
+# a dialogue closes it and swallows the topic picked)
+menu_open() { grep -qE '"(menu|console)": true' "$1" 2>/dev/null; }
+# a still whose state shows the dialogue or the map open, where the mouse turns the camera (pitch 90 onto the player's
+# own body) or drags the map: no mouse move is made after the call. A plugin too old to say which menu is open
+# (no "dialogue" field) counts as one, since a talk is the likeliest menu a walk leaves open
+mouse_steers() { grep -qE '"(dialogue|map)": true' "$1" 2>/dev/null || ! grep -q '"dialogue":' "$1" 2>/dev/null; }
 here=$(cd "$(dirname "$0")/../.." && pwd); run="${HAND_RUN:-$here/infra/gpu-box/run.sh}"
 label=$1; shift
 # a walk being filmed (tools/ingame/walkfilm.py) gets this move in its log, so the cut keeps it
@@ -102,7 +109,10 @@ if grep -q '"refused": "[^"]*still changing' "$dir/$n-$label.json" 2>/dev/null; 
 fi
 # the camera inside the player's own head (a dialogue or a barter menu closed leaves it there: still 13845, camera
 # to head 1.6, true first person 4.8): true first person put back and the still taken again once, where it stands
-if [ -z "${HAND_HEAD_RETRY:-}" ] && grep -q "camera sits inside the player's own head" "$dir/$n-$label.json" 2>/dev/null; then
+if [ -z "${HAND_HEAD_RETRY:-}" ] && menu_open "$dir/$n-$label.json" \
+   && grep -q "camera sits inside the player's own head" "$dir/$n-$label.json" 2>/dev/null; then
+  echo "HEAD IN VIEW after $label with a menu open: no retry (hand.sh first would close the menu); close it, then hand.sh first" >&2
+elif [ -z "${HAND_HEAD_RETRY:-}" ] && grep -q "camera sits inside the player's own head" "$dir/$n-$label.json" 2>/dev/null; then
   echo "HEAD IN VIEW after $label: true first person put back (hand.sh first), the still taken again" >&2
   # the first-person step's own stills never call it again (2026-12-10 22:19: with the game down it nested itself five
   # deep for 13 minutes): it runs with the retry already spent
@@ -110,7 +120,9 @@ if [ -z "${HAND_HEAD_RETRY:-}" ] && grep -q "camera sits inside the player's own
 fi
 # a filmed walk with a game menu left open (talk, trade, a book): the menu's own pointer is pushed into the corner, so
 # the film never shows it over what the menu says (the recorder never draws the Windows cursor: ddagrab draw_mouse=0)
-if [ -s "$wf/current" ] && [ "${label%-park}" = "$label" ] && park_needed "$dir/$n-$label.json"; then
+# the dialogue and the map are left alone: there the mouse turns the camera or drags the map
+if [ -s "$wf/current" ] && [ "${label%-park}" = "$label" ] && park_needed "$dir/$n-$label.json" \
+   && ! mouse_steers "$dir/$n-$label.json"; then
   "$0" "$label-park" -Mouse park >/dev/null 2>&1 || echo "hand.sh: the menu pointer could not be parked" >&2
 fi
 echo "$dir/$n-$label.jpg"
