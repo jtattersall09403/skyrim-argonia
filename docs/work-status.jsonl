@@ -441,3 +441,4 @@
 {"item": "ask:barter-preview-model:landed", "state": "done", "evidence": "02c26aed1: F136: the Argonian Sword given an inventory marker by a derived copy; the stock check fails a speck", "at": "2026-12-11T23:44:56Z"}
 {"item": "ask:barter-preview-model:deployed", "state": "done", "evidence": "the play machine updated with main at 5cbca4edc", "at": "2026-12-12T00:52:20Z"}
 {"item": "ask:ask:walkfilm-look-captions", "state": "start", "by": "film tool agent", "evidence": "film tool agent", "at": "2026-12-12T00:55:51Z"}
+{"item": "ask:market-cave-light-and-wares:seen", "state": "done", "evidence": "seen right in the game, still 17775, also 17769, 17772, 17774 (could the look be wrong: angle: three stands ~60 deg apart and close (17769,17772,17775) all show sabre flat on counter, tip clear of glaive; scrolls apart (17774); inspector's second flame is a melted candle stub lying on the wood, not sunk)", "at": "2026-12-12T01:05:09Z"}
