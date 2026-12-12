@@ -245,10 +245,29 @@
     "the main quest's hostile-held places: MN04's guards stand with Karsh-Naal Camp's people"
    ]
   },
+  "ref.created:container": {
+   "used_by": [
+    "MN05",
+    "MN06",
+    "MN07",
+    "MN08",
+    "MN09",
+    "MN10",
+    "MN11",
+    "MN12",
+    "MN14",
+    "MN16"
+   ]
+  },
   "ref.enable_set": {
    "used_by": [],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "ref.held": {
+   "used_by": [
+    "MN04"
    ]
   },
   "result.add_number": {
@@ -668,6 +687,12 @@
     "MN19"
    ]
   },
+  "trigger.arrive:marker@inside": {
+   "used_by": [],
+   "planned_by": [
+    "the pair trigger.arrive:marker@inside > result.play_scene"
+   ]
+  },
   "trigger.arrive:marker@outside": {
    "used_by": [
     "MN04"
@@ -716,6 +741,12 @@
    "used_by": [],
    "planned_by": [
     "story/design/quests/lines/*.md: the faction outlines"
+   ]
+  },
+  "trigger.line:speaks_first:person@inside": {
+   "used_by": [],
+   "planned_by": [
+    "story/design/quests/lines/chainbreakers-newworld.md: Mere-Halu speaks first in the Well-Room; main-plot.md: the cellar's keeper at the inner door; MN01's Dralin, built in a room"
    ]
   },
   "trigger.line:speaks_first:person@outside": {

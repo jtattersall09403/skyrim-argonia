@@ -327,6 +327,10 @@
   {
    "shape": "stage.told",
    "by": "docs/design/blocks.md \"Ask around\": hint, then tell (persuade, bribe or leave; the telling's `told` stage)"
+  },
+  {
+   "shape": "trigger.line:speaks_first:person@inside",
+   "by": "story/design/quests/lines/chainbreakers-newworld.md: Mere-Halu speaks first in the Well-Room; main-plot.md: the cellar's keeper at the inner door; MN01's Dralin, built in a room"
   }
  ],
  "adjacencies": [

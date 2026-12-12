@@ -270,7 +270,9 @@ lines, never an OR row); a reused vanilla spell or effect is checked for conditi
   quests, whose plugin can read the main quest.
 - **A chest and a bed given** (`give_ownership`; station 38). The ref's owner set to the player
   (`SetActorOwner` of the player's base), as a quest gives a room's chest and bed: taking from it is no theft, and
-  the bed may be slept in.
+  the bed may be slept in. A chest given in a room is station 11's, a mat given outside station 38's; a chest given
+  outside and a bed given in a room have no station, because no quest uses or plans them (MN05 gives a room's chest
+  and a mat); the first quest that does is walked as their proof.
 - **An arrival** (`placeEntered`, `arrive` trigger; station 23). A trigger box of the quest at the place: a ref of
   the form on `defaultSetStageTRIG` (033F50, the base of 288 of Skyrim.esm's 330 set-stage boxes), a box primitive
   1,200 by 1,200 by 900 units, and vanilla's `defaultSetStageTrigScript` on the box with `myQuest`, `stage` and

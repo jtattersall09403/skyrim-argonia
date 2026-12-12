@@ -122,8 +122,7 @@ STATIONS = [
      "covers": ["trigger.line:speaks_first:person@outside", "trigger.line:answer:person@outside",
                 "trigger.line:speaks_first:person@outside > trigger.line:topic:person@outside",
                 "trigger.line:speaks_first:person@outside > trigger.line:answer:person@outside",
-                "trigger.line:topic:person@outside > trigger.line:speaks_first:person@outside",
-                "trigger.line:topic:person@inside > trigger.line:speaks_first:person@outside"]},
+                "trigger.line:topic:person@outside > trigger.line:speaks_first:person@outside"]},
     {"id": "pg03", "post": 3, "title": "Take a thing outside and hand it in",
      "why": "the take alias on a thing lying in the open, then a line gated on holding it",
      "covers": ["trigger.take:thing@outside", "objective.marker:thing",
@@ -142,12 +141,11 @@ STATIONS = [
     {"id": "pg05", "post": 11, "title": "The hall: a chest, a thing, a book, a recipe and a room of your own",
      "why": "the same blocks in an interior cell, where the builder lays aliases and markers in another cell",
      "covers": ["trigger.line:topic:person@inside", "trigger.use:container@inside", "trigger.take:container@inside",
-                "trigger.use:read:book@inside", "result.give_ownership:container@inside", "result.give_ownership:thing@inside",
-                "result.give_ownership:activator@inside", "result.own_room",
+                "trigger.use:read:book@inside", "result.give_ownership:container@inside",
+                "result.give_ownership:thing@inside", "result.own_room",
                 "result.open_recipe", "objective.marker:book",
                 "trigger.line:topic:person@inside > trigger.line:topic:person@inside",
                 "trigger.line:topic:person@inside > trigger.take:container@outside",
-                "trigger.line:topic:person@inside > trigger.take:thing@outside",
                 "trigger.use:container@inside > trigger.take:container@inside",
                 "trigger.take:thing@inside > trigger.use:container@inside",
                 "trigger.take:thing@inside > trigger.use:read:book@inside",
@@ -223,7 +221,7 @@ STATIONS = [
      "covers": ["result.ending_scene"]},
     {"id": "pg20", "post": 23, "title": "An arrival moves the quest",
      "why": "the player walking into a trigger box at a place moves the quest on; the next step is in the hall",
-     "covers": ["trigger.arrive:marker@outside", "trigger.arrive:marker@outside > trigger.line:topic:person@inside"]},
+     "covers": ["trigger.arrive:marker@outside"]},
     {"id": "pg21", "post": 24, "title": "A fight that ends in a yield",
      "why": "a line starts a fight; beaten, the person drops to a knee and yields instead of dying, which moves the "
             "quest, and they talk again, no longer hostile",
@@ -285,23 +283,23 @@ STATIONS = [
             "a set-stage box just inside the hall's door sets the stage that plays the scene, the two people speak in "
             "turn where they stand, and coming in again plays nothing",
      "covers": ["trigger.arrive:marker@inside", "trigger.arrive:marker@inside > result.play_scene"]},
-    {"id": "pg35", "post": 38, "title": "A chest and a mat given to you",
-     "why": "a line's stage makes the keeper's chest and the place's sleeping mat by post 38 the player's, as a quest "
-            "gives a room's chest and bed: taking from the chest is no theft, and sleeping on the mat is allowed",
-     "covers": ["result.give_ownership:container@outside", "result.give_ownership:thing@outside"]},
+    {"id": "pg35", "post": 38, "title": "A mat given to you",
+     "why": "a line's stage makes the place's sleeping mat by post 38 the player's, as a quest gives a bed: sleeping on "
+            "the mat is allowed (a chest given outside: no quest uses or plans it, so the station gives none)",
+     "covers": ["result.give_ownership:thing@outside"]},
     {"id": "pg36", "post": 39, "title": "A locked door that moves the quest only once it is open",
      "why": "a trapdoor with a Novice lock: trying it and backing out of the lock moves nothing; picking it and opening "
             "it moves the stage, as a cage door a quest waits on",
-     "covers": ["trigger.open:door@outside", "trigger.line:topic:person@outside > trigger.open:door@outside",
+     "covers": ["trigger.open:door@outside",
                 "trigger.arrive:marker@outside > trigger.open:door@outside",
                 "trigger.arrive:marker@outside > trigger.line:topic:person@outside",
                 "trigger.open:door@outside > trigger.line:topic:person@outside"]},
     {"id": "pg37", "post": 40, "title": "A captive who stays in her cage",
      "why": "a held person (a captive of ours who does not fight) stands inside Skyrim's metal cage with its door Novice-"
             "locked; a mudcrab switched on beside it fights, hours pass, and she stays on her spot as Skyrim's caged "
-            "captives do; her talk opens through the bars; the cage opened, she walks out by its door and away to a "
-            "marker; the ending switches her away",
-     "covers": ["ref.held", "ref.held.freed"]},
+            "captives do; her talk opens through the bars; the ending switches her away (freed is retired from the "
+            "form, so she does not walk out)",
+     "covers": ["ref.held"]},
     {"id": "pg38", "post": 41, "title": "Regard raised indoors",
      "why": "a person in the hall whose stage raises her regard of the player by one: a stranger before, a friend after",
      "covers": ["result.change_regard:person@inside"]},
@@ -1527,19 +1525,18 @@ def _pg34(st):
 
 def _pg35(st):
     f = Form(st); k = f.keeper()
-    c = f.ref(f"thing.{f.sid}.chest", "thing", "existing_base", CHEST, dx=200, owner=k)
     m = f.existing(f"thing.{f.sid}.mat", "thing", "ref:mat-38", False, owner=k, name="Bed Roll")   # its base's name
     f.stage(0, "", shown=False)
-    f.stage(10, "Keeper 38 has a chest and a sleeping mat to give me.")
-    f.stage(20, "Keeper 38 gave me his chest and the sleeping mat by post 38.",
-            [{"do": "give_ownership", "ref": c}, {"do": "give_ownership", "ref": m}], ending="completed")
-    f.objective(10, "Ask Keeper 38 for the chest and the mat.", [10], [20], [k])
+    f.stage(10, "Keeper 38 has a sleeping mat to give me.")
+    f.stage(20, "Keeper 38 gave me the sleeping mat by post 38.",
+            [{"do": "give_ownership", "ref": m}], ending="completed")
+    f.objective(10, "Ask Keeper 38 for the mat.", [10], [20], [k])
     f.begin(k)
-    f.line(f"{f.sid}.give", k, "Give me the chest and the mat.", "They are yours. Station 38.", 10, 10,
+    f.line(f"{f.sid}.give", k, "Give me the mat.", "It is yours. Station 38.", 10, 10,
            [{"do": "set_stage", "stage": 20}])
     f.step("ask Keeper 38 to begin", [f"stage {f.edid} >= 10"], [f"objective {f.edid} 10 shown"])
-    f.step("ask for the chest and the mat", [f"stage {f.edid} >= 20"], [f"quest {f.edid} completed"])
-    f.step("open the chest: the prompt says Open, not Steal; lie down on the mat: it lets you rest", [], [])
+    f.step("ask for the mat", [f"stage {f.edid} >= 20"], [f"quest {f.edid} completed"])
+    f.step("lie down on the mat: it lets you rest", [], [])
     return [f]
 
 
@@ -1580,13 +1577,11 @@ def _pg37(st):
     # door with no key and no owner, and a captive whom a fight reaches opens her own cage; the player still picks it
     d = f.ref(f"door.{f.sid}.cage", "door", "existing_base", CAGE_DOOR, side="things",
               lock={"level": "novice", "key": CAGE_KEY})
-    # freed: once the cage is open she walks out of its door and away to a marker, as Bethesda's freed captives do
-    away = f.ref(f"marker.{f.sid}.away", "marker", "existing_base", MARKER, dx=600)
     c = f.ref(f"person.{f.sid}.captive", "person", "template_person", PERSON, side="beside", held=True,
-              freed={"stage": 40, "to": away}, name="Proving Captive")
+              name="Proving Captive")
     cr = f.ref(f"person.{f.sid}.crab", "person", "template_person", CREATURE, side="loose", enabled=False, hostile=True)
     for r in f.form["refs"]:      # the cage, its door and the captive keep the post's turn: the door in its doorway
-        if r["id"] not in (k, cr, away) and "at" in r:
+        if r["id"] not in (k, cr) and "at" in r:
             r["at"]["rz"] = _posts()["40"]["things"]["rz"]
     item = ITEMS["lockpick"]
     f.stage(0, "", shown=False)
@@ -1599,7 +1594,7 @@ def _pg37(st):
     f.stage(20, "I killed the mudcrab. The captive is still in her cage.")
     f.stage(30, "The captive spoke to me through the bars. Keeper 40 gave me lockpicks for the cage.",
             [{"do": "give_item", "item": item, "count": 3}])
-    f.stage(40, "I opened the cage and the captive walked out. Keeper 40 should hear of it.")
+    f.stage(40, "I opened the cage. Keeper 40 should hear of it.")
     f.stage(50, "Keeper 40 heard that the cage is open. The captive is gone.", [{"do": "switch_off", "ref": c}],
             ending="completed")
     f.objective(10, "Go out to the cage at post 40.", [10], [15], [d])
@@ -1626,7 +1621,6 @@ def _pg37(st):
     f.step("walk up to the bars and press E on her: her talk opens; ask her", [f"stage {f.edid} >= 30"],
            [f"items player {item} >= 3"])
     f.step("pick the cage's lock and open it", [f"stage {f.edid} >= 40"], [f"objective {f.edid} 40 shown"])
-    f.step("watch her: she walks out of the cage by its door and on to the marker 600 units away, and stands there", [], [])   # by eye
     f.step("tell Keeper 40 in the hall", [f"stage {f.edid} >= 50"], [f"enabled {f.a(c)} no", f"quest {f.edid} completed"])
     return [f]
 

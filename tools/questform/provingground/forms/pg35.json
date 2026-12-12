@@ -4,7 +4,7 @@
  "quest": {
   "id": "quest.pg.pg35",
   "editor_id": "ARG_PG_PG35",
-  "name": "Proving Ground 38: A chest and a mat given to you",
+  "name": "Proving Ground 38: A mat given to you",
   "kind": "minor",
   "start": {
    "by": "game",
@@ -24,7 +24,7 @@
    "shown": true,
    "ending": "none",
    "results": [],
-   "journal": "Keeper 38 has a chest and a sleeping mat to give me."
+   "journal": "Keeper 38 has a sleeping mat to give me."
   },
   {
    "number": 20,
@@ -33,20 +33,16 @@
    "results": [
     {
      "do": "give_ownership",
-     "ref": "thing.pg35.chest"
-    },
-    {
-     "do": "give_ownership",
      "ref": "thing.pg35.mat"
     }
    ],
-   "journal": "Keeper 38 gave me his chest and the sleeping mat by post 38."
+   "journal": "Keeper 38 gave me the sleeping mat by post 38."
   }
  ],
  "objectives": [
   {
    "number": 10,
-   "text": "Ask Keeper 38 for the chest and the mat.",
+   "text": "Ask Keeper 38 for the mat.",
    "shown_at": [
     10
    ],
@@ -84,31 +80,6 @@
    "name": "Keeper 38"
   },
   {
-   "id": "thing.pg35.chest",
-   "kind": "thing",
-   "enabled": true,
-   "placement": {
-    "base": {
-     "kind": "existing_base",
-     "id": "06B30E:Skyrim.esm"
-    },
-    "anchor": {
-     "place": "proving-ground",
-     "rule": "surface"
-    }
-   },
-   "at": {
-    "cell": "000800:ArgoniaNewWorld.esm",
-    "interior": false,
-    "x": -24930.0,
-    "y": 208690.0,
-    "z": 216.0,
-    "rz": 0.0
-   },
-   "contents": [],
-   "owner": "person.pg35.keeper"
-  },
-  {
    "id": "thing.pg35.mat",
    "kind": "thing",
    "enabled": true,
@@ -133,7 +104,7 @@
    "speaker": "person.pg35.keeper",
    "kind": "topic",
    "prompt": "Begin station 38.",
-   "text": "Station 38: A chest and a mat given to you.",
+   "text": "Station 38: A mat given to you.",
    "written": true,
    "conditions": [],
    "results": [
@@ -150,8 +121,8 @@
    "id": "pg35.give",
    "speaker": "person.pg35.keeper",
    "kind": "topic",
-   "prompt": "Give me the chest and the mat.",
-   "text": "They are yours. Station 38.",
+   "prompt": "Give me the mat.",
+   "text": "It is yours. Station 38.",
    "written": true,
    "conditions": [],
    "results": [

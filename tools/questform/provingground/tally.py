@@ -14,7 +14,8 @@ Two sources, merged:
 - the nineteen main-quest records (`newworld/story/quests/main/*.yaml`), read here in the record's own terms mapped
   to the form's blocks the way `tools/questform/compile.py` maps them;
 - `planned.json` beside this file: shapes and adjacencies that plans name but no record holds yet (the opening, the
-  place quest states, the communion deeds, the faction outlines), each with its citation.
+  place quest states, the communion deeds, the faction outlines), each with its citation; each shape of a used or
+  planned pair is itself counted.
 
     python3 -m tools.questform.provingground.tally            # write tally.json
     python3 -m tools.questform.provingground.tally --check    # tally.json is current (the gate)
@@ -191,6 +192,11 @@ def from_records(records: Path = RECORDS) -> tuple[dict, dict]:
         start = "start.game" if sw is None else ("start.quest_stage" if _one(sw)[0] in ("questStage", "any") else
                                                  found.get(_one(sw)[0], "start." + _one(sw)[0]))
         shapes[start].add(code)
+        for p in rec.get("placements") or []:    # what a ref is, as compile.py builds it (proven.form_shapes' refs)
+            if p.get("held"):
+                shapes["ref.held"].add(code)
+            if p.get("container") and not p.get("carried_by"):    # a thing created in a container the quest places
+                shapes["ref.created:container"].add(code)
         into: dict[int, set] = defaultdict(set)
         outof: dict[int, list] = defaultdict(list)
         for s in rec.get("stages") or []:
@@ -258,6 +264,10 @@ def tally() -> dict:
         out_s.setdefault(row["shape"], {"used_by": []}).setdefault("planned_by", []).append(row["by"])
     for row in planned["adjacencies"]:
         out_a.setdefault(row["pair"], {"used_by": []}).setdefault("planned_by", []).append(row["by"])
+    for pair, row in out_a.items():         # both shapes of a pair used or planned are themselves used or planned
+        for shape in pair.replace(" + ", " > ").split(" > "):
+            if shape not in out_s:
+                out_s[shape] = {"used_by": list(row["used_by"]), "planned_by": [f"the pair {pair}"]}
     return {"shapes": dict(sorted(out_s.items())), "adjacencies": dict(sorted(out_a.items()))}
 
 

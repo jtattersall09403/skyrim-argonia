@@ -13,8 +13,7 @@ expect items player 00000A:Skyrim.esm >= 3
 step 6 pick the cage's lock and open it
 when stage ARG_PG_PG37 >= 40
 expect objective ARG_PG_PG37 40 shown
-eye 7 watch her: she walks out of the cage by its door and on to the marker 600 units away, and stands there
-step 8 tell Keeper 40 in the hall
+step 7 tell Keeper 40 in the hall
 when stage ARG_PG_PG37 >= 50
 expect enabled alias:ARG_PG_PG37:person.pg37.captive no
 expect quest ARG_PG_PG37 completed
