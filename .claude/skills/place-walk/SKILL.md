@@ -194,8 +194,12 @@ done for each are the verdict's `--doubt` (`faults add`, `faults state`, `walkli
 no way could reverse it); a verdict without one is refused. The ways below are examples only: the walker reasons
 from the thing in front of it and devises its own checks.
 
-- Part of the thing out of view: a list read end to end (`hand.sh topics` for a person's dialogue: "Talking to a
-  person"); a thing seen from two more angles about 90 degrees apart, nearer and further.
+- The thing, or part of it, out of view: the camera is turned onto where the game says the thing is, never where it
+  is assumed to be. A person is found by the still's own `people` row (their position and the furniture they use) or
+  `getpos`, and the frame reaches about 42 degrees either side of the facing; a person heard but not seen is first
+  faced, and `faults add` refuses a "not drawn" person no still of the row held in its frame. A list is read end to
+  end (`hand.sh topics` for a person's dialogue: "Talking to a person"); a thing is seen from two more angles about
+  90 degrees apart, nearer and further.
 - The camera: inside something, clipped by a wall or a roof, pressed against the player, or standing where no player
   stands (a stored stand is where an earlier camera stood, never proof that a player can stand there; a console move
   onto a door's ref puts the player outside the room's walls, where they read bare). The walker looks round, takes a

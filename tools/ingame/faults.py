@@ -748,6 +748,48 @@ def reach_evidence_needed(what: str, check: str | None, evidence_file: str | Non
                          "give its output as --route-evidence <file>; a walker's failure to find a way is no evidence.")
 
 
+UNDRAWN = re.compile(r"\b(invisible|not drawn|undrawn|no body|not visible|cannot be seen|can't be seen)\b", re.I)
+# Half the game's horizontal view at the walk's 1280x720 stills: 42 degrees (a focal length of 704 px, measured on
+# stills 18628 and 18643 of Jal-Veesa's elders' hut from the bearings of the basket 1C6F34 and the chair 1C6F25).
+HALF_VIEW = 42.0
+
+
+def off_centre(state: dict, pos) -> float:
+    """How far a point's bearing lies from the still's facing, in degrees (negative: left of centre)."""
+    x, y = state["pos"][0], state["pos"][1]
+    bearing = math.degrees(math.atan2(pos[0] - x, pos[1] - y)) % 360
+    return (bearing - (state.get("facing") or {}).get("z", 0.0) + 540) % 360 - 180
+
+
+def undrawn_in_frame(what: str, fclass: str | None, stills_given: list, stills: Path) -> None:
+    """A fault that says a person is not drawn (invisible, no body) is recorded only from a still whose frame held the
+    person by the game's own reading of them: the still's `people` row (their position and furniture). A person who
+    stood outside the frame was not looked at, whatever the walker took to be their seat."""
+    if not (UNDRAWN.search(what) or (fclass or "").strip().lower() == "person invisible"):
+        return
+    from tools.game_units import say
+    seen, out = False, []
+    for n in stills_given:
+        name, _ = still(n, stills)
+        st = json.loads((stills / f"{name}.json").read_text()).get("state") or {}
+        for p in st.get("people") or []:
+            if not p.get("name") or p["name"].lower() not in what.lower() or not st.get("pos") or not p.get("pos"):
+                continue
+            off = off_centre(st, p["pos"])
+            if abs(off) <= HALF_VIEW:
+                seen = True
+                continue
+            d = math.hypot(p["pos"][0] - st["pos"][0], p["pos"][1] - st["pos"][1])
+            head = ((st.get("facing") or {}).get("z", 0.0) + off) % 360
+            out.append(f"{p['name']} stood {abs(off):.0f} degrees {'left' if off < 0 else 'right'} of still {name}'s "
+                       f"centre ({say(d)} away, at {[round(v) for v in p['pos']]}, furniture "
+                       f"{p.get('furniture') or 'none'}; the frame reaches {HALF_VIEW:.0f} degrees either side): face "
+                       f"heading {head:.0f} and take the still again")
+    if out and not seen:
+        raise SystemExit("faults: this fault says a person is not drawn, but no still given held them in its frame: "
+                         + "; ".join(out))
+
+
 def add(place: str, n: int, what: str, tile: str | None = None, item: str | None = None, check: str | None = None,
         places: Path = PLACES, stills: Path = STILLS, origin: str | None = None, evidence: str | None = None,
         out: Path | None = None, also: list | None = None, route_evidence: str | None = None,
@@ -787,6 +829,7 @@ def add(place: str, n: int, what: str, tile: str | None = None, item: str | None
             row["forced"] = forced
         write(place, rows + [row], places)
         return row
+    undrawn_in_frame(what, fclass, [n] + list(also or []), stills)
     name, spot = still(n, stills)
     moves_clear(spot, "fault", stills / MOVES)
     st = prove_build(place, name, spot["worldspace"], stills, out, spot, seen_on=True)

@@ -798,3 +798,32 @@ def test_a_visual_faults_console_moves_are_kept_restored_and_block_verdicts_unti
         F.restored("town", r["id"], "carried on", mv)
     assert F.restored("town", r["id"], "fresh-game", mv) == 2 and F.restore_lines("town", r["id"], mv) == []
     assert F.add("town", 2, "a second thing", places=places, stills=stills, **O)["id"] == "F002"
+
+
+def _seated(stills, n, label, facing, at):
+    """A still in a hut with Vosh-Leera seated at `at`, the camera at F061's stand facing `facing`."""
+    _still(stills, n, label, [8429.0, -3342.0, 6799.0], cell="ANP_SeekhatEldersHut 1D029476", ws="")
+    p = stills / f"{n:03d}-{label}.json"
+    d = json.loads(p.read_text())
+    d["state"]["facing"] = {"x": 15.0, "z": facing}
+    d["state"]["people"] = [{"name": "Vosh-Leera", "pos": at, "furniture": "1D00107B", "sitting": True}]
+    p.write_text(json.dumps(d))
+
+
+def test_a_person_called_invisible_must_stand_in_the_stills_frame(env):
+    """F061: she sat at the cooking pot 97 degrees left of the view while the walker looked at an empty chair."""
+    places, stills = env
+    _seated(stills, 11, "chair", 151.0, [8505, -3287, 6799])     # the pot: 97 degrees left
+    _seated(stills, 12, "side", 100.0, [8505, -3287, 6799])      # 46 degrees left: still outside the frame
+    with pytest.raises(SystemExit, match="97 degrees left.*face heading 54"):
+        F.add("town", 11, "Vosh-Leera is invisible while seated", also=[12], places=places, stills=stills, **O)
+    assert F.read("town", places) == []
+    _seated(stills, 13, "facing", 54.0, [8505, -3287, 6799])     # turned onto her: the row may be written
+    r = F.add("town", 11, "Vosh-Leera is invisible while seated", also=[13], places=places, stills=stills, **O)
+    assert r["id"] == "F001"
+
+
+def test_a_fault_not_about_drawing_is_not_held_to_the_frame(env):
+    places, stills = env
+    _seated(stills, 11, "chair", 151.0, [8505, -3287, 6799])
+    assert F.add("town", 11, "Vosh-Leera greets a known player as a stranger", places=places, stills=stills, **O)["id"] == "F001"
